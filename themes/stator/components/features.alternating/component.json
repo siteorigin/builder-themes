@@ -2,7 +2,7 @@
 	"componentId": "features.alternating",
 	"contractVersion": 1,
 	"name": "Alternating features",
-	"description": "A heading, then product walkthrough rows: each pairs copy (a mono index, a title, text and a related link) with an interface frame, the side alternating. Words come first on a phone. With the Phone screen shape each picture shows whole, in a phone frame on a stage.",
+	"description": "A heading, then product walkthrough rows: each pairs copy (a mono index, a title, text and a related link) with an interface frame, the side alternating. A row can show code instead, as real terminal text: a command and what it prints. Words come first on a phone. With the Phone screen shape each picture shows whole, in a phone frame on a stage.",
 	"category": "content",
 	"tags": [
 		"features",
@@ -100,6 +100,13 @@
 						"assetId": null,
 						"alt": ""
 					}
+				},
+				"code": {
+					"type": "string",
+					"label": "Code",
+					"default": "",
+					"multiline": true,
+					"description": "Optional. A command and what it prints, or a short code sample, shown as real, selectable text on a terminal panel in place of the picture. Spaces are kept, so columns line up; a line longer than about 40 characters scrolls inside the panel on a phone."
 				},
 				"side": {
 					"type": "enum",
@@ -215,6 +222,7 @@
 		"items.title",
 		"items.text",
 		"items.image",
+		"items.code",
 		"items.linkLabel"
 	],
 	"outline": {
@@ -305,6 +313,24 @@
 											"when": {
 												"$item": "linkLabel"
 											}
+										},
+										{
+											"kind": "element",
+											"id": "rowCode",
+											"tag": "div",
+											"when": {
+												"$item": "code"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-code",
+													"tag": "div",
+													"text": {
+														"$item": "code"
+													}
+												}
+											]
 										}
 									]
 								}
@@ -438,6 +464,17 @@
 			"styleControls": [
 				"objectPosition",
 				"aspectRatio"
+			],
+			"list": "items"
+		},
+		"rowCode": {
+			"nodeId": "rowCode",
+			"label": "Row code",
+			"styleControls": [
+				"radius",
+				"border",
+				"background",
+				"shadow"
 			],
 			"list": "items"
 		}

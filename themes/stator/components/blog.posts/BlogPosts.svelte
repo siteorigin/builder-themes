@@ -46,6 +46,8 @@
 	const pictured = $derived(variant_layout !== 'text');
 	const dated = (item) => showDate && has(item.dateLabel);
 	const authored = (item) => showAuthor && has(item.byline);
+	/** Whether any row shows a date or byline: the text layout then keeps a date column for every row, so titles share one edge. */
+	const withMeta = $derived(entries.some((item) => dated(item) || authored(item)));
 </script>
 
 <section
@@ -54,6 +56,7 @@
 		'so-section',
 		`posts--tone-${variant_tone}`,
 		`posts--layout-${variant_layout}`,
+		withMeta && 'posts--with-meta',
 		`posts--columns-${columns}`,
 		`posts--shape-${String(imageShape).replace('/', '-')}`,
 		so_o?.root,
@@ -427,12 +430,13 @@
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			align-items: center;
 		}
-		/* The changelog row: dates hang in their own column at the start. */
-		:where(.posts--layout-text) .posts__body {
+		/* The changelog row: dates hang in their own column at the start. A list with no date or byline on any row (guides)
+		   is one reading column: category, title and excerpt together. */
+		:where(.posts--layout-text.posts--with-meta) .posts__body {
 			grid-template-columns: 10rem minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
 		}
-		:where(.posts--layout-text) .posts__body > * {
+		:where(.posts--layout-text.posts--with-meta) .posts__body > * {
 			grid-column: 2;
 		}
 		:where(.posts--layout-text) .posts__meta {
@@ -462,6 +466,10 @@
 		}
 		.posts__list:where(.posts--layout-text *, .posts--layout-standard *) {
 			grid-column: calc(var(--posts-rail) + 1) / -1;
+		}
+		/* With no heading there is no rail: the list starts on the section's start edge, at the same measure. */
+		.posts__list:where(.posts--layout-text *, .posts--layout-standard *):where(:first-child) {
+			grid-column: 1 / span calc(var(--posts-columns) - var(--posts-rail));
 		}
 	}
 	@media (max-width: 767.98px) {

@@ -3,7 +3,8 @@
 	 * Alternating rows, plain: an eyebrow, a heading and supporting copy, then a list of rows, each an eyebrow, a title,
 	 * text and an optional link with a large picture after them, or before them where the row puts its picture at the
 	 * start (a modifier class on the row as well). The picture shape is a modifier class on the section for the theme to
-	 * design; the Phone screen shape sets each picture on a stage of its own, shown whole at a phone's proportions. It keeps the contract and carries no design: redesign it in the theme's own language.
+	 * design; the Phone screen shape sets each picture on a stage of its own, shown whole at a phone's proportions. A row
+	 * with code shows it in place of its picture, as real text on a terminal panel: a command and what it prints.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -63,7 +64,13 @@
 								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
 							{/if}
 						</div>
-						{#if variant_shape === 'phone'}
+						{#if has(item.code)}
+							<!-- Code reads left to right whatever the page's direction; a line wider than the panel scrolls inside
+							     it, so the panel is focusable and named for the keyboard. -->
+							<div class={['alternating__code', so_o?.rowCode, so_oi?.[item.id]?.rowCode]} dir="ltr" role="region" aria-label={has(item.title) ? item.title : 'Code'} tabindex="0">
+								<pre class="alternating__pre"><code data-so-text={so_text?.('items.code', item.id)} class="alternating__code-text">{item.code}</code></pre>
+							</div>
+						{:else if variant_shape === 'phone'}
 							<div class="alternating__stage">
 								<SoImage image={item.image} sizes="(min-width: 768px) 288px, 280px" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 							</div>
@@ -302,6 +309,44 @@
 		}
 	}
 
+	/* Code: the code surface's ground and ink in the frame's radius and hairline, flat. Its type fits a 40-column line
+	   (a terminal sample's width) to the panel, between small and body size, so a phone keeps every column of a table
+	   readable; a longer line scrolls inside the panel. */
+	.alternating__code {
+		container-type: inline-size;
+		width: 100%;
+		min-width: 0;
+		overflow-x: auto;
+		border: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 16%, var(--so-color-inverse));
+		border-radius: var(--so-radius-lg);
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		text-align: start;
+	}
+	:where(.alternating--tone-inverse) .alternating__code {
+		background: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
+		border-color: color-mix(in srgb, var(--so-color-on-inverse) 24%, var(--so-color-inverse));
+	}
+	.alternating__code:where(:focus-visible) {
+		outline: 2px solid var(--so-color-focus);
+		outline-offset: 2px;
+	}
+	/* The inset narrows with the panel, so a phone gives the line the width rather than the margin. */
+	.alternating__pre {
+		--alternating-inset: clamp(var(--so-space-md), 6cqi, var(--so-space-lg));
+		margin: 0;
+		padding: var(--alternating-inset);
+		font-family: var(--so-font-mono, ui-monospace, monospace);
+		font-size: clamp(calc(var(--so-text-small-size) * 0.93), (100cqi - 2 * var(--alternating-inset)) / 24, var(--so-text-body-size));
+		line-height: 1.6;
+		white-space: pre;
+		tab-size: 4;
+	}
+	.alternating__code-text {
+		font: inherit;
+		font-variant-ligatures: none;
+	}
+
 	/* Side by side from tablet up: the copy takes its share of what the gap leaves. */
 	@media (min-width: 768px) {
 		.alternating__row {
@@ -320,6 +365,10 @@
 		:where(.alternating__row) :global(.alternating__picture) {
 			flex: calc(12 - var(--alternating-split)) 1 0;
 			min-width: 0;
+			width: auto;
+		}
+		.alternating__code {
+			flex: calc(12 - var(--alternating-split)) 1 0;
 			width: auto;
 		}
 	}

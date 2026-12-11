@@ -19,6 +19,9 @@ const dark = { variant: { tone: 'inverse' } };
 /** Plan buttons start as an email to an example address: in a layout they go to Contact. */
 const plans = (componentId: 'pricing.plans' | 'pricing.toggle') => ({ plans: defaultItems(componentId, 'plans', () => ({ actionLink: pageLink('contact') })) });
 
+/** What the install hero's own example command (`example-cli`, as its defaults and the code block's) prints. */
+const INSTALL_OUTPUT = ['$ example-cli list --assigned-to me', 'id  task                          due', '12  Review the launch checklist   Fri', '14  Update the pricing page       Mon', '15  Answer the support queue     Tue', '', '3 tasks assigned to you'].join('\n');
+
 const ctaLinks = { primaryLabel: 'Talk to us', primaryLink: pageLink('contact'), secondaryLabel: 'See pricing', secondaryLink: pageLink('pricing') };
 
 export const STATOR_LAYOUTS: PageLayout[] = [
@@ -55,8 +58,8 @@ export const STATOR_LAYOUTS: PageLayout[] = [
     b.place('pricing.toggle', plans('pricing.toggle')),
     b.place('cta.banner', ctaLinks, dark)
   ]),
-  pageLayout({ id: 'home-install', name: 'Home: developer tool', description: 'An install command hero, a terminal in a frame, what the tool does, a worked example, how to start and a call to action.', category: 'home', tags: ['home', 'developer', 'cli', 'open source', 'tool'] }, (b) => [
-    b.place('hero.install', { image: sampleImage('branchkit-terminal') }),
+  pageLayout({ id: 'home-install', name: 'Home: developer tool', description: 'An install command hero beside what the tool prints, what the tool does, a worked example, how to start and a call to action.', category: 'home', tags: ['home', 'developer', 'cli', 'open source', 'tool'] }, (b) => [
+    b.place('hero.install', { note: 'Example commands: replace them with your tool’s own, and say what it needs.', frameTitle: 'Sample output · ~/website', output: INSTALL_OUTPUT }),
     b.place('features.grid', {}, muted),
     b.place('demo.example'),
     b.place('content.steps', {}, muted),

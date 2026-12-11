@@ -38,7 +38,8 @@ pills, fake traffic-light window dots, giant decorative type, abstract shapes an
   numbers and frame titles. Figures in columns use tabular numerals. No serif: that is Foundation's identity.
 - **Colour:** cool ground `#f6f8fc`, white frames and forms, alternate grouping `#eaf0fa`, ink `#122033`, muted
   `#52647b`, a single brand blue `#2454d6` for actions and selected state only, hairline `#d5ddea`, one near-black
-  `#111827` band (and code). A mint accent appears only as a small marker on dark. A page carries one colour.
+  `#111827` band (and code). A mint accent appears only as a small marker on dark. A page carries one colour. A
+  feature's or a step's icon is a mark, not an action: ink on a light ground, the accent on dark.
 - **Surfaces:** a boundary is a hairline first and a tint second. The product frame (1px border, 12px radius, white,
   a low two-layer shadow, an optional slim mono title bar with no dots) is the one elevated surface, with the
   recommended plan as the only other.

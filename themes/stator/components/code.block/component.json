@@ -64,6 +64,13 @@
 			"group": "Code",
 			"description": "Shown on the button, and announced to screen readers, once the code has been copied."
 		},
+		"copyFailedLabel": {
+			"type": "string",
+			"label": "Not copied message",
+			"default": "Not copied: the code is selected, copy it by hand",
+			"group": "Code",
+			"description": "Shown under the code and announced to screen readers, each time the browser refuses to copy; the code is selected instead, for the visitor to copy by hand."
+		},
 		"wrap": {
 			"type": "boolean",
 			"label": "Wrap long lines",

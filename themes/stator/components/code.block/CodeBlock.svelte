@@ -7,9 +7,10 @@
 	 *
 	 * The Copy button exists only where the browser can copy (the Clipboard API, or the textarea fallback) and shows
 	 * after the page's script has run. It says "Copied" only when the copy happened; when it did not, the code is
-	 * selected for the visitor to copy by hand. Success is also announced through a polite live region.
+	 * selected for the visitor to copy by hand and a line under the block says so. Both are announced through a polite
+	 * live region, a refusal each time it happens.
 	 */
-	import { onDestroy } from 'svelte';
+	import { onDestroy, tick } from 'svelte';
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
 
@@ -20,6 +21,7 @@
 		showCopy = true,
 		copyLabel = 'Copy',
 		copiedLabel = 'Copied',
+		copyFailedLabel = 'Not copied: the code is selected, copy it by hand',
 		caption = '',
 		wrap = false,
 		so_text,
@@ -35,6 +37,7 @@
 	// Copying is offered only where it can work; the server and a page without scripts show no button.
 	let canCopy = $state(false);
 	let copied = $state(false);
+	let failed = $state(false);
 	let codeEl = $state(null);
 	let timer;
 	$effect(() => {
@@ -52,30 +55,38 @@
 		} catch {
 			// Refused (a frame without permission, an insecure page): fall through to the textarea.
 		}
+		const was = document.activeElement;
+		const area = document.createElement('textarea');
 		try {
-			const area = document.createElement('textarea');
 			area.value = text;
 			area.setAttribute('readonly', '');
 			area.style.cssText = 'position:fixed;inset-block-start:0;inset-inline-start:0;opacity:0;pointer-events:none';
 			document.body.append(area);
 			area.select();
-			const done = document.execCommand('copy');
-			area.remove();
-			return done;
+			return document.execCommand('copy');
 		} catch {
 			return false;
+		} finally {
+			// The textarea took focus to be selected: it goes, and focus goes back to the control that asked.
+			area.remove();
+			if (was instanceof HTMLElement) was.focus({ preventScroll: true });
 		}
 	}
 
 	async function copy() {
 		if (await write(source)) {
 			copied = true;
+			failed = false;
 			clearTimeout(timer);
 			timer = setTimeout(() => (copied = false), 2200);
 		} else if (codeEl) {
 			// Nothing was copied, so nothing is claimed: the code is selected for the visitor to copy.
+			// The message is cleared first, so a second refusal is announced again.
 			copied = false;
+			failed = false;
+			await tick();
 			getSelection()?.selectAllChildren(codeEl);
+			failed = true;
 		}
 	}
 
@@ -111,7 +122,8 @@
 		>
 			<pre class={['codeblock__pre', wrap && 'codeblock__pre--wrap']}><code bind:this={codeEl} data-so-text={so_text?.('code')} class={['codeblock__code', so_o?.code]}>{source}</code></pre>
 		</div>
-		<span class="so-visually-hidden" role="status" aria-live="polite">{copied && has(copiedLabel) ? copiedLabel : ''}</span>
+		<!-- The status line: hidden while it only confirms a copy (the button says so), shown when a copy was refused. -->
+		<span class={[failed && has(copyFailedLabel) ? 'codeblock__status' : 'so-visually-hidden']} role="status" aria-live="polite">{copied && has(copiedLabel) ? copiedLabel : failed && has(copyFailedLabel) ? copyFailedLabel : ''}</span>
 	</div>
 	{/if}
 	{#if has(source) && has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['codeblock__caption', so_o?.caption]}>{caption}</figcaption>{/if}
@@ -255,5 +267,19 @@
 		line-height: var(--so-text-small-line-height);
 		/* A shade of the text around it, so it reads on a light page and inside a dark section alike. */
 		color: color-mix(in srgb, currentColor 72%, transparent);
+	}
+	/* A refused copy, said under the code on the frame's own ground, at the code's inset. */
+	.codeblock__status {
+		display: block;
+		padding: var(--so-space-xs) var(--so-space-md);
+		border-block-start: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 16%, transparent);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-on-inverse);
+	}
+	@media (min-width: 768px) {
+		.codeblock__status {
+			padding-inline: var(--so-space-lg);
+		}
 	}
 </style>

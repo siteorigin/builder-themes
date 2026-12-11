@@ -81,7 +81,9 @@
 	:where(.features) {
 		--features-muted: var(--so-color-muted);
 		--features-line: var(--so-color-border);
-		--features-mark: var(--so-color-brand);
+		/* Icons are marks, not actions: ink (the accent marker on dark), so the brand colour stays with what can be clicked or
+		   chosen. */
+		--features-mark: var(--so-color-text);
 		--features-rule: var(--so-color-text);
 	}
 	:where(.features--tone-default) {

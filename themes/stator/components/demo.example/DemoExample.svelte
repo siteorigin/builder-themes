@@ -6,7 +6,7 @@
 	 * that looks like a conversation, and the input and output are always real, selectable text, never pictures.
 	 *
 	 * A long output is capped at a height of the author's choosing and fades out where it is cut, with a link to the
-	 * full example. Scripts do the capping: without them, in print and in the editor's Edit mode the whole output
+	 * full example; terminal output (the code format) instead scrolls inside its own region past that height. Scripts do the capping: without them, in print and in the editor's Edit mode the whole output
 	 * shows, so nothing is ever hidden from a visitor who cannot reach the link.
 	 */
 	import { has } from '../runtime/util.js';
@@ -42,12 +42,14 @@
 
 	const uid = $props.id();
 	const limit = $derived(Number(outputMaxHeight) > 0 ? Number(outputMaxHeight) : 0);
+	const code = $derived(variant_format === 'code');
 
 	// The output is capped only once the page's script has measured it as taller than the limit.
 	let inner = $state(null);
 	let capped = $state(false);
 	$effect(() => {
-		if (!inner || !limit || so_editing) {
+		// Terminal output scrolls inside its own region instead (below), so it is never cut.
+		if (!inner || !limit || so_editing || code) {
 			capped = false;
 			return;
 		}
@@ -93,7 +95,15 @@
 				<div class={['example__output', so_o?.outputPanel]}>
 					{#if has(outputLabel)}<p data-so-text={so_text?.('outputLabel')} class={['example__label', so_o?.outputLabel]}>{outputLabel}</p>{/if}
 					<div class={['example__clip', capped && 'example__clip--capped']} style="--example-cap: {limit}">
-						<div class="example__inner" bind:this={inner}>
+						<!-- Terminal output keeps its lines whole: a line wider than the panel scrolls, in a region a keyboard can reach. -->
+						<div
+							class="example__inner"
+							bind:this={inner}
+							role={code ? 'region' : undefined}
+							aria-label={code ? (has(outputLabel) ? outputLabel : 'Output') : undefined}
+							tabindex={code ? 0 : undefined}
+							style={code && limit ? `--example-scroll: ${limit}rem` : undefined}
+						>
 							<SoRichText dir="auto" data-so-text={so_text?.('output')} value={output} class={['example__output-text', so_o?.output]} />
 						</div>
 					</div>
@@ -232,6 +242,13 @@
 		min-width: 0;
 		padding: var(--so-space-lg);
 	}
+	/* On a phone the panels' inset narrows, so a line of output keeps the width rather than the margin. */
+	@media (max-width: 479.98px) {
+		.example__input,
+		.example__output {
+			padding-inline: var(--so-space-md);
+		}
+	}
 	/* The input is the quieter panel, on the alternate ground, with a hairline between it and the output. */
 	.example__input {
 		background: color-mix(in srgb, var(--so-color-surface-alt) 45%, var(--so-color-surface));
@@ -294,16 +311,34 @@
 		font-family: var(--so-font-mono, ui-monospace, monospace);
 		font-size: var(--so-text-small-size);
 	}
+	/* Its spaces are kept and its lines never wrap, so columns line up; the type fits a 40-column line (a terminal's
+	   sample width) to the panel, no larger than small text, and a longer line scrolls inside the panel. */
+	:where(.example--format-code) .example__clip {
+		container-type: inline-size;
+	}
+	/* Terminal output past the height limit scrolls in its region, so its last line (usually the result) stays reachable. */
+	:where(.example--format-code) .example__inner {
+		max-height: var(--example-scroll, none);
+		overflow: auto;
+	}
+	.example__inner:where(.example--format-code *, .example--format-code):where(:focus-visible) {
+		outline: 2px solid var(--so-color-focus);
+		outline-offset: 2px;
+	}
 	:where(.example--format-code .example__inner) :global(.example__output-text) {
 		font-family: var(--so-font-mono, ui-monospace, monospace);
-		font-size: var(--so-text-small-size);
+		font-size: clamp(calc(var(--so-text-small-size) * 0.93), 100cqi / 24, var(--so-text-small-size));
 		line-height: 1.6;
+		white-space: pre;
+		overflow-wrap: normal;
+		font-variant-ligatures: none;
 	}
 	:where(.example--format-code .example__inner) :global(.example__output-text > * + *) {
 		margin-block-start: 0;
 	}
 	@media print {
-		.example__clip:where(.example__clip--capped) {
+		.example__clip:where(.example__clip--capped),
+		:where(.example--format-code) .example__inner {
 			max-height: none;
 		}
 		.example__clip:where(.example__clip--capped)::after {

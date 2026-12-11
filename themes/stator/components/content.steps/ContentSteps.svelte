@@ -79,7 +79,9 @@
 	:where(.steps) {
 		--steps-muted: var(--so-color-muted);
 		--steps-line: var(--so-color-border);
-		--steps-mark: var(--so-color-brand);
+		/* Icons are marks, not actions: ink (the accent marker on dark), so the brand colour stays with what can be clicked or
+		   chosen. */
+		--steps-mark: var(--so-color-text);
 		--steps-rule: var(--so-color-text);
 	}
 	:where(.steps--tone-default) {

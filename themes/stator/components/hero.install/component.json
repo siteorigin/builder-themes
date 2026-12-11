@@ -2,7 +2,7 @@
 	"componentId": "hero.install",
 	"contractVersion": 1,
 	"name": "Install hero",
-	"description": "An opening for a developer tool: a heading and supporting copy, then the install command in one mono bar with a Copy button, and up to two actions. Several commands (a package manager or an operating system each) become tabs over the one bar. An optional terminal or product picture sits in an interface frame beside the copy, or below it when centred. The command is always real, selectable text; the Copy button shows only where the browser can copy.",
+	"description": "An opening for a developer tool: a heading and supporting copy, then the install command in one mono bar with a Copy button, and up to two actions. Several commands (a package manager or an operating system each) become tabs over the one bar. Beside the copy (below it when centred) an interface frame shows what the tool prints as real, selectable terminal text, or else a picture of the product. The command is always real, selectable text; the Copy button shows only where the browser can copy.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -136,12 +136,19 @@
 			"group": "Install",
 			"description": "Shown on the button, and announced to screen readers, once the command has been copied."
 		},
+		"copyFailedLabel": {
+			"type": "string",
+			"label": "Not copied message",
+			"default": "Not copied: the command is selected, copy it by hand",
+			"group": "Install",
+			"description": "Shown under the command and announced to screen readers, each time the browser refuses to copy; the command is selected instead, for the visitor to copy by hand."
+		},
 		"note": {
 			"type": "string",
 			"label": "Note",
 			"default": "Requires Node.js 20 or later.",
 			"group": "Install",
-			"description": "A small line under the command, such as the platforms it runs on or what it needs.",
+			"description": "A small line above the command, such as what it needs or the platforms it runs on, read before it is copied.",
 			"sampleDefault": true
 		},
 		"primaryLabel": {
@@ -174,6 +181,14 @@
 			},
 			"group": "Actions"
 		},
+		"output": {
+			"type": "string",
+			"label": "Terminal output",
+			"default": "",
+			"group": "Picture",
+			"multiline": true,
+			"description": "Optional. What a command prints, shown in the frame as real, selectable text on a terminal ground, in place of the picture: write the command on the first line after a $, then its output. Spaces are kept, so columns line up; a line longer than about 40 characters scrolls inside the frame on a phone."
+		},
 		"image": {
 			"type": "image",
 			"label": "Picture",
@@ -182,7 +197,7 @@
 				"alt": ""
 			},
 			"group": "Picture",
-			"description": "Optional. A terminal session or a view of the product, about 16:10; it is cropped from its top corner. With none, the copy and command stand alone."
+			"description": "Optional. A view of the product, about 16:10; it is cropped from its top corner. Shown when there is no terminal output. With neither, the copy and command stand alone."
 		},
 		"frameTitle": {
 			"type": "string",
@@ -207,6 +222,7 @@
 		"secondaryLabel",
 		"note",
 		"frameTitle",
+		"output",
 		"caption",
 		"image"
 	],
@@ -257,6 +273,17 @@
 							}
 						},
 						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						},
+						{
 							"kind": "repeat",
 							"id": "md-commands",
 							"list": "commands",
@@ -289,17 +316,6 @@
 									]
 								}
 							]
-						},
-						{
-							"kind": "text",
-							"id": "note",
-							"tag": "p",
-							"text": {
-								"$prop": "note"
-							},
-							"when": {
-								"$prop": "note"
-							}
 						},
 						{
 							"kind": "element",
@@ -342,10 +358,29 @@
 					"kind": "element",
 					"id": "figure",
 					"tag": "figure",
-					"when": {
-						"$prop": "image"
-					},
 					"children": [
+						{
+							"kind": "text",
+							"id": "frameTitle",
+							"tag": "p",
+							"text": {
+								"$prop": "frameTitle"
+							},
+							"when": {
+								"$prop": "frameTitle"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "output",
+							"tag": "div",
+							"text": {
+								"$prop": "output"
+							},
+							"when": {
+								"$prop": "output"
+							}
+						},
 						{
 							"kind": "text",
 							"id": "caption",
@@ -595,6 +630,14 @@
 		"frameTitle": {
 			"nodeId": "frameTitle",
 			"label": "Frame title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"output": {
+			"nodeId": "output",
+			"label": "Terminal output",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -856,6 +899,42 @@
 										"text": {
 											"prop": "frameTitle"
 										}
+									},
+									{
+										"tag": "div",
+										"classes": [
+											"install__screen"
+										],
+										"rules": {
+											"base": {
+												"background": {
+													"token": "color.inverse"
+												},
+												"color": {
+													"token": "color.on-inverse"
+												}
+											}
+										},
+										"children": [
+											{
+												"tag": "pre",
+												"classes": [
+													"install__pre"
+												],
+												"children": [
+													{
+														"tag": "span",
+														"classes": [
+															"install__output"
+														],
+														"part": "output",
+														"text": {
+															"prop": "output"
+														}
+													}
+												]
+											}
+										]
 									}
 								]
 							},

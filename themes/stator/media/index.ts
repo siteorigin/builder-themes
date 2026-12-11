@@ -2,9 +2,9 @@
  * Stator's sample pictures: original, fictional interface screens in the public domain (see NOTICE.md), shown by its site
  * kits, layouts and patterns through `sampleImage('<id>')`. They show invented products only. Taskline's thirteen screens
  * are drawn from one set of sample data by `screens/render.ts`, Draftwise's nine by `screens/draftwise.ts` from the
- * documents its kit prints as text, and Trailnote's six phone screens by `screens/trailnote.ts`; Branchkit's two are
- * AI-generated. The build makes each into
- * `media/<id>.webp`.
+ * documents its kit prints as text, and Trailnote's six phone screens by `screens/trailnote.ts`. Branchkit, a command
+ * line tool, has no pictures: its kit shows the tool's output as real text (`kits/branchkit-samples.ts`). The build
+ * makes each into `media/<id>.webp`.
  */
 import { fileURLToPath } from 'node:url';
 import type { PackMediaSource } from '@catalogue/pack';
@@ -42,7 +42,5 @@ export const STATOR_MEDIA: PackMediaSource[] = [
   picture('trailnote-walks', 'trailnote-walks.jpg', 'Trailnote walks', 'A sample list of four walks, each with its route, distance, number of notes and date, the Heron Hill loop first, and a button to start a walk'),
   picture('trailnote-offline', 'trailnote-offline.jpg', 'Trailnote offline maps', 'A sample offline maps screen: the Heron Hill and Mill pond areas saved on the phone, Riverside woods not saved yet with a Save button, and a setting to save over Wi-Fi only'),
   picture('trailnote-share', 'trailnote-share.jpg', 'Trailnote sharing', 'A sample share screen for the Heron Hill loop: share it as a link anyone who has it can view (chosen), a PDF or a GPX route file, with sharing on, the link and a button to copy it'),
-  picture('trailnote-pdf', 'trailnote-pdf.jpg', 'Trailnote PDF export', 'A sample share screen for the Heron Hill loop with PDF chosen: the PDF holds the map and every note, three pages, and an Export PDF button'),
-  picture('branchkit-terminal', 'branchkit-terminal.jpg', 'Branchkit status', 'A terminal showing a table of branches and a dry run that lists two merged branches to delete'),
-  picture('branchkit-graph', 'branchkit-graph.jpg', 'Branchkit graph', 'A terminal showing a branch graph with commits and branch names')
+  picture('trailnote-pdf', 'trailnote-pdf.jpg', 'Trailnote PDF export', 'A sample share screen for the Heron Hill loop with PDF chosen: the PDF holds the map and every note, three pages, and an Export PDF button')
 ];
