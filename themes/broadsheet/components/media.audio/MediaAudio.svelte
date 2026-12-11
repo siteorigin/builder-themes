@@ -6,11 +6,13 @@
 	 * browser's own player across the column, and under that the transcript to open and the download link, in the label
 	 * face. Below desktop the heading group stands over the recording; with only one of them, it takes the whole width.
 	 *
-	 * The player loads only the recording's length until a visitor presses Play (preload="metadata"), and its keyboard
-	 * controls are the browser's own. A library recording is a file of the site, under its base path; an https://
+	 * The player loads only the recording's length until a visitor presses Play (preload="metadata"). Once the page's
+	 * script runs, the theme's own controls stand in for the browser's (REVIEW.md D54): a 44 px Play square, the time
+	 * played, a hairline to drag and the length, on one line; before that, the browser's player plays it. A library recording is a file of the site, under its base path; an https://
 	 * address plays from where it is; with nothing to play, no player shows. The transcript is a native disclosure, and
 	 * only a library recording can be downloaded.
 	 */
+	import { onMount } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -51,6 +53,26 @@
 	// The player is named by the recording's title, else the section's headline; the site's visitor text has no string
 	// for a recording, so with neither the name is plain English.
 	const playerName = $derived(has(title) ? title : has(heading) ? heading : 'Audio recording');
+
+	// The theme's own controls take over from the browser's once the page's script runs (REVIEW.md D54); until then, or
+	// without it, the browser's player plays the recording. The audio element stays the one that plays.
+	let ready = $state(false);
+	let paused = $state(true);
+	let time = $state(0);
+	let length = $state(0);
+	onMount(() => {
+		ready = true;
+	});
+	// A time as a clock reads it: 7:28, or 1:02:05 past the hour.
+	function clock(seconds) {
+		const s = Number.isFinite(seconds) && seconds > 0 ? Math.floor(seconds) : 0;
+		const h = Math.floor(s / 3600);
+		const m = Math.floor((s % 3600) / 60);
+		const r = String(s % 60).padStart(2, '0');
+		return h ? `${h}:${String(m).padStart(2, '0')}:${r}` : `${m}:${r}`;
+	}
+	const known = $derived(Number.isFinite(length) && length > 0);
+	const played = $derived(known ? Math.min(100, (time / length) * 100) : 0);
 </script>
 
 <section
@@ -78,7 +100,19 @@
 							</figcaption>
 						{/if}
 						{#if src}
-							<audio class="audio__player" controls preload="metadata" {src} aria-label={playerName}></audio>
+							<audio class="audio__player" controls={!ready} preload="metadata" {src} aria-label={playerName} bind:paused bind:currentTime={time} bind:duration={length}></audio>
+							{#if ready}
+								<div class="audio__controls">
+									<button type="button" class="audio__play" aria-label={playerName} aria-pressed={!paused} onclick={() => (paused = !paused)}>
+										<svg viewBox="0 0 24 24" aria-hidden="true">
+											{#if paused}<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />{:else}<path d="M7 5.5h3.5v13H7zM13.5 5.5H17v13h-3.5z" fill="currentColor" />{/if}
+										</svg>
+									</button>
+									<span class="audio__time" aria-hidden="true">{clock(time)}</span>
+									<input class="audio__seek" type="range" min="0" max={known ? length : 0} step="any" bind:value={time} disabled={!known} aria-label={playerName} aria-valuetext={`${clock(time)} / ${clock(length)}`} style:--audio-played={`${played}%`} />
+									<span class="audio__time" aria-hidden="true">{clock(length)}</span>
+								</div>
+							{/if}
 						{/if}
 					</figure>
 				{/if}
@@ -209,6 +243,119 @@
 	/* On the ink ground the browser draws its own controls dark, so they sit in the section rather than on a pale bar. */
 	:where(.audio--tone-inverse) .audio__player {
 		color-scheme: dark;
+	}
+
+	/*
+	 * The theme's own controls, on one line through the middle of the Play square (REVIEW.md D54): the square, the time
+	 * played, a hairline to drag along and the recording's length. The square is the video's mark (D53) at the size a
+	 * Play takes beside a progress line, 44 px, a finger's reach; the hairline's own target is as tall.
+	 */
+	.audio__controls {
+		display: grid;
+		grid-template-columns: auto auto minmax(0, 1fr) auto;
+		align-items: center;
+		column-gap: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
+		--audio-mark: var(--so-color-text);
+		--audio-mark-on: var(--so-color-background);
+		--audio-mark-hover: var(--so-color-brand);
+		--audio-mark-hover-on: var(--so-color-on-brand);
+	}
+	.audio__controls:where(:first-child) {
+		margin-block-start: 0;
+	}
+	.audio__controls:where(.audio--tone-inverse *) {
+		--audio-mark: var(--so-color-on-inverse);
+		--audio-mark-on: var(--so-color-inverse);
+		--audio-mark-hover: var(--so-color-accent);
+		--audio-mark-hover-on: var(--so-color-inverse);
+	}
+	.audio__play {
+		display: grid;
+		place-items: center;
+		box-sizing: border-box;
+		width: 44px;
+		height: 44px;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background-color: var(--audio-mark);
+		color: var(--audio-mark-on);
+		cursor: pointer;
+	}
+	.audio__play :global(svg) {
+		width: 18px;
+		height: 18px;
+	}
+	@media (hover: hover) {
+		.audio__play:where(:hover) {
+			background-color: var(--audio-mark-hover);
+			color: var(--audio-mark-hover-on);
+		}
+	}
+	.audio__play:where(:focus-visible) {
+		outline: 2px solid var(--so-color-focus);
+		outline-offset: 2px;
+	}
+	.audio__time {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		font-variant-numeric: tabular-nums;
+		color: var(--audio-quiet, var(--so-color-muted));
+	}
+	.audio__time:where(.audio--tone-inverse *) {
+		--audio-quiet: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+	/* The hairline: what has played in the ink, the rest a fifth of it, and a small square to hold and drag. */
+	.audio__seek {
+		appearance: none;
+		width: 100%;
+		min-width: 0;
+		height: 44px;
+		margin: 0;
+		background: transparent;
+		color: inherit;
+		cursor: pointer;
+	}
+	.audio__seek:where(:disabled) {
+		cursor: default;
+	}
+	.audio__seek::-webkit-slider-runnable-track {
+		height: 2px;
+		background: linear-gradient(to right, currentColor var(--audio-played, 0%), color-mix(in srgb, currentColor 20%, transparent) var(--audio-played, 0%));
+	}
+	.audio__seek::-moz-range-track {
+		height: 2px;
+		background: linear-gradient(to right, currentColor var(--audio-played, 0%), color-mix(in srgb, currentColor 20%, transparent) var(--audio-played, 0%));
+	}
+	.audio__seek::-webkit-slider-thumb {
+		appearance: none;
+		width: 10px;
+		height: 10px;
+		margin-block-start: calc((2px - 10px) / 2);
+		border: 0;
+		border-radius: 0;
+		background: currentColor;
+	}
+	.audio__seek::-moz-range-thumb {
+		width: 10px;
+		height: 10px;
+		border: 0;
+		border-radius: 0;
+		background: currentColor;
+	}
+	.audio__seek:where(:focus-visible) {
+		outline: 2px solid var(--so-color-focus);
+		outline-offset: 2px;
+	}
+	@media (forced-colors: active) {
+		.audio__play {
+			border: 1px solid CanvasText;
+		}
 	}
 
 	/* Under the player, in the label face: the transcript to open, and the download link at the row's end. */

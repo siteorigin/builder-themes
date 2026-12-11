@@ -791,6 +791,17 @@ describe("Broadsheet's video block", () => {
   });
 });
 
+describe("Broadsheet's audio", () => {
+  const source = readFileSync('themes/broadsheet/components/media.audio/MediaAudio.svelte', 'utf8');
+  it("plays from the theme's own 44 px square, with the times and the hairline on its centre line (REVIEW.md D54)", () => {
+    expect(source).toContain('controls={!ready}');
+    expect(source).toMatch(/<button type="button" class="audio__play" aria-label=\{playerName\} aria-pressed=\{!paused\}/);
+    expect(source).toMatch(/<input class="audio__seek" type="range"/);
+    expect(source).toMatch(/\.audio__controls \{[^}]*grid-template-columns: auto auto minmax\(0, 1fr\) auto;\s*align-items: center;/);
+    expect(source).toMatch(/\.audio__play \{[^}]*width: 44px;\s*height: 44px;/);
+  });
+});
+
 describe("Broadsheet's carousel", () => {
   const source = readFileSync('themes/broadsheet/components/media.carousel/MediaCarousel.svelte', 'utf8');
   it('one at a time, sets every picture whole at one height, the next one showing (REVIEW.md D52)', () => {

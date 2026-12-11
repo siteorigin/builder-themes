@@ -179,7 +179,8 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   `media.carousel`, one at a time, shows every picture whole at one height with the next one showing at the end
   (`REVIEW.md` D52), with a caption row and a "3 of 8" counter; `media.video` and
   `media.audio` set the player as a figure with a title, running time and caption, the video's poster undimmed under
-  a small square Play mark (`REVIEW.md` D53); `media.map` and `media.embed` are
+  a small square Play mark (`REVIEW.md` D53), and the recording played from the same square at 44 px with its times
+  and a hairline on one line (D54); `media.map` and `media.embed` are
   captioned figures. Foundation's galleries and players are frames without captions.
 - `cta`: the notice. No panel and no rules: a large start-aligned headline in the wide column and the action with its
   one-line microcopy in the narrow one, parted by a generous gutter, generous space above and below. Foundation's is an

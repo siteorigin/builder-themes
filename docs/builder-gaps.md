@@ -36,6 +36,11 @@ Theme-level needs, open on their own:
   showing once half of it is in view, so a carousel that lets the next slide show at the end (Broadsheet's, one at a
   time, `REVIEW.md` D52) can read "Slides 1–2 of 8" before anyone moves it. Nothing to do in a theme meanwhile.
 
+- [siteorigin/builder#5548](https://github.com/siteorigin/builder/issues/5548): the visitor text has no words for a
+  theme's own audio controls (play, pause, position in the recording). Broadsheet's audio section names its Play button
+  and seek bar by the recording's title meanwhile, with `aria-pressed` and the time as their state (`REVIEW.md` D54);
+  give them the words once they land.
+
 When something new turns up, check the Builder really can't do it, open an issue on `siteorigin/builder` under #1071,
 and add it here.
 
