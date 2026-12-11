@@ -977,5 +977,151 @@
 		"variants": {
 			"narrow": "rows"
 		}
+	},
+	"worked-bill": {
+		"props": {
+			"eyebrow": "A worked example",
+			"heading": "What one client might pay",
+			"lead": "From a first conversation to the second year.",
+			"caption": "",
+			"levelColumn": "",
+			"totals": true,
+			"note": "Charges paid to others are on top of these.",
+			"table": {
+				"columns": [
+					{
+						"id": "col_stage",
+						"label": "Stage"
+					},
+					{
+						"id": "col_when",
+						"label": "When it is paid"
+					},
+					{
+						"id": "col_fee",
+						"label": "Fee",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_stage": [
+								{
+									"text": "First conversation"
+								}
+							],
+							"col_when": [
+								{
+									"text": "Before anything is agreed"
+								}
+							],
+							"col_fee": [
+								{
+									"text": "No charge"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_stage": [
+								{
+									"text": "Financial plan"
+								}
+							],
+							"col_when": [
+								{
+									"text": "Once, when the plan is delivered"
+								}
+							],
+							"col_fee": [
+								{
+									"text": "[amount]"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_stage": [
+								{
+									"text": "Ongoing advice"
+								}
+							],
+							"col_when": [
+								{
+									"text": "Each year: [percentage] of [amount] we look after, at least [amount]"
+								}
+							],
+							"col_fee": [
+								{
+									"text": "[amount]"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"groupColumnId": "col_stage",
+						"cells": {
+							"col_stage": [
+								{
+									"text": "In all"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_stage": [
+								{
+									"text": "The first year"
+								}
+							],
+							"col_when": [
+								{
+									"text": "The plan and a year of advice"
+								}
+							],
+							"col_fee": [
+								{
+									"text": "[amount]"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_6",
+						"cells": {
+							"col_stage": [
+								{
+									"text": "Each year after"
+								}
+							],
+							"col_when": [
+								{
+									"text": "Ongoing advice alone"
+								}
+							],
+							"col_fee": [
+								{
+									"text": "[amount]"
+								}
+							]
+						}
+					}
+				]
+			}
+		},
+		"variants": {
+			"tone": "muted",
+			"narrow": "rows",
+			"measure": "reading"
+		}
 	}
 }

@@ -98,14 +98,14 @@ The rail and numbered rows (Bramwell's move) may appear inside sections; they ar
 | `team.profile` (new) | **Adviser profile**: the opening of one person's page. The 4:5 portrait at the start with their qualifications and registration under it; beside it role, name (the page's title), works-on line, their italic motto, a contact ledger whose phone and email are set in the serif and open a call or a message, a button that names them, and a link to their work; then their background. On phones and without a portrait the picture becomes a small plate (or an initials monogram) beside the name, so the number and the button are on the first screen. |
 | `testimonials.grid` | One quotation large in serif italic, two smaller beside, each with name and context, and a **required disclosure line** under the set. Kits ship it unused. |
 | `faq.list` | A rail heading beside ruled questions, each a disclosure with a thin plus. |
-| `data.table` | A ruled table with an optional **level** column (one to three filled bars plus the word) and a notes line beneath for the disclaimer. |
+| `data.table` | A ruled table with an optional **level** column (one to three filled bars plus the word) and a notes line beneath for the disclaimer. As a **worked bill** (a fee page's example) it keeps to the reading width, an "In all" group heading stands on an ink rule over the totals, whose amounts are heavier; on phones each row is a ruled entry with its amount on the title's line. |
 | `block.download` | **Documents list**: title, purpose, format and size at the end edge, whole row clickable. |
 | `block.facts`, `contact.details` | **The ledger** (ink top rule, label above value, large serif value for phone and email). |
 | `contact.form` | Labels above, square fields, "what happens next" line and a privacy line under the button. |
 | `block.disclosure` (new) | A placeable **notice**: general-advice, risk, past-performance, not-a-client-relationship. A label and 15px text under a hairline, adjacent to what it qualifies. |
 | `block.registration` (new) | A **registration line**: firm registration wording and number with up to three verification links; placeable on home and on profiles; placeholders flagged for the owner. |
 | `cta.banner` | "Start with a conversation": section title, lede, actions, and a contact ledger beside it on sand or deep claret. |
-| `pricing.*` | A ruled fee schedule (how the firm is paid), never plan cards; the toggle and compare stay ruled. |
+| `pricing.*` | A ruled fee schedule (how the firm is paid), never plan cards; what the fees leave out is a note under the schedule's closing hairline, never a section away. The compare stays ruled; on phones each level is a ruled entry (its checks, what is quoted separately, a short list of what is not included). A fee page reads: who pays, the schedule, a worked bill that adds up from it, the questions (how to stop first), a quote. |
 | `blog.*` | Insights: the newest large with a serif headline, then a ruled list with topic, date and author. |
 | `logos.strip` | An owner-filled ruled list of providers or memberships as words or marks, never on by default in kits. |
 | `tabs`, `media`, `layout`, `block`, `site`, `shop` | Restyled on tokens for portability: hairlines, 2px corners, serif titles; no special move. |

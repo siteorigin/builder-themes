@@ -387,45 +387,52 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         b.place('intro.page', { eyebrow: 'Fees', heading: 'How we are paid', lead: 'By you, and by no one else. We agree the fee in writing before we begin, and show it in pounds in every report.' }),
         b.place('pricing.plans', {
           eyebrow: '',
-          heading: '',
+          heading: 'What each stage costs',
           lead: '',
           plans: [
-            { name: 'Introductory meetings', pricePrefix: '', price: 'No charge', period: '', priceNote: '', description: 'Two meetings to understand your family’s affairs and decide whether we should work together.', badge: '', features: ['At our office or at your home', 'No obligation'], actionLabel: 'Request one', actionLink: pageLink('contact') },
+            { name: 'Introductory meetings', pricePrefix: '', price: 'No charge', period: '', priceNote: '', description: 'Two meetings to understand your family’s affairs and decide whether we should work together.', badge: '', features: ['At our office or at your home', 'No obligation'], actionLabel: '', actionLink: null },
             { name: 'Setting up', pricePrefix: '', price: '[amount]', period: 'once', priceNote: 'A fixed fee, agreed before we start', description: 'Gathering your affairs together, the written plan and the mandate, and moving what needs moving.', badge: '', features: ['Your written plan', 'Your investment mandate', 'Transfers handled for you'], actionLabel: '', actionLink: null },
-            { name: 'Ongoing service', pricePrefix: '', price: '[percentage]', period: 'a year', priceNote: 'Of the portfolio we manage, falling as it grows; at least [amount] a year', description: 'Management, planning, reports and reviews, with your principal when you need them.', badge: '', features: ['Quarterly reports', 'Two review meetings', 'Client login'], actionLabel: '', actionLink: null }
-          ]
+            { name: 'Ongoing service', pricePrefix: '', price: '[percentage] to [percentage]', period: 'a year', priceNote: 'Of the portfolio we manage, in bands: the larger the portfolio, the lower the rate on each further part. At least [amount] a year.', description: 'Management, planning, reports and reviews, with your principal when you need them.', badge: '', features: ['Quarterly reports', 'Two review meetings', 'Client login'], actionLabel: '', actionLink: null }
+          ],
+          noteLabel: 'Not included in our fee',
+          note: 'Fund, custody and dealing costs are paid to those providers, not to us, and shown in pounds in every report. [Say whether VAT is added to your fees.]'
         }),
         b.place(
           'data.table',
           {
-            eyebrow: 'Worked examples',
+            eyebrow: 'A worked example',
             heading: 'What that means in pounds',
-            lead: 'Every fee is confirmed in writing before you commit. [Replace these examples with your own schedule.]',
-            caption: 'Examples of our yearly fee',
-            levelColumn: '',
+            lead: 'One family’s portfolio, with each rate applied to the part of it that falls in its band. [Replace the rates and amounts with your own schedule.]',
+            caption: 'The fee on a portfolio of [portfolio value]',
             table: table(
-              [{ label: 'Portfolio we manage' }, { label: 'Rate' }, { label: 'Yearly fee', align: 'end' }],
+              [{ label: 'Part of the portfolio' }, { label: 'How it is worked out' }, { label: 'Fee', align: 'end' }],
               [
-                ['[amount]', '[percentage] on the first [amount]', '[amount]'],
-                ['[amount]', '[percentage] on the next [amount]', '[amount]'],
-                ['[amount]', '[percentage] above that', '[amount]']
+                ['The first [amount]', '[percentage] of this part', '[amount]'],
+                ['The next [amount]', '[percentage] of this part', '[amount]'],
+                ['The remaining [amount]', '[percentage] of this part', '[amount]'],
+                { group: 'In all' },
+                ['The three parts together', 'Added up, before the minimum', '[amount]'],
+                ['Each year', 'The larger of that and our [amount] minimum: [percentage] of the portfolio overall', '[amount]'],
+                ['The first year', 'Each year’s fee, plus [amount] for setting up', '[amount]']
               ]
             ),
-            note: 'Fund and dealing costs are separate and shown in every report. [Say whether VAT is added.]'
+            levelColumn: '',
+            totals: true,
+            note: 'Until the three parts add up to more than the minimum, the fee is the minimum. Above it, each rate applies only to the part of the portfolio in its band, so as the portfolio grows the fee in pounds rises while the overall rate falls.'
           },
-          { variant: { tone: 'muted', narrow: 'rows' } }
+          { variant: { tone: 'muted', narrow: 'rows', measure: 'reading' } }
         ),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Questions about fees',
           lead: 'If yours is not here, call the office and a principal will answer it.',
           items: [
+            { question: 'What if we leave?', answer: 'You can end the arrangement with [notice period]. The fee stops at that date. Your investments are held in your name, and we will help move them.' },
             { question: 'Do you take commission?', answer: 'No. We are paid only by you, so nothing we recommend changes what we earn.' },
-            { question: 'Can the fee be taken from the portfolio?', answer: 'Yes, if you prefer, or invoiced to you. We will show you the cost either way.' },
-            { question: 'What if we leave?', answer: 'You can end the arrangement with [notice period]. Your investments are held in your name, and we will help move them.' }
+            { question: 'Can the fee be taken from the portfolio?', answer: 'Yes, if you prefer, or invoiced to you. We will show you the cost either way.' }
           ]
         }),
-        b.place('cta.banner', introduction('Ask for a proposal', 'After the introductory meetings we will set out what we would do and what it would cost, in writing.'), muted)
+        b.place('cta.banner', introduction('Ask for a proposal', 'After the introductory meetings we set out in writing what we would do and what it would cost, within [number] working days. Nothing is charged until you agree it.'), muted)
       ]),
 
       kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', layout: 'tenure-disclosures', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }),

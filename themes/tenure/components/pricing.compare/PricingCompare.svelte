@@ -3,7 +3,10 @@
 	 * A ruled comparison of the levels of service: a real table, its plan headings (serif name, fee in tabular figures,
 	 * period) over an ink rule, a hairline under each feature, each cell a check, a dash or a short note. The
 	 * recommended plan's column stands on the other ground (sand on paper, paper on sand) with its label over its name,
-	 * and its action is the primary button. A wide table scrolls sideways inside its own named region on a phone.
+	 * and its action is the primary button. On a phone the levels are ruled entries instead, one after another: each
+	 * one's name and fee, what it includes (a check and the feature, with its note) and, in a line, what it does not, so
+	 * no level is hidden past the edge of the screen. Only one of the two is shown at a time, so a screen reader meets the
+	 * comparison once.
 	 *
 	 * The third and fourth plans each show only while they have a name. A check or a dash is an icon named for screen readers with the
 	 * Included and Not included labels.
@@ -17,9 +20,9 @@
 		heading = 'What each level of service includes',
 		headingLevel = 'h2',
 		lead = 'Every client has a written plan and a named planner. The levels differ in how often we meet and who else we work with.',
-		planOne = { name: 'Plan only', price: '£2,400', period: 'once', actionLabel: '', actionLink: null },
-		planTwo = { name: 'Ongoing advice', price: '£1,800', period: 'a year', actionLabel: '', actionLink: null },
-		planThree = { name: 'Private office', price: 'From £4,800', period: 'a year', actionLabel: '', actionLink: null },
+		planOne = { name: 'Plan only', price: '[amount]', period: 'once', actionLabel: '', actionLink: null },
+		planTwo = { name: 'Ongoing advice', price: '[amount]', period: 'a year', actionLabel: '', actionLink: null },
+		planThree = { name: 'Private office', price: 'From [amount]', period: 'a year', actionLabel: '', actionLink: null },
 		planFour = { name: '', price: '', period: '', actionLabel: '', actionLink: null },
 		highlightLabel = 'Recommended',
 		features,
@@ -49,6 +52,15 @@
 	const actions = $derived(plans.some((plan) => has(plan.actionLabel)));
 	const lifted = (plan) => plan.key === variant_highlight && 'compare__col--lifted';
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const rows = $derived(Array.isArray(features) ? features : []);
+	/** What a level includes on a phone: each feature it has, or that carries a note for it ("Quoted separately"). */
+	const includedIn = (plan) => rows.filter((row) => row[plan.key] === 'included');
+	/** What a level has on other terms ("Quoted separately"): its own lines under the checks, never a check. */
+	const notedIn = (plan) => rows.filter((row) => row[plan.key] !== 'included' && row[plan.key] !== 'excluded' && has(row[`${plan.key}Note`]));
+	/** What a level leaves out, a short ruled list under what it includes, each with its note when it has one. */
+	const excludedFrom = (plan) => rows.filter((row) => row[plan.key] === 'excluded');
+	/** A level's name on a phone is a heading under the comparison's own (the theme's item heading). */
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 </script>
 
 <section
@@ -67,6 +79,7 @@
 		{/if}
 		<div class="compare__scroll" role="region" tabindex="0" aria-label={has(heading) ? heading.trim() : 'Comparison'}>
 		<table class="compare__table">
+			{#if has(heading)}<caption class="so-visually-hidden">{heading}</caption>{/if}
 			<thead>
 				<tr class={['compare__plans', so_o?.plans]}>
 					<td class="compare__corner"></td>
@@ -120,6 +133,50 @@
 			{/if}
 		</table>
 		</div>
+		<ul class="compare__levels" role="list">
+			{#each plans as plan (plan.key)}
+				{@const included = includedIn(plan)}
+				{@const excluded = excludedFrom(plan)}
+				<li class={['compare__level', lifted(plan)]}>
+					{#if plan.key === variant_highlight && has(highlightLabel)}<p class="compare__flag">{highlightLabel}</p>{/if}
+					{#if has(plan.name)}<svelte:element this={itemHeading} class="compare__plan-name">{plan.name}</svelte:element>{/if}
+					{#if has(plan.price) || has(plan.period)}
+						<p class="compare__level-fee">
+							{#if has(plan.price)}<span class="compare__price">{plan.price}</span>{/if}
+							{#if has(plan.period)}<span class="compare__period">{plan.period}</span>{/if}
+						</p>
+					{/if}
+					{#if included.length}
+						<ul class="compare__level-list" role="list">
+							{#each included as row (row.id)}
+								{@const valueNote = row[`${plan.key}Note`]}
+								<li class="compare__level-item">
+									<SoIcon name="check" class="compare__yes" />
+									<span>{row.feature}{#if has(row.detail)}<span class="compare__detail compare__level-detail">{row.detail}</span>{/if}{#if has(valueNote)}<span class="compare__value-note">{valueNote}</span>{/if}</span>
+								</li>
+							{/each}
+						</ul>
+					{/if}
+					{#each notedIn(plan) as row (row.id)}
+						<p class="compare__level-other"><span class="compare__level-other-term">{row[`${plan.key}Note`]}:</span> {row.feature}</p>
+					{/each}
+					{#if excluded.length}
+						<div class="compare__level-out">
+							<p class="compare__level-out-label">{has(excludedLabel) ? excludedLabel : 'Not included'}</p>
+							<ul class="compare__level-out-list" role="list">
+								{#each excluded as row (row.id)}
+									{@const valueNote = row[`${plan.key}Note`]}
+									<li>{row.feature}{#if has(valueNote)} ({valueNote}){/if}</li>
+								{/each}
+							</ul>
+						</div>
+					{/if}
+					{#if has(plan.actionLabel)}
+						<SoLink link={plan.actionLink} appearance={plan.key === variant_highlight ? 'primary' : 'secondary'} class="compare__level-action">{plan.actionLabel}</SoLink>
+					{/if}
+				</li>
+			{/each}
+		</ul>
 		{#if has(note)}<p data-so-text={so_text?.('note')} class={['compare__note', so_o?.note]}>{note}</p>{/if}
 	</div>
 </section>
@@ -294,7 +351,7 @@
 		border-block-end: 1px solid var(--compare-rule);
 		vertical-align: top;
 	}
-	:where(.compare__cell) :global(.compare__yes) {
+	:where(.compare__cell, .compare__level-item) :global(.compare__yes) {
 		color: var(--compare-mark);
 		vertical-align: -0.2em;
 	}
@@ -327,7 +384,110 @@
 		white-space: nowrap;
 	}
 
-	/* Phones: the features stay in view at the start while the plans scroll past them. */
+	/* Phones: the levels as ruled entries, one after another, and the table set aside (one of the two is shown). */
+	.compare__levels {
+		display: none;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: 1px solid var(--compare-edge);
+	}
+	@media (max-width: 639.98px) {
+		.compare__scroll {
+			display: none;
+		}
+		.compare__levels {
+			display: grid;
+		}
+	}
+	.compare__level {
+		display: grid;
+		justify-items: start;
+		gap: var(--so-space-sm);
+		padding-block: var(--so-space-lg);
+		border-block-end: 1px solid var(--compare-rule);
+	}
+	/* The recommended level keeps its other ground on a phone too, its edge padded in so the words never touch it. */
+	.compare__level:where(.compare__col--lifted) {
+		padding-inline: var(--so-space-md);
+	}
+	.compare__level-fee {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0 var(--so-space-xs);
+	}
+	/* On a phone a level's fee stands alone, so it is set as the schedule sets a fee: in the serif, tabular. */
+	:where(.compare__level-fee) .compare__price {
+		margin-block-start: 0;
+		font-family: var(--so-text-h3-family);
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+	.compare__level-list {
+		display: grid;
+		gap: var(--so-space-xs);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.compare__level-item {
+		display: flex;
+		align-items: baseline;
+		gap: var(--so-space-sm);
+	}
+	:where(.compare__level-item) .compare__value-note {
+		display: block;
+		margin-inline-start: 0;
+	}
+	.compare__level-detail {
+		display: block;
+		margin-block-start: 2px;
+	}
+	.compare__level-out {
+		color: var(--compare-quiet);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.compare__level-out {
+		display: grid;
+		justify-self: stretch;
+		gap: var(--so-space-xs);
+		padding-block-start: var(--so-space-xs);
+		border-block-start: 1px solid var(--compare-rule);
+	}
+	.compare__level-out-label {
+		color: var(--compare-edge);
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	.compare__level-out-list {
+		display: grid;
+		gap: 2px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	/* A feature on other terms ("Quoted separately: …"): its term first, in the edge colour, on its own line. */
+	.compare__level-other {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.compare__level-other-term {
+		color: var(--compare-edge);
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	:where(.compare__level) :global(.compare__level-action) {
+		align-self: stretch;
+		width: 100%;
+		margin-block-start: var(--so-space-xs);
+	}
+
+	/* Between a phone and a tablet: the features stay in view at the start while the plans scroll past them. */
 	@media (max-width: 767.98px) {
 		.compare__feature,
 		.compare__corner {
@@ -338,8 +498,11 @@
 		}
 	}
 
+	/* The note qualifies the comparison above it, so it sits close under its last rule rather than a section's gap away. */
 	.compare__note {
 		max-width: 48em;
+		white-space: pre-line;
+		margin-block-start: calc(var(--so-space-sm) - var(--so-space-2xl));
 		color: var(--compare-quiet);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);

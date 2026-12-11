@@ -208,6 +208,12 @@
 			"label": "Use the first column as row headings",
 			"default": true
 		},
+		"totals": {
+			"type": "boolean",
+			"label": "The last group is the totals",
+			"default": false,
+			"description": "For a worked bill: the rows under the last group heading (such as In all) are its totals, and their amounts stand out."
+		},
 		"levelColumn": {
 			"type": "string",
 			"label": "Level column",
@@ -336,6 +342,19 @@
 				},
 				"rows": {
 					"label": "One ruled entry per row"
+				}
+			}
+		},
+		"measure": {
+			"label": "Width",
+			"prop": "variant_measure",
+			"default": "full",
+			"options": {
+				"full": {
+					"label": "The full width"
+				},
+				"reading": {
+					"label": "The reading width, for a short table"
 				}
 			}
 		}

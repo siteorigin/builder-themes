@@ -223,7 +223,9 @@
 		:where(.cta__actions) :global(.cta__action) {
 			width: 100%;
 		}
-		/* A fingertip-tall row for each number or address that can be tapped. */
+	}
+	/* A fingertip-tall row for each number or address that can be tapped, on a phone or on any touch screen. */
+	@media (max-width: 767.98px), (pointer: coarse) {
 		:where(.cta__value) :global(.cta__value-link) {
 			display: inline-block;
 			min-height: 44px;

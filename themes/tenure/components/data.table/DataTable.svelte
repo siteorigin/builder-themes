@@ -11,8 +11,14 @@
 	 * cell's own words (one step emphasised, two strong, three both), which this component sets back to plain type.
 	 *
 	 * On phones a table scrolls sideways, or, with "Rows", each row becomes a ruled entry: its first cell as the title,
-	 * then each other column's name above its value (the level with its bars), the caption and note kept. Only one of the
+	 * then each other column's name above its value (the level with its bars), the caption and note kept. When the last
+	 * column is aligned to the end (an amount), its value stands at the end of the title's line, as on a printed bill. Only one of the
 	 * two is shown at a time, so a screen reader meets the table once.
+	 *
+	 * A short table (a worked example of a fee, a few rows and an amount) can keep to the reading width, so each amount
+	 * sits a glance from its row's name rather than across the page. A group heading ("In all") stands over the rows
+	 * after it on an ink rule, like the column headings, so a bill's totals read apart from its lines. With no caption,
+	 * the heading names the table for a screen reader.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoTable from '../runtime/Table.svelte';
@@ -26,11 +32,13 @@
 		caption = '',
 		table,
 		rowHeaders = true,
+		totals = false,
 		levelColumn = 'Risk',
 		levelWords = 'Lower, Medium, Higher',
 		note = 'The value of investments can fall as well as rise, and you may get back less than you put in. The ranges are a guide, not a promise.',
 		variant_tone = 'default',
 		variant_narrow = 'scroll',
+		variant_measure = 'full',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -41,6 +49,8 @@
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const asRows = $derived(variant_narrow === 'rows');
+	/** The table's name for a screen reader: its caption, else the section's heading (then not shown twice). */
+	const captionFromHeading = $derived(!has(caption) && has(heading));
 
 	const fold = (value) => (typeof value === 'string' ? value.trim().toLowerCase() : '');
 	const steps = $derived(
@@ -53,13 +63,27 @@
 	const columns = $derived(Array.isArray(table?.columns) ? table.columns : []);
 	/** The level column's place, counted from one; levels are drawn in the first eight columns. */
 	const levelAt = $derived(has(levelColumn) && steps.length ? columns.findIndex((column) => fold(column?.label) === fold(levelColumn)) + 1 : 0);
-	const words = (cell) => (Array.isArray(cell) ? cell.map((span) => (typeof span?.text === 'string' ? span.text : '')).join('') : typeof cell === 'string' ? cell : '');
+	const words = (cell) => (Array.isArray(cell) ? cell.map((span) => (typeof span?.text === 'string' ? span.text : '')).join('') : typeof cell === 'string' || typeof cell === 'number' ? String(cell) : '');
 	/** A cell's spans, for the phone's rows: a plain string or number reads as its words. */
 	const spansOf = (cell) => (Array.isArray(cell) ? cell : typeof cell === 'string' || typeof cell === 'number' ? [{ text: String(cell) }] : []);
 	const labelOf = (column) => (typeof column?.label === 'string' ? column.label : words(column?.label));
 	/** A level cell's step, counted from one, or 0 when the cell holds another word. */
 	const stepOf = (cell, at) => (at === levelAt ? steps.indexOf(fold(words(cell).trim())) + 1 : 0);
 	const rowList = $derived(Array.isArray(table?.rows) ? table.rows : []);
+	/** An amount column (the last, aligned to the end) is read on the title's line in the phone's rows. */
+	const amountColumn = $derived(columns.length > 1 && columns.at(-1)?.align === 'end' && levelAt !== columns.length ? columns.at(-1) : null);
+	const pairColumns = $derived(amountColumn ? columns.slice(1, -1) : columns.slice(1));
+	/** The phone's rows in runs: those before any group heading, then each group's heading with its own rows, a list named by it. */
+	const segments = $derived.by(() => {
+		const runs = [{ key: 'rows', head: null, rows: [] }];
+		rowList.forEach((row, r) => {
+			if (row?.groupColumnId) runs.push({ key: row.id, head: words(row.cells?.[row.groupColumnId]), rows: [] });
+			else runs.at(-1).rows.push({ row, r });
+		});
+		return runs;
+	});
+	/** With "totals", the rows under the last group heading ("In all") are the bill's totals: their amounts stand out. */
+	const totalsFrom = $derived(totals ? rowList.findLastIndex((row) => row?.groupColumnId) : -1);
 	/** The table as given, with each level cell's word marked by its step. */
 	const shown = $derived.by(() => {
 		if (levelAt < 1 || levelAt > 8 || !Array.isArray(table?.rows)) return table;
@@ -90,12 +114,40 @@
 {#snippet marked(span)}{#if span?.strong && span?.em}<strong><em>{span.text}</em></strong>{:else if span?.strong}<strong>{span.text}</strong>{:else if span?.em}<em>{span.text}</em>{:else}{span?.text ?? ''}{/if}{/snippet}
 {#snippet spans(cell)}{#each linkRuns(spansOf(cell)) as run, k (k)}{#if run.link}<SoLink link={run.link} appearance="link">{#each run.spans as span, j (j)}{@render marked(span)}{/each}</SoLink>{:else}{#each run.spans as span, j (j)}{@render marked(span)}{/each}{/if}{/each}{/snippet}
 
+{#snippet entry(row, r)}
+	{@const amount = amountColumn ? row.cells?.[amountColumn.id] : undefined}
+	<li class={['data-table__entry', totalsFrom >= 0 && r > totalsFrom && 'data-table__entry--total']}>
+		<div class="data-table__entry-head">
+			<p class="data-table__entry-title">{#if !rowHeaders}<span class="so-visually-hidden">{labelOf(columns[0])}: </span>{/if}{@render spans(row.cells?.[columns[0].id])}</p>
+			{#if amountColumn && words(amount).trim()}
+				<p class="data-table__entry-amount"><span class="so-visually-hidden">{labelOf(amountColumn)}: </span>{@render spans(amount)}</p>
+			{/if}
+		</div>
+		{#if pairColumns.length}<dl class="data-table__pairs">
+			{#each pairColumns as column, c (column.id)}
+				{@const cell = row.cells?.[column.id]}
+				{@const step = stepOf(cell, c + 2)}
+				{#if words(cell).trim()}
+					<div class="data-table__pair">
+						<dt class="data-table__key">{labelOf(column)}</dt>
+						{#if step > 0}<dd class={['data-table__value', 'data-table__level', `data-table__level--${step}`]}>{words(cell).trim()}</dd>
+						{:else}<dd class="data-table__value">{@render spans(cell)}</dd>{/if}
+					</div>
+				{/if}
+			{/each}
+		</dl>{/if}
+	</li>
+{/snippet}
+
 <section
 	class={[
 		'data-table',
 		'so-section',
 		`data-table--tone-${variant_tone}`,
-		`data-table--narrow-${variant_narrow}`,
+		`data-table--narrow-${asRows && columns.length && rowList.length ? 'rows' : 'scroll'}`,
+		`data-table--measure-${variant_measure}`,
+		captionFromHeading && 'data-table--caption-from-heading',
+		totalsFrom >= 0 && 'data-table--totals',
 		levelAt > 0 && levelAt <= 8 && `data-table--level-${levelAt}`,
 		so_o?.root,
 		className
@@ -118,7 +170,7 @@
 			<div class="data-table__table">
 				<SoTable
 					table={shown}
-					{caption}
+					caption={captionFromHeading ? heading.trim() : caption}
 					label={has(heading) ? heading.trim() : ''}
 					{rowHeaders}
 					class="data-table__scroll"
@@ -130,26 +182,16 @@
 			{#if asRows && columns.length && rowList.length}
 				<div class="data-table__rows">
 					{#if has(caption)}<p class="data-table__rows-caption">{caption}</p>{/if}
-					<ul class="data-table__entries">
-						{#each rowList as row (row.id)}
-							{#if row?.groupColumnId}
-								<li class="data-table__group">{words(row.cells?.[row.groupColumnId])}</li>
+					<ul class="data-table__entries" role="list">
+						{#each segments as segment (segment.key)}
+							{#if segment.head === null}
+								{#each segment.rows as item (item.row.id)}{@render entry(item.row, item.r)}{/each}
 							{:else}
-								<li class="data-table__entry">
-									<p class="data-table__entry-title">{@render spans(row.cells?.[columns[0].id])}</p>
-									<dl class="data-table__pairs">
-										{#each columns.slice(1) as column, c (column.id)}
-											{@const cell = row.cells?.[column.id]}
-											{@const step = stepOf(cell, c + 2)}
-											{#if words(cell).trim()}
-												<div class="data-table__pair">
-													<dt class="data-table__key">{labelOf(column)}</dt>
-													{#if step > 0}<dd class={['data-table__value', 'data-table__level', `data-table__level--${step}`]}>{words(cell).trim()}</dd>
-													{:else}<dd class="data-table__value">{@render spans(cell)}</dd>{/if}
-												</div>
-											{/if}
-										{/each}
-									</dl>
+								<li class="data-table__segment">
+									<p class="data-table__group">{segment.head}</p>
+									<ul class={['data-table__entries', 'data-table__entries--grouped']} role="list" aria-label={segment.head}>
+										{#each segment.rows as item (item.row.id)}{@render entry(item.row, item.r)}{/each}
+									</ul>
 								</li>
 							{/if}
 						{/each}
@@ -256,6 +298,17 @@
 	 * The runtime Table's own rules weigh two classes (its stylesheet is scoped), so these name the region's class and
 	 * the cell's element too. None of them sets padding, the only control the cell parts offer.
 	 */
+	/* A table scrolling on a phone keeps its prose columns readable (never a strip a word wide) and its caption on screen. */
+	@media (max-width: 639.98px) {
+		/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
+		:where(.data-table--narrow-scroll .data-table__body) :global(.so-table__scroll td.so-table__cell) {
+			min-inline-size: 10em;
+		}
+		/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
+		:where(.data-table--narrow-scroll .data-table__body) :global(.so-table__scroll caption.so-table__caption) {
+			max-inline-size: 80vw;
+		}
+	}
 	/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
 	:where(.data-table__body) :global(.so-table__scroll caption.so-table__caption) {
 		color: var(--data-table-quiet);
@@ -278,6 +331,38 @@
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
 		vertical-align: bottom;
+	}
+
+	/* A group heading ("In all") stands on an ink rule, like the column headings, so the rows under it read apart. */
+	/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
+	:where(.data-table__body) :global(.so-table__scroll th.so-table__group-head) {
+		padding-block-start: var(--so-space-lg);
+		padding-inline-start: 0;
+		border-block-end-color: var(--data-table-edge);
+		color: var(--data-table-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	/* The totals: under the last group heading, each row's end-aligned amount in the heavier weight, so the sum is found first. */
+	/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
+	:where(.data-table--totals .data-table__body) :global(.so-table__scroll tbody:last-child td.so-table__cell--end) {
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	:where(.data-table__entry--total) .data-table__entry-amount {
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	/* A caption taken from the heading names the table for a screen reader without saying it twice on the page. */
+	:where(.data-table--caption-from-heading) :global(.so-table__caption) {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
 	}
 
 	/* design-lint-allow selector-weight: the runtime Table's scoped rules weigh two classes; its cells are restyled at one step more */
@@ -349,6 +434,11 @@
 		letter-spacing: var(--so-text-small-tracking);
 	}
 
+	/* The reading width: a short table keeps each amount a glance from its row's name. */
+	:where(.data-table--measure-reading) .data-table__body {
+		max-width: var(--so-container-reading);
+	}
+
 	/* The table's own box, so the whole of it (the runtime's scrolling region included) can step aside on phones. */
 	.data-table__table {
 		min-width: 0;
@@ -374,8 +464,14 @@
 	.data-table__entries {
 		border-block-start: 1px solid var(--data-table-edge);
 	}
+	/* A group's own rows hang under its heading's rule, so they need none of their own. */
+	.data-table__entries--grouped {
+		border-block-start: 0;
+	}
 	.data-table__group {
-		padding-block: var(--so-space-md) var(--so-space-xs);
+		padding-block: var(--so-space-lg) var(--so-space-xs);
+		border-block-end: 1px solid var(--data-table-edge);
+		color: var(--data-table-mark);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		font-weight: var(--so-text-eyebrow-weight);
@@ -387,6 +483,19 @@
 		gap: var(--so-space-sm);
 		padding-block: var(--so-space-md);
 		border-block-end: 1px solid var(--data-table-rule);
+	}
+	/* The title's line: the row's name at the start, its amount (when the table has one) at the end. */
+	.data-table__entry-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--so-space-md);
+	}
+	.data-table__entry-amount {
+		flex-shrink: 0;
+		max-width: 50%;
+		text-align: end;
+		font-variant-numeric: tabular-nums;
 	}
 	.data-table__entry-title {
 		font-family: var(--so-text-h3-family);

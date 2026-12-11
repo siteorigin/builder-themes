@@ -45,11 +45,27 @@ export const TENURE_LAYOUTS: PageLayout[] = [
     b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '', lead: 'A sentence or two is plenty. Sending it does not make you a client, and we cannot advise until we have agreed terms, so please leave out account numbers and other confidential details.' }, muted)
   ]),
   pageLayout({ id: 'pricing', name: 'Fees', description: 'An introduction, how the firm is paid as a ruled schedule, worked examples in a table, and the questions people ask about fees.', category: 'pricing', tags: ['pricing', 'fees', 'charges', 'how we are paid'] }, (b) => [
-    intro(b),
-    b.place('pricing.plans', { eyebrow: '' }),
-    b.place('data.table', { eyebrow: 'Worked examples', heading: 'What that means in practice', table: feeTable(), levelColumn: '', note: 'Amounts in brackets are for the firm to replace with its own.' }, muted),
-    b.place('faq.list', { eyebrow: '', heading: 'Questions about fees' }),
-    conversation(b)
+    intro(b, { lead: 'By you, and by no one else. [Say how you are paid: every fee agreed in writing before we begin, and whether anyone else pays you for what you recommend.]' }),
+    b.place('pricing.plans', { eyebrow: '', heading: 'What each stage costs', lead: '', noteLabel: 'Not included in our fees', note: 'Charges paid to others, such as platform and fund charges, are not ours. We show them in pounds before you agree to anything. [Say whether VAT is added to your fees.]' }),
+    b.place('data.table', { eyebrow: 'A worked example', heading: 'What one client might pay', lead: 'From a first conversation to the second year, with the amounts in brackets for the firm to replace with its own.', caption: 'One client’s fees, stage by stage', table: feeTable(), levelColumn: '', totals: true, note: 'Charges paid to others are on top of these, and shown before you agree to anything.' }, { variant: { tone: 'muted', narrow: 'rows', measure: 'reading' } }),
+    b.place('faq.list', {
+      eyebrow: '',
+      heading: 'Questions about fees',
+      items: [
+        { question: 'What if I stop?', answer: '[Say what happens: for example, ongoing advice stops at the end of the month you tell us, and you pay nothing after it.]' },
+        { question: 'Does anyone else pay you?', answer: '[Say whether you take commission or any payment from product providers. If you take none, say so plainly.]' },
+        { question: 'Is VAT added?', answer: '[Say whether your fees include VAT, or have VAT added at [rate].]' }
+      ]
+    }),
+    conversation(b, {
+      heading: 'Ask us for a quote',
+      lead: '[Say what happens next: for example, after a first conversation we send the fee in writing within [number] working days, and nothing is charged until you agree it.]',
+      contacts: [
+        { label: 'Telephone', value: '[telephone]', link: { type: 'none', target: '' } },
+        { label: 'Email', value: '[email]', link: { type: 'none', target: '' } },
+        { label: 'Office hours', value: '[days and hours]', link: { type: 'none', target: '' } }
+      ]
+    })
   ]),
   pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and a list of questions with their answers.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' }), conversation(b)]),
 

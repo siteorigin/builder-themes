@@ -4,7 +4,8 @@
 	 * serif name, a line on what it is for, its price in tabular figures, what it includes and an action, a hairline
 	 * between rows. From desktop the row reads across in three columns (the service, the fee, what it includes); on
 	 * phones it stacks. The plan with a badge is the recommended one: its badge stands over its name, its fee takes the
-	 * link colour and its action is the primary button.
+	 * link colour and its action is the primary button. A note under the last hairline says what the fees do not include
+	 * (third-party charges, tax), beside the fees it qualifies.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -16,6 +17,8 @@
 		headingLevel = 'h2',
 		lead = 'Our fees are agreed in writing before any work begins. We take no commission from any product we recommend.',
 		plans,
+		noteLabel = '',
+		note = '',
 		variant_tone = 'default',
 		so_text,
 		so_oi,
@@ -53,7 +56,7 @@
 			</div>
 		{/if}
 		{#if has(plans)}
-			<ul class={['pricing__plans', so_o?.grid]}>
+			<ul class={['pricing__plans', has(note) && 'pricing__plans--noted', so_o?.grid]}>
 				{#each plans as plan (plan.id)}
 					{@const featured = has(plan.badge)}
 					<li class={['pricing__plan', featured && 'pricing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
@@ -64,8 +67,7 @@
 						</div>
 						<p class="pricing__price-row">
 							{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
-							<span data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.price}</span>
-							{#if has(plan.period)}<span data-so-text={so_text?.('plans.period', plan.id)} class="pricing__period">{plan.period}</span>{/if}
+							<span class="pricing__fee"><span data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.price}</span>{#if has(plan.period)}{' '}<span data-so-text={so_text?.('plans.period', plan.id)} class="pricing__period">{plan.period}</span>{/if}</span>
 							{#if has(plan.priceNote)}<span data-so-text={so_text?.('plans.priceNote', plan.id)} class="pricing__price-note">{plan.priceNote}</span>{/if}
 						</p>
 						{#if has(plan.features) || has(plan.actionLabel)}
@@ -79,6 +81,12 @@
 					</li>
 				{/each}
 			</ul>
+		{/if}
+		{#if has(note)}
+			<div class={['pricing__note', so_o?.note]} role="note">
+				{#if has(noteLabel)}<p data-so-text={so_text?.('noteLabel')} class="pricing__note-label">{noteLabel}</p>{/if}
+				<p data-so-text={so_text?.('note')} class="pricing__note-text">{@render prose(note)}</p>
+			</div>
 		{/if}
 	</div>
 </section>
@@ -222,12 +230,24 @@
 		letter-spacing: var(--so-text-small-tracking);
 		font-variant-numeric: tabular-nums;
 	}
+	/* A word before the fee ("From") stands on its own line over it, so every fee starts on one edge down the schedule. */
+	.pricing__prefix {
+		flex-basis: 100%;
+	}
+	/* The fee and its period are one run of text, so a long fee ("[percentage] to [percentage]") wraps with its period beside its last word. */
+	.pricing__fee {
+		max-inline-size: 100%;
+	}
+	.pricing__period {
+		white-space: nowrap;
+	}
+	/* The fees are compared down the schedule, so their figures are tabular, in the serif like every figure in the theme. */
 	.pricing__price {
 		color: var(--pricing-ink);
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		font-weight: var(--so-text-h2-weight);
-		font-variant-numeric: lining-nums proportional-nums;
+		font-variant-numeric: lining-nums tabular-nums;
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
@@ -246,6 +266,34 @@
 		min-width: 0;
 	}
 	:where(.pricing__detail) :global(.pricing__features) {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-small-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+
+	/* What the fees do not include: under the schedule's last hairline, in the ink at a readable size, never fine print. */
+	/* A schedule with a note closes on a hairline, and the note reads as its last line, close under it. */
+	.pricing__plans--noted {
+		border-block-end: 1px solid var(--pricing-rule);
+	}
+	.pricing__note {
+		display: grid;
+		gap: var(--so-space-xs);
+		max-width: 44em;
+		margin-block-start: calc(var(--so-space-md) - var(--so-space-2xl));
+	}
+	.pricing__note-label {
+		color: var(--pricing-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.pricing__note-text {
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-small-weight);

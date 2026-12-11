@@ -29,7 +29,7 @@
 import type { SiteKit } from '@catalogue/content';
 import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { feeTable, investmentTable } from '../defaults';
+import { investmentTable, table } from '../defaults';
 import {
   connect,
   contactItems,
@@ -258,29 +258,57 @@ export const PLANNER_KIT: SiteKit = siteKit(
         ];
       }),
 
-      kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'How {siteName} is paid: fixed fees agreed in writing before any work begins.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Fees', heading: 'How we are paid', lead: 'Fixed fees, agreed in writing before we begin. We are never paid by a product provider, so nothing we recommend changes what we earn.' }),
+      kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'How {siteName} is paid: by you alone, at fixed fees agreed in writing before any work begins.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Fees', heading: 'How we are paid', lead: 'By you, and by no one else. Every fee is fixed and agreed in writing before we begin, and no product provider pays us anything, so nothing we recommend changes what we earn.' }),
         b.place('pricing.plans', {
           eyebrow: '',
-          heading: '',
+          heading: 'What each stage costs',
           lead: '',
           plans: [
-            { name: 'First conversation', pricePrefix: '', price: 'No charge', period: '', priceNote: '', description: 'An hour to understand what you need and whether we can help.', badge: '', features: ['At our office or by video', 'No obligation'], actionLabel: 'Arrange it', actionLink: pageLink('contact') },
-            { name: 'Financial plan', pricePrefix: 'From', price: '[amount]', period: '', priceNote: 'A fixed fee, agreed before we start', description: 'Your plan in writing, with the reasoning behind every recommendation.', badge: '', features: ['Two meetings', 'Cash-flow modelling', 'A written report'], actionLabel: '', actionLink: null },
-            { name: 'Ongoing advice', pricePrefix: '', price: '[amount]', period: 'a year', priceNote: 'Shown in every review', description: 'A full review at least once a year, and your planner when you need them.', badge: '', features: ['Yearly review meeting', 'Six-monthly reports', 'Client login'], actionLabel: '', actionLink: null }
-          ]
+            { name: 'First conversation', pricePrefix: '', price: 'No charge', period: '', priceNote: '', description: 'An hour to understand what you need and whether we can help.', badge: '', features: ['At our office or by video', 'No obligation'], actionLabel: '', actionLink: null },
+            { name: 'Financial plan', pricePrefix: 'From', price: '[amount]', period: 'once', priceNote: 'Fixed in writing before we start', description: 'Your plan in writing, with the reasoning behind every recommendation.', badge: '', features: ['Two meetings', 'Cash-flow modelling', 'A written report'], actionLabel: '', actionLink: null },
+            { name: 'Putting the plan in place', pricePrefix: '', price: '[amount]', period: 'each', priceNote: 'For each recommendation you choose to take up', description: 'Opening, moving or changing the accounts the plan recommends, and the paperwork with each provider.', badge: '', features: ['Only if you go ahead', 'Applications and transfers handled'], actionLabel: '', actionLink: null },
+            { name: 'Ongoing advice', pricePrefix: '', price: '[amount]', period: 'a year', priceNote: 'Shown in every review; stop at any time', description: 'A full review at least once a year, and your planner when you need them.', badge: '', features: ['Yearly review meeting', 'Six-monthly reports', 'Client login'], actionLabel: '', actionLink: null }
+          ],
+          noteLabel: 'Not included in our fees',
+          note: 'Platform and fund charges are paid to those providers, not to us. We show them in pounds in your plan and in every review. [Say whether VAT is added to your fees.]'
         }),
-        b.place('data.table', { eyebrow: 'Worked examples', heading: 'What that means in practice', lead: 'Every fee is confirmed in writing before you commit. [Replace these examples with your own.]', caption: 'Examples of our fees', table: feeTable(), levelColumn: '', note: 'Amounts in brackets are for the firm to replace with its own.' }, { variant: { tone: 'muted', narrow: 'rows' } }),
+        b.place(
+          'data.table',
+          {
+            eyebrow: 'A worked example',
+            heading: 'What a couple might pay',
+            lead: 'A couple asks for a plan, takes up two of its recommendations, and stays with us for ongoing advice. [Replace the amounts with your own.]',
+            caption: 'One couple’s fees, stage by stage',
+            table: table(
+              [{ label: 'Stage' }, { label: 'When it is paid' }, { label: 'Fee', align: 'end' }],
+              [
+                ['First conversation', 'Before anything is agreed', 'No charge'],
+                ['Financial plan', 'Once, when the plan is delivered', '[amount]'],
+                ['Putting the plan in place', 'Once for each of two recommendations: 2 × [amount]', '[amount]'],
+                ['Ongoing advice', 'Each year, while they want it', '[amount]'],
+                { group: 'In all' },
+                ['The first year', 'The plan, two recommendations and a year of advice', '[amount]'],
+                ['Each year after', 'Ongoing advice alone', '[amount]']
+              ]
+            ),
+            levelColumn: '',
+            totals: true,
+            note: 'Platform and fund charges are on top of these, paid to those providers, and shown in pounds before you agree to anything.'
+          },
+          { variant: { tone: 'muted', narrow: 'rows', measure: 'reading' } }
+        ),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Questions about fees',
+          lead: 'If yours is not here, ring us. A partner will answer it, usually the same day.',
           items: [
+            { question: 'What if I stop ongoing advice?', answer: 'You can stop at any time with [notice period]. You pay for advice up to that date and nothing after it. Your investments stay in your name, and we will help you move them if you wish.' },
             { question: 'Can I pay from my investments?', answer: 'You can, if you prefer, but it is your choice, and we will show you what it would cost either way.' },
-            { question: 'What if I stop ongoing advice?', answer: 'You can stop at any time with [notice period]. Your investments stay yours, and we will help you move them if you wish.' },
             { question: 'Is VAT added?', answer: '[Say whether VAT or another tax is added to your fees, and when.]' }
           ]
         }),
-        b.place('cta.banner', { heading: 'Ask us for a quote', lead: 'Tell us what you need and we will tell you what it would cost, in writing, before anything is agreed.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null }, muted)
+        b.place('cta.banner', { eyebrow: 'Start with a conversation', heading: 'Ask us for a quote', lead: 'After a first conversation we send you the fee for your plan in writing within [number] working days. Nothing is charged until you agree it.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null }, muted)
       ]),
 
       kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', layout: 'tenure-disclosures', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }),

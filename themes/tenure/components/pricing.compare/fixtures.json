@@ -271,7 +271,7 @@
 		"props": {
 			"planOne": {
 				"name": "Plan only",
-				"price": "£2,400",
+				"price": "[amount]",
 				"period": "once",
 				"actionLabel": "Ask about a plan",
 				"actionLink": {
@@ -281,7 +281,7 @@
 			},
 			"planTwo": {
 				"name": "Ongoing advice",
-				"price": "£1,800",
+				"price": "[amount]",
 				"period": "a year",
 				"actionLabel": "Arrange a conversation",
 				"actionLink": {
@@ -291,7 +291,7 @@
 			},
 			"planThree": {
 				"name": "Private office",
-				"price": "From £4,800",
+				"price": "From [amount]",
 				"period": "a year",
 				"actionLabel": "Request an introduction",
 				"actionLink": {

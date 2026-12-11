@@ -17,28 +17,38 @@ export function defaultItems(componentId: string, prop: string, change: (item: I
 }
 
 type Column = { label: string; align?: 'start' | 'end' };
+/** A row of cells, or a group heading (`{ group }`) over the rows after it, such as "In all" over a bill's totals. */
+type Row = string[] | { group: string };
 
 /** A table value from columns and rows of plain text, in the shape data.table and block.table read. */
-export function table(columns: Column[], rows: string[][]) {
+export function table(columns: Column[], rows: Row[]) {
   const ids = columns.map((_, i) => `col_${i + 1}`);
   return {
     columns: columns.map((c, i) => ({ id: ids[i], label: c.label, ...(c.align ? { align: c.align } : {}) })),
-    rows: rows.map((cells, r) => ({ id: `row_${r + 1}`, cells: Object.fromEntries(cells.map((text, i) => [ids[i], [{ text }]])) }))
+    rows: rows.map((cells, r) =>
+      Array.isArray(cells)
+        ? { id: `row_${r + 1}`, cells: Object.fromEntries(cells.map((text, i) => [ids[i], [{ text }]])) }
+        : { id: `row_${r + 1}`, groupColumnId: ids[0], cells: { [ids[0]]: [{ text: cells.group }] } }
+    )
   };
 }
 
 /**
- * Worked examples of a fee, with the owner's own rates to replace: the figures show the arithmetic, never a promise,
- * and every amount is a bracketed placeholder until the firm writes its own.
+ * A worked example of the fees in pricing.plans' own defaults, for one client from the first meeting to the second year:
+ * each stage's fee, then what they pay in all, so the arithmetic can be followed. Every amount is a bracketed
+ * placeholder until the firm writes its own; the example never contradicts the schedule (a free first conversation
+ * stays free here).
  */
 export const feeTable = () =>
   table(
-    [{ label: 'What you ask us to do' }, { label: 'How it is charged' }, { label: 'Example', align: 'end' }],
+    [{ label: 'Stage' }, { label: 'When it is paid' }, { label: 'Fee', align: 'end' }],
     [
-      ['A first conversation', 'No charge', '[amount]'],
-      ['A written financial plan', 'A fixed fee, agreed before we start', '[amount]'],
-      ['Putting the plan in place', 'A fixed fee for each recommendation you take up', '[amount]'],
-      ['Ongoing advice and yearly review', 'A yearly fee, agreed in writing and shown in every review', '[amount] a year']
+      ['First conversation', 'Before anything is agreed', 'No charge'],
+      ['Financial plan', 'Once, when the plan is delivered', '[amount]'],
+      ['Ongoing advice', 'Each year: [percentage] of [amount] we look after, at least [amount]', '[amount]'],
+      { group: 'In all' },
+      ['The first year', 'The plan and a year of advice', '[amount]'],
+      ['Each year after', 'Ongoing advice alone', '[amount]']
     ]
   );
 

@@ -319,7 +319,7 @@
 					"id": "a",
 					"name": "Single will",
 					"pricePrefix": "",
-					"price": "£450",
+					"price": "[amount]",
 					"period": "",
 					"priceNote": "Plus VAT",
 					"description": "For one person, with one meeting and a draft to read at home.",
@@ -356,7 +356,7 @@
 					"id": "b",
 					"name": "Mirror wills",
 					"pricePrefix": "",
-					"price": "£750",
+					"price": "[amount]",
 					"period": "",
 					"priceNote": "Plus VAT",
 					"description": "For a couple leaving things to each other and then to the same people.",
@@ -393,7 +393,7 @@
 					"id": "c",
 					"name": "Estate administration",
 					"pricePrefix": "From",
-					"price": "£3,200",
+					"price": "[amount]",
 					"period": "",
 					"priceNote": "Quoted in writing once we know the estate",
 					"description": "We act for the executors from the first week to the final accounts.",
@@ -427,6 +427,15 @@
 					}
 				}
 			]
+		}
+	},
+	"with-note": {
+		"props": {
+			"eyebrow": "",
+			"heading": "What each stage costs",
+			"lead": "",
+			"noteLabel": "Not included in our fees",
+			"note": "Platform and fund charges are paid to those providers, not to us, and shown in pounds in your plan and every review. [Say whether VAT is added.]"
 		}
 	}
 }

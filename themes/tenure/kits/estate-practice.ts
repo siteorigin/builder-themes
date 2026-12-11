@@ -34,6 +34,7 @@ import type { SiteKit } from '@catalogue/content';
 import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion } from './shared';
+import { table } from '../defaults';
 
 const PHONE = '+44 20 7946 0735';
 const EMAIL = 'enquiries@ashbyestates.example';
@@ -357,68 +358,83 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
         )
       ]),
 
-      kitPage({ key: 'fees', title: 'Fixed fees', route: '/fees/', description: 'The fixed fees of {siteName} for wills, lasting powers of attorney and estate administration, with what each includes.' }, (b) => {
-        const extras = b.place('block.disclosure', {
-          label: 'What fees do not include',
-          text: 'Court and registry fees, searches, valuations and other costs paid to others on your behalf are charged at cost and listed in your engagement letter. [Say whether VAT is added.]',
-          linkLabel: '',
-          link: null
-        });
-        return [
-          b.place('intro.page', { eyebrow: 'Fees', heading: 'Fixed fees, agreed before we begin', lead: 'You will know the cost in writing before any work starts, and what it does and does not include.' }),
-          b.place(
-            'pricing.plans',
-            {
-              eyebrow: 'Planning ahead',
-              heading: 'Wills and lasting powers of attorney',
-              lead: '',
-              plans: [
-                { name: 'A will', pricePrefix: '', price: '[amount]', period: '', priceNote: 'A fixed fee', description: 'A will for one person, drafted, explained and signed with us.', badge: '', features: ['Two meetings: one to listen, one to sign', 'A plain-language letter explaining it', 'The original kept safely'], actionLabel: ACTION, actionLink: pageLink('contact') },
-                { name: 'Wills for a couple', pricePrefix: '', price: '[amount]', period: '', priceNote: 'A fixed fee for both', description: 'Matching wills for two people, each with their own wishes.', badge: '', features: ['Two meetings together', 'Both originals kept safely'], actionLabel: '', actionLink: null },
-                { name: 'Lasting power of attorney', pricePrefix: '', price: '[amount]', period: 'each', priceNote: 'Registration fee extra', description: 'Choosing who can decide for you, if one day you cannot.', badge: '', features: ['Property and finance, or health and welfare', 'Registration handled for you'], actionLabel: '', actionLink: null }
-              ]
-            },
-            muted
-          ),
-          b.place('pricing.compare', {
-            eyebrow: 'Estate administration',
-            heading: 'Helping executors: what each level includes',
-            lead: 'The fee for an estate is fixed once we understand it, and confirmed in writing.',
-            planOne: { name: 'Guidance', price: '[amount]', period: 'an hour', actionLabel: '', actionLink: null },
-            planTwo: { name: 'The grant only', price: '[amount]', period: 'fixed', actionLabel: '', actionLink: null },
-            planThree: { name: 'Full administration', price: 'From [amount]', period: 'fixed', actionLabel: ACTION, actionLink: pageLink('contact') },
-            planFour: { name: '', price: '', period: '', actionLabel: '', actionLink: null },
-            highlightLabel: '',
-            features: [
-              { feature: 'Meetings to answer your questions', detail: '', one: 'included', oneNote: '', two: 'included', twoNote: '', three: 'included', threeNote: '', four: 'excluded', fourNote: '' },
-              { feature: 'Valuing the estate', detail: 'Writing to banks, pensions and others', one: 'excluded', oneNote: '', two: 'included', twoNote: '', three: 'included', threeNote: '', four: 'excluded', fourNote: '' },
-              { feature: 'Applying for the grant', detail: 'With any tax account the estate needs', one: 'excluded', oneNote: '', two: 'included', twoNote: '', three: 'included', threeNote: '', four: 'excluded', fourNote: '' },
-              { feature: 'Collecting money and paying debts', detail: '', one: 'excluded', oneNote: '', two: 'excluded', twoNote: '', three: 'included', threeNote: '', four: 'excluded', fourNote: '' },
-              { feature: 'Selling or transferring the home', detail: '', one: 'excluded', oneNote: '', two: 'excluded', twoNote: '', three: 'text', threeNote: 'Quoted separately', four: 'excluded', fourNote: '' },
-              { feature: 'Final accounts and distribution', detail: '', one: 'excluded', oneNote: '', two: 'excluded', twoNote: '', three: 'included', threeNote: '', four: 'excluded', fourNote: '' }
+      kitPage({ key: 'fees', title: 'Fixed fees', route: '/fees/', description: 'The fixed fees of {siteName} for wills, lasting powers of attorney and estate administration, with what each includes.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'Fees', heading: 'Fixed fees, agreed before we begin', lead: 'For a will or a power of attorney, you pay us. For an estate, our fee is paid from the estate, not by the executors themselves. Either way you will know the cost, and what it does not include, in writing before any work starts.' }),
+        b.place(
+          'pricing.plans',
+          {
+            eyebrow: 'Planning ahead',
+            heading: 'Wills and lasting powers of attorney',
+            lead: '',
+            plans: [
+              { name: 'A will', pricePrefix: '', price: '[amount]', period: '', priceNote: 'A fixed fee', description: 'A will for one person, drafted, explained and signed with us.', badge: '', features: ['Two meetings: one to listen, one to sign', 'A plain-language letter explaining it', 'The original kept safely'], actionLabel: '', actionLink: null },
+              { name: 'Wills for a couple', pricePrefix: '', price: '[amount]', period: '', priceNote: 'A fixed fee for both', description: 'Matching wills for two people, each with their own wishes.', badge: '', features: ['Two meetings together', 'Both originals kept safely'], actionLabel: '', actionLink: null },
+              { name: 'Lasting power of attorney', pricePrefix: '', price: '[amount]', period: 'each', priceNote: 'Plus the registration fee', description: 'Choosing who can decide for you, if one day you cannot.', badge: '', features: ['Property and finance, or health and welfare', 'Registration handled for you'], actionLabel: '', actionLink: null }
             ],
-            includedLabel: 'Included',
-            excludedLabel: 'Not included',
-            note: 'Replace every [amount] with your own fees before you publish.'
-          }, { variant: { highlight: 'none' } }),
-          b.place(
-            'faq.list',
-            {
-              eyebrow: '',
-              heading: 'Questions about fees',
-              lead: 'If yours is not here, call us. We are glad to answer it.',
-              items: [
-                { question: 'What if the estate turns out to be more complicated?', answer: 'We will tell you before doing any work outside the agreed fee, explain why, and agree a new fee in writing first.' },
-                { question: 'Who pays the fee for an estate?', answer: 'The estate does, not the executors personally.' },
-                { question: 'Is the first conversation really free?', answer: 'Yes. A first call to understand what you need, and to tell you the fee, carries no charge.' }
+            noteLabel: 'Not included',
+            note: 'The fee to register a lasting power of attorney, [amount] each, is paid to [the registering office], not to us. [Say whether VAT is added to these fees.]'
+          },
+          muted
+        ),
+        b.place('pricing.compare', {
+          eyebrow: 'Estate administration',
+          heading: 'Helping executors: what each level includes',
+          lead: 'The fee for an estate is fixed once we understand it, and confirmed in writing. Guidance is charged by the hour, only for the time you ask for.',
+          planOne: { name: 'Guidance', price: '[amount]', period: 'an hour', actionLabel: '', actionLink: null },
+          planTwo: { name: 'The grant only', price: '[amount]', period: 'fixed', actionLabel: '', actionLink: null },
+          planThree: { name: 'Full administration', price: 'From [amount]', period: 'fixed', actionLabel: '', actionLink: null },
+          planFour: { name: '', price: '', period: '', actionLabel: '', actionLink: null },
+          highlightLabel: '',
+          features: [
+            { feature: 'Meetings to answer your questions', detail: '', one: 'included', oneNote: '', two: 'included', twoNote: '', three: 'included', threeNote: '', four: 'excluded', fourNote: '' },
+            { feature: 'Valuing the estate', detail: 'Writing to banks, pensions and others', one: 'excluded', oneNote: '', two: 'included', twoNote: '', three: 'included', threeNote: '', four: 'excluded', fourNote: '' },
+            { feature: 'Applying for the grant', detail: 'With any tax account the estate needs', one: 'excluded', oneNote: '', two: 'included', twoNote: '', three: 'included', threeNote: '', four: 'excluded', fourNote: '' },
+            { feature: 'Collecting money and paying debts', detail: '', one: 'excluded', oneNote: '', two: 'excluded', twoNote: '', three: 'included', threeNote: '', four: 'excluded', fourNote: '' },
+            { feature: 'Selling or transferring the home', detail: '', one: 'excluded', oneNote: '', two: 'excluded', twoNote: '', three: 'text', threeNote: 'Quoted separately', four: 'excluded', fourNote: '' },
+            { feature: 'Final accounts and distribution', detail: '', one: 'excluded', oneNote: '', two: 'excluded', twoNote: '', three: 'included', threeNote: '', four: 'excluded', fourNote: '' }
+          ],
+          includedLabel: 'Included',
+          excludedLabel: 'Not included',
+          note: 'VAT: our fees at every level are shown before VAT, which is added at [rate]. [Or say that they include it.]\nPaid to others from the estate, at cost, with no VAT from us: the probate application fee, [amount]; copies of the grant, [amount] each; searches, usually [amount]; and a surveyor’s valuation of a home, if one is needed, usually [amount] plus any VAT the surveyor charges. Valuing the estate, where a level includes it, is our work gathering values from banks and others. [Say which of these charges carry VAT.] Each charge is listed in your engagement letter.\nHow long it takes: a grant usually takes [number] weeks; a full administration, [number] months.'
+        }, { variant: { highlight: 'none' } }),
+        b.place(
+          'data.table',
+          {
+            eyebrow: 'A worked example',
+            heading: 'What an estate might pay for the grant',
+            lead: 'An estate with a home and a few bank accounts, no inheritance tax to pay, and executors who want to finish the rest themselves. [Replace with an estate you often see, and your own amounts.]',
+            caption: 'The grant only, for this estate',
+            table: table(
+              [{ label: 'Charge' }, { label: 'Paid to' }, { label: 'Amount', align: 'end' }],
+              [
+                ['Our fixed fee, before VAT', 'Us', '[amount]'],
+                ['VAT on our fee, at [rate]', 'Us, passed on to [the tax authority]', '[amount]'],
+                ['Probate application fee', 'The court', '[amount]'],
+                ['Copies of the grant, [number] at [amount] each', 'The court', '[amount]'],
+                ['A surveyor’s valuation of the home', 'The surveyor, at cost, with any VAT they charge', '[amount]'],
+                { group: 'In all' },
+                ['Paid from the estate', 'The estate', '[amount]']
               ]
-            },
-            muted
-          ),
-          b.place('layout.section', {}, { variant: { spacing: 'compact', width: 'reading' }, slots: { content: [extras] }, name: 'Notice' }),
-          b.place('cta.banner', consult('Ask for a fixed quote', 'Tell us what you need and we will confirm the fee in writing before anything is agreed.'), muted)
-        ];
-      }),
+            ),
+            levelColumn: '',
+            totals: true,
+            note: 'The total is every line above, added together and paid from the estate; nothing is paid by the executors themselves. Court fees are paid as they fall due and listed in your engagement letter.'
+          },
+          { variant: { tone: 'muted', narrow: 'rows', measure: 'reading' } }
+        ),
+        b.place('faq.list', {
+          eyebrow: '',
+          heading: 'Questions about fees',
+          lead: 'If yours is not here, call us. We are glad to answer it.',
+          items: [
+            { question: 'What if we stop dealing with an estate part way?', answer: 'Guidance stops whenever you like: you pay only for the hours you have used. If you stop a fixed-fee job part way, the estate pays for the work done up to then, at [hourly rate] and never more than the fixed fee, plus any court fees already paid, and we hand over every paper.' },
+            { question: 'What if I change my mind about a will or power of attorney?', answer: 'You can stop at any time before signing. [Say what you charge then: for example, nothing before the first draft, and [amount] after it.]' },
+            { question: 'What if the estate turns out to be more complicated?', answer: 'We will tell you before doing any work outside the agreed fee, explain why, and agree a new fee in writing first.' },
+            { question: 'Is the first conversation really free?', answer: 'Yes. A first call to understand what you need, and to tell you the fee, carries no charge.' }
+          ]
+        }),
+        b.place('cta.banner', consult('Ask for a fixed quote', 'Tell us what you need. We confirm the fee in writing within [number] working days, and nothing is charged until you agree it.'), muted)
+      ]),
 
       kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', layout: 'tenure-disclosures', description: 'The regulatory information {siteName} publishes: registration, complaints and client documents.' }),
 

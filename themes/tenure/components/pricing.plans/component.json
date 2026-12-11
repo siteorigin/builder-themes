@@ -210,10 +210,10 @@
 							]
 						}
 					],
-					"actionLabel": "Arrange a first conversation",
+					"actionLabel": "",
 					"actionLink": {
-						"type": "email",
-						"target": "hello@harrowlane.example"
+						"type": "none",
+						"target": ""
 					}
 				},
 				{
@@ -257,6 +257,19 @@
 			"max": 6,
 			"titleField": "name",
 			"sampleDefault": true
+		},
+		"noteLabel": {
+			"type": "string",
+			"label": "Note label",
+			"default": "",
+			"description": "A short label over the note, such as Not included in our fees."
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "",
+			"multiline": true,
+			"description": "What the fees do not include, such as charges paid to others and whether tax is added. It sits under the schedule, beside the fees it qualifies."
 		}
 	},
 	"copyFields": [
@@ -270,7 +283,9 @@
 		"plans.priceNote",
 		"plans.description",
 		"plans.features",
-		"plans.actionLabel"
+		"plans.actionLabel",
+		"noteLabel",
+		"note"
 	],
 	"outline": {
 		"root": {
@@ -412,6 +427,32 @@
 							]
 						}
 					]
+				},
+				{
+					"kind": "element",
+					"id": "note",
+					"tag": "div",
+					"when": {
+						"$prop": "note"
+					},
+					"children": [
+						{
+							"kind": "text",
+							"id": "md-note-label",
+							"tag": "p",
+							"text": {
+								"$prop": "noteLabel"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "md-note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							}
+						}
+					]
 				}
 			]
 		}
@@ -510,6 +551,15 @@
 				"minHeight"
 			],
 			"list": "plans"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {
