@@ -447,6 +447,7 @@
 		:where(.page-list--layout-two-columns) .page-list__inner,
 		:where(.page-list--bare) .page-list__inner {
 			display: flex;
+			align-items: stretch;
 		}
 	}
 </style>

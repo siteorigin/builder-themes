@@ -270,6 +270,12 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Send us a message',
           lead: 'A few lines are enough. Please do not include account numbers, balances or identity documents in this form.',
+          steps: [
+            { title: 'We reply by email', text: 'Usually to arrange an introduction by phone, video or in person.' },
+            { title: 'First conversation', text: 'We ask about your situation and what you want, and you ask us anything. There is no commitment to go further.' },
+            { title: 'A short written summary', text: 'If you go further, we gather the facts together and send what we understood, so you can correct it.' }
+          ],
+          contacts: CONTACT,
           fields: [
             { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
             { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
@@ -304,10 +310,9 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: '',
           submitLabel: 'Send message',
-          whatNext: 'We reply by email, usually to arrange an introduction.',
+          whatNext: 'We reply by email.',
           privacyNotice: ['We use what you send only to reply to you, by email. This form is not for advice, and nothing on this site is personal advice.']
-        }),
-        b.place('contact.details', { eyebrow: 'Other ways to reach us', heading: 'Office and hours', lead: 'We reply to the form by email. If you would rather speak first, call during office hours.', items: CONTACT }, { variant: { tone: 'muted' } })
+        })
       ]),
       kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'General information about this website: it is not personal advice, and the value of investments can fall as well as rise.', inMenu: false }, (b) => [
         b.place('intro.page', { eyebrow: 'Disclosures', heading: 'About the information on this site', lead: 'What this website is, and what it is not.', showBreadcrumbs: true }),

@@ -525,25 +525,36 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
         b.place('intro.page', {
           eyebrow: 'Request a quotation',
           heading: 'Tell us about the part',
-          lead: 'The more we know, the closer the first quotation will be. We reply by email, and you can send drawings with your reply to us.'
+          lead: 'The part, the material, the quantity and when you need it: the more we know, the closer the first quotation will be.'
         }),
         b.place(
           'contact.form',
           {
             eyebrow: '',
-            heading: '',
-            lead: '',
+            heading: 'Quotation request',
+            lead: 'Have the part’s material, the quantity and when you need it to hand. This form does not take files: send drawings with your reply to our first email.',
+            steps: [
+              { title: 'We reply by email', text: 'With any questions about the part, the material or the quantity.' },
+              { title: 'You send the drawings', text: 'With your reply. Say if you need an agreement signed first.' },
+              { title: 'A quotation in writing', text: 'For the part, the material, the quantity and the timescale you gave.' }
+            ],
+            contacts: [
+              { icon: 'mail', label: 'Quotations', value: 'quotes@example.com', link: { type: 'email', target: 'quotes@example.com' } },
+              { icon: 'phone', label: 'Phone', value: '+1 555 0100', link: { type: 'tel', target: '+15550100' } },
+              { icon: 'file-text', label: 'Documents', value: 'Request a technical document', link: { ...pageLink('quote'), anchor: 'documents' } }
+            ],
             // Not connected to any form service until the author connects it. No file upload: a drawing goes by email
             // once we have replied.
             endpoint: '',
             accessKey: '',
             submitLabel: 'Send the request',
             fields: [
-              { label: 'Company', name: 'company', type: 'text', required: true, placeholder: '' },
+              { group: 'Your details', label: 'Company', name: 'company', type: 'text', required: true, placeholder: '' },
               { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
               { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
               { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '', hint: 'Optional.' },
               {
+                group: 'The part',
                 label: 'Capability of interest',
                 name: 'capability',
                 type: 'select',
@@ -575,9 +586,9 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
               { label: 'Notes', name: 'notes', type: 'textarea', required: false, placeholder: '', hint: 'The part, what it goes into, finish, reports you need, anything that makes the job unusual.' }
             ],
             privacyNotice: ['Drawings and specifications you send us are treated as confidential and used only to prepare your quotation. If you need an agreement signed first, say so in the notes.'],
-            whatNext: 'We reply by email. Send drawings with your reply to us: this form does not take files.'
+            whatNext: 'We reply by email.'
           },
-          muted
+          { anchor: 'quotation' }
         ),
         // A resource with no file attached asks for it here: a short form of its own, so asking for a document never
         // means describing a part.
@@ -587,6 +598,8 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             eyebrow: 'Technical resources',
             heading: 'Request a document',
             lead: 'Name the document and we send the current revision by email.',
+            contactsHeading: 'Or ask by email',
+            contacts: [{ icon: 'mail', label: 'Documents', value: 'quotes@example.com', link: { type: 'email', target: 'quotes@example.com' } }],
             formName: 'document-request',
             endpoint: '',
             accessKey: '',
@@ -601,17 +614,8 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             ],
             whatNext: 'We reply by email with the document attached.'
           },
-          { anchor: 'documents' }
-        ),
-        b.place('contact.details', {
-          eyebrow: '',
-          heading: 'Or write to us directly',
-          lead: 'For a drawing you would rather not describe in a form, or a document you would rather ask for by email.',
-          items: [
-            { icon: 'mail', label: 'Quotations', value: 'quotes@example.com', link: { type: 'email', target: 'quotes@example.com' } },
-            { icon: 'phone', label: 'Phone', value: '+1 555 0100', link: { type: 'tel', target: '+15550100' } }
-          ]
-        })
+          { anchor: 'documents', variant: { tone: 'muted' } }
+        )
       ])
     ],
     collections: [

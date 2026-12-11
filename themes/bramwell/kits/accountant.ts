@@ -249,18 +249,29 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
         b.place('intro.page', { eyebrow: 'Contact', heading: 'Request a consultation', lead: 'Tell us which service you are interested in and a little about the business.' }),
         b.place('contact.form', {
           eyebrow: '',
-          heading: 'Your details',
+          heading: 'Your request',
           lead: 'We only need enough to arrange a conversation. Please do not include account numbers, passwords or identity numbers.',
+          steps: [
+            { title: 'We reply by email', text: 'To arrange a first conversation at a time that suits you.' },
+            { title: 'A first conversation', text: 'About half an hour, by phone or video. We ask how the business runs and what you need, and you ask us anything.' },
+            { title: 'An agreement in writing', text: 'What we will do, how often and what it will cost. Nothing starts until you have said yes.' }
+          ],
+          contacts: [
+            { icon: 'mail', label: 'Email', value: 'hello@clearbrook.example', link: { type: 'email', target: 'hello@clearbrook.example' } },
+            { icon: 'phone', label: 'Phone', value: '+1 555 0172', link: { type: 'tel', target: '+15550172' } }
+          ],
           fields: [
-            { label: 'Name', name: 'name', type: 'text', required: true },
+            { group: 'Your details', label: 'Name', name: 'name', type: 'text', required: true },
             { label: 'Email', name: 'email', type: 'email', required: true },
             { label: 'Phone', name: 'phone', type: 'tel', required: false },
             { label: 'Business name', name: 'business', type: 'text', required: false },
             {
+              group: 'What you need',
               label: 'Which services interest you?',
               name: 'services',
               type: 'checkboxes',
               required: true,
+              hint: 'Choose at least one.',
               options: [
                 { label: 'Bookkeeping', value: 'bookkeeping' },
                 { label: 'Annual accounts and tax returns', value: 'accounts-and-tax' },
@@ -283,13 +294,13 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
               ]
             },
             {
-              label: 'How would you like us to reply?',
+              label: 'After our first email, how should we arrange the conversation?',
               name: 'reply',
               type: 'choice',
               required: false,
               options: [
                 { label: 'By email', value: 'email' },
-                { label: 'By phone', value: 'phone' }
+                { label: 'Call me', value: 'phone' }
               ]
             },
             { label: 'Anything else we should know?', name: 'message', type: 'textarea', required: false, hint: 'For example, a deadline coming up or the software you use now.' }
@@ -302,19 +313,7 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
           successMessage: 'Thank you. We have your request and will reply by email to arrange a conversation.',
           errorMessage: 'Your request did not send. Please try again, or email us directly.',
           privacyNotice: ['We use these details only to reply to your request. Our privacy notice, linked in the footer, says more.']
-        }),
-        b.place('contact.details', {
-          eyebrow: '',
-          heading: 'Prefer to write or call?',
-          lead: 'Email is best. We read every request.',
-          items: [
-            { icon: 'mail', label: 'Email', value: 'hello@clearbrook.example', link: { type: 'email', target: 'hello@clearbrook.example' } },
-            { icon: 'phone', label: 'Phone', value: '+1 555 0172', link: { type: 'tel', target: '+15550172' } }
-          ],
-          note: '',
-          actionLabel: '',
-          actionLink: { type: 'none', target: '' }
-        }, { variant: { tone: 'muted' } })
+        })
       ]),
       kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details you send through this site.', inMenu: false }, (b) => [
         b.place('intro.page', { eyebrow: 'Privacy', heading: 'Privacy notice', lead: 'What this website does with the details you send us.' }),

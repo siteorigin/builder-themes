@@ -207,6 +207,12 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Send us a message',
           lead: 'A few lines are enough. Please do not include confidential detail or documents in this form: we ask for those once we have spoken.',
+          steps: [
+            { title: 'We reply by email', text: 'Someone from the firm reads your message, usually to arrange a short call.' },
+            { title: 'First conversation', text: 'We hear what has happened, what you want and any dates that matter. We tell you if we are not the right firm.' },
+            { title: 'Scope and costs in writing', text: 'Before work starts: what we will do, who will do it and how it is charged.' }
+          ],
+          contacts: CONTACT,
           fields: [
             { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
             { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
@@ -232,14 +238,9 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: '',
           submitLabel: 'Send to the firm',
-          whatNext: 'Someone from the firm replies by email, usually to arrange a short call.',
-          privacyNotice: ['The firm uses what you send only to reply to you. Sending this form does not create a lawyer-client relationship, and nothing on this site is legal advice.']
-        }),
-        b.place(
-          'contact.details',
-          { eyebrow: 'Other ways to reach us', heading: 'Office and hours', lead: 'Replies to the form come by email. If you would rather speak first, call during office hours.', items: CONTACT },
-          { variant: { tone: 'muted' } }
-        )
+          whatNext: 'We reply by email.',
+          privacyNotice: ['The firm uses what you send only to reply to you. Nothing on this site is legal advice.']
+        })
       ]),
       kitPage({ key: 'legal-notice', title: 'Legal notice', route: '/legal-notice/', description: 'General information about this website: it is not legal advice and contact through it creates no lawyer-client relationship.', inMenu: false }, (b) => [
         b.place('intro.page', { eyebrow: 'Legal notice', heading: 'About the information on this site', lead: 'What this website is, and what it is not.', showBreadcrumbs: true }),

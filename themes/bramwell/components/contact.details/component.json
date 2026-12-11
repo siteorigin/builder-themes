@@ -63,7 +63,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Write or call and a partner replies within one working day. Tell us a little about your business and what you want help with.",
+			"default": "Write or call. Tell us a little about your business and what you want help with.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true

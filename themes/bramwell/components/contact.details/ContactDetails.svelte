@@ -12,7 +12,7 @@
 		eyebrow = 'Contact',
 		heading = 'How to reach us',
 		headingLevel = 'h2',
-		lead = 'Write or call and a partner replies within one working day. Tell us a little about your business and what you want help with.',
+		lead = 'Write or call. Tell us a little about your business and what you want help with.',
 		items,
 		note = '',
 		actionLabel = '',

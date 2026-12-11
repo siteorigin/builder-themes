@@ -86,6 +86,9 @@
 	const current = $derived(page.route.id);
 	const route = (href) => (href.length > 1 && href.endsWith('/') ? href.slice(0, -1) : href);
 	const isCurrent = (link) => !!link?.href?.startsWith('/') && !link.href.includes('#') && route(link.href) === current;
+	// On the page it leads to (or a place on it), the action steps back to a secondary button: the page's own action (its
+	// form) is the one to take there. Only a link to the page itself marks it as the current page.
+	const ctaHere = $derived(!!ctaLink?.href?.startsWith('/') && route(ctaLink.href.split('#')[0]) === current);
 
 	// The visible name, when there is one to show. Beside it the logo is decorative, so the brand is announced once; a
 	// logo shown alone names the link by its own alternative text.
@@ -439,7 +442,8 @@
 					<SoLink
 						data-so-text={so_text?.('ctaLabel')}
 						link={ctaLink}
-						appearance={ctaStyle === 'secondary' ? 'secondary' : 'primary'}
+						appearance={ctaStyle === 'secondary' || ctaHere ? 'secondary' : 'primary'}
+						aria-current={isCurrent(ctaLink) ? 'page' : undefined}
 						data-siteorigin-event={ctaLink.event}
 						onclick={chose}
 						class={['so-header__cta', so_o?.action]}>{ctaLabel}</SoLink

@@ -36,6 +36,11 @@ const OPPORTUNITIES = '@collection:opportunities';
 
 const EMAIL = 'talent@example.com';
 const PHONE = '+44 20 7946 0100';
+/** The ways to write or call, beside each form on the contact page. */
+const DIRECT = [
+  { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
+  { icon: 'phone', label: 'Telephone', value: PHONE, link: { type: 'tel', target: PHONE } }
+];
 
 /** The two enquiry routes on the contact page. */
 const EMPLOYERS_ROUTE = { ...pageLink('contact'), anchor: 'employers' };
@@ -366,15 +371,15 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Register a vacancy or send your details to {siteName}. Two forms, one for employers and one for candidates.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'Contact',
-          heading: 'Two forms, one for each side of the hire',
+          heading: 'Hiring, or looking for work?',
           lead: 'Employers register a vacancy; candidates send their details. A consultant reads every one and replies by email.'
         }),
         b.place(
           'content.pages',
           {
             items: [
-              { pageLink: EMPLOYERS_ROUTE, title: 'Employers: register a vacancy', description: 'Tell us about the role, the team and when you need someone.' },
-              { pageLink: CANDIDATES_ROUTE, title: 'Candidates: send your details', description: 'Tell us about your last role and what you want next.' }
+              { pageLink: EMPLOYERS_ROUTE, title: 'Employers: register a vacancy', description: 'The form just below.' },
+              { pageLink: CANDIDATES_ROUTE, title: 'Candidates: send your details', description: 'The second form on this page.' }
             ]
           },
           { variant: { layout: 'two-columns' } }
@@ -384,18 +389,26 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
           {
             eyebrow: 'For employers',
             heading: 'Register a vacancy',
-            lead: 'Tell us about the role. A consultant reads every vacancy and replies by email.',
+            lead: 'Have the role’s title, its sector and the hiring type to hand. A few lines about the rest is enough.',
+            steps: [
+              { title: 'A consultant reads it', text: 'And replies by email, usually to arrange the briefing.' },
+              { title: 'Briefing', text: 'By phone or in person: the role, the team it sits in, the pay range and what a good first year looks like.' },
+              { title: 'A shortlist with our notes', text: 'Everyone on it has spoken to a consultant first.' }
+            ],
+            contacts: DIRECT,
             formName: 'employer-vacancy',
             endpoint: '',
             accessKey: '',
             submitLabel: 'Register a vacancy',
             successMessage: 'Thank you. A consultant will read your vacancy and reply by email.',
+            whatNext: 'We reply by email.',
+            privacyNotice: ['We use these details only to reply to you and to take your enquiry forward. We introduce a candidate to an employer only with the candidate’s agreement. Our privacy page, linked in the footer, says more.'],
             fields: [
-              { label: 'Your name', name: 'name', type: 'text', required: true },
+              { group: 'Your details', label: 'Your name', name: 'name', type: 'text', required: true },
               { label: 'Work email', name: 'email', type: 'email', required: true },
               { label: 'Company', name: 'company', type: 'text', required: true },
               { label: 'Phone', name: 'phone', type: 'tel', required: false, hint: 'Optional, if you would rather talk first.' },
-              { label: 'Sector', name: 'sector', type: 'select', required: true, placeholder: 'Choose a sector', options: choices(...SECTORS, 'Not sure yet') },
+              { group: 'The role', label: 'Sector', name: 'sector', type: 'select', required: true, placeholder: 'Choose a sector', options: choices(...SECTORS, 'Not sure yet') },
               { label: 'Hiring type', name: 'hiring_type', type: 'choice', required: true, options: choices('Permanent', 'Contract', 'Interim cover', 'Not decided') },
               { label: 'About the role', name: 'role', type: 'textarea', required: true, hint: 'What the role does, where it sits and when you need someone. No personal details of staff, please.' },
               { label: 'Enquiry', name: 'enquiry', type: 'hidden', value: 'Employer: register a vacancy' }
@@ -408,17 +421,25 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
           {
             eyebrow: 'For candidates',
             heading: 'Send your details',
-            lead: 'Tell us about your last role and what you want next. A consultant reads it and replies by email. There is no file upload here: give us a link, or email your CV to ' + EMAIL + '.',
+            lead: 'Tell us about your last role and what you want next. There is no file upload here: give us a link to your CV, or email it to us.',
+            steps: [
+              { title: 'A consultant reads it', text: 'And replies by email.' },
+              { title: 'We talk it through', text: 'What you want, and an honest view of what the market looks like.' },
+              { title: 'Introductions, with your agreement', text: 'Nothing goes to an employer until you say so.' }
+            ],
+            contacts: DIRECT,
             formName: 'candidate-details',
             endpoint: '',
             accessKey: '',
             submitLabel: 'Send your details',
             successMessage: 'Thank you. A consultant will read your details and reply by email.',
+            whatNext: 'We reply by email.',
+            privacyNotice: ['We use these details only to reply to you and to take your enquiry forward. We introduce a candidate to an employer only with the candidate’s agreement. Our privacy page, linked in the footer, says more.'],
             fields: [
-              { label: 'Your name', name: 'name', type: 'text', required: true },
+              { group: 'Your details', label: 'Your name', name: 'name', type: 'text', required: true },
               { label: 'Email', name: 'email', type: 'email', required: true },
               { label: 'Phone', name: 'phone', type: 'tel', required: false, hint: 'Optional.' },
-              { label: 'Sector', name: 'sector', type: 'select', required: true, placeholder: 'Choose a sector', options: choices(...SECTORS, 'Another sector') },
+              { group: 'Your work', label: 'Sector', name: 'sector', type: 'select', required: true, placeholder: 'Choose a sector', options: choices(...SECTORS, 'Another sector') },
               { label: 'Applying for', name: 'applying_for', type: 'text', required: false, hint: 'The title of an advertised role, if you are applying for one. Optional.' },
               { label: 'Current or most recent role', name: 'current_role', type: 'text', required: true },
               { label: 'Link to your profile or CV', name: 'profile', type: 'url', required: false, placeholder: 'https://', hint: 'An online profile or a shared document. Optional.' },
@@ -427,16 +448,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             ]
           },
           { anchor: 'candidates', variant: { tone: 'muted' } }
-        ),
-        b.place('contact.details', {
-          eyebrow: 'Prefer to write or call?',
-          heading: 'Contact details',
-          lead: 'Write or call. Tell us briefly whether you are hiring or looking.',
-          items: [
-            { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
-            { icon: 'phone', label: 'Telephone', value: PHONE, link: { type: 'tel', target: PHONE } }
-          ]
-        })
+        )
       ]),
 
       kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details sent through its forms.', inMenu: false }, (b) => [

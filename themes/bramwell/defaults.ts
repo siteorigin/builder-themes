@@ -26,3 +26,14 @@ export const teamWithPortraits = (): Item[] =>
     const slug = String(person.name).toLowerCase().replace(/[^a-z]+/g, '-');
     return PORTRAITS.has(slug) ? { portrait: sampleImage(`p-${slug}`, `Portrait of ${String(person.name)}`) } : {};
   });
+
+/** The enquiry form's rail on a generic contact page: the ways to write or call (contact.details' own), and the usual
+ * first steps of a professional firm, which the owner rewrites to say what really happens. */
+export const enquiryRail = () => ({
+  steps: [
+    { title: 'We read your message', text: 'And reply by email.' },
+    { title: 'A first conversation', text: 'About what you need, and whether we are the right firm for it.' },
+    { title: 'A proposal in writing', text: 'What we would do, when, and what it would cost.' }
+  ],
+  contacts: defaultItems('contact.details', 'items', () => ({}))
+});

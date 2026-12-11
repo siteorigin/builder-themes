@@ -23,12 +23,18 @@
 	import { siteAddress } from '../runtime/site-address.js';
 	import SoRichText from '../runtime/RichText.svelte';
 	import SoTurnstile from '../runtime/Turnstile.svelte';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
 		eyebrow = 'Contact',
 		heading = 'Send us a message',
 		headingLevel = 'h2',
-		lead = 'Tell us a little about your business and what you would like help with. A partner replies within one working day.',
+		lead = 'Tell us a little about your business and what you would like help with.',
+		steps = [],
+		stepsHeading = 'What happens next',
+		contacts = [],
+		contactsHeading = 'Prefer to write or call?',
 		provider = 'endpoint',
 		endpoint = '',
 		accessKey = '',
@@ -99,12 +105,30 @@
 	const unchoosable = $derived((fields ?? []).some((field) => ['choice', 'select', 'checkboxes'].includes(field?.type) && !choicesOf(field).length));
 	const ready = $derived(connected && !ambiguous && !unchoosable);
 	const intro = $derived(has(eyebrow) || has(heading) || has(lead));
+	// The rail beside the form: its heading, what happens once it is sent, and the ways to write or call instead.
+	const shownSteps = $derived((steps ?? []).filter((step) => has(step?.title) || has(step?.text)));
+	const shownContacts = $derived((contacts ?? []).filter((item) => has(item?.value)));
+	const rail = $derived(intro || shownSteps.length > 0 || shownContacts.length > 0);
+	// A way to write or call goes somewhere; an address or opening hours are words. On a phone only the first kind comes
+	// before the form, so the fields start sooner, and the rest follows what happens next.
+	const reachable = (item) => !!item?.link?.href;
+	const later = $derived(shownContacts.filter((item) => !reachable(item)));
+	const allLater = $derived(later.length === shownContacts.length);
+	// The rail's own headings sit one level under the form's.
+	const subLevel = $derived(`h${Math.min(6, Number(String(headingLevel ?? 'h2').slice(1)) + 1 || 3)}`);
 
 	// Short answers (a name, an email address, a phone number) pair up side by side on a wide form. In a run of an odd
 	// number of them the first takes the whole row, so no field is left alone in half of one.
 	// A hidden field takes no place, so the fields either side of it pair as though it were not there.
 	// A hidden field is sent with the answers and never shown.
 	const isHidden = (field) => field?.type === 'hidden';
+	// The first field drawn: a group heading above it needs no rule of its own, the form's ink rule being right above it.
+	const firstShown = $derived((fields ?? []).findIndex((field) => !isHidden(field)));
+	// An even number of answers of a word or two can pair up on a phone; longer ones, or an odd number, keep a row each.
+	const shortChoices = (field) => {
+		const list = choicesOf(field);
+		return list.length > 1 && list.length % 2 === 0 && list.every((choice) => choice.label.length <= 14);
+	};
 	const isShort = (field) => !['textarea', 'choice', 'checkboxes', 'checkbox', 'file', 'hidden'].includes(field?.type);
 	const paired = $derived.by(() => {
 		const out = [];
@@ -113,7 +137,13 @@
 			run.forEach((i, k) => (out[i] = !(run.length % 2 && k === 0)));
 			run = [];
 		};
-		(fields ?? []).forEach((field, i) => (isHidden(field) ? undefined : isShort(field) ? run.push(i) : close()));
+		// A group heading starts a new run, so a field never pairs across it.
+		(fields ?? []).forEach((field, i) => {
+			if (isHidden(field)) return;
+			if (has(field?.group)) close();
+			if (isShort(field)) run.push(i);
+			else close();
+		});
 		close();
 		return out;
 	});
@@ -479,7 +509,12 @@
 {/snippet}
 
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['so-form__inner', intro && 'so-form__inner--split', so_o?.container]}>
+	<div class={['so-form__inner', rail && 'so-form__inner--split', so_o?.container]}>
+		{#if rail}
+		<!-- The rail: what the form is for, what happens once it is sent, and the ways to write or call instead. It rides
+		     beside a long form on a wide screen; on a narrow one the ways to write or call come before the first field and
+		     the steps after the button. -->
+		<div class="so-form__rail">
 		{#if intro}
 			<div class="so-form__intro">
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -495,6 +530,42 @@
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
+		{/if}
+		{#if shownContacts.length}
+			<div class={['so-form__aside', 'so-form__direct', allLater && 'so-form__direct--later']}>
+				{#if has(contactsHeading)}<svelte:element this={subLevel} data-so-text={so_text?.('contactsHeading')} class="so-form__aside-heading">{contactsHeading}</svelte:element>{/if}
+				<dl class="so-form__direct-list">
+					{#each shownContacts as item, i (item.id ?? i)}
+						<div class={['so-form__direct-row', !reachable(item) && 'so-form__direct-row--later']}>
+							<dt class="so-form__direct-term">
+								{#if has(item.icon)}<span class="so-form__direct-icon" aria-hidden="true"><SoIcon name={item.icon} /></span>{/if}
+								<span data-so-text={so_text?.('contacts.label', item.id)}>{item.label}</span>
+							</dt>
+							<dd class="so-form__direct-value">
+								<SoLink data-so-text={so_text?.('contacts.value', item.id)} link={item.link} appearance="link" class="so-form__direct-link">{item.value}</SoLink>
+							</dd>
+						</div>
+					{/each}
+				</dl>
+			</div>
+		{/if}
+		{#if shownSteps.length}
+			<div class="so-form__aside so-form__steps">
+				{#if has(stepsHeading)}<svelte:element this={subLevel} data-so-text={so_text?.('stepsHeading')} class="so-form__aside-heading">{stepsHeading}</svelte:element>{/if}
+				<ol class="so-form__step-list">
+					{#each shownSteps as step, i (step.id ?? i)}
+						<li class="so-form__step">
+							<span class="so-form__step-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+							<span class="so-form__step-words">
+								{#if has(step.title)}<span data-so-text={so_text?.('steps.title', step.id)} class="so-form__step-title">{step.title}</span>{/if}
+								{#if has(step.text)}<span data-so-text={so_text?.('steps.text', step.id)} class="so-form__step-text">{step.text}</span>{/if}
+							</span>
+						</li>
+					{/each}
+				</ol>
+			</div>
+		{/if}
+		</div>
 		{/if}
 		<div class="so-form__body">
 			<form
@@ -519,13 +590,15 @@
 				<!-- A form that cannot send yet says so before anyone fills it in, not after. -->
 				{#if noticeKind === 'setup' && notice}<p class={['so-form__status', 'so-form__status--setup', 'so-form__setup']}>{@render mark('setup')}<span>{notice}</span></p>{/if}
 				{#each fields as field, i (field.id)}
+					<!-- A long form changes subject here: a heading across the form, one level under the form's own. -->
+					{#if has(field.group) && !isHidden(field)}<svelte:element this={subLevel} data-so-text={so_text?.('fields.group', field.id)} class={['so-form__group', i === firstShown && 'so-form__group--first']}>{field.group}</svelte:element>{/if}
 					{#if field.type === 'choice' || field.type === 'checkboxes'}
 						<!-- Radio buttons are a radio group, so it can say its answer is missing; a group of checkboxes is a group by
 						     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
 						     group is required: a required checkbox would have to be ticked itself. -->
 						<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
 							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
-							<div class="so-form__options">
+							<div class={['so-form__options', shortChoices(field) && 'so-form__options--short']}>
 								{#each choicesOf(field) as choice, j (choice.key)}
 									<!-- The input covers its whole row, so the row is the target; the box is drawn beside the words. -->
 									<label class="so-form__option">
@@ -615,6 +688,23 @@
 				<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{@render mark('error')}<span>{errorMessage || text().formFailed}</span>{/if}</p>
 			</div>
 		</div>
+		{#if later.length}
+			<!-- In one column, the address and hours follow what happens next; beside the form they stay in the rail. -->
+			<div class="so-form__aside so-form__direct so-form__direct--after">
+				{#if allLater && has(contactsHeading)}<svelte:element this={subLevel} class="so-form__aside-heading">{contactsHeading}</svelte:element>{/if}
+				<dl class="so-form__direct-list">
+					{#each later as item, i (item.id ?? i)}
+						<div class="so-form__direct-row">
+							<dt class="so-form__direct-term">
+								{#if has(item.icon)}<span class="so-form__direct-icon" aria-hidden="true"><SoIcon name={item.icon} /></span>{/if}
+								<span>{item.label}</span>
+							</dt>
+							<dd class="so-form__direct-value">{item.value}</dd>
+						</div>
+					{/each}
+				</dl>
+			</div>
+		{/if}
 	</div>
 </section>
 
@@ -664,21 +754,58 @@
 		color-scheme: dark;
 	}
 
+	/* In one column the parts sit a step closer, so the first field is reached sooner. */
 	.so-form__inner {
 		display: grid;
-		gap: var(--so-space-2xl);
+		gap: var(--so-space-lg);
 		max-width: var(--so-container-reading);
 		margin-inline: auto;
 	}
-	/* The heading in a rail at the start and the form in the wide column beside it. */
+	/* The rail at the start and the form in the wide column beside it. */
 	.so-form__inner:where(.so-form__inner--split) {
 		max-width: var(--so-container-content);
+	}
+	/* In one column the rail's parts take their own places: what the form is for, the ways to write or call (so a
+	   visitor who would rather not fill it in never has to scroll past it), the form, then what happens once it is sent. */
+	.so-form__rail {
+		display: contents;
+	}
+	.so-form__intro {
+		order: 1;
+	}
+	.so-form__direct {
+		order: 2;
+	}
+	.so-form__body {
+		order: 3;
+	}
+	.so-form__steps {
+		order: 4;
+	}
+	.so-form__direct--after {
+		order: 5;
 	}
 	@media (min-width: 1024px) {
 		.so-form__inner:where(.so-form__inner--split) {
 			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
 			column-gap: var(--so-space-2xl);
+			row-gap: var(--so-space-xl);
 			align-items: start;
+		}
+		/* Beside the form the rail is one column of its own, in reading order: what the form is for, the ways to write or
+		   call, then what happens next. */
+		.so-form__rail {
+			display: flex;
+			flex-direction: column;
+			gap: var(--so-space-xl);
+		}
+	}
+	/* In a window tall enough to hold the whole rail it rides down with a long form, so the ways to write or call stay
+	   in view; in a shorter one it scrolls with the page, so nothing in it is ever out of reach. */
+	@media (min-width: 1024px) and (min-height: 56rem) {
+		.so-form__rail {
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 		}
 	}
 
@@ -729,6 +856,108 @@
 		color: var(--so-form-muted);
 	}
 
+	/* The rail's lists: a label, then rows hung from a hairline. */
+	.so-form__aside {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		max-width: 34rem;
+	}
+	.so-form__aside-heading {
+		margin: 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-button-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		color: var(--so-form-ink);
+	}
+	.so-form__step-list,
+	.so-form__direct-list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: 1px solid var(--so-form-rule);
+	}
+	/* What happens once it is sent: numbered rows, the figures small and tabular in their own column. */
+	.so-form__step {
+		display: grid;
+		grid-template-columns: 2rem minmax(0, 1fr);
+		column-gap: var(--so-space-sm);
+		padding-block: var(--so-space-sm);
+		border-block-end: 1px solid var(--so-form-rule);
+	}
+	.so-form__step-number {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-variant-numeric: tabular-nums;
+		color: var(--so-form-muted);
+	}
+	.so-form__step-words {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+		min-width: 0;
+	}
+	.so-form__step-title {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-button-weight);
+		color: var(--so-form-ink);
+	}
+	.so-form__step-text {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-form-muted);
+		text-wrap: pretty;
+	}
+	/* The ways to write or call: a compact ruled panel, each label over its value (a link where it has somewhere to go),
+	   so a long email address or an address keeps the row's whole width in a narrow rail. */
+	.so-form__direct-row {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-2xs);
+		padding-block: var(--so-space-sm);
+		border-block-end: 1px solid var(--so-form-rule);
+	}
+	.so-form__direct-term {
+		display: flex;
+		align-items: baseline;
+		gap: var(--so-space-xs);
+		margin: 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-form-muted);
+	}
+	.so-form__direct-icon {
+		flex: none;
+		align-self: center;
+		display: inline-flex;
+	}
+	.so-form__direct-value {
+		min-width: 0;
+		margin: 0;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-variant-numeric: tabular-nums;
+		overflow-wrap: break-word;
+		text-wrap: pretty;
+	}
+	/* A link is as tall as a fingertip on a touch screen, its box reaching into the row's padding. */
+	@media (pointer: coarse), (max-width: 1023.98px) {
+		:where(.so-form__direct-value) :global(a.so-form__direct-link) {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+			margin-block: calc((44px - 1lh) / -2);
+		}
+	}
+
 	/* The form hangs from one ink rule. */
 	.so-form__body {
 		min-width: 0;
@@ -741,6 +970,26 @@
 		align-items: start;
 		gap: var(--so-space-lg);
 		column-gap: var(--so-space-lg);
+	}
+	/* Where a long form changes subject: a small heading across the form on a hairline, with room above it. */
+	.so-form__group {
+		grid-column: 1 / -1;
+		margin: 0;
+		margin-block-start: var(--so-space-md);
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid var(--so-form-rule);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-button-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		color: var(--so-form-ink);
+	}
+	/* The first group needs no rule: the form's own ink rule is right above it. */
+	.so-form__group:where(.so-form__group--first) {
+		margin-block-start: 0;
+		padding-block-start: 0;
+		border-block-start: 0;
 	}
 	/* Label above, control below, what it takes and what is wrong under that. */
 	.so-form__field {
@@ -944,9 +1193,23 @@
 		width: 100%;
 		padding: 0;
 	}
+	/* Short answers sit side by side where the form is wide enough, so a list of them is not a column of rows. */
 	.so-form__options {
-		display: flex;
-		flex-direction: column;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+		column-gap: var(--so-space-lg);
+	}
+	/* Short answers pair up from a phone's width, each half still wide enough for its words. */
+	@media (min-width: 340px) {
+		.so-form__options:where(.so-form__options--short) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	/* Four answers make two even rows of two rather than three and one left over. */
+	@media (min-width: 640px) {
+		.so-form__options:where(:has(> :nth-child(4):last-child)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 	}
 	.so-form__option {
 		position: relative;
@@ -1152,6 +1415,14 @@
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-form-muted);
 	}
+	/* Until the form is connected, the notice says so in the form's own ink on a hairline panel, so it reads as the
+	   state of the form rather than a footnote, with the ways to write or call just above it. */
+	.so-form__status:where(.so-form__setup) {
+		padding: var(--so-space-sm) var(--so-space-md);
+		border: 1px solid var(--so-form-rule);
+		border-radius: var(--so-radius-md);
+		color: var(--so-form-ink);
+	}
 	.so-form__status:where(.so-form__status--sent, .so-form__status--error):where(:not(:empty)) {
 		padding: var(--so-space-md);
 		border: 1px solid var(--so-form-tick);
@@ -1181,6 +1452,20 @@
 		.so-form__control:where([aria-invalid='true']:not(:focus-visible)) {
 			outline: 1px solid CanvasText;
 			outline-offset: -2px;
+		}
+	}
+
+	/* Last, so they outweigh the displays above: in one column the words-only rows (an address, the hours) wait until
+	   after the form; beside it they stay in the rail and the copy after the form is not drawn. */
+	@media (max-width: 1023.98px) {
+		.so-form__direct-row:where(.so-form__direct-row--later),
+		.so-form__direct:where(.so-form__direct--later) {
+			display: none;
+		}
+	}
+	@media (min-width: 1024px) {
+		.so-form__direct:where(.so-form__direct--after) {
+			display: none;
 		}
 	}
 </style>

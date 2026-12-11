@@ -333,16 +333,25 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
           lead: 'Tell us what is happening and which service you are interested in. We reply by email.'
         }),
         b.place('contact.form', {
-          eyebrow: 'Quote request',
+          eyebrow: '',
           heading: 'Ask for a quote or a conversation',
           lead: 'A few lines is enough. We will ask for more if we need it.',
+          steps: [
+            { title: 'We read your request', text: 'With the service you chose, and anything you said about the business.' },
+            { title: 'We reply by email', text: 'Usually with a question or two about the business and the systems you use now.' },
+            { title: 'A call, if it would help', text: 'Then a quote or a proposal in writing.' }
+          ],
+          contacts: [
+            { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
+            { icon: 'phone', label: 'Telephone', value: PHONE, link: { type: 'tel', target: PHONE } }
+          ],
           formName: 'quote-request',
           endpoint: '',
           accessKey: '',
           submitLabel: 'Send your request',
           successMessage: 'Thank you. We will read your request and reply by email.',
           privacyNotice: ['Please do not send passwords or confidential details through this form.'],
-          whatNext: 'What happens next: we read your request, reply by email with a question or two and suggest a call if it would help.',
+          whatNext: 'We reply by email.',
           fields: [
             { label: 'Your name', name: 'name', type: 'text', required: true },
             { label: 'Work email', name: 'email', type: 'email', required: true },
@@ -350,20 +359,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             { label: 'Service of interest', name: 'service', type: 'select', required: true, placeholder: 'Choose a service', options: choices('Managed IT support', 'Network and infrastructure', 'Cloud and workplace migration', 'Backup and recovery planning', 'Technology planning', 'Not sure yet') },
             { label: 'What is happening?', name: 'message', type: 'textarea', required: true, hint: 'What you are dealing with and what you would like to be different.' }
           ]
-        }),
-        b.place(
-          'contact.details',
-          {
-            eyebrow: 'Prefer to write or call?',
-            heading: 'Contact details',
-            lead: 'Write or call. Tell us briefly about the business and what is happening.',
-            items: [
-              { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
-              { icon: 'phone', label: 'Telephone', value: PHONE, link: { type: 'tel', target: PHONE } }
-            ]
-          },
-          { variant: { tone: 'muted' } }
-        )
+        })
       ]),
 
       kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details sent through its form.', inMenu: false }, (b) => [

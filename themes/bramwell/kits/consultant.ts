@@ -241,6 +241,15 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Your enquiry',
           lead: 'A few sentences is enough. Please leave out confidential detail until we have spoken.',
+          steps: [
+            { title: 'An adviser reads it', text: 'The person who would lead the work reads your enquiry and replies by email.' },
+            { title: 'An introductory conversation', text: 'We listen to the problem as you see it and agree whether there is a useful engagement to scope.' },
+            { title: 'A written brief', text: 'If there is, a short brief sets out the questions, the timetable and what you will receive. You approve it before work starts.' }
+          ],
+          contacts: [
+            { icon: 'mail', label: 'Email', value: 'hello@northline.example', link: { type: 'email', target: 'hello@northline.example' } },
+            { icon: 'phone', label: 'Phone', value: '+1 555 0148', link: { type: 'tel', target: '+15550148' } }
+          ],
           fields: [
             { label: 'Name', name: 'name', type: 'text', required: true },
             { label: 'Work email', name: 'email', type: 'email', required: true },
@@ -282,19 +291,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           successMessage: 'Thank you. We have your enquiry and will reply by email.',
           errorMessage: 'Your enquiry did not send. Please try again, or email us directly.',
           privacyNotice: ['We use these details only to reply to your enquiry. Our privacy notice, linked in the footer, says more.']
-        }),
-        b.place('contact.details', {
-          eyebrow: '',
-          heading: 'Prefer to write or call?',
-          lead: 'Email is best. We read every enquiry.',
-          items: [
-            { icon: 'mail', label: 'Email', value: 'hello@northline.example', link: { type: 'email', target: 'hello@northline.example' } },
-            { icon: 'phone', label: 'Phone', value: '+1 555 0148', link: { type: 'tel', target: '+15550148' } }
-          ],
-          note: '',
-          actionLabel: '',
-          actionLink: { type: 'none', target: '' }
-        }, { variant: { tone: 'muted' } })
+        })
       ]),
       kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details you send through this site.', inMenu: false }, (b) => [
         b.place('intro.page', { eyebrow: 'Privacy', heading: 'Privacy notice', lead: 'What this website does with the details you send us.' }),

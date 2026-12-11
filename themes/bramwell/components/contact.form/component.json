@@ -2,7 +2,7 @@
 	"componentId": "contact.form",
 	"contractVersion": 1,
 	"name": "Contact form",
-	"description": "A contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), laid out as a heading rail beside a ruled form with labels above, square fields, a visible required mark, clear error, sent and failed messages, and an optional line under the button on what happens next. Spam protection included. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
+	"description": "A contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), laid out as a rail beside a ruled form (its heading, optional numbered steps on what happens next and the ways to write or call instead, which come before the first field on a phone) with labels above, square fields, a visible required mark, clear error, sent and failed messages, and an optional line under the button on what happens next. Spam protection included. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -66,16 +66,92 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Tell us a little about your business and what you would like help with. A partner replies within one working day.",
+			"default": "Tell us a little about your business and what you would like help with.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
+		},
+		"stepsHeading": {
+			"type": "string",
+			"label": "Steps heading",
+			"default": "What happens next",
+			"group": "Beside the form"
+		},
+		"steps": {
+			"type": "list",
+			"label": "What happens next",
+			"itemLabel": "Step",
+			"group": "Beside the form",
+			"description": "Numbered steps beside the form, from sending it to the first conversation. Say only what really happens. Empty: no steps.",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Step",
+					"default": "Step"
+				},
+				"text": {
+					"type": "string",
+					"label": "Detail",
+					"default": "",
+					"multiline": true
+				}
+			},
+			"default": [],
+			"max": 5,
+			"titleField": "title"
+		},
+		"contactsHeading": {
+			"type": "string",
+			"label": "Direct contact heading",
+			"default": "Prefer to write or call?",
+			"group": "Beside the form"
+		},
+		"contacts": {
+			"type": "list",
+			"label": "Ways to write or call",
+			"itemLabel": "Contact method",
+			"group": "Beside the form",
+			"description": "The ways to reach you without the form, beside it on a wide screen and before its first field on a phone. Empty: none shown.",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "mail"
+				},
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Email"
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 6,
+			"titleField": "label"
 		},
 		"fields": {
 			"type": "list",
 			"label": "Fields",
 			"itemLabel": "Field",
 			"fields": {
+				"group": {
+					"type": "string",
+					"label": "Group heading",
+					"default": "",
+					"description": "Starts a group of fields in a long form, with a small heading above this field, such as “Your details” or “The part”. Empty: this field continues the group before it."
+				},
 				"label": {
 					"type": "string",
 					"label": "Label",
@@ -352,7 +428,13 @@
 		"eyebrow",
 		"heading",
 		"lead",
-		"whatNext"
+		"whatNext",
+		"stepsHeading",
+		"steps.title",
+		"steps.text",
+		"contactsHeading",
+		"contacts.label",
+		"fields.group"
 	],
 	"parts": {
 		"root": {
@@ -476,9 +558,9 @@
 			"props": {
 				"eyebrow": "Contact the firm",
 				"heading": "Tell us about your matter",
-				"lead": "A solicitor reads every enquiry and replies within one working day.",
+				"lead": "A solicitor reads every enquiry and replies by email, usually to arrange a short call.",
 				"submitLabel": "Send enquiry",
-				"whatNext": "We reply within one working day. Please leave out confidential detail: sending this does not create a client relationship.",
+				"whatNext": "We reply by email. Please leave out confidential detail: sending this does not create a client relationship.",
 				"fields": [
 					{
 						"id": "f1",
@@ -536,7 +618,7 @@
 				"heading": "Request a quotation",
 				"lead": "Send material, quantity and timescale and we quote from your drawings.",
 				"submitLabel": "Request quotation",
-				"whatNext": "An estimator replies within two working days. Drawings stay confidential.",
+				"whatNext": "An estimator replies by email with a quotation or questions. Drawings stay confidential.",
 				"fields": [
 					{
 						"id": "f1",

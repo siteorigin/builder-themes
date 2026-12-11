@@ -11,7 +11,7 @@
 import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink, sampleImage } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import { defaultItems, teamWithPortraits } from '../defaults';
+import { defaultItems, enquiryRail, teamWithPortraits } from '../defaults';
 
 /** A page's own title over its introduction, with nothing else said yet. */
 const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
@@ -44,11 +44,10 @@ export const BRAMWELL_LAYOUTS: PageLayout[] = [
     b.place('content.media', { eyebrow: 'The firm', image: sampleImage('meeting-room'), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
     b.place('team.grid', { people: teamWithPortraits() }, muted)
   ]),
-  pageLayout({ id: 'contact', name: 'Contact', description: 'An introduction, the ways to get in touch, and an enquiry form.', category: 'contact', tags: ['contact', 'get in touch', 'form', 'enquiry'] }, (b) => [
+  pageLayout({ id: 'contact', name: 'Contact', description: 'An introduction, then an enquiry form with what happens next and the ways to write or call beside it.', category: 'contact', tags: ['contact', 'get in touch', 'form', 'enquiry'] }, (b) => [
     intro(b),
-    b.place('contact.details', { eyebrow: '' }),
-    // Not connected to any form service until the author connects it.
-    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' }, muted)
+    // Not connected to any form service until the author connects it; the ways to write or call work meanwhile.
+    b.place('contact.form', { eyebrow: '', heading: 'Your enquiry', endpoint: '', accessKey: '', ...enquiryRail() })
   ]),
   pageLayout({ id: 'pricing', name: 'Pricing', description: 'An introduction, the fee options side by side, and the questions people ask about fees.', category: 'pricing', tags: ['pricing', 'fees', 'plans', 'packages'] }, (b) => [
     intro(b),
