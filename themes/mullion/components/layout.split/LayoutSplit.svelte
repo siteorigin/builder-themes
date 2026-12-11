@@ -3,7 +3,8 @@
 	 * Split: two columns, Primary then Secondary, for the owner's own headings, text, pictures and components. Primary
 	 * takes seven of twelve columns by default (the owner can drag the divider anywhere from three to nine), the pair lies on
 	 * the site grid, and an optional hairline runs between them. Secondary can stay in view while Primary scrolls. Phones
-	 * stack them, Primary on top.
+	 * stack them, Primary on top. A column whose content draws nothing (a gallery with no pictures chosen, say) is left
+	 * out, and the other takes the whole row.
 	 */
 	let {
 		variant_tone = 'default',
@@ -92,13 +93,14 @@
 		min-width: 0;
 	}
 
-	/* Stacked on a phone, a column left empty takes no gap. From tablet up it keeps its place, so what is in the other
-	   column keeps its side. */
+	/* A column that draws nothing on the page (left empty, or holding a gallery with no pictures chosen yet) takes no
+	   room: stacked on a phone it takes no gap, and from tablet up the other column spans the row rather than keeping
+	   its side beside a hole. */
+	.split__primary:where(:empty),
+	.split__secondary:where(:empty) {
+		display: none;
+	}
 	@media (max-width: 767.98px) {
-		.split__primary:where(:empty),
-		.split__secondary:where(:empty) {
-			display: none;
-		}
 		:where(.split--divider-line) > .split__container {
 			row-gap: var(--so-space-lg);
 		}
@@ -160,6 +162,12 @@
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 			align-self: start;
+		}
+
+		/* The column beside an empty one spans the row (after the side rules, at their weight). */
+		:where(.split__container:has(> :empty)) > .split__primary,
+		:where(.split__container:has(> :empty)) > .split__secondary {
+			grid-column: 1 / -1;
 		}
 	}
 

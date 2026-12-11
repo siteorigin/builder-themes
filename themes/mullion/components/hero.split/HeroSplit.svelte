@@ -1,10 +1,12 @@
 <script>
 	/**
-	 * Split hero, Mullion's featured-project opener: one large 3:2 picture takes about two thirds of the site grid, with
-	 * its caption under it, and the title and a one-line statement hang in the margin beside it from a hairline, the way
+	 * Split hero, Mullion's featured-project opener: one large 3:2 picture (an upright one or a panorama keeps its own
+	 * shape, an upright one held to the screen's height) takes about two thirds of the site grid, with its caption under it, and the title and a one-line statement hang in the margin beside it from a hairline, the way
 	 * a wall label hangs beside a hung work. The copy takes the share of twelve columns its split sets (four by
 	 * default), at the start or, with Picture first, at the end. Below desktop the picture comes first and the copy
-	 * follows it, stacked. With no picture chosen yet the frame still holds its place as a quiet plate.
+	 * follows it, stacked. With no picture chosen yet the frame holds its place as a quiet plate while the page is being
+	 * edited, where the owner drops one in; everywhere else (the editor's Preview, the published site) the plate and its
+	 * caption are left out and the copy is a type-only opener across the grid, rather than an empty box.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -31,8 +33,16 @@
 		so_appear = undefined,
 		so_stagger = undefined,
 		so_eager = false,
+		so_editing,
 		class: className = ''
 	} = $props();
+
+	const hasPlate = $derived(has(image) || so_editing === true);
+	// A picture's width over its height. An upright one, or a panorama wider than 9:5, keeps its own shape rather than
+	// being cut to the landscape slot (or shrunk inside it, when the placement shows it whole).
+	const own = $derived(Number(image?.width) > 0 && Number(image?.height) > 0 ? Number(image.width) / Number(image.height) : undefined);
+	const upright = $derived(own !== undefined && own < 1);
+	const panorama = $derived(own !== undefined && own > 1.8);
 
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
@@ -74,13 +84,15 @@
 				{/if}
 			</div>
 		{/if}
-		<figure class="hero__plate">
+		{#if hasPlate}
+		<figure class={['hero__plate', upright && 'hero__plate--upright', panorama && 'hero__plate--panorama']} style:--hero-own={upright || panorama ? own : undefined}>
 			<div class={['hero__figure', so_o?.figure]}>
 				<!-- Eight of twelve columns from desktop up (the default split), capped by the container; the whole width below. -->
 				<SoImage {image} eager={so_eager} sizes="(min-width: 1320px) 880px, (min-width: 768px) 66vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
 			</div>
 			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 		</figure>
+		{/if}
 	</div>
 </section>
 
@@ -160,7 +172,8 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--so-space-md) var(--so-space-lg);
+		/* A text action wrapped under the button keeps close to it: its 44px target already adds space above it. */
+		gap: var(--so-space-xs) var(--so-space-lg);
 		margin-block-start: var(--so-space-lg);
 	}
 
@@ -190,6 +203,16 @@
 		object-fit: inherit;
 		object-position: inherit;
 		border-radius: inherit;
+	}
+	/* An upright picture keeps its own shape, held to the screen's height and as wide as that makes it, from the
+	   column's start edge with its caption under it: a portrait or a tall work is shown whole and large rather than
+	   cut to the landscape slot or shrunk inside it. A panorama keeps its shape too, across the column, its caption
+	   straight under it. */
+	.hero__plate:where(.hero__plate--upright) {
+		width: min(100%, calc(min(80vh, 52rem) * var(--hero-own, 1)));
+	}
+	:where(.hero__plate--upright, .hero__plate--panorama) .hero__figure {
+		aspect-ratio: var(--hero-own, 3 / 2);
 	}
 	/* Where the owner has not chosen a picture, the plate stays a quiet hairline field of the same shape. */
 	:where(.hero__figure) :global(.so-img--placeholder) {
@@ -238,8 +261,11 @@
 		:where(.hero--layout-media-start) .hero__plate {
 			grid-column: 1 / var(--hero-line);
 		}
-		/* A picture with no copy beside it takes the whole width. */
+		/* A picture with no copy beside it takes the whole width; copy with no picture takes the grid as a type-only opener. */
 		:where(.hero__container:not(:has(.hero__content))) .hero__plate {
+			grid-column: 1 / -1;
+		}
+		:where(.hero__container:not(:has(.hero__plate))) .hero__content {
 			grid-column: 1 / -1;
 		}
 	}

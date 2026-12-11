@@ -33,7 +33,9 @@ function neighbours(b: ContentBuilder): string {
           layout: 'row',
           wrap: true,
           justify: 'space-between',
-          gap: tok('space.lg'),
+          // Wrapped on a phone, the two lines stay one bar: the 44px targets already keep them apart.
+          columnGap: tok('space.lg'),
+          rowGap: '0px',
           width: 'fill',
           maxWidth: tok('container.content'),
           marginInline: 'auto',
@@ -44,8 +46,8 @@ function neighbours(b: ContentBuilder): string {
     },
     [
       b.link('prev', { $entry: 'prevEntry' }, { $entry: 'prevEntry.label' }, 'link', { name: 'Previous entry', when: { $entry: 'prevEntry' }, styles: { customCss: TAP_TARGET } }),
-      // Alone, or wrapped under Previous on a phone, Next starts the line rather than hanging at its far end.
-      b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next entry', when: { $entry: 'nextEntry' }, styles: { customCss: TAP_TARGET } })
+      // Next always keeps the end of the line, as a book's next page does, alone or wrapped under Previous on a phone.
+      b.link('next', { $entry: 'nextEntry' }, { $entry: 'nextEntry.label' }, 'link', { name: 'Next entry', when: { $entry: 'nextEntry' }, styles: { customCss: `${TAP_TARGET}; margin-inline-start: auto; text-align: end` } })
     ]
   );
   return b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter') } } }, [row]);
@@ -95,9 +97,12 @@ interface Wording {
 const WORK: Wording = { notes: 'Notes', more: 'More work' };
 const SERVICE: Wording = { notes: 'How it works', more: 'Other services' };
 
-/** The entry's text under its label, on the start edge with the title, at a reading measure. */
+/** The entry's text under its label, on the start edge with the title, at a reading measure; left out with no text. */
 function notes(b: ContentBuilder, label: string): string {
-  return b.place('content.text', { eyebrow: label, heading: '', body: { $entry: 'body' } }, { name: 'Notes', variant: { layout: 'stacked' } });
+  const id = b.place('content.text', { eyebrow: label, heading: '', body: { $entry: 'body' } }, { name: 'Notes', variant: { layout: 'stacked' } });
+  // An entry with no text of its own shows no Notes label over nothing.
+  (b.nodes[id] as { when?: unknown }).when = { $entry: 'body' };
+  return id;
 }
 
 /**
@@ -121,7 +126,7 @@ function more(b: ContentBuilder, heading: string): string[] {
       showAuthor: false,
       showCategories: true
     },
-    { name: heading, variant: { layout: 'masonry', phone: 'rows' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } } } }
+    { name: heading, variant: { layout: 'masonry', phone: 'rows' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') }, phone: { paddingBlockStart: tok('space.xl') } } } }
   );
   (b.nodes[list] as { when?: unknown }).when = { $entry: 'entryNavLabel' };
   return [neighbours(b), list];
@@ -148,7 +153,8 @@ function artwork(b: ContentBuilder): string[] {
     name: 'Work and note',
     slots: { primary: [work], secondary: [note] },
     variant: { side: 'start', divider: 'none' },
-    overrides: { root: { base: { paddingBlockStart: '0px' } }, container: { base: { 'var:primaryShare': WORK_SHARE } } }
+    // On a tablet the work takes seven columns, so its note keeps a reading measure beside it.
+    overrides: { root: { base: { paddingBlockStart: '0px' } }, container: { base: { 'var:primaryShare': WORK_SHARE }, tablet: { 'var:primaryShare': 7 } } }
   });
   (b.nodes[pair] as { when?: unknown }).when = { $entry: 'field.pictures' };
   return [header(b), pair, alone, ...more(b, WORK.more)];

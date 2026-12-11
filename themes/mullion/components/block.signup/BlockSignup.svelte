@@ -535,7 +535,7 @@
 		--so-form-error: var(--so-color-error);
 		--so-form-rule: var(--so-color-text);
 		/* A control's edge is firmer than a hairline: it has to read at 3:1 against the field and the ground. */
-		--so-form-edge: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		--so-form-edge: color-mix(in srgb, var(--so-color-text) 60%, transparent);
 		color: var(--so-form-ink);
 	}
 	.so-form:where(.so-form--tone-muted) {

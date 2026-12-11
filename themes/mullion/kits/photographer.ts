@@ -67,7 +67,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
         }, {
           // A portrait of a person is shown upright and uncut, the picture and the copy in equal halves.
           variant: { layout: 'default' },
-          overrides: { container: { base: { 'var:pictureShare': 6 } }, media: { base: { aspectRatio: '4/5' } } }
+          overrides: { container: { base: { 'var:pictureShare': 5 } }, media: { base: { aspectRatio: '4/5' } } }
         })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Portrait sessions, commercial days and photographs for places, with the questions people ask.' }, (b) => [
@@ -150,7 +150,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           linkLabel: ''
         }, {
           // Her portrait is upright, so it is shown upright and uncut, as on the home page.
-          overrides: { container: { base: { 'var:pictureShare': 6 } }, media: { base: { aspectRatio: '4/5' } } }
+          overrides: { container: { base: { 'var:pictureShare': 5 } }, media: { base: { aspectRatio: '4/5' } } }
         }),
         b.place('content.steps', {
           eyebrow: '',

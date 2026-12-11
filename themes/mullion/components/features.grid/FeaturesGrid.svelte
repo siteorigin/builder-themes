@@ -228,7 +228,7 @@
 			border-block-start: 0;
 		}
 		:where(.features--layout-two-columns, .features--layout-four-columns) .features__card {
-			border-block-start: 1px solid var(--features-rule);
+			border-block-start: 1px solid var(--features-line);
 			border-block-end: 0;
 		}
 	}

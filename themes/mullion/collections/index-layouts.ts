@@ -4,9 +4,10 @@
  * small line of what, where and when). The archive's own heading, filters and page links come before and after.
  *
  * Two hangs. Plates crop every picture to one landscape shape in two wide columns, for practices whose projects are
- * photographed alike (houses, rooms). Hung on a line keeps every picture at its own proportions in three columns, the
- * pictures standing on a common line so each row's captions read across as one, for photographs and artwork, where
- * cropping changes the work. Each reads the entry through `{ $item: field }`, so a new entry needs only its words and
+ * photographed alike (houses, rooms). Hung on a line keeps every picture at its own proportions, all at one height,
+ * as many to a row as fit, left to right, with one gutter between them and the row's slack at its end (as a wall is
+ * hung), so an upright picture is never left in a half-empty column and each row's captions read across as one: for
+ * photographs and artwork, where cropping changes the work. Each reads the entry through `{ $item: field }`, so a new entry needs only its words and
  * its picture; a caption field the entry leaves empty, and its separator, are left out.
  */
 import { tok } from '@catalogue/dsl';
@@ -17,7 +18,7 @@ import type { ContentBuilder } from '@catalogue/content-dsl';
 type CaptionField = 'place' | 'year' | 'status' | 'availability';
 
 interface Hang {
-  /** Columns on a wide screen; a tablet takes two and a phone one. */
+  /** Columns on a wide screen for plates (a tablet takes two and a phone one); a line hang fits as many as its height allows. */
   columns: number;
   /** A shape every picture is cropped to, or none to keep each picture's own. */
   ratio?: string;
@@ -58,11 +59,16 @@ function field(b: ContentBuilder, id: string, binding: string): string {
   return b.el(id, 'span', { name: binding.replace('field.', ''), when: value, styles: { base: { layout: 'row', columnGap: `${DOT_GAP}em`, minWidth: '0px' } } }, [dot, text]);
 }
 
+/** A line hang's picture height: three landscape pictures to a desktop row, two to a tablet's. */
+const LINE_HEIGHT = { base: '17rem', tablet: '13.5rem' };
+
 /**
- * One entry: its picture, then its title and the caption line, all one link to the entry's page. The entry takes two
- * rows of the list (the picture's and the label's) through a subgrid, so every picture in a row stands on one line
- * and every label starts on the next, however long one title or caption runs; an entry with no picture keeps its
- * label on the labels' line.
+ * One entry: its picture, then its title and the caption line, all one link to the entry's page. As plates, the entry
+ * takes two rows of the list (the picture's and the label's) through a subgrid, so every picture in a row stands on
+ * one line and every label starts on the next, however long one title or caption runs; an entry with no picture keeps
+ * its label on the labels' line. Hung on a line, every picture is one height, so the labels start together without
+ * one, and the entry is as wide as its picture (its label takes no width of its own and wraps to it), never narrower
+ * than 11rem.
  */
 function entry(b: ContentBuilder, hang: Hang): string {
   const picture = b.image('picture', { $item: 'featuredImage' }, {
@@ -71,12 +77,18 @@ function entry(b: ContentBuilder, hang: Hang): string {
     styles: {
       base: hang.ratio
         ? { width: 'fill', aspectRatio: hang.ratio, objectFit: 'cover', objectPosition: '50% 40%', alignSelf: 'end', pointerEvents: 'auto', transition: 'opacity' }
-        : // Its own proportions, no taller than a landscape picture in the row, so an upright one stands narrower
-          // rather than towering over its neighbours and leaving them a void above.
-          { maxWidth: '100%', maxHeight: '20rem', alignSelf: 'end', pointerEvents: 'auto', transition: 'opacity', customCss: 'width: auto; object-fit: contain; justify-self: start' },
+        : // Its own proportions at the row's one height, as wide as that makes it.
+          // Its width is the picture's own, never a share of the entry's (which takes its width from the picture),
+          // up to a 12:5 panorama; a wider one is shown whole inside that, from its start edge.
+          { alignSelf: 'start', pointerEvents: 'auto', transition: 'opacity', customCss: `width: auto; height: ${LINE_HEIGHT.base}; max-width: min(100%, ${LINE_HEIGHT.base} * 2.4); object-fit: contain; object-position: 0% 100%` },
       // One to a row on a phone, an upright picture may be as tall as it needs to fill the column (a 2:3 picture at
       // the phone's measure), so it is not shrunk beside the full-width landscapes above and below it.
-      ...(hang.ratio ? {} : { phone: { maxHeight: '32rem' } }),
+      ...(hang.ratio
+        ? {}
+        : {
+            tablet: { customCss: `height: ${LINE_HEIGHT.tablet}; max-width: min(100%, ${LINE_HEIGHT.tablet} * 2.4)` },
+            phone: { maxHeight: '36rem', customCss: 'height: auto; max-width: 100%' }
+          }),
       'base:groupHover': { opacity: 0.88 }
     }
   });
@@ -106,7 +118,7 @@ function entry(b: ContentBuilder, hang: Hang): string {
     {
       name: 'Label',
       styles: {
-        base: { layout: 'stack', gap: tok('space.2xs'), paddingBlockStart: tok('space.sm'), pointerEvents: 'auto', customCss: 'grid-row: 2' }
+        base: { layout: 'stack', gap: tok('space.2xs'), paddingBlockStart: tok('space.sm'), pointerEvents: 'auto', customCss: hang.ratio ? 'grid-row: 2' : 'width: 0px; min-width: 100%' }
       }
     },
     [title, clip]
@@ -122,10 +134,16 @@ function entry(b: ContentBuilder, hang: Hang): string {
       // The room between entries is the entry's margin, outside the link, so the space between two works is not
       // part of either one's click or focus area; and the pointer takes only the picture and its label, not the paper
       // above a picture shorter than its row (the keyboard still reaches the one link).
-      styles: {
-        base: { pointerEvents: 'none', customCss: 'display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0px; margin-block-end: var(--so-space-3xl)' },
-        phone: { customCss: 'display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0px; margin-block-end: var(--so-space-2xl)' }
-      }
+      styles: hang.ratio
+        ? {
+            base: { pointerEvents: 'none', customCss: 'display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0px; margin-block-end: var(--so-space-3xl)' },
+            phone: { customCss: 'display: grid; grid-template-rows: subgrid; grid-row: span 2; row-gap: 0px; margin-block-end: var(--so-space-2xl)' }
+          }
+        : {
+            base: { pointerEvents: 'none', customCss: `display: flex; flex-direction: column; width: fit-content; min-width: 11rem; max-width: min(100%, ${LINE_HEIGHT.base} * 2.4); margin-block-end: var(--so-space-3xl)` },
+            tablet: { customCss: `max-width: min(100%, ${LINE_HEIGHT.tablet} * 2.4)` },
+            phone: { customCss: 'width: 100%; max-width: 100%; margin-block-end: var(--so-space-2xl)' }
+          }
     },
     [picture, caption]
   );
@@ -145,18 +163,29 @@ function index(b: ContentBuilder, hang: Hang): string[] {
     {
       name: 'Entries list',
       styles: {
-        base: {
-          layout: 'grid',
-          columns: hang.columns,
-          columnGap: tok('space.xl'),
-          // The rows are each entry's picture and label; the room between entries is the entry's own margin.
-          rowGap: '0px',
-          width: 'fill',
-          maxWidth: tok('container.content'),
-          marginInline: 'auto'
-        },
-        ...(hang.columns > 2 ? { tablet: { columns: 2 } } : {}),
-        phone: { columns: 1 }
+        base: hang.ratio
+          ? {
+              layout: 'grid',
+              columns: hang.columns,
+              columnGap: tok('space.xl'),
+              // The rows are each entry's picture and label; the room between entries is the entry's own margin.
+              rowGap: '0px',
+              width: 'fill',
+              maxWidth: tok('container.content'),
+              marginInline: 'auto'
+            }
+          : {
+              layout: 'row',
+              wrap: true,
+              alignItems: 'start',
+              columnGap: tok('space.xl'),
+              rowGap: '0px',
+              width: 'fill',
+              maxWidth: tok('container.content'),
+              marginInline: 'auto'
+            },
+        ...(hang.ratio && hang.columns > 2 ? { tablet: { columns: 2 } } : {}),
+        ...(hang.ratio ? { phone: { columns: 1 } } : {})
       }
     },
     [loop]
@@ -199,7 +228,7 @@ export const WORK_INDEX_LAYOUT = collectionLayout(
   {
     id: 'work-index',
     name: 'Work, hung on a line',
-    description: 'Each project’s picture at its own proportions in three columns, standing on a common line, with its title and a small line of category, place and year under it.',
+    description: 'Each project’s picture at its own proportions, all at one height and as many to a row as fit, with its title and a small line of category, place and year under it.',
     tags: ['work', 'portfolio', 'photography', 'index', 'archive', 'masonry'],
     target: 'archive',
     kind: 'structured'
@@ -211,7 +240,7 @@ export const ARTWORK_INDEX_LAYOUT = collectionLayout(
   {
     id: 'artwork-index',
     name: 'Works, hung on a line',
-    description: 'Each work shown whole at its own proportions in three columns, standing on a common line, with its title and a small line of series, year and availability under it.',
+    description: 'Each work shown whole at its own proportions, all at one height and as many to a row as fit, with its title and a small line of series, year and availability under it.',
     tags: ['artwork', 'artist', 'illustration', 'index', 'archive', 'series'],
     target: 'archive',
     kind: 'structured'

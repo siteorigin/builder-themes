@@ -256,7 +256,7 @@
 		--search-field: var(--so-color-surface);
 		--search-rule: color-mix(in srgb, currentColor 20%, transparent);
 		/* The box's edge is not a hairline: 3:1 against the field and the section (WCAG 1.4.11). */
-		--search-edge: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		--search-edge: color-mix(in srgb, var(--so-color-text) 60%, transparent);
 		--search-edge-hover: color-mix(in srgb, var(--so-color-text) 80%, transparent);
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);

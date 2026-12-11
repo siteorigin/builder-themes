@@ -36,10 +36,14 @@
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_editing,
 		class: className = ''
 	} = $props();
 
 	const uid = $props.id();
+	// A picture not chosen yet holds its place while the page is edited; on the site it is left out (with its caption),
+	// so the rest pair among themselves and a gallery with none draws nothing.
+	const shown = $derived((Array.isArray(images) ? images : []).filter((item) => so_editing === true || has(item?.image)));
 	const settle = $derived(imageEntrance === 'settle');
 	// Whether a picture is upright, from the dimensions the runtime gives it; unknown counts as not.
 	const tall = (image) => Number(image?.height) > Number(image?.width) && Number(image?.width) > 0;
@@ -51,7 +55,7 @@
 	// Two pictures pair only while each keeps at least 28% of the row (a portrait beside a panorama would shrink to a
 	// sliver): otherwise the first becomes a plate and the second tries the next.
 	const rows = $derived.by(() => {
-		const list = Array.isArray(images) ? images : [];
+		const list = shown;
 		const out = new Map();
 		const own = (item) => ratio(item?.image) ?? 3 / 2;
 		const shareOf = (a, b) => own(a) / (own(a) + own(b));
@@ -65,7 +69,7 @@
 		while (i < list.length) {
 			if (i + 1 < list.length && pairs(list[i], list[i + 1])) {
 				const share = shareOf(list[i], list[i + 1]);
-				out.set(list[i].id, { pair: true, share });
+				out.set(list[i].id, { pair: true, share, opens: true });
 				out.set(list[i + 1].id, { pair: true, share: 1 - share });
 				i += 2;
 			} else {
@@ -89,6 +93,7 @@
 	);
 </script>
 
+{#if hasIntro || has(shown) || so_editing === true}
 <section
 	class={[
 		'gallery',
@@ -111,13 +116,13 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['gallery__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(images)}
+		{#if has(shown)}
 			<ul class={['gallery__grid', so_o?.grid]}>
-				{#each images as item (item.id)}
+				{#each shown as item (item.id)}
 					{@const row = sequence ? rows.get(item.id) : undefined}
 					<!-- In a sequence each picture is a plate or one of a pair; a pair's share of the row and shown ratio ride along. -->
 					<li
-						class={['gallery__item', tall(item.image) && 'gallery__item--tall', row && (row.pair ? 'gallery__item--pair' : 'gallery__item--plate')]}
+						class={['gallery__item', tall(item.image) && 'gallery__item--tall', row && (row.pair ? 'gallery__item--pair' : 'gallery__item--plate'), row?.opens && 'gallery__item--opens']}
 						style:--gallery-own={ratio(item.image)}
 						style:--gallery-share={row?.pair ? row.share : undefined}
 					>
@@ -140,6 +145,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* Each tone paints its own ground from the core tokens, at no specificity. */
@@ -255,10 +261,12 @@
 		width: min(100%, calc(min(80vh, 52rem) * var(--gallery-own, 1)));
 		max-height: min(80vh, 52rem);
 	}
-	/* An upright plate (one with no partner) stands in the middle of its row, its caption under it, as a work hangs
-	   in its bay, rather than at the start edge with the rest of the row left empty. */
+	/* An upright plate (one with no partner) stands in the middle of its row, as a work hangs in its bay, rather than
+	   at the start edge with the rest of the row left empty; its caption starts at the picture's edge, as every other
+	   caption does, and wraps to its width. */
 	:where(.gallery--layout-sequence .gallery__item--plate.gallery__item--tall) .gallery__figure {
-		align-items: center;
+		width: min(100%, calc(min(80vh, 52rem) * var(--gallery-own, 1)));
+		margin-inline: auto;
 	}
 	/* The link or button around such a picture is as wide as the picture (a long caption wraps inside it), so its
 	   badge sits on the picture's corner. */
@@ -293,7 +301,7 @@
 
 	/* A picture that opens or links lowers its tone under a pointer; nothing moves. */
 	@media (hover: hover) {
-		:where(.gallery__item > :global(a):hover) :global(.gallery__image) {
+		:where(.gallery__item > :global(:is(a, button)):hover) :global(.gallery__image) {
 			filter: brightness(0.92);
 		}
 	}
@@ -359,6 +367,8 @@
 			grid-column: 1 / span 7;
 		}
 		:where(.gallery--layout-staggered) .gallery__item:where(:nth-child(4n + 2)) {
+			/* Square, so it stands clearly shorter than the 3:2 picture beside it rather than nearly level with it. */
+			--gallery-ratio: 1 / 1;
 			grid-column: 9 / span 4;
 		}
 		:where(.gallery--layout-staggered) .gallery__item:where(:nth-child(4n + 3)) {
@@ -386,6 +396,21 @@
 		   8rem, while the next picture never fits on their line. */
 		:where(.gallery--layout-sequence) .gallery__item:where(.gallery__item--pair) {
 			flex: var(--gallery-share, 0.5) 1 calc((100% - 8rem) * var(--gallery-share, 0.5));
+		}
+		/* A pair of upright pictures is held to the screen's height, as an upright plate is: each picture is no wider
+		   than its ratio makes it at that height, so both stop at the same height, while the pair still fills its row
+		   (nothing from the next row can come up beside it). The two close up to the gutter between them, as facing
+		   pages do, their captions at their own edges. */
+		:where(.gallery--layout-sequence .gallery__item--pair) .gallery__figure,
+		:where(.gallery--layout-sequence .gallery__item--pair) > :global(.so-action--image) {
+			width: min(100%, calc(min(80vh, 52rem) * var(--gallery-own, 10)));
+		}
+		:where(.gallery--layout-sequence .gallery__item--pair) > :global(.so-action--image) {
+			display: block;
+		}
+		:where(.gallery--layout-sequence .gallery__item--opens) .gallery__figure,
+		:where(.gallery--layout-sequence .gallery__item--opens) > :global(.so-action--image) {
+			margin-inline-start: auto;
 		}
 	}
 </style>

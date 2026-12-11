@@ -3,7 +3,8 @@
 	 * Content with image: one large picture with its caption under it, and narrow text in the margin beside it (from
 	 * tablet up; stacked below): an eyebrow, a heading, rich text, a ruled list of points and up to two actions. With
 	 * Image last the picture sits at the end and the text at the start. How many of the twelve columns the picture
-	 * takes is the Container's split.
+	 * takes is the Container's split. With no picture chosen, the empty plate shows only while the page is edited; on
+	 * the site the text stands alone at its own measure.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -32,8 +33,11 @@
 		so_appear = undefined,
 		so_stagger = undefined,
 		so_eager = false,
+		so_editing,
 		class: className = ''
 	} = $props();
+
+	const hasPlate = $derived(has(image) || so_editing === true);
 </script>
 
 {#snippet picture()}
@@ -48,7 +52,7 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
-		{#if variant_layout !== 'media-end'}{@render picture()}{/if}
+		{#if hasPlate && variant_layout !== 'media-end'}{@render picture()}{/if}
 		<div class={['media__content', so_o?.content]}>
 			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
 			{#if has(heading)}
@@ -76,7 +80,7 @@
 				</div>
 			{/if}
 		</div>
-		{#if variant_layout === 'media-end'}{@render picture()}{/if}
+		{#if hasPlate && variant_layout === 'media-end'}{@render picture()}{/if}
 	</div>
 </section>
 
@@ -114,8 +118,10 @@
 		margin-inline: auto;
 	}
 
-	/* The picture sits in a fixed slot, with its caption under it in the small muted text. */
+	/* The picture sits in a fixed slot, with its caption under it in the small muted text. Stacked, it always comes
+	   first, Image last included, so a phone leads with the picture as every other section does. */
 	.media__frame {
+		order: -1;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
@@ -142,18 +148,20 @@
 		opacity: 0.78;
 	}
 
-	/* The text, from a hairline at its start. */
+	/* The text, from a hairline at its start that runs the width of its columns; the words keep a reading measure. */
 	.media__content {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
 		min-width: 0;
-		max-width: 52ch;
 		padding-block-start: var(--so-space-lg);
 		border-block-start: 1px solid var(--so-color-border);
 	}
 	:where(.media--tone-inverse) .media__content {
 		border-color: color-mix(in srgb, currentColor 24%, transparent);
+	}
+	.media__content > :global(*) {
+		max-width: 52ch;
 	}
 	.media__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -174,6 +182,8 @@
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
+		/* A heading keeps a heading's measure, so with no picture beside it it does not run across the page. */
+		max-width: 24ch;
 	}
 	/* The body is reading prose, in the page's ink; the quiet ink is for captions and labels. */
 	:where(.media__content) :global(.media__body) {
@@ -246,6 +256,10 @@
 		}
 		:where(.media--layout-media-end .media__inner > .media__frame) {
 			grid-column: calc(13 - var(--media-span)) / -1;
+		}
+		/* Text with no picture keeps its measure from the start of the grid. */
+		:where(.media__inner:not(:has(> .media__frame)) > .media__content) {
+			grid-column: 1 / -1;
 		}
 	}
 	@media (min-width: 1024px) {

@@ -69,7 +69,7 @@ const ALL_PANELS = (root = '') => {
   return `  ${r}.so-tablist:not(#so-print) { display: none !important; }
   ${r}[role='tabpanel'][data-tab-label]:not([data-tab-label=''])::before {
     content: attr(data-tab-label); display: block; grid-column: 1 / -1; flex-basis: 100%;
-    margin-block-end: 0.5em; font-weight: 600;
+    margin-block-end: 0.5em; font-weight: 500;
   }
   ${r}[role='tabpanel'] + [role='tabpanel'] { margin-block-start: 1.5em; }`;
 };
@@ -126,7 +126,7 @@ p { text-wrap: pretty; }
   ${TEXT_STYLES.map((t) => `--so-text-${t}-tracking: 0;`).join(' ')}
 }
 :root:dir(rtl) { ${TEXT_STYLES.map((t) => `--so-text-${t}-transform: none;`).join(' ')} }
-:root:is(:dir(rtl), :lang(zh), :lang(ja), :lang(ko)) { --so-text-eyebrow-size: 0.8125rem; }
+:root:is(:dir(rtl), :lang(zh), :lang(ja), :lang(ko)) { --so-text-eyebrow-size: 0.875rem; }
 /* Headings in Chinese, Japanese and Korean break only where a line may; Korean keeps its words whole. */
 :is(:lang(zh), :lang(ja), :lang(ko)) :is(h1, h2, h3, h4, h5, h6) { line-break: strict; }
 :lang(ko) :is(h1, h2, h3, h4, h5, h6, p) { word-break: keep-all; }
@@ -176,7 +176,7 @@ ${SURFACES}
 .so-rich--number { padding-inline-start: 1.5em; list-style: decimal; display: grid; gap: 0.65em; }
 .so-rich--number > * + * { margin-top: 0; }
 
-.so-link { color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-btn-bg, none); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
+.so-link { color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-btn-bg, none); text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 70%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 /* A text link answers the pointer with a fuller, thicker underline, scaled with the text it sits in. */
 :is(a, button).so-link:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 
@@ -251,15 +251,15 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-carousel__status { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 .so-carousel__step {
   display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border-radius: var(--so-radius-sm);
-  border: 1px solid color-mix(in srgb, currentColor 28%, transparent); background: none; color: var(--so-surface-ink, currentColor);
+  border: 1px solid color-mix(in srgb, currentColor 52%, transparent); background: none; color: var(--so-surface-ink, currentColor);
   transition: border-color 160ms ease, background-color 160ms ease;
 }
 .so-carousel__step:not([aria-disabled='true']):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent); }
 
 /* A collection index's search and filters (drawn by the Builder): their search field, Clear all and Show more take a
-   control's edge, the text at 55% as the contact form's fields do, rather than the hairline every rule on the site is
+   control's edge, the text at 60% as the contact form's fields do, rather than the hairline every rule on the site is
    drawn in, so the field can be found at rest. */
-.so-browse, .so-browse__more-band { --so-border-default: 1px solid color-mix(in srgb, var(--so-color-text) 55%, transparent); }
+.so-browse, .so-browse__more-band { --so-border-default: 1px solid color-mix(in srgb, var(--so-color-text) 60%, transparent); }
 /* On a phone the index's heading band is drawn tighter (48px around it, 24 between the heading and the filters), so the
    first work comes up into the first screen. Only the band's own spacing reads these two; its filters use smaller steps. */
 @media (max-width: 767.98px) {
@@ -271,7 +271,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: var(--so-space-lg); }
 .so-filter__pill {
   display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.35em 0.95em; border-radius: var(--so-radius-sm);
-  border: 1px solid color-mix(in srgb, currentColor 28%, transparent); background: none; color: inherit; font: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 52%, transparent); background: none; color: inherit; font: inherit;
   font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); cursor: pointer;
   transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
 }

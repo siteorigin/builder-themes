@@ -53,7 +53,7 @@ export const MULLION_TOKENS: TokenDef[] = [
     id: 'text.h4',
     label: 'Heading 4',
     group: 'text',
-    value: { family: 'inherit', size: '1.05em', lineHeight: 'inherit', weight: 600, tracking: 'inherit', transform: 'inherit' }
+    value: { family: 'inherit', size: '1.05em', lineHeight: 'inherit', weight: 500, tracking: 'inherit', transform: 'inherit' }
   },
   { id: 'text.lead', label: 'Lead', group: 'text', value: { family: body, size: 'clamp(1.0625rem, 1rem + 0.2vw, 1.25rem)', lineHeight: '1.55', weight: 400, tracking: '-0.005em' } },
   { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: '1.0625rem', lineHeight: '1.65', weight: 400, tracking: '0em' } },

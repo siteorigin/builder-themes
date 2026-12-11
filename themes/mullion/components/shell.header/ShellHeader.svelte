@@ -733,8 +733,9 @@
 		overflow-wrap: anywhere;
 	}
 	@media (hover: hover) {
+		/* Mixed from the ink, so it shows on every ground the header takes (the subtle one is surface-alt itself). */
 		:where(.so-header__sub) :global(.so-header__link:where(:hover)) {
-			background: var(--so-color-surface-alt);
+			background: color-mix(in srgb, currentColor 6%, transparent);
 		}
 		:where(.so-header--surface-inverse .so-header__sub) :global(.so-header__link:where(:hover)) {
 			background: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
@@ -890,8 +891,11 @@
 			align-self: start;
 			margin-block-start: var(--so-space-lg);
 			margin-inline: 0;
-			padding-inline: 0;
 			font-size: var(--so-text-h3-size);
+		}
+		/* A text action sits flush with the menu's links; a filled or outlined one keeps its own padding. */
+		:where(.so-header__nav) :global(.so-header__cta:where(:not(.so-btn--primary, .so-btn--secondary))) {
+			padding-inline: 0;
 		}
 		:where(.so-header__nav) :global(.so-header__cta:where(.so-btn--primary, .so-btn--secondary)) {
 			align-self: stretch;

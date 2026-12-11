@@ -202,13 +202,14 @@
 		height: 0.5rem;
 		background: var(--so-color-accent);
 	}
+	/* What the service is, read as prose: the body text, in the quiet ink. The small text is kept for labels. */
 	.pricing__description {
-		max-width: 30em;
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
+		max-width: 34em;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
 		color: var(--pricing-muted);
 	}
 
@@ -243,13 +244,14 @@
 		word-break: auto-phrase;
 	}
 
+	/* What it includes is read item by item, so it is set in the body text too. */
 	:where(.pricing__plan) :global(.pricing__features) {
 		min-width: 0;
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
 	}
 
 	.pricing__actions {
@@ -300,6 +302,10 @@
 			grid-column: 2;
 			grid-row: 2;
 			align-items: end;
+		}
+		/* A text action's label that wraps lines up on the end edge too, under the price. */
+		:where(.pricing__actions) :global(.pricing__action:where(.so-btn--text)) {
+			text-align: end;
 		}
 	}
 

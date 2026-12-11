@@ -2,7 +2,8 @@
 	/**
 	 * Key facts: the details a project page opens with (place, year, status, role) as a description list in ruled
 	 * rows, the label in the quiet ink at the start and its value beside it. A value links somewhere when it has a
-	 * link and shows a dash when it is empty. Layouts: labels beside values, labels above values, pairs in columns, or
+	 * link. A row with no value is left out on the page (while the page is edited it shows a dash, to be filled), and
+	 * with no rows left the block draws nothing. Layouts: labels beside values, labels above values, pairs in columns, or
  * compact rows (a narrow label column beside the value at every width, tight rows: the facts under a project's title).
 	 * It sits in whatever column it is placed in and answers to that column's width, not the screen's.
 	 */
@@ -21,19 +22,22 @@
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_editing,
 		class: className = ''
 	} = $props();
+
+	const rows = $derived(so_editing === true ? items : (items ?? []).filter((item) => has(item.value)));
 </script>
 
 <!-- With no rows there is nothing to title: the block draws nothing rather than a heading over an empty rule. -->
-{#if has(items)}
+{#if has(rows)}
 <div class={['facts', `facts--tone-${variant_tone}`, `facts--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if has(heading)}
 		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
-	{#if has(items)}
+	{#if has(rows)}
 		<dl class="facts__list">
-			{#each items as item (item.id)}
+			{#each rows as item (item.id)}
 				<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
 					<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
 					<!-- A value runs the way its own words do (dir="auto"): on a right-to-left page "09:00–17:00" or a phone number
@@ -65,6 +69,15 @@
 		--facts-quiet: color-mix(in srgb, currentColor 70%, transparent);
 		--facts-line: color-mix(in srgb, currentColor 14%, transparent);
 		--facts-rule: currentColor;
+	}
+	/* On the ground it sits on (no tone of its own) the facts paint nothing, so they keep that ground's ink for links and
+	   focus rings: a facts list in a dark band keeps the band's light ink rather than the page's. */
+	.facts:where(.facts--tone-default) {
+		--so-surface-ink: inherit;
+		--so-surface-ink-text: inherit;
+		--so-surface-ink-hover: inherit;
+		--so-surface-ink-secondary: inherit;
+		--so-surface-ink-secondary-edge: inherit;
 	}
 	/* A ground of its own gets room inside it; on the page's ground the facts hang from the rule alone. */
 	.facts:where(.facts--tone-muted) {
@@ -115,6 +128,9 @@
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--facts-quiet);
+		/* A long label (Commissioned by) breaks between its words in a narrow column, and inside one only when it must. */
+		overflow-wrap: break-word;
+		hyphens: auto;
 	}
 	.facts__value {
 		min-width: 0;
@@ -149,10 +165,15 @@
 	   short block beside or under its title instead of pushing the first picture down. Long values wrap in place. */
 	:where(.facts--layout-compact) .facts__row {
 		display: grid;
-		grid-template-columns: minmax(0, 4.75rem) minmax(0, 1fr);
+		grid-template-columns: minmax(0, 5.5rem) minmax(0, 1fr);
 		column-gap: var(--so-space-md);
 		align-items: baseline;
 		padding-block: var(--so-space-2xs);
+	}
+	/* Compact rows are tighter than a fingertip, so a linked value takes its full 44px and its row grows to hold it,
+	   rather than two links' targets overlapping. */
+	:where(.facts--layout-compact .facts__value) :global(.so-link) {
+		margin-block: 0;
 	}
 	@container facts (min-width: 30rem) {
 		:where(.facts--layout-compact) .facts__row {

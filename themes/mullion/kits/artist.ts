@@ -171,7 +171,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
           linkLabel: ''
         }, {
           // A portrait is upright, so it is shown upright and uncut, the picture and the copy in equal halves.
-          overrides: { container: { base: { 'var:pictureShare': 6 } }, media: { base: { aspectRatio: '4/5' } } }
+          overrides: { container: { base: { 'var:pictureShare': 5 } }, media: { base: { aspectRatio: '4/5' } } }
         }),
         b.place('media.gallery', {
           eyebrow: '',

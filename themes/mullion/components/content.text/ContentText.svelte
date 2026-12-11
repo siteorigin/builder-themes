@@ -2,7 +2,9 @@
 	/**
 	 * Text section: a short caption and heading in the margin rail, the text beside it in a reading column. The
 	 * stacked layout puts the same column under the heading, still on the start edge. Without a heading the text keeps
-	 * its column, so it lines up with the sections around it.
+	 * its column, so it lines up with the sections around it. With nothing to say (no caption, heading or text) the
+	 * section draws nothing on the page, so an entry's note left empty leaves no band; while the page is edited it
+	 * stays, to be filled.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoRichText from '../runtime/RichText.svelte';
@@ -19,10 +21,12 @@
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_editing,
 		class: className = ''
 	} = $props();
 </script>
 
+{#if has(eyebrow) || has(heading) || has(body) || so_editing === true}
 <section
 	class={['text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -43,6 +47,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 <style>
 	/* In a column of Mullion's split the split owns the band, and sets --nested-band to 0 so this section adds none. */
 	.text {
