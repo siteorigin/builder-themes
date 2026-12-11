@@ -337,8 +337,7 @@
 			"styleControls": [
 				"columns",
 				"gridAutoFlow",
-				"gridAutoRows",
-				"gap"
+				"gridAutoRows"
 			]
 		},
 		"card": {

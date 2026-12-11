@@ -195,7 +195,7 @@
 			"nodeId": "row",
 			"label": "Logo row",
 			"styleControls": [
-				"gap",
+				"rowGap",
 				"justify"
 			]
 		},

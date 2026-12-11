@@ -477,8 +477,7 @@
 			"styleControls": [
 				"columns",
 				"gridAutoFlow",
-				"gridAutoRows",
-				"gap"
+				"gridAutoRows"
 			]
 		},
 		"plan": {
