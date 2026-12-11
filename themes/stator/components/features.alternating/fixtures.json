@@ -1,0 +1,703 @@
+{
+	"with-links": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Plan",
+					"title": "Break a project into tasks and give each one an owner",
+					"text": "Start from a template or a blank plan. Add tasks, set dates and name one owner for each, so the plan says who is doing what.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Read about plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Review",
+					"title": "Ask for a review without leaving the task",
+					"text": "Request a review from a teammate and they are notified. Comments, changes and the approval stay on the task.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "Review workflow",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/review"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Report",
+					"title": "Share where the plan stands",
+					"text": "Send a read-only link to a plan, or export it as a CSV. What they see is the same data your team works from.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Sharing and export",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/share"
+					}
+				}
+			]
+		}
+	},
+	"square": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Plan",
+					"title": "Break a project into tasks and give each one an owner",
+					"text": "Start from a template or a blank plan. Add tasks, set dates and name one owner for each, so the plan says who is doing what.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Read about plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Review",
+					"title": "Ask for a review without leaving the task",
+					"text": "Request a review from a teammate and they are notified. Comments, changes and the approval stay on the task.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "Review workflow",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/review"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Report",
+					"title": "Share where the plan stands",
+					"text": "Send a read-only link to a plan, or export it as a CSV. What they see is the same data your team works from.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Sharing and export",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/share"
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "square"
+		}
+	},
+	"wide": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Plan",
+					"title": "Break a project into tasks and give each one an owner",
+					"text": "Start from a template or a blank plan. Add tasks, set dates and name one owner for each, so the plan says who is doing what.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Read about plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Review",
+					"title": "Ask for a review without leaving the task",
+					"text": "Request a review from a teammate and they are notified. Comments, changes and the approval stay on the task.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "Review workflow",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/review"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Report",
+					"title": "Share where the plan stands",
+					"text": "Send a read-only link to a plan, or export it as a CSV. What they see is the same data your team works from.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Sharing and export",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/share"
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "wide"
+		}
+	},
+	"dark": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Plan",
+					"title": "Break a project into tasks and give each one an owner",
+					"text": "Start from a template or a blank plan. Add tasks, set dates and name one owner for each, so the plan says who is doing what.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Read about plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Review",
+					"title": "Ask for a review without leaving the task",
+					"text": "Request a review from a teammate and they are notified. Comments, changes and the approval stay on the task.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "Review workflow",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/review"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Report",
+					"title": "Share where the plan stands",
+					"text": "Send a read-only link to a plan, or export it as a CSV. What they see is the same data your team works from.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Sharing and export",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/share"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"soft": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Plan",
+					"title": "Break a project into tasks and give each one an owner",
+					"text": "Start from a template or a blank plan. Add tasks, set dates and name one owner for each, so the plan says who is doing what.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Read about plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Review",
+					"title": "Ask for a review without leaving the task",
+					"text": "Request a review from a teammate and they are notified. Comments, changes and the approval stay on the task.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "Review workflow",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/review"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Report",
+					"title": "Share where the plan stands",
+					"text": "Send a read-only link to a plan, or export it as a CSV. What they see is the same data your team works from.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Sharing and export",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/share"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"split-narrow-copy": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Plan",
+					"title": "Break a project into tasks and give each one an owner",
+					"text": "Start from a template or a blank plan. Add tasks, set dates and name one owner for each, so the plan says who is doing what.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Read about plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Review",
+					"title": "Ask for a review without leaving the task",
+					"text": "Request a review from a teammate and they are notified. Comments, changes and the approval stay on the task.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "Review workflow",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/review"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Report",
+					"title": "Share where the plan stands",
+					"text": "Send a read-only link to a plan, or export it as a CSV. What they see is the same data your team works from.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Sharing and export",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/share"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"rows": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"split-wide-copy": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Plan",
+					"title": "Break a project into tasks and give each one an owner",
+					"text": "Start from a template or a blank plan. Add tasks, set dates and name one owner for each, so the plan says who is doing what.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Read about plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Review",
+					"title": "Ask for a review without leaving the task",
+					"text": "Request a review from a teammate and they are notified. Comments, changes and the approval stay on the task.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "Review workflow",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/review"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Report",
+					"title": "Share where the plan stands",
+					"text": "Send a read-only link to a plan, or export it as a CSV. What they see is the same data your team works from.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Sharing and export",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/share"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"rows": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it before the first row",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability wrap as they should.",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Plan",
+					"title": "A row title long enough to wrap onto a second and a third line beside its frame at desktop",
+					"text": "A longer description that runs to four or five sentences, to show how a row holds more words than the defaults give. The frame stays centred against the copy and the related link keeps its place at the foot of the words. A longer description that runs to four or five sentences, to show how a row holds more words than the defaults give. The frame stays centred against the copy and the related link keeps its place at the foot of the words. ",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Read about plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Review",
+					"title": "Ask for a review without leaving the task",
+					"text": "Request a review from a teammate and they are notified. Comments, changes and the approval stay on the task.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "Review workflow",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/review"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Report",
+					"title": "Share where the plan stands",
+					"text": "Send a read-only link to a plan, or export it as a CSV. What they see is the same data your team works from.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Sharing and export",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/share"
+					}
+				}
+			]
+		}
+	},
+	"one-row": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Plan",
+					"title": "Break a project into tasks and give each one an owner",
+					"text": "Start from a template or a blank plan. Add tasks, set dates and name one owner for each, so the plan says who is doing what.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Read about plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				}
+			]
+		}
+	},
+	"no-eyebrow-no-link": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "",
+					"title": "Break a project into tasks and give each one an owner",
+					"text": "Start from a template or a blank plan. Add tasks, set dates and name one owner for each, so the plan says who is doing what.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "",
+					"title": "Ask for a review without leaving the task",
+					"text": "Request a review from a teammate and they are notified. Comments, changes and the approval stay on the task.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/review"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "",
+					"title": "Share where the plan stands",
+					"text": "Send a read-only link to a plan, or export it as a CSV. What they see is the same data your team works from.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/share"
+					}
+				}
+			]
+		}
+	},
+	"six-rows": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Plan",
+					"title": "Break a project into tasks and give each one an owner",
+					"text": "Start from a template or a blank plan. Add tasks, set dates and name one owner for each, so the plan says who is doing what.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Read about plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Review",
+					"title": "Ask for a review without leaving the task",
+					"text": "Request a review from a teammate and they are notified. Comments, changes and the approval stay on the task.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "Review workflow",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/review"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Report",
+					"title": "Share where the plan stands",
+					"text": "Send a read-only link to a plan, or export it as a CSV. What they see is the same data your team works from.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Sharing and export",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/share"
+					}
+				},
+				{
+					"id": "item-4",
+					"eyebrow": "Plan",
+					"title": "Break a project into tasks and give each one an owner",
+					"text": "Start from a template or a blank plan. Add tasks, set dates and name one owner for each, so the plan says who is doing what.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "Read about plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-5",
+					"eyebrow": "Review",
+					"title": "Ask for a review without leaving the task",
+					"text": "Request a review from a teammate and they are notified. Comments, changes and the approval stay on the task.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Review workflow",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/review"
+					}
+				},
+				{
+					"id": "item-6",
+					"eyebrow": "Report",
+					"title": "Share where the plan stands",
+					"text": "Send a read-only link to a plan, or export it as a CSV. What they see is the same data your team works from.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "Sharing and export",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/share"
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"items": []
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "كيف يعمل",
+			"heading": "من أول مهمة إلى المراجعة الأخيرة",
+			"lead": "ثلاث طرق عرض للخطة نفسها.",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "خطة",
+					"title": "قسم المشروع إلى مهام",
+					"text": "وصف قصير لهذه الميزة ولمن تناسبها.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "مراجعة",
+					"title": "اطلب مراجعة",
+					"text": "وصف قصير لهذه الميزة ولمن تناسبها.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/review"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "تقرير",
+					"title": "شارك الحالة",
+					"text": "وصف قصير لهذه الميزة ولمن تناسبها.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/share"
+					}
+				}
+			]
+		}
+	}
+}

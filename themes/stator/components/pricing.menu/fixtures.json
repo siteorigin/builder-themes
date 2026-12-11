@@ -1,0 +1,372 @@
+{
+	"one-group": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "",
+					"name": "Extra storage",
+					"price": "$4",
+					"description": "Per 100 GB, per month. More room for files attached to tasks and comments.",
+					"tags": "Monthly"
+				},
+				{
+					"id": "item-2",
+					"category": "",
+					"name": "Advanced reports",
+					"price": "$6",
+					"description": "Per member, per month. Workload and delivery reports you can schedule and share.",
+					"tags": "Monthly"
+				},
+				{
+					"id": "item-3",
+					"category": "",
+					"name": "Priority support",
+					"price": "$25",
+					"description": "Per workspace, per month. A named contact and replies within one working day.",
+					"tags": "Monthly"
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Add-ons",
+					"name": "Extra storage",
+					"price": "$4",
+					"description": "Per 100 GB, per month. More room for files attached to tasks and comments.",
+					"tags": "Monthly"
+				}
+			]
+		}
+	},
+	"no-prices": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Add-ons",
+					"name": "Extra storage",
+					"price": "",
+					"description": "Per 100 GB, per month. More room for files attached to tasks and comments.",
+					"tags": "Monthly"
+				},
+				{
+					"id": "item-2",
+					"category": "Add-ons",
+					"name": "Advanced reports",
+					"price": "",
+					"description": "Per member, per month. Workload and delivery reports you can schedule and share.",
+					"tags": "Monthly"
+				},
+				{
+					"id": "item-3",
+					"category": "Add-ons",
+					"name": "Priority support",
+					"price": "",
+					"description": "Per workspace, per month. A named contact and replies within one working day.",
+					"tags": "Monthly"
+				},
+				{
+					"id": "item-4",
+					"category": "Services",
+					"name": "Onboarding workshop",
+					"price": "",
+					"description": "One session for up to ten people, run over video, with your own projects set up.",
+					"tags": "90 min, Remote"
+				},
+				{
+					"id": "item-5",
+					"category": "Services",
+					"name": "Workspace migration",
+					"price": "",
+					"description": "One-off. We move projects, tasks and attachments from another tool.",
+					"tags": "Quoted"
+				},
+				{
+					"id": "item-6",
+					"category": "Services",
+					"name": "Custom training",
+					"price": "",
+					"description": "Sessions for a team or a department, planned with you.",
+					"tags": ""
+				}
+			]
+		}
+	},
+	"many-items": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Group 1",
+					"name": "Item number 1",
+					"price": "$5",
+					"description": "A short line describing item 1.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-2",
+					"category": "Group 1",
+					"name": "Item number 2",
+					"price": "$10",
+					"description": "A short line describing item 2.",
+					"tags": ""
+				},
+				{
+					"id": "item-3",
+					"category": "Group 1",
+					"name": "Item number 3",
+					"price": "$15",
+					"description": "A short line describing item 3.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-4",
+					"category": "Group 1",
+					"name": "Item number 4",
+					"price": "$20",
+					"description": "A short line describing item 4.",
+					"tags": ""
+				},
+				{
+					"id": "item-5",
+					"category": "Group 1",
+					"name": "Item number 5",
+					"price": "$25",
+					"description": "A short line describing item 5.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-6",
+					"category": "Group 2",
+					"name": "Item number 6",
+					"price": "$30",
+					"description": "A short line describing item 6.",
+					"tags": ""
+				},
+				{
+					"id": "item-7",
+					"category": "Group 2",
+					"name": "Item number 7",
+					"price": "$35",
+					"description": "A short line describing item 7.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-8",
+					"category": "Group 2",
+					"name": "Item number 8",
+					"price": "$40",
+					"description": "A short line describing item 8.",
+					"tags": ""
+				},
+				{
+					"id": "item-9",
+					"category": "Group 2",
+					"name": "Item number 9",
+					"price": "$45",
+					"description": "A short line describing item 9.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-10",
+					"category": "Group 2",
+					"name": "Item number 10",
+					"price": "$50",
+					"description": "A short line describing item 10.",
+					"tags": ""
+				},
+				{
+					"id": "item-11",
+					"category": "Group 2",
+					"name": "Item number 11",
+					"price": "$55",
+					"description": "A short line describing item 11.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-12",
+					"category": "Group 3",
+					"name": "Item number 12",
+					"price": "$60",
+					"description": "A short line describing item 12.",
+					"tags": ""
+				},
+				{
+					"id": "item-13",
+					"category": "Group 3",
+					"name": "Item number 13",
+					"price": "$65",
+					"description": "A short line describing item 13.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-14",
+					"category": "Group 3",
+					"name": "Item number 14",
+					"price": "$70",
+					"description": "A short line describing item 14.",
+					"tags": ""
+				},
+				{
+					"id": "item-15",
+					"category": "Group 3",
+					"name": "Item number 15",
+					"price": "$75",
+					"description": "A short line describing item 15.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-16",
+					"category": "Group 3",
+					"name": "Item number 16",
+					"price": "$80",
+					"description": "A short line describing item 16.",
+					"tags": ""
+				},
+				{
+					"id": "item-17",
+					"category": "Group 3",
+					"name": "Item number 17",
+					"price": "$85",
+					"description": "A short line describing item 17.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-18",
+					"category": "Group 4",
+					"name": "Item number 18",
+					"price": "$90",
+					"description": "A short line describing item 18.",
+					"tags": ""
+				},
+				{
+					"id": "item-19",
+					"category": "Group 4",
+					"name": "Item number 19",
+					"price": "$95",
+					"description": "A short line describing item 19.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-20",
+					"category": "Group 4",
+					"name": "Item number 20",
+					"price": "$100",
+					"description": "A short line describing item 20.",
+					"tags": ""
+				},
+				{
+					"id": "item-21",
+					"category": "Group 4",
+					"name": "Item number 21",
+					"price": "$105",
+					"description": "A short line describing item 21.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-22",
+					"category": "Group 4",
+					"name": "Item number 22",
+					"price": "$110",
+					"description": "A short line describing item 22.",
+					"tags": ""
+				},
+				{
+					"id": "item-23",
+					"category": "Group 4",
+					"name": "Item number 23",
+					"price": "$115",
+					"description": "A short line describing item 23.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-24",
+					"category": "Group 5",
+					"name": "Item number 24",
+					"price": "$120",
+					"description": "A short line describing item 24.",
+					"tags": ""
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Add-ons and services, itemised",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"note": "A longer note under the list that runs onto a second and third line on a phone, to show how it wraps beneath the last row of the last category.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "A category with a rather long name that wraps in the rail",
+					"name": "A much longer item name that runs over two or three lines on a phone, to show how a row holds it",
+					"price": "From $12,500",
+					"description": "A longer description that runs to two or three sentences, so the row grows and the price keeps its place at the end of the first line.",
+					"tags": "Badge one, a longer badge, 45 min, Remote, Quoted, Annual"
+				},
+				{
+					"id": "item-2",
+					"category": "A category with a rather long name that wraps in the rail",
+					"name": "Short",
+					"price": "$9",
+					"description": "Short.",
+					"tags": ""
+				},
+				{
+					"id": "item-3",
+					"category": "Services",
+					"name": "Workspace migration",
+					"price": "By quote",
+					"description": "One-off.",
+					"tags": ""
+				}
+			]
+		}
+	},
+	"columns": {
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "إضافات وخدمات",
+			"heading": "إضافات بأسعار منفصلة",
+			"lead": "إضافات اختيارية وخدمات لمرة واحدة.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "إضافات",
+					"name": "مساحة تخزين إضافية",
+					"price": "$4",
+					"description": "لكل 100 جيجابايت شهريًا.",
+					"tags": "شهريًا"
+				},
+				{
+					"id": "item-2",
+					"category": "إضافات",
+					"name": "تقارير متقدمة",
+					"price": "$6",
+					"description": "لكل عضو شهريًا.",
+					"tags": ""
+				},
+				{
+					"id": "item-3",
+					"category": "خدمات",
+					"name": "ورشة تعريفية",
+					"price": "$450",
+					"description": "جلسة واحدة لما يصل إلى عشرة أشخاص.",
+					"tags": "90 دقيقة"
+				}
+			],
+			"note": "المبالغ غير شاملة للضريبة."
+		}
+	}
+}

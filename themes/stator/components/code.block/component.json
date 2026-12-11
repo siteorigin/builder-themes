@@ -1,0 +1,353 @@
+{
+	"componentId": "code.block",
+	"contractVersion": 1,
+	"name": "Code block",
+	"description": "A code sample on a dark code surface: a slim header with the file name or label and the language, an optional Copy button, and the code in readable mono type. Plain text with no syntax highlighting. Long lines scroll inside the block (or wrap, if chosen) and never widen the page. The Copy button shows only where the browser can copy.",
+	"category": "content",
+	"tags": [
+		"code",
+		"snippet",
+		"terminal",
+		"command",
+		"developer",
+		"documentation",
+		"example",
+		"copy",
+		"block",
+		"pre"
+	],
+	"icon": "code",
+	"insertAs": "element",
+	"properties": {
+		"title": {
+			"type": "string",
+			"label": "Title",
+			"default": "Quick start",
+			"group": "Text",
+			"description": "A file name or a short label, shown at the start of the header, such as config.json or Terminal. Leave it empty for none.",
+			"sampleDefault": true
+		},
+		"language": {
+			"type": "string",
+			"label": "Language",
+			"default": "Shell",
+			"group": "Text",
+			"description": "The language or kind of code, shown in mono type at the end of the header. It only labels the sample: the code is never highlighted.",
+			"sampleDefault": true
+		},
+		"code": {
+			"type": "string",
+			"label": "Code",
+			"default": "example-cli init my-team\nexample-cli add \"Review the launch checklist\" --due friday\nexample-cli list --assigned-to me",
+			"group": "Code",
+			"multiline": true,
+			"sampleDefault": true,
+			"description": "The code as plain text, one line per line. Spaces and tabs are kept. These commands are placeholders: replace them with your own."
+		},
+		"showCopy": {
+			"type": "boolean",
+			"label": "Show Copy button",
+			"default": true,
+			"group": "Code",
+			"description": "Adds a Copy button to the header, where the browser can copy."
+		},
+		"copyLabel": {
+			"type": "string",
+			"label": "Copy button label",
+			"default": "Copy",
+			"group": "Code"
+		},
+		"copiedLabel": {
+			"type": "string",
+			"label": "Copied message",
+			"default": "Copied",
+			"group": "Code",
+			"description": "Shown on the button, and announced to screen readers, once the code has been copied."
+		},
+		"copyFailedLabel": {
+			"type": "string",
+			"label": "Not copied message",
+			"default": "Not copied: the code is selected, copy it by hand",
+			"group": "Code",
+			"description": "Shown under the code and announced to screen readers, each time the browser refuses to copy; the code is selected instead, for the visitor to copy by hand."
+		},
+		"wrap": {
+			"type": "boolean",
+			"label": "Wrap long lines",
+			"default": false,
+			"group": "Code",
+			"description": "Wraps long lines instead of scrolling them sideways. Leave it off for code where line breaks matter."
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"group": "Code",
+			"description": "A short line under the block, such as saying what the sample does."
+		}
+	},
+	"copyFields": [
+		"title",
+		"caption"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "figure",
+			"children": [
+				{
+					"kind": "element",
+					"id": "frame",
+					"tag": "div",
+					"when": {
+						"$prop": "code"
+					},
+					"children": [
+						{
+							"kind": "text",
+							"id": "title",
+							"tag": "p",
+							"text": {
+								"$prop": "title"
+							},
+							"when": {
+								"$prop": "title"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "language",
+							"tag": "span",
+							"text": {
+								"$prop": "language"
+							},
+							"when": {
+								"$prop": "language"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "code",
+							"tag": "div",
+							"text": {
+								"$prop": "code"
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "caption",
+					"tag": "figcaption",
+					"text": {
+						"$prop": "caption"
+					},
+					"when": {
+						"$prop": "caption"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Block",
+			"styleControls": [
+				"marginBlockStart",
+				"marginBlockEnd",
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Code surface",
+			"styleControls": [
+				"radius",
+				"border",
+				"background",
+				"shadow"
+			]
+		},
+		"bar": {
+			"nodeId": "bar",
+			"label": "Header",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"gap",
+				"background"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"meta": {
+			"nodeId": "meta",
+			"label": "Language and copy",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"language": {
+			"nodeId": "language",
+			"label": "Language",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"copy": {
+			"nodeId": "copy",
+			"label": "Copy button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"scroll": {
+			"nodeId": "scroll",
+			"label": "Code area",
+			"styleControls": [
+				"background"
+			]
+		},
+		"code": {
+			"nodeId": "code",
+			"label": "Code",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"color"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {},
+	"paint": {
+		"tag": "figure",
+		"classes": [
+			"codeblock"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "div",
+				"classes": [
+					"codeblock__frame"
+				],
+				"part": "frame",
+				"rules": {
+					"base": {
+						"background": {
+							"token": "color.inverse"
+						},
+						"color": {
+							"token": "color.on-inverse"
+						}
+					}
+				},
+				"children": [
+					{
+						"tag": "div",
+						"classes": [
+							"codeblock__bar"
+						],
+						"part": "bar",
+						"children": [
+							{
+								"tag": "p",
+								"classes": [
+									"codeblock__title"
+								],
+								"part": "title",
+								"rules": {
+									"base": {
+										"color": {
+											"token": "color.on-inverse"
+										}
+									}
+								},
+								"text": {
+									"prop": "title"
+								}
+							},
+							{
+								"tag": "div",
+								"classes": [
+									"codeblock__meta"
+								],
+								"part": "meta",
+								"children": [
+									{
+										"tag": "span",
+										"classes": [
+											"codeblock__language"
+										],
+										"part": "language",
+										"rules": {
+											"base": {
+												"textStyle": "text.eyebrow"
+											}
+										},
+										"text": {
+											"prop": "language"
+										}
+									}
+								]
+							}
+						]
+					}
+				]
+			},
+			{
+				"tag": "figcaption",
+				"classes": [
+					"codeblock__caption"
+				],
+				"part": "caption",
+				"rules": {
+					"base": {
+						"textStyle": "text.small",
+						"color": {
+							"token": "color.muted"
+						}
+					}
+				},
+				"text": {
+					"prop": "caption"
+				}
+			}
+		]
+	},
+	"examples": [
+		{
+			"description": "A configuration file in a developer’s docs",
+			"props": {
+				"title": "config.json",
+				"language": "JSON",
+				"code": "{\n  \"project\": \"example-app\",\n  \"retries\": 3,\n  \"output\": \"./dist\"\n}",
+				"caption": "The smallest configuration the tool accepts."
+			}
+		}
+	]
+}

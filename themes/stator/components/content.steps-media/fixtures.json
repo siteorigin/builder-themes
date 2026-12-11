@@ -1,0 +1,275 @@
+{
+	"picture-first": {
+		"props": {},
+		"variants": {
+			"layout": "media-first"
+		}
+	},
+	"dark": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"soft": {
+		"props": {},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"split-equal": {
+		"props": {},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 6
+				}
+			}
+		}
+	},
+	"split-wide-steps": {
+		"props": {},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 8
+				}
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it above the tour",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability wrap as they should.",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A step title long enough to wrap onto a second and a third line in the selector list",
+					"description": "A longer description that runs to four or five sentences, to show how an open step holds more words than the defaults give, and that the stage beside it keeps its size whichever step is open.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Plan the week",
+					"description": "Drag tasks into the week and see what each person already has on.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Ask for a review",
+					"description": "Request a review from a teammate. Their comments stay on the task.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Close it out",
+					"description": "Approve the task and it moves to done in every view of the plan.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"two-steps": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Capture the task",
+					"description": "Add a task from anywhere in Taskline, with a title, an owner and a due date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Plan the week",
+					"description": "Drag tasks into the week and see what each person already has on.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"eight-steps": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Capture the task",
+					"description": "Add a task from anywhere in Taskline, with a title, an owner and a due date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Plan the week",
+					"description": "Drag tasks into the week and see what each person already has on.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Ask for a review",
+					"description": "Request a review from a teammate. Their comments stay on the task.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Close it out",
+					"description": "Approve the task and it moves to done in every view of the plan.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"title": "Capture the task",
+					"description": "Add a task from anywhere in Taskline, with a title, an owner and a due date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"title": "Plan the week",
+					"description": "Drag tasks into the week and see what each person already has on.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"title": "Ask for a review",
+					"description": "Request a review from a teammate. Their comments stay on the task.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"title": "Close it out",
+					"description": "Approve the task and it moves to done in every view of the plan.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"one-step": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Capture the task",
+					"description": "Add a task from anywhere in Taskline, with a title, an owner and a due date.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"no-description": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Capture the task",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Plan the week",
+					"description": "Drag tasks into the week and see what each person already has on.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Ask for a review",
+					"description": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"steps": []
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "تابع مهمة من الفكرة إلى الإنجاز",
+			"lead": "اختر خطوة.",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "أضف المهمة",
+					"description": "وصف قصير لهذه الخطوة.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "خطط الأسبوع",
+					"description": "وصف قصير لهذه الخطوة.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "اطلب مراجعة",
+					"description": "وصف قصير لهذه الخطوة.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	}
+}

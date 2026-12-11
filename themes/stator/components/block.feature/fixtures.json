@@ -1,0 +1,92 @@
+{
+	"long-copy": {
+		"props": {
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"badge": "A longer badge",
+			"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"linkLabel": "A text link",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		}
+	},
+	"no-badge": {
+		"props": {
+			"badge": "",
+			"linkLabel": "A text link",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"badge": "",
+			"description": ""
+		}
+	},
+	"with-link": {
+		"props": {
+			"linkLabel": "See how assignment works",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/features/assign"
+			}
+		}
+	},
+	"dark": {
+		"props": {
+			"linkLabel": "See how assignment works",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/features/assign"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"soft": {
+		"props": {
+			"linkLabel": "See how assignment works",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/features/assign"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-icon": {
+		"props": {
+			"icon": ""
+		}
+	},
+	"no-icon-no-badge": {
+		"props": {
+			"icon": "",
+			"badge": "",
+			"linkLabel": "Read more",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/x"
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"title": "عيّن كل مهمة",
+			"badge": "جديد",
+			"description": "امنح كل مهمة مسؤولا واحدا وتاريخا.",
+			"linkLabel": "اقرأ المزيد",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/x"
+			}
+		}
+	}
+}

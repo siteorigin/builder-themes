@@ -1,0 +1,296 @@
+{
+	"with-content": {
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Plan the week in one place"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Taskline turns a list of requests into a plan the whole team can see: who owns what, what is due, what is waiting on review."
+				},
+				{
+					"kind": "link",
+					"label": "Start a project",
+					"appearance": "primary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				}
+			]
+		}
+	},
+	"muted-content": {
+		"variants": {
+			"tone": "muted"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Plan the week in one place"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Taskline turns a list of requests into a plan the whole team can see: who owns what, what is due, what is waiting on review."
+				},
+				{
+					"kind": "link",
+					"label": "Start a project",
+					"appearance": "primary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				}
+			]
+		}
+	},
+	"dark-content": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Plan the week in one place"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Taskline turns a list of requests into a plan the whole team can see: who owns what, what is due, what is waiting on review."
+				},
+				{
+					"kind": "link",
+					"label": "Start a project",
+					"appearance": "primary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				}
+			]
+		}
+	},
+	"brand-content": {
+		"variants": {
+			"tone": "brand"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Plan the week in one place"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Taskline turns a list of requests into a plan the whole team can see: who owns what, what is due, what is waiting on review."
+				},
+				{
+					"kind": "link",
+					"label": "Start a project",
+					"appearance": "primary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				}
+			]
+		}
+	},
+	"compact-content": {
+		"variants": {
+			"spacing": "compact"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Plan the week in one place"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Taskline turns a list of requests into a plan the whole team can see: who owns what, what is due, what is waiting on review."
+				},
+				{
+					"kind": "link",
+					"label": "Start a project",
+					"appearance": "primary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				}
+			]
+		}
+	},
+	"spacious-reading": {
+		"variants": {
+			"spacing": "spacious",
+			"width": "reading"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Plan the week in one place"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Taskline turns a list of requests into a plan the whole team can see: who owns what, what is due, what is waiting on review."
+				},
+				{
+					"kind": "link",
+					"label": "Start a project",
+					"appearance": "primary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				}
+			]
+		}
+	},
+	"full-width": {
+		"variants": {
+			"width": "full",
+			"tone": "muted"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Full width: the content runs to the edges of the page, for pictures and interface frames that bleed."
+				}
+			]
+		}
+	},
+	"tall-middle": {
+		"variants": {
+			"height": "tall",
+			"position": "center",
+			"tone": "muted"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Plan the week in one place"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Taskline turns a list of requests into a plan the whole team can see: who owns what, what is due, what is waiting on review."
+				},
+				{
+					"kind": "link",
+					"label": "Start a project",
+					"appearance": "primary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				}
+			]
+		}
+	},
+	"medium-bottom": {
+		"variants": {
+			"height": "medium",
+			"position": "end"
+		},
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "Plan the week in one place"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Taskline turns a list of requests into a plan the whole team can see: who owns what, what is due, what is waiting on review."
+				},
+				{
+					"kind": "link",
+					"label": "Start a project",
+					"appearance": "primary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				}
+			]
+		}
+	},
+	"empty-content": {},
+	"long-copy": {
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h2",
+					"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+				},
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"kind": "link",
+					"label": "A long action label that wraps on a phone",
+					"appearance": "secondary",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				}
+			]
+		}
+	},
+	"grid-layout": {
+		"slots": {
+			"content": [
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "One"
+				},
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Two"
+				},
+				{
+					"kind": "text",
+					"tag": "h3",
+					"text": "Three"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"gap": "48px"
+				}
+			}
+		}
+	}
+}
