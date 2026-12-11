@@ -1,0 +1,76 @@
+{
+	"icon": {
+		"props": {
+			"linkLabel": "Find out more",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/access"
+			}
+		}
+	},
+	"badge": {
+		"props": {
+			"badge": "New",
+			"icon": "leaf"
+		}
+	},
+	"with-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:physio-treatment",
+				"alt": ""
+			},
+			"title": "Treatment rooms",
+			"linkLabel": "See the rooms",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		}
+	},
+	"soft": {
+		"props": {},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"dark": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the card holds it",
+			"badge": "A longer badge",
+			"description": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"linkLabel": "A longer link label that wraps",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/more"
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"icon": "accessibility",
+			"title": "مدخل بلا درج",
+			"description": "المدخل وغرف العلاج في الطابق الأرضي مع منحدر من الشارع.",
+			"linkLabel": "اعرف المزيد",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/access"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"icon": "",
+			"title": "",
+			"badge": "",
+			"description": ""
+		}
+	}
+}

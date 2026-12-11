@@ -1,0 +1,402 @@
+{
+	"caption-rowheads": {
+		"props": {
+			"caption": "Fixed monthly fees",
+			"rowHeaders": true
+		}
+	},
+	"wide": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "c1",
+						"label": "Column 1"
+					},
+					{
+						"id": "c2",
+						"label": "Column 2"
+					},
+					{
+						"id": "c3",
+						"label": "Column 3"
+					},
+					{
+						"id": "c4",
+						"label": "Column 4"
+					},
+					{
+						"id": "c5",
+						"label": "Column 5"
+					},
+					{
+						"id": "c6",
+						"label": "Column 6"
+					},
+					{
+						"id": "c7",
+						"label": "Column 7"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"c1": [
+								{
+									"text": "Value 1.1 1,210.50"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 1.2 1,220.50"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 1.3 1,230.50"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 1.4 1,240.50"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 1.5 1,250.50"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 1.6 1,260.50"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 1.7 1,270.50"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c1": [
+								{
+									"text": "Value 2.1 1,210.50"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 2.2 1,220.50"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 2.3 1,230.50"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 2.4 1,240.50"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 2.5 1,250.50"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 2.6 1,260.50"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 2.7 1,270.50"
+								}
+							]
+						}
+					},
+					{
+						"id": "r3",
+						"cells": {
+							"c1": [
+								{
+									"text": "Value 3.1 1,210.50"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 3.2 1,220.50"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 3.3 1,230.50"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 3.4 1,240.50"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 3.5 1,250.50"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 3.6 1,260.50"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 3.7 1,270.50"
+								}
+							]
+						}
+					},
+					{
+						"id": "r4",
+						"cells": {
+							"c1": [
+								{
+									"text": "Value 4.1 1,210.50"
+								}
+							],
+							"c2": [
+								{
+									"text": "Value 4.2 1,220.50"
+								}
+							],
+							"c3": [
+								{
+									"text": "Value 4.3 1,230.50"
+								}
+							],
+							"c4": [
+								{
+									"text": "Value 4.4 1,240.50"
+								}
+							],
+							"c5": [
+								{
+									"text": "Value 4.5 1,250.50"
+								}
+							],
+							"c6": [
+								{
+									"text": "Value 4.6 1,260.50"
+								}
+							],
+							"c7": [
+								{
+									"text": "Value 4.7 1,270.50"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		}
+	},
+	"long-cells": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "A much longer column heading that wraps"
+					},
+					{
+						"id": "b",
+						"label": "Detail"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "A very long value that keeps going until it must wrap onto a second and a third line"
+								}
+							],
+							"b": [
+								{
+									"text": "Supercalifragilisticexpialidocious"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"one-row": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "Item"
+					},
+					{
+						"id": "b",
+						"label": "Price",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "Only item"
+								}
+							],
+							"b": [
+								{
+									"text": "£10"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "サービス"
+					},
+					{
+						"id": "b",
+						"label": "頻度"
+					},
+					{
+						"id": "c",
+						"label": "料金",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "初回相談"
+								}
+							],
+							"b": [
+								{
+									"text": "1回"
+								}
+							],
+							"c": [
+								{
+									"text": "無料"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"a": [
+								{
+									"text": "月次顧問"
+								}
+							],
+							"b": [
+								{
+									"text": "毎月"
+								}
+							],
+							"c": [
+								{
+									"text": "95,000円"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "a",
+						"label": "الخدمة"
+					},
+					{
+						"id": "b",
+						"label": "الوتيرة"
+					},
+					{
+						"id": "c",
+						"label": "الأتعاب",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r1",
+						"cells": {
+							"a": [
+								{
+									"text": "استشارة أولية"
+								}
+							],
+							"b": [
+								{
+									"text": "مرة واحدة"
+								}
+							],
+							"c": [
+								{
+									"text": "بدون رسوم"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"a": [
+								{
+									"text": "استشارة شهرية"
+								}
+							],
+							"b": [
+								{
+									"text": "كل شهر"
+								}
+							],
+							"c": [
+								{
+									"text": "950"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	}
+}

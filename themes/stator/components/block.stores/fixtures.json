@@ -1,0 +1,156 @@
+{
+	"both": {
+		"props": {}
+	},
+	"inverse": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"one-store": {
+		"props": {
+			"stores": [
+				{
+					"id": "s1",
+					"platform": "android",
+					"label": "Google Play",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/android"
+					}
+				}
+			],
+			"note": "Available for Android 10 and later."
+		}
+	},
+	"unlinked-left-out": {
+		"props": {
+			"stores": [
+				{
+					"id": "s1",
+					"platform": "ios",
+					"label": "App Store",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"platform": "android",
+					"label": "Google Play",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/android"
+					}
+				}
+			]
+		}
+	},
+	"none-linked": {
+		"props": {
+			"stores": [
+				{
+					"id": "s1",
+					"platform": "ios",
+					"label": "App Store",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"platform": "android",
+					"label": "Google Play",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "Nothing shows, the note included."
+		}
+	},
+	"empty": {
+		"props": {
+			"stores": [],
+			"note": ""
+		}
+	},
+	"three-with-long-labels": {
+		"props": {
+			"stores": [
+				{
+					"id": "s1",
+					"platform": "ios",
+					"label": "Download on the App Store",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/ios"
+					}
+				},
+				{
+					"id": "s2",
+					"platform": "android",
+					"label": "Get it on Google Play",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/android"
+					}
+				},
+				{
+					"id": "s3",
+					"platform": "other",
+					"label": "Direct download for Windows and Linux (beta)",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/desktop"
+					}
+				},
+				{
+					"id": "s4",
+					"platform": "other",
+					"label": "Web app",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/web"
+					}
+				}
+			],
+			"note": "Requires iOS 16 or later, Android 10 or later, Windows 11 or a current Linux distribution with glibc 2.35."
+		}
+	},
+	"no-note": {
+		"props": {
+			"note": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"stores": [
+				{
+					"id": "s1",
+					"platform": "ios",
+					"label": "متجر التطبيقات",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/ios"
+					}
+				},
+				{
+					"id": "s2",
+					"platform": "android",
+					"label": "متجر جوجل بلاي",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/android"
+					}
+				}
+			],
+			"note": "يتطلب iOS 16 أو Android 10."
+		}
+	}
+}

@@ -1,0 +1,144 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "e",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/e"
+					},
+					"title": "A title long enough to wrap over two or three lines on a narrow phone to show the card holds it",
+					"category": "A rather long category name",
+					"date": "2026-01-05",
+					"dateLabel": "5 January 2026",
+					"byline": "A byline that is long too",
+					"excerpt": "An excerpt that runs a little longer than the others, to show how the card holds a longer passage of text without breaking out of its column or running into the picture beside it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"filtered": {
+		"props": {
+			"heading": "A heading for this section",
+			"collection": "posts",
+			"category": "a-category",
+			"tag": "a-tag",
+			"items": [
+				{
+					"id": "a",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/a"
+					},
+					"title": "Easing back into exercise after a long break",
+					"category": "Movement",
+					"date": "2026-03-04",
+					"dateLabel": "4 March 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "A few gentle ways to start again, and how to tell when a little discomfort is only effort.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"standard-muted": {
+		"variants": {
+			"layout": "standard",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Latest",
+			"heading": "From the journal",
+			"items": [
+				{
+					"id": "a",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/a"
+					},
+					"title": "Easing back into exercise after a long break",
+					"category": "Movement",
+					"date": "2026-03-04",
+					"dateLabel": "4 March 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "A few gentle ways to start again, and how to tell when a little discomfort is only effort.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				}
+			]
+		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "From the journal",
+			"items": [
+				{
+					"id": "b",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/b"
+					},
+					"title": "What to expect at a first appointment",
+					"category": "Visiting us",
+					"date": "2026-02-18",
+					"dateLabel": "18 February 2026",
+					"byline": "Ana Ito",
+					"excerpt": "How long it takes, what to bring and the questions we usually ask.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A small clinic entrance with an oak reception desk"
+					}
+				}
+			]
+		}
+	},
+	"image-left-lead": {
+		"props": {
+			"eyebrow": "Latest",
+			"heading": "From the journal",
+			"lead": "The newest article from the practice.",
+			"items": [
+				{
+					"id": "a",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/a"
+					},
+					"title": "Easing back into exercise after a long break",
+					"category": "Movement",
+					"date": "2026-03-04",
+					"dateLabel": "4 March 2026",
+					"byline": "Sam Rowe",
+					"excerpt": "A few gentle ways to start again, and how to tell when a little discomfort is only effort.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,621 @@
+{
+  "studio": {
+    "props": {
+      "eyebrow": "Packages",
+      "heading": "Three ways to start, one fee for each",
+      "lead": "Sample prices: replace them with your own. Every fee is agreed in writing before work begins, and nothing is added without your say-so.",
+      "plans": [
+        {
+          "name": "Identity sprint",
+          "price": "$4,000",
+          "period": "fixed fee",
+          "description": "A name, a mark and a palette, drawn and tested on real signage before you commit.",
+          "badge": "",
+          "features": [
+            "Half-day brand workshop",
+            "Three logo routes",
+            "Colour and type palette",
+            "One-page usage notes"
+          ],
+          "actionLabel": "Book a call",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/a"
+          },
+          "pricePrefix": "From"
+        },
+        {
+          "name": "Brand system",
+          "price": "$9,500",
+          "period": "fixed fee",
+          "description": "The whole identity, written down so a printer or a new hire can use it.",
+          "badge": "Recommended",
+          "features": [
+            "Everything in Identity sprint",
+            "Guidelines for print and screen",
+            "Templates for documents and social",
+            "Two review rounds"
+          ],
+          "actionLabel": "Start a project",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/b"
+          }
+        },
+        {
+          "name": "Brand and site",
+          "price": "By quote",
+          "period": "fixed after a call",
+          "description": "The identity, then a website built on it, through to launch.",
+          "badge": "",
+          "features": [
+            "Everything in Brand system",
+            "Design for up to ten pages",
+            "Built in SiteOrigin Builder",
+            "Handover and a walkthrough"
+          ],
+          "actionLabel": "Talk to us",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/c"
+          }
+        }
+      ]
+    }
+  },
+  "garden-two": {
+    "props": {
+      "eyebrow": "Garden care",
+      "heading": "A tidy garden, every fortnight",
+      "lead": "Visits run March to November. Pause any time with a week's notice.",
+      "plans": [
+        {
+          "name": "Lawn",
+          "price": "£45",
+          "period": "per visit",
+          "description": "Mowing, edging and clippings taken away.",
+          "badge": "",
+          "features": [
+            "Fortnightly visits",
+            "Edges trimmed",
+            "Clippings composted"
+          ],
+          "actionLabel": "Book a first visit",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/lawn"
+          },
+          "priceNote": "incl. VAT"
+        },
+        {
+          "name": "Lawn and beds",
+          "price": "£70",
+          "period": "per visit",
+          "description": "The lawn, plus weeding and pruning.",
+          "badge": "Recommended",
+          "features": [
+            "Everything in Lawn",
+            "Beds weeded",
+            "Seasonal pruning",
+            "Leaves cleared in autumn"
+          ],
+          "actionLabel": "Book a first visit",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/beds"
+          },
+          "priceNote": "incl. VAT"
+        }
+      ]
+    }
+  },
+  "clinic-four": {
+    "props": {
+      "eyebrow": "Physiotherapy",
+      "heading": "Appointments and courses",
+      "lead": "Prices are per person. Most health insurers cover a course of treatment.",
+      "plans": [
+        {
+          "name": "First assessment",
+          "price": "$85",
+          "period": "60 minutes",
+          "description": "A full assessment and a plan you can start at home.",
+          "badge": "",
+          "features": [
+            "Movement and strength tests",
+            "A written plan",
+            "Exercises to start today"
+          ],
+          "actionLabel": "Book an assessment",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/a"
+          }
+        },
+        {
+          "name": "Follow-up",
+          "price": "$60",
+          "period": "30 minutes",
+          "description": "Treatment and progress checks.",
+          "badge": "",
+          "features": [
+            "Hands-on treatment",
+            "Plan updated each visit"
+          ],
+          "actionLabel": "Book a follow-up",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/b"
+          }
+        },
+        {
+          "name": "Course of six",
+          "price": "$330",
+          "period": "six follow-ups",
+          "description": "Six follow-ups paid up front.",
+          "badge": "Recommended",
+          "features": [
+            "Six 30-minute sessions",
+            "Use within four months",
+            "One free reschedule"
+          ],
+          "actionLabel": "Buy a course",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/c"
+          }
+        },
+        {
+          "name": "Workplace visit",
+          "price": "$240",
+          "period": "per site visit",
+          "description": "We assess desks and lifting at your workplace.",
+          "badge": "",
+          "features": [
+            "Up to twelve people",
+            "A written report"
+          ],
+          "actionLabel": "Ask for a quote",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/d"
+          },
+          "pricePrefix": "From"
+        }
+      ]
+    }
+  },
+  "no-features": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Bread subscriptions",
+      "lead": "Collect from the shop on your chosen day.",
+      "plans": [
+        {
+          "name": "One loaf",
+          "price": "$7",
+          "period": "a week",
+          "description": "A sourdough loaf, every week.",
+          "badge": "",
+          "features": [
+            "Choose white, rye or seeded",
+            "Skip any week"
+          ],
+          "actionLabel": "Subscribe",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/one"
+          }
+        },
+        {
+          "name": "Pay as you go",
+          "price": "$8",
+          "period": "a loaf",
+          "description": "No subscription, no commitment.",
+          "badge": "",
+          "features": [],
+          "actionLabel": "Order today",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/payg"
+          }
+        },
+        {
+          "name": "Family",
+          "price": "$18",
+          "period": "a week",
+          "description": "Three loaves and a dozen rolls.",
+          "badge": "Recommended",
+          "features": [
+            "Mix any breads",
+            "Skip any week",
+            "Free delivery within two miles"
+          ],
+          "actionLabel": "Subscribe",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/family"
+          }
+        }
+      ]
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Memberships for clubs, schools and community groups",
+      "heading": "Pool hire for groups, from a single lane to the whole pool on a Saturday",
+      "lead": "",
+      "plans": [
+        {
+          "name": "Single lane for a regular weekly club session",
+          "price": "$1,250.00",
+          "period": "per term of twelve weekly sessions, billed at the start of term",
+          "description": "For swimming clubs and schools that need one lane at the same time every week through the term.",
+          "badge": "Best for clubs and schools",
+          "features": [
+            "A lane at the same time every week, held for you all term long, with a lifeguard on duty",
+            "Changing rooms for up to twenty swimmers"
+          ],
+          "actionLabel": "Book a lane for the whole of next term",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/lane"
+          },
+          "priceNote": "plus lifeguard cover for groups of more than twenty swimmers"
+        },
+        {
+          "name": "Whole pool",
+          "price": "$480",
+          "period": "per two-hour session",
+          "description": "Parties and galas.",
+          "badge": "",
+          "features": [
+            "Lifeguards included",
+            "Floats and lane ropes"
+          ],
+          "actionLabel": "Check Saturday availability",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/pool"
+          },
+          "pricePrefix": "Starting from"
+        }
+      ]
+    }
+  },
+  "single": {
+    "props": {
+      "eyebrow": "",
+      "heading": "One price for the first call",
+      "lead": "",
+      "plans": [
+        {
+          "name": "Identity sprint",
+          "price": "$4,000",
+          "period": "fixed fee",
+          "description": "A name, a mark and a palette, drawn and tested on real signage before you commit.",
+          "badge": "",
+          "features": [
+            "Half-day brand workshop",
+            "Three logo routes",
+            "Colour and type palette",
+            "One-page usage notes"
+          ],
+          "actionLabel": "Book a call",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/a"
+          },
+          "pricePrefix": "From"
+        }
+      ]
+    }
+  },
+  "six": {
+    "props": {
+      "eyebrow": "Workshops",
+      "heading": "Classes at the pottery",
+      "lead": "All clay, glazes and firing included.",
+      "plans": [
+        {
+          "name": "Taster",
+          "price": "$45",
+          "period": "two hours",
+          "description": "Try the wheel.",
+          "badge": "",
+          "features": [
+            "One evening",
+            "Two pieces fired"
+          ],
+          "actionLabel": "Book",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/1"
+          }
+        },
+        {
+          "name": "Beginners",
+          "price": "$220",
+          "period": "six weeks",
+          "description": "Learn to throw and trim.",
+          "badge": "Recommended",
+          "features": [
+            "Six evenings",
+            "Ten pieces fired",
+            "Aprons provided"
+          ],
+          "actionLabel": "Book",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/2"
+          }
+        },
+        {
+          "name": "Improvers",
+          "price": "$240",
+          "period": "six weeks",
+          "description": "For people who can centre.",
+          "badge": "",
+          "features": [
+            "Six evenings",
+            "Glaze tests"
+          ],
+          "actionLabel": "Book",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/3"
+          }
+        },
+        {
+          "name": "Hand-building",
+          "price": "$200",
+          "period": "five weeks",
+          "description": "Pinch, coil and slab.",
+          "badge": "",
+          "features": [
+            "Five mornings",
+            "Eight pieces fired"
+          ],
+          "actionLabel": "Book",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/4"
+          }
+        },
+        {
+          "name": "Studio time",
+          "price": "$60",
+          "period": "a month",
+          "description": "Use the studio on your own.",
+          "badge": "",
+          "features": [
+            "Twelve hours a month",
+            "Shelf space"
+          ],
+          "actionLabel": "Join",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/5"
+          }
+        },
+        {
+          "name": "Private lesson",
+          "price": "$90",
+          "period": "per hour",
+          "description": "One to one at your pace.",
+          "badge": "",
+          "features": [
+            "Any level"
+          ],
+          "actionLabel": "Book",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/6"
+          }
+        }
+      ]
+    }
+  },
+  "empty": {
+    "props": {
+      "eyebrow": "Packages",
+      "heading": "Packages for small teams",
+      "lead": "We are setting fees for new projects now. Until they are here, email the studio and we will send a quote within two working days.",
+      "plans": []
+    }
+  },
+  "dark": {
+    "props": {
+      "eyebrow": "Packages",
+      "heading": "Three ways to start, one fee for each",
+      "lead": "Sample prices: replace them with your own. Every fee is agreed in writing before work begins, and nothing is added without your say-so.",
+      "plans": [
+        {
+          "name": "Identity sprint",
+          "price": "$4,000",
+          "period": "fixed fee",
+          "description": "A name, a mark and a palette, drawn and tested on real signage before you commit.",
+          "badge": "",
+          "features": [
+            "Half-day brand workshop",
+            "Three logo routes",
+            "Colour and type palette",
+            "One-page usage notes"
+          ],
+          "actionLabel": "Book a call",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/a"
+          },
+          "pricePrefix": "From"
+        },
+        {
+          "name": "Brand system",
+          "price": "$9,500",
+          "period": "fixed fee",
+          "description": "The whole identity, written down so a printer or a new hire can use it.",
+          "badge": "Recommended",
+          "features": [
+            "Everything in Identity sprint",
+            "Guidelines for print and screen",
+            "Templates for documents and social",
+            "Two review rounds"
+          ],
+          "actionLabel": "Start a project",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/b"
+          }
+        },
+        {
+          "name": "Brand and site",
+          "price": "By quote",
+          "period": "fixed after a call",
+          "description": "The identity, then a website built on it, through to launch.",
+          "badge": "",
+          "features": [
+            "Everything in Brand system",
+            "Design for up to ten pages",
+            "Built in SiteOrigin Builder",
+            "Handover and a walkthrough"
+          ],
+          "actionLabel": "Talk to us",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/c"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "الباقات",
+      "heading": "ثلاث طرق للبدء، وأتعاب واحدة لكل طريق",
+      "lead": "أسعار تجريبية: استبدلها بأسعارك. نتفق على كل أتعاب كتابيًا قبل بدء العمل.",
+      "plans": [
+        {
+          "name": "ورشة الهوية",
+          "price": "$4,000",
+          "period": "أتعاب ثابتة",
+          "pricePrefix": "ابتداءً من",
+          "description": "اسم وشعار ولوحة ألوان، نرسمها ونختبرها على لافتات حقيقية.",
+          "badge": "",
+          "features": [
+            "ورشة علامة لنصف يوم",
+            "ثلاثة مسارات للشعار",
+            "لوحة ألوان وخطوط",
+            "ملاحظات استخدام في صفحة"
+          ],
+          "actionLabel": "احجز مكالمة",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/a"
+          }
+        },
+        {
+          "name": "نظام العلامة",
+          "price": "$9,500",
+          "period": "أتعاب ثابتة",
+          "description": "الهوية كاملة، مكتوبة ليستخدمها المطبعة أو موظف جديد.",
+          "badge": "نوصي بها",
+          "features": [
+            "كل ما في ورشة الهوية",
+            "إرشادات للطباعة والشاشة",
+            "قوالب للمستندات",
+            "جولتا مراجعة"
+          ],
+          "actionLabel": "ابدأ مشروعًا",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/b"
+          }
+        },
+        {
+          "name": "العلامة والموقع",
+          "price": "حسب العرض",
+          "period": "ثابتة بعد مكالمة",
+          "description": "الهوية ثم موقع مبني عليها حتى الإطلاق.",
+          "badge": "",
+          "features": [
+            "كل ما في نظام العلامة",
+            "تصميم حتى عشر صفحات",
+            "تسليم وجولة شرح"
+          ],
+          "actionLabel": "تحدث إلينا",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/c"
+          }
+        }
+      ]
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "料金",
+      "heading": "3つの始め方、それぞれ固定料金",
+      "lead": "料金は見本です。ご自身の料金に置き換えてください。作業開始前に書面で合意します。",
+      "plans": [
+        {
+          "name": "アイデンティティ・スプリント",
+          "price": "¥600,000",
+          "period": "固定料金",
+          "priceNote": "税込",
+          "description": "名前、マーク、配色を描き、実際のサインで試します。",
+          "features": [
+            "半日のブランドワークショップ",
+            "ロゴ案3種",
+            "配色と書体",
+            "使い方メモ1ページ"
+          ],
+          "actionLabel": "相談を予約",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/a"
+          }
+        },
+        {
+          "name": "ブランドシステム",
+          "price": "¥1,400,000",
+          "period": "固定料金",
+          "priceNote": "税込",
+          "description": "印刷所や新しいメンバーがそのまま使えるよう、全体を文書にまとめます。",
+          "badge": "おすすめ",
+          "features": [
+            "スプリントの内容すべて",
+            "印刷と画面のガイドライン",
+            "書類とSNSのテンプレート",
+            "修正2回"
+          ],
+          "actionLabel": "プロジェクトを始める",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/b"
+          }
+        },
+        {
+          "name": "ブランドとサイト",
+          "price": "お見積り",
+          "period": "相談後に固定",
+          "description": "アイデンティティに続き、公開までサイトを制作します。",
+          "features": [
+            "ブランドシステムの内容すべて",
+            "最大10ページのデザイン",
+            "引き渡しと操作説明"
+          ],
+          "actionLabel": "相談する",
+          "actionLink": {
+            "type": "url",
+            "target": "https://example.com/c"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,668 @@
+{
+	"long-names-and-prices": {
+		"props": {
+			"eyebrow": "Weekend brunch, 9 am to 2 pm",
+			"heading": "Brunch, and everything that goes with it when the kitchen has time to make it properly",
+			"lead": "A longer note on how the menu is set: the eggs come from a farm twenty minutes up the road, the bread is baked here before we open, and the kitchen changes a plate or two every week.",
+			"note": "Brunch is not served on public holidays. Please tell us about any allergy when you order; the kitchen handles nuts, gluten, dairy and shellfish every day.",
+			"items": [
+				{
+					"id": "a1",
+					"category": "",
+					"name": "Coffee, tea or hot chocolate, refills included with any plate",
+					"price": "$4",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "a2",
+					"category": "Eggs and toast",
+					"name": "Soft scrambled eggs on thick sourdough toast with whipped butter, chives and a spoonful of tomato jam",
+					"price": "$14–$18",
+					"description": "Add smoked salmon, a slice of ham or roasted mushrooms to any plate.",
+					"tags": "Seasonal, Shareable, Made without nuts"
+				},
+				{
+					"id": "a3",
+					"category": "Eggs and toast",
+					"name": "Eggs your way",
+					"price": "$12",
+					"description": "Poached, fried or soft-boiled, two on toast.",
+					"tags": ""
+				},
+				{
+					"id": "a4",
+					"category": "Eggs and toast",
+					"name": "Chef's omelette of the day",
+					"price": "Market price, ask your server",
+					"description": "Fillings change with what the market had on Friday and Saturday; ask which today.",
+					"tags": "Seasonal"
+				},
+				{
+					"id": "a5",
+					"category": "A category with a much longer name than the others, to see how it wraps",
+					"name": "Buttermilk pancakes with warm stewed fruit and a jug of maple syrup to pour yourself",
+					"price": "$13.50",
+					"description": "Three tall pancakes, stewed fruit from the week, whipped cream and a jug of syrup.",
+					"tags": "Shareable"
+				},
+				{
+					"id": "a6",
+					"category": "A category with a much longer name than the others, to see how it wraps",
+					"name": "Fruit bowl",
+					"price": "$9",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "a7",
+					"category": "Eggs and toast",
+					"name": "Hash",
+					"price": "$16",
+					"description": "Crisp potato, onion and herbs under two eggs. Hot sauce on the side.",
+					"tags": "Spicy"
+				}
+			]
+		}
+	},
+	"one-long-category": {
+		"props": {
+			"eyebrow": "All day",
+			"heading": "Drinks",
+			"lead": "",
+			"note": "",
+			"items": [
+				{
+					"id": "m0",
+					"category": "Coffee, tea and cold drinks",
+					"name": "Flat white",
+					"price": "$4.50",
+					"description": "Made with beans roasted down the road, served in a ceramic cup.",
+					"tags": "Oat milk available"
+				},
+				{
+					"id": "m1",
+					"category": "Coffee, tea and cold drinks",
+					"name": "Long black",
+					"price": "$4",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m2",
+					"category": "Coffee, tea and cold drinks",
+					"name": "Cortado",
+					"price": "$4.50",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m3",
+					"category": "Coffee, tea and cold drinks",
+					"name": "Cappuccino",
+					"price": "$5",
+					"description": "Espresso and steamed milk under a deep cap of foam.",
+					"tags": ""
+				},
+				{
+					"id": "m4",
+					"category": "Coffee, tea and cold drinks",
+					"name": "Mocha",
+					"price": "$5.50",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m5",
+					"category": "Coffee, tea and cold drinks",
+					"name": "Hot chocolate",
+					"price": "$5",
+					"description": "",
+					"tags": "Oat milk available"
+				},
+				{
+					"id": "m6",
+					"category": "Coffee, tea and cold drinks",
+					"name": "Chai latte",
+					"price": "$5",
+					"description": "Spiced black tea and steamed milk, sweetened to order.",
+					"tags": ""
+				},
+				{
+					"id": "m7",
+					"category": "Coffee, tea and cold drinks",
+					"name": "Matcha latte",
+					"price": "$5.50",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m8",
+					"category": "Coffee, tea and cold drinks",
+					"name": "Pot of tea",
+					"price": "$4.50",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m9",
+					"category": "Coffee, tea and cold drinks",
+					"name": "Cold brew",
+					"price": "$5",
+					"description": "Steeped overnight and poured over ice.",
+					"tags": ""
+				},
+				{
+					"id": "m10",
+					"category": "Coffee, tea and cold drinks",
+					"name": "Iced latte",
+					"price": "$5.50",
+					"description": "",
+					"tags": "Oat milk available"
+				},
+				{
+					"id": "m11",
+					"category": "Coffee, tea and cold drinks",
+					"name": "Fresh orange juice",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m12",
+					"category": "Coffee, tea and cold drinks",
+					"name": "Sparkling water",
+					"price": "$3",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "m13",
+					"category": "Coffee, tea and cold drinks",
+					"name": "Filter coffee, bottomless",
+					"price": "$4",
+					"description": "",
+					"tags": ""
+				}
+			]
+		}
+	},
+	"four-categories": {
+		"props": {
+			"heading": "Lunch menu",
+			"items": [
+				{
+					"id": "l1",
+					"category": "Soup",
+					"name": "Tomato and basil",
+					"price": "$8",
+					"description": "Served with a heel of bread.",
+					"tags": ""
+				},
+				{
+					"id": "l2",
+					"category": "Soup",
+					"name": "Soup of the day",
+					"price": "$9",
+					"description": "Ask what is on today.",
+					"tags": "Seasonal"
+				},
+				{
+					"id": "l3",
+					"category": "Sandwiches",
+					"name": "Roast chicken, aioli, watercress",
+					"price": "$13",
+					"description": "On sourdough, with pickles.",
+					"tags": ""
+				},
+				{
+					"id": "l4",
+					"category": "Sandwiches",
+					"name": "Grilled cheese and chutney",
+					"price": "$11",
+					"description": "Two cheeses and our own chutney.",
+					"tags": ""
+				},
+				{
+					"id": "l5",
+					"category": "Sandwiches",
+					"name": "Roasted vegetable and hummus",
+					"price": "$12",
+					"description": "On a seeded roll.",
+					"tags": ""
+				},
+				{
+					"id": "l6",
+					"category": "Salads",
+					"name": "Beet, orange and walnut",
+					"price": "$12",
+					"description": "Dressed with sherry vinegar.",
+					"tags": ""
+				},
+				{
+					"id": "l7",
+					"category": "Salads",
+					"name": "Farro and herb",
+					"price": "$13",
+					"description": "Lemon, olive oil and a boiled egg.",
+					"tags": ""
+				},
+				{
+					"id": "l8",
+					"category": "Sides",
+					"name": "Chips and aioli",
+					"price": "$6",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "l9",
+					"category": "Sides",
+					"name": "Dressed leaves",
+					"price": "$5",
+					"description": "",
+					"tags": ""
+				}
+			],
+			"eyebrow": "Served from noon"
+		}
+	},
+	"without-categories": {
+		"props": {
+			"showNav": true,
+			"heading": "Today's bakes",
+			"lead": "",
+			"eyebrow": "Out of the oven by 7 am",
+			"items": [
+				{
+					"id": "w1",
+					"category": "",
+					"name": "Sourdough loaf",
+					"price": "$7",
+					"description": "Long-fermented, baked until the crust sings.",
+					"tags": "Seasonal"
+				},
+				{
+					"id": "w2",
+					"category": "",
+					"name": "Cardamom bun",
+					"price": "$4.50",
+					"description": "Sticky, spiced and best warm.",
+					"tags": ""
+				},
+				{
+					"id": "w3",
+					"category": "",
+					"name": "Croissant",
+					"price": "$4",
+					"description": "Butter, patience and three days.",
+					"tags": ""
+				},
+				{
+					"id": "w4",
+					"category": "",
+					"name": "Custom celebration cake",
+					"price": "By quote",
+					"description": "Tell us the date and the number of guests.",
+					"tags": ""
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"heading": "The one thing we do",
+			"lead": "",
+			"items": [
+				{
+					"id": "o1",
+					"category": "Sunday only",
+					"name": "Slow-roast lunch for the table",
+					"price": "$38 a person",
+					"description": "A roast, three sides, gravy and a pudding to share.",
+					"tags": "Shareable"
+				}
+			]
+		}
+	},
+	"no-links": {
+		"props": {
+			"showNav": false
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "قائمة العشاء",
+			"eyebrow": "من الخامسة مساءً",
+			"lead": "نطبخ على دفعات صغيرة ونغيّر الأطباق مع السوق.",
+			"note": "",
+			"items": [
+				{
+					"id": "r1",
+					"category": "مقبلات",
+					"name": "زيتون دافئ بقشر البرتقال",
+					"price": "$6",
+					"description": "زيتون أخضر وأسود مع الزعتر.",
+					"tags": "موسمي"
+				},
+				{
+					"id": "r2",
+					"category": "مقبلات",
+					"name": "جبنة ريكوتا مخفوقة على خبز مشوي",
+					"price": "$11",
+					"description": "عسل محلي وفلفل أسود.",
+					"tags": ""
+				},
+				{
+					"id": "r3",
+					"category": "أطباق رئيسية",
+					"name": "لحم مطهو ببطء",
+					"price": "$28",
+					"description": "بولينتا ناعمة وصلصة الطبخ.",
+					"tags": ""
+				},
+				{
+					"id": "r4",
+					"category": "أطباق رئيسية",
+					"name": "سمك اليوم",
+					"price": "سعر السوق، اسأل النادل",
+					"description": "ما وصل هذا الصباح.",
+					"tags": ""
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"note": ""
+		}
+	},
+	"set-menu": {
+		"props": {
+			"eyebrow": "Sample menu",
+			"heading": "A summer garden table",
+			"lead": "Served family-style to the table. Priced per guest; your quote has the number.",
+			"showNav": false,
+			"items": [
+				{
+					"id": "s1",
+					"category": "To start",
+					"name": "Flatbreads with whipped feta",
+					"price": "",
+					"description": "Herbs, chilli oil and lemon.",
+					"tags": "Vegetarian"
+				},
+				{
+					"id": "s2",
+					"category": "To start",
+					"name": "Charred courgette, mint and almonds",
+					"price": "",
+					"description": "",
+					"tags": "Vegan"
+				},
+				{
+					"id": "s3",
+					"category": "Mains",
+					"name": "Slow-roasted lamb shoulder",
+					"price": "",
+					"description": "Pomegranate and parsley, with its cooking juices.",
+					"tags": ""
+				},
+				{
+					"id": "s4",
+					"category": "Mains",
+					"name": "Whole roasted cauliflower",
+					"price": "",
+					"description": "Tahini, dukkah and herbs.",
+					"tags": "Vegan"
+				},
+				{
+					"id": "s5",
+					"category": "To finish",
+					"name": "Peach and almond tart",
+					"price": "",
+					"description": "With cream or yoghurt.",
+					"tags": ""
+				}
+			],
+			"note": "This is a sample. Menus change with the season and with your guests."
+		},
+		"variants": {
+			"layout": "set"
+		}
+	},
+	"set-menu-priced": {
+		"props": {
+			"eyebrow": "Sunday lunch",
+			"heading": "Three courses for the table",
+			"lead": "Choose one from each course. The whole table orders the same number of courses.",
+			"showNav": true,
+			"items": [
+				{
+					"id": "p1",
+					"category": "First",
+					"name": "Soup of the day with bread from the morning bake",
+					"price": "$9",
+					"description": "Ask what is on.",
+					"tags": "Vegetarian"
+				},
+				{
+					"id": "p2",
+					"category": "First",
+					"name": "Cured trout, pickled cucumber and rye",
+					"price": "$12",
+					"description": "",
+					"tags": ""
+				},
+				{
+					"id": "p3",
+					"category": "Second",
+					"name": "Roast pork shoulder with crackling",
+					"price": "$26",
+					"description": "Apple sauce and the roasting juices.",
+					"tags": ""
+				},
+				{
+					"id": "p4",
+					"category": "Second",
+					"name": "Catch of the day",
+					"price": "Market price, ask your server",
+					"description": "Grilled, with lemon and capers.",
+					"tags": ""
+				},
+				{
+					"id": "p5",
+					"category": "Third",
+					"name": "Rhubarb and custard tart",
+					"price": "$10",
+					"description": "",
+					"tags": "Seasonal"
+				}
+			],
+			"note": "Please tell your server about any allergy before you order."
+		},
+		"variants": {
+			"layout": "set"
+		}
+	},
+	"excerpt": {
+		"props": {
+			"eyebrow": "From the menus",
+			"heading": "What the kitchen is cooking",
+			"lead": "A few plates from each menu, with their prices.",
+			"note": "Please tell your server about any allergy before you order.",
+			"linkLabel": "Read the dinner menu",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/menus#dinner"
+			},
+			"secondaryLinkLabel": "Read the weekend lunch menu",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menus#lunch"
+			},
+			"items": [
+				{
+					"id": "x1",
+					"category": "Dinner, from 5 pm",
+					"name": "Roasted honeynut squash",
+					"price": "$13",
+					"description": "Browned butter, toasted seeds and sage.",
+					"tags": "Seasonal, Vegetarian"
+				},
+				{
+					"id": "x2",
+					"category": "Dinner, from 5 pm",
+					"name": "Handmade pappardelle",
+					"price": "$22",
+					"description": "Slow-cooked fennel and tomato ragù, parmesan and torn basil.",
+					"tags": ""
+				},
+				{
+					"id": "x3",
+					"category": "Dinner, from 5 pm",
+					"name": "Catch of the day",
+					"price": "Market price",
+					"description": "Whatever came in this morning, grilled with lemon and capers.",
+					"tags": ""
+				},
+				{
+					"id": "x4",
+					"category": "Weekend lunch, from noon",
+					"name": "Fish sandwich",
+					"price": "$15",
+					"description": "Pan-fried white fish, pickled onion and tartare on a soft roll.",
+					"tags": ""
+				}
+			],
+			"image": {
+				"assetId": "@media:dish-pasta",
+				"alt": "Ribbons of hand-rolled pasta in a tomato and fennel sauce"
+			}
+		},
+		"variants": {
+			"layout": "excerpt",
+			"tone": "muted"
+		}
+	},
+	"excerpt-no-picture": {
+		"props": {
+			"eyebrow": "From the menus",
+			"heading": "What the kitchen is cooking",
+			"lead": "A few plates from each menu, with their prices.",
+			"note": "Please tell your server about any allergy before you order.",
+			"linkLabel": "Read the dinner menu",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/menus#dinner"
+			},
+			"secondaryLinkLabel": "Read the weekend lunch menu",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menus#lunch"
+			},
+			"items": [
+				{
+					"id": "x1",
+					"category": "Dinner, from 5 pm",
+					"name": "Roasted honeynut squash",
+					"price": "$13",
+					"description": "Browned butter, toasted seeds and sage.",
+					"tags": "Seasonal, Vegetarian"
+				},
+				{
+					"id": "x2",
+					"category": "Dinner, from 5 pm",
+					"name": "Handmade pappardelle",
+					"price": "$22",
+					"description": "Slow-cooked fennel and tomato ragù, parmesan and torn basil.",
+					"tags": ""
+				},
+				{
+					"id": "x3",
+					"category": "Dinner, from 5 pm",
+					"name": "Catch of the day",
+					"price": "Market price",
+					"description": "Whatever came in this morning, grilled with lemon and capers.",
+					"tags": ""
+				},
+				{
+					"id": "x4",
+					"category": "Weekend lunch, from noon",
+					"name": "Fish sandwich",
+					"price": "$15",
+					"description": "Pan-fried white fish, pickled onion and tartare on a soft roll.",
+					"tags": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "excerpt"
+		}
+	},
+	"excerpt-long": {
+		"props": {
+			"eyebrow": "From the menus",
+			"heading": "What the kitchen is cooking",
+			"lead": "A few plates from each menu, with their prices.",
+			"note": "Please tell your server about any allergy before you order.",
+			"linkLabel": "Read the dinner menu",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/menus#dinner"
+			},
+			"secondaryLinkLabel": "",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/menus#lunch"
+			},
+			"items": [
+				{
+					"id": "x1",
+					"category": "Dinner, from 5 pm",
+					"name": "Roasted honeynut squash",
+					"price": "$13",
+					"description": "Browned butter, toasted seeds and sage.",
+					"tags": "Seasonal, Vegetarian"
+				},
+				{
+					"id": "x2",
+					"category": "Dinner, from 5 pm",
+					"name": "Slow-roasted heritage pork shoulder with fennel pollen, pickled quince and burnt-honey jus",
+					"price": "$32 for one, $58 for two to share",
+					"description": "Served for two to share when the kitchen has it, with the cooking juices in a jug.",
+					"tags": ""
+				},
+				{
+					"id": "x3",
+					"category": "Dinner, from 5 pm",
+					"name": "Catch of the day",
+					"price": "Market price",
+					"description": "Whatever came in this morning, grilled with lemon and capers.",
+					"tags": ""
+				},
+				{
+					"id": "x4",
+					"category": "Weekend lunch, from noon",
+					"name": "Fish sandwich",
+					"price": "$15",
+					"description": "Pan-fried white fish, pickled onion and tartare on a soft roll.",
+					"tags": ""
+				}
+			],
+			"image": {
+				"assetId": "@media:dish-fish",
+				"alt": "A crisp-skinned white fish fillet on braised greens"
+			}
+		},
+		"variants": {
+			"layout": "excerpt",
+			"tone": "inverse"
+		}
+	}
+}

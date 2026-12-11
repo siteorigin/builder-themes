@@ -1,0 +1,943 @@
+{
+	"cards": {
+		"props": {
+			"eyebrow": "Words from clients",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 1",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 2",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 3",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"with-provenance": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 1",
+					"role": "Came for back pain",
+					"source": "A review site",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/review"
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 2",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 3",
+					"role": "",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"with-portraits": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 1",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 2",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": "@media:studio-2",
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 3",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": "@media:dental-2",
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"featured": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A longer quote set large across the row, of two or three sentences, from a client who was glad to share it. It is the one the owner most wants a visitor to read.",
+					"name": "Client 1",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": "@media:studio-3",
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 2",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 3",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-4",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 4",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"names-only": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 1",
+					"role": "",
+					"source": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 2",
+					"role": "",
+					"source": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 3",
+					"role": "",
+					"source": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"quotes-only": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "",
+					"role": "",
+					"source": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "",
+					"role": "",
+					"source": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "",
+					"role": "",
+					"source": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"one-quote": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 1",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"two-quotes": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 1",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 2",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"list": {
+		"variants": {
+			"layout": "list"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 1",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/review"
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 2",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 3",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A long heading that introduces the quotes and says who they are from, to see how it wraps",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A much longer quote that runs to several sentences, to show how a card holds more text than its defaults give. Long words such as physiotherapeutic and figures such as 1,250 all wrap as they should.\nA second paragraph of the same quote.",
+					"name": "A client with a very long name indeed",
+					"role": "A long description of what the client came for, which runs on to a second line",
+					"source": "A review site with a long name",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/review"
+					},
+					"date": "The twenty-third of March, 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 2",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 3",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 1",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 2",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 3",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-4",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 4",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-5",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 5",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-6",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 6",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-7",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 7",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-8",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 8",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-9",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 9",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-10",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 10",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-11",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 11",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-12",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 12",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"on-white-ground": {
+		"variants": {
+			"tone": "default"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 1",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 2",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 3",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"on-dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 1",
+					"role": "Came for back pain",
+					"source": "A review site",
+					"sourceLink": {
+						"type": "url",
+						"target": "https://example.com/review"
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 2",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 3",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "بكلماتهم",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "جلسات هادئة وواضحة، وشعرت أنني بين أيدٍ أمينة.",
+					"name": "عميلة",
+					"role": "ألم في الظهر",
+					"source": "بطاقة شكر",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "مارس 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "شرحوا لي كل شيء بلغة بسيطة.",
+					"name": "عميل",
+					"role": "",
+					"source": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"items": []
+		}
+	},
+	"only-blank-quotes": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "",
+					"name": "Client 1",
+					"role": "",
+					"source": "",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,272 @@
+{
+	"componentId": "pricing.menu",
+	"contractVersion": 1,
+	"name": "Menu / price list",
+	"description": "An itemized menu or list of services, grouped by course or category: each item with its price, a short description and badges such as GF, Vegan or 45 min.",
+	"category": "conversion",
+	"tags": [
+		"menu",
+		"price list",
+		"dishes",
+		"services",
+		"food",
+		"drinks",
+		"restaurant",
+		"cafe",
+		"bakery",
+		"salon",
+		"spa",
+		"clinic",
+		"treatments",
+		"rates"
+	],
+	"icon": "list",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What a subscription costs, and what comes with it",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Prices are in US dollars. Postage inside the US is included; abroad it is $24 a year, or $6 an issue.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Items",
+			"itemLabel": "Item",
+			"fields": {
+				"category": {
+					"type": "string",
+					"label": "Course or category",
+					"default": "",
+					"description": "Items with the same one are listed together under it as a heading, in the order each is first used. Items without one come first."
+				},
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Item name",
+					"required": true,
+					"sampleDefault": true
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "",
+					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none."
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"multiline": true
+				},
+				"tags": {
+					"type": "string",
+					"label": "Badges",
+					"default": "",
+					"description": "Short labels such as GF, Vegan or 45 min, separated by commas."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"category": "Subscriptions",
+					"name": "Online",
+					"price": "$6 a month",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": ""
+				},
+				{
+					"id": "item-2",
+					"category": "Subscriptions",
+					"name": "Print and online",
+					"price": "$80 a year",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US"
+				},
+				{
+					"id": "item-3",
+					"category": "Subscriptions",
+					"name": "Student",
+					"price": "$30 a year",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": ""
+				},
+				{
+					"id": "item-4",
+					"category": "Single issues",
+					"name": "The winter issue",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now"
+				},
+				{
+					"id": "item-5",
+					"category": "Single issues",
+					"name": "Back issues",
+					"price": "$18 each",
+					"description": "Issues 1 to 13, while copies last. Issues 2 and 5 are out of print.",
+					"tags": ""
+				},
+				{
+					"id": "item-6",
+					"category": "Libraries and schools",
+					"name": "Institutional subscription",
+					"price": "$300 a year",
+					"description": "Two printed copies of each issue, and online access for everyone on your network.",
+					"tags": "Invoiced"
+				},
+				{
+					"id": "item-7",
+					"category": "Libraries and schools",
+					"name": "Classroom sets",
+					"price": "By quote",
+					"description": "Thirty copies of any issue, with a reading guide for teachers.",
+					"tags": ""
+				}
+			],
+			"max": 100,
+			"titleField": "name",
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note under the list",
+			"default": "Libraries and schools can be invoiced. Every essay from an issue that is out of print is in the archive.",
+			"multiline": true,
+			"description": "A short line under the items, such as what the badges mean or how to ask about allergies.",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"note",
+		"items.name",
+		"items.price",
+		"items.description"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"category": {
+			"nodeId": "category",
+			"label": "Category headings",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Items",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Item names",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Prices",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "One column, categories beside"
+				},
+				"columns": {
+					"label": "Two columns"
+				}
+			}
+		}
+	}
+}

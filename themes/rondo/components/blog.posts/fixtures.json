@@ -1,0 +1,1117 @@
+{
+  "grid": {
+    "props": {
+      "eyebrow": "Work",
+      "heading": "Selected work",
+      "lead": "Identities, sites and the odd printed thing, shown the way we would want to see it.",
+      "count": 6,
+      "items": [
+        {
+          "id": "e1",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/1"
+          },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          }
+        },
+        {
+          "id": "e2",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/2"
+          },
+          "title": "Signs a clinic's patients can read without their glasses",
+          "date": "2026-10-30",
+          "dateLabel": "30 Oct 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Pictograms, a corridor, and the argument for putting the toilets on the sign first.",
+          "category": "Wayfinding",
+          "image": {
+            "assetId": "@media:fs-marrow-cover",
+            "alt": "Folded leaflet, appointment card and entrance sign"
+          }
+        },
+        {
+          "id": "e3",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/3"
+          },
+          "title": "Workshop aprons and the case for stickers",
+          "date": "2026-10-12",
+          "dateLabel": "12 Oct 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "A bicycle repair collective wanted a brand that survives grease. It got a stencil.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-lowtide-cover",
+            "alt": "Workshop apron, tags and stickers"
+          }
+        },
+        {
+          "id": "e4",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/4"
+          },
+          "title": "An annual report people finish",
+          "date": "2026-09-24",
+          "dateLabel": "24 Sep 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Eight pages, one typeface and no stock photos of handshakes.",
+          "category": "Print",
+          "image": {
+            "assetId": "@media:fs-orchard-cover",
+            "alt": "Annual report and newsletter on a pale timber table"
+          }
+        },
+        {
+          "id": "e5",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/5"
+          },
+          "title": "Notes on a quieter site map",
+          "date": "2026-09-02",
+          "dateLabel": "2 Sep 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "Why five pages beat fifteen, and how we decide which five.",
+          "category": "Web",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper on a desk"
+          }
+        },
+        {
+          "id": "e6",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/6"
+          },
+          "title": "Two weeks, one wordmark, no committee",
+          "date": "2026-08-14",
+          "dateLabel": "14 Aug 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "A short account of a fast project, written down so we can do it again.",
+          "category": "Notes",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "grid"
+    }
+  },
+  "grid-four": {
+    "props": {
+      "heading": "Four across",
+      "columns": "4",
+      "count": 6,
+      "items": [
+        {
+          "id": "e1",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/1"
+          },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          }
+        },
+        {
+          "id": "e2",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/2"
+          },
+          "title": "Signs a clinic's patients can read without their glasses",
+          "date": "2026-10-30",
+          "dateLabel": "30 Oct 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Pictograms, a corridor, and the argument for putting the toilets on the sign first.",
+          "category": "Wayfinding",
+          "image": {
+            "assetId": "@media:fs-marrow-cover",
+            "alt": "Folded leaflet, appointment card and entrance sign"
+          }
+        },
+        {
+          "id": "e3",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/3"
+          },
+          "title": "Workshop aprons and the case for stickers",
+          "date": "2026-10-12",
+          "dateLabel": "12 Oct 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "A bicycle repair collective wanted a brand that survives grease. It got a stencil.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-lowtide-cover",
+            "alt": "Workshop apron, tags and stickers"
+          }
+        },
+        {
+          "id": "e4",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/4"
+          },
+          "title": "An annual report people finish",
+          "date": "2026-09-24",
+          "dateLabel": "24 Sep 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Eight pages, one typeface and no stock photos of handshakes.",
+          "category": "Print",
+          "image": {
+            "assetId": "@media:fs-orchard-cover",
+            "alt": "Annual report and newsletter on a pale timber table"
+          }
+        },
+        {
+          "id": "e5",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/5"
+          },
+          "title": "Notes on a quieter site map",
+          "date": "2026-09-02",
+          "dateLabel": "2 Sep 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "Why five pages beat fifteen, and how we decide which five.",
+          "category": "Web",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper on a desk"
+          }
+        },
+        {
+          "id": "e6",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/6"
+          },
+          "title": "Two weeks, one wordmark, no committee",
+          "date": "2026-08-14",
+          "dateLabel": "14 Aug 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "A short account of a fast project, written down so we can do it again.",
+          "category": "Notes",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "grid"
+    }
+  },
+  "grid-two-square": {
+    "props": {
+      "heading": "Two across, square covers",
+      "columns": "2",
+      "imageShape": "1/1",
+      "showReadMore": true,
+      "readMoreLabel": "Read the case",
+      "count": 4,
+      "items": [
+        {
+          "id": "e1",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/1"
+          },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          }
+        },
+        {
+          "id": "e2",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/2"
+          },
+          "title": "Signs a clinic's patients can read without their glasses",
+          "date": "2026-10-30",
+          "dateLabel": "30 Oct 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Pictograms, a corridor, and the argument for putting the toilets on the sign first.",
+          "category": "Wayfinding",
+          "image": {
+            "assetId": "@media:fs-marrow-cover",
+            "alt": "Folded leaflet, appointment card and entrance sign"
+          }
+        },
+        {
+          "id": "e3",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/3"
+          },
+          "title": "Workshop aprons and the case for stickers",
+          "date": "2026-10-12",
+          "dateLabel": "12 Oct 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "A bicycle repair collective wanted a brand that survives grease. It got a stencil.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-lowtide-cover",
+            "alt": "Workshop apron, tags and stickers"
+          }
+        },
+        {
+          "id": "e4",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/4"
+          },
+          "title": "An annual report people finish",
+          "date": "2026-09-24",
+          "dateLabel": "24 Sep 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Eight pages, one typeface and no stock photos of handshakes.",
+          "category": "Print",
+          "image": {
+            "assetId": "@media:fs-orchard-cover",
+            "alt": "Annual report and newsletter on a pale timber table"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "grid"
+    }
+  },
+  "grid-long-categories": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Case studies",
+      "lead": "",
+      "count": 3,
+      "items": [
+        {
+          "id": "e1",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/1"
+          },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Email and lifecycle, Search and content",
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          }
+        },
+        {
+          "id": "e2",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/2"
+          },
+          "title": "Signs a clinic's patients can read without their glasses",
+          "date": "2026-10-30",
+          "dateLabel": "30 Oct 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Pictograms, a corridor, and the argument for putting the toilets on the sign first.",
+          "category": "Paid social",
+          "image": {
+            "assetId": "@media:fs-marrow-cover",
+            "alt": "Folded leaflet, appointment card and entrance sign"
+          }
+        },
+        {
+          "id": "e3",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/3"
+          },
+          "title": "Workshop aprons and the case for stickers",
+          "date": "2026-10-12",
+          "dateLabel": "12 Oct 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "A bicycle repair collective wanted a brand that survives grease. It got a stencil.",
+          "category": "Analytics and reporting, Email and lifecycle",
+          "image": {
+            "assetId": "@media:fs-lowtide-cover",
+            "alt": "Workshop apron, tags and stickers"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "grid"
+    }
+  },
+  "featured": {
+    "props": {
+      "eyebrow": "Work",
+      "heading": "Selected work",
+      "count": 5,
+      "items": [
+        {
+          "id": "e1",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/1"
+          },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          }
+        },
+        {
+          "id": "e2",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/2"
+          },
+          "title": "Signs a clinic's patients can read without their glasses",
+          "date": "2026-10-30",
+          "dateLabel": "30 Oct 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Pictograms, a corridor, and the argument for putting the toilets on the sign first.",
+          "category": "Wayfinding",
+          "image": {
+            "assetId": "@media:fs-marrow-cover",
+            "alt": "Folded leaflet, appointment card and entrance sign"
+          }
+        },
+        {
+          "id": "e3",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/3"
+          },
+          "title": "Workshop aprons and the case for stickers",
+          "date": "2026-10-12",
+          "dateLabel": "12 Oct 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "A bicycle repair collective wanted a brand that survives grease. It got a stencil.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-lowtide-cover",
+            "alt": "Workshop apron, tags and stickers"
+          }
+        },
+        {
+          "id": "e4",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/4"
+          },
+          "title": "An annual report people finish",
+          "date": "2026-09-24",
+          "dateLabel": "24 Sep 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Eight pages, one typeface and no stock photos of handshakes.",
+          "category": "Print",
+          "image": {
+            "assetId": "@media:fs-orchard-cover",
+            "alt": "Annual report and newsletter on a pale timber table"
+          }
+        },
+        {
+          "id": "e5",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/5"
+          },
+          "title": "Notes on a quieter site map",
+          "date": "2026-09-02",
+          "dateLabel": "2 Sep 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "Why five pages beat fifteen, and how we decide which five.",
+          "category": "Web",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper on a desk"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "featured"
+    }
+  },
+  "text": {
+    "props": {
+      "eyebrow": "Index",
+      "heading": "Every project, in order",
+      "count": 6,
+      "items": [
+        {
+          "id": "e1",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/1"
+          },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          }
+        },
+        {
+          "id": "e2",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/2"
+          },
+          "title": "Signs a clinic's patients can read without their glasses",
+          "date": "2026-10-30",
+          "dateLabel": "30 Oct 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Pictograms, a corridor, and the argument for putting the toilets on the sign first.",
+          "category": "Wayfinding",
+          "image": {
+            "assetId": "@media:fs-marrow-cover",
+            "alt": "Folded leaflet, appointment card and entrance sign"
+          }
+        },
+        {
+          "id": "e3",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/3"
+          },
+          "title": "Workshop aprons and the case for stickers",
+          "date": "2026-10-12",
+          "dateLabel": "12 Oct 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "A bicycle repair collective wanted a brand that survives grease. It got a stencil.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-lowtide-cover",
+            "alt": "Workshop apron, tags and stickers"
+          }
+        },
+        {
+          "id": "e4",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/4"
+          },
+          "title": "An annual report people finish",
+          "date": "2026-09-24",
+          "dateLabel": "24 Sep 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Eight pages, one typeface and no stock photos of handshakes.",
+          "category": "Print",
+          "image": {
+            "assetId": "@media:fs-orchard-cover",
+            "alt": "Annual report and newsletter on a pale timber table"
+          }
+        },
+        {
+          "id": "e5",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/5"
+          },
+          "title": "Notes on a quieter site map",
+          "date": "2026-09-02",
+          "dateLabel": "2 Sep 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "Why five pages beat fifteen, and how we decide which five.",
+          "category": "Web",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper on a desk"
+          }
+        },
+        {
+          "id": "e6",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/6"
+          },
+          "title": "Two weeks, one wordmark, no committee",
+          "date": "2026-08-14",
+          "dateLabel": "14 Aug 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "A short account of a fast project, written down so we can do it again.",
+          "category": "Notes",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "text"
+    }
+  },
+  "text-dark": {
+    "props": {
+      "eyebrow": "Index",
+      "heading": "Every project, in order",
+      "count": 6,
+      "items": [
+        {
+          "id": "e1",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/1"
+          },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          }
+        },
+        {
+          "id": "e2",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/2"
+          },
+          "title": "Signs a clinic's patients can read without their glasses",
+          "date": "2026-10-30",
+          "dateLabel": "30 Oct 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Pictograms, a corridor, and the argument for putting the toilets on the sign first.",
+          "category": "Wayfinding",
+          "image": {
+            "assetId": "@media:fs-marrow-cover",
+            "alt": "Folded leaflet, appointment card and entrance sign"
+          }
+        },
+        {
+          "id": "e3",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/3"
+          },
+          "title": "Workshop aprons and the case for stickers",
+          "date": "2026-10-12",
+          "dateLabel": "12 Oct 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "A bicycle repair collective wanted a brand that survives grease. It got a stencil.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-lowtide-cover",
+            "alt": "Workshop apron, tags and stickers"
+          }
+        },
+        {
+          "id": "e4",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/4"
+          },
+          "title": "An annual report people finish",
+          "date": "2026-09-24",
+          "dateLabel": "24 Sep 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Eight pages, one typeface and no stock photos of handshakes.",
+          "category": "Print",
+          "image": {
+            "assetId": "@media:fs-orchard-cover",
+            "alt": "Annual report and newsletter on a pale timber table"
+          }
+        },
+        {
+          "id": "e5",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/5"
+          },
+          "title": "Notes on a quieter site map",
+          "date": "2026-09-02",
+          "dateLabel": "2 Sep 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "Why five pages beat fifteen, and how we decide which five.",
+          "category": "Web",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper on a desk"
+          }
+        },
+        {
+          "id": "e6",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/6"
+          },
+          "title": "Two weeks, one wordmark, no committee",
+          "date": "2026-08-14",
+          "dateLabel": "14 Aug 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "A short account of a fast project, written down so we can do it again.",
+          "category": "Notes",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "text",
+      "tone": "inverse"
+    }
+  },
+  "text-excerpt-only": {
+    "props": {
+      "eyebrow": "Services",
+      "heading": "What we do, and how",
+      "count": 3,
+      "items": [
+        {
+          "id": "e1",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/1"
+          },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          }
+        },
+        {
+          "id": "e2",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/2"
+          },
+          "title": "Signs a clinic's patients can read without their glasses",
+          "date": "2026-10-30",
+          "dateLabel": "30 Oct 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Pictograms, a corridor, and the argument for putting the toilets on the sign first.",
+          "category": "Wayfinding",
+          "image": {
+            "assetId": "@media:fs-marrow-cover",
+            "alt": "Folded leaflet, appointment card and entrance sign"
+          }
+        },
+        {
+          "id": "e3",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/3"
+          },
+          "title": "Workshop aprons and the case for stickers",
+          "date": "2026-10-12",
+          "dateLabel": "12 Oct 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "A bicycle repair collective wanted a brand that survives grease. It got a stencil.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-lowtide-cover",
+            "alt": "Workshop apron, tags and stickers"
+          }
+        }
+      ],
+      "showDate": false,
+      "showAuthor": false,
+      "showCategories": false
+    },
+    "variants": {
+      "layout": "text"
+    }
+  },
+  "standard": {
+    "props": {
+      "heading": "From the notebook",
+      "count": 3,
+      "items": [
+        {
+          "id": "e1",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/1"
+          },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          }
+        },
+        {
+          "id": "e2",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/2"
+          },
+          "title": "Signs a clinic's patients can read without their glasses",
+          "date": "2026-10-30",
+          "dateLabel": "30 Oct 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Pictograms, a corridor, and the argument for putting the toilets on the sign first.",
+          "category": "Wayfinding",
+          "image": {
+            "assetId": "@media:fs-marrow-cover",
+            "alt": "Folded leaflet, appointment card and entrance sign"
+          }
+        },
+        {
+          "id": "e3",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/3"
+          },
+          "title": "Workshop aprons and the case for stickers",
+          "date": "2026-10-12",
+          "dateLabel": "12 Oct 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "A bicycle repair collective wanted a brand that survives grease. It got a stencil.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-lowtide-cover",
+            "alt": "Workshop apron, tags and stickers"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "standard"
+    }
+  },
+  "alternating": {
+    "props": {
+      "heading": "From the notebook",
+      "count": 3,
+      "items": [
+        {
+          "id": "e1",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/1"
+          },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          }
+        },
+        {
+          "id": "e2",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/2"
+          },
+          "title": "Signs a clinic's patients can read without their glasses",
+          "date": "2026-10-30",
+          "dateLabel": "30 Oct 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Pictograms, a corridor, and the argument for putting the toilets on the sign first.",
+          "category": "Wayfinding",
+          "image": {
+            "assetId": "@media:fs-marrow-cover",
+            "alt": "Folded leaflet, appointment card and entrance sign"
+          }
+        },
+        {
+          "id": "e3",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/3"
+          },
+          "title": "Workshop aprons and the case for stickers",
+          "date": "2026-10-12",
+          "dateLabel": "12 Oct 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "A bicycle repair collective wanted a brand that survives grease. It got a stencil.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-lowtide-cover",
+            "alt": "Workshop apron, tags and stickers"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "alternating"
+    }
+  },
+  "masonry-muted": {
+    "props": {
+      "heading": "All the covers",
+      "count": 6,
+      "items": [
+        {
+          "id": "e1",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/1"
+          },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          }
+        },
+        {
+          "id": "e2",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/2"
+          },
+          "title": "Signs a clinic's patients can read without their glasses",
+          "date": "2026-10-30",
+          "dateLabel": "30 Oct 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Pictograms, a corridor, and the argument for putting the toilets on the sign first.",
+          "category": "Wayfinding",
+          "image": {
+            "assetId": "@media:fs-marrow-cover",
+            "alt": "Folded leaflet, appointment card and entrance sign"
+          }
+        },
+        {
+          "id": "e3",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/3"
+          },
+          "title": "Workshop aprons and the case for stickers",
+          "date": "2026-10-12",
+          "dateLabel": "12 Oct 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "A bicycle repair collective wanted a brand that survives grease. It got a stencil.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-lowtide-cover",
+            "alt": "Workshop apron, tags and stickers"
+          }
+        },
+        {
+          "id": "e4",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/4"
+          },
+          "title": "An annual report people finish",
+          "date": "2026-09-24",
+          "dateLabel": "24 Sep 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "Eight pages, one typeface and no stock photos of handshakes.",
+          "category": "Print",
+          "image": {
+            "assetId": "@media:fs-orchard-cover",
+            "alt": "Annual report and newsletter on a pale timber table"
+          }
+        },
+        {
+          "id": "e5",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/5"
+          },
+          "title": "Notes on a quieter site map",
+          "date": "2026-09-02",
+          "dateLabel": "2 Sep 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "Why five pages beat fifteen, and how we decide which five.",
+          "category": "Web",
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper on a desk"
+          }
+        },
+        {
+          "id": "e6",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/6"
+          },
+          "title": "Two weeks, one wordmark, no committee",
+          "date": "2026-08-14",
+          "dateLabel": "14 Aug 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "A short account of a fast project, written down so we can do it again.",
+          "category": "Notes",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "masonry",
+      "tone": "muted"
+    }
+  },
+  "stress": {
+    "props": {
+      "heading": "Long titles, no meta",
+      "count": 3,
+      "showDate": false,
+      "showAuthor": false,
+      "showCategories": false,
+      "items": [
+        {
+          "id": "e7",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/7"
+          },
+          "title": "A very long project title that keeps going well past the end of a sensible line, to see how it wraps in a narrow tile",
+          "date": "2026-07-01",
+          "dateLabel": "1 Jul 2026",
+          "byline": "A long author name that also wraps somewhere",
+          "excerpt": "An excerpt that runs on for a while so the tile grows and the rows next to it stay aligned at the top rather than stretching.",
+          "category": "Identity and wayfinding for a regional health co-operative",
+          "image": {
+            "assetId": "@media:fs-marrow-detail",
+            "alt": "Pictogram signs along a corridor"
+          }
+        },
+        {
+          "id": "e8",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/8"
+          },
+          "title": "品牌与网站设计：为一家小型工作室重新绘制标志",
+          "date": "2026-06-01",
+          "dateLabel": "2026年6月1日",
+          "byline": "林",
+          "excerpt": "一段较长的中文摘要，用来检查换行与行高是否合理。",
+          "category": "品牌",
+          "image": {
+            "assetId": "@media:fs-lowtide-detail",
+            "alt": "Orange stencil mark on a workshop shutter"
+          }
+        },
+        {
+          "id": "e9",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/9"
+          },
+          "title": "Short",
+          "date": "",
+          "dateLabel": "",
+          "byline": "",
+          "excerpt": "",
+          "category": "",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "grid"
+    }
+  },
+  "text-stress": {
+    "props": {
+      "heading": "Index, long titles",
+      "items": [
+        {
+          "id": "e7",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/7"
+          },
+          "title": "A very long project title that keeps going well past the end of a sensible line, to see how it wraps in a narrow row",
+          "date": "2026-07-01",
+          "dateLabel": "1 Jul 2026",
+          "byline": "A long author name that also wraps",
+          "excerpt": "An excerpt under the title in the index.",
+          "category": "Identity and wayfinding for a regional health co-operative",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          }
+        },
+        {
+          "id": "e9",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/9"
+          },
+          "title": "Short",
+          "date": "",
+          "dateLabel": "",
+          "byline": "",
+          "excerpt": "",
+          "category": "",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "text"
+    }
+  }
+}

@@ -1,0 +1,1319 @@
+{
+	"timetable": {
+		"props": {
+			"eyebrow": "Sessions",
+			"lead": "How long each kind of appointment lasts.",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_0",
+						"label": "Session"
+					},
+					{
+						"id": "col_1",
+						"label": "Length",
+						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "Format"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Initial assessment"
+								}
+							],
+							"col_1": [
+								{
+									"text": "60 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In person"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Follow-up session"
+								}
+							],
+							"col_1": [
+								{
+									"text": "45 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In person or online"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Exercise class"
+								}
+							],
+							"col_1": [
+								{
+									"text": "30 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Small group"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"hours": {
+		"props": {
+			"heading": "Opening hours",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_0",
+						"label": "Day"
+					},
+					{
+						"id": "col_1",
+						"label": "Open"
+					},
+					{
+						"id": "col_2",
+						"label": "Closed"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Monday to Friday"
+								}
+							],
+							"col_1": [
+								{
+									"text": "8:00"
+								}
+							],
+							"col_2": [
+								{
+									"text": "18:00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Saturday"
+								}
+							],
+							"col_1": [
+								{
+									"text": "9:00"
+								}
+							],
+							"col_2": [
+								{
+									"text": "13:00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Sunday"
+								}
+							],
+							"col_1": [
+								{
+									"text": "Closed"
+								}
+							],
+							"col_2": [
+								{
+									"text": ""
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"wide-timetable": {
+		"props": {
+			"heading": "The weekly timetable",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_0",
+						"label": "Class"
+					},
+					{
+						"id": "col_1",
+						"label": "Monday"
+					},
+					{
+						"id": "col_2",
+						"label": "Tuesday"
+					},
+					{
+						"id": "col_3",
+						"label": "Wednesday"
+					},
+					{
+						"id": "col_4",
+						"label": "Thursday"
+					},
+					{
+						"id": "col_5",
+						"label": "Friday"
+					},
+					{
+						"id": "col_6",
+						"label": "Saturday"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Beginners"
+								}
+							],
+							"col_1": [
+								{
+									"text": "9:30"
+								}
+							],
+							"col_2": [
+								{
+									"text": ""
+								}
+							],
+							"col_3": [
+								{
+									"text": "9:30"
+								}
+							],
+							"col_4": [
+								{
+									"text": ""
+								}
+							],
+							"col_5": [
+								{
+									"text": "9:30"
+								}
+							],
+							"col_6": [
+								{
+									"text": ""
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Mixed level"
+								}
+							],
+							"col_1": [
+								{
+									"text": ""
+								}
+							],
+							"col_2": [
+								{
+									"text": "18:00"
+								}
+							],
+							"col_3": [
+								{
+									"text": ""
+								}
+							],
+							"col_4": [
+								{
+									"text": "18:00"
+								}
+							],
+							"col_5": [
+								{
+									"text": ""
+								}
+							],
+							"col_6": [
+								{
+									"text": "10:00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Gentle"
+								}
+							],
+							"col_1": [
+								{
+									"text": "11:00"
+								}
+							],
+							"col_2": [
+								{
+									"text": ""
+								}
+							],
+							"col_3": [
+								{
+									"text": ""
+								}
+							],
+							"col_4": [
+								{
+									"text": "11:00"
+								}
+							],
+							"col_5": [
+								{
+									"text": ""
+								}
+							],
+							"col_6": [
+								{
+									"text": ""
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"rich-cells": {
+		"props": {
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_0",
+						"label": "Session"
+					},
+					{
+						"id": "col_1",
+						"label": "Notes"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Initial assessment"
+								}
+							],
+							"col_1": [
+								{
+									"text": "Please read the "
+								},
+								{
+									"text": "first-visit guide",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/book"
+									}
+								},
+								{
+									"text": " before you come."
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Follow-up"
+								}
+							],
+							"col_1": [
+								{
+									"text": "Bold ",
+									"strong": true
+								},
+								{
+									"text": "and "
+								},
+								{
+									"text": "italic",
+									"em": true
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"with-caption": {
+		"props": {
+			"caption": "Appointment lengths",
+			"table": {
+				"columns": [
+					{
+						"id": "col_0",
+						"label": "Session"
+					},
+					{
+						"id": "col_1",
+						"label": "Length",
+						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "Format"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Initial assessment"
+								}
+							],
+							"col_1": [
+								{
+									"text": "60 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In person"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Follow-up session"
+								}
+							],
+							"col_1": [
+								{
+									"text": "45 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In person or online"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Exercise class"
+								}
+							],
+							"col_1": [
+								{
+									"text": "30 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Small group"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"on-soft-ground": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_0",
+						"label": "Session"
+					},
+					{
+						"id": "col_1",
+						"label": "Length",
+						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "Format"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Initial assessment"
+								}
+							],
+							"col_1": [
+								{
+									"text": "60 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In person"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Follow-up session"
+								}
+							],
+							"col_1": [
+								{
+									"text": "45 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In person or online"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Exercise class"
+								}
+							],
+							"col_1": [
+								{
+									"text": "30 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Small group"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"on-dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_0",
+						"label": "Session"
+					},
+					{
+						"id": "col_1",
+						"label": "Length",
+						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "Format"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Initial assessment"
+								}
+							],
+							"col_1": [
+								{
+									"text": "60 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In person"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Follow-up session"
+								}
+							],
+							"col_1": [
+								{
+									"text": "45 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In person or online"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Exercise class"
+								}
+							],
+							"col_1": [
+								{
+									"text": "30 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Small group"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "أوقات الجلسات",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_0",
+						"label": "الجلسة"
+					},
+					{
+						"id": "col_1",
+						"label": "المدة",
+						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "الصيغة"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_0": [
+								{
+									"text": "التقييم الأول"
+								}
+							],
+							"col_1": [
+								{
+									"text": "60 دقيقة"
+								}
+							],
+							"col_2": [
+								{
+									"text": "حضوريًا"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_0": [
+								{
+									"text": "جلسة متابعة"
+								}
+							],
+							"col_1": [
+								{
+									"text": "45 دقيقة"
+								}
+							],
+							"col_2": [
+								{
+									"text": "حضوريًا أو عبر الإنترنت"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"caption": "A caption that runs a little longer than most, to show how it wraps above the table",
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Item"
+					},
+					{
+						"id": "col_1",
+						"label": "Second column",
+						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "Third column"
+					},
+					{
+						"id": "col_3",
+						"label": "Fourth column",
+						"align": "end"
+					},
+					{
+						"id": "col_4",
+						"label": "Fifth column"
+					},
+					{
+						"id": "col_5",
+						"label": "Sixth column",
+						"align": "end"
+					},
+					{
+						"id": "col_6",
+						"label": "Seventh column"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_item": [
+								{
+									"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$125"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$375"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$625"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Second row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$250"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Bold",
+									"strong": true
+								},
+								{
+									"text": ", "
+								},
+								{
+									"text": "italic",
+									"em": true
+								},
+								{
+									"text": " and "
+								},
+								{
+									"text": "a link",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/"
+									}
+								}
+							],
+							"col_3": [
+								{
+									"text": "$750"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$1,250"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Third row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$375"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,125"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+								}
+							],
+							"col_5": [
+								{
+									"text": "$1,875"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Fourth row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$500"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,500"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$2,500"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Fifth row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$625"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,875"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$3,125"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"row-headings": {
+		"props": {
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Item"
+					},
+					{
+						"id": "col_1",
+						"label": "Second column",
+						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "Third column"
+					},
+					{
+						"id": "col_3",
+						"label": "Fourth column",
+						"align": "end"
+					},
+					{
+						"id": "col_4",
+						"label": "Fifth column"
+					},
+					{
+						"id": "col_5",
+						"label": "Sixth column",
+						"align": "end"
+					},
+					{
+						"id": "col_6",
+						"label": "Seventh column"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_item": [
+								{
+									"text": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$125"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$375"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$625"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Second row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$250"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Bold",
+									"strong": true
+								},
+								{
+									"text": ", "
+								},
+								{
+									"text": "italic",
+									"em": true
+								},
+								{
+									"text": " and "
+								},
+								{
+									"text": "a link",
+									"link": {
+										"type": "url",
+										"target": "https://example.com/"
+									}
+								}
+							],
+							"col_3": [
+								{
+									"text": "$750"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$1,250"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Third row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$375"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,125"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+								}
+							],
+							"col_5": [
+								{
+									"text": "$1,875"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_4",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Fourth row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$500"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,500"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$2,500"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_5",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Fifth row"
+								}
+							],
+							"col_1": [
+								{
+									"text": "$625"
+								}
+							],
+							"col_2": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_3": [
+								{
+									"text": "$1,875"
+								}
+							],
+							"col_4": [
+								{
+									"text": "A short entry"
+								}
+							],
+							"col_5": [
+								{
+									"text": "$3,125"
+								}
+							],
+							"col_6": [
+								{
+									"text": "A short entry"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"one-row": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Item"
+					},
+					{
+						"id": "col_when",
+						"label": "When"
+					},
+					{
+						"id": "col_price",
+						"label": "Price",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_item": [
+								{
+									"text": "First item"
+								}
+							],
+							"col_when": [
+								{
+									"text": "Mondays"
+								}
+							],
+							"col_price": [
+								{
+									"text": "$10"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"table-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"caption": ""
+		}
+	},
+	"no-rows": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Item"
+					},
+					{
+						"id": "col_when",
+						"label": "When"
+					},
+					{
+						"id": "col_price",
+						"label": "Price",
+						"align": "end"
+					}
+				],
+				"rows": []
+			}
+		}
+	}
+}

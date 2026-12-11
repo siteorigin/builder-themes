@@ -1,0 +1,269 @@
+<script>
+	/**
+	 * Picture mosaic: the lead picture takes two thirds of the width and two rows, the next two sit beside it, the rest
+	 * run on three to a row. Every picture has a fixed ratio (4:3 for the lead, 3:2 for the others) with its title and a
+	 * quiet line underneath as a caption; there are no cards, and a card with no picture hangs from a hairline. The
+	 * lead goes to the end side with the Featured card on the end side layout.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		eyebrow = '',
+		heading = 'A heading for this section',
+		headingLevel = 'h2',
+		lead = 'A sentence or two that introduces this section and says who it is for.',
+		featured = {
+			title: 'The featured item',
+			description: 'A few sentences about the item that leads the grid.',
+			image: { src: null, alt: '' },
+			linkLabel: '',
+			link: null
+		},
+		items,
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_oi,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		so_eager = false,
+		class: className = ''
+	} = $props();
+
+	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
+	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
+	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+</script>
+
+{#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
+
+<section
+	class={['bento', 'so-section', `bento--tone-${variant_tone}`, `bento--layout-${variant_layout}`, so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<div class={['bento__inner', so_o?.container]}>
+		{#if hasIntro}
+			<div class={['bento__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="bento__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['bento__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['bento__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
+		<ul class={['bento__grid', so_o?.grid]}>
+			<li class={['bento__featured', so_o?.featured]}>
+				{#if has(featured?.title) || has(featured?.description) || has(featured?.linkLabel)}
+					<div class={['bento__body', so_o?.featuredBody]}>
+						{#if has(featured?.title)}<svelte:element this={itemHeading} class="bento__title">{featured.title}</svelte:element>{/if}
+						{#if has(featured?.description)}<p class="bento__text">{@render prose(featured.description)}</p>{/if}
+						{#if has(featured?.linkLabel)}
+							<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
+						{/if}
+					</div>
+				{/if}
+				<SoImage image={featured?.image} eager={so_eager} sizes="100vw" class={['bento__featured-image', so_o?.featuredImage]} />
+			</li>
+			{#each items as item (item.id)}
+				<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
+					<div class={['bento__body', so_o?.cardBody, so_oi?.[item.id]?.cardBody]}>
+						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
+						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="bento__text">{@render prose(item.description)}</p>{/if}
+						{#if has(item.linkLabel)}
+							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="bento__link">{item.linkLabel}</SoLink>
+						{/if}
+					</div>
+					{#if has(item.image)}
+						<SoImage image={item.image} sizes="auto, 100vw" class={['bento__card-image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+					{/if}
+				</li>
+			{/each}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.bento {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
+		--bento-quiet: var(--so-color-muted);
+		--bento-line: var(--so-color-border);
+		--bento-rule: var(--so-color-text);
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.bento:where(.bento--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.bento:where(.bento--tone-inverse) {
+		--bento-quiet: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
+		--bento-line: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
+		--bento-rule: var(--so-color-on-inverse);
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	.bento__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.bento__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		min-width: 0;
+	}
+	.bento__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--bento-quiet);
+	}
+	.bento__heading {
+		max-width: 16em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.bento__lead {
+		max-width: 32em;
+		margin-block-start: var(--so-space-xs);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--bento-quiet);
+	}
+
+	/* The mosaic: twelve columns. The lead picture takes eight and two rows; the next two sit beside it in the other
+	   four; the rest run on below, three to a row. Each is a picture with its caption under it. */
+	.bento__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-2xl) var(--so-grid-gutter);
+		min-width: 0;
+	}
+	.bento__featured,
+	.bento__card {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		min-width: 0;
+	}
+	/* The picture comes first on the page, the caption after it, whichever order they are written in. */
+	:where(.bento__featured, .bento__card) :global(.bento__featured-image),
+	:where(.bento__featured, .bento__card) :global(.bento__card-image) {
+		order: -1;
+		width: 100%;
+		border-radius: var(--so-radius-sm);
+		object-fit: cover;
+		object-position: 50% 30%;
+	}
+	:where(.bento__featured) :global(.bento__featured-image) {
+		aspect-ratio: 4 / 3;
+	}
+	:where(.bento__card) :global(.bento__card-image) {
+		aspect-ratio: 3 / 2;
+	}
+	.bento__body {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-2xs);
+	}
+	.bento__title {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	:where(.bento__featured) .bento__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	.bento__text {
+		max-width: 34em;
+		color: var(--bento-quiet);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	:where(.bento__featured) .bento__text {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+	/* A text link keeps a 44px target and gives the room back with a negative margin, so rows keep their rhythm. */
+	:where(.bento__body) :global(.bento__link) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		margin-block: 0 calc(-1 * var(--so-space-xs));
+	}
+	/* A card with no picture hangs from a hairline instead, so it still has an edge to start from. */
+	.bento__card:where(:not(:has(.bento__card-image))) {
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid var(--bento-rule);
+	}
+
+	@media (min-width: 768px) {
+		.bento__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.bento__featured {
+			grid-column: 1 / -1;
+		}
+	}
+	@media (min-width: 1024px) {
+		.bento__grid {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			align-items: start;
+		}
+		.bento__featured {
+			grid-column: 1 / span 8;
+			grid-row: 1 / span 2;
+		}
+		.bento__card {
+			grid-column: span 4;
+		}
+		.bento__card:where(:nth-child(2), :nth-child(3)) {
+			grid-column: 9 / span 4;
+		}
+		:where(.bento--layout-featured-end) .bento__featured {
+			grid-column: 5 / span 8;
+		}
+		:where(.bento--layout-featured-end) .bento__card:where(:nth-child(2), :nth-child(3)) {
+			grid-column: 1 / span 4;
+		}
+	}
+</style>

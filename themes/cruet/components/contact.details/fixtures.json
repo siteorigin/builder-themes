@@ -1,0 +1,115 @@
+{
+	"long-values": {
+		"props": {
+			"eyebrow": "Visit the restaurant, the bakery or the market stall",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, and a second clause all wrap as they should.",
+			"actionLabel": "Get directions to the restaurant by car, bike or on foot",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			},
+			"items": [
+				{
+					"id": "a",
+					"icon": "map-pin",
+					"label": "Address",
+					"value": "Unit 4, The Old Brewery Courtyard, 128 Long Orchard Row, Millbrook Upon Severn, Gloucestershire",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"icon": "clock",
+					"label": "Opening hours over the winter holidays",
+					"value": "Tuesday to Thursday, 5 pm to 9:30 pm; Friday and Saturday, 5 pm to 10:30 pm; Sunday lunch, 12 to 4 pm",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c",
+					"icon": "mail",
+					"label": "Email",
+					"value": "catering-and-private-dining-enquiries@juniper-table.example.com",
+					"link": {
+						"type": "email",
+						"target": "catering-and-private-dining-enquiries@juniper-table.example.com"
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"actionLabel": "",
+			"items": [
+				{
+					"id": "a",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				}
+			]
+		}
+	},
+	"list-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"actionLabel": ""
+		}
+	},
+	"no-list": {
+		"props": {
+			"items": []
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"actionLabel": "",
+			"items": []
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "زورونا أو اتصلوا بنا",
+			"eyebrow": "",
+			"lead": "",
+			"actionLabel": "الاتجاهات",
+			"items": [
+				{
+					"id": "a",
+					"icon": "map-pin",
+					"label": "العنوان",
+					"value": "28 شارع الحديقة",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"icon": "phone",
+					"label": "الهاتف",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				}
+			]
+		}
+	}
+}

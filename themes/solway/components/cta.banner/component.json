@@ -1,0 +1,551 @@
+{
+	"componentId": "cta.banner",
+	"contractVersion": 1,
+	"name": "Appointment panel",
+	"description": "The closing step of a page as one calm panel: a heading, a lead, one primary action and a quiet link, with the practical details and a call or email alternative beside them. Soft, tinted, brand and dark tones; the soft panel is the only surface that rests on a shadow.",
+	"category": "conversion",
+	"tags": [
+		"cta",
+		"call to action",
+		"appointment",
+		"booking",
+		"contact",
+		"conversion",
+		"closing",
+		"panel",
+		"enquiry"
+	],
+	"icon": "megaphone",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Introductory call",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Arrange a short introductory call",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "A quick call to say what you are looking for and ask anything you like. There is no obligation to book sessions.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Text link label",
+			"default": "",
+			"description": "A quieter second action, shown as a text link with an arrow.",
+			"group": "Actions"
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Text link destination",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"facts": {
+			"type": "list",
+			"label": "Practical details",
+			"itemLabel": "Fact",
+			"group": "Details",
+			"description": "Hours, place or how long a call takes: each a line icon and a few words, beside the words from desktop and below them on a phone. Leave it empty for a panel of words and a button.",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "map-pin"
+				},
+				"label": {
+					"type": "string",
+					"label": "Text",
+					"default": "A practical fact",
+					"required": true,
+					"sampleDefault": true
+				}
+			},
+			"default": [
+				{
+					"id": "fact-1",
+					"icon": "clock",
+					"label": "Calls take about 15 minutes"
+				},
+				{
+					"id": "fact-2",
+					"icon": "calendar",
+					"label": "Monday to Friday, 9am to 5pm"
+				},
+				{
+					"id": "fact-3",
+					"icon": "map-pin",
+					"label": "Redland, Bristol"
+				}
+			],
+			"max": 4,
+			"min": 0,
+			"titleField": "label",
+			"sampleDefault": true
+		},
+		"altNote": {
+			"type": "string",
+			"label": "Alternative: lead-in",
+			"default": "Prefer to talk?",
+			"group": "Details",
+			"description": "A few words before the call or email link, such as \"Prefer to talk?\". Shown with the link beneath it."
+		},
+		"altLabel": {
+			"type": "string",
+			"label": "Alternative: link text",
+			"default": "",
+			"group": "Details",
+			"description": "A phone number or email address, as it should read. It shows only when it also has a link."
+		},
+		"altLink": {
+			"type": "link",
+			"label": "Alternative: link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Details"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"primaryLabel",
+		"secondaryLabel",
+		"facts.label",
+		"altNote",
+		"altLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "panel",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "primaryLink"
+							},
+							"label": {
+								"$prop": "primaryLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "primaryLabel"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "link",
+							"link": {
+								"$prop": "secondaryLink"
+							},
+							"label": {
+								"$prop": "secondaryLabel"
+							},
+							"appearance": "text",
+							"when": {
+								"$prop": "secondaryLabel"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "facts",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-facts",
+									"list": "facts",
+									"children": [
+										{
+											"kind": "element",
+											"id": "fact",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-fact-label",
+													"tag": "span",
+													"text": {
+														"$item": "label"
+													}
+												}
+											]
+										}
+									]
+								}
+							],
+							"when": {
+								"$prop": "facts"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "md-alt-note",
+							"tag": "p",
+							"text": {
+								"$prop": "altNote"
+							},
+							"when": {
+								"$prop": "altLabel"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "alt",
+							"link": {
+								"$prop": "altLink"
+							},
+							"label": {
+								"$prop": "altLabel"
+							},
+							"appearance": "plain",
+							"when": {
+								"$prop": "altLabel"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"panel": {
+			"nodeId": "panel",
+			"label": "Panel",
+			"styleControls": [
+				"background",
+				"backgroundImage",
+				"parallax",
+				"color",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"gap"
+			]
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Words and actions",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Buttons",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Text link",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color"
+			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Practical details",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Facts",
+			"styleControls": [
+				"gap",
+				"color"
+			]
+		},
+		"fact": {
+			"nodeId": "fact",
+			"label": "Fact",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"paddingBlock"
+			],
+			"list": "facts"
+		},
+		"factIcon": {
+			"nodeId": "factIcon",
+			"label": "Fact icon",
+			"styleControls": [
+				"color"
+			],
+			"list": "facts"
+		},
+		"alt": {
+			"nodeId": "alt",
+			"label": "Call or email",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Soft panel (white, lifted)"
+				},
+				"muted": {
+					"label": "Tinted panel"
+				},
+				"brand": {
+					"label": "Brand panel"
+				},
+				"inverse": {
+					"label": "Dark panel"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Words, then details beside them"
+				},
+				"start": {
+					"label": "Words, then details beneath"
+				},
+				"centered": {
+					"label": "Centred"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A dental practice asking for an appointment",
+			"props": {
+				"eyebrow": "New patients",
+				"heading": "Request your first appointment",
+				"lead": "Tell us a little about you and what you would like to be seen for, and the practice will contact you to arrange a time.",
+				"facts": [
+					{
+						"id": "fact-1",
+						"icon": "clock",
+						"label": "Open Monday to Friday, 8am to 6pm"
+					},
+					{
+						"id": "fact-2",
+						"icon": "map-pin",
+						"label": "12 Parkside Road, Leeds"
+					},
+					{
+						"id": "fact-3",
+						"icon": "accessibility",
+						"label": "Step-free entrance"
+					}
+				],
+				"altNote": "Prefer to talk?",
+				"altLabel": "0113 496 0123",
+				"altLink": {
+					"type": "tel",
+					"target": "0113 496 0123"
+				}
+			}
+		},
+		{
+			"description": "A yoga studio inviting people to a first class",
+			"props": {
+				"eyebrow": "Your first class",
+				"heading": "Come and try a class",
+				"lead": "Bring a water bottle and wear something comfortable. We have mats, blocks and blankets for you to borrow.",
+				"facts": [
+					{
+						"id": "fact-1",
+						"icon": "clock",
+						"label": "Classes from 45 minutes"
+					},
+					{
+						"id": "fact-2",
+						"icon": "users",
+						"label": "Up to ten people in a class"
+					}
+				],
+				"altNote": "Not sure which class?",
+				"altLabel": "hello@openform.example",
+				"altLink": {
+					"type": "email",
+					"target": "hello@openform.example"
+				}
+			},
+			"variants": {
+				"tone": "muted"
+			}
+		}
+	]
+}

@@ -1,0 +1,163 @@
+{
+  "three-up": {
+    "props": {
+      "eyebrow": "Selected work",
+      "heading": "Featured projects",
+      "slides": [
+        {
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-marrow-detail",
+            "alt": "Pictogram wayfinding signs along a corridor wall"
+          },
+          "caption": "Marrow Health Co-op: signs you can read at a glance",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-lowtide-detail",
+            "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel"
+          },
+          "caption": "Lowtide Cycles: one stencil, many shutters",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-orchard-cover",
+            "alt": "Annual report, door plate and newsletter for a housing association"
+          },
+          "caption": "Orchard Row: the annual report",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper layered on a desk"
+          },
+          "caption": "Process boards for a first round",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "Posters and type specimens pinned to a studio wall"
+          },
+          "caption": "The studio wall, mid-project",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "one-column": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Process, one board at a time",
+      "slides": [
+        {
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper layered on a desk"
+          },
+          "caption": "Process boards for a first round",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "Posters and type specimens pinned to a studio wall"
+          },
+          "caption": "The studio wall, mid-project",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-orchard-detail",
+            "alt": "Embossed door-number plates in a row on a painted green door"
+          },
+          "caption": "Door plates, embossed",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "one-column"
+    }
+  },
+  "no-captions": {
+    "props": {
+      "heading": "No captions",
+      "slides": [
+        {
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          },
+          "caption": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-marrow-detail",
+            "alt": "Pictogram wayfinding signs along a corridor wall"
+          },
+          "caption": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-lowtide-detail",
+            "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel"
+          },
+          "caption": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "two-columns"
+    }
+  }
+}

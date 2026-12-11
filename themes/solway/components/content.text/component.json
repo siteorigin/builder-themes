@@ -1,0 +1,279 @@
+{
+	"componentId": "content.text",
+	"contractVersion": 1,
+	"name": "Reading text",
+	"description": "An eyebrow and heading with rich text set in a 680px reading column, the headings inside it in the display face. The heading is a rail on the start side from desktop up, or sits above the column. Use for policies, longer explanations and anything meant to be read through.",
+	"category": "content",
+	"tags": [
+		"text",
+		"reading",
+		"article",
+		"policy",
+		"prose",
+		"rich text",
+		"content",
+		"long form"
+	],
+	"icon": "type",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Short label",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "How we handle your information",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"body": {
+			"type": "richtext",
+			"label": "Text",
+			"default": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We keep only what we need to look after you: your contact details, the reason you came and our notes from each visit. Your notes are kept securely and are never shared without your say-so, unless the law requires it."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "You can ask to see your notes, or to have them corrected, at any time. Just tell us at your next visit or send us a message."
+						}
+					]
+				}
+			],
+			"codeForm": "blocks",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"body"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "rich",
+					"id": "body",
+					"text": {
+						"$prop": "body"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--text-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the text, from desktop up; the text takes the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Widest text"
+						},
+						{
+							"value": 4,
+							"label": "Wide text"
+						},
+						{
+							"value": 5,
+							"label": "Text a little wider"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Text column",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and text",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"content"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Heading beside the text"
+				},
+				"stacked": {
+					"label": "Heading above the text"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A cancellation policy for a hair salon",
+			"props": {
+				"heading": "Changing or cancelling an appointment",
+				"body": [
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "Please let us know at least a day ahead if you cannot make it, so that we can offer the time to someone else."
+							}
+						]
+					},
+					{
+						"type": "p",
+						"spans": [
+							{
+								"text": "If something comes up on the day, call us and we will do our best to rearrange."
+							}
+						]
+					}
+				]
+			}
+		}
+	]
+}

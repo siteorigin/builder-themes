@@ -1,0 +1,87 @@
+{
+	"card-in-full": {
+		"props": {
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to order"
+		}
+	},
+	"featured-in-full": {
+		"props": {
+			"showVendor": true,
+			"showBadge": true,
+			"quickAdd": true,
+			"quickAddLabel": "Add to order",
+			"headingLevel": "h2"
+		},
+		"variants": {
+			"layout": "featured"
+		}
+	},
+	"featured-on-dark": {
+		"props": {
+			"showVendor": true,
+			"quickAdd": true
+		},
+		"variants": {
+			"layout": "featured",
+			"tone": "inverse"
+		}
+	},
+	"no-badge": {
+		"props": {
+			"showBadge": false
+		}
+	},
+	"own-messages": {
+		"props": {
+			"loadingMessage": "Fetching the issue from the shop",
+			"emptyMessage": "That issue is out of print and no longer in the shop.",
+			"errorMessage": "The shop is not answering just now. Try again in a minute.",
+			"retryLabel": "Try again"
+		}
+	},
+	"featured-own-title": {
+		"variants": {
+			"layout": "featured"
+		},
+		"overrides": {
+			"cardTitle": {
+				"base": {
+					"textStyle": {
+						"token": "text.h3"
+					}
+				}
+			}
+		}
+	},
+	"featured-own-title-color": {
+		"variants": {
+			"layout": "featured"
+		},
+		"overrides": {
+			"cardTitle": {
+				"base": {
+					"color": {
+						"token": "color.brand"
+					}
+				}
+			}
+		}
+	},
+	"featured-own-title-h2": {
+		"variants": {
+			"layout": "featured"
+		},
+		"overrides": {
+			"cardTitle": {
+				"base": {
+					"textStyle": {
+						"token": "text.h2"
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,499 @@
+{
+	"componentId": "features.grid",
+	"contractVersion": 1,
+	"name": "Ruled notes",
+	"description": "Short notes in ruled columns: each a number (or an icon or picture), a title, a few lines of text and an optional link. Three columns by default, two or four on request, or the heading pinned beside the notes.",
+	"category": "content",
+	"tags": [
+		"services",
+		"features",
+		"cards",
+		"grid",
+		"benefits",
+		"offerings",
+		"what we do"
+	],
+	"icon": "layout-grid",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Inside the magazine",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What is in every issue",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "A small magazine keeps to a small shape. Every issue has the same six parts, in the same order.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Notes",
+			"itemLabel": "Note",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "",
+					"description": "Shown in place of the note’s number. Leave it empty to keep the number."
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "A 3:2 picture shown above the note’s title, in place of its number."
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Note title",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "Say what this is in a sentence or two.",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A long read",
+					"description": "One reported piece of about four thousand words on a single object, sign or place.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Field notes",
+					"description": "Short observations from contributors, each under four hundred words.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A reading list",
+					"description": "Books, essays and maps chosen by the person who wrote the piece.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "The Friday letter",
+					"description": "One email a week with a new note and a link worth following.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "An index",
+					"description": "Every piece is filed by place and by object, so you can find it again.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Back issues",
+					"description": "Every earlier issue stays online and free to read.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 12,
+			"titleField": "title",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.image",
+		"items.title",
+		"items.description",
+		"items.linkLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "grid",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "card",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "cardTitle",
+											"tag": "h3",
+											"text": {
+												"$item": "title"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "md-description",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "md-link",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "linkLabel"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--features-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the pinned heading takes beside the notes in the pinned layout, from desktop up; the notes take the rest.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Widest notes"
+						},
+						{
+							"value": 5,
+							"label": "Wide notes"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Notes grid",
+			"styleControls": [
+				"columns",
+				"gridTemplateRows",
+				"gridAutoFlow",
+				"gridAutoRows",
+				"gridAutoColumns"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Note",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"cardTitle": {
+			"nodeId": "cardTitle",
+			"label": "Note title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Note text",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"cardImage": {
+			"nodeId": "cardImage",
+			"label": "Note picture",
+			"styleControls": [
+				"height"
+			],
+			"list": "items"
+		},
+		"cardIcon": {
+			"nodeId": "cardIcon",
+			"label": "Note icon",
+			"styleControls": [
+				"color",
+				"background",
+				"width",
+				"height"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and notes",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"grid"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Three columns"
+				},
+				"two-columns": {
+					"label": "Two columns"
+				},
+				"four-columns": {
+					"label": "Four columns"
+				},
+				"sticky-split": {
+					"label": "Heading pinned beside notes",
+					"fullListingOnly": true
+				}
+			}
+		}
+	}
+}

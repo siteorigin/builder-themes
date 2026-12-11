@@ -1,0 +1,420 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A caption for the second slide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/second"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A caption for the fourth slide",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A caption for the fifth slide",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A caption for the sixth slide",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A caption for the seventh slide",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A caption for the eighth slide",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A caption for the first slide",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"slides": []
+		}
+	},
+	"studio-three": {
+		"props": {
+			"heading": "Around the studio",
+			"lead": "Swipe or use the arrows to look around.",
+			"slides": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats"
+					},
+					"caption": "A morning class",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s1",
+					"image": {
+						"assetId": "@media:studio-reformer",
+						"alt": "Three people on wooden reformers"
+					},
+					"caption": "The reformer room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"image": {
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher adjusting a seated twist"
+					},
+					"caption": "A beginners’ mat class",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"image": {
+						"assetId": "@media:studio-space",
+						"alt": "An empty sunlit studio"
+					},
+					"caption": "The studio",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s4",
+					"image": {
+						"assetId": "@media:studio-detail",
+						"alt": "Cork blocks, a strap and a blanket"
+					},
+					"caption": "Props",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"studio-two": {
+		"variants": {
+			"layout": "two-columns",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Around the studio",
+			"slides": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats"
+					},
+					"caption": "A morning class",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s1",
+					"image": {
+						"assetId": "@media:studio-reformer",
+						"alt": "Three people on wooden reformers"
+					},
+					"caption": "The reformer room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"image": {
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher adjusting a seated twist"
+					},
+					"caption": "A beginners’ mat class",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"image": {
+						"assetId": "@media:studio-space",
+						"alt": "An empty sunlit studio"
+					},
+					"caption": "The studio",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s4",
+					"image": {
+						"assetId": "@media:studio-detail",
+						"alt": "Cork blocks, a strap and a blanket"
+					},
+					"caption": "Props",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"studio-one": {
+		"variants": {
+			"layout": "one-column"
+		},
+		"props": {
+			"heading": "One at a time",
+			"slides": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats"
+					},
+					"caption": "A morning class",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s1",
+					"image": {
+						"assetId": "@media:studio-reformer",
+						"alt": "Three people on wooden reformers"
+					},
+					"caption": "The reformer room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"image": {
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher adjusting a seated twist"
+					},
+					"caption": "A beginners’ mat class",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"long-captions-missing": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"slides": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats"
+					},
+					"caption": "A caption that runs to two or three lines on a narrow screen, to show how the track holds a longer description",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "m",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A picture not yet chosen",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"image": {
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher adjusting a seated twist"
+					},
+					"caption": "A beginners’ mat class",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "On a dark ground",
+			"slides": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats"
+					},
+					"caption": "A morning class",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s1",
+					"image": {
+						"assetId": "@media:studio-reformer",
+						"alt": "Three people on wooden reformers"
+					},
+					"caption": "The reformer room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"image": {
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher adjusting a seated twist"
+					},
+					"caption": "A beginners’ mat class",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"image": {
+						"assetId": "@media:studio-space",
+						"alt": "An empty sunlit studio"
+					},
+					"caption": "The studio",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	}
+}

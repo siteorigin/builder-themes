@@ -1,0 +1,165 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "A longer eyebrow for the section",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A second paragraph, so the column has to hold two."
+						}
+					]
+				}
+			],
+			"note": "A longer italic note that runs over a couple of lines on a phone, to see how it sits under the text.",
+			"actionLabel": "See the lunch menu",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"linkLabel": "Read about our bakers",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "A longer point that runs over two lines on a phone, to show how a row of the list holds it"
+				},
+				{
+					"id": "item-2",
+					"text": "Short"
+				},
+				{
+					"id": "item-3",
+					"text": "Another point of a middling length"
+				}
+			]
+		}
+	},
+	"one-point-no-note": {
+		"props": {
+			"note": "",
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Flour milled two hours north"
+				}
+			],
+			"actionLabel": "See the lunch menu",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		}
+	},
+	"no-points-no-actions": {
+		"props": {
+			"points": []
+		}
+	},
+	"picture-last-actions": {
+		"props": {
+			"actionLabel": "Book a table",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"linkLabel": "Find us",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		},
+		"variants": {
+			"layout": "media-end"
+		}
+	},
+	"muted-picture-last": {
+		"props": {},
+		"variants": {
+			"layout": "media-end",
+			"tone": "muted"
+		}
+	},
+	"text-only": {
+		"props": {
+			"note": "",
+			"points": [],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Just a paragraph."
+						}
+					]
+				}
+			],
+			"heading": "Short"
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"body": [],
+			"note": "",
+			"points": []
+		}
+	},
+	"no-picture": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"no-picture-text-only": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"note": "",
+			"points": [],
+			"actionLabel": "",
+			"linkLabel": ""
+		}
+	},
+	"rail": {
+		"props": {
+			"eyebrow": "Our kitchen",
+			"heading": "A small kitchen with a short list",
+			"body": [
+				"We cook what the market has and change the menu when it changes. The pasta is rolled here each morning, the pass is open so you can watch, and when something is not good that week it comes off the list."
+			],
+			"note": "",
+			"points": [],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"actionLabel": "",
+			"linkLabel": "Read about the kitchen",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/about"
+			}
+		},
+		"variants": {
+			"layout": "rail"
+		}
+	}
+}

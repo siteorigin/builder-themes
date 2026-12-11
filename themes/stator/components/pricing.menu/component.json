@@ -1,0 +1,307 @@
+{
+	"componentId": "pricing.menu",
+	"contractVersion": 1,
+	"name": "Menu / price list",
+	"description": "An itemized menu or list of services, grouped by course or category: each item with its price, a short description and badges such as GF, Vegan or 45 min.",
+	"category": "conversion",
+	"tags": [
+		"menu",
+		"price list",
+		"dishes",
+		"services",
+		"food",
+		"drinks",
+		"restaurant",
+		"cafe",
+		"bakery",
+		"salon",
+		"spa",
+		"clinic",
+		"treatments",
+		"rates"
+	],
+	"icon": "list",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Add-ons and services"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Extras, priced separately"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Optional extras and one-off services you can add to any Taskline plan. Amounts are per month unless a row says otherwise.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Items",
+			"itemLabel": "Item",
+			"fields": {
+				"category": {
+					"type": "string",
+					"label": "Course or category",
+					"default": "",
+					"description": "Items with the same one are listed together under it as a heading, in the order each is first used. Items without one come first."
+				},
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Item name",
+					"required": true,
+					"sampleDefault": true
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "",
+					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none."
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"multiline": true
+				},
+				"tags": {
+					"type": "string",
+					"label": "Badges",
+					"default": "",
+					"description": "Short labels such as GF, Vegan or 45 min, separated by commas."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"category": "Add-ons",
+					"name": "Extra storage",
+					"price": "$4",
+					"description": "Per 100 GB, per month. More room for files attached to tasks and comments.",
+					"tags": "Monthly"
+				},
+				{
+					"id": "item-2",
+					"category": "Add-ons",
+					"name": "Advanced reports",
+					"price": "$6",
+					"description": "Per member, per month. Workload and delivery reports you can schedule and share.",
+					"tags": "Monthly"
+				},
+				{
+					"id": "item-3",
+					"category": "Add-ons",
+					"name": "Priority support",
+					"price": "$25",
+					"description": "Per workspace, per month. A named contact and replies within one working day.",
+					"tags": "Monthly"
+				},
+				{
+					"id": "item-4",
+					"category": "Services",
+					"name": "Onboarding workshop",
+					"price": "$450",
+					"description": "One session for up to ten people, run over video, with your own projects set up.",
+					"tags": "90 min, Remote"
+				},
+				{
+					"id": "item-5",
+					"category": "Services",
+					"name": "Workspace migration",
+					"price": "From $900",
+					"description": "One-off. We move projects, tasks and attachments from another tool.",
+					"tags": "Quoted"
+				},
+				{
+					"id": "item-6",
+					"category": "Services",
+					"name": "Custom training",
+					"price": "By quote",
+					"description": "Sessions for a team or a department, planned with you.",
+					"tags": ""
+				}
+			],
+			"max": 100,
+			"titleField": "name",
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note under the list",
+			"default": "Amounts exclude tax and are in US dollars.",
+			"multiline": true,
+			"description": "A short line under the items, such as what the badges mean or how to ask about allergies.",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"note",
+		"items.name",
+		"items.price",
+		"items.description"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"category": {
+			"nodeId": "category",
+			"label": "Category headings",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Items",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Item names",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Prices",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Item descriptions",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "One column, categories beside"
+				},
+				"columns": {
+					"label": "Two columns"
+				}
+			}
+		}
+	}
+}

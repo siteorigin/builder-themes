@@ -1,0 +1,674 @@
+{
+	"componentId": "features.grid",
+	"contractVersion": 1,
+	"name": "Service guide",
+	"description": "A heading, then a panel for each service, built like a small visit card: an optional picture, what it is and who it suits, then a tinted foot with the person you would usually see, how long it takes and in what format, and a link that covers the whole panel. Every detail is optional and leaves cleanly. The List layout drops the panels for hairline rows. Panels in a row keep their feet on one line, so the List suits services whose descriptions differ widely in length. Use for services, treatments, classes, sessions or programmes.",
+	"category": "content",
+	"tags": [
+		"services",
+		"service guide",
+		"treatments",
+		"classes",
+		"sessions",
+		"what we do",
+		"who it suits",
+		"features",
+		"cards"
+	],
+	"icon": "layout-grid",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "How we can help",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Each service starts with a conversation. Here is what we offer, who it suits and what to expect.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"suitsLabel": {
+			"type": "string",
+			"label": "Label for who it suits",
+			"default": "Who it suits",
+			"description": "The small label before each service’s “who it suits” line. Reword it for the site’s own voice, or in another language."
+		},
+		"personLabel": {
+			"type": "string",
+			"label": "Label before the person",
+			"default": "Usually with",
+			"description": "The small words before the name of the person a visitor would usually see, such as “Usually with” or “Taught by”."
+		},
+		"showIcons": {
+			"type": "boolean",
+			"label": "Show icons",
+			"default": false,
+			"description": "Turn on to show each card’s icon. Each card keeps the icon it was given."
+		},
+		"items": {
+			"type": "list",
+			"label": "Services",
+			"itemLabel": "Service",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "",
+					"description": "An optional line icon shown above the title when the service has no picture. Leave empty for none."
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "A 3:2 picture of the room, the session or the person who leads it. Without one the panel simply starts at the title."
+				},
+				"title": {
+					"type": "string",
+					"label": "Name",
+					"default": "Service",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "What it is",
+					"default": "Say plainly what this involves, in a sentence or two.",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"suits": {
+					"type": "string",
+					"label": "Who it suits",
+					"default": "Who this is for, in a sentence.",
+					"multiline": true,
+					"sampleDefault": true,
+					"description": "Who the service is for, in plain words. Not a promise of an outcome."
+				},
+				"person": {
+					"type": "string",
+					"label": "Usually with",
+					"default": "",
+					"description": "The name of the person a visitor would usually see for this, when it is one person. Leave empty when anyone can, or when the whole practice is one person."
+				},
+				"personImage": {
+					"type": "image",
+					"label": "Their portrait",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "A portrait of that person, shown small and square beside their name. Without one the name stands alone."
+				},
+				"duration": {
+					"type": "string",
+					"label": "Length",
+					"default": "45 minutes",
+					"sampleDefault": true,
+					"description": "How long a session lasts, such as “60 minutes”."
+				},
+				"format": {
+					"type": "string",
+					"label": "Format",
+					"default": "In person",
+					"sampleDefault": true,
+					"description": "Where or how it takes place: “In person”, “Online” or “In person or online”."
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Initial assessment",
+					"description": "We talk through what is bothering you, look at how you move and agree a plan together before any treatment starts.",
+					"suits": "Anyone with a new or long-standing ache, strain or injury.",
+					"duration": "60 minutes",
+					"format": "In person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Follow-up sessions",
+					"description": "Hands-on treatment and guided exercise, adjusted at each visit to how you are getting on.",
+					"suits": "People who have had an assessment and want regular support.",
+					"duration": "30 minutes",
+					"format": "In person",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Exercise guidance",
+					"description": "A short programme of exercises to do at home, with a clear explanation of what each one is for.",
+					"suits": "Anyone returning to activity after an injury or a quiet spell.",
+					"duration": "45 minutes",
+					"format": "In person or online",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 12,
+			"titleField": "title",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.image",
+		"items.title",
+		"items.description",
+		"items.suits",
+		"items.duration",
+		"items.format",
+		"items.person",
+		"items.personImage",
+		"items.linkLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					},
+					"when": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "grid",
+					"tag": "ul",
+					"when": {
+						"$prop": "items"
+					},
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "card",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "cardTitle",
+											"tag": "h3",
+											"text": {
+												"$item": "title"
+											},
+											"itemHeading": true,
+											"when": {
+												"$item": "title"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-description",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											},
+											"when": {
+												"$item": "description"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-suits",
+											"tag": "p",
+											"when": {
+												"$item": "suits"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-suits-label",
+													"tag": "span",
+													"text": {
+														"$prop": "suitsLabel"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-suits-text",
+													"tag": "span",
+													"text": {
+														"$item": "suits"
+													}
+												}
+											]
+										},
+										{
+											"kind": "text",
+											"id": "md-duration",
+											"tag": "span",
+											"text": {
+												"$item": "duration"
+											},
+											"when": {
+												"$item": "duration"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-format",
+											"tag": "span",
+											"text": {
+												"$item": "format"
+											},
+											"when": {
+												"$item": "format"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-person",
+											"tag": "p",
+											"when": {
+												"$item": "person"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-person-label",
+													"tag": "span",
+													"text": {
+														"$prop": "personLabel"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-person-name",
+													"tag": "span",
+													"text": {
+														"$item": "person"
+													}
+												}
+											]
+										},
+										{
+											"kind": "link",
+											"id": "md-link",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "linkLabel"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--features-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the pinned heading takes beside the panels in the sticky-split layout, from desktop up; the panels take the rest.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide panels"
+						},
+						{
+							"value": 5,
+							"label": "Balanced"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Service grid",
+			"styleControls": [
+				"columns",
+				"gridTemplateRows",
+				"gridAutoFlow",
+				"gridAutoRows",
+				"gridAutoColumns",
+				"gap"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Panel",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "items"
+		},
+		"cardTitle": {
+			"nodeId": "cardTitle",
+			"label": "Service name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Service description",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"cardImage": {
+			"nodeId": "cardImage",
+			"label": "Service picture",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			],
+			"list": "items"
+		},
+		"cardIcon": {
+			"nodeId": "cardIcon",
+			"label": "Service icon",
+			"styleControls": [
+				"color",
+				"width",
+				"height"
+			]
+		},
+		"cardDetails": {
+			"nodeId": "cardDetails",
+			"label": "Practical details",
+			"styleControls": [
+				"gap"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and panels",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"grid"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Panels, three across"
+				},
+				"two-columns": {
+					"label": "Panels, two across"
+				},
+				"list": {
+					"label": "Hairline list"
+				},
+				"sticky-split": {
+					"label": "Heading pinned beside panels",
+					"fullListingOnly": true
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "Treatments at a family dental practice",
+			"props": {
+				"eyebrow": "Treatments",
+				"heading": "Care for the whole family",
+				"lead": "Routine care, simple repairs and advice on looking after your teeth, all in one practice.",
+				"items": [
+					{
+						"title": "Check-up and clean",
+						"description": "An examination, a scale and polish, and a clear plan for anything that needs attention.",
+						"suits": "Adults and children who are registered with us or new to the practice.",
+						"duration": "30 minutes",
+						"format": "In person"
+					},
+					{
+						"title": "Fillings and repairs",
+						"description": "Repairs to chipped, worn or decayed teeth, explained before we start.",
+						"suits": "Anyone with a sore or broken tooth.",
+						"duration": "45 minutes",
+						"format": "In person"
+					},
+					{
+						"title": "Nervous patients",
+						"description": "A longer, unhurried first visit to talk through what worries you.",
+						"suits": "Anyone who finds the dentist difficult.",
+						"duration": "45 minutes",
+						"format": "In person"
+					}
+				]
+			}
+		},
+		{
+			"description": "Classes at a Pilates studio, as a hairline list",
+			"variants": {
+				"layout": "list"
+			},
+			"props": {
+				"heading": "Classes this term",
+				"items": [
+					{
+						"title": "Mat Pilates, beginners",
+						"description": "Slow, clear teaching of the basics. No experience needed.",
+						"suits": "Anyone new to Pilates.",
+						"duration": "55 minutes",
+						"format": "In the studio"
+					},
+					{
+						"title": "Reformer, all levels",
+						"description": "Small groups on the reformer, with options for every level.",
+						"suits": "Anyone who has tried mat Pilates.",
+						"duration": "55 minutes",
+						"format": "In the studio"
+					}
+				]
+			}
+		}
+	]
+}

@@ -1,0 +1,267 @@
+{
+	"with-actions": {
+		"props": {
+			"planOne": {
+				"name": "Lunch boxes",
+				"price": "$16",
+				"period": "per guest",
+				"actionLabel": "Ask about lunch boxes",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@example.com"
+				}
+			},
+			"planTwo": {
+				"name": "Seated dinner",
+				"price": "$48",
+				"period": "per guest",
+				"actionLabel": "Ask about a seated dinner",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@example.com"
+				}
+			},
+			"planThree": {
+				"name": "Buffet",
+				"price": "$32",
+				"period": "per guest",
+				"actionLabel": "Ask about a buffet",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@example.com"
+				}
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Catering for every kind of day",
+			"heading": "What comes with each of our catering packages, from the lunch boxes to the weddings",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give: prices are per guest and before tax, and delivery beyond 15 miles is quoted separately on the day.",
+			"planOne": {
+				"name": "Office lunch boxes for working meetings and away days",
+				"price": "$1,250",
+				"period": "per event, delivered",
+				"actionLabel": "Ask about lunch boxes",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@example.com"
+				}
+			},
+			"planTwo": {
+				"name": "Seated dinner",
+				"price": "From $48",
+				"period": "per guest",
+				"actionLabel": "Ask about a seated dinner",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@example.com"
+				}
+			},
+			"planThree": {
+				"name": "Buffet",
+				"price": "$32",
+				"period": "per guest",
+				"actionLabel": "Ask",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@example.com"
+				}
+			},
+			"features": [
+				{
+					"id": "a",
+					"feature": "A feature with a much longer name than the others, so it runs over two or three lines on a phone",
+					"detail": "A longer line on what this inclusion covers, to show how a detail wraps in its narrow column",
+					"one": "included",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "A longer note that wraps in its cell",
+					"three": "excluded",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				},
+				{
+					"id": "b",
+					"feature": "Servers",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "On request",
+					"four": "text",
+					"fourNote": ""
+				}
+			]
+		}
+	},
+	"two-packages": {
+		"props": {
+			"planThree": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planFour": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planOne": {
+				"name": "Lunch boxes",
+				"price": "$16",
+				"period": "per guest",
+				"actionLabel": "Ask about lunch boxes",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@example.com"
+				}
+			},
+			"planTwo": {
+				"name": "Seated dinner",
+				"price": "$48",
+				"period": "per guest",
+				"actionLabel": "Ask about a seated dinner",
+				"actionLink": {
+					"type": "email",
+					"target": "hello@example.com"
+				}
+			}
+		}
+	},
+	"four-packages": {
+		"variants": {
+			"highlight": "four"
+		},
+		"props": {
+			"planOne": {
+				"name": "Breakfast trays",
+				"price": "$9",
+				"period": "per guest",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planTwo": {
+				"name": "Lunch boxes",
+				"price": "$16",
+				"period": "per guest",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "Seated dinner",
+				"price": "$48",
+				"period": "per guest",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planFour": {
+				"name": "Large events",
+				"price": "By quote",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"features": [
+				{
+					"id": "a",
+					"feature": "Delivery and set-up",
+					"detail": "Within 15 miles",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "b",
+					"feature": "Servers",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": "On request"
+				},
+				{
+					"id": "c",
+					"feature": "Tasting visit",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "text",
+					"threeNote": "20 guests or more",
+					"four": "included",
+					"fourNote": ""
+				}
+			]
+		}
+	},
+	"no-highlight": {
+		"variants": {
+			"highlight": "none"
+		},
+		"props": {}
+	},
+	"one-item": {
+		"props": {
+			"features": [
+				{
+					"id": "a",
+					"feature": "Delivery and set-up",
+					"detail": "Within 15 miles",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "text",
+					"fourNote": ""
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"features": [],
+			"note": ""
+		}
+	}
+}

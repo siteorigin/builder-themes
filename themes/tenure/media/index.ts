@@ -1,0 +1,44 @@
+/**
+ * Tenure's sample pictures: original, fictional, AI-generated photographs in the public domain (see NOTICE.md), shown
+ * by its site kits, layouts and patterns through `sampleImage('<id>')`. The build makes each into `media/<id>.webp`.
+ * Places and moments rather than people posing, and portraits of fictional advisers (4:5, eyes in the upper third).
+ * Every kit renders without them: a picture is always optional.
+ */
+import { fileURLToPath } from 'node:url';
+import type { PackMediaSource } from '@catalogue/pack';
+
+/** Public domain (NOTICE.md): the only licence the Builder accepts for a first-party theme's sample picture. */
+const LICENSE = 'CC0-1.0';
+
+const photo = (id: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${id}.jpg`, import.meta.url)), name, alt, license: LICENSE });
+
+export const TENURE_MEDIA: PackMediaSource[] = [
+  photo('private-office', 'Private office', 'A quiet townhouse office with a sash window, an oak desk with papers and a cup of tea, and two armchairs'),
+  photo('morning-street', 'Morning street', 'A tree-lined street of brick terraced houses in early morning autumn light'),
+  photo('coastal-path', 'Coastal path', 'A wooden boardwalk winding through golden dune grasses towards the sea at dusk'),
+  photo('kitchen-table', 'Kitchen table', 'Two people at a kitchen table reading through papers over cups of tea'),
+  photo('garden-bench', 'Garden bench', 'A weathered bench under an apple tree in a walled garden in late afternoon light'),
+  photo('harbour-dawn', 'Harbour at dawn', 'Wooden boats moored in a still harbour under a pale dawn sky'),
+  photo('meeting-table', 'Meeting table', 'A round oak table with two chairs, a notebook and a carafe of water by a window onto trees'),
+  photo('joinery-workshop', 'Joinery workshop', 'A family joinery workshop with stacked timber, a workbench and a half-finished chair'),
+  photo('family-porch', 'Family porch', 'The front porch of a family home with potted plants and children’s bicycles on the path'),
+  photo('records-room', 'Records room', 'Archive boxes on oak shelves with a brass lamp and a ribbon-tied bundle of papers'),
+  photo('valley-oak', 'Valley oak', 'An old oak tree above rolling farmland at golden hour, seen from a country lane'),
+  photo('reading-corner', 'Reading corner', 'A leather wing chair beside a lit standard lamp and a window at dusk'),
+  photo('p-eleanor-harrow', 'Eleanor Harrow', 'Portrait of Eleanor Harrow'),
+  photo('p-samuel-lane', 'Samuel Lane', 'Portrait of Samuel Lane'),
+  photo('p-mira-desai', 'Mira Desai', 'Portrait of Mira Desai'),
+  photo('p-owen-price', 'Owen Price', 'Portrait of Owen Price'),
+  photo('p-grace-adeyemi', 'Grace Adeyemi', 'Portrait of Grace Adeyemi'),
+  photo('p-tomasz-nowak', 'Tomasz Nowak', 'Portrait of Tomasz Nowak'),
+  photo('p-fiona-calder', 'Fiona Calder', 'Portrait of Fiona Calder'),
+  photo('p-hugo-ferreira', 'Hugo Ferreira', 'Portrait of Hugo Ferreira'),
+  photo('p-ines-moreau', 'Inès Moreau', 'Portrait of Inès Moreau'),
+  photo('p-kwame-mensah', 'Kwame Mensah', 'Portrait of Kwame Mensah'),
+  photo('p-joanna-wright', 'Joanna Wright', 'Portrait of Joanna Wright'),
+  photo('p-luis-ortega', 'Luis Ortega', 'Portrait of Luis Ortega'),
+  photo('p-catherine-ashby', 'Catherine Ashby', 'Portrait of Catherine Ashby'),
+  photo('p-benedict-oyelaran', 'Benedict Oyelaran', 'Portrait of Benedict Oyelaran'),
+  photo('p-hannah-lowe', 'Hannah Lowe', 'Portrait of Hannah Lowe'),
+  photo('p-david-chen', 'David Chen', 'Portrait of David Chen'),
+];

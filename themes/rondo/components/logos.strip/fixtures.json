@@ -1,0 +1,313 @@
+{
+  "six": {
+    "props": {
+      "heading": "Sample client names",
+      "logos": [
+        {
+          "name": "Fernhill Press"
+        },
+        {
+          "name": "Copperline Café"
+        },
+        {
+          "name": "Marlow & Co"
+        },
+        {
+          "name": "Old Mill Cinema"
+        },
+        {
+          "name": "Bright Harbor"
+        },
+        {
+          "name": "Oakhurst Books"
+        }
+      ]
+    }
+  },
+  "bakery-stockists": {
+    "props": {
+      "heading": "Sample stockists",
+      "logos": [
+        {
+          "name": "Kiln Coffee"
+        },
+        {
+          "name": "The Corner Larder"
+        },
+        {
+          "name": "Mill Lane Deli"
+        },
+        {
+          "name": "Hartley's"
+        }
+      ]
+    },
+    "variants": {
+      "tone": "muted"
+    }
+  },
+  "dark": {
+    "props": {
+      "heading": "Sample clients: charities and councils",
+      "logos": [
+        {
+          "name": "Northfield Food Bank"
+        },
+        {
+          "name": "Westbury Council"
+        },
+        {
+          "name": "Harbour Trust"
+        },
+        {
+          "name": "St Anne's"
+        },
+        {
+          "name": "Riverside Pantry"
+        }
+      ]
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "two": {
+    "props": {
+      "heading": "Sample launch partners",
+      "logos": [
+        {
+          "name": "Fernhill"
+        },
+        {
+          "name": "Copperline"
+        }
+      ]
+    }
+  },
+  "single": {
+    "props": {
+      "heading": "Sample client",
+      "logos": [
+        {
+          "name": "Oakhurst Books"
+        }
+      ]
+    }
+  },
+  "max": {
+    "props": {
+      "heading": "Sample client names, twelve at most",
+      "logos": [
+        {
+          "name": "Fernhill"
+        },
+        {
+          "name": "Copperline"
+        },
+        {
+          "name": "Marlow & Co"
+        },
+        {
+          "name": "Bright Harbor"
+        },
+        {
+          "name": "Oakhurst Books"
+        },
+        {
+          "name": "Kiln"
+        },
+        {
+          "name": "Old Mill"
+        },
+        {
+          "name": "Westbury"
+        },
+        {
+          "name": "Hartley's"
+        },
+        {
+          "name": "Tidewater"
+        },
+        {
+          "name": "Alder & Co"
+        },
+        {
+          "name": "Northwind"
+        }
+      ]
+    }
+  },
+  "long-content": {
+    "props": {
+      "heading": "Product, design and communications teams at studios, clinics, publishers, cafés and public services across the county have commissioned us for their brands and their websites",
+      "logos": [
+        {
+          "name": "Coldharbour Energy Transition Partners"
+        },
+        {
+          "name": "Northfield Community Health Clinic"
+        },
+        {
+          "name": "Westbury-upon-Severn Parish Council"
+        },
+        {
+          "name": "Copperline"
+        },
+        {
+          "name": "Marlow & Co"
+        }
+      ]
+    }
+  },
+  "no-heading": {
+    "props": {
+      "heading": "",
+      "logos": [
+        {
+          "name": "Fernhill"
+        },
+        {
+          "name": "Copperline"
+        },
+        {
+          "name": "Marlow & Co"
+        },
+        {
+          "name": "Bright Harbor"
+        },
+        {
+          "name": "Oakhurst"
+        }
+      ]
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "heading": "عملاء نموذجيون",
+      "logos": [
+        {
+          "name": "فيرنهيل يوغا"
+        },
+        {
+          "name": "مقهى كوبرلاين"
+        },
+        {
+          "name": "مارلو وشركاه"
+        },
+        {
+          "name": "عيادة أولد ميل"
+        },
+        {
+          "name": "برايت هاربر"
+        }
+      ]
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "heading": "クライアント名のサンプル",
+      "logos": [
+        {
+          "name": "ファーンヒル・ヨガ"
+        },
+        {
+          "name": "カッパーライン・カフェ"
+        },
+        {
+          "name": "マーロウ商会"
+        },
+        {
+          "name": "オールドミル整骨院"
+        },
+        {
+          "name": "オークハースト"
+        }
+      ]
+    }
+  },
+  "ticker": {
+    "props": {
+      "heading": "Sample client names",
+      "logos": [
+        {
+          "name": "Fernhill Press"
+        },
+        {
+          "name": "Copperline Café"
+        },
+        {
+          "name": "Marlow & Co"
+        },
+        {
+          "name": "Old Mill Cinema"
+        },
+        {
+          "name": "Bright Harbor"
+        },
+        {
+          "name": "Oakhurst Books"
+        },
+        {
+          "name": "Kiln Coffee"
+        },
+        {
+          "name": "The Corner Larder"
+        },
+        {
+          "name": "Mill Lane Deli"
+        },
+        {
+          "name": "Westbury Studio"
+        },
+        {
+          "name": "Harbour Trust"
+        },
+        {
+          "name": "Northfield Bakery"
+        }
+      ]
+    },
+    "variants": {
+      "layout": "ticker"
+    }
+  },
+  "ticker-slow-end": {
+    "props": {
+      "heading": "Sample stockists",
+      "logos": [
+        {
+          "name": "Fernhill Press"
+        },
+        {
+          "name": "Copperline Café"
+        },
+        {
+          "name": "Marlow & Co"
+        },
+        {
+          "name": "Old Mill Cinema"
+        },
+        {
+          "name": "Bright Harbor"
+        },
+        {
+          "name": "Oakhurst Books"
+        },
+        {
+          "name": "Kiln Coffee"
+        },
+        {
+          "name": "The Corner Larder"
+        }
+      ],
+      "speed": "slow",
+      "direction": "end"
+    },
+    "variants": {
+      "layout": "ticker",
+      "tone": "inverse"
+    }
+  }
+}

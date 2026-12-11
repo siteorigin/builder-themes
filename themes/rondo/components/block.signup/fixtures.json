@@ -1,0 +1,76 @@
+{
+  "connected": {
+    "props": {
+      "eyebrow": "Studio notes",
+      "heading": "A letter from the studio, four times a year",
+      "lead": "Finished projects, the type and paper we keep coming back to, and the odd studio sale. We use your address for this and nothing else.",
+      "endpoint": "https://formspree.io/f/example"
+    }
+  },
+  "launch-inverse": {
+    "props": {
+      "eyebrow": "Launch list",
+      "heading": "Hear first when the new site ships",
+      "lead": "One email on the day it goes live, so you can see it before we announce it anywhere else.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [{ "label": "Email address", "name": "email", "type": "email", "required": true, "placeholder": "you@example.com" }],
+      "submitLabel": "Join the list"
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "two-fields-muted": {
+    "props": {
+      "eyebrow": "Open studio day",
+      "heading": "Come and see how we work",
+      "lead": "Leave your name and email and we will send the date of the next open day.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [
+        { "label": "Name", "name": "name", "type": "text", "required": true, "placeholder": "" },
+        { "label": "Email", "name": "email", "type": "email", "required": true, "placeholder": "" },
+        { "label": "I would like a portfolio walkthrough", "name": "walkthrough", "type": "checkbox", "required": false, "placeholder": "" }
+      ],
+      "submitLabel": "Send me the date"
+    },
+    "variants": { "tone": "muted" }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Brand, web and packaging for small businesses",
+      "heading": "Finished projects, the type and paper we keep coming back to, and the occasional studio sale, by email",
+      "lead": "A considered letter four times a year with photographs of finished work, notes on the printers and typefaces we trust, and first notice of our open days. We use your address for this letter and nothing else, and every email has a link to leave.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [{ "label": "The email address you would like the letter sent to", "name": "email", "type": "email", "required": true, "placeholder": "" }],
+      "submitLabel": "Send me the studio letter"
+    }
+  },
+  "sparse": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "endpoint": "https://formspree.io/f/example"
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "",
+      "heading": "اشترك في نشرة الاستوديو",
+      "lead": "رسالة قصيرة عندما ننشر شيئًا جديدًا. لا رسائل مزعجة، ويمكنك إلغاء الاشتراك في أي وقت.",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [{ "label": "البريد الإلكتروني", "name": "email", "type": "email", "required": true, "placeholder": "name@example.com" }],
+      "submitLabel": "اشترك"
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "スタジオ便り",
+      "heading": "季節ごとのお便りをお届けします",
+      "lead": "完成した仕事の写真や、私たちが信頼する書体と印刷所、オープンスタジオのお知らせを年に四回お送りします。",
+      "endpoint": "https://formspree.io/f/example",
+      "fields": [{ "label": "メールアドレス", "name": "email", "type": "email", "required": true, "placeholder": "" }],
+      "submitLabel": "登録する"
+    }
+  }
+}

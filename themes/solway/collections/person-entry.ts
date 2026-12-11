@@ -1,0 +1,54 @@
+/**
+ * The page of one person: a practitioner, instructor, stylist or trainer. The inner-page opening (their role, name
+ * and a short introduction in the soft inset panel, under a breadcrumb back to the index), then a 4:5 portrait in a
+ * rounded frame beside the supplied details (focus, qualifications, languages, where they work), their biography and
+ * one next step. A person with no portrait, or none of the details, still reads as a whole page:
+ * the text takes the width the portrait leaves, and an unfilled detail has no label. Qualifications appear only when
+ * the owner has supplied them.
+ */
+import { tok } from '@catalogue/dsl';
+import { collectionLayout, pageLink } from '@catalogue/content-dsl';
+import { entry, factRow, nextStep, READING, WIDTH } from './parts';
+
+export const PERSON_ENTRY_LAYOUT = collectionLayout(
+  {
+    id: 'person-entry',
+    name: 'Person',
+    description: 'One person on their own page: their role, name and introduction in the soft inner-page panel with a way back to the index, then a 4:5 portrait beside their areas of focus, any supplied qualifications, biography and one next step.',
+    tags: ['person', 'practitioner', 'team', 'instructor', 'stylist', 'trainer', 'profile', 'biography'],
+    target: 'entry',
+    kind: 'structured'
+  },
+  (b) => {
+    const portrait = b.el('portrait', 'figure', { name: 'Portrait', when: entry('featuredImage'), styles: { base: { width: 'fill', maxWidth: '24rem', marginInline: '0', flexShrink: 0 }, phone: { maxWidth: 'none' }, desktop: { width: '38%', maxWidth: '26rem' } } }, [
+      // On a phone the portrait runs the column's width in a landscape 4:3 crop held to the face, so it neither strands a
+      // narrow frame at the start of the screen nor pushes the details a whole screen down.
+      b.image('portrait-image', entry('featuredImage'), { name: 'Portrait picture', styles: { base: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', radius: tok('radius.lg') }, phone: { aspectRatio: '4/3', customCss: 'object-position: 50% 25%' } } })
+    ]);
+
+    const details = b.el('details', 'ul', { name: 'Details', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.md'), paddingBlock: tok('space.md'), borderBlockStart: tok('border.default'), borderBlockEnd: tok('border.default'), customCss: 'list-style-type: none; margin: 0; padding-inline: 0' } } }, [
+      factRow(b, 'focus', 'Areas of focus', 'sparkles', 'field.specialisms', { prose: true }),
+      factRow(b, 'credentials', 'Qualifications', 'badge-check', 'field.credentials', { prose: true }),
+      factRow(b, 'languages', 'Languages', 'message-circle', 'field.languages', { prose: true }),
+      factRow(b, 'where', 'Where they work', 'map-pin', 'field.location', { prose: true })
+    ]);
+
+    const text = b.el('text', 'div', { name: 'Details and biography', styles: { base: { layout: 'stack', gap: tok('space.lg'), flexGrow: 1, minWidth: '0', ...READING } } }, [
+      details,
+      b.rich('biography', entry('body'), { name: 'Biography', when: entry('body') }),
+      // The one next step closes the biography under a hairline, as the service page's explanation closes, so the page
+      // ends on the action rather than running from the last paragraph into the footer.
+      b.el('action', 'div', { name: 'Next step', styles: { base: { layout: 'row', wrap: true, gap: tok('space.md'), paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.default') } } }, nextStep(b, 'next', pageLink('contact'), 'Request an appointment'))
+    ]);
+
+    // The opening is the theme's inner-page opening (intro.page), as on every static inner page: the soft rounded panel
+    // inset from the page's edges with their role, name and short introduction, under a breadcrumb that leads back to
+    // the people's index (Home / Team / Dr Helen Park).
+    const opening = b.place('intro.page', { eyebrow: entry('field.role'), heading: entry('title'), lead: entry('excerpt'), showBreadcrumbs: true }, { id: 'opening', name: 'Opening' });
+
+    const page = b.el('page', 'div', { name: 'Person', styles: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+      b.el('row', 'div', { name: 'Portrait and text', styles: { base: { layout: 'stack', gap: tok('space.xl'), ...WIDTH }, desktop: { layout: 'row', align: 'start', gap: tok('space.2xl') } } }, [portrait, text])
+    ]);
+    return [b.el('person', 'article', { name: 'Person' }, [opening, page])];
+  }
+);

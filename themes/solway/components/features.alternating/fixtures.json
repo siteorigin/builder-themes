@@ -1,0 +1,492 @@
+{
+	"with-pictures": {
+		"props": {
+			"eyebrow": "Our approach",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Treatment",
+					"title": "Service 1",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"side": "end",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Treatment",
+					"title": "Service 2",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"side": "start",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Treatment",
+					"title": "Service 3",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:therapist-room",
+						"alt": "A quiet counselling room"
+					},
+					"side": "end",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"portrait-pictures": {
+		"variants": {
+			"shape": "portrait"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Treatment",
+					"title": "Service 1",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"side": "end",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Treatment",
+					"title": "Service 2",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"side": "start",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"wide-pictures": {
+		"variants": {
+			"shape": "wide"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Treatment",
+					"title": "Service 1",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"side": "end",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Treatment",
+					"title": "Service 2",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"side": "start",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"no-pictures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Treatment",
+					"title": "Service 1",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"side": "end",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Treatment",
+					"title": "Service 2",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"side": "start",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"mixed": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Treatment",
+					"title": "Service 1",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"side": "end",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Treatment",
+					"title": "Service 2",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"side": "start",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "",
+					"title": "Only a name and a sentence",
+					"text": "No details and no link.",
+					"suits": "",
+					"duration": "",
+					"format": "",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A long heading that names the practice, its approach and the people who it is for, to see how it wraps",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "A longer eyebrow for the row",
+					"title": "A comprehensive musculoskeletal assessment and personalised rehabilitation planning appointment",
+					"text": "A longer passage that runs to several sentences, to show how a row holds more text than its defaults give. Long words such as physiotherapeutic and figures such as 1,250 all wrap as they should, and nothing is clipped or pushed out of its column on a phone.",
+					"suits": "Adults recovering from surgery, people with persistent pain, and athletes returning to sport after a long break.",
+					"duration": "60 to 90 minutes depending on need",
+					"format": "In person at the clinic, or online by secure video",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"side": "end",
+					"linkLabel": "Read the full description of this assessment",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"one-row": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Treatment",
+					"title": "Service 1",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"side": "end",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"on-soft-ground": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Treatment",
+					"title": "Service 1",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"side": "end",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Treatment",
+					"title": "Service 2",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"side": "start",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"on-dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Treatment",
+					"title": "Service 1",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"side": "end",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Treatment",
+					"title": "Service 2",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"side": "start",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "ما تتضمنه الزيارة",
+			"lead": "طريقتان من طرق عملنا مع الناس.",
+			"suitsLabel": "لمن تناسب",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "علاج",
+					"title": "علاج يدوي",
+					"text": "عمل لطيف وعملي على المنطقة التي تزعجك مع شرح واضح.",
+					"suits": "كل من يعاني من تيبس أو ألم.",
+					"duration": "30 دقيقة",
+					"format": "حضوريًا",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"side": "end",
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "إرشاد",
+					"title": "تمارين للمنزل",
+					"text": "مجموعة قصيرة وواقعية من التمارين.",
+					"suits": "كل من يعود إلى النشاط.",
+					"duration": "45 دقيقة",
+					"format": "حضوريًا أو عبر الإنترنت",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"side": "start",
+					"linkLabel": "اقرأ المزيد",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "What a visit involves",
+			"lead": "Every row below has been cleared.",
+			"items": [
+				{
+					"id": "c1",
+					"eyebrow": "",
+					"title": "",
+					"text": "",
+					"suits": "",
+					"duration": "",
+					"format": "",
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"eyebrow": "",
+					"title": "",
+					"text": "",
+					"suits": "",
+					"duration": "",
+					"format": "",
+					"side": "start",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	}
+}

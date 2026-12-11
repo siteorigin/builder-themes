@@ -1,0 +1,89 @@
+{
+	"sample": {
+		"props": {}
+	},
+	"featured": {
+		"variants": {
+			"size": "featured"
+		},
+		"props": {}
+	},
+	"portrait": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:ph-mira",
+				"alt": ""
+			}
+		}
+	},
+	"inverse-featured": {
+		"variants": {
+			"size": "featured",
+			"tone": "inverse"
+		},
+		"props": {}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"sourceLabel": "Where it first appeared",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"quote": "A longer sample quote that runs to three or four sentences, to show how the block holds more text than its defaults give. It says nothing about any real client and stands only for the owner’s own words, used with their permission.",
+			"name": "A client with a rather long name and surname",
+			"role": "A longer description of what they had done, running to a second line",
+			"sourceLabel": "A link to where it first appeared",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"no-initials": {
+		"props": {
+			"initials": ""
+		}
+	},
+	"quote-only": {
+		"props": {
+			"name": "",
+			"role": "",
+			"initials": "",
+			"disclosure": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"quote": "اقتباس نموذجي قصير بكلمات العميل نفسه.",
+			"name": "اسم العميل",
+			"role": "ما أنجزناه له",
+			"initials": "ع",
+			"disclosure": "اقتباس نموذجي: استبدله بكلمات عميل حقيقي، بعد موافقته."
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"quote": "お客様ご自身の言葉による短いサンプルの引用です。",
+			"name": "お客様の名前",
+			"role": "ご依頼の内容",
+			"initials": "客",
+			"disclosure": "サンプルの引用です。実際のお客様の言葉に置き換えてください（ご本人の許可を得たもの）。"
+		}
+	},
+	"empty": {
+		"props": {
+			"role": "",
+			"disclosure": ""
+		}
+	}
+}

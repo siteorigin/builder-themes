@@ -1,0 +1,483 @@
+{
+	"componentId": "tabs.showcase",
+	"contractVersion": 1,
+	"name": "Underlined tabs",
+	"description": "Two to six tabs as underlined sans labels, each opening a heading, rich text, an optional text link and an optional 3:2 picture. Switching tabs never moves what is below.",
+	"category": "content",
+	"tags": [
+		"tabs",
+		"tabbed",
+		"showcase",
+		"services",
+		"features",
+		"process",
+		"steps",
+		"switcher",
+		"product tour"
+	],
+	"icon": "layout-panel-top",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Browse by subject",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Three things we keep looking at",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Every piece in the magazine is filed under one of them. Choose a subject to see what it covers.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"tabIcons": {
+			"type": "boolean",
+			"label": "Icons in the tabs",
+			"default": false,
+			"description": "Turn off to show every tab as text only. Each tab keeps the icon it was given."
+		},
+		"tabs": {
+			"type": "list",
+			"label": "Tabs",
+			"itemLabel": "Tab",
+			"titleField": "label",
+			"description": "Two to six. The first tab is open when the page loads.",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Tab label",
+					"default": "Subject",
+					"sampleDefault": true
+				},
+				"icon": {
+					"type": "icon",
+					"label": "Tab icon",
+					"default": "",
+					"description": "Shown beside the tab’s label when “Icons in the tabs” is on."
+				},
+				"heading": {
+					"type": "string",
+					"label": "Heading",
+					"default": "What this subject covers",
+					"sampleDefault": true
+				},
+				"copy": {
+					"type": "richtext",
+					"label": "Text",
+					"default": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this covers and who it is for, in a sentence or two."
+								}
+							]
+						}
+					],
+					"codeForm": "blocks",
+					"sampleDefault": true
+				},
+				"actionLabel": {
+					"type": "string",
+					"label": "Action label",
+					"default": ""
+				},
+				"actionLink": {
+					"type": "link",
+					"label": "Action link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"image": {
+					"type": "image",
+					"label": "Image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "A 3:2 picture beside the text. Leave it empty and the panel is set in text alone."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "Places",
+					"icon": "",
+					"heading": "Streets, stops and squares",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Reports from the shared spaces of a town: the bus shelter, the market square, the library steps. Each piece says how long the writer stayed."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Objects",
+					"icon": "",
+					"heading": "Everyday things, closely looked at",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Door handles, light switches, school chairs: objects that have been redesigned a dozen times without anyone noticing."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Signs",
+					"icon": "",
+					"heading": "The words we read without reading",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Street names, timetables, warning notices and menus. How a few words on a wall tell a stranger what to do."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"min": 2,
+			"max": 6,
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"tabs.label",
+		"tabs.heading",
+		"tabs.copy",
+		"tabs.actionLabel",
+		"tabs.image"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "repeat",
+					"id": "md-tabs",
+					"list": "tabs",
+					"children": [
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-tab",
+									"tag": "dt",
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-label",
+											"tag": "span",
+											"text": {
+												"$item": "label"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "panels",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-panel",
+									"tag": "div",
+									"shownWhenChosen": true,
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-heading",
+											"tag": "h3",
+											"text": {
+												"$item": "heading"
+											},
+											"when": {
+												"$item": "heading"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "rich",
+											"id": "md-copy",
+											"text": {
+												"$item": "copy"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "md-action",
+											"link": {
+												"$item": "actionLink"
+											},
+											"label": {
+												"$item": "actionLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$item": "actionLabel"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Tab list",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"panels": {
+			"nodeId": "panels",
+			"label": "Panels",
+			"styleControls": [
+				"background",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--tabs-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns each panel's copy takes beside its picture, from tablet up; the picture takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Widest picture"
+						},
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				}
+			}
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Picture frame",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Image",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"fullListingOnly": true
+}

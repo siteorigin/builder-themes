@@ -1,0 +1,238 @@
+<script>
+	/**
+	 * Questions in a ledger: the heading in a rail at the start, and beside it the questions hung from an ink rule,
+	 * parted by hairlines, each a serif question with a thin plus at its end that opens to its answer. Stacked on
+	 * phones and tablets, the heading above.
+	 *
+	 * Each row is a native disclosure (`details` and `summary`), so it opens with the keyboard and reads correctly
+	 * without any script. Whether the rows are offered to search engines as questions and answers (`structuredData`) is
+	 * the placement's choice, which the Builder reads from it: the markup is the same either way.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoRichText from '../runtime/RichText.svelte';
+
+	let {
+		eyebrow = 'Questions',
+		heading = 'What people ask before a first meeting',
+		headingLevel = 'h2',
+		lead = 'If yours is not here, ring us. A partner will answer it, usually the same day.',
+		items,
+		structuredData = true,
+		variant_tone = 'default',
+		so_text,
+		so_oi,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		so_editing = false,
+		class: className = ''
+	} = $props();
+
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** Emptied of every heading and item, the published section is not drawn at all, rather than a blank band; the
+	   editor keeps it to fill. */
+	const unseen = $derived(!hasIntro && !has(items) && !so_editing);
+</script>
+
+<section
+	class={['faq', !unseen && 'so-section', !unseen && `faq--tone-${variant_tone}`, so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	hidden={unseen}
+>
+	<div class={['faq__inner', so_o?.container]}>
+		{#if hasIntro}
+			<div class={['faq__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="faq__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['faq__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['faq__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
+		{#if has(items)}
+			<div class={['faq__list', so_o?.list]}>
+				{#each items as item (item.id)}
+					<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
+						<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
+							<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
+							<span class="faq__toggle-icon" aria-hidden="true"></span>
+						</summary>
+						<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+							<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+						</div>
+					</details>
+				{/each}
+			</div>
+		{/if}
+	</div>
+</section>
+
+<style>
+	.faq {
+		display: grid;
+		align-content: center;
+		padding-block: var(--so-space-section);
+	}
+	.faq:where([hidden]) {
+		display: none;
+	}
+
+	/* The colours the parts draw with, at no specificity, so each tone below sets its own. */
+	:where(.faq) {
+		--faq-rule: var(--so-color-border);
+		--faq-mark: var(--so-color-brand);
+	}
+	:where(.faq--tone-default) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	/* The paper hairline all but vanishes on sand: here it is mixed from the ink, as across the theme. */
+	:where(.faq--tone-muted) {
+		--faq-rule: color-mix(in srgb, currentColor 22%, transparent);
+		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+	}
+	:where(.faq--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		--faq-rule: color-mix(in srgb, currentColor 22%, transparent);
+		--faq-mark: var(--so-color-accent);
+	}
+
+	.faq__inner {
+		--faq-split: 4;
+		display: flex;
+		flex-direction: column;
+		row-gap: var(--so-space-2xl);
+		column-gap: var(--so-grid-gutter);
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+
+	.faq__intro {
+		max-width: 40rem;
+	}
+	.faq__eyebrow {
+		color: var(--faq-mark);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-eyebrow-line-height);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	:where(.faq__eyebrow) + .faq__heading {
+		margin-block-start: var(--so-space-xs);
+	}
+	.faq__heading {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.faq__lead {
+		max-width: 30em;
+		margin-block-start: var(--so-space-md);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		font-weight: var(--so-text-lead-weight);
+		line-height: var(--so-text-lead-line-height);
+		letter-spacing: var(--so-text-lead-tracking);
+	}
+
+	/* The ledger of questions: an ink rule at its head, hairlines between. */
+	.faq__list {
+		min-width: 0;
+		border-block-start: 1px solid currentColor;
+	}
+	.faq__item {
+		border-block-end: 1px solid var(--faq-rule);
+	}
+	.faq__summary {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: var(--so-space-lg);
+		min-height: 44px;
+		padding-block: var(--so-space-lg);
+		cursor: pointer;
+	}
+	.faq__question {
+		max-width: 32em;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	/* A thin plus, one line tall beside the question's first line; its upright folds away when the answer is open. */
+	.faq__toggle-icon {
+		position: relative;
+		flex: none;
+		width: 1rem;
+		height: calc(var(--so-text-h3-size) * 1.25);
+		color: var(--faq-mark);
+	}
+	.faq__toggle-icon::before,
+	.faq__toggle-icon::after {
+		content: '';
+		position: absolute;
+		inset-inline-start: 0;
+		inset-block-start: 50%;
+		width: 1rem;
+		height: 0;
+		/* Drawn as a border, which forced colours keep in the text colour, where a background would be dropped. */
+		border-block-start: 1px solid currentColor;
+	}
+	.faq__toggle-icon::after {
+		transform: rotate(90deg);
+	}
+	:where(.faq__item[open]) .faq__toggle-icon::after {
+		transform: rotate(0deg);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.faq__toggle-icon::after {
+			transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+		}
+	}
+	@media (hover: hover) {
+		:where(.faq__summary:hover) .faq__question {
+			color: var(--faq-mark);
+		}
+	}
+	.faq__summary:where(:focus-visible) {
+		outline-offset: -2px;
+	}
+
+	.faq__answer {
+		max-width: 36em;
+		padding-block-end: var(--so-space-lg);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-body-weight);
+		line-height: var(--so-text-body-line-height);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+
+	/* The rail: from desktop up, the heading takes its share of twelve beside the questions, and stays in view. */
+	@media (min-width: 1024px) {
+		.faq__inner {
+			flex-direction: row;
+			align-items: flex-start;
+		}
+		.faq__intro {
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
+			flex: var(--faq-split) 1 0;
+			min-width: 0;
+		}
+		.faq__list {
+			flex: calc(12 - var(--faq-split)) 1 0;
+		}
+	}
+</style>

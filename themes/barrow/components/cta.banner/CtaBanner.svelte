@@ -1,0 +1,257 @@
+<script>
+	/**
+	 * Call to action: a closing panel on the page's own ground, with a large heading, a line of copy, one button and an
+	 * optional text link. The tone paints the panel, not the band: brand by default, soft or dark. Centred from tablet
+	 * up, or start-aligned with the actions beside the copy from desktop up.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		eyebrow = 'Short label',
+		heading = 'A closing line that asks for the next step',
+		headingLevel = 'h2',
+		lead = 'A sentence on what happens when someone gets in touch.',
+		primaryLabel = '',
+		primaryLink = null,
+		secondaryLabel = '',
+		secondaryLink = null,
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_o = undefined,
+		so_px = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
+	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+</script>
+
+<section
+	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<div class={['cta__inner', so_o?.container]}>
+		<div class={['cta__panel', so_px?.panel && 'so-px', so_o?.panel]}>
+			{#if so_px?.panel}<span class="so-px-layer" aria-hidden="true"></span>{/if}
+			{#if hasCopy}
+				<div class={['cta__copy', so_o?.content]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="cta__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['cta__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if hasActions}
+				<div class={['cta__actions', so_o?.actions]}>
+					{#if has(primaryLabel)}
+						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="light" class={['cta__primary', so_o?.action]}>{primaryLabel}</SoLink>
+					{/if}
+					{#if has(secondaryLabel)}
+						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['cta__secondary', so_o?.link]}>{secondaryLabel}</SoLink>
+					{/if}
+				</div>
+			{/if}
+		</div>
+	</div>
+</section>
+
+<style>
+	/* The band is the page's own ground whatever the tone, so it keeps the theme's colours for what is drawn on it, and
+	   the theme never joins it to a neighbouring band on the panel's tone. */
+	.cta {
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the panel centres it in the band; with none set, this does nothing. */
+		align-content: center;
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+
+	.cta__inner {
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	/* The panel carries the tone, and the colours drawn on its ground (focus rings, the text link's ink). */
+	.cta__panel {
+		--so-surface-ink: var(--so-color-on-brand);
+		--so-surface-ink-text: var(--so-color-brand-strong);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		/* A minimum height taller than the copy and actions centres them in the panel. */
+		justify-content: center;
+		gap: var(--so-space-xl);
+		padding-block: var(--so-space-2xl);
+		padding-inline: var(--so-space-lg);
+		border-radius: var(--so-radius-lg);
+		background: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+		box-shadow:
+			inset 0 0 0 1px color-mix(in srgb, currentColor 10%, transparent),
+			inset 0 1px 0 color-mix(in srgb, currentColor 8%, transparent);
+		text-align: start;
+	}
+	:where(.cta--tone-muted) .cta__panel {
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+		background: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+	}
+	:where(.cta--tone-inverse) .cta__panel {
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	.cta__copy {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-xs);
+	}
+
+	.cta__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+	}
+	:where(.cta--tone-muted) .cta__eyebrow {
+		color: var(--so-color-brand);
+	}
+	:where(.cta--tone-inverse) .cta__eyebrow {
+		color: var(--so-color-accent);
+	}
+
+	.cta__heading {
+		max-width: 15em;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
+
+	.cta__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 30em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+	}
+	:where(.cta--tone-muted) .cta__lead {
+		color: var(--so-color-muted);
+	}
+
+	/* Stacked full width on a phone; from tablet up, a row. */
+	.cta__actions {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--so-space-xs);
+	}
+	:where(.cta__actions) :global(.cta__primary) {
+		width: 100%;
+	}
+	:where(.cta__actions) :global(.cta__secondary) {
+		width: 100%;
+		min-height: 44px;
+	}
+
+	/* On the soft panel the button takes the brand's fill, and the text link the panel's text colour. */
+	:where(.cta--tone-muted .cta__actions) :global(.cta__primary) {
+		--so-btn-bg: var(--so-color-brand);
+		--so-btn-bg-hover: var(--so-color-brand-strong);
+		--so-btn-fg: var(--so-color-on-brand);
+	}
+	:where(.cta--tone-muted .cta__actions) :global(.cta__secondary) {
+		--so-btn-fg: var(--so-color-text);
+	}
+
+	/* From tablet up the panel is centred, its actions in a row under the copy. */
+	@media (min-width: 768px) {
+		.cta__panel {
+			align-items: center;
+			padding-block: var(--so-space-3xl);
+			padding-inline: var(--so-space-2xl);
+			text-align: center;
+		}
+		.cta__copy {
+			align-items: center;
+		}
+		.cta__actions {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: center;
+			gap: var(--so-space-xl);
+		}
+		:where(.cta__actions) :global(.cta__primary),
+		:where(.cta__actions) :global(.cta__secondary) {
+			width: fit-content;
+		}
+
+		:where(.cta--layout-start) .cta__panel {
+			align-items: start;
+			text-align: start;
+		}
+		:where(.cta--layout-start) .cta__copy {
+			align-items: start;
+		}
+		:where(.cta--layout-start) .cta__actions {
+			justify-content: start;
+		}
+	}
+
+	/* From desktop the start-aligned panel sets its actions beside the copy, resting on the copy's last line. */
+	@media (min-width: 1024px) {
+		.cta__panel {
+			padding-inline: var(--so-space-3xl);
+		}
+		:where(.cta--layout-start) .cta__panel {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-content: center;
+			align-items: end;
+			justify-content: space-between;
+			padding-inline: var(--so-space-2xl);
+		}
+		:where(.cta--layout-start) .cta__copy {
+			flex-grow: 1;
+			width: 28rem;
+			max-width: 38rem;
+		}
+		:where(.cta--layout-start) .cta__actions {
+			flex-shrink: 0;
+		}
+	}
+</style>

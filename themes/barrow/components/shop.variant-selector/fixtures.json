@@ -1,0 +1,12 @@
+{
+	"dropdowns": {
+		"variants": {
+			"presentation": "dropdowns"
+		}
+	},
+	"swatches": {
+		"variants": {
+			"presentation": "swatches"
+		}
+	}
+}

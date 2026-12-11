@@ -1,0 +1,70 @@
+{
+	"long-copy": {
+		"props": {
+			"title": "Slow-braised short rib with horseradish cream, charred leeks and the last of the autumn greens",
+			"badge": "Dinner, Thursday to Sunday",
+			"description": "A longer passage that runs to three or four sentences, to show how the card holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"linkLabel": "See the dinner menu",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/menu"
+			}
+		}
+	},
+	"with-link": {
+		"props": {
+			"linkLabel": "See the pastry case",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/pastry"
+			}
+		}
+	},
+	"no-badge": {
+		"props": {
+			"badge": "",
+			"linkLabel": "See the pastry case",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/pastry"
+			}
+		}
+	},
+	"no-icon-no-picture": {
+		"props": {
+			"icon": "",
+			"badge": ""
+		}
+	},
+	"muted-with-link": {
+		"props": {
+			"linkLabel": "See the pastry case",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/pastry"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"inverse-with-link": {
+		"props": {
+			"linkLabel": "See the pastry case",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/pastry"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"empty": {
+		"props": {
+			"badge": "",
+			"description": "",
+			"icon": ""
+		}
+	}
+}

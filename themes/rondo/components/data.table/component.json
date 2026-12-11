@@ -1,0 +1,258 @@
+{
+	"componentId": "data.table",
+	"contractVersion": 1,
+	"name": "Data table",
+	"description": "A table with named columns: timetables, schedules, opening hours, price lists and side-by-side comparisons. Every cell keeps its column header, and a wide table scrolls sideways on a phone.",
+	"category": "content",
+	"tags": [
+		"table",
+		"data table",
+		"timetable",
+		"schedule",
+		"comparison",
+		"compare",
+		"side by side",
+		"rows",
+		"columns",
+		"opening hours",
+		"price list",
+		"specifications"
+	],
+	"icon": "list",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Our working week",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "Sample timetable, replace with your own",
+			"description": "A short title for the table, read out before it. It also names the table’s scrolling area.",
+			"sampleDefault": true
+		},
+		"table": {
+			"type": "table",
+			"label": "Table",
+			"published": true,
+			"default": {
+				"columns": [
+					{
+						"id": "col_day",
+						"label": "Day"
+					},
+					{
+						"id": "col_session",
+						"label": "Session"
+					},
+					{
+						"id": "col_time",
+						"label": "Time"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_day": [
+								{
+									"text": "Monday"
+								}
+							],
+							"col_session": [
+								{
+									"text": "Briefing calls"
+								}
+							],
+							"col_time": [
+								{
+									"text": "10:00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_day": [
+								{
+									"text": "Wednesday"
+								}
+							],
+							"col_session": [
+								{
+									"text": "Open desk: bring a work in progress"
+								}
+							],
+							"col_time": [
+								{
+									"text": "14:00"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_day": [
+								{
+									"text": "Friday"
+								}
+							],
+							"col_session": [
+								{
+									"text": "Review and wrap-up"
+								}
+							],
+							"col_time": [
+								{
+									"text": "11:00"
+								}
+							]
+						}
+					}
+				]
+			},
+			"sampleDefault": true
+		},
+		"rowHeaders": {
+			"type": "boolean",
+			"label": "Use the first column as row headings",
+			"default": false
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Table section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"hidden",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Lead",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"columnHead": {
+			"nodeId": "columnHead",
+			"label": "Column heading",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"rowHead": {
+			"nodeId": "rowHead",
+			"label": "Row heading",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"cell": {
+			"nodeId": "cell",
+			"label": "Cell",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

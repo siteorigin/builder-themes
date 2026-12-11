@@ -53,5 +53,9 @@
   },
   "allowScripts": {
     "esbuild@0.28.2": true
+  },
+  "dependencies": {
+    "@fontsource-variable/libre-franklin": "5.3.1",
+    "@fontsource-variable/newsreader": "5.3.1"
   }
 }

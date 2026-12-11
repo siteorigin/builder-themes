@@ -1,0 +1,246 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Short label",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Short label",
+					"title": "Second row",
+					"text": "A sentence or two about the second row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Short label",
+					"title": "Third row",
+					"text": "A sentence or two about the third row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"eyebrow": "Short label",
+					"title": "Fourth row",
+					"text": "A sentence or two about the fourth row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-5",
+					"eyebrow": "Short label",
+					"title": "Fifth row",
+					"text": "A sentence or two about the fifth row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-6",
+					"eyebrow": "Short label",
+					"title": "Sixth row",
+					"text": "A sentence or two about the sixth row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Short label",
+					"title": "First row",
+					"text": "A sentence or two about the first row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	},
+	"pictures": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Retirement",
+					"title": "When you can stop, and what you can spend",
+					"text": "We work out the income you need, where it will come from and how long it lasts, then test the plan against a bad decade as well as a good one.",
+					"image": {
+						"assetId": "@media:garden-bench",
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Retirement planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/retirement"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Family",
+					"title": "Helping children and grandchildren, fairly",
+					"text": "Gifts, school fees and a first home, arranged so that what you give today does not leave you short tomorrow.",
+					"image": {
+						"assetId": "@media:family-porch",
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Legacy",
+					"title": "What you leave, and how it is passed on",
+					"text": "With your solicitor, we plan wills, trusts and gifts so more of what you built reaches the people you choose.",
+					"image": {
+						"assetId": "@media:valley-oak",
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"wide-sand": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Retirement",
+					"title": "When you can stop, and what you can spend",
+					"text": "We work out the income you need, where it will come from and how long it lasts, then test the plan against a bad decade as well as a good one.",
+					"image": {
+						"assetId": "@media:garden-bench",
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "Retirement planning",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/retirement"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Family",
+					"title": "Helping children and grandchildren, fairly",
+					"text": "Gifts, school fees and a first home, arranged so that what you give today does not leave you short tomorrow.",
+					"image": {
+						"assetId": "@media:family-porch",
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Legacy",
+					"title": "What you leave, and how it is passed on",
+					"text": "With your solicitor, we plan wills, trusts and gifts so more of what you built reaches the people you choose.",
+					"image": {
+						"assetId": "@media:valley-oak",
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"shape": "wide"
+		}
+	}
+}

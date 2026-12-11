@@ -1,0 +1,208 @@
+{
+	"linked": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"title": "Weddings and celebrations",
+					"summary": "Long tables and family-style food.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events/weddings"
+					},
+					"one": "40 to 200 guests",
+					"two": "Family-style, buffet or plated",
+					"three": "About three months"
+				},
+				{
+					"id": "b",
+					"title": "Office lunches and meetings",
+					"summary": "Boxes or platters, every dish labelled.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events/office"
+					},
+					"one": "15 to 150 guests",
+					"two": "Drop-off or buffet",
+					"three": "Two weeks"
+				},
+				{
+					"id": "c",
+					"title": "Receptions and parties",
+					"summary": "Canapés passed by staff, and a table to share.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events/receptions"
+					},
+					"one": "30 to 300 guests",
+					"two": "Passed canapés and stations",
+					"three": "Six weeks"
+				},
+				{
+					"id": "d",
+					"title": "Private dinners at home",
+					"summary": "A seated meal in your own dining room.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events/dinners"
+					},
+					"one": "8 to 24 guests",
+					"two": "Plated, in courses",
+					"three": "Four weeks"
+				}
+			],
+			"note": "Numbers are a guide. If yours sits outside them, ask: we will say plainly whether we can do it.",
+			"actionLabel": "Request a quote",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"linkLabel": "See every kind of event",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/events"
+			}
+		}
+	},
+	"soft": {
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"two-facts": {
+		"props": {
+			"eyebrow": "Private hire",
+			"heading": "Three ways to book the room",
+			"lead": "",
+			"nameLabel": "Booking",
+			"labelOne": "Seats",
+			"labelTwo": "Minimum spend",
+			"labelThree": "",
+			"items": [
+				{
+					"id": "a",
+					"title": "The long table",
+					"summary": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"one": "Up to 12",
+					"two": "Set menu per guest"
+				},
+				{
+					"id": "b",
+					"title": "The whole back room",
+					"summary": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"one": "Up to 24",
+					"two": "Ask us"
+				},
+				{
+					"id": "c",
+					"title": "Lunch on a weekday",
+					"summary": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"one": "Up to 12",
+					"two": ""
+				}
+			]
+		}
+	},
+	"long": {
+		"props": {
+			"heading": "Every kind of gathering we have cooked for, with what each one usually needs from you",
+			"items": [
+				{
+					"id": "a",
+					"title": "Weddings, civil ceremonies and anniversary celebrations in a marquee or a hired hall",
+					"summary": "Long tables and family-style food, with a team to serve and clear from the first canapé to the last coffee.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					},
+					"one": "40 to 200 guests, or more with a second kitchen team",
+					"two": "Family-style, buffet or plated, or a mix of the three",
+					"three": "About three months; six for a Saturday in summer"
+				},
+				{
+					"id": "b",
+					"title": "Office lunches",
+					"summary": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					},
+					"one": "15 to 150",
+					"two": "Drop-off",
+					"three": ""
+				}
+			]
+		}
+	},
+	"one-row": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"heading": "What we do",
+			"items": [
+				{
+					"id": "a",
+					"title": "Private dinners at home",
+					"summary": "A chef and a server in your kitchen.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"one": "8 to 24 guests",
+					"two": "Plated",
+					"three": "Four weeks"
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "مناسبات نقدّم لها الطعام",
+			"heading": "أربعة أنواع من المناسبات",
+			"lead": "عدد الضيوف وطريقة التقديم والمهلة التي نحتاجها.",
+			"nameLabel": "المناسبة",
+			"labelOne": "العدد المعتاد",
+			"labelTwo": "طريقة التقديم",
+			"labelThree": "المهلة",
+			"items": [
+				{
+					"id": "a",
+					"title": "الأعراس والاحتفالات",
+					"summary": "موائد طويلة وأطباق للمشاركة.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					},
+					"one": "40 إلى 200 ضيف",
+					"two": "على الطاولة أو بوفيه",
+					"three": "ثلاثة أشهر"
+				},
+				{
+					"id": "b",
+					"title": "غداء المكاتب",
+					"summary": "علب أو أطباق كبيرة.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					},
+					"one": "15 إلى 150 ضيفًا",
+					"two": "توصيل أو بوفيه",
+					"three": "أسبوعان"
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,331 @@
+{
+	"componentId": "block.download",
+	"contractVersion": 1,
+	"name": "Downloads",
+	"description": "Files to download, such as a form, a price list or a guide, each a row with the format in a small tile, the name, the size and an optional line on what is in it. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"category": "content",
+	"tags": [
+		"download",
+		"file",
+		"document",
+		"pdf",
+		"brochure",
+		"menu",
+		"price list",
+		"form",
+		"block"
+	],
+	"icon": "file-down",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Downloads"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h3",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"files": {
+			"type": "list",
+			"label": "Files",
+			"itemLabel": "File",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Name",
+					"default": "File name",
+					"required": true,
+					"sampleDefault": true
+				},
+				"format": {
+					"type": "string",
+					"label": "Format",
+					"default": "PDF",
+					"description": "The file’s format, such as PDF, DOCX or ZIP."
+				},
+				"size": {
+					"type": "string",
+					"label": "Size",
+					"default": "",
+					"description": "As it should read, such as 240 KB or 2.4 MB."
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"multiline": true
+				},
+				"file": {
+					"type": "link",
+					"label": "File",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Choose a document from the library, so it downloads under its own file name."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"title": "New client form",
+					"format": "PDF",
+					"size": "180 KB",
+					"description": "Fill this in before your first visit if you would like to save time on the day.",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Fees and cancellations",
+					"format": "PDF",
+					"size": "96 KB",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 12,
+			"titleField": "title",
+			"min": 1,
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"heading",
+		"files.title",
+		"files.format",
+		"files.size",
+		"files.description"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "div",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-files",
+							"list": "files",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-file",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-card",
+											"tag": "div",
+											"link": {
+												"$item": "file"
+											},
+											"children": [
+												{
+													"kind": "text",
+													"id": "title",
+													"tag": "p",
+													"text": {
+														"$item": "title"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "tile",
+													"tag": "p",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-format",
+															"tag": "span",
+															"text": {
+																"$item": "format"
+															}
+														}
+													]
+												},
+												{
+													"kind": "text",
+													"id": "md-size",
+													"tag": "p",
+													"text": {
+														"$item": "size"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-description",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing",
+				"gap",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Files",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"tile": {
+			"nodeId": "tile",
+			"label": "File tile",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing",
+				"width",
+				"height"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "File name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Card"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"insertAs": "element",
+	"examples": [
+		{
+			"description": "A dental practice: forms",
+			"props": {
+				"heading": "Forms to fill in",
+				"files": [
+					{
+						"id": "f1",
+						"title": "Medical history",
+						"format": "PDF",
+						"size": "120 KB",
+						"description": "Please complete before your first appointment.",
+						"file": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				]
+			}
+		}
+	]
+}

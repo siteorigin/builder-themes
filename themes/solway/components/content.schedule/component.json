@@ -1,0 +1,588 @@
+{
+	"componentId": "content.schedule",
+	"contractVersion": 1,
+	"name": "Timetable",
+	"description": "A weekly timetable of sessions grouped by day, each with a time, title, details, place, level and format as plain words, and an optional link. A week layout sets each day as a column from desktop and a day-by-day list on phones; a list layout hangs the days in a rail. It shows only what the owner writes, never live capacity.",
+	"category": "content",
+	"tags": [
+		"timetable",
+		"schedule",
+		"classes",
+		"class schedule",
+		"weekly",
+		"opening times",
+		"sessions",
+		"studio",
+		"yoga",
+		"pilates",
+		"clinic",
+		"programme",
+		"week",
+		"times"
+	],
+	"icon": "calendar-clock",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Class timetable",
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Classes repeat every week. Find a day and a time that suits you.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Items",
+			"itemLabel": "Session",
+			"fields": {
+				"day": {
+					"type": "string",
+					"label": "Day",
+					"default": "",
+					"description": "The day this session is on, such as Monday. A run of sessions in a row with the same day is listed under it as a heading, in the order they are in. A session that names a day and nothing else is shown as a day with no sessions."
+				},
+				"time": {
+					"type": "string",
+					"label": "Time or time range",
+					"default": "9:00–10:00",
+					"description": "As visitors should read it, such as 9:00–10:00 or 6 pm. Clock times are marked up as times.",
+					"sampleDefault": true,
+					"required": true
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Session title",
+					"required": true,
+					"sampleDefault": true
+				},
+				"details": {
+					"type": "string",
+					"label": "Details",
+					"default": "",
+					"multiline": true,
+					"description": "One line on what the session involves."
+				},
+				"place": {
+					"type": "string",
+					"label": "Place",
+					"default": "",
+					"description": "Where it happens, such as a room. Leave it empty to show none."
+				},
+				"level": {
+					"type": "string",
+					"label": "Level",
+					"default": "",
+					"description": "Who it suits, such as Beginner or All levels. Shown as words, never colour alone."
+				},
+				"format": {
+					"type": "string",
+					"label": "Format",
+					"default": "",
+					"description": "How it runs, such as Mat, Reformer, In person or Online."
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"description": "The words of the link, such as Details. Shown only with its link."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Where this session is described or booked."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"day": "Monday",
+					"time": "7:30–8:30 am",
+					"title": "Morning flow",
+					"details": "A steady, full-body yoga class to start the week.",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"day": "Monday",
+					"time": "6:00–7:00 pm",
+					"title": "Pilates foundations",
+					"details": "The basics of the method, taught slowly with plenty of cues.",
+					"place": "Studio 2",
+					"level": "Beginner",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"day": "Tuesday",
+					"time": "9:30–10:30 am",
+					"title": "Gentle yoga",
+					"details": "Slow and supportive. Props are provided.",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"day": "Wednesday",
+					"time": "12:15–1:00 pm",
+					"title": "Lunchtime stretch",
+					"details": "Forty-five minutes of easy movement for a desk-bound day.",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"day": "Wednesday",
+					"time": "6:30–7:30 pm",
+					"title": "Strength pilates",
+					"details": "A steadier pace with light weights and resistance bands.",
+					"place": "Studio 2",
+					"level": "Some experience",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"day": "Thursday",
+					"time": "9:30–10:30 am",
+					"title": "Mat pilates",
+					"details": "Core, hips and back, with options for every body.",
+					"place": "Studio 2",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"day": "Saturday",
+					"time": "9:00–10:15 am",
+					"title": "Weekend flow",
+					"details": "A longer class with time to unwind at the end.",
+					"place": "Studio 1",
+					"level": "All levels",
+					"format": "Mat",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"day": "Saturday",
+					"time": "10:45–11:45 am",
+					"title": "Reformer introduction",
+					"details": "A first session on the reformer. Small group.",
+					"place": "Studio 2",
+					"level": "Beginner",
+					"format": "Reformer",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 80,
+			"titleField": "title",
+			"sampleDefault": true
+		},
+		"emptyLabel": {
+			"type": "string",
+			"label": "Empty day words",
+			"default": "No sessions",
+			"group": "Text",
+			"description": "Shown under a day that has no sessions."
+		},
+		"note": {
+			"type": "string",
+			"label": "Note under the timetable",
+			"default": "Timetable shown for information. Book through the studio; places are confirmed when you do.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true,
+			"description": "Where to book and anything the timetable cannot say. The timetable never shows how many places are left."
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		},
+		"actionStyle": {
+			"type": "enum",
+			"label": "Button style",
+			"default": "secondary",
+			"options": [
+				{
+					"value": "primary",
+					"label": "Filled button"
+				},
+				{
+					"value": "secondary",
+					"label": "Outlined button"
+				}
+			],
+			"description": "Filled for the page's appointment or enquiry action; outlined for a way to read more, so the filled button always means the next step.",
+			"group": "Action"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"emptyLabel",
+		"note",
+		"items.time",
+		"items.title",
+		"items.details",
+		"items.place",
+		"items.level",
+		"items.format",
+		"items.linkLabel",
+		"actionLabel"
+	],
+	"outline": {
+		"buttonsOnly": true,
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "md-body",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"days": {
+			"nodeId": "days",
+			"label": "Days",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"day": {
+			"nodeId": "day",
+			"label": "Day headings",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Sessions",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"radius",
+				"background"
+			]
+		},
+		"time": {
+			"nodeId": "time",
+			"label": "Times",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Item titles",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Session details",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"tag": {
+			"nodeId": "tag",
+			"label": "Level and format",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Session links",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "week",
+			"options": {
+				"week": {
+					"label": "Week: a column for each day on desktop"
+				},
+				"list": {
+					"label": "List: days in a rail beside their sessions"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A physiotherapy clinic’s opening and group-session times, as a list with a booking link.",
+			"props": {
+				"heading": "Group sessions",
+				"lead": "Small groups, led by a physiotherapist.",
+				"items": [
+					{
+						"id": "a",
+						"day": "Tuesday",
+						"time": "5:30–6:15 pm",
+						"title": "Back and hips class",
+						"details": "Gentle strengthening and mobility.",
+						"place": "Main treatment room",
+						"level": "All levels",
+						"format": "In person",
+						"linkLabel": "Ask about this class",
+						"link": {
+							"type": "email",
+							"target": "hello@example.com"
+						}
+					},
+					{
+						"id": "b",
+						"day": "Friday",
+						"time": "8:00–8:45 am",
+						"title": "Return to running",
+						"details": "A graded plan with others at your stage.",
+						"place": "Main treatment room",
+						"level": "Some experience",
+						"format": "In person",
+						"linkLabel": "",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					}
+				],
+				"note": "Places are booked at reception. We do not show how many are left."
+			},
+			"variants": {
+				"layout": "list"
+			}
+		}
+	]
+}

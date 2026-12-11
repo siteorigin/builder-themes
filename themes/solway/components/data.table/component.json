@@ -1,0 +1,417 @@
+{
+	"componentId": "data.table",
+	"contractVersion": 1,
+	"name": "Readable table",
+	"description": "A heading and a table with comfortable cells, hairline rules between rows and a quiet header: a timetable, a list of session lengths or a schedule of fees, with an optional caption and the first column naming each row. A wide table scrolls inside its own region rather than the page.",
+	"category": "content",
+	"tags": [
+		"table",
+		"timetable",
+		"schedule",
+		"data",
+		"fees",
+		"hours",
+		"comparison",
+		"rows and columns"
+	],
+	"icon": "list",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Session times and lengths",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"description": "A short title for the table, read out before it. It also names the table’s scrolling area."
+		},
+		"table": {
+			"type": "table",
+			"label": "Table",
+			"published": true,
+			"default": {
+				"columns": [
+					{
+						"id": "col_0",
+						"label": "Session"
+					},
+					{
+						"id": "col_1",
+						"label": "Length",
+						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "Format"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Initial assessment"
+								}
+							],
+							"col_1": [
+								{
+									"text": "60 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In person"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Follow-up session"
+								}
+							],
+							"col_1": [
+								{
+									"text": "45 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In person or online"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Exercise class"
+								}
+							],
+							"col_1": [
+								{
+									"text": "30 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Small group"
+								}
+							]
+						}
+					}
+				]
+			},
+			"sampleDefault": true
+		},
+		"rowHeaders": {
+			"type": "boolean",
+			"label": "Use the first column as row headings",
+			"default": true
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Table section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"hidden",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Lead",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"columnHead": {
+			"nodeId": "columnHead",
+			"label": "Column heading",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"rowHead": {
+			"nodeId": "rowHead",
+			"label": "Row heading",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"cell": {
+			"nodeId": "cell",
+			"label": "Cell",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "The class timetable of a Pilates studio",
+			"props": {
+				"heading": "This term’s classes",
+				"table": {
+					"columns": [
+						{
+							"id": "col_0",
+							"label": "Class"
+						},
+						{
+							"id": "col_1",
+							"label": "Monday"
+						},
+						{
+							"id": "col_2",
+							"label": "Tuesday"
+						},
+						{
+							"id": "col_3",
+							"label": "Wednesday"
+						},
+						{
+							"id": "col_4",
+							"label": "Thursday"
+						},
+						{
+							"id": "col_5",
+							"label": "Friday"
+						},
+						{
+							"id": "col_6",
+							"label": "Saturday"
+						}
+					],
+					"rows": [
+						{
+							"id": "row_1",
+							"cells": {
+								"col_0": [
+									{
+										"text": "Beginners"
+									}
+								],
+								"col_1": [
+									{
+										"text": "9:30"
+									}
+								],
+								"col_2": [
+									{
+										"text": ""
+									}
+								],
+								"col_3": [
+									{
+										"text": "9:30"
+									}
+								],
+								"col_4": [
+									{
+										"text": ""
+									}
+								],
+								"col_5": [
+									{
+										"text": "9:30"
+									}
+								],
+								"col_6": [
+									{
+										"text": ""
+									}
+								]
+							}
+						},
+						{
+							"id": "row_2",
+							"cells": {
+								"col_0": [
+									{
+										"text": "Mixed level"
+									}
+								],
+								"col_1": [
+									{
+										"text": ""
+									}
+								],
+								"col_2": [
+									{
+										"text": "18:00"
+									}
+								],
+								"col_3": [
+									{
+										"text": ""
+									}
+								],
+								"col_4": [
+									{
+										"text": "18:00"
+									}
+								],
+								"col_5": [
+									{
+										"text": ""
+									}
+								],
+								"col_6": [
+									{
+										"text": "10:00"
+									}
+								]
+							}
+						},
+						{
+							"id": "row_3",
+							"cells": {
+								"col_0": [
+									{
+										"text": "Gentle"
+									}
+								],
+								"col_1": [
+									{
+										"text": "11:00"
+									}
+								],
+								"col_2": [
+									{
+										"text": ""
+									}
+								],
+								"col_3": [
+									{
+										"text": ""
+									}
+								],
+								"col_4": [
+									{
+										"text": "11:00"
+									}
+								],
+								"col_5": [
+									{
+										"text": ""
+									}
+								],
+								"col_6": [
+									{
+										"text": ""
+									}
+								]
+							}
+						}
+					]
+				},
+				"rowHeaders": true
+			}
+		}
+	]
+}

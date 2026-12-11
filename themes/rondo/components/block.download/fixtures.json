@@ -1,0 +1,68 @@
+{
+  "linked": {
+    "props": {
+      "files": [
+        { "title": "Fees and stages, 2026", "format": "PDF", "size": "180 KB", "description": "What each stage costs, what it includes and when it is invoiced.", "file": { "type": "url", "target": "https://example.com/fees-2026.pdf" } },
+        { "title": "Project brief template", "format": "DOCX", "size": "64 KB", "description": "Fill it in before the call, or bring it with you.", "file": { "type": "url", "target": "https://example.com/brief.docx" } },
+        { "title": "A sample brand guidelines", "format": "PDF", "size": "2.4 MB", "description": "", "file": { "type": "url", "target": "https://example.com/guidelines.pdf" } }
+      ]
+    }
+  },
+  "menu-of-work": {
+    "props": {
+      "heading": "Case study PDFs",
+      "files": [
+        { "title": "Identity project, short version", "format": "PDF", "size": "220 KB", "description": "", "file": { "type": "url", "target": "https://example.com/lunch.pdf" } },
+        { "title": "Packaging project, in full", "format": "PDF", "size": "310 KB", "description": "Updated when a project ships; this one runs to the end of March.", "file": { "type": "url", "target": "https://example.com/dinner.pdf" } },
+        { "title": "Credits for every project", "format": "PDF", "size": "95 KB", "description": "", "file": { "type": "url", "target": "https://example.com/allergens.pdf" } }
+      ]
+    },
+    "variants": { "tone": "muted" }
+  },
+  "long-copy": {
+    "props": {
+      "heading": "Everything a new client receives before the first workshop, collected in one long heading to test how it wraps",
+      "files": [
+        { "title": "Brand questionnaire for the leadership team and anyone who writes on the company’s behalf, to be returned before the first workshop", "format": "XLSX", "size": "1.24 MB", "description": "Answer it together if you can. Fill it in, or email your answers to the studio at least a week before the workshop starts.", "file": { "type": "url", "target": "https://example.com/questionnaire.xlsx" } },
+        { "title": "Project timetable", "format": "PDF", "size": "410 KB", "description": "", "file": { "type": "url", "target": "https://example.com/timetable.pdf" } }
+      ]
+    }
+  },
+  "sparse": {
+    "props": {
+      "heading": "",
+      "files": [
+        { "title": "Price list", "format": "", "size": "", "description": "", "file": { "type": "url", "target": "https://example.com/prices.pdf" } }
+      ]
+    }
+  },
+  "dark": {
+    "props": {
+      "files": [
+        { "title": "Fees and stages, 2026", "format": "PDF", "size": "180 KB", "description": "What each stage costs, what it includes and when it is invoiced.", "file": { "type": "url", "target": "https://example.com/fees-2026.pdf" } },
+        { "title": "Project brief template", "format": "DOCX", "size": "64 KB", "description": "", "file": { "type": "url", "target": "https://example.com/brief.docx" } }
+      ]
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "heading": "قبل مكالمتنا الأولى",
+      "files": [
+        { "title": "الرسوم والمراحل، 2026", "format": "PDF", "size": "180 كيلوبايت", "description": "تكلفة كل مرحلة وما تشمله وموعد إصدار فاتورتها.", "file": { "type": "url", "target": "https://example.com/fees-2026.pdf" } },
+        { "title": "قالب الموجز", "format": "DOCX", "size": "64 كيلوبايت", "description": "", "file": { "type": "url", "target": "https://example.com/brief.docx" } }
+      ]
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "heading": "最初のご相談の前に",
+      "files": [
+        { "title": "料金と各段階（2026年）", "format": "PDF", "size": "180 KB", "description": "各段階の費用、含まれる内容、請求の時期をまとめています。", "file": { "type": "url", "target": "https://example.com/fees-2026.pdf" } },
+        { "title": "プロジェクト概要シート", "format": "DOCX", "size": "64 KB", "description": "ご相談の前にご記入いただくか、当日お持ちください。", "file": { "type": "url", "target": "https://example.com/brief.docx" } }
+      ]
+    }
+  }
+}

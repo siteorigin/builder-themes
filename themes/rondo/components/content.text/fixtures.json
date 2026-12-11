@@ -1,0 +1,655 @@
+{
+  "policy": {
+    "props": {
+      "eyebrow": "Last updated March 2026",
+      "heading": "How we handle your details",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "We only keep the details we need to answer your enquiry and, if you become a client, to run your project. We never sell them or pass them to anyone for marketing."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "What we keep"
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            [
+              {
+                "text": "Your name, email address and phone number"
+              }
+            ],
+            [
+              {
+                "text": "Your company name and billing address, once we agree a project"
+              }
+            ],
+            [
+              {
+                "text": "Briefs, drafts and notes from your project"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "How long we keep it"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Enquiries that do not become projects are deleted after twelve months. Project records are kept for six years, as our insurers require."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "Asking us to delete it"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Write to "
+            },
+            {
+              "text": "privacy@example.com",
+              "link": {
+                "type": "email",
+                "target": "privacy@example.com"
+              }
+            },
+            {
+              "text": " and we will delete everything we hold within thirty days, or tell you why we must keep part of it."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "studio-muted": {
+    "props": {
+      "eyebrow": "Open studio",
+      "heading": "Where your fee goes",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Most of your fee pays for design hours, at a day rate we state before work starts. Rent, software and the print room are covered by the studio, so "
+            },
+            {
+              "text": "nothing extra",
+              "strong": true
+            },
+            {
+              "text": " is added to your invoice."
+            }
+          ]
+        },
+        {
+          "type": "blockquote",
+          "spans": [
+            {
+              "text": "A project is six to ten weeks of design time for a small team: a designer, a developer and a producer, with a proofreader for the last pass."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "If you would rather start with a brief than a budget, the list of project types we have room for changes every Monday. "
+            },
+            {
+              "text": "See this week’s list",
+              "link": {
+                "type": "url",
+                "target": "https://example.com/needed"
+              }
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ]
+    },
+    "variants": {
+      "tone": "muted"
+    }
+  },
+  "brief-dark": {
+    "props": {
+      "eyebrow": "Before your first workshop",
+      "heading": "What to bring",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Your first workshop lasts half a day. Wear something comfortable, and bring:"
+            }
+          ]
+        },
+        {
+          "type": "check",
+          "items": [
+            [
+              {
+                "text": "Any brand guidelines, logo files or old printed work"
+              }
+            ],
+            [
+              {
+                "text": "A list of the competitors and favourites you check"
+              }
+            ],
+            [
+              {
+                "text": "A laptop, if you want to look at drafts together"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "If you need to change the time, ring us at least a day ahead and we will find another slot."
+            }
+          ]
+        }
+      ]
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "letter-stacked": {
+    "props": {
+      "eyebrow": "A note from the founder",
+      "heading": "Why we started the studio",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "I spent twelve years in agencies making campaign sites before I realised the work I cared about most was the ordinary kind: a menu a family reads, a leaflet someone keeps on the fridge, a website that opens quickly on a bad phone."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "The studio started with one rule. "
+            },
+            {
+              "text": "Every page should work before it looks good.",
+              "strong": true
+            },
+            {
+              "text": " We still listen, sketch and test layouts long before anyone talks about colour."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "What has not changed"
+            }
+          ]
+        },
+        {
+          "type": "ol",
+          "items": [
+            [
+              {
+                "text": "You meet the designer who will do the work."
+              }
+            ],
+            [
+              {
+                "text": "Fees are fixed and agreed before we start."
+              }
+            ],
+            [
+              {
+                "text": "We tell you when something is not worth the money."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Thank you for considering us. I hope we get to sit around a table together."
+            }
+          ]
+        }
+      ]
+    },
+    "variants": {
+      "layout": "stacked"
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Terms for projects managed by the studio from brief to launch",
+      "heading": "The terms that apply when we manage the work on your identity and website project, from the first brief to the final handover call",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "These terms apply whenever the studio manages design and build work on your behalf. They sit alongside the fee letter you sign before work begins, and where the two disagree, the fee letter wins. Please read them before you sign."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "Fees, deposits and changes to the agreed scope of work once the project is under way"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Design fees are fixed for each stage and invoiced when the stage is complete. Printing and hosting are priced by the suppliers and passed on at cost, with our management fee shown as a separate line. A change you ask for after sign-off is priced before we do it."
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            [
+              {
+                "text": "A deposit of ten per cent of the project price is due before work starts, and is held against the final invoice"
+              }
+            ],
+            [
+              {
+                "text": "Stage payments are due fourteen days after each invoice"
+              }
+            ],
+            [
+              {
+                "text": "Retention of five per cent is held for six months after launch, then released once any fixes have been put right"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "Delays"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Old sites hide things. If we find broken redirects, unlicensed fonts or a security problem once the old pages are opened, we stop, show you, and price the fix before going on. The schedule moves by the time the fix takes; nothing else changes without your agreement."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Extraordinarilylongunbrokenwordsliketheonesomeonepastesfromaspreadsheetstillneedtowrapwithoutpushingthepagesideways."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "sparse": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Opening hours",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Monday to Friday, 9am to 5pm. Saturday by appointment."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "no-heading": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "A text section whose heading was cleared keeps its text in the reading column, so it still lines up with the text of the sections around it."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "The second paragraph sits one line’s space below the first."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "الاستوديو",
+      "heading": "طريقتنا في العمل",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "نحافظ على فريق صغير عن قصد، حتى يكون المصمم الذي تلتقيه في الورشة الأولى هو من يتابع مشروعك حتى الإطلاق."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "ما يمكنك توقعه"
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            [
+              {
+                "text": "ورشة أولى مدتها نصف يوم برسوم ثابتة"
+              }
+            ],
+            [
+              {
+                "text": "ملفات نهائية خلال ستة إلى عشرة أسابيع"
+              }
+            ],
+            [
+              {
+                "text": "تحديث مكتوب كل أسبوع"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "اتصل بنا على "
+            },
+            {
+              "text": "+1 555 0134",
+              "link": {
+                "type": "tel",
+                "target": "+15550134"
+              }
+            },
+            {
+              "text": " لحجز ورشتك."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "スタジオについて",
+      "heading": "私たちの仕事の進め方",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "スタジオはあえて小さな体制にしています。最初のワークショップでお会いするデザイナーが、公開まで同じようにプロジェクトを担当します。"
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "すべてのプロジェクトに共通する流れ"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "話を聞き、スケッチし、形にし、お渡しする。その途中でも、次に何が起こるのか、費用がいくらかかるのか、そしてその理由をいつでもお伝えします。最初のワークショップから最終ファイルまでは、通常六週間から十週間です。"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "split-least": {
+    "props": {
+      "eyebrow": "Last updated March 2026",
+      "heading": "How we handle your details",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "We only keep the details we need to answer your enquiry and, if you become a client, to run your project. We never sell them or pass them to anyone for marketing."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "What we keep"
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            [
+              {
+                "text": "Your name, email address and phone number"
+              }
+            ],
+            [
+              {
+                "text": "Your company name and billing address, once we agree a project"
+              }
+            ],
+            [
+              {
+                "text": "Briefs, drafts and notes from your project"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "How long we keep it"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Enquiries that do not become projects are deleted after twelve months. Project records are kept for six years, as our insurers require."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "Asking us to delete it"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Write to "
+            },
+            {
+              "text": "privacy@example.com",
+              "link": {
+                "type": "email",
+                "target": "privacy@example.com"
+              }
+            },
+            {
+              "text": " and we will delete everything we hold within thirty days, or tell you why we must keep part of it."
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 3
+        }
+      }
+    }
+  },
+  "split-most": {
+    "props": {
+      "eyebrow": "Last updated March 2026",
+      "heading": "How we handle your details",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "We only keep the details we need to answer your enquiry and, if you become a client, to run your project. We never sell them or pass them to anyone for marketing."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "What we keep"
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            [
+              {
+                "text": "Your name, email address and phone number"
+              }
+            ],
+            [
+              {
+                "text": "Your company name and billing address, once we agree a project"
+              }
+            ],
+            [
+              {
+                "text": "Briefs, drafts and notes from your project"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "How long we keep it"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Enquiries that do not become projects are deleted after twelve months. Project records are kept for six years, as our insurers require."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "Asking us to delete it"
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Write to "
+            },
+            {
+              "text": "privacy@example.com",
+              "link": {
+                "type": "email",
+                "target": "privacy@example.com"
+              }
+            },
+            {
+              "text": " and we will delete everything we hold within thirty days, or tell you why we must keep part of it."
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 6
+        }
+      }
+    }
+  }
+}

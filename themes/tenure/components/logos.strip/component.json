@@ -1,0 +1,266 @@
+{
+	"componentId": "logos.strip",
+	"contractVersion": 1,
+	"name": "Logo strip",
+	"description": "A register of the professional bodies, registrations and memberships the firm holds, as names or marks in a ruled list. Fill it with your own; none are filled in for you.",
+	"category": "social-proof",
+	"tags": [
+		"logos",
+		"clients",
+		"partners",
+		"brands",
+		"trusted by",
+		"press",
+		"stockists",
+		"ticker",
+		"marquee"
+	],
+	"icon": "gallery-horizontal",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Memberships and registrations",
+			"sampleDefault": true
+		},
+		"logos": {
+			"type": "list",
+			"label": "Memberships",
+			"itemLabel": "Membership",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "[Professional body]",
+					"sampleDefault": true,
+					"description": "The body's name as it asks to be written. Shown when there is no mark."
+				},
+				"logo": {
+					"type": "image",
+					"label": "Logo image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"name": "[Professional body]",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "[Chartered membership]",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "[Regulator and register number]",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "[Trade association]",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "[Accreditation]",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"max": 12,
+			"titleField": "name",
+			"sampleDefault": true
+		},
+		"speed": {
+			"type": "enum",
+			"label": "Ticker speed",
+			"default": "standard",
+			"options": [
+				{
+					"value": "slow",
+					"label": "Slow"
+				},
+				{
+					"value": "standard",
+					"label": "Standard"
+				}
+			],
+			"description": "Not used by this theme's design: its single line holds still. Kept so the setting carries over to a theme whose ticker moves."
+		},
+		"direction": {
+			"type": "enum",
+			"label": "Ticker direction",
+			"default": "start",
+			"options": [
+				{
+					"value": "start",
+					"label": "Toward the start"
+				},
+				{
+					"value": "end",
+					"label": "Toward the end"
+				}
+			],
+			"description": "Not used by this theme's design: its single line holds still. Kept so the setting carries over to a theme whose ticker moves."
+		}
+	},
+	"copyFields": [
+		"heading",
+		"logos.logo"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": "p",
+					"text": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "row",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-logos",
+							"list": "logos",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-logo",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "wordmark",
+											"tag": "span",
+											"text": {
+												"$item": "name"
+											},
+											"unless": {
+												"$item": "logo"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"textAlign",
+				"maxWidth"
+			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Register",
+			"styleControls": [
+				"rowGap",
+				"justify"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
+			],
+			"list": "logos"
+		},
+		"wordmark": {
+			"nodeId": "wordmark",
+			"label": "Wordmark",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"fontFamily"
+			],
+			"list": "logos"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Paper"
+				},
+				"muted": {
+					"label": "Sand"
+				},
+				"inverse": {
+					"label": "Deep"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "wrap",
+			"options": {
+				"wrap": {
+					"label": "Ruled list"
+				},
+				"ticker": {
+					"label": "Single line"
+				}
+			}
+		}
+	}
+}

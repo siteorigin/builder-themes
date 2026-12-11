@@ -1,0 +1,476 @@
+{
+	"componentId": "testimonials.grid",
+	"contractVersion": 1,
+	"name": "Testimonials",
+	"description": "Clients in their own words: one quotation set large in serif italic, two smaller beside it, each signed with a name and context, and a disclosure line under the set that stays in view. Structured for real quotes given with permission.",
+	"category": "social-proof",
+	"tags": [
+		"testimonials",
+		"reviews",
+		"quotes",
+		"clients",
+		"feedback",
+		"social proof"
+	],
+	"icon": "quote",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "In our clients’ words",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What working with us is like",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Sample quotes: replace them with your clients’ own words, used with their permission.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Testimonials",
+			"itemLabel": "Testimonial",
+			"fields": {
+				"quote": {
+					"type": "string",
+					"label": "Quote",
+					"default": "A short quote from a client, in their own words.",
+					"multiline": true,
+					"required": true,
+					"sampleDefault": true
+				},
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "[Client name]",
+					"sampleDefault": true
+				},
+				"role": {
+					"type": "string",
+					"label": "Role",
+					"default": "",
+					"description": "Who they are, in their own words and with their permission, such as \"Client since 2019\" or \"Retired, with a family business\"."
+				},
+				"source": {
+					"type": "string",
+					"label": "Source",
+					"default": "",
+					"description": "Where and when the quote was given, such as \"Client survey, May 2026\", so readers can tell a real quote from marketing copy."
+				},
+				"portrait": {
+					"type": "image",
+					"label": "Portrait",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"featured": {
+					"type": "boolean",
+					"label": "Set large",
+					"default": false,
+					"description": "Set this quote large at the start, with the others beside it. Use it on one quote only."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"quote": "We came in worried about whether we could afford to stop work. We left with a plan we both understood, and someone we could ring.",
+					"name": "[Client name]",
+					"role": "[Who they are, with their permission]",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "They explained how they are paid before we had thought to ask.",
+					"name": "[Client name]",
+					"role": "[Who they are, with their permission]",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "Every review starts with what has changed for us, not with the markets.",
+					"name": "[Client name]",
+					"role": "[Who they are, with their permission]",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			],
+			"max": 12,
+			"titleField": "name",
+			"sampleDefault": true
+		},
+		"disclosure": {
+			"type": "string",
+			"label": "Disclosure",
+			"default": "Client views are their own and are not a guide to the advice you will receive. [Replace with your required wording.]",
+			"multiline": true,
+			"required": true,
+			"sampleDefault": true,
+			"description": "The line under the quotations that a regulated firm is usually required to show beside client views. Use the wording your regulator or compliance adviser gives you."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.quote",
+		"items.name",
+		"items.role",
+		"items.source",
+		"items.portrait",
+		"disclosure"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "card",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-figure",
+													"tag": "figure",
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-blockquote",
+															"tag": "blockquote",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "quote",
+																	"tag": "p",
+																	"text": {
+																		"$item": "quote"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "md-by",
+															"tag": "figcaption",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-name",
+																	"tag": "span",
+																	"text": {
+																		"$item": "name"
+																	},
+																	"when": {
+																		"$item": "name"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-role",
+																	"tag": "span",
+																	"text": {
+																		"$item": "role"
+																	},
+																	"when": {
+																		"$item": "role"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-source",
+																	"tag": "span",
+																	"text": {
+																		"$item": "source"
+																	},
+																	"when": {
+																		"$item": "source"
+																	}
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "disclosure",
+							"tag": "p",
+							"text": {
+								"$prop": "disclosure"
+							},
+							"when": {
+								"$prop": "disclosure"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Grid",
+			"styleControls": [
+				"gridTemplate",
+				"gridAutoFlow",
+				"rowGap"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"quote": {
+			"nodeId": "quote",
+			"label": "Quote",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"featuredCard": {
+			"nodeId": "featuredCard",
+			"label": "Large testimonial",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing"
+			],
+			"list": "items"
+		},
+		"featuredQuote": {
+			"nodeId": "featuredQuote",
+			"label": "Large quote",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"portrait": {
+			"nodeId": "portrait",
+			"label": "Portrait",
+			"styleControls": [
+				"width",
+				"aspectRatio"
+			],
+			"list": "items"
+		},
+		"disclosure": {
+			"nodeId": "disclosure",
+			"label": "Disclosure",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "muted",
+			"options": {
+				"default": {
+					"label": "Paper"
+				},
+				"muted": {
+					"label": "Sand"
+				},
+				"inverse": {
+					"label": "Deep"
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,259 @@
+{
+	"filled": {
+		"props": {}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Short label",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Short label",
+					"title": "Second row",
+					"text": "A sentence or two about the second row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Short label",
+					"title": "Third row",
+					"text": "A sentence or two about the third row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"eyebrow": "Short label",
+					"title": "Fourth row",
+					"text": "A sentence or two about the fourth row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-5",
+					"eyebrow": "Short label",
+					"title": "Fifth row",
+					"text": "A sentence or two about the fifth row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-6",
+					"eyebrow": "Short label",
+					"title": "Sixth row",
+					"text": "A sentence or two about the sixth row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Short label",
+					"title": "First row",
+					"text": "A sentence or two about the first row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	},
+	"split-least": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Work",
+					"title": "From the harbour wall",
+					"text": "Eli Marsh spends a week with the crew that resets the harbour’s granite blocks after each winter storm, by crane, by hand and by eye.",
+					"image": {
+						"assetId": "@media:issue-14",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "City",
+					"title": "The night bus diaries",
+					"text": "A year of notes from the last bus out of the city: shift workers, students, one choir and a driver who knows everyone’s stop.",
+					"image": {
+						"assetId": "@media:issue-13",
+						"alt": "The cover of Issue 13, Departures: railway sleepers drawn on dark green"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Place",
+					"title": "Where the orchard was",
+					"text": "A street of new houses keeps the names of the apple varieties that grew there. A neighbour sets out to plant them back.",
+					"image": {
+						"assetId": "@media:issue-12",
+						"alt": "The cover of Issue 12, Common ground: a grid of garden plots on ochre"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"rows": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"split-most": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Work",
+					"title": "From the harbour wall",
+					"text": "Eli Marsh spends a week with the crew that resets the harbour’s granite blocks after each winter storm, by crane, by hand and by eye.",
+					"image": {
+						"assetId": "@media:issue-14",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "City",
+					"title": "The night bus diaries",
+					"text": "A year of notes from the last bus out of the city: shift workers, students, one choir and a driver who knows everyone’s stop.",
+					"image": {
+						"assetId": "@media:issue-13",
+						"alt": "The cover of Issue 13, Departures: railway sleepers drawn on dark green"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Place",
+					"title": "Where the orchard was",
+					"text": "A street of new houses keeps the names of the apple varieties that grew there. A neighbour sets out to plant them back.",
+					"image": {
+						"assetId": "@media:issue-12",
+						"alt": "The cover of Issue 12, Common ground: a grid of garden plots on ochre"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"rows": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	}
+}

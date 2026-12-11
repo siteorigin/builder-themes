@@ -1,0 +1,380 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "A longer label that runs onto a second line",
+					"value": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Linked fact",
+					"value": "A value that links somewhere",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fact"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Empty fact",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Fee",
+					"value": "£350 fixed",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"max-items": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Fact 1",
+					"value": "Value 1, 1,210.00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Fact 2",
+					"value": "Value 2, 1,220.00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Fact 3",
+					"value": "Value 3, 1,230.00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Fact 4",
+					"value": "Value 4, 1,240.00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Fact 5",
+					"value": "Value 5, 1,250.00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Fact 6",
+					"value": "Value 6, 1,260.00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"label": "Fact 7",
+					"value": "Value 7, 1,270.00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"label": "Fact 8",
+					"value": "Value 8, 1,280.00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"label": "Fact 9",
+					"value": "Value 9, 1,290.00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"label": "Fact 10",
+					"value": "Value 10, 1,2100.00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"linked-and-empty": {
+		"props": {
+			"items": [
+				{
+					"id": "i1",
+					"label": "Telephone",
+					"value": "+44 117 496 0142",
+					"link": {
+						"type": "url",
+						"target": "tel:+441174960142"
+					}
+				},
+				{
+					"id": "i2",
+					"label": "Email",
+					"value": "hello@example.com",
+					"link": {
+						"type": "url",
+						"target": "mailto:hello@example.com"
+					}
+				},
+				{
+					"id": "i3",
+					"label": "Registered office",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"law-firm": {
+		"props": {
+			"heading": "Your first meeting",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Length",
+					"value": "Thirty minutes",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Fee",
+					"value": "None for the first meeting",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Bring",
+					"value": "Any letters or documents about the matter",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Confidential",
+					"value": "Yes, from the first message",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"japanese": {
+		"props": {
+			"heading": "初回相談のご案内",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "所要時間",
+					"value": "約45分",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "形式",
+					"value": "オンラインまたは来所",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "費用",
+					"value": "無料",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "返信",
+					"value": "2営業日以内",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"lang": "ja"
+	},
+	"rtl": {
+		"props": {
+			"heading": "استشارة أولية",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "المدة",
+					"value": "٤٥ دقيقة",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "الصيغة",
+					"value": "مكالمة فيديو أو في المكتب",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "التكلفة",
+					"value": "بدون رسوم",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "الهاتف",
+					"value": "+44 117 496 0142",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"lang": "ar"
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"items": []
+		}
+	},
+	"grid-six": {
+		"variants": {
+			"layout": "grid"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Length",
+					"value": "45 minutes",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Format",
+					"value": "Video call or in person",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Cost",
+					"value": "No charge",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Reply",
+					"value": "Within two working days",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Location",
+					"value": "14 Wharf Lane, Bristol",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Hours",
+					"value": "Mon–Fri, 09:00–17:30",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	}
+}

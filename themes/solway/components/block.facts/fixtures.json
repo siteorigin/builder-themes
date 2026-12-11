@@ -1,0 +1,653 @@
+{
+	"panel": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "map-pin",
+					"label": "Where",
+					"value": "14 Mill Lane, with step-free access and parking at the back",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"label": "How long",
+					"value": "A first appointment takes about an hour",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "video",
+					"label": "In person or online",
+					"value": "Both are available",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "020 7946 0000",
+					"link": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"open-list": {
+		"variants": {
+			"layout": "list"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "map-pin",
+					"label": "Where",
+					"value": "14 Mill Lane, with step-free access and parking at the back",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"label": "How long",
+					"value": "A first appointment takes about an hour",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "video",
+					"label": "In person or online",
+					"value": "Both are available",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "020 7946 0000",
+					"link": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"two-columns": {
+		"variants": {
+			"layout": "grid"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "map-pin",
+					"label": "Where",
+					"value": "14 Mill Lane, with step-free access and parking at the back",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"label": "How long",
+					"value": "A first appointment takes about an hour",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "video",
+					"label": "In person or online",
+					"value": "Both are available",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "020 7946 0000",
+					"link": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "map-pin",
+					"label": "Where",
+					"value": "14 Mill Lane, with step-free access and parking at the back",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"label": "How long",
+					"value": "A first appointment takes about an hour",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "video",
+					"label": "In person or online",
+					"value": "Both are available",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-icons": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"label": "Where",
+					"value": "14 Mill Lane, with step-free access and parking at the back",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"label": "How long",
+					"value": "A first appointment takes about an hour",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"label": "In person or online",
+					"value": "Both are available",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"label": "Phone",
+					"value": "020 7946 0000",
+					"link": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "",
+					"label": "Email",
+					"value": "hello@example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"empty-values": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "map-pin",
+					"label": "Where",
+					"value": "14 Mill Lane, with step-free access and parking at the back",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"label": "How long",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "video",
+					"label": "In person or online",
+					"value": "Both are available",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-fact": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "clock",
+					"label": "How long",
+					"value": "A first appointment takes about an hour",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A very long heading that runs to two lines in a narrow column",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "map-pin",
+					"label": "A long label that runs on to a second line",
+					"value": "A long address, 14 Mill Lane, Upper Little Wickham-on-the-Marsh, Northamptonshire, with a note about where to park and which door to use\nA second line of directions",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "clock",
+					"label": "Opening hours",
+					"value": "Monday to Friday, 8:00 am – 6:00 pm\n10 am–2 pm on the first Saturday of each month",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "a.very.long.email.address.indeed@a-long-domain-name.example.com",
+					"link": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "020 7946 0000",
+					"link": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			]
+		}
+	},
+	"hours": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "clock",
+					"label": "Opening hours",
+					"value": "Monday to Friday, 8:00 to 18:00\nSaturday, 9:00 to 13:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "map-pin",
+					"label": "Where",
+					"value": "14 Mill Lane, with step-free access and parking at the back",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"on-soft-ground": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "map-pin",
+					"label": "Where",
+					"value": "14 Mill Lane, with step-free access and parking at the back",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"label": "How long",
+					"value": "A first appointment takes about an hour",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "video",
+					"label": "In person or online",
+					"value": "Both are available",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "020 7946 0000",
+					"link": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			]
+		}
+	},
+	"on-dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "map-pin",
+					"label": "Where",
+					"value": "14 Mill Lane, with step-free access and parking at the back",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"label": "How long",
+					"value": "A first appointment takes about an hour",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "video",
+					"label": "In person or online",
+					"value": "Both are available",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "020 7946 0000",
+					"link": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			]
+		}
+	},
+	"list-on-dark": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "list"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "map-pin",
+					"label": "Where",
+					"value": "14 Mill Lane, with step-free access and parking at the back",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"label": "How long",
+					"value": "A first appointment takes about an hour",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "video",
+					"label": "In person or online",
+					"value": "Both are available",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "020 7946 0000",
+					"link": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "التفاصيل العملية",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "map-pin",
+					"label": "العنوان",
+					"value": "14 شارع المطحنة",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"label": "المدة",
+					"value": "يستغرق الموعد الأول نحو ساعة",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "phone",
+					"label": "الهاتف",
+					"value": "020 7946 0000",
+					"link": {
+						"type": "tel",
+						"target": "+442079460000"
+					}
+				}
+			]
+		}
+	},
+	"no-values": {
+		"props": {
+			"heading": "The practical details",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "map-pin",
+					"label": "Where",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"label": "How long",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"items": []
+		}
+	},
+	"urgent-short-number": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "If you need help now",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "phone",
+					"label": "Emergency services",
+					"value": "999",
+					"link": {
+						"type": "tel",
+						"target": "999"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "phone",
+					"label": "Urgent, but not an emergency",
+					"value": "111",
+					"link": {
+						"type": "tel",
+						"target": "111"
+					}
+				}
+			]
+		}
+	}
+}

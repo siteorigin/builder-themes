@@ -1,0 +1,145 @@
+{
+	"plain": {
+		"props": {
+			"title": "Planning a week in twenty minutes",
+			"artist": "The Taskline team",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome back. This week we look at how a team plans a release on a Taskline board."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "First, we move what slipped from last week into the new one."
+						}
+					]
+				}
+			],
+			"showDownload": true
+		}
+	},
+	"card": {
+		"props": {
+			"title": "Planning a week in twenty minutes",
+			"artist": "The Taskline team",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome back. This week we look at how a team plans a release on a Taskline board."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "First, we move what slipped from last week into the new one."
+						}
+					]
+				}
+			],
+			"showDownload": true
+		},
+		"variants": {
+			"tone": "card"
+		}
+	},
+	"inverse": {
+		"props": {
+			"title": "Planning a week in twenty minutes",
+			"artist": "The Taskline team",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome back. This week we look at how a team plans a release on a Taskline board."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "First, we move what slipped from last week into the new one."
+						}
+					]
+				}
+			],
+			"showDownload": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"player-only": {
+		"props": {
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"title": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"artist": "A longer line about the recording, such as the name of the series it belongs to",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "Read the transcript",
+			"showDownload": true
+		}
+	},
+	"titled-empty": {
+		"props": {
+			"title": "A short title for the recording",
+			"artist": "Who made it, or a subtitle",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome back. This week we look at how a team plans a release on a Taskline board."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "First, we move what slipped from last week into the new one."
+						}
+					]
+				}
+			],
+			"showDownload": true
+		}
+	}
+}

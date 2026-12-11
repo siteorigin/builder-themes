@@ -1,0 +1,58 @@
+{
+	"default-figure": {
+		"props": {}
+	},
+	"soft": {
+		"props": {},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"dark": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"range": {
+		"props": {
+			"value": "10–20",
+			"unit": "minutes"
+		}
+	},
+	"no-label": {
+		"props": {
+			"label": ""
+		}
+	},
+	"no-footnote": {
+		"props": {
+			"footnote": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"value": "1,250",
+			"unit": "people each year",
+			"label": "A longer label for what this figure measures, running onto a second line",
+			"footnote": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"value": "50",
+			"unit": "دقيقة",
+			"label": "جلسة عادية",
+			"footnote": "الجلسات اللاحقة قد تكون أقصر."
+		}
+	},
+	"empty": {
+		"props": {
+			"value": "",
+			"unit": "",
+			"label": "",
+			"footnote": ""
+		}
+	}
+}
