@@ -258,11 +258,6 @@
 			flex: calc(12 - var(--stats-split)) 1 0;
 		}
 	}
-	@media (min-width: 1024px) {
-		.stats__lead {
-			margin-block-start: var(--so-space-md);
-		}
-	}
 
 	/*
 	 * From 704 px of the panel's own width the figures sit side by side, the hairlines upright between them: up to four
@@ -306,6 +301,71 @@
 		:where(.stats--layout-three-columns) .stats__figure:where(:not(:nth-child(3n + 1))) {
 			border-inline-start: 1px solid var(--stats-rule);
 		}
+
+		/*
+		 * A last row that does not fill the panel shares it, as the features grid's does, so no empty cell is left and
+		 * the hairline over the row runs the whole width. Rows of three are on six tracks (five as three and two); rows
+		 * of four and the three-columns layout on twelve: a row of three takes a third each, of two half each, and one
+		 * left over makes pairs of the cells before it (four in threes as two and two; thirteen in fours as four, four,
+		 * three and two) rather than one figure stretched across the panel.
+		 */
+		:where(.stats--layout-default) .stats__grid:where(.stats__grid--threes) {
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+		}
+		:where(.stats--layout-default .stats__grid--threes) .stats__figure {
+			grid-column: span 2;
+		}
+		:where(.stats--layout-default .stats__grid--threes) .stats__figure:where(:nth-child(3n + 1):nth-last-child(2), :last-child:nth-child(3n + 2)) {
+			grid-column: span 3;
+		}
+		:where(.stats--layout-default) .stats__grid:where(.stats__grid--fours),
+		:where(.stats--layout-three-columns) .stats__grid:where(:not(.stats__grid--one)) {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+		}
+		:where(.stats--layout-default .stats__grid--fours) .stats__figure {
+			grid-column: span 3;
+		}
+		:where(.stats--layout-default .stats__grid--fours) .stats__figure:where(
+			:nth-child(4n + 1):nth-last-child(3),
+			:nth-child(4n + 2):nth-last-child(2),
+			:last-child:nth-child(4n + 3),
+			:nth-child(4n + 1):nth-last-child(5),
+			:nth-child(4n + 2):nth-last-child(4),
+			:nth-child(4n + 3):nth-last-child(3)
+		) {
+			grid-column: span 4;
+		}
+		:where(.stats--layout-default .stats__grid--fours) .stats__figure:where(
+			:nth-child(4n + 1):nth-last-child(2),
+			:last-child:nth-child(4n + 2),
+			:nth-child(4n + 4):nth-last-child(2),
+			:last-child:nth-child(4n + 5)
+		) {
+			grid-column: span 6;
+		}
+		:where(.stats--layout-three-columns .stats__grid:not(.stats__grid--one)) .stats__figure {
+			grid-column: span 4;
+		}
+		:where(.stats--layout-three-columns .stats__grid:not(.stats__grid--one)) .stats__figure:where(
+			:nth-child(3n + 1):nth-last-child(2),
+			:last-child:nth-child(3n + 2),
+			:nth-child(3n + 1):nth-last-child(4),
+			:nth-child(3n + 2):nth-last-child(3),
+			:nth-child(3n + 3):nth-last-child(2),
+			:last-child:nth-child(3n + 4)
+		) {
+			grid-column: span 6;
+		}
+		/* Where one left over makes pairs, the cell before the last starts a row and the last follows it. */
+		:where(.stats--layout-default .stats__grid--fours) .stats__figure:where(:nth-child(4n + 4):nth-last-child(2)),
+		:where(.stats--layout-three-columns) .stats__figure:where(:nth-child(3n + 3):nth-last-child(2)) {
+			border-block-start: 1px solid var(--stats-rule);
+			border-inline-start: 0;
+		}
+		:where(.stats--layout-default .stats__grid--fours) .stats__figure:where(:last-child:nth-child(4n + 5)),
+		:where(.stats--layout-three-columns) .stats__figure:where(:last-child:nth-child(3n + 4)) {
+			border-inline-start: 1px solid var(--stats-rule);
+		}
 	}
 	/* The split layout's panel is narrower, so its figures go two across from 480 px. */
 	@container statsbody (min-width: 480px) {
@@ -320,6 +380,10 @@
 		}
 		:where(.stats--layout-split) .stats__figure:where(:nth-child(2n)) {
 			border-inline-start: 1px solid var(--stats-rule);
+		}
+		/* An odd figure left over takes the whole last row, so no empty cell is left beside it. */
+		:where(.stats--layout-split) .stats__figure:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
 		}
 	}
 	/* A lone figure, in any layout, is a single cell of the panel at the start edge (a third of the room, or half a

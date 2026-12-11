@@ -5,7 +5,7 @@
 	 * after it and one practical line on a hairline beneath. The strip is Pavilion's ruled panel at its smallest: label
 	 * over value, cells parted by hairlines, stacked as rows on a phone; a fact with no value is left out. The
 	 * copy always comes first in the markup, so a phone reads the statement and the action before the picture, and
-	 * Image first only swaps the columns from desktop up. With no picture the section does not leave an empty frame:
+	 * Image first only swaps the columns from tablet up. With no picture the section does not leave an empty frame:
 	 * it becomes a type-first statement across the page, the same words on the same grid, and its facts come straight
 	 * after the heading (beside the statement from desktop up), so a phone reads when and where on the first screen.
 	 * The copy takes the share of twelve columns its split sets beside the picture.
@@ -118,7 +118,7 @@
 		{/if}
 		{#if pictured}
 			<figure class={['hero__figure', so_o?.figure]}>
-				<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+				<SoImage {image} eager={so_eager} sizes="(min-width: 768px) 50vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
 			</figure>
 		{/if}
 	</div>
@@ -143,7 +143,7 @@
 	}
 
 	/* The Container part: the copy, then the picture, in a column up to desktop. Its row gap spaces them stacked; its
-	   split is how many of twelve columns the copy takes beside the picture from desktop up. Seven by default: the
+	   split is how many of twelve columns the copy takes beside the picture from tablet up. Seven by default: the
 	   statement and its facts lead, and the picture supports them rather than matching them. */
 	.hero__container {
 		--hero-split: 7;
@@ -420,10 +420,35 @@
 		}
 	}
 
-	/* From desktop the copy and the picture sit side by side across whole columns, the copy's share of twelve scaled
-	   to the site's column count and rounded once, so their edges meet the grid's lines. Image first puts the copy's
+	/* On a tablet the copy beside the picture is too narrow for three cells side by side, so the facts are the phone's
+	   rows again, label beside value, under the text. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		:where(.hero--pictured) .hero__facts {
+			grid-auto-flow: row;
+		}
+		:where(.hero--pictured) .hero__fact {
+			display: grid;
+			grid-template-columns: minmax(5.5rem, 30%) minmax(0, 1fr);
+			column-gap: var(--so-space-md);
+			align-items: baseline;
+			padding-block: var(--so-space-xs);
+			padding-inline: 0;
+		}
+		:where(.hero--pictured) .hero__fact:where(:not(:first-child)) {
+			border-inline-start: 0;
+			border-block-start: 1px solid var(--so-color-border);
+		}
+		:where(.hero--pictured:is(.hero--tone-muted, .hero--tone-inverse)) .hero__fact:where(:not(:first-child)) {
+			border-block-start-color: color-mix(in srgb, currentColor 22%, transparent);
+		}
+	}
+
+	/* From tablet the copy and the picture sit side by side across whole columns, the copy's share of twelve scaled
+	   to the site's column count and rounded once, so their edges meet the grid's lines. A tablet keeps the split
+	   rather than stacking, so the picture stays a restrained support beside the statement (not a page-wide band
+	   pushing the next section off the screen) and Image first still reads as a choice. Image first puts the copy's
 	   columns last: the markup keeps the copy first, so phones still read it before the picture. */
-	@media (min-width: 1024px) {
+	@media (min-width: 768px) {
 		:where(.hero--pictured) .hero__container {
 			--hero-columns: max(2, var(--so-grid-columns));
 			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
@@ -505,7 +530,7 @@
 	}
 
 	/* Printed stacked, the copy and the picture are a column, not a one-column grid. */
-	@media print and (not (min-width: 1024px)) {
+	@media print and (not (min-width: 768px)) {
 		.hero__container {
 			align-items: stretch;
 		}

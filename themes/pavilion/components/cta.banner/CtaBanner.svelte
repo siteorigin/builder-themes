@@ -48,7 +48,7 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['cta__inner', so_o?.container]}>
-		<div class={['cta__panel', so_px?.panel && 'so-px', so_o?.panel]}>
+		<div class={['cta__panel', hasSecondary && !hasPrimary && 'cta__panel--link-only', so_px?.panel && 'so-px', so_o?.panel]}>
 			{#if so_px?.panel}<span class="so-px-layer" aria-hidden="true"></span>{/if}
 			{#if hasCopy}
 				<div class={['cta__copy', so_o?.content]}>
@@ -181,7 +181,7 @@
 	/* The text link keeps the base stylesheet's inline layout, so a label that wraps keeps its arrow on its last word;
 	   padding gives it a 44 px target around one line. */
 	:where(.cta__actions) :global(.cta__link) {
-		padding-block: calc((44px - 1lh) / 2);
+		padding-block: max(0px, (44px - 1lh) / 2);
 	}
 	@media (min-width: 768px) {
 		.cta__panel {
@@ -266,6 +266,22 @@
 			max-width: 22rem;
 			padding-inline-start: var(--so-space-2xl);
 			border-inline-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+		}
+	}
+
+	/* A text link with no button beside it reads as the copy's next line, under it at the start edge, in either layout:
+	   at the far end of the panel or band it would sit alone, away from the words it follows. */
+	@media (min-width: 1024px) {
+		.cta__panel:where(.cta__panel--link-only) {
+			display: flex;
+			align-items: flex-start;
+			gap: var(--so-space-lg);
+		}
+		.cta__actions:where(.cta__panel--link-only *) {
+			justify-content: flex-start;
+			max-width: none;
+			padding-inline-start: 0;
+			border-inline-start: 0;
 		}
 	}
 </style>

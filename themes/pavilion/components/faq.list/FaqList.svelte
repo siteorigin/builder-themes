@@ -222,9 +222,4 @@
 			flex: 1 1 0;
 		}
 	}
-	@media (min-width: 1024px) {
-		.faq__lead {
-			margin-block-start: var(--so-space-md);
-		}
-	}
 </style>

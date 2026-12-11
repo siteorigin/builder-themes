@@ -74,5 +74,19 @@
 			"lead": "",
 			"note": ""
 		}
+	},
+	"link-cleared": {
+		"props": {
+			"primaryLabel": "Get help",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/help"
+			},
+			"secondaryLabel": "Volunteer with us",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
 	}
 }

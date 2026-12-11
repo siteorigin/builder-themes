@@ -402,9 +402,9 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             linkLabel: '',
             link: NO_LINK
           },
-          { variant: { tone: 'default', layout: 'media-end' } }
+          { variant: { tone: 'muted', layout: 'media-end' } }
         ),
-        b.place('faq.list', { eyebrow: 'Questions', heading: 'About registering', lead: '', items: [{ ...FAQ[0], answer: registerAnswer(true) }, FAQ[1], FAQ[4]] }, { variant: { tone: 'muted' } })
+        b.place('faq.list', { eyebrow: 'Questions', heading: 'About registering', lead: '', items: [{ ...FAQ[0], answer: registerAnswer(true) }, FAQ[1], FAQ[4]] }, { variant: { tone: 'default' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact the organisers of {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Contact', heading: 'Write to the organisers', lead: 'Questions about sessions, access, group bookings or when registration opens.' }),

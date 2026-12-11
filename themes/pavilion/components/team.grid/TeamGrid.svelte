@@ -454,10 +454,4 @@
 			grid-template-columns: minmax(0, var(--so-container-reading));
 		}
 	}
-
-	@media (min-width: 1024px) {
-		.team__lead {
-			margin-block-start: var(--so-space-md);
-		}
-	}
 </style>

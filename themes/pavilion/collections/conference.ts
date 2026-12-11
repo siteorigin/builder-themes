@@ -11,7 +11,7 @@
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
-import { TAP_TARGET, action, agendaIntro, agendaList, emptyNote, entryBody, entryOpening, entryReturn, linkedTitle, phoneOrder } from './dated';
+import { ROW, TAP_TARGET, action, agendaIntro, agendaList, emptyNote, entryBody, entryOpening, entryReturn, linkedTitle, phoneOrder } from './dated';
 
 /** Dates and times use tabular numerals (BRIEF.md). */
 const TABULAR = 'font-variant-numeric: tabular-nums';
@@ -62,8 +62,8 @@ const SESSION_LAYOUT = collectionLayout(
       }),
       entryBody(b),
       // Not previous and next: the Builder orders sessions of one day by title, not by time, so the way on is the
-      // programme itself, which is in time order.
-      entryReturn(b, 'Every session, in time order', 'Full programme', PROGRAMME)
+      // programme itself, which is in time order. At the reading width, under the description.
+      entryReturn(b, 'Every session, in time order', 'Full programme', PROGRAMME, 'reading')
     ])
   ]
 );
@@ -102,18 +102,18 @@ const PROGRAMME_LAYOUT = collectionLayout(
       agendaList(b, {
         name: 'Sessions',
         rail: [
-          b.text('when', 'p', { $item: 'field.start' }, { name: 'Starts', datetime: { $item: 'field.start' }, when: { $item: 'field.start' }, styles: { base: { fontWeight: 650, color: tok('color.text'), customCss: TABULAR }, ...phoneOrder(1, true) } }),
+          b.text('when', 'p', { $item: 'field.start' }, { name: 'Starts', datetime: { $item: 'field.start' }, when: { $item: 'field.start' }, styles: { base: { fontWeight: 650, color: tok('color.text'), customCss: TABULAR }, ...phoneOrder(ROW.date, true) } }),
           // Room and length stay together as one part, so a phone row never strands a duration on its own line.
-          b.el('where', 'p', { name: 'Room and length', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md') }, ...phoneOrder(5) } }, [
+          b.el('where', 'p', { name: 'Room and length', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md') }, ...phoneOrder(ROW.place, true) } }, [
             meta('room', 'field.room', 'Room'),
             meta('length', 'field.duration', 'Length')
           ])
         ],
         entry: [
-          b.text('track', 'p', { $item: 'categories' }, { name: 'Track', when: { $item: 'categories' }, styles: { base: { textStyle: tok('text.eyebrow'), color: tok('color.brand') }, ...phoneOrder(4) } }),
-          linkedTitle(b, 'title', 2),
-          b.text('speakers', 'p', { $item: 'field.speakers' }, { name: 'Speakers', when: { $item: 'field.speakers' }, styles: { base: { textStyle: tok('text.small'), color: tok('color.text'), fontWeight: 650 }, ...phoneOrder(3, true) } }),
-          b.text('summary', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted'), maxWidth: tok('container.reading') }, ...phoneOrder(7, true) } })
+          b.text('track', 'p', { $item: 'categories' }, { name: 'Track', when: { $item: 'categories' }, styles: { base: { textStyle: tok('text.eyebrow'), color: tok('color.brand') }, ...phoneOrder(ROW.label, true) } }),
+          linkedTitle(b, 'title'),
+          b.text('speakers', 'p', { $item: 'field.speakers' }, { name: 'Speakers', when: { $item: 'field.speakers' }, styles: { base: { textStyle: tok('text.small'), color: tok('color.text'), fontWeight: 650 }, ...phoneOrder(ROW.people, true) } }),
+          b.text('summary', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted'), maxWidth: tok('container.reading') }, ...phoneOrder(ROW.summary, true) } })
         ]
       })
     ];

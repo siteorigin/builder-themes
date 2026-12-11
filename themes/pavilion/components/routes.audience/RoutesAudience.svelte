@@ -371,8 +371,13 @@
 		.routes__text:where(.routes--layout-panel :is(.routes__list--count-2, .routes__list--count-4) *) {
 			flex: 1 0 auto;
 		}
+		/* As in the columns from 900px: the action at the column's start, its arrow at the trailing edge. */
 		:where(.routes--layout-panel :is(.routes__list--count-2, .routes__list--count-4)) .routes__go {
+			display: flex;
 			margin-block-start: var(--so-space-xl);
+		}
+		:where(.routes--layout-panel :is(.routes__list--count-2, .routes__list--count-4)) .routes__arrow {
+			margin-inline-start: auto;
 		}
 	}
 	@media (min-width: 900px) {
@@ -399,20 +404,46 @@
 
 	/*
 	 * A tablet: three routes in the panel, and the Rows layout, read as rows the width of the panel rather than stacked
-	 * cards. Who it is for, the title and the sentence fill the row, the action and arrow at its end, a long label
-	 * wrapping there with the arrow kept beside it. From 900px three routes sit side by side and rows take their label
-	 * column.
+	 * cards. Who it is for, the title and the sentence fill the row, the action and arrow at its end on the title's
+	 * baseline (as the Rows layout reads from 900px), a long label wrapping there with the arrow kept beside it. From
+	 * 900px three routes sit side by side and rows take their label column.
 	 */
 	@media (min-width: 768px) and (max-width: 899.98px) {
 		:where(.routes--layout-rows .routes__item, .routes--layout-panel .routes__list--count-3 .routes__item) :global(.routes__route) {
 			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: baseline;
 			column-gap: var(--so-space-xl);
+			row-gap: 0;
 			padding: var(--so-space-lg) var(--so-space-xl);
+		}
+		:where(.routes--layout-rows, .routes--layout-panel .routes__list--count-3) .routes__text {
+			display: contents;
+		}
+		/* Fixed rows, so a route with no label for who it is for still lines its action up with the title. */
+		:where(.routes--layout-rows, .routes--layout-panel .routes__list--count-3) .routes__audience {
+			grid-column: 1;
+			grid-row: 1;
+			margin-block-end: var(--so-space-xs);
+		}
+		:where(.routes--layout-rows, .routes--layout-panel .routes__list--count-3) .routes__title {
+			grid-column: 1;
+			grid-row: 2;
+		}
+		:where(.routes--layout-rows, .routes--layout-panel .routes__list--count-3) .routes__facts {
+			grid-column: 1;
+			grid-row: 3;
+			margin-block-start: var(--so-space-xs);
+		}
+		:where(.routes--layout-rows, .routes--layout-panel .routes__list--count-3) .routes__description {
+			grid-column: 1;
+			grid-row: 4;
+			margin-block-start: var(--so-space-xs);
 		}
 		:where(.routes--layout-rows, .routes--layout-panel .routes__list--count-3) .routes__go {
 			display: flex;
 			gap: 0;
 			grid-column: 2;
+			grid-row: 2 / span 3;
 			max-width: 14rem;
 			margin-block-start: 0;
 		}
@@ -570,6 +601,37 @@
 			margin-block-start: var(--so-space-xs);
 			font-size: var(--so-text-body-size);
 			line-height: var(--so-text-body-line-height);
+		}
+		/* A wide row leaves the far edge a long way from the title, so the arrow follows the title instead; the whole
+		   row is still the link. A labelled action keeps its own line under the sentence, its arrow beside its words. */
+		:where(.routes--layout-week .routes__item--linked:not(.routes__item--labelled)) :global(.routes__route) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.routes--layout-week .routes__item--linked:not(.routes__item--labelled)) .routes__go {
+			display: none;
+		}
+		.routes__title:where(.routes--layout-week .routes__item--linked:not(.routes__item--labelled) *)::after {
+			content: '→';
+			content: '→' / '';
+			display: inline-block;
+			margin-inline-start: var(--so-space-sm);
+			font-family: var(--so-text-button-family);
+			font-size: var(--so-text-lead-size);
+			font-weight: var(--so-text-eyebrow-weight);
+			line-height: 1;
+			color: var(--so-surface-ink, var(--so-color-brand));
+		}
+		.routes__title:where(:dir(rtl))::after {
+			scale: -1 1;
+		}
+		:where(.routes--layout-week .routes__item--labelled) .routes__go {
+			display: block;
+			/* Under the title's column: the rail, its gutter and the two gaps between them. */
+			padding-inline-start: calc(12rem + var(--so-space-md) + 2 * var(--so-space-sm));
+		}
+		:where(.routes--layout-week .routes__item--labelled) .routes__arrow {
+			margin-inline-start: var(--so-space-xs);
+			vertical-align: -0.05em;
 		}
 	}
 </style>

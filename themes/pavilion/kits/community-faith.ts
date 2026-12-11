@@ -35,7 +35,7 @@
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
-import { TAP_TARGET, agendaPanel, linkedTitle, phoneOrder } from '../collections/dated';
+import { ROW, TAP_TARGET, agendaPanel, linkedTitle, phoneOrder } from '../collections/dated';
 import { demoDate, demoDateTime } from './dates';
 
 const NO_LINK = { type: 'none', target: '' };
@@ -465,15 +465,15 @@ function comingUp(b: ContentBuilder): string {
           source: { $query: upcoming },
           empty: 'Nothing is planned just now. New dates are added to the events page as soon as they are set.',
           rail: [
-            b.text('events-when', 'p', { $item: 'field.starts' }, { name: 'Starts', datetime: { $item: 'field.starts' }, when: { $item: 'field.starts' }, styles: { base: { fontWeight: 650, color: tok('color.text') }, ...phoneOrder(1, true) } }),
-            b.text('events-where', 'p', { $item: 'field.place' }, { name: 'Where', when: { $item: 'field.place' }, styles: { base: { textStyle: tok('text.small'), color: tok('color.muted') }, ...phoneOrder(4) } })
+            b.text('events-when', 'p', { $item: 'field.starts' }, { name: 'Starts', datetime: { $item: 'field.starts' }, when: { $item: 'field.starts' }, styles: { base: { fontWeight: 650, color: tok('color.text') }, ...phoneOrder(ROW.date, true) } }),
+            b.text('events-where', 'p', { $item: 'field.place' }, { name: 'Where', when: { $item: 'field.place' }, styles: { base: { textStyle: tok('text.small'), color: tok('color.muted') }, ...phoneOrder(ROW.place, true) } })
           ],
           entry: [
-            b.text('events-category', 'p', { $item: 'categories' }, { name: 'Category', when: { $item: 'categories' }, styles: { base: { textStyle: tok('text.eyebrow'), color: tok('color.brand') }, ...phoneOrder(3) } }),
-            linkedTitle(b, 'events-title', 2, 'h3'),
-            b.text('events-summary', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted'), maxWidth: '66ch' }, ...phoneOrder(5, true) } }),
+            b.text('events-category', 'p', { $item: 'categories' }, { name: 'Category', when: { $item: 'categories' }, styles: { base: { textStyle: tok('text.eyebrow'), color: tok('color.brand') }, ...phoneOrder(ROW.label, true) } }),
+            linkedTitle(b, 'events-title', ROW.title, 'h3'),
+            b.text('events-summary', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted'), maxWidth: '66ch' }, ...phoneOrder(ROW.summary, true) } }),
             // Each event's own answer to whether to book, so the section promises nothing a later event may not keep.
-            b.text('events-taking-part', 'p', { $item: 'field.registration' }, { name: 'Taking part', when: { $item: 'field.registration' }, styles: { base: { textStyle: tok('text.small'), fontWeight: 650, color: tok('color.text'), maxWidth: tok('container.reading') }, ...phoneOrder(6, true) } })
+            b.text('events-taking-part', 'p', { $item: 'field.registration' }, { name: 'Taking part', when: { $item: 'field.registration' }, styles: { base: { textStyle: tok('text.small'), fontWeight: 650, color: tok('color.text'), maxWidth: tok('container.reading') }, ...phoneOrder(ROW.closing, true) } })
           ]
         }),
         b.link('events-all', collectionLink('events') as never, 'See all upcoming events', 'plain', {

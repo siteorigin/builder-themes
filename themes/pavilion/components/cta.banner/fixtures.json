@@ -208,5 +208,39 @@
 				"target": "https://example.com/guide"
 			}
 		}
+	},
+	"band-link-only": {
+		"props": {
+			"eyebrow": "Take part",
+			"heading": "Lend a hand at the hall",
+			"lead": "Setting out chairs, making the tea or welcoming newcomers: tell us what you would like to try.",
+			"primaryLabel": "",
+			"secondaryLabel": "See ways to help",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		},
+		"variants": {
+			"layout": "band",
+			"tone": "default"
+		}
+	},
+	"link-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Questions before you visit?",
+			"lead": "Most answers are on the visiting page.",
+			"primaryLabel": "",
+			"secondaryLabel": "Read about visiting",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "muted"
+		}
 	}
 }

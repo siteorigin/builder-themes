@@ -9,7 +9,8 @@
 	 * panel of ruled 48 px rows, the current one marked at the window's edge), and the action stays on the bar beside
 	 * the menu button, so the one thing a visitor came to do is never inside the menu. From tablet up the links sit on
 	 * the bar whenever they fit on one row beside the name and the action, and fold into the same menu when they do
-	 * not, rather than stacking rows in the bar; until the script has measured them, a tablet keeps them folded.
+	 * not, rather than stacking rows in the bar; until the script has measured them, a tablet keeps them folded, and so
+	 * does a desktop bar plainly too crowded for one row.
 	 *
 	 * The header's parts: an optional notice (its tag, its line and its link), then the brand (the logo, the site name
 	 * or both) leading home, an optional link to the site's search page, the button that opens the phone menu, the
@@ -83,6 +84,8 @@
 	// menu, or sit on the bar. Below tablet, and until they are measured, neither (a tablet folds them by its width).
 	let folded = $state(false);
 	let inline = $state(false);
+	// Whether fit() has measured the bar yet; until it has, a crowded bar is folded (below).
+	let measured = $state(false);
 
 	// A link marked to show under the link above joins the submenu of the nearest top-level link before it; one with
 	// none before it stays at the top level.
@@ -142,6 +145,20 @@
 	const ctaShown = $derived(has(ctaLabel) && !!ctaLink?.href);
 	// Only a header with links has a menu: a button that opens nothing is left out. The action is on the bar.
 	const hasMenu = $derived(groups.length > 0);
+	/**
+	 * Until fit() has measured the bar (and where the script never runs), a desktop bar whose words plainly cannot
+	 * share one row even at the widest content width starts folded, so its links wait in the menu (which opens without
+	 * the script) rather than stacking in rows on the bar. Counted in characters of the links' type: each label and its
+	 * padding, the name at its larger size, the action and its padding, against about 150, which is the widest bar with
+	 * room to spare, so a bar that might fit is left to be measured.
+	 */
+	const crowded = $derived(
+		hasMenu &&
+			groups.reduce((sum, g) => sum + String(g.item?.label ?? '').length + 3, 0) +
+				(nameShown ? name.length * 1.4 : 0) +
+				(ctaShown ? String(ctaLabel).length + 6 : 0) >
+				150
+	);
 
 	// The search link shows only while the site has a search page to lead to, and is marked as the current page there.
 	const searchRoute = $derived(showSearch === true ? searchPage() : null);
@@ -331,6 +348,7 @@
 			void el.offsetWidth;
 			el.className = was;
 		}
+		measured = true;
 		if (fold === folded && fits === inline) return;
 		// Putting the links back on the bar closes a menu left open with them.
 		if (fits) closeMenu();
@@ -474,7 +492,7 @@
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onpointerup={onPointerup} onfocusin={onFocusin} />
 
 <header
-	class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', !live && 'so-header--plain', folded && 'so-header--folded', inline && 'so-header--inline', so_o?.root, className]}
+	class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', !live && 'so-header--plain', (measured ? folded : crowded) && 'so-header--folded', inline && 'so-header--inline', so_o?.root, className]}
 	id={so_id}
 	data-search-ignore
 	bind:this={header}
@@ -701,14 +719,23 @@
 		font-variant-numeric: tabular-nums;
 		white-space: nowrap;
 	}
+	/* The link is a 44 px target: its words padded by the same step on every side. Its focus ring is drawn that step
+	   back inside the padding, so it sits the usual 3 px from the words and stays on the dark band rather than spilling
+	   onto the light bar below or over the line above. */
 	:where(.so-header__notice-inner) :global(.so-header__notice-link) {
-		display: inline-flex;
-		align-items: center;
-		min-height: 44px;
+		--so-header-notice-pad: calc((44px - 1lh) / 2);
+		display: inline-block;
+		padding: var(--so-header-notice-pad);
+		margin-inline: calc(-1 * var(--so-header-notice-pad));
 		color: var(--so-color-on-inverse);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		font-weight: var(--so-text-button-weight);
+		line-height: var(--so-text-small-line-height);
+	}
+	/* design-lint-allow selector-weight: outweighs the base stylesheet's focus offset, which is itself a pseudo-class */
+	:where(.so-header__notice-inner) :global(.so-header__notice-link:focus-visible) {
+		outline-offset: calc(3px - var(--so-header-notice-pad));
 	}
 	@media (max-width: 1023.98px) {
 		/* One paragraph at the notice's own size, so its lines are spaced as its text is. */
@@ -725,20 +752,16 @@
 			padding-block: 0;
 		}
 		/* The tag and the link each run in the sentence as one piece, moving to the next line whole when they no longer
-		   fit, and wrapping inside only when longer than a line (large text). The link's box is padded to a 44 px target
-		   and its margins take the padding back, so the lines stay where they are. */
+		   fit, and wrapping inside only when longer than a line (large text). The link's margins take its padding back,
+		   so the lines stay where they are, and the band's own padding holds its focus ring. */
 		.so-header__notice-tag {
 			display: inline-block;
 			max-width: 100%;
 			white-space: normal;
 		}
 		:where(.so-header__notice-inner) :global(.so-header__notice-link) {
-			display: inline-block;
 			max-width: 100%;
-			min-height: 0;
-			margin-block: calc((1lh - 44px) / 2);
-			padding-block: calc((44px - 1lh) / 2);
-			line-height: var(--so-text-small-line-height);
+			margin-block: calc(-1 * var(--so-header-notice-pad));
 		}
 	}
 	@media (min-width: 1024px) {
@@ -786,6 +809,13 @@
 	:where(.so-header--surface-inverse) .so-header__here {
 		color: inherit;
 	}
+	/* The line lies over the brand's padding (below), a step under the name clear of its focus ring, so presses on it go
+	   through to the brand. */
+	.so-header__here {
+		position: relative;
+		margin-block-start: var(--so-space-xs);
+		pointer-events: none;
+	}
 	/* The action's own page has no link to mark. Below desktop its line shows under the name; on desktop the action
 	   itself is marked (below), so the bar keeps its height and the name stands alone. */
 	@media (max-width: 1023.98px) {
@@ -808,6 +838,17 @@
 		line-height: 1.2;
 		letter-spacing: var(--so-text-h3-tracking);
 		text-decoration: none;
+		/* With the "you are here" line under it, the brand's 44 px target is its words padded by one step on every side
+		   (--so-header-here-pad, a one-line name's share of 44 px), taken back by its margins: the line sits a small
+		   step under the name and the two centre on the bar as one group, rather than the name riding high over the
+		   target's spare room. Its focus ring is drawn that step back, the usual 3 px from the words, so it clears the
+		   line. Without the line the step is nothing. */
+		padding: var(--so-header-here-pad, 0px);
+		margin: calc(-1 * var(--so-header-here-pad, 0px));
+	}
+	/* design-lint-allow selector-weight: outweighs the base stylesheet's focus offset, which is itself a pseudo-class */
+	.so-header__brand:focus-visible {
+		outline-offset: calc(3px - var(--so-header-here-pad, 0px));
 	}
 	.so-header__brand:where(.so-header__brand--small) {
 		--so-header-mark: 28px;
@@ -1282,6 +1323,9 @@
 		:where(.so-header:not(.so-header--inline)) .so-header__here {
 			display: block;
 		}
+		:where(.so-header:not(.so-header--inline)) .so-header__identity:where(:has(> .so-header__here)) {
+			--so-header-here-pad: max(0px, (44px - 1lh) / 2);
+		}
 		/* A row's tab: at the window's start edge, the height of the row. */
 		:where(.so-header:not(.so-header--inline) .so-header__list) > .so-header__item--current::after {
 			inset-block: 0;
@@ -1409,6 +1453,9 @@
 		}
 		:where(.so-header--folded) .so-header__here {
 			display: block;
+		}
+		:where(.so-header--folded) .so-header__identity:where(:has(> .so-header__here)) {
+			--so-header-here-pad: max(0px, (44px - 1lh) / 2);
 		}
 		/* A row's tab: just before the row, which starts at the bar's content edge rather than the window's. */
 		:where(.so-header--folded .so-header__list) > .so-header__item--current::after {

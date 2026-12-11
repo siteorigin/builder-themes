@@ -11,7 +11,7 @@
 import { item, tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink } from '@catalogue/content-dsl';
 import type { CollectionLayout, PackNode } from '@catalogue/content';
-import { entryNeighbours } from './dated';
+import { STEP_ACROSS_ON_PHONE, entryNeighbours } from './dated';
 
 
 /** The page width the index sits in, centred (as the Builder's own starter archive does). */
@@ -52,7 +52,7 @@ export const PRESCHOOL_AGE_GROUP_LAYOUT = collectionLayout(
         actionLabel: 'Arrange a visit',
         actionLink: pageLink('contact')
       },
-      { variant: { tone: 'muted' } }
+      { variant: { tone: 'muted' }, overrides: STEP_ACROSS_ON_PHONE }
     );
     // The neighbouring groups as two ruled cards, youngest to oldest (the kit dates the youngest group newest).
     const nav = entryNeighbours(b, { newer: 'Younger group', older: 'Older group' });

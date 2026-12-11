@@ -173,11 +173,6 @@
 	:where(.testimonials--tone-inverse) .testimonials__lead {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, transparent);
 	}
-	@media (min-width: 1024px) {
-		.testimonials__lead {
-			margin-block-start: var(--so-space-md);
-		}
-	}
 
 	.testimonials__grid {
 		display: grid;

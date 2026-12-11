@@ -57,8 +57,16 @@
 		}
 		return { month: letters, day: String(day), past: item.date.slice(0, 10) < today };
 	};
-	/** Today, as the page is built: a date before it is past, and its chip loses the lime (the date stays written out). */
-	const today = new Date().toISOString().slice(0, 10);
+	/**
+	 * Today, where the page is drawn: the day it is built, then the visitor's own day once its scripts take it over. A
+	 * date before it is past, and its chip loses the lime (the date stays written out). Blog posts decides it the same
+	 * way, so one date reads the same in both.
+	 */
+	const today = (() => {
+		const now = new Date();
+		const pad = (n) => String(n).padStart(2, '0');
+		return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+	})();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** Each post's title sits one level below the section's heading (Heading 6 at most); with no heading shown, the

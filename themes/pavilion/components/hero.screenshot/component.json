@@ -128,7 +128,7 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A wide picture, about 16:10: a screenshot of the product, a sample page, or a photograph of the work. On a phone a taller part of it shows, around its Image focus.",
+			"description": "A wide picture, about 16:9: a screenshot of the product, a sample page, or a photograph of the work. The whole picture shows inside the frame, never cropped: a taller one sits on the frame's surface, placed by its Image focus.",
 			"group": "Picture"
 		},
 		"frameTitle": {

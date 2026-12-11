@@ -108,7 +108,9 @@
 		return runs;
 	});
 	/** A schedule with nothing in it is left off the published page; the editor still shows it, to be filled. */
-	const shown = $derived(hasIntro || has(days) || has(actionLabel) || !!so_editing);
+	/** The action shows only with both its words and somewhere to go: a label whose link was cleared is left out. */
+	const hasAction = $derived(has(actionLabel) && has(actionLink));
+	const shown = $derived(hasIntro || has(days) || hasAction || !!so_editing);
 </script>
 
 {#if shown}
@@ -126,7 +128,7 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['schedule__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(days) || has(actionLabel)}
+		{#if has(days) || hasAction}
 			<div class="schedule__body">
 				{#if has(days)}
 					<div class={['schedule__days', days.length > 1 && 'schedule__days--several']}>
@@ -175,7 +177,7 @@
 						{/each}
 					</div>
 				{/if}
-				{#if has(actionLabel)}
+				{#if hasAction}
 					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['schedule__action', so_o?.action]}>{actionLabel}</SoLink>
 				{/if}
 			</div>
@@ -218,11 +220,12 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
+	/* The eyebrow close over the heading, the lead a step further, at the measure of the theme's other section intros. */
 	.schedule__intro {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
-		max-width: 40rem;
+		gap: var(--so-space-xs);
+		max-width: 44em;
 	}
 	.schedule__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -231,7 +234,9 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		color: var(--so-surface-ink, var(--so-color-brand));
-		margin-block-end: calc(var(--so-space-xs) - var(--so-space-sm));
+	}
+	:where(.schedule--tone-inverse) .schedule__eyebrow {
+		color: var(--so-color-accent);
 	}
 	.schedule__heading {
 		font-family: var(--so-text-h2-family);
@@ -240,6 +245,10 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform);
+		max-width: 22em;
+	}
+	.schedule__lead:where(:not(:first-child)) {
+		margin-block-start: var(--so-space-xs);
 	}
 	.schedule__lead {
 		font-family: var(--so-text-lead-family);
@@ -353,6 +362,8 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		text-wrap: pretty;
+		/* The details' measure, so a long title wraps where its description does rather than running the panel's width. */
+		max-width: 32em;
 	}
 	/* A linked title is one block the width of the session, at least a fingertip tall (WCAG 2.5.8; the house asks 44 px),
 	   its words underlined at rest so a touch screen shows which sessions open a page. The focus ring is the theme's. */

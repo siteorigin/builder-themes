@@ -70,7 +70,8 @@ export const PROGRAMME_LAYOUT = collectionLayout(
           b.text('category', 'p', { $entry: 'categories' }, { name: 'Subject', when: { $entry: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
           b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } }),
           b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
-          b.link('ask-top', { $entry: 'field.enquiry' }, 'Ask about this programme', 'primary', { name: 'Ask about lessons', when: { $entry: 'field.enquiry' }, styles: { base: {}, phone: { customCss: 'order: 5' } } })
+          // The page's step: across the column on a phone, as every entry opening's and every hero's primary is.
+          b.link('ask-top', { $entry: 'field.enquiry' }, 'Ask about this programme', 'primary', { name: 'Ask about lessons', when: { $entry: 'field.enquiry' }, styles: { base: { customCss: 'justify-content: center' }, phone: { customCss: 'order: 5; width: 100%' } } })
         ]),
         factsPanel
         ])
@@ -110,8 +111,8 @@ export const PROGRAMME_LAYOUT = collectionLayout(
       { variant: { layout: 'band' } }
     );
 
-    // The other programmes as two ruled cards, as on every detail page of the theme.
-    const nav = entryNeighbours(b, { newer: 'Another programme', older: 'Another programme' });
+    // The other programmes as two ruled cards, as on every detail page of the theme, at the reading column's width.
+    const nav = entryNeighbours(b, { newer: 'Another programme', older: 'Another programme' }, false, 'reading');
 
     // The neighbours come before the closing band, so the band is the last thing above the footer.
     return [b.el('article', 'article', { name: 'Programme' }, [band, content]), nav, next];

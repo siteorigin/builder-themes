@@ -42,9 +42,9 @@
 	 * The featured cell is left off the published page when its title, text, link and picture are all cleared; the
 	 * editor keeps it, to be filled. Without it the text cells run four across from the top.
 	 */
-	const hasFeatured = $derived(
-		has(featured?.title) || has(featured?.description) || has(featured?.linkLabel) || has(featured?.image)
-	);
+	/** A link shows only with both its words and somewhere to go: a label whose link was cleared is left out. */
+	const featuredLink = $derived(has(featured?.linkLabel) && has(featured?.link));
+	const hasFeatured = $derived(has(featured?.title) || has(featured?.description) || featuredLink || has(featured?.image));
 	const showFeatured = $derived(hasFeatured || !!so_editing);
 	/** A section with nothing in it is left off the published page; the editor still shows it, to be filled. */
 	const shown = $derived(hasIntro || showFeatured || has(items));
@@ -106,11 +106,11 @@
 		<ul class={['bento__grid', !showFeatured && 'bento__grid--plain', so_o?.grid]} style:--bento-rows={cardRows}>
 			{#if showFeatured}
 			<li class={['bento__featured', !has(featured?.image) && 'bento__featured--type', so_o?.featured]}>
-				{#if has(featured?.title) || has(featured?.description) || has(featured?.linkLabel)}
+				{#if has(featured?.title) || has(featured?.description) || featuredLink}
 					<div class={['bento__body', so_o?.featuredBody]}>
 						{#if has(featured?.title)}<svelte:element this={itemHeading} class="bento__title">{featured.title}</svelte:element>{/if}
 						{#if has(featured?.description)}<p class="bento__text">{@render prose(featured.description)}</p>{/if}
-						{#if has(featured?.linkLabel)}
+						{#if featuredLink}
 							<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
 						{/if}
 					</div>
@@ -125,7 +125,7 @@
 					<div class={['bento__body', so_o?.cardBody, so_oi?.[item.id]?.cardBody]}>
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
 						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="bento__text">{@render prose(item.description)}</p>{/if}
-						{#if has(item.linkLabel)}
+						{#if has(item.linkLabel) && has(item.link)}
 							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="bento__link">{item.linkLabel}</SoLink>
 						{/if}
 					</div>
@@ -256,8 +256,10 @@
 	:where(.bento--tone-inverse) .bento__text {
 		color: var(--so-color-on-inverse);
 	}
+	/* The text link follows its own copy a step after it, as in the featured cell, so a short cell beside a long one
+	   never leaves its link stranded at the foot of the row; the cells stay level, any spare height below. */
 	:where(.bento__body) :global(.bento__link) {
-		margin-block-start: auto;
+		margin-block-start: var(--so-space-xs);
 		padding-block: 0.8em;
 		margin-block-end: -0.6em;
 	}
@@ -280,6 +282,11 @@
 		background: var(--so-color-surface-alt);
 		color: var(--so-color-muted);
 	}
+	/* On the dark ground the frame is a step lighter than its cell, never a pale box on it. */
+	:where(.bento--tone-inverse .bento__card) :global(.bento__card-image:where(.so-img--placeholder)) {
+		background: color-mix(in srgb, var(--so-color-on-inverse) 10%, var(--so-color-inverse));
+		color: var(--so-color-on-inverse);
+	}
 
 	/* The typographic featured cell: no picture, so the statement itself is the cell. Its links and focus follow the dark ground. */
 	.bento__featured:where(.bento__featured--type) {
@@ -291,13 +298,10 @@
 		background: var(--bento-type-ground);
 		color: var(--so-color-on-inverse);
 	}
-	/* The statement reads from the top of the cell with its link a step after its words, so a cell that runs beside two
-	   tall rows never holds a block of empty dark ground between the copy and its link; any spare height falls below. */
+	/* The statement reads from the top of the cell with its link a step after its words (as every cell's link), so a
+	   cell that runs beside two tall rows never holds a block of empty dark ground between the copy and its link. */
 	:where(.bento__featured--type) .bento__body {
 		padding: var(--so-space-lg);
-	}
-	:where(.bento__featured--type .bento__body) :global(.bento__link) {
-		margin-block-start: var(--so-space-xs);
 	}
 	:where(.bento__featured--type) .bento__title {
 		font-family: var(--so-text-h2-family);

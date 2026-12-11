@@ -804,5 +804,59 @@
 				}
 			]
 		}
+	},
+	"inverse-pictures-link-cleared": {
+		"props": {
+			"eyebrow": "Open Hands",
+			"heading": "Pictures on the dark ground",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "users",
+					"image": {
+						"alt": ""
+					},
+					"title": "Weekly groups",
+					"description": "Regular meetings for different ages and interests.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "users",
+					"image": {
+						"alt": ""
+					},
+					"title": "One-off events",
+					"description": "Regular meetings for different ages and interests.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "users",
+					"image": {
+						"alt": ""
+					},
+					"title": "Volunteering",
+					"description": "Regular meetings for different ages and interests.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
 	}
 }

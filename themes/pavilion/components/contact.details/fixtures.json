@@ -227,5 +227,26 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"actionLabel": ""
+		}
+	},
+	"action-link-cleared": {
+		"props": {
+			"heading": "Contact details",
+			"lead": "",
+			"items": [],
+			"actionLabel": "Write to us",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
 	}
 }

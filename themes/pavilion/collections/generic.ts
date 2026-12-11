@@ -86,8 +86,8 @@ export const DETAIL_LAYOUT = collectionLayout(
         b.rich('tags', { $entry: 'tags.links' }, { name: 'Tags', when: { $entry: 'tags.links' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
       ])
     ]);
-    // The neighbouring entries as two ruled cards, as on every detail page of the theme.
-    const nav = entryNeighbours(b, { newer: 'Newer', older: 'Older' });
+    // The neighbouring entries as two ruled cards, as on every detail page of the theme, under the centred column.
+    const nav = entryNeighbours(b, { newer: 'Newer', older: 'Older' }, false, 'centred');
     return [b.el('article', 'article', { name: 'Article' }, [band, content, nav])];
   }
 );

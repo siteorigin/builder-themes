@@ -80,18 +80,18 @@
 		} catch {
 			// An unknown language tag: the month's number stands in for its letters.
 		}
-		return { month: letters, day: String(day), past: today !== '' && item.date.slice(0, 10) < today };
+		return { month: letters, day: String(day), past: item.date.slice(0, 10) < today };
 	};
 	/**
-	 * The visitor's own date, once the page runs: a date before it is past, and its chip loses the lime (the date stays
-	 * written out). Unknown ('') while the page is built and as its scripts take it over, so both draw the same chips.
+	 * Today, where the page is drawn: the day it is built, then the visitor's own day once its scripts take it over. A
+	 * date before it is past, and its chip loses the lime (the date stays written out). Blog featured decides it the same
+	 * way, so one date reads the same in both.
 	 */
-	let today = $state('');
-	$effect(() => {
+	const today = (() => {
 		const now = new Date();
 		const pad = (n) => String(n).padStart(2, '0');
-		today = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
-	});
+		return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+	})();
 	const initialOf = (item) => [...String(item.title ?? '').trim()][0] ?? '';
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
@@ -506,6 +506,10 @@
 		gap: 0.4em;
 		margin-block-start: auto;
 		padding-block-start: var(--so-space-xs);
+		/* Set as the theme's other text actions are (text buttons, Blog featured's cue), not in the excerpt's size. */
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-button-size);
+		line-height: var(--so-text-button-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		color: var(--so-color-brand);
 	}
@@ -811,9 +815,9 @@
 		}
 	}
 	/*
-	 * Four columns, each three of twelve tracks. A post that would be left alone on the last row instead makes the last
-	 * five a third wide each, a row of three and a pair from the start edge (five as three and two, nine as four, three
-	 * and two), so every card in them keeps one width and its picture one size.
+	 * Four columns, each three of twelve tracks, so the posts of a last row that does not fill the section share it, as
+	 * the three-column grid's do: three left over take a third each and two half each, and one left over turns the last
+	 * five into a row of three and a pair (five as three and two, nine as four, three and two).
 	 */
 	@container posts (min-width: 1200px) {
 		:where(.posts--layout-grid) .posts__list:where(.posts__list--columns-4) {
@@ -823,13 +827,35 @@
 			grid-column: span 3;
 		}
 		:where(.posts--layout-grid .posts__list--columns-4) .posts__item:where(
+			:nth-child(4n + 1):nth-last-child(3),
+			:nth-child(4n + 2):nth-last-child(2),
+			:last-child:nth-child(4n + 3),
 			:nth-child(4n + 1):nth-last-child(5),
 			:nth-child(4n + 2):nth-last-child(4),
-			:nth-child(4n + 3):nth-last-child(3),
+			:nth-child(4n + 3):nth-last-child(3)
+		) {
+			grid-column: span 4;
+		}
+		:where(.posts--layout-grid .posts__list--columns-4) .posts__item:where(
+			:nth-child(4n + 1):nth-last-child(2),
+			:last-child:nth-child(4n + 2),
 			:nth-child(4n + 4):nth-last-child(2),
 			:last-child:nth-child(4n + 5)
 		) {
-			grid-column: span 4;
+			grid-column: span 6;
+		}
+		/* A post across half the section sets its picture beside its words, at about the others' size, as a lone post
+		   across two columns does. */
+		:where(.posts--layout-grid .posts__list--columns-4 .posts__item:is(
+			:nth-child(4n + 1):nth-last-child(2),
+			:last-child:nth-child(4n + 2),
+			:nth-child(4n + 4):nth-last-child(2),
+			:last-child:nth-child(4n + 5)
+		)) .posts__card:where(:has(.posts__media)) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-items: center;
+			gap: var(--so-space-lg);
 		}
 		:where(.posts--layout-masonry) .posts__list:where(.posts__list--columns-4) {
 			column-count: 4;

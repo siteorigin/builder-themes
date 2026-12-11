@@ -92,5 +92,50 @@
 			"lead": "",
 			"caption": ""
 		}
+	},
+	"tall-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:charity-portrait",
+				"alt": "A tall page: the volunteer rota, one row per session"
+			}
+		}
+	},
+	"link-cleared": {
+		"props": {
+			"primaryLabel": "Browse the programme",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "Ask about a session",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:charity-hero",
+				"alt": "A programme page showing this term’s sessions"
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"frameTitle": "",
+			"caption": "",
+			"primaryLabel": "Browse the programme",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Ask about a session",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			}
+		}
 	}
 }

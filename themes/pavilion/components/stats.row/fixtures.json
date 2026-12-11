@@ -331,5 +331,186 @@
 				}
 			]
 		}
+	},
+	"five-figures": {
+		"props": {
+			"heading": "Five figures",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "12",
+					"unit": "",
+					"label": "Figure 1",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-2",
+					"value": "24",
+					"unit": "",
+					"label": "Figure 2",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "36",
+					"unit": "",
+					"label": "Figure 3",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-4",
+					"value": "48",
+					"unit": "",
+					"label": "Figure 4",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-5",
+					"value": "60",
+					"unit": "",
+					"label": "Figure 5",
+					"context": "When or how it was measured"
+				}
+			]
+		}
+	},
+	"seven-figures": {
+		"props": {
+			"heading": "Seven figures",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "12",
+					"unit": "",
+					"label": "Figure 1",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-2",
+					"value": "24",
+					"unit": "",
+					"label": "Figure 2",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "36",
+					"unit": "",
+					"label": "Figure 3",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-4",
+					"value": "48",
+					"unit": "",
+					"label": "Figure 4",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-5",
+					"value": "60",
+					"unit": "",
+					"label": "Figure 5",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-6",
+					"value": "72",
+					"unit": "",
+					"label": "Figure 6",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-7",
+					"value": "84",
+					"unit": "",
+					"label": "Figure 7",
+					"context": "When or how it was measured"
+				}
+			]
+		}
+	},
+	"three-columns-four": {
+		"variants": {
+			"layout": "three-columns"
+		},
+		"props": {
+			"heading": "Four figures in threes",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "12",
+					"unit": "",
+					"label": "Figure 1",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-2",
+					"value": "24",
+					"unit": "",
+					"label": "Figure 2",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "36",
+					"unit": "",
+					"label": "Figure 3",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-4",
+					"value": "48",
+					"unit": "",
+					"label": "Figure 4",
+					"context": "When or how it was measured"
+				}
+			]
+		}
+	},
+	"split-five": {
+		"variants": {
+			"layout": "split"
+		},
+		"props": {
+			"heading": "Five figures beside the heading",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "12",
+					"unit": "",
+					"label": "Figure 1",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-2",
+					"value": "24",
+					"unit": "",
+					"label": "Figure 2",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "36",
+					"unit": "",
+					"label": "Figure 3",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-4",
+					"value": "48",
+					"unit": "",
+					"label": "Figure 4",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "item-5",
+					"value": "60",
+					"unit": "",
+					"label": "Figure 5",
+					"context": "When or how it was measured"
+				}
+			]
+		}
 	}
 }

@@ -36,7 +36,9 @@
 	} = $props();
 
 	const pictured = $derived(!!image?.src);
-	const hasActions = $derived(has(actionLabel) || has(linkLabel));
+	const hasAction = $derived(has(actionLabel) && has(actionLink));
+	const hasLink = $derived(has(linkLabel) && has(link));
+	const hasActions = $derived(hasAction || hasLink);
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(body) || has(points) || hasActions);
 	/** A section with nothing in it is left off the published page; the editor still shows it, to be filled. */
 	const shown = $derived(hasCopy || pictured || !!so_editing);
@@ -84,10 +86,10 @@
 				{/if}
 				{#if hasActions}
 					<div class={['media__actions', so_o?.actions]}>
-						{#if has(actionLabel)}
+						{#if hasAction}
 							<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
 						{/if}
-						{#if has(linkLabel)}
+						{#if hasLink}
 							<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
 						{/if}
 					</div>

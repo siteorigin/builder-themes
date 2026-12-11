@@ -32,7 +32,10 @@
 		class: className = ''
 	} = $props();
 
-	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	/** An action shows only with both its words and somewhere to go: a label whose link was cleared is left out. */
+	const hasPrimary = $derived(has(primaryLabel) && has(primaryLink));
+	const hasSecondary = $derived(has(secondaryLabel) && has(secondaryLink));
+	const hasActions = $derived(hasPrimary || hasSecondary);
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || has(note));
 	// Cleared of everything (and with no background picture), a published page leaves the section out; the editor keeps it.
 	const shown = $derived(hasContent || !!so_px?.root || !!so_editing);
@@ -59,10 +62,10 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if hasActions}
 					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
+						{#if hasPrimary}
 							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
 						{/if}
-						{#if has(secondaryLabel)}
+						{#if hasSecondary}
 							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="plain" class={['hero__action', 'hero__route', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 						{/if}
 					</div>

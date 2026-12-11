@@ -71,7 +71,8 @@
 						{/if}
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
 						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
-						{#if has(item.linkLabel)}
+						<!-- A link shows only with both its words and somewhere to go: a label whose link was cleared is left out. -->
+						{#if has(item.linkLabel) && has(item.link)}
 							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class={['features__link', so_o?.cardLink, so_oi?.[item.id]?.cardLink]}>{item.linkLabel}</SoLink>
 						{/if}
 					</li>
@@ -191,6 +192,11 @@
 		border: 1px solid var(--features-rule);
 		color: var(--so-color-muted);
 	}
+	/* On the dark ground the frame is a step lighter than its cell, never a pale box on it. */
+	:where(.features--tone-inverse .features__card) :global(.features__image:where(.so-img--placeholder)) {
+		background: color-mix(in srgb, var(--so-color-on-inverse) 10%, var(--so-color-inverse));
+		color: var(--so-color-on-inverse);
+	}
 	.features__title {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -208,9 +214,10 @@
 	:where(.features--tone-inverse) .features__text {
 		color: var(--so-color-on-inverse);
 	}
-	/* The text link rests at the foot of its cell, so cells of different lengths keep their actions level. */
+	/* The text link follows its own copy a step after it, so a short cell beside a long one never leaves its link
+	   stranded at the foot of the row, far from the words it belongs to; the cells stay level, any spare height below. */
 	:where(.features__card) :global(.features__link) {
-		margin-block-start: auto;
+		margin-block-start: var(--so-space-xs);
 		padding-block: 0.8em;
 		margin-block-end: -0.6em;
 	}

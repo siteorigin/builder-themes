@@ -18,7 +18,7 @@ import { item, tok } from '@catalogue/dsl';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import type { CollectionLayout, PackNode } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import { TAP_TARGET, agendaIntro, entryNeighbours } from './dated';
+import { STEP_ACROSS_ON_PHONE, TAP_TARGET, agendaIntro, entryNeighbours } from './dated';
 
 
 /** The page width the index sits in, centred. */
@@ -71,7 +71,7 @@ export const CHARITY_PROGRAMME_LAYOUT = collectionLayout(
         actionLabel: { $entry: 'field.participationLabel' },
         actionLink: { $entry: 'field.participationLink' }
       },
-      { variant: { tone: 'muted' } }
+      { variant: { tone: 'muted' }, overrides: STEP_ACROSS_ON_PHONE }
     );
     const close = b.place(
       'cta.banner',
@@ -184,7 +184,7 @@ export const CHARITY_ROLE_LAYOUT = collectionLayout(
         actionLabel: 'Offer to volunteer',
         actionLink: { ...pageLink('get-involved'), anchor: 'volunteer-form' }
       },
-      { variant: { tone: 'muted' } }
+      { variant: { tone: 'muted' }, overrides: STEP_ACROSS_ON_PHONE }
     );
     return [intro, practical, about, neighbours(b, { newer: 'Another role', older: 'Another role' })];
   }

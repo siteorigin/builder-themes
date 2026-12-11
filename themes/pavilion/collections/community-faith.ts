@@ -12,7 +12,7 @@
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
-import { action, agendaIntro, agendaList, agendaPanel, emptyNote, entryBody, entryNeighbours, entryOpening, linkedTitle, phoneOrder } from './dated';
+import { ROW, TAP_TARGET, action, agendaIntro, agendaList, agendaPanel, emptyNote, entryBody, entryNeighbours, entryOpening, linkedTitle, phoneOrder } from './dated';
 
 const EVENTS = { type: 'collection', target: '@collection:events' };
 const GROUPS = { type: 'collection', target: '@collection:groups' };
@@ -31,7 +31,8 @@ function entryPage(
     b.el('article', 'article', { name: 'Article' }, [
       entryOpening(b, { ...opening, actions: actions(b) }),
       entryBody(b, details),
-      entryNeighbours(b, neighbours, neighbours.byTime)
+      // At the reading width, under the reading column above them.
+      entryNeighbours(b, neighbours, neighbours.byTime, 'reading')
     ])
   ];
 }
@@ -81,10 +82,14 @@ export const EVENT_LAYOUT = collectionLayout(
       // The registration link is the owner's real destination; without one there is no Register button, and the
       // Taking part row says how to come. A question for the organisers is always a link to the Contact page. Once
       // the event has taken place, the one next step is the events still to come.
-      // The site header's button is the page's one filled action, so these are outlined.
+      // The site header's button is the page's one filled action, so these are outlined. One step is a button: Register
+      // while there is a link, else the question; beside Register the question is the quieter route, as in the hero.
       actions: (e) => [
         action(e, 'register', { $entry: 'field.destination' }, 'Register for this event', 'secondary', { name: 'Registration link', when: { $entry: 'field.destination' }, unless: { $entry: 'field.past' } }),
-        action(e, 'ask', pageLink('contact'), 'Ask us about this event', 'secondary', { name: 'Ask about this event', unless: { $entry: 'field.past' } }),
+        e.el('ask-either', 'div', { name: 'Ask about this event', unless: { $entry: 'field.past' } as never, styles: { base: { customCss: 'display: contents' } } }, [
+          e.link('ask-route', pageLink('contact'), 'Ask us about this event', 'link', { name: 'Ask about this event', when: { $entry: 'field.destination' } as never, styles: { fontWeight: 650, customCss: TAP_TARGET } } as never),
+          action(e, 'ask', pageLink('contact'), 'Ask us about this event', 'secondary', { name: 'Ask about this event', unless: { $entry: 'field.destination' } })
+        ]),
         action(e, 'upcoming', EVENTS, 'See upcoming events', 'secondary', { name: 'Upcoming events', when: { $entry: 'field.past' } })
       ]
     })
@@ -162,15 +167,15 @@ const UPCOMING = [
 function eventRow(b: ContentBuilder, p: string, level: 'h2' | 'h3') {
   return {
     rail: [
-      b.text(`${p}when`, 'p', { $item: 'field.starts' }, { name: 'Starts', datetime: { $item: 'field.starts' }, when: { $item: 'field.starts' }, styles: { base: { fontWeight: 650, color: tok('color.text') }, ...phoneOrder(1, true) } }),
-      b.text(`${p}where`, 'p', { $item: 'field.place' }, { name: 'Where', when: { $item: 'field.place' }, styles: { base: { textStyle: tok('text.small'), color: tok('color.muted') }, ...phoneOrder(4) } })
+      b.text(`${p}when`, 'p', { $item: 'field.starts' }, { name: 'Starts', datetime: { $item: 'field.starts' }, when: { $item: 'field.starts' }, styles: { base: { fontWeight: 650, color: tok('color.text') }, ...phoneOrder(ROW.date, true) } }),
+      b.text(`${p}where`, 'p', { $item: 'field.place' }, { name: 'Where', when: { $item: 'field.place' }, styles: { base: { textStyle: tok('text.small'), color: tok('color.muted') }, ...phoneOrder(ROW.place, true) } })
     ],
     entry: [
-      b.text(`${p}category`, 'p', { $item: 'categories' }, { name: 'Category', when: { $item: 'categories' }, styles: { base: { textStyle: tok('text.eyebrow'), color: tok('color.brand') }, ...phoneOrder(3) } }),
-      linkedTitle(b, `${p}title`, 2, level),
-      b.text(`${p}summary`, 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted'), maxWidth: tok('container.reading') }, ...phoneOrder(5, true) } }),
+      b.text(`${p}category`, 'p', { $item: 'categories' }, { name: 'Category', when: { $item: 'categories' }, styles: { base: { textStyle: tok('text.eyebrow'), color: tok('color.brand') }, ...phoneOrder(ROW.label, true) } }),
+      linkedTitle(b, `${p}title`, ROW.title, level),
+      b.text(`${p}summary`, 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted'), maxWidth: tok('container.reading') }, ...phoneOrder(ROW.summary, true) } }),
       // Each event's own answer to whether to book, as on Home.
-      b.text(`${p}taking-part`, 'p', { $item: 'field.registration' }, { name: 'Taking part', when: { $item: 'field.registration' }, styles: { base: { textStyle: tok('text.small'), fontWeight: 650, color: tok('color.text'), maxWidth: tok('container.reading') }, ...phoneOrder(6, true) } })
+      b.text(`${p}taking-part`, 'p', { $item: 'field.registration' }, { name: 'Taking part', when: { $item: 'field.registration' }, styles: { base: { textStyle: tok('text.small'), fontWeight: 650, color: tok('color.text'), maxWidth: tok('container.reading') }, ...phoneOrder(ROW.closing, true) } })
     ]
   };
 }
@@ -239,14 +244,14 @@ export const GROUPS_LAYOUT = collectionLayout(
       name: 'Groups',
       railWidth: '15rem',
       rail: [
-        b.text('meets', 'p', { $item: 'field.meets' }, { name: 'When it meets', when: { $item: 'field.meets' }, styles: { base: { fontWeight: 650, color: tok('color.text') }, ...phoneOrder(1, true) } }),
-        b.text('where', 'p', { $item: 'field.place' }, { name: 'Where', when: { $item: 'field.place' }, styles: { base: { textStyle: tok('text.small'), color: tok('color.muted') }, ...phoneOrder(4) } })
+        b.text('meets', 'p', { $item: 'field.meets' }, { name: 'When it meets', when: { $item: 'field.meets' }, styles: { base: { fontWeight: 650, color: tok('color.text') }, ...phoneOrder(ROW.date, true) } }),
+        b.text('where', 'p', { $item: 'field.place' }, { name: 'Where', when: { $item: 'field.place' }, styles: { base: { textStyle: tok('text.small'), color: tok('color.muted') }, ...phoneOrder(ROW.place, true) } })
       ],
       entry: [
-        b.text('category', 'p', { $item: 'categories' }, { name: 'Category', when: { $item: 'categories' }, styles: { base: { textStyle: tok('text.eyebrow'), color: tok('color.brand') }, ...phoneOrder(3) } }),
-        linkedTitle(b, 'title', 2),
-        b.text('audience', 'p', { $item: 'field.audience' }, { name: 'Who it is for', when: { $item: 'field.audience' }, styles: { base: { textStyle: tok('text.small'), fontWeight: 650, color: tok('color.text') }, ...phoneOrder(5, true) } }),
-        b.text('summary', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted'), maxWidth: tok('container.reading') }, ...phoneOrder(6, true) } })
+        b.text('category', 'p', { $item: 'categories' }, { name: 'Category', when: { $item: 'categories' }, styles: { base: { textStyle: tok('text.eyebrow'), color: tok('color.brand') }, ...phoneOrder(ROW.label, true) } }),
+        linkedTitle(b, 'title'),
+        b.text('audience', 'p', { $item: 'field.audience' }, { name: 'Who it is for', when: { $item: 'field.audience' }, styles: { base: { textStyle: tok('text.small'), fontWeight: 650, color: tok('color.text') }, ...phoneOrder(ROW.people, true) } }),
+        b.text('summary', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted'), maxWidth: tok('container.reading') }, ...phoneOrder(ROW.summary, true) } })
       ]
     }),
     b.place(

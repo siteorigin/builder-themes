@@ -23,21 +23,28 @@
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_editing,
 		class: className = ''
 	} = $props();
 
 	/** A method with no value has nothing to show, so it is left out rather than drawn as an empty row. */
 	const methods = $derived((items ?? []).filter((item) => has(item.value)));
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** The action shows only with both its words and somewhere to go: a label whose link was cleared is left out. */
+	const hasAction = $derived(has(actionLabel) && has(actionLink));
+	/** A section with nothing in it is left off the published page; the editor still shows it, to be filled. */
+	const shown = $derived(hasIntro || hasAction || methods.length > 0 || !!so_editing);
 </script>
 
+{#if shown}
 <section
 	class={['contact', 'so-section', `contact--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['contact__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead) || has(actionLabel)}
+		{#if hasIntro || hasAction}
 			<div class={['contact__content', so_o?.content]}>
-				{#if has(eyebrow) || has(heading) || has(lead)}
+				{#if hasIntro}
 					<div class={['contact__intro', so_o?.intro]}>
 						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="contact__eyebrow">{eyebrow}</p>{/if}
 						{#if has(heading)}
@@ -46,7 +53,7 @@
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['contact__lead', so_o?.lead]}>{lead}</p>{/if}
 					</div>
 				{/if}
-				{#if has(actionLabel)}
+				{#if hasAction}
 					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['contact__action', so_o?.action]}>{actionLabel}</SoLink>
 				{/if}
 			</div>
@@ -64,6 +71,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	:where(.contact--tone-default) {

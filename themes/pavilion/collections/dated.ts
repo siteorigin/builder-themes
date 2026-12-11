@@ -88,11 +88,13 @@ export function factsList(b: ContentBuilder, key: string, name: string, facts: F
             align: 'baseline',
             columnGap: tok('space.md'),
             rowGap: tok('space.2xs'),
-            paddingBlock: tok('space.sm'),
+            paddingBlock: tok(f.kind === 'rich' ? 'space.md' : 'space.sm'),
             paddingInline: tok('space.md'),
             background: tok('color.surface')
           },
-          phone: { paddingBlock: tok('space.xs'), rowGap: 0 }
+          // A row of links keeps room for them: each link's 44px reach and its focus ring stay inside the row (which the
+          // panel's rounded frame clips) and clear of the label over it. Other rows tighten on a phone.
+          phone: f.kind === 'rich' ? { rowGap: tok('space.sm') } : { paddingBlock: tok('space.xs'), rowGap: 0 }
         }
       },
       [label, value]
@@ -166,7 +168,9 @@ export function entryOpening(
       {
         name: 'Next step',
         collapseEmpty: true,
-        styles: { base: { layout: 'row', wrap: true, gap: tok('space.sm'), align: 'center' }, phone: { layout: 'stack', align: 'stretch' } }
+        // On a phone, as in the hero: the step itself (`action`) across the column, a quieter route after it at its
+        // own width on the start edge.
+        styles: { base: { layout: 'row', wrap: true, gap: tok('space.sm'), align: 'center' }, phone: { layout: 'stack', align: 'start' } }
       },
       opts.actions
     ),
@@ -203,7 +207,10 @@ export function entryOpening(
   );
 }
 
-/** A primary or secondary action of the opening, full width on a phone so a long label never squeezes. */
+/**
+ * The opening's next step as a button, across the column on a phone as a hero's primary is, so a long label never
+ * squeezes. A second, quieter way on is a plain link beside it, which keeps its own width.
+ */
 export function action(b: ContentBuilder, id: string, link: unknown, label: string, appearance: 'primary' | 'secondary', opts: { name: string; when?: unknown; unless?: unknown }): string {
   return b.link(id, link as never, label, appearance, {
     name: opts.name,
@@ -212,6 +219,12 @@ export function action(b: ContentBuilder, id: string, link: unknown, label: stri
     styles: { base: { customCss: 'justify-content: center' }, phone: { customCss: 'width: 100%' } }
   } as never);
 }
+
+/**
+ * For a placed info.panel that carries an entry page's next step (a programme's, a role's or an age group's practical
+ * panel, right under its opening): its action across the column on a phone, as an opening's and a hero's step is.
+ */
+export const STEP_ACROSS_ON_PHONE = { action: { phone: { customCss: 'width: 100%; justify-content: center' } } };
 
 /**
  * The picture and the text, at reading width on the title's start edge; nothing at all when the entry has neither.
@@ -239,12 +252,24 @@ export function entryBody(b: ContentBuilder, details?: { heading: string; facts:
 }
 
 /**
+ * How wide the cards that close an entry's page run, to match the column above them: `content`, the page's content
+ * width; `reading`, the reading width on the content width's start edge (the body above is a reading column there);
+ * `centred`, the reading width centred (a page set in one centred column).
+ */
+export type EndWidth = 'content' | 'reading' | 'centred';
+
+/** The box the closing cards sit in, inside the content width, at the measure `width` names. */
+const endMeasure = (width: EndWidth): Record<string, unknown> =>
+  width === 'content' ? {} : { maxWidth: tok('container.reading'), ...(width === 'centred' ? { marginInline: 'auto' } : {}) };
+
+/**
  * The neighbouring entries as two ruled cards, each one link: a small label over the entry's title. The Builder lists
  * a collection newest first by entry date, so the entry before this one (`prevEntry`) is the newer one. `labels` names
  * them in the reader's terms; with `byTime`, where an entry's date is the day it happens, the earlier one comes first,
- * as on a calendar. The cards fill from the start edge, so a lone one stays on the reading edge.
+ * as on a calendar. The cards fill from the start edge, so a lone one stays on the reading edge. `width` matches the
+ * column above: two cards share it and a lone one fills it.
  */
-export function entryNeighbours(b: ContentBuilder, labels: { newer: string; older: string }, byTime = false): string {
+export function entryNeighbours(b: ContentBuilder, labels: { newer: string; older: string }, byTime = false, width: EndWidth = 'content'): string {
   const card = (key: 'prev' | 'next') => {
     const field = key === 'prev' ? 'prevEntry' : 'nextEntry';
     const words = key === 'prev' ? labels.newer : labels.older;
@@ -275,31 +300,32 @@ export function entryNeighbours(b: ContentBuilder, labels: { newer: string; olde
     );
   };
   return b.el('neighbours', 'nav', { name: 'Other entries', ariaLabel: { $entry: 'entryNavLabel' } as never, collapseEmpty: true, styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-    b.el(
-      'neighbours-row',
-      'div',
-      {
-        name: 'Links',
-        collapseEmpty: true,
-        styles: {
-          // Two side by side; an entry with one neighbour (the first or last, or a collection of two) gives it the row.
-          base: { ...CONTENT, customCss: 'display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--so-space-md)' },
-          phone: { customCss: 'grid-template-columns: minmax(0, 1fr)' }
-        }
-      },
-      // In the order they show, so the keyboard meets them as the eye does.
-      byTime ? [card('next'), card('prev')] : [card('prev'), card('next')]
-    )
+    b.el('neighbours-width', 'div', { name: 'Width', collapseEmpty: true, styles: { base: { ...CONTENT } } }, [
+      b.el(
+        'neighbours-row',
+        'div',
+        {
+          name: 'Links',
+          collapseEmpty: true,
+          styles: {
+            // Two side by side; an entry with one neighbour (the first or last, or a collection of two) gives it the row.
+            base: { width: 'fill', ...endMeasure(width), customCss: 'display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--so-space-md)' },
+            phone: { customCss: 'grid-template-columns: minmax(0, 1fr)' }
+          }
+        },
+        // In the order they show, so the keyboard meets them as the eye does.
+        byTime ? [card('next'), card('prev')] : [card('prev'), card('next')]
+      )
+    ])
   ]);
 }
 
 /**
  * In place of neighbours: one ruled card back to the whole list, for a collection whose own order is not the reader's.
- * `width` matches the column above it: the content width, or the reading width of a page set in one column.
+ * `width` matches the column above it, as the neighbours' does.
  */
-export function entryReturn(b: ContentBuilder, label: string, title: string, link: unknown, width: 'content' | 'reading' = 'content'): string {
-  // A reading-width card still starts on the page's start edge, under the reading column above it.
-  const measure: Record<string, ReturnType<typeof tok>> = width === 'reading' ? { maxWidth: tok('container.reading') } : {};
+export function entryReturn(b: ContentBuilder, label: string, title: string, link: unknown, width: EndWidth = 'content'): string {
+  const measure = endMeasure(width);
   return b.el('return', 'nav', { name: 'Back to the list', ariaLabel: title, styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
     b.el('return-width', 'div', { name: 'Width', styles: { base: { ...CONTENT } } }, [
       b.el(
@@ -335,8 +361,9 @@ export function entryReturn(b: ContentBuilder, label: string, title: string, lin
  * An index of dated entries as one ruled list: a row per entry the archive page lists, the rail (built by the caller
  * from `{ $item }` bindings) on the start side and the entry beside it. The rail is wide enough for a written-out
  * date and time on one line. On a phone the rail and entry give their parts to the row, which wraps them as words:
- * a part the caller gives a line of its own (`phoneOrder(n, true)`) takes the whole width, the rest (a track, a room
- * and length) share a line, and the order puts the date first and the title straight after it.
+ * a part the caller gives a line of its own (`phoneOrder(n, true)`) takes the whole width, the rest share a line. The
+ * order is the theme's card order with the date before it (`ROW`): date, label, title, people, place or length,
+ * summary, then any closing line.
  */
 export function agendaList(b: ContentBuilder, opts: { name: string; rail: string[]; entry: string[]; railWidth?: string }): string {
   // Hidden with its padding while the archive lists nothing, so an empty index ends on its empty note, not a bare rule.
@@ -348,7 +375,9 @@ export function agendaList(b: ContentBuilder, opts: { name: string; rail: string
 /**
  * The agenda's ruled panel alone, for a page that sets it in a section of its own: the rows of `source` (the archive
  * page's entries, or a collection query's: the next few events on a home page), each with its rail and entry. `prefix`
- * keeps the panel's node IDs apart from the rest of the page's. `empty` is what a query's list says while it finds none.
+ * keeps the panel's node IDs apart from the rest of the page's. `empty` is what a query's list says while it finds
+ * none: a calm sentence in the muted lead at the reading width, as an index's empty note is, in place of the panel
+ * (the panel's hairlines are its border colour showing between rows, so a message inside it would sit on a grey bar).
  */
 export function agendaPanel(
   b: ContentBuilder,
@@ -377,14 +406,14 @@ export function agendaPanel(
   );
   const loop = b.repeat(`${p}rows`, 'unused', [row], { name: `${opts.name} on this page` });
   const source = opts.source as Record<string, unknown>;
-  (b.nodes[loop] as unknown as { list: unknown }).list = opts.empty ? { ...source, empty: opts.empty } : source;
-  return b.el(
+  (b.nodes[loop] as unknown as { list: unknown }).list = source;
+  const panel = b.el(
     `${p}list-panel`,
     'ol',
     {
       name: opts.name,
-      // With no rows (and no message of its own to show) the panel would collapse to its border alone: hide it.
-      ...(opts.empty ? {} : { collapseEmpty: true }),
+      // With no rows the panel would collapse to its border alone: hide it.
+      collapseEmpty: true,
       styles: {
         base: {
           ...CONTENT,
@@ -400,6 +429,16 @@ export function agendaPanel(
     },
     [loop]
   );
+  const query = source.$query as Record<string, unknown> | undefined;
+  if (!opts.empty || !query) return panel;
+  // Only a query's loop can say it found nothing, so the sentence is a loop of its own over the same entries (at most
+  // one, with no rows to draw): it shows nothing while the panel lists any and the sentence while it lists none.
+  const none = `${p}none-loop`;
+  (b.nodes as Record<string, unknown>)[none] = { id: none, kind: 'repeat', name: 'When there are none', list: { $query: { ...query, limit: 1 }, empty: opts.empty }, children: [] };
+  return b.el(`${p}list-group`, 'div', { name: `${opts.name} or the sentence when there are none`, styles: { base: { ...CONTENT, layout: 'stack' } } }, [
+    panel,
+    b.el(`${p}none`, 'div', { name: 'When there are none', collapseEmpty: true, styles: { base: { layout: 'stack', maxWidth: tok('container.reading'), textStyle: tok('text.lead'), color: tok('color.muted') } } }, [none])
+  ]);
 }
 
 /** An index's opening under the page's own heading (which the Builder draws): a line of introduction and, optionally, routes. */
@@ -412,7 +451,13 @@ export function agendaIntro(b: ContentBuilder, text: string, routes: string[] = 
   ]);
 }
 
-/** A row's part on a phone: its place in the row (the date first, the title next), on a line of its own or not. */
+/**
+ * A dated row's parts in their phone order: the date first, then the small label over the title as on every card of
+ * the theme, the people, the place or length, the summary, and a closing line (how to take part).
+ */
+export const ROW = { date: 1, label: 2, title: 3, people: 4, place: 5, summary: 6, closing: 7 } as const;
+
+/** A row's part on a phone: its place in the row (`ROW`), on a line of its own or not. */
 export const phoneOrder = (n: number, line = false) => ({ phone: { customCss: `order: ${n}${line ? '; flex: 1 1 100%' : ''}` } });
 
 
@@ -420,7 +465,7 @@ export const phoneOrder = (n: number, line = false) => ({ phone: { customCss: `o
  * A title that is its entry's link, at a row heading's level, so the list can be navigated by headings. The anchor's
  * touch area is the 44px the house asks for (base.css pads a heading's only link).
  */
-export function linkedTitle(b: ContentBuilder, id: string, order = 2, level: 'h2' | 'h3' = 'h2'): string {
+export function linkedTitle(b: ContentBuilder, id: string, order: number = ROW.title, level: 'h2' | 'h3' = 'h2'): string {
   const title = b.text(id, level, { $item: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' }, ...phoneOrder(order, true) } });
   (b.nodes[title] as unknown as { link: unknown }).link = { $item: 'entryLink' };
   return title;

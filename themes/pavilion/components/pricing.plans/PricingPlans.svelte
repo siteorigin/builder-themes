@@ -80,7 +80,8 @@
 							{#if has(plan.priceNote)}<span data-so-text={so_text?.('plans.priceNote', plan.id)} class="pricing__price-note">{plan.priceNote}</span>{/if}
 						</p>
 						{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="pricing__features" />{/if}
-						{#if has(plan.actionLabel)}
+						<!-- An action shows only with both its words and somewhere to go: a label whose link was cleared is left out. -->
+						{#if has(plan.actionLabel) && has(plan.actionLink)}
 							<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['pricing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
 						{/if}
 					</li>

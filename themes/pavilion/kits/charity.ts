@@ -465,7 +465,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
               }
             ]
           },
-          { variant: { layout: 'rows' } }
+          { variant: { tone: 'muted', layout: 'rows' } }
         ),
         b.place(
           'info.panel',
@@ -760,7 +760,7 @@ export const CHARITY_KIT: SiteKit = siteKit(
             actionLabel: '',
             actionLink: NO_LINK
           },
-          { variant: { layout: 'stacked' } }
+          { variant: { layout: 'beside' } }
         )
       ])
     ],

@@ -27,6 +27,7 @@
 		variant_layout = 'default',
 		variant_frame = 'window',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -36,8 +37,17 @@
 	} = $props();
 
 	const pictured = $derived(!!image?.src);
+	/** An action shows only with both its words and somewhere to go: a label whose link was cleared is left out. */
+	const hasPrimary = $derived(has(primaryLabel) && has(primaryLink));
+	const hasSecondary = $derived(has(secondaryLabel) && has(secondaryLink));
+	const hasActions = $derived(hasPrimary || hasSecondary);
+	const hasTitle = $derived(has(eyebrow) || has(heading));
+	const hasCopy = $derived(has(lead) || hasActions);
+	/** A hero with nothing in it is left off the published page; the editor still shows it, to be filled. */
+	const shown = $derived(hasTitle || hasCopy || pictured || !!so_editing);
 </script>
 
+{#if shown}
 <section
 	class={[
 		'hero',
@@ -51,9 +61,9 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['hero__container', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel)}
+		{#if hasTitle || hasCopy}
 			<div class={['hero__intro', so_o?.content]}>
-				{#if has(eyebrow) || has(heading)}
+				{#if hasTitle}
 					<div class={['hero__title', so_o?.title]}>
 						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 						{#if has(heading)}
@@ -66,15 +76,15 @@
 						{/if}
 					</div>
 				{/if}
-				{#if has(lead) || has(primaryLabel) || has(secondaryLabel)}
+				{#if hasCopy}
 					<div class={['hero__copy', so_o?.copy]}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-						{#if has(primaryLabel) || has(secondaryLabel)}
+						{#if hasActions}
 							<div class={['hero__actions', so_o?.actions]}>
-								{#if has(primaryLabel)}
+								{#if hasPrimary}
 									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
 								{/if}
-								{#if has(secondaryLabel)}
+								{#if hasSecondary}
 									<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="plain" class={['hero__action', 'hero__route', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
 								{/if}
 							</div>
@@ -96,6 +106,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.hero {
@@ -266,13 +277,14 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 	}
 
-	/* The Image part: its ratio belongs to the view it shows (a wide screen, 16:9, by default), filling the frame's width;
-	   inside the window frame its top corners are square under the title row, the bottom ones nested in the frame's. */
+	/* The Image part: a wide screen's shape, 16:9, filling the frame's width. The whole view fits inside it, never
+	   cropped, so a tall page (a timetable, a form) keeps every row, on the panel's own surface either side; inside
+	   the window frame its top corners are square under the title row, the bottom ones nested in the frame's. */
 	:where(.hero__frame) :global(.hero__media) {
 		width: 100%;
 		height: auto;
 		aspect-ratio: 16 / 9;
-		object-fit: cover;
+		object-fit: contain;
 		border-radius: calc(var(--so-radius-md) - 1px);
 	}
 	:where(.hero--frame-window .hero__frame) :global(.hero__media) {
@@ -287,6 +299,8 @@
 	:where(.hero--frame-plain .hero__frame) :global(.hero__media) {
 		border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
 		border-radius: var(--so-radius-md);
+		/* A faint panel behind a picture that does not fill the shape, so the space beside it reads as the frame. */
+		background: color-mix(in srgb, currentColor 4%, transparent);
 	}
 
 	.hero__caption {

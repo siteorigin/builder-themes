@@ -91,5 +91,26 @@
 			"heading": "What is on",
 			"count": 1
 		}
+	},
+	"four-columns-five": {
+		"props": {
+			"heading": "5 posts in four columns",
+			"count": 5,
+			"columns": "4"
+		}
+	},
+	"four-columns-six": {
+		"props": {
+			"heading": "6 posts in four columns",
+			"count": 6,
+			"columns": "4"
+		}
+	},
+	"four-columns-seven": {
+		"props": {
+			"heading": "7 posts in four columns",
+			"count": 7,
+			"columns": "4"
+		}
 	}
 }
