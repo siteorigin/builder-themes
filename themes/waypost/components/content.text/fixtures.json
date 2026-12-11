@@ -55,6 +55,13 @@
 			"heading": ""
 		}
 	},
+	"nothing": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"body": []
+		}
+	},
 	"rich": {
 		"props": {
 			"body": [

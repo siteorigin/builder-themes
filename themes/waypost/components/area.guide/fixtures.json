@@ -619,5 +619,21 @@
 		"variants": {
 			"layout": "columns"
 		}
+	},
+	"no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"nothing": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"note": ""
+		}
 	}
 }

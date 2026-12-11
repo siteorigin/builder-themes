@@ -230,5 +230,15 @@
 			"mapNote": "The address and directions are written out above: no map is needed to read them.",
 			"caption": "The house from the river bridge."
 		}
+	},
+	"nothing": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"address": "",
+			"items": [],
+			"mapNote": ""
+		}
 	}
 }

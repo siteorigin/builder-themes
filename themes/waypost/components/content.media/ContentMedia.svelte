@@ -250,6 +250,16 @@
 		min-height: 2.75rem;
 	}
 
+	/* Stacked, the copy runs the picture's width: the text to a reading measure, the points and their rules across. */
+	@media (max-width: 1023px) {
+		:where(.media__content) :global(.media__body) {
+			max-width: 40em;
+		}
+		.media__points {
+			max-width: none;
+		}
+	}
+
 	@media (min-width: 1024px) {
 		.media__inner {
 			--media-columns: max(2, var(--so-grid-columns));

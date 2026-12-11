@@ -57,8 +57,14 @@ const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta, .facts--lay
  * choice is the one a reader of the inspector sees, so it is the one that holds.
  */
 const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-default')}), [class*='--height-']:not(${ends('--height-default')}))`;
+/**
+ * A statement or figure notice is a slim band with little padding of its own, so the section after it keeps its full
+ * padding rather than starting a hairline under it. A decision line is the detail page's foot of the facts, and the
+ * pictures after it stay close.
+ */
+const SLIM = `.notice:not(.notice--emphasis-decision)`;
 const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
-  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
+  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}, ${SLIM}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
 
 /**
@@ -247,6 +253,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-viewer__step { flex: none; }
 /* Previous sits at the start of the row: right to left, its arrow and Next's point the other way. */
 .so-viewer__step:dir(rtl) svg { transform: scaleX(-1); }
+/* An entry page's previous and next arrows point the way the entry lies, so they turn round on a right-to-left page. */
+.so-entry-nav .so-icon:dir(rtl) { transform: scaleX(-1); }
 .so-viewer__count { min-width: clamp(0px, calc(100% - 2 * (var(--so-viewer-control) + var(--so-viewer-nav-gap))), 4.5em); text-align: center; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 @media (min-width: 768px) { .so-viewer { padding: min(1.5rem, 24px); } }
 
@@ -254,7 +262,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-carousel__status { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 .so-carousel__step {
   display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border-radius: var(--so-radius-sm);
-  border: 1px solid color-mix(in srgb, currentColor 28%, transparent); background: none; color: var(--so-surface-ink, currentColor);
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent); background: none; color: var(--so-surface-ink, currentColor);
   transition: border-color 160ms ease, background-color 160ms ease;
 }
 .so-carousel__step:not([aria-disabled='true']):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent); }
@@ -264,7 +272,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: var(--so-space-lg); }
 .so-filter__pill {
   display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.35em 1.1em; border-radius: var(--so-radius-sm);
-  border: 1px solid color-mix(in srgb, currentColor 28%, transparent); background: none; color: inherit; font: inherit;
+  border: 1px solid color-mix(in srgb, currentColor 55%, transparent); background: none; color: inherit; font: inherit;
   font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); cursor: pointer;
   transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
 }
@@ -394,11 +402,11 @@ ${ALL_PANELS(':root:not(.so-js)')}
   details > summary :is([class$='__toggle-icon'], [class*='__toggle-icon ']) { display: none; }
   /* Controls and ways around the site that only work on screen: submit and reset buttons (a button whose label is
      content, such as an address it copies, stays), the skip link, the menu button and phone menu, the header's search
-     link, an entry's links to the entries beside it, and the contact form's actions and service messages. Components'
+     link and action, an entry's links to the entries beside it, and the contact form's actions and service messages. Components'
      own (scoped) styles show some of them, hence !important, and a placement's styles for a code component are
      important too, hence the weight of an id no element has (":not(#so-print)"). */
   :is(:is(button, input):is([type='submit'], [type='reset']), form button:not([type]),
-  .so-skip-link, .so-header__menu, .so-header__toggle, .so-header__nav, .so-header__search, .so-entry-nav, .so-form__actions, .so-form__messages, .so-form__trap, .so-viewer):not(#so-print) { display: none !important; }
+  .so-skip-link, .so-header__menu, .so-header__toggle, .so-header__nav, .so-header__cta, .so-header__search, .so-entry-nav, .so-form__actions, .so-form__messages, .so-form__trap, .so-viewer):not(#so-print) { display: none !important; }
   .so-action--image::before, .so-action--image::after { display: none; }
   .so-header:not(#so-print) { position: static !important; }
   /* A component's tabs print every panel (the generated rule hiding the others applies on screen only), each under
@@ -469,6 +477,11 @@ ${ALL_PANELS()}
    top edge. Neighbours on different tones, a section whose ground or padding the page has restyled, and one whose
    author chose its spacing, keep both paddings. */
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+
+/* A detail page's facts and the decision line after them (status, price, the action) are one reading: the band closes
+   up to the line, so the price and the action sit with the facts that support them. A band the page restyled keeps
+   its own padding. */
+section.facts:not([class*='so-o-'], .facts--layout-overlap):has(+ section.notice--emphasis-decision) { padding-block-end: var(--so-space-md); }
 `;
 
 /** Waypost base stylesheet: reset, document defaults and shared primitive styles. */

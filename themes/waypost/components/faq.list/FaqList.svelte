@@ -20,6 +20,7 @@
 		structuredData = true,
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -29,41 +30,62 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const hasItems = $derived(has(items));
 </script>
 
-<section
-	class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class={['faq__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['faq__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="faq__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['faq__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['faq__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if has(items)}
-			<div class={['faq__list', so_o?.list]}>
-				{#each items as item (item.id)}
-					<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
-						<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
-							<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
-							<span class="faq__mark" aria-hidden="true"></span>
-						</summary>
-						<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
-							<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
-						</div>
-					</details>
-				{/each}
-			</div>
-		{/if}
-	</div>
-</section>
+{#if hasIntro || hasItems || so_editing}
+	<section
+		class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class={['faq__inner', so_o?.container]}>
+			{#if hasIntro}
+				<div class={['faq__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="faq__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['faq__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['faq__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if hasItems}
+				<div class={['faq__list', so_o?.list]}>
+					{#each items as item (item.id)}
+						<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
+							<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
+								<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
+								<span class="faq__mark" aria-hidden="true"></span>
+							</summary>
+							<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+								<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+							</div>
+						</details>
+					{/each}
+				</div>
+			{:else if !hasIntro}
+				<!-- In Edit only: a section with nothing in it yet keeps a place to click, so questions can be added. -->
+				<p class="faq__empty">Add a heading or questions to show this section.</p>
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
+	/* In Edit only, a section with nothing in it yet: a quiet place to click. */
+	.faq__empty {
+		margin: 0;
+		flex: 1 1 auto;
+		padding: var(--so-space-xl);
+		border: 1px dashed var(--faq-rule);
+		color: var(--so-color-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-align: center;
+	}
+	:where(.faq--tone-inverse) .faq__empty {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 76%, var(--so-color-inverse));
+	}
 	.faq {
 		--faq-rule: var(--so-color-border);
 		padding-block: var(--so-space-section);

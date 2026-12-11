@@ -2,8 +2,11 @@
 	/**
 	 * Waypost's header: an optional notice with its link, then the brand (the logo, the site name in the display face, an
 	 * optional line of place under it) leading home, an optional link to the site's search page, the button that opens
-	 * the menu, and the navigation: the site's links, each link marked to show under the one above in the submenu of
-	 * the nearest top-level link, and one action, which stays beside the menu button on a phone.
+	 * the menu, the navigation (the site's links, each link marked to show under the one above in the submenu of the
+	 * nearest top-level link), and one action, which follows the links on a wide screen and stays in the bar, before the
+	 * menu button, where the links fold into the menu. The action takes the place in the page that it has on the screen,
+	 * so the bar is read and tabbed through in the order it is drawn: after the links on a wide bar, and where they fold
+	 * away before the menu button, whose open menu then follows it.
 	 *
 	 * It keeps the behaviour the Builder and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
 	 * whose open attribute is its only state, and choosing a link, Escape, or a press or focus outside the header closes
@@ -16,7 +19,7 @@
 	 * classes are hooks: the Builder's header script, the Light/Dark switch and Cart button it puts before the menu
 	 * button in .so-header__inner, and the theme's print and scroll rules read them.
 	 */
-	import { onMount, tick } from 'svelte';
+	import { onMount, tick, untrack } from 'svelte';
 	import { afterNavigate, beforeNavigate } from '$app/navigation';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
@@ -96,6 +99,8 @@
 	// logo shown alone names the link by its own alternative text.
 	const name = $derived(typeof siteName === 'string' ? siteName.trim() : '');
 	const nameShown = $derived(!!name && (showSiteName || !logo?.src));
+	// A name too long for one line on a phone takes a smaller size there, so a header that gives it a row of its own stays short.
+	const nameLong = $derived(nameShown && name.length > 24);
 	const logoAlt = $derived(logo?.src && !logo.decorative && typeof logo.alt === 'string' ? logo.alt.trim() : '');
 
 	// The notice's words show it, so clearing them removes it; its link follows once it has a label and somewhere to go.
@@ -105,8 +110,26 @@
 	// On the page it leads to, the action is marked as the current page and quietened to an outline with the current bar:
 	// a filled button that only reloads the page would still ask to be pressed.
 	const ctaHere = $derived(ctaShown && isCurrent(ctaLink));
-	// Only a header with links or an action has a menu: a button that opens nothing is left out.
-	const hasMenu = $derived(groups.length > 0 || ctaShown);
+	// Only a header with links has a menu: a button that would open nothing is left out, and the action stays in the bar.
+	const hasMenu = $derived(groups.length > 0);
+	// Whether the links fold into the menu at this width: below 1100px, and wherever the bar cannot fit them (barFits,
+	// below). Until the script starts the page is drawn for a wide window, where the action follows the links.
+	let narrow = $state(false);
+	$effect(() => {
+		const win = header?.ownerDocument.defaultView;
+		if (!win) return;
+		const query = win.matchMedia('(max-width: 1099.98px)');
+		const update = () => {
+			const held = heldFocus();
+			narrow = query.matches;
+			// A bar wide enough for its links has no menu, so one left open closes rather than opening again at the next fold.
+			if (!narrow && barFits) closeMenu();
+			if (held) keepFocus(held);
+		};
+		untrack(update);
+		query.addEventListener('change', update);
+		return () => query.removeEventListener('change', update);
+	});
 	// The bar from 1100px needs room for the brand, every link and the action on one line. The words are measured by their
 	// length (Inter at its label size, Playfair for the name), so a long name or many links fold into the menu at every
 	// width instead of overflowing: nothing is measured in the browser, so the first paint is the one that stays.
@@ -116,6 +139,50 @@
 		const brand = (logo?.src ? 160 : 0) + (nameShown ? Math.max(name.length * 13.5, String(descriptor ?? '').length * 9.4) : 0) + 33 + 64;
 		return brand + links + action + (showSearch === true ? 76 : 0) <= 1010;
 	});
+	// Where the links fold into the menu, the action is drawn before the menu button, so it comes before it in the page
+	// too, and the open menu follows the button that opened it; on a wide bar it follows the links. Only its place in the
+	// page changes: the styles draw it in the same place either way.
+	const actionFirst = $derived(hasMenu && (narrow || !barFits));
+
+	// What last took focus in the header, until focus or a press goes elsewhere on the page. The browser can drop focus
+	// from a control that a resize hides before the change of width is reported, so it is remembered here.
+	let lastFocus = null;
+
+	/** What has focus in the header, or had it until the browser dropped it, if anything. */
+	function heldFocus() {
+		const doc = header?.ownerDocument;
+		const active = doc?.activeElement;
+		if (active && active !== doc.body) return header.contains(active) ? active : null;
+		return lastFocus && header.contains(lastFocus) ? lastFocus : null;
+	}
+
+	/**
+	 * When the window crosses the fold (a resize, a zoom), the action moves to its other place in the page and the
+	 * links fold into the menu or out of it. Focus stays with the visitor: on the action in its new place, on what had
+	 * it while that is still shown, and otherwise on what stands for it now: the menu button for a link folded into
+	 * the closed menu, the brand for the menu button of a bar that no longer has one.
+	 */
+	async function keepFocus(held) {
+		const wasAction = held.matches('.so-header__cta');
+		const inNav = !!nav?.contains(held);
+		// A link in a submenu that the change folds away is stood for by that submenu's button, where the bar shows it.
+		const subButton = held.closest('.so-header__group')?.querySelector('.so-header__sub-toggle');
+		// The phone menu closing on the full bar reports it after this change, so the submenu is settled here, before
+		// focus is placed: the one that holds focus stays open on the bar, under its link.
+		const sub = held.closest('.so-header__sub');
+		if (sub && !actionFirst) openSub = groups[+sub.id.slice(7)]?.item.id ?? openSub;
+		await tick();
+		// Focus the visitor has moved on in the meantime is left where it is.
+		const doc = header?.ownerDocument;
+		if (!doc || (doc.activeElement !== held && doc.activeElement !== doc.body)) return;
+		let next = null;
+		if (wasAction && !held.isConnected) next = header.querySelector('.so-header__cta');
+		else if (held.isConnected && shown(held)) next = doc.activeElement === held ? null : held;
+		else if (subButton && shown(subButton)) next = subButton;
+		else if (inNav && toggle && shown(toggle)) next = toggle;
+		else next = header.querySelector('.so-header__brand');
+		next?.focus({ preventScroll: true });
+	}
 
 	// The search link shows only while the site has a search page to lead to, and is marked as the current page there.
 	const searchRoute = $derived(showSearch === true ? searchPage() : null);
@@ -131,9 +198,12 @@
 		openSub = null;
 	}
 
-	// Opening or closing the phone menu folds any open submenu away, unless focus is already inside the navigation.
+	// Opening or closing the phone menu folds any open submenu away, unless focus is already inside the navigation and
+	// the navigation stays shown: the menu opening, or closing because the window has widened to the full bar, where a
+	// submenu holding focus stays open under its link.
 	function onMenuToggle() {
-		if (!menu?.open || !nav?.contains(nav.ownerDocument.activeElement)) openSub = null;
+		const focusIn = !!nav?.contains(nav.ownerDocument.activeElement);
+		if (!focusIn || (!menu?.open && actionFirst)) openSub = null;
 	}
 
 	// Arriving on another page closes any open submenu.
@@ -216,11 +286,13 @@
 	function onPointerdown(event) {
 		if (openSub !== null && !subToggle(openSub)?.closest('li')?.contains(event.target)) openSub = null;
 		if (menu?.open && header && !header.contains(event.target)) closeMenu();
+		if (!header?.contains(event.target)) lastFocus = null;
 	}
 
 	// Focus that leaves the header closes the phone menu; moving between its button and its links keeps it open.
 	function onFocusin(event) {
 		if (menu?.open && header && !header.contains(event.target)) closeMenu();
+		lastFocus = header?.contains(event.target) ? event.target : null;
 	}
 
 	/**
@@ -365,7 +437,7 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', !barFits && 'so-header--menu', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', !barFits && 'so-header--menu', nameLong && 'so-header--long-name', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<p class="so-header__notice">
 			<span data-so-text={so_text?.('notice')}>{noticeText}</span>
@@ -396,6 +468,7 @@
 				<span class="so-visually-hidden" lang={textLang('searchLink')}>{text().searchLink}</span>
 			</a>
 		{/if}
+		{#if ctaShown && actionFirst}{@render action()}{/if}
 		{#if hasMenu}
 			<!-- The browser says whether the menu is expanded, so the button's name stays the same either way. -->
 			<details class="so-header__menu" hidden bind:this={menu} ontoggle={onMenuToggle}>
@@ -404,56 +477,56 @@
 			<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
 			<nav id="so-site-nav" class="so-header__nav" aria-labelledby={navNameId} bind:this={nav}>
 				<span id={navNameId} hidden lang={textLang('mainNav')}>{text().mainNav}</span>
-				{#if groups.length}
-					<ul class="so-header__list">
-						{#each groups as { item, children } (item.id)}
-							{#if children.length}
-								<!-- A link with others under it keeps going to its own page; the button beside it shows and hides them. -->
-								<li
-									class={['so-header__item', 'so-header__group', (marked(item.link) || children.some((c) => marked(c.link))) && 'so-header__item--current']}
-									onfocusout={(e) => onGroupFocusout(e, item.id)}
+				<ul class="so-header__list">
+					{#each groups as { item, children } (item.id)}
+						{#if children.length}
+							<!-- A link with others under it keeps going to its own page; the button beside it shows and hides them. -->
+							<li
+								class={['so-header__item', 'so-header__group', (marked(item.link) || children.some((c) => marked(c.link))) && 'so-header__item--current']}
+								onfocusout={(e) => onGroupFocusout(e, item.id)}
+							>
+								{@render menuLink(item)}
+								<button
+									type="button"
+									class="so-header__sub-toggle"
+									hidden={!live}
+									aria-expanded={live ? openSub === item.id : undefined}
+									aria-controls={subId(item.id)}
+									onclick={() => (openSub = openSub === item.id ? null : item.id)}
+									onkeydown={(e) => onSubToggleKeydown(e, item.id)}
 								>
-									{@render menuLink(item)}
-									<button
-										type="button"
-										class="so-header__sub-toggle"
-										hidden={!live}
-										aria-expanded={live ? openSub === item.id : undefined}
-										aria-controls={subId(item.id)}
-										onclick={() => (openSub = openSub === item.id ? null : item.id)}
-										onkeydown={(e) => onSubToggleKeydown(e, item.id)}
-									>
-										<SoIcon name="chevron-down" class="so-header__sub-icon" />
-										<!-- The link's own name keeps the page's language; the words around it may be English. -->
-										<span class="so-visually-hidden">{#each fillParts(text().submenu, { link: item.label }) as part}{#if part.name || !textLang('submenu')}{part.text}{:else}<span lang={textLang('submenu')}>{part.text}</span>{/if}{/each}</span>
-									</button>
-									<ul id={subId(item.id)} class="so-header__sub" hidden={live ? openSub !== item.id : undefined} inert={live ? openSub !== item.id : undefined}>
-										{#each children as child (child.id)}
-											<li class={['so-header__item', marked(child.link) && 'so-header__item--current']}>{@render menuLink(child)}</li>
-										{/each}
-									</ul>
-								</li>
-							{:else}
-								<li class={['so-header__item', marked(item.link) && 'so-header__item--current']}>{@render menuLink(item)}</li>
-							{/if}
-						{/each}
-					</ul>
-				{/if}
-				{#if ctaShown}
-					<SoLink
-						data-so-text={so_text?.('ctaLabel')}
-						link={ctaLink}
-						appearance={ctaStyle === 'secondary' || ctaHere ? 'secondary' : 'primary'}
-						aria-current={ctaHere ? 'page' : undefined}
-						data-siteorigin-event={ctaLink.event}
-						onclick={chose}
-						class={['so-header__cta', so_o?.action]}>{ctaLabel}</SoLink
-					>
-				{/if}
+									<SoIcon name="chevron-down" class="so-header__sub-icon" />
+									<!-- The link's own name keeps the page's language; the words around it may be English. -->
+									<span class="so-visually-hidden">{#each fillParts(text().submenu, { link: item.label }) as part}{#if part.name || !textLang('submenu')}{part.text}{:else}<span lang={textLang('submenu')}>{part.text}</span>{/if}{/each}</span>
+								</button>
+								<ul id={subId(item.id)} class="so-header__sub" hidden={live ? openSub !== item.id : undefined} inert={live ? openSub !== item.id : undefined}>
+									{#each children as child (child.id)}
+										<li class={['so-header__item', marked(child.link) && 'so-header__item--current']}>{@render menuLink(child)}</li>
+									{/each}
+								</ul>
+							</li>
+						{:else}
+							<li class={['so-header__item', marked(item.link) && 'so-header__item--current']}>{@render menuLink(item)}</li>
+						{/if}
+					{/each}
+				</ul>
 			</nav>
 		{/if}
+		{#if ctaShown && !actionFirst}{@render action()}{/if}
 	</div>
 </header>
+
+{#snippet action()}
+	<SoLink
+		data-so-text={so_text?.('ctaLabel')}
+		link={ctaLink}
+		appearance={ctaStyle === 'secondary' || ctaHere ? 'secondary' : 'primary'}
+		aria-current={ctaHere ? 'page' : undefined}
+		data-siteorigin-event={ctaLink.event}
+		onclick={chose}
+		class={['so-header__cta', so_o?.action]}>{ctaLabel}</SoLink
+	>
+{/snippet}
 
 <!-- A link with nowhere to go yet shows its words alone, and a submenu under it still opens from its button. -->
 {#snippet menuLink(item)}
@@ -522,8 +595,15 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* The notice: a sand strip above the bar, its words and link on the content edge. It scrolls away with the page. */
+	/* The notice: a sand strip above the bar, its words and link on the content edge. It scrolls away with the page. It is
+	   a light ground under any header, so it takes back the light ground's colours from a dark header: its link and its
+	   focus ring are drawn in the theme's own, never the pale ink of the bar below. */
 	.so-header__notice {
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
 		padding-block: var(--so-space-xs);
 		padding-inline: var(--so-header-edge);
 		background: var(--so-color-sand, var(--so-color-surface-alt));
@@ -729,49 +809,98 @@
 		font-weight: var(--so-text-button-weight);
 	}
 
-	/* The action: one filled button, beside the menu button on a phone. */
-	:where(.so-header__nav) :global(.so-header__cta) {
+	/* The action: one filled button, after the links, and beside the menu button where they fold away. */
+	:where(.so-header__inner) :global(.so-header__cta) {
 		min-width: 0;
 		min-height: 44px;
 		padding-inline: 0.9em;
 		font-size: calc(var(--so-text-button-size) * 0.88);
 	}
 	/* The action on its own page: the outline, with the current page's bar along its foot. */
-	:where(.so-header__nav) :global(.so-header__cta:where([aria-current='page'])) {
+	:where(.so-header__inner) :global(.so-header__cta:where([aria-current='page'])) {
 		box-shadow: inset 0 -2px 0 var(--so-header-mark);
 	}
 
-	/* On a phone the place line gives its room to the action. */
+	/*
+	 * On a phone the place line gives its room to the action. A long name keeps to two balanced lines (the link keeps its
+	 * whole text as its name), and when the name, the action and the menu button cannot share one row, the name takes a
+	 * row of its own above them, so the action keeps to one line (on the narrowest phones it wraps, balanced). The row
+	 * is laid from the end edge (the menu button, the action, then the rest) and wraps upwards, so the name is what moves
+	 * and the menu button never leaves the action. Each takes its order in the page, reversed, so the row still reads
+	 * (and is tabbed through) as the page has it: the brand, the search link, the action, what the Builder puts before the
+	 * menu button (a Light/Dark switch, a cart), and the menu button.
+	 */
 	@media (max-width: 599.98px) {
+		.so-header__inner {
+			flex-flow: row-reverse wrap-reverse;
+			row-gap: var(--so-space-xs);
+		}
+		.so-header__menu {
+			order: -1;
+		}
+		/* Never so wide that the menu button would have to leave it for a row of its own. */
+		:where(.so-header__inner) :global(.so-header__cta) {
+			order: 1;
+			max-width: calc(100% - 44px - var(--so-space-sm));
+		}
+		.so-header__search {
+			order: 2;
+		}
+		.so-header__brand {
+			order: 3;
+		}
 		.so-header__descriptor {
 			display: none;
 		}
+		.so-header__name {
+			display: -webkit-box;
+			overflow: hidden;
+			-webkit-box-orient: vertical;
+			-webkit-line-clamp: 2;
+			line-clamp: 2;
+			overflow-wrap: break-word;
+			text-wrap: balance;
+		}
+		:where(.so-header__inner) :global(.so-header__cta) {
+			text-wrap: balance;
+		}
+		/* A long name, two lines on its own row over the action, a size smaller and close above it. */
+		.so-header__inner:where(.so-header--long-name *) {
+			row-gap: var(--so-space-2xs);
+		}
+		.so-header__name:where(.so-header--long-name *) {
+			font-size: calc(var(--so-text-h3-size) * 0.78);
+		}
 	}
 
-	/* Phone and tablet: the links hang in a panel under the bar when the menu is open. */
+	/* Phone and tablet: the navigation is a panel hanging under the bar while the menu is open, edged in the header's
+	   own hairline, and the action stays in the bar. */
 	@media (max-width: 1099.98px) {
 		.so-header__menu {
 			display: block;
 		}
-		.so-header__list {
+		.so-header__nav {
 			position: absolute;
 			inset-block-start: 100%;
 			inset-inline: 0;
 			display: none;
-			flex-direction: column;
 			max-height: calc(100vh - 100%);
 			max-height: calc(100dvh - 100%);
 			overflow-y: auto;
 			padding-block: var(--so-space-xs) var(--so-space-lg);
 			padding-inline: var(--so-header-edge);
-			border-block-end: 1px solid var(--so-color-border);
 			background: var(--so-header-ground);
-			/* The one shadow the bar allows: the open panel lifts off the page it covers, so its edge never reads as a rule
-			   drawn across the text underneath. */
-			box-shadow: var(--so-shadow-md);
 		}
-		.so-header__list:where(.so-header__menu[open] ~ .so-header__nav *) {
+		/* The open panel has a clear foot: the header's line at full strength, and the overlay's shadow, so it lifts off
+		   the page it covers and its edge never reads as a rule drawn across the text underneath. */
+		.so-header__nav:where(.so-header__menu[open] ~ *) {
+			display: block;
+			border-block-end: 1px solid currentColor;
+			box-shadow: var(--so-shadow-lg);
+		}
+		.so-header__list {
 			display: flex;
+			flex-direction: column;
 		}
 		.so-header__item:where(.so-header__list > *) {
 			border-block-start: 1px solid var(--so-header-line);
@@ -789,8 +918,8 @@
 			letter-spacing: var(--so-text-h3-tracking);
 		}
 		:where(.so-header__list > .so-header__item) > :global(.so-header__link:where([aria-current])) {
-			box-shadow: inset 3px 0 0 var(--so-header-mark);
-			padding-inline-start: var(--so-space-md);
+			border-inline-start: 3px solid var(--so-header-mark);
+			padding-inline-start: calc(var(--so-space-md) - 3px);
 		}
 		.so-header__sub-toggle {
 			width: 3.5rem;
@@ -808,8 +937,8 @@
 			min-height: 48px;
 		}
 		:where(.so-header__sub .so-header__item--current) > :global(.so-header__link) {
-			box-shadow: inset 2px 0 0 var(--so-header-mark);
-			padding-inline-start: var(--so-space-sm);
+			border-inline-start: 2px solid var(--so-header-mark);
+			padding-inline-start: calc(var(--so-space-sm) - 2px);
 		}
 	}
 
@@ -817,23 +946,26 @@
 	:where(.so-header--menu) .so-header__menu {
 			display: block;
 	}
-	:where(.so-header--menu) .so-header__list {
+	:where(.so-header--menu) .so-header__nav {
 			position: absolute;
 			inset-block-start: 100%;
 			inset-inline: 0;
 			display: none;
-			flex-direction: column;
 			max-height: calc(100vh - 100%);
 			max-height: calc(100dvh - 100%);
 			overflow-y: auto;
 			padding-block: var(--so-space-xs) var(--so-space-lg);
 			padding-inline: var(--so-header-edge);
-			border-block-end: 1px solid var(--so-color-border);
 			background: var(--so-header-ground);
-			box-shadow: var(--so-shadow-md);
 	}
-	:where(.so-header--menu) .so-header__list:where(.so-header__menu[open] ~ .so-header__nav *) {
+	:where(.so-header--menu) .so-header__nav:where(.so-header__menu[open] ~ *) {
+			display: block;
+			border-block-end: 1px solid currentColor;
+			box-shadow: var(--so-shadow-lg);
+	}
+	:where(.so-header--menu) .so-header__list {
 			display: flex;
+			flex-direction: column;
 	}
 	:where(.so-header--menu) .so-header__item:where(.so-header__list > *) {
 			border-block-start: 1px solid var(--so-header-line);
@@ -851,8 +983,8 @@
 			letter-spacing: var(--so-text-h3-tracking);
 	}
 	:where(.so-header--menu) :where(.so-header__list > .so-header__item) > :global(.so-header__link:where([aria-current])) {
-			box-shadow: inset 3px 0 0 var(--so-header-mark);
-			padding-inline-start: var(--so-space-md);
+			border-inline-start: 3px solid var(--so-header-mark);
+			padding-inline-start: calc(var(--so-space-md) - 3px);
 	}
 	:where(.so-header--menu) .so-header__sub-toggle {
 			width: 3.5rem;
@@ -870,8 +1002,8 @@
 			min-height: 48px;
 	}
 	:where(.so-header--menu) :where(.so-header__sub .so-header__item--current) > :global(.so-header__link) {
-			box-shadow: inset 2px 0 0 var(--so-header-mark);
-			padding-inline-start: var(--so-space-sm);
+			border-inline-start: 2px solid var(--so-header-mark);
+			padding-inline-start: calc(var(--so-space-sm) - 2px);
 	}
 
 	/* From 1100px: the full bar, unless the links would not fit on one line. */
@@ -900,7 +1032,6 @@
 		.so-header__nav:where(.so-header:not(.so-header--menu) *) {
 			order: 2;
 			align-items: stretch;
-			gap: var(--so-space-lg);
 			margin-inline-start: auto;
 		}
 		.so-header__nav:where(.so-header__search ~ *):where(.so-header:not(.so-header--menu) *) {
@@ -947,8 +1078,13 @@
 			z-index: 1;
 			min-width: 15rem;
 			max-width: 20rem;
+			/* Never past the foot of the window: a long submenu scrolls inside its panel, under the bar and any notice. */
+			max-block-size: calc(100vh - var(--so-header-notice, 0px) - max(var(--so-header-offset, 0px), 5rem) - var(--so-space-lg));
+			max-block-size: calc(100dvh - var(--so-header-notice, 0px) - max(var(--so-header-offset, 0px), 5rem) - var(--so-space-lg));
+			overflow-y: auto;
+			overscroll-behavior: contain;
 			padding-block: var(--so-space-xs);
-			border: 1px solid var(--so-color-border);
+			border: 1px solid var(--so-header-line);
 			background: var(--so-header-panel);
 			box-shadow: var(--so-shadow-md);
 		}
@@ -960,25 +1096,67 @@
 			padding-block: var(--so-space-xs);
 			padding-inline: var(--so-space-md);
 		}
-		:where(.so-header__sub .so-header__item--current) > :global(.so-header__link:where(.so-header:not(.so-header--menu) *)) {
-			box-shadow: inset 2px 0 0 var(--so-header-mark);
+		/* The panel scrolls, so it would cut off a ring drawn outside its links: theirs is drawn inside. */
+		:where(.so-header__sub) :global(.so-header__link:where(:focus-visible):where(.so-header:not(.so-header--menu) *)) {
+			outline-offset: -3px;
 		}
-		:where(.so-header__nav) :global(.so-header__cta:where(.so-header:not(.so-header--menu) *)) {
+		:where(.so-header__sub .so-header__item--current) > :global(.so-header__link:where(.so-header:not(.so-header--menu) *)) {
+			border-inline-start: 2px solid var(--so-header-mark);
+			padding-inline-start: calc(var(--so-space-md) - 2px);
+		}
+		/* The action closes the row: at the end of it on its own, and a link's gap after the links. */
+		:where(.so-header__inner) :global(.so-header__cta:where(.so-header:not(.so-header--menu) *)) {
+			order: 2;
 			align-self: center;
+			margin-inline-start: auto;
 			font-size: var(--so-text-button-size);
 		}
-		/* A filled action is the bar's last cell: full height, and its ground runs on to the window's edge. */
-		:where(.so-header__nav) :global(.so-header__cta:where(:not(.so-btn--secondary)):where(.so-header:not(.so-header--menu) *)) {
+		:where(.so-header__inner) :global(.so-header__cta:where(.so-header__search ~ *):where(.so-header:not(.so-header--menu) *)) {
+			margin-inline-start: 0;
+		}
+		:where(.so-header__inner) :global(.so-header__cta:where(.so-header__nav + *):where(.so-header:not(.so-header--menu) *)) {
+			margin-inline-start: calc(var(--so-space-lg) - var(--so-space-xl));
+		}
+		/* A filled action is the bar's last cell: full height, and its ground runs on to the window's edge, with its label
+		   centred in that ground (the same room each side, up to a limit, so a very wide window does not stretch the cell). */
+		:where(.so-header__inner) :global(.so-header__cta:where(:not(.so-btn--secondary)):where(.so-header:not(.so-header--menu) *)) {
 			align-self: stretch;
 			align-items: center;
 			min-height: 0;
 			margin-inline-end: calc(-1 * var(--so-header-edge));
-			padding-inline: var(--so-space-xl) var(--so-header-edge);
+			padding-inline: clamp(var(--so-space-xl), var(--so-header-edge), calc(2 * var(--so-space-2xl)));
 			margin-block-end: -1px;
 			border-radius: 0;
 		}
+		/* The brand, the links and a filled action run the bar's full height, to the window's top edge (and the action to
+		   its end), where a ring drawn outside them would be cut off: theirs is drawn inside. The filled action's ring is
+		   its label's colour, which is clear on its fill. The brand and the links reach a little past their words each side
+		   (taken back by their margins, so nothing moves), so the ring inside them stays clear of the words. */
+		.so-header__brand:where(.so-header:not(.so-header--menu) *) {
+			margin-inline-start: calc(-1 * var(--so-space-xs));
+			padding-inline-start: var(--so-space-xs);
+		}
+		:where(.so-header__list > .so-header__item) > :global(.so-header__link:where(.so-header:not(.so-header--menu) *)) {
+			margin-inline: calc(-1 * var(--so-space-xs));
+			padding-inline: var(--so-space-xs);
+		}
+		.so-header__brand:where(:focus-visible):where(.so-header:not(.so-header--menu) *),
+		:where(.so-header__list > .so-header__item) > :global(.so-header__link:where(:focus-visible):where(.so-header:not(.so-header--menu) *)) {
+			outline-offset: -4px;
+		}
+		:where(.so-header__inner) :global(.so-header__cta:where(:focus-visible):where(:not(.so-btn--secondary)):where(.so-header:not(.so-header--menu) *)) {
+			outline-color: var(--so-btn-fg, var(--so-color-on-brand));
+			outline-offset: -6px;
+		}
 	}
 
+
+	/* On paper the action is left out with the navigation and the menu button it sits among on screen. */
+	@media print {
+		:where(.so-header__inner) :global(.so-header__cta) {
+			display: none;
+		}
+	}
 
 	@media (prefers-reduced-motion: no-preference) {
 		.so-header__item::after {
@@ -1001,6 +1179,16 @@
 				opacity: 0;
 				translate: 0 -4px;
 			}
+		}
+	}
+
+	/* A wide touch screen: the submenu buttons and the submenus' links are full touch targets. */
+	@media (pointer: coarse) and (min-width: 1100px) {
+		.so-header__sub-toggle:where(.so-header:not(.so-header--menu) *) {
+			width: 44px;
+		}
+		:where(.so-header__sub) :global(.so-header__link:where(.so-header:not(.so-header--menu) *)) {
+			min-height: 44px;
 		}
 	}
 

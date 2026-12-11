@@ -4,7 +4,8 @@
 	 * beside it, portraits all at one 4:5 shape with the name flush below a hairline, then the role in small caps and a
 	 * short line about them. A person without a portrait keeps their place as quiet contour artwork. On a phone each
 	 * person is a row, the portrait beside their words. Few people (up to four) share two columns; more, three. One or two
-	 * keep the width a person has among three from desktop, at the start, so a pair never grows into posters.
+	 * keep about the width a person has among three from desktop, the intro rail taking the spare width; with no intro
+	 * each stands as a row, portrait beside words, so a pair fills the width without growing into posters.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -272,8 +273,26 @@
 		.team__grid:where(.team--rail *) {
 			grid-column: 5 / -1;
 		}
-		.team:where(.team--pair) {
-			--team-columns: 3;
+		/*
+		 * One or two people: each keeps about the width a person has among three, and the rail beside them takes the
+		 * spare width, so no empty column waits for a third. With no rail, or with one person alone, each stands as a
+		 * row, the portrait beside their words, filling the width without growing into a poster.
+		 */
+		.team__intro:where(.team--rail.team--pair *) {
+			grid-column: 1 / span 5;
+		}
+		.team__grid:where(.team--rail.team--pair *) {
+			grid-column: 7 / -1;
+		}
+		.team__member:where(.team--pair:not(.team--rail) *, .team__member:only-child) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		}
+		.team__name:where(.team--pair:not(.team--rail) *, .team__member:only-child *) {
+			margin-block-start: 0;
+		}
+		.team__member:where(.team--rail .team__member:only-child) {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

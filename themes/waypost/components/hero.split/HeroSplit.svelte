@@ -1,11 +1,11 @@
 <script>
 	/**
 	 * Split hero: the copy hangs from a rule at the start of the row, the picture runs out to the page's end edge, square
-	 * and uncropped by any frame. From desktop up the copy is one block hung from the rule at the picture's top edge, the
-	 * lead and actions close under the heading however tall the picture is; below that the copy comes first and the
-	 * picture bleeds across the full width. The copy takes
-	 * the share of twelve columns its split sets, and Image first moves it to the end of the row. With no picture the
-	 * frame shows quiet contour lines, so the opening still reads as designed.
+	 * and uncropped by any frame. From desktop up the copy is one block hung from the rule at the picture's top edge
+	 * (eyebrow, heading, lead, actions), and the picture is held under 52% of the screen's height so what follows the
+	 * opening reaches the first screen. Below that the copy comes first and the picture bleeds across the full width.
+	 * The copy takes the share of twelve columns its split sets, and Image first moves it to the end of the row. With no
+	 * picture the frame shows quiet contour lines, so the opening still reads as designed.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -232,7 +232,8 @@
 			column-gap: var(--so-grid-gutter);
 			align-items: stretch;
 		}
-		/* The copy stays one block under its rule, level with the picture's top edge, never spread down its height. */
+		/* The copy hangs from its rule, level with the picture's top edge: eyebrow, heading, lead and actions read as one
+		   block, spaced on the theme's scale, never pulled apart to fill the picture's height. */
 		.hero__content {
 			grid-row: 1;
 			grid-column: 1 / var(--hero-line);
@@ -242,8 +243,12 @@
 			grid-row: 1;
 			grid-column: var(--hero-line) / -1;
 			margin-inline: 0 calc(var(--hero-edge) * -1);
-			aspect-ratio: 5 / 4;
-			max-height: 46rem;
+			/* A 3:2 picture held under 52% of the screen's height, so on a laptop the section after the opening (a
+			   page's facts and its next step) reaches the first screen; a wide screen crops it wider still. The width
+			   is set, not left to stretch, so the height limit cannot narrow the picture off the page's edge. */
+			width: calc(100% + var(--hero-edge));
+			aspect-ratio: 3 / 2;
+			max-height: min(40rem, 52svh);
 			align-self: start;
 		}
 		/* The picture first: the copy keeps its columns, at the end, and the picture runs out to the start edge. */

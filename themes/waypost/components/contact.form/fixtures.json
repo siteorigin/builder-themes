@@ -1014,5 +1014,89 @@
 			"layout": "desk",
 			"tone": "default"
 		}
+	},
+	"desk-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "احجز",
+			"heading": "اسأل عن مواعيدك",
+			"headingLevel": "h1",
+			"lead": "هذا طلب وليس حجزًا. نرد خلال يوم.",
+			"routesHeading": "أو تواصل معنا مباشرة",
+			"routes": [
+				{
+					"id": "r1",
+					"icon": "phone",
+					"label": "الهاتف، من الثامنة صباحًا إلى الثامنة مساءً",
+					"value": "+44 1632 960120",
+					"link": {
+						"type": "tel",
+						"target": "+441632960120"
+					}
+				},
+				{
+					"id": "r2",
+					"icon": "mail",
+					"label": "البريد الإلكتروني، نرد خلال يوم",
+					"value": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				},
+				{
+					"id": "r3",
+					"icon": "map-pin",
+					"label": "العنوان",
+					"value": "بيت الألدر، طريق النهر، الوادي",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"nextHeading": "ما الذي يحدث بعد ذلك",
+			"next": [
+				{
+					"id": "n1",
+					"title": "نرد عليك",
+					"text": "خلال يوم، بما هو متاح والسعر."
+				},
+				{
+					"id": "n2",
+					"title": "تقرر أنت",
+					"text": "لا شيء محجوز حتى نتفق على التفاصيل."
+				}
+			],
+			"fields": [
+				{
+					"id": "f1",
+					"label": "اسمك",
+					"name": "name",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "f2",
+					"label": "البريد الإلكتروني",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "f3",
+					"label": "الرسالة",
+					"name": "message",
+					"type": "textarea"
+				}
+			],
+			"setupNote": "إلى أن يتم ذلك، يرجى الاتصال أو المراسلة.",
+			"optionalLabel": "اختياري"
+		},
+		"variants": {
+			"layout": "desk",
+			"tone": "muted"
+		}
 	}
 }

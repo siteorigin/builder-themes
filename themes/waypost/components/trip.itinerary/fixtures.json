@@ -681,5 +681,64 @@
 			],
 			"note": "المواعيد تقريبية وقد تتغير بحسب الطقس."
 		}
+	},
+	"long-time-compact": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"time": "Morning, weather permitting",
+					"title": "Meet at the gatehouse",
+					"place": "Alder House, River Lane",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Coffee and a short briefing on the day, with time to ask about the route."
+								}
+							]
+						}
+					],
+					"included": ""
+				},
+				{
+					"id": "item-2",
+					"time": "10:00",
+					"title": "Riverside walk",
+					"place": "The river path",
+					"text": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An easy walk of about two hours along the water, with a guide who knows the valley."
+								}
+							]
+						}
+					],
+					"included": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "compact"
+		}
+	},
+	"no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"nothing": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [],
+			"note": ""
+		}
 	}
 }

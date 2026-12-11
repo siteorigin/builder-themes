@@ -12,7 +12,10 @@
 	 * stand two by two on a phone.
 	 *
 	 * The status is a solid tag on the picture's corner; on a plan, or beside a phone row's small picture, it stands
-	 * above the title instead, so it never covers the drawing or breaks inside a narrow frame.
+	 * above the title instead, so it never covers the drawing or breaks inside a narrow frame. A picture's label
+	 * (`imageLabel`) sits on its end corner in a card and under the picture, as a caption, in a row.
+	 *
+	 * A list with no entries and no intro draws nothing on the page; in Edit it keeps a dashed place to click.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -36,6 +39,7 @@
 		variant_layout = 'grid',
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -47,8 +51,12 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** An entry needs a title; the rest of its ledger is left out when empty. */
 	const entries = $derived((items ?? []).filter((item) => has(item.title)));
-	/** Each title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/**
+	 * Each title sits one level below the section's heading (Heading 6 at most), so the outline skips none. With no
+	 * heading shown, the titles take the heading's own level and head the section themselves, never above Heading 2:
+	 * an index page's Heading 1 is its title above the list.
+	 */
+	const itemHeading = $derived(`h${Math.min(Math.max(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 2), 6)}`);
 
 	/** The fact columns, in order: every entry shows its facts under these labels, each in its own column. */
 	const slots = $derived(
@@ -77,14 +85,25 @@
 		const words = item.status.trim();
 		return PENDING.test(words) ? 'pending' : CLOSED.test(words) ? 'closed' : OPEN.test(words) ? 'open' : 'stage';
 	};
-	/** The cue's last word goes with its arrow, so a cue that wraps never leaves the arrow, or one word and it, alone. */
+	/**
+	 * The cue's last word goes with its arrow, so a cue that wraps never leaves the arrow, or one word and it, alone. A
+	 * last word too long to hold together (a run of words with no spaces) keeps only its last few letters with the
+	 * arrow, so the rest of it can break across lines inside the card.
+	 */
 	const cueWords = $derived.by(() => {
 		const words = String(cardCue ?? '').trim();
 		const at = words.lastIndexOf(' ');
-		return at < 0 ? ['', words] : [words.slice(0, at + 1), words.slice(at + 1)];
+		const head = words.slice(0, at + 1);
+		const last = Array.from(new Intl.Segmenter().segment(words.slice(at + 1)), (part) => part.segment);
+		return last.length > 14 ? [head + last.slice(0, -3).join(''), last.slice(-3).join('')] : [head, last.join('')];
 	});
 	/** A home's index can lead with its plan, shown whole on a drawing sheet; an entry with no plan keeps its picture. */
 	const showsPlan = (item) => leadWith === 'plan' && has(item.plan);
+	/**
+	 * The whole entry is one link, named by its title and its cue alone rather than by everything inside it (picture,
+	 * status, summary, every fact and the price), so a list of links reads as a list of entries.
+	 */
+	const uid = $props.id();
 </script>
 
 {#snippet contour()}
@@ -99,91 +118,109 @@
 	</svg>
 {/snippet}
 
-<section
-	class={[
-		'listing',
-		'so-section',
-		`listing--tone-${variant_tone}`,
-		`listing--layout-${variant_layout}`,
-		`listing--columns-${columns}`,
-		!hasIntro && 'listing--bare',
-		`listing--slots-${slots.length}`,
-		so_o?.root,
-		className
-	]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
-	style:--listing-slots={Math.max(slots.length, 1)}
->
-	<div class="listing__inner">
-		{#if hasIntro}
-			<div class={['listing__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['listing__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['listing__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['listing__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if entries.length > 0}
-			<ul class={['listing__list', so_o?.list]} role="list">
-				{#each entries as item (item.id)}
-					{@const facts = factsOf(item)}
-					{@const kind = kindOf(item)}
-					{@const plan = showsPlan(item)}
-					{@const linked = has(item.link)}
-					{@const showCue = linked && has(cardCue)}
-					<li class={['listing__item', kind === 'closed' && 'listing__item--closed', plan && 'listing__item--plan', so_o?.item, so_oi?.[item.id]?.item]}>
-						<SoLink link={item.link} card="div" class="listing__card">
-							<div class={['listing__media', plan && 'listing__media--plan', so_o?.media, so_oi?.[item.id]?.media]}>
-								{#if plan}
-									<SoImage image={item.plan} sizes="(min-width: 1024px) 320px, (min-width: 768px) 40vw, 100vw" class={['listing__plan', so_o?.plan, so_oi?.[item.id]?.plan]} />
-								{:else if has(item.image)}
-									<SoImage image={item.image} sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw" class={['listing__image', so_o?.image, so_oi?.[item.id]?.image]} />
-									{#if has(imageLabel)}<span class="listing__image-label">{imageLabel}</span>{/if}
+{#if entries.length > 0 || hasIntro || so_editing}
+	<section
+		class={[
+			'listing',
+			'so-section',
+			`listing--tone-${variant_tone}`,
+			`listing--layout-${variant_layout}`,
+			`listing--columns-${columns}`,
+			!hasIntro && 'listing--bare',
+			`listing--slots-${slots.length}`,
+			so_o?.root,
+			className
+		]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+		style:--listing-slots={Math.max(slots.length, 1)}
+	>
+		<div class="listing__inner">
+			{#if hasIntro}
+				<div class={['listing__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['listing__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['listing__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['listing__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if entries.length > 0}
+				<ul class={['listing__list', so_o?.list]} role="list">
+					{#each entries as item, i (item.id)}
+						{@const ref = `${uid}-${i}`}
+						{@const facts = factsOf(item)}
+						{@const kind = kindOf(item)}
+						{@const plan = showsPlan(item)}
+						{@const linked = has(item.link)}
+						{@const showCue = linked && has(cardCue)}
+						{@const labelled = !plan && has(item.image) && has(imageLabel)}
+						<li class={['listing__item', kind === 'closed' && 'listing__item--closed', plan && 'listing__item--plan', so_o?.item, so_oi?.[item.id]?.item]}>
+							<SoLink link={item.link} card="div" class="listing__card" aria-labelledby={linked ? (showCue ? `${ref}-title ${ref}-cue` : `${ref}-title`) : undefined}>
+								<div class={['listing__media', plan && 'listing__media--plan', labelled && 'listing__media--labelled', so_o?.media, so_oi?.[item.id]?.media]}>
+									{#if plan}
+										<SoImage image={item.plan} sizes="(min-width: 1024px) 320px, (min-width: 768px) 40vw, 100vw" class={['listing__plan', so_o?.plan, so_oi?.[item.id]?.plan]} />
+									{:else if has(item.image)}
+										<SoImage image={item.image} sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw" class={['listing__image', so_o?.image, so_oi?.[item.id]?.image]} />
+										{#if labelled}<span class="listing__image-label">{imageLabel}</span>{/if}
+									{:else}
+										{@render contour()}
+									{/if}
+								</div>
+								<div class={['listing__body', so_o?.body]}>
+									{#if kind}
+										<p data-so-text={so_text?.('items.status', item.id)} class={['listing__status', `listing__status--${kind}`, so_o?.status, so_oi?.[item.id]?.status]}>{item.status}</p>
+									{/if}
+									{#if has(item.kicker)}<p data-so-text={so_text?.('items.kicker', item.id)} class={['listing__kicker', so_o?.kicker]}>{item.kicker}</p>{/if}
+									<svelte:element this={itemHeading} id={`${ref}-title`} data-so-text={so_text?.('items.title', item.id)} class={['listing__title', so_o?.title, so_oi?.[item.id]?.title]}>{item.title}</svelte:element>
+									{#if has(item.summary)}<p data-so-text={so_text?.('items.summary', item.id)} class={['listing__summary', so_o?.summary]}>{item.summary}</p>{/if}
+								</div>
+								{#if facts.length > 0}
+									<dl class={['listing__facts', so_o?.facts]}>
+										{#each facts as fact (fact.field)}
+											<div class={['listing__fact', `listing__fact--${fact.column}`, so_o?.fact]}>
+												<dt class="listing__fact-label">{fact.label}</dt>
+												<dd data-so-text={so_text?.(`items.${fact.field}`, item.id)} class="listing__fact-value">{fact.value}</dd>
+											</div>
+										{/each}
+									</dl>
 								{:else}
-									{@render contour()}
+									<div class="listing__facts listing__facts--empty"></div>
 								{/if}
-							</div>
-							<div class={['listing__body', so_o?.body]}>
-								{#if kind}
-									<p data-so-text={so_text?.('items.status', item.id)} class={['listing__status', `listing__status--${kind}`, so_o?.status, so_oi?.[item.id]?.status]}>{item.status}</p>
-								{/if}
-								{#if has(item.kicker)}<p data-so-text={so_text?.('items.kicker', item.id)} class={['listing__kicker', so_o?.kicker]}>{item.kicker}</p>{/if}
-								<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['listing__title', so_o?.title, so_oi?.[item.id]?.title]}>{item.title}</svelte:element>
-								{#if has(item.summary)}<p data-so-text={so_text?.('items.summary', item.id)} class={['listing__summary', so_o?.summary]}>{item.summary}</p>{/if}
-							</div>
-							{#if facts.length > 0}
-								<dl class={['listing__facts', so_o?.facts]}>
-									{#each facts as fact (fact.field)}
-										<div class={['listing__fact', `listing__fact--${fact.column}`, so_o?.fact]}>
-											<dt class="listing__fact-label">{fact.label}</dt>
-											<dd data-so-text={so_text?.(`items.${fact.field}`, item.id)} class="listing__fact-value">{fact.value}</dd>
+								<div class="listing__foot">
+									{#if has(item.price)}
+										<div class="listing__cost">
+											<p data-so-text={so_text?.('items.price', item.id)} class={['listing__price', so_o?.price, so_oi?.[item.id]?.price]}>{item.price}</p>
+											{#if has(item.priceNote)}<p data-so-text={so_text?.('items.priceNote', item.id)} class={['listing__price-note', so_o?.priceNote]}>{item.priceNote}</p>{/if}
 										</div>
-									{/each}
-								</dl>
-							{:else}
-								<div class="listing__facts listing__facts--empty"></div>
-							{/if}
-							<div class="listing__foot">
-								{#if has(item.price)}
-									<div class="listing__cost">
-										<p data-so-text={so_text?.('items.price', item.id)} class={['listing__price', so_o?.price, so_oi?.[item.id]?.price]}>{item.price}</p>
-										{#if has(item.priceNote)}<p data-so-text={so_text?.('items.priceNote', item.id)} class={['listing__price-note', so_o?.priceNote]}>{item.priceNote}</p>{/if}
-									</div>
-								{/if}
-								{#if showCue}
-									<span class={['listing__cue', so_o?.cue]}><span class="listing__cue-text">{cueWords[0]}<span class="listing__cue-end">{cueWords[1]}<SoIcon name="arrow-right" class="listing__cue-icon" /></span></span></span>
-								{/if}
-							</div>
-						</SoLink>
-					</li>
-				{/each}
-			</ul>
-		{/if}
-	</div>
-</section>
+									{/if}
+									{#if showCue}
+										<span id={`${ref}-cue`} class={['listing__cue', so_o?.cue]}><span class="listing__cue-text">{cueWords[0]}<span class="listing__cue-end">{cueWords[1]}<SoIcon name="arrow-right" class="listing__cue-icon" /></span></span></span>
+									{/if}
+								</div>
+							</SoLink>
+						</li>
+					{/each}
+				</ul>
+			{:else if so_editing && !hasIntro}
+				<!-- In Edit only: a list with no entries and no intro keeps a place to click, so entries can be added. -->
+				<p class="listing__empty">Add entries to show the list.</p>
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
+	/* In Edit only, a list with nothing in it yet: a quiet place to click. */
+	.listing__empty {
+		margin: 0;
+		padding: var(--so-space-xl);
+		border: 1px dashed var(--listing-rule);
+		color: var(--listing-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-align: center;
+	}
 	.listing {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -340,6 +377,32 @@
 		font-weight: var(--so-text-small-weight);
 	}
 	/*
+	 * A row's picture is small, so its label leaves it: a quiet caption under the picture, never over it, and the row
+	 * grows to hold it.
+	 */
+	:where(.listing--layout-rows) .listing__media:where(.listing__media--labelled) {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+		aspect-ratio: auto;
+		background: none;
+	}
+	:where(.listing--layout-rows .listing__media--labelled) :global(.listing__image) {
+		position: static;
+		aspect-ratio: 3 / 2;
+		height: auto;
+		background: color-mix(in srgb, currentColor 7%, transparent);
+	}
+	:where(.listing--layout-rows) .listing__image-label {
+		position: static;
+		max-width: none;
+		padding: 0;
+		background: none;
+		color: var(--listing-muted);
+		font-size: var(--so-text-eyebrow-size);
+		text-wrap: balance;
+	}
+	/*
 	 * The status: words with a square mark on a solid tag in the picture's top corner (the card's corner, where the
 	 * picture starts), so it reads the same on any picture or none. On a plan it stands above the title instead.
 	 */
@@ -348,7 +411,7 @@
 		inset-block-start: 0;
 		inset-inline-start: 0;
 		display: inline-flex;
-		align-items: center;
+		align-items: flex-start;
 		gap: var(--so-space-xs);
 		max-width: 80%;
 		padding: var(--so-space-2xs) var(--so-space-sm);
@@ -369,11 +432,13 @@
 		background: none;
 		color: currentColor;
 	}
+	/* The mark sits on the first line's middle, so a status that wraps keeps it beside its first word. */
 	.listing__status::before {
 		content: '';
 		flex: none;
 		width: 0.6em;
 		height: 0.6em;
+		margin-block-start: calc((1lh - 0.6em) / 2);
 		border: 1px solid currentColor;
 		background: currentColor;
 	}
@@ -451,35 +516,65 @@
 		color: var(--listing-muted);
 	}
 
-	/* The facts: a small fact band between two hairlines, one column per label, each value under its label. */
+	/*
+	 * The facts: a small fact band between two hairlines, one column per label, each value under its label. The rules
+	 * between the columns (and between the two rows of four) belong to the band, drawn by its own ::before and ::after
+	 * on the grid's lines, so they run the band's whole length and height whichever facts an entry has.
+	 */
 	.listing__facts {
 		display: grid;
 		grid-template-columns: repeat(var(--listing-slots), minmax(0, 1fr));
+		grid-template-rows: auto;
 		align-content: start;
 		margin: 0;
 		padding: 0;
 		list-style: none;
 		border-block: 1px solid var(--listing-rule);
 	}
+	.listing__facts::before,
+	.listing__facts::after {
+		pointer-events: none;
+	}
+	:where(.listing--slots-2, .listing--slots-3) .listing__facts::before {
+		content: '';
+		grid-area: 1 / 2 / 2 / 3;
+		border-inline-start: 1px solid var(--listing-rule);
+	}
+	:where(.listing--slots-3) .listing__facts::after {
+		content: '';
+		grid-area: 1 / 3 / 2 / 4;
+		border-inline-start: 1px solid var(--listing-rule);
+	}
+	/* Four facts stand two by two in a card, and on a phone in a row; a row with a missing fact keeps its height. */
+	:where(.listing--slots-4) .listing__facts {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-template-rows: repeat(2, 1fr);
+	}
+	:where(.listing--slots-4) .listing__facts::before {
+		content: '';
+		grid-area: 2 / 1 / 3 / 3;
+		border-block-start: 1px solid var(--listing-rule);
+	}
+	:where(.listing--slots-4) .listing__facts::after {
+		content: '';
+		grid-area: 1 / 2 / 3 / 3;
+		border-inline-start: 1px solid var(--listing-rule);
+	}
 	.listing__facts:where(.listing__facts--empty) {
 		border-block-end: 0;
 	}
-	/* Four facts stand two by two in a card, and on a phone in a row. */
-	:where(.listing--slots-4) .listing__facts {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-	}
-	:where(.listing--slots-4) .listing__fact:where(.listing__fact--3, .listing__fact--4) {
-		grid-row: 2;
-		border-block-start: 1px solid var(--listing-rule);
+	.listing__facts:where(.listing__facts--empty)::before,
+	.listing__facts:where(.listing__facts--empty)::after {
+		content: none;
 	}
 	.listing__fact {
 		display: flex;
 		flex-direction: column;
+		grid-row: 1;
 		gap: var(--so-space-2xs);
 		min-width: 0;
 		padding-block: var(--so-space-sm);
 		padding-inline: var(--so-space-sm);
-		border-inline-start: 1px solid var(--listing-rule);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -491,7 +586,6 @@
 	.listing__fact:where(.listing__fact--1) {
 		grid-column: 1;
 		padding-inline-start: 0;
-		border-inline-start: 0;
 	}
 	.listing__fact:where(.listing__fact--2) {
 		grid-column: 2;
@@ -502,13 +596,32 @@
 	.listing__fact:where(.listing__fact--4) {
 		grid-column: 4;
 	}
+	:where(.listing--slots-4) .listing__fact:where(.listing__fact--3, .listing__fact--4) {
+		grid-row: 2;
+	}
 	:where(.listing--slots-4) .listing__fact:where(.listing__fact--3) {
 		grid-column: 1;
 		padding-inline-start: 0;
-		border-inline-start: 0;
 	}
 	:where(.listing--slots-4) .listing__fact:where(.listing__fact--4) {
 		grid-column: 2;
+	}
+	/* Three facts on a narrow phone stand two in a line, the third across the band under them, so no value breaks thrice. */
+	@media (max-width: 479.98px) {
+		:where(.listing--slots-3) .listing__facts {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-rows: auto auto;
+		}
+		:where(.listing--slots-3) .listing__facts::after {
+			grid-area: 2 / 1 / 3 / 3;
+			border-inline-start: 0;
+			border-block-start: 1px solid var(--listing-rule);
+		}
+		:where(.listing--slots-3) .listing__fact:where(.listing__fact--3) {
+			grid-row: 2;
+			grid-column: 1 / -1;
+			padding-inline-start: 0;
+		}
 	}
 	/* Labels are words in sentence case, quieter than the values, so a long one (Bathrooms) still reads as one word. */
 	.listing__fact-label {
@@ -538,6 +651,19 @@
 		align-items: flex-start;
 		padding-block-end: var(--so-space-xl);
 	}
+	/*
+	 * From a tablet the cue stands at the foot of its track, so every cue in a row of cards sits on one line, an entry
+	 * with no price among them too. A lone entry keeps its cue right under its price.
+	 */
+	@media (min-width: 768px) {
+		:where(.listing--layout-grid .listing__item:not(:only-child)) .listing__cue {
+			margin-block-start: auto;
+		}
+	}
+	/* The last row's share of that space is not the section's: the list gives it back, so nothing trails the last cue. */
+	:where(.listing--layout-grid) .listing__list {
+		margin-block-end: calc(-1 * var(--so-space-xl));
+	}
 	.listing__price {
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -558,6 +684,7 @@
 		display: inline-flex;
 		align-items: center;
 		align-self: flex-end;
+		max-width: 100%;
 		min-height: 44px;
 		margin-inline-start: auto;
 		font-family: var(--so-text-button-family);
@@ -571,8 +698,13 @@
 		align-self: flex-start;
 		margin-inline-start: 0;
 	}
-	/* A cue that wraps splits into even lines, and its last word never leaves the arrow. */
+	/*
+	 * A cue that wraps splits into even lines, its last word never leaves the arrow, and a word too long for the card
+	 * breaks rather than overflowing it.
+	 */
 	.listing__cue-text {
+		min-width: 0;
+		overflow-wrap: anywhere;
 		text-wrap: balance;
 	}
 	.listing__cue-end {
@@ -619,8 +751,75 @@
 			grid-row: 1 / span 2;
 			align-self: end;
 		}
+		/*
+		 * Three to a row, on six tracks: each card takes two. A last row of two cards keeps its peers' width (the same
+		 * picture, facts and price) and stands centred in the row, so it reads as two more entries rather than featured
+		 * ones. A lone last card stays at the start, where the reading order puts it.
+		 */
 		:where(.listing--columns-3.listing--layout-grid) .listing__list {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+		}
+		:where(.listing--columns-3.listing--layout-grid) .listing__item {
+			grid-column: span 2;
+		}
+		:where(.listing--columns-3.listing--layout-grid) .listing__item:where(:nth-child(3n + 1):nth-last-child(2)) {
+			grid-column: 2 / span 2;
+		}
+		:where(.listing--columns-3.listing--layout-grid) .listing__item:where(:nth-child(3n + 2):last-child) {
+			grid-column: 4 / span 2;
+		}
+	}
+
+	/*
+	 * One entry in a grid has the row to itself: its picture beside the text, the facts and the price, rather than a
+	 * lone card in the first column with the rest of the row empty.
+	 */
+	@media (min-width: 768px) {
+		:where(.listing--layout-grid) .listing__item:where(:only-child) {
+			display: flex;
+			grid-column: 1 / -1;
+			grid-row: auto;
+			padding-block-end: var(--so-space-xl);
+		}
+		:where(.listing--layout-grid) :where(.listing__item:only-child) :global(.listing__card) {
+			display: grid;
+			grid-row: auto;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-rows: auto auto 1fr;
+			grid-template-areas: 'media body' 'media facts' 'media foot';
+			column-gap: var(--so-space-xl);
+			align-items: start;
+		}
+		:where(.listing--layout-grid .listing__item:only-child) .listing__media {
+			grid-area: media;
+		}
+		:where(.listing--layout-grid .listing__item:only-child) .listing__body {
+			grid-area: body;
+			padding-block: 0 var(--so-space-md);
+		}
+		:where(.listing--layout-grid .listing__item:only-child) .listing__facts {
+			grid-area: facts;
+		}
+		/*
+		 * The price and its cue follow the facts that justify it, at a card's own spacing. The space under the card,
+		 * which the foot holds in a grid of cards, is the entry's own here.
+		 */
+		:where(.listing--layout-grid .listing__item:only-child) .listing__foot {
+			grid-area: foot;
+			padding-block-end: 0;
+		}
+	}
+	/* From a desktop the lone entry's text has half the row, so its title and summary step up a size to hold it. */
+	@media (min-width: 1024px) {
+		:where(.listing--layout-grid .listing__item:only-child) .listing__title {
+			font-size: calc(var(--so-text-h3-size) * 1.3);
+		}
+		:where(.listing--layout-grid .listing__item:only-child) .listing__summary {
+			font-family: var(--so-text-body-family);
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
+			font-weight: var(--so-text-body-weight);
+			letter-spacing: var(--so-text-body-tracking);
 		}
 	}
 
@@ -686,18 +885,107 @@
 	:where(.listing--layout-rows) .listing__body {
 		padding-block-end: var(--so-space-sm);
 	}
+	/*
+	 * On a phone only the status, kicker and title stand beside the small picture; the summary runs the full width under
+	 * them, and the price stands over the cue at the start edge, as in a card. The text block lays its lines on the
+	 * row's own tracks (a subgrid), so the summary can start under the picture.
+	 */
+	@media (max-width: 767.98px) {
+		@supports (grid-template-rows: subgrid) {
+			:where(.listing--layout-rows) :where(.listing__item) :global(.listing__card) {
+				grid-template-areas: none;
+				grid-template-rows: auto auto 1fr auto auto auto auto;
+			}
+			:where(.listing--layout-rows) .listing__media {
+				z-index: 1;
+				grid-area: 1 / 1 / 4 / 2;
+				margin-block-end: var(--so-space-sm);
+			}
+			/*
+			 * The small picture's label is too long for its width: it leaves the picture's column and runs across the
+			 * row on one line, under the picture and above the summary, so it never breaks into a stack of words.
+			 */
+			:where(.listing--layout-rows) .listing__media:where(.listing__media--labelled) {
+				display: contents;
+			}
+			:where(.listing--layout-rows .listing__media--labelled) :global(.listing__image) {
+				z-index: 1;
+				grid-area: 1 / 1 / 4 / 2;
+				margin-block-end: var(--so-space-xs);
+			}
+			:where(.listing--layout-rows) .listing__image-label {
+				grid-area: 4 / 1 / 5 / -1;
+				margin-block-end: var(--so-space-sm);
+				text-wrap: wrap;
+			}
+			:where(.listing--layout-rows) .listing__body {
+				display: grid;
+				grid-area: 1 / 1 / 6 / -1;
+				grid-template-columns: subgrid;
+				grid-template-rows: subgrid;
+				row-gap: 0;
+				column-gap: normal;
+				padding-block: 0;
+			}
+			:where(.listing--layout-rows) .listing__status {
+				grid-area: 1 / 2;
+				margin-block-end: var(--so-space-xs);
+			}
+			:where(.listing--layout-rows) .listing__kicker {
+				grid-area: 2 / 2;
+				margin-block-end: var(--so-space-xs);
+			}
+			:where(.listing--layout-rows) .listing__title {
+				grid-area: 3 / 2;
+				margin-block-end: var(--so-space-sm);
+			}
+			:where(.listing--layout-rows) .listing__summary {
+				grid-area: 5 / 1 / 6 / -1;
+				margin-block-end: var(--so-space-sm);
+			}
+			:where(.listing--layout-rows) .listing__facts {
+				grid-area: 6 / 1 / 7 / -1;
+			}
+			:where(.listing--layout-rows) .listing__foot {
+				grid-area: 7 / 1 / 8 / -1;
+			}
+		}
+		:where(.listing--layout-rows) .listing__foot {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+		:where(.listing--layout-rows) .listing__cue {
+			align-self: flex-start;
+			margin-inline-start: 0;
+		}
+		/* A small, fixed picture leaves the title most of the width, set a little smaller so a long one stays short. */
+		:where(.listing--layout-rows) :where(.listing__item) :global(.listing__card) {
+			grid-template-columns: 6rem minmax(0, 1fr);
+		}
+		:where(.listing--layout-rows) .listing__title {
+			font-size: calc(var(--so-text-h3-size) * 0.9);
+		}
+	}
 	@media (min-width: 768px) {
 		:where(.listing--layout-rows.listing--slots-4) .listing__facts {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-rows: auto;
+		}
+		/* Four in one line: the rules at the second and fourth column lines, then the third. */
+		:where(.listing--layout-rows.listing--slots-4) .listing__facts::before {
+			grid-area: 1 / 2 / 2 / 4;
+			border-block-start: 0;
+			border-inline: 1px solid var(--listing-rule);
+		}
+		:where(.listing--layout-rows.listing--slots-4) .listing__facts::after {
+			grid-area: 1 / 3 / 2 / 4;
 		}
 		:where(.listing--layout-rows.listing--slots-4) .listing__fact:where(.listing__fact--3, .listing__fact--4) {
 			grid-row: 1;
-			border-block-start: 0;
 		}
 		:where(.listing--layout-rows.listing--slots-4) .listing__fact:where(.listing__fact--3) {
 			grid-column: 3;
 			padding-inline-start: var(--so-space-sm);
-			border-inline-start: 1px solid var(--listing-rule);
 		}
 		:where(.listing--layout-rows.listing--slots-4) .listing__fact:where(.listing__fact--4) {
 			grid-column: 4;

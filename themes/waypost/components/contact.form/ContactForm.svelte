@@ -49,7 +49,7 @@
 	import { page } from '$app/state';
 	import { afterNavigate } from '$app/navigation';
 	import { has, isDate } from '../runtime/util.js';
-	import { visitorText } from '../runtime/visitor-text.js';
+	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 	import { siteAddress } from '../runtime/site-address.js';
 	import SoRichText from '../runtime/RichText.svelte';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -114,6 +114,7 @@
 	});
 	// What the form says of its own progress, in the language of the page.
 	const text = visitorText();
+	const textLang = visitorTextLang();
 
 	const HONEYPOT = { endpoint: '_gotcha', web3forms: 'botcheck', netlify: 'bot-field' };
 	// Names the services or the form itself use; a visible field never takes one of them.
@@ -147,6 +148,8 @@
 	const hasRoutes = $derived(desk && Array.isArray(routes) && routes.length > 0);
 	// A link that goes somewhere: the editor holds its type and target, the built site its address.
 	const linked = (link) => !!link && (typeof link.href === 'string' ? link.href.trim() !== '' : !!link.type && link.type !== 'none' && String(link.target ?? '').trim() !== '');
+	// A telephone number, which reads left to right on a page in any direction.
+	const dialled = (link) => link?.type === 'tel' || (typeof link?.href === 'string' && link.href.startsWith('tel:'));
 	const hasNext = $derived(desk && Array.isArray(next) && next.length > 0);
 
 	// Short answers (a name, an email address, a phone number) pair up side by side on a wide form. In a run of an odd
@@ -612,7 +615,7 @@
 								<SoLink link={route.link} appearance="plain" class={['so-form__route-row', has(route.icon) && 'so-form__route-row--icon']}>
 									{#if has(route.icon)}<span class="so-form__route-icon"><SoIcon name={route.icon} /></span>{/if}
 									<span data-so-text={so_text?.('routes.label', route.id)} class="so-form__route-label">{route.label}</span>
-									<span data-so-text={so_text?.('routes.value', route.id)} class="so-form__route-value so-form__route-value--link">{#each String(route.value).split(/(?=@)/) as part, k}{#if k}<wbr />{/if}{part}{/each}</span>
+									<span data-so-text={so_text?.('routes.value', route.id)} class="so-form__route-value so-form__route-value--link" dir={dialled(route.link) ? 'ltr' : undefined}>{#each String(route.value).split(/(?=@)/) as part, k}{#if k}<wbr />{/if}{part}{/each}</span>
 									<svg class="so-form__route-go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9M8.5 4l4 4-4 4" /></svg>
 								</SoLink>
 							{:else}
@@ -660,7 +663,8 @@
 						<!-- Radio buttons are a radio group, so it can say its answer is missing; each button is read with the group's
 						     problem. A group of checkboxes is a group by its legend. -->
 						<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
-							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
+							<!-- A checkbox in a required group is not itself required, so the group says so in its name, in the page's words. -->
+							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}{#if field.type === 'checkboxes' && field.required}<span class="so-visually-hidden" lang={textLang('formChooseSome')}>{' '}{text().formChooseSome}</span>{/if}</legend>
 							<div class="so-form__options">
 								{#each choicesOf(field) as choice, j (choice.key)}
 									<!-- The radio button covers its whole row, so the row is the target; the circle is drawn beside the words. -->
@@ -941,9 +945,10 @@
 		color: var(--so-form-ink);
 		font: inherit;
 	}
+	/* The muted tone at full strength: it is already the faintest ink that stays readable on the field. */
 	.so-form__control::placeholder {
 		color: var(--so-form-muted);
-		opacity: 0.85;
+		opacity: 1;
 	}
 	/* Opens five lines tall and is never dragged shorter than that (the lines, the padding and the edge); longer text
 	   scrolls under a scrollbar in the muted tone rather than the browser's grey. */
@@ -1415,8 +1420,10 @@
 		column-gap: var(--so-space-sm);
 		align-items: center;
 	}
+	/* With an icon, a way in keeps the facts' gap after it, so the words of every row start on one line. */
 	:where(.so-form__route) :global(.so-form__route-row--icon:where(a)) {
 		grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+		column-gap: var(--so-space-md);
 	}
 	.so-form__route-go {
 		grid-row: 1 / span 2;
@@ -1424,6 +1431,10 @@
 		inline-size: 1rem;
 		block-size: 1rem;
 		color: var(--so-form-muted);
+	}
+	/* The arrow points the way the line reads. */
+	.so-form__route-go:where(:dir(rtl)) {
+		transform: scaleX(-1);
 	}
 	.so-form__route-icon {
 		grid-row: 1 / span 2;
@@ -1472,6 +1483,10 @@
 	.so-form__route-value {
 		grid-column: 1;
 	}
+	/* A telephone number reads left to right on any page, and keeps to the start of its row. */
+	.so-form__route-value:where([dir='ltr']) {
+		justify-self: start;
+	}
 	:global(:where(.so-form__route-row--icon)) > .so-form__route-label,
 	:global(:where(.so-form__route-row--icon)) > .so-form__route-value {
 		grid-column: 2;
@@ -1483,7 +1498,7 @@
 		}
 	}
 	:where(.so-form__route) :global(.so-form__route-row:where(a:focus-visible)) {
-		outline: 2px solid var(--so-form-strong);
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 

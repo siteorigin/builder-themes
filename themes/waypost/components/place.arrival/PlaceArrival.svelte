@@ -25,6 +25,7 @@
 		variant_layout = 'split',
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -40,61 +41,80 @@
 	const hasPanel = $derived(has(address) || ways.length > 0 || showDirections);
 	/** The picture, with its caption, only when there is one: no artwork stands in for a missing picture. */
 	const showMedia = $derived(has(image));
+	const hasBody = $derived(hasPanel || showMedia || has(mapNote));
+	/** A label longer than a couple of short words would stack into a column of capitals beside its directions: it takes its own line above them. */
+	const longLabel = (label) => has(label) && label.trim().length > 20;
 </script>
 
-<section
-	class={['arrival', 'so-section', `arrival--tone-${variant_tone}`, `arrival--layout-${variant_layout}`, !showMedia && 'arrival--no-media', so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class="arrival__inner">
-		{#if hasIntro}
-			<div class={['arrival__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['arrival__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['arrival__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['arrival__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if hasPanel || showMedia || has(mapNote)}
-			<div class="arrival__body">
-				{#if hasPanel}
-					<div class={['arrival__panel', 'so-surface', so_o?.panel]}>
-						{#if has(address)}<address data-so-text={so_text?.('address')} class={['arrival__address', so_o?.address]}>{address}</address>{/if}
-						{#if ways.length > 0}
-							<dl class={['arrival__list', so_o?.list]}>
-								{#each ways as way (way.id)}
-									<div class={['arrival__item', so_o?.item, so_oi?.[way.id]?.item]}>
-										{#if has(way.label)}<dt data-so-text={so_text?.('items.label', way.id)} class={['arrival__label', so_o?.label]}>{way.label}</dt>{/if}
-										<dd data-so-text={so_text?.('items.text', way.id)} class={['arrival__text', so_o?.text]}>{way.text}</dd>
+{#if hasIntro || hasBody || so_editing}
+	<section
+		class={['arrival', 'so-section', `arrival--tone-${variant_tone}`, `arrival--layout-${variant_layout}`, !showMedia && 'arrival--no-media', so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class="arrival__inner">
+			{#if hasIntro}
+				<div class={['arrival__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['arrival__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['arrival__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['arrival__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if hasBody}
+				<div class="arrival__body">
+					{#if hasPanel}
+						<div class={['arrival__panel', 'so-surface', so_o?.panel]}>
+							{#if has(address)}<address data-so-text={so_text?.('address')} class={['arrival__address', so_o?.address]}>{address}</address>{/if}
+							{#if ways.length > 0}
+								<dl class={['arrival__list', so_o?.list]}>
+									{#each ways as way (way.id)}
+										<div class={['arrival__item', longLabel(way.label) && 'arrival__item--label-above', so_o?.item, so_oi?.[way.id]?.item]}>
+											{#if has(way.label)}<dt data-so-text={so_text?.('items.label', way.id)} class={['arrival__label', so_o?.label]}>{way.label}</dt>{/if}
+											<dd data-so-text={so_text?.('items.text', way.id)} class={['arrival__text', so_o?.text]}>{way.text}</dd>
+										</div>
+									{/each}
+								</dl>
+							{/if}
+							{#if showDirections}
+								<SoLink link={directionsLink} appearance="secondary" class={['arrival__directions', so_o?.directions]}>{directionsLabel}</SoLink>
+							{/if}
+						</div>
+					{/if}
+					{#if showMedia || has(mapNote)}
+						<div class="arrival__aside">
+							{#if showMedia}
+								<figure class="arrival__figure">
+									<div class={['arrival__media', so_o?.media]}>
+										<SoImage {image} sizes="(min-width: 1280px) 500px, (min-width: 768px) 45vw, 100vw" class={['arrival__image', so_o?.image]} />
 									</div>
-								{/each}
-							</dl>
-						{/if}
-						{#if showDirections}
-							<SoLink link={directionsLink} appearance="secondary" class={['arrival__directions', so_o?.directions]}>{directionsLabel}</SoLink>
-						{/if}
-					</div>
-				{/if}
-				{#if showMedia || has(mapNote)}
-					<div class="arrival__aside">
-						{#if showMedia}
-							<figure class="arrival__figure">
-								<div class={['arrival__media', so_o?.media]}>
-									<SoImage {image} sizes="(min-width: 1280px) 500px, (min-width: 768px) 45vw, 100vw" class={['arrival__image', so_o?.image]} />
-								</div>
-								{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['arrival__caption', so_o?.caption]}>{caption}</figcaption>{/if}
-							</figure>
-						{/if}
-						{#if has(mapNote)}<p data-so-text={so_text?.('mapNote')} class={['arrival__map-note', so_o?.mapNote]}>{mapNote}</p>{/if}
-					</div>
-				{/if}
-			</div>
-		{/if}
-	</div>
-</section>
+									{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['arrival__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+								</figure>
+							{/if}
+							{#if has(mapNote)}<p data-so-text={so_text?.('mapNote')} class={['arrival__map-note', so_o?.mapNote]}>{mapNote}</p>{/if}
+						</div>
+					{/if}
+				</div>
+			{:else if !hasIntro}
+				<!-- In Edit only: a section with nothing in it yet keeps a place to click, so the arrival details can be added. -->
+				<p class="arrival__empty">Add a heading, an address or ways to arrive to show this section.</p>
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
+	/* In Edit only, a section with nothing in it yet: a quiet place to click. */
+	.arrival__empty {
+		margin: 0;
+		padding: var(--so-space-xl);
+		border: 1px dashed color-mix(in srgb, currentColor 26%, transparent);
+		color: var(--arrival-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-align: center;
+	}
 	.arrival {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -265,6 +285,10 @@
 			grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
 			align-items: baseline;
 			column-gap: var(--so-space-lg);
+		}
+		/* A long label reads as a line of its own over its directions, not a stack of capitals beside them. */
+		.arrival__item:where(.arrival__item--label-above) {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 	@media (min-width: 1024px) {

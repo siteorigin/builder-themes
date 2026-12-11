@@ -71,7 +71,7 @@
 			"itemLabel": "Plan",
 			"titleField": "label",
 			"max": 8,
-			"description": "One tab for each plan that has an image. Plans without an image are left out.",
+			"description": "One tab for each plan that has an image or a file of its own. A plan with neither is left out.",
 			"fields": {
 				"label": {
 					"type": "string",
@@ -86,7 +86,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "The plan itself, at its own shape: it is never cropped. A plan without an image is left out."
+					"description": "The plan itself, at its own shape: it is never cropped. A plan without an image shows only its name, caption and its own file, and is left out when it has no file either."
 				},
 				"caption": {
 					"type": "string",

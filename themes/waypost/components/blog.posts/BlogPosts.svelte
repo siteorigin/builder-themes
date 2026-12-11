@@ -49,6 +49,12 @@
 	const pictured = $derived(variant_layout !== 'text');
 	// Latest pictures its newest entry alone; the earlier ones are rows of words.
 	const showsPicture = (item, i) => pictured && has(item.image) && (variant_layout !== 'latest' || i === 0);
+	/**
+	 * Each entry's title is a heading one level below the section's (Heading 6 at most), so heading navigation reaches
+	 * every entry; with no heading shown, the titles take the heading's own level and head the section themselves, never
+	 * above Heading 2: an index page's Heading 1 is its title above the list.
+	 */
+	const itemHeading = $derived(`h${Math.min(Math.max(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 2), 6)}`);
 	const dated = (item) => showDate && has(item.dateLabel);
 	const authored = (item) => showAuthor && has(item.byline);
 </script>
@@ -94,7 +100,7 @@
 									</p>
 								{/if}
 								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-								<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}{#if variant_layout === 'latest'}<SoIcon name="arrow-right" class="posts__cue" />{/if}</SoLink>
+								<svelte:element this={itemHeading} class="posts__headline"><SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}{#if variant_layout === 'latest'}<SoIcon name="arrow-right" class="posts__cue" />{/if}</SoLink></svelte:element>
 								<!-- Latest reads in the order it shows: date, title, then the newest update's picture and its words. -->
 								{#if showsPicture(item, i) && variant_layout === 'latest'}{@render picture(item)}{/if}
 								{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
@@ -278,6 +284,12 @@
 		color: var(--so-color-accent);
 	}
 	/* The title is the entry's one link, stretched over the whole entry, which is how the entry is one target. */
+	/* The heading around the title only names it as one: the link inside sets how it looks. */
+	.posts__headline {
+		max-width: 100%;
+		text-wrap: inherit;
+		hyphens: inherit;
+	}
 	:where(.posts__body) :global(.posts__title) {
 		display: flex;
 		align-items: center;

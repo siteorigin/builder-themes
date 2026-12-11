@@ -347,7 +347,8 @@
 													"label": {
 														"$item": "title"
 													},
-													"appearance": "plain"
+													"appearance": "plain",
+													"itemHeading": true
 												},
 												{
 													"kind": "element",

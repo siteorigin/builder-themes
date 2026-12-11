@@ -56,6 +56,8 @@
 		const extra = rest % rows;
 		return Array.from({ length: rows }, (_, i) => small + (i < extra ? 1 : 0)).flatMap((count) => Array(count).fill(12 / count));
 	});
+	/** The list's rows on desktop: the large picture's, then the rows of the rest (the intro shares the first). */
+	const listRows = $derived(1 + Math.ceil((shown.length - 1) / 4));
 	const oddEnd = $derived((shown.length - 1) % 2 === 1);
 
 	const itemClass = (i) => [
@@ -81,7 +83,7 @@
 				</div>
 			{/if}
 			{#if has(shown)}
-				<ul class={['gallery__grid', so_o?.grid]}>
+				<ul class={['gallery__grid', so_o?.grid]} style:--gallery-rows={shape === 'many' ? listRows : undefined}>
 					{#each shown as item, i (item.id)}
 						<li class={itemClass(i)}>
 							<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
@@ -270,28 +272,37 @@
 			padding-block-start: 0;
 			border-block-start: 0;
 		}
-		/* Three or more with an intro: the intro takes the rail beside the large picture, level with the list's first
-		   row. The list spans the section and the large picture starts after the rail, so the intro sits over the
-		   list's empty first columns (above it in the stack, so it stays selectable). */
-		:where(.gallery--shape-many.gallery--intro) .gallery__inner {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+	}
+	/* Three or more with an intro: the intro takes the rail beside the large picture, level with the list's first row.
+	   The list spans the section and lays its rows on the section's own (a subgrid, as many as the list has rows), so
+	   the intro and the large picture share the first row and a tall intro makes that row taller rather than running
+	   into the next. The large picture starts after the rail; the intro sits over the list's empty first columns (above
+	   it in the stack, so it stays selectable). Without subgrid the intro stays above the list. */
+	@media (min-width: 1024px) {
+		@supports (grid-template-rows: subgrid) {
+			:where(.gallery--shape-many.gallery--intro) .gallery__inner {
+				grid-template-columns: repeat(12, minmax(0, 1fr));
+				column-gap: var(--so-grid-gutter);
+			}
+			:where(.gallery--shape-many.gallery--intro) .gallery__intro {
+				grid-column: 1 / span 4;
+				grid-row: 1;
+				position: relative;
+				z-index: 1;
+				align-self: start;
+				padding-inline-end: var(--so-space-lg);
+			}
+			:where(.gallery--shape-many.gallery--intro) .gallery__grid {
+				grid-column: 1 / -1;
+				grid-row: 1 / span var(--gallery-rows);
+				grid-template-rows: subgrid;
+			}
+			:where(.gallery--shape-many.gallery--intro) .gallery__item--lead {
+				grid-column: 5 / -1;
+			}
 		}
-		:where(.gallery--shape-many.gallery--intro) .gallery__intro {
-			grid-column: 1 / span 4;
-			grid-row: 1;
-			position: relative;
-			z-index: 1;
-			align-self: start;
-			padding-inline-end: var(--so-space-lg);
-		}
-		:where(.gallery--shape-many.gallery--intro) .gallery__grid {
-			grid-column: 1 / -1;
-			grid-row: 1;
-		}
-		:where(.gallery--shape-many.gallery--intro) .gallery__item--lead {
-			grid-column: 5 / -1;
-		}
+	}
+	@media (min-width: 1024px) {
 		:where(.gallery--shape-many:not(.gallery--intro) .gallery__item--lead) :global(.gallery__image) {
 			aspect-ratio: 2 / 1;
 		}

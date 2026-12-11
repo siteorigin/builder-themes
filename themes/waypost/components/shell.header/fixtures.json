@@ -337,6 +337,191 @@
 			}
 		]
 	},
+	"long-submenu": {
+		"props": {
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					}
+				},
+				{
+					"id": "n1-1",
+					"label": "Garden Room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/garden-room"
+					},
+					"sub": true
+				},
+				{
+					"id": "n1-2",
+					"label": "Valley Room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/valley-room"
+					},
+					"sub": true
+				},
+				{
+					"id": "n1-3",
+					"label": "River Room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/river-room"
+					},
+					"sub": true
+				},
+				{
+					"id": "n1-4",
+					"label": "Orchard Room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/orchard-room"
+					},
+					"sub": true
+				},
+				{
+					"id": "n1-5",
+					"label": "Meadow Room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/meadow-room"
+					},
+					"sub": true
+				},
+				{
+					"id": "n1-6",
+					"label": "Library Room",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/library-room"
+					},
+					"sub": true
+				},
+				{
+					"id": "n1-7",
+					"label": "Coach House",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/coach-house"
+					},
+					"sub": true
+				},
+				{
+					"id": "n1-8",
+					"label": "Hayloft",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/hayloft"
+					},
+					"sub": true
+				},
+				{
+					"id": "n1-9",
+					"label": "Stable Cottage",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/stable-cottage"
+					},
+					"sub": true
+				},
+				{
+					"id": "n1-10",
+					"label": "Boathouse",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/boathouse"
+					},
+					"sub": true
+				},
+				{
+					"id": "n1-11",
+					"label": "Loft Suite",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/loft-suite"
+					},
+					"sub": true
+				},
+				{
+					"id": "n1-12",
+					"label": "Tower Suite",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/tower-suite"
+					},
+					"sub": true
+				},
+				{
+					"id": "n1-13",
+					"label": "Accessible rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/accessible-rooms"
+					},
+					"sub": true
+				},
+				{
+					"id": "n1-14",
+					"label": "Dogs welcome",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/dogs-welcome"
+					},
+					"sub": true
+				},
+				{
+					"id": "n2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Request availability",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		},
+		"after": [
+			{
+				"component": "hero.panorama",
+				"props": {
+					"eyebrow": "A country house hotel in the river valley",
+					"heading": "A quiet base beside the river",
+					"lead": "Fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": "Alder House beside the river at dusk"
+					}
+				}
+			}
+		]
+	},
 	"notice": {
 		"props": {
 			"siteName": "Alder House",
@@ -1269,5 +1454,61 @@
 				}
 			}
 		]
+	},
+	"rtl-current-in-submenu": {
+		"lang": "ar",
+		"props": {
+			"siteName": "بيت الألدر",
+			"descriptor": "فندق ريفي",
+			"links": [
+				{
+					"id": "n1",
+					"label": "الغرف",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "الإقامة",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/stay"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "هذه الصفحة",
+					"link": {
+						"type": "page",
+						"target": "pg_capture23"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "غرفة أخرى",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/other"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "الوصول",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/arrival"
+					}
+				}
+			],
+			"ctaLabel": "استفسر",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			}
+		}
 	}
 }

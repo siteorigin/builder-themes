@@ -826,5 +826,328 @@
 		"variants": {
 			"layout": "sheet"
 		}
+	},
+	"sheet-no-title": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "Apartments, a townhouse and a penthouse in three limestone and timber blocks.",
+			"primaryLabel": "See the homes",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/homes"
+			},
+			"secondaryLabel": "Request the brochure",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/enquire"
+			},
+			"note": "Details may change as the scheme develops.",
+			"image": {
+				"assetId": "@media:sr-hero",
+				"alt": "Illustrative rendering of three limestone blocks above a promenade"
+			},
+			"caption": "Illustrative rendering",
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Stage",
+					"value": "Under construction"
+				},
+				{
+					"id": "f2",
+					"label": "Bedrooms",
+					"value": "1 to 3"
+				},
+				{
+					"id": "f3",
+					"label": "Sizes",
+					"value": "54 to 128 m²"
+				},
+				{
+					"id": "f4",
+					"label": "Prices",
+					"value": "On request"
+				}
+			]
+		},
+		"variants": {
+			"layout": "sheet",
+			"tone": "sand"
+		}
+	},
+	"index-routes-inverse": {
+		"props": {
+			"eyebrow": "Walks, paddles and rides in small groups",
+			"heading": "Guided days on the coast",
+			"lead": "A local guide, a small group and a written plan for the day.",
+			"primaryLabel": "See the tours",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/tours"
+			},
+			"secondaryLabel": "Ask about dates",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"note": "An enquiry is not a booking.",
+			"image": {
+				"assetId": "@media:ot-hero",
+				"alt": "Walkers on a cliff path above the sea"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Group size",
+					"value": "10 or fewer"
+				},
+				{
+					"id": "f2",
+					"label": "Length",
+					"value": "3 to 7 hours"
+				}
+			],
+			"routesLabel": "Five days out",
+			"routes": [
+				{
+					"id": "r1",
+					"label": "Headland Walk",
+					"text": "Coast walk · 6 hours · moderate",
+					"linkLabel": "See the day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/headland"
+					}
+				},
+				{
+					"id": "r2",
+					"label": "Estuary Paddle",
+					"text": "Sea kayak · 4 hours · easy",
+					"linkLabel": "See the day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/estuary"
+					}
+				},
+				{
+					"id": "r3",
+					"label": "Ridge Day",
+					"text": "Hill walk · 7 hours · brisk",
+					"linkLabel": "See the day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/ridge"
+					}
+				},
+				{
+					"id": "r4",
+					"label": "Marsh Birds",
+					"text": "Wildlife walk · 3 hours · gentle",
+					"linkLabel": "See the day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/marsh"
+					}
+				},
+				{
+					"id": "r5",
+					"label": "Valley Cycle",
+					"text": "Cycle · 5 hours · easy",
+					"linkLabel": "See the day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/valley"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "index",
+			"tone": "inverse"
+		}
+	},
+	"overlap-room-facts": {
+		"props": {
+			"eyebrow": "First floor, valley side",
+			"heading": "Valley Room",
+			"lead": "A calm double on the valley side, with a window seat over the alders and the river beyond.",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"note": "",
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House, a long stone house with a slate roof beside the river valley at dusk"
+			}
+		},
+		"variants": {
+			"layout": "panel-overlap"
+		},
+		"after": [
+			{
+				"component": "facts.band",
+				"props": {
+					"label": "At a glance",
+					"note": "",
+					"items": [
+						{
+							"id": "i1",
+							"label": "Sleeps",
+							"value": "2 adults",
+							"icon": ""
+						},
+						{
+							"id": "i2",
+							"label": "Bed",
+							"value": "King, 180 cm",
+							"icon": ""
+						},
+						{
+							"id": "i3",
+							"label": "Size",
+							"value": "28 m²",
+							"icon": ""
+						},
+						{
+							"id": "i4",
+							"label": "Outlook",
+							"value": "River valley",
+							"icon": ""
+						}
+					]
+				},
+				"variants": {
+					"layout": "overlap",
+					"tone": "default"
+				}
+			}
+		]
+	},
+	"index-seven-routes": {
+		"props": {
+			"eyebrow": "Walks, paddles and rides in small groups",
+			"heading": "Guided days on the coast",
+			"lead": "A local guide, a small group and a written plan for the day.",
+			"primaryLabel": "See the tours",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/tours"
+			},
+			"secondaryLabel": "Ask about dates",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"note": "An enquiry is not a booking.",
+			"image": {
+				"assetId": "@media:ot-hero",
+				"alt": "Walkers on a cliff path above the sea"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"label": "Group size",
+					"value": "10 or fewer"
+				},
+				{
+					"id": "f2",
+					"label": "Length",
+					"value": "3 to 7 hours"
+				}
+			],
+			"routesLabel": "Seven days out",
+			"routes": [
+				{
+					"id": "r1",
+					"label": "Headland Walk",
+					"text": "Coast walk · 6 hours · moderate",
+					"linkLabel": "See the day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/headland"
+					}
+				},
+				{
+					"id": "r2",
+					"label": "Estuary Paddle",
+					"text": "Sea kayak · 4 hours · easy",
+					"linkLabel": "See the day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/estuary"
+					}
+				},
+				{
+					"id": "r3",
+					"label": "Ridge Day",
+					"text": "Hill walk · 7 hours · brisk",
+					"linkLabel": "See the day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/ridge"
+					}
+				},
+				{
+					"id": "r4",
+					"label": "Marsh Birds",
+					"text": "Wildlife walk · 3 hours · gentle",
+					"linkLabel": "See the day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/marsh"
+					}
+				},
+				{
+					"id": "r5",
+					"label": "Valley Cycle",
+					"text": "Cycle · 5 hours · easy",
+					"linkLabel": "See the day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/valley"
+					}
+				},
+				{
+					"id": "r6",
+					"label": "Island Crossing",
+					"text": "Boat and walk · 6 hours · moderate",
+					"linkLabel": "See the day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/island"
+					}
+				},
+				{
+					"id": "r7",
+					"label": "Night Sky Walk",
+					"text": "Evening walk · 2 hours · gentle",
+					"linkLabel": "See the day",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/night"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "index"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"note": "",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"caption": "",
+			"facts": [],
+			"routes": []
+		}
 	}
 }

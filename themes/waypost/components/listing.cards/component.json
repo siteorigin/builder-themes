@@ -422,7 +422,7 @@
 			"type": "string",
 			"label": "Picture label",
 			"default": "",
-			"description": "Optional words shown on every card's picture, such as Illustrative rendering. Empty shows none."
+			"description": "Optional words shown with every card's picture (on its corner in a grid, under it in rows), such as Illustrative rendering. Empty shows none."
 		},
 		"factLabel1": {
 			"type": "string",

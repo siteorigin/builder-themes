@@ -275,6 +275,131 @@
 			"factLabel3": "Included"
 		}
 	},
+	"five-items": {
+		"props": {
+			"eyebrow": "The tours",
+			"heading": "Five days out",
+			"lead": "On foot, by bike and on the water, with a local guide. Prices are illustrative.",
+			"cardCue": "See the itinerary",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ot-headland-1",
+						"alt": ""
+					},
+					"title": "Headland Path Day Walk",
+					"kicker": "Easy, 9 miles",
+					"summary": "Open headland, a lunch stop above the bay and a bus back to the start.",
+					"fact1": "6 hours",
+					"fact2": "Easy",
+					"fact3": "Harbour",
+					"price": "£58 a person",
+					"priceNote": "Illustrative price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/item-1"
+					},
+					"statusKind": "open",
+					"fact4": "Ages 10+"
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:ot-paddle-1",
+						"alt": ""
+					},
+					"title": "Estuary Paddle",
+					"kicker": "Gentle, 3 hours",
+					"summary": "Sea kayaks on the flat water between the reed beds, with a guide in each pair.",
+					"fact1": "3 hours",
+					"fact2": "Gentle",
+					"fact3": "Slipway",
+					"price": "£46 a person",
+					"priceNote": "Illustrative price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/item-2"
+					},
+					"statusKind": "open",
+					"fact4": "Ages 12+"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:ot-ridge-1",
+						"alt": ""
+					},
+					"title": "Ridge and Ruins Hike",
+					"kicker": "Moderate, 7 miles",
+					"summary": "A stone ruin on the ridge, with the hills beyond and a steady climb.",
+					"fact1": "5 hours",
+					"fact2": "Brisk",
+					"fact3": "Village hall",
+					"price": "£52 a person",
+					"priceNote": "Illustrative price",
+					"status": "Dates on request",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/item-3"
+					},
+					"statusKind": "stage",
+					"fact4": ""
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:ot-marsh-1",
+						"alt": ""
+					},
+					"title": "Marsh Dawn Walk",
+					"kicker": "Easy, 3 miles",
+					"summary": "A boardwalk through the marsh at first light, with a flask of tea.",
+					"fact1": "2 hours",
+					"fact2": "Gentle",
+					"fact3": "Marsh gate",
+					"price": "£34 a person",
+					"priceNote": "Illustrative price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/item-4"
+					},
+					"statusKind": "open",
+					"fact4": "Early risers"
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:ot-cycle-1",
+						"alt": ""
+					},
+					"title": "Lanes and Hills Cycle",
+					"kicker": "Moderate, 22 miles",
+					"summary": "Quiet lanes between hedgerows, climbing to a hill crest and back.",
+					"fact1": "4 hours",
+					"fact2": "Steady",
+					"fact3": "Station",
+					"price": "£62 a person",
+					"priceNote": "Illustrative price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/item-5"
+					},
+					"statusKind": "open",
+					"fact4": ""
+				}
+			],
+			"factLabel1": "Length",
+			"factLabel2": "Pace",
+			"factLabel3": "Start",
+			"columns": "3",
+			"factLabel4": "Suits"
+		}
+	},
 	"properties-status": {
 		"props": {
 			"eyebrow": "Harbour & Hill Property",
@@ -1916,6 +2041,7 @@
 			"heading": "Four homes beside the water",
 			"lead": "",
 			"cardCue": "See the floorplan",
+			"imageLabel": "Illustrative rendering",
 			"items": [
 				{
 					"id": "item-1",
@@ -2283,6 +2409,494 @@
 		"variants": {
 			"layout": "rows",
 			"tone": "muted"
+		}
+	},
+	"properties-missing-facts": {
+		"props": {
+			"eyebrow": "Harbour & Hill Property",
+			"heading": "Homes with facts still to come",
+			"lead": "",
+			"cardCue": "See the details",
+			"items": [
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:hh-p3-1",
+						"alt": ""
+					},
+					"title": "Harbour Apartment",
+					"kicker": "Apartment, Harbour",
+					"summary": "An open-plan apartment with a balcony over the harbour roofs.",
+					"fact1": "2",
+					"fact2": "",
+					"fact3": "B",
+					"price": "£340,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/3"
+					},
+					"statusKind": "open",
+					"fact4": "Leasehold"
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:hh-p5-1",
+						"alt": ""
+					},
+					"title": "Chapel Row",
+					"kicker": "Terraced house, Village",
+					"summary": "A terraced house on a sloping street with a small back yard.",
+					"fact1": "3",
+					"fact2": "1",
+					"fact3": "E",
+					"price": "£295,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/4"
+					},
+					"statusKind": "open",
+					"fact4": ""
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:hh-p6-1",
+						"alt": ""
+					},
+					"title": "Orchard Barn",
+					"kicker": "New-build house, Village edge",
+					"summary": "A single-storey house with a green roof and a view to the orchard.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "",
+					"price": "£520,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/5"
+					},
+					"statusKind": "open",
+					"fact4": ""
+				}
+			],
+			"factLabel1": "Bedrooms",
+			"factLabel2": "Bathrooms",
+			"factLabel3": "Energy rating",
+			"factLabel4": "Tenure",
+			"columns": "3"
+		}
+	},
+	"properties-missing-facts-rows": {
+		"props": {
+			"eyebrow": "Harbour & Hill Property",
+			"heading": "Homes with facts still to come",
+			"lead": "",
+			"cardCue": "See the details",
+			"items": [
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:hh-p3-1",
+						"alt": ""
+					},
+					"title": "Harbour Apartment",
+					"kicker": "Apartment, Harbour",
+					"summary": "An open-plan apartment with a balcony over the harbour roofs.",
+					"fact1": "2",
+					"fact2": "",
+					"fact3": "B",
+					"price": "£340,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/3"
+					},
+					"statusKind": "open",
+					"fact4": "Leasehold"
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:hh-p5-1",
+						"alt": ""
+					},
+					"title": "Chapel Row",
+					"kicker": "Terraced house, Village",
+					"summary": "A terraced house on a sloping street with a small back yard.",
+					"fact1": "3",
+					"fact2": "1",
+					"fact3": "E",
+					"price": "£295,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/4"
+					},
+					"statusKind": "open",
+					"fact4": ""
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:hh-p6-1",
+						"alt": ""
+					},
+					"title": "Orchard Barn",
+					"kicker": "New-build house, Village edge",
+					"summary": "A single-storey house with a green roof and a view to the orchard.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "",
+					"price": "£520,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/5"
+					},
+					"statusKind": "open",
+					"fact4": ""
+				}
+			],
+			"factLabel1": "Bedrooms",
+			"factLabel2": "Bathrooms",
+			"factLabel3": "Energy rating",
+			"factLabel4": "Tenure",
+			"columns": "3"
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"rooms-long-facts": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": ""
+					},
+					"title": "Valley Room",
+					"kicker": "Double room",
+					"summary": "A wide bed, linen curtains and a window seat onto the river valley.",
+					"fact1": "2 adults, 1 child",
+					"fact2": "King and a single",
+					"fact3": "42 m²",
+					"price": "From £165 a night",
+					"priceNote": "Illustrative rate",
+					"status": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": ""
+					},
+					"title": "Loft Suite",
+					"kicker": "Suite",
+					"summary": "Exposed beams, a reading corner and a rain shower under the roof.",
+					"fact1": "3 adults",
+					"fact2": "Super-king",
+					"fact3": "52 m²",
+					"price": "From £240 a night",
+					"priceNote": "Illustrative rate",
+					"status": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/item-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:alder-garden-room-1",
+						"alt": ""
+					},
+					"title": "Garden Room",
+					"kicker": "Double room",
+					"summary": "Doors to a small terrace and the walled garden, on the ground floor.",
+					"fact1": "2 adults",
+					"fact2": "Double or twin",
+					"fact3": "28 m²",
+					"price": "From £140 a night",
+					"priceNote": "Illustrative rate",
+					"status": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms/item-3"
+					}
+				}
+			]
+		}
+	},
+	"properties-some-unpriced": {
+		"props": {
+			"eyebrow": "Harbour & Hill Property",
+			"heading": "Homes on the hill and by the quay",
+			"lead": "",
+			"cardCue": "See the details",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:hh-p2-1",
+						"alt": ""
+					},
+					"title": "Hillside Villa",
+					"kicker": "Detached house, Upper Hill",
+					"summary": "A detached stone villa with a gravel drive and a mature garden.",
+					"fact1": "4",
+					"fact2": "2",
+					"fact3": "C",
+					"price": "£725,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/0"
+					},
+					"statusKind": "open"
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:hh-p1-1",
+						"alt": ""
+					},
+					"title": "Quay Cottage",
+					"kicker": "Terraced cottage, Harbour",
+					"summary": "A stone harbour cottage with a blue front door and low beams.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "D",
+					"price": "",
+					"priceNote": "",
+					"status": "Under offer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/1"
+					},
+					"statusKind": "pending"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:hh-p4-1",
+						"alt": ""
+					},
+					"title": "Mill House",
+					"kicker": "Converted mill, Stream Lane",
+					"summary": "A converted stone mill with arched windows beside a stream.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "D",
+					"price": "£610,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Sold",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/2"
+					},
+					"statusKind": "closed"
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:hh-p3-1",
+						"alt": ""
+					},
+					"title": "Harbour Apartment",
+					"kicker": "Apartment, Harbour",
+					"summary": "An open-plan apartment with a balcony over the harbour roofs.",
+					"fact1": "2",
+					"fact2": "1",
+					"fact3": "B",
+					"price": "£340,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/3"
+					},
+					"statusKind": "open"
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:hh-p5-1",
+						"alt": ""
+					},
+					"title": "Chapel Row",
+					"kicker": "Terraced house, Village",
+					"summary": "A terraced house on a sloping street with a small back yard.",
+					"fact1": "3",
+					"fact2": "1",
+					"fact3": "E",
+					"price": "",
+					"priceNote": "",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/4"
+					},
+					"statusKind": "open"
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:hh-p6-1",
+						"alt": ""
+					},
+					"title": "Orchard Barn",
+					"kicker": "New-build house, Village edge",
+					"summary": "A single-storey house with a green roof and a view to the orchard.",
+					"fact1": "3",
+					"fact2": "2",
+					"fact3": "A",
+					"price": "£520,000",
+					"priceNote": "Illustrative guide price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/5"
+					},
+					"statusKind": "open"
+				}
+			],
+			"factLabel1": "Bedrooms",
+			"factLabel2": "Bathrooms",
+			"factLabel3": "Energy rating"
+		}
+	},
+	"long-unspaced-cue": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Choose a day on the coast path",
+			"lead": "Small groups, a local guide and a packed lunch. Prices are per person.",
+			"cardCue": "Seetheitinerary-and-prices-for-this-tour",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ot-headland-1",
+						"alt": ""
+					},
+					"title": "Headland Path Day Walk",
+					"kicker": "Easy, 9 miles",
+					"summary": "Open headland, a lunch stop above the bay and a bus back to the start.",
+					"fact1": "6 hours",
+					"fact2": "Groups up to 8",
+					"fact3": "Lunch",
+					"price": "£58 a person",
+					"priceNote": "Illustrative price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/item-1"
+					},
+					"statusKind": "open"
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:ot-paddle-1",
+						"alt": ""
+					},
+					"title": "Estuary Paddle",
+					"kicker": "Gentle, 3 hours",
+					"summary": "Sea kayaks on the flat water between the reed beds, with a guide in each pair.",
+					"fact1": "3 hours",
+					"fact2": "Ages 12 and over",
+					"fact3": "Kit provided",
+					"price": "£46 a person",
+					"priceNote": "Illustrative price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/item-2"
+					},
+					"statusKind": "open"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:ot-ridge-1",
+						"alt": ""
+					},
+					"title": "Ridge and Ruins Hike",
+					"kicker": "Moderate, 7 miles",
+					"summary": "A stone ruin on the ridge, with the hills beyond and a steady climb.",
+					"fact1": "5 hours",
+					"fact2": "Groups up to 10",
+					"fact3": "",
+					"price": "£52 a person",
+					"priceNote": "Illustrative price",
+					"status": "Dates on request",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/item-3"
+					},
+					"statusKind": "stage"
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:ot-marsh-1",
+						"alt": ""
+					},
+					"title": "Marsh Dawn Walk",
+					"kicker": "Easy, 3 miles",
+					"summary": "A boardwalk through the marsh at first light, with a flask of tea.",
+					"fact1": "2 hours",
+					"fact2": "Starts at 6:00",
+					"fact3": "",
+					"price": "£34 a person",
+					"priceNote": "Illustrative price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/item-4"
+					},
+					"statusKind": "open"
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:ot-cycle-1",
+						"alt": ""
+					},
+					"title": "Lanes and Hills Cycle",
+					"kicker": "Moderate, 22 miles",
+					"summary": "Quiet lanes between hedgerows, climbing to a hill crest and back.",
+					"fact1": "4 hours",
+					"fact2": "Bikes can be hired",
+					"fact3": "",
+					"price": "£62 a person",
+					"priceNote": "Illustrative price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/item-5"
+					},
+					"statusKind": "open"
+				}
+			],
+			"factLabel1": "Length",
+			"factLabel2": "Good to know",
+			"factLabel3": "Included"
 		}
 	}
 }

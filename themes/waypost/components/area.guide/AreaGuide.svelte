@@ -3,10 +3,13 @@
 	 * Nearby places as a ruled list with owner-supplied distances. Each row is a kind label (Walk, Food, Beach), the
 	 * place's name (a link when it has one), a line or two of text, and its distance at the end edge in tabular numerals,
 	 * exactly as the owner wrote it. `rows` sets the heading in a rail beside one wide list; `columns` puts the list in
-	 * two columns under the heading. A row without a distance simply has none.
+	 * two columns under the heading. A row without a distance simply has none. A linked place carries a small arrow after
+ * its name at rest, so on a touch screen it reads as a way on from its unlinked neighbours, and the whole row is its
+ * target, ringed as one when it has the keyboard's focus.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
+	import SoIcon from '../runtime/Icon.svelte';
 
 	let {
 		eyebrow = '',
@@ -18,6 +21,7 @@
 		variant_layout = 'rows',
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -28,51 +32,72 @@
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const places = $derived((items ?? []).filter((item) => has(item.name)));
-	/** Each place's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
-	const placeHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const hasMain = $derived(places.length > 0 || has(note));
+	/**
+	 * Each place's name sits one level below the section's heading (Heading 6 at most), so the outline skips none. With
+	 * no heading shown, the names take the heading's own level and head the section themselves, never above Heading 2.
+	 */
+	const placeHeading = $derived(`h${Math.min(Math.max(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 2), 6)}`);
 </script>
 
-<section
-	class={['guide', 'so-section', `guide--tone-${variant_tone}`, `guide--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class="guide__inner">
-		{#if hasIntro}
-			<div class={['guide__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['guide__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['guide__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['guide__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if places.length > 0 || has(note)}
-			<div class="guide__main">
-				{#if places.length > 0}
-					<ul class={['guide__list', so_o?.list]}>
-						{#each places as place (place.id)}
-							<li class={['guide__item', so_o?.item, so_oi?.[place.id]?.item]}>
-								{#if has(place.kind)}<p data-so-text={so_text?.('items.kind', place.id)} class={['guide__kind', so_o?.kind]}>{place.kind}</p>{/if}
-								<svelte:element this={placeHeading} class={['guide__name', so_o?.name, so_oi?.[place.id]?.name]}>
-									{#if has(place.link)}
-										<SoLink link={place.link} appearance="plain" class="guide__link"><span data-so-text={so_text?.('items.name', place.id)}>{place.name}</span></SoLink>
-									{:else}
-										<span data-so-text={so_text?.('items.name', place.id)}>{place.name}</span>
-									{/if}
-								</svelte:element>
-								{#if has(place.distance)}<p data-so-text={so_text?.('items.distance', place.id)} class={['guide__distance', so_o?.distance, so_oi?.[place.id]?.distance]}>{place.distance}</p>{/if}
-								{#if has(place.text)}<p data-so-text={so_text?.('items.text', place.id)} class={['guide__text', so_o?.text]}>{place.text}</p>{/if}
-							</li>
-						{/each}
-					</ul>
-				{/if}
-				{#if has(note)}<p data-so-text={so_text?.('note')} class={['guide__note', so_o?.note]}>{note}</p>{/if}
-			</div>
-		{/if}
-	</div>
-</section>
+{#if hasIntro || hasMain || so_editing}
+	<section
+		class={['guide', 'so-section', `guide--tone-${variant_tone}`, `guide--layout-${variant_layout}`, !hasIntro && 'guide--bare', so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class="guide__inner">
+			{#if hasIntro}
+				<div class={['guide__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['guide__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['guide__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['guide__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if hasMain}
+				<div class="guide__main">
+					{#if places.length > 0}
+						<ul class={['guide__list', so_o?.list]}>
+							{#each places as place (place.id)}
+								<li class={['guide__item', so_o?.item, so_oi?.[place.id]?.item]}>
+									{#if has(place.kind)}<p data-so-text={so_text?.('items.kind', place.id)} class={['guide__kind', so_o?.kind]}>{place.kind}</p>{/if}
+									<svelte:element this={placeHeading} class={['guide__name', so_o?.name, so_oi?.[place.id]?.name]}>
+										{#if has(place.link)}
+											<SoLink link={place.link} appearance="plain" class="guide__link"><span data-so-text={so_text?.('items.name', place.id)}>{place.name}</span><span class="guide__arrow">&#8288;<SoIcon name="arrow-right" class="guide__arrow-icon" /></span></SoLink>
+										{:else}
+											<span data-so-text={so_text?.('items.name', place.id)}>{place.name}</span>
+										{/if}
+									</svelte:element>
+									{#if has(place.distance)}<p data-so-text={so_text?.('items.distance', place.id)} class={['guide__distance', so_o?.distance, so_oi?.[place.id]?.distance]}>{place.distance}</p>{/if}
+									{#if has(place.text)}<p data-so-text={so_text?.('items.text', place.id)} class={['guide__text', so_o?.text]}>{place.text}</p>{/if}
+								</li>
+							{/each}
+						</ul>
+					{/if}
+					{#if has(note)}<p data-so-text={so_text?.('note')} class={['guide__note', so_o?.note]}>{note}</p>{/if}
+				</div>
+			{:else if !hasIntro}
+				<!-- In Edit only: a section with nothing in it yet keeps a place to click, so places can be added. -->
+				<p class="guide__empty">Add a heading or places to show the guide.</p>
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
+	/* In Edit only, a section with nothing in it yet: a quiet place to click. */
+	.guide__empty {
+		margin: 0;
+		grid-column: 1 / -1;
+		padding: var(--so-space-xl);
+		border: 1px dashed var(--guide-rule);
+		color: var(--guide-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-align: center;
+	}
 	.guide {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -192,6 +217,30 @@
 		position: absolute;
 		inset: 0;
 	}
+	/* The keyboard's ring goes round the whole row the link covers, not the name alone. */
+	:where(.guide__name) :global(.guide__link:where(:focus-visible)) {
+		outline: none;
+	}
+	:where(.guide__name) :global(.guide__link:where(:focus-visible))::after {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 2px;
+		border-radius: var(--so-radius-sm);
+	}
+	/* The arrow keeps to the name's last word, so a name that wraps never leaves it alone on a line. */
+	.guide__arrow {
+		white-space: nowrap;
+		color: var(--guide-accent);
+	}
+	:where(.guide__arrow) :global(.guide__arrow-icon) {
+		display: inline-block;
+		width: 0.75em;
+		height: 0.75em;
+		margin-inline-start: var(--so-space-xs);
+		vertical-align: -0.05em;
+	}
+	:where(.guide__arrow:dir(rtl)) :global(.guide__arrow-icon) {
+		transform: scaleX(-1);
+	}
 	.guide__distance {
 		grid-area: distance;
 		text-align: end;
@@ -258,6 +307,15 @@
 			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
 			column-gap: var(--so-space-2xl);
 			align-items: start;
+		}
+		/* A long list scrolls past its rail, so the heading stays in view beside it, under the header. */
+		:where(.guide--layout-rows) .guide__intro {
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
+		}
+		/* With no heading in the rail, the list takes the whole row rather than the rail's narrow track. */
+		:where(.guide--layout-rows.guide--bare) .guide__main {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

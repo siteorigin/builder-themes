@@ -121,6 +121,16 @@
 			"emphasis": "figure"
 		}
 	},
+	"figure-no-label": {
+		"props": {
+			"label": "",
+			"text": "From £165 a night",
+			"updated": "Breakfast included"
+		},
+		"variants": {
+			"emphasis": "figure"
+		}
+	},
 	"decision": {
 		"props": {
 			"kind": "owner",

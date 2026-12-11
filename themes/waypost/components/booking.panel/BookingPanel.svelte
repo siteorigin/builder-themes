@@ -132,6 +132,12 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
+	/* On the page's own ground the close opens with a hairline across the content, as a listing does, so it stays a
+	   section of its own when it joins the band of a section above it on the same ground. */
+	.booking__inner:where(.booking--tone-default *) {
+		padding-block-start: var(--so-space-xl);
+		border-block-start: 1px solid var(--booking-line);
+	}
 	.booking__copy {
 		display: grid;
 		gap: var(--so-space-md);
@@ -184,7 +190,7 @@
 	.booking__contact {
 		display: flex;
 		flex-direction: column;
-		gap: 0;
+		gap: var(--so-space-xs);
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px solid var(--booking-line);
 	}
@@ -218,11 +224,16 @@
 		text-underline-offset: 0.2em;
 		overflow-wrap: anywhere;
 	}
-	@media (pointer: coarse) {
+	/* On a touch screen, and on any phone-width window, each contact link is a full 44px row: the rows' own height
+	   spaces them, as the footer's links are. */
+	@media (pointer: coarse), (max-width: 599.98px) {
 		:where(.booking__contact) :global(.booking__contact-link) {
 			display: inline-flex;
 			align-items: center;
 			min-height: 44px;
+		}
+		.booking__contact {
+			gap: 0;
 		}
 	}
 	@media (hover: hover) {

@@ -907,5 +907,107 @@
 		"variants": {
 			"layout": "four-columns"
 		}
+	},
+	"three-across-two-groups": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "utensils",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "The house",
+					"title": "Dining room",
+					"description": "Breakfast and dinner, with a menu that follows the season.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "coffee",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "The house",
+					"title": "Library lounge",
+					"description": "Open fires from autumn, with tea and coffee through the day.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "mountain",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "The house",
+					"title": "Garden terrace",
+					"description": "Drinks and light lunches when the weather allows.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "wifi",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "In your room",
+					"title": "Wi-Fi",
+					"description": "Available throughout the house and the garden.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "coffee",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "In your room",
+					"title": "Tea and coffee tray",
+					"description": "Restocked daily, with fresh milk on request.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "key",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": "In your room",
+					"title": "Own key",
+					"description": "Every room has its own key and its own entrance from the hall.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
 	}
 }

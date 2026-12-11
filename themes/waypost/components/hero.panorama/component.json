@@ -325,17 +325,6 @@
 													}
 												},
 												{
-													"kind": "text",
-													"id": "note",
-													"tag": "p",
-													"text": {
-														"$prop": "note"
-													},
-													"when": {
-														"$prop": "note"
-													}
-												},
-												{
 													"kind": "element",
 													"id": "facts",
 													"tag": "dl",
@@ -406,6 +395,17 @@
 															}
 														}
 													]
+												},
+												{
+													"kind": "text",
+													"id": "note",
+													"tag": "p",
+													"text": {
+														"$prop": "note"
+													},
+													"when": {
+														"$prop": "note"
+													}
 												}
 											]
 										}
@@ -971,34 +971,6 @@
 												}
 											},
 											{
-												"tag": "p",
-												"classes": [
-													"hero__note"
-												],
-												"part": "note",
-												"rules": {
-													"base": {
-														"textStyle": "text.small",
-														"color": {
-															"token": "color.muted"
-														}
-													},
-													"tone-inverse": {
-														"color": {
-															"token": "color.on-inverse"
-														}
-													},
-													"tone-sand": {
-														"color": {
-															"token": "color.text"
-														}
-													}
-												},
-												"text": {
-													"prop": "note"
-												}
-											},
-											{
 												"tag": "dl",
 												"classes": [
 													"hero__facts"
@@ -1053,6 +1025,34 @@
 														]
 													}
 												]
+											},
+											{
+												"tag": "p",
+												"classes": [
+													"hero__note"
+												],
+												"part": "note",
+												"rules": {
+													"base": {
+														"textStyle": "text.small",
+														"color": {
+															"token": "color.muted"
+														}
+													},
+													"tone-inverse": {
+														"color": {
+															"token": "color.on-inverse"
+														}
+													},
+													"tone-sand": {
+														"color": {
+															"token": "color.text"
+														}
+													}
+												},
+												"text": {
+													"prop": "note"
+												}
 											}
 										]
 									}

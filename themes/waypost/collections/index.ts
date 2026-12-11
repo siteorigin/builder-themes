@@ -103,50 +103,95 @@ const panorama = (b: ContentBuilder, layout: 'panel-overlap' | 'panel-below', ca
 const split = (b: ContentBuilder) =>
   b.place('hero.split', { eyebrow: e('field.kicker'), heading: e('title'), headingLevel: 'h1', lead: e('excerpt'), image: e('featuredImage'), primaryLabel: '', secondaryLabel: '' });
 
-/** A link that fills a 44px tap target, its words centred in it however short they are. */
-const TAP_TARGET = 'display: inline-flex; align-items: center; min-height: 44px';
+/** One neighbouring entry as a whole-row link: a small "Previous" or "Next" over the entry's name in the display face. */
+function neighbour(b: ContentBuilder, id: 'prev' | 'next', label: string): string {
+  const entry = id === 'prev' ? 'prevEntry' : 'nextEntry';
+  const end = id === 'next';
+  // The arrow points the way the entry lies (base.css.ts mirrors it on right-to-left pages); decorative, as the label says it.
+  const arrow = b.icon(`${id}-arrow`, end ? 'arrow-right' : 'arrow-left', { name: 'Arrow', styles: { customCss: 'flex: none; width: 1.1em; height: 1.1em; color: var(--so-color-brand)' } });
+  return b.el(
+    id,
+    'div',
+    {
+      name: end ? 'Next entry' : 'Previous entry',
+      link: e(entry),
+      when: e(entry),
+      styles: {
+        base: {
+          layout: 'stack',
+          gap: tok('space.2xs'),
+          paddingBlock: tok('space.md'),
+          customCss: `min-height: 44px; min-width: 0; max-width: 100%; flex: 0 1 auto; text-align: ${end ? 'end' : 'start'}; align-items: ${end ? 'flex-end' : 'flex-start'}${end ? '; margin-inline-start: auto' : ''}`
+        }
+      }
+    },
+    [
+      b.text(`${id}-label`, 'span', label, { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
+      b.el(`${id}-name`, 'span', { name: 'Name and arrow', styles: { base: { layout: 'row', gap: tok('space.xs'), customCss: 'align-items: center; max-width: 100%' } } }, [
+        ...(end ? [] : [arrow]),
+        b.text(`${id}-title`, 'span', e(`${entry}.title`), { name: 'Name', styles: { textStyle: tok('text.h3'), customCss: 'min-width: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); overflow-wrap: anywhere' } }),
+        ...(end ? [arrow] : [])
+      ])
+    ]
+  );
+}
 
 /**
  * The previous and next entries in the collection's order, as one ruled row before the close, so a visitor comparing
- * rooms, tours or homes moves on without going back to the list. Each link shows only while there is an entry that way.
+ * rooms, tours or homes moves on without going back to the list: the previous at the start, the next at the end, each
+ * a small label over the entry's name and as wide as its name needs (two long names take a line each). Each shows only
+ * while there is an entry that way. `tone` is the ground of the section before it, so the row reads as that section's
+ * foot rather than a band of its own.
  */
-function entryNav(b: ContentBuilder): string {
-  return b.el('more', 'nav', { name: 'Previous and next', ariaLabel: e('entryNavLabel'), collapseEmpty: true, styles: { base: { paddingBlock: tok('space.lg'), paddingInline: tok('container.gutter') } } }, [
-    b.el(
-      'more-row',
-      'div',
-      {
-        name: 'Links',
-        collapseEmpty: true,
-        styles: {
-          base: {
-            layout: 'row',
-            wrap: true,
-            justify: 'space-between',
-            gap: tok('space.md'),
-            width: 'fill',
-            maxWidth: tok('container.content'),
-            marginInline: 'auto',
-            paddingBlock: tok('space.sm'),
-            borderBlockStart: tok('border.default'),
-            borderBlockEnd: tok('border.default'),
-            textStyle: tok('text.small')
-          }
+function entryNav(b: ContentBuilder, tone: 'default' | 'muted' = 'default'): string {
+  return b.el(
+    'more',
+    'nav',
+    {
+      name: 'Previous and next',
+      ariaLabel: e('entryNavLabel'),
+      collapseEmpty: true,
+      styles: {
+        base: {
+          paddingBlockStart: 0,
+          paddingBlockEnd: tok('space.2xl'),
+          paddingInline: tok('container.gutter'),
+          ...(tone === 'muted' ? { background: tok('color.surface-alt') } : {})
         }
-      },
-      [
-        b.link('prev', e('prevEntry'), e('prevEntry.label'), 'link', { name: 'Previous entry', when: e('prevEntry'), styles: { customCss: TAP_TARGET } }),
-        b.link('next', e('nextEntry'), e('nextEntry.label'), 'link', { name: 'Next entry', when: e('nextEntry'), styles: { customCss: TAP_TARGET } })
-      ]
-    )
-  ]);
+      }
+    },
+    [
+      b.el(
+        'more-row',
+        'div',
+        {
+          name: 'Links',
+          collapseEmpty: true,
+          styles: {
+            base: {
+              layout: 'row',
+              wrap: true,
+              justify: 'space-between',
+              gap: tok('space.lg'),
+              width: 'fill',
+              maxWidth: tok('container.content'),
+              marginInline: 'auto',
+              borderBlockStart: tok('border.default'),
+              borderBlockEnd: tok('border.default')
+            }
+          }
+        },
+        [neighbour(b, 'prev', 'Previous'), neighbour(b, 'next', 'Next')]
+      )
+    ]
+  );
 }
 
 /**
  * The close: the action again with what happens next, and the kit's telephone and email (the collection's `phone` and
  * `email` fields, which each kit defaults to its own), so a detail page offers the same direct route as the home page.
  */
-function closing(b: ContentBuilder, c: Cues): string {
+function closing(b: ContentBuilder, c: Cues, tone?: 'default' | 'sand'): string {
   return b.place('booking.panel', {
     eyebrow: '',
     heading: c.bookHeading,
@@ -158,7 +203,7 @@ function closing(b: ContentBuilder, c: Cues): string {
     phone: e('field.phone'),
     email: e('field.email'),
     note: c.note
-  });
+  }, tone ? { variant: { tone } } : undefined);
 }
 
 const layout = (id: string, name: string, description: string, tags: string[], build: (b: ContentBuilder) => string[], kind: 'structured' | 'editorial' = 'structured'): CollectionLayout =>
@@ -210,8 +255,8 @@ export const RENTAL_LAYOUT = layout(
       particulars(b, 'Planning your stay', 'default'),
       pictures(b, 'Room by room'),
       about(b, 'About the cottage', 'muted'),
-      entryNav(b),
-      closing(b, c)
+      entryNav(b, 'muted'),
+      closing(b, c, 'sand')
     ];
   }
 );
@@ -241,7 +286,7 @@ export const TOUR_LAYOUT = layout(
       particulars(b, 'Before you go', 'four-columns', 'default'),
       about(b, 'About this tour', 'muted'),
       pictures(b, 'On the trail', 'muted'),
-      entryNav(b),
+      entryNav(b, 'muted'),
       closing(b, c)
     ];
   }
@@ -302,8 +347,8 @@ export const UNIT_LAYOUT = layout(
       ),
       pictures(b, 'Illustrative renderings'),
       about(b, 'About this home', 'muted'),
-      entryNav(b),
-      closing(b, c)
+      entryNav(b, 'muted'),
+      closing(b, c, 'default')
     ];
   }
 );
@@ -324,7 +369,7 @@ export const UPDATE_LAYOUT = layout(
       bookHeading: 'Ask about the homes',
       bookLead: 'Tell us what you would like to know and we will reply with the current prices, the plans and what is still available.',
       next: [['You send', 'What you would like to know'], ['We reply', 'With the current prices and plans'], ['Then', 'A visit to the sales suite, if you would like one']]
-    })
+    }, 'default')
   ],
   'editorial'
 );

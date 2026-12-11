@@ -316,6 +316,10 @@
 		.notice__figure {
 			grid-column: 2;
 		}
+		/* A figure with no label starts at the content edge rather than leave the label's column empty. */
+		:where(.notice--emphasis-figure .notice__inner:not(:has(.notice__head))) .notice__figure {
+			grid-column: 1 / -1;
+		}
 	}
 	@media (min-width: 1100px) {
 		.notice__inner:where(:has(.notice__meta)) {
@@ -328,14 +332,27 @@
 		}
 	}
 
-	/* After the general columns, so a decision line keeps its third column for the action from tablet. */
+	/*
+	 * After the general columns, so a decision line keeps its third column for the action from tablet. The status, the
+	 * figure's first line and the button share one line: each starts at the top, the status is centred in the button's
+	 * height and the figure's first line is set down to the same centre, so the note under the button, or a figure on
+	 * two lines, never lifts the button above the others.
+	 */
 	@media (min-width: 768px) {
 		:where(.notice--emphasis-decision) .notice__inner {
+			--notice-act-height: 48px;
 			grid-template-columns: minmax(11rem, 14rem) minmax(0, 1fr) auto;
-			align-items: center;
+			align-items: start;
+		}
+		:where(.notice--emphasis-decision) .notice__head {
+			min-height: var(--notice-act-height);
 		}
 		:where(.notice--emphasis-decision) .notice__figure {
 			grid-column: 2;
+			/* The figure's own line, so 1lh is the height of its first line. */
+			font-size: var(--so-text-h3-size);
+			line-height: var(--so-text-h3-line-height);
+			padding-block-start: max(0px, calc((var(--notice-act-height) - 1lh) / 2));
 		}
 		/* With no status the figure starts at the content edge rather than leave the status column empty. */
 		:where(.notice--emphasis-decision .notice__inner:not(:has(.notice__head))) .notice__figure {
@@ -345,6 +362,12 @@
 			grid-column: 3;
 			justify-items: end;
 			text-align: end;
+		}
+	}
+	/* On a tablet the note keeps to a narrower measure, so the figure's column keeps room for a price on one line. */
+	@media (min-width: 768px) and (max-width: 1099.98px) {
+		:where(.notice--emphasis-decision) .notice__note {
+			max-width: 16rem;
 		}
 	}
 </style>

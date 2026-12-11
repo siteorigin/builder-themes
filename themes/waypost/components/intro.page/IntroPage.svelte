@@ -155,6 +155,7 @@
 	@media (pointer: coarse) {
 		.intro__crumb-link {
 			min-height: 44px;
+			min-width: 44px;
 		}
 	}
 	@media (hover: hover) {

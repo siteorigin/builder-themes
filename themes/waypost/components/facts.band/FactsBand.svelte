@@ -146,7 +146,9 @@
 		color: var(--facts-muted);
 	}
 
-	/* Overlap: the band is a white panel that rises onto the lower edge of the section above, ruled the same way inside. */
+	/* Overlap: the band is a white panel that rises onto the lower edge of the section above, ruled the same way inside.
+	   It continues the panorama's lifted title panel, so the two read as one panel with one shadow: the band's shadow
+	   falls to its sides and foot only, never up across the panel it meets. */
 	.facts:where(.facts--layout-overlap) {
 		position: relative;
 		z-index: 1;
@@ -159,6 +161,7 @@
 		background: var(--facts-ground);
 		border-block-start: 1px solid var(--facts-line);
 		box-shadow: var(--so-shadow-md);
+		clip-path: inset(0 -4rem -4rem -4rem);
 	}
 	:where(.facts--layout-overlap.facts--tone-default) .facts__inner {
 		--facts-ground: var(--so-color-surface);
@@ -184,9 +187,20 @@
 		}
 	}
 
+	/* From a tablet up the lifted band keeps the column of the panorama's lifted title panel: from the start of the
+	   content width to the panel's end, which stops short of the picture's end (the picture breaks out 120px each way
+	   past the content width), so the panel and the band share both edges and their text starts on one line. */
 	@media (min-width: 768px) {
 		.facts__value {
 			font-size: var(--so-text-h3-size);
+		}
+		.facts:where(.facts--layout-overlap) {
+			--facts-frame: min(100%, calc(var(--so-container-content) + 240px));
+		}
+		:where(.facts--layout-overlap) .facts__inner {
+			width: min(calc(var(--facts-frame) - 4rem), 60rem);
+			max-width: none;
+			margin-inline: max(0px, calc((100% - var(--so-container-content)) / 2)) 0;
 		}
 	}
 
@@ -218,6 +232,12 @@
 		   the next section keeps its own full padding below it (the base styles never join a section to it). */
 		.facts:where(.facts--layout-overlap) {
 			padding-block: 0;
+		}
+		/* From a desktop up the lifted band and the panel above it span the content width, so they end where the
+		   sections below them do. */
+		:where(.facts--layout-overlap) .facts__inner {
+			width: min(100%, var(--so-container-content));
+			padding-inline: var(--so-space-2xl);
 		}
 		:where(.facts--layout-overlap) .facts__list {
 			border-block-start: 0;

@@ -270,12 +270,9 @@
 		}
 	}
 	@media (min-width: 1024px) {
+		/* The layout's columns, never more than there are groups, so none is left empty: two groups share the row in halves. */
 		.features__grid {
-			grid-template-columns: repeat(var(--features-cols), minmax(0, 1fr));
-		}
-		/* Four across never leaves a column empty: three groups share the row in thirds. */
-		:where(.features--layout-four-columns) .features__grid {
-			grid-template-columns: repeat(max(1, min(var(--features-cols), var(--features-groups, 4))), minmax(0, 1fr));
+			grid-template-columns: repeat(max(1, min(var(--features-cols), var(--features-groups, var(--features-cols)))), minmax(0, 1fr));
 		}
 		.features__list:where(.features__grid--one *) {
 			grid-template-columns: repeat(var(--features-cols), minmax(0, 1fr));

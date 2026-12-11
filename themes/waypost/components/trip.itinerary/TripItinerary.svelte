@@ -18,6 +18,7 @@
 		variant_layout = 'rail',
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
@@ -28,51 +29,77 @@
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const steps = $derived((items ?? []).filter((item) => has(item.title)));
-	/** Each step's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
-	const stepHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	const hasMain = $derived(steps.length > 0 || has(note));
+	/**
+	 * Each step's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. With
+	 * no heading shown, the titles take the heading's own level and head the section themselves, never above Heading 2.
+	 */
+	const stepHeading = $derived(`h${Math.min(Math.max(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 2), 6)}`);
 	/** A bare time or range ("09:30", "٠٩:٣٠–١٠:٣٠") reads left to right in any script, so right-to-left prose cannot reorder it. */
 	const CLOCK = /^[\p{N}:.,\s\u00a0\u202f–—-]+$/u;
+	/**
+	 * What fits the time rail beside the node: a clock time, or a short day such as "Day 2" (two words of eight
+	 * characters at most). Anything longer ("Day 1 to 2, by the evening ferry") sits above the title at every width.
+	 */
+	const fitsRail = (time) => CLOCK.test(time) || (time.trim().length <= 8 && time.trim().split(/\s+/).length <= 2);
 </script>
 
-<section
-	class={['trip', 'so-section', `trip--tone-${variant_tone}`, `trip--layout-${variant_layout}`, so_o?.root, className]}
-	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
->
-	<div class="trip__inner">
-		{#if hasIntro}
-			<div class={['trip__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['trip__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['trip__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['trip__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if steps.length > 0 || has(note)}
-			<div class="trip__main">
-				{#if steps.length > 0}
-					<ol class={['trip__list', so_o?.list]} role="list">
-						{#each steps as step (step.id)}
-							<li class={['trip__step', so_o?.step, so_oi?.[step.id]?.step]}>
-								{#if has(step.time)}<p data-so-text={so_text?.('items.time', step.id)} class={['trip__time', so_o?.time, so_oi?.[step.id]?.time]}>{#if CLOCK.test(step.time)}<bdo dir="ltr">{step.time}</bdo>{:else}{step.time}{/if}</p>{/if}
-								<span class={['trip__node', so_o?.node]} aria-hidden="true"></span>
-								<div class="trip__content">
-									<svelte:element this={stepHeading} data-so-text={so_text?.('items.title', step.id)} class={['trip__title', so_o?.title, so_oi?.[step.id]?.title]}>{step.title}</svelte:element>
-									{#if has(step.place)}<p data-so-text={so_text?.('items.place', step.id)} class={['trip__place', so_o?.place]}>{step.place}</p>{/if}
-									{#if has(step.text)}<SoRichText data-so-text={so_text?.('items.text', step.id)} value={step.text} class={['trip__text', so_o?.text]} />{/if}
-									{#if has(step.included)}<p data-so-text={so_text?.('items.included', step.id)} class={['trip__included', so_o?.included]}>{step.included}</p>{/if}
-								</div>
-							</li>
-						{/each}
-					</ol>
-				{/if}
-				{#if has(note)}<p data-so-text={so_text?.('note')} class={['trip__note', so_o?.note]}>{note}</p>{/if}
-			</div>
-		{/if}
-	</div>
-</section>
+{#if hasIntro || hasMain || so_editing}
+	<section
+		class={['trip', 'so-section', `trip--tone-${variant_tone}`, `trip--layout-${variant_layout}`, !hasIntro && 'trip--bare', so_o?.root, className]}
+		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	>
+		<div class="trip__inner">
+			{#if hasIntro}
+				<div class={['trip__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['trip__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['trip__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['trip__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if hasMain}
+				<div class="trip__main">
+					{#if steps.length > 0}
+						<ol class={['trip__list', so_o?.list]} role="list">
+							{#each steps as step (step.id)}
+								<li class={['trip__step', has(step.time) && !fitsRail(step.time) && 'trip__step--time-above', so_o?.step, so_oi?.[step.id]?.step]}>
+									{#if has(step.time)}<p data-so-text={so_text?.('items.time', step.id)} class={['trip__time', so_o?.time, so_oi?.[step.id]?.time]}>{#if CLOCK.test(step.time)}<bdo dir="ltr">{step.time}</bdo>{:else}{step.time}{/if}</p>{/if}
+									<span class={['trip__node', so_o?.node]} aria-hidden="true"></span>
+									<div class="trip__content">
+										<svelte:element this={stepHeading} data-so-text={so_text?.('items.title', step.id)} class={['trip__title', so_o?.title, so_oi?.[step.id]?.title]}>{step.title}</svelte:element>
+										{#if has(step.place)}<p data-so-text={so_text?.('items.place', step.id)} class={['trip__place', so_o?.place]}>{step.place}</p>{/if}
+										{#if has(step.text)}<SoRichText data-so-text={so_text?.('items.text', step.id)} value={step.text} class={['trip__text', so_o?.text]} />{/if}
+										{#if has(step.included)}<p data-so-text={so_text?.('items.included', step.id)} class={['trip__included', so_o?.included]}>{step.included}</p>{/if}
+									</div>
+								</li>
+							{/each}
+						</ol>
+					{/if}
+					{#if has(note)}<p data-so-text={so_text?.('note')} class={['trip__note', so_o?.note]}>{note}</p>{/if}
+				</div>
+			{:else if !hasIntro}
+				<!-- In Edit only: a section with nothing in it yet keeps a place to click, so steps can be added. -->
+				<p class="trip__empty">Add a heading or steps to show the itinerary.</p>
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
+	/* In Edit only, a section with nothing in it yet: a quiet place to click. */
+	.trip__empty {
+		margin: 0;
+		grid-column: 1 / -1;
+		padding: var(--so-space-xl);
+		border: 1px dashed var(--trip-rule);
+		color: var(--trip-muted);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-align: center;
+	}
 	.trip {
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -276,6 +303,14 @@
 		.trip__time {
 			padding-block-end: 0;
 		}
+		/* A time too long for the rail leaves its column empty and sits above the title, as on a phone, so the rail
+		   and every step's content stay in line. */
+		.trip__step:where(.trip__step--time-above) {
+			grid-template-areas: '. node time' '. node content';
+		}
+		:where(.trip__step--time-above) .trip__time {
+			padding-block-end: var(--so-space-xs);
+		}
 	}
 	@media (min-width: 1024px) {
 		:where(.trip--layout-rail) .trip__inner {
@@ -283,6 +318,10 @@
 			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
 			column-gap: var(--so-space-2xl);
 			align-items: start;
+		}
+		/* With no heading in the rail, the steps take the whole row rather than the rail's narrow track. */
+		:where(.trip--layout-rail.trip--bare) .trip__main {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

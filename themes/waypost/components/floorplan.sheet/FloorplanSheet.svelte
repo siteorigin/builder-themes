@@ -3,7 +3,8 @@
 	 * Floorplans drawn as a sheet: each plan on white at its own shape (never cropped), a quiet tab row above when
 	 * there are two or more, and a title block below it holding the plan's name, its caption and a visible download
 	 * link. The link downloads the plan's own picture, unless the plan names another file (a PDF) and words for it, and
-	 * its words carry the plan's name for a screen reader. Plans without an image are left out, and with none the
+	 * its words carry the plan's name for a screen reader. A plan with a file of its own but no picture keeps its tab
+	 * and shows its title block alone, so the file can still be had; a plan with neither is left out, and with none the
 	 * section draws nothing.
 	 *
 	 * The tabs follow the WAI-ARIA tabs pattern (as the Tabbed showcase does): the first plan is open until the
@@ -37,8 +38,10 @@
 
 	const uid = $props.id();
 
-	/** Only plans that have an image: an empty tab or an empty frame is never drawn. */
-	const plans = $derived((items ?? []).filter((item) => has(item.image)));
+	/** A plan's own file (a PDF): a link and the words for it. */
+	const ownFile = (plan) => has(plan.downloadLink) && has(plan.downloadLabel);
+	/** Plans with a picture or a file of their own: an empty tab or an empty sheet is never drawn. */
+	const plans = $derived((items ?? []).filter((item) => has(item.image) || ownFile(item)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 
 	/** The plan the visitor chose; until then (or once it is removed) the first is open. */
@@ -54,7 +57,7 @@
 	 * under the picture's file name. With neither, no link is drawn.
 	 */
 	const downloadOf = (plan) => {
-		if (has(plan.downloadLink) && has(plan.downloadLabel)) return { link: plan.downloadLink, own: true };
+		if (ownFile(plan)) return { link: plan.downloadLink, own: true };
 		const src = typeof plan.image?.src === 'string' ? plan.image.src : '';
 		if (!src || !has(downloadLabel)) return null;
 		return { link: { href: src, download: src.split(/[?#]/)[0].split('/').pop() }, own: false };
@@ -93,7 +96,7 @@
 								onclick={() => (chosen = plan.id)}
 								onkeydown={tabKey}
 							>
-								<span data-so-text={so_text?.('items.label', plan.id)}>{label(plan, i)}</span>
+								<span class="floorplan__tab-label" data-so-text={so_text?.('items.label', plan.id)}>{label(plan, i)}</span>
 							</SoLink>
 						{/each}
 					</div>
@@ -109,17 +112,20 @@
 						data-tab-label={plans.length > 1 ? label(plan, i) : undefined}
 					>
 						<figure class={['floorplan__figure', so_o?.figure]}>
-							<SoAction mode="image" image={plan.image} group={[uid, 'plans']}>
-								<div class="floorplan__plate">
-									<SoImage
-										image={plan.image}
-										fallbackAlt={`Floorplan: ${label(plan, i)}`}
-										sizes="(min-width: 1344px) 1280px, 100vw"
-										class={['floorplan__image', so_o?.image, so_oi?.[plan.id]?.image]}
-									/>
-								</div>
-							</SoAction>
-							<figcaption class="floorplan__plaque">
+							{#if has(plan.image)}
+								<SoAction mode="image" image={plan.image} group={[uid, 'plans']}>
+									<div class="floorplan__plate">
+										<SoImage
+											image={plan.image}
+											fallbackAlt={`Floorplan: ${label(plan, i)}`}
+											sizes="(min-width: 1344px) 1280px, 100vw"
+											class={['floorplan__image', so_o?.image, so_oi?.[plan.id]?.image]}
+										/>
+									</div>
+								</SoAction>
+							{/if}
+							<!-- With no drawing, the title block is the whole sheet: no rule above it. -->
+							<figcaption class={['floorplan__plaque', !has(plan.image) && 'floorplan__plaque--alone']}>
 								<div class="floorplan__cell floorplan__cell--name">
 									{#if plans.length > 1}<span class="floorplan__count" aria-hidden="true">{i + 1} / {plans.length}</span>{/if}
 									<span class="floorplan__name">{label(plan, i)}</span>
@@ -233,24 +239,37 @@
 		color: var(--so-color-text);
 	}
 
-	/* The tab row hangs from the sheet's top edge and scrolls sideways rather than wrapping. */
+	/* The tab row hangs from the sheet's top edge. On a phone it scrolls sideways, snapping to each tab. No tab is wider
+	   than four fifths of the row (a longer name wraps onto a second line rather than being cut short), so the next tab
+	   always shows at the row's end when there is more; a name that wraps keeps clear of the ring drawn inside its tab. A
+	   tab moved to by the keyboard scrolls clear of the row's edges, its ring with it. */
 	.floorplan__tabs {
 		display: flex;
 		gap: var(--so-space-xs);
 		padding-inline: var(--so-space-sm);
 		border-block-end: 1px solid var(--so-color-border);
 		overflow-x: auto;
+		scroll-snap-type: x proximity;
+		scroll-padding-inline: var(--so-space-sm);
 	}
 	:where(.floorplan__tabs) :global(.floorplan__tab) {
 		display: inline-flex;
 		align-items: center;
 		flex: none;
+		max-width: 80%;
 		min-height: 3rem;
+		padding-block: var(--so-space-xs);
+		scroll-snap-align: start;
+		scroll-margin-inline: var(--so-space-sm);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-button-weight);
-		white-space: nowrap;
+	}
+	.floorplan__tab-label {
+		min-width: 0;
+		overflow-wrap: break-word;
+		text-wrap: balance;
 	}
 
 	.floorplan__figure {
@@ -279,6 +298,9 @@
 		display: flex;
 		flex-direction: column;
 		border-block-start: 1px solid var(--so-color-border);
+	}
+	.floorplan__plaque:where(.floorplan__plaque--alone) {
+		border-block-start: 0;
 	}
 	.floorplan__cell {
 		padding: var(--so-space-md);
@@ -334,9 +356,33 @@
 		color: var(--floorplan-muted);
 	}
 
-	/* From tablet the title block is a grid: the name and the download share the first row, the caption runs under
-	   them; from desktop all three stand in one row, ruled apart. */
+	/* From tablet the title block is a grid: the name and its caption stand in the first column, one over the other,
+	   with the download beside both; from desktop all three stand in one row, ruled apart. */
 	@media (min-width: 768px) {
+		/* From tablet every tab shows: the row wraps onto further rows, and nothing scrolls. Each row is ruled across
+		   the sheet at its own foot (the last rule is the strip's edge), drawn from the tabs themselves: every tab in a
+		   row stretches to the row's height, and its rule runs out to both edges of the strip, which clips it. So a row
+		   whose name wraps onto two lines is ruled under both. */
+		.floorplan__tabs {
+			flex-wrap: wrap;
+			column-gap: var(--so-space-xs);
+			row-gap: 0;
+			padding-inline: var(--so-space-sm);
+			border-block-end: 0;
+			overflow: clip;
+		}
+		/* A name may take the whole row before it wraps. */
+		:where(.floorplan__tabs) :global(.floorplan__tab) {
+			max-width: 100%;
+		}
+		:where(.floorplan__tabs) :global(.floorplan__tab::before) {
+			content: '';
+			position: absolute;
+			inset-block-end: 0;
+			inset-inline: -100vw;
+			border-block-end: 1px solid var(--so-color-border);
+			pointer-events: none;
+		}
 		.floorplan__plate {
 			padding: var(--so-space-xl);
 		}
@@ -350,17 +396,19 @@
 			padding-inline: var(--so-space-lg);
 			border-block-start: 0;
 		}
+		/* The counter sits on the first line of a name that wraps. */
 		.floorplan__cell--name {
 			grid-column: 1;
 			grid-row: 1;
+			align-items: baseline;
 		}
 		.floorplan__cell--download {
 			grid-column: 2;
-			grid-row: 1;
+			grid-row: 1 / span 2;
 			border-inline-start: 1px solid var(--so-color-border);
 		}
 		.floorplan__caption {
-			grid-column: 1 / -1;
+			grid-column: 1;
 			grid-row: 2;
 			border-block-start: 1px solid var(--so-color-border);
 		}
@@ -371,6 +419,7 @@
 		}
 		.floorplan__cell--download {
 			grid-column: 3;
+			grid-row: 1;
 		}
 		.floorplan__caption {
 			grid-column: 2;

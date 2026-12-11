@@ -151,7 +151,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
         }),
         listFrom(
           b,
-          b.place('listing.cards', { eyebrow: 'Homes', heading: 'Four types of home', headingLevel: 'h2', lead: 'Apartments over the water, a townhouse with a garden terrace and a penthouse with a roof terrace. Pictures are illustrative renderings.', columns: '2', cardCue: 'See the home and plan', imageLabel: 'Illustrative rendering', factLabel1: 'Bedrooms', factLabel2: 'Size', factLabel3: 'Outside' }, { variant: { tone: 'muted' } }),
+          b.place('listing.cards', { eyebrow: 'Homes', heading: 'Four types of home', headingLevel: 'h2', lead: 'Apartments over the water, a townhouse with a garden terrace and a penthouse with a roof terrace. Pictures are illustrative renderings.', columns: '2', cardCue: 'See the home and plan', imageLabel: 'Illustrative rendering', factLabel1: 'Bedrooms', factLabel2: 'Size', factLabel3: 'Outside' }, { variant: { tone: 'muted', layout: 'rows' } }),
           'homes'
         ),
         b.place('area.guide', {
@@ -175,7 +175,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           phone: '+44 1632 960518',
           email: 'sales@stonewater.example',
           note: 'An enquiry is not a reservation.'
-        })
+        }, { variant: { tone: 'default' } })
       ]),
       kitPage({ key: 'development', title: 'Development', route: '/development/', description: 'The scheme at {siteName}: the masterplan, the shared spaces and what each home has.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Development', heading: 'The scheme', headingLevel: 'h1', lead: 'Three blocks, four types of home, and the garden and spaces they share.', showBreadcrumbs: false }),
@@ -206,13 +206,13 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           { variant: { tone: 'muted' } }
         ),
         b.place('notice.status', { kind: 'illustrative', label: 'Masterplan', text: 'The masterplan and the shared spaces are as planned and may change as the building goes on.', updated: '', linkLabel: '', link: NONE }),
-        b.place('booking.panel', { eyebrow: '', heading: 'Ask about a home, or for the brochure', lead: 'Tell us which home interests you and we will send its current price and plans, or the brochure.', primaryLabel: 'Send an enquiry', primaryLink: pageLink('book'), secondaryLabel: 'See the homes', secondaryLink: pageLink('homes'), details: [{ id: 'd1', label: 'Sales suite', value: 'The Promenade, beside Block A' }, { id: 'd2', label: 'Open', value: 'Thursday to Sunday, 10am to 4pm' }], phone: '+44 1632 960518', email: 'sales@stonewater.example', note: 'An enquiry is not a reservation.' })
+        b.place('booking.panel', { eyebrow: '', heading: 'Ask about a home, or for the brochure', lead: 'Tell us which home interests you and we will send its current price and plans, or the brochure.', primaryLabel: 'Send an enquiry', primaryLink: pageLink('book'), secondaryLabel: 'See the homes', secondaryLink: pageLink('homes'), details: [{ id: 'd1', label: 'Sales suite', value: 'The Promenade, beside Block A' }, { id: 'd2', label: 'Open', value: 'Thursday to Sunday, 10am to 4pm' }], phone: '+44 1632 960518', email: 'sales@stonewater.example', note: 'An enquiry is not a reservation.' }, { variant: { tone: 'default' } })
       ]),
       kitPage({ key: 'homes', title: 'Homes', route: '/homes/', description: 'The four types of home at {siteName}, with size, bedrooms and outdoor space.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Homes', heading: 'Four types of home', headingLevel: 'h1', lead: 'Prices are on request while the homes are built. Plans are not to scale, and a fact we do not yet know is left out.', showBreadcrumbs: false }),
         listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', columns: '2', cardCue: 'See the home and plan', imageLabel: 'Illustrative rendering', factLabel1: 'Bedrooms', factLabel2: 'Size', factLabel3: 'Outside', leadWith: 'plan' }, { variant: { layout: 'rows' } }), 'homes', { fields: PLAN_CARD_FIELDS }),
         b.place('notice.status', { kind: 'illustrative', label: 'Plans', text: 'Plans are illustrative and not to scale. Each home’s page shows its renderings, labelled as such.', updated: '', linkLabel: '', link: NONE }),
-        b.place('booking.panel', { eyebrow: '', heading: 'Ask about a home, or for the brochure', lead: 'Tell us which home interests you and we will send its current price and plans, or the brochure.', primaryLabel: 'Send an enquiry', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'Sales suite', value: 'The Promenade, beside Block A' }, { id: 'd2', label: 'Open', value: 'Thursday to Sunday, 10am to 4pm' }], phone: '+44 1632 960518', email: 'sales@stonewater.example', note: 'An enquiry is not a reservation.' })
+        b.place('booking.panel', { eyebrow: '', heading: 'Ask about a home, or for the brochure', lead: 'Tell us which home interests you and we will send its current price and plans, or the brochure.', primaryLabel: 'Send an enquiry', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'Sales suite', value: 'The Promenade, beside Block A' }, { id: 'd2', label: 'Open', value: 'Thursday to Sunday, 10am to 4pm' }], phone: '+44 1632 960518', email: 'sales@stonewater.example', note: 'An enquiry is not a reservation.' }, { variant: { tone: 'default' } })
       ]),
       kitPage({ key: 'location', title: 'Location', route: '/location/', description: 'Where {siteName} is and how far everything else is.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Location', heading: 'By the water, close to everything else', headingLevel: 'h1', lead: 'Walking and cycling times from the front door, as the developer estimates them.', showBreadcrumbs: false }),
@@ -243,7 +243,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           ],
           structuredData: true
         }, { variant: { tone: 'muted' } }),
-        b.place('booking.panel', { eyebrow: '', heading: 'Ask about a home, or for the brochure', lead: 'Tell us which home interests you and we will send its current price and plans, or the brochure.', primaryLabel: 'Send an enquiry', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'Sales suite', value: 'The Promenade, beside Block A' }, { id: 'd2', label: 'Open', value: 'Thursday to Sunday, 10am to 4pm' }], phone: '+44 1632 960518', email: 'sales@stonewater.example', note: 'An enquiry is not a reservation.' })
+        b.place('booking.panel', { eyebrow: '', heading: 'Ask about a home, or for the brochure', lead: 'Tell us which home interests you and we will send its current price and plans, or the brochure.', primaryLabel: 'Send an enquiry', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'Sales suite', value: 'The Promenade, beside Block A' }, { id: 'd2', label: 'Open', value: 'Thursday to Sunday, 10am to 4pm' }], phone: '+44 1632 960518', email: 'sales@stonewater.example', note: 'An enquiry is not a reservation.' }, { variant: { tone: 'default' } })
       ]),
       kitPage({ key: 'book', title: 'Enquire', route: '/enquire/', description: 'Ask {siteName} about a home or request the brochure.' }, (b) => [
         b.place('contact.form', {
