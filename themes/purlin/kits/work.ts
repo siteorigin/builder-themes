@@ -6,7 +6,7 @@
  */
 import { sampleImage } from '@catalogue/content-dsl';
 
-const text = (label: string) => ({ type: 'string' as const, label, default: '' });
+const text = (label: string, extra: Record<string, unknown> = {}) => ({ type: 'string' as const, label, default: '', ...extra });
 
 /** A finished job's own fields: the facts of the job and its pictures with their captions. */
 export const WORK_FIELDS = {
@@ -29,6 +29,31 @@ export const WORK_FIELDS = {
     default: []
   }
 };
+
+/** What a kit calls its finished work on a job's page: the sheet beside the title, the closing call and the list of more. */
+export interface WorkWords {
+  sheet: string;
+  ask: string;
+  more: string;
+  cue: string;
+}
+
+/** The words of a kit that calls its finished work jobs. */
+export const JOB_WORDS: WorkWords = { sheet: 'The job', ask: 'Have a job like this?', more: 'More jobs', cue: 'See the job' };
+/** The words of a kit that calls its finished work projects. */
+export const PROJECT_WORDS: WorkWords = { sheet: 'The project', ask: 'Have a project like this?', more: 'More projects', cue: 'See the project' };
+
+/**
+ * A kit's finished-work fields: the job's facts and pictures, and the words its page uses for the work, as the
+ * collection's defaults, so a kit of projects never switches to "the job" on a project's page.
+ */
+export const workFields = (words: WorkWords) => ({
+  ...WORK_FIELDS,
+  sheetHeading: text('Sheet heading', { default: words.sheet, description: 'The heading over the facts beside the title.' }),
+  askHeading: text('Closing heading', { default: words.ask, description: 'The closing call, for a visitor with work like this.' }),
+  moreHeading: text('More heading', { default: words.more, description: 'The heading over the other entries at the foot of the page.' }),
+  cue: text('Link to another', { default: words.cue, description: 'The words on the link to each of the other entries.' })
+});
 
 /**
  * A sample job's facts, a label and a value each, in the order given, then a last row saying the job is an example.

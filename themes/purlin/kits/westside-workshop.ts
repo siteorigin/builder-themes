@@ -58,9 +58,9 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
   {
     id: 'westside-workshop',
     name: 'Westside Workshop',
-    description: 'An independent garage: services each with a page, the workshop, hours and key drop, and a booking request form.',
+    description: 'An independent garage’s or auto repair shop’s website: it leads with the address, hours and key drop, then a page for each service (servicing, brakes, tyres, faults), the workshop, location and hours, and a booking request form.',
     siteTypes: ['business'],
-    tags: ['garage', 'auto repair', 'car servicing', 'mechanic', 'workshop', 'local', 'trade'],
+    tags: ['garage', 'auto repair', 'mechanic', 'car servicing', 'brakes', 'tyres', 'workshop', 'opening hours', 'booking request'],
     siteDescription: DESCRIPTION,
     pages: [
       kitPage(
@@ -86,6 +86,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             'block.facts',
             {
               heading: 'Where and when',
+              headingLevel: 'h2',
               items: [
                 fact('Address', '14 Foundry Lane, Westside', pageLink('location')),
                 fact('Hours', 'Mon to Fri 7:30 to 17:30, Sat 8:00 to 12:00, Sun closed'),
@@ -241,7 +242,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
               eyebrow: 'The space',
               heading: 'Where your car is looked after',
               body: ['The workshop is one lift, a second clear bay and a reception desk with the keys behind it. It is small enough that the person who looks at your car is the person you spoke to.'],
-              points: [{ text: 'Cars are looked at on the lift, in daylight.' }, { text: 'Old parts are kept so you can see them.' }, { text: 'Keys are logged at the desk and kept out of sight.' }],
+              points: [{ text: 'Cars are looked at on the lift, in daylight.' }, { text: 'Old parts are kept so you can see them.' }, { text: 'Keys are logged in and out at the desk.' }],
               image: sampleImage('westside-lift'),
               actionLabel: '',
               actionLink: NO_LINK,
@@ -299,7 +300,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
           b.place('features.grid', {
             eyebrow: 'Roles',
             heading: 'Who does what',
-            lead: 'Sample roles for the owner to replace with the real team.',
+            lead: 'The people you deal with when your car is booked in, and what each of them does.',
             items: [
               card('user', 'Workshop lead', 'Looks at each car first and explains what the work involves.'),
               card('wrench', 'Technician', 'Does the servicing, brake and suspension work.'),

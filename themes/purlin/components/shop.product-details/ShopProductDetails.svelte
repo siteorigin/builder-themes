@@ -117,6 +117,8 @@
 	}
 	.product-details__columns { --product-split: 6; display: flex; flex-direction: column; gap: var(--so-space-xl); min-width: 0; }
 	.product-details__column { min-width: 0; }
+	/* The gallery column stacks what it holds (the built-in gallery, or the slot's sections) with a gap the canvas can drag. */
+	.product-details__gallery-column { display: flex; flex-direction: column; gap: var(--so-space-lg); }
 	.product-details__details { display: grid; align-content: start; gap: var(--so-space-md); }
 	.product-details__vendor {
 		font-family: var(--so-text-eyebrow-family);

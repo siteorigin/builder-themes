@@ -16,14 +16,14 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'workshop',
     name: 'Workshop',
-    description: 'Chalk grounds, ink text, an evergreen brand colour and a small amber highlight: the theme as designed.',
+    description: 'Light chalk-grey grounds with dark ink text, a deep evergreen green brand colour and small amber highlights, with sans-serif Space Grotesk headings: the theme as designed.',
     tags: ['green', 'chalk', 'practical', 'default'],
     tokens: {}
   }),
   styleVariation({
     id: 'blue-service',
     name: 'Blue Service',
-    description: 'Pale cool grounds, a deep service blue and a steady amber highlight: the clean, municipal side of the trades.',
+    description: 'Light, cool pale-blue grounds with a deep service-blue brand colour and amber highlights, same sans-serif headings: a clean, crisp look for cleaners, HVAC and other service trades.',
     tags: ['blue', 'cool', 'clean', 'plumbing'],
     tokens: {
       'color.background': '#f3f6f9',
@@ -42,7 +42,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'neighbourhood',
     name: 'Neighbourhood',
-    description: 'Warm ivory grounds, a muted terracotta brand colour and a deep ochre highlight: friendlier, for services at the front door.',
+    description: 'Light, warm ivory cream grounds with a muted terracotta brand colour and deep ochre highlights, same sans-serif headings: a friendlier look for groomers, builders and services at the front door.',
     tags: ['warm', 'terracotta', 'friendly', 'ivory'],
     tokens: {
       'color.background': '#f9f5ee',

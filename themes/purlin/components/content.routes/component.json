@@ -508,8 +508,7 @@
 			"nodeId": "list",
 			"label": "Routes",
 			"styleControls": [
-				"maxWidth",
-				"rowGap"
+				"maxWidth"
 			]
 		},
 		"route": {

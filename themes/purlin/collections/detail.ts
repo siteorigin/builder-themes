@@ -23,9 +23,9 @@ const MORE = (b: any) =>
     ])
   ]);
 
-/** The closing call on a detail page: every Purlin kit's quote or booking page has the key `contact`. */
+/** The closing call on a job's page, in the kit's words: every Purlin kit's quote or booking page has the key `contact`. */
 const CALL = (b: any) =>
-  b.place('cta.banner', { eyebrow: 'Next step', heading: 'Have a job like this?', lead: 'Tell us what you need and where. We will come back to you with the next step.', primaryLabel: 'Get in touch', primaryLink: pageLink('contact') });
+  b.place('cta.banner', { eyebrow: 'Next step', heading: { $entry: 'field.askHeading' }, lead: 'Tell us what you need and where. We will come back to you with the next step.', primaryLabel: 'Get in touch', primaryLink: pageLink('contact') });
 
 const header = (b: any, background: unknown) =>
   b.el('header', 'header', { name: 'Header band', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), background, color: tok('color.text') } } }, [
@@ -140,7 +140,7 @@ function serviceSteps(b: ContentBuilder): string {
   return placeWhen(
     b,
     'content.steps',
-    { eyebrow: '', heading: 'How a job runs', headingLevel: 'h2', lead: '', steps: { $entry: 'field.steps' }, actionLabel: '' },
+    { eyebrow: '', heading: { $entry: 'field.stepsHeading' }, headingLevel: 'h2', lead: '', steps: { $entry: 'field.steps' }, actionLabel: '' },
     { name: 'How a job runs', variant: { tone: 'muted' } },
     { when: { $entry: 'field.steps' } }
   );
@@ -162,7 +162,7 @@ function otherServices(b: ContentBuilder): string {
   return placeWhen(
     b,
     'blog.posts',
-    { eyebrow: '', heading: 'Other services', headingLevel: 'h2', lead: '', collection: '', count: 8, showExcerpt: true, showDate: false, showAuthor: false, showCategories: true, showReadMore: true, readMoreLabel: 'See what is covered' },
+    { eyebrow: '', heading: { $entry: 'field.othersHeading' }, headingLevel: 'h2', lead: '', collection: '', count: 8, showExcerpt: true, showDate: false, showAuthor: false, showCategories: true, showReadMore: true, readMoreLabel: 'See what is covered' },
     { name: 'Other services', variant: { layout: 'text' }, overrides: { root: { base: { paddingBlockStart: '0px' } } } },
     { when: { $entry: 'entryNavLabel' } }
   );
@@ -201,7 +201,7 @@ function jobOpening(b: ContentBuilder): string[] {
     { variant: { tone: 'muted' }, overrides: { root: { base: { paddingBlock: '0px' } } } }
   );
   // On a phone the rows sit closer, so the first picture shows in the first screen under the sheet.
-  const sheet = b.place('block.facts', { heading: 'The job', headingLevel: 'h2', items: { $entry: 'field.facts' } }, { name: 'The job', overrides: { row: { base: { gridTemplate: '8rem 1fr' }, phone: { paddingBlock: tok('space.xs'), gridTemplate: '1fr' } } } });
+  const sheet = b.place('block.facts', { heading: { $entry: 'field.sheetHeading' }, headingLevel: 'h2', items: { $entry: 'field.facts' } }, { name: 'The job', overrides: { row: { base: { gridTemplate: '8rem 1fr' }, phone: { paddingBlock: tok('space.xs'), gridTemplate: '1fr' } } } });
   const withSheet = placeWhen(
     b,
     'layout.split',
@@ -253,7 +253,7 @@ function moreJobs(b: ContentBuilder): string {
   return placeWhen(
     b,
     'blog.posts',
-    { eyebrow: '', heading: 'More jobs', headingLevel: 'h2', lead: '', collection: '', count: 3, columns: '3', imageShape: '3/2', showExcerpt: false, showDate: false, showAuthor: false, showCategories: true, showReadMore: true, readMoreLabel: 'See the job' },
+    { eyebrow: '', heading: { $entry: 'field.moreHeading' }, headingLevel: 'h2', lead: '', collection: '', count: 3, columns: '3', imageShape: '3/2', showExcerpt: false, showDate: false, showAuthor: false, showCategories: true, showReadMore: true, readMoreLabel: { $entry: 'field.cue' } },
     // The call above ends on its own room, so the list starts straight under it.
     { name: 'More jobs', variant: { layout: 'grid' }, overrides: { root: { base: { paddingBlockStart: '0px' } } } },
     { when: { $entry: 'entryNavLabel' } }
@@ -301,7 +301,7 @@ function workCard(b: ContentBuilder): string {
   });
   const line = b.text('line', 'p', { $item: 'excerpt' }, { name: 'What was done', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted'), maxWidth: '40em' } } });
   // The card is one link; this cue says so at rest, in the words and arrow of the theme's text links.
-  const cue = b.text('cue', 'span', 'See the job →', {
+  const cue = b.text('cue', 'span', 'See the work →', {
     name: 'Cue',
     styles: { base: { textStyle: tok('text.small'), fontWeight: 600, color: tok('color.brand'), paddingBlockStart: tok('space.2xs'), marginBlockStart: 'auto' }, 'base:groupHover': { textDecorationLine: 'underline' } }
   });
@@ -348,30 +348,54 @@ export const WORK_ARCHIVE_LAYOUT = collectionLayout(
     );
     return [
       b.el('section', 'section', { name: 'Jobs', styles: { base: { paddingBlockStart: '0px', paddingBlockEnd: tok('space.md'), paddingInline: tok('container.gutter') } } }, [list]),
-      b.place('cta.banner', { eyebrow: 'Next step', heading: 'Have a job like these?', lead: 'Tell us what you need and where. We will come back to you with the next step.', primaryLabel: 'Get in touch', primaryLink: pageLink('contact') })
+      b.place('cta.banner', { eyebrow: 'Next step', heading: 'Want work like this done?', lead: 'Tell us what you need and where. We will come back to you with the next step.', primaryLabel: 'Get in touch', primaryLink: pageLink('contact') })
     ];
   }
 );
+
+/**
+ * A note's opening, set as every Purlin inner page opens: the breadcrumb back to the notes (and Home), the marked
+ * category, the title and its summary on a soft band.
+ */
+function noteOpening(b: ContentBuilder): string {
+  return b.place(
+    'intro.page',
+    { eyebrow: { $entry: 'categories' }, heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, showBreadcrumbs: true },
+    { name: 'Title', variant: { tone: 'muted' } }
+  );
+}
+
+/** The closing call on a note: advice read, the work offered. */
+function noteCall(b: ContentBuilder): string {
+  return b.place('cta.banner', {
+    eyebrow: 'Next step',
+    heading: 'Want us to take care of it?',
+    lead: 'Tell us what needs doing and where. We will come back to you with the next step.',
+    primaryLabel: 'Get in touch',
+    primaryLink: pageLink('contact')
+  }, { name: 'Ask about the work', variant: { tone: 'muted' } });
+}
 
 export const NOTE_LAYOUT = collectionLayout(
   {
     id: 'note',
     name: 'Note',
-    description: 'A short written note: the category, title, summary and date in a header, then the text in one reading column.',
+    description: 'A short written note: a breadcrumb back to the notes, the category, title and summary on a soft band, the date, picture and text in one reading column, a call to ask about the work, and the previous and next notes.',
     tags: ['note', 'news', 'blog', 'seasonal', 'article'],
     target: 'entry',
     kind: 'editorial'
   },
   (b) => [
     b.el('note', 'article', { name: 'Note' }, [
-      header(b, tok('color.background')),
+      noteOpening(b),
       b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
         b.el('column', 'div', { name: 'Reading column', styles: { base: wide({ gap: tok('space.lg') }) } }, [
           b.text('date', 'p', { $entry: 'publishedAt' }, { name: 'Date', datetime: { $entry: 'publishedAt' }, when: { $entry: 'publishedAt' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
-          b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', maxWidth: tok('container.reading'), radius: tok('radius.lg'), aspectRatio: '3 / 2' } }),
+          b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', maxWidth: tok('container.reading'), radius: tok('radius.sm'), aspectRatio: '3 / 2', objectFit: 'cover' } }),
           b.el('text', 'div', { name: 'Text', styles: { base: column() } }, [b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } })])
         ])
       ]),
+      noteCall(b),
       MORE(b)
     ])
   ]

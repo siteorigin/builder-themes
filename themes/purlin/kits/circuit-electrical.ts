@@ -11,7 +11,7 @@ import type { SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { areasPage, areasStrip } from './areas-page';
-import { WORK_FIELDS, jobFacts } from './work';
+import { PROJECT_WORDS, workFields, jobFacts } from './work';
 import { requestPage } from './request-page';
 import { signs } from './routes';
 
@@ -37,9 +37,9 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
   {
     id: 'circuit-electrical',
     name: 'Circuit & Co',
-    description: 'An electrician for homes and small businesses: residential and commercial work, finished projects, service areas and a quote form.',
+    description: 'An electrician’s website for homes and businesses: it leads with a residential or commercial route choice, then a services page for each, example projects, service areas and a quote request form.',
     siteTypes: ['business'],
-    tags: ['electrician', 'electrical', 'trade', 'local', 'residential', 'commercial', 'quote'],
+    tags: ['electrician', 'electrical contractor', 'rewiring', 'lighting', 'consumer unit', 'residential', 'commercial', 'trades', 'quote form'],
     siteDescription: '{siteName}: electrical work for homes and businesses in Fernhill, Ashgrove, Riverside and Marlow.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Electrical work for homes and businesses in Fernhill, Ashgrove, Riverside and Marlow.' }, (b) => [
@@ -181,11 +181,11 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
           heading: 'What we do for businesses',
           lead: '',
           items: [
-            { icon: 'building', image: sampleImage('circuit-office'), title: 'Office and shop wiring', description: 'Sockets, data points and cable tray laid out around how the space is used.', linkLabel: 'Ask about this', link: pageLink('contact') },
-            { icon: 'lightbulb', title: 'Lighting upgrades', description: 'Replace old fittings with LED panels and downlights, and the wiring behind them.', linkLabel: 'Ask about this', link: pageLink('contact') },
-            { icon: 'zap', image: sampleImage('circuit-panel'), title: 'Distribution board upgrades', description: 'Replace or add to the boards that feed your circuits, and label them clearly.', linkLabel: 'Ask about this', link: pageLink('contact') }
+            { icon: 'building', image: sampleImage('circuit-office'), title: 'Office and shop wiring', description: 'Sockets, data points and cable tray laid out around how the space is used.', linkLabel: 'Ask about wiring', link: pageLink('contact') },
+            { icon: 'lightbulb', image: sampleImage('circuit-lighting'), title: 'Lighting upgrades', description: 'Replace old fittings with LED panels and downlights, and the wiring behind them.', linkLabel: 'Ask about lighting', link: pageLink('contact') },
+            { icon: 'zap', image: sampleImage('circuit-panel'), title: 'Distribution board upgrades', description: 'Replace or add to the boards that feed your circuits, and label them clearly.', linkLabel: 'Ask about a board', link: pageLink('contact') }
           ]
-        }, { variant: { layout: 'two-columns' } }),
+        }),
         b.place('content.text', {
           eyebrow: 'Working with businesses',
           heading: 'Planned around your day',
@@ -279,7 +279,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
           singularName: 'Project',
           route: '/project/',
           kind: 'editorial',
-          fields: WORK_FIELDS,
+          fields: workFields(PROJECT_WORDS),
           // Each project has its own page, linked from the Projects list; the list itself is the Projects page.
           pages: { detail: true, archive: false },
           taxonomies: {

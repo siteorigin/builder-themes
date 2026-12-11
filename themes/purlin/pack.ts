@@ -12,7 +12,7 @@ export const PURLIN = createPack({
   name: "Purlin",
   version: '0.1.0',
   license: "MIT-0",
-  description: "A practical theme for local trades and service businesses: plumbers, electricians, heating and cooling, builders, landscapers, cleaners, garages and groomers. Chalk grounds, evergreen and amber, bold grotesque headings, hairline rules and squared corners, with a utility line for area, hours and phone.",
+  description: "A sturdy, utility-first theme for local trades and home services: plumbers, electricians, heating and cooling, builders, landscapers, cleaners, garages and dog groomers. Sans-serif Space Grotesk headings over Inter on light chalk grounds, an evergreen brand colour with small amber hi-vis markers, hairline-ruled rows, squared corners and a dark utility line with the service area, hours and phone.",
   tokens: PURLIN_TOKENS,
   contrastPairs: PURLIN_CONTRAST_PAIRS,
   baseCss: PURLIN_BASE_CSS,

@@ -9,7 +9,7 @@ import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } fr
 import { areasPage } from './areas-page';
 import { requestPage } from './request-page';
 import { signs } from './routes';
-import { WORK_FIELDS, jobFacts } from './work';
+import { PROJECT_WORDS, workFields, jobFacts } from './work';
 
 const PROJECTS = '@collection:projects';
 const NOTES = '@collection:seasonal-notes';
@@ -23,17 +23,14 @@ const NO_LINK = { type: 'none', target: '' };
 
 const choices = (labels: string[]) => labels.map((label, i) => ({ id: `choice-${i + 1}`, label, value: label }));
 
-const FACTS = (b: any) =>
+/** A service page's own facts under its title (the utility line already carries the area and hours), and the phone. */
+const FACTS = (b: any, items: Array<{ label: string; value: string }>) =>
   b.place(
     'block.facts',
     {
       heading: 'At a glance',
-      items: [
-        { label: 'Service area', value: 'Meadowvale, Corbin Heath, Alder Bank and Southfield' },
-        { label: 'Hours', value: HOURS },
-        { label: 'Phone', value: PHONE, link: PHONE_LINK },
-        { label: 'Work we do', value: 'Garden design, building and upkeep' }
-      ]
+      headingLevel: 'h2',
+      items: [...items, { label: 'Phone', value: PHONE, link: PHONE_LINK }]
     },
     { variant: { tone: 'muted' } }
   );
@@ -50,9 +47,9 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
   {
     id: 'fieldline-gardens',
     name: 'Fieldline Gardens',
-    description: 'A local landscaper’s website: design and installation, maintenance, finished projects, seasonal notes and a site visit request.',
+    description: 'A landscaper’s or gardener’s website: it leads with a design-or-maintenance route choice, then garden design and maintenance pages, a portfolio of example projects, a seasonal notes blog, service areas and a site visit request form.',
     siteTypes: ['business'],
-    tags: ['landscaper', 'garden design', 'garden maintenance', 'lawns', 'patios', 'local', 'trade'],
+    tags: ['landscaper', 'landscaping', 'garden design', 'gardener', 'lawn care', 'patios', 'garden maintenance', 'portfolio', 'blog'],
     siteDescription: '{siteName} designs, builds and looks after gardens in Meadowvale, Corbin Heath, Alder Bank and Southfield.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: garden design, building and upkeep in Meadowvale, Corbin Heath, Alder Bank and Southfield.', inMenu: false }, (b) => [
@@ -126,7 +123,11 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'design-and-installation', title: 'Design and installation', route: '/design-and-installation/', description: 'Garden design, paving, walls, lawns and planting built to a plan, in Meadowvale and nearby.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Design and installation', heading: 'A garden planned, then built', lead: 'We draw up what the garden will be, then build it ourselves, in a sensible order.' }),
-        FACTS(b),
+        FACTS(b, [
+          { label: 'How it starts', value: 'A site visit to measure and look at the soil and light' },
+          { label: 'The quote', value: 'Written, from the plan, before any work starts' },
+          { label: 'Order of work', value: 'Groundwork, then paving and walls, then planting' }
+        ]),
         b.place('features.grid', {
           eyebrow: 'What we build',
           heading: 'Design and installation services',
@@ -137,7 +138,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
             { icon: 'grid-3x3', title: 'Walls, steps and edging', description: 'Dry stone and block walls, steps and raised beds that hold their line.', linkLabel: '', link: NO_LINK },
             { icon: 'flower-2', title: 'Planting and borders', description: 'Borders planted for the light they get, with the bed prepared first.', linkLabel: '', link: NO_LINK }
           ]
-        }),
+        }, { variant: { layout: 'two-columns' } }),
         b.place('content.steps', {
           eyebrow: 'Process',
           heading: 'From plan to finished garden',
@@ -170,7 +171,11 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'maintenance', title: 'Maintenance', route: '/maintenance/', description: 'Regular lawn, hedge and border care, and seasonal clear-ups, in Meadowvale and nearby.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Maintenance', heading: 'A garden looked after all year', lead: 'We keep gardens in shape, on a rhythm that suits the garden and the season.' }),
-        FACTS(b),
+        FACTS(b, [
+          { label: 'Visits', value: 'Every two weeks, four a year, or a one-off tidy' },
+          { label: 'The quote', value: 'After we have seen the garden' },
+          { label: 'Green waste', value: 'Taken away at the end of each visit' }
+        ]),
         b.place('features.grid', {
           eyebrow: 'What we do',
           heading: 'Maintenance services',
@@ -297,7 +302,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
           singularName: 'Project',
           route: '/projects/',
           kind: 'editorial',
-          fields: WORK_FIELDS,
+          fields: workFields(PROJECT_WORDS),
           taxonomies: {
             categories: { label: 'Work', terms: { patios: { label: 'Patios and paving' }, walls: { label: 'Walls and steps' }, planting: { label: 'Planting' }, lawns: { label: 'Lawns' } } }
           }
@@ -435,10 +440,20 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
       b.place('shell.footer', {
         siteName: '{siteName}',
         tagline: 'Garden design, building and upkeep in Meadowvale and nearby.',
+        linksHeading: 'Explore',
+        links: [
+          { label: 'Design and installation', link: pageLink('design-and-installation'), column: '1' },
+          { label: 'Maintenance', link: pageLink('maintenance'), column: '1' },
+          { label: 'Example projects', link: collectionLink('projects'), column: '1' },
+          { label: 'Seasonal notes', link: collectionLink('seasonal-notes'), column: '1' },
+          { label: 'Service areas', link: pageLink('service-areas'), column: '1' }
+        ],
+        contactHeading: 'Contact',
         contact: [
           { label: PHONE, link: PHONE_LINK },
           { label: EMAIL, link: { type: 'email', target: EMAIL } },
-          { label: HOURS, link: NO_LINK }
+          { label: HOURS, link: NO_LINK },
+          { label: 'Request a site visit', link: pageLink('contact') }
         ],
         copyright: '© {year} {siteName}.'
       })

@@ -12,7 +12,7 @@ import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } fr
 import { areasPage, areasStrip } from './areas-page';
 import { requestPage } from './request-page';
 import { signs } from './routes';
-import { WORK_FIELDS, jobFacts } from './work';
+import { JOB_WORDS, workFields, jobFacts } from './work';
 import { scope, serviceFields, serviceSheet } from './services';
 
 const SERVICES = '@collection:services';
@@ -71,9 +71,9 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
   {
     id: 'harbour-plumbing',
     name: 'Harbour Plumbing',
-    description: 'A local plumber: what you fix and install, where you work and how to ask for a quote, with a page for each service and each finished job.',
+    description: 'A local plumber’s website for repair calls and planned work: it leads with a call-or-quote route choice, then a page for each service, a service area board, example jobs, and a quote request form.',
     siteTypes: ['business'],
-    tags: ['plumber', 'plumbing', 'trade', 'local', 'repairs', 'quote'],
+    tags: ['plumber', 'plumbing', 'drains', 'leak repair', 'hot water', 'bathroom plumbing', 'trades', 'service area', 'quote form'],
     siteDescription: '{siteName}: plumbing repairs and installations in Harbour Bay, Millbrook, Eastside and North Quay.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Plumbing repairs and installations in Harbour Bay, Millbrook, Eastside and North Quay.' }, (b) => [
@@ -386,7 +386,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
           singularName: 'Job',
           route: '/jobs/',
           kind: 'editorial',
-          fields: WORK_FIELDS,
+          fields: workFields(JOB_WORDS),
           taxonomies: {
             categories: { label: 'Type of job', terms: { kitchen: { label: 'Kitchen' }, bathroom: { label: 'Bathroom' }, 'hot-water': { label: 'Hot water' } } }
           }

@@ -741,9 +741,13 @@
 			padding-inline: var(--so-container-gutter);
 			border-block-start: 1px solid var(--so-color-border);
 			border-block-end: 1px solid var(--so-color-border);
-			background: inherit;
+			/* The header's own ground, named: the inner row it hangs from is transparent. */
+			background: var(--so-color-surface);
 			box-shadow: var(--so-shadow-md);
 		}
+		:where(.so-header--surface-background) .so-header__nav { background: var(--so-color-background); }
+		:where(.so-header--surface-subtle) .so-header__nav { background: var(--so-color-surface-alt); }
+		:where(.so-header--surface-inverse) .so-header__nav { border-color: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent); background: var(--so-color-inverse); }
 		:where(.so-header__menu[open]) ~ .so-header__nav { display: flex; }
 		.so-header__list { flex-direction: column; align-items: stretch; }
 		.so-header__item { flex-wrap: wrap; border-block-end: 1px solid color-mix(in srgb, currentColor 12%, transparent); }

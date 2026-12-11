@@ -124,6 +124,15 @@
 	/* A grid of pairs: ruled cells of label over value, as many across as the width holds. */
 	:where(.facts--layout-grid) .facts__list { grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); column-gap: var(--so-space-lg); }
 	:where(.facts--layout-grid) .facts__row { grid-template-columns: minmax(0, 1fr); align-content: start; }
+	/* Four pairs go two by two until all four fit on one line, never three over one. */
+	.facts:where(.facts--layout-grid) { container-type: inline-size; }
+	:where(.facts--layout-grid) .facts__list:where(:has(> :nth-child(4):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	@container (max-width: 27.5rem) {
+		:where(.facts--layout-grid) .facts__list:where(:has(> :nth-child(4):last-child)) { grid-template-columns: minmax(0, 1fr); }
+	}
+	@container (min-width: 56rem) {
+		:where(.facts--layout-grid) .facts__list:where(:has(> :nth-child(4):last-child)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	}
 	@media (max-width: 479.98px) {
 		/* A strip keeps the page's gutter; a boxed list tightens its own padding. */
 		.facts { padding-block: var(--so-space-lg); }

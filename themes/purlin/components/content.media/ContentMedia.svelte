@@ -32,16 +32,21 @@
 		so_eager = false,
 		class: className = ''
 	} = $props();
+
+	/** A visitor sees the picture only when one is chosen; the editor keeps its placeholder so one can be. */
+	const pictured = $derived(Boolean(image?.src || so_text));
 </script>
 
 {#snippet picture()}
+	{#if pictured}
 	<figure class={['media__frame', so_o?.frame]}>
 		<SoImage {image} eager={so_eager} sizes="100vw" class={['media__image', so_o?.media]} />
 	</figure>
+	{/if}
 {/snippet}
 
 <section
-	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, so_o?.root, className]}
+	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, !pictured && 'media--bare', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
@@ -158,6 +163,8 @@
 		:where(.media--layout-media-end) .media__inner { --media-line: calc(var(--media-columns) - var(--media-span) + 1); }
 		:where(.media--layout-media-end) .media__frame { grid-column: var(--media-line) / -1; }
 		:where(.media--layout-media-end) .media__content { grid-column: 1 / var(--media-line); }
+		/* With no picture the copy keeps a reading column at the start edge rather than half a row. */
+		:where(.media--bare) .media__content { grid-column: 1 / -1; max-width: 48rem; }
 	}
 	@media (forced-colors: active) { .media__eyebrow::before { background: Highlight; } }
 </style>

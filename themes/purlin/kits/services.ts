@@ -56,7 +56,7 @@ const NO_LINK: LinkValue = { type: 'none', target: '' };
  * line under the scope lists and `ask` the closing call's words; the call card's lines and the steps are each entry's
  * own (`serviceSheet`). `urgent` is an entry's own: what to do first when the problem is happening now.
  */
-export function serviceFields(kit: { action: string; note: string; ask: { heading: string; text: string } }) {
+export function serviceFields(kit: { action: string; note: string; ask: { heading: string; text: string }; steps?: string; others?: string }) {
   return {
     included: {
       type: 'list' as const,
@@ -80,6 +80,8 @@ export function serviceFields(kit: { action: string; note: string; ask: { headin
     action: text('Button label', { default: kit.action, description: 'The button on the call card and the closing call, which goes to the request page.' }),
     askHeading: text('Closing heading', { default: kit.ask.heading, description: 'The closing call, for a visitor not sure this is the service they need.' }),
     askText: text('Closing line', { default: kit.ask.text, multiline: true }),
+    stepsHeading: text('Steps heading', { default: kit.steps ?? 'How a job runs', description: 'The heading over how a job runs.' }),
+    othersHeading: text('Others heading', { default: kit.others ?? 'Other services', description: 'The heading over the collection\'s other entries at the foot of the page.' }),
     urgentHeading: text('If it is happening now', { description: 'A heading for what to do first, such as "If water is running now". Leave it empty to leave the note out.' }),
     urgent: text('What to do first', { multiline: true }),
     card: {

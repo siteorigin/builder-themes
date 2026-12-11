@@ -67,7 +67,7 @@
 			<ul role="list" class={['routes__jump', shown.length > 2 && 'routes__jump--three', so_o?.jump]}>
 				{#each shown as route (route.id)}
 					<li class="routes__jump-row">
-						<SoLink link={{ type: 'anchor', target: `${uid}-${route.id}` }} appearance="plain" class="routes__jump-link">
+						<SoLink link={{ href: `#${uid}-${route.id}` }} appearance="plain" class="routes__jump-link">
 							<span>{route.title}</span><SoIcon name="arrow-down" class="routes__jump-icon" />
 						</SoLink>
 					</li>

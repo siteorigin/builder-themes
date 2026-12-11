@@ -54,9 +54,9 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
   {
     id: 'northwind-hvac',
     name: 'Northwind Heating & Cooling',
-    description: 'A starting website for a local heating and cooling business: installation and repair routes, system types, maintenance options and a request form.',
+    description: 'A heating and cooling installer’s website: it leads with a new-system or repair route choice, then installation, repair and maintenance pages, a page for each system (heat pump, boiler, air conditioning, ventilation), service areas and an estimate request form.',
     siteTypes: ['business'],
-    tags: ['hvac', 'heating', 'cooling', 'heat pump', 'boiler', 'air conditioning', 'installer', 'trade', 'local'],
+    tags: ['hvac', 'heating', 'cooling', 'heat pump', 'boiler', 'air conditioning', 'ventilation', 'installer', 'maintenance', 'trades'],
     siteDescription: DESCRIPTION,
     variation: 'blue-service',
     pages: [
@@ -396,7 +396,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           route: '/system/',
           kind: 'editorial',
           pages: { detail: true, archive: false },
-          fields: serviceFields({ action: 'Request an estimate', note: '', ask: { heading: 'Not sure which system suits the house?', text: 'Tell us what you have now and what you would like. We recommend one after the survey.' } }),
+          fields: serviceFields({ action: 'Request an estimate', note: '', ask: { heading: 'Not sure which system suits the house?', text: 'Tell us what you have now and what you would like. We recommend one after the survey.' }, steps: 'How the work runs', others: 'Other systems' }),
           taxonomies: {
             categories: {
               label: 'Categories',
@@ -508,7 +508,8 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           { label: PHONE, link: PHONE_LINK },
           { label: EMAIL, link: { type: 'email', target: EMAIL } },
           { label: HOURS, link: NO_LINK },
-          { label: `Serving ${AREAS}`, link: NO_LINK }
+          { label: `Serving ${AREAS}`, link: NO_LINK },
+          { label: 'Request a quote', link: pageLink('contact') }
         ]
       })
     ]

@@ -11,7 +11,7 @@ import type { SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { requestPage } from './request-page';
-import { WORK_FIELDS, jobFacts, jobPictures } from './work';
+import { PROJECT_WORDS, workFields, jobFacts, jobPictures } from './work';
 
 const PROJECTS = '@collection:projects';
 const PHONE = '(555) 010-0124';
@@ -35,9 +35,9 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
   {
     id: 'oakline-build',
     name: 'Oakline Build',
-    description: 'A starting website for a local building and renovation firm: services, finished projects with before and after pictures, a plain process and a project enquiry form.',
+    description: 'A builder’s or renovation contractor’s website: it opens on a wide project photo and a before-and-after pair, then services, a portfolio of example projects with before and after pictures, a step-by-step process and a project enquiry form.',
     siteTypes: ['business'],
-    tags: ['builder', 'building', 'renovation', 'extension', 'loft conversion', 'kitchen', 'bathroom', 'contractor', 'trade', 'local'],
+    tags: ['builder', 'general contractor', 'renovation', 'home extension', 'loft conversion', 'kitchen renovation', 'bathroom renovation', 'portfolio', 'before and after'],
     siteDescription: DESCRIPTION,
     variation: 'neighbourhood',
     pages: [
@@ -198,6 +198,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'split' } }),
         b.place('block.facts', {
           heading: 'What you can expect',
+          headingLevel: 'h2',
           items: [
             { label: 'Before we start', value: 'A written scope and a quote you can read at your own pace', link: NO_LINK },
             { label: 'On site', value: 'One person who is your contact for the whole job', link: NO_LINK },
@@ -373,7 +374,9 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           singularName: 'Project',
           route: '/project/',
           kind: 'editorial',
-          fields: WORK_FIELDS,
+          fields: workFields(PROJECT_WORDS),
+          // Each project has its own page, linked from the Projects page, which is the one list of them.
+          pages: { detail: true, archive: false },
           taxonomies: {
             categories: {
               label: 'Project types',
@@ -382,7 +385,6 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           }
         },
         entryLayout: 'project',
-        archiveLayout: 'work',
         inMenu: false,
         entries: [
           {
@@ -496,7 +498,8 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           { label: PHONE, link: PHONE_LINK },
           { label: EMAIL, link: { type: 'email', target: EMAIL } },
           { label: HOURS, link: NO_LINK },
-          { label: `Building in ${AREAS}`, link: NO_LINK }
+          { label: `Building in ${AREAS}`, link: NO_LINK },
+          { label: 'Request a quote', link: page('contact') }
         ]
       })
     ]

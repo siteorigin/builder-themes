@@ -20,17 +20,14 @@ const NO_LINK = { type: 'none', target: '' };
 const choices = (labels: string[]) => labels.map((label, i) => ({ id: `choice-${i + 1}`, label, value: label }));
 const points = (...texts: string[]) => texts.map((text) => ({ text }));
 
-const FACTS = (b: any) =>
+/** A service page's own facts under its title (the utility line already carries the area and hours), and the phone. */
+const FACTS = (b: any, items: Array<{ label: string; value: string }>) =>
   b.place(
     'block.facts',
     {
       heading: 'At a glance',
-      items: [
-        { label: 'Service area', value: 'Brightwater, Old Mill, Cranmore and Seaview' },
-        { label: 'Hours', value: HOURS },
-        { label: 'Phone', value: PHONE, link: PHONE_LINK },
-        { label: 'We clean', value: 'Homes and small workplaces' }
-      ]
+      headingLevel: 'h2',
+      items: [...items, { label: 'Phone', value: PHONE, link: PHONE_LINK }]
     },
     { variant: { tone: 'muted' } }
   );
@@ -47,9 +44,9 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
   {
     id: 'clear-day-cleaning',
     name: 'Clear Day Cleaning',
-    description: 'A local cleaning business’s website: home and commercial cleaning, what each clean includes, service options and a quote request.',
+    description: 'A residential and commercial cleaning service’s website: it leads with a home-or-workplace route choice, then checklists of what each clean covers, a table of service options, service areas and a quote request form.',
     siteTypes: ['business'],
-    tags: ['cleaning', 'house cleaning', 'office cleaning', 'domestic', 'commercial', 'local', 'service'],
+    tags: ['cleaning service', 'house cleaning', 'office cleaning', 'commercial cleaning', 'deep clean', 'move-out cleaning', 'domestic cleaner', 'checklist', 'quote form'],
     siteDescription: '{siteName} cleans homes and small workplaces in Brightwater, Old Mill, Cranmore and Seaview.',
     variation: 'blue-service',
     pages: [
@@ -135,7 +132,11 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'home-cleaning', title: 'Home cleaning', route: '/home-cleaning/', description: 'Regular, deep and move-out cleaning for houses and flats in Brightwater and nearby.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Home cleaning', heading: 'Cleaning for houses and flats', lead: 'Regular cleans, deep cleans and cleans for moving in or out.' }),
-        FACTS(b),
+        FACTS(b, [
+          { label: 'Homes', value: 'Houses and flats, lived in or empty' },
+          { label: 'How often', value: 'Weekly, fortnightly, monthly or once' },
+          { label: 'The quote', value: 'From the details you send us' }
+        ]),
         b.place('features.grid', {
           eyebrow: 'Services',
           heading: 'Home cleaning services',
@@ -181,7 +182,11 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'commercial-cleaning', title: 'Commercial cleaning', route: '/commercial-cleaning/', description: 'Office, shop and studio cleaning in Brightwater and nearby, on a schedule that suits the workplace.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Commercial cleaning', heading: 'Cleaning for small workplaces', lead: 'Offices, shops and studios, cleaned on a schedule that fits how you work.' }),
-        FACTS(b),
+        FACTS(b, [
+          { label: 'Workplaces', value: 'Offices, shops, studios and shared areas' },
+          { label: 'When', value: 'Before or after your opening hours' },
+          { label: 'The quote', value: 'From your details, after a visit for bigger workplaces' }
+        ]),
         b.place('features.grid', {
           eyebrow: 'Services',
           heading: 'Workplace cleaning services',
@@ -206,6 +211,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
         b.place('content.steps', {
           eyebrow: 'Quotes',
           heading: 'How a workplace quote works',
+          lead: 'Three steps, and you know where things stand at each one.',
           steps: [
             { icon: 'clipboard-list', title: 'You send the details', description: 'The type of workplace, its rough size and how often you need cleaning.' },
             { icon: 'map-pin', title: 'We may visit', description: 'For bigger workplaces we look round before we quote.' },
@@ -346,7 +352,8 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
         contact: [
           { label: PHONE, link: PHONE_LINK },
           { label: EMAIL, link: { type: 'email', target: EMAIL } },
-          { label: HOURS, link: NO_LINK }
+          { label: HOURS, link: NO_LINK },
+          { label: 'Request a quote', link: pageLink('contact') }
         ],
         copyright: '© {year} {siteName}.'
       })

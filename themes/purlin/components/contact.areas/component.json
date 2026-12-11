@@ -545,7 +545,7 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
 			]
 		},
 		"intro": {
@@ -612,7 +612,7 @@
 			"nodeId": "list",
 			"label": "Area list",
 			"styleControls": [
-				"gap",
+				"rowGap",
 				"columns"
 			]
 		},

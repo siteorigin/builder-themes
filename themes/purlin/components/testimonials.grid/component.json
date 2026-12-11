@@ -364,7 +364,7 @@
 			"styleControls": [
 				"gridTemplate",
 				"gridAutoFlow",
-				"columnGap"
+				"rowGap"
 			]
 		},
 		"card": {

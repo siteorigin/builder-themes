@@ -80,9 +80,9 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
   {
     id: 'paw-and-comb',
     name: 'Paw & Comb',
-    description: 'An independent dog groomer: services by coat and size, packages, a gallery, preparation FAQs and an appointment request form.',
+    description: 'A dog grooming salon’s website: it leads with the salon’s hours and grooms by size and coat, then a services list, priced packages, a photo gallery, preparation FAQs and an appointment request form.',
     siteTypes: ['business'],
-    tags: ['pet grooming', 'dog groomer', 'grooming salon', 'pets', 'local'],
+    tags: ['dog groomer', 'dog grooming', 'pet grooming', 'grooming salon', 'pets', 'packages', 'price list', 'gallery', 'appointments'],
     siteDescription: DESCRIPTION,
     variation: 'neighbourhood',
     pages: [
@@ -109,6 +109,7 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
             'block.facts',
             {
               heading: 'Where and when',
+              headingLevel: 'h2',
               items: [
                 fact('Salon', '6 Alder Row, Birchfield'),
                 fact('Hours', 'Tue to Sat 9:00 to 17:00, Mon and Sun closed'),
@@ -131,11 +132,11 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
             heading: 'Choose the groom your dog needs',
             lead: 'Not sure which one? Choose “Not sure” on the form and describe the coat.',
             items: [
-              card('droplet', 'Bath and brush', 'A bath, blow-dry and brush-out for any coat.', '', NO_LINK),
-              card('scissors', 'Full groom, long coat', 'Bath, dry, trim and finish for long, curly and double coats.', '', NO_LINK),
-              card('brush', 'Full groom, short coat', 'Bath, dry, a tidy trim and finish for short and smooth coats.', '', NO_LINK),
-              card('wind', 'De-shedding treatment', 'Extra brushing and a de-shedding bath for dogs that shed heavily.', '', NO_LINK),
-              card('paw-print', 'Nails and tidy-up', 'Nail trim, ear clean and a tidy around the eyes and paws, between full grooms.', '', NO_LINK)
+              card('droplet', 'Bath and brush', 'A bath, blow-dry and brush-out for any coat.', 'About a bath and brush', pageLink('services')),
+              card('scissors', 'Full groom, long coat', 'Bath, dry, trim and finish for long, curly and double coats.', 'About long-coat grooms', pageLink('services')),
+              card('brush', 'Full groom, short coat', 'Bath, dry, a tidy trim and finish for short and smooth coats.', 'About short-coat grooms', pageLink('services')),
+              card('wind', 'De-shedding treatment', 'Extra brushing and a de-shedding bath for dogs that shed heavily.', 'About de-shedding', pageLink('services')),
+              card('paw-print', 'Nails and tidy-up', 'Nail trim, ear clean and a tidy around the eyes and paws, between full grooms.', 'About tidy-ups', pageLink('services'))
             ]
           }, { variant: { tone: 'muted', layout: 'sticky-split' } }),
           b.place('media.gallery', {
@@ -203,11 +204,11 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
               heading: 'What we offer',
               lead: '',
               items: [
-                card('droplet', 'Bath and brush', 'Best for dogs that are in good coat and need freshening up. A bath, blow-dry and brush-out.', 'Request this', pageLink('contact')),
-                card('scissors', 'Full groom, long coat', 'Best for long, curly or double coats. Bath, dry, a trim to the shape you ask for, and a finish.', 'Request this', pageLink('contact')),
-                card('brush', 'Full groom, short coat', 'Best for short, smooth coats. Bath, dry, a tidy trim and a finish.', 'Request this', pageLink('contact')),
-                card('wind', 'De-shedding treatment', 'Best for dogs that shed heavily in season. Extra brushing and a de-shedding bath.', 'Request this', pageLink('contact')),
-                card('paw-print', 'Nails and tidy-up', 'Best between full grooms. A nail trim, ear clean and a tidy around the eyes and paws.', 'Request this', pageLink('contact'))
+                card('droplet', 'Bath and brush', 'Best for dogs that are in good coat and need freshening up. A bath, blow-dry and brush-out.', 'Request a bath and brush', pageLink('contact')),
+                card('scissors', 'Full groom, long coat', 'Best for long, curly or double coats. Bath, dry, a trim to the shape you ask for, and a finish.', 'Request a long-coat groom', pageLink('contact')),
+                card('brush', 'Full groom, short coat', 'Best for short, smooth coats. Bath, dry, a tidy trim and a finish.', 'Request a short-coat groom', pageLink('contact')),
+                card('wind', 'De-shedding treatment', 'Best for dogs that shed heavily in season. Extra brushing and a de-shedding bath.', 'Request a de-shed', pageLink('contact')),
+                card('paw-print', 'Nails and tidy-up', 'Best between full grooms. A nail trim, ear clean and a tidy around the eyes and paws.', 'Request a tidy-up', pageLink('contact'))
               ]
             },
             { variant: { layout: 'two-columns' } }
@@ -230,7 +231,7 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
             body: ['A little preparation helps the visit go smoothly. None of it is required, and we will tell you anything else when we reply.'],
             points: [
               { text: 'A short walk first, so your dog can use the toilet.' },
-              { text: 'Tell us if your coat is matted: it changes the groom.' },
+              { text: 'Tell us if your dog’s coat is matted: it changes the groom.' },
               {
                 text: 'Tell us anything that matters for handling, such as a sore spot or a dislike of the dryer.'
               }
@@ -272,37 +273,37 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
               {
                 name: 'Fresh-up',
                 pricePrefix: '',
-                price: 'By size',
-                period: 'per visit',
-                priceNote: 'and coat',
+                price: 'By size and coat',
+                period: '',
+                priceNote: 'Per visit',
                 description: 'A bath and brush for a dog in good coat.',
                 badge: '',
                 features: 'Bath and blow-dry\nBrush-out\nNail trim',
-                actionLabel: 'Request this package',
+                actionLabel: 'Request a fresh-up',
                 actionLink: pageLink('contact')
               },
               {
                 name: 'Full groom',
                 pricePrefix: '',
-                price: 'By size',
-                period: 'per visit',
-                priceNote: 'long or short coat priced separately',
+                price: 'By size and coat',
+                period: '',
+                priceNote: 'Per visit. Long and short coats are priced separately.',
                 description: 'A bath, a trim and a finish for long or short coats.',
                 badge: '',
                 features: 'Bath and blow-dry\nTrim to the shape you ask for\nNail trim and ear clean\nFinishing spray',
-                actionLabel: 'Request this package',
+                actionLabel: 'Request a full groom',
                 actionLink: pageLink('contact')
               },
               {
                 name: 'Groom and de-shed',
                 pricePrefix: '',
-                price: 'By size',
-                period: 'per visit',
-                priceNote: 'and coat',
-                description: 'A full groom with extra brushing for dogs that shed heavily.',
+                price: 'By size and coat',
+                period: '',
+                priceNote: 'Per visit',
+                description: 'A full groom with extra brushing for heavy shedders.',
                 badge: '',
                 features: 'Everything in a full groom\nDe-shedding bath\nExtra brushing',
-                actionLabel: 'Request this package',
+                actionLabel: 'Request a groom and de-shed',
                 actionLink: pageLink('contact')
               }
             ]
@@ -357,7 +358,7 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
                   tags: ''
                 }
               ],
-              note: 'The owner sets each price. A matted coat or a very large dog can change a price, and we say so before we start.'
+              note: 'We price each groom by your dog’s size and coat. A matted coat or a very large dog can change a price, and we say so before we start.'
             },
             { variant: { tone: 'muted' } }
           ),

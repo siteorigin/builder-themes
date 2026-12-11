@@ -15,7 +15,7 @@ export const PURLIN_MEDIA: PackMediaSource[] = [
   photo('harbour-heater', 'Hot water cylinder', 'A modern white hot water cylinder with insulated copper pipes in a clean cupboard'),
   photo('harbour-kitchen', 'Kitchen sink', 'A kitchen sink with a mixer tap beneath a window, a small plant on the sill, timber worktop'),
   photo('circuit-hero', 'Circuit hero', 'An electrician\'s hands wiring a consumer unit with colour-coded cables, insulated screwdriver in hand, tidy workshop light'),
-  photo('circuit-panel', 'Distribution board', 'A neatly labelled-by-colour distribution board with cables dressed in tidy rows, inside a utility cupboard'),
+  photo('circuit-panel', 'Distribution board', 'A new consumer unit on a cupboard wall, its cover open, the cables entering from the top and dressed in tidy rows to labelled breakers'),
   photo('circuit-lighting', 'Lighting', 'Warm recessed ceiling downlights in a plain kitchen at dusk, clean installation'),
   photo('circuit-kitchen', 'Kitchen sockets', 'A kitchen worktop with white double sockets set into a tiled splashback, a kettle and plant beside'),
   photo('circuit-garden', 'Garden lighting', 'Low path lights along a garden path at dusk, lawn and shrubs, soft warm glow'),
@@ -62,7 +62,7 @@ export const PURLIN_MEDIA: PackMediaSource[] = [
   photo('paw-table', 'Grooming table', 'An empty grooming table with brushes, combs and clippers laid out tidily on a towel, soft light'),
   photo('paw-small', 'Small dog', 'A small fluffy white dog freshly groomed sitting on a pale rug, looking at the camera'),
   photo('paw-large', 'Large dog', 'A large golden retriever freshly brushed standing on a grooming table, calm, soft light'),
-  photo('paw-finished', 'Finished groom', 'A tidy curly-coated dog with a neat trim sitting on a stool beside a plain ribbon, bright room'),
+  photo('paw-finished', 'Finished groom', 'A tidy curly-coated dog with a neat trim sitting on a wooden stool in a bright room'),
   photo('paw-tools', 'Tools', 'Combs, scissors and a slicker brush on a towel, close detail,'),
   photo('paw-reception', 'Reception', 'A bright small grooming shop front desk with a basket of towels and a plant,')
 ];
