@@ -219,7 +219,8 @@
 		background-color: color-mix(in srgb, var(--so-color-on-inverse) 12%, var(--so-color-inverse));
 	}
 
-	/* The entry's number, a kicker in the masthead red: 01, 02, 03. */
+	/* The entry's number, in the label face: 01, 02, 03. It repeats down the shelves, so it takes the muted ink a
+	   repeated label takes, and the shelf's name leads (REVIEW.md D32). */
 	.collection-grid__entry::before {
 		content: counter(collection-grid-entry, decimal-leading-zero);
 		margin-block-end: var(--so-space-2xs);
@@ -228,11 +229,11 @@
 		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
-		color: var(--so-color-brand);
+		color: var(--so-color-muted);
 		font-variant-numeric: tabular-nums;
 	}
 	:where(.collection-grid--tone-inverse) .collection-grid__entry::before {
-		color: var(--so-color-accent);
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
 	/* The title in the serif. The whole row is the link: hover turns the title to the masthead red, focus rings the row. */

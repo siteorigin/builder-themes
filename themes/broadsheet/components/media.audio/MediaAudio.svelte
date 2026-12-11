@@ -265,6 +265,8 @@
 		margin-block-start: 0;
 	}
 	.audio__controls:where(.audio--tone-inverse *) {
+		/* The red focus ring falls under 3:1 on the dark ground, so Play and Seek ring in the ground's own ink there. */
+		--audio-focus: var(--so-color-on-inverse);
 		--audio-mark: var(--so-color-on-inverse);
 		--audio-mark-on: var(--so-color-inverse);
 		--audio-mark-hover: var(--so-color-accent);
@@ -295,7 +297,7 @@
 		}
 	}
 	.audio__play:where(:focus-visible) {
-		outline: 2px solid var(--so-color-focus);
+		outline: 2px solid var(--audio-focus, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 	.audio__time {
@@ -349,7 +351,7 @@
 		background: currentColor;
 	}
 	.audio__seek:where(:focus-visible) {
-		outline: 2px solid var(--so-color-focus);
+		outline: 2px solid var(--audio-focus, var(--so-color-focus));
 		outline-offset: 2px;
 	}
 	@media (forced-colors: active) {

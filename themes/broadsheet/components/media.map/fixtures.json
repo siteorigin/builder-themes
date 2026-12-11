@@ -1,4 +1,14 @@
 {
+	"visit": {
+		"props": {
+			"heading": "Visit the Review’s reading room",
+			"lead": "Thursdays from two until six. Ring the bell marked Review and come up the back stairs; write first if stairs are a problem and we will meet you downstairs.",
+			"address": "41 Mercer Street, second floor, Bristol BS2 0EZ",
+			"latitude": "51.4545",
+			"longitude": "-2.5879",
+			"title": "The Review’s reading room at 41 Mercer Street"
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "Two rooms above a hardware store, at the quiet end of Mercer Street, past the bakery and the bus depot",
