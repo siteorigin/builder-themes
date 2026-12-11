@@ -73,8 +73,10 @@ section.
 - `blog`: `blog.posts` is the work index (and the journal): a grid of captioned pictures, the title as the link, the
   place and year as the caption, no excerpts unless asked. Its Sequence layout sets a home page's selected work as a
   monograph spread: a large plate set in from one edge, then an unequal pair, each picture at its own proportions with
-  its caption under it, the title carrying the arrow, and an "All projects" link after them. `blog.featured` is one
-  large entry with its details beside it.
+  its caption under it, the title carrying the arrow, and an "All projects" link after them. Its Masonry layout keeps
+  each picture's proportions in rows that read left to right (the order the keyboard follows), the pictures of a row
+  on one line and the captions under them; a row of a few is a contact sheet at one height. Entry titles are headings.
+  `blog.featured` is one large entry with its details beside it.
 - `team`: portraits on one ratio with names and roles in a plain caption; no cards.
 - `pricing`: service rows rather than plan cards: a name, what is included and a price or a "from" line on one rule.
 - `faq` and `data`: a short heading in a start rail beside a hairline list; tables with ruled rows.
@@ -159,3 +161,4 @@ Bar: 8
 | Content | done: 4 kits, 12 collection views, 10 patterns, 16 layouts, 3 variations | 2026-12-11 | see git log |
 | Gate B: showcase and kits | captured and reviewed at 1280 and 390; builder:check skipped (no Builder checkout) | 2026-12-11 | see git log |
 | Handover | done: `.tmp/handoff/` report, gaps, THEMES entry | 2026-12-11 | see git log |
+| Audit cleanup (A2) | done: audit findings fixed or declined, finder metadata | 2026-12-11 | see git log |

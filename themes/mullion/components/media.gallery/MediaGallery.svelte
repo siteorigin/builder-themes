@@ -8,7 +8,7 @@
  * so no row ends with a hole; an upright opener pairs with the picture after it, and a picture with no partner, or one
  * too unlike its neighbour to share a height, becomes a plate. Fit is how a picture sits in the grid and staggered
  * layouts' fixed slots: cropped to the slot, or contained so artwork and plans show whole on a quiet ground; in a
- * sequence, a contained upright plate stands in the middle of its row, as a work hangs in its bay.
+ * sequence, an upright plate stands in the middle of its row, as a work hangs in its bay.
  * Every picture keeps its ratio, so nothing moves as files load.
  *
  * What a click does is the runtime Action's: open the picture in the page's image viewer (a native dialog with a
@@ -255,10 +255,9 @@
 		width: min(100%, calc(min(80vh, 52rem) * var(--gallery-own, 1)));
 		max-height: min(80vh, 52rem);
 	}
+	/* An upright plate (one with no partner) stands in the middle of its row, its caption under it, as a work hangs
+	   in its bay, rather than at the start edge with the rest of the row left empty. */
 	:where(.gallery--layout-sequence .gallery__item--plate.gallery__item--tall) .gallery__figure {
-		align-items: start;
-	}
-	:where(.gallery--layout-sequence.gallery--fit-contain .gallery__item--plate.gallery__item--tall) .gallery__figure {
 		align-items: center;
 	}
 	/* The link or button around such a picture is as wide as the picture, so its badge sits on the picture's corner. */
@@ -266,8 +265,6 @@
 		display: block;
 		width: fit-content;
 		max-width: 100%;
-	}
-	:where(.gallery--layout-sequence.gallery--fit-contain .gallery__item--plate.gallery__item--tall) > :global(.so-action--image) {
 		margin-inline: auto;
 	}
 	:where(.gallery--fit-contain.gallery--tone-muted .gallery__figure) :global(.gallery__image) {

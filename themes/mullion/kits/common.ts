@@ -56,6 +56,12 @@ export function projectFields(statusLabel: string, statuses: string[]) {
 /** The option value `projectFields` makes of a status label. */
 export const statusValue = (label: string) => label.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
+/**
+ * A page title placed straight over a ruled list (services, steps): the list's first rule closes the title, so the
+ * title's own rule goes, rather than two parallel lines framing an empty band.
+ */
+export const OVER_RULED_LIST = { overrides: { content: { base: { borderBlockEnd: 'none', paddingBlockEnd: '0px' } } } };
+
 /** A link in a kit's navigation: its label and where it goes. */
 export type NavLink = [label: string, link: { type: string; target: string }];
 

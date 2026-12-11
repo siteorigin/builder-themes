@@ -15,14 +15,14 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'paper',
     name: 'Paper',
-    description: 'Warm gallery-wall paper, near-black green ink and a deep olive brand colour: the theme as designed.',
+    description: 'Light: warm off-white gallery paper, near-black green ink and a deep olive brand colour, with Plus Jakarta Sans sans-serif headings and text: the theme as designed.',
     tags: ['warm', 'neutral', 'paper', 'gallery'],
     tokens: {}
   }),
   styleVariation({
     id: 'bright',
     name: 'Bright',
-    description: 'A clean white canvas with charcoal ink and controls, so colour photographs carry the page.',
+    description: 'Light: crisp white and pale grey with charcoal ink and controls, a near-monochrome palette that lets colour photographs carry the page; the same Plus Jakarta Sans sans-serif headings and text.',
     tags: ['white', 'minimal', 'charcoal', 'photography'],
     tokens: {
       'color.background': '#ffffff',
@@ -40,7 +40,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'clay',
     name: 'Clay',
-    description: 'A warmer canvas of sand and clay, with a dark earth-brown brand colour.',
+    description: 'Light: a warm sand and clay canvas with dark earth-brown ink and brand colour; the same Plus Jakarta Sans sans-serif headings and text.',
     tags: ['warm', 'earthy', 'clay', 'brown'],
     tokens: {
       'color.background': '#f6efe6',

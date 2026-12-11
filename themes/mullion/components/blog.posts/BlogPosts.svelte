@@ -56,11 +56,21 @@
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
 	// A picture's width over its height, for a masonry row that sets its pictures to one height.
 	const ratio = (image) => (Number(image?.width) > 0 && Number(image?.height) > 0 ? Number(image.width) / Number(image.height) : undefined);
+	// A masonry row of a few entries is a contact sheet: each entry's column is as wide as its picture at the row's one
+	// height, held between 3:4 and 2:1, so a panorama can't take most of the row and a tall work keeps room for its
+	// title. A chosen shape gives every entry that shape's width.
+	const SHAPES = { '16/9': 16 / 9, '3/2': 3 / 2, '4/3': 4 / 3, '1/1': 1, '3/4': 3 / 4 };
+	const share = (item) => Math.min(2, Math.max(0.75, SHAPES[imageShape] ?? ratio(item.image) ?? 1.5));
+	const sheet = $derived(variant_layout === 'masonry' ? entries.reduce((sum, item) => sum + share(item), 0) : 0);
+	const sheetColumns = $derived(variant_layout === 'masonry' ? entries.map((item) => `minmax(0, ${share(item).toFixed(3)}fr)`).join(' ') : '');
 	const pictured = $derived(variant_layout !== 'text');
 	const dated = (item) => showDate && has(item.dateLabel);
 	const authored = (item) => showAuthor && has(item.byline);
 	const sorted = (item) => showCategories && has(item.category);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	// Each entry's title is a heading a level under the section's (or at the section's own level when it shows no
+	// heading), so a visitor can move from work to work by heading.
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 	const split = $derived((has(eyebrow) || has(heading)) && has(lead));
 	const sizes = $derived(
 		variant_layout === 'standard'
@@ -98,13 +108,13 @@
 			</div>
 		{/if}
 		{#if entries.length > 0}
-			<ul class={['posts__list', so_o?.list]}>
+			<ul class={['posts__list', so_o?.list]} style:--posts-sheet={sheet || undefined} style:--posts-sheet-gaps={sheet ? entries.length - 1 : undefined} style:--posts-sheet-columns={sheetColumns || undefined}>
 				{#each entries as item (item.id)}
-					<li class="posts__item" style:--post-ratio={variant_layout === 'masonry' ? ratio(item.image) : undefined}>
+					<li class="posts__item">
 						<article class={['posts__card', so_o?.card]}>
 							{#if pictured && has(item.image)}<SoImage image={item.image} {sizes} class={['posts__image', so_o?.cardImage]} />{/if}
 							<div class={['posts__body', so_o?.cardBody]}>
-								<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink>
+								<svelte:element this={itemHeading} class="posts__name"><SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink></svelte:element>
 								{#if sorted(item)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
 								{#if dated(item) || authored(item)}
 									<p class={['posts__meta', so_o?.cardMeta]}>{#if dated(item)}{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}{/if}{#if dated(item) && authored(item)},&nbsp;{/if}{#if authored(item)}<span>{item.byline}</span>{/if}</p>
@@ -262,8 +272,13 @@
 		min-width: 0;
 		max-width: 52ch;
 	}
-	:where(.posts__body) :global(.posts__title) {
+	/* The heading holds only the title's link, which keeps the title's type and tap target as a block of its own. */
+	.posts__name {
 		flex: 0 0 100%;
+		min-width: 0;
+	}
+	:where(.posts__body) :global(.posts__title) {
+		display: block;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -331,12 +346,13 @@
 	:where(.posts--layout-sequence .posts__card) :global(.posts__image) {
 		object-position: 50% 50%;
 	}
-	:where(.posts--layout-sequence .posts__body) :global(.posts__title)::after {
+	/* A Text only entry has no picture to say it leads somewhere, so its title carries the same arrow. */
+	:where(.posts--layout-sequence .posts__body, .posts--layout-text .posts__body) :global(.posts__title)::after {
 		content: '→';
 		content: '→' / '';
 		margin-inline-start: var(--so-space-xs);
 	}
-	:where(.posts--layout-sequence .posts__body) :global(.posts__title:where(:dir(rtl)))::after {
+	:where(.posts--layout-sequence .posts__body, .posts--layout-text .posts__body) :global(.posts__title:where(:dir(rtl)))::after {
 		content: '←';
 		content: '←' / '';
 	}
@@ -379,19 +395,36 @@
 		max-width: var(--so-container-reading);
 	}
 
-	/* Masonry: columns of pictures, each in its own shape, entries kept whole. */
+	/* Masonry: each picture in its own shape, in rows that read in order, left to right, as the keyboard goes. Each
+	   entry takes two rows of the list (its picture's and its caption's), so the pictures of a row stand on one line,
+	   no taller than 20rem (an upright one narrower rather than towering over its neighbours), and the captions start
+	   together on the next. */
 	@media (min-width: 768px) {
-		:where(.posts--layout-grid, .posts--layout-featured) .posts__list {
+		:where(.posts--layout-grid, .posts--layout-featured, .posts--layout-masonry) .posts__list {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		:where(.posts--layout-masonry) .posts__list {
-			display: block;
-			column-count: 2;
-			column-gap: var(--so-grid-gutter);
+			row-gap: 0;
+		}
+		:where(.posts--layout-masonry) .posts__item,
+		:where(.posts--layout-masonry) .posts__card {
+			grid-row: span 2;
+			display: grid;
+			grid-template-rows: subgrid;
+			row-gap: var(--so-space-xs);
 		}
 		:where(.posts--layout-masonry) .posts__item {
-			break-inside: avoid;
 			margin-block-end: var(--so-space-2xl);
+		}
+		:where(.posts--layout-masonry .posts__card) :global(.posts__image) {
+			align-self: end;
+			width: auto;
+			max-width: 100%;
+			max-height: 20rem;
+		}
+		/* An entry without a picture keeps its caption on the captions' line. */
+		:where(.posts--layout-masonry) .posts__body {
+			grid-row: 2;
 		}
 		/* Rows: a picture and its details, the details hung from a hairline level with the picture's top edge, as the
 		   content-with-image section hangs its copy. A row is a case in brief: its title at the third heading size and
@@ -449,7 +482,7 @@
 			align-items: baseline;
 			max-width: none;
 		}
-		:where(.posts--layout-text .posts__body) :global(.posts__title) {
+		:where(.posts--layout-text) .posts__name {
 			grid-column: 1 / span 7;
 		}
 		:where(.posts--layout-text) .posts__category,
@@ -479,7 +512,7 @@
 		:where(.posts--layout-sequence) .posts__list {
 			column-gap: var(--so-space-xl);
 		}
-		:where(.posts--layout-text .posts__body) :global(.posts__title) {
+		:where(.posts--layout-text) .posts__name {
 			grid-column: 1 / span 6;
 		}
 		:where(.posts--layout-text) .posts__category {
@@ -528,11 +561,8 @@
 			grid-row: 1 / span 2;
 		}
 
-		:where(.posts--layout-grid, .posts--layout-featured) .posts__list {
+		:where(.posts--layout-grid, .posts--layout-featured, .posts--layout-masonry) .posts__list {
 			grid-template-columns: repeat(var(--posts-cols), minmax(0, 1fr));
-		}
-		:where(.posts--layout-masonry) .posts__list {
-			column-count: var(--posts-cols);
 		}
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__body {
 			grid-column: 9 / -1;
@@ -593,37 +623,32 @@
 	}
 
 	/* Masonry with no more entries than it has columns is one row, set like a contact sheet: every picture at one
-	   height, none cropped, each entry as wide as that height and its proportions make it. The row is a preview, so
-	   the height is 20rem at most; when the entries are wider than the row together they shrink in step, keeping the
-	   one height. Balanced into columns, three entries would stack two in the first and leave the last empty; at equal
-	   widths a panorama and a portrait would step down in height card by card. An entry is never narrower than 7.5rem,
-	   so its title has room, and its picture is still held to the row's height. */
+	   height, none cropped, each entry's column as wide as that height and its proportions make it (held between 3:4
+	   and 2:1, above). The row is a preview, so the height is 20rem at most, and the list is no wider than its entries
+	   at that height. A panorama, shorter than the rest at its 2:1 column, stands on the same line as its neighbours;
+	   a work narrower than 3:4 keeps the row's height at the start of its column. */
 	@media (min-width: 768px) {
 		:where(.posts--layout-masonry.posts--columns-2) .posts__list:where(:not(:has(> :nth-child(3)))),
 		:where(.posts--layout-masonry.posts--columns-3) .posts__list:where(:not(:has(> :nth-child(4)))),
 		:where(.posts--layout-masonry.posts--columns-4) .posts__list:where(:not(:has(> :nth-child(5)))) {
-			display: flex;
-			align-items: start;
-			column-gap: var(--so-grid-gutter);
+			--posts-sheet-height: calc((100cqi - var(--posts-sheet-gaps, 0) * var(--so-grid-gutter)) / var(--posts-sheet, 1));
+			grid-template-columns: var(--posts-sheet-columns, repeat(var(--posts-cols), minmax(0, 1fr)));
+			max-width: calc(var(--posts-sheet, 3) * 20rem + var(--posts-sheet-gaps, 2) * var(--so-grid-gutter));
+			container-type: inline-size;
 		}
 		:where(.posts--layout-masonry.posts--columns-2 .posts__list:not(:has(> :nth-child(3)))) > .posts__item,
 		:where(.posts--layout-masonry.posts--columns-3 .posts__list:not(:has(> :nth-child(4)))) > .posts__item,
 		:where(.posts--layout-masonry.posts--columns-4 .posts__list:not(:has(> :nth-child(5)))) > .posts__item {
-			flex: 0 1 calc(var(--post-ratio, 1.5) * 20rem);
-			min-width: 7.5rem;
 			margin-block-end: 0;
 		}
 		:where(.posts--layout-masonry.posts--columns-2 .posts__list:not(:has(> :nth-child(3)))) :global(.posts__image),
 		:where(.posts--layout-masonry.posts--columns-3 .posts__list:not(:has(> :nth-child(4)))) :global(.posts__image),
 		:where(.posts--layout-masonry.posts--columns-4 .posts__list:not(:has(> :nth-child(5)))) :global(.posts__image) {
-			align-self: start;
-			width: auto;
-			max-width: 100%;
-			max-height: 20rem;
+			max-height: var(--posts-sheet-height);
 		}
 	}
-	/* Stacked on a phone, a masonry preview is held to 20rem high, at its own proportions, so an upright picture
-	   doesn't take a whole screen. Compact rows (the phone option) make the list a list of links rather than a second
+	/* Stacked on a phone, a masonry preview keeps its own proportions and is held to 32rem high: an upright 2:3
+	   picture still fills the phone's measure, as the landscapes beside it do, without running past a screen. Compact rows (the phone option) make the list a list of links rather than a second
 	   gallery, as more of the work under an entry: each entry a row, its picture whole within an 8.5rem square beside
 	   its title. */
 	@media (max-width: 767.98px) {
@@ -631,7 +656,7 @@
 			align-self: start;
 			width: auto;
 			max-width: 100%;
-			max-height: 20rem;
+			max-height: 32rem;
 		}
 		:where(.posts--phone-rows) .posts__list {
 			row-gap: var(--so-space-lg);

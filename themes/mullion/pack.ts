@@ -12,7 +12,7 @@ export const MULLION = createPack({
   name: "Mullion",
   version: '0.1.0',
   license: "MIT-0",
-  description: "A quiet, image-led theme for photographers, architects, interior designers and artists: warm gallery-wall paper, one humanist sans, hairline rules, square corners and captions under every picture.",
+  description: "A quiet, image-led portfolio theme on warm off-white gallery paper: one humanist sans-serif (Plus Jakarta Sans), hairline rules, square corners and a small caption under every picture. For photographers, architects, interior designers, artists and illustrators who show projects, series and services and take enquiries.",
   tokens: MULLION_TOKENS,
   contrastPairs: MULLION_CONTRAST_PAIRS,
   baseCss: MULLION_BASE_CSS,

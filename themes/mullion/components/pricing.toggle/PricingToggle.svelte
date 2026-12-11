@@ -33,7 +33,9 @@
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** Each plan's name sits one level below the section's heading (Heading 6 at most), so the page's outline skips none. */
-	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	// An item's heading sits a level under the section's; with no section heading shown, it takes the section's own
+	// level, so a page title followed straight by these items keeps an unbroken outline.
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 	const periods = $derived([
 		{ id: 'monthly', label: has(monthlyLabel) ? monthlyLabel : 'Monthly' },
 		{ id: 'annual', label: has(annualLabel) ? annualLabel : 'Annual' }

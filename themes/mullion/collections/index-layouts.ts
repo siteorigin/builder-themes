@@ -33,10 +33,27 @@ interface Hang {
 const DOT = 0.5;
 const DOT_GAP = 0.4;
 
-/** One field of the caption line: its dot and its value, kept together, shown only while the entry has a value. */
+/** The dot's diameter, in em of the small text, centred in its DOT-wide box. */
+const DOT_SIZE = 0.2;
+
+/**
+ * One field of the caption line: its dot and its value, kept together, shown only while the entry has a value. The dot
+ * is drawn, not written, so a screen reader reads the values alone rather than a "middle dot" before each.
+ */
 function field(b: ContentBuilder, id: string, binding: string): string {
   const value = { $item: binding };
-  const dot = b.text(`${id}-dot`, 'span', '·', { name: 'Separator', styles: { base: { customCss: `width: ${DOT}em; text-align: center; flex-shrink: 0` } } });
+  const dot = b.el(`${id}-dot`, 'span', {
+    name: 'Separator',
+    styles: {
+      base: {
+        width: `${DOT_SIZE}em`,
+        height: `${DOT_SIZE}em`,
+        borderRadius: tok('radius.pill'),
+        alignSelf: 'center',
+        customCss: `flex-shrink: 0; margin-inline: ${((DOT - DOT_SIZE) / 2).toFixed(2)}em; background-color: currentColor`
+      }
+    }
+  }, []);
   const text = b.text(`${id}-value`, 'span', value, { name: 'Value', styles: { base: { minWidth: '0px' } } });
   return b.el(id, 'span', { name: binding.replace('field.', ''), when: value, styles: { base: { layout: 'row', columnGap: `${DOT_GAP}em`, minWidth: '0px' } } }, [dot, text]);
 }
@@ -57,6 +74,9 @@ function entry(b: ContentBuilder, hang: Hang): string {
         : // Its own proportions, no taller than a landscape picture in the row, so an upright one stands narrower
           // rather than towering over its neighbours and leaving them a void above.
           { maxWidth: '100%', maxHeight: '20rem', alignSelf: 'end', pointerEvents: 'auto', transition: 'opacity', customCss: 'width: auto; object-fit: contain; justify-self: start' },
+      // One to a row on a phone, an upright picture may be as tall as it needs to fill the column (a 2:3 picture at
+      // the phone's measure), so it is not shrunk beside the full-width landscapes above and below it.
+      ...(hang.ratio ? {} : { phone: { maxHeight: '32rem' } }),
       'base:groupHover': { opacity: 0.88 }
     }
   });

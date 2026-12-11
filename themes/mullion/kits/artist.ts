@@ -6,7 +6,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, type NavLink, shellFor, enquiry, PICTURES, choices, facts, shots, statusValue } from './common';
+import { NO_LINK, type NavLink, shellFor, enquiry, PICTURES, choices, facts, shots, statusValue, OVER_RULED_LIST } from './common';
 
 const DESCRIPTION = '{siteName} is an illustrator and printmaker making layered gouache and linocut work about shorelines, gardens and weather.';
 
@@ -48,9 +48,9 @@ export const ARTIST_KIT: SiteKit = siteKit(
   {
     id: 'mullion-artist',
     name: 'Artist or illustrator',
-    description: 'An artist’s site: the work shown whole with its medium and size, filters by series and availability, how commissions work, and an enquiry form.',
-    siteTypes: ['portfolio', 'personal'],
-    tags: ['artist', 'illustration', 'commissions', 'artwork'],
+    description: 'For an illustrator, printmaker or painter: opens on a whole artwork, then work hung by series and a work index filtered by series and availability, medium and size on every piece, how commissions work with an FAQ, an about page and an enquiry form. Works are sold by enquiry, not a shop.',
+    siteTypes: ['portfolio', 'personal', 'business'],
+    tags: ['artist', 'illustrator', 'illustration', 'printmaker', 'painter', 'art portfolio', 'commissions', 'artwork'],
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Layered gouache and linocut work about shorelines, gardens and weather.' }, (b) => [
@@ -64,6 +64,9 @@ export const ARTIST_KIT: SiteKit = siteKit(
           secondaryLink: collectionLink('work'),
           image: sampleImage('ac-garden-3', 'An illustration of a moonlit greenhouse full of plants in ink blue and sage'),
           caption: 'The Greenhouse at Night, 2025. Gouache and linocut on paper, 48 × 36 cm. A sample work, invented for this site.'
+        }, {
+          // An artwork is shown whole: a work of another shape sits on the frame's quiet ground rather than being cut.
+          overrides: { media: { base: { objectFit: 'contain' } } }
         }),
         // The work is hung by series, each with its line, so a visitor reads the series before the whole wall; the Work
         // page keeps every piece with its filters.
@@ -74,7 +77,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
           collection: '@collection:work',
           category: 'tide-lines',
           count: 3,
-          columns: '2',
+          columns: '3',
           imageShape: 'auto',
           showExcerpt: true,
           showCategories: false,
@@ -104,11 +107,13 @@ export const ARTIST_KIT: SiteKit = siteKit(
           showExcerpt: true,
           showCategories: false,
           showDate: false,
-          showAuthor: false
+          showAuthor: false,
+          linkLabel: 'All work',
+          link: collectionLink('work')
         }, { variant: { layout: 'masonry' } })
       ]),
       kitPage({ key: 'commissions', title: 'Commissions', route: '/commissions/', description: 'How a commission works, from first message to delivery.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Commissions', lead: 'A commission is a conversation first. The steps below are how it goes.' }),
+        b.place('intro.page', { eyebrow: '', heading: 'Commissions', lead: 'A commission is a conversation first. The steps below are how it goes.' }, OVER_RULED_LIST),
         b.place('content.steps', {
           eyebrow: '',
           heading: '',
@@ -164,6 +169,9 @@ export const ARTIST_KIT: SiteKit = siteKit(
           actionLabel: '',
           actionLink: NO_LINK,
           linkLabel: ''
+        }, {
+          // A portrait is upright, so it is shown upright and uncut, the picture and the copy in equal halves.
+          overrides: { container: { base: { 'var:pictureShare': 6 } }, media: { base: { aspectRatio: '4/5' } } }
         }),
         b.place('media.gallery', {
           eyebrow: '',
@@ -242,7 +250,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
             values: {
               year: '2026',
               availability: ENQUIRY,
-              facts: tombstone('Gouache and linocut on paper', '60 × 25 cm', '2026', 'Enquiry only'),
+              facts: tombstone('Gouache and linocut on paper', '25 × 60 cm', '2026', 'Enquiry only'),
               pictures: shots([['ac-tide-2', 'Strata, 2026.']])
             },
             body: 'A tall, narrow piece, made to hang in a hall or beside a door. Ask about it, or about a commission in the same vein.'

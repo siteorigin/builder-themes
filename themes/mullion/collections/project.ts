@@ -87,21 +87,29 @@ function pictures(b: ContentBuilder, fit: 'crop' | 'contain'): string {
   );
 }
 
+/** The words a kind of entry is told in: the label over its text, and the heading over more of its kind. */
+interface Wording {
+  notes: string;
+  more: string;
+}
+const WORK: Wording = { notes: 'Notes', more: 'More work' };
+const SERVICE: Wording = { notes: 'How it works', more: 'Other services' };
+
 /** The entry's text under its label, on the start edge with the title, at a reading measure. */
-function notes(b: ContentBuilder): string {
-  return b.place('content.text', { eyebrow: 'Notes', heading: '', body: { $entry: 'body' } }, { name: 'Notes', variant: { layout: 'stacked' } });
+function notes(b: ContentBuilder, label: string): string {
+  return b.place('content.text', { eyebrow: label, heading: '', body: { $entry: 'body' } }, { name: 'Notes', variant: { layout: 'stacked' } });
 }
 
 /**
  * The way on: the previous and next links first, then up to three other entries as captioned pictures at their own
  * proportions (the list leaves out the entry it is on). A collection of one shows neither.
  */
-function more(b: ContentBuilder): string[] {
+function more(b: ContentBuilder, heading: string): string[] {
   const list = b.place(
     'blog.posts',
     {
       eyebrow: '',
-      heading: 'More work',
+      heading,
       headingLevel: 'h2',
       lead: '',
       collection: '',
@@ -113,15 +121,15 @@ function more(b: ContentBuilder): string[] {
       showAuthor: false,
       showCategories: true
     },
-    { name: 'More work', variant: { layout: 'masonry', phone: 'rows' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } } } }
+    { name: heading, variant: { layout: 'masonry', phone: 'rows' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } } } }
   );
   (b.nodes[list] as { when?: unknown }).when = { $entry: 'entryNavLabel' };
   return [neighbours(b), list];
 }
 
-/** A project: title and facts, the pictures, the notes, more work. */
-function entry(b: ContentBuilder): string[] {
-  return [header(b), pictures(b, 'crop'), notes(b), ...more(b)];
+/** A project (or a service): title and facts, the pictures, the notes, more of the same. */
+function entry(b: ContentBuilder, words: Wording): string[] {
+  return [header(b), pictures(b, 'crop'), notes(b, words.notes), ...more(b, words.more)];
 }
 
 /**
@@ -143,7 +151,7 @@ function artwork(b: ContentBuilder): string[] {
     overrides: { root: { base: { paddingBlockStart: '0px' } }, container: { base: { 'var:primaryShare': WORK_SHARE } } }
   });
   (b.nodes[pair] as { when?: unknown }).when = { $entry: 'field.pictures' };
-  return [header(b), pair, alone, ...more(b)];
+  return [header(b), pair, alone, ...more(b, WORK.more)];
 }
 
 export const PROJECT_LAYOUT = collectionLayout(
@@ -155,7 +163,19 @@ export const PROJECT_LAYOUT = collectionLayout(
     target: 'entry',
     kind: 'structured'
   },
-  (b) => entry(b)
+  (b) => entry(b, WORK)
+);
+
+export const SERVICE_LAYOUT = collectionLayout(
+  {
+    id: 'service',
+    name: 'Service',
+    description: 'The service’s name and one line beside what it suits, includes and costs across a hairline, then a picture from that kind of work, how it works, the other services, and the previous and next services.',
+    tags: ['service', 'services', 'offer', 'interior', 'consultation', 'studio'],
+    target: 'entry',
+    kind: 'structured'
+  },
+  (b) => entry(b, SERVICE)
 );
 
 export const ARTWORK_LAYOUT = collectionLayout(

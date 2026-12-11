@@ -6,7 +6,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, type NavLink, shellFor, enquiry, choices, facts, projectFields, shots, statusValue } from './common';
+import { NO_LINK, type NavLink, shellFor, enquiry, choices, facts, projectFields, shots, statusValue, OVER_RULED_LIST } from './common';
 
 const DESCRIPTION = '{siteName} is an independent portrait and commercial photographer working in natural light, for people and small businesses.';
 
@@ -19,9 +19,9 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
   {
     id: 'mullion-photographer',
     name: 'Photographer',
-    description: 'A portrait and commercial photographer’s site: the work first, a page for each project, services with their questions, and an enquiry form.',
+    description: 'For a portrait and commercial photographer: opens on a photograph, then a portfolio grid of recent work with a page for each project, priced services with an FAQ, an about page and an enquiry form.',
     siteTypes: ['portfolio', 'business'],
-    tags: ['photography', 'portrait', 'commercial', 'portfolio'],
+    tags: ['photographer', 'photography', 'portrait photography', 'family photos', 'commercial photography', 'landscape photography', 'portfolio', 'pricing'],
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Portrait and commercial photography in natural light.' }, (b) => [
@@ -47,7 +47,9 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           showExcerpt: false,
           showCategories: true,
           showDate: false,
-          showAuthor: false
+          showAuthor: false,
+          linkLabel: 'All work',
+          link: collectionLink('work')
         }, { variant: { layout: 'masonry' } }),
         b.place('content.media', {
           points: [],
@@ -69,7 +71,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Portrait sessions, commercial days and photographs for places, with the questions people ask.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Services', lead: 'Three ways of working, each priced so you know where you stand before the first email.' }),
+        b.place('intro.page', { eyebrow: '', heading: 'Services', lead: 'Three ways of working, each priced so you know where you stand before the first email.' }, OVER_RULED_LIST),
         b.place('pricing.plans', {
           eyebrow: '',
           heading: '',
@@ -84,7 +86,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               priceNote: 'Per session',
               description: 'Up to two hours at your home, workplace or somewhere that matters to you. For individuals, couples and families.',
               badge: '',
-              features: [{ type: 'check', items: [[{ text: 'A conversation beforehand' }], [{ text: 'Twenty edited pictures in a private gallery' }], [{ text: 'Prints available on request' }]] }],
+              features: [{ type: 'ul', items: [[{ text: 'A conversation beforehand' }], [{ text: 'Twenty edited pictures in a private gallery' }], [{ text: 'Prints available on request' }]] }],
               actionLabel: 'Enquire about a portrait session',
               actionLink: pageLink('contact')
             },
@@ -97,7 +99,7 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               priceNote: 'Per day',
               description: 'Pictures of your makers, your space and your products for a website, a menu or a press page.',
               badge: '',
-              features: [{ type: 'check', items: [[{ text: 'A shot list agreed in advance' }], [{ text: 'Edited pictures licensed for your own use' }], [{ text: 'Delivered within two weeks' }]] }],
+              features: [{ type: 'ul', items: [[{ text: 'A shot list agreed in advance' }], [{ text: 'Edited pictures licensed for your own use' }], [{ text: 'Delivered within two weeks' }]] }],
               actionLabel: 'Enquire about a commercial day',
               actionLink: pageLink('contact')
             },
@@ -107,10 +109,10 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
               pricePrefix: '',
               price: 'By commission',
               period: '',
-              priceNote: 'Quoted for the project',
+              priceNote: '',
               description: 'Long-form projects about a place: a stretch of coast, a street, a building that is about to change.',
               badge: '',
-              features: [{ type: 'check', items: [[{ text: 'A written proposal' }], [{ text: 'Prints and a small book are possible' }]] }],
+              features: [{ type: 'ul', items: [[{ text: 'A written proposal and quote' }], [{ text: 'Prints and a small book are possible' }]] }],
               actionLabel: 'Enquire about a project',
               actionLink: pageLink('contact')
             }
@@ -146,6 +148,9 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           actionLabel: '',
           actionLink: NO_LINK,
           linkLabel: ''
+        }, {
+          // Her portrait is upright, so it is shown upright and uncut, as on the home page.
+          overrides: { container: { base: { 'var:pictureShare': 6 } }, media: { base: { aspectRatio: '4/5' } } }
         }),
         b.place('content.steps', {
           eyebrow: '',

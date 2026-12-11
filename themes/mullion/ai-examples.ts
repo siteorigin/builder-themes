@@ -79,7 +79,7 @@ export const MULLION_EXAMPLES: AiExample[] = [
       lead: '',
       images: [
         { id: 'work-1', image: NO_IMAGE, caption: 'Wading Birds, Low Tide, 2026. Gouache and linocut on paper, 42 × 30 cm.', action: 'image', link: NO_LINK },
-        { id: 'work-2', image: NO_IMAGE, caption: 'Strata, 2026. Gouache and linocut on paper, 60 × 25 cm.', action: 'image', link: NO_LINK }
+        { id: 'work-2', image: NO_IMAGE, caption: 'Strata, 2026. Gouache and linocut on paper, 25 × 60 cm.', action: 'image', link: NO_LINK }
       ]
     }
   },
@@ -137,7 +137,7 @@ export const MULLION_EXAMPLES: AiExample[] = [
           priceNote: 'Per session',
           description: 'Up to two hours at your home or workplace, for individuals, couples and families.',
           badge: '',
-          features: [{ type: 'check', items: [[{ text: 'A conversation beforehand' }], [{ text: 'Twenty edited pictures in a private gallery' }]] }],
+          features: [{ type: 'ul', items: [[{ text: 'A conversation beforehand' }], [{ text: 'Twenty edited pictures in a private gallery' }]] }],
           actionLabel: 'Enquire about a portrait session',
           actionLink: { type: 'url', target: '/contact/' }
         },
@@ -150,7 +150,7 @@ export const MULLION_EXAMPLES: AiExample[] = [
           priceNote: 'Per day',
           description: 'Pictures of your makers, your space and your products.',
           badge: '',
-          features: [{ type: 'check', items: [[{ text: 'A shot list agreed in advance' }], [{ text: 'Licensed for your own use' }]] }],
+          features: [{ type: 'ul', items: [[{ text: 'A shot list agreed in advance' }], [{ text: 'Licensed for your own use' }]] }],
           actionLabel: 'Enquire about a commercial day',
           actionLink: { type: 'url', target: '/contact/' }
         }

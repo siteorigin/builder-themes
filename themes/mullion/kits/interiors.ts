@@ -5,7 +5,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { NO_LINK, type NavLink, shellFor, enquiry, choices, facts, projectFields, shots, statusValue } from './common';
+import { NO_LINK, type NavLink, shellFor, enquiry, choices, facts, projectFields, shots, statusValue, OVER_RULED_LIST } from './common';
 
 const DESCRIPTION = '{siteName} is an independent interior design studio making calm, practical rooms. The projects shown are concept interiors.';
 
@@ -18,9 +18,9 @@ export const INTERIORS_KIT: SiteKit = siteKit(
   {
     id: 'mullion-interiors',
     name: 'Interior designer',
-    description: 'An interior design studio: rooms first, a page for each project with its materials, services with a page each, the approach and an enquiry form.',
+    description: 'For an interior designer or decorator: opens on a room, then a grid of interiors with a page for each project and its materials, services with a page each, the approach in four steps, an about page and an enquiry form.',
     siteTypes: ['portfolio', 'business'],
-    tags: ['interiors', 'interior-design', 'residential', 'commercial-design'],
+    tags: ['interior designer', 'interior design', 'interiors', 'decorator', 'home renovation', 'kitchen design', 'residential', 'portfolio'],
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Calm, practical interiors in oak, lime and linen.' }, (b) => [
@@ -57,7 +57,9 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           showExcerpt: false,
           showCategories: true,
           showDate: false,
-          showAuthor: false
+          showAuthor: false,
+          linkLabel: 'All projects',
+          link: collectionLink('projects')
         }, { variant: { layout: 'grid' } })
       ]),
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'Full interior design, single-room design and consultations.' }, (b) => [
@@ -79,7 +81,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'alternating' } })
       ]),
       kitPage({ key: 'approach', title: 'Approach', route: '/approach/', description: 'How a Stillform project runs, step by step.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Approach', lead: 'Four steps, each ending with something to look at and decide.' }),
+        b.place('intro.page', { eyebrow: '', heading: 'Approach', lead: 'Four steps, each ending with something to look at and decide.' }, OVER_RULED_LIST),
         b.place('content.steps', {
           eyebrow: '',
           heading: '',
@@ -93,12 +95,18 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           actionLabel: '',
           actionLink: NO_LINK
         }, { variant: { layout: 'default' } }),
-        b.place('media.gallery', {
+        // One picture with its words beside it, rather than a gallery of one that leaves half its band empty.
+        b.place('content.media', {
+          points: [],
           eyebrow: '',
           heading: 'On the sample table',
-          lead: '',
-          images: [{ id: 'g-1', image: sampleImage('in-materials', 'Material samples laid flat on plaster: oak veneer, limewash, linen, stone tile and a brass offcut'), caption: 'Oak veneer, limewash, linen, stone tile and a brass offcut, for a living room.', action: 'image' }]
-        }, { variant: { tone: 'muted' } })
+          body: ['Each room is decided on a table like this one: the timber, plaster, fabric and stone laid out together, in the light of the room they are for.'],
+          image: sampleImage('in-materials', 'Material samples laid flat on plaster: oak veneer, limewash, linen, stone tile and a brass offcut'),
+          caption: 'Oak veneer, limewash, linen, stone tile and a brass offcut, for a living room.',
+          actionLabel: '',
+          actionLink: NO_LINK,
+          linkLabel: ''
+        }, { variant: { tone: 'muted', layout: 'media-end' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The designer behind Stillform Interiors.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'About the studio', lead: 'One designer, a small network of makers and a table of samples.' }),
@@ -111,6 +119,9 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           actionLabel: '',
           actionLink: NO_LINK,
           linkLabel: ''
+        }, {
+          // A portrait is upright, so it is shown upright and uncut, the picture and the copy in equal halves.
+          overrides: { container: { base: { 'var:pictureShare': 6 } }, media: { base: { aspectRatio: '4/5' } } }
         })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Arrange a consultation with Stillform Interiors.' }, (b) => [
@@ -168,7 +179,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             excerpt: 'A garden-level living room opened to the garden, in limewash, linen and oak.',
             featuredImage: sampleRef('in-flat-1'),
             values: {
-              place: 'A garden flat (fictional)',
+              place: 'Ground-floor flat, terraced street',
               year: '2026',
               status: CONCEPT,
               facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Living room'], ['Materials', 'Limewash, linen, oak, wool'], ['Palette', 'Chalk, oatmeal, oak'], ['Role', 'Interior design: Stillform']]),
@@ -188,7 +199,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             excerpt: 'A family kitchen in oak and pale stone, planned around one long window.',
             featuredImage: sampleRef('in-kitchen-1'),
             values: {
-              place: 'A family kitchen (fictional)',
+              place: 'Family house, rear of the ground floor',
               year: '2026',
               status: CONCEPT,
               facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Kitchen'], ['Materials', 'Oak, honed limestone, brass'], ['Palette', 'Oak and stone'], ['Role', 'Interior design: Stillform']]),
@@ -207,7 +218,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             excerpt: 'A small room of shelves, an armchair and a lamp.',
             featuredImage: sampleRef('in-reading-1'),
             values: {
-              place: 'A reading room (fictional)',
+              place: 'Upstairs box room, terraced house',
               year: '2026',
               status: CONCEPT,
               facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Materials', 'Oak, wool, ceramic'], ['Role', 'Interior design: Stillform']]),
@@ -227,7 +238,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             excerpt: 'A quiet working room with a long oak desk and daylight from one side.',
             featuredImage: sampleRef('in-office-1'),
             values: {
-              place: 'A small studio (fictional)',
+              place: 'Garden outbuilding',
               year: '2026',
               status: CONCEPT,
               facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Materials', 'Oak, plaster, linen'], ['Role', 'Interior design: Stillform']]),
@@ -246,7 +257,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             excerpt: 'A restful room in limewash, linen and wool.',
             featuredImage: sampleRef('in-bedroom-1'),
             values: {
-              place: 'A guest bedroom (fictional)',
+              place: 'Second bedroom, cottage',
               year: '2026',
               status: CONCEPT,
               facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Bedroom'], ['Materials', 'Limewash, linen, wool, oak'], ['Role', 'Interior design: Stillform']]),
@@ -266,13 +277,14 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           singularName: 'Service',
           kind: 'structured',
           hasBody: true,
-          route: '/service/',
+          // Under the Services page's own address, so its link stays marked on each service's page.
+          route: '/services/',
           pages: { detail: true, archive: false },
           fields: projectFields('Suits', ['Whole home', 'One room', 'Advice']),
           cardFields: [],
           pageSize: 12
         },
-        entryLayout: 'project',
+        entryLayout: 'service',
         entries: [
           {
             title: 'Full interior design',
