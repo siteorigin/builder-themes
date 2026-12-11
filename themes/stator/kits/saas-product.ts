@@ -49,7 +49,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           secondaryLabel: 'Tour the features',
           secondaryLink: pageLink('features'),
           image: sampleImage('taskline-hero'),
-          frameTitle: 'Website relaunch, board',
+          frameTitle: '',
           caption: 'A board with invented sample tasks.'
         }),
         b.place('features.alternating', {
@@ -57,7 +57,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           heading: 'From plan to review',
           lead: 'Plan the dates, do the work, get it approved. Each step happens where the task lives.',
           items: [
-            { eyebrow: 'Timeline', title: 'See the whole plan on one line', text: 'Tasks sit on a timeline with their dependencies. Move one, and everything that waits on it moves too.', image: sampleImage('taskline-timeline'), phoneCrop: 'main', linkLabel: 'Explore all features', link: pageLink('features') },
+            { eyebrow: 'Timeline', title: 'See the whole plan on one line', text: 'Tasks sit on a timeline with their dependencies. Move one, and everything that waits on it moves too.', image: sampleImage('taskline-timeline'), linkLabel: 'Explore all features', link: pageLink('features') },
             { eyebrow: 'Tasks', title: 'Everything about a task, in the task', text: 'The owner, the date, the checklist, the files and the discussion live in one panel, not across five tools.', image: sampleImage('taskline-task'), linkLabel: '', link: NO_LINK, side: 'start', phoneCrop: 'end' },
             { eyebrow: 'Review', title: 'Ask for a review without a meeting', text: 'Send work to a person, get an approval or a short list of changes back, and see what is still waiting.', image: sampleImage('taskline-review'), linkLabel: '', link: NO_LINK }
           ]
@@ -67,7 +67,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           heading: 'Who decides what, and when',
           lead: 'A week of handoffs, so nobody has to ask where things stand.',
           steps: [
-            { icon: 'calendar', title: 'Monday: the lead sets the week', description: 'Tasks without an owner and a date stay in Backlog. Everything on the board has both.' },
+            { icon: 'calendar', title: 'Monday: the lead sets the week', description: 'A task leaves Backlog once it has an owner and a date, so everything past Backlog has both.' },
             { icon: 'list-checks', title: 'Midweek: owners hand off', description: 'A blocked task names who it waits on, and lands on that person’s list.' },
             { icon: 'circle-check', title: 'Friday: reviewers sign off', description: 'Approvals and change requests close the week, and the summary goes to everyone.' }
           ],
@@ -98,16 +98,16 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'See which plan fits your team', lead: 'Three plans, one comparison, no surprises at renewal.', primaryLabel: 'See pricing', primaryLink: pageLink('pricing'), secondaryLabel: 'Contact us', secondaryLink: pageLink('contact') }, dark)
       ]),
       kitPage({ key: 'features', title: 'Features', route: '/features/', description: 'What {siteName} does: boards, timelines, reviews and a weekly summary.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Features', heading: 'Everything a small team needs to stay on the same page', lead: 'Four parts that work together. Open any of them for the detail.' }),
-        b.place('blog.posts', { collection: FEATURES, heading: '', eyebrow: '', count: 8, showDate: false, showAuthor: false, showReadMore: true, readMoreLabel: 'Read more' }, { variant: { layout: 'grid' } }),
+        b.place('intro.page', { eyebrow: 'Features', heading: 'Four parts, one workspace', lead: 'Plan, track, review and report in one place. Open any part for the detail; the screens show an invented sample project.' }),
+        b.place('blog.posts', { collection: FEATURES, heading: '', eyebrow: '', count: 8, columns: '2', showDate: false, showAuthor: false, showReadMore: true, readMoreLabel: 'Read more' }, { variant: { layout: 'grid' } }),
         b.place('tabs.showcase', {
           eyebrow: 'In the app',
           heading: 'Four screens you will use every day',
           tabs: [
-            { label: 'Board', icon: 'layout-grid', heading: 'Where the week lives', copy: paragraphs('Columns for each stage, cards for each task. Drag a card and its status, date and notifications follow.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-hero') },
-            { label: 'Timeline', icon: 'calendar-days', heading: 'Where the plan lives', copy: paragraphs('Bars for each task across the weeks, with dependencies drawn between them.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-timeline') },
-            { label: 'Review', icon: 'clipboard-check', heading: 'Where work gets approved', copy: paragraphs('Everything waiting on you, and everything you are waiting on, in one queue.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-review') },
-            { label: 'Summary', icon: 'chart-bar', heading: 'Where the week ends', copy: paragraphs('Finished, in progress and blocked, by project, ready to read or email.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-weekly') }
+            { label: 'Board', icon: 'layout-grid', heading: 'Where the week lives', copy: paragraphs('Columns for each stage, cards for each task with its owner and date. A blocked card says who it waits on.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-board-tab') },
+            { label: 'Timeline', icon: 'calendar-days', heading: 'Where the plan lives', copy: paragraphs('Bars for each task across the weeks, with dependencies drawn between them.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-timeline-tab') },
+            { label: 'Review', icon: 'clipboard-check', heading: 'Where work gets approved', copy: paragraphs('Everything waiting on you in one queue, with the note and the decision side by side.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-review-tab') },
+            { label: 'Summary', icon: 'chart-bar', heading: 'Where the week ends', copy: paragraphs('Finished, in progress and blocked, by project, ready to read or email.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-weekly-tab') }
           ]
         }, muted),
         b.place('cta.banner', { eyebrow: '', heading: 'Ready to look at the plans?', lead: 'Compare what each includes.', primaryLabel: 'See pricing', primaryLink: pageLink('pricing'), secondaryLabel: '' }, dark)
@@ -200,40 +200,40 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           {
             title: 'A board that stays current',
             terms: { categories: ['plan'] },
-            publishedAt: '2026-01-05',
+            publishedAt: '2026-01-08',
             draft: false,
             excerpt: 'Columns for each stage and a card for each task. Move a card and its status, date and notifications follow.',
-            featuredImage: sampleRef('taskline-hero'),
+            featuredImage: sampleRef('taskline-board-focus'),
             values: { availability: 'Every plan' },
             body: ['A board is the quickest way to see where work stands. Each column is a stage; each card is a task with one owner and one date.', '## Stages you name', 'Use the stages your team already uses, or start with Backlog, This week, In review and Done.', '## One owner per task', 'A card shows who has the task and when it is due, so a glance answers who is on it.', '## Moving a card', 'Dragging a card changes its status, and anyone following the task is told.'].join('\n\n')
           },
           {
             title: 'A timeline with dependencies',
             terms: { categories: ['plan'] },
-            publishedAt: '2026-01-06',
+            publishedAt: '2026-01-07',
             draft: false,
             excerpt: 'Tasks as bars across the weeks, with the order they depend on drawn between them.',
-            featuredImage: sampleRef('taskline-timeline'),
+            featuredImage: sampleRef('taskline-timeline-focus'),
             values: { availability: 'Every plan' },
-            body: ['The timeline shows the same tasks as the board, laid across weeks.', '## Dependencies', 'Say that one task waits for another and the timeline draws it. Move the first and the second moves with it.', 'In the picture, Review copy waits on Draft homepage, and Launch waits on the QA pass. Push Draft homepage back a week and Review copy moves with it.', '## Today', 'A marker shows where the week stands, so slipping tasks are easy to see.'].join('\n\n')
+            body: ['The timeline shows the same tasks as the board, laid across weeks.', '## Dependencies', 'Say that one task waits for another and the timeline draws it. Move the first and the second moves with it.', 'In the picture, Build pricing page waits on Homepage hero design. The hero design moved two days later, and the pricing page moved with it; its first dates still show as an outline.', '## Today', 'A marker shows where the week stands, so slipping tasks are easy to see.'].join('\n\n')
           },
           {
             title: 'Reviews inside the task',
             terms: { categories: ['review'] },
-            publishedAt: '2026-01-07',
+            publishedAt: '2026-01-06',
             draft: false,
             excerpt: 'Send work to a person, and get an approval or a short list of changes back.',
-            featuredImage: sampleRef('taskline-review'),
+            featuredImage: sampleRef('taskline-review-focus'),
             values: { availability: 'Team and Business plans' },
             body: ['Ask for a review from the task itself.', '## What the reviewer sees', 'The task, its files and its discussion, with two actions: approve, or request changes with a comment.', '## The queue', 'Everything waiting on you, and everything you are waiting on, appears in one list.'].join('\n\n')
           },
           {
             title: 'A weekly summary',
             terms: { categories: ['track'] },
-            publishedAt: '2026-01-08',
+            publishedAt: '2026-01-05',
             draft: false,
             excerpt: 'What finished, what is in progress and what is blocked, by project, every Friday.',
-            featuredImage: sampleRef('taskline-weekly'),
+            featuredImage: sampleRef('taskline-weekly-focus'),
             values: { availability: 'Team and Business plans' },
             body: ['The summary is written from the work itself, so nobody has to compile it.', '## What it lists', 'Finished work, work in progress and blocked work, then the tasks moved to next week.', '## Where you read it', 'In the app, or by email to the people you choose.'].join('\n\n')
           }
@@ -267,7 +267,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'A written example: planning on Monday, reviewing on Friday and carrying over what slipped.',
             featuredImage: sampleRef('taskline-hero'),
-            body: ['This is a written example of one way to set up the product, not a report on a real team.', '## Monday', 'Pull the sprint’s tasks onto the board with an owner and a date each.', '## Each day', 'Move cards as they change. Put anything blocked in the Blocked column and say why in the task.', '## Friday', 'Read the weekly summary together and move unfinished tasks to next week.'].join('\n\n')
+            body: ['This is a written example of one way to set up the product, not a report on a real team.', '## Monday', 'Pull the sprint’s tasks onto the board with an owner and a date each.', '## Each day', 'Move cards as they change. When a task is blocked, name who it waits on, and it lands on their list.', '## Friday', 'Read the weekly summary together and move unfinished tasks to next week.'].join('\n\n')
           }
         ]
       }

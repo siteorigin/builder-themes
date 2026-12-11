@@ -11,7 +11,7 @@ const dark = { variant: { tone: 'inverse' } };
 
 export const STATOR_PATTERNS: Pattern[] = [
   pattern({ id: 'screenshot-with-proof-points', name: 'Product screen and what it shows', description: 'A hero with a framed product screen, then a row of plain product facts.', category: 'hero', tags: ['hero', 'screenshot', 'product', 'stats'] }, (b) => [
-    b.place('hero.screenshot', { image: sampleImage('taskline-hero'), primaryLink: pageLink('pricing'), secondaryLink: pageLink('features') }),
+    b.place('hero.screenshot', { image: sampleImage('taskline-hero'), frameTitle: '', primaryLink: pageLink('pricing'), secondaryLink: pageLink('features') }),
     b.place('stats.row', {}, muted)
   ]),
   pattern({ id: 'install-and-requirements', name: 'Install command and requirements', description: 'A hero with a copyable install command, then the requirements it needs.', category: 'hero', tags: ['hero', 'install', 'command', 'requirements', 'developer'] }, (b) => [

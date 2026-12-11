@@ -325,9 +325,9 @@
 		padding-block-start: var(--so-space-lg);
 		padding-inline-start: var(--so-space-lg);
 		overflow: hidden;
-		border: 1px solid var(--tabs-line);
 		border-radius: var(--so-radius-lg);
 	}
+	/* The stage is a tint, not a second frame: the picture's own hairline and shadow are the one boundary. */
 	:where(.tabs--tone-default) .tabs__frame {
 		background: color-mix(in srgb, var(--so-color-surface-alt) 55%, var(--so-color-background));
 	}
@@ -339,7 +339,7 @@
 	}
 	:where(.tabs__frame) :global(.tabs__image) {
 		width: 100%;
-		aspect-ratio: 3 / 2;
+		aspect-ratio: 16 / 10;
 		border: 1px solid var(--tabs-line);
 		border-block-end: 0;
 		border-inline-end: 0;
