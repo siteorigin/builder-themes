@@ -119,7 +119,7 @@
 	}
 	.product-details__title {
 		font-family: var(--so-text-h1-family);
-		font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2rem);
+		font-size: calc(var(--so-text-h1-size) * 0.8);
 		line-height: var(--so-text-h1-line-height);
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);

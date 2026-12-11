@@ -1,9 +1,107 @@
 /**
  * Barrow's examples for the site assistant: one of its components filled in for one kind of request, found by the
  * words in it. Each names a component of this theme, its props as the inspector would hold them, and the variant
- * options it suits. Write them as the components are designed, for kinds of site other than the theme's own house
- * business (docs/DESIGN.md, "Other kinds of site"), and with no invented proof.
+ * options it suits. They are for shops of every kind, with no invented proof: no ratings, no counts, no urgency, and
+ * no price, stock level or delivery time, which belong to the store.
  */
 import type { AiExample } from '@catalogue/pack';
 
-export const BARROW_EXAMPLES: AiExample[] = [];
+const NO_IMAGE = { assetId: null, alt: '' };
+
+export const BARROW_EXAMPLES: AiExample[] = [
+  {
+    id: 'hero-split-shop',
+    componentId: 'hero.split',
+    keywords: ['home', 'homepage', 'hero', 'shop', 'store', 'opening', 'campaign', 'collection', 'new'],
+    description: 'Shop opening: a picture beside one headline and a route into the products',
+    variant: 'muted',
+    props: { eyebrow: 'New season', heading: 'Everyday pieces, made to last', lead: 'A short collection of staples in natural fabrics.', primaryLabel: 'Shop the collection', primaryLink: '/collections/new/', secondaryLabel: 'Size and care', secondaryLink: '/size-and-care/', image: NO_IMAGE }
+  },
+  {
+    id: 'collections-by-category',
+    componentId: 'shop.collection-grid',
+    keywords: ['categories', 'collections', 'shop by', 'browse', 'departments', 'shop'],
+    description: 'The categories of a shop as pictures with names, three across',
+    variant: 'three-columns',
+    props: { heading: 'Shop by category', lead: '', count: 3 }
+  },
+  {
+    id: 'products-new-in',
+    componentId: 'shop.product-grid',
+    keywords: ['products', 'new in', 'latest', 'featured', 'bestsellers', 'grid', 'shop'],
+    description: 'Four products from the store, with price and availability from the store',
+    props: { heading: 'New in', lead: '', pageSize: 4, showBadge: true }
+  },
+  {
+    id: 'collection-page-products',
+    componentId: 'shop.product-grid',
+    keywords: ['collection', 'category', 'filters', 'sort', 'catalogue', 'all products'],
+    description: 'A category page body: products with sorting and filters beside them',
+    props: { heading: '', lead: '', pageSize: 12, showBadge: true }
+  },
+  {
+    id: 'product-details-page',
+    componentId: 'shop.product-details',
+    keywords: ['product', 'product page', 'details', 'buy', 'options', 'size', 'colour', 'add to cart'],
+    description: 'A product page: gallery, price, options and the buy button, with facts underneath',
+    props: {}
+  },
+  {
+    id: 'product-facts',
+    componentId: 'block.facts',
+    keywords: ['facts', 'specifications', 'dimensions', 'materials', 'ingredients', 'origin', 'details', 'size'],
+    description: 'The facts a buyer needs, each on its own row: dimensions and material for homeware, ingredients and size for skin care, origin and roast for coffee',
+    props: { heading: 'Details', items: [{ label: 'Material', value: 'Solid oak, oiled', link: { type: 'none', target: '' } }, { label: 'Dimensions', value: '120 cm wide, 60 cm deep, 40 cm high', link: { type: 'none', target: '' } }, { label: 'Care', value: 'Wipe with a damp cloth; re-oil once a year', link: { type: 'none', target: '' } }] }
+  },
+  {
+    id: 'delivery-returns-faq',
+    componentId: 'faq.list',
+    keywords: ['delivery', 'shipping', 'returns', 'refunds', 'faq', 'help', 'policy'],
+    description: 'Questions about delivery and returns, answered from the store’s settings, with no figures invented',
+    props: {
+      eyebrow: 'Help',
+      heading: 'Delivery and returns',
+      items: [
+        { question: 'How much is delivery?', answer: [{ type: 'p', spans: [{ text: 'Delivery options and prices for your address are shown at checkout.' }] }] },
+        { question: 'How do I return something?', answer: [{ type: 'p', spans: [{ text: 'Email us with your order number. The returns window is in the store’s policy.' }] }] }
+      ]
+    }
+  },
+  {
+    id: 'size-table',
+    componentId: 'data.table',
+    keywords: ['size', 'size chart', 'fit', 'measurements', 'table', 'compare', 'dimensions'],
+    description: 'A size or comparison table with row headings',
+    props: { eyebrow: '', heading: 'Sizes', lead: 'Measurements in centimetres, taken flat.', caption: 'Chest and length by size', rowHeaders: true }
+  },
+  {
+    id: 'steps-routine',
+    componentId: 'content.steps',
+    keywords: ['routine', 'steps', 'how to', 'guide', 'preparation', 'brew', 'use', 'care'],
+    description: 'Steps for using a product, in order',
+    props: { eyebrow: 'How to use', heading: 'Three steps', lead: '', steps: [{ icon: 'droplet', title: 'Cleanse', description: 'Massage onto damp skin and rinse.' }, { icon: 'sparkles', title: 'Treat', description: 'Press a few drops into clean skin.' }, { icon: 'sun', title: 'Moisturise', description: 'Finish with a layer of cream.' }], actionLabel: '', actionLink: { type: 'none', target: '' } }
+  },
+  {
+    id: 'story-media',
+    componentId: 'content.media',
+    keywords: ['about', 'story', 'brand', 'materials', 'craft', 'process', 'picture', 'image'],
+    description: 'A short brand or material story beside a picture, ending at the products',
+    variant: 'media-end',
+    props: { eyebrow: 'The materials', heading: 'Made from what lasts', body: ['Say what it is made of, where, and how, in plain words you can stand behind.'], points: [{ text: 'Where it is made' }, { text: 'What it is made of' }], image: NO_IMAGE, actionLabel: 'See the shop', actionLink: '/shop/', linkLabel: '' }
+  },
+  {
+    id: 'signup-newsletter',
+    componentId: 'block.signup',
+    keywords: ['newsletter', 'signup', 'subscribe', 'email', 'updates', 'list'],
+    description: 'A newsletter sign-up, not connected to a form service until the author connects it',
+    props: { eyebrow: '', heading: 'New products, by email', lead: 'A short note when something new arrives.', endpoint: '', accessKey: '', submitLabel: 'Subscribe' }
+  },
+  {
+    id: 'cta-contact-shop',
+    componentId: 'cta.banner',
+    keywords: ['cta', 'banner', 'contact', 'question', 'help', 'closing'],
+    description: 'A closing banner inviting a question about a product or an order',
+    variant: 'inverse',
+    props: { heading: 'A question before you order?', lead: 'Write to us and we will reply by email.', primaryLabel: 'Contact us', primaryLink: '/contact/', secondaryLabel: '' }
+  }
+];
