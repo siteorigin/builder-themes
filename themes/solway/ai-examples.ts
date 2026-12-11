@@ -19,7 +19,7 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
     keywords: ['home', 'homepage', 'hero', 'counselling', 'therapy', 'therapist', 'solo', 'practice', 'landing', 'opening', 'website'],
     description: 'Home page opening for a solo practitioner: what is offered, the next step, and where, when and how long',
     variant: 'default',
-    variants: { frame: 'portrait', facts: 'inline' },
+    variants: { frame: 'portrait' },
     props: {
       eyebrow: 'Individual counselling',
       heading: 'Counselling for adults who want space to think',
@@ -40,9 +40,8 @@ export const SOLWAY_EXAMPLES: AiExample[] = [
     id: 'hero-split-clinic',
     componentId: 'hero.split',
     keywords: ['clinic', 'physio', 'physiotherapy', 'dental', 'dentist', 'health', 'practice', 'team', 'hero', 'opening', 'landing'],
-    description: 'Opening for a multi-practitioner clinic with its practical facts in a row under the actions',
+    description: 'Opening for a multi-practitioner clinic, its practical facts and actions in the visit card',
     variant: 'muted',
-    variants: { facts: 'row' },
     props: {
       eyebrow: 'Physiotherapy',
       heading: 'Get back to doing what you enjoy',

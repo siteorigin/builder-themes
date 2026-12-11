@@ -11,11 +11,11 @@ import { clinicFacts, enquiryLinks, heroLinks, muted, soloFacts } from '../layou
 
 export const SOLWAY_PATTERNS: Pattern[] = [
   // Openings.
-  pattern({ id: 'service-opening', name: 'Service opening with practical strip', description: 'A hero that names the service and who it is for beside a portrait, with where, how long and how in a strip beneath the actions.', category: 'hero', tags: ['hero', 'opening', 'service', 'practical strip', 'portrait'] }, (b) => [
+  pattern({ id: 'service-opening', name: 'Service opening with a visit card', description: 'A hero that names the service and who it is for beside a portrait, with where, how long and how and the request in one card across the portrait’s edge.', category: 'hero', tags: ['hero', 'opening', 'service', 'visit card', 'practical facts', 'portrait'] }, (b) => [
     b.place('hero.split', { ...heroLinks, facts: soloFacts, image: sampleImage('therapist-practitioner') })
   ]),
-  pattern({ id: 'space-opening', name: 'Opening with the space', description: 'A hero beside a 3:2 picture of the room, for a clinic, studio or salon whose place is the reassurance.', category: 'hero', tags: ['hero', 'opening', 'space', 'room', 'clinic', 'studio', 'salon'] }, (b) => [
-    b.place('hero.split', { ...heroLinks, facts: clinicFacts, image: sampleImage('physio-reception') }, { variant: { frame: 'space' } })
+  pattern({ id: 'space-opening', name: 'Opening with the space', description: 'A hero that leads with a picture of the room, the visit card crossing onto it, for a clinic, studio or salon whose place is the reassurance.', category: 'hero', tags: ['hero', 'opening', 'space', 'room', 'clinic', 'studio', 'salon'] }, (b) => [
+    b.place('hero.split', { ...heroLinks, facts: clinicFacts, image: sampleImage('physio-reception') }, { variant: { frame: 'space', layout: 'media-start' } })
   ]),
 
   // Services and the first visit.

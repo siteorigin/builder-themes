@@ -35,7 +35,7 @@ export const enquiryLinks = {
 /** A hero's actions. */
 export const heroLinks = { primaryLabel: 'Request an appointment', primaryLink: pageLink('contact'), secondaryLabel: 'What to expect', secondaryLink: pageLink('first-visit') };
 
-/** The hero's practical strip when a business has to say where, how long and how: sample words, replaced by the owner. */
+/** The hero's practical facts (its visit card) when a business has to say where, how long and how: sample words, replaced by the owner. */
 export const clinicFacts = [
   { icon: 'map-pin', label: 'Your town or neighbourhood' },
   { icon: 'clock', label: '45-minute appointments' },

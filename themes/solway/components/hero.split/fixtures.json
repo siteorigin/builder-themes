@@ -1,10 +1,10 @@
 {
 	"practitioner": {
 		"props": {
-			"primaryLabel": "Book an introductory call",
+			"primaryLabel": "Request an introductory call",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/book"
+				"target": "https://example.com/contact"
 			},
 			"secondaryLabel": "Call 0117 496 0123",
 			"secondaryLink": {
@@ -17,13 +17,13 @@
 			}
 		}
 	},
-	"practitioner-row": {
+	"practitioner-strip": {
 		"props": {
 			"eyebrow": "Counselling in Redland",
-			"primaryLabel": "Book an introductory call",
+			"primaryLabel": "Request an introductory call",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/book"
+				"target": "https://example.com/contact"
 			},
 			"secondaryLabel": "Call 0117 496 0123",
 			"secondaryLink": {
@@ -36,18 +36,18 @@
 			}
 		},
 		"variants": {
-			"facts": "row"
+			"facts": "strip"
 		}
 	},
 	"clinic-space": {
 		"props": {
 			"eyebrow": "Physiotherapy in Clifton",
 			"heading": "Physiotherapy for back, joint and sports injuries",
-			"lead": "Three physiotherapists, one treatment room each, and a first appointment long enough to listen properly. Step-free from the street.",
+			"lead": "A small independent clinic, a treatment room of its own for each appointment, and a first visit long enough to listen properly. Step-free from the street.",
 			"primaryLabel": "Request an appointment",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/book"
+				"target": "https://example.com/contact"
 			},
 			"secondaryLabel": "See what to expect",
 			"secondaryLink": {
@@ -77,15 +77,14 @@
 			]
 		},
 		"variants": {
-			"frame": "space",
-			"facts": "row"
+			"frame": "space"
 		}
 	},
 	"media-start": {
 		"props": {
 			"eyebrow": "Pilates and yoga",
 			"heading": "Small classes for every level, in a bright studio",
-			"lead": "Mat and reformer classes capped at ten people, with a teacher who knows your name.",
+			"lead": "Mat and reformer classes in small groups, with a teacher who explains each movement as you go.",
 			"primaryLabel": "View the timetable",
 			"primaryLink": {
 				"type": "url",
@@ -104,7 +103,7 @@
 				{
 					"id": "fact-2",
 					"icon": "users",
-					"label": "Up to 10 per class"
+					"label": "Small groups"
 				},
 				{
 					"id": "fact-3",
@@ -121,10 +120,10 @@
 	},
 	"no-image": {
 		"props": {
-			"primaryLabel": "Book an introductory call",
+			"primaryLabel": "Request an introductory call",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/book"
+				"target": "https://example.com/contact"
 			},
 			"secondaryLabel": "Call 0117 496 0123",
 			"secondaryLink": {
@@ -133,34 +132,34 @@
 			}
 		}
 	},
-	"no-image-row": {
+	"no-image-strip": {
 		"props": {
-			"primaryLabel": "Book an introductory call",
+			"primaryLabel": "Request an introductory call",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/book"
+				"target": "https://example.com/contact"
 			}
 		},
 		"variants": {
-			"facts": "row"
+			"facts": "strip"
 		}
 	},
 	"no-image-no-facts": {
 		"props": {
-			"primaryLabel": "Book an introductory call",
+			"primaryLabel": "Request an introductory call",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/book"
+				"target": "https://example.com/contact"
 			},
 			"facts": []
 		}
 	},
 	"one-fact": {
 		"props": {
-			"primaryLabel": "Book an introductory call",
+			"primaryLabel": "Request an introductory call",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/book"
+				"target": "https://example.com/contact"
 			},
 			"image": {
 				"assetId": "@media:therapist-room",
@@ -180,10 +179,10 @@
 	},
 	"inverse": {
 		"props": {
-			"primaryLabel": "Book an introductory call",
+			"primaryLabel": "Request an introductory call",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/book"
+				"target": "https://example.com/contact"
 			},
 			"secondaryLabel": "Call 0117 496 0123",
 			"secondaryLink": {
@@ -203,11 +202,11 @@
 		"props": {
 			"eyebrow": "Counselling and psychotherapy for individuals, couples and families",
 			"heading": "Counselling and psychotherapy for adults, couples and families who are finding a difficult season of life hard to carry alone",
-			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Appointments are available on weekday evenings and on Saturday mornings, in person at the practice or by video from your own home, and the first call is free of charge and without obligation.",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Sessions are in person at the practice or by video from your own home, and the first call is a chance to ask anything before you decide whether to go on.",
 			"primaryLabel": "Request an introductory appointment with the practice",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/book"
+				"target": "https://example.com/contact"
 			},
 			"secondaryLabel": "Telephone the practice reception on 0117 496 0123",
 			"secondaryLink": {
@@ -248,10 +247,10 @@
 			"eyebrow": "استشارات نفسية",
 			"heading": "استشارات للبالغين الذين يحتاجون إلى مساحة للتفكير",
 			"lead": "جلسات فردية هادئة في غرفة مريحة، أو عبر الإنترنت إذا كان ذلك أنسب لك. ابدأ بمكالمة تعارف قصيرة.",
-			"primaryLabel": "احجز مكالمة تعارف",
+			"primaryLabel": "اطلب مكالمة تعارف",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/book"
+				"target": "https://example.com/contact"
 			},
 			"secondaryLabel": "اتصل بنا",
 			"secondaryLink": {
@@ -290,10 +289,10 @@
 	},
 	"handles": {
 		"props": {
-			"primaryLabel": "Book an introductory call",
+			"primaryLabel": "Request an introductory call",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/book"
+				"target": "https://example.com/contact"
 			},
 			"image": {
 				"assetId": "@media:therapist-practitioner",
@@ -320,10 +319,10 @@
 	},
 	"split-most": {
 		"props": {
-			"primaryLabel": "Book an introductory call",
+			"primaryLabel": "Request an introductory call",
 			"primaryLink": {
 				"type": "url",
-				"target": "https://example.com/book"
+				"target": "https://example.com/contact"
 			},
 			"image": {
 				"assetId": "@media:therapist-practitioner",

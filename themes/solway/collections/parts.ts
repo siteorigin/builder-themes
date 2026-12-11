@@ -32,7 +32,7 @@ export function factRow(b: ContentBuilder, id: string, label: string, icon: stri
     ? b.rich(`${id}-value`, entry(field), { name: label })
     : b.text(`${id}-value`, 'span', entry(field), { name: label });
   return b.el(id, 'li', { name: label, when: entry(opts.gate ?? field), styles: { base: { layout: 'row', align: 'start', gap: tok('space.sm') } } }, [
-    // On the accent-washed tile the practical strip and the facts panels use: one mark for practical facts.
+    // On the accent-washed tile the hero's visit card and the facts panels use: one mark for practical facts.
     b.icon(`${id}-icon`, icon, { name: `${label} icon`, styles: { base: { color: tok('color.brand-strong'), flexShrink: 0, radius: tok('radius.sm'), customCss: 'width: 1.9em; height: 1.9em; padding: 0.45em; background-color: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface))' } } }),
     // On a phone and a tablet a short fact's label and value share a line (the value wraps under itself), so a panel of
     // six facts is six lines, not twelve; a sentence-long fact (`prose`) and every fact in the narrow desktop panel keep

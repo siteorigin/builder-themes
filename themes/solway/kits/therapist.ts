@@ -51,7 +51,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
         b.place('hero.split', {
           eyebrow: 'Counselling in Redland, Bristol',
           heading: 'One-to-one counselling for adults, with time to think things through',
-          lead: `I’m ${PRACTITIONER}. Sessions are ${SESSION_LENGTH}, in a quiet room in Redland or by video. You can start with a short introductory call, with no commitment to anything more.`,
+          lead: `I’m ${PRACTITIONER}, a counsellor working in Redland and by video. You can start with a short introductory call, with no commitment to anything more.`,
           primaryLabel: 'Request an introductory call',
           primaryLink: pageLink('contact'),
           secondaryLabel: 'How I work',

@@ -30,7 +30,7 @@ The structural moves, by family (each a way of arranging familiar structures, no
 
 | Family | Move |
 | --- | --- |
-| `hero` | A 55/45 split: the heading names the service and who it is for, beside a 4:5 portrait or a 3:2 space. Beneath the actions, a **practical strip** (place, session length, format) with line icons and words, so the first screen already answers "where, how long, how". |
+| `hero` | The **visit card**: the heading names the service and who it is for, beside a 4:5 portrait or a picture of the space; beneath the lead, the practical facts (place, session length, format, as line icons and words) and the appointment actions sit in one white card, the closing appointment panel's material, which crosses one column onto the picture's lower edge (on a phone, onto its top edge). With no picture it hangs from the foot of a tinted panel. The first screen answers "where, how long, how" in the same object as the action, and the silhouette holds in greyscale and without photographs. A quieter strip option sets the facts as a ruled line above the actions. |
 | `intro` | A modest page title, one orienting sentence and a contextual next action; breadcrumb-free, quiet. |
 | `features` | The **service guide**: each service a framed panel of summary → who it suits → format, with an inline link. Never three icon cards; the alternating variant pairs a service with a human photograph. |
 | `content` | `steps`: the **first-visit steps** as a numbered, hairline-joined sequence with a preparation note on each; `media`: text beside a framed 3:2 picture; `schedule`: the **timetable**, a seven-day grid at desktop that becomes a day-by-day list on a phone. |
@@ -68,7 +68,7 @@ The structural moves, by family (each a way of arranging familiar structures, no
 Adopted:
 
 - Above the fold: who the service is for, where, one named action, a real portrait or room (therapist, physio, dental,
-  trainer, salon sources agree). → the hero's practical strip and the single header action.
+  trainer, salon sources agree). → the hero's visit card and the single header action.
 - One primary action repeated, a tap-to-call secondary on mobile, a sticky header action rather than competing
   buttons. → the header has one action; `contact.details` carries the call link.
 - First-visit predictability as its own section (steps, what to bring, duration, parking). → `content.steps` with
@@ -112,13 +112,13 @@ Input to decisions; the spec and the one-way overlap contract win where they con
 | Cross-theme: specificity, staged information, meaning-led colour roles, detail pages (3.1, 3.3, 3.4, 3.6) | Adopt | Collection detail layouts (service, practitioner) get the same attention as Home |
 | Cross-theme: expressive type, bold motion | Reject for this theme | Solway keeps modest Lora headings and stable content; giant type belongs to Studio |
 
-Overlap check (trend brief section 6), applied in review captures: first screen (practical strip, quiet scale, soft rectangles, not Foundation's editorial marketing hero), a service detail, and a menu/timetable. Solway must stay identifiable with photos removed and colours neutralised.
+Overlap check (trend brief section 6), applied in review captures: first screen (the visit card, quiet scale, soft rectangles, not Foundation's editorial marketing hero), a service detail, and a menu/timetable. Solway must stay identifiable with photos removed and colours neutralised.
 
 ## Differentiation (Solway owns these)
 
 | Against | Solway's move | Rejected if |
 | --- | --- | --- |
-| Foundation | Lora at modest size with Inter 18px body; cool sage canvas with sentence-case eyebrows; squared 10px buttons not pills; a human-service hero with a practical strip; explicit first-visit and appointment information | the default home is Foundation's warm-green serif business site with portraits swapped in |
+| Foundation | Lora at modest size with Inter 18px body; cool sage canvas with sentence-case eyebrows; squared 10px buttons not pills; a human-service hero whose facts and action share one visit card across the picture's edge; explicit first-visit and appointment information | the default home is Foundation's warm-green serif business site with portraits swapped in |
 | Bramwell (Ledger) | Practitioner introductions and personal guidance lead; softer geometry; slow conversational rhythm | it relies on executive team grids, abstract expertise statements and rigid advisory tables |
 | Mullion (Gallery) | Service explained beside photography; portraits subordinate to understandable care information | above the fold is mainly a photographic portfolio with caption-sized labels |
 | Rondo (Studio) | Moderate headings, predictable rhythm, quiet interaction, including for trainers and salons | fitness or beauty kits adopt giant type, sticker graphics or stepped agency layouts |

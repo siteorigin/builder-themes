@@ -213,7 +213,7 @@ export const YOGA_PILATES_KIT: SiteKit = siteKit(
               ],
               image: sampleImage('studio-hero')
             },
-            { variant: { frame: 'space' } }
+            { variant: { frame: 'space', layout: 'media-start' } }
           );
           const newHere = b.place(
             'content.media',

@@ -478,7 +478,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
             { icon: 'accessibility', label: 'Step-free, ground floor' }
           ],
           image: sampleImage('physio-hero')
-        }, { variant: { frame: 'space' } }),
+        }, { variant: { frame: 'space', layout: 'media-start' } }),
         b.place('features.grid', {
           eyebrow: 'Services',
           heading: 'Find the kind of help you need',

@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "The opening for a service: a heading that names the service and who it is for, a lead, one primary and one quiet secondary action, and beneath them the practical strip of facts (where, how long, how). A portrait or a picture of the space sits beside the copy, and with no picture the section is one quiet panel.",
+	"description": "The opening for a service: a heading that names the service and who it is for and a lead, then the visit card, the practical facts of a visit (where, how long, how) and the appointment actions gathered in one white card that crosses onto the edge of the portrait or the picture of the space. With no picture the section is one quiet panel with the card beside the copy; the strip option sets the facts as a ruled line above the actions instead.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -13,7 +13,8 @@
 		"practical facts",
 		"appointment",
 		"intro",
-		"split"
+		"split",
+		"visit card"
 	],
 	"icon": "panel-right",
 	"properties": {
@@ -124,7 +125,7 @@
 			"label": "Practical facts",
 			"itemLabel": "Fact",
 			"group": "Practical details",
-			"description": "The short list that answers where, how long and how: each fact has a line icon and a few words. Leave it empty and the strip vanishes.",
+			"description": "The short list that answers where, how long and how: each fact has a line icon and a few words. They sit in the visit card with the actions; leave the list empty and the card goes, leaving the actions under the lead.",
 			"fields": {
 				"icon": {
 					"type": "icon",
@@ -225,42 +226,14 @@
 									"text": {
 										"$prop": "lead"
 									}
-								},
-								{
-									"kind": "element",
-									"id": "actions",
-									"tag": "div",
-									"children": [
-										{
-											"kind": "link",
-											"id": "action",
-											"link": {
-												"$prop": "primaryLink"
-											},
-											"label": {
-												"$prop": "primaryLabel"
-											},
-											"appearance": "primary",
-											"when": {
-												"$prop": "primaryLabel"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "secondaryAction",
-											"link": {
-												"$prop": "secondaryLink"
-											},
-											"label": {
-												"$prop": "secondaryLabel"
-											},
-											"appearance": "secondary",
-											"when": {
-												"$prop": "secondaryLabel"
-											}
-										}
-									]
-								},
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "card",
+							"tag": "div",
+							"children": [
 								{
 									"kind": "element",
 									"id": "facts",
@@ -292,6 +265,41 @@
 									"when": {
 										"$prop": "facts"
 									}
+								},
+								{
+									"kind": "element",
+									"id": "actions",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "primaryLink"
+											},
+											"label": {
+												"$prop": "primaryLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "primaryLabel"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "secondaryAction",
+											"link": {
+												"$prop": "secondaryLink"
+											},
+											"label": {
+												"$prop": "secondaryLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "secondaryLabel"
+											}
+										}
+									]
 								}
 							]
 						}
@@ -328,7 +336,7 @@
 					"min": 4,
 					"max": 8,
 					"step": 1,
-					"default": 5,
+					"default": 7,
 					"presets": [
 						{
 							"value": 4,
@@ -383,6 +391,19 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Visit card",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"border",
+				"radius",
+				"shadow"
 			]
 		},
 		"actions": {
@@ -532,20 +553,20 @@
 					"label": "Portrait (4:5), for a practitioner"
 				},
 				"space": {
-					"label": "Landscape (3:2), for a room or a session"
+					"label": "Landscape, for a room or a session"
 				}
 			}
 		},
 		"facts": {
 			"label": "Practical facts",
 			"prop": "variant_facts",
-			"default": "inline",
+			"default": "card",
 			"options": {
-				"inline": {
-					"label": "Strip beneath the actions"
+				"card": {
+					"label": "Visit card over the picture's edge"
 				},
-				"row": {
-					"label": "Bordered row"
+				"strip": {
+					"label": "Ruled line above the actions"
 				}
 			}
 		}
@@ -576,8 +597,7 @@
 				]
 			},
 			"variants": {
-				"frame": "space",
-				"facts": "row"
+				"frame": "space"
 			}
 		},
 		{

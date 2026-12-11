@@ -51,7 +51,7 @@ export const SOLWAY_LAYOUTS: PageLayout[] = [
   ]),
   pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and the questions people ask before a first visit, each answered in a plain line or two.', category: 'faq', tags: ['faq', 'questions', 'answers', 'before you come'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' })]),
 
-  // Home pages, one for each kind of business: each is a service proposition and its practical strip, then who, then how.
+  // Home pages, one for each kind of business: each is a service proposition and its visit card, then who, then how.
   pageLayout({ id: 'home-clinic', name: 'Home: clinic', description: 'For a practice with several practitioners: a hero with where, how long and how, the services, the team, the first visit, questions and an appointment panel.', category: 'home', tags: ['home', 'clinic', 'physiotherapy', 'dental', 'practice', 'team'] }, (b) => [
     b.place('hero.split', {
       eyebrow: 'Your clinic, in your neighbourhood',

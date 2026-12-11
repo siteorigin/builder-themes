@@ -376,13 +376,14 @@ export const DENTAL_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} is an independent dental practice in Linden Green offering check-ups, hygiene visits and dental care for adults and children.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Check-ups and dental care for adults and children at {siteName}, Linden Green.' }, (b) => [
-        // 1. The practice, who it is for, where, and the one action.
+        // 1. The practice, who it is for, where, and the one action: a clean, picture-free opening, the visit card
+        //    hanging from the tinted panel. The rooms are shown further down, with the practice.
         b.place(
           'hero.split',
           {
             eyebrow: 'Independent dental practice',
             heading: 'Check-ups and dental care for adults and children in Linden Green',
-            lead: '{siteName} is a small practice beside Parkside Gardens. New patients start with a check-up: send us a request and the team will get back to you to agree a time, or call us if you would rather talk.',
+            lead: 'New patients start with a check-up at {siteName}, a small practice beside Parkside Gardens. Send a request and the team will get back to you to agree a time.',
             primaryLabel: REQUEST,
             primaryLink: pageLink('location'),
             secondaryLabel: 'What a first visit involves',
@@ -391,10 +392,8 @@ export const DENTAL_KIT: SiteKit = siteKit(
               { icon: 'map-pin', label: '2 Parkside Terrace' },
               { icon: 'clock', label: 'About 40 minutes for a first visit' },
               { icon: 'accessibility', label: 'Step-free entrance' }
-            ]),
-            image: sampleImage('dental-hero')
-          },
-          { variant: { frame: 'space' } }
+            ])
+          }
         ),
         // 2. Treatment navigation: the six treatments, each to its own page.
         b.place(

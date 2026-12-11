@@ -68,7 +68,7 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
               ],
               image: sampleImage('trainer-strength')
             },
-            { variant: { frame: 'space' } }
+            { variant: { frame: 'space', layout: 'media-start' } }
           ),
           b.place(
             'features.grid',

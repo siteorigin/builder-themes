@@ -1,11 +1,15 @@
 <script>
 	/**
-	 * Split hero, Solway's opening for a service: the heading names the service and who it is for, a lead says what
-	 * happens next, one primary action and one quiet secondary one follow, and beneath them the practical strip, the
-	 * short list of facts (where, how long, how) a visitor needs before they will get in touch. Beside it sits a
-	 * portrait of the practitioner (4:5) or a picture of the space (3:2), with the copy about 58% of the width.
-	 * Stacked on a phone the words come first. With no picture the section is one tinted panel of copy, so it never
-	 * shows an empty box: a photograph is the owner's to add. Facts that are left empty vanish, and so does the strip.
+	 * Split hero, Solway's opening for a service. The heading names the service and who it is for, and a lead says what
+	 * happens next. Below them sits the visit card: the practical facts of a visit (where, how long, how) and the
+	 * appointment actions gathered into one white card, the same material as the closing appointment panel (cta.banner),
+	 * so a page opens and closes on the same object. On a wide screen the card crosses from the copy onto the lower edge
+	 * of the portrait (4:5) or the picture of the space (5:4) beside it; on a phone it sits on the top edge of the
+	 * picture that follows the words. With no picture the section is one tinted panel and the card stands beside the
+	 * copy, so there is never an empty box: a photograph is the owner's to add.
+	 *
+	 * The strip option drops the card for a quieter opening (an inner page, a second hero): the facts become a ruled
+	 * line above the actions. Facts left empty vanish; with none, the actions sit under the lead on their own.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -27,7 +31,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_frame = 'portrait',
-		variant_facts = 'inline',
+		variant_facts = 'card',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -43,7 +47,10 @@
 	// A fact needs its words: an icon alone says nothing, so a fact without a label is left out.
 	const shownFacts = $derived((Array.isArray(facts) ? facts : []).filter((fact) => has(fact?.label)));
 	const pictured = $derived(has(image));
-	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel) || shownFacts.length > 0);
+	const acts = $derived(has(primaryLabel) || has(secondaryLabel));
+	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
+	// The card is drawn only around facts: two buttons on their own need no card.
+	const carded = $derived(variant_facts !== 'strip' && shownFacts.length > 0);
 </script>
 
 <section
@@ -54,6 +61,7 @@
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
 		`hero--facts-${variant_facts}`,
+		carded && 'hero--carded',
 		!pictured && 'hero--bare',
 		!pictured && !shownFacts.length && 'hero--plain',
 		!so_editing && 'hero--rise',
@@ -75,16 +83,11 @@
 					>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if has(primaryLabel) || has(secondaryLabel)}
-					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
-							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
-						{/if}
-						{#if has(secondaryLabel)}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-						{/if}
-					</div>
-				{/if}
+			</div>
+		{/if}
+		{#if shownFacts.length || acts}
+			<!-- The visit card: a light surface of its own (so-surface), whatever the section's tone. -->
+			<div class={['hero__card', carded && 'so-surface', so_o?.card]}>
 				{#if shownFacts.length}
 					<ul class={['hero__facts', so_o?.facts]}>
 						{#each shownFacts as fact (fact.id)}
@@ -94,6 +97,16 @@
 							</li>
 						{/each}
 					</ul>
+				{/if}
+				{#if acts}
+					<div class={['hero__actions', so_o?.actions]}>
+						{#if has(primaryLabel)}
+							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+						{/if}
+						{#if has(secondaryLabel)}
+							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={carded ? 'text' : 'secondary'} class={['hero__action', carded && 'hero__action--quiet', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+						{/if}
+					</div>
 				{/if}
 			</div>
 		{/if}
@@ -123,8 +136,8 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* The Container part: the copy and the picture, a column on a phone and a tablet. From desktop its split is how many
-	   of twelve columns the copy takes beside the picture; the owner drags it between the two. */
+	/* The Container part: the copy, the card and the picture, a column on a phone and a tablet. From desktop its split
+	   is how many of twelve columns the copy takes beside the picture; the owner drags it between the two. */
 	.hero__container {
 		--hero-split: 7;
 		display: flex;
@@ -135,8 +148,7 @@
 		margin-inline: auto;
 	}
 
-	/* The Copy part. Its parts are spaced by what belongs together: the eyebrow sits on its heading, the heading on its
-	   lead, and the actions and the facts each stand a step apart. */
+	/* The Copy part: the eyebrow sits on its heading, the heading on its lead. */
 	.hero__content {
 		display: flex;
 		flex-direction: column;
@@ -164,6 +176,7 @@
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h1-transform, none);
+		text-wrap: balance;
 	}
 	.hero__lead {
 		max-width: 31em;
@@ -180,42 +193,61 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 86%, transparent);
 	}
 
-	/* The Actions part: stacked full width on a phone so a long label never overflows, side by side from tablet up. */
-	.hero__actions {
+	/* The Card part: the facts, then the actions. Without facts (or in the strip option) it is only a group; with
+	   them it is the visit card, a white surface with a hairline and the theme's one resting shadow, lifted above the
+	   picture it overlaps. Its inside follows its own width, not the screen's. */
+	.hero__card {
 		display: flex;
 		flex-direction: column;
-		align-items: stretch;
-		gap: var(--so-space-sm);
-		width: 100%;
-		margin-block-start: var(--so-space-xl);
+		gap: var(--so-space-lg);
+		min-width: 0;
 	}
-	:where(.hero__actions) :global(.hero__action) {
-		width: 100%;
+	:where(.hero--carded) .hero__card {
+		position: relative;
+		z-index: 1;
+		container: hero-card / inline-size;
+		gap: var(--so-space-xs);
+		padding: var(--so-space-xs) var(--so-space-md) var(--so-space-sm);
+		border: 1px solid color-mix(in srgb, var(--so-color-border) 70%, transparent);
+		border-radius: var(--so-radius-lg);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+		box-shadow: var(--so-shadow-md);
+	}
+	/* On the dark tone the light card already has its edge, so it rests flat. */
+	:where(.hero--carded.hero--tone-inverse) .hero__card {
+		border-color: transparent;
+		box-shadow: none;
 	}
 
-	/* The practical strip. Beneath the actions, a hairline apart: an icon and its words for each fact, laid out in a
-	   row that wraps. Tabular figures keep a duration or a price steady beside the next. */
+	/* The practical facts: an icon on its small accent-washed tile and the words, tabular figures so a duration or a
+	   price stays steady. In a narrow card they are rows a hairline apart. */
 	.hero__facts {
 		display: flex;
-		flex-wrap: wrap;
-		gap: var(--so-space-sm) var(--so-space-lg);
-		width: 100%;
-		margin-block-start: var(--so-space-xl);
-		padding-block-start: var(--so-space-lg);
-		border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+		flex-direction: column;
 		font-variant-numeric: tabular-nums;
 	}
 	.hero__fact {
 		display: flex;
-		align-items: center;
+		align-items: start;
 		gap: var(--so-space-sm);
 		min-width: 0;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-h3-weight);
 	}
-	/* Solway's mark: each fact's icon on a small softly squared tile washed with the accent, the one place the warm
-	   accent meets a light ground. The tile is the same on every kit, so the strip reads as facts, not a caption. */
+	:where(.hero--carded) .hero__fact {
+		padding-block: var(--so-space-xs);
+	}
+	/* The words' first line sits on the middle of the icon's tile (2.05em tall), however many lines they run to. */
+	.hero__fact-label {
+		padding-block-start: max(0px, calc((2.05em - 1lh) / 2));
+	}
+	.hero__fact:where(.hero--carded .hero__fact + .hero__fact) {
+		border-block-start: 1px solid var(--so-color-border);
+	}
+	/* Solway's mark: each fact's icon on a small softly squared tile washed with the warm accent, the one place the
+	   accent meets a light ground. */
 	:where(.hero__fact) :global(.hero__fact-icon) {
 		flex: none;
 		box-sizing: content-box;
@@ -226,74 +258,107 @@
 		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
 		color: var(--so-color-brand-strong);
 	}
-	:where(.hero--tone-inverse) :global(.hero__fact-icon) {
+	:where(.hero--tone-inverse:not(.hero--carded)) :global(.hero__fact-icon) {
 		background: color-mix(in srgb, var(--so-color-on-inverse) 12%, transparent);
 		color: var(--so-color-accent);
 	}
 
-	/* The inline strip is one object with the actions above it: a softly squared group washed with the accent, the
-	   facts inside it on white tiles, so the terms of a visit read as part of the call to act, not a caption after it. */
-	:where(.hero--facts-inline) .hero__facts {
-		margin-block-start: var(--so-space-lg);
-		padding: var(--so-space-md);
-		border-block-start: 0;
-		border-radius: var(--so-radius-md);
-		background: color-mix(in srgb, var(--so-color-accent) 26%, transparent);
-	}
-	:where(.hero--facts-inline) :global(.hero__fact-icon) {
-		background: var(--so-color-surface);
-	}
-	:where(.hero--facts-inline.hero--tone-inverse) .hero__facts {
-		background: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
-	}
-	:where(.hero--facts-inline.hero--tone-inverse) :global(.hero__fact-icon) {
-		background: color-mix(in srgb, var(--so-color-on-inverse) 12%, transparent);
+	/* The strip: the facts as one ruled line above the actions, hairlines above and below, wrapping on a phone. */
+	:where(.hero--facts-strip) .hero__facts {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: var(--so-space-sm) var(--so-space-lg);
+		padding-block: var(--so-space-md);
+		border-block: 1px solid color-mix(in srgb, currentColor 16%, transparent);
 	}
 
-	/* From a tablet up the strip is a row of equal columns, a fact's words wrapping inside its own column, so three
-	   facts always sit three across rather than two and a stranded third. */
-	@media (min-width: 768px) {
-		:where(.hero:not(.hero--facts-row)) .hero__facts {
+	/* The Actions part: stacked full width on a phone so a long label never overflows. */
+	.hero__actions {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--so-space-sm);
+		width: 100%;
+	}
+	:where(.hero__actions) :global(.hero__action) {
+		width: 100%;
+	}
+	/* In the card the secondary is a quiet text link beside the one button, its target still 44px tall. */
+	:where(.hero__actions) :global(.hero__action--quiet) {
+		width: fit-content;
+		min-inline-size: 44px;
+		min-block-size: 44px;
+		padding-block: max(0.2em, calc((44px - 1lh) / 2));
+	}
+
+	/* A card wide enough sets its facts side by side as equal columns, a hairline between them, and its actions in a
+	   row beneath a hairline of their own. */
+	@container hero-card (min-width: 30rem) {
+		.hero__facts {
 			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
-			column-gap: var(--so-space-md);
+			grid-auto-columns: minmax(0, 1fr);
+			grid-auto-flow: column;
+		}
+		.hero__fact {
+			padding-inline: var(--so-space-md);
+		}
+		.hero__fact:where(:first-child) {
+			padding-inline-start: 0;
+		}
+		.hero__fact:where(.hero--carded .hero__fact + .hero__fact) {
+			border-block-start: 0;
+			border-inline-start: 1px solid var(--so-color-border);
+		}
+		/* One fact sits beside the actions rather than above them. */
+		.hero__facts:where(:has(> li:only-child)) {
+			display: block;
+		}
+		/* Four facts are two by two, a hairline between the columns and between the rows. */
+		.hero__facts:where(:has(> li:nth-child(4))) {
+			grid-auto-flow: row;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.hero__fact:where(.hero__facts:has(> li:nth-child(4)) > li:nth-child(odd)) {
+			padding-inline-start: 0;
+			border-inline-start: 0;
+		}
+		.hero__fact:where(.hero__facts:has(> li:nth-child(4)) > li:nth-child(n + 3)) {
+			border-block-start: 1px solid var(--so-color-border);
+		}
+		.hero__actions {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+			padding-block-start: var(--so-space-md);
+			border-block-start: 1px solid var(--so-color-border);
+		}
+		:where(.hero__actions) :global(.hero__action) {
+			width: fit-content;
+		}
+		/* Beside a single fact the actions need no rule of their own. */
+		.hero__actions:where(.hero__facts:has(> li:only-child) ~ .hero__actions) {
+			width: auto;
+			padding-block-start: 0;
+			border-block-start: 0;
 		}
 	}
 
-	/* The bordered row: the facts as one object of equal cells, a hairline between them. Stacked as rows on a phone. */
-	:where(.hero--facts-row) .hero__facts {
-		display: flex;
-		flex-direction: column;
-		flex-wrap: nowrap;
-		gap: 0;
-		padding: 0;
-		border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
-		border-radius: var(--so-radius-md);
-		overflow: hidden;
-	}
-	:where(.hero--facts-row) .hero__fact {
-		align-items: center;
-		min-height: 52px;
-		padding: var(--so-space-sm) var(--so-space-md);
-	}
-	.hero__fact:where(.hero--facts-row .hero__fact + .hero__fact) {
-		border-block-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
-	}
-	:where(.hero--facts-row.hero--tone-default) .hero__facts,
-	:where(.hero--facts-row.hero--tone-muted) .hero__facts {
-		background: var(--so-color-surface);
-	}
-	:where(.hero--facts-row) :global(.hero__fact-icon) {
-		height: 1.35em;
-	}
-
-	/* The picture container: a portrait on a phone is square and shows the whole face, then the frame the variant sets. */
+	/* The picture container: a portrait on a phone is square and shows the whole face, then the frame the variant sets.
+	   Under a visit card its top edge slides beneath the card. */
 	.hero__figure {
 		width: 100%;
 		aspect-ratio: 1 / 1;
 		overflow: hidden;
 		border-radius: var(--so-radius-lg);
 		background: color-mix(in srgb, var(--so-color-brand) 10%, var(--so-color-surface-alt));
+	}
+	:where(.hero--carded) .hero__container {
+		row-gap: var(--so-space-lg);
+	}
+	:where(.hero--carded) .hero__figure {
+		width: auto;
+		margin-block-start: calc(-1 * var(--so-space-lg) - var(--so-space-lg));
+		margin-inline-start: var(--so-space-lg);
 	}
 	:where(.hero--frame-space) .hero__figure {
 		aspect-ratio: 3 / 2;
@@ -312,10 +377,11 @@
 		object-position: 50% 50%;
 	}
 
-	/* Without a picture the whole container is the quiet tinted panel, the copy at a comfortable measure and the facts at
-	   its foot, so the section reads as an introduction rather than as something missing. */
+	/* Without a picture the whole container is the quiet tinted panel, so the section reads as an introduction rather
+	   than as something missing. */
 	:where(.hero--bare:not(.hero--plain)) .hero__container {
-		padding: var(--so-space-lg) var(--so-space-lg) var(--so-space-xl);
+		--hero-pad-end: var(--so-space-md);
+		padding: var(--so-space-lg) var(--so-space-md) var(--hero-pad-end);
 		border-radius: var(--so-radius-lg);
 		background: color-mix(in srgb, var(--so-color-brand) 7%, var(--so-color-surface-alt));
 	}
@@ -325,38 +391,57 @@
 	:where(.hero--bare.hero--tone-inverse:not(.hero--plain)) .hero__container {
 		background: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
 	}
+	/* With no picture the visit card crosses the panel's foot instead of the picture's edge: it hangs a step below the
+	   panel, which keeps that step free beneath it. */
+	:where(.hero--bare.hero--carded) .hero__container {
+		--hero-hang: var(--so-space-xl);
+		margin-block-end: var(--hero-hang);
+	}
+	:where(.hero--bare.hero--carded) .hero__card {
+		margin-block-end: calc(-1 * var(--hero-pad-end, var(--so-space-md)) - var(--hero-hang, 0px));
+	}
 
 	@media (min-width: 768px) {
-		/* On a tablet the picture runs under the copy at 3:2, whatever frame it has, so it never grows taller than the page. */
+		/* On a tablet the picture runs under the copy at 3:2, whatever frame it has, so it never grows taller than the
+		   page; the card keeps to the copy's measure. */
 		.hero__figure {
+			aspect-ratio: 4 / 3;
+		}
+		:where(.hero--frame-space) .hero__figure {
 			aspect-ratio: 3 / 2;
 		}
-		.hero__actions {
+		:where(.hero--carded) .hero__card {
+			max-width: 40rem;
+			padding: var(--so-space-sm) var(--so-space-lg) var(--so-space-lg);
+		}
+		/* A card holding a single fact lays the fact and the actions in one row. */
+		:where(.hero--carded) .hero__card:where(:has(> .hero__facts > li:only-child):has(> .hero__actions)) {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			column-gap: var(--so-space-lg);
+			padding-block: var(--so-space-md);
+		}
+		:where(.hero:not(.hero--carded)) .hero__actions {
 			flex-direction: row;
 			flex-wrap: wrap;
 			align-items: center;
 			width: auto;
 		}
-		:where(.hero__actions) :global(.hero__action) {
+		:where(.hero:not(.hero--carded) .hero__actions) :global(.hero__action) {
 			width: fit-content;
 		}
-		:where(.hero--facts-row) .hero__facts {
-			flex-direction: row;
-		}
-		:where(.hero--facts-row) .hero__fact {
-			flex: 1 1 auto;
-		}
-		.hero__fact:where(.hero--facts-row .hero__fact + .hero__fact) {
-			border-block-start: 0;
-			border-inline-start: 1px solid color-mix(in srgb, currentColor 16%, transparent);
-		}
 		:where(.hero--bare:not(.hero--plain)) .hero__container {
+			--hero-pad-end: var(--so-space-2xl);
 			padding: var(--so-space-2xl);
 		}
 	}
 
 	/* From desktop the copy and the picture sit side by side on the site's grid: the copy's share of twelve scaled to
-	   the site's columns and rounded once, so the edges meet the grid's lines. A portrait is 4:5. */
+	   the site's columns and rounded once, so the edges meet the grid's lines. The copy is the first row, the card the
+	   second; the picture spans both, its foot a step above the card's, and the visit card reaches one column across
+	   its edge. */
 	@media (min-width: 1024px) {
 		.hero__container {
 			--hero-columns: max(2, var(--so-grid-columns));
@@ -364,82 +449,102 @@
 			--hero-line: calc(var(--hero-span) + 1);
 			display: grid;
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
-			align-items: center;
+			/* Without a card the copy and the actions are one block between two empty flexible rows, centred against the
+			   picture; with a card they sit at the foot, the card meeting the picture's lower edge. */
+			grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
+			row-gap: 0;
 		}
-		:where(.hero--layout-media-start) .hero__container {
+		:where(.hero--carded) .hero__container {
+			grid-template-rows: minmax(0, 1fr) auto;
+		}
+		/* Picture first is a picture's place: with no picture the copy always leads. */
+		:where(.hero--layout-media-start:not(.hero--bare)) .hero__container {
 			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
 		}
 		.hero__content {
-			grid-row: 1;
+			grid-row: 2;
 			grid-column: 1 / var(--hero-line);
 		}
-		.hero__figure {
+		:where(.hero--carded) .hero__content {
 			grid-row: 1;
+			align-self: end;
+		}
+		.hero__card {
+			grid-row: 3;
+			grid-column: 1 / var(--hero-line);
+			align-self: start;
+			margin-block-start: var(--so-space-xl);
+		}
+		/* The card's edge stands out into the margin by its own padding, so its words and buttons keep the copy's
+		   start edge. */
+		:where(.hero--carded) .hero__card {
+			grid-row: 2;
+			max-width: none;
+			align-self: end;
+			margin-block-start: var(--so-space-lg);
+			margin-inline-start: calc(-1 * var(--so-space-lg));
+		}
+		:where(.hero--carded:not(.hero--bare)) .hero__card {
+			grid-column: 1 / calc(var(--hero-line) + 1);
+		}
+		.hero__figure {
+			grid-row: 1 / -1;
 			grid-column: var(--hero-line) / -1;
+			align-self: center;
 			aspect-ratio: 4 / 5;
 		}
+		:where(.hero--carded) .hero__figure {
+			align-self: end;
+			margin-block: 0 var(--so-space-lg);
+			margin-inline: 0;
+		}
 		/* A space (a room, a session) is 5:4 beside the copy: tall enough to hold its own against the words and the
-		   facts, and still wide enough that a 3:2 scene of two people keeps them both in the frame. */
+		   card, and still wide enough that a scene of two people keeps them both in the frame. */
 		:where(.hero--frame-space) .hero__figure {
 			aspect-ratio: 5 / 4;
 		}
-		:where(.hero--layout-media-start) .hero__content {
+		:where(.hero--layout-media-start:not(.hero--bare)) :is(.hero__content, .hero__card) {
 			grid-column: var(--hero-line) / -1;
+		}
+		/* Picture first, the card reaches back one column over the picture, and its words and actions start where the
+		   copy does: the inset is that column and its gutter, a share of the card's own width. */
+		:where(.hero--layout-media-start.hero--carded:not(.hero--bare)) .hero__card {
+			grid-column: calc(var(--hero-line) - 1) / -1;
+			margin-inline: 0 calc(-1 * var(--so-space-lg));
+			padding-inline-start: calc((100% + var(--so-grid-gutter)) / (var(--hero-span) + 1));
 		}
 		:where(.hero--layout-media-start) .hero__figure {
 			grid-column: 1 / var(--hero-line);
 		}
-		/* No picture: the copy fills the panel, and the facts, which would leave the right half empty, stand in it as one
-		   white list beside the copy. Only CSS moves them, so the markup and its order stay the same. */
-		:where(.hero--bare) .hero__content {
-			grid-column: 1 / -1;
-		}
+
+		/* No picture: the copy takes the panel's first columns and the visit card stands in the rest, beside it. */
 		:where(.hero--bare:not(.hero--plain)) .hero__container {
+			--hero-pad-end: var(--so-space-3xl);
 			padding: var(--so-space-3xl) var(--so-space-2xl);
 		}
-		:where(.hero--bare:not(.hero--facts-row, .hero--plain)) .hero__content {
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
-			column-gap: var(--so-space-3xl);
-			align-items: start;
+		:where(.hero--bare.hero--carded) .hero__container {
+			--hero-hang: var(--so-space-2xl);
 		}
-		:where(.hero--bare:not(.hero--facts-row, .hero--plain)) .hero__content > * {
-			grid-column: 1;
-		}
-		:where(.hero--bare:not(.hero--facts-row, .hero--plain)) .hero__facts {
-			grid-column: 2;
-			grid-row: 1 / span 4;
+		:where(.hero--bare.hero--carded) .hero__content {
+			grid-column: 1 / var(--hero-line);
 			align-self: center;
-			flex-direction: column;
-			flex-wrap: nowrap;
-			gap: 0;
-			margin-block-start: 0;
-			padding: var(--so-space-xs) var(--so-space-lg);
-			border: 0;
-			border-radius: var(--so-radius-md);
-			background: var(--so-color-surface);
-			color: var(--so-color-text);
 		}
-		:where(.hero--bare:not(.hero--facts-row, .hero--plain)) .hero__fact {
-			align-items: center;
-			padding-block: var(--so-space-md);
-			font-size: var(--so-text-body-size);
-			line-height: var(--so-text-body-line-height);
-		}
-		.hero__fact:where(.hero--bare:not(.hero--facts-row, .hero--plain) .hero__fact + .hero__fact) {
-			border-block-start: 1px solid var(--so-color-border);
-		}
-		:where(.hero--bare:not(.hero--facts-row, .hero--plain)) :global(.hero__fact-icon) {
-			height: 1.35em;
-			color: var(--so-color-brand);
+		:where(.hero--bare.hero--carded) .hero__card {
+			grid-row: 1 / -1;
+			grid-column: calc(var(--hero-line) + 1) / -1;
+			margin-inline: 0;
 		}
 	}
 
-	/* A short lift-in as the page opens, about 200ms, never in the editor's Edit view or for those who ask for less motion. */
+	/* A short lift-in as the page opens, about 200ms, never in the editor's Edit view or for those who ask for less
+	   motion. The card follows the copy by a beat. */
 	@media (prefers-reduced-motion: no-preference) {
-		:where(.hero--rise) .hero__content {
+		:where(.hero--rise) :is(.hero__content, .hero__card) {
 			animation: hero-rise 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+		}
+		:where(.hero--rise) .hero__card {
+			animation-delay: 60ms;
 		}
 		@keyframes hero-rise {
 			from {
