@@ -2,7 +2,7 @@
 	"componentId": "stats.row",
 	"contractVersion": 1,
 	"name": "Figures strip",
-	"description": "Three or four serif figures, each on its own hairline above a short caption, on sand by default; each figure can link to the page that explains it. The figures are the firm's own to supply: the sample ones describe how a firm works, not results, and should be replaced. With no figures and no words the strip takes no room.",
+	"description": "Three or four serif figures on sand, each on its own hairline: a value with its unit beside it, a caption that finishes the sentence, and, when the figure links, a line naming the page that explains it, so the strip under the plaque doubles as the page's contents. The figures are the firm's own to supply: the sample ones describe how a firm works, not results, and should be replaced. With no figures and no words the strip takes no room.",
 	"category": "social-proof",
 	"tags": [
 		"facts",
@@ -72,19 +72,21 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "1",
+					"default": "2",
 					"sampleDefault": true
 				},
 				"unit": {
 					"type": "string",
 					"label": "Unit",
-					"default": ""
+					"default": "",
+					"description": "A word or two that finishes the figure, set beside it in the same face: meetings, months, planner."
 				},
 				"label": {
 					"type": "string",
-					"label": "Label",
-					"default": "What this figure describes",
-					"sampleDefault": true
+					"label": "Caption",
+					"default": "before we recommend anything",
+					"sampleDefault": true,
+					"description": "Finishes the sentence the figure starts: \"2 meetings\" … \"before we recommend anything\"."
 				},
 				"context": {
 					"type": "string",
@@ -98,59 +100,79 @@
 						"type": "none",
 						"target": ""
 					},
-					"description": "The page that explains this figure. The whole figure becomes the link."
+					"description": "The page that explains this figure. With link text, the whole figure becomes the link."
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link text",
+					"default": "",
+					"description": "Where the link leads, in a few words (\"How we work\"), shown at the foot of the figure. A figure links only when it has both a link and this text."
+				},
+				"wide": {
+					"type": "boolean",
+					"label": "Full width in two columns",
+					"default": false,
+					"description": "Where the figures stand two to a row (phones and tablets, or beside a heading), this one takes a row of its own: for a figure explained by a paragraph."
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
 					"value": "2",
-					"unit": "",
-					"label": "meetings before we recommend anything",
+					"unit": "meetings",
+					"label": "before we recommend anything",
 					"context": "",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"linkLabel": "",
+					"wide": false
 				},
 				{
 					"id": "item-2",
 					"value": "1",
-					"unit": "",
-					"label": "planner, from the first conversation onwards",
+					"unit": "planner",
+					"label": "by name, from the first conversation onwards",
 					"context": "",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"linkLabel": "",
+					"wide": false
 				},
 				{
 					"id": "item-3",
 					"value": "12",
-					"unit": "",
-					"label": "months between full reviews of your plan",
+					"unit": "months",
+					"label": "at most between full reviews of your plan",
 					"context": "",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"linkLabel": "",
+					"wide": false
 				},
 				{
 					"id": "item-4",
-					"value": "0",
-					"unit": "",
-					"label": "cost of the first conversation",
+					"value": "1",
+					"unit": "hour",
+					"label": "for the first conversation, at no charge",
 					"context": "",
 					"link": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"linkLabel": "",
+					"wide": false
 				}
 			],
 			"max": 8,
 			"titleField": "label",
 			"sampleDefault": true,
-			"description": "Figures that describe your service or your practice, in your own words. Replace the sample figures with your own; leave out anything you cannot stand behind."
+			"description": "Figures that describe your service or your practice, in your own words: a value, its unit, and a caption that finishes the sentence. Link each to the page that explains it. Replace the sample figures with your own; leave out anything you cannot stand behind."
 		},
 		"note": {
 			"type": "string",
@@ -168,7 +190,8 @@
 		"items.value",
 		"items.unit",
 		"items.label",
-		"items.context"
+		"items.context",
+		"items.linkLabel"
 	],
 	"outline": {
 		"root": {
@@ -177,125 +200,168 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
-				},
-				{
 					"kind": "element",
-					"id": "grid",
-					"tag": "dl",
+					"id": "container",
+					"tag": "div",
 					"children": [
 						{
-							"kind": "repeat",
-							"id": "md-items",
-							"list": "items",
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "body",
+							"tag": "div",
 							"children": [
 								{
 									"kind": "element",
-									"id": "md-figure",
-									"tag": "div",
+									"id": "grid",
+									"tag": "dl",
 									"children": [
 										{
-											"kind": "element",
-											"id": "label",
-											"tag": "dt",
+											"kind": "repeat",
+											"id": "md-items",
+											"list": "items",
 											"children": [
 												{
-													"kind": "link",
-													"id": "md-label-link",
-													"link": {
-														"$item": "link"
-													},
-													"label": {
-														"$item": "label"
-													},
-													"appearance": "plain",
-													"when": {
-														"$item": "link"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-label",
-													"tag": "span",
-													"text": {
-														"$item": "label"
-													},
-													"unless": {
-														"$item": "link"
-													}
+													"kind": "element",
+													"id": "figure",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "element",
+															"id": "md-value-row",
+															"tag": "dt",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "value",
+																	"tag": "span",
+																	"text": {
+																		"$item": "value"
+																	}
+																},
+																{
+																	"kind": "text",
+																	"id": "md-unit",
+																	"tag": "span",
+																	"text": {
+																		"$item": "unit"
+																	},
+																	"when": {
+																		"$item": "unit"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "element",
+															"id": "label",
+															"tag": "dd",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-label",
+																	"tag": "span",
+																	"text": {
+																		"$item": "label"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "text",
+															"id": "md-context",
+															"tag": "dd",
+															"text": {
+																"$item": "context"
+															},
+															"when": {
+																"$item": "context"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "md-more",
+															"tag": "dd",
+															"when": {
+																"$item": "link"
+															},
+															"children": [
+																{
+																	"kind": "link",
+																	"id": "md-more-link",
+																	"link": {
+																		"$item": "link"
+																	},
+																	"label": {
+																		"$item": "linkLabel"
+																	},
+																	"appearance": "plain",
+																	"when": {
+																		"$item": "linkLabel"
+																	}
+																}
+															]
+														}
+													]
 												}
 											]
-										},
-										{
-											"kind": "element",
-											"id": "md-value-row",
-											"tag": "dd",
-											"children": [
-												{
-													"kind": "text",
-													"id": "value",
-													"tag": "span",
-													"text": {
-														"$item": "value"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-unit",
-													"tag": "span",
-													"text": {
-														"$item": "unit"
-													}
-												}
-											]
-										},
-										{
-											"kind": "text",
-											"id": "md-context",
-											"tag": "dd",
-											"text": {
-												"$item": "context"
-											}
 										}
 									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "note"
+									}
 								}
 							]
 						}
 					]
-				},
-				{
-					"kind": "text",
-					"id": "md-note",
-					"tag": "p",
-					"text": {
-						"$prop": "note"
-					}
 				}
 			]
 		}

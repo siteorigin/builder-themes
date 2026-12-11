@@ -115,14 +115,13 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             heading: '',
             lead: '',
             items: [
-              { value: '1', unit: '', label: 'principal responsible for your affairs, by name', context: '' },
-              { value: '4', unit: '', label: 'written reports a year, in plain language', context: '' },
-              { value: '2', unit: '', label: 'review meetings a year, more when life changes', context: '' },
-              { value: '0', unit: '', label: 'commission taken from any product, ever', context: '' }
+              { value: '1', unit: 'principal', label: 'who knows your family’s affairs end to end', context: '', link: collectionLink('people'), linkLabel: 'Meet the office' },
+              { value: '4', unit: 'reports', label: 'a year, plus two review meetings', context: '', link: pageLink('reporting'), linkLabel: 'Reporting and reviews' },
+              { value: '0', unit: 'commission', label: 'we agree our fee with you in writing', context: '', link: pageLink('fees'), linkLabel: 'How we are paid' }
             ],
             note: ''
           },
-          muted
+          { variant: { tone: 'muted', layout: 'three-columns' } }
         );
         const philosophy = b.place(
           'content.media',

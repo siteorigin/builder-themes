@@ -102,9 +102,9 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             heading: '',
             lead: '',
             items: [
-              { value: '1', unit: '', label: 'person looks after your matter from start to finish', context: '' },
-              { value: '2', unit: '', label: 'meetings for most wills: one to listen, one to sign', context: '' },
-              { value: '0', unit: '', label: 'charge for a first call to talk through what you need', context: '' }
+              { value: '1', unit: 'person', label: 'looks after your matter from start to finish', context: '', link: collectionLink('people'), linkLabel: 'Meet the practice' },
+              { value: '2', unit: 'meetings', label: 'for most wills: one to listen, one to sign', context: '', link: pageLink('fees'), linkLabel: 'Will fees and meetings' },
+              { value: '3', unit: 'ways', label: 'to help executors, from guidance to the whole estate', context: '', link: pageLink('executors'), linkLabel: 'Help for executors' }
             ],
             note: ''
           },
@@ -357,7 +357,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
               heading: 'Wills and lasting powers of attorney',
               lead: '',
               plans: [
-                { name: 'A will', pricePrefix: '', price: '[amount]', period: '', priceNote: 'A fixed fee', description: 'A will for one person, drafted, explained and signed with us.', badge: '', features: ['Two meetings', 'A plain-language letter explaining it', 'The original kept safely'], actionLabel: ACTION, actionLink: pageLink('contact') },
+                { name: 'A will', pricePrefix: '', price: '[amount]', period: '', priceNote: 'A fixed fee', description: 'A will for one person, drafted, explained and signed with us.', badge: '', features: ['Two meetings: one to listen, one to sign', 'A plain-language letter explaining it', 'The original kept safely'], actionLabel: ACTION, actionLink: pageLink('contact') },
                 { name: 'Wills for a couple', pricePrefix: '', price: '[amount]', period: '', priceNote: 'A fixed fee for both', description: 'Matching wills for two people, each with their own wishes.', badge: '', features: ['Two meetings together', 'Both originals kept safely'], actionLabel: '', actionLink: null },
                 { name: 'Lasting power of attorney', pricePrefix: '', price: '[amount]', period: 'each', priceNote: 'Registration fee extra', description: 'Choosing who can decide for you, if one day you cannot.', badge: '', features: ['Property and finance, or health and welfare', 'Registration handled for you'], actionLabel: '', actionLink: null }
               ]

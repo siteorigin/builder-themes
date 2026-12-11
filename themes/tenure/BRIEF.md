@@ -63,7 +63,9 @@ Not a bank, not fintech, not navy, not a law-firm gavel. Editorial mood at regul
    short band above the panel. With no photograph the plaque stands alone on the deep ground. Never a centred headline
    over a darkened photo, never a split.
 2. **Figures under hairlines.** Directly under the plaque, a strip of three or four serif figures on sand, each above
-   its caption on its own hairline. Every figure is owner-supplied; the strip disappears when empty.
+   its caption on its own hairline. A figure is a term of the service with its unit beside it ("2 meetings"), and
+   closes on a line naming the page that explains it ("How we work →"), so the strip is the opening's hand-off to
+   the people, the process and the fees. Every figure is owner-supplied; the strip disappears when empty.
 3. **People as the proposition.** Principals large (three across, 4:5), colleagues as a ruled roster with
    face-cropped thumbnails. Services name the people who advise on them ("Advised by …"). The directory filters
    people by area of focus, kept in the address.
@@ -83,7 +85,7 @@ The rail and numbered rows (Bramwell's move) may appear inside sections; they ar
 | `hero.centered` | The type-only plaque: the panel alone on the deep ground, start-aligned, with a hairline under the eyebrow. |
 | `hero.screenshot` | A paper-ground heading over a framed picture of a document or place, the frame a hairline with a sand mat. |
 | `intro.page` | Eyebrow, serif page title, lede, breadcrumb; opens on paper close under the header. |
-| `stats.row` | **The figures strip** (signature 2): serif figures over captions, each on its own hairline; optional link per figure. |
+| `stats.row` | **The figures strip** (signature 2): serif figures with their units over captions, each on its own hairline; a linked figure closes on a named destination line and is one target. A link with no words for it is not drawn. |
 | `features.grid` | A ruled two-column service list: serif title (turns claret on hover where linked), one sentence, and an **"Advised by"** line naming people. |
 | `features.alternating`, `content.media` | A sticky rail heading beside numbered ledger rows; a standfirst beside an evidence column; pictures framed by a sand mat, never rounded. |
 | `content.steps` | A numbered ledger of stages: serif numeral, serif title, a sentence; no icons. |

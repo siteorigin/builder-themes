@@ -9,7 +9,8 @@
 					"value": "1",
 					"unit": "",
 					"label": "First figure",
-					"context": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+					"context": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"wide": true
 				},
 				{
 					"id": "item-2",
@@ -135,47 +136,154 @@
 			"items": [
 				{
 					"id": "item-1",
-					"value": "2",
-					"unit": "",
-					"label": "meetings before we recommend anything",
-					"context": "",
-					"link": {
-						"type": "url",
-						"target": "https://example.com/process"
-					}
-				},
-				{
-					"id": "item-2",
 					"value": "1",
-					"unit": "",
-					"label": "planner, from the first conversation onwards",
+					"unit": "planner",
+					"label": "by name, from the first meeting to every review",
 					"context": "",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/people"
-					}
+					},
+					"linkLabel": "Meet the planners"
+				},
+				{
+					"id": "item-2",
+					"value": "2",
+					"unit": "meetings",
+					"label": "before we recommend anything at all",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					},
+					"linkLabel": "How we work"
 				},
 				{
 					"id": "item-3",
 					"value": "12",
-					"unit": "",
-					"label": "months between full reviews of your plan",
+					"unit": "months",
+					"label": "at most between full reviews of your plan",
 					"context": "",
 					"link": {
 						"type": "url",
 						"target": "https://example.com/reviews"
-					}
+					},
+					"linkLabel": "The yearly review"
 				}
-			]
-		},
-		"variants": {
-			"layout": "three-columns"
+			],
+			"note": ""
 		}
 	},
 	"deep": {
-		"props": {},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1",
+					"unit": "planner",
+					"label": "by name, from the first meeting to every review",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/people"
+					},
+					"linkLabel": "Meet the planners"
+				},
+				{
+					"id": "item-2",
+					"value": "2",
+					"unit": "meetings",
+					"label": "before we recommend anything at all",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					},
+					"linkLabel": "How we work"
+				},
+				{
+					"id": "item-3",
+					"value": "12",
+					"unit": "months",
+					"label": "at most between full reviews of your plan",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/reviews"
+					},
+					"linkLabel": "The yearly review"
+				}
+			],
+			"note": ""
+		},
 		"variants": {
 			"tone": "inverse"
+		}
+	},
+	"mixed": {
+		"props": {
+			"note": "",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "2",
+					"unit": "meetings",
+					"label": "before we recommend anything",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/approach"
+					},
+					"linkLabel": "How we work"
+				},
+				{
+					"id": "item-2",
+					"value": "1",
+					"unit": "planner",
+					"label": "by name, from the first conversation onwards",
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "item-3",
+					"value": "12",
+					"unit": "months",
+					"label": "at most between full reviews of your plan",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/reviews"
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "item-4",
+					"value": "1",
+					"unit": "hour",
+					"label": "for the first conversation, at no charge",
+					"context": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					},
+					"linkLabel": "How we are paid"
+				}
+			]
+		}
+	},
+	"split-with-heading": {
+		"props": {
+			"eyebrow": "At a glance",
+			"heading": "How working with us is arranged",
+			"lead": "",
+			"note": "How we work with every client. Your own plan and fee agreement set out the details."
+		},
+		"variants": {
+			"layout": "split"
 		}
 	}
 }

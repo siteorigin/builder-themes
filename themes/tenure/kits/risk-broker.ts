@@ -100,9 +100,9 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             heading: '',
             lead: '',
             items: [
-              { value: '1', unit: '', label: 'named broker, from the first review to any claim', context: '' },
-              { value: '0', unit: '', label: 'charge for reviewing the cover you already have', context: '' },
-              { value: '12', unit: '', label: 'months at most between reviews of your cover', context: '' }
+              { value: '1', unit: 'broker', label: 'by name, from the first review to any claim', context: '', link: collectionLink('people'), linkLabel: 'Meet the brokers' },
+              { value: '5', unit: 'stages', label: 'from your first call to a review of your cover afterwards', context: '', link: pageLink('claims'), linkLabel: 'When you claim' },
+              { value: '12', unit: 'months', label: 'at most between reviews of your cover, as your life changes', context: '', link: pageLink('broker-or-insurer'), linkLabel: 'Why use a broker' }
             ],
             note: ''
           },
@@ -129,6 +129,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             stages: [
               { title: 'Call us', timing: 'As soon as you can', description: 'Tell us what has happened. We check the policy and explain what it should pay.' },
               { title: 'Gather', timing: 'The first weeks', description: 'We tell you which documents the insurer needs and help you fill in the forms.' },
+              { title: 'Submit', timing: 'Once it is complete', description: 'We send the claim and answer the insurer’s questions where we can.' },
               { title: 'Follow up', timing: 'Until it is decided', description: 'We chase the insurer and keep you told, so you do not have to.' },
               { title: 'Review', timing: 'Once it is settled', description: 'We look at your remaining cover, which may need to change after a claim.' }
             ],

@@ -1,12 +1,16 @@
 <script>
 	/**
 	 * The figures strip: three or four serif figures, each standing on its own hairline above a short caption, on sand.
-	 * Each figure can link to the page that explains it, and then the whole figure is the target. Every figure is the
-	 * owner's to supply: the defaults describe how a firm works, never results, and the strip draws nothing of its own
-	 * when it has no figures and no words.
+	 * A figure reads as a term of the firm's service: its value with a unit beside it ("2 meetings"), then the caption
+	 * that finishes the sentence. A figure given a link and the words for it closes on a line naming where it leads
+	 * ("How we work →"), so the strip under the plaque doubles as the page's contents; the whole figure is the target,
+	 * and those lines sit level along the strip. A link with no words for it is not drawn: a figure never leads
+	 * somewhere it does not name. Every figure is the owner's to supply: the defaults describe how a firm works, never results,
+	 * and the strip draws nothing of its own when it has no figures and no words.
 	 *
-	 * The layout is four or three across from desktop, or the heading in a start rail beside the figures. Two across on
-	 * tablets and phones.
+	 * Four across from desktop (three when there are three), or the heading in a start rail beside the figures. Two
+	 * across on phones and tablets, where a figure set to full width (one explained by a paragraph) and the odd one out
+	 * at the end of a run take a whole row; a trio stands three across from tablets.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -31,19 +35,41 @@
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const empty = $derived(!hasIntro && !has(items) && !has(note));
-	// An odd number of figures stands one to a row on phones, so no cell is left empty.
-	const odd = $derived((items?.length ?? 0) % 2 === 1);
+	const count = $derived(Array.isArray(items) ? items.length : 0);
+	/**
+	 * Where the figures stand two to a row, the IDs of those that take a row of their own: each figure set to full
+	 * width, and the last of a run of ordinary figures when the run is odd, so no cell is left empty beside it and the
+	 * reading order never changes.
+	 */
+	const alone = $derived.by(() => {
+		const ids = new Set();
+		let run = [];
+		const close = () => {
+			if (run.length % 2 === 1) ids.add(run[run.length - 1]);
+			run = [];
+		};
+		for (const item of Array.isArray(items) ? items : []) {
+			if (item?.wide === true) {
+				close();
+				ids.add(item.id);
+			} else run.push(item?.id);
+		}
+		close();
+		return ids;
+	});
 </script>
 
+<!-- Empty, the strip is not a section: no band, no room, and never taken for a neighbour on the same ground. -->
 <section
 	class={[
 		'stats',
-		'so-section',
-		`stats--tone-${variant_tone}`,
+		!empty && 'so-section',
+		!empty && `stats--tone-${variant_tone}`,
 		`stats--layout-${variant_layout}`,
 		empty && 'stats--empty',
 		!hasIntro && 'stats--strip',
-		odd && 'stats--odd',
+		count === 1 && 'stats--one',
+		count === 3 && 'stats--three',
 		so_o?.root,
 		className
 	]}
@@ -66,19 +92,21 @@
 				{#if has(items)}
 					<dl class={['stats__grid', so_o?.grid]}>
 						{#each items as item (item.id)}
-							<div class={['stats__figure', has(item.link) && 'stats__figure--linked', so_o?.figure, so_oi?.[item.id]?.figure]}>
-								<dt class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>
-									{#if has(item.link)}
-										<SoLink link={item.link} appearance="plain" class="stats__link"><span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span><span class="stats__arrow" aria-hidden="true"></span></SoLink>
-									{:else}
-										<span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span>
-									{/if}
-								</dt>
-								<dd class="stats__amount">
+							{@const linked = has(item.link) && has(item.linkLabel)}
+							<div class={['stats__figure', linked && 'stats__figure--linked', alone.has(item.id) && 'stats__figure--alone', so_o?.figure, so_oi?.[item.id]?.figure]}>
+								<dt class="stats__amount">
 									<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
 									{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class="stats__unit">{item.unit}</span>{/if}
+								</dt>
+								<dd class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>
+									<span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span>
 								</dd>
 								{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class="stats__context">{item.context}</dd>{/if}
+								{#if linked}
+									<dd class="stats__more">
+										<SoLink link={item.link} appearance="plain" class="stats__link"><span data-so-text={so_text?.('items.linkLabel', item.id)}>{item.linkLabel}</span></SoLink>
+									</dd>
+								{/if}
 							</div>
 						{/each}
 					</dl>
@@ -94,7 +122,9 @@
 	:where(.stats) {
 		--stats-rule: var(--so-color-border);
 		--stats-figure: var(--so-color-brand);
+		--stats-action: var(--so-color-brand);
 		--stats-quiet: var(--so-color-muted);
+		--stats-focus: var(--so-surface-ink, var(--so-color-focus));
 	}
 	.stats {
 		padding-block: var(--so-space-section);
@@ -114,17 +144,19 @@
 	:where(.stats--tone-inverse) {
 		--stats-rule: color-mix(in srgb, currentColor 22%, transparent);
 		--stats-figure: currentColor;
+		--stats-action: currentColor;
 		--stats-quiet: color-mix(in srgb, currentColor 80%, transparent);
+		--stats-focus: var(--so-surface-ink, var(--so-color-on-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
-	/* Figures alone, with no heading: a strip under the section above, not a full section of its own. */
+	/* Figures alone, with no heading: the plaque's own strip, close under it, not a full section of its own. */
 	.stats:where(.stats--strip) {
-		padding-block: var(--so-space-2xl);
+		padding-block: var(--so-space-xl);
 	}
 	@media (min-width: 768px) {
 		.stats:where(.stats--strip) {
-			padding-block: var(--so-space-3xl);
+			padding-block: var(--so-space-2xl);
 		}
 	}
 	/* Nothing to show: the strip takes no room on the page. */
@@ -165,6 +197,7 @@
 		font-weight: var(--so-text-h2-weight);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
 	}
 	.stats__lead {
 		max-width: 34em;
@@ -184,7 +217,8 @@
 		min-width: 0;
 	}
 
-	/* Each figure on its own hairline: the rules break at the gutters, so every figure reads as one entry. */
+	/* Each figure on its own hairline: the rules break at the gutters, so every figure reads as one entry. Figures in
+	   a row share its height, so the lines naming where they lead sit level along the strip. */
 	.stats__grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -200,14 +234,17 @@
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px solid var(--stats-rule);
 	}
-	/* The figure first, its caption under it; the caption stays first in the source, as the term it defines. */
+	/* On two columns, a figure set to full width, or the odd one out at the end of a run, takes the whole row. */
+	.stats__figure:where(.stats__figure--alone) {
+		grid-column: 1 / -1;
+	}
+	/* The figure and its unit are the term; the caption finishes the sentence under it. */
 	.stats__amount {
-		order: -1;
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
 		column-gap: var(--so-space-xs);
-		margin: 0 0 var(--so-space-sm);
+		margin: 0 0 var(--so-space-xs);
 		color: var(--stats-figure);
 	}
 	.stats__value {
@@ -216,7 +253,9 @@
 		font-weight: var(--so-text-stat-weight);
 		line-height: var(--so-text-stat-line-height);
 		letter-spacing: var(--so-text-stat-tracking);
+		font-variant-numeric: lining-nums proportional-nums;
 	}
+	/* The unit finishes the figure in words ("2 meetings"), in the figure's face, on its baseline. */
 	.stats__unit {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
@@ -225,12 +264,14 @@
 		letter-spacing: var(--so-text-h3-tracking);
 	}
 	.stats__label {
-		max-width: 20em;
+		margin: 0;
+		max-width: 22em;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		font-weight: var(--so-text-body-weight);
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-body-tracking);
+		text-wrap: pretty;
 	}
 	.stats__context {
 		max-width: 22em;
@@ -241,37 +282,59 @@
 		font-weight: var(--so-text-small-weight);
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
+		text-wrap: pretty;
+	}
+	/* Where the figure leads, at the figure's foot: pushed to the bottom, so the row's lines sit level. */
+	.stats__more {
+		margin: auto 0 0;
+		padding-block-start: var(--so-space-md);
+		color: var(--stats-action);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
 	}
 
-	/* A linked figure: the caption is the link, and its target covers the whole figure. */
-	:where(.stats__label) :global(.stats__link) {
+	/* A linked figure has one link, the line naming where it leads, and its target covers the whole figure. The arrow
+	   is joined to the last word, so it never wraps onto a line alone. */
+	:where(.stats__figure) :global(.stats__link) {
 		color: inherit;
+		text-decoration: none;
 	}
-	:where(.stats__label) :global(.stats__link::after) {
+	:where(.stats__figure) :global(.stats__link::before) {
 		content: '';
 		position: absolute;
 		inset: 0;
 	}
-	.stats__arrow {
-		display: inline-block;
+	:where(.stats__figure) :global(.stats__link::after) {
+		content: '\00a0\2192';
+		color: var(--stats-action);
 	}
-	.stats__arrow::before {
-		content: '\2192';
-		margin-inline-start: var(--so-space-xs);
-		color: var(--stats-figure);
+	:where(.stats__figure:dir(rtl)) :global(.stats__link::after) {
+		content: '\00a0\2190';
 	}
-	.stats__arrow:where(:dir(rtl))::before {
-		content: '\2190';
+	/* Focus rings the whole figure, the target it stands for, rather than the few words of its link. */
+	.stats__figure:where(:has(:focus-visible)) {
+		outline: 2px solid var(--stats-focus);
+		outline-offset: var(--so-space-xs);
+		border-radius: var(--so-radius-sm);
+	}
+	:where(.stats__figure) :global(.stats__link:where(:focus-visible)) {
+		outline: none;
 	}
 	@media (hover: hover) {
-		:where(.stats__label) :global(.stats__link:where(:hover)) {
+		:where(.stats__figure:hover) :global(.stats__link) {
 			text-decoration: underline;
 			text-decoration-thickness: 1px;
 			text-underline-offset: 0.2em;
 		}
 		.stats__figure:where(.stats__figure--linked:hover) {
-			border-block-start-color: var(--stats-figure);
+			border-block-start-color: var(--stats-action);
 		}
+	}
+	.stats__figure:where(.stats__figure--linked:active) {
+		border-block-start-color: var(--stats-action);
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		.stats__figure {
@@ -289,38 +352,36 @@
 		letter-spacing: var(--so-text-small-tracking);
 	}
 
-	/* An odd count on a phone: one figure to a row, the figure at the start and its caption beside it. */
-	@media (max-width: 639.98px) {
-		:where(.stats--odd) .stats__grid {
-			grid-template-columns: minmax(0, 1fr);
-			row-gap: var(--so-space-md);
+	/* One figure keeps a reading width rather than a quarter of the strip or the whole of it. */
+	.stats__grid:where(.stats--one .stats__grid) {
+		grid-template-columns: minmax(0, 28rem);
+	}
+	/* Beside a heading (the split) the figures keep two columns at every width, an odd last one taking the row. */
+	@media (min-width: 768px) {
+		/* A trio stands three across as soon as there is room for it. */
+		.stats__grid:where(.stats--three:not(.stats--layout-split) .stats__grid) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-		:where(.stats--odd) .stats__figure {
-			display: grid;
-			grid-template-columns: minmax(4rem, max-content) minmax(0, 1fr);
-			column-gap: var(--so-space-md);
-			align-items: start;
-		}
-		/* The caption's first line level with the figure's cap height, not its foot. */
-		:where(.stats--odd) .stats__label {
-			padding-block-start: 0.35em;
-		}
-		:where(.stats--odd) .stats__amount {
-			grid-row: 1 / span 2;
-			margin: 0;
+		.stats__figure:where(.stats--three:not(.stats--layout-split) .stats__figure--alone) {
+			grid-column: auto;
 		}
 	}
-
 	@media (min-width: 1024px) {
-		.stats__grid {
+		.stats__grid:where(:not(.stats--layout-split) > .stats__inner .stats__grid) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 			column-gap: var(--so-space-xl);
 		}
-		:where(.stats--layout-three-columns) .stats__grid {
+		.stats__figure:where(:not(.stats--layout-split) > .stats__inner .stats__figure--alone) {
+			grid-column: auto;
+		}
+		.stats__grid:where(.stats--layout-three-columns .stats__grid, .stats--three:not(.stats--layout-split) .stats__grid) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-		:where(.stats--layout-split) .stats__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+		.stats__grid:where(.stats--layout-split .stats__grid) {
+			column-gap: var(--so-space-xl);
+		}
+		.stats__grid:where(.stats--one .stats__grid) {
+			grid-template-columns: minmax(0, 28rem);
 		}
 	}
 

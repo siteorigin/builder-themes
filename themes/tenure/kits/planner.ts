@@ -101,10 +101,10 @@ export const PLANNER_KIT: SiteKit = siteKit(
             heading: '',
             lead: '',
             items: [
-              { value: '1', unit: '', label: 'named planner, from the first meeting onwards', context: '' },
-              { value: '2', unit: '', label: 'meetings before we recommend anything', context: '' },
-              { value: '12', unit: '', label: 'months at most between full reviews', context: '' },
-              { value: '0', unit: '', label: 'charge for the first conversation', context: '' }
+              { value: '1', unit: 'planner', label: 'by name, from the first meeting to every review', context: '', link: collectionLink('people'), linkLabel: 'Our planners' },
+              { value: '2', unit: 'meetings', label: 'before we recommend anything at all', context: '', link: pageLink('approach'), linkLabel: 'How we work' },
+              { value: '5', unit: 'portfolios', label: 'chosen by the risk you can live with', context: '', link: pageLink('investments'), linkLabel: 'How we invest' },
+              { value: '0', unit: 'commission', label: 'we are paid by you, at a fee agreed in writing first', context: '', link: pageLink('fees'), linkLabel: 'How we are paid' }
             ],
             note: ''
           },
