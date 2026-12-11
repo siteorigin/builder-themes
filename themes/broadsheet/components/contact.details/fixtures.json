@@ -1,4 +1,64 @@
 {
+	"desks": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Where to send what",
+			"lead": "Letters for print go to the first address. Tips, advertising and subscriptions each have a desk of their own.",
+			"actionLabel": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"label": "Letters",
+					"value": "letters@example.com",
+					"link": {
+						"type": "email",
+						"target": "letters@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "lightbulb",
+					"label": "Tips",
+					"value": "tips@example.com",
+					"link": {
+						"type": "email",
+						"target": "tips@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "megaphone",
+					"label": "Advertising",
+					"value": "ads@example.com",
+					"link": {
+						"type": "email",
+						"target": "ads@example.com"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "phone",
+					"label": "Subscriptions",
+					"value": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "map-pin",
+					"label": "Post",
+					"value": "14 Wren Street, Harbor City",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
 	"long-values": {
 		"props": {
 			"heading": "Write to the editors about anything you read in the Review, or anything you think we should",

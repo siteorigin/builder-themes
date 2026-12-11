@@ -16,5 +16,12 @@
 		"props": {
 			"lead": ""
 		}
+	},
+	"contact": {
+		"props": {
+			"eyebrow": "Contact",
+			"heading": "Write to the Review",
+			"lead": "Agree, disagree or tell us what we missed. Letters, tips and questions about a subscription each go to a desk of their own."
+		}
 	}
 }

@@ -1,4 +1,19 @@
 {
+	"offer": {
+		"props": {
+			"heading": "Subscribe, and the spring issue is your first",
+			"primaryLabel": "Subscribe for $80 a year",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"secondaryLabel": "Give a subscription as a gift",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/gift"
+			}
+		}
+	},
 	"long-copy": {
 		"props": {
 			"heading": "Subscribe before the first of the month and your first issue is the spring one, with the long essay on the river wards and the letters it started",

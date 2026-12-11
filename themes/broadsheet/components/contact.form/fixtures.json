@@ -1,4 +1,37 @@
 {
+	"letter": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Send a letter",
+			"lead": "Say which essay you are answering. Letters we print carry the writer’s name and town, and may be cut for length.",
+			"submitLabel": "Send the letter",
+			"privacyNotice": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Or email your letter to "
+						},
+						{
+							"text": "letters@example.com",
+							"link": {
+								"type": "email",
+								"target": "letters@example.com"
+							}
+						},
+						{
+							"text": ". We keep your name and town only to print what you allow."
+						}
+					]
+				}
+			],
+			"endpoint": "",
+			"accessKey": ""
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
 	"connected": {
 		"props": {
 			"endpoint": "https://forms.example.com/f/sample"
