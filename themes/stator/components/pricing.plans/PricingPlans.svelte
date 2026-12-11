@@ -233,6 +233,7 @@
 		color: var(--pricing-muted);
 	}
 	.pricing__price {
+		white-space: nowrap;
 		font-family: var(--so-text-stat-family);
 		font-size: var(--so-text-stat-size);
 		line-height: var(--so-text-stat-line-height);
@@ -240,6 +241,7 @@
 		letter-spacing: var(--so-text-stat-tracking);
 	}
 	.pricing__price--word {
+		white-space: normal;
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
 		letter-spacing: var(--so-text-h2-tracking);
@@ -303,7 +305,8 @@
 	/* Phones: each plan opens with its name and what it costs on one row, the terms under the amount, then who it is
 	   for, what it includes and the action. */
 	@media (max-width: 767.98px) {
-		.pricing__plan { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--so-space-lg); }
+		/* A long plan name wraps in its own column; the amount keeps up to just over half the row and never breaks. */
+		.pricing__plan { grid-template-columns: minmax(0, 1fr) fit-content(55%); column-gap: var(--so-space-lg); }
 		.pricing__badge, .pricing__description { grid-column: 1 / -1; }
 		.pricing__name { grid-column: 1; grid-row: 2; align-self: baseline; }
 		.pricing__price-row { grid-column: 2; grid-row: 2; align-self: baseline; justify-content: end; margin-block-start: 0; text-align: end; }

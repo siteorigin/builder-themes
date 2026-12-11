@@ -229,6 +229,17 @@
 	:where(.bento__featured) > .bento__body {
 		padding-inline: var(--so-space-lg);
 	}
+	/* Without a picture the featured item has no stage to hold: it opens on the list's rule and reads as a row. */
+	.bento__featured:where(.bento__featured--bare) {
+		border: 0;
+		border-block-start: 1px solid var(--bento-rule);
+		border-block-end: 1px solid var(--bento-line);
+		border-radius: 0;
+		background: transparent;
+	}
+	:where(.bento__featured--bare) > .bento__body {
+		padding-inline: 0;
+	}
 	.bento__body::before {
 		content: counter(bento, decimal-leading-zero);
 		content: counter(bento, decimal-leading-zero) / '';

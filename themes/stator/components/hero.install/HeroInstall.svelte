@@ -382,7 +382,7 @@
 		min-width: 0;
 		overflow: clip;
 		border: 1px solid var(--install-edge);
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-lg);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 		text-align: start;
@@ -441,6 +441,8 @@
 		letter-spacing: var(--so-text-small-tracking);
 		white-space: pre-wrap;
 		overflow-wrap: anywhere;
+		/* No ligatures, so a flag such as --dry-run keeps both of its hyphens. */
+		font-variant-ligatures: none;
 	}
 	@media (min-width: 768px) {
 		.install__command {

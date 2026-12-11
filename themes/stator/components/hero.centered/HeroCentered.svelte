@@ -127,12 +127,13 @@
 	:where(.hero--tone-inverse) .hero__eyebrow {
 		color: var(--so-color-accent);
 	}
+	/* Small text on the brand fill takes the fill's full ink: a softened ink drops under 4.5:1 in Neutral. */
 	:where(.hero--tone-brand) .hero__eyebrow {
-		color: color-mix(in srgb, var(--so-color-on-brand) 82%, transparent);
+		color: var(--so-color-on-brand);
 	}
 	.hero__heading {
 		margin: 0 0 var(--so-space-sm);
-		max-width: 14em;
+		max-width: 17em;
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
 		line-height: var(--so-text-display-line-height);
@@ -182,7 +183,7 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 72%, transparent);
 	}
 	:where(.hero--tone-brand) .hero__note {
-		color: color-mix(in srgb, var(--so-color-on-brand) 82%, transparent);
+		color: var(--so-color-on-brand);
 	}
 	.hero__note:where(:first-child) {
 		margin-block-start: 0;

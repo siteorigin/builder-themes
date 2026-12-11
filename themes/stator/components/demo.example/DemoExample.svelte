@@ -48,8 +48,9 @@
 	let inner = $state(null);
 	let capped = $state(false);
 	$effect(() => {
-		// Terminal output scrolls inside its own region instead (below), so it is never cut.
-		if (!inner || !limit || so_editing || code) {
+		// Terminal output scrolls inside its own region instead (below), so it is never cut; and an output is cut only
+		// when a link to the full example follows it, so nothing is hidden with no way to read it.
+		if (!inner || !limit || so_editing || code || !has(moreLabel)) {
 			capped = false;
 			return;
 		}
@@ -285,7 +286,8 @@
 	}
 	.example__clip:where(.example__clip--capped) {
 		max-height: calc(var(--example-cap) * 1rem);
-		overflow: clip;
+		/* Hidden, not clipped: a link under the cut that takes focus scrolls into view rather than staying unseen. */
+		overflow: hidden;
 	}
 	/* A fade where the output is cut: the frame's own ground into itself, no wider than a few lines. */
 	.example__clip:where(.example__clip--capped)::after {

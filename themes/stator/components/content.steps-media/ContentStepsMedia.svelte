@@ -356,9 +356,10 @@
 		}
 	}
 
-	/* On a phone each picture follows its own step: the list's and the stage's boxes step aside so steps and pictures
-	   interleave by their index (the list keeps its semantics; only its box goes). */
-	@media (max-width: 767.98px) {
+	/* On a phone and a tablet each picture follows its own step, full width: the list's and the stage's boxes step aside
+	   so steps and pictures interleave by their index (the list keeps its semantics; only its box goes). Beside a
+	   tablet's narrow step column a landscape interface would shrink past reading. */
+	@media (max-width: 1023.98px) {
 		.tour__layout {
 			row-gap: 0;
 		}
@@ -378,8 +379,8 @@
 		}
 	}
 
-	/* From tablet up the steps and the stage share the row: the Steps and picture split. */
-	@media (min-width: 768px) {
+	/* From desktop the steps and the stage share the row: the Steps and picture split. */
+	@media (min-width: 1024px) {
 		.tour__layout {
 			flex-direction: row;
 			align-items: flex-start;

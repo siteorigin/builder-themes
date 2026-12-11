@@ -384,6 +384,10 @@
 	}
 	/* Phone: the frame is the page's width, with no stage around it; the actions stack at the full width. */
 	@media (max-width: 767px) {
+		/* The product comes up a step sooner on a phone, where the copy and stacked actions already fill the screen. */
+		.hero__container {
+			gap: var(--so-space-xl);
+		}
 		:where(.hero--frame-window) .hero__stage {
 			padding: 0;
 			border: 0;

@@ -830,7 +830,8 @@
 			position: absolute;
 			inset-inline: 0;
 			inset-block-start: 100%;
-			max-height: calc(100dvh - 4rem - var(--so-header-notice, 0px));
+			/* Under the bar as it measures (a long site name can wrap it), and never less than the plain bar and notice. */
+			max-height: calc(100dvh - max(var(--so-header-offset, 0px), 4rem + var(--so-header-notice, 0px)));
 			overflow-y: auto;
 			padding: var(--so-space-sm) var(--so-container-gutter) var(--so-space-lg);
 			background: var(--header-ground);

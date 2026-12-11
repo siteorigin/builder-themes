@@ -304,6 +304,11 @@
 			padding-inline-start: 0;
 			border-inline-start: 0;
 		}
+		/* The last column ends on the rules' end edge, as the first starts on their start edge. */
+		:where(.features--layout-default) .features__card:where(:nth-child(3n)),
+		:where(.features--layout-four-columns) .features__card:where(:nth-child(4n)) {
+			padding-inline-end: 0;
+		}
 	}
 
 	/* Heading pinned beside the cards: the Container's split, on twelve tracks from tablet up. */

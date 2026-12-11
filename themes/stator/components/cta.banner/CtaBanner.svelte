@@ -127,6 +127,10 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
 	}
+	/* On the brand fill the small eyebrow takes the fill's full ink (a softened ink falls under 4.5:1). */
+	:where(.cta--tone-default) .cta__eyebrow {
+		color: var(--cta-ink);
+	}
 	:where(.cta--tone-inverse) .cta__eyebrow::before {
 		content: '';
 		display: inline-block;

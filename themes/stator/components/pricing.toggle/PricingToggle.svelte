@@ -382,7 +382,8 @@
 	/* Phones: each plan opens with its name and what it costs on one row, the billing terms under the amount, then
 	   who it is for and the action; the panel reads as a short list of prices. */
 	@media (max-width: 767.98px) {
-		.billing__plan { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--so-space-lg); }
+		/* A long plan name wraps in its own column; the amount keeps up to just over half the row. */
+		.billing__plan { grid-template-columns: minmax(0, 1fr) fit-content(55%); column-gap: var(--so-space-lg); }
 		.billing__badge, .billing__description { grid-column: 1 / -1; }
 		.billing__name { grid-column: 1; grid-row: 2; align-self: baseline; }
 		.billing__price-row { grid-column: 2; grid-row: 2; align-self: baseline; justify-content: end; margin-block-start: 0; text-align: end; }

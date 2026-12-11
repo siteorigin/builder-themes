@@ -359,7 +359,7 @@
 		color: var(--so-color-text);
 	}
 	:where(.posts--layout-masonry .posts__category) {
-		color: var(--so-color-brand);
+		color: var(--posts-muted);
 	}
 
 	/* Standard, Image left and right, Alternating: ruled rows. */

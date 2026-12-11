@@ -423,6 +423,11 @@
 		:where(.compare--plans-4) :is(.compare__plans, .compare__row) { column-gap: var(--so-space-xs); }
 		:where(.compare--plans-4) .compare__plan-name { font-size: var(--so-text-small-size); }
 		:where(.compare--plans-4) .compare__price { font-size: var(--so-text-body-size); }
+		/* The recommended tint reaches half into the narrower gap, so it never touches a neighbour's value. */
+		:where(.compare--plans-4) :is(.compare__cell--on, .compare__plan--on) {
+			margin-inline: calc(var(--so-space-2xs) * -1);
+			padding-inline: var(--so-space-2xs);
+		}
 	}
 
 	/*
