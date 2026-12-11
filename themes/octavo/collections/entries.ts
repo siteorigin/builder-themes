@@ -5,7 +5,7 @@
  */
 import { tok } from '@catalogue/dsl';
 import { collectionLayout } from '@catalogue/content-dsl';
-import { DATED, NOTE_COLUMN, SCHEDULED, editionSignup, entryHeader, figure, measure, metaLine, neighbours, reading, related, wide } from './parts';
+import { DATED, MEASURE, NOTE_COLUMN, SCHEDULED, editionSignup, entryHeader, figure, measure, metaLine, neighbours, reading, related, wide } from './parts';
 
 /**
  * The article, in two forms that differ only in what the colophon calls the entry's tags: plain tags ("Tagged"), or
@@ -123,20 +123,25 @@ export const BOOK_LAYOUT = collectionLayout(
   (b) => [
     b.el('book', 'article', { name: 'Book' }, [
       b.el('book-band', 'div', { name: 'Book', styles: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-        b.el('book-grid', 'div', { name: 'Cover and text', styles: { base: wide({ layout: 'row', wrap: true, gap: tok('space.xl'), align: 'start' }) } }, [
-          b.image('cover', { $entry: 'featuredImage' }, { name: 'Cover', when: { $entry: 'featuredImage' }, styles: { width: '300px', aspectRatio: '2 / 3', customCss: 'max-width: 100%; flex: 0 0 auto' } }),
-          // Title, deck, facts, the buy link and the description share one column beside the cover, at the reading
-          // measure, so the page reads straight down without a second axis under it.
-          b.el('book-text', NOTE_COLUMN, { name: 'Title and description', styles: { base: { layout: 'stack', gap: tok('space.md'), maxWidth: tok('container.reading'), customCss: 'flex: 1 1 20rem; min-width: 0' } } }, [
+        // Cover and text are centred as a pair, as every other entry page centres its column; on a phone they stack from the start.
+        b.el('book-grid', 'div', { name: 'Cover and text', styles: { base: wide({ layout: 'row', wrap: true, gap: tok('space.xl'), align: 'start', justify: 'center' }), phone: { justify: 'start' } } }, [
+          // On a phone the cover is a compact one above the title, so the book is named within the first screen.
+          b.image('cover', { $entry: 'featuredImage' }, { name: 'Cover', when: { $entry: 'featuredImage' }, styles: { base: { width: '300px', aspectRatio: '2 / 3', customCss: 'max-width: 100%; flex: 0 0 auto' }, phone: { width: '9rem' } } }),
+          // Title, deck, facts, the buy link and the description share one column beside the cover, at the one reading
+          // measure every entry page keeps, so the page reads straight down without a second axis under it.
+          b.el('book-text', NOTE_COLUMN, { name: 'Title and description', styles: { base: { layout: 'stack', gap: tok('space.sm'), customCss: `flex: 1 1 20rem; min-width: 0; max-width: ${MEASURE}` } } }, [
             b.text('kicker', 'p', { $entry: 'field.format' }, { name: 'Kicker', when: { $entry: 'field.format' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
             b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } }),
             b.text('subtitle', 'p', { $entry: 'field.subtitle' }, { name: 'Subtitle', when: { $entry: 'field.subtitle' }, styles: { textStyle: tok('text.h4'), color: tok('color.muted') } }),
-            b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Deck', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
-            metaLine(b, 'facts', 'Facts', [
-              { id: 'binding', field: 'field.binding', name: 'Format' },
-              { id: 'pages', field: 'field.pages', name: 'Length' },
-              { id: 'publisher', field: 'field.imprint', name: 'Imprint' },
-              { id: 'published', field: 'publishedAt', name: 'Published', datetime: true }
+            b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Deck', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead') } }),
+            // The facts hang from a hairline, as every entry header's do.
+            b.el('facts-rule', 'div', { name: 'Facts', collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.sm'), borderBlockStart: tok('border.default') } } }, [
+              metaLine(b, 'facts', 'Facts list', [
+                { id: 'binding', field: 'field.binding', name: 'Format' },
+                { id: 'pages', field: 'field.pages', name: 'Length' },
+                { id: 'publisher', field: 'field.imprint', name: 'Imprint' },
+                { id: 'published', field: 'publishedAt', name: 'Published', datetime: true }
+              ])
             ]),
             b.link('buy', { $entry: 'field.buyLink' }, { $entry: 'field.buyLabel' }, 'primary', { name: 'Where to buy', when: { $entry: 'field.buyLink' }, styles: { customCss: 'align-self: flex-start' } }),
             b.rich('body', { $entry: 'body' }, { name: 'Description', when: { $entry: 'body' }, styles: { customCss: 'padding-block-start: var(--so-space-md)' } }),
@@ -195,7 +200,7 @@ export const PERSON_LAYOUT = collectionLayout(
           b.el('person-text', 'div', { name: 'Name and role', styles: { base: { layout: 'stack', gap: tok('space.xs'), customCss: 'flex: 1 1 14rem; min-width: 0' } } }, [
             b.text('role', 'p', { $entry: 'field.role' }, { name: 'Role', when: { $entry: 'field.role' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
             b.text('title', 'h1', { $entry: 'title' }, { name: 'Name', styles: { textStyle: tok('text.h1') } }),
-            b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } })
+            b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead') } })
           ])
         ])
       ]),

@@ -113,7 +113,8 @@
 	/*
 	 * The table: sans, in the metadata size, with figures in tabular widths. The runtime Table draws the rules (a heavy
 	 * one under the header, a hairline under each row) and keeps its columns readable; the padding is set through its
-	 * own custom properties. It reaches the width of a broad column, no more.
+	 * own custom properties. A table of three columns or fewer reaches the width of a broad column, no more; one of four
+	 * or more takes the whole content width, so a column of sentences gets a measure to wrap in instead of slivers.
 	 */
 	.data-table__body {
 		max-inline-size: 52rem;
@@ -123,5 +124,11 @@
 		font-size: calc(var(--so-text-body-size) * 0.85);
 		line-height: var(--so-text-small-line-height);
 		font-variant-numeric: tabular-nums;
+	}
+	.data-table__body:where(:has(:global(tr > :nth-child(4)))) {
+		max-inline-size: none;
+	}
+	:where(.data-table__body:has(:global(tr > :nth-child(4)))) :global(td) {
+		min-inline-size: 10em;
 	}
 </style>

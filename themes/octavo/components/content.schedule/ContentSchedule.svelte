@@ -217,7 +217,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.schedule--tone-inverse) .schedule__lead {
-		color: var(--so-color-on-inverse);
+		color: color-mix(in srgb, var(--so-color-on-inverse) 74%, transparent);
 	}
 
 	.schedule__body {
@@ -300,7 +300,7 @@
 	}
 	:where(.schedule--tone-inverse) .schedule__month,
 	:where(.schedule--tone-inverse) .schedule__year {
-		color: var(--so-color-on-inverse);
+		color: color-mix(in srgb, var(--so-color-on-inverse) 74%, transparent);
 	}
 	/* With no date, the time takes the start column. */
 	.schedule__time {
@@ -322,6 +322,10 @@
 		gap: var(--so-space-2xs);
 		min-width: 0;
 	}
+	/* A run with no dates or times at all gives up the date column, so its titles start on the list's edge. */
+	.schedule__main:where(.schedule__items:not(:has(> .schedule__item > :is(.schedule__date, .schedule__time))) .schedule__main) {
+		grid-column: 1 / 3;
+	}
 	.schedule__title {
 		margin: 0;
 		font-family: var(--so-text-h3-family);
@@ -342,7 +346,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.schedule--tone-inverse) .schedule__meta {
-		color: var(--so-color-on-inverse);
+		color: color-mix(in srgb, var(--so-color-on-inverse) 74%, transparent);
 	}
 	.schedule__time--meta {
 		font-weight: var(--so-text-small-weight);
@@ -351,12 +355,12 @@
 		margin: var(--so-space-2xs) 0 0;
 		max-width: 34em;
 		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-body-line-height);
+		font-size: calc(var(--so-text-body-size) * 0.9);
+		line-height: 1.5;
 		color: var(--so-color-muted);
 	}
 	:where(.schedule--tone-inverse) .schedule__details {
-		color: var(--so-color-on-inverse);
+		color: color-mix(in srgb, var(--so-color-on-inverse) 74%, transparent);
 	}
 
 	/* The status is words, never colour alone; the link follows it. Under the title on a phone, at the end beside it. */
@@ -383,7 +387,7 @@
 	}
 	:where(.schedule--tone-inverse .schedule__item--past) .schedule__status,
 	:where(.schedule--tone-inverse .schedule__item--sold-out) .schedule__status {
-		color: var(--so-color-on-inverse);
+		color: color-mix(in srgb, var(--so-color-on-inverse) 74%, transparent);
 	}
 	:where(.schedule__aside) :global(.schedule__link),
 	:where(.schedule__inner) :global(.schedule__action) {
@@ -399,7 +403,7 @@
 	}
 	:where(.schedule--tone-inverse .schedule__item--past) .schedule__title,
 	:where(.schedule--tone-inverse .schedule__item--past) .schedule__day-number {
-		color: var(--so-color-on-inverse);
+		color: color-mix(in srgb, var(--so-color-on-inverse) 74%, transparent);
 	}
 
 	/* From a tablet-wide section up: the status and link move to the end of the row, in a column of their own. */
@@ -408,11 +412,13 @@
 			grid-template-columns: 5.5rem minmax(0, 1fr) minmax(7rem, auto);
 			column-gap: var(--so-space-lg);
 		}
+		/* Each row sizes its own end column, so the status and link keep the row's end edge: one line down the list. */
 		.schedule__aside {
 			grid-column: 3;
 			flex-direction: column;
-			align-items: flex-start;
+			align-items: flex-end;
 			gap: var(--so-space-2xs);
+			text-align: end;
 		}
 	}
 	/*

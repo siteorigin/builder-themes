@@ -44,7 +44,7 @@
 </script>
 
 <section
-	class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, `featured-post--picture-${variant_picture}`, headed && 'featured-post--headed', so_o?.root, className]}
+	class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, `featured-post--picture-${variant_picture}`, headed && 'featured-post--headed', entries.length === 0 && 'featured-post--empty', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['featured-post__inner', so_o?.container]}>
@@ -125,6 +125,10 @@
 	}
 
 	/* The section head: a strong rule, then the kicker, the heading and the deck. */
+	/* With no story to feature and nothing said above it, the section gives back its space on the page. */
+	.featured-post:where(.featured-post--empty:not(.featured-post--headed)) {
+		padding-block: 0;
+	}
 	.featured-post__head {
 		display: grid;
 		row-gap: var(--so-space-xs);
@@ -238,6 +242,14 @@
 		align-items: center;
 		min-block-size: 2.75rem;
 	}
+	/* Keyboard focus on the headline rings the whole card it opens, as a story card's does; the cue underlines too. */
+	.featured-post__card:where(:has(:global(.featured-post__title:focus-visible))) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 4px;
+	}
+	:where(.featured-post__card) :global(.featured-post__title:where(:focus-visible)) {
+		outline: none;
+	}
 	.featured-post__more:where(.featured-post__card:has(:focus-visible) .featured-post__more) {
 		text-decoration: underline;
 		text-decoration-thickness: max(1px, 0.0625em);
@@ -279,8 +291,9 @@
 	}
 
 	/*
-	 * Narrower than the side-by-side layout, Image left puts the story's headline, deck and cue first and its picture
-	 * after them: a cover below 48 rem, square art below 42 rem (a tablet already has room for the art beside it).
+	 * Narrower than the side-by-side layout, Image left puts the story's headline, deck and cue first and a cover after
+	 * them (below 48 rem). Square art below 42 rem stays first but small, a sleeve as an episode's own page sets it, so
+	 * the show is known at a glance and the headline is still on the first screen.
 	 */
 	@container featured (max-width: 47.99rem) {
 		:where(.featured-post--layout-image-left.featured-post--picture-landscape .featured-post__card) :global(.featured-post__image) {
@@ -289,7 +302,52 @@
 	}
 	@container featured (max-width: 41.99rem) {
 		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card) :global(.featured-post__image) {
-			order: 1;
+			max-inline-size: 6rem;
+		}
+	}
+	/*
+	 * On a phone wide enough to share the row, the sleeve sits beside the topic and the episode's title it identifies
+	 * (the title a step down, to the second heading's size), and the deck, credit and cue run the full width under both.
+	 * A narrower phone keeps the sleeve above, so the title has the whole measure.
+	 */
+	@container featured (min-width: 21rem) and (max-width: 41.99rem) {
+		:where(.featured-post--layout-image-left.featured-post--picture-square) .featured-post__card:where(.featured-post__card--pictured) {
+			grid-template-columns: 6rem minmax(0, 1fr);
+			column-gap: var(--so-space-md);
+			row-gap: var(--so-space-sm);
+		}
+		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) :global(.featured-post__image) {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+			align-self: start;
+		}
+		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) .featured-post__body {
+			display: contents;
+		}
+		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) .featured-post__category {
+			grid-column: 2;
+			grid-row: 1;
+			align-self: end;
+			margin: 0;
+		}
+		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) .featured-post__headline {
+			grid-column: 2;
+			grid-row: 2;
+			align-self: start;
+			font-family: var(--so-text-h2-family);
+			font-size: var(--so-text-h2-size);
+			line-height: var(--so-text-h2-line-height);
+			font-weight: var(--so-text-h2-weight);
+			letter-spacing: var(--so-text-h2-tracking);
+			text-wrap: balance;
+		}
+		/* With no topic, the title takes both rows beside the sleeve. */
+		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) .featured-post__headline:where(:first-child) {
+			grid-row: 1 / span 2;
+		}
+		:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) :is(.featured-post__text, .featured-post__meta, .featured-post__more) {
+			grid-column: 1 / -1;
+			justify-self: start;
 		}
 	}
 

@@ -268,6 +268,12 @@
 			grid-column: calc(var(--edition-rail) + 1) / -1;
 			margin-block-start: var(--so-space-lg);
 		}
+		/* With no folio (no kicker, number or date) there is no rail to keep: the page starts on the section's own edge,
+		   as a band with no heading does. */
+		:where(.edition--layout-open .edition__sheet:not(:has(> .edition__masthead))) > :is(.edition__heading, .edition__lead, .edition__excerpt, .edition__note),
+		:where(.edition--layout-open .edition__sheet:not(:has(> .edition__masthead))) > :global(.edition__action) {
+			grid-column: 1 / -1;
+		}
 		/* The page's first part sits level with the kicker. */
 		:where(.edition--layout-open) :is(.edition__heading, .edition__lead, .edition__excerpt, .edition__note):where(.edition__masthead + *, :first-child) {
 			margin-block-start: 0;

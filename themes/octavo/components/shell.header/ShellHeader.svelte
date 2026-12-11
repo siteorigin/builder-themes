@@ -806,10 +806,10 @@
 	}
 
 	/* The routes: plain sans links on the second line, with no rule above them. */
-	/* Between a phone and the grid the routes share the strapline's line while they fit beside it. */
+	/* Between a phone and the grid the routes take a line of their own under the strapline, so neither crowds the other. */
 	.so-header__nav {
 		display: flex;
-		flex: 1 1 auto;
+		flex: 1 0 100%;
 		align-items: center;
 		align-self: baseline;
 		min-width: 0;
@@ -831,7 +831,8 @@
 		align-items: center;
 		min-block-size: 44px;
 		min-inline-size: 44px;
-		justify-content: center;
+		/* A short route ("About") keeps its words on the seam; the target still reaches 44px past them. */
+		justify-content: flex-start;
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -1068,9 +1069,18 @@
 			min-block-size: 48px;
 			font-size: var(--so-text-body-size);
 		}
+		/*
+		 * On a phone a parent's chevron sits in the middle of its own square at the row's end, set off from the link by a
+		 * hairline, so the row reads as two targets: the page, and its list.
+		 */
 		.so-header__sub-toggle:where(:not([hidden])) {
+			justify-content: center;
 			min-width: 48px;
+			padding-inline-start: 0;
+			align-self: stretch;
+			min-height: 48px;
 			margin-inline: 0;
+			border-inline-start: 1px solid var(--header-rule);
 		}
 		/* The panel scrolls, so a focus ring is drawn inside each row rather than clipped at the panel's edge. */
 		:where(.so-header__nav) :global(.so-header__link:where(:focus-visible)),
@@ -1080,6 +1090,7 @@
 		.so-header__sub-toggle:where(.so-header__sub-toggle--label:not([hidden])) {
 			flex: 1 1 0;
 			justify-content: space-between;
+			border-inline-start: 0;
 			min-height: 48px;
 			padding-inline-end: var(--so-space-sm);
 			font-size: var(--so-text-body-size);

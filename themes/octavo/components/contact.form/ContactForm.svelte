@@ -628,7 +628,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-		color: var(--so-color-muted);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	:where(.so-form--tone-inverse) .so-form__eyebrow {
 		color: var(--so-color-accent);
@@ -652,7 +652,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.so-form--tone-inverse) .so-form__lead {
-		color: var(--so-color-on-inverse);
+		color: color-mix(in srgb, var(--so-color-on-inverse) 74%, transparent);
 	}
 
 	/* The form: fields stacked, label above (8 px), the button after them. */
@@ -739,7 +739,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.so-form--tone-inverse) .so-form__hint {
-		color: var(--so-color-on-inverse);
+		color: color-mix(in srgb, var(--so-color-on-inverse) 74%, transparent);
 	}
 	.so-form__control:where(textarea) {
 		min-height: 8em;
@@ -753,11 +753,14 @@
 	:where(.so-form__choices) > .so-form__label {
 		margin-block-end: var(--so-space-xs);
 	}
+	/* A choice whose words wrap keeps its box level with their first line; one line is still centred in 44px. */
 	.so-form__option {
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		gap: var(--so-space-sm);
 		min-height: 44px;
+		padding-block: calc((44px - var(--so-text-small-size) * var(--so-text-small-line-height)) / 2);
+		box-sizing: border-box;
 		cursor: pointer;
 	}
 	.so-form__option-text {
@@ -770,6 +773,7 @@
 		width: 20px;
 		height: 20px;
 		margin: 0;
+		margin-block-start: max(0px, (var(--so-text-small-size) * var(--so-text-small-line-height) - 20px) / 2);
 		accent-color: var(--so-color-brand);
 	}
 	:where(.so-form--tone-inverse) .so-form__toggle {
@@ -783,8 +787,34 @@
 		align-items: center;
 		gap: var(--so-space-sm);
 	}
+	/* A file field's own button: an outlined sans button in the field's ink, not the browser's grey one. */
+	.so-form__control::file-selector-button {
+		margin-inline-end: var(--so-space-sm);
+		padding: 0.35em 0.9em;
+		border: 1px solid var(--so-form-edge);
+		border-radius: var(--so-radius-sm);
+		background: transparent;
+		color: inherit;
+		font-family: var(--so-text-button-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-button-weight);
+		line-height: var(--so-text-button-line-height);
+		cursor: pointer;
+	}
 	.so-form__send {
 		min-height: 48px;
+	}
+	/*
+	 * A button that cannot send yet says so on any theme's site, not only on Octavo's: no fill, the dashed edge the
+	 * unready fields have, its label a step quieter, and no hover, since no click lands.
+	 */
+	.so-form__send:where(:disabled) {
+		--so-btn-bg-hover: transparent;
+		cursor: default;
+		background: transparent;
+		color: color-mix(in srgb, currentColor 78%, transparent);
+		border-style: dashed;
+		border-color: color-mix(in srgb, currentColor 64%, transparent);
 	}
 	/* The notice above the button: small and muted. */
 	:where(.so-form__form) :global(.so-form__privacy) {
@@ -797,7 +827,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.so-form--tone-inverse .so-form__form) :global(.so-form__privacy) {
-		color: var(--so-color-on-inverse);
+		color: color-mix(in srgb, var(--so-color-on-inverse) 74%, transparent);
 	}
 
 	/*
@@ -834,11 +864,9 @@
 		padding-inline-start: var(--so-space-sm);
 		border-inline-start: 2px solid currentColor;
 	}
+	/* Why the form cannot send yet is said in the full ink, in every frame: it is the one thing to read first. */
 	.so-form__status:where(.so-form__status--setup) {
-		color: var(--so-color-muted);
-	}
-	:where(.so-form--tone-inverse) .so-form__status:where(.so-form__status--setup) {
-		color: var(--so-color-on-inverse);
+		color: inherit;
 	}
 	.so-form__status:where(.so-form__status--error) {
 		color: var(--so-color-error);
@@ -876,13 +904,18 @@
 			padding-block-start: calc(var(--so-space-sm) + 1px);
 		}
 	}
-	/* Short answers pair up two to a row; a long answer, a choice or a file takes the whole width. */
+	/*
+	 * Short answers pair up two to a row; a long answer, a choice or a file takes the whole width. A pair's boxes sit on
+	 * one line, so a label that wraps lifts itself rather than dropping its box below its neighbour's.
+	 */
 	@container (min-width: 34rem) {
 		.so-form__form {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		.so-form__field:where(:has(> input:not([type='file']))) {
 			grid-column: auto;
+			align-self: stretch;
+			justify-content: flex-end;
 		}
 	}
 </style>

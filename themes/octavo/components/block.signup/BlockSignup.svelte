@@ -768,11 +768,14 @@
 	:where(.so-form__choices) > .so-form__label {
 		margin-block-end: var(--so-space-xs);
 	}
+	/* A choice whose words wrap keeps its box level with their first line; one line is still centred in 44px. */
 	.so-form__option {
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		gap: var(--so-space-sm);
 		min-height: 44px;
+		padding-block: calc((44px - var(--so-text-small-size) * var(--so-text-small-line-height)) / 2);
+		box-sizing: border-box;
 		cursor: pointer;
 	}
 	.so-form__option-text {
@@ -785,6 +788,7 @@
 		width: 20px;
 		height: 20px;
 		margin: 0;
+		margin-block-start: max(0px, (var(--so-text-small-size) * var(--so-text-small-line-height) - 20px) / 2);
 		accent-color: var(--so-color-brand);
 	}
 	:where(.so-form--tone-inverse) .so-form__toggle {
@@ -799,6 +803,18 @@
 	}
 	.so-form__send {
 		min-height: 48px;
+	}
+	/*
+	 * A button that cannot send yet says so on any theme's site, not only on Octavo's: no fill, the dashed edge the
+	 * unready fields have, its label a step quieter, and no hover, since no click lands.
+	 */
+	.so-form__send:where(:disabled) {
+		--so-btn-bg-hover: transparent;
+		cursor: default;
+		background: transparent;
+		color: color-mix(in srgb, currentColor 78%, transparent);
+		border-style: dashed;
+		border-color: color-mix(in srgb, currentColor 64%, transparent);
 	}
 	/* The notice under the button: small, muted, its links underlined like prose. */
 	:where(.so-form__form) :global(.so-form__privacy) {
@@ -840,8 +856,9 @@
 		padding-inline-start: var(--so-space-sm);
 		border-inline-start: 2px solid currentColor;
 	}
+	/* Why the form cannot send yet is said in the full ink, in every frame: it is the one thing to read first. */
 	.so-form__status:where(.so-form__status--setup) {
-		color: var(--so-color-muted);
+		color: inherit;
 	}
 	:where(.so-form--tone-inverse) .so-form__status:where(.so-form__status--setup) {
 		color: var(--so-color-on-inverse);
@@ -864,7 +881,7 @@
 	@container so-signup (min-width: 35rem) {
 		.so-form__form:where(.so-form__form--row) {
 			display: grid;
-			grid-template-columns: minmax(10rem, 1fr) auto;
+			grid-template-columns: minmax(14rem, 1fr) auto;
 			align-items: stretch;
 			gap: var(--so-space-xs) 0;
 			max-width: 36em;
@@ -926,11 +943,16 @@
 	:where(.so-form--frame-band) .so-form__eyebrow {
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	:where(.so-form--frame-band) :is(.so-form__lead, .so-form__hint, .so-form__status--setup) {
+	/* The lead, hints and privacy note a step quieter than the section's ink, as muted text is on every ground; the
+	   setup notice keeps the full ink, since it says why nothing can be sent. */
+	:where(.so-form--frame-band) :is(.so-form__lead, .so-form__hint) {
+		color: color-mix(in srgb, currentColor 74%, transparent);
+	}
+	:where(.so-form--frame-band) .so-form__status--setup {
 		color: inherit;
 	}
 	:where(.so-form--frame-band .so-form__form) :global(.so-form__privacy) {
-		color: inherit;
+		color: color-mix(in srgb, currentColor 74%, transparent);
 	}
 	:where(.so-form--frame-band) .so-form__control {
 		background-color: transparent;

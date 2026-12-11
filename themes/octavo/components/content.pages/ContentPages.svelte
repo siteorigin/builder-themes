@@ -209,7 +209,7 @@
 		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
-		align-items: center;
+		align-items: start;
 		column-gap: var(--so-space-md);
 		padding-block: var(--so-space-md);
 		border-block-start: 1px solid var(--pages-rule);

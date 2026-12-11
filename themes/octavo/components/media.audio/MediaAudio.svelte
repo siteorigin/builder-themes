@@ -123,10 +123,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-		color: var(--so-color-muted);
-	}
-	:where(.audio--tone-inverse) .audio__eyebrow {
-		color: var(--so-color-accent);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	.audio__heading {
 		margin: 0;
@@ -249,19 +246,27 @@
 		min-height: 44px;
 	}
 
-	/* Wide, with an introduction: the heading sits in a rail beside the recording. */
-	@container (min-width: 60rem) {
+	/*
+	 * Wide, with an introduction: the section grid every headed band shares, the heading in the rail (a quarter of the
+	 * columns) and the recording from the next column line, the seam every band's content starts on.
+	 */
+	@container (min-width: 56rem) {
 		.audio__inner:where(.audio__inner--rail) {
+			--audio-columns: max(2, var(--so-grid-columns));
+			--audio-rail: round(max(1, var(--audio-columns) / 4), 1);
 			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			grid-template-columns: repeat(var(--audio-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
+		/* The rail hangs from the ink rule every headed band's rail does, level with the recording's. */
 		.audio__intro {
-			grid-column: 1 / span 4;
+			grid-column: 1 / span var(--audio-rail);
+			padding-block-start: var(--so-space-lg);
+			border-block-start: 1px solid currentColor;
 		}
 		.audio__recording {
-			grid-column: 6 / -1;
+			grid-column: calc(var(--audio-rail) + 1) / -1;
 		}
 	}
 </style>

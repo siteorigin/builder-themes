@@ -259,6 +259,14 @@
 		letter-spacing: var(--so-text-stat-tracking);
 		margin-block-start: var(--so-space-xs);
 		font-variant-numeric: tabular-nums;
+		overflow-wrap: normal;
+	}
+	/* In the phone's scrolled table a plan's column is narrow: the price steps down a size, so an amount stays whole. */
+	@media (max-width: 767.98px) {
+		.compare__price {
+			font-size: var(--so-text-h2-size);
+			line-height: var(--so-text-h2-line-height);
+		}
 	}
 	.compare__period, .compare__detail, .compare__value-note {
 		font-family: var(--so-text-small-family);

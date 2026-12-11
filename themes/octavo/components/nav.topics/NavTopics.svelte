@@ -177,7 +177,7 @@
 	:where(.topics__item) :global(.topics__link) {
 		display: inline-flex;
 		align-items: center;
-		justify-content: center;
+		justify-content: flex-start;
 		min-block-size: 44px;
 		min-inline-size: 44px;
 		font-family: var(--so-text-small-family);
@@ -238,17 +238,24 @@
 		}
 	}
 
-	/* On a phone the kicker takes its own line, the topics wrap under it, and the all-stories link loses its hairline. */
-	@media (max-width: 767.98px) {
-		.topics__inner {
-			column-gap: var(--so-space-md);
-		}
+	/*
+	 * Narrower than the grid the kicker takes its own line and the topics wrap under it, as the masthead's routes do
+	 * there; on a phone the all-stories link also loses its hairline.
+	 */
+	@container (max-width: 55.99rem) {
 		.topics__label {
 			flex-basis: 100%;
 			padding-block-start: var(--so-space-sm);
 		}
 		.topics__list {
 			flex-basis: 100%;
+		}
+	}
+	@media (max-width: 767.98px) {
+		.topics__inner {
+			column-gap: var(--so-space-md);
+		}
+		.topics__list {
 			column-gap: var(--so-space-md);
 		}
 		.topics__item--all {

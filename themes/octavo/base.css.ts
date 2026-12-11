@@ -81,10 +81,11 @@ const ALL_PANELS = (root = '') => {
  * A theme's stylesheet starts with its own title line, then this, then any rules of its own.
  */
 export const SHARED_BASE_CSS = `*, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+/* A jump within the page is a jump: nothing glides down a long page (the brief allows motion only as a tone change). */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* A placement's styles for a code component are important; ":not(#so-motion)" (an id no element has) gives the
    reduced-motion rule an id's weight, so it still wins over them. */
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+@media (prefers-reduced-motion: reduce) { :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
 body {
   margin: 0;
   background: var(--so-color-background);
@@ -244,27 +245,27 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-viewer__count { min-width: clamp(0px, calc(100% - 2 * (var(--so-viewer-control) + var(--so-viewer-nav-gap))), 4.5em); text-align: center; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 @media (min-width: 768px) { .so-viewer { padding: min(1.5rem, 24px); } }
 
-/* A carousel's count of the slides showing, and its Previous and Next buttons, in the colours of the ground they sit on. */
+/* A carousel's count of the slides showing, and its Previous and Next buttons, in the colours of the ground they sit on.
+   A control's edge is its ink at 56%, at least 3:1 against any ground the theme's variations give it. */
 .so-carousel__status { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); }
 .so-carousel__step {
   display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border-radius: var(--so-radius-md);
-  border: 1px solid color-mix(in srgb, currentColor 28%, transparent); background: none; color: var(--so-surface-ink, currentColor);
+  border: 1px solid color-mix(in srgb, currentColor 56%, transparent); background: none; color: var(--so-surface-ink, currentColor);
   transition: border-color 160ms ease, background-color 160ms ease;
 }
 .so-carousel__step:not([aria-disabled='true']):hover { border-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent); }
 
-/* A list's category filter: a row of pills above its items, the one chosen filled in. Disabled until the page's script
-   runs, they look the same, so nothing moves when they start working. */
+/* A list's category filter: a row of pills above its items, the one chosen filled in, each a fingertip tall at every
+   width (WCAG 2.5.5's 44 px). Disabled until the page's script runs, they look the same, so nothing moves when they
+   start working. */
 .so-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-block-end: var(--so-space-lg); }
 .so-filter__pill {
-  display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.35em 0.95em; border-radius: var(--so-radius-md);
-  border: 1px solid color-mix(in srgb, currentColor 28%, transparent); background: none; color: inherit; font: inherit;
+  display: inline-flex; align-items: center; min-width: 44px; min-height: max(44px, 2.5rem); padding: 0.35em 0.95em; border-radius: var(--so-radius-md);
+  border: 1px solid color-mix(in srgb, currentColor 56%, transparent); background: none; color: inherit; font: inherit;
   font-family: var(--so-text-small-family); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); cursor: pointer;
   transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
 }
 .so-filter__pill:disabled { cursor: default; }
-/* At phone width each pill is a fingertip tall (WCAG 2.5.5's 44 px). */
-@media (max-width: 767.98px) { .so-filter__pill { min-width: 44px; min-height: max(44px, 2.5rem); } }
 .so-filter__pill:not([aria-pressed='true']):not(:disabled):hover { border-color: currentColor; }
 .so-filter__pill[aria-pressed='true'] {
   border-color: var(--so-surface-ink, var(--so-color-brand)); background: var(--so-surface-ink, var(--so-color-brand)); color: var(--so-surface-ink-text, var(--so-color-on-brand));
@@ -299,7 +300,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* A button that cannot be used yet (a signup with no form service) says so: no fill, the dashed edge its unready fields
    have, its label a step quieter than the text around it (still well above 4.5:1), and no hover or press, because no
    click lands. */
-button.so-btn:disabled, button.so-btn:disabled:hover { cursor: default; background: transparent; color: color-mix(in srgb, currentColor 78%, transparent); border-style: dashed; border-color: color-mix(in srgb, currentColor 45%, transparent); }
+button.so-btn:disabled, button.so-btn:disabled:hover { cursor: default; background: transparent; color: color-mix(in srgb, currentColor 78%, transparent); border-style: dashed; border-color: color-mix(in srgb, currentColor 64%, transparent); }
 /* Site styles > Buttons: the secondary button's text, edge and edge width. Untouched, its text is the text around it and
    its edge a softer shade of that (about 3:1 against the page), quieter than the label. On a dark or brand ground the
    colours drawn on it (--so-surface-ink-secondary and its edge) follow the text there instead, so a colour chosen for
@@ -318,11 +319,10 @@ button.so-btn:disabled, button.so-btn:disabled:hover { cursor: default; backgrou
 :is(a, button).so-btn--secondary:hover { border-color: currentColor; background: color-mix(in srgb, currentColor 6%, var(--so-btn-bg, transparent)); }
 .so-btn--text { min-height: 0; padding: 0.2em 0; border-radius: 0; --so-btn-fg: var(--so-surface-ink, var(--so-color-brand)); background: none; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
-   leaving it at the far edge; the arrow's nudge is a relative offset, which moves it without moving anything else. */
+   leaving it at the far edge. Like every button it answers by tone alone: the arrow stays where it is. */
 .so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; }
-.so-btn--text::after { content: '→'; content: '→' / ''; position: relative; inset-inline-start: 0; margin-inline-start: 0.4em; transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1); }
-:is(a, button).so-btn--text:hover::after { inset-inline-start: 3px; }
-/* Right to left, the arrow points the way the text runs and moves that way. */
+.so-btn--text::after { content: '→'; content: '→' / ''; margin-inline-start: 0.4em; }
+/* Right to left, the arrow points the way the text runs. */
 .so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }
 .so-btn--light { --so-btn-bg: var(--so-color-on-brand); --so-btn-fg: var(--so-color-brand-strong); --so-btn-bg-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand)); }
 :is(a, button).so-btn--light:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 88%, var(--so-btn-fg))); }
@@ -364,7 +364,6 @@ button.so-btn:disabled, button.so-btn:disabled:hover { cursor: default; backgrou
 
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
-details > summary .so-icon { transition: transform 200ms ease; }
 details[open] > summary .so-icon { transform: rotate(45deg); }
 
 .so-visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
@@ -439,15 +438,18 @@ body .so-rich.so-article-body > :first-child { margin-top: 0; }
 body .so-rich.so-article-body > * + h2 { margin-top: 1.4em; }
 body .so-rich.so-article-body > * + :is(h3, h4) { margin-top: 1.5em; }
 body .so-rich.so-article-body > :is(h2, h3, h4) + * { margin-top: 0.55em; }
-body .so-rich.so-article-body > blockquote { margin-block: 1.6em; padding-inline-start: 1em; border-inline-start: 2px solid var(--so-surface-ink, var(--so-color-text)); font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); text-wrap: pretty; }
+/* A quotation is the theme's one pull style, as the Text section sets it: the deck's size, upright, between two hairlines. */
+body .so-rich.so-article-body > blockquote { margin-block: 1.6em; margin-inline: 0; padding-block: var(--so-space-md); padding-inline-start: 0; border-inline-start: 0; border-block: 1px solid color-mix(in srgb, currentColor 28%, transparent); font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); font-style: normal; text-wrap: pretty; }
 body .so-rich.so-article-body > blockquote + * { margin-top: 0; }
 body .so-rich.so-article-body > :is(p, blockquote):last-child::after,
 body .so-rich.so-article-body > :is(ul, ol):last-child > li:last-child::after { content: ''; display: inline-block; inline-size: 0.5em; block-size: 0.5em; margin-inline-start: 0.4em; background: currentColor; vertical-align: 0.02em; }
 body section > .so-rich.so-article-body > :is(p, blockquote):last-child::after,
 body section > .so-rich.so-article-body > :is(ul, ol):last-child > li:last-child::after { content: none; }
-body .so-rich.so-article-body table th { font-family: var(--so-text-small-family); font-size: var(--so-text-small-size); font-weight: 650; line-height: 1.35; vertical-align: bottom; }
+/* A table in a piece reads as the Text section's do: the whole of it in the small sans with tabular figures, the header
+   row a step heavier on its rule. */
+body .so-rich.so-article-body table { font-family: var(--so-text-small-family); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); font-variant-numeric: tabular-nums; }
+body .so-rich.so-article-body table th { font-weight: var(--so-text-h3-weight); line-height: 1.35; vertical-align: bottom; border-block-end: 1px solid currentColor; }
 body .so-rich.so-article-body table :is(th, td):first-child { padding-inline-start: 0; }
-@media (min-width: 48rem) { body .so-rich.so-article-body table td:first-child { white-space: nowrap; } }
 /* The entry's people and topics, in the header's credit and the colophon under the text, are links on their own
    rather than words in a sentence: each takes a full fingertip, its words centred in it. */
 body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { display: inline-flex; align-items: center; min-block-size: 44px; min-inline-size: 44px; }
@@ -607,18 +609,18 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
   padding: var(--so-space-md) 0 0; border: 0; border-block-start: 1px solid var(--so-color-border); border-radius: 0; gap: var(--so-space-sm);
 }
 .so-archive .so-archive__inner > .so-archive__grid { column-gap: var(--so-space-lg); row-gap: var(--so-space-xl); }
-/* A record's grid (books, people) keeps two columns from a large phone (480px), so a cover is a cover and not a poster
-   and each card's title and facts have room for more than three words a line; below that, one column, with the cover
-   held to a book's size rather than the screen's. */
-@media (max-width: 29.98rem) {
-  .so-archive .so-archive__inner > .so-archive__grid:has(.so-archive__facts) .so-archive__image { max-inline-size: 15rem; }
+/* A record's grid (books, people) keeps two columns from a large phone (480px), so each card's title and facts have
+   room for more than three words a line; below that, one column. Narrower than the page's grid the cover is held to a
+   book's size rather than the column's, so a cover is a cover and not a poster, and the titles come into view. */
+@container (max-width: 55.99rem) {
+  .so-archive .so-archive__inner > .so-archive__grid:has(.so-archive__facts) .so-archive__image { max-inline-size: 11rem; }
 }
 @media (min-width: 30rem) and (max-width: 767.98px) {
   .so-archive .so-archive__inner > .so-archive__grid:has(.so-archive__facts) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-space-md); }
 }
 .so-archive .so-archive__card .so-archive__facts { gap: var(--so-space-2xs) var(--so-space-md); }
-/* Under a cover the third fact (an imprint, a venue) takes the card's width, the first two staying paired above it. */
-.so-archive .so-archive__inner > :is(.so-archive__grid, .so-archive__masonry) .so-archive__facts > div:nth-child(3) { grid-column: 1 / -1; }
+/* Under a cover a last fact left without a partner (an imprint, a venue) takes the card's width, the pairs above it. */
+.so-archive .so-archive__inner > :is(.so-archive__grid, .so-archive__masonry) .so-archive__facts > div:nth-child(odd):last-child { grid-column: 1 / -1; }
 .so-archive .so-archive__card .so-archive__facts dd { color: var(--so-color-text); }
 .so-archive .so-archive__card.so-archive__card--lead { padding-block-end: var(--so-space-md); border-block-end: 1px solid var(--so-color-border); }
 .so-archive .so-archive__pages a { border-radius: var(--so-radius-sm); }

@@ -90,7 +90,7 @@ export function entryHeader(b: ContentBuilder, o: HeaderOptions = {}): string {
     b.el('header-column', 'div', { name: 'Header column', styles: { base: measure({ gap: tok('space.sm') }) } }, [
       ...(o.kicker ? [b.text('kicker', 'p', { $entry: o.kicker }, { name: 'Kicker', when: { $entry: o.kicker }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } })] : []),
       b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' } }),
-      b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Deck', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted'), customCss: 'text-wrap: pretty; margin-block-end: var(--so-space-xs)' } }),
+      b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Deck', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), customCss: 'text-wrap: pretty; margin-block-end: var(--so-space-xs)' } }),
       factsBlock
     ])
   ]);

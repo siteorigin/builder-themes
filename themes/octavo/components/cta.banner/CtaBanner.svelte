@@ -118,10 +118,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-		color: var(--so-color-muted);
-	}
-	:where(.cta--tone-inverse) .cta__eyebrow {
-		color: var(--so-color-accent);
+		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	.cta__heading {
 		margin: 0;
@@ -152,7 +149,7 @@
 	.cta__actions {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
+		align-items: baseline;
 		gap: var(--so-space-sm) var(--so-space-lg);
 	}
 	/* The buttons are SoLink's elements, so they are reached through :global() from the row that holds them. */

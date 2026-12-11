@@ -59,9 +59,9 @@ export const PODCAST_KIT: SiteKit = siteKit(
         b.place('content.text', {
           eyebrow: 'Listen',
           heading: 'Where new episodes appear',
-          body: ['Every episode has a page of its own here, with its notes and a transcript where there is one. The show is not in a listening app yet.', '[Show notes and transcripts](/listen/)'],
+          body: ['Every episode has a page of its own here, with its [notes and a transcript](/listen/) where there is one. The show is not in a listening app yet.'],
         }, { variant: { tone: 'muted' } }),
-        signupSection(b, { eyebrow: 'Newsletter', heading: 'A note when an episode is out', lead: 'One short email per episode, with its notes. Nothing else.', ...signup })
+        signupSection(b, { eyebrow: 'Newsletter', heading: 'A note when an episode is out', lead: 'One short email per episode, with its notes. Nothing else.', ...signup }, 'inverse')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: 'About', heading: 'About the show', lead: 'Conversations about the way people keep their notes, one guest at a time.' }),
@@ -119,7 +119,9 @@ export const PODCAST_KIT: SiteKit = siteKit(
       links: [navLink('n1', 'Episodes', collectionLink('episodes')), ...underAbove(topics), navLink('n2', 'Guests', collectionLink('guests')), navLink('n3', 'About', pageLink('about')), navLink('n5', 'Contact', pageLink('contact'))],
       // The Listen page offers notes and transcripts, not audio, so the action says what it leads to.
       ctaLabel: 'Show notes',
-      ctaLink: pageLink('listen')
+      ctaLink: pageLink('listen'),
+      // Outlined, so the newest episode under it stays the first screen's one strong thing.
+      ctaStyle: 'secondary'
     }),
     footer: (b) => colophon(b, { tagline: 'Conversations about how people keep their notes, hosted by Ellis Marlow.', linksHeading: 'The show', links2Heading: 'Topics', links: [
       { id: 'f1', label: 'Episodes', link: collectionLink('episodes'), column: '1' },

@@ -156,6 +156,8 @@
 		grid-template-columns: minmax(0, 1fr);
 		align-content: start;
 		row-gap: var(--so-space-md);
+		/* A cell reduced to a linked name is still a whole 44px target. */
+		min-block-size: 44px;
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px solid var(--team-rule);
 	}

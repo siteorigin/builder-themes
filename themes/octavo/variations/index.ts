@@ -48,8 +48,8 @@ const VARIATIONS: StyleVariation[] = [
     tags: ['dark', 'night', 'evening', 'reading'],
     tokens: {
       'color.background': '#1d1b19',
-      'color.surface': '#262321',
-      'color.surface-alt': '#232120',
+      'color.surface': '#2e2a27',
+      'color.surface-alt': '#282522',
       'color.text': '#efeadf',
       'color.muted': '#b0a99d',
       'color.brand': '#f0a690',

@@ -157,8 +157,14 @@
 		padding-block: var(--so-space-sm) var(--so-space-lg);
 		border-block-start: 1px solid var(--stats-rule);
 	}
+	/* The value and its unit on one baseline, the gap between them a column gap, so a unit that wraps under a long
+	   figure starts on the figure's own edge. */
 	.stats__reading {
 		order: 1;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: 0.2em;
 		margin: 0;
 	}
 	.stats__value {
@@ -175,7 +181,6 @@
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
-		margin-inline-start: 0.2em;
 		color: var(--stats-muted);
 	}
 	.stats__label {

@@ -53,8 +53,11 @@
 	:where(.video) {
 		--video-muted: var(--so-color-muted);
 	}
+	/* The section is the container its rail answers to, measured inside the page's gutters, as every headed band's is. */
 	.video {
+		container-type: inline-size;
 		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
 	}
 	/* Each tone paints its ground at no specificity (the base stylesheet reads the tone class to colour links and buttons for it). */
 	:where(.video--tone-default) {
@@ -77,19 +80,18 @@
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
-		padding-inline: var(--so-container-gutter);
 	}
-	/* The introduction hangs from a hairline. */
+	/* The rail's words: a kicker over a plain sans heading, under the rail's ink rule, as every headed band's are. */
 	.video__intro {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
 		max-width: var(--so-container-reading);
 		padding-block-start: var(--so-space-sm);
-		border-block-start: var(--so-border-default);
+		border-block-start: 1px solid currentColor;
 	}
 	.video__eyebrow {
-		color: var(--video-muted);
+		color: var(--so-surface-ink, var(--so-color-brand));
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
@@ -160,18 +162,23 @@
 			background: color-mix(in srgb, currentColor 14%, transparent);
 		}
 	}
-	/* The magazine layout: the introduction in a narrow rail on the site grid, the frame beside it. */
-	@media (min-width: 1024px) {
+	/*
+	 * The magazine layout: the introduction in the rail every headed band shares (a quarter of the columns), the frame
+	 * from the next column line, the seam every band's content starts on.
+	 */
+	@container (min-width: 56rem) {
 		.video__inner {
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			--media-columns: max(2, var(--so-grid-columns));
+			--media-rail: round(max(1, var(--media-columns) / 4), 1);
+			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 		.video__intro {
-			grid-column: 1 / span 4;
+			grid-column: 1 / span var(--media-rail);
 			align-self: start;
 		}
 		:where(.video__inner) > :global(.video__player) {
-			grid-column: 5 / -1;
+			grid-column: calc(var(--media-rail) + 1) / -1;
 		}
 		:where(.video__inner--bare) > :global(.video__player) {
 			grid-column: 1 / span 9;

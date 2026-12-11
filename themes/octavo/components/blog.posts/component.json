@@ -162,6 +162,13 @@
 			"description": "Leave the whole section out while no entry is left to show, as on an entry page of a collection with one or two entries.",
 			"group": "Entries shown"
 		},
+		"emptyText": {
+			"type": "string",
+			"label": "Empty message",
+			"default": "Nothing has been published here yet.",
+			"description": "Shown in the list's place while it has no entries (unless it is hidden when empty). In the Lead layout with no heading of its own it takes the heading level, so the page keeps its main heading.",
+			"group": "Entries shown"
+		},
 		"columns": {
 			"type": "enum",
 			"label": "Columns",
@@ -297,6 +304,7 @@
 		"heading",
 		"lead",
 		"readMoreLabel",
+		"emptyText",
 		"actionLabel"
 	],
 	"outline": {

@@ -51,8 +51,8 @@ export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
         // Topic sections pass over the stories the front page already shows (its lead group and the rail beside it), so a
         // reader meets each story once.
         // The two topic sections share one form (rows) and each ends on its topic's archive.
-        b.place('blog.posts', { collection: ARTICLES, category: 'streets', skip: 2, heading: 'Streets', eyebrow: 'Topic', count: 4, actionLabel: 'More in Streets', actionLink: termLink('articles', 'categories', 'streets') }, { variant: { layout: 'rows', tone: 'muted' } }),
-        b.place('blog.posts', { collection: ARTICLES, category: 'rooms', skip: 1, heading: 'Rooms', eyebrow: 'Topic', count: 3, showExcerpt: true, actionLabel: 'More in Rooms', actionLink: termLink('articles', 'categories', 'rooms') }, { variant: { layout: 'rows' } }),
+        b.place('blog.posts', { collection: ARTICLES, category: 'streets', skip: 2, heading: 'Streets', eyebrow: 'Topic', count: 4, hideWhenEmpty: true, actionLabel: 'More in Streets', actionLink: termLink('articles', 'categories', 'streets') }, { variant: { layout: 'rows', tone: 'muted' } }),
+        b.place('blog.posts', { collection: ARTICLES, category: 'rooms', skip: 1, heading: 'Rooms', eyebrow: 'Topic', count: 3, hideWhenEmpty: true, showExcerpt: true, actionLabel: 'More in Rooms', actionLink: termLink('articles', 'categories', 'rooms') }, { variant: { layout: 'rows' } }),
         b.place('team.grid', { eyebrow: 'Contributors', heading: 'Who writes here', lead: 'Three writers, each on their own beat.', people: CONTRIBUTORS }, { variant: { tone: 'muted' } }),
         signupSection(b, { eyebrow: 'Stay in touch', heading: 'New issue updates', lead: 'Add your address and we will write when a new issue is out, and at no other time.', endpoint: '', accessKey: '' }, 'default', 'subscribe')
       ]),

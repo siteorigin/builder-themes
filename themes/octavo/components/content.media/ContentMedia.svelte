@@ -241,12 +241,45 @@
 		align-items: center;
 		min-block-size: 2.75rem;
 	}
+	/* The button and the text link share a baseline, so the link's words sit level with the button's label. */
 	.media__actions {
 		display: flex;
 		flex-wrap: wrap;
-		align-items: center;
+		align-items: baseline;
 		gap: var(--so-space-md) var(--so-space-lg);
 		margin-block-start: var(--so-space-lg);
+	}
+
+	/*
+	 * Between a phone and the grid (a tablet), a picture sits beside the words at a column's size instead of under them
+	 * with half the row empty: first or last as the layout says, the words taking the rest.
+	 */
+	@container (min-width: 40rem) and (max-width: 55.99rem) {
+		.media__inner:where(.media:not(.media--text-only) > .media__inner) {
+			display: grid;
+			grid-template-columns: minmax(12rem, 2fr) minmax(0, 3fr);
+			column-gap: var(--so-space-lg);
+			align-items: start;
+		}
+		.media__frame {
+			grid-row: 1;
+			grid-column: 1;
+			order: 0;
+			max-inline-size: none;
+		}
+		.media__content {
+			grid-row: 1;
+			grid-column: 2;
+		}
+		.media__inner:where(.media--layout-media-end:not(.media--text-only) > .media__inner) {
+			grid-template-columns: minmax(0, 3fr) minmax(12rem, 2fr);
+		}
+		:where(.media--layout-media-end) .media__frame {
+			grid-column: 2;
+		}
+		:where(.media--layout-media-end) .media__content {
+			grid-column: 1;
+		}
 	}
 
 	/*

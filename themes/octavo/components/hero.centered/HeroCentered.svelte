@@ -124,8 +124,10 @@
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--hero-kicker);
 	}
+	/* A display line of about thirty-five characters, so a longer promise wraps above its deck rather than running past it. */
 	.hero__heading {
-		max-width: 22em;
+		max-width: 18em;
+		text-wrap: balance;
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
 		line-height: var(--so-text-display-line-height);

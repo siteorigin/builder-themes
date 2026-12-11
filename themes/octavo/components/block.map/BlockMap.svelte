@@ -102,6 +102,8 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		font-size: var(--so-text-body-size);
 	}
+	/* The notice sits on the runtime's patterned ground, so it takes the full ink rather than the muted one: muted text
+	   crossing the pattern's darker stripes would fall below 4.5:1. */
 	.map-block :global(.so-map__note) {
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
@@ -109,7 +111,7 @@
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		opacity: 1;
-		color: var(--so-color-muted);
+		color: inherit;
 	}
 	.map-block :global(.so-map__links) {
 		font-family: var(--so-text-small-family);

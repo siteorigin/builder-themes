@@ -31,6 +31,7 @@
 		leaveOut = undefined,
 		leaveOutAlso = undefined,
 		hideWhenEmpty = false,
+	emptyText = 'Nothing has been published here yet.',
 		columns = '3',
 		showExcerpt = true,
 		showDate = true,
@@ -89,7 +90,7 @@
 
 	// What each kind of card shows. A kind is where the story sits, not the layout: the Lead layout has three.
 	const PICTURED = ['lead', 'support', 'row', 'grid'];
-	const DECKED = ['lead', 'support', 'row', 'ledger', 'grid'];
+	const DECKED = ['lead', 'support', 'brief', 'row', 'ledger', 'grid'];
 	const TITLED = ['lead', 'support', 'brief', 'row', 'ledger', 'grid', 'text'];
 	const SIZES = { lead: '(min-width: 56rem) 64vw, 100vw', support: '(min-width: 56rem) 32vw, (min-width: 40rem) 50vw, 100vw', row: '30vw', grid: '(min-width: 56rem) 33vw, (min-width: 40rem) 50vw, 100vw' };
 	const dated = (item) => showDate && has(item.dateLabel);
@@ -182,7 +183,7 @@
 						{/each}
 					</ul>
 					{#if rail.length > 0}
-						<section class="posts__rail" aria-labelledby="{uid}-rail">
+						<section class="posts__rail" aria-labelledby={has(railLabel) ? `${uid}-rail` : undefined}>
 							{#if has(railLabel)}<p id="{uid}-rail" class="posts__rail-label">{railLabel}</p>{/if}
 							<ul class={['posts__list', 'posts__list--rail', so_o?.list]}>
 								{#each rail as item (item.id)}
@@ -198,6 +199,14 @@
 						<li class="posts__item">{@render card(item, variant_layout === 'rows' ? 'row' : variant_layout)}</li>
 					{/each}
 				</ul>
+			{/if}
+		{:else if has(emptyText)}
+			<!-- Nothing to list yet: a plain line in the list's place. A lead group with no heading of its own gives it the
+			     heading's level, so a front page whose collection is still empty keeps its one main heading. -->
+			{#if isLead && !has(heading)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('emptyText')} class="posts__empty posts__empty--title">{emptyText}</svelte:element>
+			{:else}
+				<p data-so-text={so_text?.('emptyText')} class="posts__empty">{emptyText}</p>
 			{/if}
 		{/if}
 		{#if has(actionLabel) && entries.length > 0}
@@ -453,8 +462,11 @@
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 		color: inherit;
-		-webkit-line-clamp: 4;
-		line-clamp: 4;
+		/* The lead's standfirst is the reason to open the story: it finishes, held to its measure. */
+		display: block;
+		-webkit-line-clamp: unset;
+		line-clamp: none;
+		overflow: visible;
 	}
 
 	/* The supporting stories. */
@@ -472,7 +484,28 @@
 		row-gap: var(--so-space-lg);
 	}
 
-	/* The rail: compact rows, no pictures, no decks. */
+	/* Nothing to list yet: a line under the list's rule, in the muted summary voice. */
+	.posts__empty {
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid var(--posts-rule);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		color: var(--posts-muted);
+	}
+	.posts__empty:where(.posts__empty--title) {
+		padding-block-start: var(--so-space-sm);
+		border-block-start-color: currentColor;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		color: var(--posts-ink);
+	}
+
+	/* The rail: compact rows, no pictures; a short summary only beside the lead on a wide screen. */
 	.posts__rail {
 		display: grid;
 		row-gap: var(--so-space-sm);
@@ -500,6 +533,9 @@
 	}
 	.posts__list--rail {
 		row-gap: 0;
+	}
+	:where(.posts__card--brief) .posts__text {
+		display: none;
 	}
 
 	/* Rows: a thumbnail at the end when there is a picture. */
@@ -700,6 +736,33 @@
 		}
 	}
 
+	/*
+	 * A tablet: the supporting stories are full-width rows, the picture a thumbnail at the end, so both headlines come
+	 * into view under the lead instead of after two more large pictures.
+	 */
+	@container posts (min-width: 40rem) and (max-width: 55.99rem) {
+		:where(.posts--layout-lead) .posts__item--support {
+			grid-column: 1 / -1;
+		}
+		/* The lead's picture gives up some height, so a supporting headline is on the first screen too. */
+		:where(.posts__card--lead) :global(.posts__image) {
+			max-block-size: 20rem;
+		}
+		.posts__card:where(.posts__card--support.posts__card--pictured) {
+			grid-template-columns: minmax(0, 1fr) clamp(8rem, 26cqi, 12rem);
+			column-gap: var(--so-space-lg);
+			align-items: start;
+		}
+		:where(.posts__card--support.posts__card--pictured) :global(.posts__image) {
+			grid-column: 2;
+			grid-row: 1;
+		}
+		:where(.posts__card--support.posts__card--pictured) .posts__body {
+			grid-column: 1;
+			grid-row: 1;
+		}
+	}
+
 	/* Desktop: the lead group's rail beside the stories, the heading hung beside a list. */
 	@container posts (min-width: 56rem) {
 		/*
@@ -730,12 +793,27 @@
 		:where(.posts--railed .posts__list--solo) .posts__item--support {
 			grid-column: 1 / -1;
 		}
+		/* A third for the picture, so a long supporting headline keeps a measure beside it. */
 		.posts__card:where(.posts--railed .posts__card--support.posts__card--pictured) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 			column-gap: var(--so-space-lg);
 			align-items: start;
 		}
+		/*
+		 * The rail ends with its last story, so its rule never runs on beside empty paper, and each of its stories brings
+		 * a two-line summary, so a short rail still holds its column beside the lead. The lead's picture gives way on a
+		 * short screen, so its headline and byline are on the first one.
+		 */
+		:where(.posts--railed .posts__card--lead) :global(.posts__image) {
+			max-block-size: max(15rem, 100svh - 32rem);
+		}
+		:where(.posts--railed .posts__card--brief) .posts__text {
+			display: -webkit-box;
+			-webkit-line-clamp: 2;
+			line-clamp: 2;
+		}
 		:where(.posts--railed) .posts__rail {
+			align-self: start;
 			grid-column: 9 / -1;
 			grid-row: 1;
 			padding-block-start: 0;

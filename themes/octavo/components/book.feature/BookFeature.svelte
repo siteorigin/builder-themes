@@ -179,7 +179,7 @@
 		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h1-transform);
 	}
-	/* The deck is set in the reading face. */
+	/* The deck is set in the reading face, in the text's own ink, as every deck in the theme is. */
 	.book__subtitle {
 		margin: 0;
 		font-family: var(--so-text-lead-family);
@@ -187,10 +187,6 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
-		color: var(--so-color-muted);
-	}
-	:where(.book--tone-inverse) .book__subtitle {
-		color: var(--so-color-on-inverse);
 	}
 	/* The description is SoRichText's element: reached through :global() from the content column that holds it. */
 	:where(.book__content) :global(.book__body) {
@@ -215,7 +211,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.book--tone-inverse) .book__facts {
-		color: var(--so-color-on-inverse);
+		color: color-mix(in srgb, var(--so-color-on-inverse) 74%, transparent);
 	}
 	.book__fact {
 		display: grid;
@@ -262,7 +258,7 @@
 		color: var(--so-color-muted);
 	}
 	:where(.book--tone-inverse) .book__retail-heading {
-		color: var(--so-color-on-inverse);
+		color: color-mix(in srgb, var(--so-color-on-inverse) 74%, transparent);
 	}
 	.book__retailers {
 		display: grid;
@@ -283,14 +279,14 @@
 	}
 
 	/*
-	 * On a phone the cover sits beside the kicker and title, a third of the width, so the book is named in the first
+	 * On a phone the cover sits beside the kicker and title, under a third of the width, so the book is named in the first
 	 * screen, the two centred on the cover's height so the title stays close to the subtitle under it; the subtitle, description, facts and buying links run the full width under them. Each is placed by name:
 	 * the description is the rich-text runtime's element, reached through :global().
 	 */
 	@media (max-width: 767.98px) {
 		:where(.book--covered) .book__inner {
 			display: grid;
-			grid-template-columns: minmax(6.5rem, 36%) minmax(0, 1fr);
+			grid-template-columns: minmax(5.5rem, 30%) minmax(0, 1fr);
 			grid-template-rows: 1fr auto auto 1fr;
 			column-gap: var(--so-space-md);
 			row-gap: var(--so-space-sm);
@@ -309,9 +305,14 @@
 			grid-row: 2;
 			margin: 0;
 		}
+		/* Beside the cover the title steps down to the second heading's size, so a long one wraps in a few lines, not seven. */
 		:where(.book--covered) .book__heading {
 			grid-column: 2;
 			grid-row: 3;
+			font-size: var(--so-text-h2-size);
+			line-height: var(--so-text-h2-line-height);
+			letter-spacing: var(--so-text-h2-tracking);
+			text-wrap: balance;
 		}
 		:where(.book--covered) :is(.book__subtitle, .book__facts, .book__buy),
 		:where(.book--covered .book__content) > :global(.book__body) {
@@ -357,6 +358,47 @@
 		}
 		:where(.book--layout-cover-end) .book__content {
 			grid-column: 1 / var(--book-line);
+		}
+	}
+	/*
+	 * Wide, with the cover first: the facts take the last columns (one more than the cover's share), level with the
+	 * kicker, and the title, deck, description and buying links keep the columns between, so the opener uses the
+	 * page's width instead of stopping two thirds across.
+	 */
+	@media (min-width: 72rem) {
+		:where(.book--covered:not(.book--layout-cover-end)) .book__content:where(:has(> .book__facts)) {
+			display: grid;
+			grid-template-columns: subgrid;
+			grid-auto-flow: row dense;
+			align-items: start;
+			row-gap: var(--so-space-xl);
+		}
+		/* Every part but the facts, the description (the rich-text runtime's element) among them, keeps the middle columns. */
+		:where(.book--covered:not(.book--layout-cover-end) .book__content:has(> .book__facts)) > :global(*) {
+			grid-column: 1 / calc(-2 - var(--book-span));
+		}
+		:where(.book--covered:not(.book--layout-cover-end) .book__content) > .book__facts {
+			grid-column: calc(-2 - var(--book-span)) / -1;
+			grid-row: 1 / span 3;
+			max-width: none;
+		}
+		/* With no cover, the same placement on the whole width: the facts in the last third, level with the kicker. */
+		:where(.book:not(.book--covered)) .book__content:where(:has(> .book__facts)) {
+			--book-facts: round(max(1, max(2, var(--so-grid-columns)) / 3), 1);
+			display: grid;
+			grid-template-columns: repeat(max(2, var(--so-grid-columns)), minmax(0, 1fr));
+			grid-auto-flow: row dense;
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+			row-gap: var(--so-space-xl);
+		}
+		:where(.book:not(.book--covered) .book__content:has(> .book__facts)) > :global(*) {
+			grid-column: 1 / calc(-1 - var(--book-facts));
+		}
+		:where(.book:not(.book--covered) .book__content) > .book__facts {
+			grid-column: calc(-1 - var(--book-facts)) / -1;
+			grid-row: 1 / span 3;
+			max-width: none;
 		}
 	}
 </style>

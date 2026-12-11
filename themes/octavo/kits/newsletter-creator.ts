@@ -80,7 +80,7 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
           actionLink: collectionLink('editions')
         }, { anchor: 'sample' }),
         signupSection(b, { eyebrow: 'Fridays', heading: 'Get the next edition', lead: 'One email a week: one short piece, and nothing you have to click. Each edition is also kept in the archive.', ...signup }, 'inverse', 'signup'),
-        b.place('blog.posts', { collection: EDITIONS, heading: 'Recent editions', eyebrow: '', count: 4, skip: 1, showExcerpt: true, showAuthor: false }, { variant: { layout: 'ledger' } }),
+        b.place('blog.posts', { collection: EDITIONS, heading: 'Recent editions', eyebrow: '', count: 4, showExcerpt: true, showAuthor: false }, { variant: { layout: 'ledger' } }),
         b.place('content.text', {
           eyebrow: 'Who writes it',
           heading: 'Iris Vane',
@@ -88,7 +88,7 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
             'Useful on Fridays is written by Iris Vane, from a spare room, between other work. Each edition is one page of things she has tried and would try again.',
             `She replies to every message that has a question in it: reply to any edition, or write to [${EMAIL}](mailto:${EMAIL}).`
           ]
-        }),
+        }, { variant: { tone: 'muted' } }),
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'What {siteName} is, and who writes it.' }, (b) => [
         b.place('intro.page', { eyebrow: 'About', heading: 'A short weekly note', lead: 'What it is, who writes it, how to leave and how to write back.' }),
