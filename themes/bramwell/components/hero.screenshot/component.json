@@ -1,0 +1,537 @@
+{
+	"componentId": "hero.screenshot",
+	"contractVersion": 1,
+	"name": "Screenshot hero",
+	"description": "An opening for a page built around one picture: an eyebrow, a heading, supporting copy and up to two actions, then a large picture in hairline chrome (a slim window title bar, or the plain edge) with a caption under it.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"banner",
+		"picture",
+		"screenshot",
+		"report",
+		"sample",
+		"frame",
+		"intro"
+	],
+	"icon": "app-window",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Reporting",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Month-end figures you can read in five minutes",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"headingEntrance": {
+			"type": "enum",
+			"label": "Heading entrance",
+			"default": "none",
+			"options": [
+				{
+					"value": "none",
+					"label": "None"
+				},
+				{
+					"value": "words",
+					"label": "Words"
+				}
+			],
+			"description": "Words brings the heading's words in one after another the first time the hero scrolls into view. Without scripts, in print and for visitors who ask for less motion, the heading simply shows.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "A one-page summary of cash, margin and what changed since last month, written in plain English and sent on the fifth working day.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Secondary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Secondary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "A wide picture, about 16:9: a sample report, a page of the work, or a photograph of the practice. On a phone a taller part of it shows, around its Image focus.",
+			"group": "Picture"
+		},
+		"frameTitle": {
+			"type": "string",
+			"label": "Title bar",
+			"default": "Monthly summary, sample",
+			"description": "Shown with the picture when the frame is a window, such as the page or project name. Leave it empty for none.",
+			"group": "Picture",
+			"sampleDefault": true
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "A sample summary: the business, names and figures are illustrative.",
+			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
+			"group": "Picture",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"primaryLabel",
+		"secondaryLabel",
+		"frameTitle",
+		"caption",
+		"image"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "content",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "title",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "copy",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "actions",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "link",
+													"id": "action",
+													"link": {
+														"$prop": "primaryLink"
+													},
+													"label": {
+														"$prop": "primaryLabel"
+													},
+													"appearance": "primary",
+													"when": {
+														"$prop": "primaryLabel"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "secondaryAction",
+													"link": {
+														"$prop": "secondaryLink"
+													},
+													"label": {
+														"$prop": "secondaryLabel"
+													},
+													"appearance": "secondary",
+													"when": {
+														"$prop": "secondaryLabel"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "figure",
+							"tag": "figure",
+							"children": [
+								{
+									"kind": "text",
+									"id": "caption",
+									"tag": "figcaption",
+									"text": {
+										"$prop": "caption"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap",
+				"align"
+			]
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Introduction",
+			"styleControls": [
+				"maxWidth",
+				"rowGap",
+				"align",
+				"columnSpan"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--hero-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the copy, from desktop up; the copy takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Widest copy"
+						},
+						{
+							"value": 5,
+							"label": "Wide copy"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Heading group",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"copy": {
+			"nodeId": "copy",
+			"label": "Copy and buttons",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Actions",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"secondaryAction": {
+			"nodeId": "secondaryAction",
+			"label": "Secondary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Screenshot",
+			"styleControls": [
+				"width",
+				"maxWidth",
+				"aspectRatio",
+				"columnSpan"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Frame",
+			"styleControls": [
+				"radius",
+				"shadow",
+				"border",
+				"background"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and copy",
+			"part": "content",
+			"variable": "headingShare",
+			"between": [
+				"title",
+				"copy"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Heading beside copy"
+				},
+				"centered": {
+					"label": "Stacked"
+				}
+			}
+		},
+		"frame": {
+			"label": "Frame",
+			"prop": "variant_frame",
+			"default": "window",
+			"options": {
+				"window": {
+					"label": "Title bar"
+				},
+				"plain": {
+					"label": "Plain edge"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A law firm showing a sample client guide",
+			"props": {
+				"eyebrow": "Alder Practice",
+				"heading": "Wills and probate, set out step by step",
+				"lead": "A short guide to what happens, who does what and how long each stage usually takes, so nothing is a surprise.",
+				"frameTitle": "Probate guide, sample",
+				"caption": "An extract from our sample guide. Dates and names are illustrative."
+			}
+		},
+		{
+			"description": "An engineering firm showing an inspection record",
+			"props": {
+				"eyebrow": "Stonebridge Engineering",
+				"heading": "An inspection record with every batch",
+				"lead": "Measured dimensions are logged against the drawing and supplied with the parts, ready for your goods-in team.",
+				"frameTitle": "Inspection record, sample",
+				"caption": "A sample record. Part numbers and measurements are illustrative."
+			}
+		}
+	]
+}

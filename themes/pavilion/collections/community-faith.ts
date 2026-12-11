@@ -1,0 +1,271 @@
+/**
+ * Collection layouts for the Cedar Community kit (docs/CONTENT.md): the page of one event, one group and one regular
+ * gathering, and the Events and Groups indexes. They are built from the date-led entry family (dated.ts): an opening on the soft
+ * ground with the way back, the title, and beside it the facts as one ruled panel with the next step directly under
+ * it; then the picture and the text; then the previous and next entries as two ruled cards. The Events and Groups
+ * indexes are agendas: one ruled list, each row's date (or meeting time) and place on a rail down the start edge.
+ *
+ * Every fact row hides when its field is empty, so an entry with no picture, no registration link or no named leader
+ * is still a complete page. A fact row reads one custom field (`field.<name>`), so the layouts go with the collections
+ * the kit declares (kits/community-faith.ts).
+ */
+import { tok } from '@catalogue/dsl';
+import { collectionLayout, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
+import type { CollectionLayout } from '@catalogue/content';
+import { ROW, TAP_TARGET, action, agendaIntro, agendaList, agendaPanel, emptyNote, entryBody, entryNeighbours, entryOpening, linkedTitle, phoneOrder } from './dated';
+
+const EVENTS = { type: 'collection', target: '@collection:events' };
+const GROUPS = { type: 'collection', target: '@collection:groups' };
+
+/** The whole entry page: the opening with its facts and next step, the picture and text, and the neighbouring entries. */
+function entryPage(
+  b: ContentBuilder,
+  opts: Omit<Parameters<typeof entryOpening>[1], 'actions'> & {
+    neighbours: { newer: string; older: string; byTime?: boolean };
+    actions: (b: ContentBuilder) => string[];
+    details?: Parameters<typeof entryBody>[1];
+  }
+): string[] {
+  const { neighbours, actions, details, ...opening } = opts;
+  return [
+    b.el('article', 'article', { name: 'Article' }, [
+      entryOpening(b, { ...opening, actions: actions(b) }),
+      entryBody(b, details),
+      // At the reading width, under the reading column above them.
+      entryNeighbours(b, neighbours, neighbours.byTime, 'reading')
+    ])
+  ];
+}
+
+export const EVENT_LAYOUT = collectionLayout(
+  {
+    id: 'community-faith-event',
+    name: 'Event',
+    description: 'An event: the way back to the events, its title, and beside it when it starts, where, when it finishes, who it is for and how to take part in a ruled panel with the next step under it; then its picture and text, and the events before and after it. Rows without a value hide; a registration link shows only when the event has one, and an event marked as past says so and leads to the events still to come.',
+    tags: ['event', 'community', 'date', 'registration'],
+    target: 'entry',
+    kind: 'structured'
+  },
+  (b) =>
+    entryPage(b, {
+      // An event's entry date is its day, so its neighbours are the events just before and after it in time.
+      neighbours: { newer: 'Later event', older: 'Earlier event', byTime: true },
+      back: { label: 'All events', link: EVENTS },
+      eyebrow: { $entry: 'categories' },
+      // A past event says so in words beside its title; its date stays in the facts as it was.
+      status: [
+        b.text('past', 'p', 'This event has taken place', {
+          name: 'Past event',
+          when: { $entry: 'field.past' } as never,
+          styles: {
+            alignSelf: 'start',
+            paddingBlock: tok('space.2xs'),
+            paddingInline: tok('space.sm'),
+            radius: tok('radius.sm'),
+            border: tok('border.default'),
+            background: tok('color.surface'),
+            textStyle: tok('text.small'),
+            color: tok('color.muted'),
+            fontWeight: 650
+          }
+        })
+      ],
+      factsName: 'Event details',
+      facts: [
+        // Local events: the time is the venue's own, said once beside the start.
+        { label: 'Starts', field: 'field.starts', kind: 'time', suffix: 'local time at the venue' },
+        { label: 'Where', field: 'field.place' },
+        { label: 'Finishes', field: 'field.ends', kind: 'time' },
+        { label: 'Who it is for', field: 'field.audience' },
+        { label: 'Taking part', field: 'field.registration' }
+      ],
+      // The registration link is the owner's real destination; without one there is no Register button, and the
+      // Taking part row says how to come. A question for the organisers is always a link to the Contact page. Once
+      // the event has taken place, the one next step is the events still to come.
+      // The site header's button is the page's one filled action, so these are outlined. One step is a button: Register
+      // while there is a link, else the question; beside Register the question is the quieter route, as in the hero.
+      actions: (e) => [
+        action(e, 'register', { $entry: 'field.destination' }, 'Register for this event', 'secondary', { name: 'Registration link', when: { $entry: 'field.destination' }, unless: { $entry: 'field.past' } }),
+        e.el('ask-either', 'div', { name: 'Ask about this event', unless: { $entry: 'field.past' } as never, styles: { base: { customCss: 'display: contents' } } }, [
+          e.link('ask-route', pageLink('contact'), 'Ask us about this event', 'link', { name: 'Ask about this event', when: { $entry: 'field.destination' } as never, styles: { fontWeight: 650, customCss: TAP_TARGET } } as never),
+          action(e, 'ask', pageLink('contact'), 'Ask us about this event', 'secondary', { name: 'Ask about this event', unless: { $entry: 'field.destination' } })
+        ]),
+        action(e, 'upcoming', EVENTS, 'See upcoming events', 'secondary', { name: 'Upcoming events', when: { $entry: 'field.past' } })
+      ]
+    })
+);
+
+export const GROUP_LAYOUT = collectionLayout(
+  {
+    id: 'community-faith-group',
+    name: 'Group',
+    description: 'A group: the way back to the groups, its title, and beside it who it is for, when and where it meets, what it costs and how to join in a ruled panel with a way to ask; then who leads it, its picture and text, and the other groups. Who leads it hides when no leader is named.',
+    tags: ['group', 'community', 'meeting'],
+    target: 'entry',
+    kind: 'structured'
+  },
+  (b) =>
+    entryPage(b, {
+      neighbours: { newer: 'Another group', older: 'Another group' },
+      back: { label: 'All groups', link: GROUPS },
+      eyebrow: { $entry: 'categories' },
+      factsName: 'Group details',
+      facts: [
+        { label: 'Who it is for', field: 'field.audience' },
+        { label: 'Meets', field: 'field.meets' },
+        { label: 'Where', field: 'field.place' },
+        { label: 'Cost', field: 'field.cost' },
+        { label: 'How to join', field: 'field.howToJoin' }
+      ],
+      // Who leads it is for once a visitor is interested; the opening keeps to what decides coming along.
+      details: { heading: 'Who leads it', when: 'field.leader', facts: [{ label: 'Led by', field: 'field.leader', kind: 'rich' }] },
+      actions: (e) => [action(e, 'ask', pageLink('contact'), 'Ask about this group', 'secondary', { name: 'Ask about this group' })]
+    })
+);
+
+export const GATHERING_LAYOUT = collectionLayout(
+  {
+    id: 'community-faith-gathering',
+    name: 'Regular gathering',
+    description: 'A regular gathering: the way back to the gatherings, its title, and beside it when and where it happens, who it is for and what it costs in a ruled panel with a way to ask; then what to expect, getting in and who to ask first under Before you come, its picture and text, and the other gatherings.',
+    tags: ['gathering', 'visit', 'community', 'schedule'],
+    target: 'entry',
+    kind: 'structured'
+  },
+  (b) =>
+    entryPage(b, {
+      neighbours: { newer: 'Another gathering', older: 'Another gathering' },
+      back: { label: 'All gatherings', link: pageLink('gatherings') },
+      eyebrow: 'Regular gathering',
+      // What decides a visit beside the title; what to expect, access and who to ask under their own heading below.
+      factsName: 'Gathering details',
+      facts: [
+        { label: 'When', field: 'field.schedule' },
+        { label: 'Where', field: 'field.venue' },
+        { label: 'Who it is for', field: 'field.audience' },
+        { label: 'Cost', field: 'field.cost' }
+      ],
+      details: {
+        heading: 'Before you come',
+        facts: [
+          { label: 'What to expect', field: 'field.expect' },
+          { label: 'Getting in', field: 'field.access' },
+          { label: 'Ask first', field: 'field.contact' }
+        ]
+      },
+      actions: (e) => [action(e, 'ask', pageLink('contact'), 'Ask before you come', 'secondary', { name: 'Ask before you come' })]
+    })
+);
+
+/** The events still to come, as the index lists them: from today on, leaving out any the owner has marked as over. */
+const UPCOMING = [
+  { field: 'field.starts', op: 'gte', value: 'today' },
+  { field: 'field.past', op: 'ne', value: true }
+];
+
+/** An event row's parts, for the upcoming list and the past one (`p` keeps their node IDs apart). */
+function eventRow(b: ContentBuilder, p: string, level: 'h2' | 'h3') {
+  return {
+    rail: [
+      b.text(`${p}when`, 'p', { $item: 'field.starts' }, { name: 'Starts', datetime: { $item: 'field.starts' }, when: { $item: 'field.starts' }, styles: { base: { fontWeight: 650, color: tok('color.text') }, ...phoneOrder(ROW.date, true) } }),
+      b.text(`${p}where`, 'p', { $item: 'field.place' }, { name: 'Where', when: { $item: 'field.place' }, styles: { base: { textStyle: tok('text.small'), color: tok('color.muted') }, ...phoneOrder(ROW.place, true) } })
+    ],
+    entry: [
+      b.text(`${p}category`, 'p', { $item: 'categories' }, { name: 'Category', when: { $item: 'categories' }, styles: { base: { textStyle: tok('text.eyebrow'), color: tok('color.brand') }, ...phoneOrder(ROW.label, true) } }),
+      linkedTitle(b, `${p}title`, ROW.title, level),
+      b.text(`${p}summary`, 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted'), maxWidth: tok('container.reading') }, ...phoneOrder(ROW.summary, true) } }),
+      // Each event's own answer to whether to book, as on Home.
+      b.text(`${p}taking-part`, 'p', { $item: 'field.registration' }, { name: 'Taking part', when: { $item: 'field.registration' }, styles: { base: { textStyle: tok('text.small'), fontWeight: 650, color: tok('color.text'), maxWidth: tok('container.reading') }, ...phoneOrder(ROW.closing, true) } })
+    ]
+  };
+}
+
+/**
+ * The Events index: upcoming events, soonest first (the collection's archive settings), as an agenda. Each row's rail
+ * carries the start written out and the place; beside it the category, the linked title, the summary and how to take
+ * part. The finishing time is on the event's own page. While nothing is coming up it says so; under the agenda, the
+ * most recent events that have taken place, so their pages stay reachable.
+ */
+export const EVENTS_LAYOUT = collectionLayout(
+  {
+    id: 'community-faith-events',
+    name: 'Events',
+    description: 'The events index: a line of introduction, then every upcoming event in one ruled list, soonest first, each row with its date, time and place on a rail down the start edge and its category, linked title, summary and how to take part beside them; a sentence while nothing is coming up; then the three most recent past events.',
+    tags: ['events', 'agenda', 'calendar', 'community', 'index'],
+    target: 'archive',
+    kind: 'structured'
+  },
+  (b) => {
+    const upcoming = eventRow(b, '', 'h2');
+    const past = eventRow(b, 'past-', 'h3');
+    // Past by its date, so an event nobody has marked over still reaches this list once its day has gone.
+    const PAST = { collectionId: 'events', where: [{ field: 'field.starts', op: 'lt', value: 'today' }] };
+    const recentInner = b.el('past', 'section', { name: 'Past events', styles: { base: { paddingBlockEnd: tok('space.section'), paddingInline: tok('container.gutter') } } }, [
+      b.el('past-width', 'div', { name: 'Past events width', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', layout: 'stack', gap: tok('space.md') } } }, [
+        // Every kind: a category's archive draws this layout too, and a list cannot ask which category it is on.
+        b.text('past-heading', 'h2', 'Recent events of every kind', { name: 'Heading', styles: { textStyle: tok('text.h3') } }),
+        agendaPanel(b, {
+          prefix: 'past-',
+          name: 'Recent events',
+          source: { $query: { ...PAST, sort: [{ field: 'field.starts', direction: 'desc' }], limit: 3 } },
+          ...past
+        })
+      ])
+    ]);
+    // The section is drawn once while there is any past event, and not at all while there is none.
+    const recent = 'past-once';
+    (b.nodes as Record<string, unknown>)[recent] = { id: recent, kind: 'repeat', name: 'While there are past events', list: { $query: { ...PAST, limit: 1 } }, children: [recentInner] };
+    return [
+      agendaIntro(b, 'Everything coming up, soonest first, at local time where each event is held. Most events need no booking: each one says how to take part.'),
+      emptyNote(b, 'none', { collectionId: 'events', where: UPCOMING }, 'Nothing is planned just now. New dates are added here as soon as they are set; ask us if you would like to hear about them.'),
+      agendaList(b, { name: 'Events', ...upcoming }),
+      recent
+    ];
+  }
+);
+
+/**
+ * The Groups index: every group in one ruled list, the rail carrying when and where it meets, beside it who it is
+ * for, the linked title and the summary; a sentence while there are none; and a closing invitation to ask.
+ */
+export const GROUPS_LAYOUT = collectionLayout(
+  {
+    id: 'community-faith-groups',
+    name: 'Groups',
+    description: 'The groups index: a line of introduction, then every group in one ruled list, each row with when and where it meets on a rail down the start edge and its category, linked title, who it is for and summary beside them, then a closing invitation to ask.',
+    tags: ['groups', 'community', 'index', 'meetings'],
+    target: 'archive',
+    kind: 'structured'
+  },
+  (b) => [
+    agendaIntro(b, 'Small groups that meet through the week. Each one says who it is for, when it meets and how to join; most need no booking.'),
+    emptyNote(b, 'none', { collectionId: 'groups' }, 'No groups are listed just now. Ask us about starting one, or about the weekly gathering.'),
+    agendaList(b, {
+      name: 'Groups',
+      railWidth: '15rem',
+      rail: [
+        b.text('meets', 'p', { $item: 'field.meets' }, { name: 'When it meets', when: { $item: 'field.meets' }, styles: { base: { fontWeight: 650, color: tok('color.text') }, ...phoneOrder(ROW.date, true) } }),
+        b.text('where', 'p', { $item: 'field.place' }, { name: 'Where', when: { $item: 'field.place' }, styles: { base: { textStyle: tok('text.small'), color: tok('color.muted') }, ...phoneOrder(ROW.place, true) } })
+      ],
+      entry: [
+        b.text('category', 'p', { $item: 'categories' }, { name: 'Category', when: { $item: 'categories' }, styles: { base: { textStyle: tok('text.eyebrow'), color: tok('color.brand') }, ...phoneOrder(ROW.label, true) } }),
+        linkedTitle(b, 'title'),
+        b.text('audience', 'p', { $item: 'field.audience' }, { name: 'Who it is for', when: { $item: 'field.audience' }, styles: { base: { textStyle: tok('text.small'), fontWeight: 650, color: tok('color.text') }, ...phoneOrder(ROW.people, true) } }),
+        b.text('summary', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted'), maxWidth: tok('container.reading') }, ...phoneOrder(ROW.summary, true) } })
+      ]
+    }),
+    b.place(
+      'cta.banner',
+      {
+        eyebrow: 'Not sure where to start?',
+        heading: 'Ask us which group fits',
+        lead: 'Tell us a little about yourself, and we will suggest a group, or the Sunday gathering, to try first.',
+        primaryLabel: 'Ask about the groups',
+        primaryLink: pageLink('contact')
+      },
+      { variant: { layout: 'band' } }
+    )
+  ]
+);
+
+export const COMMUNITY_FAITH_COLLECTION_LAYOUTS: CollectionLayout[] = [EVENT_LAYOUT, GROUP_LAYOUT, GATHERING_LAYOUT, EVENTS_LAYOUT, GROUPS_LAYOUT];

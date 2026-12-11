@@ -1,0 +1,266 @@
+{
+	"long-output": {
+		"props": {
+			"outputMaxHeight": 16,
+			"output": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Weekly status update",
+							"strong": true
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Item 1: the team closed another set of tasks, moved two dates and asked for review on the next batch. Everything is listed on the board with its owner and due date."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Item 2: the team closed another set of tasks, moved two dates and asked for review on the next batch. Everything is listed on the board with its owner and due date."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Item 3: the team closed another set of tasks, moved two dates and asked for review on the next batch. Everything is listed on the board with its owner and due date."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Item 4: the team closed another set of tasks, moved two dates and asked for review on the next batch. Everything is listed on the board with its owner and due date."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Item 5: the team closed another set of tasks, moved two dates and asked for review on the next batch. Everything is listed on the board with its owner and due date."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Item 6: the team closed another set of tasks, moved two dates and asked for review on the next batch. Everything is listed on the board with its owner and due date."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Item 7: the team closed another set of tasks, moved two dates and asked for review on the next batch. Everything is listed on the board with its owner and due date."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Item 8: the team closed another set of tasks, moved two dates and asked for review on the next batch. Everything is listed on the board with its owner and due date."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Item 9: the team closed another set of tasks, moved two dates and asked for review on the next batch. Everything is listed on the board with its owner and due date."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Item 10: the team closed another set of tasks, moved two dates and asked for review on the next batch. Everything is listed on the board with its owner and due date."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A follow-up number 1 that is waiting on a decision."
+							}
+						],
+						[
+							{
+								"text": "A follow-up number 2 that is waiting on a decision."
+							}
+						],
+						[
+							{
+								"text": "A follow-up number 3 that is waiting on a decision."
+							}
+						],
+						[
+							{
+								"text": "A follow-up number 4 that is waiting on a decision."
+							}
+						],
+						[
+							{
+								"text": "A follow-up number 5 that is waiting on a decision."
+							}
+						],
+						[
+							{
+								"text": "A follow-up number 6 that is waiting on a decision."
+							}
+						]
+					]
+				}
+			],
+			"moreLabel": "Read the full example",
+			"moreLink": {
+				"type": "url",
+				"target": "https://example.com/examples/status"
+			},
+			"note": "The output above is cut short here. The full example has every item."
+		}
+	},
+	"tone-muted-stacked": {
+		"props": {},
+		"variants": {
+			"tone": "muted",
+			"layout": "stacked"
+		}
+	},
+	"inverse": {
+		"props": {
+			"eyebrow": "How it works",
+			"moreLabel": "Read the full example",
+			"moreLink": {
+				"type": "url",
+				"target": "https://example.com/examples/status"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-input": {
+		"props": {
+			"input": "Turn these notes into a status update for the team, keeping it under two hundred words and leading with what is blocked.\n\nFixed the export bug that dropped the last row of any file with more than 10,000 lines. Invoices page ships Tuesday, pending sign-off from finance. Onboarding still needs a design review before we can start on the empty states, and the review has been waiting since the 3rd.\n\nhttps://example.com/projects/onboarding/reviews/2024-06-03-empty-states-and-first-run-experience-with-a-very-long-unbroken-address-segment",
+			"output": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Blocked: onboarding is waiting on a design review that was requested on the 3rd."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Done: the export bug that dropped the last row of large files is fixed."
+						}
+					]
+				}
+			]
+		}
+	},
+	"unbroken-output": {
+		"props": {
+			"output": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "ExampleCliDeploymentManifestWithAnExtremelyLongUnbrokenIdentifierThatKeepsGoingAndGoingWithoutAnySpaceAtAll_v2_final_FINAL_use_this_one.yaml"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A normal paragraph follows it."
+						}
+					]
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"input": "",
+			"output": [],
+			"provenance": "",
+			"exampleLabel": "",
+			"inputLabel": "",
+			"outputLabel": ""
+		}
+	},
+	"no-provenance": {
+		"props": {
+			"provenance": ""
+		}
+	},
+	"with-eyebrow-note": {
+		"props": {
+			"eyebrow": "Sample result",
+			"note": "Inputs and outputs shown here are examples. The tasks and names are made up."
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "كيف يعمل",
+			"heading": "من ملاحظات سريعة إلى تحديث للحالة",
+			"lead": "مثال واحد لترى شكل النتيجة قبل أن تجرّب.",
+			"exampleLabel": "مثال",
+			"provenance": "مثال ثابت كُتب يدويًا. ليس نتيجة حيّة.",
+			"inputLabel": "المدخل",
+			"input": "حوّل هذه الملاحظات إلى تحديث للحالة.\n\nأُصلح خطأ التصدير. تُطلق صفحة الفواتير يوم الثلاثاء.",
+			"outputLabel": "المخرج",
+			"output": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "تحديث الحالة",
+							"strong": true
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "تم: إصلاح خطأ التصدير."
+							}
+						],
+						[
+							{
+								"text": "التالي: إطلاق صفحة الفواتير يوم الثلاثاء."
+							}
+						]
+					]
+				}
+			]
+		}
+	}
+}

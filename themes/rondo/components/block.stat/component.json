@@ -1,0 +1,207 @@
+{
+	"componentId": "block.stat",
+	"contractVersion": 1,
+	"name": "Stat card",
+	"description": "One large figure with an optional unit, a short label and a footnote for its source or date. A block: it goes inside a column, a grid cell or a component’s slot.",
+	"category": "social-proof",
+	"tags": [
+		"stat",
+		"statistic",
+		"number",
+		"figure",
+		"metric",
+		"result",
+		"fact",
+		"card",
+		"block"
+	],
+	"icon": "chart-no-axes-column",
+	"properties": {
+		"value": {
+			"type": "string",
+			"label": "Value",
+			"default": "6–10",
+			"sampleDefault": true
+		},
+		"unit": {
+			"type": "string",
+			"label": "Unit",
+			"default": "weeks"
+		},
+		"label": {
+			"type": "string",
+			"label": "Label",
+			"default": "Sample figure: first call to launch",
+			"sampleDefault": true
+		},
+		"footnote": {
+			"type": "string",
+			"label": "Footnote",
+			"default": "Illustrative only. Replace it with a timeline you can stand behind.",
+			"multiline": true,
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"value",
+		"unit",
+		"label",
+		"footnote"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "div",
+			"children": [
+				{
+					"kind": "element",
+					"id": "figure",
+					"tag": "dl",
+					"children": [
+						{
+							"kind": "element",
+							"id": "label",
+							"tag": "dt",
+							"children": [
+								{
+									"kind": "text",
+									"id": "md-label",
+									"tag": "span",
+									"text": {
+										"$prop": "label"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-value-row",
+							"tag": "dd",
+							"children": [
+								{
+									"kind": "text",
+									"id": "value",
+									"tag": "span",
+									"text": {
+										"$prop": "value"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "unit",
+									"tag": "span",
+									"text": {
+										"$prop": "unit"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "footnote",
+					"tag": "p",
+					"text": {
+						"$prop": "footnote"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Card",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"translateX",
+				"translateY",
+				"scale",
+				"transition",
+				"transitionDuration",
+				"transitionEasing",
+				"gap",
+				"maxWidth"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Figure and label",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Value",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"unit": {
+			"nodeId": "unit",
+			"label": "Unit",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"footnote": {
+			"nodeId": "footnote",
+			"label": "Footnote",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Card"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A studio’s turnaround for a small identity",
+			"props": {
+				"value": "3",
+				"unit": "weeks",
+				"label": "Sample figure: logo and type, brief to files",
+				"footnote": "Illustrative only. State the time you quote clients."
+			}
+		}
+	],
+	"insertAs": "element"
+}

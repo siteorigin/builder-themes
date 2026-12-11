@@ -1,0 +1,220 @@
+{
+	"lead-group": {
+		"props": {
+			"count": 6
+		},
+		"variants": {
+			"layout": "lead"
+		}
+	},
+	"lead-nine": {
+		"props": {
+			"count": 9
+		},
+		"variants": {
+			"layout": "lead"
+		}
+	},
+	"lead-three": {
+		"props": {
+			"count": 3
+		},
+		"variants": {
+			"layout": "lead"
+		}
+	},
+	"lead-two": {
+		"props": {
+			"count": 2
+		},
+		"variants": {
+			"layout": "lead"
+		}
+	},
+	"lead-one": {
+		"props": {
+			"count": 1
+		},
+		"variants": {
+			"layout": "lead"
+		}
+	},
+	"lead-no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"count": 6
+		},
+		"variants": {
+			"layout": "lead"
+		}
+	},
+	"lead-dark": {
+		"props": {
+			"count": 6
+		},
+		"variants": {
+			"layout": "lead",
+			"tone": "inverse"
+		}
+	},
+	"lead-soft": {
+		"props": {
+			"count": 6,
+			"lead": "One long story and the rest of this week, newest first."
+		},
+		"variants": {
+			"layout": "lead",
+			"tone": "muted"
+		}
+	},
+	"rows-feed": {
+		"props": {
+			"count": 6
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"rows-no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"count": 5
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"rows-soft-read-more": {
+		"props": {
+			"count": 4,
+			"showReadMore": true,
+			"readMoreLabel": "Read the story"
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "muted"
+		}
+	},
+	"rows-long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"count": 4
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"rows-options-off": {
+		"props": {
+			"count": 5,
+			"showExcerpt": false,
+			"showDate": false,
+			"showAuthor": false,
+			"showCategories": false
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"rows-one": {
+		"props": {
+			"count": 1
+		},
+		"variants": {
+			"layout": "rows"
+		}
+	},
+	"rows-square": {
+		"props": {
+			"heading": "Earlier episodes",
+			"count": 5,
+			"showAuthor": false
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "muted",
+			"thumbnail": "square"
+		}
+	},
+	"ledger-archive": {
+		"props": {
+			"eyebrow": "Useful on Fridays",
+			"heading": "Every edition",
+			"count": 9
+		},
+		"variants": {
+			"layout": "ledger"
+		}
+	},
+	"ledger-dark": {
+		"props": {
+			"count": 5
+		},
+		"variants": {
+			"layout": "ledger",
+			"tone": "inverse"
+		}
+	},
+	"grid-three": {
+		"props": {
+			"count": 6
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
+	"grid-two": {
+		"props": {
+			"columns": "2",
+			"count": 4
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
+	"grid-three-read-more": {
+		"props": {
+			"count": 3,
+			"showReadMore": true
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
+	"text-headlines": {
+		"props": {
+			"count": 9
+		},
+		"variants": {
+			"layout": "text"
+		}
+	},
+	"text-no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"count": 6
+		},
+		"variants": {
+			"layout": "text"
+		}
+	},
+	"empty-section": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"filtered": {
+		"props": {
+			"collection": "articles",
+			"category": "places",
+			"tag": "",
+			"count": 3
+		}
+	}
+}

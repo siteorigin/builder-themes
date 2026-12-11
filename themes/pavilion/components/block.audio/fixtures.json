@@ -1,0 +1,134 @@
+{
+	"plain": {
+		"props": {
+			"title": "Welcome to the autumn programme",
+			"artist": "Recorded in the hall, October",
+			"audio": {
+				"url": "https://media.example.com/welcome.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome, everyone. This is the sound of our first morning together, with the coordinators describing the week ahead."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The full text is here so that nobody has to listen to follow it."
+						}
+					]
+				}
+			]
+		}
+	},
+	"card": {
+		"variants": {
+			"tone": "card"
+		},
+		"props": {
+			"title": "Welcome to the autumn programme",
+			"artist": "Recorded in the hall, October",
+			"audio": {
+				"url": "https://media.example.com/welcome.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome, everyone. This is the sound of our first morning together, with the coordinators describing the week ahead."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The full text is here so that nobody has to listen to follow it."
+						}
+					]
+				}
+			],
+			"transcriptLabel": "Read the transcript",
+			"showDownload": true,
+			"downloadLabel": "Download the recording"
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"title": "Welcome to the autumn programme",
+			"artist": "Recorded in the hall, October",
+			"audio": {
+				"url": "https://media.example.com/welcome.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome, everyone. This is the sound of our first morning together, with the coordinators describing the week ahead."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The full text is here so that nobody has to listen to follow it."
+						}
+					]
+				}
+			],
+			"showDownload": true
+		}
+	},
+	"title-only": {
+		"variants": {
+			"tone": "card"
+		},
+		"props": {
+			"title": "Recording to follow",
+			"artist": "We will add it after the first session"
+		}
+	},
+	"long-copy": {
+		"variants": {
+			"tone": "card"
+		},
+		"props": {
+			"title": "A much longer title that runs over two or three lines on a phone, to show how the frame holds it without cutting a word",
+			"artist": "A much longer title that runs over two or three lines on a phone, to show how the frame holds it without cutting a word",
+			"audio": {
+				"url": "https://media.example.com/welcome.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+						}
+					]
+				}
+			],
+			"showDownload": true
+		}
+	},
+	"empty-in-edit": {}
+}

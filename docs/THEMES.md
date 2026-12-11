@@ -50,3 +50,42 @@ Published, MIT-0, and one of the two releases committed to the Builder for its t
     rule over a small-print row.
   - `block`: compact cards and lists for columns and slots, on the same hairlines.
   - `shop`: product cards on one picture ratio, details in a gallery-beside-options split.
+
+## Broadsheet (`broadsheet`)
+
+Published, MIT-0. Brief and the author's decisions: `themes/broadsheet/BRIEF.md`, `themes/broadsheet/REVIEW.md`.
+
+- **Audience:** sites whose product is writing: an essay quarterly, a one-writer weekly newsletter, a small research
+  group; its kits are The Lantern Review (the default), Fieldnotes and Harbour Policy Lab.
+- **Mood:** edited and upright, ink on paper. Editorial pushed further than Foundation: headlines lead every section,
+  bylines and datelines held close under them, almost no containers, flat (one faint shadow, on the desktop dropdown).
+- **Fonts:** Newsreader (optical sizes) for headlines and text; Libre Franklin in tracked capitals for every label.
+- **Colour:** cool off-white paper, cool ink, one masthead red for kickers, the current section and one mark at a time
+  (a label that repeats is grey); an ink dark ground for the footer and the Late edition variation.
+- **Surface model:** space first, then vertical column rules in the gutter between columns of text, a little nearer
+  the text before them; horizontal hairlines only under the masthead navigation, in tables and between the rows of
+  lists that open; no cards, no heavy rules; square buttons; pictures whole on a mat with a caption line under it; no
+  motion. A few drawn sample pictures ship: the Review's shop and its issue covers.
+- **Moves by family:**
+  - `shell`: a two-tier masthead with the nameplate on its own line and the current section underlined in red; a dark
+    colophon footer as reference matter on the grid, its columns headed, ending on a small-print row.
+  - `hero`: a centred statement; a lead headline with standfirst and byline; a lead story in equal columns with a
+    square picture; a centred title over the shot as a captioned plate.
+  - `intro`: a section front: kicker, title, italic standfirst.
+  - `features` and `content`: numbered text columns parted by rules; a labelled lead story beside its picture over two
+    columns of briefs; dispatches with a grey department and a headline beside their text; an article on the reading
+    measure with a drop cap, its heading centred over it; steps in ruled columns under small grey numbers; steps that
+    open, parted by hairlines, beside a large picture; a picture beside a heading and checked points.
+  - `tabs`, `stats`, `testimonials`, `team`: centred section tabs marked by the masthead's red line; large serif
+    figures in ruled columns; letters to the editor in ruled columns or one column; a staff box.
+  - `pricing`, `data`, `faq`: plans in ruled columns of one width (or square frames), red capitals on the recommended
+    one; a comparison table under a full-ink line; a rate list with its prices on one edge; plain tables; questions
+    parted by hairlines with no mark before them.
+  - `blog`, `media`: Home as a magazine's front page (the lead essay beside the editor's note, the essays, the current
+    issue's cover beside its contents); a blog page as one grid, newest first, the department over each headline and
+    the writer under its standfirst; an index of rows with a dateline column; galleries and carousels showing every
+    picture whole on its mat; players that load only on a click.
+  - `cta`, `contact`, `site`, `layout`, `block`: a ruleless notice split headline-and-action; a contact page of desks
+    over a form on a softer ground; search results as an index; splits with a title rail; sidebars without boxes.
+  - `shop`: a bookshop read top to bottom on one edge: the heading, the shelves as a row of capitals (the current one
+    red and underlined), then the covers at 4:5; product details opening with the book's facts.

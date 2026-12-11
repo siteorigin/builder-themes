@@ -1,0 +1,625 @@
+<script>
+	/**
+	 * Install hero, for a developer tool: an eyebrow, a heading, supporting copy, then a short note (what the tool
+	 * needs, or that the commands are examples) over the install command in one mono bar with a Copy button, and up to
+	 * two actions. Several commands (a package manager each, or an operating system)
+	 * become a row of tabs over one bar; with one there are no tabs. Beside the copy (below it when centred) an interface
+	 * frame shows what the tool prints, as real text in a terminal panel, or else an optional picture of the product.
+	 *
+	 * The command is always real, selectable text. The Copy button exists only where the browser can copy (the
+	 * Clipboard API, or the textarea fallback), appears after the page's script has run, and says "Copied" only when
+	 * the copy actually happened: when it did not, the command is selected for the visitor to copy by hand instead, and
+	 * a line under the bar says so (the not-copied message, announced each time).
+	 * Tabs follow the WAI-ARIA pattern; a closed tab's panel takes so-state-off, so without scripts every command
+	 * shows, each under its label.
+	 */
+	import { onDestroy, tick } from 'svelte';
+	import { activeItem, has, itemKey, tabKey } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		eyebrow = 'Command line',
+		heading = 'Manage team tasks from your terminal',
+		headingLevel = 'h1',
+		lead = 'Add, assign and review tasks from the command line, next to the code they belong to.',
+		primaryLabel = '',
+		primaryLink = null,
+		secondaryLabel = '',
+		secondaryLink = null,
+		commands = [],
+		copyLabel = 'Copy',
+		copiedLabel = 'Copied',
+		copyFailedLabel = 'Not copied: the command is selected, copy it by hand',
+		note = 'Requires Node.js 20 or later.',
+		output = '',
+		image = { src: null, alt: '' },
+		frameTitle = '',
+		caption = '',
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_o = undefined,
+		so_oi = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		so_eager = false,
+		class: className = ''
+	} = $props();
+
+	const uid = $props.id();
+	const shown = $derived((commands ?? []).filter((c) => has(c.command)));
+	const several = $derived(shown.length > 1);
+	const hasOutput = $derived(has(output));
+	const hasImage = $derived(has(image));
+	const hasFigure = $derived(hasOutput || hasImage);
+
+	/** The tab the visitor chose; until then (or once it is removed) the first is open. */
+	let chosen = $state(null);
+	const open = $derived(activeItem(shown, chosen, 0));
+	const tabId = (c) => `${uid}-tab-${itemKey(c.id)}`;
+	const panelId = (c) => `${uid}-panel-${itemKey(c.id)}`;
+	const tabLabel = (c, i) => (has(c.label) ? c.label : `Command ${i + 1}`);
+
+	// Copying is offered only where it can work; the server and a page without scripts show no button.
+	let canCopy = $state(false);
+	let copiedId = $state(null);
+	let failedId = $state(null);
+	/** A refusal is about the open command only: choosing another tab leaves it behind. */
+	const refused = $derived(failedId !== null && failedId === open);
+	let timer;
+	$effect(() => {
+		canCopy = typeof navigator !== 'undefined' && (!!navigator.clipboard?.writeText || !!document.queryCommandSupported?.('copy'));
+	});
+	onDestroy(() => clearTimeout(timer));
+
+	/** Copies `text`; true only when the browser says it did. */
+	async function write(text) {
+		try {
+			if (navigator.clipboard?.writeText) {
+				await navigator.clipboard.writeText(text);
+				return true;
+			}
+		} catch {
+			// Refused (a frame without permission, an insecure page): fall through to the textarea.
+		}
+		const was = document.activeElement;
+		const area = document.createElement('textarea');
+		try {
+			area.value = text;
+			area.setAttribute('readonly', '');
+			area.style.cssText = 'position:fixed;inset-block-start:0;inset-inline-start:0;opacity:0;pointer-events:none';
+			document.body.append(area);
+			area.select();
+			return document.execCommand('copy');
+		} catch {
+			return false;
+		} finally {
+			// The textarea took focus to be selected: it goes, and focus goes back to the control that asked.
+			area.remove();
+			if (was instanceof HTMLElement) was.focus({ preventScroll: true });
+		}
+	}
+
+	/** Each press is a request; only the latest, on the tab still open, may speak or select. */
+	let request = 0;
+	const current = (n, c) => n === request && open === c.id;
+
+	async function copy(event, c) {
+		const code = event.currentTarget.closest('[data-install-panel]')?.querySelector('[data-install-command]');
+		const n = ++request;
+		const done = await write(c.command);
+		if (!current(n, c)) return;
+		if (done) {
+			copiedId = c.id;
+			failedId = null;
+			clearTimeout(timer);
+			timer = setTimeout(() => (copiedId = null), 2200);
+		} else if (code) {
+			// Nothing was copied, so nothing is claimed: the command is selected for the visitor to copy.
+			// The message is cleared first, so a second refusal is announced again.
+			copiedId = null;
+			failedId = null;
+			await tick();
+			if (!current(n, c)) return;
+			getSelection()?.selectAllChildren(code);
+			failedId = c.id;
+		}
+	}
+</script>
+
+<section
+	class={[
+		'install',
+		'so-section',
+		`install--tone-${variant_tone}`,
+		`install--layout-${variant_layout}`,
+		hasFigure && 'install--has-figure',
+		so_o?.root,
+		className
+	]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<div class={['install__container', so_o?.container]}>
+		<div class={['install__content', so_o?.content]}>
+			{#if has(eyebrow) || has(heading) || has(lead)}
+				<div class={['install__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['install__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['install__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['install__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+
+			{#if shown.length || has(note)}
+				<div class={['install__try', so_o?.install]}>
+					{#if has(note)}<p data-so-text={so_text?.('note')} class={['install__note', so_o?.note]}>{note}</p>{/if}
+					{#if shown.length}
+						<div class={['install__terminal', several && 'install__terminal--tabs', so_o?.terminal]}>
+							{#if several}
+								<div class={['install__tabs', 'so-tablist', so_o?.tabs]} role="tablist" aria-label={has(heading) ? heading : 'Install'}>
+									{#each commands as c, i (c.id)}
+										{#if has(c.command)}
+											<SoLink
+												appearance="plain"
+												so_control
+												class={['install__tab', so_o?.tab, so_oi?.[c.id]?.tab]}
+												role="tab"
+												id={tabId(c)}
+												aria-selected={open === c.id}
+												aria-controls={panelId(c)}
+												tabindex={open === c.id ? 0 : -1}
+												onclick={() => (chosen = c.id)}
+												onkeydown={tabKey}
+											>{tabLabel(c, i)}</SoLink>
+										{/if}
+									{/each}
+								</div>
+							{/if}
+							{#each commands as c, i (c.id)}
+								{#if has(c.command)}
+									<!-- data-tab-label names the panel where every panel shows at once (in print, and without scripts). -->
+									<div
+										class={['install__panel', so_o?.panel, so_oi?.[c.id]?.panel, several && open !== c.id && 'so-state-off']}
+										id={panelId(c)}
+										role={several ? 'tabpanel' : undefined}
+										aria-labelledby={several ? tabId(c) : undefined}
+										tabindex={several ? 0 : undefined}
+										data-tab-label={several ? tabLabel(c, i) : undefined}
+										data-install-panel
+									>
+										<!-- dir="ltr": a command is written left to right on a right-to-left page too. -->
+										<code dir="ltr" data-install-command data-so-text={so_text?.('commands.command', c.id)} class={['install__command', so_o?.command, so_oi?.[c.id]?.command]}>{c.command}</code>
+										{#if canCopy}
+											<button type="button" class={['install__copy', copiedId === c.id && 'install__copy--done', so_o?.copy]} onclick={(e) => copy(e, c)}>
+												{#if copiedId === c.id}<SoIcon name="check" class="install__copy-icon" />{/if}
+												<span>{copiedId === c.id && has(copiedLabel) ? copiedLabel : has(copyLabel) ? copyLabel : 'Copy'}</span>
+											</button>
+										{/if}
+									</div>
+								{/if}
+							{/each}
+							<!-- The status line: hidden while it only confirms a copy (the button says so), shown when a copy was refused. -->
+							<span class={[refused && has(copyFailedLabel) ? 'install__status' : 'so-visually-hidden']} role="status" aria-live="polite">{copiedId && has(copiedLabel) ? copiedLabel : refused && has(copyFailedLabel) ? copyFailedLabel : ''}</span>
+						</div>
+					{/if}
+				</div>
+			{/if}
+
+			{#if has(primaryLabel) || has(secondaryLabel)}
+				<div class={['install__actions', so_o?.actions]}>
+					{#if has(primaryLabel)}
+						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['install__action', so_o?.action]}>{primaryLabel}</SoLink>
+					{/if}
+					{#if has(secondaryLabel)}
+						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['install__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+					{/if}
+				</div>
+			{/if}
+		</div>
+
+		{#if hasFigure}
+			<figure class={['install__figure', so_o?.figure]}>
+				<div class={['install__frame', 'so-surface', so_o?.frame]}>
+					{#if has(frameTitle)}<p data-so-text={so_text?.('frameTitle')} class={['install__frame-title', so_o?.frameTitle]}>{frameTitle}</p>{/if}
+					{#if hasOutput}
+						<!-- Output reads left to right whatever the page's direction. A line wider than the panel scrolls inside
+						     it, so the panel is focusable and named for the keyboard. -->
+						<div class="install__screen" dir="ltr" role="region" aria-label={has(frameTitle) ? frameTitle : 'Terminal output'} tabindex="0">
+							<pre class="install__pre"><code data-so-text={so_text?.('output')} class={['install__output', so_o?.output]}>{output}</code></pre>
+						</div>
+					{:else}
+						<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" class={['install__media', so_o?.media]} />
+					{/if}
+				</div>
+				{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['install__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+			</figure>
+		{/if}
+	</div>
+</section>
+
+<style>
+	/* The tone paints the ground; the terminal bar is dark on every tone, with its own edge so it never vanishes. */
+	:where(.install--tone-default) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	:where(.install--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+	}
+	:where(.install--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+
+	/* The top inset is the screenshot hero's, so every hero's eyebrow starts at the same height. */
+	.install {
+		padding-block-start: min(var(--so-space-section), var(--so-space-3xl));
+		padding-block-end: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+	}
+
+	/* The copy's share of twelve columns beside the picture, from desktop up (a split, docs/SVELTE.md). */
+	.install__container {
+		--install-split: 6;
+		display: flex;
+		flex-direction: column;
+		row-gap: var(--so-space-xl);
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+	@media (min-width: 1024px) {
+		:where(.install--has-figure:not(.install--layout-centered)) .install__container {
+			--install-columns: max(2, var(--so-grid-columns));
+			--install-span: round(max(1, min(var(--install-columns) - 1, var(--install-columns) * var(--install-split) / 12)), 1);
+			--install-line: calc(var(--install-span) + 1);
+			display: grid;
+			grid-template-columns: repeat(var(--install-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: center;
+		}
+		:where(.install--has-figure:not(.install--layout-centered)) .install__content {
+			grid-row: 1;
+			grid-column: 1 / var(--install-line);
+		}
+		:where(.install--has-figure:not(.install--layout-centered)) .install__figure {
+			grid-row: 1;
+			grid-column: var(--install-line) / -1;
+		}
+	}
+
+	.install__content {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+		min-width: 0;
+	}
+	/* Without a picture the copy keeps a reading width instead of spanning an empty half. */
+	:where(.install:not(.install--has-figure)) .install__content {
+		max-width: 48rem;
+	}
+	:where(.install--layout-centered) .install__content {
+		align-items: center;
+		max-width: 48rem;
+		margin-inline: auto;
+		text-align: center;
+	}
+
+	.install__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+	}
+	:where(.install--layout-centered) .install__intro {
+		align-items: center;
+	}
+
+	.install__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+		color: var(--so-color-muted);
+	}
+	:where(.install--tone-inverse) .install__eyebrow {
+		color: var(--so-color-accent);
+	}
+
+	.install__heading {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform);
+		max-width: 16em;
+	}
+
+	.install__lead {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--so-color-muted);
+		max-width: 34em;
+	}
+	:where(.install--tone-inverse) .install__lead {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
+	}
+
+	/* The note and its command: one group, close together. The note (what it needs, what it is) is read first. */
+	.install__try {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		width: 100%;
+		min-width: 0;
+	}
+	/* Alone, the bar keeps a command's measure; above the sample output (stacked, before desktop) it takes the output's
+	   width, so the two dark blocks share one edge. */
+	:where(.install:not(.install--has-figure)) .install__try {
+		max-width: 40rem;
+	}
+	:where(.install--layout-centered) .install__try {
+		align-items: center;
+	}
+
+	/* A terminal bar: always the inverse ground. Its own ink variables keep the tab bars and focus rings light. */
+	.install__terminal {
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--install-edge: color-mix(in srgb, var(--so-color-on-inverse) 16%, var(--so-color-inverse));
+		width: 100%;
+		min-width: 0;
+		overflow: clip;
+		border: 1px solid var(--install-edge);
+		border-radius: var(--so-radius-lg);
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		text-align: start;
+	}
+	:where(.install--tone-inverse) .install__terminal {
+		background: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
+		--install-edge: color-mix(in srgb, var(--so-color-on-inverse) 24%, var(--so-color-inverse));
+	}
+
+	.install__tabs {
+		display: flex;
+		flex-wrap: wrap;
+		padding-inline: var(--so-space-xs);
+		border-block-end: 1px solid var(--install-edge);
+		background: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
+	}
+	/* SoLink draws the tab, so its class is reached through :global() from the bar's own scoped element. */
+	:where(.install__tabs) :global(.install__tab) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 44px;
+		min-height: 44px;
+		font-family: var(--so-font-mono, ui-monospace, monospace);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		color: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
+	}
+
+	.install__panel {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--so-space-sm);
+		padding-block: var(--so-space-xs);
+		padding-inline-start: var(--so-space-md);
+		padding-inline-end: var(--so-space-xs);
+	}
+	/* A tab panel takes focus (its command is plain text), ringed inside the dark bar in the bar's own ink. */
+	.install__panel:where(:focus-visible) {
+		outline: 2px solid var(--so-color-on-inverse);
+		outline-offset: -4px;
+		border-radius: var(--so-radius-md);
+	}
+
+	/* Wraps rather than scrolls: a long command stays readable on a phone, and selecting it is unaffected. */
+	/* Grows from a modest basis, so a command that wraps keeps Copy beside it rather than pushing it to a row of its own. */
+	.install__command {
+		flex: 1 1 12rem;
+		min-width: 0;
+		padding-block: var(--so-space-xs);
+		font-family: var(--so-font-mono, ui-monospace, monospace);
+		font-size: var(--so-text-small-size);
+		line-height: 1.55;
+		letter-spacing: var(--so-text-small-tracking);
+		white-space: pre-wrap;
+		overflow-wrap: anywhere;
+		/* No ligatures, so a flag such as --dry-run keeps both of its hyphens. */
+		font-variant-ligatures: none;
+	}
+	@media (min-width: 768px) {
+		.install__command {
+			font-size: var(--so-text-body-size);
+		}
+	}
+
+	.install__copy {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		gap: var(--so-space-xs);
+		min-width: 44px;
+		min-height: 44px;
+		margin-inline-start: auto;
+		padding-inline: var(--so-space-md);
+		border: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 45%, transparent);
+		border-radius: var(--so-radius-sm);
+		background: transparent;
+		color: var(--so-color-on-inverse);
+		font-family: var(--so-font-mono, ui-monospace, monospace);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		cursor: pointer;
+		transition: background-color 150ms cubic-bezier(0.2, 0, 0, 1), border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	@media (hover: hover) {
+		.install__copy:where(:hover) {
+			border-color: color-mix(in srgb, var(--so-color-on-inverse) 60%, transparent);
+			background: color-mix(in srgb, var(--so-color-on-inverse) 10%, transparent);
+		}
+	}
+	/* Ringed inside its own edge in the terminal's ink: the terminal is dark on any ground, and clips what runs past it. */
+	.install__copy:where(:focus-visible) {
+		outline: 2px solid var(--so-color-on-inverse);
+		outline-offset: -4px;
+	}
+	.install__copy:where(.install__copy--done) {
+		border-color: color-mix(in srgb, var(--so-color-accent) 70%, transparent);
+		color: var(--so-color-accent);
+	}
+	/* Without scripts the button is never drawn, but keep an unstyled one from showing in print. */
+	@media print {
+		.install__copy {
+			display: none;
+		}
+	}
+
+	/* On a phone, with tabs, Copy sits at the end of the tab row (the tabs leave it room), so the command keeps its line
+	   and the output starts a row sooner. Each panel's own button: only the open panel's shows. */
+	@media (max-width: 479.98px) {
+		.install__terminal:where(.install__terminal--tabs) {
+			position: relative;
+		}
+		:where(.install__terminal--tabs) .install__tabs {
+			padding-inline-end: calc(var(--so-space-xl) * 3.5); /* room for Copy and its "Copied" state */
+		}
+		:where(.install__terminal--tabs) .install__copy {
+			position: absolute;
+			inset-block-start: 0;
+			inset-inline-end: 0;
+			min-height: 44px;
+			border: 0;
+			border-inline-start: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 45%, transparent); /* the button's own edge, at 3:1 on the bar */
+			border-radius: 0;
+		}
+	}
+
+	/* A refused copy, said under the bar on the terminal's own ground. */
+	.install__status {
+		display: block;
+		padding: var(--so-space-xs) var(--so-space-md);
+		border-block-start: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 16%, transparent);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+
+	.install__note {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	:where(.install--tone-inverse) .install__note {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
+	}
+
+	.install__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-sm);
+	}
+	:where(.install--layout-centered) .install__actions {
+		justify-content: center;
+	}
+	/* On a phone each action is the row's width, as in the theme's other heroes. */
+	@media (max-width: 479px) {
+		.install__actions {
+			flex-direction: column;
+			align-items: stretch;
+		}
+		:where(.install__actions) :global(.install__action) {
+			width: 100%;
+		}
+	}
+
+	/* The picture's frame: a hairline, a title bar in mono (no dots), the picture cropped from its top corner. */
+	.install__figure {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		min-width: 0;
+	}
+	.install__frame {
+		overflow: clip;
+		border: 1px solid var(--so-color-border);
+		border-radius: var(--so-radius-lg);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+		box-shadow: var(--so-shadow-md);
+	}
+	.install__frame-title {
+		padding: var(--so-space-xs) var(--so-space-md);
+		border-block-end: 1px solid var(--so-color-border);
+		background: var(--so-color-surface-alt);
+		font-family: var(--so-font-mono, ui-monospace, monospace);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	:where(.install__frame) :global(.install__media) {
+		width: 100%;
+		border: 0;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		object-position: top left;
+	}
+	/* The terminal panel: the code surface's ground and ink, under the frame's light title bar. Its type fits a
+	   40-column line (a terminal sample's width) to the panel, between small and body size, so a phone keeps every
+	   column of a table at a readable size; a longer line scrolls inside the panel. */
+	.install__screen {
+		container-type: inline-size;
+		overflow-x: auto;
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		text-align: start;
+	}
+	.install__screen:where(:focus-visible) {
+		outline: 2px solid var(--so-color-on-inverse);
+		outline-offset: -2px;
+	}
+	.install__pre {
+		margin: 0;
+		padding: var(--so-space-md);
+		font-family: var(--so-font-mono, ui-monospace, monospace);
+		font-size: clamp(calc(var(--so-text-small-size) * 0.93), (100cqi - 2 * var(--so-space-md)) / 24, var(--so-text-body-size));
+		line-height: 1.6;
+		white-space: pre;
+		tab-size: 4;
+	}
+	.install__output {
+		font: inherit;
+		font-variant-ligatures: none;
+	}
+	.install__caption {
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		color: var(--so-color-muted);
+	}
+	:where(.install--tone-inverse) .install__caption {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
+	}
+	:where(.install--layout-centered) .install__figure {
+		width: 100%;
+		max-width: 64rem;
+		margin-inline: auto;
+	}
+</style>

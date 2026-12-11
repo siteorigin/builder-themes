@@ -1,0 +1,507 @@
+{
+	"componentId": "routes.audience",
+	"contractVersion": 1,
+	"name": "Audience routes",
+	"description": "Two to four routes for different visitors (families, volunteers, supporters), set in one ruled panel: a label for who it is for, a title, one sentence and an arrow. Each route is a single link. The Week layout lists up to seven regular routes as a timetable, each row led by its day and time.",
+	"category": "content",
+	"tags": [
+		"routes",
+		"audience",
+		"audiences",
+		"paths",
+		"who is it for",
+		"next steps",
+		"get involved",
+		"navigation",
+		"start here"
+	],
+	"icon": "route",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Find your way in",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Choose the route that fits you. Each one says what happens next.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Routes",
+			"itemLabel": "Route",
+			"min": 2,
+			"max": 7,
+			"titleField": "title",
+			"sampleDefault": true,
+			"fields": {
+				"audience": {
+					"type": "string",
+					"label": "Who it is for",
+					"default": "For everyone",
+					"sampleDefault": true
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Take part",
+					"sampleDefault": true
+				},
+				"day": {
+					"type": "string",
+					"label": "Day",
+					"default": "",
+					"description": "Optional: the day or days it happens, such as Tuesdays or First and third Mondays. The Week layout leads each row with it; the others show it before the time."
+				},
+				"schedule": {
+					"type": "string",
+					"label": "When it runs",
+					"default": "",
+					"description": "Optional: the time, or the days and times, such as 10:00 to 13:00 or Saturdays, 10:00 to 13:00. Shown under the title; the Week layout shows it under the day."
+				},
+				"joining": {
+					"type": "string",
+					"label": "How to join",
+					"default": "",
+					"description": "Optional: whether to book, such as Drop in or Tell us first. Shown under the title, after the time when there is one."
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "One sentence on what this route offers and what happens next.",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"description": "The action named beside the arrow, such as Arrange a visit. Leave empty to show the arrow alone."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Where the whole route goes. Without a link the route shows as text."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"audience": "For families",
+					"title": "Start with a visit",
+					"description": "See the rooms, meet the people who run them and ask anything you need to before you decide.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"audience": "For volunteers",
+					"title": "Give a few hours",
+					"description": "Pick a regular slot or a one-off event. We explain the job and a named person looks after you from day one.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"audience": "For supporters",
+					"title": "Help us keep going",
+					"description": "Find out how gifts, small and large, are used, and the other ways to take part that cost nothing.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.audience",
+		"items.title",
+		"items.day",
+		"items.schedule",
+		"items.joining",
+		"items.description",
+		"items.linkLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-item",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "routeAudience",
+											"tag": "p",
+											"text": {
+												"$item": "audience"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "routeTitle",
+											"tag": "h3",
+											"text": {
+												"$item": "title"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "element",
+											"id": "routeFacts",
+											"tag": "p",
+											"children": [
+												{
+													"kind": "element",
+													"id": "routeWhen",
+													"tag": "span",
+													"children": [
+														{
+															"kind": "text",
+															"id": "routeDay",
+															"tag": "span",
+															"text": {
+																"$item": "day"
+															},
+															"when": {
+																"$item": "day"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "routeSchedule",
+															"tag": "span",
+															"text": {
+																"$item": "schedule"
+															},
+															"when": {
+																"$item": "schedule"
+															}
+														}
+													]
+												},
+												{
+													"kind": "text",
+													"id": "routeJoining",
+													"tag": "span",
+													"text": {
+														"$item": "joining"
+													},
+													"when": {
+														"$item": "joining"
+													}
+												}
+											]
+										},
+										{
+											"kind": "text",
+											"id": "routeText",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "routeAction",
+											"tag": "span",
+											"text": {
+												"$item": "linkLabel"
+											},
+											"when": {
+												"$item": "linkLabel"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"gap",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Route panel",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"columns"
+			]
+		},
+		"route": {
+			"nodeId": "route",
+			"label": "Route",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "items"
+		},
+		"routeAudience": {
+			"nodeId": "routeAudience",
+			"label": "Who it is for",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"routeTitle": {
+			"nodeId": "routeTitle",
+			"label": "Route title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"routeWhen": {
+			"nodeId": "routeWhen",
+			"label": "Day and time",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"routeFacts": {
+			"nodeId": "routeFacts",
+			"label": "Route times",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"routeText": {
+			"nodeId": "routeText",
+			"label": "Route text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		},
+		"routeAction": {
+			"nodeId": "routeAction",
+			"label": "Route action",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "panel",
+			"options": {
+				"panel": {
+					"label": "Panel of columns"
+				},
+				"rows": {
+					"label": "Stacked rows"
+				},
+				"week": {
+					"label": "Week"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "Routes for a swimming club",
+			"props": {
+				"eyebrow": "Harbour Swim Club",
+				"heading": "Where would you like to start?",
+				"lead": "Lessons, training and open water sessions each have their own first step.",
+				"items": [
+					{
+						"audience": "For beginners",
+						"title": "Join a learn-to-swim class",
+						"description": "Small groups at the town pool on weekday evenings and Saturday mornings.",
+						"linkLabel": "See the class times"
+					},
+					{
+						"audience": "For improvers",
+						"title": "Train with a squad",
+						"description": "Coached sessions for swimmers who can already swim 200 metres without stopping.",
+						"linkLabel": "Ask about squads"
+					},
+					{
+						"audience": "For parents",
+						"title": "Plan your first visit",
+						"description": "What to bring, where to park and who to ask for when you arrive.",
+						"linkLabel": "Read the visitor guide"
+					}
+				]
+			}
+		}
+	]
+}

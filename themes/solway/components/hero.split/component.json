@@ -1,0 +1,649 @@
+{
+	"componentId": "hero.split",
+	"contractVersion": 1,
+	"name": "Split hero",
+	"description": "The opening for a service: a heading that names the service and who it is for and a lead, then the visit card, the practical facts of a visit (where, how long, how) and the appointment actions gathered in one white card that crosses onto the edge of the portrait or the picture of the space. With no picture the section is one quiet panel with the card beside the copy; the strip option sets the facts as a ruled line above the actions instead.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"banner",
+		"image",
+		"portrait",
+		"practitioner",
+		"practical facts",
+		"appointment",
+		"intro",
+		"split",
+		"visit card"
+	],
+	"icon": "panel-right",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Individual counselling",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Counselling for adults who want space to think things through",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"headingEntrance": {
+			"type": "enum",
+			"label": "Heading entrance",
+			"default": "none",
+			"options": [
+				{
+					"value": "none",
+					"label": "None"
+				},
+				{
+					"value": "words",
+					"label": "Words"
+				}
+			],
+			"description": "Words brings the heading's words in one after another the first time the hero scrolls into view. Without scripts, in print and for visitors who ask for less motion, the heading simply shows.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Unhurried one-to-one sessions in a quiet room, or online if that suits you better. Start with a short introductory call.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Secondary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Secondary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"facts": {
+			"type": "list",
+			"label": "Practical facts",
+			"itemLabel": "Fact",
+			"group": "Practical details",
+			"description": "The short list that answers where, how long and how: each fact has a line icon and a few words. They sit in the visit card with the actions; leave the list empty and the card goes, leaving the actions under the lead.",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "map-pin"
+				},
+				"label": {
+					"type": "string",
+					"label": "Text",
+					"default": "A practical fact",
+					"required": true,
+					"sampleDefault": true
+				}
+			},
+			"default": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Redland, Bristol"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "50-minute sessions"
+				},
+				{
+					"id": "fact-3",
+					"icon": "video",
+					"label": "In person or online"
+				}
+			],
+			"max": 4,
+			"min": 0,
+			"titleField": "label",
+			"sampleDefault": true
+		},
+		"image": {
+			"type": "image",
+			"label": "Image",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "A portrait of the practitioner or a picture of the space. Left empty, the section is a tinted panel of copy."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"primaryLabel",
+		"secondaryLabel",
+		"facts.label",
+		"image"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "content",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "card",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "facts",
+									"tag": "ul",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-facts",
+											"list": "facts",
+											"children": [
+												{
+													"kind": "element",
+													"id": "fact",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-fact-label",
+															"tag": "span",
+															"text": {
+																"$item": "label"
+															}
+														}
+													]
+												}
+											]
+										}
+									],
+									"when": {
+										"$prop": "facts"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "actions",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "primaryLink"
+											},
+											"label": {
+												"$prop": "primaryLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "primaryLabel"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "secondaryAction",
+											"link": {
+												"$prop": "secondaryLink"
+											},
+											"label": {
+												"$prop": "secondaryLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "secondaryLabel"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap",
+				"align"
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--hero-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the copy takes beside the picture, from desktop up; the picture takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Widest picture"
+						},
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				}
+			}
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Copy",
+			"styleControls": [
+				"gap",
+				"align"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth",
+				"textAlign"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Visit card",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"border",
+				"radius",
+				"shadow"
+			]
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Actions",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"secondaryAction": {
+			"nodeId": "secondaryAction",
+			"label": "Secondary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Practical facts",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"border",
+				"color"
+			]
+		},
+		"fact": {
+			"nodeId": "fact",
+			"label": "Fact",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"gap"
+			],
+			"list": "facts"
+		},
+		"factIcon": {
+			"nodeId": "factIcon",
+			"label": "Fact icon",
+			"styleControls": [
+				"color"
+			],
+			"list": "facts"
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Image",
+			"styleControls": [
+				"objectFit",
+				"objectPosition",
+				"parallax",
+				"radius",
+				"shadow"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Copy and picture",
+			"part": "container",
+			"variable": "copyShare",
+			"between": [
+				"content",
+				"figure"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Picture last on wide screens"
+				},
+				"media-start": {
+					"label": "Picture first on wide screens"
+				}
+			}
+		},
+		"frame": {
+			"label": "Picture shape",
+			"prop": "variant_frame",
+			"default": "portrait",
+			"options": {
+				"portrait": {
+					"label": "Portrait (4:5), for a practitioner"
+				},
+				"space": {
+					"label": "Landscape, for a room or a session"
+				}
+			}
+		},
+		"facts": {
+			"label": "Practical facts",
+			"prop": "variant_facts",
+			"default": "card",
+			"options": {
+				"card": {
+					"label": "Visit card over the picture's edge"
+				},
+				"strip": {
+					"label": "Ruled line above the actions"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A dental practice, picture of the waiting room",
+			"props": {
+				"eyebrow": "New patients welcome",
+				"heading": "Family dentistry in Parkside, with time to explain",
+				"lead": "Check-ups, fillings and hygiene visits, and a first appointment that is simply a conversation and an examination. Step-free access from the car park.",
+				"facts": [
+					{
+						"id": "fact-1",
+						"icon": "map-pin",
+						"label": "Parkside Road, Leeds"
+					},
+					{
+						"id": "fact-2",
+						"icon": "clock",
+						"label": "Check-ups from 30 minutes"
+					},
+					{
+						"id": "fact-3",
+						"icon": "accessibility",
+						"label": "Step-free entrance"
+					}
+				]
+			},
+			"variants": {
+				"frame": "space"
+			}
+		},
+		{
+			"description": "A hair salon, one stylist, no picture yet",
+			"props": {
+				"eyebrow": "Hair studio in Harbour Lane",
+				"heading": "Cuts and colour by appointment, for all hair types",
+				"lead": "Every visit starts with a consultation, so you leave with something you can manage at home.",
+				"facts": [
+					{
+						"id": "fact-1",
+						"icon": "map-pin",
+						"label": "Harbour Lane, Whitby"
+					},
+					{
+						"id": "fact-2",
+						"icon": "clock",
+						"label": "Cuts from 45 minutes"
+					}
+				]
+			}
+		},
+		{
+			"description": "A personal trainer working in a park and online",
+			"props": {
+				"eyebrow": "Personal training",
+				"heading": "Strength training that fits around your week",
+				"lead": "One-to-one sessions outdoors in Millbrook Park or online, with a plan you can follow between visits.",
+				"facts": [
+					{
+						"id": "fact-1",
+						"icon": "map-pin",
+						"label": "Millbrook Park, Reading"
+					},
+					{
+						"id": "fact-2",
+						"icon": "clock",
+						"label": "45-minute sessions"
+					},
+					{
+						"id": "fact-3",
+						"icon": "video",
+						"label": "Outdoors or online"
+					}
+				]
+			}
+		}
+	]
+}

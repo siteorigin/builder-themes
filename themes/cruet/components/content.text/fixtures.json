@@ -1,0 +1,446 @@
+{
+	"stacked": {
+		"props": {},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"stacked-inverse": {
+		"props": {},
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		}
+	},
+	"split-inverse": {
+		"props": {
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the column holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should, and nothing here is about any one business."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A subheading inside the text"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Paragraphs follow the subheading at the normal size, set in a column about seventy characters wide."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A list item about the first thing"
+							}
+						],
+						[
+							{
+								"text": "A second item, a little longer than the first so that it wraps on a phone"
+							}
+						],
+						[
+							{
+								"text": "A third"
+							}
+						]
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "A short note set apart from the text, in the display italic."
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "First, do this"
+							}
+						],
+						[
+							{
+								"text": "Then this"
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A closing paragraph with a "
+						},
+						{
+							"text": "link in the middle of it",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/more"
+							}
+						},
+						{
+							"text": " and a few more words after it."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A very long eyebrow that names the whole story of the kitchen",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the column holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should, and nothing here is about any one business."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A subheading inside the text"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Paragraphs follow the subheading at the normal size, set in a column about seventy characters wide."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A list item about the first thing"
+							}
+						],
+						[
+							{
+								"text": "A second item, a little longer than the first so that it wraps on a phone"
+							}
+						],
+						[
+							{
+								"text": "A third"
+							}
+						]
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "A short note set apart from the text, in the display italic."
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "First, do this"
+							}
+						],
+						[
+							{
+								"text": "Then this"
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A closing paragraph with a "
+						},
+						{
+							"text": "link in the middle of it",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/more"
+							}
+						},
+						{
+							"text": " and a few more words after it."
+						}
+					]
+				}
+			]
+		}
+	},
+	"stacked-long": {
+		"props": {
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the column holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should, and nothing here is about any one business."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A subheading inside the text"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Paragraphs follow the subheading at the normal size, set in a column about seventy characters wide."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A list item about the first thing"
+							}
+						],
+						[
+							{
+								"text": "A second item, a little longer than the first so that it wraps on a phone"
+							}
+						],
+						[
+							{
+								"text": "A third"
+							}
+						]
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "A short note set apart from the text, in the display italic."
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "First, do this"
+							}
+						],
+						[
+							{
+								"text": "Then this"
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A closing paragraph with a "
+						},
+						{
+							"text": "link in the middle of it",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/more"
+							}
+						},
+						{
+							"text": " and a few more words after it."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "muted"
+		}
+	},
+	"heading-share-wide": {
+		"props": {
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the column holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should, and nothing here is about any one business."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A subheading inside the text"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Paragraphs follow the subheading at the normal size, set in a column about seventy characters wide."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A list item about the first thing"
+							}
+						],
+						[
+							{
+								"text": "A second item, a little longer than the first so that it wraps on a phone"
+							}
+						],
+						[
+							{
+								"text": "A third"
+							}
+						]
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "A short note set apart from the text, in the display italic."
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "First, do this"
+							}
+						],
+						[
+							{
+								"text": "Then this"
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A closing paragraph with a "
+						},
+						{
+							"text": "link in the middle of it",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/more"
+							}
+						},
+						{
+							"text": " and a few more words after it."
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"no-eyebrow": {
+		"props": {
+			"eyebrow": ""
+		}
+	},
+	"no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": ""
+		}
+	},
+	"one-paragraph": {
+		"props": {
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A single short paragraph, and nothing else."
+						}
+					]
+				}
+			]
+		}
+	},
+	"list-only": {
+		"props": {
+			"body": [
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "Open Tuesday to Saturday"
+							}
+						],
+						[
+							{
+								"text": "Closed Sunday and Monday"
+							}
+						]
+					]
+				}
+			]
+		}
+	},
+	"empty-body": {
+		"props": {
+			"body": []
+		}
+	}
+}

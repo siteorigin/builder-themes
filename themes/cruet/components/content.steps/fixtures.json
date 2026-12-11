@@ -1,0 +1,140 @@
+{
+	"with-action": {
+		"props": {
+			"actionLabel": "Tell us about your event",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			}
+		}
+	},
+	"split-with-action": {
+		"props": {
+			"actionLabel": "Tell us about your event",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"split-inverse": {
+		"props": {},
+		"variants": {
+			"layout": "split",
+			"tone": "inverse"
+		}
+	},
+	"two-steps": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Tell us about the day",
+					"description": "Send the date, the number of guests and anything we should know, such as allergies or a venue with no kitchen."
+				},
+				{
+					"id": "item-2",
+					"title": "We write you a menu",
+					"description": "A sample menu and a price range come back to you, in plain text you can read on your phone and forward on."
+				}
+			]
+		}
+	},
+	"six-steps": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Tell us about the day",
+					"description": "Send the date, the number of guests and anything we should know, such as allergies or a venue with no kitchen."
+				},
+				{
+					"id": "item-2",
+					"title": "We write you a menu",
+					"description": "A sample menu and a price range come back to you, in plain text you can read on your phone and forward on."
+				},
+				{
+					"id": "item-3",
+					"title": "Taste and adjust",
+					"description": "Change a dish, swap a side, or tell us the budget. We keep going until the menu feels right for your guests."
+				},
+				{
+					"id": "item-4",
+					"title": "We cook and set up",
+					"description": "We arrive early, set the tables, serve and clear. You enjoy the day."
+				},
+				{
+					"id": "item-5",
+					"title": "Settle the details",
+					"description": "We confirm the final numbers, the timings and the delivery or collection point two days before."
+				},
+				{
+					"id": "item-6",
+					"title": "Afterwards",
+					"description": "We return for the equipment, leave the space tidy and send a short note on what we served."
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Catering for a very long list of occasions, from small lunches to large weddings and works parties",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it, step after step",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"actionLabel": "Tell us about your event, whatever it is",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A much longer step title that runs over two or three lines on a phone, to show how the step holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the step holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+				},
+				{
+					"id": "item-2",
+					"title": "We write you a menu",
+					"description": "A sample menu and a price range come back to you, in plain text you can read on your phone and forward on."
+				},
+				{
+					"id": "item-3",
+					"title": "Taste and adjust",
+					"description": "Change a dish, swap a side, or tell us the budget. We keep going until the menu feels right for your guests."
+				},
+				{
+					"id": "item-4",
+					"title": "We cook and set up",
+					"description": "We arrive early, set the tables, serve and clear. You enjoy the day."
+				}
+			]
+		}
+	},
+	"one-step": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Tell us about the day",
+					"description": "Send the date, the number of guests and anything we should know, such as allergies or a venue with no kitchen."
+				}
+			]
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"steps": []
+		}
+	}
+}

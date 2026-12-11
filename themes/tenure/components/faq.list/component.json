@@ -1,0 +1,444 @@
+{
+	"componentId": "faq.list",
+	"contractVersion": 1,
+	"name": "FAQ",
+	"description": "Questions in a ledger: the heading in a rail beside questions hung from an ink rule, each a serif question with a thin plus that opens to its answer. For questions and answers, or any rows that open to their text.",
+	"category": "conversion",
+	"tags": [
+		"faq",
+		"questions",
+		"answers",
+		"accordion",
+		"help",
+		"support",
+		"syllabus",
+		"curriculum",
+		"itinerary",
+		"specifications"
+	],
+	"icon": "circle-question-mark",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Questions",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What people ask before a first meeting",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "If yours is not here, ring us. A partner will answer it, usually the same day.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Items",
+			"itemLabel": "Item",
+			"fields": {
+				"question": {
+					"type": "string",
+					"label": "Heading",
+					"default": "Question?",
+					"required": true,
+					"sampleDefault": true
+				},
+				"answer": {
+					"type": "richtext",
+					"label": "Content",
+					"default": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Answer."
+								}
+							]
+						}
+					],
+					"codeForm": "blocks",
+					"required": true,
+					"sampleDefault": true
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"question": "How are you paid?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A fixed fee for your plan, agreed in writing before we begin, then a yearly fee for ongoing advice if you want it. We take no commission from the providers we recommend."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Is there a minimum amount to work with you?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. At the first conversation we will tell you plainly whether our advice is worth its cost to you, and if it is not, who might help instead."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "What should I bring to a first meeting?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Nothing is required. Recent pension and savings statements help if you have them, and so does a list of the questions on your mind."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Will I always see the same person?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Yes. One partner is responsible for your plan from start to finish, with a planner and a paraplanner you will come to know as well."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "How often will we meet?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "At least once a year to review your plan, and whenever something important changes for you or in the rules."
+								}
+							]
+						}
+					]
+				}
+			],
+			"max": 30,
+			"titleField": "question",
+			"sampleDefault": true
+		},
+		"structuredData": {
+			"type": "boolean",
+			"label": "Include in FAQ structured data",
+			"default": true,
+			"description": "Tells search engines the items are questions and answers. Turn it off when they hold something else, such as a syllabus, an itinerary or specifications."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.question",
+		"items.answer"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									},
+									"when": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "item",
+											"tag": "details",
+											"children": [
+												{
+													"kind": "element",
+													"id": "summary",
+													"tag": "summary",
+													"children": [
+														{
+															"kind": "text",
+															"id": "question",
+															"tag": "span",
+															"text": {
+																"$item": "question"
+															}
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "answer",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "rich",
+															"id": "md-answer",
+															"text": {
+																"$item": "answer"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--faq-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the questions, from desktop up; the questions take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Widest questions"
+						},
+						{
+							"value": 4,
+							"label": "Wide questions"
+						},
+						{
+							"value": 5,
+							"label": "Questions a little wider"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": []
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "List",
+			"styleControls": []
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Item",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "items"
+		},
+		"summary": {
+			"nodeId": "summary",
+			"label": "Question row",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"list": "items"
+		},
+		"question": {
+			"nodeId": "question",
+			"label": "Item heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"answer": {
+			"nodeId": "answer",
+			"label": "Item content",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "items"
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and questions",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"list"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Paper"
+				},
+				"muted": {
+					"label": "Sand"
+				},
+				"inverse": {
+					"label": "Deep"
+				}
+			}
+		}
+	}
+}

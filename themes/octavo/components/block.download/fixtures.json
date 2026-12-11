@@ -1,0 +1,156 @@
+{
+  "long-copy": {
+    "props": {
+      "heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+      "files": [
+        {
+          "id": "item-1",
+          "title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+          "format": "PDF",
+          "size": "180 KB",
+          "description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/first-file.pdf"
+          }
+        },
+        {
+          "id": "item-2",
+          "title": "Second file",
+          "format": "DOCX",
+          "size": "64 KB",
+          "description": "A sentence or two about the second file.",
+          "file": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-3",
+          "title": "Third file",
+          "format": "ZIP",
+          "size": "2.4 MB",
+          "description": "",
+          "file": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "one-file": {
+    "props": {
+      "files": [
+        {
+          "id": "item-1",
+          "title": "The only file",
+          "format": "",
+          "size": "",
+          "description": "",
+          "file": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "empty": {
+    "props": {
+      "heading": "",
+      "files": []
+    }
+  },
+  "many": {
+    "props": {
+      "files": [
+        {
+          "id": "item-1",
+          "title": "Reading list, spring issue",
+          "format": "PDF",
+          "size": "180 KB",
+          "description": "Every book and essay mentioned in the issue, with a line on why.",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/f1"
+          }
+        },
+        {
+          "id": "item-2",
+          "title": "Guide for contributors",
+          "format": "PDF",
+          "size": "64 KB",
+          "description": "How to pitch us, what we pay and when to expect a reply.",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/f2"
+          }
+        },
+        {
+          "id": "item-3",
+          "title": "Style notes",
+          "format": "DOCX",
+          "size": "48 KB",
+          "description": "",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/f3"
+          }
+        },
+        {
+          "id": "item-4",
+          "title": "Issue archive, 2024 to 2026",
+          "format": "ZIP",
+          "size": "24.6 MB",
+          "description": "Every issue as a PDF and as plain text.",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/f4"
+          }
+        },
+        {
+          "id": "item-5",
+          "title": "Corrections log",
+          "format": "CSV",
+          "size": "12 KB",
+          "description": "",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/f5"
+          }
+        },
+        {
+          "id": "item-6",
+          "title": "A file with a very long name that runs on and on, to show how the row holds it beside its size",
+          "format": "PDF",
+          "size": "1.2 MB",
+          "description": "",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/f6"
+          }
+        }
+      ]
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "heading": "التنزيلات",
+      "files": [
+        {
+          "id": "item-1",
+          "title": "قائمة القراءة، عدد الربيع",
+          "format": "PDF",
+          "size": "180 KB",
+          "description": "كل كتاب ومقال ورد في العدد.",
+          "file": {
+            "type": "url",
+            "target": "https://example.com/a"
+          }
+        }
+      ]
+    }
+  }
+}

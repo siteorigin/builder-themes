@@ -1,0 +1,499 @@
+{
+	"pictures": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ph-mira",
+						"alt": "Founder’s name"
+					},
+					"name": "Founder’s name",
+					"role": "Founder and principal",
+					"bio": "Leads every project from the first visit to handover.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:in-person",
+						"alt": "Designer’s name"
+					},
+					"name": "Designer’s name",
+					"role": "Senior designer",
+					"bio": "Draws and details the work, and visits site through the build.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:ac-portrait",
+						"alt": "Studio manager’s name"
+					},
+					"name": "Studio manager’s name",
+					"role": "Studio manager",
+					"bio": "Looks after enquiries, schedules and the paperwork.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:ar-person-1",
+						"alt": "Fourth person’s name"
+					},
+					"name": "Fourth person’s name",
+					"role": "Role",
+					"bio": "A line about them.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"three-no-portraits": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Founder’s name",
+					"role": "Founder and principal",
+					"bio": "Leads every project from the first visit to handover.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Designer’s name",
+					"role": "Senior designer",
+					"bio": "Draws and details the work, and visits site through the build.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Studio manager’s name",
+					"role": "Studio manager",
+					"bio": "Looks after enquiries, schedules and the paperwork.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"inverse-links": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ph-mira",
+						"alt": "Founder’s name"
+					},
+					"name": "Founder’s name",
+					"role": "Founder and principal",
+					"bio": "Leads every project from the first visit to handover.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:in-person",
+						"alt": "Designer’s name"
+					},
+					"name": "Designer’s name",
+					"role": "Senior designer",
+					"bio": "Draws and details the work, and visits site through the build.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile"
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:ac-portrait",
+						"alt": "Studio manager’s name"
+					},
+					"name": "Studio manager’s name",
+					"role": "Studio manager",
+					"bio": "Looks after enquiries, schedules and the paperwork.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile"
+					}
+				}
+			]
+		}
+	},
+	"muted-two": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ph-mira",
+						"alt": "Founder’s name"
+					},
+					"name": "Founder’s name",
+					"role": "Founder and principal",
+					"bio": "Leads every project from the first visit to handover.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:in-person",
+						"alt": "Designer’s name"
+					},
+					"name": "Designer’s name",
+					"role": "Senior designer",
+					"bio": "Draws and details the work, and visits site through the build.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ph-mira",
+						"alt": "Founder’s name"
+					},
+					"name": "Founder’s name",
+					"role": "Founder and principal",
+					"bio": "Leads every project from the first visit to handover.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"eight": {
+		"props": {
+			"heading": "Everyone in the studio",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ph-mira",
+						"alt": "Person 1"
+					},
+					"name": "Person 1",
+					"role": "Role",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:in-person",
+						"alt": "Person 2"
+					},
+					"name": "Person 2",
+					"role": "Role",
+					"bio": "A line about them.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:ac-portrait",
+						"alt": "Person 3"
+					},
+					"name": "Person 3",
+					"role": "Role",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:ar-person-1",
+						"alt": "Person 4"
+					},
+					"name": "Person 4",
+					"role": "Role",
+					"bio": "A line about them.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": "@media:ar-person-2",
+						"alt": "Person 5"
+					},
+					"name": "Person 5",
+					"role": "Role",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": "@media:ph-mira",
+						"alt": "Person 6"
+					},
+					"name": "Person 6",
+					"role": "Role",
+					"bio": "A line about them.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"portrait": {
+						"assetId": "@media:in-person",
+						"alt": "Person 7"
+					},
+					"name": "Person 7",
+					"role": "Role",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"portrait": {
+						"assetId": "@media:ac-portrait",
+						"alt": "Person 8"
+					},
+					"name": "Person 8",
+					"role": "Role",
+					"bio": "A line about them.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Nothing here is about any one business.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ph-mira",
+						"alt": "A person with a rather long name and surname"
+					},
+					"name": "A person with a rather long name and surname",
+					"role": "A role that is described at some length, running to a second line",
+					"bio": "A longer bio that runs to three or four sentences, to show how the caption holds more text than its defaults give and how the other captions sit beside it.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/profile"
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:in-person",
+						"alt": "Short name"
+					},
+					"name": "Short name",
+					"role": "Role",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:ac-portrait",
+						"alt": "Third person"
+					},
+					"name": "Third person",
+					"role": "Another role",
+					"bio": "A one-line bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الاستوديو",
+			"heading": "الأشخاص وراء العمل",
+			"lead": "استوديو صغير: من تلتقي به في الزيارة الأولى هو من ينفذ العمل.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ph-mira",
+						"alt": "اسم المؤسس"
+					},
+					"name": "اسم المؤسس",
+					"role": "المؤسس والمدير",
+					"bio": "يقود كل مشروع من الزيارة الأولى حتى التسليم.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:in-person",
+						"alt": "اسم المصمم"
+					},
+					"name": "اسم المصمم",
+					"role": "مصمم أول",
+					"bio": "يرسم العمل ويضع تفاصيله ويزور الموقع أثناء البناء.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:ac-portrait",
+						"alt": "اسم مديرة الاستوديو"
+					},
+					"name": "اسم مديرة الاستوديو",
+					"role": "مديرة الاستوديو",
+					"bio": "تتولى الاستفسارات والجداول والأوراق.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "スタジオ",
+			"heading": "仕事を支える人たち",
+			"lead": "小さなスタジオです。最初の訪問でお会いする人が、そのまま仕事を担当します。",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ph-mira",
+						"alt": "代表の名前"
+					},
+					"name": "代表の名前",
+					"role": "代表・設計主宰",
+					"bio": "初回の訪問から引き渡しまで、すべての案件を率います。",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:in-person",
+						"alt": "設計者の名前"
+					},
+					"name": "設計者の名前",
+					"role": "シニアデザイナー",
+					"bio": "図面と詳細を描き、施工中も現場を訪れます。",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:ac-portrait",
+						"alt": "事務担当の名前"
+					},
+					"name": "事務担当の名前",
+					"role": "スタジオマネージャー",
+					"bio": "お問い合わせ、日程、書類を担当します。",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"people": []
+		}
+	}
+}

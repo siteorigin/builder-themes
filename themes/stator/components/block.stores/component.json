@@ -1,0 +1,266 @@
+{
+	"componentId": "block.stores",
+	"contractVersion": 1,
+	"name": "App store buttons",
+	"description": "A row of equal, neutral buttons for the stores or downloads where an app is available, with an optional note under them, such as the versions it needs. Only stores that have a link are shown, in the order given, and with none linked nothing shows. The buttons are drawn by the theme and are not vendor badges: if a store requires its official badge artwork, the site owner has to supply it under that store’s guidelines.",
+	"category": "content",
+	"tags": [
+		"app",
+		"store",
+		"download",
+		"ios",
+		"android",
+		"mobile",
+		"badge",
+		"buttons",
+		"install",
+		"block"
+	],
+	"icon": "download",
+	"insertAs": "element",
+	"properties": {
+		"stores": {
+			"type": "list",
+			"label": "Stores",
+			"itemLabel": "Store",
+			"titleField": "label",
+			"group": "Stores",
+			"description": "One button for each store or download page. Put them in the order you want them shown. A store with no link is left out, and with no linked stores nothing shows. The links below are placeholders: replace them with your own listings.",
+			"fields": {
+				"platform": {
+					"type": "enum",
+					"label": "Platform",
+					"default": "ios",
+					"required": true,
+					"options": [
+						{
+							"value": "ios",
+							"label": "iOS"
+						},
+						{
+							"value": "android",
+							"label": "Android"
+						},
+						{
+							"value": "other",
+							"label": "Other"
+						}
+					],
+					"description": "Which platform the store is for. It is a label for you and for analytics: the button looks the same."
+				},
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "App Store",
+					"required": true,
+					"description": "The words on the button, such as the store’s name.",
+					"sampleDefault": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Where the button goes: your listing in that store."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"platform": "ios",
+					"label": "App Store",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/get-the-app/ios"
+					}
+				},
+				{
+					"id": "item-2",
+					"platform": "android",
+					"label": "Google Play",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/get-the-app/android"
+					}
+				}
+			],
+			"min": 0,
+			"max": 4,
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "Requires iOS 16 or Android 10.",
+			"group": "Stores",
+			"description": "A small line under the buttons, such as the versions or devices the app needs.",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"note"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "div",
+			"children": [
+				{
+					"kind": "repeat",
+					"id": "md-stores",
+					"list": "stores",
+					"children": [
+						{
+							"kind": "element",
+							"id": "md-store",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "link",
+									"id": "store",
+									"link": {
+										"$item": "link"
+									},
+									"label": {
+										"$item": "label"
+									},
+									"appearance": "secondary",
+									"when": {
+										"$item": "label"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					},
+					"when": {
+						"$prop": "note"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Block",
+			"styleControls": [
+				"marginBlockStart",
+				"marginBlockEnd",
+				"maxWidth",
+				"rowGap",
+				"align"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Buttons",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"store": {
+			"nodeId": "store",
+			"label": "Store button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			],
+			"list": "stores"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Store label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "stores"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "For light backgrounds"
+				},
+				"inverse": {
+					"label": "For dark backgrounds"
+				}
+			}
+		}
+	},
+	"paint": {
+		"tag": "div",
+		"classes": [
+			"stores"
+		],
+		"part": "root",
+		"children": [
+			{
+				"tag": "p",
+				"classes": [
+					"stores__note"
+				],
+				"part": "note",
+				"rules": {
+					"base": {
+						"textStyle": "text.small"
+					}
+				},
+				"text": {
+					"prop": "note"
+				}
+			}
+		]
+	},
+	"examples": [
+		{
+			"description": "A running-club app on one platform only",
+			"props": {
+				"stores": [
+					{
+						"platform": "android",
+						"label": "Google Play",
+						"link": {
+							"type": "url",
+							"target": "https://example.com/club/android"
+						}
+					}
+				],
+				"note": "Available for Android 10 and later. An iPhone version is planned."
+			}
+		}
+	]
+}

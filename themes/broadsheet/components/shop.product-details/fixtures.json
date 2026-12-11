@@ -1,0 +1,192 @@
+{
+	"in-full": {
+		"props": {
+			"showVendor": true,
+			"optionStyle": "swatches",
+			"buttonLabel": "Add to order"
+		}
+	},
+	"dropdowns-and-no-extras": {
+		"props": {
+			"optionStyle": "dropdowns",
+			"showThumbnails": false,
+			"showQuantity": false,
+			"showDescription": false,
+			"showVendor": false
+		}
+	},
+	"details-after-controls": {
+		"slots": {
+			"details": [
+				{
+					"kind": "text",
+					"tag": "p",
+					"text": "Orders leave the office on Tuesdays and Fridays. Postage inside the country is included."
+				}
+			]
+		}
+	},
+	"own-gallery": {
+		"variants": {
+			"content": "own-gallery"
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery",
+					"variants": {
+						"thumbnails": "beside"
+					}
+				}
+			]
+		}
+	},
+	"own-blocks": {
+		"variants": {
+			"content": "blocks"
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery"
+				}
+			],
+			"details": [
+				{
+					"component": "shop.price"
+				},
+				{
+					"component": "shop.variant-selector",
+					"variants": {
+						"presentation": "dropdowns"
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"props": {
+						"buttonLabel": "Add to order"
+					}
+				}
+			]
+		}
+	},
+	"own-messages": {
+		"props": {
+			"loadingMessage": "Fetching the issue from the shop",
+			"emptyMessage": "That issue is out of print and no longer in the shop.",
+			"errorMessage": "The shop is not answering just now. Try again in a minute.",
+			"retryLabel": "Try again",
+			"headingLevel": "h2"
+		}
+	},
+	"stacked-on-dark": {
+		"props": {
+			"showVendor": true
+		},
+		"variants": {
+			"layout": "stacked",
+			"tone": "inverse"
+		}
+	},
+	"own-shapes": {
+		"props": {
+			"optionStyle": "buttons"
+		},
+		"overrides": {
+			"image": {
+				"base": {
+					"aspectRatio": "3/2"
+				}
+			},
+			"option": {
+				"base": {
+					"border": "0"
+				}
+			}
+		}
+	},
+	"own-blocks-styled": {
+		"variants": {
+			"content": "blocks"
+		},
+		"slots": {
+			"gallery": [
+				{
+					"component": "shop.product-gallery",
+					"overrides": {
+						"image": {
+							"base": {
+								"aspectRatio": "1/1"
+							}
+						}
+					}
+				}
+			],
+			"details": [
+				{
+					"component": "shop.price"
+				},
+				{
+					"component": "shop.variant-selector",
+					"overrides": {
+						"option": {
+							"base": {
+								"border": "0"
+							}
+						}
+					}
+				},
+				{
+					"component": "shop.purchase",
+					"props": {
+						"buttonLabel": "Add to order"
+					}
+				}
+			]
+		}
+	},
+	"own-value-padding": {
+		"overrides": {
+			"option": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.sm"
+					},
+					"paddingInline": {
+						"token": "space.lg"
+					}
+				}
+			}
+		}
+	},
+	"own-thumbnail-corners": {
+		"overrides": {
+			"thumbnail": {
+				"base": {
+					"radius": "6px"
+				}
+			}
+		}
+	},
+	"split-least": {
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:galleryShare": 3
+				}
+			}
+		}
+	},
+	"split-most": {
+		"props": {
+			"showVendor": true
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:galleryShare": 7
+				}
+			}
+		}
+	}
+}

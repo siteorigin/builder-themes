@@ -1,0 +1,65 @@
+/**
+ * Barrow's sample pictures: original, fictional, AI-generated photographs in the public domain (NOTICE.md), shown by its
+ * site kits, layouts and patterns through `sampleImage('<id>')` and a kit's shop samples through `@media:<id>`. Four
+ * fictional shops, four sets: Alder Thread (clothing), Form & Grain (homeware), Kindred Form (skin and body care) and
+ * Ember Parcel Coffee (coffee). Products are 4:5 on a plain ground with unlabelled packaging; the rest are 3:2.
+ * The build makes each into `media/<id>.webp`.
+ */
+import { fileURLToPath } from 'node:url';
+import type { PackMediaSource } from '@catalogue/pack';
+
+/** Public domain (NOTICE.md): the only licence the Builder accepts for a first-party theme's sample picture. */
+const LICENSE = 'CC0-1.0';
+
+const photo = (id: string, file: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${file}`, import.meta.url)), name, alt, license: LICENSE });
+
+export const BARROW_MEDIA: PackMediaSource[] = [
+  photo("alder-hero", "alder-hero.jpg", "Alder hero", "A folded olive field overshirt on oat and olive knitwear, stacked on a pale oak bench by a window"),
+  photo("alder-story", "alder-story.jpg", "Alder studio table", "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"),
+  photo("alder-fabric", "alder-fabric.jpg", "Alder fabrics", "Close view of olive herringbone cotton twill beside oat merino knit"),
+  photo("alder-overshirt", "alder-overshirt.jpg", "Field overshirt", "An olive cotton-twill field overshirt with four flap pockets, laid flat"),
+  photo("alder-sweater", "alder-sweater.jpg", "Merino crew sweater", "An oat merino wool crew-neck sweater, neatly folded on a neutral ground"),
+  photo("alder-tee", "alder-tee.jpg", "Heavyweight tee", "A plain heavyweight off-white cotton t-shirt, laid flat on a neutral ground"),
+  photo("alder-tote", "alder-tote.jpg", "Canvas tote", "A natural canvas tote bag with two tan leather handles, standing upright"),
+  photo("alder-scarf", "alder-scarf.jpg", "Lambswool scarf", "A rust-coloured lambswool scarf, loosely folded on a neutral ground"),
+  photo("alder-beanie", "alder-beanie.jpg", "Ribbed beanie", "A charcoal ribbed wool beanie with a folded cuff on a neutral ground"),
+  photo("alder-belt", "alder-belt.jpg", "Leather belt", "A brown leather belt coiled beside its plain brushed-metal buckle"),
+  photo("alder-chino", "alder-chino.jpg", "Straight chino", "Sand cotton straight-leg chino trousers, neatly folded on a neutral ground"),
+  photo("alder-shirt", "alder-shirt.jpg", "Linen shirt", "A pale blue-grey linen button-up shirt, laid flat on a neutral ground"),
+  photo("form-hero", "form-hero.jpg", "Living room corner", "A living room corner with the wide, low oak coffee table, a linen sofa, a stoneware vase and the oak floor lamp with a linen shade"),
+  photo("form-story", "form-story.jpg", "Workbench", "A woodworking bench with oak boards, a hand plane and curled wood shavings in soft light"),
+  photo("form-material", "form-material.jpg", "Materials", "Oak grain, a speckled stoneware tile and a linen weave swatch arranged together on a pale surface"),
+  photo("form-lamp", "form-lamp.jpg", "Oak floor lamp", "A tall slim oak floor lamp with a natural linen shade on a neutral backdrop"),
+  photo("form-table", "form-table.jpg", "Oak coffee table", "A wide, low oak coffee table with chunky square legs seen from a three-quarter angle"),
+  photo("form-stool", "form-stool.jpg", "Oak stool", "A round oak stool with turned legs on a neutral backdrop"),
+  photo("form-shelf", "form-shelf.jpg", "Oak shelving unit", "A tall narrow oak shelving unit holding a few stoneware ceramics"),
+  photo("form-vase", "form-vase.jpg", "Stoneware vase", "A tall matt stoneware vase with a pale speckled glaze on a neutral backdrop"),
+  photo("form-bowl", "form-bowl.jpg", "Serving bowl", "A wide shallow stoneware serving bowl with a pale glaze on a neutral backdrop"),
+  photo("form-throw", "form-throw.jpg", "Wool throw", "An oat-coloured wool throw blanket folded in a neat stack"),
+  photo("form-cushion", "form-cushion.jpg", "Linen cushion", "A square sage green linen cushion showing its woven texture"),
+  photo("form-mirror", "form-mirror.jpg", "Round oak mirror", "A round mirror with a slim oak frame leaning against a white wall"),
+  photo("form-tray", "form-tray.jpg", "Oak tray", "A rectangular oak serving tray with two brass bar handles on a grey stone surface"),
+  photo("kindred-hero", "kindred-hero.jpg", "Shelf of skincare containers", "An amber dropper bottle, a cream jar and a pale green pump bottle on a travertine shelf beside a dried sage stem"),
+  photo("kindred-story", "kindred-story.jpg", "Workroom bench", "A bench by a window with glass jars of dried herbs, a steel scale and wooden spoons"),
+  photo("kindred-texture", "kindred-texture.jpg", "Cream and gel swatches", "A cream swatch and a clear gel swatch smeared side by side on a clay tile"),
+  photo("kindred-cleanser", "kindred-cleanser.jpg", "Gel cleanser", "A pale green frosted glass pump bottle with a blank label on a warm backdrop"),
+  photo("kindred-toner", "kindred-toner.jpg", "Toner", "A clear glass toner bottle with a plain cap and a blank label"),
+  photo("kindred-serum", "kindred-serum.jpg", "Serum", "A 30ml amber glass dropper bottle with a blank paper label"),
+  photo("kindred-moisturiser", "kindred-moisturiser.jpg", "Moisturiser", "A wide matte off-white cream jar with a plain lid"),
+  photo("kindred-oil", "kindred-oil.jpg", "Body oil", "An amber glass pump bottle of body oil with a blank paper label"),
+  photo("kindred-balm", "kindred-balm.jpg", "Hand balm", "A squat brushed aluminium tin of hand balm with a plain lid"),
+  photo("kindred-mask", "kindred-mask.jpg", "Clay mask", "An open terracotta-toned jar of clay mask with a blank paper label"),
+  photo("kindred-lip", "kindred-lip.jpg", "Lip balm", "A plain matte cream lip balm tube lying on its side"),
+  photo("ember-hero", "ember-hero.jpg", "Pour-over brew", "A ceramic dripper brewing coffee into a glass server beside a kraft coffee bag"),
+  photo("ember-story", "ember-story.jpg", "Roastery bench", "Jute sacks of green coffee, a steel scoop and a small roaster on a wooden bench"),
+  photo("ember-farm", "ember-farm.jpg", "Coffee terraces", "Terraced coffee plants on misty green hills around a small farm building"),
+  photo("ember-ridge", "ember-ridge.jpg", "Kraft coffee bag", "An upright kraft paper coffee bag with a blank label and spilled roasted beans"),
+  photo("ember-lantern", "ember-lantern.jpg", "Terracotta coffee bag", "An upright matte terracotta coffee bag with a blank label on an oat backdrop"),
+  photo("ember-harbour", "ember-harbour.jpg", "Sage coffee bag", "An upright sage-green coffee bag with a blank label on an oat backdrop"),
+  photo("ember-night", "ember-night.jpg", "Charcoal coffee bag", "An upright matte charcoal coffee bag with no printing on an oat backdrop"),
+  photo("ember-espresso", "ember-espresso.jpg", "Cream espresso bag", "An upright cream coffee bag with a thin caramel band and a blank label"),
+  photo("ember-filter", "ember-filter.jpg", "Oat coffee bag", "An upright oat-coloured coffee bag with a blank label on an oat backdrop"),
+  photo("ember-dripper", "ember-dripper.jpg", "Ceramic dripper", "A white ceramic pour-over dripper resting on a clear glass server"),
+  photo("ember-mug", "ember-mug.jpg", "Stoneware mug", "A speckled stoneware mug with a matte sand-coloured glaze"),
+  photo("ember-grinder", "ember-grinder.jpg", "Hand grinder", "A compact hand coffee grinder in brushed steel and walnut wood"),
+];

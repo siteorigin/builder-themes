@@ -1,0 +1,731 @@
+{
+	"studio": {
+		"props": {
+			"planOne": {
+				"name": "Consultation",
+				"price": "$350",
+				"period": "One session",
+				"actionLabel": "Book a session",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/book"
+				}
+			},
+			"planTwo": {
+				"name": "Design",
+				"price": "$4,800",
+				"period": "From, per project",
+				"actionLabel": "Start a project",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/start"
+				}
+			},
+			"planThree": {
+				"name": "Full service",
+				"price": "Custom",
+				"period": "Quoted after the visit",
+				"actionLabel": "Talk to us",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			}
+		}
+	},
+	"studio-dark": {
+		"props": {
+			"planOne": {
+				"name": "Consultation",
+				"price": "$350",
+				"period": "One session",
+				"actionLabel": "Book a session",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/book"
+				}
+			},
+			"planTwo": {
+				"name": "Design",
+				"price": "$4,800",
+				"period": "From, per project",
+				"actionLabel": "Start a project",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/start"
+				}
+			},
+			"planThree": {
+				"name": "Full service",
+				"price": "Custom",
+				"period": "Quoted after the visit",
+				"actionLabel": "Talk to us",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"groomer": {
+		"props": {
+			"eyebrow": "Grooming",
+			"heading": "Pick the groom your dog needs",
+			"lead": "Prices are for small dogs. Medium dogs add $15 and large dogs $30; we’ll confirm when you book.",
+			"planOne": {
+				"name": "Bath and tidy",
+				"price": "$45",
+				"period": "About an hour",
+				"actionLabel": "Book a bath",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/bath"
+				}
+			},
+			"planTwo": {
+				"name": "Full groom",
+				"price": "$75",
+				"period": "About two hours",
+				"actionLabel": "Book a groom",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/groom"
+				}
+			},
+			"planThree": {
+				"name": "Hand strip",
+				"price": "$110",
+				"period": "Wire coats only",
+				"actionLabel": "Ask about stripping",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/strip"
+				}
+			},
+			"highlightLabel": "Our usual",
+			"features": [
+				{
+					"feature": "Bath and blow-dry",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": ""
+				},
+				{
+					"feature": "Nails and ears",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": ""
+				},
+				{
+					"feature": "Haircut",
+					"detail": "Scissors and clippers, to the style you ask for",
+					"one": "text",
+					"oneNote": "Face and feet tidy",
+					"two": "included",
+					"twoNote": "",
+					"three": "excluded",
+					"threeNote": "Coat is stripped by hand"
+				},
+				{
+					"feature": "Hand stripping",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": ""
+				},
+				{
+					"feature": "De-shedding treatment",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "Add $10 for double coats",
+					"three": "included",
+					"threeNote": ""
+				},
+				{
+					"feature": "Time on the table",
+					"detail": "",
+					"one": "text",
+					"oneNote": "1 hour",
+					"two": "text",
+					"twoNote": "2 hours",
+					"three": "text",
+					"threeNote": "2–3 hours"
+				}
+			],
+			"note": "Every dog gets a quiet room and a break between stages. Collection within 30 minutes of our call, please."
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Memberships at the Riverside community pool, gym and climbing wall",
+			"heading": "Compare memberships before you join, and change your mind at any point in the first month",
+			"lead": "All memberships include the pool, the changing rooms and the café discount. Concessions are available for students, carers and anyone over 65: ask at reception and bring proof on your first visit.",
+			"planOne": {
+				"name": "Off-peak swimming and gym",
+				"price": "$29",
+				"period": "Per month, weekdays before 4pm and all weekend",
+				"actionLabel": "Join off-peak online",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/offpeak"
+				}
+			},
+			"planTwo": {
+				"name": "Anytime everything",
+				"price": "$1,190",
+				"period": "Per year, paid once, or $109 a month",
+				"actionLabel": "Join for the whole year",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/anytime"
+				}
+			},
+			"planThree": {
+				"name": "Family of up to five",
+				"price": "$149",
+				"period": "Per month for two adults and up to three children under 16",
+				"actionLabel": "Ask about family memberships",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/family"
+				}
+			},
+			"highlightLabel": "Best value if you come three times a week",
+			"features": [
+				{
+					"feature": "Pool and gym access during opening hours, including early-morning lane swimming",
+					"detail": "Lanes are kept for adults from 6am to 8am on weekdays, and the gym opens at the same time",
+					"one": "text",
+					"oneNote": "Weekdays until 4pm, and all day Saturday and Sunday",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": ""
+				},
+				{
+					"feature": "Climbing wall",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "Day passes at the desk",
+					"two": "included",
+					"twoNote": "Induction required before your first session",
+					"three": "included",
+					"threeNote": "Children over 8 with an adult"
+				},
+				{
+					"feature": "Classes",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "Unlimited, booked up to seven days ahead",
+					"three": "text",
+					"threeNote": "Family classes on Saturday mornings"
+				}
+			],
+			"note": "Prices include tax. A membership paid monthly can be cancelled with one month’s notice; a yearly membership can be refunded in full within its first 30 days."
+		}
+	},
+	"sparse-two-plans": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Tuition fees",
+			"lead": "",
+			"planOne": {
+				"name": "Weekly",
+				"price": "$40",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planTwo": {
+				"name": "Term",
+				"price": "$400",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"planThree": {
+				"name": "",
+				"price": "",
+				"period": "",
+				"actionLabel": "",
+				"actionLink": {
+					"type": "none",
+					"target": ""
+				}
+			},
+			"features": [
+				{
+					"feature": "One-hour lesson",
+					"detail": "",
+					"one": "included",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "Twelve lessons",
+					"three": "included",
+					"threeNote": ""
+				}
+			],
+			"note": ""
+		},
+		"variants": {
+			"highlight": "none"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "قارن الباقات",
+			"heading": "ما الذي تشمله كل باقة",
+			"lead": "تبدأ كل باقة بالزيارة الميدانية نفسها. الأتعاب ثابتة ومتفق عليها كتابياً قبل بدء أي عمل.",
+			"planOne": {
+				"name": "استشارة",
+				"price": "$350",
+				"period": "جلسة واحدة",
+				"actionLabel": "احجز جلسة",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/book"
+				}
+			},
+			"planTwo": {
+				"name": "تصميم",
+				"price": "$4,800",
+				"period": "ابتداءً من، لكل مشروع",
+				"actionLabel": "ابدأ مشروعاً",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/start"
+				}
+			},
+			"planThree": {
+				"name": "خدمة كاملة",
+				"price": "حسب الطلب",
+				"period": "تسعير بعد الزيارة",
+				"actionLabel": "تحدث إلينا",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"highlightLabel": "موصى بها",
+			"includedLabel": "مشمول",
+			"excludedLabel": "غير مشمول",
+			"features": [
+				{
+					"feature": "زيارة ميدانية",
+					"detail": "ساعتان في منزلك مع القياسات",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": ""
+				},
+				{
+					"feature": "التصميم المبدئي والتفصيلي",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": ""
+				},
+				{
+					"feature": "اجتماعات المراجعة",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "ثلاثة",
+					"three": "text",
+					"threeNote": "حسب الحاجة"
+				},
+				{
+					"feature": "تنسيق المقاولين",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "تعريف فقط",
+					"three": "included",
+					"threeNote": ""
+				}
+			],
+			"note": "لا تشمل الأتعاب الأثاث وأعمال البناء، ويُسعَّر كل منهما على حدة."
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "プランを比較",
+			"heading": "各プランに含まれるもの",
+			"lead": "どのプランも同じ現地調査から始まります。料金は着手前に書面で確定します。",
+			"planOne": {
+				"name": "ご相談",
+				"price": "¥48,000",
+				"period": "1回",
+				"actionLabel": "相談を予約",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/book"
+				}
+			},
+			"planTwo": {
+				"name": "デザイン",
+				"price": "¥650,000",
+				"period": "〜／1件あたり",
+				"actionLabel": "依頼する",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/start"
+				}
+			},
+			"planThree": {
+				"name": "フルサービス",
+				"price": "お見積り",
+				"period": "現地調査の後にご提示",
+				"actionLabel": "問い合わせる",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/contact"
+				}
+			},
+			"highlightLabel": "おすすめ",
+			"includedLabel": "含まれる",
+			"excludedLabel": "含まれない",
+			"features": [
+				{
+					"feature": "現地調査",
+					"detail": "ご自宅で2時間、採寸を含みます",
+					"one": "included",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": ""
+				},
+				{
+					"feature": "基本設計と実施設計",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": ""
+				},
+				{
+					"feature": "打ち合わせ",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "3回",
+					"three": "text",
+					"threeNote": "必要なだけ"
+				},
+				{
+					"feature": "施工会社との調整",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "ご紹介のみ",
+					"three": "included",
+					"threeNote": ""
+				}
+			],
+			"note": "家具と工事費は含まれず、別途お見積りします。"
+		}
+	},
+	"coworking-four": {
+		"props": {
+			"eyebrow": "Memberships",
+			"heading": "Find the desk that fits how you work",
+			"lead": "Every membership includes fast Wi-Fi, coffee and tea, and the kitchen. Prices include tax.",
+			"planOne": {
+				"name": "Day pass",
+				"price": "$25",
+				"period": "Per day",
+				"actionLabel": "Buy a day pass",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/day"
+				}
+			},
+			"planTwo": {
+				"name": "Hot desk",
+				"price": "$190",
+				"period": "Per month",
+				"actionLabel": "Join as a hot desk",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/hot"
+				}
+			},
+			"planThree": {
+				"name": "Dedicated desk",
+				"price": "$320",
+				"period": "Per month",
+				"actionLabel": "Reserve a desk",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/desk"
+				}
+			},
+			"planFour": {
+				"name": "Private office",
+				"price": "$1,150",
+				"period": "Per month, two people",
+				"actionLabel": "Book a tour",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/tour"
+				}
+			},
+			"highlightLabel": "Room for a team",
+			"features": [
+				{
+					"id": "c1",
+					"feature": "Opening hours",
+					"detail": "",
+					"one": "text",
+					"oneNote": "8am to 6pm",
+					"two": "text",
+					"twoNote": "8am to 8pm",
+					"three": "text",
+					"threeNote": "Any time",
+					"four": "text",
+					"fourNote": "Any time"
+				},
+				{
+					"id": "c2",
+					"feature": "Your own desk",
+					"detail": "Leave your screen and files out",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "c3",
+					"feature": "Meeting room hours",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "2 a month",
+					"three": "text",
+					"threeNote": "6 a month",
+					"four": "text",
+					"fourNote": "12 a month"
+				},
+				{
+					"id": "c4",
+					"feature": "Locker",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "excluded",
+					"fourNote": "Lockable office"
+				},
+				{
+					"id": "c5",
+					"feature": "Mail and packages",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "c6",
+					"feature": "Guest passes",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "1 a month",
+					"three": "text",
+					"threeNote": "2 a month",
+					"four": "text",
+					"fourNote": "Unlimited"
+				}
+			],
+			"note": "Memberships run month to month. Give a month’s notice to leave."
+		},
+		"variants": {
+			"highlight": "four"
+		}
+	},
+	"coworking-four-dark": {
+		"props": {
+			"eyebrow": "Memberships",
+			"heading": "Find the desk that fits how you work",
+			"lead": "Every membership includes fast Wi-Fi, coffee and tea, and the kitchen. Prices include tax.",
+			"planOne": {
+				"name": "Day pass",
+				"price": "$25",
+				"period": "Per day",
+				"actionLabel": "Buy a day pass",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/day"
+				}
+			},
+			"planTwo": {
+				"name": "Hot desk",
+				"price": "$190",
+				"period": "Per month",
+				"actionLabel": "Join as a hot desk",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/hot"
+				}
+			},
+			"planThree": {
+				"name": "Dedicated desk",
+				"price": "$320",
+				"period": "Per month",
+				"actionLabel": "Reserve a desk",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/desk"
+				}
+			},
+			"planFour": {
+				"name": "Private office",
+				"price": "$1,150",
+				"period": "Per month, two people",
+				"actionLabel": "Book a tour",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/tour"
+				}
+			},
+			"highlightLabel": "Try it first",
+			"features": [
+				{
+					"id": "c1",
+					"feature": "Opening hours",
+					"detail": "",
+					"one": "text",
+					"oneNote": "8am to 6pm",
+					"two": "text",
+					"twoNote": "8am to 8pm",
+					"three": "text",
+					"threeNote": "Any time",
+					"four": "text",
+					"fourNote": "Any time"
+				},
+				{
+					"id": "c2",
+					"feature": "Your own desk",
+					"detail": "Leave your screen and files out",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "c3",
+					"feature": "Meeting room hours",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "2 a month",
+					"three": "text",
+					"threeNote": "6 a month",
+					"four": "text",
+					"fourNote": "12 a month"
+				},
+				{
+					"id": "c4",
+					"feature": "Locker",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "included",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "excluded",
+					"fourNote": "Lockable office"
+				},
+				{
+					"id": "c5",
+					"feature": "Mail and packages",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "excluded",
+					"twoNote": "",
+					"three": "included",
+					"threeNote": "",
+					"four": "included",
+					"fourNote": ""
+				},
+				{
+					"id": "c6",
+					"feature": "Guest passes",
+					"detail": "",
+					"one": "excluded",
+					"oneNote": "",
+					"two": "text",
+					"twoNote": "1 a month",
+					"three": "text",
+					"threeNote": "2 a month",
+					"four": "text",
+					"fourNote": "Unlimited"
+				}
+			],
+			"note": "Memberships run month to month. Give a month’s notice to leave."
+		},
+		"variants": {
+			"tone": "inverse",
+			"highlight": "one"
+		}
+	}
+}

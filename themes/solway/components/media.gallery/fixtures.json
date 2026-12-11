@@ -1,0 +1,519 @@
+{
+	"salon-work": {
+		"props": {
+			"heading": "Recent work",
+			"lead": "A few cuts and colours from the chair. Press a picture to see it larger.",
+			"images": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "A shoulder-length bob with soft layers"
+					},
+					"caption": "Soft-layered bob",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s1",
+					"image": {
+						"assetId": "@media:salon-work-2",
+						"alt": "Long layered hair with soft caramel tones, seen from behind"
+					},
+					"caption": "Long layers",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"image": {
+						"assetId": "@media:salon-work-3",
+						"alt": "A short textured crop with a clean neckline"
+					},
+					"caption": "Short crop",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"image": {
+						"assetId": "@media:salon-work-4",
+						"alt": "Defined natural curls and coils with plenty of volume"
+					},
+					"caption": "Natural curls",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s4",
+					"image": {
+						"assetId": "@media:salon-work-5",
+						"alt": "A long French braid in auburn hair"
+					},
+					"caption": "Braided style",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s5",
+					"image": {
+						"assetId": "@media:salon-work-6",
+						"alt": "Mid-length wavy hair with a soft balayage from brown roots to honey ends"
+					},
+					"caption": "Wavy balayage",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s6",
+					"image": {
+						"assetId": "@media:salon-work-7",
+						"alt": "A polished silver-grey cut just below the chin"
+					},
+					"caption": "Silver-grey cut",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s7",
+					"image": {
+						"assetId": "@media:salon-work-8",
+						"alt": "A tidy short men’s cut with a soft taper at the sides"
+					},
+					"caption": "Tidy short cut",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"studio-tight": {
+		"variants": {
+			"layout": "tight",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "In the studio",
+			"images": [
+				{
+					"id": "t0",
+					"image": {
+						"assetId": "@media:studio-hero",
+						"alt": "A small group in a low lunge on mats in a bright studio"
+					},
+					"caption": "A morning class",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t1",
+					"image": {
+						"assetId": "@media:studio-reformer",
+						"alt": "Three people on wooden reformers beside a window"
+					},
+					"caption": "Reformer room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t2",
+					"image": {
+						"assetId": "@media:studio-mat",
+						"alt": "A teacher adjusting a seated twist in a beginners class"
+					},
+					"caption": "Beginners mat class",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t3",
+					"image": {
+						"assetId": "@media:studio-space",
+						"alt": "An empty sunlit studio with a wooden floor"
+					},
+					"caption": "The studio",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t4",
+					"image": {
+						"assetId": "@media:studio-detail",
+						"alt": "Cork blocks, a strap and a folded blanket on a pale floor"
+					},
+					"caption": "Props",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t5",
+					"image": {
+						"assetId": "@media:salon-detail",
+						"alt": "Wooden combs, a ceramic bowl and a plant on a wooden shelf"
+					},
+					"caption": "On the shelf",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t6",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A small clinic entrance with an oak reception desk"
+					},
+					"caption": "Reception",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "t7",
+					"image": {
+						"assetId": "@media:therapist-room",
+						"alt": "A quiet counselling room with two armchairs"
+					},
+					"caption": "A quiet room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"long-captions": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"images": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "A shoulder-length bob with soft layers"
+					},
+					"caption": "A caption that runs to two or three lines on a narrow screen, to show how the grid holds a longer description of the picture 1",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s1",
+					"image": {
+						"assetId": "@media:salon-work-2",
+						"alt": "Long layered hair with soft caramel tones, seen from behind"
+					},
+					"caption": "A caption that runs to two or three lines on a narrow screen, to show how the grid holds a longer description of the picture 2",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"image": {
+						"assetId": "@media:salon-work-3",
+						"alt": "A short textured crop with a clean neckline"
+					},
+					"caption": "A caption that runs to two or three lines on a narrow screen, to show how the grid holds a longer description of the picture 3",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"mixed-captions": {
+		"props": {
+			"images": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "A shoulder-length bob with soft layers"
+					},
+					"caption": "Soft-layered bob",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s1",
+					"image": {
+						"assetId": "@media:salon-work-2",
+						"alt": "Long layered hair with soft caramel tones, seen from behind"
+					},
+					"caption": "",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"image": {
+						"assetId": "@media:salon-work-3",
+						"alt": "A short textured crop with a clean neckline"
+					},
+					"caption": "Short crop",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"missing-pictures": {
+		"props": {
+			"images": [
+				{
+					"id": "a",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A picture not yet chosen",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Another",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"image": {
+						"assetId": "@media:salon-work-4",
+						"alt": "Defined natural curls and coils with plenty of volume"
+					},
+					"caption": "Natural curls",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-image": {
+		"props": {
+			"heading": "One picture",
+			"images": [
+				{
+					"id": "s5",
+					"image": {
+						"assetId": "@media:salon-work-6",
+						"alt": "Mid-length wavy hair with a soft balayage from brown roots to honey ends"
+					},
+					"caption": "Wavy balayage",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"two-images-inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Two pictures",
+			"images": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "A shoulder-length bob with soft layers"
+					},
+					"caption": "Soft-layered bob",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s1",
+					"image": {
+						"assetId": "@media:salon-work-2",
+						"alt": "Long layered hair with soft caramel tones, seen from behind"
+					},
+					"caption": "Long layers",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"settle-in": {
+		"props": {
+			"imageEntrance": "settle",
+			"images": [
+				{
+					"id": "s0",
+					"image": {
+						"assetId": "@media:salon-work-1",
+						"alt": "A shoulder-length bob with soft layers"
+					},
+					"caption": "Soft-layered bob",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s1",
+					"image": {
+						"assetId": "@media:salon-work-2",
+						"alt": "Long layered hair with soft caramel tones, seen from behind"
+					},
+					"caption": "Long layers",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"image": {
+						"assetId": "@media:salon-work-3",
+						"alt": "A short textured crop with a clean neckline"
+					},
+					"caption": "Short crop",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"image": {
+						"assetId": "@media:salon-work-4",
+						"alt": "Defined natural curls and coils with plenty of volume"
+					},
+					"caption": "Natural curls",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-chosen-pictures": {
+		"props": {
+			"heading": "Our rooms",
+			"lead": "A look around before you visit.",
+			"images": [
+				{
+					"id": "a",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "A picture not yet chosen",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Another",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"images": []
+		}
+	}
+}

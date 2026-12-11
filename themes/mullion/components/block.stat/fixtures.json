@@ -1,0 +1,88 @@
+{
+	"terms": {
+		"props": {
+			"value": "2",
+			"unit": "weeks",
+			"label": "From first visit to a written proposal",
+			"footnote": "A typical turnaround for a single project."
+		}
+	},
+	"long-copy": {
+		"props": {
+			"value": "14–22",
+			"unit": "weeks",
+			"label": "From the first visit to the builders starting on site, for a whole house, including the planning application and the tender",
+			"footnote": "A longer footnote on where the figure comes from and what it leaves out, to show how it wraps in a narrow column."
+		}
+	},
+	"sparse": {
+		"props": {
+			"value": "12",
+			"unit": "",
+			"label": "Months of aftercare",
+			"footnote": ""
+		}
+	},
+	"no-label": {
+		"props": {
+			"value": "50%",
+			"unit": "",
+			"label": "",
+			"footnote": "Deposit to reserve a start date."
+		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"value": "5",
+			"unit": "days",
+			"label": "To reply to an enquiry",
+			"footnote": "Working days, Monday to Friday."
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"value": "2",
+			"unit": "hours",
+			"label": "On site at the first visit",
+			"footnote": "Measuring, photographs and a walk through how you use each room."
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"value": "6–10",
+			"unit": "أسابيع",
+			"label": "من أول لقاء حتى الرسومات النهائية",
+			"footnote": "لمعظم مشاريع الغرفتين أو الثلاث، ونتفق على جدولك في البداية."
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"value": "6〜10",
+			"unit": "週間",
+			"label": "初回のご相談から最終図面まで",
+			"footnote": "二〜三部屋のプロジェクトの多くの場合。スケジュールは最初にご相談して決めます。"
+		}
+	},
+	"range": {
+		"props": {
+			"value": "10–20",
+			"unit": "weeks",
+			"label": "",
+			"footnote": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"label": "",
+			"footnote": ""
+		}
+	}
+}

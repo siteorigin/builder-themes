@@ -1,0 +1,351 @@
+{
+	"featured": {
+		"props": {
+			"eyebrow": "Latest",
+			"heading": "Newest project",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt, a bakery at six",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen. Two sentences are enough.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt, a bakery at six"
+					},
+					"category": "Documentary"
+				}
+			]
+		}
+	},
+	"featured-bare": {
+		"props": {
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt, a bakery at six",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen. Two sentences are enough.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt, a bakery at six"
+					},
+					"category": "Documentary"
+				}
+			]
+		}
+	},
+	"standard-entry": {
+		"variants": {
+			"layout": "standard"
+		},
+		"props": {
+			"heading": "Newest project",
+			"lead": "The most recent set of pictures, with a note on how they were made.",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt, a bakery at six",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen. Two sentences are enough.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt, a bakery at six"
+					},
+					"category": "Documentary"
+				}
+			]
+		}
+	},
+	"equal-split": {
+		"props": {
+			"heading": "Equal split",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt, a bakery at six",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen. Two sentences are enough.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt, a bakery at six"
+					},
+					"category": "Documentary"
+				}
+			]
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:pictureShare": 6
+				}
+			}
+		}
+	},
+	"very-wide-picture": {
+		"props": {
+			"heading": "Very wide picture",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt, a bakery at six",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen. Two sentences are enough.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt, a bakery at six"
+					},
+					"category": "Documentary"
+				}
+			]
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:pictureShare": 9
+				}
+			}
+		}
+	},
+	"portrait-picture": {
+		"props": {
+			"heading": "A portrait picture",
+			"items": [
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter, an afternoon at home",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen. Two sentences are enough.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter, an afternoon at home"
+					},
+					"category": "Portraits"
+				}
+			]
+		}
+	},
+	"no-excerpt": {
+		"props": {
+			"heading": "No excerpt",
+			"items": [
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics, the glaze room",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics, the glaze room"
+					},
+					"category": "Still life"
+				}
+			]
+		}
+	},
+	"missing-image": {
+		"props": {
+			"heading": "No picture yet",
+			"items": [
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/4"
+					},
+					"title": "Estuary, low tide",
+					"date": "2022-11-06",
+					"dateLabel": "2022",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen. Two sentences are enough.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Landscape"
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones wrap as they should.",
+			"items": [
+				{
+					"id": "post-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/5"
+					},
+					"title": "A very long title for a single project that names the place, the client, the year and the materials all at once",
+					"date": "2025-01-15",
+					"dateLabel": "2025",
+					"byline": "Mira Field",
+					"excerpt": "A longer note on the commission. It runs to several sentences so the details column has to hold a paragraph beside the picture: what was asked for, the site, the constraints, the people involved, the materials and how the final pictures were chosen from the days of shooting.",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "A very long title for a single project that names the place, the client, the year and the materials all at once"
+					},
+					"category": "A long category name that wraps onto a second line"
+				}
+			]
+		}
+	},
+	"filtered": {
+		"props": {
+			"heading": "A heading for this section",
+			"collection": "posts",
+			"category": "a-category",
+			"tag": "a-tag",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt, a bakery at six",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen. Two sentences are enough.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt, a bakery at six"
+					},
+					"category": "Documentary"
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الأحدث",
+			"heading": "أحدث مشروع",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "مخبز عند السادسة",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "ميرا فيلد",
+					"excerpt": "ملاحظة قصيرة عن العمل: ما الذي طُلب وأين صُنع وكيف اختيرت الصور.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "مخبز عند السادسة"
+					},
+					"category": "توثيقي"
+				}
+			]
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "最新",
+			"heading": "新しいプロジェクト",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "朝六時のパン屋",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "ミラ・フィールド",
+					"excerpt": "依頼の内容、撮影した場所、写真の選び方についての短いメモです。",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "朝六時のパン屋"
+					},
+					"category": "ドキュメンタリー"
+				}
+			]
+		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "On a dark band",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt, a bakery at six",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen. Two sentences are enough.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt, a bakery at six"
+					},
+					"category": "Documentary"
+				}
+			]
+		}
+	}
+}

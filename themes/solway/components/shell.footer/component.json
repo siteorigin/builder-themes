@@ -1,0 +1,459 @@
+{
+	"componentId": "shell.footer",
+	"contractVersion": 1,
+	"name": "Footer",
+	"description": "The site's footer on every page: who the practice is (name, tagline, social links), up to four columns of page links, the contact details (address as text, telephone and email as links), the opening hours and a small-print row with the copyright and the policy links. Anything left empty is simply not drawn. Its Newsletter sign-up slot takes one Signup form above the small print.",
+	"category": "shell",
+	"tags": [
+		"footer",
+		"links",
+		"columns",
+		"contact",
+		"copyright",
+		"privacy",
+		"legal",
+		"social",
+		"bottom",
+		"hours",
+		"address",
+		"practice"
+	],
+	"icon": "panel-bottom",
+	"properties": {
+		"siteName": {
+			"type": "string",
+			"label": "Site name",
+			"default": "Willow Counselling",
+			"sampleDefault": true
+		},
+		"showLogo": {
+			"type": "boolean",
+			"label": "Show logo",
+			"default": false,
+			"description": "Shows the shared header’s logo beside the site name, or the logo chosen for the footer below."
+		},
+		"logo": {
+			"type": "image",
+			"label": "Footer logo",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Leave empty to show the shared header’s logo, which then changes with it. Choose a picture to give the footer one of its own, such as a light version for a dark footer."
+		},
+		"showSiteName": {
+			"type": "boolean",
+			"label": "Show site name",
+			"default": true,
+			"description": "With a logo, turn this off to show the logo alone. Screen readers still read the name."
+		},
+		"tagline": {
+			"type": "string",
+			"label": "Tagline",
+			"default": "Counselling for adults in Redland, Bristol, in person and online.",
+			"multiline": true,
+			"sampleDefault": true,
+			"description": "A short line about the practice, under its name."
+		},
+		"linksHeading": {
+			"type": "string",
+			"label": "Column 1 heading",
+			"default": "Explore"
+		},
+		"links2Heading": {
+			"type": "string",
+			"label": "Column 2 heading",
+			"default": ""
+		},
+		"links3Heading": {
+			"type": "string",
+			"label": "Column 3 heading",
+			"default": ""
+		},
+		"links4Heading": {
+			"type": "string",
+			"label": "Column 4 heading",
+			"default": ""
+		},
+		"links": {
+			"type": "list",
+			"label": "Links",
+			"itemLabel": "Link",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Page",
+					"sampleDefault": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"column": {
+					"type": "enum",
+					"label": "Column",
+					"default": "1",
+					"options": [
+						{
+							"value": "1",
+							"label": "Column 1"
+						},
+						{
+							"value": "2",
+							"label": "Column 2"
+						},
+						{
+							"value": "3",
+							"label": "Column 3"
+						},
+						{
+							"value": "4",
+							"label": "Column 4"
+						}
+					],
+					"description": "Which column of links shows this one, under that column’s heading. Links keep their order within a column."
+				}
+			},
+			"default": [],
+			"max": 32,
+			"titleField": "label",
+			"description": "Up to four columns of page links, each link in the column its Column names, in list order."
+		},
+		"contactHeading": {
+			"type": "string",
+			"label": "Contact heading",
+			"default": "Contact"
+		},
+		"contact": {
+			"type": "list",
+			"label": "Contact details",
+			"itemLabel": "Contact detail",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Text shown",
+					"default": "",
+					"multiline": true,
+					"description": "An address is text with no link; a telephone number or email address is a link to call or write. A line break stays a line break."
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "14 Redland Green Road\nBristol",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "0117 496 0123",
+					"link": {
+						"type": "tel",
+						"target": "0117 496 0123"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "hello@willowcounselling.example",
+					"link": {
+						"type": "email",
+						"target": "hello@willowcounselling.example"
+					}
+				}
+			],
+			"max": 8,
+			"titleField": "label",
+			"sampleDefault": true,
+			"description": "The practice's address, telephone number and email, as text and links."
+		},
+		"hoursHeading": {
+			"type": "string",
+			"label": "Hours heading",
+			"default": "Opening hours"
+		},
+		"hours": {
+			"type": "list",
+			"label": "Opening hours",
+			"itemLabel": "Hours",
+			"fields": {
+				"days": {
+					"type": "string",
+					"label": "Days",
+					"default": "Monday to Friday"
+				},
+				"times": {
+					"type": "string",
+					"label": "Times",
+					"default": "9am to 5pm"
+				}
+			},
+			"default": [
+				{
+					"id": "row-1",
+					"days": "Monday to Friday",
+					"times": "9am to 6pm"
+				},
+				{
+					"id": "row-2",
+					"days": "Saturday",
+					"times": "By appointment"
+				}
+			],
+			"max": 8,
+			"titleField": "days",
+			"sampleDefault": true,
+			"description": "Days on the left and times on the right, in the footer. Remove every row to leave hours out."
+		},
+		"copyright": {
+			"type": "string",
+			"label": "Copyright",
+			"default": "© {year} Willow Counselling.",
+			"description": "{year} after the © shows the year the site is built in.",
+			"sampleDefault": true
+		},
+		"legal": {
+			"type": "list",
+			"label": "Policy links",
+			"itemLabel": "Policy link",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Privacy"
+				},
+				"link": {
+					"type": "link",
+					"label": "Destination",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 6,
+			"titleField": "label",
+			"description": "Privacy, terms, cookies and the like, in the small print beside the copyright. A policy shows once its link goes to a page, so the labels can be set up before the pages are written."
+		},
+		"social": {
+			"type": "list",
+			"label": "Social links",
+			"itemLabel": "Social link",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Platform",
+					"default": "instagram",
+					"required": true
+				},
+				"label": {
+					"type": "string",
+					"label": "Name",
+					"default": "Instagram",
+					"description": "What screen readers say for the mark, such as “Site name on Instagram”.",
+					"required": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Profile",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 12,
+			"titleField": "label",
+			"description": "Your profiles, as one-colour marks under the tagline."
+		}
+	},
+	"copyFields": [
+		"siteName",
+		"tagline",
+		"copyright",
+		"contactHeading",
+		"links.label",
+		"contact.label",
+		"legal.label",
+		"hoursHeading",
+		"hours.days",
+		"hours.times",
+		"linksHeading"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Footer",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"columns": {
+			"nodeId": "columns",
+			"label": "Columns",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
+			]
+		},
+		"brand": {
+			"nodeId": "brand",
+			"label": "Site name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"copyright": {
+			"nodeId": "copyright",
+			"label": "Copyright",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Links",
+			"styleControls": [
+				"textStyle",
+				"fontFamily",
+				"fontSize",
+				"fontWeight",
+				"textTransform",
+				"letterSpacing",
+				"color"
+			]
+		},
+		"linkCurrent": {
+			"nodeId": "linkCurrent",
+			"label": "Current page link",
+			"styleControls": [
+				"fontWeight",
+				"color"
+			]
+		}
+	},
+	"slots": {
+		"newsletter": {
+			"label": "Newsletter sign-up",
+			"description": "One Signup form, above the footer's small print.",
+			"componentIds": [
+				"block.signup"
+			],
+			"max": 1
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Soft"
+				},
+				"light": {
+					"label": "Light"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Columns"
+				},
+				"minimal": {
+					"label": "One row"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A dental practice: address, phone, hours and two policies",
+			"props": {
+				"siteName": "Parkside Dental",
+				"tagline": "Family dentistry in Headingley, Leeds.",
+				"contact": [
+					{
+						"id": "c1",
+						"label": "12 Parkside Road\nLeeds",
+						"link": {
+							"type": "none",
+							"target": ""
+						}
+					},
+					{
+						"id": "c2",
+						"label": "0113 496 0123",
+						"link": {
+							"type": "tel",
+							"target": "0113 496 0123"
+						}
+					}
+				],
+				"hours": [
+					{
+						"id": "h1",
+						"days": "Monday to Friday",
+						"times": "8am to 6pm"
+					},
+					{
+						"id": "h2",
+						"days": "Saturday",
+						"times": "9am to 1pm"
+					}
+				],
+				"copyright": "© {year} Parkside Dental."
+			}
+		},
+		{
+			"description": "A yoga studio: links and social marks, no hours",
+			"props": {
+				"siteName": "Open Form Yoga",
+				"tagline": "Small classes in Totnes, for every body.",
+				"hours": [],
+				"copyright": "© {year} Open Form Yoga."
+			}
+		}
+	]
+}

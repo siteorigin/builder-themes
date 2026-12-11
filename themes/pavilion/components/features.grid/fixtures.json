@@ -1,0 +1,862 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Second card",
+					"description": "A sentence or two about the second card.",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Third card",
+					"description": "A sentence or two about the third card.",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Fourth card",
+					"description": "A sentence or two about the fourth card.",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Fifth card",
+					"description": "A sentence or two about the fifth card.",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Sixth card",
+					"description": "A sentence or two about the sixth card.",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-7",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Seventh card",
+					"description": "A sentence or two about the first card.",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-8",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Eighth card",
+					"description": "A sentence or two about the second card.",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "sparkles",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "First card",
+					"description": "A sentence or two about the first card.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	},
+	"five-linked": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "Five ways to take part",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Weekly groups",
+					"description": "Regular meetings for different ages and interests.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One-off events",
+					"description": "Open days, talks and seasonal gatherings.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "hand-heart",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Volunteering",
+					"description": "Roles of a few hours a month or more.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "book-open",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Learning and skills",
+					"description": "Classes and drop-in help for everyday paperwork.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "map-pin",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Find us",
+					"description": "Where the hall is and how to get there.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"four-columns-seven": {
+		"props": {
+			"heading": "Seven things, in four columns",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Weekly groups",
+					"description": "Regular meetings for different ages and interests.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One-off events",
+					"description": "Open days, talks and seasonal gatherings.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "hand-heart",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Volunteering",
+					"description": "Roles of a few hours a month or more.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "book-open",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Learning and skills",
+					"description": "Classes and drop-in help for everyday paperwork.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "map-pin",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Find us",
+					"description": "Where the hall is and how to get there.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "heart",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Ways to give",
+					"description": "Give money, time or things we can use.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-7",
+					"icon": "mail",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Contact",
+					"description": "Write, call or come in and ask.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "four-columns"
+		}
+	},
+	"two-columns-three": {
+		"props": {
+			"heading": "Two columns, three cells",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Weekly groups",
+					"description": "Regular meetings for different ages and interests.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One-off events",
+					"description": "Open days, talks and seasonal gatherings.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "hand-heart",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Volunteering",
+					"description": "Roles of a few hours a month or more.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "two-columns",
+			"tone": "muted"
+		}
+	},
+	"sticky-split-inverse": {
+		"props": {
+			"eyebrow": "Open Hands",
+			"heading": "Heading pinned beside the panel",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Weekly groups",
+					"description": "Regular meetings for different ages and interests.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One-off events",
+					"description": "Open days, talks and seasonal gatherings.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "hand-heart",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Volunteering",
+					"description": "Roles of a few hours a month or more.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "book-open",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Learning and skills",
+					"description": "Classes and drop-in help for everyday paperwork.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "map-pin",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Find us",
+					"description": "Where the hall is and how to get there.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "heart",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Ways to give",
+					"description": "Give money, time or things we can use.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "sticky-split",
+			"tone": "inverse"
+		}
+	},
+	"long-titles-no-links": {
+		"props": {
+			"heading": "Long titles without links",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A weekly group for people who are new to the neighbourhood and would like to meet others",
+					"description": "One short sentence.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "heart",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Short",
+					"description": "A much longer description that runs to several lines on a phone, to show how a cell holds more text than its default gives, with a figure such as 1,250 and a long word like internationalisation.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "map-pin",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Third",
+					"description": "Short sentence.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": []
+		}
+	},
+	"no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Weekly groups",
+					"description": "Regular meetings for different ages and interests.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One-off events",
+					"description": "Open days, talks and seasonal gatherings.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "hand-heart",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Volunteering",
+					"description": "Roles of a few hours a month or more.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"three-columns-seven": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "Seven ways to take part",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Weekly groups",
+					"description": "Regular meetings for different ages and interests.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One-off events",
+					"description": "Open days, talks and seasonal gatherings.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "hand-heart",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Volunteering",
+					"description": "Roles of a few hours a month or more.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "book-open",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Learning and skills",
+					"description": "Classes and drop-in help for everyday paperwork.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "map-pin",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Find us",
+					"description": "Where the hall is and how to get there.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "utensils",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Lunch club",
+					"description": "A shared hot meal every Wednesday.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-7",
+					"icon": "car",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Lifts and transport",
+					"description": "Help getting to appointments and events.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"three-columns-four": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "Four ways to take part",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Weekly groups",
+					"description": "Regular meetings for different ages and interests.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One-off events",
+					"description": "Open days, talks and seasonal gatherings.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "hand-heart",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Volunteering",
+					"description": "Roles of a few hours a month or more.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "book-open",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Learning and skills",
+					"description": "Classes and drop-in help for everyday paperwork.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"inverse-pictures-link-cleared": {
+		"props": {
+			"eyebrow": "Open Hands",
+			"heading": "Pictures on the dark ground",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "users",
+					"image": {
+						"alt": ""
+					},
+					"title": "Weekly groups",
+					"description": "Regular meetings for different ages and interests.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "users",
+					"image": {
+						"alt": ""
+					},
+					"title": "One-off events",
+					"description": "Regular meetings for different ages and interests.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "users",
+					"image": {
+						"alt": ""
+					},
+					"title": "Volunteering",
+					"description": "Regular meetings for different ages and interests.",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}

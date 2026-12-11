@@ -1,0 +1,703 @@
+{
+	"five-questions": {
+		"props": {
+			"eyebrow": "FAQ",
+			"lead": "The things people ask us most. If yours is not here, just ask.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "A question people ask, number 1?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "A question people ask, number 2?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "A question people ask, number 3?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "A question people ask, number 4?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "A question people ask, number 5?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"rich-answers": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "A question people ask, number 1?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer answer with a list, to show how formatted text sits inside a row:"
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A first point"
+									}
+								],
+								[
+									{
+										"text": "A second point"
+									}
+								]
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "And a closing sentence with a "
+								},
+								{
+									"text": "link",
+									"link": {
+										"type": "url",
+										"target": "https://example.com"
+									}
+								},
+								{
+									"text": "."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "A question people ask, number 2?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "A question people ask, number 3?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"one-question": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "A question people ask, number 1?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A long heading that introduces the questions and says who they are for, to see how it wraps",
+			"lead": "A longer passage of supporting text that runs to a few sentences, to see how the rail holds it beside the list.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "A very long question that runs on for a good while, to show how a row wraps its text and keeps the chevron level with the first line of it, even on a phone?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer answer that runs to several sentences, to show the measure of the text. Long words such as physiotherapeutic and figures such as 1,250 all wrap as they should."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "And a second paragraph."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "A question people ask, number 2?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "A question people ask, number 3?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"maximum": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "A question people ask, number 1?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "A question people ask, number 2?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "A question people ask, number 3?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "A question people ask, number 4?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "A question people ask, number 5?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-6",
+					"question": "A question people ask, number 6?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-7",
+					"question": "A question people ask, number 7?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-8",
+					"question": "A question people ask, number 8?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-9",
+					"question": "A question people ask, number 9?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-10",
+					"question": "A question people ask, number 10?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-11",
+					"question": "A question people ask, number 11?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-12",
+					"question": "A question people ask, number 12?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"no-heading": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "A question people ask, number 1?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "A question people ask, number 2?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "A question people ask, number 3?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"on-soft-ground": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "A question people ask, number 1?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "A question people ask, number 2?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "A question people ask, number 3?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"on-dark": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "A question people ask, number 1?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "A question people ask, number 2?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "A question people ask, number 3?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short, plain answer that says what the visitor most needs to know, in a sentence or two."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "أسئلة يطرحها الناس قبل الحجز",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "ماذا أحضر معي؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "أحضر أي تقارير لديك وقائمة بأدويتك."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "كم يستغرق الموعد الأول؟",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "أطول من المواعيد اللاحقة ليتسع الوقت للحديث."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"cleared-question": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Do I need a referral?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. You can book directly; if you have a referral letter, bring it along."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "An answer whose question has been cleared."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "How long is the first appointment?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "About an hour, with time at the end to ask anything."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"cleared-answer": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"question": "Do I need a referral?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "No. You can book directly; if you have a referral letter, bring it along."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "A question whose answer has been cleared?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": ""
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "How long is the first appointment?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "About an hour, with time at the end to ask anything."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	}
+}

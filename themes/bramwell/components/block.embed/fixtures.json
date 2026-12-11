@@ -1,0 +1,62 @@
+{
+	"click-to-load": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "Book an introductory call",
+			"caption": "Pick a time that suits you; the page is hosted by our scheduling provider."
+		}
+	},
+	"long-caption": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "A short title for the embedded content",
+			"caption": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+		}
+	},
+	"fixed-height": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "A short title",
+			"size": "fixed",
+			"height": 320
+		}
+	},
+	"square": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "A short title",
+			"size": "1:1"
+		}
+	},
+	"no-click-to-load": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "A short title",
+			"clickToLoad": false,
+			"caption": "Loaded straight away."
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "初回相談のご予約",
+			"caption": "ご都合のよい時間をお選びください。"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "احجز مكالمة أولى",
+			"caption": "اختر الوقت المناسب لك."
+		}
+	},
+	"empty": {
+		"props": {
+			"title": "",
+			"url": "",
+			"caption": "Hidden when there is no address"
+		}
+	}
+}

@@ -1,0 +1,157 @@
+{
+	"with-actions": {
+		"props": {
+			"primaryLabel": "Start an enquiry",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See recent work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"primaryLabel": "Start an enquiry",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See recent work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"primaryLabel": "Start an enquiry",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See recent work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"stacked": {
+		"variants": {
+			"layout": "start"
+		},
+		"props": {
+			"primaryLabel": "Start an enquiry",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See recent work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"one-action": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"heading": "Enquire about a session",
+			"primaryLabel": "Get in touch",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"heading": "We are taking enquiries for next spring"
+		}
+	},
+	"actions-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"heading": "",
+			"primaryLabel": "Start an enquiry",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A much longer label that runs to a second line",
+			"heading": "A much longer closing line that runs over three or four lines on a phone, to show how the band holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the band holds more text than its defaults give. Long words and short ones, a place and a year, and a second clause all wrap as they should.",
+			"primaryLabel": "Start an enquiry about a commission",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Read how the studio works with clients",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/about"
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "تكليفات",
+			"heading": "تخطط لبيت أو غرفة أو سلسلة أعمال؟",
+			"lead": "أخبرنا عن المكان والموعد. نرد خلال يومي عمل.",
+			"primaryLabel": "ابدأ استفسارا",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "شاهد أعمالنا",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "ご依頼",
+			"heading": "住まいや部屋、シリーズのご相談はこちらへ",
+			"lead": "場所と時期をお知らせください。二営業日以内にご返信します。",
+			"primaryLabel": "相談する",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "最近の仕事を見る",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": ""
+		}
+	}
+}

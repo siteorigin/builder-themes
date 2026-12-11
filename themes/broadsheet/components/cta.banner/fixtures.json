@@ -1,0 +1,94 @@
+{
+	"offer": {
+		"props": {
+			"heading": "Subscribe, and the spring issue is your first",
+			"primaryLabel": "Subscribe for $80 a year",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"secondaryLabel": "Give a subscription as a gift",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/gift"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "Subscribe before the first of the month and your first issue is the spring one, with the long essay on the river wards and the letters it started",
+			"lead": "Four issues a year in print and online, posted in March, June, September and December, with all fourteen issues of the archive from the first day. Gift subscriptions start whenever you like, and a card goes with the first issue. Cancel from your account at any time.",
+			"primaryLabel": "Subscribe for $80 a year",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"secondaryLabel": "Give a subscription as a gift",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/gift"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": ""
+		}
+	},
+	"actions-start": {
+		"props": {
+			"primaryLabel": "Subscribe for $80 a year",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"secondaryLabel": "Read a free essay first",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/free"
+			}
+		},
+		"variants": {
+			"layout": "start"
+		}
+	},
+	"actions-centred-inverse": {
+		"props": {
+			"primaryLabel": "Subscribe for $80 a year",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/subscribe"
+			},
+			"secondaryLabel": "Read a free essay first",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/free"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "default"
+		}
+	},
+	"other-business": {
+		"props": {
+			"heading": "Join the spring term of life drawing",
+			"lead": "Tuesdays from 7 to 9 in the old print works. Easels and paper are provided.",
+			"primaryLabel": "Book a place for $180",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		},
+		"variants": {
+			"layout": "start",
+			"tone": "muted"
+		}
+	},
+	"centered": {
+		"props": {},
+		"variants": {
+			"layout": "default"
+		}
+	}
+}

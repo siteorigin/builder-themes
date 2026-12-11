@@ -1,0 +1,544 @@
+{
+	"componentId": "hero.split",
+	"contractVersion": 1,
+	"name": "Split hero",
+	"description": "An opening for a page: a restrained statement with two or three key facts in a ruled strip, a primary action with a quiet route after it and one practical line, beside one picture at 3:2. With no picture it becomes a type-first statement across the page.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"banner",
+		"image",
+		"media",
+		"split",
+		"intro",
+		"photo"
+	],
+	"icon": "panel-right",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Open Hands Initiative",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Practical help, close to home",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"headingEntrance": {
+			"type": "enum",
+			"label": "Heading entrance",
+			"default": "none",
+			"options": [
+				{
+					"value": "none",
+					"label": "None"
+				},
+				{
+					"value": "words",
+					"label": "Words"
+				}
+			],
+			"description": "Words brings the heading's words in one after another the first time the hero scrolls into view. Without scripts, in print and for visitors who ask for less motion, the heading simply shows.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Food, advice and company for neighbours, run by local volunteers.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"facts": {
+			"type": "list",
+			"label": "Key facts",
+			"itemLabel": "Fact",
+			"titleField": "label",
+			"max": 3,
+			"description": "Two or three facts a visitor decides on (when, where, who it is for), in a ruled strip above the actions. A fact with no value is left out.",
+			"group": "Text",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "When"
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "",
+					"multiline": true,
+					"description": "A new line starts a new line in the cell. A fact with no value is left out."
+				}
+			},
+			"default": []
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Primary button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Secondary route label",
+			"default": "",
+			"group": "Actions"
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Secondary route link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"note": {
+			"type": "string",
+			"label": "Practical line",
+			"default": "Open Tuesday to Saturday, 9:00 to 16:00. No appointment needed.",
+			"multiline": true,
+			"description": "One line of practical detail under the actions: when it is open, where, or what the first step costs. Leave it empty to hide it.",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"image": {
+			"type": "image",
+			"label": "Image",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"facts.label",
+		"facts.value",
+		"note",
+		"primaryLabel",
+		"secondaryLabel",
+		"image"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "content",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "facts",
+									"tag": "dl",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-facts",
+											"list": "facts",
+											"children": [
+												{
+													"kind": "element",
+													"id": "fact",
+													"tag": "div",
+													"when": {
+														"$item": "value"
+													},
+													"children": [
+														{
+															"kind": "text",
+															"id": "factLabel",
+															"tag": "dt",
+															"text": {
+																"$item": "label"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "factValue",
+															"tag": "dd",
+															"text": {
+																"$item": "value"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "actions",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "primaryLink"
+											},
+											"label": {
+												"$prop": "primaryLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "primaryLabel"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "secondaryAction",
+											"link": {
+												"$prop": "secondaryLink"
+											},
+											"label": {
+												"$prop": "secondaryLabel"
+											},
+											"appearance": "plain",
+											"when": {
+												"$prop": "secondaryLabel"
+											}
+										}
+									]
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap",
+				"align"
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--hero-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the copy takes beside the picture, from tablet up; the picture takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				}
+			}
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Copy",
+			"styleControls": [
+				"gap",
+				"align"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth",
+				"textAlign"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Key facts",
+			"styleControls": [
+				"maxWidth",
+				"border"
+			]
+		},
+		"fact": {
+			"nodeId": "fact",
+			"label": "Fact",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "facts"
+		},
+		"factLabel": {
+			"nodeId": "factLabel",
+			"label": "Fact label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "facts"
+		},
+		"factValue": {
+			"nodeId": "factValue",
+			"label": "Fact value",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "facts"
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Actions",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Primary button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"secondaryAction": {
+			"nodeId": "secondaryAction",
+			"label": "Secondary route",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Practical line",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Image",
+			"styleControls": [
+				"objectFit",
+				"objectPosition",
+				"parallax",
+				"radius",
+				"shadow"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Copy and picture",
+			"part": "container",
+			"variable": "copyShare",
+			"between": [
+				"content",
+				"figure"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Picture last on wide screens"
+				},
+				"media-start": {
+					"label": "Picture first on wide screens"
+				}
+			}
+		}
+	}
+}

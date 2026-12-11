@@ -1,0 +1,691 @@
+{
+	"salon-columns": {
+		"variants": {
+			"layout": "columns"
+		},
+		"props": {
+			"heading": "Services and prices",
+			"lead": "Prices start at the amount shown and depend on hair length and thickness.",
+			"items": [
+				{
+					"id": "s1",
+					"category": "Cutting",
+					"name": "Cut and finish",
+					"description": "Wash, cut and blow-dry.",
+					"duration": "60 min",
+					"qualifier": "from",
+					"price": "$62",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "Book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "s2",
+					"category": "Cutting",
+					"name": "Children’s cut (under 12)",
+					"description": "",
+					"duration": "30 min",
+					"qualifier": "",
+					"price": "$28",
+					"unit": "",
+					"tags": "Under 12",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"category": "Cutting",
+					"name": "Fringe trim",
+					"description": "",
+					"duration": "15 min",
+					"qualifier": "",
+					"price": "$15",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s4",
+					"category": "Colour",
+					"name": "Root colour",
+					"description": "Cover or refresh your roots.",
+					"duration": "90 min",
+					"qualifier": "from",
+					"price": "$78",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "Book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "s5",
+					"category": "Colour",
+					"name": "Full head of highlights, including toner and a blow-dry finish",
+					"description": "Priced by the amount of hair and the time it takes; we confirm the cost at your consultation before we begin.",
+					"duration": "2 hr 30 min",
+					"qualifier": "from",
+					"price": "$185",
+					"unit": "",
+					"tags": "By consultation, Patch test needed",
+					"linkLabel": "Book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "s6",
+					"category": "Treatments",
+					"name": "Conditioning treatment",
+					"description": "Added to any cut or colour.",
+					"duration": "20 min",
+					"qualifier": "add",
+					"price": "$18",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "A patch test is needed 48 hours before a first colour appointment."
+		}
+	},
+	"salon-tight": {
+		"variants": {
+			"layout": "tight",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Price list",
+			"lead": "",
+			"items": [
+				{
+					"id": "s1",
+					"category": "Cutting",
+					"name": "Cut and finish",
+					"description": "Wash, cut and blow-dry.",
+					"duration": "60 min",
+					"qualifier": "from",
+					"price": "$62",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "Book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "s2",
+					"category": "Cutting",
+					"name": "Children’s cut (under 12)",
+					"description": "",
+					"duration": "30 min",
+					"qualifier": "",
+					"price": "$28",
+					"unit": "",
+					"tags": "Under 12",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s3",
+					"category": "Cutting",
+					"name": "Fringe trim",
+					"description": "",
+					"duration": "15 min",
+					"qualifier": "",
+					"price": "$15",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s4",
+					"category": "Colour",
+					"name": "Root colour",
+					"description": "Cover or refresh your roots.",
+					"duration": "90 min",
+					"qualifier": "from",
+					"price": "$78",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "Book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "s5",
+					"category": "Colour",
+					"name": "Full head of highlights, including toner and a blow-dry finish",
+					"description": "Priced by the amount of hair and the time it takes; we confirm the cost at your consultation before we begin.",
+					"duration": "2 hr 30 min",
+					"qualifier": "from",
+					"price": "$185",
+					"unit": "",
+					"tags": "By consultation, Patch test needed",
+					"linkLabel": "Book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "s6",
+					"category": "Treatments",
+					"name": "Conditioning treatment",
+					"description": "Added to any cut or colour.",
+					"duration": "20 min",
+					"qualifier": "add",
+					"price": "$18",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"long-names": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"items": [
+				{
+					"id": "l1",
+					"category": "A category with a much longer name than the others",
+					"name": "Extended initial assessment and treatment plan including a written summary of our findings",
+					"description": "A longer sentence about the first service that runs past a single line on a phone so the row has to hold its terms together as it wraps.",
+					"duration": "1 hr 15 min",
+					"qualifier": "from",
+					"price": "$1,250.00",
+					"unit": "per course",
+					"tags": "In person, Online, Concessions",
+					"linkLabel": "Book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "l2",
+					"category": "A category with a much longer name than the others",
+					"name": "Follow-up",
+					"description": "",
+					"duration": "45 min",
+					"qualifier": "from, depending on hair length and thickness",
+					"price": "$70–$90",
+					"unit": "per session",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "l3",
+					"category": "Second",
+					"name": "Supercalifragilisticexpialidocious-length-service-name-without-spaces",
+					"description": "",
+					"duration": "30 min",
+					"qualifier": "",
+					"price": "$55",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"units": {
+		"props": {
+			"heading": "Fees",
+			"lead": "A unit after the price, a qualifier before it, and both together.",
+			"items": [
+				{
+					"id": "u1",
+					"category": "Sessions",
+					"name": "Individual session",
+					"description": "One to one, in the room or online.",
+					"duration": "50 min",
+					"qualifier": "",
+					"price": "$65",
+					"unit": "per session",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "u2",
+					"category": "Sessions",
+					"name": "Cut and finish",
+					"description": "Wash, cut and blow-dry.",
+					"duration": "60 min",
+					"qualifier": "from",
+					"price": "$56",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "u3",
+					"category": "Sessions",
+					"name": "Home visit",
+					"description": "Within five miles of the practice.",
+					"duration": "60 min",
+					"qualifier": "from",
+					"price": "$90",
+					"unit": "per visit",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "u4",
+					"category": "Classes",
+					"name": "Mat class",
+					"description": "Up to twelve people.",
+					"duration": "60 min",
+					"qualifier": "",
+					"price": "$12",
+					"unit": "per class",
+					"tags": "All levels",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "u5",
+					"category": "Classes",
+					"name": "Unlimited classes",
+					"description": "Any mat class, any week.",
+					"duration": "",
+					"qualifier": "",
+					"price": "$95",
+					"unit": "per month",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": ""
+		}
+	},
+	"no-prices": {
+		"props": {
+			"items": [
+				{
+					"id": "n1",
+					"category": "Appointments",
+					"name": "First appointment",
+					"description": "We agree the fee when you enquire.",
+					"duration": "60 min",
+					"qualifier": "",
+					"price": "",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "n2",
+					"category": "Appointments",
+					"name": "Follow-up session",
+					"description": "",
+					"duration": "45 min",
+					"qualifier": "from",
+					"price": "",
+					"unit": "per session",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "n3",
+					"category": "Appointments",
+					"name": "Group workshop",
+					"description": "Dates are announced on the timetable.",
+					"duration": "",
+					"qualifier": "",
+					"price": "",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "o1",
+					"category": "",
+					"name": "Introductory call",
+					"description": "A short, free conversation to see whether we are a good fit.",
+					"duration": "15 min",
+					"qualifier": "",
+					"price": "Free",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"without-categories": {
+		"props": {
+			"items": [
+				{
+					"id": "w1",
+					"category": "",
+					"name": "First appointment",
+					"description": "",
+					"duration": "60 min",
+					"qualifier": "",
+					"price": "$85",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w2",
+					"category": "",
+					"name": "Follow-up",
+					"description": "",
+					"duration": "45 min",
+					"qualifier": "",
+					"price": "$70",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w3",
+					"category": "",
+					"name": "Online session",
+					"description": "",
+					"duration": "50 min",
+					"qualifier": "",
+					"price": "$70",
+					"unit": "",
+					"tags": "Online",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "الأسعار",
+			"lead": "ما تكلفة كل موعد ومدته وكيفية الحجز.",
+			"items": [
+				{
+					"id": "a1",
+					"category": "المواعيد",
+					"name": "الموعد الأول",
+					"description": "نتحدث عمّا أتى بك ونتفق على خطة معًا.",
+					"duration": "60 دقيقة",
+					"qualifier": "ابتداءً من",
+					"price": "٨٥ $",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "احجز",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "a2",
+					"category": "المواعيد",
+					"name": "جلسة متابعة",
+					"description": "جلسة منتظمة مع الممارس نفسه.",
+					"duration": "45 دقيقة",
+					"qualifier": "",
+					"price": "٧٠ $",
+					"unit": "للجلسة",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "a3",
+					"category": "أخرى",
+					"name": "جلسة عبر الإنترنت",
+					"description": "",
+					"duration": "50 دقيقة",
+					"qualifier": "",
+					"price": "٧٠–٩٠ $",
+					"unit": "",
+					"tags": "عبر الإنترنت",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"items": [],
+			"note": ""
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "Fees",
+			"lead": "Every service below has been cleared.",
+			"note": "Fees are due on the day.",
+			"items": [
+				{
+					"id": "c1",
+					"category": "Sessions",
+					"name": "",
+					"description": "",
+					"duration": "",
+					"qualifier": "",
+					"price": "",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"category": "",
+					"name": "",
+					"description": "",
+					"duration": "",
+					"qualifier": "from",
+					"price": "",
+					"unit": "per session",
+					"tags": "",
+					"linkLabel": "Book",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				}
+			]
+		}
+	},
+	"prices-in-words": {
+		"props": {
+			"heading": "Fees",
+			"lead": "Some fees are an amount, some are said in words.",
+			"items": [
+				{
+					"id": "w1",
+					"category": "Check-ups",
+					"name": "Routine check-up",
+					"description": "An unhurried look at your teeth and gums.",
+					"duration": "30 min",
+					"qualifier": "",
+					"price": "Free for under-18s",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w2",
+					"category": "Check-ups",
+					"name": "Follow-up review",
+					"description": "",
+					"duration": "15 min",
+					"qualifier": "",
+					"price": "Included in your check-up",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w3",
+					"category": "Check-ups",
+					"name": "Hygiene appointment",
+					"description": "",
+					"duration": "45 min",
+					"qualifier": "from",
+					"price": "£130",
+					"unit": "per session",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w4",
+					"category": "Treatment",
+					"name": "Fissure sealants",
+					"description": "",
+					"duration": "20 min",
+					"qualifier": "",
+					"price": "£40–£60",
+					"unit": "per tooth",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "w5",
+					"category": "Treatment",
+					"name": "Implant treatment",
+					"description": "Planned with you over two or more visits.",
+					"duration": "",
+					"qualifier": "",
+					"price": "Agreed at consultation",
+					"unit": "",
+					"tags": "",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	}
+}

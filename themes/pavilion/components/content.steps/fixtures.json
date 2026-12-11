@@ -1,0 +1,314 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "circle-check",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "item-2",
+					"icon": "circle-check",
+					"title": "Second step",
+					"description": "A sentence or two about the second step."
+				},
+				{
+					"id": "item-3",
+					"icon": "circle-check",
+					"title": "Third step",
+					"description": "A sentence or two about the third step."
+				},
+				{
+					"id": "item-4",
+					"icon": "circle-check",
+					"title": "Fourth step",
+					"description": "A sentence or two about the fourth step."
+				},
+				{
+					"id": "item-5",
+					"icon": "circle-check",
+					"title": "Fifth step",
+					"description": "A sentence or two about the fifth step."
+				},
+				{
+					"id": "item-6",
+					"icon": "circle-check",
+					"title": "Sixth step",
+					"description": "A sentence or two about the sixth step."
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "circle-check",
+					"title": "First step",
+					"description": "A sentence or two about the first step."
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"steps": []
+		}
+	},
+	"six-steps": {
+		"props": {
+			"eyebrow": "Volunteering",
+			"heading": "From first message to first shift",
+			"lead": "Six short steps, each with a named person to ask.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "circle-check",
+					"title": "Send us a message",
+					"description": "Tell us when you are free and what you enjoy doing."
+				},
+				{
+					"id": "s1",
+					"icon": "circle-check",
+					"title": "Have a short chat",
+					"description": "Twenty minutes by phone or in person, to see what suits you."
+				},
+				{
+					"id": "s2",
+					"icon": "circle-check",
+					"title": "Complete the checks",
+					"description": "Where a role needs them, we explain what they involve."
+				},
+				{
+					"id": "s3",
+					"icon": "circle-check",
+					"title": "Meet your buddy",
+					"description": "A volunteer who has done the role for a while shows you round."
+				},
+				{
+					"id": "s4",
+					"icon": "circle-check",
+					"title": "Try one shift",
+					"description": "Come along once to see how it feels, with no commitment."
+				},
+				{
+					"id": "s5",
+					"icon": "circle-check",
+					"title": "Settle in",
+					"description": "We check in after a month and again after three."
+				}
+			],
+			"actionLabel": "Volunteer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			}
+		}
+	},
+	"six-steps-split": {
+		"props": {
+			"eyebrow": "Volunteering",
+			"heading": "From first message to first shift",
+			"lead": "Six short steps, each with a named person to ask.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "circle-check",
+					"title": "Send us a message",
+					"description": "Tell us when you are free and what you enjoy doing."
+				},
+				{
+					"id": "s1",
+					"icon": "circle-check",
+					"title": "Have a short chat",
+					"description": "Twenty minutes by phone or in person, to see what suits you."
+				},
+				{
+					"id": "s2",
+					"icon": "circle-check",
+					"title": "Complete the checks",
+					"description": "Where a role needs them, we explain what they involve."
+				},
+				{
+					"id": "s3",
+					"icon": "circle-check",
+					"title": "Meet your buddy",
+					"description": "A volunteer who has done the role for a while shows you round."
+				},
+				{
+					"id": "s4",
+					"icon": "circle-check",
+					"title": "Try one shift",
+					"description": "Come along once to see how it feels, with no commitment."
+				},
+				{
+					"id": "s5",
+					"icon": "circle-check",
+					"title": "Settle in",
+					"description": "We check in after a month and again after three."
+				}
+			],
+			"actionLabel": "Volunteer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"japanese": {
+		"props": {
+			"heading": "参加までの流れ",
+			"lead": "はじめての方も安心してご参加いただけます。",
+			"steps": [
+				{
+					"id": "j1",
+					"icon": "circle-check",
+					"title": "お問い合わせ",
+					"description": "フォームまたはお電話でご連絡ください。"
+				},
+				{
+					"id": "j2",
+					"icon": "circle-check",
+					"title": "見学",
+					"description": "活動の様子を見ていただけます。"
+				},
+				{
+					"id": "j3",
+					"icon": "circle-check",
+					"title": "参加開始",
+					"description": "ご都合のよい日からはじめられます。"
+				}
+			]
+		}
+	},
+	"icon-markers": {
+		"props": {
+			"eyebrow": "Volunteering",
+			"heading": "From first message to first shift",
+			"lead": "Six short steps, each with a named person to ask.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "circle-check",
+					"title": "Send us a message",
+					"description": "Tell us when you are free and what you enjoy doing."
+				},
+				{
+					"id": "s1",
+					"icon": "circle-check",
+					"title": "Have a short chat",
+					"description": "Twenty minutes by phone or in person, to see what suits you."
+				},
+				{
+					"id": "s2",
+					"icon": "circle-check",
+					"title": "Complete the checks",
+					"description": "Where a role needs them, we explain what they involve."
+				},
+				{
+					"id": "s3",
+					"icon": "circle-check",
+					"title": "Meet your buddy",
+					"description": "A volunteer who has done the role for a while shows you round."
+				},
+				{
+					"id": "s4",
+					"icon": "circle-check",
+					"title": "Try one shift",
+					"description": "Come along once to see how it feels, with no commitment."
+				},
+				{
+					"id": "s5",
+					"icon": "circle-check",
+					"title": "Settle in",
+					"description": "We check in after a month and again after three."
+				}
+			],
+			"actionLabel": "Volunteer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			},
+			"markers": "icon"
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"steps": [],
+			"actionLabel": ""
+		}
+	},
+	"seven-steps": {
+		"props": {
+			"eyebrow": "Volunteering",
+			"heading": "From first message to first shift",
+			"lead": "Six short steps, each with a named person to ask.",
+			"steps": [
+				{
+					"id": "s0",
+					"icon": "circle-check",
+					"title": "Send us a message",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "s1",
+					"icon": "circle-check",
+					"title": "Have a short chat",
+					"description": "Twenty minutes by phone or in person, to see what suits you."
+				},
+				{
+					"id": "s2",
+					"icon": "circle-check",
+					"title": "Complete the checks",
+					"description": "Where a role needs them, we explain what they involve."
+				},
+				{
+					"id": "s3",
+					"icon": "circle-check",
+					"title": "Meet your buddy",
+					"description": "A volunteer who has done the role for a while shows you round."
+				},
+				{
+					"id": "s4",
+					"icon": "circle-check",
+					"title": "Try one shift",
+					"description": "Come along once to see how it feels, with no commitment."
+				},
+				{
+					"id": "s5",
+					"icon": "circle-check",
+					"title": "Settle in",
+					"description": "We check in after a month and again after three."
+				},
+				{
+					"id": "s6",
+					"icon": "circle-check",
+					"title": "A seventh step",
+					"description": "We check in after a month and again after three."
+				}
+			],
+			"actionLabel": "Volunteer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/volunteer"
+			}
+		}
+	}
+}

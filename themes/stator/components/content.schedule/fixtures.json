@@ -1,0 +1,385 @@
+{
+	"with-action": {
+		"props": {
+			"actionLabel": "See all sessions",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/sessions"
+			}
+		}
+	},
+	"dark": {
+		"props": {
+			"actionLabel": "See all sessions",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/sessions"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"soft": {
+		"props": {
+			"actionLabel": "See all sessions",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/sessions"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-day": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "",
+					"time": "10:00–10:30",
+					"title": "Getting started with plans",
+					"details": "Create a plan, add tasks and invite your team.",
+					"place": "Online"
+				},
+				{
+					"id": "item-2",
+					"day": "",
+					"time": "14:00–14:30",
+					"title": "Reviews and handovers",
+					"details": "Ask for a review, hand a task over and keep the notes with it.",
+					"place": "Online"
+				},
+				{
+					"id": "item-3",
+					"day": "",
+					"time": "10:00–10:30",
+					"title": "The timeline view",
+					"details": "Read a plan as dates, and move a deadline without breaking the rest.",
+					"place": "Online"
+				},
+				{
+					"id": "item-4",
+					"day": "",
+					"time": "14:00–14:30",
+					"title": "Exports and history",
+					"details": "Export a plan or its history for anyone who needs the record.",
+					"place": "Online"
+				}
+			]
+		}
+	},
+	"no-details-no-place": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Tuesday",
+					"time": "10:00–10:30",
+					"title": "Getting started with plans",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-2",
+					"day": "Tuesday",
+					"time": "14:00–14:30",
+					"title": "Reviews and handovers",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-3",
+					"day": "Wednesday",
+					"time": "10:00–10:30",
+					"title": "The timeline view",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-4",
+					"day": "Wednesday",
+					"time": "14:00–14:30",
+					"title": "Exports and history",
+					"details": "",
+					"place": ""
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Tuesday",
+					"time": "10:00–10:30",
+					"title": "Getting started with plans",
+					"details": "Create a plan, add tasks and invite your team.",
+					"place": "Online"
+				}
+			]
+		}
+	},
+	"full-list": {
+		"props": {
+			"actionLabel": "See all sessions",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/sessions"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Monday",
+					"time": "9:00–9:45",
+					"title": "Session 1: a title that is a few words long",
+					"details": "A short line saying what the session covers and who it is for.",
+					"place": "Room 2"
+				},
+				{
+					"id": "item-2",
+					"day": "Monday",
+					"time": "10:00–10:45",
+					"title": "Session 2: a title that is a few words long",
+					"details": "",
+					"place": "Online"
+				},
+				{
+					"id": "item-3",
+					"day": "Monday",
+					"time": "11:00–11:45",
+					"title": "Session 3: a title that is a few words long",
+					"details": "A short line saying what the session covers and who it is for.",
+					"place": "Online"
+				},
+				{
+					"id": "item-4",
+					"day": "Monday",
+					"time": "12:00–12:45",
+					"title": "Session 4: a title that is a few words long",
+					"details": "",
+					"place": "Room 2"
+				},
+				{
+					"id": "item-5",
+					"day": "Monday",
+					"time": "13:00–13:45",
+					"title": "Session 5: a title that is a few words long",
+					"details": "A short line saying what the session covers and who it is for.",
+					"place": "Online"
+				},
+				{
+					"id": "item-6",
+					"day": "Monday",
+					"time": "14:00–14:45",
+					"title": "Session 6: a title that is a few words long",
+					"details": "",
+					"place": "Online"
+				},
+				{
+					"id": "item-7",
+					"day": "Tuesday",
+					"time": "9:00–9:45",
+					"title": "Session 7: a title that is a few words long",
+					"details": "A short line saying what the session covers and who it is for.",
+					"place": "Room 2"
+				},
+				{
+					"id": "item-8",
+					"day": "Tuesday",
+					"time": "10:00–10:45",
+					"title": "Session 8: a title that is a few words long",
+					"details": "",
+					"place": "Online"
+				},
+				{
+					"id": "item-9",
+					"day": "Tuesday",
+					"time": "11:00–11:45",
+					"title": "Session 9: a title that is a few words long",
+					"details": "A short line saying what the session covers and who it is for.",
+					"place": "Online"
+				},
+				{
+					"id": "item-10",
+					"day": "Tuesday",
+					"time": "12:00–12:45",
+					"title": "Session 10: a title that is a few words long",
+					"details": "",
+					"place": "Room 2"
+				},
+				{
+					"id": "item-11",
+					"day": "Tuesday",
+					"time": "13:00–13:45",
+					"title": "Session 11: a title that is a few words long",
+					"details": "A short line saying what the session covers and who it is for.",
+					"place": "Online"
+				},
+				{
+					"id": "item-12",
+					"day": "Tuesday",
+					"time": "14:00–14:45",
+					"title": "Session 12: a title that is a few words long",
+					"details": "",
+					"place": "Online"
+				},
+				{
+					"id": "item-13",
+					"day": "Wednesday",
+					"time": "9:00–9:45",
+					"title": "Session 13: a title that is a few words long",
+					"details": "A short line saying what the session covers and who it is for.",
+					"place": "Room 2"
+				},
+				{
+					"id": "item-14",
+					"day": "Wednesday",
+					"time": "10:00–10:45",
+					"title": "Session 14: a title that is a few words long",
+					"details": "",
+					"place": "Online"
+				},
+				{
+					"id": "item-15",
+					"day": "Wednesday",
+					"time": "11:00–11:45",
+					"title": "Session 15: a title that is a few words long",
+					"details": "A short line saying what the session covers and who it is for.",
+					"place": "Online"
+				},
+				{
+					"id": "item-16",
+					"day": "Wednesday",
+					"time": "12:00–12:45",
+					"title": "Session 16: a title that is a few words long",
+					"details": "",
+					"place": "Room 2"
+				},
+				{
+					"id": "item-17",
+					"day": "Wednesday",
+					"time": "13:00–13:45",
+					"title": "Session 17: a title that is a few words long",
+					"details": "A short line saying what the session covers and who it is for.",
+					"place": "Online"
+				},
+				{
+					"id": "item-18",
+					"day": "Wednesday",
+					"time": "14:00–14:45",
+					"title": "Session 18: a title that is a few words long",
+					"details": "",
+					"place": "Online"
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it above the running order",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability wrap as they should.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Tuesday",
+					"time": "10:00–10:30",
+					"title": "A session title long enough to wrap onto a second and a third line in the middle column of the row",
+					"details": "A longer description that runs to four or five sentences, to show how a row holds more words than the defaults give. The time and the place keep their columns beside it.",
+					"place": "The long-named room on the second floor of the venue"
+				},
+				{
+					"id": "item-2",
+					"day": "Tuesday",
+					"time": "14:00–14:30",
+					"title": "Reviews and handovers",
+					"details": "Ask for a review, hand a task over and keep the notes with it.",
+					"place": "Online"
+				},
+				{
+					"id": "item-3",
+					"day": "Wednesday",
+					"time": "10:00–10:30",
+					"title": "The timeline view",
+					"details": "Read a plan as dates, and move a deadline without breaking the rest.",
+					"place": "Online"
+				},
+				{
+					"id": "item-4",
+					"day": "Wednesday",
+					"time": "14:00–14:30",
+					"title": "Exports and history",
+					"details": "Export a plan or its history for anyone who needs the record.",
+					"place": "Online"
+				}
+			]
+		}
+	},
+	"time-words": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"day": "Tuesday",
+					"time": "Evening",
+					"title": "Getting started with plans",
+					"details": "Create a plan, add tasks and invite your team.",
+					"place": "Online"
+				},
+				{
+					"id": "item-2",
+					"day": "Tuesday",
+					"time": "All day",
+					"title": "Reviews and handovers",
+					"details": "Ask for a review, hand a task over and keep the notes with it.",
+					"place": "Online"
+				},
+				{
+					"id": "item-3",
+					"day": "Wednesday",
+					"time": "13:30",
+					"title": "The timeline view",
+					"details": "Read a plan as dates, and move a deadline without breaking the rest.",
+					"place": "Online"
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"items": []
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "تعلم تاسكلاين",
+			"lead": "جولات قصيرة للفرق الجديدة.",
+			"items": [
+				{
+					"id": "item-1",
+					"day": "الثلاثاء",
+					"time": "10:00–10:30",
+					"title": "البدء مع الخطط",
+					"details": "أنشئ خطة وأضف مهام.",
+					"place": "عبر الإنترنت"
+				},
+				{
+					"id": "item-2",
+					"day": "الثلاثاء",
+					"time": "14:00–14:30",
+					"title": "المراجعات",
+					"details": "",
+					"place": "عبر الإنترنت"
+				}
+			],
+			"actionLabel": "كل الجلسات",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/sessions"
+			}
+		}
+	}
+}

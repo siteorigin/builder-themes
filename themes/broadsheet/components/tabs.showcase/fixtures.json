@@ -1,0 +1,570 @@
+{
+	"filled": {
+		"props": {}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "Four departments in the same order every quarter, from the long essays at the front to the letters at the back",
+			"lead": "Every issue is built the same way, so a reader can find their place in it. The essays come first, then the dispatches, then twelve pages of pictures, and the letters close it. Choose a department to see what it holds and how long its pieces run.",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Essays",
+					"icon": "pen-tool",
+					"heading": "Long pieces on how a city works, from the sewers under it to the council that argues over them",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Four to six essays an issue, each between 4,000 and 9,000 words, on a street, a building, a public service or a habit of the place. Every one is edited twice and checked against the record, and every figure in it has a source we can show you."
+								}
+							]
+						},
+						{
+							"type": "h3",
+							"spans": [
+								{
+									"text": "What an essay needs"
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A city you know from the inside"
+									}
+								],
+								[
+									{
+										"text": "A question the city has not answered for itself"
+									}
+								],
+								[
+									{
+										"text": "Six weeks, and "
+									},
+									{
+										"text": "our pitching guide",
+										"link": {
+											"type": "url",
+											"target": "https://example.com/pitch"
+										}
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Read an essay from the archive",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/action"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Dispatches",
+					"icon": "newspaper",
+					"heading": "Short reports, written where they happened",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Eight to ten pieces of under 1,500 words from a council meeting, a night shift or a market at five in the morning, by writers who were there."
+								}
+							]
+						}
+					],
+					"actionLabel": "See the archive",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/action"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Portfolio",
+					"icon": "image",
+					"heading": "One city, drawn or photographed",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Twelve pages of pictures by one artist, each with a caption, printed on heavier paper in the middle of the issue."
+								}
+							]
+						}
+					],
+					"actionLabel": "See the archive",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/action"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Letters",
+					"icon": "mail",
+					"heading": "Readers answer back",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The best of the post: corrections, disagreements and the occasional hand-drawn map, with a reply from the editor where one is owed."
+								}
+							]
+						}
+					],
+					"actionLabel": "See the archive",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/action"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Reviews",
+					"icon": "book-open",
+					"heading": "Books about cities, reviewed at length",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Two or three new books an issue, reviewed by people who live in the cities they describe."
+								}
+							]
+						}
+					],
+					"actionLabel": "See the archive",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/action"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Corrections and clarifications",
+					"icon": "file-text",
+					"heading": "What we got wrong, and when",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Every correction we print, with the issue and page it belongs to."
+								}
+							]
+						}
+					],
+					"actionLabel": "See the archive",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/action"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Essays",
+					"icon": "pen-tool",
+					"heading": "Long pieces on how a city works",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Four to six essays an issue, each between 4,000 and 9,000 words, on a street, a building, a public service or a habit of the place. Every one is edited twice and checked against the record."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"no-icons": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Essays",
+					"icon": "",
+					"heading": "Long pieces on how a city works",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Four to six essays an issue, each between 4,000 and 9,000 words, on a street, a building, a public service or a habit of the place. Every one is edited twice and checked against the record."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Dispatches",
+					"icon": "",
+					"heading": "Short reports, written where they happened",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Eight to ten pieces of under 1,500 words from a council meeting, a night shift or a market at five in the morning, by writers who were there."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Portfolio",
+					"icon": "",
+					"heading": "One city, drawn or photographed",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Twelve pages of pictures by one artist, each with a caption, printed on heavier paper in the middle of the issue."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"icons-off": {
+		"props": {
+			"tabIcons": false
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"tabs": []
+		}
+	},
+	"icons-on": {
+		"props": {
+			"tabIcons": true
+		}
+	},
+	"inverse": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"muted": {
+		"props": {},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Inside an issue",
+			"heading": ""
+		}
+	},
+	"split-least": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Essays",
+					"icon": "pen-tool",
+					"heading": "Long pieces on how a city works",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Four to six essays an issue, each between 4,000 and 9,000 words, on a street, a building, a public service or a habit of the place. Every one is edited twice and checked against the record."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:issue-14",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Dispatches",
+					"icon": "newspaper",
+					"heading": "Short reports, written where they happened",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Eight to ten pieces of under 1,500 words from a council meeting, a night shift or a market at five in the morning, by writers who were there."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:issue-13",
+						"alt": "The cover of Issue 13, Departures: railway sleepers drawn on dark green"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Portfolio",
+					"icon": "image",
+					"heading": "One city, drawn or photographed",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Twelve pages of pictures by one artist, each with a caption, printed on heavier paper in the middle of the issue."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:issue-12",
+						"alt": "The cover of Issue 12, Common ground: a grid of garden plots on ochre"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Letters",
+					"icon": "mail",
+					"heading": "Readers answer back",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The best of the post: corrections, disagreements and the occasional hand-drawn map, with a reply from the editor where one is owed."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four issues fanned out, the newest, Thresholds, on top"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"panels": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"split-most": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Essays",
+					"icon": "pen-tool",
+					"heading": "Long pieces on how a city works",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Four to six essays an issue, each between 4,000 and 9,000 words, on a street, a building, a public service or a habit of the place. Every one is edited twice and checked against the record."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:issue-14",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Dispatches",
+					"icon": "newspaper",
+					"heading": "Short reports, written where they happened",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Eight to ten pieces of under 1,500 words from a council meeting, a night shift or a market at five in the morning, by writers who were there."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:issue-13",
+						"alt": "The cover of Issue 13, Departures: railway sleepers drawn on dark green"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Portfolio",
+					"icon": "image",
+					"heading": "One city, drawn or photographed",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Twelve pages of pictures by one artist, each with a caption, printed on heavier paper in the middle of the issue."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:issue-12",
+						"alt": "The cover of Issue 12, Common ground: a grid of garden plots on ochre"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Letters",
+					"icon": "mail",
+					"heading": "Readers answer back",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The best of the post: corrections, disagreements and the occasional hand-drawn map, with a reply from the editor where one is owed."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four issues fanned out, the newest, Thresholds, on top"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"panels": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	}
+}

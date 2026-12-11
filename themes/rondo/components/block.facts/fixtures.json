@@ -1,0 +1,301 @@
+{
+  "hours": {
+    "props": {
+      "heading": "Studio hours",
+      "items": [
+        {
+          "label": "Monday to Thursday",
+          "value": "9am – 6pm",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Friday",
+          "value": "9am – 1pm",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Saturday and Sunday",
+          "value": "Closed",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Email",
+          "value": "hello@example.com",
+          "link": {
+            "type": "email",
+            "target": "hello@example.com"
+          }
+        },
+        {
+          "label": "Phone",
+          "value": "+1 555 0177",
+          "link": {
+            "type": "tel",
+            "target": "+15550177"
+          }
+        }
+      ]
+    }
+  },
+  "project-stacked": {
+    "props": {
+      "heading": "A brand workshop, in short",
+      "items": [
+        {
+          "label": "When",
+          "value": "Tuesday mornings, 10am – 12pm\nBooked a fortnight ahead",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Where",
+          "value": "On a call, or at our studio",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/map"
+          }
+        },
+        {
+          "label": "Cost",
+          "value": "A fixed fee, agreed before the workshop",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "stacked",
+      "tone": "muted"
+    }
+  },
+  "brief-grid": {
+    "props": {
+      "heading": "What a brief needs",
+      "items": [
+        {
+          "label": "Audience",
+          "value": "Who you want to reach",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Format",
+          "value": "What you need made",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Deadline",
+          "value": "The date it has to ship",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Budget",
+          "value": "A range is fine",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Contact",
+          "value": "The one person who decides",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Examples",
+          "value": "Two things you like, and why",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "grid"
+    }
+  },
+  "long-copy": {
+    "props": {
+      "heading": "Everything you need to know before the first workshop with the studio, set as one long heading to test how it wraps",
+      "items": [
+        {
+          "label": "What to bring, if you are able to",
+          "value": "A short note on what the company does, two examples of work you admire and one you dislike, and anyone else who will have to approve the result before it can go ahead.",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "Who should come along",
+          "value": "The person who signs off the work and the person who will live with it day to day, even if that is the same person.",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "A very long label that runs past its column and has to wrap onto a second line",
+          "value": "Value",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "sparse": {
+    "props": {
+      "heading": "",
+      "items": [
+        {
+          "label": "Open",
+          "value": "Every day",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "dark": {
+    "props": {
+      "items": [
+        {
+          "label": "Fee",
+          "value": "A fixed fee, agreed before work starts",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "First workshop",
+          "value": "Two hours, on a call",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "What you receive",
+          "value": "A written brief and a plan, within the week",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "heading": "المشروع باختصار",
+      "items": [
+        {
+          "label": "الرسوم",
+          "value": "رسوم ثابتة نتفق عليها قبل البدء",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "ورشة العمل الأولى",
+          "value": "ساعتان عبر مكالمة",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "ما تحصل عليه",
+          "value": "موجز مكتوب وخطة خلال أسبوع",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "ساعات العمل",
+          "value": "من الاثنين إلى الجمعة، 9 ص – 5 م",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "heading": "最初のプロジェクトの概要",
+      "items": [
+        {
+          "label": "料金",
+          "value": "作業前に合意する定額",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "最初のワークショップ",
+          "value": "2時間、オンライン通話",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "お渡しするもの",
+          "value": "1週間以内に文書の概要と計画",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "label": "営業時間",
+          "value": "月曜〜金曜 9:00〜17:00",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,226 @@
+{
+	"with-actions": {
+		"props": {
+			"actionLabel": "Start a plan",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"linkLabel": "See how plans work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/plans"
+			}
+		}
+	},
+	"media-end-actions": {
+		"props": {
+			"actionLabel": "Start a plan",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"linkLabel": "See how plans work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/plans"
+			}
+		},
+		"variants": {
+			"layout": "media-end"
+		}
+	},
+	"dark": {
+		"props": {
+			"actionLabel": "Start a plan",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"linkLabel": "See how plans work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/plans"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"soft": {
+		"props": {
+			"actionLabel": "Start a plan",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"linkLabel": "See how plans work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/plans"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"split-wide-copy": {
+		"props": {
+			"actionLabel": "Start a plan",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"linkLabel": "See how plans work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/plans"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 5
+				}
+			}
+		}
+	},
+	"split-wide-picture": {
+		"props": {
+			"actionLabel": "Start a plan",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"linkLabel": "See how plans work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/plans"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"actionLabel": "Start a plan",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"linkLabel": "See how plans work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/plans"
+			},
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it beside the picture",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability and a figure such as 1,250 wrap as they should."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A second paragraph follows the first, so the copy column is taller than the frame beside it and the frame stays centred against it."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "A point that is long enough to wrap onto a second line in the narrow copy column on a phone and at tablet width"
+				},
+				{
+					"id": "item-2",
+					"text": "Short point"
+				},
+				{
+					"id": "item-3",
+					"text": "Another point of middling length that sits between the short one and the long one"
+				},
+				{
+					"id": "item-4",
+					"text": "A fourth point"
+				},
+				{
+					"id": "item-5",
+					"text": "A fifth point"
+				},
+				{
+					"id": "item-6",
+					"text": "A sixth point at the list maximum"
+				}
+			]
+		}
+	},
+	"no-points-no-actions": {
+		"props": {
+			"points": []
+		}
+	},
+	"actions-only-link": {
+		"props": {
+			"linkLabel": "See how plans work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/plans"
+			}
+		}
+	},
+	"bare": {
+		"props": {
+			"eyebrow": "",
+			"body": [],
+			"points": []
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"actionLabel": "ابدأ خطة",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"linkLabel": "اقرأ المزيد",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/plans"
+			},
+			"eyebrow": "خطط",
+			"heading": "اجعل الخطة والعمل في مكان واحد",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "تحول تاسكلاين الخطة إلى مهام لكل منها مسؤول وتاريخ استحقاق."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "مسؤول واحد لكل مهمة"
+				},
+				{
+					"id": "item-2",
+					"text": "لوحة وقائمة وجدول زمني"
+				}
+			]
+		}
+	}
+}

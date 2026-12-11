@@ -1,0 +1,362 @@
+{
+	"componentId": "block.facts",
+	"contractVersion": 1,
+	"name": "Practical facts",
+	"description": "Where, how long, in what form and how to reach us: each fact a line icon, a visible label and a value, a telephone number or an email address a real link. A quiet framed panel, the same in two columns, or an open hairline list. A fact with no value is left out. A block that fits a column, a sidebar or beside a booking button.",
+	"category": "content",
+	"tags": [
+		"facts",
+		"practical",
+		"details",
+		"location",
+		"contact",
+		"hours",
+		"session",
+		"duration",
+		"address",
+		"at a glance"
+	],
+	"icon": "list",
+	"insertAs": "element",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "The practical details",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"items": {
+			"type": "list",
+			"label": "Facts",
+			"itemLabel": "Fact",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "",
+					"description": "A line icon shown before the fact. The label always stays visible beside it."
+				},
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Label",
+					"sampleDefault": true
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "Value",
+					"multiline": true,
+					"sampleDefault": true,
+					"description": "A fact with no value is left out of the panel."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Optional. A telephone number, an email address or a page."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"icon": "map-pin",
+					"label": "Where",
+					"value": "The address of the practice, with a note on parking",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "clock",
+					"label": "How long",
+					"value": "A first appointment takes about an hour",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "video",
+					"label": "In person or online",
+					"value": "Both are available",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "The number to call",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 12,
+			"min": 1,
+			"titleField": "label",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"heading",
+		"items.label",
+		"items.value"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "div",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "md-facts",
+					"tag": "dl",
+					"when": {
+						"$prop": "items"
+					},
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "row",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "label",
+											"tag": "dt",
+											"text": {
+												"$item": "label"
+											},
+											"when": {
+												"$item": "label"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "value",
+											"tag": "dd",
+											"children": [
+												{
+													"kind": "link",
+													"id": "md-link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "value"
+													},
+													"appearance": "link",
+													"when": {
+														"$item": "link"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-text",
+													"tag": "span",
+													"text": {
+														"$item": "value"
+													},
+													"when": {
+														"$item": "value"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Panel",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"gap",
+				"maxWidth"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Fact",
+			"styleControls": [
+				"paddingBlock",
+				"border",
+				"gap"
+			],
+			"list": "items"
+		},
+		"icon": {
+			"nodeId": "icon",
+			"label": "Icon",
+			"styleControls": [
+				"color"
+			],
+			"list": "items"
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Value",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Panel"
+				},
+				"list": {
+					"label": "Open list"
+				},
+				"grid": {
+					"label": "Panel in two columns"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "The details of a dental practice",
+			"props": {
+				"heading": "Visiting us",
+				"items": [
+					{
+						"icon": "map-pin",
+						"label": "Where",
+						"value": "14 Mill Lane, with parking at the back"
+					},
+					{
+						"icon": "clock",
+						"label": "Check-ups",
+						"value": "30 minutes"
+					},
+					{
+						"icon": "phone",
+						"label": "Phone",
+						"value": "020 7946 0000",
+						"link": {
+							"type": "tel",
+							"target": "+442079460000"
+						}
+					}
+				]
+			}
+		}
+	]
+}

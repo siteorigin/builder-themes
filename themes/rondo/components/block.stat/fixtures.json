@@ -1,0 +1,70 @@
+{
+  "currency": {
+    "props": {
+      "value": "£4,500",
+      "unit": "",
+      "label": "Sample figure: starting fee for a small identity",
+      "footnote": "Illustrative only. Replace it with a fee you quote."
+    }
+  },
+  "turnaround": {
+    "props": {
+      "value": "3",
+      "unit": "weeks",
+      "label": "Sample figure: logo and type, brief to files",
+      "footnote": "Illustrative only. State the time you quote clients."
+    }
+  },
+  "long-copy": {
+    "props": {
+      "value": "48",
+      "unit": "pages",
+      "label": "Sample figure: the length of a brand guidelines document, covering logo use, colour, type, photography, layout grids, tone of voice and the things we ask people not to do",
+      "footnote": "Illustrative only. A long footnote shows how the card holds a source, a date and a caveat: the figure here is a stand-in for one you can show, counted the way you count it, and dated."
+    }
+  },
+  "sparse": {
+    "props": {
+      "value": "12",
+      "unit": "",
+      "label": "Sample figure",
+      "footnote": ""
+    }
+  },
+  "dark": {
+    "props": {
+      "value": "2",
+      "unit": "workshops",
+      "label": "Sample figure: before any drawing starts",
+      "footnote": "Illustrative only. Replace it with how you work."
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "muted": {
+    "props": {
+      "value": "5",
+      "unit": "days",
+      "label": "Sample figure: one round of revisions",
+      "footnote": "Illustrative only."
+    },
+    "variants": { "tone": "muted" }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "value": "6–10",
+      "unit": "أسابيع",
+      "label": "رقم توضيحي: من أول اتصال حتى الإطلاق",
+      "footnote": "للتوضيح فقط. استبدله بجدول زمني تلتزم به."
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "value": "6〜10",
+      "unit": "週間",
+      "label": "サンプルの数字：最初のご相談から公開まで",
+      "footnote": "例示用です。実際に約束できる期間に置き換えてください。"
+    }
+  }
+}

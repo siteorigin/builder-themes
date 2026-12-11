@@ -1,0 +1,742 @@
+{
+	"with-links": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "In the dining room",
+					"icon": "utensils",
+					"heading": "Lunch and dinner, sat at a table",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Short menus that follow the market, plated in the kitchen you can see from your seat. Come for a bowl of soup at the counter or stay for three courses; both are welcome."
+								}
+							]
+						}
+					],
+					"actionLabel": "See the menu",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/0"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "To take away",
+					"icon": "shopping-bag",
+					"heading": "Bread, soup and the day's bake",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Loaves, pastries and a hot dish or two, packed to go. Order at the counter and it will be ready while you wait."
+								}
+							]
+						}
+					],
+					"actionLabel": "See what is baked today",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "For your event",
+					"icon": "calendar",
+					"heading": "Menus for ten to a hundred",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We cook for birthdays, office lunches and weddings, and we plan the menu with you rather than hand you a list of packages."
+								}
+							]
+						}
+					],
+					"actionLabel": "Tell us about your event",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"no-icons": {
+		"props": {
+			"tabIcons": false,
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "In the dining room",
+					"icon": "utensils",
+					"heading": "Lunch and dinner, sat at a table",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Short menus that follow the market, plated in the kitchen you can see from your seat. Come for a bowl of soup at the counter or stay for three courses; both are welcome."
+								}
+							]
+						}
+					],
+					"actionLabel": "See the menu",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/0"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "To take away",
+					"icon": "shopping-bag",
+					"heading": "Bread, soup and the day's bake",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Loaves, pastries and a hot dish or two, packed to go. Order at the counter and it will be ready while you wait."
+								}
+							]
+						}
+					],
+					"actionLabel": "See what is baked today",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "For your event",
+					"icon": "calendar",
+					"heading": "Menus for ten to a hundred",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We cook for birthdays, office lunches and weddings, and we plan the menu with you rather than hand you a list of packages."
+								}
+							]
+						}
+					],
+					"actionLabel": "Tell us about your event",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"inverse-links": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "In the dining room",
+					"icon": "utensils",
+					"heading": "Lunch and dinner, sat at a table",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Short menus that follow the market, plated in the kitchen you can see from your seat. Come for a bowl of soup at the counter or stay for three courses; both are welcome."
+								}
+							]
+						}
+					],
+					"actionLabel": "See the menu",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/0"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "To take away",
+					"icon": "shopping-bag",
+					"heading": "Bread, soup and the day's bake",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Loaves, pastries and a hot dish or two, packed to go. Order at the counter and it will be ready while you wait."
+								}
+							]
+						}
+					],
+					"actionLabel": "See what is baked today",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "For your event",
+					"icon": "calendar",
+					"heading": "Menus for ten to a hundred",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We cook for birthdays, office lunches and weddings, and we plan the menu with you rather than hand you a list of packages."
+								}
+							]
+						}
+					],
+					"actionLabel": "Tell us about your event",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"two-tabs": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "In the dining room",
+					"icon": "utensils",
+					"heading": "Lunch and dinner, sat at a table",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Short menus that follow the market, plated in the kitchen you can see from your seat. Come for a bowl of soup at the counter or stay for three courses; both are welcome."
+								}
+							]
+						}
+					],
+					"actionLabel": "See the menu",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/0"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "To take away",
+					"icon": "shopping-bag",
+					"heading": "Bread, soup and the day's bake",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Loaves, pastries and a hot dish or two, packed to go. Order at the counter and it will be ready while you wait."
+								}
+							]
+						}
+					],
+					"actionLabel": "See what is baked today",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"six-tabs": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Breakfast",
+					"icon": "utensils",
+					"heading": "Lunch and dinner, sat at a table",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Short menus that follow the market, plated in the kitchen you can see from your seat. Come for a bowl of soup at the counter or stay for three courses; both are welcome."
+								}
+							]
+						}
+					],
+					"actionLabel": "See the menu",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/0"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Lunch",
+					"icon": "shopping-bag",
+					"heading": "Bread, soup and the day's bake",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Loaves, pastries and a hot dish or two, packed to go. Order at the counter and it will be ready while you wait."
+								}
+							]
+						}
+					],
+					"actionLabel": "See what is baked today",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Dinner",
+					"icon": "calendar",
+					"heading": "Menus for ten to a hundred",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We cook for birthdays, office lunches and weddings, and we plan the menu with you rather than hand you a list of packages."
+								}
+							]
+						}
+					],
+					"actionLabel": "Tell us about your event",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Brunch",
+					"icon": "utensils",
+					"heading": "Lunch and dinner, sat at a table",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Short menus that follow the market, plated in the kitchen you can see from your seat. Come for a bowl of soup at the counter or stay for three courses; both are welcome."
+								}
+							]
+						}
+					],
+					"actionLabel": "See the menu",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/3"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Takeaway",
+					"icon": "shopping-bag",
+					"heading": "Bread, soup and the day's bake",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Loaves, pastries and a hot dish or two, packed to go. Order at the counter and it will be ready while you wait."
+								}
+							]
+						}
+					],
+					"actionLabel": "See what is baked today",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/4"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Events",
+					"icon": "calendar",
+					"heading": "Menus for ten to a hundred",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We cook for birthdays, office lunches and weddings, and we plan the menu with you rather than hand you a list of packages."
+								}
+							]
+						}
+					],
+					"actionLabel": "Tell us about your event",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/5"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"wide-copy": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "In the dining room",
+					"icon": "utensils",
+					"heading": "Lunch and dinner, sat at a table",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Short menus that follow the market, plated in the kitchen you can see from your seat. Come for a bowl of soup at the counter or stay for three courses; both are welcome."
+								}
+							]
+						}
+					],
+					"actionLabel": "See the menu",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/0"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "To take away",
+					"icon": "shopping-bag",
+					"heading": "Bread, soup and the day's bake",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Loaves, pastries and a hot dish or two, packed to go. Order at the counter and it will be ready while you wait."
+								}
+							]
+						}
+					],
+					"actionLabel": "See what is baked today",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "For your event",
+					"icon": "calendar",
+					"heading": "Menus for ten to a hundred",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We cook for birthdays, office lunches and weddings, and we plan the menu with you rather than hand you a list of packages."
+								}
+							]
+						}
+					],
+					"actionLabel": "Tell us about your event",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"panels": {
+				"base": {
+					"var:copyShare": 7
+				}
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A very long eyebrow for every way there is to eat with us",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "A tab with a rather long label",
+					"icon": "utensils",
+					"heading": "A much longer heading that runs over two or three lines on a phone, to show how the panel holds it",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the panel holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A first point in a list"
+									}
+								],
+								[
+									{
+										"text": "A second point, a little longer than the first"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "A text link",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "To take away",
+					"icon": "shopping-bag",
+					"heading": "Bread, soup and the day's bake",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Loaves, pastries and a hot dish or two, packed to go. Order at the counter and it will be ready while you wait."
+								}
+							]
+						}
+					],
+					"actionLabel": "See what is baked today",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "For your event",
+					"icon": "calendar",
+					"heading": "Menus for ten to a hundred",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We cook for birthdays, office lunches and weddings, and we plan the menu with you rather than hand you a list of packages."
+								}
+							]
+						}
+					],
+					"actionLabel": "Tell us about your event",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"no-heading-in-tab": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "In the dining room",
+					"icon": "utensils",
+					"heading": "Lunch and dinner, sat at a table",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Short menus that follow the market, plated in the kitchen you can see from your seat. Come for a bowl of soup at the counter or stay for three courses; both are welcome."
+								}
+							]
+						}
+					],
+					"actionLabel": "See the menu",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/0"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "To take away",
+					"icon": "shopping-bag",
+					"heading": "",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Loaves, pastries and a hot dish or two, packed to go. Order at the counter and it will be ready while you wait."
+								}
+							]
+						}
+					],
+					"actionLabel": "See what is baked today",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/1"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "For your event",
+					"icon": "calendar",
+					"heading": "Menus for ten to a hundred",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "We cook for birthdays, office lunches and weddings, and we plan the menu with you rather than hand you a list of packages."
+								}
+							]
+						}
+					],
+					"actionLabel": "Tell us about your event",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/2"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"tabs": []
+		}
+	}
+}

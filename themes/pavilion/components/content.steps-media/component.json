@@ -1,0 +1,443 @@
+{
+	"componentId": "content.steps-media",
+	"contractVersion": 1,
+	"name": "Steps with pictures",
+	"description": "A list of steps with a picture: choosing a step opens its description and shows its own picture. Use for a process, how it works, or a product tour.",
+	"category": "content",
+	"tags": [
+		"steps",
+		"process",
+		"how it works",
+		"accordion",
+		"tabs",
+		"tour",
+		"media",
+		"split",
+		"showcase"
+	],
+	"icon": "list-ordered",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "A typical session",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What a first visit looks like",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Choose a step to see where it happens. Every step is described in text as well.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"steps": {
+			"type": "list",
+			"label": "Steps",
+			"itemLabel": "Step",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Step title",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "A sentence on what happens at this step.",
+					"multiline": true,
+					"sampleDefault": true
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"title": "Arrive and sign in",
+					"description": "A volunteer meets you at the door, shows you where to leave your coat and gives you a name badge.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Join a small group",
+					"description": "Groups of six or fewer sit together with a facilitator. You can listen first and speak when you feel ready.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Take a break",
+					"description": "Tea and coffee are on hand halfway through, and the room has step-free access and a quiet corner.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Decide what happens next",
+					"description": "Before you go, tell us whether you would like to come again. There is no obligation either way.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"max": 8,
+			"titleField": "title",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"steps.title",
+		"steps.description",
+		"steps.image"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "md-steps",
+					"tag": "ol",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-step",
+							"list": "steps",
+							"children": [
+								{
+									"kind": "element",
+									"id": "step",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "stepTitle",
+											"tag": "h3",
+											"text": {
+												"$item": "title"
+											},
+											"itemHeading": true,
+											"headingInMarkdownOnly": true
+										},
+										{
+											"kind": "text",
+											"id": "stepText",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"layout": {
+			"nodeId": "layout",
+			"label": "Steps and picture",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"stepsShare": {
+					"css": "--tour-split",
+					"kind": "number",
+					"label": "Steps width",
+					"description": "How many of twelve columns the steps take beside the picture, from tablet up; the picture takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide steps"
+						}
+					]
+				}
+			}
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Steps",
+			"styleControls": [
+				"background",
+				"border",
+				"radius"
+			]
+		},
+		"step": {
+			"nodeId": "step",
+			"label": "Step",
+			"styleControls": [
+				"background",
+				"border",
+				"radius"
+			],
+			"list": "steps"
+		},
+		"stepTitle": {
+			"nodeId": "stepTitle",
+			"label": "Step title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"stepText": {
+			"nodeId": "stepText",
+			"label": "Step description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
+		"stage": {
+			"nodeId": "stage",
+			"label": "Picture column",
+			"styleControls": []
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"radius",
+				"shadow"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Steps and picture",
+			"part": "layout",
+			"variable": "stepsShare",
+			"between": [
+				"list",
+				"stage"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Steps first"
+				},
+				"media-first": {
+					"label": "Picture first"
+				}
+			}
+		}
+	},
+	"fullListingOnly": true,
+	"examples": [
+		{
+			"description": "A tutor's trial lesson",
+			"props": {
+				"eyebrow": "Trial lesson",
+				"heading": "How a trial lesson works",
+				"lead": "Forty-five minutes, no commitment.",
+				"steps": [
+					{
+						"id": "a",
+						"title": "We talk about the goal",
+						"description": "A short conversation about what the learner wants to get better at.",
+						"image": {
+							"assetId": null,
+							"alt": ""
+						}
+					},
+					{
+						"id": "b",
+						"title": "We try some work together",
+						"description": "One or two tasks at the right level, so we can see how the learner thinks.",
+						"image": {
+							"assetId": null,
+							"alt": ""
+						}
+					},
+					{
+						"id": "c",
+						"title": "We agree a plan",
+						"description": "You hear what we saw and choose whether to book more lessons.",
+						"image": {
+							"assetId": null,
+							"alt": ""
+						}
+					}
+				]
+			}
+		}
+	]
+}

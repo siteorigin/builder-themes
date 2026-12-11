@@ -1,0 +1,133 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A subheading inside the text"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A first point in a list"
+							}
+						],
+						[
+							{
+								"text": "A second point, a little longer than the first"
+							}
+						],
+						[
+							{
+								"text": "A third point with "
+							},
+							{
+								"text": "a link",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/"
+								}
+							}
+						]
+					]
+				}
+			],
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"linkLabel": "A text link",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "item-2",
+					"text": "Second point worth checking off"
+				},
+				{
+					"id": "item-3",
+					"text": "Third point worth checking off"
+				},
+				{
+					"id": "item-4",
+					"text": "Fourth point worth checking off"
+				},
+				{
+					"id": "item-5",
+					"text": "Fifth point worth checking off"
+				},
+				{
+					"id": "item-6",
+					"text": "Sixth point worth checking off"
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"points": [
+				{
+					"id": "item-1",
+					"text": "First point worth checking off"
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"points": []
+		}
+	},
+	"picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:meeting-table",
+				"alt": ""
+			},
+			"actionLabel": "See our fees",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"linkLabel": "What a plan includes",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/plan"
+			}
+		}
+	},
+	"picture-end-sand": {
+		"props": {
+			"image": {
+				"assetId": "@media:kitchen-table",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "media-end",
+			"tone": "muted"
+		}
+	}
+}

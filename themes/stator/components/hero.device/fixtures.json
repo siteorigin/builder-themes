@@ -1,0 +1,205 @@
+{
+	"two-stores": {
+		"props": {}
+	},
+	"two-screens": {
+		"props": {
+			"stores": [
+				{
+					"id": "s1",
+					"platform": "ios",
+					"label": "App Store",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/ios"
+					}
+				},
+				{
+					"id": "s2",
+					"platform": "android",
+					"label": "Google Play",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/android"
+					}
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": "The task list screen of the app, showing today's tasks"
+			},
+			"imageSecondary": {
+				"assetId": null,
+				"alt": "A task's detail screen with its owner and due date"
+			},
+			"caption": "Sample screens. The tasks and names are made up."
+		}
+	},
+	"one-store": {
+		"props": {
+			"stores": [
+				{
+					"id": "s1",
+					"platform": "android",
+					"label": "Google Play",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/android"
+					}
+				}
+			],
+			"storesNote": "Requires Android 10 or later. An iPhone version is planned."
+		}
+	},
+	"no-links": {
+		"props": {
+			"stores": [
+				{
+					"id": "s1",
+					"platform": "ios",
+					"label": "App Store",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s2",
+					"platform": "android",
+					"label": "Google Play",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-stores": {
+		"props": {
+			"stores": [],
+			"storesNote": ""
+		}
+	},
+	"no-note": {
+		"props": {
+			"storesNote": ""
+		}
+	},
+	"centered": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": "The task list screen of the app, showing today's tasks"
+			},
+			"imageSecondary": {
+				"assetId": null,
+				"alt": "A task's detail screen with its owner and due date"
+			},
+			"caption": "Sample screens. The tasks and names are made up."
+		},
+		"variants": {
+			"layout": "centered"
+		}
+	},
+	"centered-one": {
+		"props": {
+			"stores": [
+				{
+					"id": "s1",
+					"platform": "ios",
+					"label": "App Store",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/ios"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "muted"
+		}
+	},
+	"inverse": {
+		"props": {
+			"imageSecondary": {
+				"assetId": null,
+				"alt": "A task's detail screen with its owner and due date"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A longer eyebrow that names the app and the platforms it runs on",
+			"heading": "A much longer heading that runs over three or four lines on a phone to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a version such as 3.2.1 and a second clause all wrap as they should.",
+			"stores": [
+				{
+					"id": "s1",
+					"platform": "ios",
+					"label": "Download on the App Store",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/ios"
+					}
+				},
+				{
+					"id": "s2",
+					"platform": "android",
+					"label": "Get it on Google Play",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/android"
+					}
+				},
+				{
+					"id": "s3",
+					"platform": "other",
+					"label": "Direct download for Windows and Linux (beta)",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/desktop"
+					}
+				}
+			],
+			"storesNote": "Requires iOS 16 or later, Android 10 or later, Windows 11 or a current Linux distribution with glibc 2.35."
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "تطبيق الجوال",
+			"heading": "مهام فريقك في جيبك",
+			"lead": "اطّلع على المهام المستحقة والتقط مهمة وأنهها من هاتفك، أينما كان العمل.",
+			"stores": [
+				{
+					"id": "s1",
+					"platform": "ios",
+					"label": "متجر التطبيقات",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/ios"
+					}
+				},
+				{
+					"id": "s2",
+					"platform": "android",
+					"label": "متجر جوجل بلاي",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/android"
+					}
+				}
+			],
+			"storesNote": "يتطلب iOS 16 أو Android 10.",
+			"imageSecondary": {
+				"assetId": null,
+				"alt": "A task's detail screen with its owner and due date"
+			}
+		}
+	}
+}

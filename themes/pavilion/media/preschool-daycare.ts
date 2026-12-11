@@ -1,0 +1,28 @@
+/**
+ * Sample pictures for the Little Oaks Early Learning kit: original, fictional, public domain (NOTICE.md). They are
+ * gouache and paper-cut style illustrations of rooms and activities in soft earth tones (sage, ochre, terracotta,
+ * cream), with no people in them, used instead of photographs of children.
+ */
+import { fileURLToPath } from 'node:url';
+import type { PackMediaSource } from '@catalogue/pack';
+
+/** Public domain (NOTICE.md): the only licence the Builder accepts for a first-party theme's sample picture. */
+const LICENSE = 'CC0-1.0';
+
+const picture = (id: string, file: string, name: string, alt: string): PackMediaSource => ({
+  id,
+  src: fileURLToPath(new URL(`./preschool-daycare/${file}`, import.meta.url)),
+  name,
+  alt,
+  license: LICENSE
+});
+
+export const PRESCHOOL_DAYCARE_MEDIA: PackMediaSource[] = [
+  picture('preschool-playroom', 'playroom.jpg', 'Sunny playroom', 'Illustration of a sunny playroom with low shelves of wooden blocks, a round rug and a small wooden play house'),
+  picture('preschool-garden', 'garden.jpg', 'Garden with a young oak', 'Illustration of a fenced nursery garden with a young oak tree, stepping stones, a bench and a sandpit'),
+  picture('preschool-reading', 'reading.jpg', 'Reading corner', 'Illustration of a reading corner with a cushioned bench, a low bookcase and a warm lamp'),
+  picture('preschool-mud-kitchen', 'mud-kitchen.jpg', 'Mud kitchen', 'Illustration of an outdoor mud kitchen with a wooden counter, pots, pans and wooden spoons'),
+  picture('preschool-art-table', 'art-table.jpg', 'Art table', 'Illustration of a low art table with paint pots, brushes, an easel and paintings pegged on a line'),
+  picture('preschool-nap-room', 'nap-room.jpg', 'Nap room', 'Illustration of a quiet nap room with a row of low wooden beds, soft curtains and a paper-leaf mobile'),
+  picture('preschool-entrance', 'entrance.jpg', 'Entrance hall', 'Illustration of an entrance hall with low coat pegs, a bench, small boots and a green door')
+];

@@ -1,0 +1,43 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "A longer label that runs on",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Changelog",
+			"lead": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"breadcrumbs": {
+		"props": {
+			"eyebrow": "Guides",
+			"heading": "Assign work to a teammate",
+			"lead": "Hand a task to the person who will do it, with a due date and the context they need.",
+			"showBreadcrumbs": true
+		}
+	},
+	"dark": {
+		"props": {
+			"eyebrow": "Changelog",
+			"heading": "What shipped this month",
+			"lead": "Every release, newest first, with what changed and what to try."
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}

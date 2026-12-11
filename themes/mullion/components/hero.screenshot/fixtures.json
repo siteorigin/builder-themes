@@ -1,0 +1,192 @@
+{
+	"picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:ar-terrace-1",
+				"alt": "A house stepping down a hillside in terraces of concrete and timber"
+			},
+			"caption": "Terrace House (concept). Seen from the valley, 2024."
+		}
+	},
+	"picture-actions": {
+		"props": {
+			"image": {
+				"assetId": "@media:ar-long-1",
+				"alt": "A long low timber-clad house in a meadow at dusk"
+			},
+			"caption": "Long House (concept). The south elevation at dusk.",
+			"primaryLabel": "View the project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/work/long-house"
+			},
+			"secondaryLabel": "All projects",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"stacked": {
+		"variants": {
+			"layout": "centered"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:in-flat-1",
+				"alt": "A garden-flat living room with a linen sofa and tall doors to a garden"
+			},
+			"caption": "Garden Flat (concept interior). The living room, afternoon.",
+			"primaryLabel": "View the project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/work/garden-flat"
+			}
+		}
+	},
+	"titled": {
+		"variants": {
+			"frame": "window"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ac-tide-3",
+				"alt": "A panoramic illustration of a long shoreline with rhythmic wave lines"
+			},
+			"frameTitle": "Tide Lines, 2024",
+			"caption": "Gouache and linocut on paper. Original available, enquire for prints.",
+			"eyebrow": "Original works",
+			"heading": "Illustrations of the shore, made in layers",
+			"lead": "Each picture is cut, inked and painted by hand."
+		}
+	},
+	"panorama": {
+		"props": {
+			"image": {
+				"assetId": "@media:ph-estuary-pano",
+				"alt": "A panoramic estuary horizon at dusk"
+			},
+			"caption": "Estuary at dusk, 2024. A three by one print is available."
+		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:ph-estuary-1",
+				"alt": "A wide estuary at low tide at dawn"
+			},
+			"caption": "Estuary at first light, 2024.",
+			"primaryLabel": "View the series",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/work/estuary"
+			},
+			"secondaryLabel": "All work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"no-picture": {
+		"props": {
+			"caption": ""
+		}
+	},
+	"heading-only": {
+		"props": {
+			"image": {
+				"assetId": "@media:in-office-1",
+				"alt": "A small studio office with a long oak desk under a daylight window"
+			},
+			"eyebrow": "",
+			"lead": "",
+			"heading": "A studio office, made for one desk and a lot of light",
+			"caption": ""
+		}
+	},
+	"picture-only": {
+		"props": {
+			"image": {
+				"assetId": "@media:ar-court-1",
+				"alt": "A brick terrace seen from the garden"
+			},
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"caption": "Courtyard House, the north coast, 2024."
+		}
+	},
+	"long-copy": {
+		"props": {
+			"image": {
+				"assetId": "@media:ar-court-2",
+				"alt": "A courtyard room with a lime-plastered wall and a tree"
+			},
+			"eyebrow": "A much longer label that runs to a second line on a narrow screen",
+			"heading": "A much longer heading that runs over four or five lines on a phone, to show how the opener holds it",
+			"lead": "A longer statement that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a place and a year, and a second clause all wrap as they should.",
+			"caption": "A longer caption that says what the picture shows, where it was made and when, and who it was made for, running to two lines on a phone.",
+			"frameTitle": "A longer picture title",
+			"primaryLabel": "View the whole project and its drawings",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			},
+			"secondaryLabel": "Ask about a similar commission",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"frame": "window"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"image": {
+				"assetId": "@media:ar-long-2",
+				"alt": "غرفة معيشة طويلة بسقف خشبي"
+			},
+			"eyebrow": "العمارة السكنية",
+			"heading": "بيت لقطعة أرض زاوية، مرسوم حتى آخر وصلة",
+			"lead": "مخططات ومقاطع ونموذج، صُنعت مع العائلة التي ستسكنه.",
+			"caption": "بيت الزاوية (مفهوم). الواجهة الجنوبية عند الغسق.",
+			"primaryLabel": "عرض المشروع",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"image": {
+				"assetId": "@media:ac-garden-3",
+				"alt": "月明かりの温室を描いたイラスト"
+			},
+			"eyebrow": "住宅建築",
+			"heading": "角地のための家を、細部の納まりまで描きました",
+			"lead": "これから暮らす家族とともに、図面と断面、模型を作りました。",
+			"caption": "コーナー・ハウス（構想）。夕暮れの南側立面。",
+			"primaryLabel": "プロジェクトを見る",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"caption": ""
+		}
+	}
+}

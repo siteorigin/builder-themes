@@ -1,0 +1,193 @@
+{
+	"rows-intro": {
+		"props": {
+			"eyebrow": "Insight",
+			"lead": "Short, practical notes from our advisers.",
+			"count": 3
+		}
+	},
+	"rows-read-more": {
+		"props": {
+			"count": 3,
+			"showReadMore": true
+		}
+	},
+	"rows-no-meta": {
+		"props": {
+			"count": 3,
+			"showDate": false,
+			"showAuthor": false
+		}
+	},
+	"rows-titles-only": {
+		"props": {
+			"count": 3,
+			"showExcerpt": false,
+			"showAuthor": false,
+			"showCategories": false
+		}
+	},
+	"rows-one": {
+		"props": {
+			"count": 1
+		}
+	},
+	"rows-muted": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"count": 3
+		}
+	},
+	"rows-inverse": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"count": 3,
+			"showReadMore": true
+		}
+	},
+	"rows-long-heading": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over several lines on a phone to show how the rail holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"count": 3
+		}
+	},
+	"rows-no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"count": 3
+		}
+	},
+	"image-left-entries": {
+		"variants": {
+			"layout": "image-left"
+		},
+		"props": {
+			"count": 3,
+			"showReadMore": true
+		}
+	},
+	"image-right-entries": {
+		"variants": {
+			"layout": "image-right"
+		},
+		"props": {
+			"count": 3
+		}
+	},
+	"alternating-entries": {
+		"variants": {
+			"layout": "alternating"
+		},
+		"props": {
+			"count": 3
+		}
+	},
+	"grid-entries": {
+		"variants": {
+			"layout": "grid"
+		},
+		"props": {
+			"count": 3
+		}
+	},
+	"grid-two-columns": {
+		"variants": {
+			"layout": "grid"
+		},
+		"props": {
+			"count": 3,
+			"columns": "2",
+			"imageShape": "16/9"
+		}
+	},
+	"grid-four-columns": {
+		"variants": {
+			"layout": "grid"
+		},
+		"props": {
+			"count": 3,
+			"columns": "4",
+			"imageShape": "4/3",
+			"showReadMore": true
+		}
+	},
+	"grid-inverse": {
+		"variants": {
+			"layout": "grid",
+			"tone": "inverse"
+		},
+		"props": {
+			"count": 3
+		}
+	},
+	"masonry-entries": {
+		"variants": {
+			"layout": "masonry"
+		},
+		"props": {
+			"count": 3
+		}
+	},
+	"featured-entries": {
+		"variants": {
+			"layout": "featured"
+		},
+		"props": {
+			"count": 3
+		}
+	},
+	"text-entries": {
+		"variants": {
+			"layout": "text"
+		},
+		"props": {
+			"count": 3
+		}
+	},
+	"collection-filtered": {
+		"props": {
+			"collection": "insights",
+			"category": "property",
+			"count": 2
+		}
+	},
+	"japanese": {
+		"props": {
+			"eyebrow": "コラム",
+			"heading": "最新の記事",
+			"lead": "実務に役立つ短い記事をお届けします。",
+			"count": 3
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "رؤى",
+			"heading": "أحدث المقالات",
+			"lead": "ملاحظات عملية قصيرة من مستشارينا.",
+			"count": 3
+		}
+	},
+	"no-entries": {
+		"props": {
+			"heading": "Latest articles",
+			"lead": "Nothing is published yet.",
+			"collection": "a-collection-with-nothing-in-it"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"collection": "a-collection-with-nothing-in-it"
+		}
+	}
+}

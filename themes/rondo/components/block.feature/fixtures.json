@@ -1,0 +1,85 @@
+{
+  "with-link": {
+    "props": {
+      "linkLabel": "What the workshop covers",
+      "link": { "type": "url", "target": "https://example.com/workshop" }
+    }
+  },
+  "picture": {
+    "props": {
+      "image": { "assetId": "@media:fs-wall", "alt": "" },
+      "title": "Proofs you can hold",
+      "badge": "",
+      "description": "Printed samples of type, colour and paper arrive in a box, so you judge the identity in your own light rather than on a screen.",
+      "linkLabel": "How proofing works",
+      "link": { "type": "url", "target": "https://example.com/proofs" }
+    }
+  },
+  "booking": {
+    "props": {
+      "icon": "clock",
+      "title": "Book by Thursday, start Monday",
+      "badge": "",
+      "description": "Send the brief by Thursday and we confirm a start date within one working day.",
+      "linkLabel": "Send a brief",
+      "link": { "type": "url", "target": "https://example.com/brief" }
+    }
+  },
+  "long-copy": {
+    "props": {
+      "icon": "pencil",
+      "title": "Same-week first calls with a designer, a strategist or a developer, whichever the project needs",
+      "badge": "New clients welcome",
+      "description": "Book online or by email and we will offer you a time within five working days. If a deadline is already tight, say so in the first line of your message and a director will reply before the end of the day to talk through what is possible and what is not.",
+      "linkLabel": "See everything the studio makes for new clients",
+      "link": { "type": "url", "target": "https://example.com/services" }
+    }
+  },
+  "sparse": {
+    "props": {
+      "icon": "",
+      "title": "Weekly progress notes",
+      "badge": "",
+      "description": "",
+      "linkLabel": ""
+    }
+  },
+  "dark-picture": {
+    "props": {
+      "image": { "assetId": "@media:fs-process", "alt": "" },
+      "title": "Identity systems drawn to be used",
+      "badge": "Guidelines",
+      "description": "Logo, colour and type are drawn to the way your team will really work, before a single file is exported.",
+      "linkLabel": "See identity projects",
+      "link": { "type": "url", "target": "https://example.com/identity" }
+    },
+    "variants": { "tone": "inverse" }
+  },
+  "muted": {
+    "props": {
+      "linkLabel": "What the workshop covers",
+      "link": { "type": "url", "target": "https://example.com/workshop" }
+    },
+    "variants": { "tone": "muted" }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "title": "ورشة هوية لمدة ساعتين",
+      "badge": "رسوم ثابتة",
+      "description": "نتحدث عمّا تصنعه ولمن تبيعه وما الذي لا تقوله هويتك الحالية، ثم نرسل إليك موجزًا مكتوبًا خلال الأسبوع.",
+      "linkLabel": "ما الذي تشمله الورشة",
+      "link": { "type": "url", "target": "https://example.com/workshop" }
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "title": "二時間のブランドワークショップ",
+      "badge": "定額",
+      "description": "事業の内容や顧客、現在のブランドに足りない点をうかがい、一週間以内に文書でまとめた方針をお送りします。",
+      "linkLabel": "ワークショップの内容を見る",
+      "link": { "type": "url", "target": "https://example.com/workshop" }
+    }
+  }
+}

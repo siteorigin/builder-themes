@@ -1,0 +1,74 @@
+{
+	"with-action": {
+		"props": {
+			"icon": "calendar-check",
+			"eyebrow": "New clients",
+			"actionLabel": "Request an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		}
+	},
+	"soft": {
+		"props": {
+			"actionLabel": "Request an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"dark": {
+		"props": {
+			"actionLabel": "Request an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"no-icon": {
+		"props": {
+			"icon": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the card holds it",
+			"text": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"actionLabel": "A longer action label that wraps on a phone",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"icon": "info",
+			"heading": "قبل زيارتك الأولى",
+			"text": "احضر قبل خمس دقائق وأحضر أي رسائل أو ملاحظات تودّ أن نراها.",
+			"actionLabel": "اطلب موعداً",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"icon": "",
+			"heading": "",
+			"text": ""
+		}
+	}
+}

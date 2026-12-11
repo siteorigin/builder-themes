@@ -1,0 +1,52 @@
+/**
+ * Bramwell's sample pictures: original, fictional, AI-generated photographs in the public domain (see NOTICE.md), shown by
+ * its site kits, layouts and patterns through `sampleImage('<id>')`. The build makes each into `media/<id>.webp`.
+ * Every kit renders without them: a picture is always optional.
+ */
+import { fileURLToPath } from 'node:url';
+import type { PackMediaSource } from '@catalogue/pack';
+
+/** Public domain (NOTICE.md): the only licence the Builder accepts for a first-party theme's sample picture. */
+const LICENSE = 'CC0-1.0';
+
+const photo = (id: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${id}.jpg`, import.meta.url)), name, alt, license: LICENSE });
+
+export const BRAMWELL_MEDIA: PackMediaSource[] = [
+  photo("meeting-room", "Meeting room", "A calm meeting room with a long oak table, notebooks, a teapot and a window onto a city street"),
+  photo("workshop-table", "Workshop table", "Colleagues reviewing a printed process diagram on a pale oak table"),
+  photo("strategy-desk", "Strategy desk", "A tidy advisory desk with reports, a pen and a cup of tea"),
+  photo("ledger-desk", "Ledger desk", "A bookkeeper's desk with a calculator, an open ledger and a lamp"),
+  photo("working-hands", "Working hands", "Hands working on a laptop beside a notebook and a cup of coffee"),
+  photo("law-library", "Law library", "A quiet library with oak shelving and a reading table lamp"),
+  photo("consultation-room", "Consultation room", "A small consultation room with two armchairs and a low table"),
+  photo("planning-table", "Planning table", "A meeting table by a window with notebooks and a printed chart"),
+  photo("home-study", "Home study", "A home study corner with a desk, lamp and bookshelf"),
+  photo("interview-room", "Interview room", "A bright interview room with a round table and two chairs"),
+  photo("open-office", "Open office", "Colleagues working at desks in a bright open-plan office"),
+  photo("network-cabinet", "Network cabinet", "A tidy network cabinet with neatly routed patch cables"),
+  photo("support-desk", "Support desk", "A support technician's desk with two monitors and a headset"),
+  photo("device-bench", "Device bench", "A bench of laptops being prepared for a client"),
+  photo("machine-shop", "Machine shop", "A clean machine shop floor with two machining centres"),
+  photo("precision-parts", "Precision parts", "Machined aluminium parts on an inspection plate beside a caliper"),
+  photo("fabrication-bay", "Fabrication bay", "A fabrication bay with a press brake and stacked sheet metal"),
+  photo("inspection-bench", "Inspection bench", "A measuring machine inspecting a machined part"),
+  photo("technical-drawings", "Technical drawings", "Technical drawings on a table with a scale rule and pencil"),
+  photo("shopfloor-team", "Shopfloor team", "Engineers discussing a part at a workshop bench"),
+  photo("p-nadia-okafor", "Nadia Okafor", "Portrait of Nadia Okafor"),
+  photo("p-tom-ashby", "Tom Ashby", "Portrait of Tom Ashby"),
+  photo("p-priya-nair", "Priya Nair", "Portrait of Priya Nair"),
+  photo("p-james-whitlow", "James Whitlow", "Portrait of James Whitlow"),
+  photo("p-mei-tanaka", "Mei Tanaka", "Portrait of Mei Tanaka"),
+  photo("p-daniel-reyes", "Daniel Reyes", "Portrait of Daniel Reyes"),
+  photo("p-helen-marsh", "Helen Marsh", "Portrait of Helen Marsh"),
+  photo("p-oluwaseun-bello", "Oluwaseun Bello", "Portrait of Oluwaseun Bello"),
+  photo("p-ingrid-solberg", "Ingrid Solberg", "Portrait of Ingrid Solberg"),
+  photo("p-rahul-mehta", "Rahul Mehta", "Portrait of Rahul Mehta"),
+  photo("p-clara-vance", "Clara Vance", "Portrait of Clara Vance"),
+  photo("p-marcus-boateng", "Marcus Boateng", "Portrait of Marcus Boateng"),
+  photo("p-sofia-lindqvist", "Sofia Lindqvist", "Portrait of Sofia Lindqvist"),
+  photo("p-yusuf-kaya", "Yusuf Kaya", "Portrait of Yusuf Kaya"),
+  photo("p-anita-sharma", "Anita Sharma", "Portrait of Anita Sharma"),
+  photo("p-gareth-pryce", "Gareth Pryce", "Portrait of Gareth Pryce"),
+  photo("p-lena-fischer", "Lena Fischer", "Portrait of Lena Fischer")
+];

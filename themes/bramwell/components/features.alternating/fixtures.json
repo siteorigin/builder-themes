@@ -1,0 +1,853 @@
+{
+	"pictures-and-links": {
+		"props": {
+			"eyebrow": "How we work",
+			"heading": "Three habits that shape every engagement",
+			"lead": "The way we work does not change with the size of the project. These are the habits clients notice first.",
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "Listen first",
+					"title": "We read the numbers before we form an opinion",
+					"text": "Before we recommend anything we spend a week with your accounts, your calendar and the people who run the work. Our first written note says what we saw, not what we would sell.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					},
+					"side": "end",
+					"linkLabel": "Read how we start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				},
+				{
+					"id": "r2",
+					"eyebrow": "Write it down",
+					"title": "One page, in plain words",
+					"text": "Every engagement is summarised on a single page: what we will do, what we need from you and what you will have at the end. If it does not fit on a page, it is not clear enough yet.",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r3",
+					"eyebrow": "Hand it over",
+					"title": "Leave your team able to run it",
+					"text": "We finish by handing over the working files and a short guide. The aim is that your team can keep the changes going without us.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table by a window with notebooks and a printed chart"
+					},
+					"side": "end",
+					"linkLabel": "How handover works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/handover"
+					}
+				}
+			]
+		}
+	},
+	"square-pictures": {
+		"props": {
+			"eyebrow": "How we work",
+			"heading": "Three habits that shape every engagement",
+			"lead": "The way we work does not change with the size of the project. These are the habits clients notice first.",
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "Listen first",
+					"title": "We read the numbers before we form an opinion",
+					"text": "Before we recommend anything we spend a week with your accounts, your calendar and the people who run the work. Our first written note says what we saw, not what we would sell.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					},
+					"side": "end",
+					"linkLabel": "Read how we start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				},
+				{
+					"id": "r2",
+					"eyebrow": "Write it down",
+					"title": "One page, in plain words",
+					"text": "Every engagement is summarised on a single page: what we will do, what we need from you and what you will have at the end. If it does not fit on a page, it is not clear enough yet.",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r3",
+					"eyebrow": "Hand it over",
+					"title": "Leave your team able to run it",
+					"text": "We finish by handing over the working files and a short guide. The aim is that your team can keep the changes going without us.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table by a window with notebooks and a printed chart"
+					},
+					"side": "end",
+					"linkLabel": "How handover works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/handover"
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "square"
+		}
+	},
+	"wide-pictures": {
+		"props": {
+			"eyebrow": "How we work",
+			"heading": "Three habits that shape every engagement",
+			"lead": "The way we work does not change with the size of the project. These are the habits clients notice first.",
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "Listen first",
+					"title": "We read the numbers before we form an opinion",
+					"text": "Before we recommend anything we spend a week with your accounts, your calendar and the people who run the work. Our first written note says what we saw, not what we would sell.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					},
+					"side": "end",
+					"linkLabel": "Read how we start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				},
+				{
+					"id": "r2",
+					"eyebrow": "Write it down",
+					"title": "One page, in plain words",
+					"text": "Every engagement is summarised on a single page: what we will do, what we need from you and what you will have at the end. If it does not fit on a page, it is not clear enough yet.",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r3",
+					"eyebrow": "Hand it over",
+					"title": "Leave your team able to run it",
+					"text": "We finish by handing over the working files and a short guide. The aim is that your team can keep the changes going without us.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table by a window with notebooks and a printed chart"
+					},
+					"side": "end",
+					"linkLabel": "How handover works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/handover"
+					}
+				}
+			]
+		},
+		"variants": {
+			"shape": "wide"
+		}
+	},
+	"muted": {
+		"props": {
+			"eyebrow": "How we work",
+			"heading": "Three habits that shape every engagement",
+			"lead": "The way we work does not change with the size of the project. These are the habits clients notice first.",
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "Listen first",
+					"title": "We read the numbers before we form an opinion",
+					"text": "Before we recommend anything we spend a week with your accounts, your calendar and the people who run the work. Our first written note says what we saw, not what we would sell.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					},
+					"side": "end",
+					"linkLabel": "Read how we start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				},
+				{
+					"id": "r2",
+					"eyebrow": "Write it down",
+					"title": "One page, in plain words",
+					"text": "Every engagement is summarised on a single page: what we will do, what we need from you and what you will have at the end. If it does not fit on a page, it is not clear enough yet.",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r3",
+					"eyebrow": "Hand it over",
+					"title": "Leave your team able to run it",
+					"text": "We finish by handing over the working files and a short guide. The aim is that your team can keep the changes going without us.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table by a window with notebooks and a printed chart"
+					},
+					"side": "end",
+					"linkLabel": "How handover works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/handover"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"inverse": {
+		"props": {
+			"eyebrow": "How we work",
+			"heading": "Three habits that shape every engagement",
+			"lead": "The way we work does not change with the size of the project. These are the habits clients notice first.",
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "Listen first",
+					"title": "We read the numbers before we form an opinion",
+					"text": "Before we recommend anything we spend a week with your accounts, your calendar and the people who run the work. Our first written note says what we saw, not what we would sell.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					},
+					"side": "end",
+					"linkLabel": "Read how we start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				},
+				{
+					"id": "r2",
+					"eyebrow": "Write it down",
+					"title": "One page, in plain words",
+					"text": "Every engagement is summarised on a single page: what we will do, what we need from you and what you will have at the end. If it does not fit on a page, it is not clear enough yet.",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r3",
+					"eyebrow": "Hand it over",
+					"title": "Leave your team able to run it",
+					"text": "We finish by handing over the working files and a short guide. The aim is that your team can keep the changes going without us.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table by a window with notebooks and a printed chart"
+					},
+					"side": "end",
+					"linkLabel": "How handover works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/handover"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "How we work",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how a row holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. ",
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "A label that is rather long for its column and wraps",
+					"title": "A much longer heading that runs over two or three lines on a phone, to show how the row holds it",
+					"text": "A longer passage that runs to three or four sentences, to show how a row holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. A longer passage that runs to three or four sentences, to show how a row holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. ",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": "A meeting room"
+					},
+					"side": "end",
+					"linkLabel": "Read the full description of this stage",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "r2",
+					"eyebrow": "Short",
+					"title": "Short title",
+					"text": "Short.",
+					"image": {
+						"assetId": "@media:law-library",
+						"alt": "A library"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-row": {
+		"props": {
+			"eyebrow": "How we work",
+			"heading": "Three habits that shape every engagement",
+			"lead": "The way we work does not change with the size of the project. These are the habits clients notice first.",
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "Listen first",
+					"title": "We read the numbers before we form an opinion",
+					"text": "Before we recommend anything we spend a week with your accounts, your calendar and the people who run the work. Our first written note says what we saw, not what we would sell.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					},
+					"side": "end",
+					"linkLabel": "Read how we start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				}
+			]
+		}
+	},
+	"six-rows": {
+		"props": {
+			"eyebrow": "How we work",
+			"heading": "Three habits that shape every engagement",
+			"lead": "The way we work does not change with the size of the project. These are the habits clients notice first.",
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "Stage 1",
+					"title": "Stage 1 in the engagement",
+					"text": "A sentence or two about stage 1 and what the client receives from it.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "A sample picture"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r2",
+					"eyebrow": "Stage 2",
+					"title": "Stage 2 in the engagement",
+					"text": "A sentence or two about stage 2 and what the client receives from it.",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "A sample picture"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r3",
+					"eyebrow": "Stage 3",
+					"title": "Stage 3 in the engagement",
+					"text": "A sentence or two about stage 3 and what the client receives from it.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A sample picture"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r4",
+					"eyebrow": "Stage 4",
+					"title": "Stage 4 in the engagement",
+					"text": "A sentence or two about stage 4 and what the client receives from it.",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A sample picture"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r5",
+					"eyebrow": "Stage 5",
+					"title": "Stage 5 in the engagement",
+					"text": "A sentence or two about stage 5 and what the client receives from it.",
+					"image": {
+						"assetId": "@media:home-study",
+						"alt": "A sample picture"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r6",
+					"eyebrow": "Stage 6",
+					"title": "Stage 6 in the engagement",
+					"text": "A sentence or two about stage 6 and what the client receives from it.",
+					"image": {
+						"assetId": "@media:meeting-room",
+						"alt": "A sample picture"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-pictures": {
+		"props": {
+			"eyebrow": "How we work",
+			"heading": "Three habits that shape every engagement",
+			"lead": "The way we work does not change with the size of the project. These are the habits clients notice first.",
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "Listen first",
+					"title": "We read the numbers before we form an opinion",
+					"text": "Before we recommend anything we spend a week with your accounts, your calendar and the people who run the work. Our first written note says what we saw, not what we would sell.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r2",
+					"eyebrow": "Write it down",
+					"title": "One page, in plain words",
+					"text": "Every engagement is summarised on a single page: what we will do, what we need from you and what you will have at the end. If it does not fit on a page, it is not clear enough yet.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r3",
+					"eyebrow": "Hand it over",
+					"title": "Leave your team able to run it",
+					"text": "We finish by handing over the working files and a short guide. The aim is that your team can keep the changes going without us.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "Listen first",
+					"title": "We read the numbers before we form an opinion",
+					"text": "Before we recommend anything we spend a week with your accounts, your calendar and the people who run the work. Our first written note says what we saw, not what we would sell.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					},
+					"side": "end",
+					"linkLabel": "Read how we start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				},
+				{
+					"id": "r2",
+					"eyebrow": "Write it down",
+					"title": "One page, in plain words",
+					"text": "Every engagement is summarised on a single page: what we will do, what we need from you and what you will have at the end. If it does not fit on a page, it is not clear enough yet.",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r3",
+					"eyebrow": "Hand it over",
+					"title": "Leave your team able to run it",
+					"text": "We finish by handing over the working files and a short guide. The aim is that your team can keep the changes going without us.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table by a window with notebooks and a printed chart"
+					},
+					"side": "end",
+					"linkLabel": "How handover works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/handover"
+					}
+				}
+			]
+		}
+	},
+	"engineering": {
+		"props": {
+			"eyebrow": "Our process",
+			"heading": "From drawing to delivery",
+			"lead": "Quotes within two working days of receiving a drawing and the quantity.",
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "Quote",
+					"title": "Send the drawing, get a written quote",
+					"text": "We read the drawing, flag anything that is hard to make and send a price with the lead time.",
+					"image": {
+						"assetId": "@media:technical-drawings",
+						"alt": "Technical drawings on a table with a scale rule"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r2",
+					"eyebrow": "Make",
+					"title": "Machined and inspected on one site",
+					"text": "Parts are cut, deburred and measured in the same building, so any change is a short walk.",
+					"image": {
+						"assetId": "@media:machine-shop",
+						"alt": "A machine shop floor with two machining centres"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r3",
+					"eyebrow": "Deliver",
+					"title": "Packed for the line, with the report",
+					"text": "Each batch ships with its inspection report and is labelled the way your goods-in team asks.",
+					"image": {
+						"assetId": "@media:inspection-bench",
+						"alt": "A measuring machine inspecting a part"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"least-copy": {
+		"props": {
+			"eyebrow": "How we work",
+			"heading": "Three habits that shape every engagement",
+			"lead": "The way we work does not change with the size of the project. These are the habits clients notice first.",
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "Listen first",
+					"title": "We read the numbers before we form an opinion",
+					"text": "Before we recommend anything we spend a week with your accounts, your calendar and the people who run the work. Our first written note says what we saw, not what we would sell.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					},
+					"side": "end",
+					"linkLabel": "Read how we start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				},
+				{
+					"id": "r2",
+					"eyebrow": "Write it down",
+					"title": "One page, in plain words",
+					"text": "Every engagement is summarised on a single page: what we will do, what we need from you and what you will have at the end. If it does not fit on a page, it is not clear enough yet.",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r3",
+					"eyebrow": "Hand it over",
+					"title": "Leave your team able to run it",
+					"text": "We finish by handing over the working files and a short guide. The aim is that your team can keep the changes going without us.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table by a window with notebooks and a printed chart"
+					},
+					"side": "end",
+					"linkLabel": "How handover works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/handover"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"rows": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"most-copy": {
+		"props": {
+			"eyebrow": "How we work",
+			"heading": "Three habits that shape every engagement",
+			"lead": "The way we work does not change with the size of the project. These are the habits clients notice first.",
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "Listen first",
+					"title": "We read the numbers before we form an opinion",
+					"text": "Before we recommend anything we spend a week with your accounts, your calendar and the people who run the work. Our first written note says what we saw, not what we would sell.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					},
+					"side": "end",
+					"linkLabel": "Read how we start",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/start"
+					}
+				},
+				{
+					"id": "r2",
+					"eyebrow": "Write it down",
+					"title": "One page, in plain words",
+					"text": "Every engagement is summarised on a single page: what we will do, what we need from you and what you will have at the end. If it does not fit on a page, it is not clear enough yet.",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r3",
+					"eyebrow": "Hand it over",
+					"title": "Leave your team able to run it",
+					"text": "We finish by handing over the working files and a short guide. The aim is that your team can keep the changes going without us.",
+					"image": {
+						"assetId": "@media:planning-table",
+						"alt": "A meeting table by a window with notebooks and a printed chart"
+					},
+					"side": "end",
+					"linkLabel": "How handover works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/handover"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"rows": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "طريقة عملنا",
+			"heading": "ثلاث عادات تشكل كل ارتباط",
+			"lead": "لا تتغير طريقة عملنا بتغير حجم المشروع. هذه هي العادات التي يلاحظها العملاء أولاً.",
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "الاستماع أولاً",
+					"title": "نقرأ الأرقام قبل أن نكوّن رأيًا",
+					"text": "قبل أي توصية نقضي أسبوعًا مع حساباتك وتقويمك والأشخاص الذين يديرون العمل.",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "مكتب استشاري"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r2",
+					"eyebrow": "اكتبها",
+					"title": "صفحة واحدة بلغة واضحة",
+					"text": "نلخص كل ارتباط في صفحة واحدة: ما سنفعله وما نحتاجه منك وما ستحصل عليه في النهاية.",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "زملاء يراجعون مخططًا"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "進め方",
+			"heading": "すべての案件に共通する三つの習慣",
+			"lead": "案件の大きさが変わっても、進め方は変わりません。お客様が最初に気づくのは次の三つです。",
+			"items": [
+				{
+					"id": "r1",
+					"eyebrow": "まず聞く",
+					"title": "意見を持つ前に数字を読みます",
+					"text": "提案の前に、帳簿とスケジュール、現場の人々とともに一週間を過ごします。",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "相談用のデスク"
+					},
+					"side": "end",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "r2",
+					"eyebrow": "書き出す",
+					"title": "一枚の紙に、平易な言葉で",
+					"text": "各案件は一枚にまとめます。実施すること、お願いすること、最後に手元に残るもの。",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "打ち合わせ中の同僚"
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	}
+}

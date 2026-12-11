@@ -1,0 +1,414 @@
+{
+	"componentId": "content.steps",
+	"contractVersion": 1,
+	"name": "Process steps",
+	"description": "A process in order: numbered steps, each with an icon, a title and a short description, with an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
+	"category": "content",
+	"tags": [
+		"steps",
+		"process",
+		"how it works",
+		"timeline",
+		"sequence",
+		"onboarding",
+		"what happens next",
+		"stages"
+	],
+	"icon": "list-ordered",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "How to take part",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Getting started takes four steps",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "There is nothing to prepare. We tell you what to bring and who will meet you.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"steps": {
+			"type": "list",
+			"label": "Steps",
+			"itemLabel": "Step",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "circle-check",
+					"description": "Drawn in the marker when Markers is set to Icons."
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Step title",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "A sentence on what happens at this step and what the person needs to do.",
+					"multiline": true,
+					"sampleDefault": true
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"title": "Say hello",
+					"description": "Tell us a little about yourself and what you would like to do. A short form or a phone call both work."
+				},
+				{
+					"id": "item-2",
+					"icon": "users",
+					"title": "Come to a welcome session",
+					"description": "Meet the team, look around and ask questions. You do not have to commit to anything."
+				},
+				{
+					"id": "item-3",
+					"icon": "calendar",
+					"title": "Choose a role or group",
+					"description": "We suggest a few options that fit your time and interests, and you pick the one you prefer."
+				},
+				{
+					"id": "item-4",
+					"icon": "heart",
+					"title": "Start at your own pace",
+					"description": "Begin with one session. A named person is there to answer questions as you settle in."
+				}
+			],
+			"max": 6,
+			"titleField": "title",
+			"min": 2,
+			"sampleDefault": true
+		},
+		"markers": {
+			"type": "enum",
+			"label": "Markers",
+			"default": "number",
+			"group": "Steps",
+			"options": [
+				{
+					"value": "number",
+					"label": "Step numbers"
+				},
+				{
+					"value": "icon",
+					"label": "Icons"
+				}
+			],
+			"description": "What the marker beside each step shows: its number, or the icon chosen for it."
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"steps.title",
+		"steps.description",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "md-steps",
+					"tag": "ol",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-step",
+							"list": "steps",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-step-item",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "stepTitle",
+											"tag": "h3",
+											"text": {
+												"$item": "title"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "stepText",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "primary",
+					"when": {
+						"$prop": "actionLabel"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"marker": {
+			"nodeId": "marker",
+			"label": "Marker",
+			"styleControls": [
+				"color",
+				"background",
+				"border",
+				"radius"
+			],
+			"list": "steps"
+		},
+		"stepTitle": {
+			"nodeId": "stepTitle",
+			"label": "Step title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
+		"stepText": {
+			"nodeId": "stepText",
+			"label": "Step description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Steps in a row"
+				},
+				"split": {
+					"label": "Heading beside steps"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "How a tutor explains a first lesson",
+			"props": {
+				"eyebrow": "Your first lesson",
+				"heading": "What happens before and after you book",
+				"lead": "A short trial lesson comes first, so you can decide whether we are a good fit.",
+				"steps": [
+					{
+						"id": "a",
+						"icon": "circle-check",
+						"title": "Tell us the subject and level",
+						"description": "The form asks for subject, year group and whether you prefer online or in person."
+					},
+					{
+						"id": "b",
+						"icon": "circle-check",
+						"title": "Book a trial lesson",
+						"description": "Choose a time that suits you. The trial lasts 45 minutes."
+					},
+					{
+						"id": "c",
+						"icon": "circle-check",
+						"title": "Agree a plan",
+						"description": "We talk through what we saw and suggest how often to meet."
+					}
+				]
+			}
+		}
+	]
+}

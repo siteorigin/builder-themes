@@ -1,0 +1,279 @@
+{
+	"componentId": "block.table",
+	"contractVersion": 1,
+	"name": "Readable table block",
+	"description": "A table with comfortable cells, hairline rules between rows and a quiet header, with an optional caption, for a column, a sidebar or a design of its own. Compact tightens the cells for a narrow place. A wide table scrolls inside its own region rather than the page.",
+	"category": "content",
+	"tags": [
+		"table",
+		"block",
+		"timetable",
+		"schedule",
+		"data",
+		"rows and columns"
+	],
+	"icon": "table",
+	"insertAs": "element",
+	"properties": {
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"description": "A short title for the table, shown above it and read out before it. It also names the table’s scrolling area. Leave it empty when a heading beside the table already says what it is."
+		},
+		"table": {
+			"type": "table",
+			"label": "Table",
+			"published": true,
+			"default": {
+				"columns": [
+					{
+						"id": "col_0",
+						"label": "Session"
+					},
+					{
+						"id": "col_1",
+						"label": "Length",
+						"align": "end"
+					},
+					{
+						"id": "col_2",
+						"label": "Format"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Initial assessment"
+								}
+							],
+							"col_1": [
+								{
+									"text": "60 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In person"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Follow-up session"
+								}
+							],
+							"col_1": [
+								{
+									"text": "45 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "In person or online"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_0": [
+								{
+									"text": "Exercise class"
+								}
+							],
+							"col_1": [
+								{
+									"text": "30 minutes"
+								}
+							],
+							"col_2": [
+								{
+									"text": "Small group"
+								}
+							]
+						}
+					}
+				]
+			},
+			"sampleDefault": true
+		},
+		"rowHeaders": {
+			"type": "boolean",
+			"label": "Use the first column as row headings",
+			"default": true
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Table block",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"maxWidth"
+			]
+		},
+		"table": {
+			"nodeId": "table",
+			"label": "Table",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border"
+			]
+		},
+		"columnHead": {
+			"nodeId": "columnHead",
+			"label": "Column heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"rowHead": {
+			"nodeId": "rowHead",
+			"label": "Row heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"cell": {
+			"nodeId": "cell",
+			"label": "Cell",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
+		}
+	},
+	"variantAxes": {
+		"density": {
+			"label": "Density",
+			"prop": "variant_density",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Comfortable"
+				},
+				"compact": {
+					"label": "Compact"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "Opening hours for a salon",
+			"props": {
+				"caption": "Opening hours",
+				"table": {
+					"columns": [
+						{
+							"id": "col_0",
+							"label": "Day"
+						},
+						{
+							"id": "col_1",
+							"label": "Open"
+						},
+						{
+							"id": "col_2",
+							"label": "Closed"
+						}
+					],
+					"rows": [
+						{
+							"id": "row_1",
+							"cells": {
+								"col_0": [
+									{
+										"text": "Monday to Friday"
+									}
+								],
+								"col_1": [
+									{
+										"text": "8:00"
+									}
+								],
+								"col_2": [
+									{
+										"text": "18:00"
+									}
+								]
+							}
+						},
+						{
+							"id": "row_2",
+							"cells": {
+								"col_0": [
+									{
+										"text": "Saturday"
+									}
+								],
+								"col_1": [
+									{
+										"text": "9:00"
+									}
+								],
+								"col_2": [
+									{
+										"text": "13:00"
+									}
+								]
+							}
+						},
+						{
+							"id": "row_3",
+							"cells": {
+								"col_0": [
+									{
+										"text": "Sunday"
+									}
+								],
+								"col_1": [
+									{
+										"text": "Closed"
+									}
+								],
+								"col_2": [
+									{
+										"text": ""
+									}
+								]
+							}
+						}
+					]
+				},
+				"rowHeaders": true
+			}
+		}
+	]
+}

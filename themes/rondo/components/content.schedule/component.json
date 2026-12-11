@@ -1,0 +1,449 @@
+{
+	"componentId": "content.schedule",
+	"contractVersion": 1,
+	"name": "Schedule",
+	"description": "An event's running order: each item with its time beside its title, optional details and place, grouped under day headings such as Saturday and Sunday, in the order the author sets. For a conference agenda, a wedding day, a retreat's itinerary or a day of classes; for \"how it works\" steps without times use Process steps.",
+	"category": "content",
+	"tags": [
+		"schedule",
+		"agenda",
+		"itinerary",
+		"timeline",
+		"programme",
+		"program",
+		"running order",
+		"order of the day",
+		"event",
+		"conference",
+		"wedding",
+		"festival",
+		"workshop",
+		"times"
+	],
+	"icon": "calendar-clock",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Open studio",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "The day, hour by hour",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "A weekend of short talks, portfolio browsing and free fifteen-minute reviews with a designer. Come for an hour or stay all day.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Items",
+			"itemLabel": "Item",
+			"fields": {
+				"day": {
+					"type": "string",
+					"label": "Day",
+					"default": "",
+					"description": "Each run of items in a row with the same day is listed under it as a heading, in the order the items are in. Items without one are listed without a heading."
+				},
+				"time": {
+					"type": "string",
+					"label": "Time or time range",
+					"default": "09:00",
+					"description": "As visitors should read it, such as 9:00, 10:30–11:15 or Evening.",
+					"sampleDefault": true,
+					"required": true
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Session title",
+					"required": true,
+					"sampleDefault": true
+				},
+				"details": {
+					"type": "string",
+					"label": "Details",
+					"default": "",
+					"multiline": true
+				},
+				"place": {
+					"type": "string",
+					"label": "Place",
+					"default": "",
+					"description": "Where it happens, such as a room or a stage. Leave it empty to show none."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"day": "Saturday 14 June",
+					"time": "10:00",
+					"title": "Doors open",
+					"details": "Coffee in the front room, and this year's identity boards laid out to browse.",
+					"place": "Front room"
+				},
+				{
+					"id": "item-2",
+					"day": "Saturday 14 June",
+					"time": "10:30–11:15",
+					"title": "Naming without the thesaurus",
+					"details": "A short talk on finding a name that is easy to say, spell and register, with questions after.",
+					"place": "Studio"
+				},
+				{
+					"id": "item-3",
+					"day": "Saturday 14 June",
+					"time": "11:30–13:00",
+					"title": "Ask a designer",
+					"details": "Bring a logo, a website or a sketch. Fifteen minutes each, first come, first served.",
+					"place": "Studio"
+				},
+				{
+					"id": "item-4",
+					"day": "Saturday 14 June",
+					"time": "14:00–15:30",
+					"title": "Type and paper library",
+					"details": "Handle the specimens and stocks behind our recent printed work and take swatches home.",
+					"place": "Library"
+				},
+				{
+					"id": "item-5",
+					"day": "Saturday 14 June",
+					"time": "16:00",
+					"title": "Doors close",
+					"details": "",
+					"place": ""
+				},
+				{
+					"id": "item-6",
+					"day": "Sunday 15 June",
+					"time": "11:00–11:45",
+					"title": "Planning a website",
+					"details": "How a site project runs from the first workshop to launch, and where its budget goes.",
+					"place": "Studio"
+				},
+				{
+					"id": "item-7",
+					"day": "Sunday 15 June",
+					"time": "12:00–13:30",
+					"title": "Ask a designer",
+					"details": "Fifteen-minute reviews, as on Saturday.",
+					"place": "Studio"
+				},
+				{
+					"id": "item-8",
+					"day": "Sunday 15 June",
+					"time": "14:00–15:00",
+					"title": "Walk-through of a finished project",
+					"details": "A guided look at a finished identity and site, with the client's permission. Sign up at the front desk on the day.",
+					"place": "Meet at the front room"
+				}
+			],
+			"max": 80,
+			"titleField": "title",
+			"sampleDefault": true
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"items.time",
+		"items.title",
+		"items.details",
+		"items.place",
+		"actionLabel"
+	],
+	"outline": {
+		"buttonsOnly": true,
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "md-body",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"day": {
+			"nodeId": "day",
+			"label": "Day headings",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Items",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"time": {
+			"nodeId": "time",
+			"label": "Times",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Item titles",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A small one-day conference's agenda",
+			"props": {
+				"eyebrow": "Programme",
+				"heading": "Agenda",
+				"lead": "All talks are in the main hall and are recorded.",
+				"items": [
+					{
+						"time": "8:30",
+						"title": "Registration and coffee",
+						"place": "Foyer"
+					},
+					{
+						"time": "9:15–9:30",
+						"title": "Welcome",
+						"details": "Housekeeping and the day ahead."
+					},
+					{
+						"time": "9:30–10:15",
+						"title": "Opening talk: what a small museum learned from its visitors"
+					},
+					{
+						"time": "10:30–12:00",
+						"title": "Workshops",
+						"details": "Choose one when you register.",
+						"place": "Rooms 1 to 3"
+					},
+					{
+						"time": "12:00–13:00",
+						"title": "Lunch",
+						"place": "Courtyard"
+					},
+					{
+						"time": "13:00–14:30",
+						"title": "Panel: running events on a small budget"
+					},
+					{
+						"time": "15:00",
+						"title": "Close"
+					}
+				],
+				"actionLabel": "Register"
+			}
+		},
+		{
+			"description": "A wedding day's order of the day",
+			"props": {
+				"eyebrow": "Saturday 6 September",
+				"heading": "Order of the day",
+				"lead": "",
+				"items": [
+					{
+						"time": "13:30",
+						"title": "Guests arrive",
+						"place": "St Mary's Church"
+					},
+					{
+						"time": "14:00",
+						"title": "Ceremony"
+					},
+					{
+						"time": "15:00",
+						"title": "Drinks and photographs",
+						"place": "The Old Barn, garden"
+					},
+					{
+						"time": "17:00",
+						"title": "Wedding breakfast",
+						"place": "The Old Barn"
+					},
+					{
+						"time": "20:00",
+						"title": "Evening guests and dancing"
+					},
+					{
+						"time": "Midnight",
+						"title": "Carriages"
+					}
+				]
+			}
+		}
+	]
+}

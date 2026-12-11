@@ -1,0 +1,670 @@
+{
+  "photo": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning with you and your team, learning what the business does, who it is for and what you would "
+            },
+            {
+              "text": "happily stop saying",
+              "strong": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "image": {
+        "assetId": "@media:fs-wall",
+        "alt": "Posters and abstract type specimens pinned to a studio wall"
+      },
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "link": {
+        "type": "url",
+        "target": "https://example.com/about"
+      }
+    }
+  },
+  "photo-end": {
+    "props": {
+      "eyebrow": "Packaging",
+      "heading": "A box drawn to the millimetre before a single one is printed",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "We measure twice, draw every panel and proof the artwork on the real stock with the printer, so the box you approve is the box you get."
+            }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "text": "Dielines for every panel, with folds and glue flaps marked"
+        },
+        {
+          "text": "Samples of each stock to hold in your own light"
+        },
+        {
+          "text": "One fixed price for design, proofing and artwork"
+        }
+      ],
+      "image": {
+        "assetId": "@media:fs-process",
+        "alt": "Sketches, colour chips and tracing paper layered on a desk"
+      },
+      "actionLabel": "Plan your packaging",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/kitchens"
+      },
+      "linkLabel": "See finished packaging",
+      "link": {
+        "type": "url",
+        "target": "https://example.com/work"
+      }
+    },
+    "variants": {
+      "layout": "media-end"
+    }
+  },
+  "sized": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning with you and your team, learning what the business does, who it is for and what you would "
+            },
+            {
+              "text": "happily stop saying",
+              "strong": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "image": {
+        "assetId": "@media:fs-wall",
+        "alt": "Posters and abstract type specimens pinned to a studio wall"
+      },
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "link": {
+        "type": "url",
+        "target": "https://example.com/about"
+      }
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:pictureShare": 6
+        }
+      },
+      "media": {
+        "base": {
+          "aspectRatio": "1/1"
+        }
+      },
+      "body": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      }
+    }
+  },
+  "rush-end": {
+    "props": {
+      "eyebrow": "Rush projects",
+      "heading": "Launching in a fortnight? Ring us first thing and we will fit you in.",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "The studio keeps time aside for rush projects every month, for returning clients and anyone with a deadline that will not move. Ring when we open at 9am and we will tell you when to come in."
+            }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "text": "A first sketch within two working days"
+        },
+        {
+          "text": "A named designer on the project from the first call"
+        },
+        {
+          "text": "A fixed rush fee, agreed before any work starts"
+        }
+      ],
+      "image": {
+        "assetId": "@media:fs-person-2",
+        "alt": "Tomas Adeyemi, strategy lead at the studio"
+      },
+      "actionLabel": "Call 020 7946 0321",
+      "actionLink": {
+        "type": "tel",
+        "target": "+442079460321"
+      },
+      "linkLabel": "What a rush project costs",
+      "link": {
+        "type": "url",
+        "target": "https://example.com/fees"
+      }
+    },
+    "variants": {
+      "layout": "media-end"
+    }
+  },
+  "print-room-dark": {
+    "props": {
+      "eyebrow": "The print room",
+      "heading": "A poster made to the size of your wall",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Every poster is drawn for the wall it will hang on, then printed by hand in our print room."
+            }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "text": "Uncoated stocks from managed forests"
+        },
+        {
+          "text": "Frames and mounts made to match"
+        },
+        {
+          "text": "Two to three weeks from proof to delivery"
+        }
+      ],
+      "image": {
+        "assetId": "@media:fs-orchard-cover",
+        "alt": "Annual report, newsletter and door plate on a pale timber table"
+      },
+      "actionLabel": "Ask for a proof",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/commission"
+      },
+      "linkLabel": "See posters we have printed",
+      "link": {
+        "type": "url",
+        "target": "https://example.com/tables"
+      }
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "soft-reading-room": {
+    "props": {
+      "eyebrow": "Open studio",
+      "heading": "A chair by the window is yours for the afternoon",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Take any specimen book from the shelves to the reading table upstairs. Order it if you finish it; put it back if you do not."
+            }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "text": "Open until 8pm on Thursdays"
+        },
+        {
+          "text": "Tea and coffee from the counter downstairs"
+        }
+      ],
+      "image": {
+        "assetId": "@media:fs-marrow-cover",
+        "alt": "Folded leaflet, appointment card and entrance sign on a sage-green wall"
+      },
+      "actionLabel": "Find the studio",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/visit"
+      },
+      "linkLabel": "",
+      "link": {
+        "type": "none",
+        "target": ""
+      }
+    },
+    "variants": {
+      "tone": "muted"
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "Identity and web projects for established organisations, from audit to launch",
+      "heading": "We work with brand managers, developers and specialist printers so that an established organisation keeps its character while it gets the identity, website and guidelines a team needs",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Established organisations rarely have a single logo file or a standard template. We start with an audit of what exists and a conversation about what has to stay, then draw every change so it can be discussed with the whole team before anything is built."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Where sign-off is needed we prepare the artwork and a short rationale, attend the review meeting and keep the schedule moving while the decision is made. "
+            },
+            {
+              "text": "Most reviews take two to three weeks.",
+              "strong": true
+            }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "text": "A full audit of every logo, template and page, including the old files nobody has opened for years"
+        },
+        {
+          "text": "Artwork and a short rationale prepared for each sign-off, with changes made until the committee is satisfied"
+        },
+        {
+          "text": "Print and web production by specialists we have worked with for years"
+        },
+        {
+          "text": "Colour and type chosen so the old materials and the new can sit side by side"
+        },
+        {
+          "text": "A weekly written update from the project lead, with screenshots"
+        },
+        {
+          "text": "A final walk-through and a written list of anything still to finish"
+        }
+      ],
+      "image": {
+        "assetId": "@media:fs-lowtide-cover",
+        "alt": "Workshop apron, tags and stickers for a bicycle repair collective"
+      },
+      "actionLabel": "Arrange an audit of your brand this spring",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/survey"
+      },
+      "linkLabel": "Read how sign-off works",
+      "link": {
+        "type": "url",
+        "target": "https://example.com/guides/consent"
+      }
+    }
+  },
+  "one-point": {
+    "props": {
+      "eyebrow": "Workshops",
+      "heading": "We come to you",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "A half-day workshop at your offices, at a fixed fee."
+            }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "text": "Within twenty miles of the studio, with no travel charge"
+        }
+      ],
+      "image": {
+        "assetId": "@media:fs-kettle-cover",
+        "alt": "Bakery packaging and stationery with a bold geometric mark on an oat-coloured table"
+      },
+      "actionLabel": "Book a workshop",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "linkLabel": "",
+      "link": {
+        "type": "none",
+        "target": ""
+      }
+    },
+    "variants": {
+      "layout": "media-end"
+    }
+  },
+  "sparse": {
+    "props": {
+      "eyebrow": "",
+      "heading": "A project we finished last spring",
+      "body": [],
+      "points": [],
+      "actionLabel": "",
+      "linkLabel": "",
+      "image": {
+        "assetId": "@media:fs-kettle-cover",
+        "alt": "Packaging and stationery with a bold geometric mark"
+      }
+    }
+  },
+  "no-image": {
+    "props": {
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "link": {
+        "type": "url",
+        "target": "https://example.com/about"
+      }
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "أسلوبنا",
+      "heading": "الهويات الجيدة تبدأ بالإصغاء",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "قبل أن نرسم أي شيء نقضي صباحًا مع فريقك، نتعرّف على ما يفعله النشاط ولمن يتوجه وما "
+            },
+            {
+              "text": "يسعدك التوقف عن قوله",
+              "strong": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "text": "ورشة نصف يوم برسوم ثابتة"
+        },
+        {
+          "text": "موجز من صفحة واحدة تحتفظ به أيًّا كان من تختار"
+        },
+        {
+          "text": "المصمم الذي تلتقيه يتابع المشروع حتى النهاية"
+        }
+      ],
+      "image": {
+        "assetId": "@media:fs-wall",
+        "alt": "ملصقات وعينات خطوط على جدار الاستوديو"
+      },
+      "actionLabel": "احجز ورشة",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "linkLabel": "المزيد عنّا",
+      "link": {
+        "type": "url",
+        "target": "https://example.com/about"
+      }
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "私たちの進め方",
+      "heading": "良いアイデンティティは、話を聞くことから始まります",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "ロゴを描く前に、まずお客様のチームと半日を過ごし、事業の中身や誰に向けたものか、もう言わなくてよいことを伺います。"
+            }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "text": "固定料金で半日のワークショップ"
+        },
+        {
+          "text": "どこに依頼されても使える1ページのブリーフ"
+        },
+        {
+          "text": "最初に会う担当者が最後まで担当します"
+        }
+      ],
+      "image": {
+        "assetId": "@media:fs-wall",
+        "alt": "スタジオの壁に貼られたポスターと書体見本"
+      },
+      "actionLabel": "ワークショップを予約する",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "linkLabel": "私たちについて",
+      "link": {
+        "type": "url",
+        "target": "https://example.com/about"
+      }
+    }
+  },
+  "split-least": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning with you and your team, learning what the business does, who it is for and what you would "
+            },
+            {
+              "text": "happily stop saying",
+              "strong": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "image": {
+        "assetId": "@media:fs-wall",
+        "alt": "Posters and abstract type specimens pinned to a studio wall"
+      },
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "link": {
+        "type": "url",
+        "target": "https://example.com/about"
+      }
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:pictureShare": 4
+        }
+      }
+    }
+  },
+  "split-most-end": {
+    "props": {
+      "eyebrow": "Identity and web projects for established organisations, from audit to launch",
+      "heading": "We work with brand managers, developers and specialist printers so that an established organisation keeps its character while it gets the identity, website and guidelines a team needs",
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Established organisations rarely have a single logo file or a standard template. We start with an audit of what exists and a conversation about what has to stay, then draw every change so it can be discussed with the whole team before anything is built."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Where sign-off is needed we prepare the artwork and a short rationale, attend the review meeting and keep the schedule moving while the decision is made. "
+            },
+            {
+              "text": "Most reviews take two to three weeks.",
+              "strong": true
+            }
+          ]
+        }
+      ],
+      "points": [
+        {
+          "text": "A full audit of every logo, template and page, including the old files nobody has opened for years"
+        },
+        {
+          "text": "Artwork and a short rationale prepared for each sign-off, with changes made until the committee is satisfied"
+        },
+        {
+          "text": "Print and web production by specialists we have worked with for years"
+        },
+        {
+          "text": "Colour and type chosen so the old materials and the new can sit side by side"
+        },
+        {
+          "text": "A weekly written update from the project lead, with screenshots"
+        },
+        {
+          "text": "A final walk-through and a written list of anything still to finish"
+        }
+      ],
+      "image": {
+        "assetId": "@media:fs-lowtide-cover",
+        "alt": "Workshop apron, tags and stickers for a bicycle repair collective"
+      },
+      "actionLabel": "Arrange an audit of your brand this spring",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/survey"
+      },
+      "linkLabel": "Read how sign-off works",
+      "link": {
+        "type": "url",
+        "target": "https://example.com/guides/consent"
+      }
+    },
+    "variants": {
+      "layout": "media-end"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:pictureShare": 8
+        }
+      }
+    }
+  },
+  "split-most": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning with you and your team, learning what the business does, who it is for and what you would "
+            },
+            {
+              "text": "happily stop saying",
+              "strong": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "image": {
+        "assetId": "@media:fs-wall",
+        "alt": "Posters and abstract type specimens pinned to a studio wall"
+      },
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "link": {
+        "type": "url",
+        "target": "https://example.com/about"
+      }
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:pictureShare": 8
+        }
+      }
+    }
+  },
+  "split-least-end": {
+    "props": {
+      "body": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "Before we draw anything we spend a morning with you and your team, learning what the business does, who it is for and what you would "
+            },
+            {
+              "text": "happily stop saying",
+              "strong": true
+            },
+            {
+              "text": "."
+            }
+          ]
+        }
+      ],
+      "image": {
+        "assetId": "@media:fs-wall",
+        "alt": "Posters and abstract type specimens pinned to a studio wall"
+      },
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "link": {
+        "type": "url",
+        "target": "https://example.com/about"
+      }
+    },
+    "variants": {
+      "layout": "media-end"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:pictureShare": 4
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,739 @@
+{
+  "projects": {
+    "props": {
+      "eyebrow": "Questions",
+      "heading": "Questions about working together",
+      "lead": "Anything else, send an email and we will reply within two working days.",
+      "items": [
+        {
+          "question": "How far ahead should I book a project?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Four to six weeks for most identity projects. Websites usually need eight."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Can you work with a logo we already have?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Often, yes. We will tell you honestly whether it needs a rework or just better surroundings."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Do you charge for the first call?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "No. It is free and has no strings."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Can I change the brief once we have started?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Up to the end of the first stage. After that we agree changes in writing, with their cost."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dark": {
+    "props": {
+      "eyebrow": "Questions",
+      "heading": "What clients ask before we start",
+      "lead": "If yours is not here, email the studio and we will reply within two working days.",
+      "items": [
+        {
+          "question": "What happens on the first call?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "A free half hour. We ask what you sell, who to, and what is not working. Within two days you get a short note on what we would do and what it would cost."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "How long does an identity project take?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Most take six to ten weeks from kickoff to files. We agree dates at the start and tell you early if one is at risk."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "How do you charge?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "A fixed fee for each stage, agreed before it starts, so you always know the cost before work begins."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "variants": {
+      "tone": "inverse"
+    }
+  },
+  "single": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Do you work with startups?",
+      "lead": "",
+      "items": [
+        {
+          "question": "Can a company with no brand yet hire you?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Yes. Starting from nothing is the easy case: we name the three decisions to make first and take them one at a time."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "many": {
+    "props": {
+      "eyebrow": "Everything else",
+      "heading": "Everything about working with the studio",
+      "lead": "",
+      "items": [
+        {
+          "question": "Who do you work with?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Small businesses, independents and community groups who want to look like themselves."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Do you work remotely?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Yes. Most calls are video and most files travel by link; we meet in person for workshops."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "What do I need to bring?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "A rough brief, any existing logo files, and the names of two things you admire. We do the rest."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "How many rounds of changes are there?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Two per stage. A round is one list of feedback from you, consolidated."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Who owns the work?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "You do, once the final invoice is paid. We keep the right to show it in our portfolio unless you ask us not to."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Can you only do the website?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Yes. We take the site on its own or as part of a wider project."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Do you write the copy?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "We edit and shape what you have, and write the gaps. A full copywriter can be added to the team."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "What does handover include?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Source files, a short brand guide, and a one-hour session on editing the site yourself."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Do you offer support after launch?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "A month of fixes is included. After that you can book hours as needed."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "What if we need to pause?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Tell us. We can stop at the end of any stage and restart when you are ready."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Do you take rush jobs?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Sometimes. It depends on the calendar, and the fee reflects it."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "How do I start?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Send us a short email with what you do and what you need. We reply within two working days."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "variants": {
+      "tone": "muted"
+    }
+  },
+  "long-copy": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Questions about a rebrand that touches the shopfront, the van, the packaging, the website and every printed form in the building",
+      "lead": "Written for owners with a lot of surfaces to cover. The answers assume the work is phased and that some of it needs a supplier to quote.",
+      "items": [
+        {
+          "question": "What happens to our schedule if the printer asks for changes to the artwork after we have approved the proofs and the first run has been ordered?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "We revise the files and resubmit, usually within two days. The delivery date moves with the resubmission, so we plan the launch a week after the expected delivery rather than on it."
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Nothing is reprinted without your written sign-off."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Why does the file called rebrand_shopfront_signage_final_v7_approved_FINAL.pdf differ from the one we signed?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Version seven adds the sign-maker's requested changes to the letter spacing. Every version is listed on the cover sheet with what changed and why."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Do you charge for supplier visits?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "No. They are part of the fee."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "empty": {
+    "props": {
+      "eyebrow": "Questions",
+      "heading": "Questions about our new service",
+      "lead": "We are still collecting questions from our first clients. Until they are here, email the studio and we will reply within two working days.",
+      "items": []
+    }
+  },
+  "rtl": {
+    "lang": "ar",
+    "props": {
+      "eyebrow": "أسئلة",
+      "heading": "ما يسأله العملاء قبل أن نبدأ",
+      "lead": "إن لم تجد سؤالك هنا، راسل الاستوديو وسنرد خلال يومي عمل.",
+      "items": [
+        {
+          "question": "ماذا يحدث في المكالمة الأولى؟",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "نصف ساعة مجانية نسألك فيها عمّا تبيعه ولمن، وما الذي لا يعمل. ونرسل لك خلال يومين ملاحظة قصيرة بما سنفعله وكلفته."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "كم يستغرق مشروع الهوية عادةً؟",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "تستغرق معظم المشاريع من ستة إلى عشرة أسابيع من البداية حتى تسليم الملفات."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "كيف تُحسب أتعابكم؟",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "نقدّم أتعابًا ثابتة لكل مرحلة، نتفق عليها قبل أن تبدأ، فتعرف التكلفة دائمًا قبل البدء."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "cjk": {
+    "lang": "ja",
+    "props": {
+      "eyebrow": "よくある質問",
+      "heading": "ご依頼の前によくいただく質問",
+      "lead": "ここにない質問は、メールでお気軽にどうぞ。2営業日以内にお返事します。",
+      "items": [
+        {
+          "question": "最初の通話では何をしますか？",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "30分の無料相談です。事業の内容、お客様、うまくいっていない点をうかがい、2日以内に進め方と費用の短いメモをお送りします。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "アイデンティティ制作の期間はどのくらいですか？",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "ほとんどの案件は、開始からファイルのお渡しまで6〜10週間です。"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "料金はどのように決まりますか？",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "各段階の固定料金を、始める前にお見積もりします。作業前に費用が必ずわかります。"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "outline": {
+    "props": {
+      "eyebrow": "Workshop outline",
+      "heading": "What you will make in six weeks",
+      "lead": "Bring a laptop and a notebook. Paper, pens and printing are provided.",
+      "structuredData": false,
+      "items": [
+        {
+          "question": "Weeks 1 and 2: Words and marks",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "You start with "
+                },
+                {
+                  "text": "a one-sentence positioning",
+                  "strong": true
+                },
+                {
+                  "text": " and finish with three rough marks."
+                }
+              ]
+            },
+            {
+              "type": "ul",
+              "items": [
+                [
+                  {
+                    "text": "Writing what you do in plain words"
+                  }
+                ],
+                [
+                  {
+                    "text": "Sketching marks by hand before touching a screen"
+                  }
+                ],
+                [
+                  {
+                    "text": "Why a mark has to work at the size of a thumbnail"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Read the "
+                },
+                {
+                  "text": "pre-course reading list",
+                  "link": {
+                    "type": "url",
+                    "target": "https://example.com/reading-list.pdf"
+                  }
+                },
+                {
+                  "text": " before the first session."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Weeks 3 to 5: Type and colour",
+          "answer": [
+            {
+              "type": "h4",
+              "spans": [
+                {
+                  "text": "In session"
+                }
+              ]
+            },
+            {
+              "type": "ol",
+              "items": [
+                [
+                  {
+                    "text": "Pairing two typefaces"
+                  }
+                ],
+                [
+                  {
+                    "text": "Choosing one action colour"
+                  }
+                ],
+                [
+                  {
+                    "text": "Setting a page"
+                  }
+                ]
+              ]
+            },
+            {
+              "type": "h4",
+              "spans": [
+                {
+                  "text": "Between sessions"
+                }
+              ]
+            },
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "The studio is open for practice on "
+                },
+                {
+                  "text": "Tuesday and Thursday",
+                  "em": true
+                },
+                {
+                  "text": " evenings."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Week 6: Putting it on a site",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "You build a one-page site with your mark, your type and your words, and take it home."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "split-least": {
+    "props": {
+      "eyebrow": "Questions",
+      "heading": "Questions about working together",
+      "lead": "Anything else, send an email and we will reply within two working days.",
+      "items": [
+        {
+          "question": "How far ahead should I book a project?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Four to six weeks for most identity projects. Websites usually need eight."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Can you work with a logo we already have?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Often, yes. We will tell you honestly whether it needs a rework or just better surroundings."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Do you charge for the first call?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "No. It is free and has no strings."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Can I change the brief once we have started?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Up to the end of the first stage. After that we agree changes in writing, with their cost."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 3
+        }
+      }
+    }
+  },
+  "split-most": {
+    "props": {
+      "eyebrow": "Questions",
+      "heading": "Questions about working together",
+      "lead": "Anything else, send an email and we will reply within two working days.",
+      "items": [
+        {
+          "question": "How far ahead should I book a project?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Four to six weeks for most identity projects. Websites usually need eight."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Can you work with a logo we already have?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Often, yes. We will tell you honestly whether it needs a rework or just better surroundings."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Do you charge for the first call?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "No. It is free and has no strings."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "question": "Can I change the brief once we have started?",
+          "answer": [
+            {
+              "type": "p",
+              "spans": [
+                {
+                  "text": "Up to the end of the first stage. After that we agree changes in writing, with their cost."
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 6
+        }
+      }
+    }
+  }
+}

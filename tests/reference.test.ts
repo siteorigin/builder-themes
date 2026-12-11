@@ -12,8 +12,9 @@ const SOURCE_DIRS = ['themes', 'shared', 'scripts', 'tests'];
 const SOURCE_FILE = /\.(ts|js|mjs|cjs|svelte|json)$/;
 // A literal path into reference/, written as a string ('../reference/…') or as a path segment
 // (join(root, 'reference', …)). It catches the plain ways in, not every way: discovery stays scoped to the theme
-// folders, and the config checks below hold typecheck and the tests to their source folders.
-const REFERENCE_PATH = /['"`](?:\.{1,2}\/)*reference(?:\/|['"`]\s*[,)])/;
+// folders, and the config checks below hold typecheck and the tests to their source folders. The bare word is
+// not a path: a field's `type: 'reference'`, a tag or a field named "reference" all name no folder.
+const REFERENCE_PATH = /['"`](?:\.{1,2}\/)*reference\/|\b(?:join|resolve)\([^)\n]*['"`]reference['"`]\s*[,)]/;
 
 const git = (...args: string[]) => execFileSync('git', args, { cwd: repo, encoding: 'utf8' });
 

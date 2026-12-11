@@ -1,0 +1,472 @@
+{
+	"practitioner": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		}
+	},
+	"practitioner-strip": {
+		"props": {
+			"eyebrow": "Counselling in Redland",
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"variants": {
+			"facts": "strip"
+		}
+	},
+	"clinic-space": {
+		"props": {
+			"eyebrow": "Physiotherapy in Clifton",
+			"heading": "Physiotherapy for back, joint and sports injuries",
+			"lead": "A small independent clinic, a treatment room of its own for each appointment, and a first visit long enough to listen properly. Step-free from the street.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"image": {
+				"assetId": "@media:physio-hero",
+				"alt": "A physiotherapist talking with a patient in a bright treatment room"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Whiteladies Road, Bristol"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "First visit: 45 minutes"
+				},
+				{
+					"id": "fact-3",
+					"icon": "accessibility",
+					"label": "Step-free entrance"
+				}
+			]
+		},
+		"variants": {
+			"frame": "space"
+		}
+	},
+	"media-start": {
+		"props": {
+			"eyebrow": "Pilates and yoga",
+			"heading": "Small classes for every level, in a bright studio",
+			"lead": "Mat and reformer classes in small groups, with a teacher who explains each movement as you go.",
+			"primaryLabel": "View the timetable",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/timetable"
+			},
+			"image": {
+				"assetId": "@media:studio-hero",
+				"alt": "A small group in a low lunge on mats in a bright studio"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Station Mews, Harrogate"
+				},
+				{
+					"id": "fact-2",
+					"icon": "users",
+					"label": "Small groups"
+				},
+				{
+					"id": "fact-3",
+					"icon": "clock",
+					"label": "From 45 minutes"
+				}
+			]
+		},
+		"variants": {
+			"frame": "space",
+			"layout": "media-start",
+			"tone": "muted"
+		}
+	},
+	"no-image": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			}
+		}
+	},
+	"no-image-strip": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"facts": "strip"
+		}
+	},
+	"no-image-no-facts": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"facts": []
+		}
+	},
+	"one-fact": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"image": {
+				"assetId": "@media:therapist-room",
+				"alt": "A quiet counselling room with two armchairs and a plant"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Redland, Bristol"
+				}
+			]
+		},
+		"variants": {
+			"frame": "space"
+		}
+	},
+	"inverse": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Counselling and psychotherapy for individuals, couples and families",
+			"heading": "Counselling and psychotherapy for adults, couples and families who are finding a difficult season of life hard to carry alone",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Sessions are in person at the practice or by video from your own home, and the first call is a chance to ask anything before you decide whether to go on.",
+			"primaryLabel": "Request an introductory appointment with the practice",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Telephone the practice reception on 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Redland Green Road, Redland, Bristol BS6 7HE, five minutes from the station"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "50-minute sessions, with 10 minutes either side"
+				},
+				{
+					"id": "fact-3",
+					"icon": "video",
+					"label": "In person or by secure video call"
+				},
+				{
+					"id": "fact-4",
+					"icon": "credit-card",
+					"label": "Fees are listed on the fees page"
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "استشارات نفسية",
+			"heading": "استشارات للبالغين الذين يحتاجون إلى مساحة للتفكير",
+			"lead": "جلسات فردية هادئة في غرفة مريحة، أو عبر الإنترنت إذا كان ذلك أنسب لك. ابدأ بمكالمة تعارف قصيرة.",
+			"primaryLabel": "اطلب مكالمة تعارف",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "اتصل بنا",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "ريدلاند، بريستول"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "جلسات مدتها 50 دقيقة"
+				},
+				{
+					"id": "fact-3",
+					"icon": "video",
+					"label": "حضورياً أو عبر الإنترنت"
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"facts": []
+		}
+	},
+	"handles": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 5
+				}
+			},
+			"figure": {
+				"base": {
+					"aspectRatio": "1/1"
+				}
+			},
+			"root": {
+				"base": {
+					"paddingBlock": "96px"
+				}
+			}
+		}
+	},
+	"split-most": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"cleared": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"facts": [],
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"label-no-link": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "none",
+				"target": ""
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		}
+	},
+	"long-fact": {
+		"props": {
+			"eyebrow": "Hair salon in Little Harbour",
+			"heading": "Haircuts and colour, unhurried, by appointment",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See services and prices",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/services"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Fenwick Yard, Quay Street"
+				},
+				{
+					"id": "fact-2",
+					"icon": "calendar",
+					"label": "Open Tuesday to Saturday"
+				},
+				{
+					"id": "fact-3",
+					"icon": "clock",
+					"label": "A cut and finish takes about an hour"
+				}
+			],
+			"image": {
+				"assetId": "@media:therapist-room",
+				"alt": "A quiet room with two armchairs and a plant"
+			}
+		},
+		"variants": {
+			"frame": "space"
+		}
+	},
+	"two-facts": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Redland, Bristol"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "50-minute sessions, weekday evenings and Saturday mornings"
+				}
+			],
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		}
+	},
+	"four-facts": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Redland, Bristol"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "50-minute sessions"
+				},
+				{
+					"id": "fact-3",
+					"icon": "video",
+					"label": "In person or online"
+				},
+				{
+					"id": "fact-4",
+					"icon": "pound-sterling",
+					"label": "£60 a session, reduced fees for students"
+				}
+			],
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		}
+	}
+}

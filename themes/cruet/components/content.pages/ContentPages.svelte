@@ -1,0 +1,333 @@
+<script>
+	/**
+	 * A ruled index of pages, like the contents of a menu: each entry's title (the link, which covers its whole row), a
+	 * short description and an optional small 4:3 picture on a paper mat, between dotted rules. The Builder fills each
+	 * entry from its page unless the entry has its own. One list, or two columns from desktop up.
+	 *
+	 * A card shows once it links somewhere and has a title. Once the cards name two categories or more, a row of filter
+	 * buttons above them shows one category at a time: the cards of the others stay in the page with `so-state-off`,
+	 * which the theme hides while scripts run, and the buttons wait for the page's script.
+	 */
+	import { filterCategories, filterKey, has } from '../runtime/util.js';
+	import { rememberSearch } from '../runtime/search-history.js';
+	import { fill, visitorText } from '../runtime/visitor-text.js';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		eyebrow = '',
+		heading = '',
+		headingLevel = 'h2',
+		lead = '',
+		items = [],
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_oi,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	const text = visitorText();
+	const cards = $derived(items.filter((item) => has(item.pageLink) && has(item.title)));
+
+	// The category filter, shown once the cards name two categories or more.
+	let chosen = $state(null);
+	const categories = $derived(filterCategories(cards, 'group'));
+	const filtering = $derived(categories.length > 1);
+	const active = $derived(filtering && categories.some((c) => c.key === chosen) ? chosen : null);
+	const shown = $derived(active === null ? cards.length : cards.filter((item) => filterKey(item.group) === active).length);
+	// Back and Forward bring the category back as the visitor left it in that history entry; a fresh visit begins at All.
+	function remember(bar) {
+		return rememberSearch(bar, {
+			capture: () => ({ category: chosen }),
+			restore: (saved) => {
+				chosen = typeof saved.category === 'string' ? saved.category : null;
+			}
+		});
+	}
+	let ready = $state(false);
+	$effect(() => {
+		ready = true;
+	});
+	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
+	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
+	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+</script>
+
+{#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
+
+<section
+	class={['page-list', 'so-section', `page-list--tone-${variant_tone}`, `page-list--layout-${variant_layout}`, so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<div class={['page-list__inner', so_o?.container]}>
+		{#if has(eyebrow) || has(heading) || has(lead)}
+			<div class={['page-list__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="page-list__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['page-list__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['page-list__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
+		{#if filtering}
+			<div class="page-list__filter so-filter" role="group" aria-label={text().filterLabel} {@attach remember}>
+				<button type="button" class="so-filter__pill" aria-pressed={active === null} disabled={!ready} onclick={() => (chosen = null)}>{text().filterAll}</button>
+				{#each categories as category (category.key)}
+					<button type="button" class="so-filter__pill" aria-pressed={active === category.key} disabled={!ready} onclick={() => (chosen = category.key)}>{category.label}</button>
+				{/each}
+				<p class="so-visually-hidden" role="status">{fill(shown === 1 ? text().filterOne : text().filterMany, { count: shown })}</p>
+			</div>
+		{/if}
+		{#if cards.length > 0}
+			<ul class={['page-list__cards', so_o?.grid]}>
+				{#each items as item (item.id)}
+					{#if has(item.pageLink) && has(item.title)}
+						<li class={['page-list__card', has(item.image) && 'page-list__card--picture', so_o?.card, active !== null && filterKey(item.group) !== active && 'so-state-off']}>
+							{#if has(item.image)}
+								<SoImage image={item.image} sizes="auto, 100vw" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+							{/if}
+							<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle]}>{item.title}</SoLink>
+							{#if has(item.description)}<p class={['page-list__text', so_o?.cardText]}>{@render prose(item.description)}</p>{/if}
+						</li>
+					{/if}
+				{/each}
+			</ul>
+		{/if}
+	</div>
+</section>
+
+<style>
+	:where(.page-list--tone-default) {
+		background-color: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	:where(.page-list--tone-muted) {
+		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+	}
+	:where(.page-list--tone-inverse) {
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	.page-list {
+		padding-block: var(--so-space-section);
+	}
+	.page-list__inner {
+		--page-list-rule: color-mix(in srgb, currentColor 40%, transparent);
+		inline-size: 100%;
+		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+
+	/* The head: the heading and its note, unruled (the masthead rule is kept for a page's key heads). */
+	.page-list__intro {
+		display: grid;
+		row-gap: var(--so-space-xs);
+		margin-block-end: var(--so-space-2xl);
+	}
+	.page-list__eyebrow {
+		margin: 0;
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform);
+	}
+	.page-list__heading {
+		max-inline-size: 18em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.page-list__lead {
+		max-inline-size: 32em;
+		margin-block-start: var(--so-space-xs);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		color: color-mix(in srgb, currentColor 82%, transparent);
+	}
+	:where(.page-list--tone-default, .page-list--tone-muted) .page-list__lead {
+		color: var(--so-color-muted);
+	}
+	@media (min-width: 1024px) {
+		:where(.page-list__intro:has(.page-list__lead)) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: var(--so-grid-gutter);
+		}
+		.page-list__lead {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+			align-self: end;
+			margin-block-start: 0;
+		}
+	}
+	.page-list__filter {
+		margin-block-end: var(--so-space-lg);
+	}
+	:where(.page-list__filter) :global(.so-filter__pill) {
+		min-block-size: 2.75rem;
+	}
+
+	/* The index: a dotted rule over every entry, closed by one under the last. */
+	.page-list__cards {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		column-gap: var(--so-space-2xl);
+	}
+	.page-list__card {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: var(--so-space-md);
+		row-gap: var(--so-space-2xs);
+		align-items: center;
+		padding-block: var(--so-space-md);
+		border-block-start: 1px dotted var(--page-list-rule);
+	}
+	.page-list__card--picture {
+		grid-template-columns: clamp(5rem, 24vw, 7rem) minmax(0, 1fr) auto;
+	}
+	.page-list__card::after {
+		content: '→';
+		content: '→' / '';
+		grid-column: -2 / -1;
+		grid-row: 1 / span 2;
+		align-self: center;
+		color: var(--so-surface-ink, var(--so-color-brand));
+		font-size: var(--so-text-h3-size);
+		line-height: 1;
+	}
+	.page-list__card:where(:dir(rtl))::after {
+		content: '←';
+		content: '←' / '';
+	}
+	:where(.page-list__card) > :global(.page-list__title),
+	:where(.page-list__card) > .page-list__text {
+		grid-column: 1;
+	}
+	:where(.page-list__card--picture) > :global(.page-list__title),
+	:where(.page-list__card--picture) > .page-list__text {
+		grid-column: 2;
+	}
+	:where(.page-list__card) > :global(.page-list__image) {
+		grid-column: 1;
+		grid-row: 1 / span 2;
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		padding: var(--so-space-2xs);
+		background: var(--so-color-surface);
+		border: 1px solid var(--so-color-border);
+		border-radius: var(--so-radius-sm);
+	}
+	:where(.page-list--tone-inverse .page-list__card) > :global(.page-list__image) {
+		background: color-mix(in srgb, currentColor 6%, transparent);
+		border-color: color-mix(in srgb, currentColor 22%, transparent);
+	}
+	:where(.page-list__card) > :global(.page-list__title) {
+		grid-row: 1;
+		align-self: end;
+		justify-self: start;
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 2.75rem;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-decoration: none;
+	}
+	/* The title's link covers the whole row. */
+	:where(.page-list__card) > :global(.page-list__title::after) {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	.page-list__text {
+		grid-row: 2;
+		align-self: start;
+		max-inline-size: 34em;
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-small-line-height);
+		color: color-mix(in srgb, currentColor 84%, transparent);
+	}
+	:where(.page-list--tone-default, .page-list--tone-muted) .page-list__text {
+		color: var(--so-color-muted);
+	}
+	.page-list__cards:where(:has(.page-list__card:not(.so-state-off)))::after {
+		content: '';
+		grid-column: 1 / -1;
+		border-block-start: 1px dotted var(--page-list-rule);
+	}
+
+	@media (hover: hover) {
+		:where(.page-list__card:hover) > :global(.page-list__title) {
+			color: var(--so-surface-ink, var(--so-color-brand));
+			text-decoration: underline;
+			text-decoration-thickness: max(1px, 0.0625em);
+			text-underline-offset: 0.2em;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		:where(.page-list__card) > :global(.page-list__title) {
+			transition: color 160ms ease;
+		}
+	}
+
+	/* One list, wide: title, description and (when it has one) a picture side by side on one line. */
+	@media (min-width: 768px) {
+		:where(.page-list--layout-default) .page-list__card {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto;
+			column-gap: var(--so-space-lg);
+			padding-block: var(--so-space-lg);
+		}
+		:where(.page-list--layout-default) .page-list__card--picture {
+			grid-template-columns: clamp(6rem, 12vw, 8.5rem) minmax(0, 5fr) minmax(0, 6fr) auto;
+		}
+		:where(.page-list--layout-default .page-list__card) > :global(.page-list__title) {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+			align-self: center;
+		}
+		:where(.page-list--layout-default .page-list__card) > .page-list__text {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+			align-self: center;
+		}
+		:where(.page-list--layout-default .page-list__card--picture) > :global(.page-list__title) {
+			grid-column: 2;
+		}
+		:where(.page-list--layout-default .page-list__card--picture) > .page-list__text {
+			grid-column: 3;
+		}
+		:where(.page-list--layout-default) .page-list__card::after {
+			grid-row: 1 / span 2;
+		}
+		.page-list__text {
+			font-size: var(--so-text-small-size);
+		}
+	}
+	/* Two columns: the list flows into two from desktop up. */
+	@media (min-width: 1024px) {
+		:where(.page-list--layout-two-columns) .page-list__cards {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.page-list--layout-two-columns) .page-list__cards::after {
+			grid-column: 1 / -1;
+		}
+	}
+</style>

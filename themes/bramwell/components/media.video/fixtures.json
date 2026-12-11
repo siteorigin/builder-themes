@@ -1,0 +1,121 @@
+{
+	"youtube": {
+		"props": {
+			"lead": "Four minutes on how an engagement runs, from the first call to the final summary.",
+			"title": "How Northline works with a client",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"caption": "Four minutes. A written summary is on this page."
+		}
+	},
+	"youtube-poster": {
+		"props": {
+			"lead": "Four minutes on how an engagement runs.",
+			"title": "How Northline works with a client",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:meeting-room",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "Filmed in our meeting room."
+		}
+	},
+	"dark-poster": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"title": "How Northline works with a client",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:workshop-table",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "Filmed at a client's workshop."
+		}
+	},
+	"muted-file": {
+		"variants": {
+			"tone": "muted"
+		},
+		"props": {
+			"title": "A short film of the works",
+			"url": {
+				"url": "https://example.com/video.mp4"
+			},
+			"caption": "A silent film of the shop floor."
+		}
+	},
+	"muted-loop": {
+		"props": {
+			"title": "A short film of the works",
+			"url": {
+				"url": "https://example.com/video.mp4"
+			},
+			"playback": "loop"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A longer eyebrow that wraps",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the rail holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"title": "A video with a rather long title that runs to a second line inside the Play button",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"caption": "A caption that runs a little longer than usual, to show how the line wraps under the frame and keeps its measure."
+		}
+	},
+	"no-video": {
+		"props": {
+			"url": {
+				"url": ""
+			},
+			"lead": "A sentence or two that sets out what the recording, film or map shows, and why it is here."
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"title": "A film",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			}
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "会社紹介",
+			"heading": "お客様との進め方",
+			"lead": "最初の相談から最終報告までを4分でご紹介します。",
+			"title": "お客様との進め方",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"caption": "4分。要点は本ページにも掲載しています。"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "تعرّف على الشركة",
+			"heading": "كيف نعمل مع العميل",
+			"lead": "أربع دقائق عن سير العمل من أول مكالمة حتى الملخص النهائي.",
+			"title": "كيف نعمل مع العميل",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"caption": "أربع دقائق."
+		}
+	}
+}

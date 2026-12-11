@@ -1,0 +1,281 @@
+<script>
+	/**
+	 * Type-only hero (despite its ID, start-aligned): a display line spanning ten of the site grid's twelve columns, then
+	 * the standfirst, buttons and note stepped in to the far columns, on paper, a soft field, ink or a solid brand field.
+	 * The start-aligned layout steps less: the copy hangs from the start edge under the heading.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		eyebrow = 'Brand and web studio',
+		heading = 'Brands and websites built to be used, not just admired',
+		headingLevel = 'h1',
+		headingEntrance = 'none',
+		lead = 'We design identities and websites for small organisations, from the first sketch to the launch day checklist, at a fixed fee.',
+		primaryLabel = '',
+		primaryLink = null,
+		secondaryLabel = '',
+		secondaryLink = null,
+		note = 'Replies within two working days.',
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_o = undefined,
+		so_px = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
+	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || has(note));
+	/**
+	 * A heading past about ninety characters, or with a run of more than sixteen it cannot break (an address, a long
+	 * compound), steps down to the Heading 1 size: still the page's statement, without nine lines of display type or a
+	 * word split across lines.
+	 */
+	const longHeading = $derived([...String(heading ?? '')].length > 90 || String(heading ?? '').split(/\s+/).some((part) => [...part].length > 16));
+</script>
+
+<section
+	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_px?.root && 'so-px', so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
+	<div class={['hero__inner', so_o?.container]}>
+		{#if hasContent}
+			<div class={['hero__content', so_o?.content]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element
+						data-so-text={so_text?.('heading')}
+						this={headingLevel}
+						class={['hero__heading', longHeading && 'hero__heading--long', so_o?.heading]}
+						data-appear={headingEntrance === 'words' ? 'words' : undefined}
+					>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if hasActions}
+					<div class={['hero__actions', so_o?.actions]}>
+						{#if has(primaryLabel)}
+							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__primary', so_o?.action]}>{primaryLabel}</SoLink>
+						{/if}
+						{#if has(secondaryLabel)}
+							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+						{/if}
+					</div>
+				{/if}
+				{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
+			</div>
+		{/if}
+	</div>
+</section>
+
+<style>
+	/* A hero opens with more air than a section. */
+	.hero {
+		padding-block: clamp(5rem, 3.5rem + 7vw, 10rem);
+		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.hero:where(.hero--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.hero:where(.hero--tone-inverse) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	/* The one solid field: the whole band in the theme's field colour where it has one (violet, ink or plum), else the
+	   brand's, with a lime marker the only second colour on it. */
+	.hero:where(.hero--tone-brand) {
+		background: var(--so-color-field, var(--so-color-brand));
+		color: var(--so-color-on-brand);
+	}
+
+	/* The Container part: a flex column, so its alignment still places the copy; the statement fills its width. */
+	.hero__inner {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	/* The Copy part: one column of stacked lines on a phone, the site's twelve columns from tablet up. */
+	.hero__content {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-sm);
+		width: 100%;
+		text-align: start;
+	}
+
+	/* The marker: a square in the brand colour (lime on dark and brand fields) and a mono label. */
+	.hero__eyebrow {
+		display: inline-flex;
+		align-items: start;
+		gap: 0.75em;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: inherit;
+	}
+	.hero__eyebrow::before {
+		content: '';
+		flex: none;
+		width: 0.85em;
+		height: 0.85em;
+		margin-block-start: calc((1lh - 0.85em) / 2);
+		background: var(--so-color-brand);
+	}
+	:where(.hero--tone-inverse, .hero--tone-brand) .hero__eyebrow::before {
+		background: var(--so-color-accent);
+	}
+
+	.hero__heading {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform, none);
+		text-wrap: pretty;
+		overflow-wrap: anywhere;
+		max-width: 100%;
+	}
+	.hero__heading:where(.hero__heading--long) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	/* On a phone the lines are a few words each, so they are balanced, as the other heroes' are. */
+	@media (max-width: 767.98px) {
+		.hero__heading {
+			text-wrap: balance;
+		}
+	}
+
+	.hero__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 30em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+		color: var(--so-color-muted);
+	}
+
+	/* Stacked full width on a phone; from tablet up, a row at the start of its columns. */
+	.hero__actions {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--so-space-sm);
+		width: 100%;
+		margin-block-start: var(--so-space-md);
+	}
+	:where(.hero__actions) :global(.hero__primary),
+	:where(.hero__actions) :global(.hero__secondary) {
+		width: 100%;
+	}
+
+	/* The note is a mono footnote under the buttons. */
+	.hero__note {
+		margin-block-start: var(--so-space-xs);
+		max-width: 34em;
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--so-color-muted);
+	}
+
+	/* On a dark ground the quiet text keeps the ground's colour, softened; on brand it takes the brand's own. */
+	:where(.hero--tone-inverse) .hero__lead,
+	:where(.hero--tone-inverse) .hero__note {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
+	}
+	:where(.hero--tone-brand) .hero__lead,
+	:where(.hero--tone-brand) .hero__note {
+		color: var(--so-color-on-brand);
+	}
+
+	/* From tablet up the statement runs across the grid and the rest steps in: the standfirst, buttons and note take the
+	   far seven columns. */
+	@media (min-width: 768px) {
+		.hero__content {
+			/* The copy's lines from the site's own grid: the half-way column on a tablet, one further from desktop (the
+			   sixth and seventh of twelve). */
+			--hero-tracks: max(2, var(--so-grid-columns));
+			--hero-half: round(down, var(--hero-tracks) / 2, 1);
+			display: grid;
+			grid-template-columns: repeat(var(--hero-tracks), minmax(0, 1fr));
+			align-items: start;
+			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-sm);
+		}
+		.hero__eyebrow,
+		.hero__heading {
+			grid-column: 1 / -1;
+		}
+		.hero__lead,
+		.hero__actions,
+		.hero__note {
+			grid-column: var(--hero-half) / -1;
+		}
+		.hero__lead {
+			margin-block-start: var(--so-space-lg);
+		}
+		.hero__actions {
+			flex-direction: row;
+			flex-wrap: wrap;
+			align-items: center;
+		}
+		:where(.hero__actions) :global(.hero__primary),
+		:where(.hero__actions) :global(.hero__secondary) {
+			width: fit-content;
+		}
+		/* Start-aligned: the copy hangs from the start edge, six columns wide, under the heading. */
+		:where(.hero--layout-start) .hero__lead,
+		:where(.hero--layout-start) .hero__actions,
+		:where(.hero--layout-start) .hero__note {
+			grid-column: 1 / calc(var(--hero-half) + 2);
+		}
+	}
+
+	@media (min-width: 1024px) {
+		.hero__heading {
+			grid-column: 1 / max(2, calc(var(--hero-tracks) - 1));
+		}
+		:where(.hero--layout-start) .hero__heading {
+			grid-column: 1 / -1;
+		}
+		.hero__lead,
+		.hero__actions,
+		.hero__note {
+			grid-column: calc(var(--hero-half) + 1) / -1;
+		}
+		:where(.hero--layout-start) .hero__lead,
+		:where(.hero--layout-start) .hero__actions,
+		:where(.hero--layout-start) .hero__note {
+			grid-column: 1 / calc(var(--hero-half) + 1);
+		}
+	}
+</style>

@@ -1,0 +1,154 @@
+{
+	"with-actions": {
+		"props": {
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "See how it works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/tour"
+			}
+		}
+	},
+	"image-first": {
+		"props": {
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "See how it works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/tour"
+			}
+		},
+		"variants": {
+			"layout": "media-start"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"primaryLabel": "An action",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "A secondary action",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"no-lead": {
+		"props": {
+			"lead": "",
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "See how it works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/tour"
+			}
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": ""
+		}
+	},
+	"copy-wide": {
+		"props": {
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "See how it works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/tour"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 7
+				}
+			}
+		}
+	},
+	"copy-narrow": {
+		"props": {
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "See how it works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/tour"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "تنسيق المشاريع",
+			"heading": "لكل مهمة مسؤول وخطوة تالية",
+			"lead": "Taskline لتنسيق المشاريع للفرق الصغيرة: خطط للعمل وكلّف به وراجعه في مكان واحد.",
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "See how it works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/tour"
+			}
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "プロジェクト管理",
+			"heading": "すべてのタスクに担当者と次の一歩を",
+			"lead": "Tasklineは小さなチームのためのプロジェクト管理です。計画し、割り当て、レビューまでを一か所で。",
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "See how it works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/tour"
+			}
+		}
+	}
+}

@@ -1,0 +1,175 @@
+{
+	"caption": {
+		"props": {
+			"caption": "Back issues, posted in the US"
+		}
+	},
+	"row-headings": {
+		"props": {
+			"caption": "Rates for one year, postage included",
+			"rowHeaders": true,
+			"table": {
+				"columns": [
+					{
+						"id": "col_rate",
+						"label": "Subscription"
+					},
+					{
+						"id": "col_issues",
+						"label": "Issues"
+					},
+					{
+						"id": "col_us",
+						"label": "United States",
+						"align": "end"
+					},
+					{
+						"id": "col_abroad",
+						"label": "Elsewhere",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_rate": [
+								{
+									"text": "Online"
+								}
+							],
+							"col_issues": [
+								{
+									"text": "Four, and the archive"
+								}
+							],
+							"col_us": [
+								{
+									"text": "$72"
+								}
+							],
+							"col_abroad": [
+								{
+									"text": "$72"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_rate": [
+								{
+									"text": "Print and online"
+								}
+							],
+							"col_issues": [
+								{
+									"text": "Four, posted"
+								}
+							],
+							"col_us": [
+								{
+									"text": "$80"
+								}
+							],
+							"col_abroad": [
+								{
+									"text": "$104"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_rate": [
+								{
+									"text": "Gift"
+								}
+							],
+							"col_issues": [
+								{
+									"text": "Four, posted to someone else"
+								}
+							],
+							"col_us": [
+								{
+									"text": "$80"
+								}
+							],
+							"col_abroad": [
+								{
+									"text": "$104"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	},
+	"other-business": {
+		"props": {
+			"table": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Class"
+					},
+					{
+						"id": "col_when",
+						"label": "When"
+					},
+					{
+						"id": "col_price",
+						"label": "Price",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Beginners' wheel"
+								}
+							],
+							"col_when": [
+								{
+									"text": "Mondays, 18:30–20:30"
+								}
+							],
+							"col_price": [
+								{
+									"text": "$240"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Glazing"
+								}
+							],
+							"col_when": [
+								{
+									"text": "Saturdays, 10:00–13:00"
+								}
+							],
+							"col_price": [
+								{
+									"text": "$95"
+								}
+							]
+						}
+					}
+				]
+			}
+		}
+	}
+}

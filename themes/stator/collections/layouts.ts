@@ -1,0 +1,149 @@
+/**
+ * Stator's layouts for a collection's entries. Each reads the entry through `{ $entry: field }` bindings, so a new
+ * collection starts with a clean page the author then edits like any page:
+ *
+ * - `article`: a dated piece in one reading column (what a new blog starts with);
+ * - `detail`: a product page for a feature, a use case or a guide: a muted header band that says, before the text,
+ *   where it is available and what it needs (the entry's `availability` and `requires` fields, when it has them), the
+ *   picture in an interface frame and the text in one reading column;
+ * - `release`: a release note, with the kind of change in mono over a title that names the version, then the date and version;
+ * - `example`: a hand-written example, labelled as static and with where it comes from before its text, undated.
+ *
+ * Every entry shares one header band (muted, its facts in mono), one picture treatment (the interface frame, at one
+ * figure width, never taller than the screen can take, so a phone screenshot stands at phone size instead of filling
+ * the page) and one previous/next pair (two labelled cells on a hairline). Styles are structured properties, not
+ * custom CSS, so the generator emits every one of them.
+ */
+import { tok } from '@catalogue/dsl';
+import { collectionLayout } from '@catalogue/content-dsl';
+import type { ContentBuilder } from '@catalogue/content-dsl';
+import type { CollectionLayout } from '@catalogue/content';
+
+/** The width every entry's picture shares: wider than the reading column, so interface text stays legible, and the
+ * same on every layout, so the frame's edge never jumps between a feature, a guide, a release and an example. */
+const FIGURE_WIDTH = '60rem';
+/** How tall a picture may stand: a portrait phone screen shows whole at about phone size, a wide screen is unaffected.
+ * On a phone the picture is cropped 4:5 to an interface's working area (past a sidebar, from the top), so it reads. */
+const FIGURE_HEIGHT = '36rem';
+
+const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.reading'), marginInline: 'auto', ...extra });
+
+/** One of the two cells every entry ends with: a mono label over the entry's title, the whole cell the link. */
+function moreCell(b: ContentBuilder, id: 'prev' | 'next', label: string): string {
+  const entry = { $entry: `${id}Entry` };
+  return b.el(id, 'div', { name: id === 'prev' ? 'Previous entry' : 'Next entry', link: entry, when: entry, styles: { base: { layout: 'stack', gap: tok('space.2xs'), paddingBlock: tok('space.lg'), minHeight: '44px', textAlign: id === 'next' ? 'end' : 'start', gridArea: id }, phone: id === 'prev' ? { textAlign: 'start', borderBlockEnd: tok('border.default') } : { textAlign: 'start' } } }, [
+    b.text(`${id}-label`, 'p', label, { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
+    b.text(`${id}-title`, 'p', { $entry: `${id}Entry.title` }, { name: 'Title', styles: { textStyle: tok('text.h4'), color: tok('color.text') } })
+  ]);
+}
+
+/** The previous and next entries every entry page ends with: two cells on one hairline, the next one at the end. */
+function more(b: ContentBuilder): string {
+  return b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+    b.el('more-row', 'div', { name: 'Links', collapseEmpty: true, styles: { base: column({ layout: 'grid', gridTemplate: '1fr 1fr', gridTemplateAreas: '"prev next"', columnGap: tok('space.lg'), borderBlockStart: tok('border.default') }), phone: { gridTemplate: '1fr', gridTemplateAreas: '"prev" "next"' } } }, [
+      moreCell(b, 'prev', 'Previous'),
+      moreCell(b, 'next', 'Next')
+    ])
+  ]);
+}
+
+/** The header band: eyebrow, title, lead and the line of facts under it. */
+function band(b: ContentBuilder, eyebrow: { $entry: string }, facts: string[]): string {
+  return b.el('header', 'header', { name: 'Header band', styles: { base: { paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.surface-alt'), color: tok('color.text'), borderBlockEnd: tok('border.default') } } }, [
+    b.el('header-column', 'div', { name: 'Header column', styles: { base: column({ gap: tok('space.md') }) } }, [
+      b.text('eyebrow', 'p', eyebrow, { name: 'Eyebrow', when: eyebrow, styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
+      b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } }),
+      b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Lead', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
+      b.el('meta', 'p', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.lg'), textStyle: tok('text.small'), fontFamily: tok('font.mono'), color: tok('color.muted') } } }, facts)
+    ])
+  ]);
+}
+
+const dateFact = (b: ContentBuilder) => b.text('date', 'span', { $entry: 'publishedAt' }, { name: 'Date', datetime: { $entry: 'publishedAt' }, when: { $entry: 'publishedAt' } });
+
+function content(b: ContentBuilder, parts: string[]): string {
+  return b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+    b.el('column', 'div', { name: 'Reading column', styles: { base: column({ gap: tok('space.xl') }) } }, parts)
+  ]);
+}
+
+const body = (b: ContentBuilder) => b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } });
+/** The entry's picture in the interface frame (a hairline, the large radius, the theme's low shadow), at the shared
+ * figure width and centred, in its own band between the header and the text. A phone crops it from the top: to 4:5 by
+ * default, or to 3:2 for the product pages, whose pictures are close-ups drawn at 3:2. A release keeps its picture
+ * whole and flat (WHOLE_ON_PHONE), as a gallery's phone screens stand, since it is usually a screen of the app, which
+ * a crop would cut through: on a phone at 18rem wide at most, its height its own. */
+const WIDE_ON_PHONE = { aspectRatio: '3/2', objectPosition: '0% 0%' };
+const WHOLE_ON_PHONE = null;
+const figure = (b: ContentBuilder, after = false, phoneCrop: Record<string, string> | null = { aspectRatio: '4/5', objectPosition: '38% 0%' }) =>
+  b.el('picture-band', 'div', { name: 'Picture', collapseEmpty: true, styles: { base: after ? { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } : { paddingBlockStart: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+    b.el('picture-column', 'div', { name: 'Picture column', collapseEmpty: true, styles: { base: { layout: 'stack', align: 'center', width: 'fill', maxWidth: FIGURE_WIDTH, marginInline: 'auto' } } }, [
+      b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { base: { width: 'auto', maxWidth: '100%', maxHeight: FIGURE_HEIGHT, radius: tok('radius.lg'), border: tok('border.default'), ...(phoneCrop ? { shadow: tok('shadow.md') } : {}), background: tok('color.surface') }, phone: phoneCrop ? { width: 'fill', objectFit: 'cover', ...phoneCrop } : { maxWidth: '18rem', maxHeight: '48rem' } } })
+    ])
+  ]);
+const tags = (b: ContentBuilder) => b.rich('tags', { $entry: 'tags.links' }, { name: 'Tags', when: { $entry: 'tags.links' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } });
+
+export const ARTICLE_LAYOUT = collectionLayout(
+  { id: 'article', name: 'Article', description: 'A header band with the category, title, lead, date, author and reading time; the picture and the text in one reading column; and links to the previous and next entries.', tags: ['blog', 'post', 'news', 'article', 'update'], target: 'entry', kind: 'editorial' },
+  (b) => [
+    b.el('article', 'article', { name: 'Article' }, [
+      band(b, { $entry: 'categories' }, [dateFact(b), b.text('author', 'span', { $entry: 'author' }, { name: 'Author', when: { $entry: 'author' } }), b.text('reading-time', 'span', { $entry: 'readingTime' }, { name: 'Reading time', when: { $entry: 'readingTime' } })]),
+      figure(b),
+      content(b, [body(b), tags(b)]),
+      more(b)
+    ])
+  ]
+);
+
+export const DETAIL_LAYOUT = collectionLayout(
+  { id: 'detail', name: 'Product detail', description: 'A feature, use case or guide page: a muted header band with the title and lead, the picture in an interface frame, the text in one reading column and links to the next and previous entries.', tags: ['feature', 'use case', 'guide', 'documentation', 'product'], target: 'entry' },
+  (b) => [
+    b.el('detail', 'article', { name: 'Detail' }, [
+      band(b, { $entry: 'categories' }, [
+        b.text('availability', 'span', { $entry: 'field.availability' }, { name: 'Where it is available', when: { $entry: 'field.availability' } }),
+        b.text('requires', 'span', { $entry: 'field.requires' }, { name: 'What it needs', when: { $entry: 'field.requires' } }),
+        b.text('reading-time', 'span', { $entry: 'readingTime' }, { name: 'Reading time', when: { $entry: 'readingTime' } })
+      ]),
+      figure(b, false, WIDE_ON_PHONE),
+      content(b, [body(b), tags(b)]),
+      more(b)
+    ])
+  ]
+);
+
+export const RELEASE_LAYOUT = collectionLayout(
+  { id: 'release', name: 'Release note', description: 'A release: the kind of change in mono above the title, which names the version, then the date and version, then what changed in one reading column and the picture after it, with links to the newer and older releases.', tags: ['release', 'changelog', 'version', 'update', 'notes'], target: 'entry' },
+  (b) => [
+    b.el('release', 'article', { name: 'Release note' }, [
+      band(
+        b,
+        { $entry: 'field.kind' },
+        [dateFact(b), b.text('version', 'span', { $entry: 'field.version' }, { name: 'Version', when: { $entry: 'field.version' } }), b.text('reading-time', 'span', { $entry: 'readingTime' }, { name: 'Reading time', when: { $entry: 'readingTime' } })]
+      ),
+      content(b, [body(b)]),
+      figure(b, true, WHOLE_ON_PHONE),
+      more(b)
+    ])
+  ]
+);
+
+export const EXAMPLE_LAYOUT = collectionLayout(
+  { id: 'example', name: 'Static example', description: 'A hand-written example: a muted header band, a visible note that it is a static example and where it comes from, then the example text in one reading column.', tags: ['example', 'sample', 'demo', 'output', 'walkthrough'], target: 'entry' },
+  (b) => [
+    b.el('example', 'article', { name: 'Static example' }, [
+      // No date: an example shows a format, and is not news.
+      band(b, { $entry: 'categories' }, []),
+      content(b, [
+        b.el('provenance', 'aside', { name: 'Provenance', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlock: tok('space.md'), paddingInline: tok('space.lg'), radius: tok('radius.md'), background: tok('color.surface'), border: tok('border.default') } } }, [
+          b.text('provenance-label', 'p', 'Static example', { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.text') } }),
+          b.text('provenance-text', 'p', { $entry: 'field.provenance' }, { name: 'Where it comes from', when: { $entry: 'field.provenance' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
+        ]),
+        body(b)
+      ]),
+      figure(b, true, WIDE_ON_PHONE),
+      more(b)
+    ])
+  ]
+);
+
+export const STATOR_COLLECTION_LAYOUTS: CollectionLayout[] = [ARTICLE_LAYOUT, DETAIL_LAYOUT, RELEASE_LAYOUT, EXAMPLE_LAYOUT];

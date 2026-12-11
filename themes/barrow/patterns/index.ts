@@ -1,0 +1,70 @@
+/**
+ * Barrow's patterns: one or a few of its sections arranged and filled for a purpose, offered in Insert beside its
+ * components, grouped by component category. Each gives only what differs from the components' own defaults. None
+ * names a price, a stock level or a delivery time: those come from the store.
+ */
+import type { Pattern } from '@catalogue/content';
+import { pageLink, pattern, sampleImage } from '@catalogue/content-dsl';
+
+const muted = { variant: { tone: 'muted' } };
+
+export const BARROW_PATTERNS: Pattern[] = [
+  // Openings.
+  pattern({ id: 'campaign-opening', name: 'Campaign opening', description: 'A picture-led opening with one headline and a route into the shop, then the categories.', category: 'hero', tags: ['hero', 'campaign', 'shop', 'categories'] }, (b) => [
+    b.place('hero.split', { primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', image: sampleImage('alder-hero') }, muted),
+    b.place('shop.collection-grid', { heading: 'Shop by category' })
+  ]),
+  pattern({ id: 'opening-with-new-in', name: 'Opening with new products', description: 'A split opening, then the newest products in a four-column grid.', category: 'hero', tags: ['hero', 'products', 'new in'] }, (b) => [
+    b.place('hero.split', { eyebrow: 'For the home', heading: 'Oak furniture and stoneware for everyday rooms', lead: 'A coffee table, a floor lamp and the pieces that go with them, each listed with its size, finish and care.', primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', image: sampleImage('form-hero') }, { variant: { tone: 'muted', layout: 'media-start' } }),
+    b.place('shop.product-grid', { heading: 'From the shop', linkLabel: 'Shop all', link: pageLink('shop'), pageSize: 4, fullRows: true })
+  ]),
+
+  // Content.
+  pattern({ id: 'story-to-products', name: 'Story that leads to products', description: 'A short story beside a picture with a link to the shop, then a preview of the shop in whole rows, so the story ends at something to buy.', category: 'content', tags: ['story', 'editorial', 'shop the story', 'products'] }, (b) => [
+    b.place('content.media', { image: sampleImage('alder-fabric'), actionLabel: 'See the shop', actionLink: pageLink('shop'), linkLabel: '' }, { variant: { layout: 'media-end' } }),
+    b.place('shop.product-grid', { heading: 'From the shop', linkLabel: 'Shop all', link: pageLink('shop'), pageSize: 4, fullRows: true }, muted)
+  ]),
+  pattern({ id: 'featured-product', name: 'Featured product', description: 'One product large, with its picture, price and a link to its page.', category: 'content', tags: ['product', 'feature', 'spotlight'] }, (b) => [b.place('shop.product-card', {}, { variant: { layout: 'featured' } })]),
+  pattern({ id: 'size-and-care-guide', name: 'Size and care guide', description: 'A size table, then care by material.', category: 'content', tags: ['size', 'fit', 'care', 'materials'] }, (b) => [
+    b.place('data.table', { eyebrow: '', heading: 'Sizes' }),
+    b.place('features.grid', { eyebrow: 'Care', heading: 'Looking after it' }, muted)
+  ]),
+  pattern({ id: 'steps-and-comparison', name: 'Steps and comparison', description: 'The steps of a routine or a recipe, then a table comparing the products or methods.', category: 'content', tags: ['guide', 'routine', 'steps', 'compare', 'preparation'] }, (b) => [
+    b.place('content.steps', {}, muted),
+    b.place('data.table', { eyebrow: '', heading: 'At a glance' })
+  ]),
+  pattern({ id: 'guides-strip', name: 'Guides', description: 'The latest guides from an editorial collection in a grid.', category: 'content', tags: ['guides', 'articles', 'journal', 'blog'] }, (b) => [b.place('blog.posts', { heading: 'Guides', count: 3 }, { variant: { layout: 'grid' } })]),
+  pattern({ id: 'questions-and-contact', name: 'Questions and a way to ask more', description: 'The questions people ask, then a banner to write to you.', category: 'content', tags: ['faq', 'questions', 'contact'] }, (b) => [
+    b.place('faq.list'),
+    b.place('cta.banner', { eyebrow: '', heading: 'Another question?', lead: 'Write to us and we will reply by email.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, muted)
+  ]),
+
+  // Conversion.
+  pattern({ id: 'delivery-summary', name: 'Delivery and returns summary', description: 'How delivery and returns work, with the store supplying the figures.', category: 'conversion', tags: ['delivery', 'returns', 'policy', 'help'] }, (b) => [
+    b.place('content.text', {
+      eyebrow: '',
+      heading: 'Delivery and returns',
+      body: ['Delivery options, prices and times for your address are shown at checkout, before you pay.', 'To send something back, email us with the order number. Our returns policy, shown at checkout, says how long you have.']
+    })
+  ]),
+  pattern({ id: 'contact-and-form', name: 'Contact details and form', description: 'The ways to get in touch, then a contact form on a soft background.', category: 'conversion', tags: ['contact', 'form', 'enquiry'] }, (b) => [
+    b.place('contact.details'),
+    // Not connected to any form service until the author connects it.
+    b.place('contact.form', { endpoint: '', accessKey: '' }, muted)
+  ]),
+  pattern({ id: 'closing-call', name: 'Closing call to action', description: 'A call to action on a dark band, to end a page.', category: 'conversion', tags: ['cta', 'banner', 'closing'] }, (b) => [
+    b.place('cta.banner', { eyebrow: '', primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '' }, { variant: { tone: 'inverse' } })
+  ]),
+
+  // Layouts with blocks in them.
+  pattern({ id: 'product-facts', name: 'Product facts beside a callout', description: 'Two columns: the key facts on one side, a callout with a link on the other.', category: 'layout', tags: ['split', 'facts', 'callout', 'columns', 'specifications'] }, (b) => {
+    const facts = b.place('block.facts');
+    const callout = b.place('block.callout', { actionLabel: 'Size and care', actionLink: pageLink('size-and-care') });
+    return [b.place('layout.split', {}, { slots: { primary: [facts], secondary: [callout] } })];
+  }),
+  pattern({ id: 'signup-section', name: 'Newsletter sign-up', description: 'A sign-up form as a quiet band across the page, the offer beside the email field, just above the footer.', category: 'layout', tags: ['newsletter', 'signup', 'email', 'subscribe'] }, (b) => {
+    // Not connected to any form service until the author connects it.
+    const signup = b.place('block.signup', { endpoint: '', accessKey: '', headingLevel: 'h2' }, { variant: { tone: 'muted' }, overrides: { inner: { base: { paddingBlock: '0px', paddingInline: '0px' } } } });
+    return [b.place('layout.section', {}, { variant: { spacing: 'compact', tone: 'muted' }, slots: { content: [signup] } })];
+  })
+];

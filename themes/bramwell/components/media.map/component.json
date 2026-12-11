@@ -1,0 +1,208 @@
+{
+	"componentId": "media.map",
+	"contractVersion": 1,
+	"name": "Map",
+	"description": "One place on an OpenStreetMap or Google Maps map, hung from a rail heading and one strong rule, with its address and a Get directions link. Visitors see a drawn placeholder with a Show map button naming the place and the provider; the map loads from the provider only when they press it. Use for an office, a clinic or a venue's location.",
+	"category": "media",
+	"tags": [
+		"map",
+		"maps",
+		"location",
+		"directions",
+		"find us",
+		"address",
+		"visit",
+		"where",
+		"route",
+		"openstreetmap",
+		"google maps",
+		"contact",
+		"media"
+	],
+	"icon": "map-pin",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Visit us",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Find us"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"provider": {
+			"type": "enum",
+			"label": "Map from",
+			"default": "openstreetmap",
+			"options": [
+				{
+					"value": "openstreetmap",
+					"label": "OpenStreetMap"
+				},
+				{
+					"value": "google",
+					"label": "Google Maps"
+				}
+			],
+			"description": "Where visitors’ browsers load the map from when they press Show map. OpenStreetMap shows the place from its latitude and longitude; Google Maps finds it from the address."
+		},
+		"address": {
+			"type": "string",
+			"label": "Address",
+			"default": "",
+			"maxLength": 300,
+			"description": "The place’s address on one line, such as “12 Harbour Street, Bristol BS1 4RN”. Visitors read it beside the map, and Google Maps finds the place from it."
+		},
+		"latitude": {
+			"type": "string",
+			"label": "Latitude",
+			"default": "",
+			"maxLength": 24,
+			"description": "How far north or south the place is, such as 51.4545. OpenStreetMap needs it: on openstreetmap.org, right-click the place and choose Show address, or copy it from Google Maps."
+		},
+		"longitude": {
+			"type": "string",
+			"label": "Longitude",
+			"default": "",
+			"maxLength": 24,
+			"description": "How far east or west the place is, such as -2.5879. OpenStreetMap needs it with the latitude."
+		},
+		"title": {
+			"type": "string",
+			"label": "Map title",
+			"default": "",
+			"maxLength": 200,
+			"description": "What the map shows, such as “Our studio on Harbour Street”. Screen readers announce it, and the Show map button shows it. Without one, the address stands in."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Map section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"color",
+				"hidden",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Lead",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Map frame",
+			"styleControls": [
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"fullListingOnly": true,
+	"examples": [
+		{
+			"description": "An office location",
+			"props": {
+				"eyebrow": "Visit us",
+				"heading": "Our office",
+				"lead": "By appointment, on the second floor.",
+				"address": "1 Example Street, Example Town",
+				"title": "Our office"
+			}
+		}
+	]
+}

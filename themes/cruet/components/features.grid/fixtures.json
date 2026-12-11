@@ -1,0 +1,509 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "A longer eyebrow for the section",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "utensils",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A very long dish name that keeps going to see where the line breaks on a phone",
+					"description": "A longer description that runs to three or four sentences, to show how a column holds more text than its default gives. Braised for a long time, finished at the pass, served with something sharp and something soft, and a spoon for the last of it.",
+					"linkLabel": "Read how we cook it",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "utensils",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Soup",
+					"description": "Short.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "utensils",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Pistachio and orange blossom cake",
+					"description": "Almond flour, orange zest and a pale syrup. Gluten free by recipe, not by promise.",
+					"linkLabel": "See the dessert list",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "utensils",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Pickled things",
+					"description": "Cucumber, carrot, red onion and a cabbage we ferment ourselves.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "utensils",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Grilled flatbread",
+					"description": "Brushed with herb oil.",
+					"linkLabel": "Order for a party",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "utensils",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Market salad",
+					"description": "Whatever the grower dropped off.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"icon": "utensils",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Tea service",
+					"description": "Loose leaf by the pot.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"icon": "utensils",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Cold brew",
+					"description": "Steeped for eighteen hours.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "soup",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Saffron fish stew",
+					"description": "Hake, fennel and saffron broth with grilled bread rubbed with garlic.",
+					"linkLabel": "Read how we cook it",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"two-items-with-links": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "coffee",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Cold brew",
+					"description": "Steeped for eighteen hours and poured over ice.",
+					"linkLabel": "See the drinks menu",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "cake",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Burnt honey tart",
+					"description": "A thin crust, a dark custard and a pinch of salt.",
+					"linkLabel": "See the dessert list",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"eight-entries": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "soup",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Saffron fish stew",
+					"description": "Hake, fennel and saffron broth with grilled bread rubbed with garlic.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "salad",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Roasted squash salad",
+					"description": "Squash, pickled shallot, toasted seeds and a sharp yoghurt dressing.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "utensils",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Red wine short rib",
+					"description": "Eight slow hours in the oven, served over soft polenta.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "croissant",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Morning bakes",
+					"description": "Seeded sourdough, cardamom buns and a laminated loaf of the day.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "leaf",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Charred greens",
+					"description": "Whatever is green and good, charred and finished with lemon oil.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "cake",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Burnt honey tart",
+					"description": "A thin crust, a dark custard and a pinch of salt.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"icon": "wine",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Natural wine by the glass",
+					"description": "Poured from a short, changing list.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"icon": "coffee",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Espresso and filter",
+					"description": "Roasted two streets away.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"layout-four-columns-long": {
+		"props": {
+			"heading": "Event types we cater",
+			"lead": "Each starts with a conversation about your guests, not a package.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "A very long dish name that keeps going to see where the line breaks on a phone",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A longer description that runs to three or four sentences, to show how a column holds more text than its default gives. Braised for a long time, finished at the pass, served with something sharp and something soft, and a spoon for the last of it.",
+					"description": "Read how we cook it",
+					"linkLabel": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "Soup",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Short.",
+					"description": "",
+					"linkLabel": {
+						"type": "none",
+						"target": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "Pistachio and orange blossom cake",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Almond flour, orange zest and a pale syrup. Gluten free by recipe, not by promise.",
+					"description": "See the dessert list",
+					"linkLabel": {
+						"type": "url",
+						"target": "https://example.com/link"
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "Pickled things",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Cucumber, carrot, red onion and a cabbage we ferment ourselves.",
+					"description": "",
+					"linkLabel": {
+						"type": "none",
+						"target": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "four-columns"
+		}
+	},
+	"sticky-split-six": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "soup",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Saffron fish stew",
+					"description": "Hake, fennel and saffron broth with grilled bread rubbed with garlic.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "salad",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Roasted squash salad",
+					"description": "Squash, pickled shallot, toasted seeds and a sharp yoghurt dressing.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "utensils",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Red wine short rib",
+					"description": "Eight slow hours in the oven, served over soft polenta.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "croissant",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Morning bakes",
+					"description": "Seeded sourdough, cardamom buns and a laminated loaf of the day.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "leaf",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Charred greens",
+					"description": "Whatever is green and good, charred and finished with lemon oil.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "cake",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Burnt honey tart",
+					"description": "A thin crust, a dark custard and a pinch of salt.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "sticky-split"
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	}
+}

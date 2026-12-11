@@ -1,0 +1,384 @@
+{
+	"componentId": "intro.page",
+	"contractVersion": 1,
+	"name": "Page introduction",
+	"description": "A quiet opening for an inner page, in a soft rounded panel: a modest title with one orienting sentence directly under it, and, when the page has practical facts of its own, a small visit card beside the title holding those facts and the page's next step, hanging from the foot of the panel. One fact on its own is a note under the sentence; with no facts the next step is a text link there. Breadcrumbs are available but off by default.",
+	"category": "hero",
+	"tags": [
+		"intro",
+		"title",
+		"page header",
+		"heading",
+		"inner page",
+		"breadcrumb",
+		"breadcrumbs",
+		"at a glance",
+		"key facts"
+	],
+	"icon": "heading-1",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "What to expect at your first appointment",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Description",
+			"default": "A short guide to the first visit: how long it lasts, what to bring with you and what happens at the end.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"facts": {
+			"type": "list",
+			"label": "Practical facts",
+			"itemLabel": "Fact",
+			"group": "Practical details",
+			"description": "Up to four facts this page answers at a glance, such as what a first appointment costs, how long it lasts or how to pay: each a line icon and a few words. Two or more, or one with a next step, sit in a visit card beside the title; one on its own is a note under the sentence; leave the list empty and the card goes. Use only facts the page itself states, and not the ones the closing panel repeats.",
+			"fields": {
+				"icon": {
+					"type": "icon",
+					"label": "Icon",
+					"default": "clock"
+				},
+				"label": {
+					"type": "string",
+					"label": "Text",
+					"default": "A practical fact",
+					"required": true,
+					"sampleDefault": true
+				}
+			},
+			"default": [],
+			"max": 4,
+			"min": 0,
+			"titleField": "label"
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Next action label",
+			"default": "",
+			"description": "An optional link to the page a reader will want next, such as the fees or the booking page. It shows only when it also has a link: under the sentence, or at the foot of the visit card when there are facts."
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Next action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"showBreadcrumbs": {
+			"type": "boolean",
+			"label": "Show breadcrumb",
+			"default": false,
+			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"facts.label",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "card",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "facts",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-facts",
+									"list": "facts",
+									"children": [
+										{
+											"kind": "element",
+											"id": "fact",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-fact-label",
+													"tag": "span",
+													"text": {
+														"$item": "label"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					],
+					"when": {
+						"$prop": "facts"
+					}
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "text",
+					"when": {
+						"$prop": "actionLabel"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Panel",
+			"styleControls": [
+				"maxWidth",
+				"background",
+				"radius"
+			]
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Copy",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Title group",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"copy": {
+			"nodeId": "copy",
+			"label": "Sentence and action",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Next action",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"card": {
+			"nodeId": "card",
+			"label": "Visit card",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline",
+				"background",
+				"border",
+				"radius",
+				"shadow"
+			]
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Practical facts",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"border",
+				"color"
+			]
+		},
+		"fact": {
+			"nodeId": "fact",
+			"label": "Fact",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"gap"
+			],
+			"list": "facts"
+		},
+		"factIcon": {
+			"nodeId": "factIcon",
+			"label": "Fact icon",
+			"styleControls": [
+				"color"
+			],
+			"list": "facts"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "muted",
+			"options": {
+				"default": {
+					"label": "No panel"
+				},
+				"muted": {
+					"label": "Soft panel"
+				},
+				"inverse": {
+					"label": "Dark panel"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A dental practice's new-patient page",
+			"props": {
+				"eyebrow": "New patients",
+				"heading": "Joining Parkside Dental",
+				"lead": "What we ask you to bring, how the first examination works and what it costs.",
+				"actionLabel": "See our fees",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/fees"
+				},
+				"facts": [
+					{
+						"id": "fact-1",
+						"icon": "clock",
+						"label": "About 40 minutes for a first visit"
+					},
+					{
+						"id": "fact-2",
+						"icon": "clipboard-list",
+						"label": "Bring a list of your medicines"
+					}
+				]
+			}
+		},
+		{
+			"description": "A yoga studio's pricing page",
+			"props": {
+				"eyebrow": "",
+				"heading": "Class passes and memberships",
+				"lead": "Prices for single classes, ten-class passes and monthly membership, and how to pause or cancel."
+			}
+		}
+	]
+}

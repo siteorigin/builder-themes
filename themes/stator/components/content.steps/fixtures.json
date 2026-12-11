@@ -1,0 +1,273 @@
+{
+	"with-action": {
+		"props": {
+			"actionLabel": "Start a plan",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			}
+		}
+	},
+	"split-action": {
+		"props": {
+			"actionLabel": "Start a plan",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			}
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"dark": {
+		"props": {
+			"actionLabel": "Start a plan",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"soft": {
+		"props": {
+			"actionLabel": "Start a plan",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"three-steps": {
+		"props": {
+			"actionLabel": "Start a plan",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"title": "Create a plan",
+					"description": "Start from a template or a blank plan, and add the tasks you already know about."
+				},
+				{
+					"id": "item-2",
+					"icon": "user-plus",
+					"title": "Invite your team",
+					"description": "Add teammates by email and give every task one owner."
+				},
+				{
+					"id": "item-3",
+					"icon": "calendar-days",
+					"title": "Set the dates",
+					"description": "Put due dates on tasks and see them lined up on the timeline."
+				}
+			]
+		}
+	},
+	"six-steps": {
+		"props": {
+			"actionLabel": "Start a plan",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"title": "Create a plan",
+					"description": "Start from a template or a blank plan, and add the tasks you already know about."
+				},
+				{
+					"id": "item-2",
+					"icon": "user-plus",
+					"title": "Invite your team",
+					"description": "Add teammates by email and give every task one owner."
+				},
+				{
+					"id": "item-3",
+					"icon": "calendar-days",
+					"title": "Set the dates",
+					"description": "Put due dates on tasks and see them lined up on the timeline."
+				},
+				{
+					"id": "item-4",
+					"icon": "clipboard-check",
+					"title": "Review and close",
+					"description": "Request a review, approve it, and mark the task done."
+				},
+				{
+					"id": "item-5",
+					"icon": "clipboard-list",
+					"title": "Create a plan",
+					"description": "Start from a template or a blank plan, and add the tasks you already know about."
+				},
+				{
+					"id": "item-6",
+					"icon": "user-plus",
+					"title": "Invite your team",
+					"description": "Add teammates by email and give every task one owner."
+				}
+			]
+		}
+	},
+	"two-steps": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"title": "Create a plan",
+					"description": "Start from a template or a blank plan, and add the tasks you already know about."
+				},
+				{
+					"id": "item-2",
+					"icon": "user-plus",
+					"title": "Invite your team",
+					"description": "Add teammates by email and give every task one owner."
+				}
+			]
+		}
+	},
+	"six-steps-split": {
+		"props": {
+			"actionLabel": "Start a plan",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"title": "Create a plan",
+					"description": "Start from a template or a blank plan, and add the tasks you already know about."
+				},
+				{
+					"id": "item-2",
+					"icon": "user-plus",
+					"title": "Invite your team",
+					"description": "Add teammates by email and give every task one owner."
+				},
+				{
+					"id": "item-3",
+					"icon": "calendar-days",
+					"title": "Set the dates",
+					"description": "Put due dates on tasks and see them lined up on the timeline."
+				},
+				{
+					"id": "item-4",
+					"icon": "clipboard-check",
+					"title": "Review and close",
+					"description": "Request a review, approve it, and mark the task done."
+				},
+				{
+					"id": "item-5",
+					"icon": "clipboard-list",
+					"title": "Create a plan",
+					"description": "Start from a template or a blank plan, and add the tasks you already know about."
+				},
+				{
+					"id": "item-6",
+					"icon": "user-plus",
+					"title": "Invite your team",
+					"description": "Add teammates by email and give every task one owner."
+				}
+			]
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it above the rail",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability wrap as they should.",
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"title": "A step title long enough to wrap onto a second and third line in a narrow station",
+					"description": "A longer description that runs to four or five sentences, to show how a station holds more words than the defaults give. The other stations keep their numbers on the same line of the rail."
+				},
+				{
+					"id": "item-2",
+					"icon": "user-plus",
+					"title": "Invite your team",
+					"description": "Add teammates by email and give every task one owner."
+				},
+				{
+					"id": "item-3",
+					"icon": "calendar-days",
+					"title": "Set the dates",
+					"description": "Put due dates on tasks and see them lined up on the timeline."
+				},
+				{
+					"id": "item-4",
+					"icon": "clipboard-check",
+					"title": "Review and close",
+					"description": "Request a review, approve it, and mark the task done."
+				}
+			]
+		}
+	},
+	"no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"steps": []
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "ابدأ بخطة ثم اترك الفريق يكمل",
+			"lead": "هكذا يبدأ الفريق مع تاسكلاين.",
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"title": "أنشئ خطة",
+					"description": "وصف قصير لهذه الخطوة."
+				},
+				{
+					"id": "item-2",
+					"icon": "user-plus",
+					"title": "ادع فريقك",
+					"description": "وصف قصير لهذه الخطوة."
+				},
+				{
+					"id": "item-3",
+					"icon": "calendar-days",
+					"title": "حدد التواريخ",
+					"description": "وصف قصير لهذه الخطوة."
+				},
+				{
+					"id": "item-4",
+					"icon": "clipboard-check",
+					"title": "راجع وأغلق",
+					"description": "وصف قصير لهذه الخطوة."
+				}
+			],
+			"actionLabel": "ابدأ خطة",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			}
+		}
+	}
+}
