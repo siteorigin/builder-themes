@@ -4,8 +4,8 @@
 	 * line in the label face, small and quiet, as every picture in the theme has. On the page's own ground there is no
 	 * edge or padding; the card and dark tones paint a ground and hold the figure inside it.
 	 *
-	 * The site's runtime VideoPlayer does the playing: a YouTube or Vimeo video waits behind a Play button on its poster
-	 * and loads the host's player only once a visitor presses it, and an MP4 or WebM file plays in the browser's own
+	 * The site's runtime VideoPlayer does the playing: a YouTube or Vimeo video waits behind a small square Play mark on
+	 * its undimmed poster (REVIEW.md D53) and loads the host's player only once a visitor presses it, and an MP4 or WebM file plays in the browser's own
 	 * player, with controls or as a muted loop. With no video, or one it cannot play, nothing shows to visitors; the
 	 * editor keeps the empty frame and its note so a video can be added.
 	 */
@@ -81,52 +81,75 @@
 		text-wrap: pretty;
 	}
 
-	/* The cover before the player loads: its words set as a group on the frame's start edge, a space in from it, under
-	   the play glyph. The play label in the button face, the video's name as a subheading, the host's notice in small
-	   print. The whole frame stays the one target. */
-	/* design-lint-allow selector-weight: the runtime VideoPlayer lays out its cover at its own class and scope (two classes, and it loads after the block's styles); Video's one part is its root, so nothing a placement styles is outweighed */
-	:where(.video-block) :global(.so-video__play.so-video__play.so-video__play) {
-		align-items: flex-start;
-		justify-content: flex-end;
-		gap: var(--so-space-xs);
-		padding: var(--so-space-lg);
-		text-align: start;
+	/*
+	 * The cover before the player loads, as the video section's (REVIEW.md D53): the poster as it is, with no cover
+	 * over the picture, and one small mark on it to play, a square of the text colour with the triangle in its ground,
+	 * brand red on hover. No words over the frame: the play label and the video's name stay the button's name for screen
+	 * readers, hidden from sight, and the note of where the player loads from sits small in the frame's bottom corner.
+	 * With no poster the frame is the gallery's mat (D51), not a black box. The runtime's player rules weigh two classes
+	 * and more, so these hold with !important.
+	 */
+	.video-block {
+		--video-mark: var(--so-color-text);
+		--video-mark-on: var(--so-color-background);
+		--video-mark-hover: var(--so-color-brand);
+		--video-mark-hover-on: var(--so-color-on-brand);
 	}
-	/* design-lint-allow selector-weight: the runtime VideoPlayer sizes its play glyph at its own class and scope (two classes); Video's one part is its root */
-	:where(.video-block) :global(.so-video__icon.so-video__icon.so-video__icon) {
-		margin-block-end: var(--so-space-xs);
+	.video-block:where(.video-block--tone-inverse) {
+		--video-mark: var(--so-color-on-inverse);
+		--video-mark-on: var(--so-color-inverse);
+		--video-mark-hover: var(--so-color-accent);
+		--video-mark-hover-on: var(--so-color-inverse);
 	}
-	/* design-lint-allow selector-weight: the runtime VideoPlayer sets its play label's weight at its own class and scope (two classes); Video's one part is its root */
-	:where(.video-block) :global(.so-video__label.so-video__label.so-video__label) {
-		font-family: var(--so-text-button-family);
-		font-size: var(--so-text-button-size);
-		line-height: var(--so-text-button-line-height);
-		font-weight: var(--so-text-button-weight);
-		letter-spacing: var(--so-text-button-tracking);
-		text-transform: var(--so-text-button-transform, none);
+	:where(.video-block) :global(.so-video:where(:not(.so-video--poster))) {
+		background-color: color-mix(in srgb, currentColor 6%, transparent) !important;
+		color: inherit !important;
 	}
-	/* design-lint-allow selector-weight: the runtime VideoPlayer sets its title's measure at its own class and scope (two classes); Video's one part is its root */
-	:where(.video-block) :global(.so-video__title.so-video__title.so-video__title) {
-		max-width: 24em;
-		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
-		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
-		letter-spacing: var(--so-text-h3-tracking);
-		text-transform: var(--so-text-h3-transform, none);
-		text-wrap: balance;
+	:where(.video-block) :global(:where(.so-video--poster) .so-video__play) {
+		background-color: transparent !important;
+		text-shadow: none !important;
 	}
-	/* design-lint-allow selector-weight: the runtime VideoPlayer sets its notice's size and opacity at its own class and scope (two classes); Video's one part is its root */
-	:where(.video-block) :global(.so-video__note.so-video__note.so-video__note) {
-		max-width: 40em;
+	:where(.video-block) :global(.so-video__icon) {
+		box-sizing: border-box;
+		width: var(--so-space-2xl) !important;
+		height: var(--so-space-2xl) !important;
+		margin: 0 !important;
+		padding: calc(var(--so-space-2xl) * 0.3) !important;
+		border-radius: 0 !important;
+		background-color: var(--video-mark) !important;
+		color: var(--video-mark-on);
+	}
+	@media (hover: hover) {
+		:where(.video-block) :global(:where(.so-video__play:hover) .so-video__icon) {
+			background-color: var(--video-mark-hover) !important;
+			color: var(--video-mark-hover-on);
+		}
+	}
+	:where(.video-block) :global(:where(.so-video__label, .so-video__title)) {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	:where(.video-block) :global(.so-video__note) {
+		position: absolute;
+		inset-block-end: var(--so-space-sm);
+		inset-inline-end: var(--so-space-sm);
+		max-width: calc(100% - 2 * var(--so-space-sm));
+		padding: 0 var(--so-space-sm);
 		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
+		font-size: var(--so-text-small-size) !important;
 		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
-		opacity: 1;
-		color: color-mix(in srgb, currentColor 80%, transparent);
+		opacity: 1 !important;
+		background-color: var(--video-mark);
+		color: var(--video-mark-on);
+	}
+	@media (forced-colors: active) {
+		:where(.video-block) :global(.so-video__icon) {
+			border: 1px solid CanvasText;
+		}
 	}
 
 	/* The cover in focus, the link before the page runs and the button after: a light ring a step inside its edge, over
@@ -139,57 +162,6 @@
 	/* design-lint-allow selector-weight: the runtime VideoPlayer draws its cover's focus ring at its own class, scope and state (three); this one must outweigh it on every host */
 	:where(.video-block) :global(:where(.so-video--poster) > .so-video__play.so-video__play.so-video__play:focus-visible) {
 		box-shadow: inset 0 0 0 8px var(--so-color-inverse);
-	}
-
-	/* In a wide column the glyph stands beside the words, the pair centred down the frame, on its start edge a step in
-	   from it over a poster. The title is as wide as its words up to a 20em measure, and without a poster the pair is
-	   centred as it stands. */
-	@container (width >= 36rem) {
-		/* design-lint-allow selector-weight: the runtime VideoPlayer lays out its cover at its own class and scope (two classes, and it loads after the block's styles); Video's one part is its root, so nothing a placement styles is outweighed */
-		:where(.video-block) :global(.so-video__play.so-video__play.so-video__play) {
-			display: grid;
-			grid-template-columns: auto minmax(0, max-content);
-			align-content: center;
-			justify-content: start;
-			justify-items: start;
-			column-gap: var(--so-space-md);
-		}
-		/* Without a poster there is nothing to keep clear, so the glyph and its words sit as one group in the middle of
-		   the cover, the words still on their own start edge. */
-		/* design-lint-allow selector-weight: the runtime VideoPlayer lays out its cover at its own class and scope (two classes, and it loads after the block's styles); Video's one part is its root, so nothing a placement styles is outweighed */
-		:where(.video-block) :global(:where(.so-video:not(.so-video--poster)) > .so-video__play.so-video__play.so-video__play) {
-			justify-content: center;
-		}
-		/* design-lint-allow selector-weight: the runtime VideoPlayer lays out its cover at its own class and scope (two classes, and it loads after the block's styles); Video's one part is its root, so nothing a placement styles is outweighed */
-		/* The glyph stands level with the title's first line, a small step down for its optical centre, so a title that
-		   runs to more lines grows under it rather than moving it down; the group as a whole stays centred. */
-		:where(.video-block) :global(.so-video__icon.so-video__icon.so-video__icon) {
-			grid-row: 2 / span 2;
-			align-self: start;
-			margin-block: var(--so-space-2xs) 0;
-		}
-		:where(.video-block) :global(:where(.so-video__play) > :not(svg)) {
-			grid-column: 2;
-		}
-		/* A wide cover sets the video's name at a section title's size. */
-		/* design-lint-allow selector-weight: the runtime VideoPlayer sets its title's measure at its own class and scope (two classes); Video's one part is its root */
-		:where(.video-block) :global(.so-video__title.so-video__title.so-video__title) {
-			/* A definite measure, so it also caps what the title asks of the grid's column: a long title wraps inside it
-			   rather than widening the group. */
-			max-inline-size: 20em;
-			font-family: var(--so-text-h2-family);
-			font-size: var(--so-text-h2-size);
-			line-height: var(--so-text-h2-line-height);
-			font-weight: var(--so-text-h2-weight);
-			letter-spacing: var(--so-text-h2-tracking);
-			text-transform: var(--so-text-h2-transform, none);
-		}
-		/* Centred without a poster, the title keeps a shorter measure, so its wrapped lines fill more of the group's
-		   column and the group sits where it looks centred. */
-		/* design-lint-allow selector-weight: the runtime VideoPlayer sets its title's measure at its own class and scope (two classes); Video's one part is its root */
-		:where(.video-block) :global(:where(.so-video:not(.so-video--poster)) .so-video__title.so-video__title.so-video__title) {
-			max-inline-size: min(16em, 32rem, var(--so-container-reading));
-		}
 	}
 
 	/* Nothing to show: nothing at all to visitors, where the editor keeps the frame and its note for the author.
