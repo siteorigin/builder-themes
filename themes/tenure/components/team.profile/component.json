@@ -224,8 +224,8 @@
 		"verifyLabel": {
 			"type": "string",
 			"label": "Register link label",
-			"default": "Check the public register",
-			"description": "The words of a link to their own entry on the regulator's public register. Shown only when it has a destination.",
+			"default": "",
+			"description": "The words of a link to their own entry on the regulator's public register, such as Check the public register. Shown only when it has a destination.",
 			"group": "Registration"
 		},
 		"verifyLink": {

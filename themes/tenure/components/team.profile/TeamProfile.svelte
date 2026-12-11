@@ -45,7 +45,7 @@
 		registrationLabel = 'Qualifications and registration',
 		qualifications = '[Professional qualifications]',
 		registration = '[Name] is registered with [regulator]. Individual reference [number].',
-		verifyLabel = 'Check the public register',
+		verifyLabel = '',
 		verifyLink = null,
 		firmLabel = '',
 		firmLink = null,

@@ -76,6 +76,7 @@ export const TENURE_PERSON_ENTRY = collectionLayout(
         body: { $entry: 'body' },
         qualifications: { $entry: 'field.qualifications' },
         registration: { $entry: 'field.registration' },
+        verifyLabel: 'Check the public register',
         verifyLink: { $entry: 'field.registerLink' },
         firmLabel: 'The firm’s registration and complaints',
         firmLink: pageLink('disclosures')

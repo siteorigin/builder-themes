@@ -153,7 +153,8 @@
 				"type": "url",
 				"target": "https://example.org/register"
 			},
-			"qualifications": "[Professional qualifications, a second qualification and a third, written out in full]"
+			"qualifications": "[Professional qualifications, a second qualification and a third, written out in full]",
+			"verifyLabel": "Check the public register"
 		}
 	}
 }
