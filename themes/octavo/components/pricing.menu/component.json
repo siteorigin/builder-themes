@@ -1,0 +1,301 @@
+{
+	"componentId": "pricing.menu",
+	"contractVersion": 1,
+	"name": "Ruled rate card",
+	"description": "A price list as ruled rows: each category hangs from a strong rule, rows carry a name, a short description, small plain badges and a price aligned in one right-hand column. Use it for subscriptions, back issues, services or any list of priced things.",
+	"category": "conversion",
+	"tags": [
+		"menu",
+		"price list",
+		"dishes",
+		"services",
+		"food",
+		"drinks",
+		"restaurant",
+		"cafe",
+		"bakery",
+		"salon",
+		"spa",
+		"clinic",
+		"treatments",
+		"rates"
+	],
+	"icon": "list",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Subscribe",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Subscriptions and back issues",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Every price includes postage. These are sample prices to replace with your own.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Items",
+			"itemLabel": "Item",
+			"fields": {
+				"category": {
+					"type": "string",
+					"label": "Course or category",
+					"default": "",
+					"description": "Items with the same one are listed together under it as a heading, in the order each is first used. Items without one come first."
+				},
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Item name",
+					"required": true,
+					"sampleDefault": true
+				},
+				"price": {
+					"type": "string",
+					"label": "Price",
+					"default": "",
+					"description": "As visitors should read it, such as $12, From $85 or By quote. Leave it empty to show none."
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "",
+					"multiline": true
+				},
+				"tags": {
+					"type": "string",
+					"label": "Badges",
+					"default": "",
+					"description": "Short labels such as GF, Vegan or 45 min, separated by commas."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"category": "Subscriptions",
+					"name": "One year, digital",
+					"price": "$24",
+					"description": "Four issues and the Friday letter, as web pages and a download.",
+					"tags": "Digital"
+				},
+				{
+					"id": "item-2",
+					"category": "Subscriptions",
+					"name": "One year, print and digital",
+					"price": "$48",
+					"description": "Four printed issues posted to you, with everything in the digital year.",
+					"tags": "Print, Digital"
+				},
+				{
+					"id": "item-3",
+					"category": "Subscriptions",
+					"name": "Two years, print and digital",
+					"price": "$88",
+					"description": "Eight printed issues, and two years of the Friday letter.",
+					"tags": "Print, Digital"
+				},
+				{
+					"id": "item-4",
+					"category": "Back issues",
+					"name": "Single issue, print",
+					"price": "$14",
+					"description": "Posted within a week, while stocks last.",
+					"tags": "Print"
+				},
+				{
+					"id": "item-5",
+					"category": "Back issues",
+					"name": "Single issue, digital",
+					"price": "$6",
+					"description": "A download link by email, in a few minutes.",
+					"tags": "Digital"
+				}
+			],
+			"max": 100,
+			"titleField": "name",
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note under the list",
+			"default": "Sample prices only.",
+			"multiline": true,
+			"description": "A short line under the items, such as what the badges mean or how to ask about allergies.",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"note",
+		"items.name",
+		"items.price",
+		"items.description"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"category": {
+			"nodeId": "category",
+			"label": "Category headings",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"item": {
+			"nodeId": "item",
+			"label": "Items",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Item names",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Prices",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Item descriptions",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "One column, categories beside"
+				},
+				"columns": {
+					"label": "Two columns"
+				}
+			}
+		}
+	}
+}
