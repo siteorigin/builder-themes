@@ -27,9 +27,10 @@
  * testimonials. How the broker is paid and every regulated fact are bracketed placeholders for the owner.
  */
 import type { SiteKit } from '@catalogue/content';
+import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { table } from '../defaults';
-import { connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings } from './shared';
+import { connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion } from './shared';
 
 const PHONE = '+44 20 7946 0587';
 const EMAIL = 'cover@fairwater.example';
@@ -48,7 +49,16 @@ const CONTACTS = [
 const step = (title: string, description: string) => ({ icon: 'circle-check', title, description });
 
 /** A person at the brokerage, as a People entry. */
-function person(o: { name: string; slug: string; date: string; principal?: boolean; role: string; focus: string; motto: string; areas: string; email: string; photo: string; bio: string[] }) {
+/** Where each person's own work is explained, beside the button on their profile. */
+const WORK: Record<string, [string, LinkValue]> = {
+  'kwame-mensah': ['Kinds of cover', collectionLink('cover')],
+  'joanna-wright': ['Kinds of cover', collectionLink('cover')],
+  'luis-ortega': ['Business protection', pageLink('business-protection')],
+};
+
+/** A person at the firm, as a People entry. */
+function person(o: { name: string; slug: string; date: string; principal?: boolean; role: string; focus: string; motto: string; areas: string; email: string; photo: string; bio: string[] ; registered?: boolean }) {
+  const first = o.name.split(' ')[0];
   return {
     title: o.name,
     slug: o.slug,
@@ -62,8 +72,14 @@ function person(o: { name: string; slug: string; date: string; principal?: boole
       focus: o.focus,
       motto: o.motto,
       areas: o.areas,
-      details: [row('Email', o.email), row('Phone', PHONE), row('Qualifications', '[Professional qualifications]')],
-      registration: `${o.name} is registered with [regulator] as an insurance broker. Individual reference [number].`
+      details: personDetails({ email: o.email, phone: PHONE, first }),
+      invite: `Speak to ${first} about your cover`,
+      inviteLink: { ...pageLink('contact'), anchor: 'enquiry' },
+      workLabel: WORK[o.slug]?.[0] ?? '',
+      workLink: WORK[o.slug]?.[1] ?? NO_LINK,
+      qualifications: '[Professional qualifications]',
+      registration: o.registered === false ? underFirm(first) : `${o.name} is registered with [regulator] as an insurance broker. Individual reference [number].`,
+      registerLink: NO_LINK
     },
     body: o.bio.join('\n\n')
   };
@@ -387,6 +403,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             endpoint: '',
             accessKey: '',
             fields: [
+              adviserQuestion(['Kwame Mensah', 'Joanna Wright', 'Luis Ortega']),
               { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
               { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
               { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '' },
@@ -396,7 +413,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             submitLabel: 'Send',
             nextSteps: 'A broker replies within one working day to arrange a time to go through your cover, by telephone or at our office.',
             privacyNotice: 'We use your details only to reply to you. See our privacy notice for more.'
-          }, muted)
+          }, { ...muted, anchor: 'enquiry', name: 'Enquiry form' })
         ];
       })
     ],

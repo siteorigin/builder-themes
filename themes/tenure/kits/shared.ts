@@ -30,6 +30,29 @@ export function connect(b: ContentBuilder, id: string, prop: string, collectionI
 /** A label and value row for a ledger (block.facts, a collection's `details` or `facts` field). */
 export const row = (label: string, value: string) => ({ label, value });
 
+/** A person's ways to reach them, as their profile's ledger reads them: the office's number, with who to ask for on
+    it, and their own address. */
+export function personDetails(o: { email: string; phone: string; first: string }) {
+  return [
+    { label: `Office phone, ask for ${o.first}`, value: o.phone, link: { type: 'tel', target: o.phone.replace(/[^\d+]/g, '') } },
+    { label: 'Email', value: o.email, link: { type: 'email', target: o.email } }
+  ];
+}
+
+/** What a person's registration says when they work under the firm's: true, and a placeholder for nothing. */
+export const underFirm = (first: string) => `${first} works under the firm’s registration and does not advise clients directly.`;
+
+/** The contact form's first question, for who to speak to: the people of the kit, or whoever is free. Optional, since
+    the page is every enquiry's, not only those that start on a person's profile. */
+export const adviserQuestion = (names: string[]) => ({
+  label: 'Who would you like to speak to?',
+  name: 'adviser',
+  type: 'select',
+  required: false,
+  placeholder: 'Choose a person',
+  options: [...names, 'Whoever is free first']
+});
+
 /** Contact details as contact.details reads them. */
 export function contactItems(o: { email: string; phone: string; office: string; hours: string }) {
   return [
@@ -56,8 +79,22 @@ export function peopleSettings(description: string): CollectionSettings {
       focus: { type: 'string', label: 'Works on' },
       motto: { type: 'string', label: 'In their words' },
       areas: { type: 'string', label: 'Areas of focus', description: 'Separated by commas. Each area is a filter in the directory.' },
-      details: { ...LIST, label: 'Contact and details', itemLabel: 'Detail' },
-      registration: { type: 'string', label: 'Registration', description: 'Their regulatory status, as the regulator requires it.' }
+      details: {
+        ...LIST,
+        label: 'Contact and details',
+        itemLabel: 'Detail',
+        fields: {
+          ...LIST.fields,
+          link: { type: 'link', label: 'Link', default: NO_LINK, description: 'A telephone number or an email address to open when the value is clicked.' }
+        }
+      },
+      invite: { type: 'string', label: 'Next step', description: 'The button on their profile, in words that name them, such as Arrange a conversation with Eleanor.' },
+      inviteLink: { type: 'link', label: 'Next step link', default: NO_LINK, description: 'Where the button goes: the Contact page, whose form asks who to speak to, or their own booking page if they have one.' },
+      workLabel: { type: 'string', label: 'Their work', description: 'The words of a link beside the button to the page about what they do, such as Retirement planning.' },
+      workLink: { type: 'link', label: 'Their work link', default: NO_LINK, description: 'Where those words go.' },
+      qualifications: { type: 'string', label: 'Qualifications', description: 'Their professional qualifications, in a line.' },
+      registration: { type: 'string', label: 'Registration', description: 'Their regulatory status, as the regulator requires it, or that they work under the firm’s registration.' },
+      registerLink: { type: 'link', label: 'Public register link', default: NO_LINK, description: 'Their own entry on the regulator’s public register, where a visitor can check it.' }
     },
     cardFields: ['role']
   };

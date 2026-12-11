@@ -33,6 +33,7 @@
  * are bracketed placeholders for the owner.
  */
 import type { SiteKit } from '@catalogue/content';
+import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { table } from '../defaults';
 import {
@@ -45,7 +46,11 @@ import {
   PEOPLE_GRID_FIELDS,
   row,
   SERVICE_FIELDS,
-  servicesSettings
+  servicesSettings,
+  NO_LINK,
+  personDetails,
+  underFirm,
+  adviserQuestion
 } from './shared';
 
 const PHONE = '+44 20 7946 0412';
@@ -62,7 +67,17 @@ const CONTACTS = [
 ];
 
 /** A person at the office, as a People entry. */
-function person(o: { name: string; slug: string; date: string; principal: boolean; role: string; focus: string; motto: string; areas: string; email: string; photo: string; bio: string[] }) {
+/** Where each person's own work is explained, beside the button on their profile. */
+const WORK: Record<string, [string, LinkValue]> = {
+  'fiona-calder': ['Who we are right for', pageLink('who-we-serve')],
+  'hugo-ferreira': ['Our investment approach', pageLink('investments')],
+  'ines-moreau': ['What we do for families', collectionLink('services')],
+  'david-chen': ['Reporting and reviews', pageLink('reporting')],
+};
+
+/** A person at the firm, as a People entry. */
+function person(o: { name: string; slug: string; date: string; principal: boolean; role: string; focus: string; motto: string; areas: string; email: string; photo: string; bio: string[] ; registered?: boolean }) {
+  const first = o.name.split(' ')[0];
   return {
     title: o.name,
     slug: o.slug,
@@ -76,8 +91,14 @@ function person(o: { name: string; slug: string; date: string; principal: boolea
       focus: o.focus,
       motto: o.motto,
       areas: o.areas,
-      details: [row('Email', o.email), row('Phone', PHONE), row('Qualifications', '[Professional qualifications]')],
-      registration: `${o.name} is registered with [regulator]. Individual reference [number].`
+      details: personDetails({ email: o.email, phone: PHONE, first }),
+      invite: `Request an introduction to ${first}`,
+      inviteLink: { ...pageLink('contact'), anchor: 'enquiry' },
+      workLabel: WORK[o.slug]?.[0] ?? '',
+      workLink: WORK[o.slug]?.[1] ?? NO_LINK,
+      qualifications: '[Professional qualifications]',
+      registration: o.registered === false ? underFirm(first) : `${o.name} is registered with [regulator]. Individual reference [number].`,
+      registerLink: NO_LINK
     },
     body: o.bio.join('\n\n')
   };
@@ -420,6 +441,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             endpoint: '',
             accessKey: '',
             fields: [
+              adviserQuestion(['Fiona Calder', 'Hugo Ferreira', 'Inès Moreau', 'David Chen']),
               { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
               { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
               { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '' },
@@ -429,7 +451,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             submitLabel: 'Send',
             nextSteps: 'A principal replies within one working day to arrange an introductory meeting, at our office or at your home.',
             privacyNotice: 'We use your details only to reply to you. See our privacy notice for more.'
-          }, muted)
+          }, { ...muted, anchor: 'enquiry', name: 'Enquiry form' })
         ];
       })
     ],
@@ -505,7 +527,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           person({ name: 'Fiona Calder', slug: 'fiona-calder', date: '2026-08-04', principal: true, role: 'Founding principal', focus: 'Families after the sale of a business, and the whole picture', motto: 'The money should serve the family, not the other way round.', areas: 'Wealth planning, Business sale', email: 'fiona@calderprivate.example', photo: 'p-fiona-calder', bio: ['Fiona founded the office to give a small number of families the attention she felt they rarely got elsewhere.', 'She leads the work with families who have sold a business, and chairs every spring review she is responsible for.'] }),
           person({ name: 'Hugo Ferreira', slug: 'hugo-ferreira', date: '2026-08-03', principal: true, role: 'Principal, investments', focus: 'Manages each family’s investments and writes the quarterly letters', motto: 'Most of investing is deciding what not to do.', areas: 'Investments, Retirement income', email: 'hugo@calderprivate.example', photo: 'p-hugo-ferreira', bio: ['Hugo is responsible for the office’s investment approach and manages the portfolios within each family’s mandate.', 'He writes the quarterly letters, and believes a decision you cannot explain in a paragraph is one you should not make.'] }),
           person({ name: 'Inès Moreau', slug: 'ines-moreau', date: '2026-08-02', principal: true, role: 'Principal, family and succession', focus: 'Gifts, trusts and the next generation', motto: 'The best gift is one the whole family understands.', areas: 'Family and succession, Trusts', email: 'ines@calderprivate.example', photo: 'p-ines-moreau', bio: ['Inès works with parents and grandparents on what to pass on and when, and with trustees on looking after family trusts.', 'She often meets the children of the families she advises, so the next generation knows the office before they need it.'] }),
-          person({ name: 'David Chen', slug: 'david-chen', date: '2026-08-01', principal: false, role: 'Investment analyst', focus: 'Research, reporting and the detail behind every report', motto: '', areas: 'Investments, Trusts', email: 'david@calderprivate.example', photo: 'p-david-chen', bio: ['David researches the funds and securities the office holds and prepares the quarterly reports, checking every figure before it reaches a family.'] })
+          person({ name: 'David Chen', slug: 'david-chen', registered: false, date: '2026-08-01', principal: false, role: 'Investment analyst', focus: 'Research, reporting and the detail behind every report', motto: '', areas: 'Investments, Trusts', email: 'david@calderprivate.example', photo: 'p-david-chen', bio: ['David researches the funds and securities the office holds and prepares the quarterly reports, checking every figure before it reaches a family.'] })
         ]
       },
       {

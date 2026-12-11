@@ -27,6 +27,7 @@
  * assets, returns, awards, testimonials or provider names. Every regulated fact is a bracketed placeholder.
  */
 import type { SiteKit } from '@catalogue/content';
+import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { feeTable, investmentTable } from '../defaults';
 import {
@@ -40,7 +41,11 @@ import {
   PEOPLE_GRID_FIELDS,
   SERVICE_FIELDS,
   row,
-  servicesSettings
+  servicesSettings,
+  NO_LINK,
+  personDetails,
+  underFirm,
+  adviserQuestion
 } from './shared';
 
 const PHONE = '+44 20 7946 0321';
@@ -48,8 +53,19 @@ const EMAIL = 'hello@harrowlane.example';
 const OFFICE = '14 Kestrel Row, Ambridge';
 const muted = { variant: { tone: 'muted' } };
 
+/** Where each person's own work is explained, beside the button on their profile. */
+const WORK: Record<string, [string, LinkValue]> = {
+  'eleanor-harrow': ['Retirement planning, among our services', collectionLink('services')],
+  'samuel-lane': ['Advice for business owners, among our services', collectionLink('services')],
+  'mira-desai': ['Families and protection, among our services', collectionLink('services')],
+  'owen-price': ['How we work', pageLink('approach')],
+  'grace-adeyemi': ['Families and protection, among our services', collectionLink('services')],
+  'tomasz-nowak': ['How we prepare your plan', pageLink('approach')],
+};
+
 /** A person at the firm, as a People entry. */
-function person(o: { name: string; slug: string; date: string; role: string; focus: string; motto: string; areas: string; email: string; photo: string; bio: string[]; principal?: boolean }) {
+function person(o: { name: string; slug: string; date: string; role: string; focus: string; motto: string; areas: string; email: string; photo: string; bio: string[]; principal?: boolean ; registered?: boolean }) {
+  const first = o.name.split(' ')[0];
   return {
     title: o.name,
     slug: o.slug,
@@ -63,8 +79,14 @@ function person(o: { name: string; slug: string; date: string; role: string; foc
       focus: o.focus,
       motto: o.motto,
       areas: o.areas,
-      details: [row('Email', o.email), row('Phone', PHONE), row('Qualifications', '[Professional qualifications]')],
-      registration: `${o.name} is registered with [regulator] as a financial adviser. Individual reference [number].`
+      details: personDetails({ email: o.email, phone: PHONE, first }),
+      invite: `Arrange a conversation with ${first}`,
+      inviteLink: { ...pageLink('contact'), anchor: 'enquiry' },
+      workLabel: WORK[o.slug]?.[0] ?? '',
+      workLink: WORK[o.slug]?.[1] ?? NO_LINK,
+      qualifications: '[Professional qualifications]',
+      registration: o.registered === false ? underFirm(first) : `${o.name} is registered with [regulator] as a financial adviser. Individual reference [number].`,
+      registerLink: NO_LINK
     },
     body: o.bio.join('\n\n')
   };
@@ -274,6 +296,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
             endpoint: '',
             accessKey: '',
             fields: [
+              adviserQuestion(['Eleanor Harrow', 'Samuel Lane', 'Mira Desai', 'Owen Price', 'Grace Adeyemi', 'Tomasz Nowak']),
               { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
               { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
               { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '' },
@@ -282,7 +305,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
             ],
             submitLabel: 'Send',
             privacyNotice: 'We use your details only to reply to you. See our privacy notice for more.'
-          }, muted)
+          }, { ...muted, anchor: 'enquiry', name: 'Enquiry form' })
         ];
       })
     ],
@@ -360,7 +383,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
           person({ name: 'Mira Desai', slug: 'mira-desai', date: '2026-08-04', role: 'Senior planner', principal: true, focus: 'Families, education costs and protection', motto: 'Start with what would worry you most.', areas: 'Families, Protection', email: 'mira@harrowlane.example', photo: 'p-mira-desai', bio: ['Mira works with families at every stage, from a first child to children leaving home.', 'She reviews the cover people already have before suggesting anything new.'] }),
           person({ name: 'Owen Price', slug: 'owen-price', date: '2026-08-03', role: 'Planner', focus: 'First plans and pensions for people in their thirties and forties', motto: '', areas: 'Retirement, Families', email: 'owen@harrowlane.example', photo: 'p-owen-price', bio: ['Owen helps people make their first proper plan, often when a new job, a home or a child has made the future feel closer.'] }),
           person({ name: 'Grace Adeyemi', slug: 'grace-adeyemi', date: '2026-08-02', role: 'Planner', focus: 'Protection for young families and the self-employed', motto: '', areas: 'Protection, Families', email: 'grace@harrowlane.example', photo: 'p-grace-adeyemi', bio: ['Grace looks after clients’ protection: life, illness and income cover, and making sure it is written in the right way.'] }),
-          person({ name: 'Tomasz Nowak', slug: 'tomasz-nowak', date: '2026-08-01', role: 'Paraplanner', focus: 'The research and reports behind every recommendation', motto: '', areas: 'Retirement, Business owners', email: 'tomasz@harrowlane.example', photo: 'p-tomasz-nowak', bio: ['Tomasz prepares the research, cash-flow models and written reports that sit behind each plan, and checks every recommendation before it reaches a client.'] })
+          person({ name: 'Tomasz Nowak', slug: 'tomasz-nowak', registered: false, date: '2026-08-01', role: 'Paraplanner', focus: 'The research and reports behind every recommendation', motto: '', areas: 'Retirement, Business owners', email: 'tomasz@harrowlane.example', photo: 'p-tomasz-nowak', bio: ['Tomasz prepares the research, cash-flow models and written reports that sit behind each plan, and checks every recommendation before it reaches a client.'] })
         ]
       },
       {

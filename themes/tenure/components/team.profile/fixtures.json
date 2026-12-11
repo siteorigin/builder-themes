@@ -1,0 +1,159 @@
+{
+	"pictured": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": ""
+			},
+			"primaryLabel": "Arrange a conversation with Eleanor",
+			"primaryLink": {
+				"type": "url",
+				"target": "#contact"
+			},
+			"secondaryLabel": "Retirement planning",
+			"secondaryLink": {
+				"type": "url",
+				"target": "#services"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Eleanor founded the firm to give the kind of advice she would want for her own parents: patient, plain and written down."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "She works with people in the years either side of retiring, on when they can stop, how much they can spend and what they want to leave."
+						}
+					]
+				}
+			],
+			"firmLabel": "The firm’s registration and complaints",
+			"firmLink": {
+				"type": "url",
+				"target": "#disclosures"
+			}
+		}
+	},
+	"no-portrait": {
+		"props": {
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"primaryLabel": "Arrange a conversation with Eleanor",
+			"primaryLink": {
+				"type": "url",
+				"target": "#contact"
+			},
+			"secondaryLabel": "Retirement planning",
+			"secondaryLink": {
+				"type": "url",
+				"target": "#services"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Eleanor founded the firm to give the kind of advice she would want for her own parents: patient, plain and written down."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "She works with people in the years either side of retiring, on when they can stop, how much they can spend and what they want to leave."
+						}
+					]
+				}
+			],
+			"firmLabel": "The firm’s registration and complaints",
+			"firmLink": {
+				"type": "url",
+				"target": "#disclosures"
+			}
+		}
+	},
+	"sparse": {
+		"props": {
+			"portrait": {
+				"assetId": null,
+				"alt": ""
+			},
+			"eyebrow": "Paraplanner",
+			"heading": "Tomasz Nowak",
+			"lead": "The research and reports behind every recommendation",
+			"quote": "",
+			"contacts": [],
+			"registration": "",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Tomasz prepares the research, cash-flow models and written reports that sit behind each plan, and checks every recommendation before it reaches a client."
+						}
+					]
+				}
+			],
+			"qualifications": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:p-eleanor-harrow",
+				"alt": ""
+			},
+			"primaryLabel": "Arrange a conversation with Eleanor",
+			"primaryLink": {
+				"type": "url",
+				"target": "#contact"
+			},
+			"secondaryLabel": "Retirement planning",
+			"secondaryLink": {
+				"type": "url",
+				"target": "#services"
+			},
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Eleanor founded the firm to give the kind of advice she would want for her own parents: patient, plain and written down."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "She works with people in the years either side of retiring, on when they can stop, how much they can spend and what they want to leave."
+						}
+					]
+				}
+			],
+			"eyebrow": "Principal, family and succession planning, trusts and the next generation",
+			"heading": "Dr Inès Moreau-Fitzwilliam",
+			"lead": "Gifts, trusts and the next generation, for families whose affairs cross more than one country and more than one household",
+			"quote": "The hardest conversations are the ones families are most glad, years later, to have had early.",
+			"firmLabel": "The firm’s registration and complaints",
+			"firmLink": {
+				"type": "url",
+				"target": "#disclosures"
+			},
+			"verifyLink": {
+				"type": "url",
+				"target": "https://example.org/register"
+			},
+			"qualifications": "[Professional qualifications, a second qualification and a third, written out in full]"
+		}
+	}
+}

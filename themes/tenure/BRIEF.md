@@ -95,6 +95,7 @@ The rail and numbered rows (Bramwell's move) may appear inside sections; they ar
 | `content.cycle` (new) | **The cycle**: an ordered list drawn from tablet up as a rounded track with stations, left to right, turning down and back, returning to the start; a numbered vertical sequence with a return line on phones. For plan, implement, review loops. |
 | `team.grid` | Principals large (three across, 4:5 portraits, serif name, role, area of work, an italic motto) when all are pictured from 1024; otherwise, and below 1024, ruled entries with a small 4:5 plate beside the name. Others as a ruled roster with round faces under "Also on the team". An empty list is not published. |
 | `team.directory` (new) | **Adviser directory**: segmented focus filter (a select on phones), the chosen focus in the address (`?focus=`), principals first, each person's areas shown; without scripts every adviser is listed. Reads a People collection. |
+| `team.profile` (new) | **Adviser profile**: the opening of one person's page. The 4:5 portrait at the start with their qualifications and registration under it; beside it role, name (the page's title), works-on line, their italic motto, a contact ledger whose phone and email are set in the serif and open a call or a message, a button that names them, and a link to their work; then their background. On phones and without a portrait the picture becomes a small plate (or an initials monogram) beside the name, so the number and the button are on the first screen. |
 | `testimonials.grid` | One quotation large in serif italic, two smaller beside, each with name and context, and a **required disclosure line** under the set. Kits ship it unused. |
 | `faq.list` | A rail heading beside ruled questions, each a disclosure with a thin plus. |
 | `data.table` | A ruled table with an optional **level** column (one to three filled bars plus the word) and a notes line beneath for the disclaimer. |
@@ -114,16 +115,18 @@ for the Builder, recorded as a gap, never a theme component.
 
 ## New components
 
-`content.cycle`, `team.directory`, `block.disclosure` and `block.registration` are Tenure's own. Whether
+`content.cycle`, `team.directory`, `team.profile`, `block.disclosure` and `block.registration` are Tenure's own. Whether
 `block.disclosure` and `block.registration` belong in the shared contract (so Foundation and Bramwell could place
 them) is a question for the coordinator; they are built here as Tenure's.
 
 ## Collections
 
 - **People** (structured): name (title), role, principal (yes or no), areas (a grouping, so the directory can
-  filter), strengths, focus line, email, phone, portrait (featured image), registration link; body is the
-  biography. Entry: the adviser profile (portrait, italic focus line, contact ledger, registration block). Archive:
-  `team.directory`.
+  filter), focus line, motto, contact details (office phone and email, each a link), the profile's button (words
+  naming them, and where it goes), a link to their work, qualifications, registration and a public-register link,
+  portrait (featured image); body is the biography. Entry: `team.profile` (portrait, contact ledger, a button that
+  names them, credentials), then their colleagues on sand. Each kit's Contact form asks who the visitor would like to
+  speak to. Archive: `team.directory`.
 - **Services** (structured, where a kit has them): who it suits, what it covers, how it begins, advised by.
 - **Insights** (editorial): articles with an author.
 - **Documents** are pages with `block.download`, not a collection (the files are owner uploads).
@@ -226,8 +229,8 @@ callouts with a thick start-edge bar (DESIGN.md anti-pattern 11; disclosures use
 - **Scaffold:** `npm run new-theme -- tenure "Tenure"`, 62 plain components; builds.
 - **Gate A2 (foundations):** approved by the supplied brief, 2026-12-11. Sheet: `.tmp/foundations/tenure/`; every
   contrast pair passes.
-- **Components:** done. All 62 scaffold components redesigned in Tenure's language, and four of its own:
-  `content.cycle`, `team.directory`, `block.disclosure`, `block.registration`. Every component is captured at 360 and
+- **Components:** done. All 62 scaffold components redesigned in Tenure's language, and five of its own:
+  `content.cycle`, `team.directory`, `team.profile`, `block.disclosure`, `block.registration`. Every component is captured at 360 and
   1280 and reviewed; `lint:design` reports 0 errors (18 warnings, mostly spacing budgets and the regular weight 400 the
   serif voice is set at).
 - **Content:** done. Four kits with route plans in each kit's doc comment: `planner` (Harrow & Lane Planning, the

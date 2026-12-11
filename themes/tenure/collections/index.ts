@@ -6,8 +6,11 @@
  *
  * The fields they read, which every kit's collections declare:
  * - People: `role`, `focus` (what they work on), `motto` (a line in their own words), `areas` (comma-separated areas
- *   of focus, the directory's filter), `details` (label and value rows: email, phone, qualifications) and
- *   `registration` (their regulatory status, as bracketed placeholders until the owner replaces them).
+ *   of focus, the directory's filter), `details` (label, value and link rows: the office's phone and their email),
+ *   `invite` and `inviteLink` (the profile's button, naming them, and where it goes), `workLabel` and `workLink` (a
+ *   link to the page about their work), `qualifications`, `registration` (their regulatory status, as bracketed
+ *   placeholders until the owner replaces them, or that they work under the firm's) and `registerLink` (their entry
+ *   on the public register).
  * - Services: `suitedTo`, `advisedBy` and `facts` (label and value rows).
  * - Insights: the editorial collection's own fields (categories, author, date, reading time).
  */
@@ -47,54 +50,47 @@ export const TENURE_PERSON_ENTRY = collectionLayout(
   {
     id: 'tenure-person-entry',
     name: 'Adviser profile',
-    description: 'One adviser: their role, name and what they work on; a portrait beside their story in their own words; a ledger of contact details and qualifications; their registration; and the colleagues they work with.',
+    description: 'One adviser: their portrait beside their role, name, what they work on and a line in their own words; how to reach them, with a button that names them; their background, qualifications and registration; then the colleagues they work with.',
     tags: ['person', 'adviser', 'profile', 'team', 'biography'],
     target: 'entry',
     kind: 'structured'
   },
-  (b) => {
-    const portrait = b.image('portrait', { $entry: 'featuredImage' }, {
-      name: 'Portrait',
-      when: { $entry: 'featuredImage' },
-      styles: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', objectPosition: '50% 20%', radius: tok('radius.sm') }
-    });
-    const motto = b.text('motto', 'p', { $entry: 'field.motto' }, {
-      name: 'In their words',
-      when: { $entry: 'field.motto' },
-      styles: { fontFamily: tok('font.display'), fontStyle: 'italic', fontSize: '1.375rem', lineHeight: '1.4', color: tok('color.brand') }
-    });
-    const body = b.rich('body', { $entry: 'body' }, { name: 'Biography', when: { $entry: 'body' } });
-    const details = put(
+  (b) => [
+    // The person, how to reach them and their story in one opening, so the number and a button that names them are
+    // on a phone's first screen; their qualifications and registration sit quietly under the portrait.
+    put(
       b,
-      'block.facts',
-      { heading: 'Contact and details', items: { $entry: 'field.details', fields: { label: 'label', value: 'value' } } },
-      { name: 'Contact and details' },
-      { when: { $entry: 'field.details' } }
-    );
-    const registration = put(
+      'team.profile',
+      {
+        showBreadcrumbs: true,
+        portrait: { $entry: 'featuredImage' },
+        eyebrow: { $entry: 'field.role' },
+        heading: { $entry: 'title' },
+        lead: { $entry: 'field.focus' },
+        quote: { $entry: 'field.motto' },
+        contacts: { $entry: 'field.details', fields: { label: 'label', value: 'value', link: 'link' } },
+        primaryLabel: { $entry: 'field.invite' },
+        primaryLink: { $entry: 'field.inviteLink' },
+        secondaryLabel: { $entry: 'field.workLabel' },
+        secondaryLink: { $entry: 'field.workLink' },
+        body: { $entry: 'body' },
+        qualifications: { $entry: 'field.qualifications' },
+        registration: { $entry: 'field.registration' },
+        verifyLink: { $entry: 'field.registerLink' },
+        firmLabel: 'The firm’s registration and complaints',
+        firmLink: pageLink('disclosures')
+      },
+      { name: 'Profile' }
+    ),
+    // The colleagues close the page on sand, before the footer: who else the visitor would meet.
+    put(
       b,
-      'block.registration',
-      { label: 'Registration', statement: { $entry: 'field.registration' }, details: [], links: [] },
-      { name: 'Registration' },
-      { when: { $entry: 'field.registration' } }
-    );
-    // The person first: the portrait beside their words, with the contact details and registration under the words, so
-    // the column ends level with the picture and a phone reads the person before the paperwork.
-    const story = b.el('story', 'div', { name: 'Story and details', styles: { base: { layout: 'stack', gap: tok('space.xl') } } }, [motto, body, details, registration]);
-    const side = b.el('side', 'div', { name: 'Portrait', styles: { base: { layout: 'stack', gap: tok('space.xl') } } }, [portrait]);
-    return [
-      put(b, 'intro.page', { eyebrow: { $entry: 'field.role' }, heading: { $entry: 'title' }, lead: { $entry: 'field.focus' }, showBreadcrumbs: true }, { name: 'Name' }),
-      b.place('layout.split', {}, { slots: { primary: [side], secondary: [story] }, name: 'Portrait and story' }),
-      put(
-        b,
-        'team.grid',
-        { eyebrow: 'Colleagues', heading: 'Who they work with', lead: '' },
-        { variant: { tone: 'muted', layout: 'roster' }, name: 'Colleagues' },
-        { listSources: fromCollection('people', { name: 'title', role: 'field.role', bio: 'field.focus', portrait: 'featuredImage', link: 'entryLink' }, { excludeCurrent: true }) }
-      ),
-      conversation(b, 'Start with a conversation', 'The first meeting is about you, not about products. It carries no charge and no obligation, and we will say plainly whether we can help.')
-    ];
-  }
+      'team.grid',
+      { eyebrow: 'Colleagues', heading: 'Who they work with', lead: '' },
+      { variant: { tone: 'muted', layout: 'roster' }, name: 'Colleagues' },
+      { listSources: fromCollection('people', { name: 'title', role: 'field.role', bio: 'field.focus', portrait: 'featuredImage', link: 'entryLink' }, { excludeCurrent: true }) }
+    )
+  ]
 );
 
 export const TENURE_PEOPLE_DIRECTORY = collectionLayout(

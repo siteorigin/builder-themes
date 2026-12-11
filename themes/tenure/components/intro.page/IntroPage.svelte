@@ -113,9 +113,10 @@
 		align-items: flex-start;
 	}
 
-	/* The trail: small, quiet, each step parted by a thin slash; the page itself in the text's own colour. */
+	/* The trail: small, quiet, each step parted by a thin slash; the page itself in the text's own colour. Each step
+	   is a fingertip tall, its extra height taken back from the margins so the title doesn't move. */
 	.intro__breadcrumb {
-		margin-block-end: var(--so-space-xl);
+		margin-block: -0.5rem calc(var(--so-space-xl) - 0.5rem);
 	}
 	.intro__crumbs {
 		display: flex;
@@ -131,7 +132,7 @@
 	.intro__crumb {
 		display: inline-flex;
 		align-items: center;
-		min-height: 1.75rem;
+		min-height: 2.75rem;
 	}
 	:where(.intro__crumb + .intro__crumb)::before {
 		content: '/';
@@ -145,7 +146,7 @@
 	.intro__crumb-link {
 		display: inline-flex;
 		align-items: center;
-		min-height: 1.75rem;
+		min-height: 2.75rem;
 		color: inherit;
 		text-decoration: none;
 		transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
