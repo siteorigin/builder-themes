@@ -1,0 +1,112 @@
+{
+	"episode": {
+		"props": {
+			"eyebrow": "Listen",
+			"heading": "Conversations about money and family",
+			"lead": "A short series in which our planners answer the questions clients ask most.",
+			"title": "Talking to your parents about care costs",
+			"artist": "Samuel Lane and Mira Desai, 18 minutes",
+			"audio": {
+				"url": "https://example.com/episode-04.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Samuel: Most families leave this conversation until it is urgent. Today we talk about how to start it earlier, and what to have to hand when you do."
+						}
+					]
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"artist": "A longer line about the recording, such as the name of the series it belongs to",
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A subheading inside the text"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A first point in a list"
+							}
+						],
+						[
+							{
+								"text": "A second point, a little longer than the first"
+							}
+						],
+						[
+							{
+								"text": "A third point with "
+							},
+							{
+								"text": "a link",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/"
+								}
+							}
+						]
+					]
+				}
+			]
+		}
+	},
+	"recording": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"title": "A title for the recording",
+			"artist": "Who made it",
+			"audio": {
+				"url": "https://example.com/recording.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A sentence or two of what is said in the recording."
+						}
+					]
+				}
+			],
+			"showDownload": true
+		}
+	},
+	"no-recording": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"title": "",
+			"artist": "",
+			"audio": {
+				"url": ""
+			},
+			"transcript": []
+		}
+	}
+}

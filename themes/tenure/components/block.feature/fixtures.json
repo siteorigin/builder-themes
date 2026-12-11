@@ -1,0 +1,58 @@
+{
+	"long-copy": {
+		"props": {
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"badge": "A longer badge",
+			"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"linkLabel": "A text link",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		}
+	},
+	"no-badge": {
+		"props": {
+			"badge": "",
+			"linkLabel": "A text link",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"badge": "",
+			"description": ""
+		}
+	},
+	"with-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:meeting-table",
+				"alt": ""
+			},
+			"title": "Advice in person",
+			"badge": "",
+			"description": "Meetings at our office, at your home or by video, whichever suits you.",
+			"linkLabel": "How a first meeting works",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/first-meeting"
+			}
+		}
+	},
+	"deep": {
+		"props": {
+			"linkLabel": "Read more",
+			"link": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}
