@@ -2,7 +2,8 @@
 	/**
 	 * Content with image: copy, a short list of checked points and a call to action beside a framed picture that
 	 * takes the wider column (seven of twelve by default, or the split the owner drags). The picture leads from desktop up unless the layout puts it last; on a phone it always
-	 * follows the copy.
+	 * follows the copy. With no picture, the published section is the copy alone at a reading width; the editor keeps the
+	 * empty frame to drop one into.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -35,7 +36,7 @@
 </script>
 
 <section
-	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, so_o?.root, className]}
+	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, !has(image) && 'media--no-picture', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
@@ -58,7 +59,7 @@
 			{#if has(actionLabel) || has(linkLabel)}
 				<div class={['media__actions', so_o?.actions]}>
 					{#if has(actionLabel)}
-						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="secondary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
 					{/if}
 					{#if has(linkLabel)}
 						<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
@@ -266,6 +267,16 @@
 		}
 		:where(.media--layout-media-end) .media__content {
 			grid-column: 1 / var(--media-line);
+		}
+	}
+	/* No picture, published: the copy alone, at a reading width at the start of the container, and no empty frame. */
+	:global(:where(html:not([data-so-editing]))) :where(.media--no-picture) .media__frame {
+		display: none;
+	}
+	@media (min-width: 768px) {
+		:global(:where(html:not([data-so-editing]))) :where(.media--no-picture) .media__content {
+			grid-column: 1 / -1;
+			max-width: var(--so-container-reading);
 		}
 	}
 </style>

@@ -30,6 +30,7 @@ import {
   productBody,
   productRoute,
   searchKitPage,
+  signupBand,
   shopFooter,
   shopHeader,
   table
@@ -81,20 +82,42 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           image: sampleImage('form-hero', 'The wide, low oak coffee table and the oak floor lamp with a linen shade, in a living room beside a linen sofa')
         }, { variant: { tone: 'muted', layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 5 }, phone: { rowGap: { token: 'space.md' } }, desktop: { align: 'start' } }, figure: { phone: { aspectRatio: '5/4' } }, media: { base: { objectPosition: '50% 62%' }, phone: { objectPosition: '42% 70%' } } } }),
         b.place('shop.collection-grid', { heading: 'Shop by category', lead: '' }),
-        b.place('shop.product-grid', { heading: 'Selected pieces', lead: '', pageSize: 4, showBadge: true }),
-        b.place('content.media', {
-          eyebrow: 'Materials',
-          heading: 'Oak, stoneware and linen',
-          body: ['Every piece is made from a few honest materials, so it looks right beside the rest of your home and gets better with use.', 'Each product page lists its dimensions, finish and care, so you can plan the room before you order.'],
-          points: [{ text: 'Solid oak, oiled by hand' }, { text: 'Stoneware with a matt glaze' }, { text: 'Linen and wool, washed soft' }],
-          image: sampleImage('form-material', 'Oak grain, a hand-thrown stoneware glaze and a linen weave arranged together'),
-          actionLabel: '',
-          actionLink: NO_LINK,
-          linkLabel: 'Materials and care',
-          link: pageLink('materials-and-care')
-        }, { variant: { tone: 'muted', layout: 'media-end' } }),
-        b.place('blog.posts', { collection: GUIDES, eyebrow: 'Guides', heading: 'Choosing well', lead: 'Short guides to sizing, finishes and care.', count: 3 }, { variant: { layout: 'grid' } }),
-        b.place('layout.section', {}, { variant: { tone: 'muted', width: 'reading' }, slots: { content: [b.place('block.signup', { eyebrow: '', heading: 'Notes from the workshop', lead: 'A short email when something new is made. Nothing else.', endpoint: '', accessKey: '', submitLabel: 'Subscribe' })] } })
+        b.place('shop.product-grid', { heading: 'Selected pieces', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, pageSize: 4, fullRows: true, showBadge: true }),
+        // A reference to plan a room with: the sizes and materials a homeware shop is asked about, each row a route to
+        // the piece or category it describes, first on a phone, with the materials photograph beside it.
+        b.place('layout.split', {}, {
+          variant: { tone: 'muted', divider: 'none', sticky: 'flow', side: 'start' },
+          overrides: { container: { base: { 'var:primaryShare': 7 } } },
+          slots: {
+            primary: [
+              b.place('block.facts', {
+                heading: 'Sizes and materials',
+                headingLevel: 'h2',
+                items: [
+                  { label: 'Oak coffee table', value: '120 cm wide, 60 cm deep, 32 cm high', link: productRoute('oak-coffee-table') },
+                  { label: 'Tall shelving unit', value: '40 cm wide, 30 cm deep, 190 cm high', link: productRoute('tall-shelving') },
+                  { label: 'Oak', value: 'Solid and hand-oiled, natural or smoked', link: collectionRoute('furniture') },
+                  { label: 'Stoneware', value: 'Hand-thrown, with a matt glaze', link: collectionRoute('decor') },
+                  { label: 'Linen and wool', value: 'Washed soft, for sofas and beds', link: collectionRoute('textiles') }
+                ]
+              }, { overrides: { heading: { base: { textStyle: { token: 'text.h2' } } } } })
+            ],
+            secondary: [
+              b.place('block.feature', {
+                icon: 'layers',
+                image: sampleImage('form-material', 'Oak grain, a speckled stoneware tile and a linen weave swatch arranged together on a pale surface'),
+                title: 'Oak, stoneware and linen',
+                headingLevel: 'h3',
+                badge: '',
+                description: 'How to clean, oil and wash each of them.',
+                linkLabel: 'Materials and care',
+                link: pageLink('materials-and-care')
+              }, { variant: { tone: 'muted' }, overrides: { image: { base: { aspectRatio: '16/9' } } } })
+            ]
+          }
+        }),
+        b.place('blog.posts', { collection: GUIDES, eyebrow: 'Guides', heading: 'Choosing well', lead: 'Short guides to sizing, finishes and care.', count: 3, showDate: false, showAuthor: false }, { variant: { layout: 'grid' } }),
+        signupBand(b, { heading: 'Notes from the workshop', lead: 'A short email when something new is made. Nothing else.' })
       ]),
       kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every category at {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Shop', lead: 'Furniture, decor and textiles.' }),
@@ -158,8 +181,8 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           body: ['Oiled oak darkens gently with light and shows marks, which is part of its character. Wipe up spills at once and use a coaster for hot or wet things.', 'Once a year, rub a thin coat of hard-wax oil along the grain with a soft cloth, leave it for twenty minutes, then wipe off the excess.'],
           points: [{ text: 'Use a coaster under hot cups' }, { text: 'Wipe up spills, then dry' }, { text: 'Re-oil along the grain once a year' }],
           image: sampleImage('form-story', 'A woodworking bench with oak boards, a hand plane and shavings'),
-          actionLabel: '',
-          actionLink: NO_LINK,
+          actionLabel: 'Shop oak furniture',
+          actionLink: collectionRoute('furniture'),
           linkLabel: ''
         }, { variant: { tone: 'muted', layout: 'media-end' } })
       ]),
@@ -205,7 +228,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
             authors: [{ credit: 'Form & Grain' }],
             excerpt: 'Height, length and the gap to the sofa: three measurements settle most of it.',
             featuredImage: sampleRef('form-table'),
-            body: ['A coffee table should sit a little lower than the seat of your sofa, so cups are within easy reach.', '## Three measurements', 'Leave about 40 cm between the table and the sofa for legs. Choose a length around two thirds of the sofa. Pick a height within 5 cm of the seat.', '## Then the finish', 'Natural oak shows the grain and lightens a room; smoked oak is deeper and hides marks better.'].join('\n\n')
+            body: ['A coffee table should sit a little lower than the seat of your sofa, so cups are within easy reach.', '## Three measurements', 'Leave about 40 cm between the table and the sofa for legs. Choose a length around two thirds of the sofa. Pick a height within 5 cm of the seat.', '## Then the finish', 'Natural oak shows the grain and lightens a room; smoked oak is deeper and hides marks better.', 'The [oak coffee table](/products/oak-coffee-table/) is 120 cm long, 60 cm deep and 32 cm high.'].join('\n\n')
           },
           {
             title: 'Looking after oiled oak',
@@ -214,7 +237,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
             authors: [{ credit: 'Form & Grain' }],
             excerpt: 'A yearly coat of oil and a damp cloth is nearly all it needs.',
             featuredImage: sampleRef('form-story'),
-            body: ['Oiled oak is a living surface. It is easy to care for and easy to repair.', '## Day to day', 'Wipe with a damp cloth and dry it. Use coasters for hot or wet things.', '## Once a year', 'Rub in a thin coat of hard-wax oil along the grain, leave it for twenty minutes and wipe off what is left.'].join('\n\n')
+            body: ['Oiled oak is a living surface. It is easy to care for and easy to repair.', '## Day to day', 'Wipe with a damp cloth and dry it. Use coasters for hot or wet things.', '## Once a year', 'Rub in a thin coat of hard-wax oil along the grain, leave it for twenty minutes and wipe off what is left.', 'The coffee table and the shelving unit are solid oak, hand-oiled: see the [oak furniture](/collections/furniture/).'].join('\n\n')
           },
           {
             title: 'Lighting a living room',
@@ -223,7 +246,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
             authors: [{ credit: 'Form & Grain' }],
             excerpt: 'Two or three low lights beat one bright one.',
             featuredImage: sampleRef('form-hero'),
-            body: ['A single ceiling light flattens a room. Layer your light instead.', '## Low and warm', 'A floor lamp beside the sofa and a small lamp on a shelf give an even, warm evening light.', '## Keep one task light', 'A reading corner needs a lamp that reaches the page without glare: shade it, and put it behind your shoulder.'].join('\n\n')
+            body: ['A single ceiling light flattens a room. Layer your light instead.', '## Low and warm', 'A floor lamp beside the sofa and a small lamp on a shelf give an even, warm evening light.', '## Keep one task light', 'A reading corner needs a lamp that reaches the page without glare: shade it, and put it behind your shoulder.', 'The floor lamp has an oak stem and a linen shade; it is in [Furniture](/collections/furniture/).'].join('\n\n')
           }
         ]
       }

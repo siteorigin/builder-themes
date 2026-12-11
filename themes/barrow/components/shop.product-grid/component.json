@@ -2,7 +2,7 @@
 	"componentId": "shop.product-grid",
 	"contractVersion": 1,
 	"name": "Product grid",
-	"description": "Products from your Shopify store as cards: a collection, or ones you choose. Visitors can show more, and sort and filter a collection with the Collection filters block. On a collection’s own page it shows that collection.",
+	"description": "Products from your Shopify store as cards: a collection, or ones you choose. Visitors can show more, and sort and filter a collection with the Collection filters block. On a collection’s own page it shows that collection. A link beside the heading can lead to the rest of the shop, and as a preview it shows one page in whole rows.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -59,6 +59,20 @@
 			"default": "",
 			"multiline": true
 		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Link label",
+			"default": "",
+			"description": "Optional: a route beside the heading to see the rest, such as “Shop all”."
+		},
+		"link": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		},
 		"source": {
 			"type": "enum",
 			"label": "Products from",
@@ -107,6 +121,12 @@
 			"min": 1,
 			"max": 48,
 			"group": "Products"
+		},
+		"fullRows": {
+			"type": "boolean",
+			"label": "Preview: whole rows only",
+			"default": false,
+			"description": "A preview, as on a home page: one page of products with no Show more, the link beside the heading leading on, and a last row that would not be full at the screen’s width left out, so it never strands a card. Needs that link (a label and where it goes); without it, or with filters, the grid pages as usual."
 		},
 		"sort": {
 			"type": "enum",
@@ -209,7 +229,8 @@
 	},
 	"copyFields": [
 		"heading",
-		"lead"
+		"lead",
+		"linkLabel"
 	],
 	"parts": {
 		"root": {

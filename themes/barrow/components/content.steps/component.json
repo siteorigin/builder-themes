@@ -2,7 +2,7 @@
 	"componentId": "content.steps",
 	"contractVersion": 1,
 	"name": "Process steps",
-	"description": "\"How it works\" steps in order, each with an icon, a title and a short description, in a row joined by a hairline from desktop and a column on phones, with an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures.",
+	"description": "\"How it works\" steps in order, each with an icon, a title and a short description, in a row joined by a hairline from desktop and a column on phones, with an optional closing button. Every step is always in view; for a step-by-step tour with a picture per step use Steps with pictures. Each step can link on, to the products or page it uses.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -92,6 +92,20 @@
 					"default": "Say what happens at this step and what the client gets from it.",
 					"multiline": true,
 					"sampleDefault": true
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": "",
+					"description": "Optional: a route from this step, such as the products it uses."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			},
 			"default": [
@@ -99,25 +113,45 @@
 					"id": "item-1",
 					"icon": "circle-check",
 					"title": "First step",
-					"description": "A sentence or two about the first step."
+					"description": "A sentence or two about the first step.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
 					"icon": "circle-check",
 					"title": "Second step",
-					"description": "A sentence or two about the second step."
+					"description": "A sentence or two about the second step.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
 					"icon": "circle-check",
 					"title": "Third step",
-					"description": "A sentence or two about the third step."
+					"description": "A sentence or two about the third step.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-4",
 					"icon": "circle-check",
 					"title": "Fourth step",
-					"description": "A sentence or two about the fourth step."
+					"description": "A sentence or two about the fourth step.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"max": 6,
@@ -147,6 +181,7 @@
 		"lead",
 		"steps.title",
 		"steps.description",
+		"steps.linkLabel",
 		"actionLabel"
 	],
 	"outline": {
@@ -227,6 +262,20 @@
 													"text": {
 														"$item": "description"
 													}
+												},
+												{
+													"kind": "link",
+													"id": "md-step-link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "linkLabel"
+													}
 												}
 											]
 										}
@@ -243,7 +292,7 @@
 							"label": {
 								"$prop": "actionLabel"
 							},
-							"appearance": "primary",
+							"appearance": "text",
 							"when": {
 								"$prop": "actionLabel"
 							}

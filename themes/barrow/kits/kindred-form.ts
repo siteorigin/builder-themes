@@ -29,6 +29,7 @@ import {
   productBody,
   productRoute,
   searchKitPage,
+  signupBand,
   shopFooter,
   shopHeader,
   table
@@ -78,32 +79,23 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           image: sampleImage('kindred-hero', 'The gel cleanser in a pale green pump bottle, the serum in an amber dropper bottle and the moisturiser in a cream jar, on a travertine shelf')
         }, { variant: { tone: 'muted' }, overrides: { container: { base: { 'var:copyShare': 6 } }, figure: { phone: { aspectRatio: '4/3' } }, media: { base: { objectPosition: '62% 55%' } } } }),
         b.place('shop.collection-grid', { heading: 'Shop by step', lead: '' }),
-        b.place('shop.product-grid', { heading: 'In the shop now', lead: '', pageSize: 3, showBadge: true }, { variant: { layout: 'three-columns' } }),
+        b.place('shop.product-grid', { heading: 'In the shop now', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, pageSize: 3, fullRows: true, showBadge: true }, { variant: { layout: 'three-columns' } }),
+        // The routine is the way through the shop: each step leads to what it uses, and the serum's page shows the full
+        // ingredient list and both sizes beside the price.
         b.place('content.steps', {
           eyebrow: 'A simple routine',
-          heading: 'Three steps, morning and evening',
-          lead: 'Fewer products, used the same way each day.',
+          heading: 'A morning and evening routine',
+          lead: 'Fewer products, used the same way each day. Each step links to what it uses.',
           steps: [
-            { icon: 'droplet', title: 'Cleanse', description: 'Massage a small amount of cleanser onto damp skin and rinse with water.' },
-            { icon: 'sparkle', title: 'Treat', description: 'Press a few drops of serum into clean skin.' },
-            { icon: 'sun', title: 'Moisturise', description: 'Finish with a layer of cream, morning and night.' }
+            { icon: 'droplet', title: 'Cleanse', description: 'Massage a small amount of gel cleanser onto damp skin and rinse with water.', linkLabel: 'Cleanse and tone', link: collectionRoute('cleanse-and-tone') },
+            { icon: 'sparkle', title: 'Treat (optional)', description: 'Press a few drops of the daily serum into clean skin. In 15 ml or 30 ml.', linkLabel: 'See the daily serum', link: productRoute('daily-serum') },
+            { icon: 'sun', title: 'Moisturise', description: 'Finish with a layer of the unscented daily cream, morning and night.', linkLabel: 'Treat and moisturise', link: collectionRoute('treat-and-moisturise') }
           ],
           actionLabel: 'The full routine guide',
           actionLink: pageLink('routine')
         }, { variant: { tone: 'muted' } }),
-        b.place('content.media', {
-          eyebrow: 'The label',
-          heading: 'Plain products, plainly described',
-          body: ['We make a few products and list everything in them, in the order the label does, so you can decide for yourself.', 'There are no claims on this site that a bottle cannot back up.'],
-          points: [{ text: 'The full ingredient list on every product page' }, { text: 'Size and how to use it beside the price' }, { text: 'Glass and aluminium packaging' }],
-          image: sampleImage('kindred-story', 'A bright workroom bench with glass jars, wooden spoons and drying herbs'),
-          actionLabel: '',
-          actionLink: NO_LINK,
-          linkLabel: 'About Kindred Form',
-          link: pageLink('about')
-        }, { variant: { layout: 'media-end' } }),
-        b.place('blog.posts', { collection: GUIDES, eyebrow: 'Guides', heading: 'Notes on using it well', lead: '', count: 3 }, { variant: { tone: 'muted', layout: 'grid' } }),
-        b.place('layout.section', {}, { variant: { width: 'reading' }, slots: { content: [b.place('block.signup', { eyebrow: '', heading: 'New products, by email', lead: 'A short email when something new is made.', endpoint: '', accessKey: '', submitLabel: 'Subscribe' })] } })
+        b.place('blog.posts', { collection: GUIDES, eyebrow: 'Guides', heading: 'Notes on using it well', lead: 'Reading a label, building a routine and trying something new.', count: 3, showDate: false, showAuthor: false }, { variant: { layout: 'grid' } }),
+        signupBand(b, { heading: 'New products, by email', lead: 'A short email when something new is made.' })
       ]),
       kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every product at {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Shop', lead: 'Skin care, body care and lips.' }),
@@ -127,15 +119,14 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
         })
       ),
       kitPage({ key: 'routine', title: 'Routine', route: '/routine/', description: 'A simple skin care routine from {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Guide', heading: 'A simple routine', lead: 'Three steps, in this order, morning and evening. Add the clay mask once a week if you like.' }),
+        b.place('intro.page', { eyebrow: 'Guide', heading: 'A simple routine', lead: 'Cleanse and moisturise, morning and evening, with a serum between them if you want one. A toner after cleansing is optional too, and the clay mask once a week.' }),
         b.place('content.steps', {
           eyebrow: '',
           heading: 'In order',
           lead: '',
           steps: [
-            { icon: 'droplet', title: 'Cleanse', description: 'Gel cleanser on damp skin. Massage, then rinse with water.' },
-            { icon: 'sparkle', title: 'Tone', description: 'A little toner with clean hands or a cotton pad.' },
-            { icon: 'sparkles', title: 'Treat', description: 'A few drops of serum, pressed in.' },
+            { icon: 'droplet', title: 'Cleanse', description: 'Gel cleanser on damp skin. Massage, then rinse with water. If you use toner, a little now, with clean hands or a cotton pad.' },
+            { icon: 'sparkles', title: 'Treat', description: 'Optional: a few drops of serum, pressed in.' },
             { icon: 'sun', title: 'Moisturise', description: 'A layer of daily moisturiser to finish.' }
           ],
           actionLabel: 'Shop the routine',
@@ -146,7 +137,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           heading: 'Compare the products',
           lead: 'What each one is, how big it comes and when to use it.',
           caption: 'Products compared by step, size and use',
-          table: table(['Product', 'Step', 'Sizes', 'Use'], [['Gel cleanser', 'Cleanse', '100 ml, 200 ml', 'Morning and evening'], ['Balancing toner', 'Tone', '100 ml, 200 ml', 'After cleansing'], ['Daily serum', 'Treat', '15 ml, 30 ml', 'Before moisturiser'], ['Daily moisturiser', 'Moisturise', '50 ml, 100 ml', 'Morning and evening'], ['Clay mask', 'Weekly', '75 ml', 'Ten minutes, then rinse']]),
+          table: table(['Product', 'Step', 'Sizes', 'Use'], [['Gel cleanser', 'Cleanse', '100 ml, 200 ml', 'Morning and evening'], ['Balancing toner', 'Cleanse (optional)', '100 ml, 200 ml', 'After cleansing'], ['Daily serum', 'Treat (optional)', '15 ml, 30 ml', 'Before moisturiser'], ['Daily moisturiser', 'Moisturise', '50 ml, 100 ml', 'Morning and evening'], ['Clay mask', 'Weekly', '75 ml', 'Ten minutes, then rinse']]),
           rowHeaders: true
         }),
         b.place('faq.list', {
@@ -217,7 +208,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
             authors: [{ credit: 'Kindred Form' }],
             excerpt: 'Order matters, names are in Latin and English, and the first few lines tell you most.',
             featuredImage: sampleRef('kindred-texture'),
-            body: ['A list is written from the greatest amount to the least. The first five or so ingredients make up most of a product.', '## Names', 'Water is Aqua. Glycerin is glycerine. Plant oils are listed by their Latin names, often with a common name in brackets.', '## Using the list', 'Look for anything you already know does not suit you, and patch test a new product before using it all over.'].join('\n\n')
+            body: ['A list is written from the greatest amount to the least. The first five or so ingredients make up most of a product.', '## Names', 'Water is Aqua. Glycerin is glycerine. Plant oils are listed by their Latin names, often with a common name in brackets.', '## Using the list', 'Look for anything you already know does not suit you, and patch test a new product before using it all over.', 'The [daily serum](/products/daily-serum/) lists all of its ingredients on its page, in the label’s order.'].join('\n\n')
           },
           {
             title: 'Building a simple routine',
@@ -226,16 +217,16 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
             authors: [{ credit: 'Kindred Form' }],
             excerpt: 'Start with a cleanser and a moisturiser. Add only when you miss something.',
             featuredImage: sampleRef('kindred-hero'),
-            body: ['A routine you can keep is better than a long one you cannot.', '## Start small', 'Cleanse and moisturise, morning and evening, for a few weeks.', '## Then add one thing at a time', 'Introduce a serum or a mask on its own, so you can tell how your skin gets on with it.'].join('\n\n')
+            body: ['A routine you can keep is better than a long one you cannot.', '## Start small', 'Cleanse and moisturise, morning and evening, for a few weeks.', '## Then add one thing at a time', 'Introduce a serum or a mask on its own, so you can tell how your skin gets on with it.', 'Start with the [gel cleanser and toner](/collections/cleanse-and-tone/), then the [serum and moisturiser](/collections/treat-and-moisturise/).'].join('\n\n')
           },
           {
             title: 'Patch testing a new product',
             publishedAt: '2026-08-30',
             draft: false,
             authors: [{ credit: 'Kindred Form' }],
-            excerpt: 'A small test on the inner arm costs a day and avoids most surprises.',
+            excerpt: 'Try a little on the inside of your forearm and wait a day before it goes on your face.',
             featuredImage: sampleRef('kindred-moisturiser'),
-            body: ['Before a new product goes on your face, try a little where the skin is less visible.', '## How', 'Apply a small amount to the inside of your forearm, leave it for a day and watch for redness or itching. If anything bothers you, rinse it off and stop using it.', 'If a reaction is severe, speak to a doctor or pharmacist.'].join('\n\n')
+            body: ['Before a new product goes on your face, try a little where the skin is less visible.', '## How', 'Apply a small amount to the inside of your forearm, leave it for a day and watch for redness or itching. If anything bothers you, rinse it off and stop using it.', 'If a reaction is severe, speak to a doctor or pharmacist.', 'The unscented daily moisturiser and the rest of [Treat and moisturise](/collections/treat-and-moisturise/) can be tried this way.'].join('\n\n')
           }
         ]
       }

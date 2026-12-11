@@ -257,8 +257,9 @@
 		break-inside: avoid;
 		margin-block-end: var(--so-space-xl);
 	}
-	/* A card in columns is a bordered box with no fill, so an entry without a picture is plainly its own. */
-	:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__card:where(:not(.posts__card--lead)) {
+	/* A card in Masonry and Featured first is a bordered box with no fill, so an entry without a picture is plainly its
+	   own. Grid is Barrow's flat index instead (below): no box, the picture, the title and the excerpt on the ground. */
+	:where(.posts--layout-masonry, .posts--layout-featured) .posts__card:where(:not(.posts__card--lead)) {
 		height: 100%;
 		padding: var(--so-space-md);
 		border: var(--so-border-default);
@@ -403,6 +404,48 @@
 		}
 	}
 
+	/*
+	 * Grid, until three cards fit: a ruled list, not a column of large cards or two cards and an orphan. Each entry is a
+	 * row, a small square picture beside its title and excerpt, the rows between two hairlines like Barrow's other
+	 * indexes, so three guides take a phone's screen rather than three.
+	 */
+	@container posts (max-width: 943.98px) {
+		:where(.posts--layout-grid) .posts__list {
+			--posts-rule: var(--so-color-border);
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
+			border-block: 1px solid var(--posts-rule);
+		}
+		:where(.posts--tone-inverse.posts--layout-grid) .posts__list {
+			--posts-rule: color-mix(in srgb, currentColor 24%, transparent);
+		}
+		:where(.posts--layout-grid) .posts__item:where(:not(:first-child)) {
+			border-block-start: 1px solid var(--posts-rule);
+		}
+		:where(.posts--layout-grid) .posts__card {
+			flex-direction: row;
+			align-items: flex-start;
+			gap: var(--so-space-md);
+			padding-block: var(--so-space-md);
+		}
+		:where(.posts--layout-grid) .posts__media {
+			flex: none;
+			width: 5.5rem;
+		}
+		:where(.posts--layout-grid .posts__card) :global(.posts__image) {
+			aspect-ratio: 1 / 1;
+			border-radius: var(--so-radius-sm);
+		}
+		:where(.posts--layout-grid) .posts__body {
+			flex: 1 1 auto;
+			gap: var(--so-space-2xs);
+		}
+		:where(.posts--layout-grid) .posts__text {
+			font-size: var(--so-text-small-size);
+			line-height: var(--so-text-small-line-height);
+		}
+	}
+
 	/* At phone width the title is a fingertip tall however short it is (WCAG 2.5.5's 44 px). */
 	@media (max-width: 767.98px) {
 		:where(.posts__card) :global(a.posts__title) {
@@ -412,27 +455,25 @@
 		}
 	}
 	/*
-	 * Wherever a finger can tap, the whole card follows its title's link, and under a mouse too while it shows Read more
-	 * (a cue only, which the card's one link covers). Otherwise a mouse leaves its picture and text their own.
+	 * The card follows its title's link: the picture and the title are one target, under a mouse as under a finger.
+	 * Under a mouse the excerpt and the date stand above the link, so their words can still be selected; wherever a
+	 * finger can tap, or while the card shows Read more (a cue only, which the card's one link covers), the whole card
+	 * is the target.
 	 */
-	.posts__card--more {
+	.posts__card {
 		isolation: isolate;
 	}
-	:where(.posts__card--more) :global(a.posts__title:where(.so-stretched-link))::after {
+	:where(.posts__card) :global(a.posts__title:where(.so-stretched-link))::after {
 		content: '';
 		position: absolute;
 		inset: 0;
 		z-index: 1;
 	}
-	@media (any-pointer: coarse) {
-		.posts__card {
-			isolation: isolate;
-		}
-		:where(.posts__card) :global(a.posts__title:where(.so-stretched-link))::after {
-			content: '';
-			position: absolute;
-			inset: 0;
-			z-index: 1;
+	@media (not (any-pointer: coarse)) {
+		:where(.posts__card:not(.posts__card--more)) .posts__text,
+		:where(.posts__card:not(.posts__card--more)) .posts__meta {
+			position: relative;
+			z-index: 2;
 		}
 	}
 </style>

@@ -3,7 +3,8 @@
 	 * Services grid: cards in one bordered panel, ruled off from each other by hairlines, their icon, title, text and
 	 * link lined up row by row across the panel. Options give two, three or four columns, or the heading pinned beside a
 	 * single column of cards as they scroll past. A card's own picture (a logo, an app icon or a thumbnail) takes the
-	 * icon's place in its own colours.
+	 * icon's place in its own colours. Ruled routes drops the panel for Barrow's index of routes (the category directory's
+	 * language): cards between two hairlines, each linked card one target, its link at the foot of every card's text.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -60,7 +61,7 @@
 		{#if has(items)}
 			<ul class={['features__grid', so_o?.grid]}>
 				{#each items as item (item.id)}
-					<li class={['features__card', 'so-surface', so_o?.card, so_oi?.[item.id]?.card]}>
+					<li class={['features__card', variant_layout !== 'routes' && 'so-surface', has(item.linkLabel) && 'features__card--linked', so_o?.card, so_oi?.[item.id]?.card]}>
 						<div class="features__mark">
 							{#if has(item.image)}
 								{#if wide(item.image)}
@@ -276,6 +277,123 @@
 		}
 		:where(.features--layout-sticky-split) .features__grid {
 			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	/* Ruled routes: no panel and no boxes. The cards lie between two hairlines, ruled from each other row by row, a
+	   gutter between columns: one column on a phone, two from 768 px (the last of an odd number across both), and up to
+	   three from desktop. A card with a link is one target, its link stretched over the card, answering hover and press
+	   on its title and a keyboard focus on the whole card. */
+	.features__grid:where(.features--layout-routes *) {
+		--features-rule: var(--so-color-border);
+		overflow: visible;
+		column-gap: var(--so-space-xl);
+		border: 0;
+		border-block: 1px solid var(--features-rule);
+		border-radius: 0;
+		background: none;
+	}
+	:where(.features--tone-inverse) .features__grid:where(.features--layout-routes *) {
+		--features-rule: color-mix(in srgb, currentColor 24%, transparent);
+	}
+	/* With no card of their own, the routes take the section's ink: on a dark section, its light text and accent. */
+	:where(.features--tone-inverse.features--layout-routes) .features__text {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+	:where(.features--tone-inverse.features--layout-routes) .features__mark {
+		color: var(--so-color-accent);
+	}
+	.features__card:where(.features--layout-routes *) {
+		position: relative;
+		grid-template-columns: 2.5rem minmax(0, 1fr);
+		column-gap: var(--so-space-sm);
+		margin: 0;
+		padding: var(--so-space-md) 0;
+		border: 0;
+		background: none;
+		color: inherit;
+	}
+	.features__card:where(.features--layout-routes .features__card + .features__card) {
+		border-block-start: 1px solid var(--features-rule);
+	}
+	/* The icon holds the first column beside every row of the card's text. */
+	:where(.features--layout-routes) .features__mark {
+		grid-row: 1 / span 4;
+		align-items: flex-start;
+		margin: 0;
+		padding-block-start: 0.1em;
+	}
+	:where(.features--layout-routes) .features__title,
+	:where(.features--layout-routes) .features__text {
+		grid-column: 2;
+	}
+	:where(.features--layout-routes) .features__title {
+		grid-row: 1;
+	}
+	:where(.features--layout-routes) .features__text {
+		grid-row: 2;
+		margin-block-start: var(--so-space-2xs);
+	}
+	:where(.features--layout-routes .features__card) :global(.features__link) {
+		grid-row: 3;
+		grid-column: 2;
+		min-height: 32px;
+		margin-block-start: var(--so-space-2xs);
+	}
+	/* The overlay is the link's ::before: its ::after is the theme's arrow. */
+	:where(.features--layout-routes .features__card) :global(.features__link)::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	:where(.features--layout-routes .features__card) :global(.features__link:focus-visible) {
+		outline: none;
+	}
+	.features__card:where(.features--layout-routes .features__card--linked:has(:focus-visible)) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 2px;
+		border-radius: var(--so-radius-sm);
+	}
+	:where(.features--layout-routes .features__card--linked:active) .features__title {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+	}
+	@media (hover: hover) {
+		:where(.features--layout-routes .features__card--linked:hover) .features__title {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.2em;
+		}
+	}
+	@media (min-width: 768px) {
+		.features__card:where(.features--layout-routes *) {
+			padding: var(--so-space-lg) 0;
+		}
+		.features__card:where(.features--layout-routes .features__card + .features__card) {
+			border-block-start: 0;
+		}
+		.features__card:where(.features--layout-routes .features__card:nth-child(n + 3)) {
+			border-block-start: 1px solid var(--features-rule);
+		}
+		.features__card:where(.features--layout-routes .features__card:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
+	}
+	@media (min-width: 1024px) {
+		.features__card:where(.features--layout-routes .features__card:last-child:nth-child(odd)) {
+			grid-column: auto;
+		}
+		.features__card:where(.features--layout-routes .features__card:nth-child(n + 3)) {
+			border-block-start: 0;
+		}
+		.features__card:where(.features--layout-routes .features__card:nth-child(n + 4)) {
+			border-block-start: 1px solid var(--features-rule);
+		}
+		/* Two routes share the row between them rather than leaving a third column empty. */
+		.features__grid:where(.features--layout-routes *):where(:has(> :last-child:nth-child(2))) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 

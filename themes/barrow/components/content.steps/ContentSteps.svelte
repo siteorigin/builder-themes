@@ -2,7 +2,8 @@
 	/**
 	 * Process steps: numbered steps, each a ringed icon over its title and description. From desktop they run in a row,
 	 * a hairline joining each marker to the next, with titles and descriptions lined up across the row; the split
-	 * layout keeps them in a column beside the heading.
+	 * layout keeps them in a column beside the heading. A step can end in a link of its own (the products it uses),
+	 * lined up with its neighbours' across the row.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -62,6 +63,9 @@
 							<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
 							{#if has(step.description)}
 								<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
+							{/if}
+							{#if has(step.linkLabel)}
+								<SoLink data-so-text={so_text?.('steps.linkLabel', step.id)} link={step.link} appearance="text" class="steps__link">{step.linkLabel}</SoLink>
 							{/if}
 						</div>
 					</li>
@@ -200,10 +204,19 @@
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
 	}
+	:where(.steps__body) :global(.steps__link) {
+		justify-content: start;
+		align-self: start;
+		width: fit-content;
+		min-height: 44px;
+		margin-block-start: var(--so-space-2xs);
+		text-align: start;
+	}
 
 	/* The button sits a smaller step below the steps than the steps below the heading. */
 	:where(.steps__inner) :global(.steps__action) {
 		width: fit-content;
+		min-height: 44px;
 		margin-block-start: calc(var(--so-space-xl) - var(--so-space-2xl));
 	}
 	@media (max-width: 767.98px) {
@@ -222,9 +235,8 @@
 			display: grid;
 			grid-auto-flow: column;
 			grid-auto-columns: minmax(0, 1fr);
-			grid-template-rows: repeat(3, auto);
+			grid-template-rows: repeat(4, auto);
 			gap: 0 var(--so-space-xl);
-			overflow: hidden;
 		}
 		:where(.steps--layout-default) .steps__step,
 		:where(.steps--layout-default) .steps__body {
@@ -234,16 +246,17 @@
 			row-gap: 0;
 		}
 		:where(.steps--layout-default) .steps__step {
-			grid-row: span 3;
+			grid-row: span 4;
 		}
 		:where(.steps--layout-default) .steps__body {
-			grid-row: span 2;
+			grid-row: span 3;
 		}
 		:where(.steps--layout-default) .steps__title {
 			margin-block-start: var(--so-space-lg);
 		}
-		/* The hairline from the previous marker to this one; the first step's runs out of the list and is clipped. */
-		:where(.steps--layout-default) .steps__track::before {
+		/* The hairline from the previous marker to this one, from the second step on. Nothing is clipped, so a link's
+		   focus ring at the list's edge is drawn whole. */
+		:where(.steps--layout-default .steps__step:not(:first-child)) .steps__track::before {
 			content: '';
 			flex-shrink: 0;
 			width: calc(100% + var(--so-space-xl) - 40px - 2 * var(--so-space-xs));

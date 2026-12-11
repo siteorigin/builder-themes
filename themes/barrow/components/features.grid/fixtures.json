@@ -153,5 +153,116 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"routes-dark": {
+		"props": {
+			"heading": "Before you order",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Size and care",
+					"description": "Chest, length and sleeve for every size, and how to wash each fibre.",
+					"linkLabel": "Size and care guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/size-and-care"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "truck",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Delivery and returns",
+					"description": "How delivery works, and how to send back something that does not fit.",
+					"linkLabel": "How it works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/delivery-and-returns"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "coffee",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Grind and ratio",
+					"description": "Every coffee comes whole or ground for your method, chosen on its page.",
+					"linkLabel": "Ratios by method",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/brewing"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "routes",
+			"tone": "inverse"
+		}
+	},
+	"routes": {
+		"props": {
+			"heading": "Before you order",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Size and care",
+					"description": "Chest, length and sleeve for every size, and how to wash each fibre.",
+					"linkLabel": "Size and care guide",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/size-and-care"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "truck",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Delivery and returns",
+					"description": "How delivery works, and how to send back something that does not fit.",
+					"linkLabel": "How it works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/delivery-and-returns"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "coffee",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Grind and ratio",
+					"description": "Every coffee comes whole or ground for your method, chosen on its page.",
+					"linkLabel": "Ratios by method",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/brewing"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "routes"
+		}
 	}
 }

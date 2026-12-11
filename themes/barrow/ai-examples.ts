@@ -28,8 +28,8 @@ export const BARROW_EXAMPLES: AiExample[] = [
     id: 'products-new-in',
     componentId: 'shop.product-grid',
     keywords: ['products', 'new in', 'latest', 'featured', 'bestsellers', 'grid', 'shop'],
-    description: 'Four products from the store, with price and availability from the store',
-    props: { heading: 'New in', lead: '', pageSize: 4, showBadge: true }
+    description: 'A home page preview: four products from the store in whole rows, with Shop all beside the heading and no Show more',
+    props: { heading: 'From the shop', lead: '', linkLabel: 'Shop all', link: '/shop/', pageSize: 4, fullRows: true, showBadge: true }
   },
   {
     id: 'collection-page-products',

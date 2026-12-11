@@ -16,13 +16,13 @@ export const BARROW_PATTERNS: Pattern[] = [
   ]),
   pattern({ id: 'opening-with-new-in', name: 'Opening with new products', description: 'A split opening, then the newest products in a four-column grid.', category: 'hero', tags: ['hero', 'products', 'new in'] }, (b) => [
     b.place('hero.split', { eyebrow: 'For the home', heading: 'Oak furniture and stoneware for everyday rooms', lead: 'A coffee table, a floor lamp and the pieces that go with them, each listed with its size, finish and care.', primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', image: sampleImage('form-hero') }, { variant: { tone: 'muted', layout: 'media-start' } }),
-    b.place('shop.product-grid', { heading: 'New in', pageSize: 4 })
+    b.place('shop.product-grid', { heading: 'From the shop', linkLabel: 'Shop all', link: pageLink('shop'), pageSize: 4, fullRows: true })
   ]),
 
   // Content.
-  pattern({ id: 'story-to-products', name: 'Story that leads to products', description: 'A short story beside a picture, then the products it is about, so the story always ends at something to buy.', category: 'content', tags: ['story', 'editorial', 'shop the story', 'products'] }, (b) => [
+  pattern({ id: 'story-to-products', name: 'Story that leads to products', description: 'A short story beside a picture with a link to the shop, then a preview of the shop in whole rows, so the story ends at something to buy.', category: 'content', tags: ['story', 'editorial', 'shop the story', 'products'] }, (b) => [
     b.place('content.media', { image: sampleImage('alder-fabric'), actionLabel: 'See the shop', actionLink: pageLink('shop'), linkLabel: '' }, { variant: { layout: 'media-end' } }),
-    b.place('shop.product-grid', { heading: 'In this story', pageSize: 4 }, muted)
+    b.place('shop.product-grid', { heading: 'From the shop', linkLabel: 'Shop all', link: pageLink('shop'), pageSize: 4, fullRows: true }, muted)
   ]),
   pattern({ id: 'featured-product', name: 'Featured product', description: 'One product large, with its picture, price and a link to its page.', category: 'content', tags: ['product', 'feature', 'spotlight'] }, (b) => [b.place('shop.product-card', {}, { variant: { layout: 'featured' } })]),
   pattern({ id: 'size-and-care-guide', name: 'Size and care guide', description: 'A size table, then care by material.', category: 'content', tags: ['size', 'fit', 'care', 'materials'] }, (b) => [
@@ -62,9 +62,9 @@ export const BARROW_PATTERNS: Pattern[] = [
     const callout = b.place('block.callout', { actionLabel: 'Size and care', actionLink: pageLink('size-and-care') });
     return [b.place('layout.split', {}, { slots: { primary: [facts], secondary: [callout] } })];
   }),
-  pattern({ id: 'signup-section', name: 'Newsletter sign-up', description: 'A sign-up form in a section of its own, at reading width.', category: 'layout', tags: ['newsletter', 'signup', 'email', 'subscribe'] }, (b) => {
+  pattern({ id: 'signup-section', name: 'Newsletter sign-up', description: 'A sign-up form as a quiet band across the page, the offer beside the email field, just above the footer.', category: 'layout', tags: ['newsletter', 'signup', 'email', 'subscribe'] }, (b) => {
     // Not connected to any form service until the author connects it.
-    const signup = b.place('block.signup', { endpoint: '', accessKey: '' });
-    return [b.place('layout.section', {}, { variant: { tone: 'muted', width: 'reading' }, slots: { content: [signup] } })];
+    const signup = b.place('block.signup', { endpoint: '', accessKey: '', headingLevel: 'h2' }, { variant: { tone: 'muted' }, overrides: { inner: { base: { paddingBlock: '0px', paddingInline: '0px' } } } });
+    return [b.place('layout.section', {}, { variant: { spacing: 'compact', tone: 'muted' }, slots: { content: [signup] } })];
   })
 ];

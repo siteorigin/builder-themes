@@ -28,7 +28,9 @@ import {
   muted,
   para,
   productBody,
+  productRoute,
   searchKitPage,
+  signupBand,
   shopFooter,
   shopHeader,
   table
@@ -82,30 +84,33 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
           image: sampleImage('ember-hero', 'A ceramic dripper brewing into a glass server on a wooden counter beside a kraft coffee bag')
         }, { variant: { tone: 'muted', layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 7 } }, figure: { phone: { aspectRatio: '16/9' } }, media: { base: { objectPosition: '68% 50%' }, phone: { objectPosition: '55% 50%' } } } }),
         b.place('shop.collection-grid', { heading: 'Shop by kind', lead: '' }),
-        b.place('shop.product-grid', { heading: 'On the shelf now', lead: '', pageSize: 3, showBadge: true }, { variant: { layout: 'three-columns' } }),
-        b.place('content.media', {
-          eyebrow: 'Producers',
-          heading: 'Start with the people who grew it',
-          body: ['Every coffee we sell starts with a producer. We write down where it grew and who grew it, so you know what you are drinking.', 'Read about the farms behind the current coffees.'],
-          points: [{ text: 'Origin and process on every bag' }, { text: 'Roast date printed on the bag' }, { text: 'Tasting notes we actually taste' }],
-          image: sampleImage('ember-farm', 'Sloping shaded coffee terraces with green hills and low cloud'),
-          actionLabel: '',
-          actionLink: NO_LINK,
-          linkLabel: 'Meet the producers',
-          link: collectionLink('producers')
-        }, { variant: { tone: 'muted', layout: 'media-end' } }),
+        b.place('shop.product-grid', { heading: 'On the shelf now', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, pageSize: 3, fullRows: true, showBadge: true }, { variant: { layout: 'three-columns' } }),
+        // Shopping starts from how you brew: each method is a route to the coffee and kit for it, and the grind is
+        // chosen on each coffee's own page, beside its price.
         b.place('features.grid', {
           eyebrow: 'Brewing',
-          heading: 'Brew it well at home',
+          heading: 'Shop by how you brew',
           lead: '',
           items: [
-            { icon: 'coffee', image: { assetId: null, alt: '' }, title: 'Pick your grind', description: 'Choose the grind by how you brew, at checkout: espresso machine, moka pot, pour-over or French press.', linkLabel: '', link: NO_LINK },
-            { icon: 'timer', image: { assetId: null, alt: '' }, title: 'Use a ratio', description: 'Start with 1 part coffee to 16 parts water for filter, then change it to taste.', linkLabel: 'Brewing guide', link: pageLink('brewing') },
-            { icon: 'thermometer', image: { assetId: null, alt: '' }, title: 'Mind the water', description: 'Water just off the boil for light roasts, a little cooler for dark.', linkLabel: '', link: NO_LINK }
+            { icon: 'coffee', image: { assetId: null, alt: '' }, title: 'Pour-over and filter', description: 'The single origins, light to medium, with the ceramic dripper and the hand grinder to brew them.', linkLabel: 'Brewing gear', link: collectionRoute('brewing-gear') },
+            { icon: 'flame', image: { assetId: null, alt: '' }, title: 'Espresso and moka pot', description: 'The house espresso and the darker blends, roasted for the machine and for milk.', linkLabel: 'Blends and decaf', link: collectionRoute('blends-and-decaf') },
+            { icon: 'timer', image: { assetId: null, alt: '' }, title: 'Grind and ratio', description: 'Every coffee comes whole or ground for your method, chosen on its page. Start at 1 part coffee to 16 parts water for filter.', linkLabel: 'Ratios by method', link: pageLink('brewing') }
           ]
-        }),
-        b.place('blog.posts', { collection: BREW_GUIDES, eyebrow: 'Guides', heading: 'Brew guides', lead: '', count: 3 }, { variant: { tone: 'muted', layout: 'grid' } }),
-        b.place('layout.section', {}, { variant: { width: 'reading' }, slots: { content: [b.place('block.signup', { eyebrow: '', heading: 'New coffees, by email', lead: 'A short note when a new coffee is on the shelf.', endpoint: '', accessKey: '', submitLabel: 'Subscribe' })] } })
+        }, { variant: { tone: 'muted', layout: 'routes' } }),
+        b.place('blog.posts', { collection: BREW_GUIDES, eyebrow: 'Guides', heading: 'Brew guides', lead: 'Pour-over, espresso and grind, step by step.', count: 3, imageShape: '4/3', showDate: false, showAuthor: false }, { variant: { layout: 'grid' } }),
+        // Provenance last, tied to a coffee on the shelf: the farm photograph is Lantern's own second picture.
+        b.place('content.media', {
+          eyebrow: 'Producers',
+          heading: 'Where Lantern grows',
+          body: ['Lantern comes from Huila in Colombia. It is honey processed: the beans dry with some of the fruit still on them, for a rounder, sweeter cup than a washed coffee.'],
+          points: [{ text: 'Origin and process on every bag' }, { text: 'Roast date printed on the bag' }, { text: 'Tasting notes we taste ourselves' }],
+          image: sampleImage('ember-farm', 'Sloping shaded coffee terraces with green hills and low cloud'),
+          actionLabel: 'Shop Lantern, honey process',
+          actionLink: productRoute('lantern-honey'),
+          linkLabel: 'Browse producer stories',
+          link: collectionLink('producers')
+        }, { overrides: { container: { base: { 'var:pictureShare': 6 } } } }),
+        signupBand(b, { heading: 'New coffees, by email', lead: 'A short note when a new coffee is on the shelf.' })
       ]),
       kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every coffee and tool at {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Shop', lead: 'Single origins, blends and brewing gear.' }),
@@ -195,7 +200,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             authors: [{ credit: 'Ember Parcel' }],
             excerpt: 'Twenty grams, three hundred and twenty of water and about three minutes.',
             featuredImage: sampleRef('ember-dripper'),
-            body: ['A pour-over is the simplest way to taste a coffee clearly.', '## You will need', 'A dripper, a paper filter, a scale, a kettle and 20 g of coffee, ground medium.', '## Brew', 'Rinse the paper, add the coffee, bloom with 40 g of water for 30 seconds, then pour to 320 g in slow circles. It should finish around three minutes.'].join('\n\n')
+            body: ['A pour-over is the simplest way to taste a coffee clearly.', '## You will need', 'A dripper, a paper filter, a scale, a kettle and 20 g of coffee, ground medium.', '## Brew', 'Rinse the paper, add the coffee, bloom with 40 g of water for 30 seconds, then pour to 320 g in slow circles. It should finish around three minutes.', 'The [ceramic dripper and hand grinder](/collections/brewing-gear/) are in Brewing gear; for a first pour-over, try a [single origin](/collections/single-origin/).'].join('\n\n')
           },
           {
             title: 'Brewing espresso at home',
@@ -204,7 +209,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             authors: [{ credit: 'Ember Parcel' }],
             excerpt: 'Weigh the dose, weigh the shot and change only the grind.',
             featuredImage: sampleRef('ember-espresso'),
-            body: ['A good home espresso comes from repeating one recipe.', '## Start with', '18 g of ground coffee in, 36 g of espresso out, in 25 to 30 seconds.', '## Then adjust', 'If it runs fast and tastes sharp, grind finer. If it runs slowly and tastes bitter, grind coarser. Change one thing at a time.'].join('\n\n')
+            body: ['A good home espresso comes from repeating one recipe.', '## Start with', '18 g of ground coffee in, 36 g of espresso out, in 25 to 30 seconds.', '## Then adjust', 'If it runs fast and tastes sharp, grind finer. If it runs slowly and tastes bitter, grind coarser. Change one thing at a time.', 'The [house espresso](/collections/blends-and-decaf/) is roasted for this recipe.'].join('\n\n')
           },
           {
             title: 'Choosing a grind',
@@ -213,7 +218,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             authors: [{ credit: 'Ember Parcel' }],
             excerpt: 'Grind is named by how you brew, so you pick the method and we do the rest.',
             featuredImage: sampleRef('ember-grinder'),
-            body: ['Grind size controls how fast water moves through the coffee.', '## By method', 'Espresso is very fine, a moka pot fine, a pour-over medium, a French press coarse. Whole bean is best if you own a grinder.', '## If it tastes off', 'Sour and thin usually means too coarse; bitter and heavy, too fine.'].join('\n\n')
+            body: ['Grind size controls how fast water moves through the coffee.', '## By method', 'Espresso is very fine, a moka pot fine, a pour-over medium, a French press coarse. Whole bean is best if you own a grinder.', '## If it tastes off', 'Sour and thin usually means too coarse; bitter and heavy, too fine.', 'Each coffee is sold whole or ground for your method: choose the grind on its page, as on [Lantern, honey process](/products/lantern-honey/).'].join('\n\n')
           }
         ]
       },
@@ -230,7 +235,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             authors: [{ credit: 'Ember Parcel' }],
             excerpt: 'A fictional family farm on the slopes of southern Colombia, the home of Lantern.',
             featuredImage: sampleRef('ember-farm'),
-            body: ['Finca La Aurora is an imagined smallholding used to show how a producer story reads on this site. Replace it with the real farm behind each of your coffees.', '## What to say', 'Say where the farm is, who grows the coffee, which varieties and how it is processed. Lead with specifics: names, places, practices.', '## What to leave out', 'Do not claim certifications, premiums or impacts that you cannot document.'].join('\n\n')
+            body: ['Lantern comes from Finca La Aurora, a family farm on the slopes of Huila, in southern Colombia. The farm is a sample, imagined for this shop: replace it with the real farm behind each of your coffees, and claim no certification, premium or impact you cannot document.', '## The process', 'Lantern is honey processed: the cherries are pulped and the beans dried with some of the sticky fruit still on them, which gives a rounder, sweeter cup than a washed coffee.', '## On the bag', 'The farm, the region, the process and the roast date are printed on every bag.', '## The coffee', '[Lantern, honey process](/products/lantern-honey/), roasted to order.'].join('\n\n')
           },
           {
             title: 'Cooperativa Alto Vale, Ethiopia',

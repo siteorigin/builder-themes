@@ -52,9 +52,9 @@ export const BARROW_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'shop-home', name: 'Home: shop', description: 'A merchandising opening, the categories, the products, a short story and a newsletter.', category: 'home', tags: ['home', 'shop', 'store', 'retail', 'ecommerce'] }, (b) => [
     b.place('hero.split', { primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', secondaryLink: { type: 'none', target: '' }, image: sampleImage('alder-hero') }, muted),
     b.place('shop.collection-grid', { heading: 'Shop by category' }),
-    b.place('shop.product-grid', { heading: 'New in', pageSize: 4 }, muted),
-    b.place('content.media', { image: sampleImage('alder-fabric'), actionLabel: 'About us', actionLink: pageLink('about'), linkLabel: '' }, { variant: { layout: 'media-end' } }),
-    b.place('layout.section', {}, { variant: { tone: 'muted', width: 'reading' }, slots: { content: [b.place('block.signup', { endpoint: '', accessKey: '' })] } })
+    b.place('shop.product-grid', { heading: 'From the shop', linkLabel: 'Shop all', link: pageLink('shop'), pageSize: 4, fullRows: true }),
+    b.place('content.media', { image: sampleImage('alder-fabric'), actionLabel: 'Shop now', actionLink: pageLink('shop'), linkLabel: 'About us', link: pageLink('about') }),
+    b.place('layout.section', {}, { variant: { spacing: 'compact', tone: 'muted' }, slots: { content: [b.place('block.signup', { endpoint: '', accessKey: '', headingLevel: 'h2' }, { variant: { tone: 'muted' }, overrides: { inner: { base: { paddingBlock: '0px', paddingInline: '0px' } } } })] } })
   ]),
   pageLayout({ id: 'shop-all', name: 'Shop: all products', description: 'The categories, then every product with sorting and filters.', category: 'other', tags: ['shop', 'catalogue', 'products', 'all products'] }, (b) => [
     intro(b, { heading: 'Shop' }),

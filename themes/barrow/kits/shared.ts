@@ -153,6 +153,19 @@ export function productBody(
 
 export const homeLink = pageLink('home');
 
+/**
+ * The sign-up that closes a kit's home: a quiet band the width of the page on the soft ground, the offer at the start
+ * and the email field beside it, in a compact section just above the footer. The ground and the padding are the
+ * section's, so the form sits in it with no card or padding of its own, never a box floating in a band of its own, which reads as an advert. Not
+ * connected to any form service until the merchant connects one, and it says so.
+ */
+export function signupBand(b: ContentBuilder, what: { heading: string; lead: string }): string {
+  return b.place('layout.section', {}, {
+    variant: { spacing: 'compact', tone: 'muted' },
+    slots: { content: [b.place('block.signup', { eyebrow: '', heading: what.heading, headingLevel: 'h2', lead: what.lead, endpoint: '', accessKey: '', submitLabel: 'Subscribe' }, { variant: { tone: 'muted' }, overrides: { inner: { base: { paddingBlock: '0px', paddingInline: '0px' } } } })] }
+  });
+}
+
 /** A table prop from plain rows: the first column heads each row. */
 export function table(columns: string[], rows: string[][], alignEnd: number[] = []) {
   const ids = columns.map((_, i) => `col_${i + 1}`);

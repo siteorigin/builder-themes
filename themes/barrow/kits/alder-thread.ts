@@ -22,6 +22,8 @@ import {
   collectionKitPage,
   productBody,
   collectionRoute,
+  productRoute,
+  signupBand,
   contactPage,
   deliveryPage,
   muted,
@@ -77,32 +79,31 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
           image: sampleImage('alder-hero', 'A folded olive field overshirt on oat and olive knitwear, stacked on a pale oak bench by a window')
         }, { variant: { tone: 'muted' }, overrides: { container: { base: { 'var:copyShare': 4 }, desktop: { align: 'end' } }, media: { base: { objectPosition: '50% 45%' } } } }),
         b.place('shop.collection-grid', { heading: 'Shop by category', lead: '' }),
-        b.place('shop.product-grid', { heading: 'From the shop', lead: '', pageSize: 4, showBadge: true }),
-        b.place('content.media', {
-          eyebrow: 'The cloth',
-          heading: 'Plain fibres, chosen to last',
-          body: [
-            'Everything here starts with the cloth: cotton twill with a real weight to it, merino that keeps its shape, linen that softens with every wash.',
-            'We keep the range small so each piece can be made well and worn often.'
-          ],
-          points: [{ text: 'Cotton twill, merino, lambswool and linen' }, { text: 'Cut for layering, in colours that work together' }, { text: 'Washing and mending guidance on every product' }],
-          image: sampleImage('alder-fabric', 'Close view of olive herringbone cotton twill beside oat merino knit'),
-          actionLabel: '',
-          actionLink: NO_LINK,
-          linkLabel: 'About the label',
-          link: pageLink('about')
-        }, { variant: { tone: 'muted', layout: 'media-end' } }),
+        b.place('shop.product-grid', { heading: 'From the shop', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, pageSize: 4, fullRows: true, showBadge: true }),
+        // Buying help on the catalogue's ground, straight after the products: the two questions a clothes shop is
+        // asked before an order, each a route to its answer.
         b.place('features.grid', {
-          eyebrow: 'Before you buy',
-          heading: 'Fit and care, answered first',
+          eyebrow: '',
+          heading: 'Before you order',
           lead: '',
           items: [
-            { icon: 'ruler', image: { assetId: null, alt: '' }, title: 'Find your size', description: 'Measurements for every cut, and how each one is meant to fit.', linkLabel: 'Size guide', link: pageLink('size-and-care') },
-            { icon: 'droplet', image: { assetId: null, alt: '' }, title: 'Look after it', description: 'How to wash, dry and store wool, cotton and linen so they last.', linkLabel: 'Care guide', link: pageLink('size-and-care') },
-            { icon: 'truck', image: { assetId: null, alt: '' }, title: 'Delivery and returns', description: 'How delivery works, and how to send something back.', linkLabel: 'How it works', link: pageLink('delivery-and-returns') }
+            { icon: 'ruler', image: { assetId: null, alt: '' }, title: 'Size and care', description: 'Chest, length and sleeve for every size of the overshirt and shirts, and how to wash cotton, linen and wool.', linkLabel: 'Size and care guide', link: pageLink('size-and-care') },
+            { icon: 'truck', image: { assetId: null, alt: '' }, title: 'Delivery and returns', description: 'How delivery works, and how to send back something that does not fit.', linkLabel: 'How it works', link: pageLink('delivery-and-returns') }
           ]
-        }, { variant: { layout: 'default' } }),
-        b.place('layout.section', {}, { variant: { tone: 'muted', width: 'reading' }, slots: { content: [b.place('block.signup', { eyebrow: '', heading: 'New arrivals, by email', lead: 'A short note when something new is in the shop. No more than that.', endpoint: '', accessKey: '', submitLabel: 'Subscribe' })] } })
+        }, { variant: { layout: 'routes', tone: 'muted' } }),
+        // The cloth, at the size of a swatch: a square close-up beside the facts, leading back to the clothes made from it.
+        b.place('content.media', {
+          eyebrow: 'The cloth',
+          heading: 'Cotton twill, merino and lambswool',
+          body: ['The field overshirt is cut from a washed cotton twill with a real weight to it, and the knitwear from merino and lambswool that keep their shape.'],
+          points: [{ text: 'Washed cotton twill for the overshirt' }, { text: 'Merino and lambswool for the knitwear' }, { text: 'Washing guidance for each fibre in the size and care guide' }],
+          image: sampleImage('alder-fabric', 'Close view of olive herringbone cotton twill beside oat merino knit'),
+          actionLabel: 'Shop knitwear',
+          actionLink: collectionRoute('knitwear'),
+          linkLabel: 'See the field overshirt',
+          link: productRoute('field-overshirt')
+        }, { overrides: { container: { base: { 'var:pictureShare': 5 } }, media: { base: { aspectRatio: '1/1' }, tablet: { aspectRatio: '16/9' }, phone: { aspectRatio: '4/3' } } } }),
+        signupBand(b, { heading: 'New arrivals, by email', lead: 'A short note when something new is in the shop. No more than that.' })
       ]),
       kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every category at {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Shop', lead: 'Workwear, knitwear and accessories.' }),
