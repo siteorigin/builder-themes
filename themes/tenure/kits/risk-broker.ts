@@ -46,7 +46,7 @@ const CONTACTS = [
 ];
 
 /** A numbered stage of content.steps (its icon is not drawn in Tenure's design). */
-const step = (title: string, description: string) => ({ icon: 'circle-check', title, description });
+const step = (title: string, description: string, timing = '') => ({ icon: 'circle-check', title, timing, description });
 
 /** A person at the brokerage, as a People entry. */
 /** Where each person's own work is explained, beside the button on their profile. */
@@ -136,20 +136,20 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             { title: 'Later life', description: 'Looking again at old policies: what is still needed, what can stop, and how cover fits your will.', advisers: 'Kwame Mensah', advisersLink: collectionLink('people'), linkLabel: '', link: null }
           ]
         });
+        // A claim ends: the last stage is the review of the cover afterwards, not a return to the first.
         const claims = b.place(
-          'content.cycle',
+          'content.steps',
           {
             eyebrow: 'When you claim',
             heading: 'We stay with you through a claim',
             lead: 'A policy is only as good as the claim. You call us first; we deal with the insurer.',
-            stages: [
-              { title: 'Call us', timing: 'As soon as you can', description: 'Tell us what has happened. We check the policy and explain what it should pay.' },
-              { title: 'Gather', timing: 'The first weeks', description: 'We tell you which documents the insurer needs and help you fill in the forms.' },
-              { title: 'Submit', timing: 'Once it is complete', description: 'We send the claim and answer the insurer’s questions where we can.' },
-              { title: 'Follow up', timing: 'Until it is decided', description: 'We chase the insurer and keep you told, so you do not have to.' },
-              { title: 'Review', timing: 'Once it is settled', description: 'We look at your remaining cover, which may need to change after a claim.' }
+            steps: [
+              step('Call us', 'Tell us what has happened. We check the policy and explain what it should pay.', 'As soon as you can'),
+              step('Gather', 'We tell you which documents the insurer needs and help you fill in the forms.', 'The first weeks'),
+              step('Submit', 'We send the claim and answer the insurer’s questions where we can.', 'Once it is complete'),
+              step('Follow up', 'We chase the insurer and keep you told, so you do not have to.', 'Until it is decided'),
+              step('Review your cover', 'We look at the cover you still have, which may need to change after a claim.', 'Once it is settled')
             ],
-            returnLabel: 'Then we review the cover you still have',
             actionLabel: 'What happens when you claim',
             actionLink: pageLink('claims')
           },
@@ -279,20 +279,19 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
         return [
           b.place('intro.page', { eyebrow: 'When you claim', heading: 'Call us first. We will take it from there.', lead: 'A claim usually comes at a hard time. You tell us what has happened once, and we deal with the insurer, the forms and the waiting.', actionLabel: `Call ${PHONE}`, actionLink: tel }),
           b.place(
-            'content.cycle',
+            'content.steps',
             {
               eyebrow: 'The claim',
               heading: 'Who does what, from the first call',
               lead: '',
-              stages: [
-                { title: 'Tell us', timing: 'When you are ready', description: 'Call your broker. We check the policy and explain what it should cover.' },
-                { title: 'Gather', timing: 'The first weeks', description: 'We send a short list of what the insurer needs and help with every form.' },
-                { title: 'Submit', timing: 'Once it is complete', description: 'We send the claim, and answer the insurer’s questions where we can.' },
-                { title: 'Follow up', timing: 'Until it is decided', description: 'We chase, explain any delay, and tell you as soon as there is a decision.' },
-                { title: 'Review', timing: 'After it is settled', description: 'We look at the cover you still have, which may need to change.' }
+              steps: [
+                step('Tell us', 'Call your broker. We check the policy and explain what it should cover.', 'When you are ready'),
+                step('Gather', 'We send a short list of what the insurer needs and help with every form.', 'The first weeks'),
+                step('Submit', 'We send the claim, and answer the insurer’s questions where we can.', 'Once it is complete'),
+                step('Follow up', 'We chase, explain any delay, and tell you as soon as there is a decision.', 'Until it is decided'),
+                step('Review your cover', 'We look at the cover you still have, which may need to change so it fits the life after the claim.', 'After it is settled')
               ],
-              returnLabel: 'Then we review your cover, so it fits the life after the claim',
-              // Who decides belongs to the whole process, so it sits under the track rather than in a band of its own.
+              // Who decides belongs to the whole process, so it sits under the list rather than in a band of its own.
               note: 'The insurer decides every claim under the terms of the policy. We help you make the claim and follow it up, but we cannot promise the outcome.',
               actionLabel: '',
               actionLink: null

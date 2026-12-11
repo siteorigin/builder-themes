@@ -90,7 +90,7 @@ export const TENURE_LAYOUTS: PageLayout[] = [
 
   // The way the firm works.
   pageLayout(
-    { id: 'tenure-approach', name: 'How we work', description: 'An introduction, the first meetings as numbered steps, the planning cycle that follows, the questions people ask and a way to begin.', category: 'services', tags: ['approach', 'process', 'how we work', 'steps', 'review'] },
+    { id: 'tenure-approach', name: 'How we work', description: 'An introduction, the first meetings as numbered steps, the yearly review that follows, the questions people ask and a way to begin.', category: 'services', tags: ['approach', 'process', 'how we work', 'steps', 'review'] },
     (b) => [intro(b), b.place('content.steps', {}), b.place('content.cycle', {}, muted), b.place('faq.list', {}), conversation(b)]
   ),
 
@@ -101,7 +101,17 @@ export const TENURE_LAYOUTS: PageLayout[] = [
       intro(b, { eyebrow: 'Service' }),
       b.place('content.media', { eyebrow: 'Our approach', image: sampleImage('reading-corner'), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
       b.place('data.table', { eyebrow: 'Portfolios', heading: 'Five portfolios, one way of thinking', table: investmentTable(), levelColumn: 'Level of risk', levelWords: 'Lower, Medium, Higher' }, muted),
-      b.place('content.cycle', {}),
+      b.place('content.cycle', {
+        eyebrow: 'Reviews',
+        heading: 'How your portfolio is looked after',
+        lead: 'Chosen with your plan and placed when you are ready, the portfolio is then looked after on a steady rhythm.',
+        stages: [
+          { title: 'Rebalance', timing: 'Twice a year', description: 'We bring the mix back to where it should be when markets have moved it.' },
+          { title: 'Report', timing: 'Every six months', description: 'A written report on how the portfolio has done, what it cost and what we changed.' },
+          { title: 'Review', timing: 'Every year', description: 'We meet to check the portfolio still matches the plan and the life it is for.' }
+        ],
+        returnLabel: 'Then the cycle begins again'
+      }),
       b.place('faq.list', {}, muted),
       conversation(b)
     ]
@@ -138,8 +148,36 @@ export const TENURE_LAYOUTS: PageLayout[] = [
     { id: 'tenure-after-a-death', name: 'After a death', description: 'A gentle page for families: what to do in the first days, what happens over the following months, the documents to gather and a way to talk to someone.', category: 'services', tags: ['bereavement', 'estate', 'probate', 'executor', 'after a death'] },
     (b) => [
       intro(b, { eyebrow: 'When someone has died', lead: 'There is no need to do everything at once. This page sets out what matters in the first days and what can wait.' }),
-      b.place('content.steps', { eyebrow: 'The first days', heading: 'What needs doing first' }),
-      b.place('content.cycle', { eyebrow: 'The months after', heading: 'How an estate is settled', returnLabel: '' }, muted),
+      b.place(
+        'content.steps',
+        {
+          eyebrow: 'The first days',
+          heading: 'What needs doing first',
+          lead: '',
+          steps: [
+            { icon: 'circle-check', title: 'Register the death', timing: '', description: 'With the register office, usually within a few days. The doctor or hospital will explain how.' },
+            { icon: 'circle-check', title: 'Look for a will', timing: '', description: 'At home, with the family’s papers, or with the practice that wrote it. It may name the executors and any funeral wishes.' },
+            { icon: 'circle-check', title: 'Arrange the funeral', timing: '', description: 'With a funeral director. The cost can usually be paid from the estate once the bank is told.' },
+            { icon: 'circle-check', title: 'Keep things safe', timing: '', description: 'Lock the home, keep post and papers together, and tell close family. Nothing else is urgent.' }
+          ]
+        },
+        { variant: { numbering: 'plain' } }
+      ),
+      b.place(
+        'content.steps',
+        {
+          eyebrow: 'The months after',
+          heading: 'How an estate is settled',
+          lead: 'Most estates take between six months and a year. We tell you what is happening at each stage.',
+          steps: [
+            { icon: 'circle-check', title: 'Finding out what there is', timing: 'The first weeks', description: 'Writing to banks, pensions and insurers to value everything the person owned, and anything they owed.' },
+            { icon: 'circle-check', title: 'Applying for the grant', timing: 'Once the value is known', description: 'The legal permission for the executors to deal with the estate, with any tax account the estate needs.' },
+            { icon: 'circle-check', title: 'Settling debts and tax', timing: 'Once the grant is issued', description: 'Paying what the estate owes, and any tax, before anything is passed on.' },
+            { icon: 'circle-check', title: 'Passing it on', timing: 'When the debts and tax are settled', description: 'Distributing the estate as the will directs, with accounts showing every pound in and out.' }
+          ]
+        },
+        { variant: { tone: 'muted' } }
+      ),
       b.place('faq.list', { heading: 'Questions families ask' }),
       conversation(b, { heading: 'Talk to someone', lead: 'Call or write when you are ready. The first conversation carries no charge and nothing is decided in it.' })
     ]

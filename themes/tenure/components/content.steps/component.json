@@ -2,7 +2,7 @@
 	"componentId": "content.steps",
 	"contractVersion": 1,
 	"name": "Process steps",
-	"description": "A numbered ledger of stages: an ink rule at its head, each stage a serif numeral, a serif title and a sentence, side by side or as ruled rows beside the heading. Use for how a first engagement works, a process or what happens next.",
+	"description": "A numbered ledger of stages: an ink rule at its head, each stage a serif numeral, a serif title, when it happens and a sentence, side by side or as ruled rows beside the heading. Use for how a first engagement works, a process or what happens next. A sequence that comes round again is the cycle.",
 	"category": "content",
 	"tags": [
 		"steps",
@@ -66,7 +66,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Four stages, taken at your pace. Most families have a written plan within two months of our first conversation.",
+			"default": "Taken at your pace, one stage at a time. Nothing moves on until you are ready for it.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -88,6 +88,12 @@
 					"default": "Step",
 					"sampleDefault": true
 				},
+				"timing": {
+					"type": "string",
+					"label": "When",
+					"default": "",
+					"description": "A short note of when it happens, such as First meeting or Once you decide to go ahead. Leave empty when it has no set time; it is not drawn."
+				},
 				"description": {
 					"type": "string",
 					"label": "Description",
@@ -101,31 +107,43 @@
 					"id": "item-1",
 					"icon": "circle-check",
 					"title": "A first conversation",
-					"description": "An hour at our office or at your home, to hear what matters to you and explain exactly how we are paid."
+					"description": "An hour at our office or at your home, to hear what matters to you and explain exactly how we are paid.",
+					"timing": "The first meeting"
 				},
 				{
 					"id": "item-2",
 					"icon": "circle-check",
 					"title": "Gathering the detail",
-					"description": "We collect your pensions, savings, policies and wishes, and ask the questions that are easy to put off."
+					"description": "We collect your pensions, savings, policies and wishes, and ask the questions that are easy to put off.",
+					"timing": "Once you decide to go ahead"
 				},
 				{
 					"id": "item-3",
 					"icon": "circle-check",
 					"title": "Your written plan",
-					"description": "A plan in plain English: what we recommend, what it costs, and what we would leave as it is."
+					"description": "A plan in plain English: what we recommend, what it costs, and what we would leave as it is.",
+					"timing": "When we have the detail"
 				},
 				{
 					"id": "item-4",
 					"icon": "circle-check",
 					"title": "Putting it in place",
-					"description": "We arrange what you agree to, handle the paperwork and tell you when each part is done."
+					"description": "We arrange what you agree to, handle the paperwork and tell you when each part is done.",
+					"timing": "When you are ready"
 				}
 			],
 			"max": 6,
 			"titleField": "title",
 			"min": 2,
 			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "",
+			"multiline": true,
+			"description": "A qualification that belongs to the whole sequence (who decides, what is not promised), set in the ink under a hairline right below the stages. Leave empty for none.",
+			"group": "Text"
 		},
 		"actionLabel": {
 			"type": "string",
@@ -148,7 +166,9 @@
 		"heading",
 		"lead",
 		"steps.title",
+		"steps.timing",
 		"steps.description",
+		"note",
 		"actionLabel"
 	],
 	"outline": {
@@ -230,6 +250,17 @@
 												},
 												{
 													"kind": "text",
+													"id": "stepTiming",
+													"tag": "p",
+													"text": {
+														"$item": "timing"
+													},
+													"when": {
+														"$item": "timing"
+													}
+												},
+												{
+													"kind": "text",
 													"id": "stepText",
 													"tag": "p",
 													"text": {
@@ -244,6 +275,17 @@
 									]
 								}
 							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
 						},
 						{
 							"kind": "link",
@@ -325,6 +367,15 @@
 			],
 			"list": "steps"
 		},
+		"stepTiming": {
+			"nodeId": "stepTiming",
+			"label": "Step timing",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
 		"stepText": {
 			"nodeId": "stepText",
 			"label": "Step description",
@@ -333,6 +384,15 @@
 				"color"
 			],
 			"list": "steps"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		},
 		"action": {
 			"nodeId": "action",

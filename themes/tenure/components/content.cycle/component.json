@@ -2,7 +2,7 @@
 	"componentId": "content.cycle",
 	"contractVersion": 1,
 	"name": "Cycle",
-	"description": "Stages that come round again, such as plan, put in place and review: numbered stations along a thin rounded track that returns to the start, a column on a rail on phones.",
+	"description": "Stages that come round again, such as plan, put in place and review: the steps' ledger (a numeral, the title, when it happens, a sentence) closed by a line that says the sequence returns to the start. Use it only for a sequence that repeats; one that ends is the steps.",
 	"category": "content",
 	"tags": [
 		"process",
@@ -17,13 +17,13 @@
 		"eyebrow": {
 			"type": "string",
 			"label": "Eyebrow",
-			"default": "How we work",
+			"default": "After that",
 			"group": "Text"
 		},
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Planning is never finished",
+			"default": "A review every year, and when life changes",
 			"group": "Text",
 			"sampleDefault": true
 		},
@@ -63,7 +63,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Each year we come back to the beginning with what has changed, in your life and in the world, so the plan keeps fitting the life it is for.",
+			"default": "Once the plan is in place we come back to it, so it keeps fitting the life it is for.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
@@ -83,7 +83,7 @@
 					"type": "string",
 					"label": "When",
 					"default": "",
-					"description": "A short note of when it happens, such as First meeting or Every year."
+					"description": "A short note of when it happens, such as First meeting or Every year. It is drawn under the title; leave it empty when the stage has no set time."
 				},
 				"description": {
 					"type": "string",
@@ -96,47 +96,41 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "Understand",
-					"timing": "First meeting",
-					"description": "We listen first: what you have, what you want, and what keeps you up at night."
+					"title": "Review",
+					"timing": "At least once a year",
+					"description": "We meet to see what has changed in your life, your finances and the world."
 				},
 				{
 					"id": "item-2",
-					"title": "Plan",
-					"timing": "Within a few weeks",
-					"description": "A written plan, with the reasoning behind every recommendation in plain language."
+					"title": "Adjust",
+					"timing": "Where something has changed",
+					"description": "We change the plan where it needs changing, in writing, with the reasons."
 				},
 				{
 					"id": "item-3",
 					"title": "Put in place",
-					"timing": "When you are ready",
-					"description": "We arrange the accounts, policies and transfers, and tell you as each is done."
-				},
-				{
-					"id": "item-4",
-					"title": "Review",
-					"timing": "At least once a year",
-					"description": "We meet to check the plan still fits, and sooner when something in your life changes."
+					"timing": "Once you agree",
+					"description": "We arrange any change and tell you as each part is done."
 				}
 			],
 			"min": 2,
 			"max": 6,
 			"titleField": "title",
-			"description": "Two to six stages, in order. On wide screens they stand side by side, so keep each one short.",
+			"description": "Two to six stages, in order. On wide screens they stand side by side (three across for six), so keep each one short.",
 			"sampleDefault": true
 		},
 		"returnLabel": {
 			"type": "string",
 			"label": "Return words",
-			"default": "Then we begin again, with whatever has changed",
-			"description": "What the track says as it returns to the first stage. Leave empty for a line with no return.",
+			"default": "Then we meet again at the next review",
+			"description": "The words at the foot of the ledger that say the sequence returns to its first stage, drawn with a flat arrow pointing back. Leave empty for a sequence that ends, which is the same ledger with no return.",
 			"group": "Text"
 		},
 		"note": {
 			"type": "string",
 			"label": "Note",
 			"default": "",
-			"description": "A qualification that belongs to the whole cycle (who decides, what is not promised), set in the ink right under the track. Leave empty for none.",
+			"description": "A qualification that belongs to the whole sequence (who decides, what is not promised), set in the ink under a hairline right below the ledger. Leave empty for none.",
 			"group": "Text"
 		},
 		"actionLabel": {
@@ -369,14 +363,6 @@
 									"children": [
 										{
 											"kind": "text",
-											"id": "stageTiming",
-											"tag": "p",
-											"text": {
-												"$item": "timing"
-											}
-										},
-										{
-											"kind": "text",
 											"id": "stageTitle",
 											"tag": "h3",
 											"text": {
@@ -386,9 +372,23 @@
 										},
 										{
 											"kind": "text",
+											"id": "stageTiming",
+											"tag": "p",
+											"text": {
+												"$item": "timing"
+											},
+											"when": {
+												"$item": "timing"
+											}
+										},
+										{
+											"kind": "text",
 											"id": "stageText",
 											"tag": "p",
 											"text": {
+												"$item": "description"
+											},
+											"when": {
 												"$item": "description"
 											}
 										}
@@ -403,6 +403,9 @@
 					"id": "returnLabel",
 					"tag": "p",
 					"text": {
+						"$prop": "returnLabel"
+					},
+					"when": {
 						"$prop": "returnLabel"
 					}
 				},
@@ -426,7 +429,7 @@
 					"label": {
 						"$prop": "actionLabel"
 					},
-					"appearance": "secondary",
+					"appearance": "text",
 					"when": {
 						"$prop": "actionLabel"
 					}

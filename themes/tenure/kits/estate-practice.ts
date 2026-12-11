@@ -50,7 +50,7 @@ const CONTACTS = [
 ];
 
 /** A numbered stage of content.steps (its icon is not drawn in Tenure's design). */
-const step = (title: string, description: string) => ({ icon: 'circle-check', title, description });
+const step = (title: string, description: string, timing = '') => ({ icon: 'circle-check', title, timing, description });
 
 /** A person at the practice, as a People entry. */
 /** Where each person's own work is explained, beside the button on their profile. */
@@ -153,10 +153,10 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           heading: 'How a will is made with us',
           lead: 'Most wills take two meetings and a few weeks. Nothing is signed until you are sure.',
           steps: [
-            step('A first conversation', 'By phone, with no charge: what you have in mind, and the fixed fee for it.'),
-            step('Listening', 'A meeting at our office or your home about your family, what you own and what you want to happen.'),
-            step('Your draft', 'We send the will in plain language with a letter explaining each part. Take as long as you need.'),
-            step('Signing', 'We meet again to sign it properly, with witnesses, and keep the original safe for you.')
+            step('A first conversation', 'By phone, with no charge: what you have in mind, and the fixed fee for it.', 'The first call'),
+            step('Listening', 'A meeting at our office or your home about your family, what you own and what you want to happen.', 'The first meeting'),
+            step('Your draft', 'We send the will in plain language with a letter explaining each part. Take as long as you need.', 'A few weeks later'),
+            step('Signing', 'We meet again to sign it properly, with witnesses, and keep the original safe for you.', 'The second meeting')
           ],
           actionLabel: 'What to bring',
           actionLink: pageLink('documents')
@@ -236,10 +236,10 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             heading: 'How an estate is settled',
             lead: 'Most estates take between six months and a year. We tell you what is happening at each stage.',
             steps: [
-              step('Finding out what there is', 'Writing to banks, pensions and insurers to value everything the person owned, and anything they owed.'),
-              step('Applying for the grant', 'The legal permission for the executors to deal with the estate, with any tax account the estate needs.'),
-              step('Settling debts and tax', 'Paying what the estate owes, and any tax, before anything is passed on.'),
-              step('Passing it on', 'Distributing the estate as the will directs, with accounts showing every pound in and out.')
+              step('Finding out what there is', 'Writing to banks, pensions and insurers to value everything the person owned, and anything they owed.', 'The first weeks'),
+              step('Applying for the grant', 'The legal permission for the executors to deal with the estate, with any tax account the estate needs.', 'Once the value is known'),
+              step('Settling debts and tax', 'Paying what the estate owes, and any tax, before anything is passed on.', 'Once the grant is issued'),
+              step('Passing it on', 'Distributing the estate as the will directs, with accounts showing every pound in and out.', 'When the debts and tax are settled')
             ],
             actionLabel: 'Executor services',
             actionLink: pageLink('executors')

@@ -348,11 +348,11 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           'content.cycle',
           {
             eyebrow: 'The cycle',
-            heading: 'Plan, invest, report, review',
-            lead: '',
+            heading: 'Plan, manage, report, review',
+            lead: 'We agree how to invest your money before we place it. Once your portfolio is in place, we manage it year-round, and plan, report and review on this schedule.',
             stages: [
-              { title: 'Plan', timing: 'At the start, and each spring', description: 'We agree what the money is for, the mandate and what you will need from it this year.' },
-              { title: 'Invest', timing: 'Within the mandate', description: 'We place and manage the portfolio, and confirm every change to you in writing.' },
+              { title: 'Plan', timing: 'Each spring', description: 'We revisit what the money is for, the mandate and what you will need from it in the year ahead.' },
+              { title: 'Manage', timing: 'All year, within the mandate', description: 'We manage the portfolio within the mandate, and confirm every change to you in writing.' },
               { title: 'Report', timing: 'Every quarter', description: 'A valuation, the costs in pounds, and a letter from your principal explaining the quarter.' },
               { title: 'Review', timing: 'Twice a year', description: 'We meet, look at the plan against the life it is for, and change what needs changing.' }
             ],

@@ -91,8 +91,8 @@ The rail and numbered rows (Bramwell's move) may appear inside sections; they ar
 | `stats.row` | **The figures strip** (signature 2): serif figures with their units over captions, each on its own hairline; a linked figure closes on a named destination line and is one target. A link with no words for it is not drawn. |
 | `features.grid` | A ruled two-column service list: serif title (turns claret on hover where linked), one sentence, and an **"Advised by"** line naming people. |
 | `features.alternating`, `content.media` | A sticky rail heading beside numbered ledger rows; a standfirst beside an evidence column; pictures framed by a sand mat, never rounded. |
-| `content.steps` | A numbered ledger of stages: serif numeral, serif title, a sentence; no icons. |
-| `content.cycle` (new) | **The cycle**: an ordered list drawn from tablet up as a rounded track with stations, left to right, turning down and back, returning to the start; a numbered vertical sequence with a return line on phones. For plan, implement, review loops. |
+| `content.steps` | A numbered ledger of a sequence that ends: an ink rule over each stage (ruled rows on phones), a serif tabular numeral, serif title, **when it happens** under the title (optional), a sentence; no icons. Six stand three across, five three across until 1240px. An optional note under the list holds what qualifies the whole sequence (who decides). |
+| `content.cycle` (new) | **The cycle**: the steps' own ledger for a sequence that comes round again, closed by one line that says so: a flat arrow pointing back and the return words in the serif ("Then we begin again…"), with a hairline running on to the end edge; on phones the arrow stands in the numeral column pointing up. No loop, box or tinted track; recurrence is said in words. Use it only where the stages really repeat; a sequence that ends (a claim, a will) is the steps. |
 | `team.grid` | Principals large (three across, 4:5 portraits, serif name, role, area of work, an italic motto) when all are pictured from 1024; otherwise, and below 1024, ruled entries with a small 4:5 plate beside the name. Others as a ruled roster with round faces under "Also on the team". An empty list is not published. |
 | `team.directory` (new) | **Adviser directory**: segmented focus filter (a select on phones), the chosen focus in the address (`?focus=`), principals first, each person's areas shown; without scripts every adviser is listed. Reads a People collection. |
 | `team.profile` (new) | **Adviser profile**: the opening of one person's page. The 4:5 portrait at the start with their qualifications and registration under it; beside it role, name (the page's title), works-on line, their italic motto, a contact ledger whose phone and email are set in the serif and open a call or a message, a button that names them, and a link to their work; then their background. On phones and without a portrait the picture becomes a small plate (or an initials monogram) beside the name, so the number and the button are on the first screen. |
@@ -140,7 +140,7 @@ provider logos or counts. Route plans are written at the top of each kit file.
 | --- | --- | --- | --- |
 | `planner` (flagship, default) | Harrow & Lane Planning | Plaque, figures, why-independent rail, principals and roster, services with Advised by, process, contact ledger; adviser directory and profiles; an investment page with a level table and the cycle; fees; disclosures | Arrange a first conversation |
 | `private-office` | Calder Private Office | Fewer services, more depth: philosophy, how we are paid (fee schedule), who we are right for (minimums owner-supplied), reporting and review cadence, the cycle, client login | Request an introduction |
-| `risk-broker` | Fairwater Cover | Needs by life stage, cover types, what happens when you claim (a claims cycle), business assurance (key person, buy-and-sell), broker versus a single insurer | Review my cover |
+| `risk-broker` | Fairwater Cover | Needs by life stage, cover types, what happens when you claim (a timed sequence that ends on reviewing the cover), business assurance (key person, buy-and-sell), broker versus a single insurer | Review my cover |
 | `estate-practice` | Ashby Estates & Trusts | Two doors (plan ahead / someone has died), wills, trusts and administration as steps, executor services, documents to gather, a gentle after-a-death page, fixed fees, a not-a-client-relationship notice on the form | Book a consultation |
 
 ## Style variations
@@ -191,8 +191,8 @@ Adopted:
 - Regulatory information as visible structured elements (the regulatory bar, the footer standfirst, the registration
   block), disclosures at 15px and 4.5:1 next to what they qualify.
 - Fee transparency: a ruled fee schedule with what is and is not included.
-- A process map with meeting counts and review cadence; the cycle drawn as a thin rounded track, a vertical rail with
-  a return line on phones.
+- A process map with meeting counts and review cadence, each stage with when it happens; the cycle as the same ledger
+  closed by a return line (a flat arrow and words), and a sequence that ends as the steps.
 - Profiles: identity and contact first, credentials owner-supplied, areas linking back to the filtered directory,
   portraits 4:5 with a high focal point, regulator lookup links on profiles.
 - Estate: two doors (plan ahead / someone has died), a calm after-a-death page that separates the first week from the

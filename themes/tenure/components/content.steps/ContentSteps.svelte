@@ -1,10 +1,12 @@
 <script>
 	/**
 	 * A numbered ledger of stages: an ink rule at its head, each stage a serif numeral in the brand colour, a serif
-	 * title and a sentence. No icons: the numbers carry the order. In a row, the stages stand side by side under the
-	 * rule, the numeral above each title; beside the heading (and on phones), they are ruled rows with the numeral in a
-	 * column of its own. One button may follow. Plain numbering keeps the ruled rows and drops the numerals, for a list
-	 * of things that is not a sequence.
+	 * title, when it happens (when the firm says) and a sentence. No icons: the numbers carry the order. In a row, the
+	 * stages stand side by side under the rule, the numeral above each title (three across for six, so no stage is
+	 * left alone under the rest); beside the heading (and on phones), they are ruled rows with the numeral in a column
+	 * of its own. One button may follow. Plain numbering keeps the ruled rows and drops the numerals, for a list of
+	 * things that is not a sequence. A sequence that comes round again is `content.cycle`, which draws the same ledger
+	 * and ends on the words that say so.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -13,8 +15,9 @@
 		eyebrow = 'How we work',
 		heading = 'What happens after you get in touch',
 		headingLevel = 'h2',
-		lead = 'Four stages, taken at your pace. Most families have a written plan within two months of our first conversation.',
+		lead = 'Taken at your pace, one stage at a time. Nothing moves on until you are ready for it.',
 		steps,
+		note = '',
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
@@ -39,6 +42,7 @@
 	const numeral = (index) => String(index + 1).padStart(2, '0');
 	/** Plain is for a list of things (documents, what to bring) rather than a sequence: the same ruled rows, no numerals. */
 	const numbered = $derived(variant_numbering !== 'plain');
+	const count = $derived(Array.isArray(steps) ? steps.length : 0);
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -57,15 +61,18 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(steps) || has(actionLabel)}
+		{#if has(steps) || has(note) || has(actionLabel)}
 			<div class="steps__body">
 				{#if has(steps)}
-					<svelte:element this={numbered ? 'ol' : 'ul'} class="steps__list">
+					<svelte:element this={numbered ? 'ol' : 'ul'} role="list" class={['steps__list', `steps__list--n${Math.min(count, 7)}`]}>
 						{#each steps as step, index (step.id)}
 							<li class="steps__step">
 								{#if numbered}<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true">{numeral(index)}</span>{/if}
 								<div class="steps__words">
 									<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
+									{#if has(step.timing)}
+										<p data-so-text={so_text?.('steps.timing', step.id)} class={['steps__timing', so_o?.stepTiming, so_oi?.[step.id]?.stepTiming]}>{step.timing}</p>
+									{/if}
 									{#if has(step.description)}
 										<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
 									{/if}
@@ -74,6 +81,7 @@
 						{/each}
 					</svelte:element>
 				{/if}
+				{#if has(note)}<p data-so-text={so_text?.('note')} class={['steps__note', so_o?.note]}>{note}</p>{/if}
 				{#if has(actionLabel)}
 					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
 				{/if}
@@ -92,6 +100,7 @@
 	:where(.steps) {
 		--steps-rule: var(--so-color-border);
 		--steps-mark: var(--so-color-brand);
+		--steps-quiet: var(--so-color-muted);
 	}
 	:where(.steps--tone-default) {
 		background-color: var(--so-color-background);
@@ -106,11 +115,12 @@
 		color: var(--so-color-on-inverse);
 		--steps-rule: color-mix(in srgb, currentColor 18%, transparent);
 		--steps-mark: var(--so-color-accent);
+		--steps-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
 	}
 
 	.steps__inner {
 		display: grid;
-		gap: var(--so-space-2xl);
+		gap: var(--so-space-xl);
 		width: 100%;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
@@ -165,23 +175,25 @@
 	}
 	.steps__step {
 		display: grid;
-		grid-template-columns: 3.5rem minmax(0, 1fr);
+		grid-template-columns: 2.25rem minmax(0, 1fr);
 		align-items: baseline;
 		gap: var(--so-space-md);
 		padding-block: var(--so-space-lg);
 		border-block-end: 1px solid var(--steps-rule);
 	}
+	/* A mark, not a heading: a little larger than the title, so the title is read first. The numerals stack, so they keep to one width of figure (the gutter below is sized to two of them). */
 	.steps__marker {
 		color: var(--steps-mark);
 		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
+		font-size: calc(var(--so-text-h3-size) * 1.1);
+		font-variant-numeric: lining-nums tabular-nums;
 		font-weight: var(--so-text-h2-weight);
 		line-height: 1;
 		letter-spacing: var(--so-text-h2-tracking);
 	}
 	.steps__words {
 		display: grid;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-xs);
 	}
 	.steps__title {
 		font-family: var(--so-text-h3-family);
@@ -190,7 +202,26 @@
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
+	/* When it happens: under the title, in the small style, in the quiet ink (never the only place a fact is said). */
+	.steps__timing {
+		color: var(--steps-quiet);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: 600;
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	/* What qualifies the whole sequence (who decides, what is not promised): in the ink under a hairline, close under the list. */
+	.steps__note {
+		max-width: var(--so-container-reading);
+		margin-block-start: calc(var(--so-space-xl) - var(--so-space-2xl));
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 1px solid currentColor;
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
 	.steps__text {
+		margin-block-start: calc(var(--so-space-xs) / 2);
 		max-width: 32em;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -208,14 +239,24 @@
 
 	/* In a row: the stages stand side by side, each hung from an ink rule of its own, the numeral above its title. */
 	@media (min-width: 768px) {
+		.steps__inner {
+			gap: var(--so-space-2xl);
+		}
+		.steps__marker {
+			font-size: calc(var(--so-text-h3-size) * 1.25);
+		}
 		:where(.steps--layout-default) .steps__list {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			gap: var(--so-space-2xl) var(--so-grid-gutter);
 			border-block-start: 0;
 		}
+		:where(.steps--layout-default) :is(.steps__list--n3, .steps__list--n5) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 		:where(.steps--layout-default) .steps__step {
 			grid-template-columns: minmax(0, 1fr);
 			align-content: start;
+			row-gap: var(--so-space-xs);
 			padding-block: var(--so-space-lg) 0;
 			border-block-start: 1px solid currentColor;
 			border-block-end: 0;
@@ -225,7 +266,21 @@
 		:where(.steps--layout-default) .steps__list {
 			grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
 		}
-
+		/* No stage is left alone on a row: three and five stand three across, six three over three, and four stand four
+		   across (two by two below). Five stand five across from 1240px, where each keeps 13rem. */
+		:where(.steps--layout-default) :is(.steps__list--n3, .steps__list--n5, .steps__list--n6) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.steps--layout-default) .steps__list--n4 {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+	@media (min-width: 1240px) {
+		:where(.steps--layout-default) .steps__list--n5 {
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+		}
+	}
+	@media (min-width: 1024px) {
 		/* Beside the heading: the heading in a rail at the start, the ruled ledger across the rest. */
 		:where(.steps--layout-split) .steps__inner {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -242,7 +297,7 @@
 			grid-column: 6 / -1;
 		}
 		:where(.steps--layout-split) .steps__step {
-			grid-template-columns: 4.5rem minmax(0, 1fr);
+			grid-template-columns: 3rem minmax(0, 1fr);
 		}
 	}
 	/* Plain: the rows without their numeral column, at every width and in either layout. */

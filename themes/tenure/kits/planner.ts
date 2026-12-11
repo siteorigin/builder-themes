@@ -124,7 +124,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
             lead: '',
             items: [
               { value: '1', unit: 'planner', label: 'by name, from the first meeting to every review', context: '', link: collectionLink('people'), linkLabel: 'Our planners' },
-              { value: '2', unit: 'meetings', label: 'before we recommend anything at all', context: '', link: pageLink('approach'), linkLabel: 'How we work' },
+              { value: '2', unit: 'meetings', label: 'from the first conversation to your written plan', context: '', link: pageLink('approach'), linkLabel: 'How we work' },
               { value: '5', unit: 'portfolios', label: 'chosen by the risk you can live with', context: '', link: pageLink('investments'), linkLabel: 'How we invest' },
               { value: '0', unit: 'commission', label: 'we are paid by you, at a fee agreed in writing first', context: '', link: pageLink('fees'), linkLabel: 'How we are paid' }
             ],
@@ -165,7 +165,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
           SERVICE_FIELDS,
           'asc'
         );
-        const cycle = b.place('content.cycle', { actionLabel: 'How we work', actionLink: pageLink('approach') }, muted);
+        const cycle = b.place('content.cycle', { lead: 'The first conversation carries no charge, and nothing is done until you say so. Once the plan is in place we come back to it every year, so it keeps fitting the life it is for.', actionLabel: 'How we work, from the first meeting', actionLink: pageLink('approach') }, muted);
         const insights = b.place(
           'blog.posts',
           { eyebrow: 'Insights', heading: 'Plain answers to the questions people ask first', lead: '', collection: '@collection:insights', count: 3, showExcerpt: true, showReadMore: false },
@@ -187,22 +187,32 @@ export const PLANNER_KIT: SiteKit = siteKit(
         return [hero, figures, people, services, independent, cycle, insights, begin];
       }),
 
-      kitPage({ key: 'approach', title: 'How we work', route: '/approach/', description: 'How {siteName} works: two meetings before any recommendation, a written plan, and a review at least once a year.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'How we work', heading: 'Slowly at first, then for as long as you need us', lead: 'Good advice starts with listening. Before we recommend anything we meet twice, and we write down what we heard so you can correct it.' }),
+      kitPage({ key: 'approach', title: 'How we work', route: '/approach/', description: 'How {siteName} works: a first conversation with no charge, a written plan at the second meeting, and a review at least once a year.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'How we work', heading: 'Slowly at first, then for as long as you need us', lead: 'Good advice starts with listening. We write down what we heard so you can correct it, and we present our recommendation at the second meeting.' }),
         b.place('content.steps', {
-          eyebrow: 'The first meetings',
-          heading: 'What happens before you commit to anything',
-          lead: '',
+          eyebrow: 'Getting started',
+          heading: 'From the first conversation to putting your plan in place',
+          lead: 'Four stages, and the first conversation is free. We present a written recommendation at the second meeting, and nothing is done until you say so.',
           steps: [
-            { title: 'A first conversation', description: 'An hour, at our office or by video, with no charge. We ask what matters to you and explain how we work and how we are paid.' },
-            { title: 'Gathering the details', description: 'If you go ahead, we collect your pensions, savings, policies and plans, and draw them together in one place for the first time.' },
-            { title: 'Your plan, in writing', description: 'We present a written plan with the reasoning behind every recommendation, and the fee for putting it in place.' },
-            { title: 'Putting it in place', description: 'Only when you are ready. We do the paperwork and tell you as each step is done.' }
+            { title: 'A first conversation', timing: 'The first meeting', description: 'An hour, at our office or by video, with no charge. We ask what matters to you and explain how we work and how we are paid.' },
+            { title: 'Gathering the details', timing: 'If you ask us to prepare a plan', description: 'We collect your pensions, savings, policies and plans, and draw them together in one place for the first time.' },
+            { title: 'Your plan, in writing', timing: 'The second meeting', description: 'We present a written plan with the reasoning behind every recommendation, and the fee for putting it in place.' },
+            { title: 'Putting it in place', timing: 'When you say you are ready', description: 'We do the paperwork and tell you as each step is done.' }
           ],
           actionLabel: '',
           actionLink: null
         }),
-        b.place('content.cycle', {}, muted),
+        b.place('content.cycle', {
+          eyebrow: 'After that',
+          heading: 'A review every year, and when life changes',
+          lead: 'Once the plan is in place we come back to it, so it keeps fitting the life it is for.',
+          stages: [
+            { title: 'Review', timing: 'At least once a year', description: 'We meet to see what has changed in your life, your finances and the world.' },
+            { title: 'Adjust', timing: 'Where something has changed', description: 'We change the plan where it needs changing, in writing, with the reasons.' },
+            { title: 'Put it in place', timing: 'Once you agree', description: 'We arrange any change and tell you as each part is done.' }
+          ],
+          returnLabel: 'Then we meet again at the next review'
+        }, muted),
         b.place('faq.list', {
           eyebrow: 'Questions',
           heading: 'What people ask before they begin',
@@ -236,11 +246,10 @@ export const PLANNER_KIT: SiteKit = siteKit(
           b.place('content.cycle', {
             eyebrow: 'Reviews',
             heading: 'How your portfolio is looked after',
-            lead: '',
+            lead: 'Chosen with your plan and placed when you are ready, the portfolio is then looked after on a steady rhythm.',
             stages: [
-              { title: 'Choose', timing: 'With your plan', description: 'We agree the portfolio and the level of risk, and write down why.' },
-              { title: 'Invest', timing: 'When you are ready', description: 'We place the money and confirm every holding to you in writing.' },
               { title: 'Rebalance', timing: 'Twice a year', description: 'We bring the mix back to where it should be when markets have moved it.' },
+              { title: 'Report', timing: 'Every six months', description: 'A written report on how the portfolio has done, what it cost and what we changed.' },
               { title: 'Review', timing: 'Every year', description: 'We meet to check the portfolio still matches the plan and the life it is for.' }
             ],
             returnLabel: 'Then the cycle begins again'
