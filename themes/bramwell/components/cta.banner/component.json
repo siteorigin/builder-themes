@@ -249,7 +249,7 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight",
-				"gap"
+				"rowGap"
 			]
 		},
 		"content": {

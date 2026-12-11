@@ -898,7 +898,10 @@
 			padding-block: 0 var(--so-space-lg);
 			padding-inline: var(--so-container-gutter);
 			border-block-end: 1px solid var(--header-hair);
-			box-shadow: var(--so-shadow-md);
+			/* The open menu dims the page under it, so its action never reads as one with the page's own; the clip keeps
+			   the shade off the bar above. */
+			box-shadow: var(--so-shadow-md), 0 0 0 100vmax color-mix(in srgb, var(--so-color-inverse) 45%, transparent);
+			clip-path: inset(0 -100vmax -100vmax -100vmax);
 		}
 		.so-header__inner,
 		.so-header__nav {

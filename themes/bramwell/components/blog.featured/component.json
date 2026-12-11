@@ -2,7 +2,7 @@
 	"componentId": "blog.featured",
 	"contractVersion": 1,
 	"name": "Featured post",
-	"description": "The newest entry of a collection (the blog unless you choose another), shown large from an ink rule: its featured image, category, title, date, author and excerpt, filled in automatically. Choose a category or tag to feature the newest of those, or pin one entry to lead with it whatever its date. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
+	"description": "The newest entry of a collection (the blog unless you choose another), shown large from an ink rule: its featured image, category, title, date, author and excerpt, filled in automatically. Choose a category or tag to feature the newest of those, or pin one entry to lead with it whatever its date. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”. While it has no entry to show, the whole section is left out of the page.",
 	"category": "content",
 	"tags": [
 		"blog",

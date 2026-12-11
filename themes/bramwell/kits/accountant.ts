@@ -14,7 +14,7 @@
  *   /contact/             Contact             static page (`contact`), the consultation request form
  *   /privacy/             Privacy             static page (`privacy`), footer only
  *
- * Links to each route: the header menu (Services, Who we help, Getting started, Team, FAQs, Contact) and its action
+ * Links to each route: the header menu (Services, Who we help, Getting started, Team, FAQs) and its action
  * button (Contact); the footer (the same, plus Privacy). Home links to Services (hero, service list), to the three
  * Who we help anchors (client-type routes), to Getting started (onboarding), to Team and FAQs, and to Contact (hero,
  * closing banner). Every service page links back to Contact and across to its siblings.
@@ -70,9 +70,9 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
     id: 'accountant',
     name: 'Accountant',
     description:
-      'An accountant’s site: a service-led home page, services as a collection with their own pages, client-type routes, a three-stage onboarding, the team, FAQs and a consultation request form. Connect a form handler before publishing.',
+      'For accountants and bookkeepers who serve freelancers and small businesses: leads with a service-led hero and a services index, with services as a collection, routes by kind of client, a three-stage onboarding, the team, FAQs and a consultation request form.',
     siteTypes: ['business'],
-    tags: ['accountant', 'bookkeeping', 'tax-services'],
+    tags: ['accountant', 'accounting firm', 'bookkeeping', 'bookkeeper', 'tax returns', 'payroll', 'small business', 'professional services'],
     siteDescription: '{siteName} provides bookkeeping, payroll, year-end accounts and tax returns for independent and owner-managed businesses.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} provides bookkeeping, payroll, year-end accounts and tax returns for independent and owner-managed businesses.' }, (b) => [
@@ -107,7 +107,8 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
             { pageLink: clientLink('owner-managed'), title: 'Owner-managed businesses with staff', description: 'Monthly books, payroll, year-end accounts and a regular look at the numbers.', meta: 'Bookkeeping, payroll, accounts, reports' },
             { pageLink: clientLink('new-businesses'), title: 'New and first-year businesses', description: 'Setting up your records properly from the start, and knowing what the first year asks of you.', meta: 'Set-up, bookkeeping, first accounts' }
           ]
-        }, { variant: { layout: 'two-columns' } }),
+          // Three kinds of client: ruled rows beside the heading, so no column is left with an empty cell.
+        }),
         b.place('content.steps', {
           eyebrow: 'Getting started',
           heading: 'Three stages from first call to a regular routine',
@@ -154,9 +155,9 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
           ],
           points: [{ text: 'Regular bookkeeping, monthly or quarterly' }, { text: 'Tax return prepared and filed on your behalf' }, { text: 'A clear picture of what the business has earned' }],
           image: sampleImage('home-study'),
-          actionLabel: 'Request a consultation',
-          actionLink: pageLink('contact'),
-          linkLabel: ''
+          actionLabel: '',
+          linkLabel: 'What each service covers',
+          link: collectionLink('services')
         }, { anchor: 'freelancers', variant: { layout: 'media-end' } }),
         b.place('content.media', {
           eyebrow: 'Owner-managed businesses with staff',
@@ -167,9 +168,9 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
           ],
           points: [{ text: 'Monthly bookkeeping and payroll' }, { text: 'Year-end accounts and tax returns' }, { text: 'A regular, plain-language report on the numbers' }],
           image: sampleImage('working-hands'),
-          actionLabel: 'Request a consultation',
-          actionLink: pageLink('contact'),
-          linkLabel: ''
+          actionLabel: '',
+          linkLabel: 'What each service covers',
+          link: collectionLink('services')
         }, { anchor: 'owner-managed', variant: { tone: 'muted' } }),
         b.place('content.media', {
           eyebrow: 'New and first-year businesses',
@@ -181,7 +182,8 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
           points: [{ text: 'Choosing and setting up accounting software' }, { text: 'A routine you can keep to' }, { text: 'First-year bookkeeping and accounts' }],
           image: sampleImage('ledger-desk'),
           actionLabel: '',
-          linkLabel: ''
+          linkLabel: 'What each service covers',
+          link: collectionLink('services')
         }, { anchor: 'new-businesses', variant: { layout: 'media-end' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Not sure which one you are?', lead: 'Tell us how the business works now and we will say which kind of help fits.', primaryLabel: 'Request a consultation', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
@@ -342,7 +344,7 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
           hasBody: true,
           pageSize: 24,
           fields: SERVICE_FIELDS as never,
-          description: 'Bookkeeping, annual accounts and tax returns, payroll, and management reports from Clearbrook Accounting.'
+          description: 'Bookkeeping, annual accounts and tax returns, payroll, and management reports from {siteName}.'
         },
         entryLayout: 'accountant-service-entry',
         archiveLayout: 'accountant-service-archive',
@@ -460,8 +462,7 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
           { label: 'Who we help', link: pageLink('who-we-help') },
           { label: 'Getting started', link: pageLink('getting-started') },
           { label: 'Team', link: pageLink('team') },
-          { label: 'FAQs', link: pageLink('faqs') },
-          { label: 'Contact', link: pageLink('contact') }
+          { label: 'FAQs', link: pageLink('faqs') }
         ],
         ctaLabel: 'Request a consultation',
         ctaLink: pageLink('contact')

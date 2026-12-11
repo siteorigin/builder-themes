@@ -16,7 +16,7 @@
  *   /privacy/                  page `privacy`        a short notice for what the forms collect (footer only)
  *
  * Linked from: the header menu (For employers, For candidates, Specialisms, Opportunities, About) and its action
- * button (Register a vacancy: the employers form); the footer (everything above, grouped by audience); Home.
+ * button (Get in touch: the contact page with both forms); the footer (everything above, grouped by audience); Home.
  *
  * The decision on the enquiry forms: two distinct forms, not one form with an "I am..." select. An employer's
  * vacancy and a candidate's details ask for different things, are read by different people and must be told apart
@@ -29,10 +29,10 @@
  * Spelling is British: the business is a UK-flavoured recruitment firm.
  */
 import type { SiteKit } from '@catalogue/content';
+import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 
 const SPECIALISMS = '@collection:specialisms';
-const OPPORTUNITIES = '@collection:opportunities';
 
 const EMAIL = 'talent@example.com';
 const PHONE = '+44 20 7946 0100';
@@ -49,15 +49,33 @@ const CANDIDATES_ROUTE = { ...pageLink('contact'), anchor: 'candidates' };
 /** A form field's choices, each with the ID the form wants. */
 const choices = (...labels: string[]) => labels.map((label, i) => ({ id: `choice-${i + 1}`, label, value: label.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') }));
 
+/**
+ * The open roles, newest first: a services index connected to the Opportunities collection and filtered on its status,
+ * so a role leaves every list the moment it is marked closed, and the section leaves the page while none is open.
+ */
+function openRoles(b: ContentBuilder, intro: Record<string, string>, limit: number): string {
+  const id = b.place('features.grid', { ...intro, hideEmpty: true }, { variant: { layout: 'index' } });
+  Object.assign(b.nodes[id], {
+    listSources: {
+      items: {
+        query: { collectionId: 'opportunities', where: [{ field: 'field.status', op: 'eq', value: 'open' }], sort: [{ field: 'publishedAt', direction: 'desc' }], limit },
+        fields: { title: 'title', tag: 'categories', description: 'excerpt', link: 'entryLink' }
+      }
+    }
+  });
+  return id;
+}
+
 const SECTORS = ['Finance and operations', 'Technology', 'Engineering', 'Healthcare administration'];
 
 export const RECRUITMENT_KIT: SiteKit = siteKit(
   {
     id: 'recruitment',
     name: 'Recruitment',
-    description: 'A recruitment firm with a route for employers and a route for candidates: sectors, an employer process, a maintained list of open roles that hides its apply action when a role closes, a team and two separate enquiry forms.',
+    description:
+      'For recruitment agencies with two audiences: leads with separate routes for employers and candidates, with specialisms and job listings as collections (a closed role drops out of every list), an employer process, the consultants and separate vacancy and candidate forms.',
     siteTypes: ['business'],
-    tags: ['recruitment', 'careers', 'staffing'],
+    tags: ['recruitment agency', 'recruiter', 'staffing agency', 'job listings', 'vacancies', 'jobs', 'careers', 'hiring'],
     siteDescription: '{siteName} is a specialist recruitment firm for finance and operations, technology, engineering and healthcare administration roles.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} recruits for finance and operations, technology, engineering and healthcare administration. Employers register a vacancy; candidates send their details.' }, (b) => [
@@ -111,23 +129,11 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'inverse' } }
         ),
-        b.place(
-          'blog.posts',
-          {
-            eyebrow: 'Opportunities',
-            heading: 'Roles we are recruiting for now',
-            lead: 'A few of the roles on our desks. Each says where it is, how it is worked and how to apply.',
-            collection: OPPORTUNITIES,
-            count: 4,
-            showDate: false,
-            showAuthor: false,
-            showCategories: true,
-            showExcerpt: true,
-            showReadMore: true,
-            readMoreLabel: 'See the role'
-          },
-          { variant: { layout: 'text' } }
-        ),
+        openRoles(b, {
+          eyebrow: 'Opportunities',
+          heading: 'Roles we are recruiting for now',
+          lead: 'A few of the roles on our desks. Each says where it is, how it is worked and how to apply.'
+        }, 4),
         b.place(
           'team.grid',
           {
@@ -140,16 +146,14 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
                 name: 'Anita Sharma',
                 role: 'Managing consultant',
                 specialism: 'Finance and operations, healthcare administration',
-                bio: 'Anita leads the finance and operations desk and the healthcare administration work.',
-                link: pageLink('about')
+                bio: 'Anita leads the finance and operations desk and the healthcare administration work.'
               },
               {
                 portrait: sampleImage('p-yusuf-kaya', 'Yusuf Kaya'),
                 name: 'Yusuf Kaya',
                 role: 'Senior consultant',
                 specialism: 'Technology, engineering',
-                bio: 'Yusuf recruits for technology teams and for engineering and operations roles.',
-                link: pageLink('about')
+                bio: 'Yusuf recruits for technology teams and for engineering and operations roles.'
               }
             ]
           },
@@ -225,7 +229,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
         b.place(
           'cta.banner',
           {
-            note: 'We reply by email.',
+            note: '',
             eyebrow: 'Start here',
             heading: 'Register a vacancy',
             lead: 'Tell us about the role. A consultant reads every vacancy and replies by email.',
@@ -260,22 +264,11 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'muted' } }
         ),
-        b.place(
-          'blog.posts',
-          {
-            eyebrow: 'Opportunities',
-            heading: 'Roles open now',
-            lead: 'Each role names where it is, how it is worked and how to apply. A closed role stays on its page and takes no more applications.',
-            collection: OPPORTUNITIES,
-            count: 5,
-            showDate: false,
-            showAuthor: false,
-            showCategories: true,
-            showReadMore: true,
-            readMoreLabel: 'See the role'
-          },
-          { variant: { layout: 'text' } }
-        ),
+        openRoles(b, {
+          eyebrow: 'Opportunities',
+          heading: 'Roles open now',
+          lead: 'Each role names where it is, how it is worked and how to apply. A role leaves this list when it closes.'
+        }, 6),
         b.place('faq.list', {
           eyebrow: 'Questions',
           heading: 'What candidates ask before they get in touch',
@@ -290,7 +283,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
         b.place(
           'cta.banner',
           {
-            note: 'We reply by email.',
+            note: '',
             eyebrow: 'Not seeing the right role?',
             heading: 'Send your details',
             lead: 'Tell us what you are looking for. A consultant reads it and replies by email.',
@@ -337,16 +330,14 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
                 name: 'Anita Sharma',
                 role: 'Managing consultant',
                 specialism: 'Finance and operations, healthcare administration',
-                bio: 'Anita leads the finance and operations desk and the healthcare administration work. She recruits for finance teams, practice and clinic management and the roles that keep both running.',
-                link: EMPLOYERS_ROUTE
+                bio: 'Anita leads the finance and operations desk and the healthcare administration work. She recruits for finance teams, practice and clinic management and the roles that keep both running.'
               },
               {
                 portrait: sampleImage('p-yusuf-kaya', 'Yusuf Kaya'),
                 name: 'Yusuf Kaya',
                 role: 'Senior consultant',
                 specialism: 'Technology, engineering',
-                bio: 'Yusuf recruits for software, platform and data teams, and for engineering and operations roles in manufacturing and utilities.',
-                link: EMPLOYERS_ROUTE
+                bio: 'Yusuf recruits for software, platform and data teams, and for engineering and operations roles in manufacturing and utilities.'
               }
             ]
           },
@@ -355,7 +346,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
         b.place(
           'cta.banner',
           {
-            note: 'We reply by email.',
+            note: '',
             eyebrow: 'Contact',
             heading: 'Talk to the person who would take your brief',
             lead: 'Employers register a vacancy; candidates send their details. A consultant reads it and replies by email.',
@@ -459,7 +450,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
           body: [
             'The vacancy form collects your name, work email, company and the details of the role. The candidate form collects your name, email, your last role, what you are looking for and, if you give them, a phone number and a link to a profile.',
             'We use these details to reply to you and to consider you for roles, or to take a vacancy forward. We introduce a candidate to an employer only with the candidate’s agreement.',
-            'This page is a starting point. Replace it with the firm’s own privacy notice, including who is responsible for the data, how long it is kept and how to ask for it to be changed or deleted.'
+            'To ask what we hold about you, or to have it corrected or removed, email us at the address on the contact page.'
           ]
         })
       ])
@@ -472,7 +463,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
           singularName: 'Specialism',
           route: '/specialisms/',
           kind: 'structured',
-          description: 'The four sectors Bridgefield Talent recruits in: finance and operations, technology, engineering and healthcare administration.',
+          description: 'The four sectors {siteName} recruits in: finance and operations, technology, engineering and healthcare administration.',
           fields: {
             roles: { type: 'string', label: 'Typical roles', default: '' },
             contracts: { type: 'string', label: 'Hiring types', default: '' }
@@ -574,7 +565,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
           singularName: 'Opportunity',
           route: '/opportunities/',
           kind: 'structured',
-          description: 'Roles Bridgefield Talent is recruiting for: where each is, how it is worked and how to apply.',
+          description: 'Roles {siteName} is recruiting for: where each is, how it is worked and how to apply.',
           taxonomies: {
             categories: {
               label: 'Sector',
@@ -760,8 +751,9 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
           { label: 'Opportunities', link: collectionLink('opportunities') },
           { label: 'About', link: pageLink('about') }
         ],
-        ctaLabel: 'Register a vacancy',
-        ctaLink: EMPLOYERS_ROUTE
+        // Both audiences read every page, so the header's one action is the contact page, which holds both forms.
+        ctaLabel: 'Get in touch',
+        ctaLink: pageLink('contact')
       })
     ],
     footer: (b) => [

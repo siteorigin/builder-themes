@@ -7,7 +7,7 @@
  */
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, type ContentBuilder } from '@catalogue/content-dsl';
-import { entryLayout } from './entry';
+import { archiveLayout, entryLayout } from './entry';
 import type { CollectionLayout, PackNode } from '@catalogue/content';
 
 export { EYEBROW_MARK } from './entry';
@@ -26,13 +26,6 @@ const page = (extra: Record<string, unknown> = {}) => ({
   marginInline: 'auto',
   ...extra
 });
-
-/** A heading or line of text whose words are a link (the builder's text helper takes no link of its own). */
-function linkedText(b: ContentBuilder, id: string, tag: 'h2' | 'h3' | 'p' | 'span', text: string | Record<string, unknown>, link: Record<string, unknown>, opts: Record<string, unknown> = {}): string {
-  b.text(id, tag, text as never, opts as never);
-  (b.nodes as Record<string, unknown>)[id] = { ...(b.nodes[id] as object), link };
-  return id;
-}
 
 /** The loop an index repeats over: one article per entry the page lists. */
 function archiveLoop(b: ContentBuilder, name: string, card: string): string {
@@ -154,47 +147,34 @@ export function articleEntryLayout(o: {
   });
 }
 
-/** The index of a structured collection of services or practice areas: ruled rows, the title beside its words and facts. */
-export function recordArchiveLayout(o: { id: string; name: string; description: string; facts: EntryFact[] }): CollectionLayout {
-  return collectionLayout(
-    { id: o.id, name: o.name, description: o.description, tags: ['index', 'services', 'practice areas', 'list'], target: 'archive', kind: 'structured' },
-    (b) => {
-      const facts = o.facts.map((f, i) =>
-        b.el(`fact-${i}`, 'div', { name: f.label, when: { $item: `field.${f.field}` }, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.sm'), textStyle: tok('text.small'), color: tok('color.muted') } } }, [
-          b.text(`fact-${i}-label`, 'dt', f.label, { name: `${f.label} label`, styles: { fontWeight: '600', color: tok('color.text') } }),
-          b.text(`fact-${i}-value`, 'dd', { $item: `field.${f.field}` }, { name: f.label, styles: { marginInline: '0' } })
-        ])
-      );
-      const words = b.el('words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.sm'), flexGrow: 1, minWidth: '0' } } }, [
-        b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' } }),
-        b.el('facts', 'dl', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.2xs'), marginBlock: '0' } } }, facts),
-        b.link('more', { $item: 'entryLink' }, 'Read more', 'link', { name: 'Read more' })
-      ]);
-      const title = linkedText(b, 'title', 'h2', { $item: 'title' }, { $item: 'entryLink' }, {
-        name: 'Title',
-        styles: {
-          base: { textStyle: tok('text.h3'), width: '38%', flexShrink: 0, minWidth: '0' },
-          tablet: { width: 'fill' },
-          phone: { width: 'fill' }
-        }
-      });
-      const card = b.el(
-        'entry',
-        'article',
-        {
-          name: 'Entry',
-          styles: {
-            base: { layout: 'row', align: 'start', gap: tok('space.xl'), paddingBlock: tok('space.lg'), borderBlockStart: tok('border.default') },
-            tablet: { layout: 'stack', gap: tok('space.sm') },
-            phone: { layout: 'stack', gap: tok('space.sm') }
-          }
-        },
-        [title, words]
-      );
-      const list = b.el('entries', 'div', { name: 'Entries list', styles: { base: page({ gap: '0' }) } }, [archiveLoop(b, 'Entries on this page', card)]);
-      return [b.el('index', 'section', { name: 'Entries', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [list])];
-    }
-  );
+/**
+ * The index of a structured collection of services or practice areas, in the theme's one index grammar (./entry.ts):
+ * the title beside its summary and facts, the whole row one link, then the closing band.
+ */
+export function recordArchiveLayout(o: { id: string; name: string; description: string; facts: EntryFact[]; cue: string; close: Close }): CollectionLayout {
+  return archiveLayout({
+    id: o.id,
+    name: o.name,
+    description: o.description,
+    tags: ['index', 'services', 'practice areas', 'list'],
+    // Each fact is its label over its value, so a long value never moves its label onto a line of its own.
+    words: (b) => [
+      b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body') } }),
+      b.el(
+        'facts',
+        'dl',
+        { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.xs'), marginBlock: '0' } } },
+        o.facts.map((f, i) =>
+          b.el(`fact-${i}`, 'div', { name: f.label, when: { $item: `field.${f.field}` }, styles: { base: { layout: 'stack', gap: '0', textStyle: tok('text.small'), color: tok('color.muted') } } }, [
+            b.text(`fact-${i}-label`, 'dt', f.label, { name: `${f.label} label`, styles: { fontWeight: '600', color: tok('color.text') } }),
+            b.text(`fact-${i}-value`, 'dd', { $item: `field.${f.field}` }, { name: f.label, styles: { marginInline: '0' } })
+          ])
+        )
+      )
+    ],
+    cue: o.cue,
+    close: { heading: o.close.heading, lead: o.close.lead, primaryLabel: o.close.label, primaryLink: CONTACT }
+  });
 }
 
 /** The index of a people collection: a grid of portraits with the name, role and a line about each person. */
@@ -238,36 +218,24 @@ export function peopleArchiveLayout(o: { id: string; name: string; description: 
   );
 }
 
-/** The index of an editorial collection: ruled rows with the category, the title as a link, the date and the lead. */
-export function articleArchiveLayout(o: { id: string; name: string; description: string }): CollectionLayout {
-  return collectionLayout(
-    { id: o.id, name: o.name, description: o.description, tags: ['index', 'articles', 'insights', 'resources', 'list'], target: 'archive', kind: 'editorial' },
-    (b) => {
-      const meta = b.el('meta', 'p', { name: 'Category and date', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.2xs'), textStyle: tok('text.small'), color: tok('color.muted'), width: '24%', flexShrink: 0 }, tablet: { width: 'fill' }, phone: { width: 'fill' } } }, [
-        b.text('category', 'span', { $item: 'categories' }, { name: 'Category', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+/** The index of an editorial collection, in the theme's one index grammar: the title with its category and date, the lead beside it, then the closing band. */
+export function articleArchiveLayout(o: { id: string; name: string; description: string; cue: string; close: Close }): CollectionLayout {
+  return archiveLayout({
+    id: o.id,
+    name: o.name,
+    description: o.description,
+    tags: ['index', 'articles', 'insights', 'resources', 'list'],
+    kind: 'editorial',
+    meta: (b) => [
+      b.el('meta', 'p', { name: 'Category and date', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.sm'), textStyle: tok('text.small'), color: tok('color.muted') } } }, [
+        b.text('category', 'span', { $item: 'categories' }, { name: 'Category', when: { $item: 'categories' }, styles: { color: tok('color.brand'), fontWeight: '600' } }),
         b.text('date', 'span', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' } })
-      ]);
-      const words = b.el('words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.sm'), flexGrow: 1, minWidth: '0' } } }, [
-        linkedText(b, 'title', 'h2', { $item: 'title' }, { $item: 'entryLink' }, { name: 'Title', styles: { textStyle: tok('text.h3') } }),
-        b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' } })
-      ]);
-      const card = b.el(
-        'entry',
-        'article',
-        {
-          name: 'Entry',
-          styles: {
-            base: { layout: 'row', align: 'start', gap: tok('space.xl'), paddingBlock: tok('space.lg'), borderBlockStart: tok('border.default') },
-            tablet: { layout: 'stack', gap: tok('space.sm') },
-            phone: { layout: 'stack', gap: tok('space.sm') }
-          }
-        },
-        [meta, words]
-      );
-      const list = b.el('entries', 'div', { name: 'Entries list', styles: { base: page({ gap: '0' }) } }, [archiveLoop(b, 'Entries on this page', card)]);
-      return [b.el('index', 'section', { name: 'Entries', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [list])];
-    }
-  );
+      ])
+    ],
+    words: (b) => [b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body') } })],
+    cue: o.cue,
+    close: { heading: o.close.heading, lead: o.close.lead, primaryLabel: o.close.label, primaryLink: CONTACT }
+  });
 }
 
 /* ---------------------------------------------------------------------------------------------------------------- */
@@ -295,8 +263,10 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
   recordArchiveLayout({
     id: 'law-firm-practice-archive',
     name: 'Law firm: practice areas index',
-    description: 'Practice areas as ruled rows: the name as a link beside a summary and who the firm acts for.',
-    facts: [{ field: 'forWhom', label: 'Who we act for' }]
+    description: 'Practice areas as ruled rows that open each area: the name beside a summary and who the firm acts for, then a closing band to contact the firm.',
+    facts: [{ field: 'forWhom', label: 'Who we act for' }],
+    cue: 'See the practice area →',
+    close: { heading: 'Not sure which area your matter falls under?', lead: 'Describe it in general terms. The firm replies by email and says plainly whether it can act, and who would handle it.', label: 'Contact the firm' }
   }),
   personEntryLayout({
     id: 'law-firm-person-entry',
@@ -333,6 +303,8 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
   articleArchiveLayout({
     id: 'law-firm-insight-archive',
     name: 'Law firm: insights index',
-    description: 'Articles as ruled rows: category and date beside the title and its lead.'
+    description: 'Articles as ruled rows that open each article: the title with its category and date beside its lead, then a closing band to contact the firm.',
+    cue: 'Read the article →',
+    close: { heading: 'Questions about your own situation?', lead: 'An article can only explain the general position. Tell the firm what has happened and it will say whether it can help.', label: 'Contact the firm' }
   })
 ];

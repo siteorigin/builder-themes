@@ -2,7 +2,7 @@
 	"componentId": "blog.posts",
 	"contractVersion": 1,
 	"name": "Posts",
-	"description": "The newest entries of a collection (the blog unless you choose another), filled in automatically, as an editorial index: Standard (ruled rows with date and author in a narrow column and an optional 3:2 picture), Image left, Image right, Alternating, Grid, Masonry, Featured first or Text only. Each entry shows its title (its link) and, as you choose, its featured image, categories, date, author, excerpt and a Read more cue. Choose a category or tag, and how many to show. Use for a “Latest articles” strip, a list of recent posts, a blog index or “Related posts”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”.",
+	"description": "The newest entries of a collection (the blog unless you choose another), filled in automatically, as an editorial index: Standard (ruled rows with date and author in a narrow column and an optional 3:2 picture), Image left, Image right, Alternating, Grid, Masonry, Featured first or Text only. Each entry shows its title (its link) and, as you choose, its featured image, categories, date, author, excerpt and a Read more cue. Choose a category or tag, and how many to show. Use for a “Latest articles” strip, a list of recent posts, a blog index or “Related posts”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related posts”. While it has no entries to show, the whole section is left out of the page.",
 	"category": "content",
 	"tags": [
 		"blog",

@@ -15,7 +15,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'paper',
     name: 'Paper',
-    description: 'Warm paper canvas, navy ink and a deep green action colour with a muted gold mark: the theme as designed.',
+    description: 'Light and warm: a cream paper canvas, navy ink, a deep green action colour and a muted gold mark, with DM Sans sans-serif headings; the theme as designed.',
     tags: ['warm', 'green', 'navy', 'default'],
     tokens: {
       'color.background': '#F7F4EE',
@@ -33,7 +33,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'slate',
     name: 'Slate',
-    description: 'A cool near-white canvas, deep navy ink and a steel-blue action colour: crisp, technical and calm.',
+    description: 'Light and cool: a blue-grey near-white canvas, deep navy ink and a steel-blue action colour, with the same DM Sans sans-serif headings; crisp and technical.',
     tags: ['cool', 'blue', 'navy', 'technical'],
     tokens: {
       'color.background': '#F5F8FB',
@@ -51,7 +51,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'charcoal',
     name: 'Charcoal',
-    description: 'A pale stone canvas with white cards, charcoal ink and a restrained dark-neutral action colour: formal and quiet, with the gold kept for small marks.',
+    description: 'Light and neutral: a pale stone-grey canvas with white cards, charcoal ink and a near-monochrome dark grey action colour, with the same DM Sans sans-serif headings; formal and quiet.',
     tags: ['neutral', 'charcoal', 'formal', 'monochrome'],
     tokens: {
       // A neutral stone canvas under white cards and panels (a card reads as a card, not white on white), warmer than

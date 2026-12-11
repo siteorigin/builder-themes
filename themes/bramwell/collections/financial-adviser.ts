@@ -35,8 +35,10 @@ export const FINANCIAL_ADVISER_COLLECTION_LAYOUTS: CollectionLayout[] = [
   recordArchiveLayout({
     id: 'financial-adviser-service-archive',
     name: 'Financial adviser: services index',
-    description: 'Services as ruled rows: the name as a link beside a summary and who it suits.',
-    facts: [{ field: 'suitedTo', label: 'Who it suits' }]
+    description: 'Services as ruled rows that open each service: the name beside a summary and who it suits, then a closing band to arrange an introduction.',
+    facts: [{ field: 'suitedTo', label: 'Who it suits' }],
+    cue: 'See the service →',
+    close: CLOSE
   }),
   articleEntryLayout({
     id: 'financial-adviser-resource-entry',
@@ -51,6 +53,8 @@ export const FINANCIAL_ADVISER_COLLECTION_LAYOUTS: CollectionLayout[] = [
   articleArchiveLayout({
     id: 'financial-adviser-resource-archive',
     name: 'Financial adviser: resources index',
-    description: 'Resources as ruled rows: category and date beside the title and its lead.'
+    description: 'Resources as ruled rows that open each guide: the title with its topic and date beside its lead, then a closing band to arrange an introduction.',
+    cue: 'Read the guide →',
+    close: CLOSE
   })
 ];

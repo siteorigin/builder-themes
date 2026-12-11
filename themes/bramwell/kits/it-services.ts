@@ -46,9 +46,10 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
   {
     id: 'it-services',
     name: 'IT services',
-    description: 'A managed IT and technology consulting firm: a business-problem opening, an index of services, the sectors it serves, how support works, project examples described without invented results, six questions and a quote request.',
+    description:
+      'For managed IT providers and technology consultancies serving small businesses: leads with a business-problem hero and a services index, with services and project examples as collections, the sectors served, a support page, FAQs and a quote request form.',
     siteTypes: ['business'],
-    tags: ['it-services', 'managed-services', 'technology-consulting'],
+    tags: ['it services', 'managed it', 'msp', 'it support', 'tech support', 'cloud migration', 'backup and recovery', 'technology consulting'],
     siteDescription: '{siteName} provides managed IT support, infrastructure and technology projects for small and mid-sized businesses.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} provides managed IT support, network and cloud projects and technology planning for growing businesses.' }, (b) => [
@@ -266,7 +267,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             note: NOTE,
             eyebrow: 'Start here',
             heading: 'Talk to us about what support you need',
-            lead: 'Tell us about the business and what is happening. We will reply by email.',
+            lead: 'Tell us about the business and what is happening.',
             primaryLabel: 'Discuss your business needs',
             primaryLink: CONTACT,
             secondaryLabel: ''
@@ -317,7 +318,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             note: NOTE,
             eyebrow: 'Contact',
             heading: 'Tell us what is happening',
-            lead: 'Describe the business and what you are dealing with. We will reply by email.',
+            lead: 'Describe the business and what you are dealing with.',
             primaryLabel: 'Discuss your business needs',
             primaryLink: CONTACT,
             secondaryLabel: ''
@@ -330,7 +331,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
         b.place('intro.page', {
           eyebrow: 'Contact',
           heading: 'Discuss your business needs',
-          lead: 'Tell us what is happening and which service you are interested in. We reply by email.'
+          lead: 'Tell us what is happening and which service you are interested in.'
         }),
         b.place('contact.form', {
           eyebrow: '',
@@ -369,7 +370,8 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
           heading: 'Details sent through the form',
           body: [
             'The quote form collects your name, work email, company, the service you are interested in and what is happening in your business. We use these details to reply to you and to prepare a proposal.',
-            'This page is a starting point. Replace it with the firm’s own privacy notice, including who is responsible for the data, how long it is kept and how to ask for it to be changed or deleted.'
+            'The form does not ask for passwords, network details or client records, and you should not send them. Please leave those out until we have spoken.',
+            'To ask what we hold about you, or to have it corrected or removed, email us at the address on the contact page.'
           ]
         })
       ])
@@ -382,7 +384,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
           singularName: 'Service',
           route: '/services/',
           kind: 'structured',
-          description: 'The five services Northpoint Technology provides: managed IT support, network and infrastructure, cloud migration, backup and recovery, and technology planning.',
+          description: 'The five services {siteName} provides: managed IT support, network and infrastructure, cloud migration, backup and recovery, and technology planning.',
           fields: {
             delivery: { type: 'string', label: 'How it is delivered', default: '' },
             suits: { type: 'string', label: 'Suits', default: '' },
@@ -495,7 +497,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
           singularName: 'Project',
           route: '/projects/',
           kind: 'structured',
-          description: 'Examples of the work Northpoint Technology does: the situation, the approach and what it changes.',
+          description: 'Examples of the work {siteName} does: the situation, the approach and what it changes.',
           taxonomies: {
             categories: {
               label: 'Sector',
@@ -606,7 +608,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
           { label: 'Services', link: SERVICES_INDEX, column: '1' },
           { label: 'Projects', link: collectionLink('projects'), column: '1' },
           { label: 'Industries', link: pageLink('industries'), column: '2' },
-          { label: 'Support approach', link: pageLink('support'), column: '2' },
+          { label: 'Support', link: pageLink('support'), column: '2' },
           { label: 'About', link: pageLink('about'), column: '3' },
           { label: 'Contact', link: CONTACT, column: '3' }
         ],

@@ -59,7 +59,8 @@ export const ACCOUNTANT_SERVICE_ARCHIVE = collectionLayout(
     kind: 'structured'
   },
   (b) => [
-    put(b, 'features.grid', { eyebrow: '', heading: '', lead: '' }, { variant: { layout: 'index' }, name: 'Services' }, { listSources: otherServices(false) }),
+    // No heading of its own under the page's h1 (the collection's name), so each row's title is an h2.
+    put(b, 'features.grid', { eyebrow: '', heading: '', lead: '', headingLevel: 'h1' }, { variant: { layout: 'index' }, name: 'Services' }, { listSources: otherServices(false) }),
     ENQUIRY(b, 'Not sure which you need?', 'Many clients start with one service and add others later. Tell us where you are now and we will suggest a sensible place to begin.')
   ]
 );

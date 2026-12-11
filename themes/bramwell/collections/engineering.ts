@@ -15,16 +15,13 @@
  * rows hung from one hairline, never cards.
  */
 import { tok } from '@catalogue/dsl';
-import { collectionLayout, pageLink } from '@catalogue/content-dsl';
-import { entryLayout } from './entry';
+import { pageLink } from '@catalogue/content-dsl';
+import { archiveLayout, entryLayout } from './entry';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
 
 
 type Styles = Record<string, unknown>;
-
-/** The page's content column, centred, as wide as the theme's content width. */
-const column = (extra: Styles = {}): Styles => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...extra });
 
 const field = (name: string) => ({ $entry: `field.${name}` });
 
@@ -32,33 +29,21 @@ const field = (name: string) => ({ $entry: `field.${name}` });
 const quoteAction = (b: ContentBuilder) => [b.link('quote', pageLink('quote'), 'Request a quotation', 'primary', { name: 'Quotation' })];
 const rowField = (name: string) => ({ $item: name.includes('.') || ['title', 'excerpt', 'entryLink', 'featuredImage'].includes(name) ? name : `field.${name}` });
 
-/** A repeat over the entries the archive page lists. The content builder has no helper for it, so the node is written out. */
-function loop(b: ContentBuilder, id: string, children: string[]): string {
-  (b.nodes as Record<string, unknown>)[id] = { id, kind: 'repeat', list: { $archive: true }, children, name: 'Entries' };
-  return id;
-}
-
-/** The archive body (the Builder's own page title sits above it): a lead and a line in the start rail, then a ruled list, one row for each entry, hung from one hairline in the wide column. */
-function archiveBody(b: ContentBuilder, lead: string, intro: string, row: string[]): string {
-  const entries = loop(b, 'entries', [
-    b.el('row', 'article', { name: 'Entry', styles: { layout: 'grid', gridTemplate: '1fr 2fr', gap: tok('space.md'), paddingBlock: tok('space.lg'), borderBlockStart: tok('border.default') } }, row)
-  ]);
-  return b.el('content', 'div', { name: 'Content', styles: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } }, [
-    b.el('grid', 'div', { name: 'Rail and rows', styles: column({ layout: 'grid', gridTemplate: '1fr 2fr', gap: tok('space.xl'), align: 'start' }) }, [
-      b.el('rail', 'div', { name: 'Rail', styles: { layout: 'stack', gap: tok('space.md') } }, [
-        b.text('lead', 'p', lead, { name: 'Lead', styles: { textStyle: tok('text.lead') } }),
-        b.text('intro', 'p', intro, { name: 'Introduction', styles: { textStyle: tok('text.body'), color: tok('color.muted') } })
-      ]),
-      b.el('list', 'div', { name: 'Rows', styles: { layout: 'stack', borderBlockEnd: tok('border.default') } }, [entries])
-    ])
-  ]);
-}
-
-/** The title of a row, as a link to the entry's page. */
-const rowTitle = (b: ContentBuilder) => b.link('row-title', { $item: 'entryLink' }, { $item: 'title' }, 'plain', { name: 'Title', styles: { textStyle: tok('text.h3') } });
-
+/** A line of an index row, read from the entry and gone while the entry leaves it empty. */
 const rowText = (b: ContentBuilder, id: string, name: string, extra: Styles = {}) =>
-  b.text(id, 'p', rowField(name), { name, when: rowField(name), styles: { textStyle: tok('text.body'), color: tok('color.muted'), ...extra } });
+  b.text(id, 'p', rowField(name), { name, when: rowField(name), styles: { textStyle: tok('text.body'), ...extra } });
+
+/** Small print under a row's title: a sector or a format, in the brand colour. */
+const rowMeta = (b: ContentBuilder, id: string, name: string) => rowText(b, id, name, { textStyle: tok('text.small'), color: tok('color.brand') });
+
+/** Every index ends on the quotation request, as every record page does. */
+const QUOTE_CLOSE = {
+  heading: 'Have a drawing or a part to quote?',
+  lead: 'Send the quantity, the material and when you need it. We reply by email, and you can send the drawings once we have.',
+  primaryLabel: 'Request a quotation',
+  primaryLink: pageLink('quote'),
+  note: ''
+};
 
 export const ENGINEERING_COLLECTION_LAYOUTS: CollectionLayout[] = [
   // Capabilities.
@@ -81,26 +66,18 @@ export const ENGINEERING_COLLECTION_LAYOUTS: CollectionLayout[] = [
     },
     picture: true,
     related: { eyebrow: 'Also in the shop', heading: 'Other capabilities', fields: { title: 'title', description: 'excerpt', link: 'entryLink' } },
-    close: { heading: 'Have a drawing or a part to quote?', lead: 'Send the quantity, the material and when you need it. We reply by email.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), note: 'We reply by email.' }
+    close: { heading: 'Have a drawing or a part to quote?', lead: 'Send the quantity, the material and when you need it. We reply by email.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote') }
   }),
-  collectionLayout(
-    {
-      id: 'engineering-capability-archive',
-      name: 'Capabilities index',
-      description: 'A lead and a line in the start rail, then each capability as a ruled row: its name, a short description and the processes it covers.',
-      tags: ['capabilities', 'index', 'manufacturing'],
-      target: 'archive',
-      kind: 'structured'
-    },
-    (b) => [
-      b.el('archive', 'div', { name: 'Capabilities' }, [
-        archiveBody(b, 'Four capabilities that run in one building, so a part can move from the saw to the inspection bench without leaving the site.', 'Each capability has its own page with the processes, materials and the kind of work it suits.', [
-          rowTitle(b),
-          b.el('row-text', 'div', { name: 'Description', styles: { layout: 'stack', gap: tok('space.xs') } }, [rowText(b, 'row-excerpt', 'excerpt'), rowText(b, 'row-processes', 'processes', { textStyle: tok('text.small') })])
-        ])
-      ])
-    ]
-  ),
+  archiveLayout({
+    id: 'engineering-capability-archive',
+    name: 'Capabilities index',
+    description: 'A lead, then each capability as a ruled row that opens its page: its name beside a short description and the processes it covers, then the quotation band.',
+    tags: ['capabilities', 'index', 'manufacturing'],
+    lead: 'Four capabilities that run in one building, so a part can move from the saw to the inspection bench without leaving the site. Each page lists the processes, materials and the kind of work it suits.',
+    words: (b) => [rowText(b, 'row-excerpt', 'excerpt'), rowText(b, 'row-processes', 'processes', { textStyle: tok('text.small'), color: tok('color.muted') })],
+    cue: 'See the capability →',
+    close: QUOTE_CLOSE
+  }),
 
   // Projects.
   entryLayout({
@@ -123,27 +100,17 @@ export const ENGINEERING_COLLECTION_LAYOUTS: CollectionLayout[] = [
     related: { eyebrow: 'More work', heading: 'Other projects', fields: { title: 'title', tag: 'field.sector', description: 'excerpt', link: 'entryLink' }, direction: 'desc' },
     close: { heading: 'A similar part or assembly?', lead: 'Describe it in the quotation request. If it is under a confidentiality agreement, say so and we will start from there.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), note: 'We reply by email.' }
   }),
-  collectionLayout(
-    {
-      id: 'engineering-project-archive',
-      name: 'Projects index',
-      description: 'A lead and a line in the start rail, then each project as a ruled row: its title, the sector and capabilities, and a one-line summary.',
-      tags: ['projects', 'index', 'case studies'],
-      target: 'archive',
-      kind: 'structured'
-    },
-    (b) => [
-      b.el('archive', 'div', { name: 'Projects' }, [
-        archiveBody(b, 'Illustrative projects, each told as the situation, the problem, the decisions made and what the work produced.', 'Customer names and figures are left out. They show how we work, not what any customer achieved.', [
-          rowTitle(b),
-          b.el('row-text', 'div', { name: 'Description', styles: { layout: 'stack', gap: tok('space.xs') } }, [
-            rowText(b, 'row-sector', 'sector', { textStyle: tok('text.small'), color: tok('color.brand') }),
-            rowText(b, 'row-excerpt', 'excerpt')
-          ])
-        ])
-      ])
-    ]
-  ),
+  archiveLayout({
+    id: 'engineering-project-archive',
+    name: 'Projects index',
+    description: 'A lead, then each project as a ruled row that opens its account: its title and sector beside a one-line summary, then the quotation band.',
+    tags: ['projects', 'index', 'case studies'],
+    lead: 'Illustrative projects, each told as the situation, the problem, the decisions made and what the work produced. Customer names and figures are left out: they show how we work, not what any customer achieved.',
+    meta: (b) => [rowMeta(b, 'row-sector', 'sector')],
+    words: (b) => [rowText(b, 'row-excerpt', 'excerpt')],
+    cue: 'Read the project →',
+    close: QUOTE_CLOSE
+  }),
 
   // Resources.
   entryLayout({
@@ -170,27 +137,17 @@ export const ENGINEERING_COLLECTION_LAYOUTS: CollectionLayout[] = [
     },
     picture: true,
     related: { eyebrow: 'Also', heading: 'Other resources', fields: { title: 'title', tag: 'field.format', description: 'field.specSummary', link: 'entryLink' } },
-    close: { heading: 'Need a document like this with your parts?', lead: 'Say which report or record you need in the quotation request, and in what format. We reply by email.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), note: 'We reply by email.' }
+    close: { heading: 'Need a document like this with your parts?', lead: 'Say which report or record you need in the quotation request, and in what format. We reply by email.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote') }
   }),
-  collectionLayout(
-    {
-      id: 'engineering-resource-archive',
-      name: 'Resources index',
-      description: 'A lead and a line in the start rail, then each technical resource as a ruled row: its title, format and specification summary, and a download link only for the records that have a file.',
-      tags: ['resources', 'index', 'specifications', 'downloads'],
-      target: 'archive',
-      kind: 'structured'
-    },
-    (b) => [
-      b.el('archive', 'div', { name: 'Resources' }, [
-        archiveBody(b, 'Documents that help with a drawing package: how we prefer files supplied, the materials and finishes we run, and what an inspection report covers.', 'Open a document for its summary. Where a file is attached you can download it from the list or from its page.', [
-          b.el('row-head', 'div', { name: 'Title and format', styles: { layout: 'stack', gap: tok('space.2xs') } }, [rowTitle(b), rowText(b, 'row-format', 'format', { textStyle: tok('text.small') })]),
-          b.el('row-text', 'div', { name: 'Description', styles: { layout: 'stack', gap: tok('space.sm') } }, [
-            rowText(b, 'row-summary', 'specSummary'),
-            b.link('row-download', rowField('file'), 'Download', 'text', { name: 'Download', when: rowField('file'), icon: 'download' })
-          ])
-        ])
-      ])
-    ]
-  )
+  archiveLayout({
+    id: 'engineering-resource-archive',
+    name: 'Resources index',
+    description: 'A lead, then each technical resource as a ruled row that opens its page: its title and format beside its specification summary, then the quotation band. Each page offers the file, or a way to ask for it.',
+    tags: ['resources', 'index', 'specifications', 'downloads'],
+    lead: 'Documents that help with a drawing package: how we prefer files supplied, the materials and finishes we run, and what an inspection report covers. Each page has the file where one is attached, or a way to ask us for the current revision.',
+    meta: (b) => [rowMeta(b, 'row-format', 'format')],
+    words: (b) => [rowText(b, 'row-summary', 'specSummary')],
+    cue: 'Open the document →',
+    close: QUOTE_CLOSE
+  })
 ];

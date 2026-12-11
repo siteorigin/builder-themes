@@ -12,7 +12,7 @@ export const BRAMWELL = createPack({
   name: "Bramwell",
   version: '0.1.0',
   license: "MIT-0",
-  description: "A precise, calm theme for professional services: consultants, accountants, law firms, advisers, recruiters, IT and engineering firms.",
+  description: "A calm, ruled editorial theme for professional services: warm paper and navy ink, one sans-serif family (DM Sans), hairline-ruled numbered rows instead of cards, square controls and one green action colour. It fits consultants, accountants, law firms, financial advisers, recruiters, IT providers and engineering firms.",
   tokens: BRAMWELL_TOKENS,
   contrastPairs: BRAMWELL_CONTRAST_PAIRS,
   baseCss: BRAMWELL_BASE_CSS,

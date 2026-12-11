@@ -5,7 +5,8 @@
 	 * in the wide column. The whole entry is the click target, through its title's link.
 	 *
 	 * The Builder fills `items` with that one entry, the newest of the collection, category and tag chosen or the one
-	 * `entry` pins; the component only draws it, and nothing when there is none. The Read more cue follows the title's
+	 * `entry` pins; the component only draws it. With
+	 * none the whole section, heading and all, is left out of the page; the editor still shows it, so it can be selected. The Read more cue follows the title's
 	 * link: out of the Tab order and hidden from screen readers, which hear the title's link once.
 	 */
 	import { has, isDate } from '../runtime/util.js';
@@ -26,6 +27,7 @@
 		variant_tone = 'default',
 		variant_layout = 'image-left',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -37,6 +39,7 @@
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
 </script>
 
+{#if entries.length > 0 || so_editing}
 <section
 	class={['featured-post', 'so-section', `featured-post--tone-${variant_tone}`, `featured-post--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -72,6 +75,7 @@
 		{/each}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* Each tone option paints its ground, from the core tokens and at no specificity, so a placement's own colours win. */

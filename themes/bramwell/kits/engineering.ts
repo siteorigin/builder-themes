@@ -281,9 +281,10 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
   {
     id: 'engineering',
     name: 'Engineering',
-    description: 'A B2B engineering and manufacturing website: a capability-led home page, capability and project records, sectors, technical resources with optional downloads, About, and a quotation request form.',
+    description:
+      'For contract engineering and manufacturing firms selling to other businesses: leads with a capability-led hero and a capabilities index, with capabilities, example projects and technical resources (with optional downloads) as collections, the sectors served, About and a quotation request form.',
     siteTypes: ['business'],
-    tags: ['engineering', 'manufacturing', 'industrial', 'b2b'],
+    tags: ['engineering', 'manufacturing', 'machine shop', 'cnc machining', 'fabrication', 'sheet metal', 'contract manufacturing', 'industrial', 'b2b'],
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Machined and fabricated parts for equipment builders: CNC machining, sheet-metal fabrication, assembly, and inspection.' }, (b) => {
@@ -293,9 +294,10 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           lead: 'A part can move from the saw to the inspection bench without leaving the site, which keeps the drawing, the revision and the person who knows it in one place.',
           // The manual items wait unused while the list is connected to the Capabilities collection below; they are
           // what the section shows if it is ever disconnected.
-          items: CAPABILITIES.map((c) => ({ icon: c.icon, title: c.title, tag: '', description: c.excerpt, linkLabel: c.processes, link: collectionLink('capabilities') }))
+          items: CAPABILITIES.map((c) => ({ icon: c.icon, title: c.title, tag: c.processes, description: c.excerpt, linkLabel: '', link: collectionLink('capabilities') }))
         });
-        connect(b, rows, 'capabilities', 'items', { title: 'title', description: 'excerpt', link: 'entryLink', linkLabel: 'field.processes' });
+        // The title is the row's link; the processes are its small print.
+        connect(b, rows, 'capabilities', 'items', { title: 'title', tag: 'field.processes', description: 'excerpt', link: 'entryLink' });
 
         const resources = b.place(
           'content.pages',
@@ -349,7 +351,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
               { title: 'We assemble and finish', description: 'Assembly, deburring and, where the drawing asks, finishing arranged with partners.', outcome: 'Parts packed in the order they are used' },
               { title: 'We inspect and ship', description: 'Measured against the drawing revision you named. Anything out of tolerance is reported with the batch.', outcome: 'Inspected parts, with a report where you asked for one' }
             ],
-            actionLabel: 'Request a quote',
+            actionLabel: 'Request a quotation',
             actionLink: pageLink('quote')
           }),
           b.place(
@@ -361,7 +363,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
                 'An instrument maker needed a fluid manifold block that was taking several set-ups to machine. We read the drawing with their designer, kept every sealing face as drawn, and changed only what did not seal.',
                 'We proposed the change as a new revision for their designer to approve, so the part could be set up once, repeated, and shipped with the same inspection record every batch.'
               ],
-              points: [{ text: 'Sector: test and measurement equipment' }, { text: 'Capabilities: CNC machining, inspection and finishing' }, { text: 'Scope: a prototype batch, then repeat orders' }],
+              points: [{ text: 'Machined, inspected and finished in one building' }, { text: 'A prototype batch first, then repeat orders' }, { text: 'One inspection record, the same every batch' }],
               image: sampleImage('precision-parts'),
               actionLabel: 'See all projects',
               actionLink: collectionLink('projects')
@@ -477,7 +479,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
         b.place('intro.page', {
           eyebrow: 'About',
           heading: 'A machine shop and fabrication bay under one roof',
-          lead: 'Stonebridge Engineering makes parts to your drawings. Machining, fabrication, assembly and inspection happen in one building, so the people who quote a job are the people who see it through.'
+          lead: '{siteName} makes parts to your drawings. Machining, fabrication, assembly and inspection happen in one building, so the people who quote a job are the people who see it through.'
         }),
         b.place(
           'content.media',
@@ -523,7 +525,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
         b.place('cta.banner', { note: '', eyebrow: '', heading: 'Have a part in mind?', lead: 'Send the drawing, the material and the quantity.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { tone: 'brand' } })
       ]),
 
-      kitPage({ key: 'quote', title: 'Request a quote', route: '/request-a-quote/', description: 'Tell us the part, the material, the quantity and when you need it. We reply by email.', inMenu: false }, (b) => [
+      kitPage({ key: 'quote', title: 'Request a quotation', route: '/request-a-quote/', description: 'Tell us the part, the material, the quantity and when you need it. We reply by email.', inMenu: false }, (b) => [
         b.place('intro.page', {
           eyebrow: 'Request a quotation',
           heading: 'Tell us about the part',

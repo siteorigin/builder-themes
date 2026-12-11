@@ -66,7 +66,8 @@ export const CONSULTANT_SERVICE_ARCHIVE = collectionLayout(
     put(
       b,
       'features.grid',
-      { eyebrow: '', heading: '', lead: '' },
+      // No heading of its own under the page's h1 (the collection's name), so each row's title is an h2.
+      { eyebrow: '', heading: '', lead: '', headingLevel: 'h1' },
       { variant: { layout: 'index' }, name: 'Services' },
       { listSources: entriesOfThisCollection(SERVICE_ROWS, 'asc') }
     ),
@@ -114,9 +115,16 @@ export const CONSULTANT_CASE_ARCHIVE = collectionLayout(
     put(
       b,
       'features.grid',
-      { eyebrow: '', heading: '', lead: '' },
+      { eyebrow: '', heading: '', lead: '', headingLevel: 'h1' },
       { variant: { layout: 'index' }, name: 'Case studies' },
-      { listSources: entriesOfThisCollection(CASE_ROWS, 'desc') }
+      {
+        listSources: {
+          items: {
+            ...entriesOfThisCollection(CASE_ROWS, 'desc').items,
+            empty: 'No case studies are published yet. The services pages describe the work we take on, and a first conversation is the quickest way to see whether it fits.'
+          }
+        }
+      }
     ),
     b.place('cta.banner', {
       eyebrow: '',

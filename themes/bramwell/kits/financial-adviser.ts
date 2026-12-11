@@ -47,9 +47,10 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
   {
     id: 'financial-adviser',
     name: 'Financial adviser',
-    description: 'A financial planning practice: a service proposition, situations, services as a collection, how the engagement works, the team, resources and a way to arrange an introduction.',
+    description:
+      'For financial advisers and planning practices: leads with a planning proposition and the situations clients come with, with services as a collection, how the engagement works, the planners, plain-language guides and a form to arrange an introduction.',
     siteTypes: ['business'],
-    tags: ['financial-adviser', 'planning', 'professional-services'],
+    tags: ['financial adviser', 'financial advisor', 'financial planner', 'financial planning', 'retirement planning', 'ifa', 'money guides', 'professional services'],
     siteDescription: '{siteName} is a financial planning practice for individuals, families and owner-managed businesses. General information, not personal advice.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: financial planning for retirement, family changes and owner-managed businesses, explained in plain words.' }, (b) => {
@@ -113,13 +114,13 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           heading: 'The people you will meet',
           lead: 'A small team, so the person you first speak to is the person who knows your plan.',
           people: [
-            { portrait: sampleImage('p-clara-vance'), name: 'Clara Vance', role: 'Founder and planner', bio: 'Clara works with people approaching retirement and families facing a change, and leads the practice.', link: pageLink('about') },
-            { portrait: sampleImage('p-daniel-reyes'), name: 'Daniel Reyes', role: 'Planner', bio: 'Daniel works with owner-managed businesses and with people starting to put their finances in order.', link: pageLink('about') }
+            { portrait: sampleImage('p-clara-vance'), name: 'Clara Vance', role: 'Founder and planner', bio: 'Clara works with people approaching retirement and families facing a change, and leads the practice.' },
+            { portrait: sampleImage('p-daniel-reyes'), name: 'Daniel Reyes', role: 'Planner', bio: 'Daniel works with owner-managed businesses and with people starting to put their finances in order.' }
           ]
         });
         const resources = b.place(
           'blog.posts',
-          { eyebrow: 'Resources', heading: 'Notes you can read before we meet', lead: 'Short, plain guides to the questions people ask first.', collection: 'resources', count: 3, showReadMore: false },
+          { eyebrow: 'Resources', heading: 'Notes you can read before we meet', lead: 'Short, plain guides to the questions people ask first.', collection: 'resources', count: 3, showReadMore: true, readMoreLabel: 'Read the guide' },
           { variant: { tone: 'muted', layout: 'grid' } }
         );
         const cta = b.place('cta.banner', {
@@ -267,7 +268,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Meet us before you decide', lead: 'An introduction is a conversation about your situation and how we work. Nothing more.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Arrange an introduction with {siteName}: tell us what you would like to talk about.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Arrange an introduction', lead: 'Tell us what you would like to talk about and how to reach you. We reply by email.' }),
+        b.place('intro.page', { eyebrow: 'Contact', heading: 'Arrange an introduction', lead: 'Tell us what you would like to talk about and how to reach you.' }),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Send us a message',
@@ -445,7 +446,9 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
               label: 'Categories',
               terms: { choosing: { label: 'Choosing an adviser' }, retirement: { label: 'Retirement' }, business: { label: 'Business owners' } }
             }
-          }
+          },
+          // Topics are labels on each row and page, not pages of their own: nothing on the site links to a topic's list.
+          termArchives: false
         },
         entryLayout: 'financial-adviser-resource-entry',
         archiveLayout: 'financial-adviser-resource-archive',

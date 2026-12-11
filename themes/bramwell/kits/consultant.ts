@@ -12,7 +12,7 @@
  *   /contact/            Contact               static page (`contact`), the enquiry form
  *   /privacy/            Privacy               static page (`privacy`), footer only
  *
- * Links to each route: the header menu (Services, Approach, Case studies, About, Contact) and its action button
+ * Links to each route: the header menu (Services, Approach, Case studies, About) and its action button
  * (Contact); the footer (the same, plus Privacy); Home links to Services (hero), Contact (hero, closing banner) and Case
  * studies (the selected case study). Every service and case-study page links back to Contact and across to its siblings.
  *
@@ -66,9 +66,9 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
     id: 'consultant',
     name: 'Consultant',
     description:
-      'A business consultant’s site: an expertise-led home page, services and case studies as collections with their own pages, an approach page, the people and an enquiry form. Connect a form handler before publishing.',
+      'For business consultants and small advisory practices: leads with an expertise-led hero and a numbered services index, with services and case studies as collections of their own pages, a four-step approach page, the advisers and an enquiry form.',
     siteTypes: ['business'],
-    tags: ['consulting', 'strategy', 'operations', 'professional-services'],
+    tags: ['consultant', 'consulting', 'management consulting', 'business adviser', 'strategy', 'operations', 'case studies', 'professional services'],
     siteDescription:
       '{siteName} advises owners and leadership teams of small and mid-sized businesses on operations, planning and process.',
     pages: [
@@ -176,7 +176,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           { variant: { tone: 'brand' } }
         )
       ]),
-      kitPage({ key: 'approach', title: 'Approach', route: '/approach/', description: 'How a Northline engagement runs, from the first conversation to the handover.' }, (b) => [
+      kitPage({ key: 'approach', title: 'Approach', route: '/approach/', description: 'How a {siteName} engagement runs, from the first conversation to the handover.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Approach', heading: 'How an engagement runs', lead: 'The shape is the same whatever the problem: listen, agree the scope in writing, work alongside your people, then hand over something you can use without us.' }),
         b.place('content.steps', {
           eyebrow: '',
@@ -210,7 +210,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             eyebrow: 'Our story',
             heading: 'Advice from the people who do the work',
             body: [
-              'Northline began because the founders kept seeing the same pattern in the businesses they worked for: a firm grows, its habits do not change, and the owner ends up as the bottleneck in every decision.',
+              '{siteName} began because the founders kept seeing the same pattern in the businesses they worked for: a firm grows, its habits do not change, and the owner ends up as the bottleneck in every decision.',
               'We keep the practice small so that each engagement is led by one of us, from the first conversation to the final readout. You will not meet a senior adviser at the start and a junior one afterwards.'
             ],
             points: [{ text: 'Each engagement is led by one named adviser' }, { text: 'Scopes, findings and plans written in plain language' }, { text: 'We say when another specialist would serve you better' }],
@@ -253,7 +253,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           fields: [
             { label: 'Name', name: 'name', type: 'text', required: true },
             { label: 'Work email', name: 'email', type: 'email', required: true },
-            { label: 'Organization', name: 'organization', type: 'text', required: false },
+            { label: 'Organisation', name: 'organisation', type: 'text', required: false },
             { label: 'Phone', name: 'phone', type: 'tel', required: false },
             { label: 'What do you need help with?', name: 'need', type: 'textarea', required: true, hint: 'The problem as you see it, and what has been tried.' },
             {
@@ -317,7 +317,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           hasBody: true,
           pageSize: 24,
           fields: SERVICE_FIELDS as never,
-          description: 'The advisory services Northline offers: operating model review, growth planning, and process and systems improvement.'
+          description: 'The advisory services {siteName} offers: operating model review, growth planning, and process and systems improvement.'
         },
         entryLayout: 'consultant-service-entry',
         archiveLayout: 'consultant-service-archive',
@@ -429,7 +429,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           hasBody: true,
           pageSize: 24,
           fields: CASE_FIELDS as never,
-          description: 'Example engagements of the kind Northline takes on: the situation, what we did and what changed.'
+          description: 'Example engagements of the kind {siteName} takes on: the situation, what we did and what changed.'
         },
         entryLayout: 'consultant-case-entry',
         archiveLayout: 'consultant-case-archive',
@@ -526,8 +526,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           { label: 'Services', link: collectionLink('services') },
           { label: 'Approach', link: pageLink('approach') },
           { label: 'Case studies', link: collectionLink('case-studies') },
-          { label: 'About', link: pageLink('about') },
-          { label: 'Contact', link: pageLink('contact') }
+          { label: 'About', link: pageLink('about') }
         ],
         ctaLabel: 'Discuss your needs',
         ctaLink: pageLink('contact')

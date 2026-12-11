@@ -500,9 +500,7 @@
 		"aside": {
 			"nodeId": "aside",
 			"label": "Facts and picture column",
-			"styleControls": [
-				"gap"
-			]
+			"styleControls": []
 		},
 		"figure": {
 			"nodeId": "figure",

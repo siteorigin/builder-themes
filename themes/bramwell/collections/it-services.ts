@@ -38,7 +38,7 @@ function loop(b: B, id: string, list: Record<string, unknown>, children: string[
 function closing(b: B, heading: string, lead: string): string {
   return b.place(
     'cta.banner',
-    { note: 'We reply by email.', eyebrow: 'Talk to us', heading, lead, primaryLabel: 'Discuss your business needs', primaryLink: pageLink('contact'), secondaryLabel: '' },
+    { note: '', eyebrow: 'Talk to us', heading, lead, primaryLabel: 'Discuss your business needs', primaryLink: pageLink('contact'), secondaryLabel: '' },
     { variant: { tone: 'brand' } }
   );
 }

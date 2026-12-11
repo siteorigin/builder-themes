@@ -5,8 +5,9 @@
 	 * Image right and Alternating set the picture beside the text; Grid, Masonry and Featured first lay ruled entries
 	 * in columns; Text only drops the pictures. The whole entry is the click target, through its title's link.
 	 *
-	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
-	 * nothing when there are none. The Read more cue follows the title's link: it is a plain cue, out of the Tab order
+	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them. With
+	 * none (a collection not written yet, or emptied) the whole section, heading and all, is left out of the page; the
+	 * editor still shows it, so it can be selected. The Read more cue follows the title's link: it is a plain cue, out of the Tab order
 	 * and hidden from screen readers, which hear the title's link once.
 	 */
 	import { has, isDate } from '../runtime/util.js';
@@ -34,6 +35,7 @@
 		variant_tone = 'default',
 		variant_layout = 'standard',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -57,6 +59,7 @@
 	const sizes = (first) => (first ? '(min-width: 1024px) 60vw, 100vw' : IN_COLUMNS.includes(variant_layout) ? '(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 320px, 100vw');
 </script>
 
+{#if entries.length > 0 || so_editing}
 <section
 	class={[
 		'posts',
@@ -123,6 +126,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* Each tone option paints its ground, from the core tokens and at no specificity, so a placement's own colours win. */

@@ -50,9 +50,10 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
   {
     id: 'law-firm',
     name: 'Law firm',
-    description: 'A small law firm: a practice proposition, practice areas and people as collections, how an engagement works, practical articles and an enquiry form that carries the practice area.',
+    description:
+      'For small law firms and solicitors: leads with a practice proposition and the areas of law, with practice areas and lawyer profiles as collections, how an engagement works, practical articles and an enquiry form that asks for the practice area.',
     siteTypes: ['business'],
-    tags: ['legal', 'law-firm', 'professional-services'],
+    tags: ['law firm', 'lawyer', 'solicitor', 'attorney', 'legal services', 'practice areas', 'wills and estates', 'property law', 'employment law'],
     siteDescription: '{siteName} is a small law firm acting for individuals, families and owner-run businesses on property, employment, estates and business agreements.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: legal advice on property, employment, estates and business agreements, explained in plain words.' }, (b) => {
@@ -131,7 +132,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             primaryLabel: 'Contact the firm',
             primaryLink: pageLink('contact'),
             secondaryLabel: '',
-            note: 'We reply by email.'
+            note: ''
           },
           { variant: { tone: 'brand' } }
         );
@@ -203,10 +204,10 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'muted' } }
         ),
-        b.place('cta.banner', { eyebrow: '', heading: 'Tell us what you are dealing with', lead: 'A short message is enough to start. We reply by email.', primaryLabel: 'Contact the firm', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
+        b.place('cta.banner', { eyebrow: '', heading: 'Tell us what you are dealing with', lead: 'A short message is enough to start. We reply by email.', primaryLabel: 'Contact the firm', primaryLink: pageLink('contact'), secondaryLabel: '', note: '' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}: choose a practice area and tell us briefly what the matter is about.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Contact the firm', lead: 'Choose the practice area that fits and tell us briefly what is going on. We reply by email.' }),
+        b.place('intro.page', { eyebrow: 'Contact', heading: 'Contact the firm', lead: 'Choose the practice area that fits and tell us briefly what is going on.' }),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Send us a message',
@@ -457,7 +458,9 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
               label: 'Categories',
               terms: { preparing: { label: 'Preparing' }, property: { label: 'Property' }, estates: { label: 'Wills and estates' } }
             }
-          }
+          },
+          // Topics are labels on each row and page, not pages of their own: nothing on the site links to a topic's list.
+          termArchives: false
         },
         entryLayout: 'law-firm-insight-entry',
         archiveLayout: 'law-firm-insight-archive',

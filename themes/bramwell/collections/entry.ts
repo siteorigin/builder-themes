@@ -288,7 +288,8 @@ export function closingBand(b: B, c: EntryClose): string {
       primaryLink: c.primaryLink,
       secondaryLabel: c.secondaryLabel ?? '',
       ...(c.secondaryLink ? { secondaryLink: c.secondaryLink } : {}),
-      note: c.note ?? 'We reply by email.'
+      // The band says once that the reply comes by email: under the button, unless its lead already says so.
+      note: c.note ?? (/by email/i.test(c.lead) ? '' : 'We reply by email.')
     },
     { variant: { tone: 'brand' }, name: 'Closing band' }
   );
@@ -315,5 +316,65 @@ export function entryLayout(o: EntryOptions): CollectionLayout {
       ...(o.related ? [related(b, o.related)] : []),
       closingBand(b, o.close)
     ];
+  });
+}
+
+/* ---------------------------------------------------------------------------------------------------------------- */
+
+/** What an index row shows beyond its title: small print under the title, and the words beside it. */
+export interface ArchiveOptions {
+  id: string;
+  name: string;
+  description: string;
+  tags: string[];
+  kind?: 'structured' | 'editorial';
+  /** The sentence under the page heading the Builder draws (the collection's name, the page's one h1). */
+  lead?: string;
+  /** Small print under the title, in the start column: a sector, a format, a category and date. */
+  meta?: (b: B) => string[];
+  /** The row's words in the wide column: the summary and any facts. */
+  words: (b: B) => string[];
+  /** Where the row goes, said at rest where there is no hover to show it: "See the service →". */
+  cue: string;
+  close: EntryClose;
+}
+
+/** A row of an index: the whole row is one link to the entry, with a quiet ground on hover. */
+const ARCHIVE_ROW: ResponsiveStyles = {
+  base: { layout: 'stack', gap: tok('space.xs'), paddingBlock: tok('space.lg'), paddingInline: tok('space.sm'), borderBlockStart: tok('border.default'), color: tok('color.text'), textDecorationLine: 'none' },
+  desktop: { layout: 'grid', gridTemplate: '1fr 2fr', columnGap: tok('space.3xl'), align: 'start' },
+  'base:hover': { background: tok('color.surface') }
+};
+
+/** A repeat over the entries the archive page lists, written straight into the tree. */
+function archiveRepeat(b: B, id: string, children: string[]): string {
+  (b.nodes as Record<string, unknown>)[id] = { id, kind: 'repeat', name: 'Entries', list: { $archive: true }, children };
+  return id;
+}
+
+/**
+ * Bramwell's one index page, the companion of `entryLayout`: the lead close under the page heading, then one ruled row
+ * per entry hung from a hairline (the title as an h2 with its small print in the start column, the words and a cue in
+ * the wide column, the whole row one link and one Tab stop), then the closing band with the site's enquiry route.
+ */
+export function archiveLayout(o: ArchiveOptions): CollectionLayout {
+  return collectionLayout({ id: o.id, name: o.name, description: o.description, tags: o.tags, target: 'archive', kind: o.kind ?? 'structured' }, (b) => {
+    const head = b.el('row-head', 'div', { name: 'Title', styles: { base: { layout: 'stack', gap: tok('space.2xs'), minWidth: '0' } } }, [
+      b.text('row-title', 'h2', { $item: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h3') } }),
+      ...(o.meta ? o.meta(b) : [])
+    ]);
+    const words = b.el('row-words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.xs'), minWidth: '0' } } }, [
+      ...o.words(b),
+      b.text('row-cue', 'span', o.cue, { name: 'Cue', styles: { textStyle: tok('text.small'), fontWeight: '600', color: tok('color.brand') } })
+    ]);
+    const row = b.el('row', 'div', { name: 'Entry', link: { $item: 'entryLink' }, styles: ARCHIVE_ROW }, [head, words]);
+    const kids = [
+      ...(o.lead ? [b.text('lead', 'p', o.lead, { name: 'Lead', styles: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: tok('container.reading') } })] : []),
+      b.el('rows', 'div', { name: 'Rows', styles: { base: { layout: 'stack', borderBlockEnd: tok('border.default') } } }, [archiveRepeat(b, 'each', [row])])
+    ];
+    const list = b.el('index', 'section', { name: o.name, styles: { base: { paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+      b.el('index-column', 'div', { name: `${o.name} column`, styles: { base: column({ gap: tok('space.lg') }) } }, kids)
+    ]);
+    return [list, closingBand(b, o.close)];
   });
 }
