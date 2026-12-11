@@ -25,6 +25,8 @@
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** Each person's name sits one level below the section's heading (Heading 6 at most), so the page's outline skips none. */
+	/** Three people, whom two columns would leave one alone on a row; on tablets they share one row. */
+	const trio = $derived(Array.isArray(people) && people.length === 3);
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 </script>
 
@@ -40,13 +42,13 @@
 			</div>
 		{/if}
 		{#if has(people)}
-			<ul class={['team__grid', so_o?.grid]}>
+			<ul class={['team__grid', trio && 'team__grid--trio', so_o?.grid]}>
 				{#each people as person (person.id)}
 					<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
 						{#if has(person.portrait)}
 							<SoImage
 								image={person.portrait}
-								sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+								sizes={trio ? '(min-width: 1024px) 400px, (min-width: 768px) 33vw, 100vw' : '(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw'}
 								class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]}
 							/>
 						{/if}
@@ -208,6 +210,9 @@
 	@media (min-width: 768px) and (max-width: 1023.98px) {
 		.team__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.team__grid:where(.team__grid--trio) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
 

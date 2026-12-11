@@ -1259,7 +1259,8 @@
 			overflow-y: auto;
 			padding-block: var(--so-space-xs) var(--so-space-lg);
 			padding-inline: max(5px, calc(var(--so-container-gutter) - var(--so-space-sm)));
-			border-block-end: 1px solid var(--so-color-border);
+			/* Drawn in the header's own ink, so the panel's lower edge reads on a dark ground too, where a shadow cannot. */
+			border-block-end: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 			box-shadow: var(--so-shadow-md);
 		}
 		.so-header__inner,
@@ -1364,7 +1365,7 @@
 		overflow-y: auto;
 		padding-block: var(--so-space-xs) var(--so-space-lg);
 		padding-inline: max(5px, calc(var(--so-container-gutter) - var(--so-space-sm)));
-		border-block-end: 1px solid var(--so-color-border);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 14%, transparent);
 		box-shadow: var(--so-shadow-md);
 	}
 	:where(.so-header--compact) .so-header__inner,

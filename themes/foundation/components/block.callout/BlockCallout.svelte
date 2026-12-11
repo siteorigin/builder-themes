@@ -10,7 +10,7 @@
 	let {
 		icon = 'calendar',
 		eyebrow = '',
-		heading = 'Free first consultation',
+		heading = 'Free first call',
 		headingLevel = 'h3',
 		text = 'Tell us about the rooms you have in mind and we will suggest a sensible next step, with no obligation.',
 		actionLabel = '',

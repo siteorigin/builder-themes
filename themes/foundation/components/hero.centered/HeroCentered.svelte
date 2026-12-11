@@ -16,7 +16,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		note = 'The first consultation is free, at the studio or on site.',
+		note = 'The first call is free; the first visit has a fixed fee.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,

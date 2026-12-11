@@ -1,5 +1,5 @@
 /** Every text style the themes define, whose metrics the base stylesheet adjusts for other scripts. */
-const TEXT_STYLES = ['display', 'h1', 'h2', 'h3', 'h4', 'lead', 'body', 'small', 'eyebrow', 'stat'];
+const TEXT_STYLES = ['display', 'h1', 'h2', 'h3', 'h4', 'lead', 'body', 'small', 'eyebrow', 'stat', 'button'];
 /** A class ending in `suffix` anywhere in an element's class list (a component's scoped class may follow it). */
 const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '])`;
 
@@ -37,7 +37,8 @@ const SURFACES = `:where(
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
   --so-table-pin-fill: var(--so-color-brand);
   --so-surface-ink-secondary: currentColor;
-  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+  /* A step stronger than on dark: a lighter brand colour (Terracotta's, Night's) leaves less room for the 3:1 edge. */
+  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 56%, transparent);
 }`;
 
 
@@ -57,6 +58,11 @@ const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
 const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-default')}), [class*='--height-']:not(${ends('--height-default')}))`;
 const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
   .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
+  .concat(
+    // A Call to action's band is always the page's ground, whatever its panel's tone, so it joins a default section
+    // before it as a default section would.
+    `${SECTION_ROOT}${ends('--tone-default')}:not(${ends('--spacing-none')}) + section.so-section.cta:not([class*='so-o-'], ${EXPLICIT_SPACING})`
+  )
   .join(',\n');
 
 /**
@@ -87,9 +93,12 @@ body {
   margin: 0;
   background: var(--so-color-background);
   color: var(--so-color-text);
-  font-family: var(--so-font-body);
+  /* The Body text style whole, so a change to it in Site styles reaches every passage that inherits it. */
+  font-family: var(--so-text-body-family);
   font-size: var(--so-text-body-size);
+  font-weight: var(--so-text-body-weight);
   line-height: var(--so-text-body-line-height);
+  letter-spacing: var(--so-text-body-tracking);
   /* A word wider than its box (a display heading or an email address at a visitor's enlarged text size) breaks
      instead of pushing the page sideways. Unlike break-word, anywhere also lets flex and fit-content boxes
      shrink below that word. Text that fits wraps exactly as before. */

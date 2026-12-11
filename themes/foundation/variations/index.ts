@@ -67,6 +67,8 @@ const VARIATIONS: StyleVariation[] = [
       'color.brand-strong': '#000000',
       'color.accent': '#8a8a86',
       'color.inverse': '#111111',
+      // A neutral light ink for its dark bands, not Foundation's warm cream.
+      'color.on-inverse': '#f2f2f0',
       'color.border': '#e2e2df',
       'font.display': SANS
     }

@@ -12,7 +12,7 @@
 		eyebrow = 'How it works',
 		heading = 'What happens after you get in touch',
 		headingLevel = 'h2',
-		lead = 'Four steps from a first call to a finished room. Each has a fixed fee, agreed before it starts.',
+		lead = 'Four steps from a first call to a finished room. The call is free, and each stage after it has a fixed fee, agreed before it starts.',
 		steps,
 		actionLabel = '',
 		actionLink = null,

@@ -65,7 +65,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Four steps from a first call to a finished room. Each has a fixed fee, agreed before it starts.",
+			"default": "Four steps from a first call to a finished room. The call is free, and each stage after it has a fixed fee, agreed before it starts.",
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true

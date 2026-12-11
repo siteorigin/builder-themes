@@ -374,6 +374,16 @@
 		text-transform: var(--so-text-small-transform, none);
 	}
 
+	/* At desktop width on a touch screen, each link keeps a full touch target, in the desktop layout. */
+	@media (min-width: 1024px) and (pointer: coarse) {
+		:where(.footer__top, .footer__bottom) :global(.footer__link) {
+			display: inline-flex;
+			align-items: center;
+			min-width: 44px;
+			min-height: 44px;
+		}
+	}
+
 	/* Below desktop each link is a full touch target, and the rows of links start at the left. */
 	@media (max-width: 1023.98px) {
 		:where(.footer__top, .footer__bottom) :global(.footer__link) {

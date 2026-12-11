@@ -29,6 +29,13 @@
 
 	const uid = $props.id();
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** Two or four pictures, which three columns would leave a row short of; from desktop they sit two to a row. */
+	const paired = $derived(Array.isArray(images) && (images.length === 2 || images.length === 4));
+	/** Three pictures, which two columns would leave a row short of; from tablets they sit in one row of three. */
+	const trio = $derived(Array.isArray(images) && images.length === 3);
+	const sizes = $derived(
+		paired ? '(min-width: 1024px) 600px, (min-width: 768px) 50vw, 100vw' : trio ? '(min-width: 1024px) 400px, (min-width: 768px) 33vw, 100vw' : '(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw'
+	);
 </script>
 
 <section class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
@@ -43,7 +50,7 @@
 			</div>
 		{/if}
 		{#if has(images)}
-			<ul class={['gallery__grid', so_o?.grid]}>
+			<ul class={['gallery__grid', paired && 'gallery__grid--paired', trio && 'gallery__grid--trio', so_o?.grid]}>
 				{#each images as item (item.id)}
 					<li class="gallery__item">
 						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
@@ -51,7 +58,7 @@
 								<!-- A picture that opens full size shows a smaller copy here, so the full one loads only when opened. -->
 								<SoImage
 									image={item.action === 'image' ? thumbnail(item.image) : item.image}
-									sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw"
+									{sizes}
 									class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
 									data-appear={imageEntrance === 'settle' ? 'settle' : undefined}
 									data-appear-stagger={imageEntrance === 'settle' ? `${uid} ${item.id}` : undefined}
@@ -130,7 +137,7 @@
 		color: var(--so-color-muted);
 	}
 
-	/* One column on phones, two on tablets, three from desktop. */
+	/* One column on phones, two on tablets, three from desktop; three pictures are a row of three from tablets, and two or four stay in two columns. */
 	.gallery__grid {
 		display: grid;
 		grid-template-columns: repeat(1, minmax(0, 1fr));
@@ -166,6 +173,10 @@
 		.gallery__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+		/* Three pictures make one row of three rather than two and one alone. */
+		.gallery__grid:where(.gallery__grid--trio) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
 	}
 	@media (min-width: 1024px) {
 		.gallery__lead {
@@ -173,6 +184,10 @@
 		}
 		.gallery__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		/* Two or four pictures stay in two columns, so no row ends on an empty space. */
+		.gallery__grid:where(.gallery__grid--paired) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 </style>

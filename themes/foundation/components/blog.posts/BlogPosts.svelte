@@ -53,6 +53,8 @@
 	};
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	/** Each entry's title is a heading one level below the section's (its own level with no section heading), so the page's outline lists the posts. */
+	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
 	const pictured = $derived(variant_layout !== 'text');
 	const beside = $derived(BESIDE.includes(variant_layout));
@@ -102,7 +104,7 @@
 							{/if}
 							<div class={['posts__body', so_o?.cardBody]}>
 								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-								<SoLink link={item.pageLink} appearance="plain" class={['posts__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink>
+								<svelte:element this={itemHeading} class="posts__title-heading"><SoLink link={item.pageLink} appearance="plain" class={['posts__title', 'so-stretched-link', so_o?.cardTitle]}>{item.title}</SoLink></svelte:element>
 								{#if (showDate && has(item.dateLabel)) || (showAuthor && has(item.byline))}
 									<p class={['posts__meta', so_o?.cardMeta]}>
 										{#if showDate && has(item.dateLabel)}
@@ -384,6 +386,28 @@
 			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 			align-items: center;
 			gap: var(--so-space-xl);
+		}
+	}
+	/* The heading only gives the title its place in the outline: the link inside carries the title's type. */
+	.posts__title-heading {
+		margin: 0;
+		font: inherit;
+		letter-spacing: inherit;
+		text-transform: inherit;
+	}
+	/* In two columns, a last entry alone on its row takes the row, its picture over the column above it and its text
+	   beside, so the grid never ends on an empty half. The gap is the columns' own plus the cards' padding on both
+	   sides, so the picture lines up with the one above. */
+	@container posts (min-width: 704px) and (max-width: 943.98px) {
+		:where(.posts--layout-grid) .posts__item:where(:last-child:nth-child(odd)),
+		:where(.posts--layout-featured) .posts__item:where(:last-child:nth-child(even)) {
+			grid-column: 1 / -1;
+		}
+		:where(.posts--layout-grid .posts__item:last-child:nth-child(odd), .posts--layout-featured .posts__item:last-child:nth-child(even)) .posts__card:where(:has(.posts__media)) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			align-items: start;
+			column-gap: calc(var(--so-space-xl) + 2 * var(--so-space-md));
 		}
 	}
 	@container posts (min-width: 944px) {
