@@ -44,8 +44,9 @@ export const REVIEW_KIT: SiteKit = siteKit(
   {
     id: 'review',
     name: 'Review',
-    description: 'A quarterly of long essays: the current issue on Home, the essays by department, the back issues, the masthead, subscriptions and letters.',
-    tags: ['magazine', 'quarterly', 'essays', 'journal', 'publication', 'literary', 'review'],
+    description: 'For a literary magazine or quarterly of long essays: Home is the current issue’s front page, its cover beside its contents, then essays filed by department and issue, back issues, the masthead, subscription rates, a letters form and search. Comes with a sample shop of back issues, print subscriptions and a tote.',
+    tags: ['magazine', 'literary magazine', 'quarterly', 'essays', 'long-form', 'journal', 'subscriptions', 'back issues', 'literary', 'review'],
+    siteTypes: ['publication'],
     siteDescription: '{siteName} is a quarterly of long essays about cities: the people who run them, mend them and keep them open late.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [

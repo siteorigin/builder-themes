@@ -15,7 +15,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'late-edition',
     name: 'Late edition',
-    description: 'Paper-white type on a near-black page, with a lighter masthead red: for reading after dark.',
+    description: 'Dark: paper-white type on a near-black page with a lighter coral red for kickers and links, in the same Newsreader serif and Libre Franklin labels, for reading after dark.',
     tags: ['dark', 'night', 'black', 'red'],
     tokens: {
       'color.background': '#16171a',
@@ -37,7 +37,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'newsprint',
     name: 'Newsprint',
-    description: 'Warm cream paper and brown-black ink, with a deep blue in place of the red.',
+    description: 'Light: warm cream paper and brown-black ink, with a deep navy blue in place of the red; the same serif headings and sans-serif labels.',
     tags: ['warm', 'cream', 'blue', 'paper'],
     tokens: {
       'color.background': '#f3efe6',
@@ -57,7 +57,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'ink',
     name: 'Ink only',
-    description: 'No red at all: kickers, links and the active section in the ink of the text, on the same cool paper.',
+    description: 'Light and monochrome black and white: no red at all, so kickers, links and the active section take the black of the text, on the same cool off-white paper and fonts.',
     tags: ['black and white', 'monochrome', 'gray', 'grey', 'minimal'],
     tokens: {
       'color.brand': '#17181a',

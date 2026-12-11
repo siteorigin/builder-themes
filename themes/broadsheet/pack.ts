@@ -12,7 +12,7 @@ export const BROADSHEET = createPack({
   name: "Broadsheet",
   version: '0.1.0',
   license: "MIT-0",
-  description: "A theme for publications, newsletters and essayists: confident serif headlines, tracked capital bylines, columns of type parted by thin rules, ink on paper with one red.",
+  description: "A newspaper-style editorial theme for magazines, email newsletters, essayists and research groups: confident Newsreader serif headlines, tracked Libre Franklin capital bylines, columns of type parted by thin rules, black ink on cool off-white paper with one red. Built for reading: issues, essay archives, reports and sign-ups rather than sales pages.",
   tokens: BROADSHEET_TOKENS,
   contrastPairs: BROADSHEET_CONTRAST_PAIRS,
   baseCss: BROADSHEET_BASE_CSS,

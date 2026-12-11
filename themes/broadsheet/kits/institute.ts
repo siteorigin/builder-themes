@@ -41,8 +41,9 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
   {
     id: 'institute',
     name: 'Institute',
-    description: 'A small research group: a front page of recent reports, reports with their tables, the people, the data with its sources, and contact.',
-    tags: ['research', 'policy', 'think tank', 'institute', 'reports', 'data', 'nonprofit'],
+    description: 'For a small research group, think tank or policy institute: Home leads with a statement and the newest reports, then reports with their tables, the staff, a data page with sources and method, contact and search, with an email sign-up for new reports.',
+    tags: ['research', 'think tank', 'policy', 'institute', 'research lab', 'reports', 'data', 'nonprofit', 'academic'],
+    siteTypes: ['publication', 'other'],
     siteDescription: '{siteName} is a five-person research group studying housing, transport and work in Harbor City, and publishing the data behind every report.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [

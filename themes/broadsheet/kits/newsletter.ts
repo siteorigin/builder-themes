@@ -23,8 +23,9 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
   {
     id: 'newsletter',
     name: 'Newsletter',
-    description: 'A weekly email letter by one writer: a sign-up and the latest letters on Home, an archive of numbered issues, About, sponsorship rates and questions.',
-    tags: ['newsletter', 'email', 'weekly', 'writer', 'letter', 'blog'],
+    description: 'For one writer’s weekly email newsletter: Home leads with the sign-up form and the latest letters, then an archive of numbered issues, About, sponsorship rates, reader questions and search. The sample letters are about gardening and the weather.',
+    tags: ['newsletter', 'email newsletter', 'weekly', 'writer', 'blog', 'personal blog', 'sponsorship', 'gardening'],
+    siteTypes: ['publication', 'personal'],
     siteDescription: '{siteName} is a weekly letter about gardening and the weather, written from one small garden and sent every Friday morning.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
