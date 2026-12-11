@@ -72,6 +72,8 @@
 <style>
 	.alternating {
 		padding-block: var(--so-space-section);
+		/* A taller minimum height, set by the owner, centres the content; at its own height it changes nothing. */
+		align-content: center;
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -132,8 +134,10 @@
 	}
 
 	/* The rows are parted by space, the first closer to the opening than the rows sit to each other, so the heading reads
-	   as theirs (REVIEW.md D1). */
+	   as theirs (REVIEW.md D1). Their split is how many of twelve columns each row's words take beside its picture, from
+	   tablet up, of what the gutter leaves; the picture takes the rest. */
 	.alternating__rows {
+		--alternating-split: 6;
 		display: grid;
 		row-gap: var(--so-space-2xl);
 		margin: var(--so-space-xl) 0 0;
@@ -206,10 +210,14 @@
 			row-gap: var(--so-space-3xl);
 			margin-block-start: var(--so-space-2xl);
 		}
-		/* The words and the picture in equal columns, the words centred on the picture's height. */
+		/* The words and the picture side by side, in equal columns unless the rows' split says otherwise, the words
+		   centred on the picture's height and keeping their share whichever side the picture takes. */
 		.alternating__row:where(:not(.alternating__row--plain)) {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--alternating-split) / 12)) minmax(0, 1fr);
 			align-items: center;
+		}
+		.alternating__row:where(.alternating__row--start) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, calc((100% - var(--so-grid-gutter)) * var(--alternating-split) / 12));
 		}
 		:where(.alternating__row--start) :global(.alternating__picture) {
 			order: -1;

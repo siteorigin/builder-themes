@@ -178,5 +178,207 @@
 			"eyebrow": "Behind the issue",
 			"heading": ""
 		}
+	},
+	"split-least": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Commission",
+					"description": "In late summer the editors settle on a theme and ask twelve writers for the pieces only they could write.",
+					"image": {
+						"assetId": "@media:issue-14",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Edit and check",
+					"description": "Each essay goes through two rounds of edits, then a fact-checker reads it line by line against the writer’s notes and recordings.",
+					"image": {
+						"assetId": "@media:issue-13",
+						"alt": "The cover of Issue 13, Departures: railway sleepers drawn on dark green"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Set and proof",
+					"description": "The pages are set, then proofed twice on paper by readers who have not seen the essays before.",
+					"image": {
+						"assetId": "@media:issue-12",
+						"alt": "The cover of Issue 12, Common ground: a grid of garden plots on ochre"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Print and mail",
+					"description": "A family press upstate prints the issue on uncoated paper, and it reaches subscribers in the first week of the season.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four issues fanned out, the newest, Thresholds, on top"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 4
+				}
+			}
+		}
+	},
+	"split-most": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Commission",
+					"description": "In late summer the editors settle on a theme and ask twelve writers for the pieces only they could write.",
+					"image": {
+						"assetId": "@media:issue-14",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Edit and check",
+					"description": "Each essay goes through two rounds of edits, then a fact-checker reads it line by line against the writer’s notes and recordings.",
+					"image": {
+						"assetId": "@media:issue-13",
+						"alt": "The cover of Issue 13, Departures: railway sleepers drawn on dark green"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Set and proof",
+					"description": "The pages are set, then proofed twice on paper by readers who have not seen the essays before.",
+					"image": {
+						"assetId": "@media:issue-12",
+						"alt": "The cover of Issue 12, Common ground: a grid of garden plots on ochre"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Print and mail",
+					"description": "A family press upstate prints the issue on uncoated paper, and it reaches subscribers in the first week of the season.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four issues fanned out, the newest, Thresholds, on top"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 7
+				}
+			}
+		}
+	},
+	"split-least-media-first": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Commission",
+					"description": "In late summer the editors settle on a theme and ask twelve writers for the pieces only they could write.",
+					"image": {
+						"assetId": "@media:issue-14",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Edit and check",
+					"description": "Each essay goes through two rounds of edits, then a fact-checker reads it line by line against the writer’s notes and recordings.",
+					"image": {
+						"assetId": "@media:issue-13",
+						"alt": "The cover of Issue 13, Departures: railway sleepers drawn on dark green"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Set and proof",
+					"description": "The pages are set, then proofed twice on paper by readers who have not seen the essays before.",
+					"image": {
+						"assetId": "@media:issue-12",
+						"alt": "The cover of Issue 12, Common ground: a grid of garden plots on ochre"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Print and mail",
+					"description": "A family press upstate prints the issue on uncoated paper, and it reaches subscribers in the first week of the season.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four issues fanned out, the newest, Thresholds, on top"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 4
+				}
+			}
+		}
+	},
+	"split-most-media-first": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Commission",
+					"description": "In late summer the editors settle on a theme and ask twelve writers for the pieces only they could write.",
+					"image": {
+						"assetId": "@media:issue-14",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Edit and check",
+					"description": "Each essay goes through two rounds of edits, then a fact-checker reads it line by line against the writer’s notes and recordings.",
+					"image": {
+						"assetId": "@media:issue-13",
+						"alt": "The cover of Issue 13, Departures: railway sleepers drawn on dark green"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Set and proof",
+					"description": "The pages are set, then proofed twice on paper by readers who have not seen the essays before.",
+					"image": {
+						"assetId": "@media:issue-12",
+						"alt": "The cover of Issue 12, Common ground: a grid of garden plots on ochre"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Print and mail",
+					"description": "A family press upstate prints the issue on uncoated paper, and it reaches subscribers in the first week of the season.",
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four issues fanned out, the newest, Thresholds, on top"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 7
+				}
+			}
+		}
 	}
 }

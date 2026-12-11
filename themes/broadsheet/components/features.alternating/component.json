@@ -304,7 +304,8 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
 			]
 		},
 		"heading": {
@@ -320,7 +321,33 @@
 			"label": "Rows",
 			"styleControls": [
 				"gap"
-			]
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--alternating-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns each row's words take beside its picture, from tablet up; the picture takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide copy"
+						}
+					]
+				}
+			}
 		},
 		"rowTitle": {
 			"nodeId": "rowTitle",

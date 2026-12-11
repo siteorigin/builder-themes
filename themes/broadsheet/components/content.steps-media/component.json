@@ -232,8 +232,40 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
 			]
+		},
+		"layout": {
+			"nodeId": "layout",
+			"label": "Steps and picture",
+			"styleControls": [],
+			"variables": {
+				"stepsShare": {
+					"css": "--tour-split",
+					"kind": "number",
+					"label": "Steps width",
+					"description": "How many of twelve columns the steps take beside the picture, from desktop up; the picture takes the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide steps"
+						}
+					]
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -241,6 +273,13 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Steps",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"step": {
@@ -270,6 +309,11 @@
 			],
 			"list": "steps"
 		},
+		"stage": {
+			"nodeId": "stage",
+			"label": "Picture stage",
+			"styleControls": []
+		},
 		"picture": {
 			"nodeId": "picture",
 			"label": "Picture",
@@ -280,6 +324,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Steps and picture",
+			"part": "layout",
+			"variable": "stepsShare",
+			"between": [
+				"list",
+				"stage"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

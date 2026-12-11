@@ -120,6 +120,8 @@
 <style>
 	.tabs {
 		padding-block: var(--so-space-section);
+		/* A taller minimum height, set by the owner, centres the content; at its own height it changes nothing. */
+		align-content: center;
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -250,6 +252,12 @@
 		}
 	}
 
+	/* The panels' split: how many of twelve columns each panel's copy takes beside its figure from tablet, of what the
+	   gap leaves; the figure takes the rest. */
+	.tabs__panels {
+		--tabs-split: 5;
+	}
+
 	/* The panel: the copy, then its figure, one under the other on a phone. */
 	.tabs__panel {
 		display: grid;
@@ -331,7 +339,7 @@
 			padding-inline: var(--so-space-md);
 		}
 		.tabs__panel {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--tabs-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 		}
 		.tabs__panel:where(:not(.tabs--editing *)):where(:has(.tabs__figure :global(.so-img--placeholder))) {

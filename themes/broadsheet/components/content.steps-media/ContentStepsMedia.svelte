@@ -98,7 +98,7 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 {#snippet pictures()}
-	<div class="tour__plates">
+	<div class={['tour__plates', so_o?.stage]}>
 		{#each steps as step (step.id)}
 			<div class={['tour__figure', !so_editing && !has(step.image) && 'tour__figure--empty', ready && open !== step.id && 'so-state-off']} id={pictureId(step)}>
 				<SoImage image={step.image} sizes="auto, (min-width: 1024px) 60vw, 100vw" class={['tour__picture', so_o?.picture]} />
@@ -111,54 +111,63 @@
 	class={['tour', 'so-section', `tour--tone-${variant_tone}`, `tour--layout-${variant_layout}`, so_editing && 'tour--editing', ready && 'tour--ready', bare && 'tour--bare', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(eyebrow) || has(heading) || has(lead)}
-		<div class="tour__intro">
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="tour__eyebrow">{eyebrow}</p>{/if}
-			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['tour__heading', so_o?.heading]}>{heading}</svelte:element>
-			{/if}
-			{#if has(lead)}<p data-so-text={so_text?.('lead')} class="tour__lead">{lead}</p>{/if}
-		</div>
-	{/if}
-	{#if has(steps)}
-		<div class={['tour__body', bare && 'tour__body--bare', plain && 'tour__body--plain']}>
-			{#if variant_layout === 'media-first'}{@render pictures()}{/if}
-			<ol class="tour__steps">
-				{#each steps as step, index (step.id)}
-					<li class={['tour__step', ready && open === step.id && 'tour__step--open', so_o?.step, so_oi?.[step.id]?.step]}>
-						{#if ready && opens(step)}
-							<SoLink
-								appearance="plain"
-								so_control
-								class={['tour__title', 'tour__trigger', so_o?.stepTitle]}
-								onclick={(event) => toggle(step, event)}
-								aria-expanded={open === step.id}
-								aria-controls={controls(step)}
-							><span data-so-text={so_text?.('steps.title', step.id)} class="tour__label">{has(step.title) ? step.title : fill(text().imageCount, { index: index + 1, count: steps.length })}</span><SoIcon name="chevron-down" class="tour__chevron" /></SoLink>
-						{:else if has(step.title)}
-							<p data-so-text={so_text?.('steps.title', step.id)} class={['tour__title', 'tour__label', so_o?.stepTitle]}>{step.title}</p>
-						{/if}
-						{#if has(step.description)}
-							<p
-								data-so-text={so_text?.('steps.description', step.id)}
-								id={detailsId(step)}
-								class={['tour__text', so_o?.stepText, so_oi?.[step.id]?.stepText, ready && open !== step.id && 'so-state-off']}
-							>{@render prose(step.description)}</p>
-						{/if}
-					</li>
-				{/each}
-			</ol>
-			{#if variant_layout !== 'media-first'}{@render pictures()}{/if}
-		</div>
-	{/if}
+	<div class={['tour__layout', so_o?.layout]}>
+		{#if has(eyebrow) || has(heading) || has(lead)}
+			<div class="tour__intro">
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="tour__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['tour__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="tour__lead">{lead}</p>{/if}
+			</div>
+		{/if}
+		{#if has(steps)}
+			<div class={['tour__body', bare && 'tour__body--bare', plain && 'tour__body--plain']}>
+				{#if variant_layout === 'media-first'}{@render pictures()}{/if}
+				<ol class={['tour__steps', so_o?.list]}>
+					{#each steps as step, index (step.id)}
+						<li class={['tour__step', ready && open === step.id && 'tour__step--open', so_o?.step, so_oi?.[step.id]?.step]}>
+							{#if ready && opens(step)}
+								<SoLink
+									appearance="plain"
+									so_control
+									class={['tour__title', 'tour__trigger', so_o?.stepTitle]}
+									onclick={(event) => toggle(step, event)}
+									aria-expanded={open === step.id}
+									aria-controls={controls(step)}
+								><span data-so-text={so_text?.('steps.title', step.id)} class="tour__label">{has(step.title) ? step.title : fill(text().imageCount, { index: index + 1, count: steps.length })}</span><SoIcon name="chevron-down" class="tour__chevron" /></SoLink>
+							{:else if has(step.title)}
+								<p data-so-text={so_text?.('steps.title', step.id)} class={['tour__title', 'tour__label', so_o?.stepTitle]}>{step.title}</p>
+							{/if}
+							{#if has(step.description)}
+								<p
+									data-so-text={so_text?.('steps.description', step.id)}
+									id={detailsId(step)}
+									class={['tour__text', so_o?.stepText, so_oi?.[step.id]?.stepText, ready && open !== step.id && 'so-state-off']}
+								>{@render prose(step.description)}</p>
+							{/if}
+						</li>
+					{/each}
+				</ol>
+				{#if variant_layout !== 'media-first'}{@render pictures()}{/if}
+			</div>
+		{/if}
+	</div>
 </section>
 
 <style>
 	.tour {
 		padding-block: var(--so-space-section);
+		/* A taller minimum height, set by the owner, centres the content; at its own height it changes nothing. */
+		align-content: center;
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+	}
+	/* What the section lays out: the opening, the steps and the plate. Its split is how many of twelve columns the steps
+	   take beside the plate from desktop, of what the gap leaves; the plate takes the rest. */
+	.tour__layout {
+		--tour-split: 5;
 	}
 	.tour:where(.tour--tone-muted) {
 		background-color: var(--so-color-surface-alt);
@@ -333,15 +342,15 @@
 	/* From desktop the opening and the steps share one column and the plate stands beside both, level with the opening,
 	 * so no space is left empty under the steps (REVIEW.md D34). The body gives its two parts to the section's grid. */
 	@media (min-width: 1024px) {
-		.tour:where(:not(.tour--bare)) {
+		.tour__layout:where(.tour:not(.tour--bare) *) {
 			display: grid;
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--tour-split) / 12)) minmax(0, 1fr);
 			grid-template-rows: auto 1fr;
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}
-		.tour:where(.tour--layout-media-first:not(.tour--bare)) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		.tour__layout:where(.tour--layout-media-first:not(.tour--bare) *) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, calc((100% - var(--so-space-2xl)) * var(--tour-split) / 12));
 		}
 		.tour__body:where(.tour:not(.tour--bare) *) {
 			display: contents;
@@ -350,8 +359,10 @@
 		.tour__intro:where(.tour:not(.tour--bare) *) {
 			grid-area: 1 / 1;
 		}
+		/* The steps fill their share, so the split's divider stands on their edge. */
 		.tour__steps:where(.tour:not(.tour--bare) *) {
 			grid-area: 2 / 1;
+			max-inline-size: none;
 		}
 		.tour__steps:where(.tour:not(.tour--bare) .tour__intro + .tour__body *) {
 			margin-block-start: var(--so-space-xl);
@@ -389,7 +400,7 @@
 	 * of the reading measure beside it, level with the kicker.
 	 */
 	@media (min-width: 1024px) {
-		.tour:where(.tour--bare) {
+		.tour__layout:where(.tour--bare *) {
 			display: grid;
 			grid-template-columns: minmax(0, 1fr) minmax(0, var(--so-container-reading));
 			column-gap: var(--so-space-2xl);

@@ -340,5 +340,231 @@
 			"eyebrow": "Inside an issue",
 			"heading": ""
 		}
+	},
+	"split-least": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Essays",
+					"icon": "pen-tool",
+					"heading": "Long pieces on how a city works",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Four to six essays an issue, each between 4,000 and 9,000 words, on a street, a building, a public service or a habit of the place. Every one is edited twice and checked against the record."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:issue-14",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Dispatches",
+					"icon": "newspaper",
+					"heading": "Short reports, written where they happened",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Eight to ten pieces of under 1,500 words from a council meeting, a night shift or a market at five in the morning, by writers who were there."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:issue-13",
+						"alt": "The cover of Issue 13, Departures: railway sleepers drawn on dark green"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Portfolio",
+					"icon": "image",
+					"heading": "One city, drawn or photographed",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Twelve pages of pictures by one artist, each with a caption, printed on heavier paper in the middle of the issue."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:issue-12",
+						"alt": "The cover of Issue 12, Common ground: a grid of garden plots on ochre"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Letters",
+					"icon": "mail",
+					"heading": "Readers answer back",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The best of the post: corrections, disagreements and the occasional hand-drawn map, with a reply from the editor where one is owed."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four issues fanned out, the newest, Thresholds, on top"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"panels": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"split-most": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Essays",
+					"icon": "pen-tool",
+					"heading": "Long pieces on how a city works",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Four to six essays an issue, each between 4,000 and 9,000 words, on a street, a building, a public service or a habit of the place. Every one is edited twice and checked against the record."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:issue-14",
+						"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Dispatches",
+					"icon": "newspaper",
+					"heading": "Short reports, written where they happened",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Eight to ten pieces of under 1,500 words from a council meeting, a night shift or a market at five in the morning, by writers who were there."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:issue-13",
+						"alt": "The cover of Issue 13, Departures: railway sleepers drawn on dark green"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Portfolio",
+					"icon": "image",
+					"heading": "One city, drawn or photographed",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Twelve pages of pictures by one artist, each with a caption, printed on heavier paper in the middle of the issue."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:issue-12",
+						"alt": "The cover of Issue 12, Common ground: a grid of garden plots on ochre"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Letters",
+					"icon": "mail",
+					"heading": "Readers answer back",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The best of the post: corrections, disagreements and the occasional hand-drawn map, with a reply from the editor where one is owed."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:year-in-print",
+						"alt": "Four issues fanned out, the newest, Thresholds, on top"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"panels": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
 	}
 }

@@ -117,8 +117,8 @@
 			<svelte:element this={headingLevel} class={['product-details__title', so_o?.title]}>{shop.product.title}</svelte:element>
 			{#if showVendor && has(shop.product.vendor)}<p class={['product-details__vendor', so_o?.vendor]}>{shop.product.vendor}</p>{/if}
 		</div>
-		<div class="product-details__spread">
-			<div class="product-details__cover">
+		<div class={['product-details__spread', so_o?.columns]}>
+			<div class={['product-details__cover', so_o?.galleryColumn]}>
 				{#if variant_content === 'built-in'}
 					<div class="product-details__gallery" bind:this={gallery}>
 						<ShopGallery {showThumbnails} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />
@@ -129,7 +129,7 @@
 					{@render slot_gallery?.()}
 				{/if}
 			</div>
-			<div class="product-details__text">
+			<div class={['product-details__text', so_o?.details]}>
 				<div
 					class={['product-details__order', variant_content !== 'blocks' && 'product-details__order--built', `product-details__order--${optionStyle}`, stepped && 'product-details__order--groups']}
 					style:--product-details-groups={stepped ? groups : undefined}
@@ -158,6 +158,8 @@
 	.product-details {
 		container: product-details / inline-size;
 		padding-block: var(--so-space-section);
+		/* A taller minimum height, set by the owner, centres the content; at its own height it changes nothing. */
+		align-content: center;
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -212,9 +214,11 @@
 	 * The spread. One column on a phone and when Stacked: the cover (at a cover's size), the order row, the description.
 	 * Side by side once the section's content is 42rem wide (its own width, not the screen's): the cover in a start
 	 * column never under 17rem, the order row and description in the wide one, both from the same top line. A cover
-	 * column with nothing in it (an empty Gallery slot) closes.
+	 * column with nothing in it (an empty Gallery slot) closes. Its split is how many of twelve columns the cover takes
+	 * beside the text, of what the gap leaves, never under 17rem.
 	 */
 	.product-details__spread {
+		--product-details-split: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl) var(--so-space-2xl);
@@ -237,7 +241,7 @@
 	}
 	@container product-details (min-width: 42rem) {
 		.product-details__spread:where(.product-details--layout-split *) {
-			grid-template-columns: minmax(17rem, 1fr) minmax(0, 2fr);
+			grid-template-columns: minmax(17rem, calc((100% - var(--so-space-2xl)) * var(--product-details-split) / 12)) minmax(0, 1fr);
 		}
 		.product-details__spread:where(.product-details--layout-split *):where(:not(:has(.product-details__cover > *))) {
 			grid-template-columns: minmax(0, 1fr);

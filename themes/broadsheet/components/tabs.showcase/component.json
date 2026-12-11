@@ -378,7 +378,8 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
 			]
 		},
 		"heading": {
@@ -405,7 +406,37 @@
 				"radius",
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--tabs-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns each panel's copy takes beside its picture, from tablet up; the picture takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Widest picture"
+						},
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				}
+			}
 		}
 	},
 	"variantAxes": {

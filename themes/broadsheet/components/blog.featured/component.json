@@ -314,7 +314,8 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
 			]
 		},
 		"heading": {
@@ -335,14 +336,40 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"gap",
+				"rowGap",
 				"translateX",
 				"translateY",
 				"scale",
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
-			]
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--featured-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns the picture takes beside the type in the image-left layout, from tablet up; the type takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Narrow picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide picture"
+						}
+					]
+				}
+			}
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
@@ -354,6 +381,15 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
+			]
+		},
+		"cardBody": {
+			"nodeId": "cardBody",
+			"label": "Card text",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"cardCategory": {
@@ -389,6 +425,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Picture and text",
+			"part": "card",
+			"variable": "pictureShare",
+			"between": [
+				"cardImage",
+				"cardBody"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

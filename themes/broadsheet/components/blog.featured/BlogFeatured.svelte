@@ -72,7 +72,7 @@
 						/>
 					</div>
 				{/if}
-				<div class="featured__body">
+				<div class={['featured__body', so_o?.cardBody]}>
 					{#if has(item.category)}<p class={['featured__category', so_o?.cardCategory]}>{item.category}</p>{/if}
 					<!-- An entry with no title has no headline link: a link with no words would name nothing. -->
 					{#if has(item.title)}
@@ -106,6 +106,8 @@
 	.featured {
 		container: featured / inline-size;
 		padding-block: var(--so-space-section);
+		/* A taller minimum height, set by the owner, centres the content; at its own height it changes nothing. */
+		align-content: center;
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
@@ -193,8 +195,9 @@
 		font-style: italic;
 	}
 
-	/* The lead story. */
+	/* The lead story. Its split is how many of twelve columns the picture takes beside the type in Image left. */
 	.featured__card {
+		--featured-split: 5;
 		grid-area: story;
 		position: relative;
 		display: grid;
@@ -296,10 +299,10 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
-	/* Image left, from tablet: the picture at the story's start, the type beside it. */
+	/* Image left, from tablet: the picture at the story's start on its share of what the gap leaves, the type beside it. */
 	@container featured (min-width: 680px) {
 		.featured__card:where(.featured--layout-image-left *):where(.featured__card--pictured) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-lg)) * var(--featured-split) / 12)) minmax(0, 1fr);
 		}
 	}
 

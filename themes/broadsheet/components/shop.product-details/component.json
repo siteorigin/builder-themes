@@ -138,7 +138,53 @@
 			"label": "Section",
 			"styleControls": [
 				"paddingBlock",
-				"background"
+				"background",
+				"minHeight"
+			]
+		},
+		"columns": {
+			"nodeId": "columns",
+			"label": "Columns",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"galleryShare": {
+					"css": "--product-details-split",
+					"kind": "number",
+					"label": "Cover width",
+					"description": "How many of twelve columns the cover takes beside the details in the side-by-side layout, once the section is wide enough, never under 17rem; the details take the rest.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Narrow cover"
+						},
+						{
+							"value": 5,
+							"label": "Wide cover"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"galleryColumn": {
+			"nodeId": "galleryColumn",
+			"label": "Gallery column",
+			"styleControls": []
+		},
+		"details": {
+			"nodeId": "details",
+			"label": "Details",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"gallery": {
@@ -248,6 +294,20 @@
 			"description": "Between the title and the description: after the built-in controls, or in place of them with your own blocks."
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Cover and details",
+			"part": "columns",
+			"variable": "galleryShare",
+			"between": [
+				"galleryColumn",
+				"details"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

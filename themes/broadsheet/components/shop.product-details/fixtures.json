@@ -167,5 +167,26 @@
 				}
 			}
 		}
+	},
+	"split-least": {
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:galleryShare": 3
+				}
+			}
+		}
+	},
+	"split-most": {
+		"props": {
+			"showVendor": true
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:galleryShare": 7
+				}
+			}
+		}
 	}
 }
