@@ -245,7 +245,7 @@
 		text-wrap: balance;
 	}
 	/* The whole row is the target, so the keyboard's ring goes round the row. */
-	:where(.page-list__card) :global(.page-list__title:focus-visible) {
+	:where(.page-list__card) :global(.page-list__title):where(:focus-visible) {
 		outline: none;
 	}
 	.page-list__card:where(:has(:global(.page-list__title:focus-visible))) {
