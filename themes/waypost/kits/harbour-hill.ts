@@ -219,7 +219,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           headingLevel: 'h2',
           lead: 'You deal with the same person from the first viewing to completion, whether you are buying or selling.',
           people: [
-            { id: 'p1', portrait: sampleImage('hh-agent-1'), name: 'Imogen Raine', role: 'Senior agent, harbour and hill', bio: 'Imogen has sold homes on the quay and the hill since the office opened.', link: NONE },
+            { id: 'p1', portrait: sampleImage('hh-agent-1'), name: 'Imogen Raine', role: 'Senior agent, harbour and hill', bio: 'Imogen looks after homes on the quay and the hill, and shows most of them herself.', link: NONE },
             { id: 'p2', portrait: sampleImage('hh-agent-2'), name: 'Callum Ashdown', role: 'Agent, village and valuations', bio: 'Callum looks after the village and visits new sellers to value their homes.', link: NONE }
           ]
         }),
@@ -234,20 +234,20 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
             { id: 's3', icon: 'camera', title: 'Marketing', description: 'We photograph the home, draw the floorplan and agree the wording with you.' },
             { id: 's4', icon: 'key', title: 'Viewings to completion', description: 'We show the home, pass on offers and stay with the sale until it completes.' }
           ],
-          actionLabel: 'Ask for a valuation',
-          actionLink: pageLink('book')
-        }, { variant: { layout: 'split', tone: 'muted' } }),
+          actionLabel: 'How selling with us works',
+          actionLink: pageLink('sell')
+        }, { variant: { tone: 'muted' } }),
         b.place('booking.panel', {
           eyebrow: 'Viewings',
-          heading: 'Book a viewing',
-          lead: 'Tell us the property and when suits. An agent confirms a time with you.',
+          heading: 'See a home in person',
+          lead: 'Tell us the property and the times that suit. An agent rings or writes to agree a time, then shows you round.',
           primaryLabel: 'Book a viewing',
           primaryLink: pageLink('book'),
-          secondaryLabel: 'Sell with us',
-          secondaryLink: pageLink('sell'),
-          details: [{ id: 'd1', label: 'You send', value: 'The property and the times that suit' }, { id: 'd2', label: 'We reply', value: 'By phone or email to agree a time' }, { id: 'd3', label: 'Then', value: 'An agent shows you round' }],
-          phone: '',
-          email: '',
+          secondaryLabel: '',
+          secondaryLink: NONE,
+          details: [{ id: 'd1', label: 'The office', value: '4 Quay Street, The Harbour' }, { id: 'd2', label: 'Office hours', value: 'Monday to Friday 9am\u00a0to\u00a05:30pm, Saturday 9am\u00a0to\u00a01pm' }],
+          phone: '+44 1632 960482',
+          email: 'office@harbourandhill.example',
           note: 'A viewing request is not an offer.'
         })
       ]),
@@ -299,7 +299,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           headingLevel: 'h2',
           lead: '',
           people: [
-            { id: 'p1', portrait: sampleImage('hh-agent-1'), name: 'Imogen Raine', role: 'Senior agent, harbour and hill', bio: 'Imogen has sold homes on the quay and the hill since the office opened.', link: NONE },
+            { id: 'p1', portrait: sampleImage('hh-agent-1'), name: 'Imogen Raine', role: 'Senior agent, harbour and hill', bio: 'Imogen looks after homes on the quay and the hill, and shows most of them herself.', link: NONE },
             { id: 'p2', portrait: sampleImage('hh-agent-2'), name: 'Callum Ashdown', role: 'Agent, village and valuations', bio: 'Callum looks after the village and visits new sellers to value their homes.', link: NONE }
           ]
         })
@@ -310,7 +310,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           eyebrow: '', heading: 'Prefer to call or write?', headingLevel: 'h2', lead: 'Call or call in, or use the form below.',
           items: [
             { id: 'c1', icon: 'mail', label: 'Email', value: 'office@harbourandhill.example', link: { type: 'email', target: 'office@harbourandhill.example' } },
-            { id: 'c2', icon: 'phone', label: 'Phone', value: '01632 960482', link: { type: 'tel', target: '+441632960482' } },
+            { id: 'c2', icon: 'phone', label: 'Phone', value: '+44 1632 960482', link: { type: 'tel', target: '+441632960482' } },
             { id: 'c3', icon: 'map-pin', label: 'Office', value: '4 Quay Street, The Harbour', link: { type: 'none', target: '' } },
             { id: 'c4', icon: 'clock', label: 'Office hours', value: 'Monday to Friday 9am to 5:30pm, Saturday 9am to 1pm', link: { type: 'none', target: '' } }
           ],
@@ -378,7 +378,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
         contactHeading: 'Contact',
         contact: [
           { id: 'c1', label: 'office@harbourandhill.example', link: { type: 'email', target: 'office@harbourandhill.example' } },
-          { id: 'c2', label: '01632 960482', link: { type: 'tel', target: '+441632960482' } },
+          { id: 'c2', label: '+44 1632 960482', link: { type: 'tel', target: '+441632960482' } },
           { id: 'c3', label: '4 Quay Street, The Harbour', link: { type: 'none', target: '' } }
         ],
         copyright: '© {year} {siteName}.'

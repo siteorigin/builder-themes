@@ -155,7 +155,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           'homes'
         ),
         b.place('area.guide', {
-          eyebrow: 'Where it is', heading: 'On the promenade, a street back from the harbour', headingLevel: 'h2', lead: '',
+          eyebrow: 'Where it is', heading: 'A street back from the harbour', headingLevel: 'h2', lead: 'On the promenade, with the station, the shops and the school on foot.',
           items: [
             { id: 'n1', name: 'The railway station', kind: 'Travel', distance: '8 min walk', text: 'Trains to the city.', link: NONE },
             { id: 'n2', name: 'The high street', kind: 'Shops', distance: '5 min walk', text: 'Shops, cafés and a surgery.', link: NONE },
@@ -163,17 +163,17 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           ],
           note: 'Times are estimates supplied by the developer and may vary.'
         }, { variant: { tone: 'muted' } }),
-        b.place('blog.posts', { eyebrow: 'Progress', heading: 'How building is going', lead: 'Dated updates from the site. In this sample site the updates and their dates are illustrative.', collection: '@collection:progress', count: 3, columns: '3', showExcerpt: true, showDate: true, showAuthor: false, showCategories: false, showReadMore: true, readMoreLabel: 'Read the update' }, { variant: { layout: 'grid' } }),
+        b.place('blog.posts', { eyebrow: 'Progress', heading: 'How building is going', lead: 'Dated updates from the site. In this sample site the updates and their dates are illustrative.', collection: '@collection:progress', count: 3, columns: '3', showExcerpt: true, showDate: true, showAuthor: false, showCategories: false, showReadMore: false, readMoreLabel: 'Read the update' }, { variant: { layout: 'latest' } }),
         b.place('booking.panel', {
           eyebrow: 'Find out more',
-          heading: 'Ask for details or the brochure',
-          lead: 'Tell us which home interests you. We reply with the current details and send the brochure.',
-          primaryLabel: 'Enquire',
+          heading: 'Ask about a home, or for the brochure',
+          lead: 'Ask for the brochure, or tell us which home interests you and we will send its current price and plans. Then visit the sales suite, or ask us how reserving works.',
+          primaryLabel: 'Send an enquiry',
           primaryLink: pageLink('book'),
           secondaryLabel: '',
-          details: [{ id: 'd1', label: 'You send', value: 'The home and what you would like to know' }, { id: 'd2', label: 'We reply', value: 'With the current price, plans and brochure' }, { id: 'd3', label: 'Then', value: 'A visit to the sales suite, if you would like one' }],
-          phone: '',
-          email: '',
+          details: [{ id: 'd1', label: 'Sales suite', value: 'The Promenade, beside Block A' }, { id: 'd2', label: 'Open', value: 'Thursday to Sunday, 10am to 4pm' }],
+          phone: '+44 1632 960518',
+          email: 'sales@stonewater.example',
           note: 'An enquiry is not a reservation.'
         })
       ]),
@@ -251,7 +251,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           eyebrow: '', heading: 'Prefer to call or write?', headingLevel: 'h2', lead: 'Visit the sales suite, call, or use the form below.',
           items: [
             { id: 'c1', icon: 'mail', label: 'Email', value: 'sales@stonewater.example', link: { type: 'email', target: 'sales@stonewater.example' } },
-            { id: 'c2', icon: 'phone', label: 'Phone', value: '01632 960518', link: { type: 'tel', target: '+441632960518' } },
+            { id: 'c2', icon: 'phone', label: 'Phone', value: '+44 1632 960518', link: { type: 'tel', target: '+441632960518' } },
             { id: 'c3', icon: 'map-pin', label: 'Sales suite', value: 'The Promenade, beside Block A', link: { type: 'none', target: '' } },
             { id: 'c4', icon: 'clock', label: 'Opening', value: 'Thursday to Sunday, 10am to 4pm', link: { type: 'none', target: '' } }
           ],
@@ -350,7 +350,7 @@ export const STONEWATER_KIT: SiteKit = siteKit(
         contactHeading: 'Contact',
         contact: [
           { id: 'c1', label: 'sales@stonewater.example', link: { type: 'email', target: 'sales@stonewater.example' } },
-          { id: 'c2', label: '01632 960518', link: { type: 'tel', target: '+441632960518' } },
+          { id: 'c2', label: '+44 1632 960518', link: { type: 'tel', target: '+441632960518' } },
           { id: 'c3', label: 'Sales suite, The Promenade', link: { type: 'none', target: '' } }
         ],
         copyright: '© {year} {siteName}.'

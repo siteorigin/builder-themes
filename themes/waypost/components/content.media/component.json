@@ -465,6 +465,9 @@
 				},
 				"media-end": {
 					"label": "Image last"
+				},
+				"programme": {
+					"label": "Words and a programme"
 				}
 			}
 		}

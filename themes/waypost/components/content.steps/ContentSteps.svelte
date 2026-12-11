@@ -159,11 +159,12 @@
 		list-style: none;
 		border-block-start: 1px solid var(--steps-strong);
 	}
+	/* The numeral's column is as narrow as two figures allow, so the words keep the phone's width. */
 	.steps__step {
 		display: grid;
-		grid-template-columns: 4.5rem minmax(0, 1fr);
-		column-gap: var(--so-space-md);
-		padding-block: var(--so-space-lg);
+		grid-template-columns: 3rem minmax(0, 1fr);
+		column-gap: var(--so-space-sm);
+		padding-block: var(--so-space-md);
 		border-block-end: 1px solid var(--steps-rule);
 	}
 	.steps__marker {
@@ -204,10 +205,11 @@
 	}
 
 	/* A square on the rule above each step, from tablet in the row layout, marks where it starts. */
+	/* Two across on a tablet (four steps make two by two, never three and one), as many as fit from desktop. */
 	@media (min-width: 768px) {
 		.steps__list {
 			display: grid;
-			grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 			row-gap: var(--so-space-2xl);
 			border-block-start: 0;
 		}
@@ -246,6 +248,9 @@
 	}
 
 	@media (min-width: 1024px) {
+		.steps__list {
+			grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+		}
 		:where(.steps--layout-split) .steps__inner {
 			display: grid;
 			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);

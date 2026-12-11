@@ -239,6 +239,53 @@
 			}
 		}
 	},
+	"programme": {
+		"variants": {
+			"layout": "programme",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Experiences",
+			"heading": "Four things we can arrange",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Each is arranged for guests of the house. Ask when you request your dates and we will say what runs when."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "A morning on the river"
+				},
+				{
+					"id": "item-2",
+					"text": "Breakfast at the market"
+				},
+				{
+					"id": "item-3",
+					"text": "An evening under the stars"
+				},
+				{
+					"id": "item-4",
+					"text": "An afternoon at the pottery"
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"linkLabel": "See the experiences",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/experiences"
+			}
+		}
+	},
 	"rendering": {
 		"props": {
 			"eyebrow": "Stonewater Residences",

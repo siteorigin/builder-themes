@@ -187,14 +187,22 @@ ${SURFACES}
 :not(.so-btn) > .so-link__icon--end { margin-inline-start: 0.35em; }
 /* A whole card as one link: it keeps the card's own layout and colours (any rule on the card wins). */
 :where(.so-card-link) { display: block; color: inherit; text-decoration: none; }
-/* A thumbnail that opens full size (a gallery photo): a badge in its corner says so, on touch screens too. */
+/* A thumbnail that opens full size (a gallery photo): a badge in its corner says so, on touch screens too. The badge is
+   the dark ground at most of its strength (::after) with the expand mark masked out of the ink over it (::before), so
+   both follow the palette. */
 .so-action--image { position: relative; cursor: zoom-in; }
-.so-action--image::after {
-  content: ''; position: absolute; inset-block-start: 0.6rem; inset-inline-end: 0.6rem; width: 2.25rem; height: 2.25rem; border-radius: var(--so-radius-sm);
-  background: rgb(15 15 18 / 0.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / 1.05rem no-repeat;
-  pointer-events: none; transition: background-color 160ms ease;
+.so-action--image::before, .so-action--image::after {
+  content: ''; position: absolute; inset-block-start: 0.6rem; inset-inline-end: 0.6rem; width: 2.25rem; height: 2.25rem; pointer-events: none;
 }
-.so-action--image:hover::after { background-color: rgb(15 15 18 / 0.82); }
+.so-action--image::after {
+  border-radius: var(--so-radius-sm); background-color: color-mix(in srgb, var(--so-color-inverse) 72%, transparent);
+  transition: background-color 160ms ease;
+}
+.so-action--image::before {
+  z-index: 1; background-color: var(--so-color-on-inverse);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / 1.05rem no-repeat;
+}
+.so-action--image:hover::after { background-color: color-mix(in srgb, var(--so-color-inverse) 90%, transparent); }
 
 /* A component's dialog or drawer (where each one sits is the generated components stylesheet's): the page's own
    colours and type on a raised surface over a dimmed page, whatever section it sits in (see SURFACES). A drawer runs to
@@ -204,7 +212,7 @@ ${SURFACES}
   background: var(--so-color-background); color: var(--so-color-text); box-shadow: var(--so-shadow-lg);
 }
 .so-overlay:where(.so-overlay--drawer-start, .so-overlay--drawer-end, .so-overlay--drawer-bottom) { border-radius: 0; }
-.so-overlay::backdrop { background: rgb(12 12 14 / 0.55); }
+.so-overlay::backdrop { background: color-mix(in srgb, var(--so-color-inverse) 55%, transparent); }
 
 /* The full-size image viewer: the whole screen, the image as large as it fits, and Close and the arrows in easy reach.
    The page behind it does not scroll while it is open. */
@@ -214,26 +222,26 @@ html:has(.so-viewer[open]) { overflow: hidden; }
      and the padding stays put, so enlarged text leaves the photo its room. */
   --so-viewer-control: max(44px, min(2.75rem, 12vmin)); --so-viewer-nav-gap: 1.25rem; --so-viewer-figure-gap: 0.75rem;
   width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; margin: 0; padding: min(0.75rem, 12px);
-  border: 0; background: rgb(12 12 14 / 0.94); color: #f4f4f5; font-family: var(--so-font-body);
+  border: 0; background: color-mix(in srgb, var(--so-color-inverse) 96%, transparent); color: var(--so-color-on-inverse); font-family: var(--so-font-body);
 }
 /* One column no wider than the screen: nothing inside can widen the viewer and make it pan sideways. */
 .so-viewer[open] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 0.5rem; }
-.so-viewer::backdrop { background: rgb(0 0 0 / 0.5); }
+.so-viewer::backdrop { background: color-mix(in srgb, var(--so-color-inverse) 50%, transparent); }
 .so-viewer__close, .so-viewer__step {
   display: grid; place-items: center; width: var(--so-viewer-control); height: var(--so-viewer-control); padding: 0; border: 0; border-radius: var(--so-radius-sm);
-  background: rgb(255 255 255 / 0.12); color: inherit; cursor: pointer;
+  background: color-mix(in srgb, var(--so-color-on-inverse) 12%, transparent); color: inherit; cursor: pointer;
 }
 .so-viewer__close { justify-self: end; }
-.so-viewer__close:hover, .so-viewer__step:hover { background: rgb(255 255 255 / 0.24); }
+.so-viewer__close:hover, .so-viewer__step:hover { background: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent); }
 .so-viewer svg { width: min(1.4rem, 28px); height: min(1.4rem, 28px); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.so-viewer :focus-visible { outline-color: #fff; }
+.so-viewer :focus-visible { outline-color: var(--so-color-on-inverse); }
 /* The caption takes at most half the figure and scrolls within it, so a long caption never squeezes the photo away. */
 .so-viewer__figure {
   display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) fit-content(max(0px, 50% - var(--so-viewer-figure-gap)));
   place-items: center; gap: var(--so-viewer-figure-gap); min-height: 0;
 }
 .so-viewer__img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; }
-.so-viewer__caption { align-self: stretch; max-width: min(60ch, 100%); max-height: 25vh; overflow-y: auto; text-align: center; font-size: 0.95rem; line-height: 1.5; color: rgb(244 244 245 / 0.86); }
+.so-viewer__caption { align-self: stretch; max-width: min(60ch, 100%); max-height: 25vh; overflow-y: auto; text-align: center; font-size: 0.95rem; line-height: 1.5; color: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse)); }
 .so-viewer__caption:focus-visible { outline-offset: 2px; }
 .so-viewer__nav { display: flex; align-items: center; justify-content: center; gap: var(--so-viewer-nav-gap); }
 .so-viewer__step { flex: none; }

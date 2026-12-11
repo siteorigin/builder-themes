@@ -2,10 +2,10 @@
 	/**
 	 * Waypost's footer, on a dark teal ground: the site's name in the display face with its tagline at the start and the
 	 * social links at the end, then one hairline rule from which the columns hang (up to four columns of page links, each
-	 * under its heading, and the contact details, address text included, as the last), then the copyright and the policy
-	 * links in a row of their own. With One row, every page link is in one list, in list order, with no column headings
-	 * or contact details. A Signup form in the Newsletter sign-up slot comes before the small print. A link to the page
-	 * being shown is marked as the current page.
+	 * under its heading, with the contact details, address text included, first: the way to reach a person comes before
+	 * the site's own pages), then the copyright and the policy links in a row of their own. With One row, every page link
+	 * is in one list, in list order, with no column headings or contact details. A Signup form in the Newsletter sign-up
+	 * slot comes before the small print. A link to the page being shown is marked as the current page.
 	 *
 	 * With Show logo, the logo (the footer's own, or else the shared header's, which the editor hands it) stands before
 	 * the name, decorative beside it; with Show site name off the name is still there for screen readers.
@@ -96,6 +96,16 @@
 			{/if}
 			{#if columns.length || (has(contact) && !oneRow)}
 				<div class="footer__links">
+					{#if has(contact) && !oneRow}
+						<div class="footer__column">
+							{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
+							<ul class="footer__list footer__contact">
+								{#each contact as item (item.id)}
+									<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+								{/each}
+							</ul>
+						</div>
+					{/if}
 					{#each columns as column (column.key)}
 						<nav class="footer__column" aria-label={has(column.heading) ? column.heading : column.name}>
 							{#if has(column.heading) && !oneRow}
@@ -111,16 +121,6 @@
 							</ul>
 						</nav>
 					{/each}
-					{#if has(contact) && !oneRow}
-						<div class="footer__column">
-							{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
-							<ul class="footer__list footer__contact">
-								{#each contact as item (item.id)}
-									<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-								{/each}
-							</ul>
-						</div>
-					{/if}
 				</div>
 			{/if}
 		</div>

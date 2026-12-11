@@ -3,8 +3,11 @@
 	 * Content with image, drawn as a place story: a 4:3 picture with a small caption set in from its inner edge,
 	 * beside copy that stands on the picture's lower edge under a hairline, rather than centred against it. The copy
 	 * is a heading, reading-width text, a ruled list of points and up to two actions; the picture sits first or last.
-	 * With no picture the copy stands alone at reading width. From desktop the picture and copy share the site's grid;
-	 * below it they stack, the picture first (or last with Image last).
+	 * With no picture the copy stands alone at reading width, and from desktop a list of points takes the picture's
+	 * place beside it, in two ruled columns. The Programme layout draws no picture: its points are a short programme,
+	 * each hung from a square node, running across one ruled row under the heading and its text from desktop. From
+	 * desktop the picture and copy share the site's grid; below it they stack, the picture first (or last with Image
+	 * last).
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -36,7 +39,8 @@
 		class: className = ''
 	} = $props();
 
-	const pictured = $derived(has(image));
+	// The Programme layout is words only, so it draws no picture even when one is set.
+	const pictured = $derived(has(image) && variant_layout !== 'programme');
 </script>
 
 {#snippet picture()}
@@ -220,6 +224,16 @@
 		width: 1.1em;
 		height: 1.1em;
 	}
+	/* A programme's points are things to do, not inclusions: each hangs from a square node instead of a check. */
+	:where(.media--layout-programme .media__mark) :global(.so-icon) {
+		display: none;
+	}
+	:where(.media--layout-programme) .media__mark::before {
+		content: '';
+		width: 9px;
+		height: 9px;
+		background: currentColor;
+	}
 
 	.media__actions {
 		display: flex;
@@ -272,6 +286,73 @@
 			grid-column: 1 / -1;
 			padding-block-start: 0;
 			border-block-start: 0;
+		}
+		/* With no picture but a list of points, the points take the picture's place beside the copy, in two ruled columns. */
+		:where(.media--plain) .media__content:where(:has(> .media__points)) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-rows: auto auto auto 1fr;
+			column-gap: var(--so-space-3xl);
+			row-gap: var(--so-space-md);
+			max-width: none;
+		}
+		:where(.media--plain .media__content) > * {
+			grid-column: 1;
+		}
+		:where(.media--plain .media__content) > .media__points {
+			grid-column: 2;
+			grid-row: 1 / span 4;
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-xl);
+			align-self: start;
+			max-width: none;
+		}
+		:where(.media--plain .media__points) .media__point {
+			padding-block: var(--so-space-sm);
+		}
+		:where(.media--plain .media__points) .media__point:where(:last-child) {
+			border-block-end: 0;
+		}
+		:where(.media--plain .media__content) > .media__actions {
+			align-self: start;
+		}
+		/* A programme: the heading at the start and the text beside it, then the points across one ruled row, each hung
+		   from a square node, and the actions under them. */
+		:where(.media--layout-programme) .media__content:where(:has(> .media__points)) {
+			grid-template-rows: none;
+			align-items: end;
+		}
+		:where(.media--layout-programme .media__content:has(> .media__points)) > :global(.media__body) {
+			grid-column: 2;
+			grid-row: 2;
+		}
+		:where(.media--layout-programme .media__content) > .media__points {
+			grid-column: 1 / -1;
+			grid-row: auto;
+			grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+			margin-block-start: var(--so-space-lg);
+		}
+		:where(.media--layout-programme .media__points) .media__point {
+			position: relative;
+			flex-direction: column;
+			padding-block: var(--so-space-lg) 0;
+			border-block-start: 1px solid currentColor;
+			font-family: var(--so-text-h3-family);
+			font-size: var(--so-text-h3-size);
+			line-height: var(--so-text-h3-line-height);
+			font-weight: var(--so-text-h3-weight);
+			letter-spacing: var(--so-text-h3-tracking);
+			text-wrap: pretty;
+		}
+		:where(.media--layout-programme .media__point) .media__mark {
+			position: absolute;
+			inset-block-start: -5px;
+			inset-inline-start: 0;
+			height: auto;
+		}
+		:where(.media--layout-programme .media__content) > .media__actions {
+			margin-block-start: var(--so-space-md);
 		}
 	}
 </style>

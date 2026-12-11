@@ -556,6 +556,9 @@
 				"featured": {
 					"label": "Featured first"
 				},
+				"latest": {
+					"label": "Latest pictured, earlier as rows"
+				},
 				"text": {
 					"label": "Text only"
 				}

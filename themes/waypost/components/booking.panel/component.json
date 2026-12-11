@@ -2,7 +2,7 @@
 	"componentId": "booking.panel",
 	"contractVersion": 1,
 	"name": "Booking panel",
-	"description": "The deliberate end of a journey on a dark band: a heading, a lead and one primary action with an honest note under them, and a ruled list of practical details beside direct telephone and email links. The contact links stay when the booking link is missing. For hotels, rentals, tours and agents.",
+	"description": "The deliberate end of a journey, on a dark band a step lighter than the footer: a heading, a lead and one primary action with an honest note under them and the direct telephone and email right below, and a ruled list of practical details beside them. The contact links stay when the booking link is missing. For hotels, rentals, tours and agents.",
 	"category": "conversion",
 	"tags": [
 		"booking",
@@ -260,6 +260,49 @@
 									"when": {
 										"$prop": "note"
 									}
+								},
+								{
+									"kind": "element",
+									"id": "contact",
+									"tag": "ul",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-phone",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "phone",
+													"tag": "span",
+													"text": {
+														"$prop": "phone"
+													}
+												}
+											],
+											"when": {
+												"$prop": "phone"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-email",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "email",
+													"tag": "span",
+													"text": {
+														"$prop": "email"
+													}
+												}
+											],
+											"when": {
+												"$prop": "email"
+											}
+										}
+									]
 								}
 							]
 						},
@@ -302,49 +345,6 @@
 													]
 												}
 											]
-										}
-									]
-								},
-								{
-									"kind": "element",
-									"id": "contact",
-									"tag": "ul",
-									"children": [
-										{
-											"kind": "element",
-											"id": "md-phone",
-											"tag": "li",
-											"children": [
-												{
-													"kind": "text",
-													"id": "phone",
-													"tag": "span",
-													"text": {
-														"$prop": "phone"
-													}
-												}
-											],
-											"when": {
-												"$prop": "phone"
-											}
-										},
-										{
-											"kind": "element",
-											"id": "md-email",
-											"tag": "li",
-											"children": [
-												{
-													"kind": "text",
-													"id": "email",
-													"tag": "span",
-													"text": {
-														"$prop": "email"
-													}
-												}
-											],
-											"when": {
-												"$prop": "email"
-											}
 										}
 									]
 								}

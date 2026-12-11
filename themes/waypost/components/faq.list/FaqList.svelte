@@ -91,7 +91,7 @@
 		--faq-split: 4;
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xl);
+		gap: var(--so-space-xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -159,7 +159,7 @@
 		justify-content: space-between;
 		gap: var(--so-space-lg);
 		min-height: 44px;
-		padding-block: var(--so-space-lg);
+		padding-block: var(--so-space-md);
 		cursor: pointer;
 		list-style: none;
 	}
@@ -233,6 +233,15 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 	}
 
+	/* A phone keeps the questions close: a shorter gap under the heading and a tighter row, still a fingertip tall. */
+	@media (min-width: 768px) {
+		.faq__inner {
+			gap: var(--so-space-2xl);
+		}
+		.faq__summary {
+			padding-block: var(--so-space-lg);
+		}
+	}
 	@media (min-width: 1024px) {
 		.faq__inner {
 			flex-direction: row;

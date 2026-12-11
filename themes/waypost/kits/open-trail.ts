@@ -232,37 +232,46 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
         // The path is the rail: the five days out run down it beside the picture and the title.
         }, { variant: { layout: 'index', shape: 'wide' } }),
         listFrom(b, b.place('listing.cards', { eyebrow: 'The tours', heading: 'Five days out', headingLevel: 'h2', lead: 'Each card shows where it starts, how long it takes, its pace and who it suits. Prices are illustrative.', columns: '3', cardCue: 'See the itinerary', factLabel1: 'Length', factLabel2: 'Pace', factLabel3: 'Start', factLabel4: 'Suits' }), 'tours'),
+        b.place('content.media', {
+          eyebrow: 'Who leads the day',
+          heading: 'Two local guides, ten guests at most',
+          body: ['Maren leads the coast and the water; Idris leads the hills, the marsh and the ride. Both hold first-aid and navigation qualifications, and keep the group small enough to talk to everyone.'],
+          points: [],
+          image: sampleImage('ot-meeting'), actionLabel: '', actionLink: NONE, linkLabel: 'About the guides', link: pageLink('about')
+        }, { variant: { layout: 'media-end' } }),
         b.place('trip.itinerary', {
           eyebrow: 'A day out, step by step', heading: 'The Headland Walk', headingLevel: 'h2',
-          lead: 'Every tour is written down like this, from the meeting point to the way back.',
+          lead: 'About six hours and 11 km on uneven ground, for ages ten and over. Every tour is written down like this, from the meeting point to the way back.',
           items: [
             { id: 'h1', time: '09:30', title: 'Meet at the harbour car park', place: 'Harbour car park', text: 'A short welcome and a check of boots and weather.' },
             { id: 'h2', time: '10:00', title: 'Up onto the headland', place: 'South headland', text: 'A steady climb, then the path runs level along the cliff.' },
             { id: 'h3', time: '12:30', title: 'Lunch in the sheltered bay', place: 'Pebble bay', text: 'A long stop out of the wind.' },
             { id: 'h4', time: '15:30', title: 'Back by the inland track', place: 'Farm track', text: 'The path returns through fields to the harbour.' }
           ],
-          note: ''
+          note: 'Times are a guide and change with the weather and the group.'
         }, { variant: { tone: 'muted' } }),
-        b.place('content.media', {
-          eyebrow: 'The way we work',
-          heading: 'Small groups, plain plans, no surprises',
-          body: ['We keep groups small so the guide can talk to everyone. Every tour has its itinerary written down, with its meeting point, its pace and what is and is not included.', 'We say plainly who a tour suits, and who it does not.'],
-          points: [{ text: 'Ten guests or fewer on every tour' }, { text: 'The itinerary and inclusions written on each page' }, { text: 'An honest word on difficulty and access' }],
-          image: sampleImage('ot-meeting'), actionLabel: 'About the guides', actionLink: pageLink('about'), linkLabel: '', link: NONE
-        }, { variant: { layout: 'media-end' } }),
+        b.place('faq.list', {
+          eyebrow: 'Before you ask', heading: 'Meeting, weather and who it suits', headingLevel: 'h2', lead: '',
+          items: [
+            { id: 'q1', question: 'Where do we meet?', answer: ['Each tour page names its meeting point and time. The Headland Walk meets at the harbour car park at half past nine.'] },
+            { id: 'q2', question: 'What if the weather is bad?', answer: ['We go out in most weather and say what to wear. If it is unsafe we change the route or the day and tell you as early as we can.'] },
+            { id: 'q3', question: 'Is it right for us?', answer: ['Each tour page says its pace, its distance and who it suits. Most tours take children from about ten. If you are unsure, ask us.'] }
+          ],
+          structuredData: false
+        }),
         b.place('booking.panel', {
           eyebrow: 'Plan a day', heading: 'Tell us which tour and when',
-          lead: 'Send your enquiry. We reply with the dates we run it, the price for your group and what happens next.',
+          lead: 'Tell us the tour, the dates you have in mind and who is coming.',
           primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: '',
-          details: [{ id: 'd1', label: 'You send', value: 'The tour, your dates and who is coming' }, { id: 'd2', label: 'We reply', value: 'With the dates we run it and the price' }, { id: 'd3', label: 'Then', value: 'Your place is held once you confirm' }],
-          phone: '', email: '',
+          details: [{ id: 'd1', label: 'We reply', value: 'With the dates we run it and the price for your group' }, { id: 'd2', label: 'Once agreed', value: 'The guide writes with the meeting point and what to bring' }],
+          phone: '+44 1632 960371', email: 'hello@opentrail.example',
           note: 'An enquiry is not a booking.'
         })
       ]),
       kitPage({ key: 'tours', title: 'Tours', route: '/tours/', description: 'Every tour from {siteName}, with its duration, meeting point, pace and group size.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Tours', heading: 'The tours', headingLevel: 'h1', lead: 'Dates are by enquiry: tell us the tour and when you would like to come, and we reply with the dates we can run it. Prices are illustrative.', showBreadcrumbs: false }),
         listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', columns: '2', cardCue: 'See the itinerary', factLabel1: 'Length', factLabel2: 'Pace', factLabel3: 'Start', factLabel4: 'Suits' }, { variant: { layout: 'rows' } }), 'tours'),
-        b.place('booking.panel', { eyebrow: '', heading: 'Not sure which?', lead: 'Write to us and we will suggest the tours that suit you.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'You tell us', value: 'What you like doing and how long you would like to be out' }, { id: 'd2', label: 'We reply', value: 'With the tours that suit, and their dates' }], phone: '', email: '', note: 'An enquiry is not a booking.' })
+        b.place('booking.panel', { eyebrow: '', heading: 'Not sure which?', lead: 'Write to us and we will suggest the tours that suit you.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'You tell us', value: 'What you like doing and how long you would like to be out' }, { id: 'd2', label: 'We reply', value: 'With the tours that suit, and their dates' }], phone: '+44 1632 960371', email: 'hello@opentrail.example', note: 'An enquiry is not a booking.' })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The guides who lead the tours at {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: 'About', heading: 'The people who lead the days', headingLevel: 'h1', lead: 'Two guides, both local, both with first-aid and navigation qualifications.', showBreadcrumbs: false }),
@@ -301,7 +310,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
           eyebrow: '', heading: 'Prefer to call or write?', headingLevel: 'h2', lead: 'A guide answers, usually the same day.',
           items: [
             { id: 'c1', icon: 'mail', label: 'Email', value: 'hello@opentrail.example', link: { type: 'email', target: 'hello@opentrail.example' } },
-            { id: 'c2', icon: 'phone', label: 'Phone', value: '01632 960371', link: { type: 'tel', target: '+441632960371' } }
+            { id: 'c2', icon: 'phone', label: 'Phone', value: '+44 1632 960371', link: { type: 'tel', target: '+441632960371' } }
           ],
           actionLabel: '', actionLink: { type: 'none', target: '' }
         }, { variant: { tone: 'muted' } }),
@@ -385,7 +394,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
         contactHeading: 'Contact',
         contact: [
           { id: 'c1', label: 'hello@opentrail.example', link: { type: 'email', target: 'hello@opentrail.example' } },
-          { id: 'c2', label: '01632 960371', link: { type: 'tel', target: '+441632960371' } },
+          { id: 'c2', label: '+44 1632 960371', link: { type: 'tel', target: '+441632960371' } },
           { id: 'c3', label: 'Meeting points on each tour page', link: { type: 'none', target: '' } }
         ],
         copyright: '© {year} {siteName}.'

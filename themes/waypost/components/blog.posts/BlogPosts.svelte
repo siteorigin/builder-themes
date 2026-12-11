@@ -3,7 +3,9 @@
 	 * Dated updates: a collection's newest entries (news, progress, notes from the owners) as ruled rows, each with its
 	 * date in tabular numerals, category, title as the link, author, excerpt and an optional small picture. The layouts
 	 * set where the picture sits (end, start, either side in turn) or turn the rows into a grid of pictures over ruled
-	 * text, a masonry of pictures in their own shapes, or a lead entry above the rest; Text only shows no pictures.
+	 * text, a masonry of pictures in their own shapes, or a lead entry above the rest; Latest beside earlier pictures only
+	 * the newest entry and lists the earlier ones beside it (under it on a phone) as dated rows, the shape of a record
+	 * kept over time, such as a building's progress; Text only shows no pictures.
 	 * The whole entry is one link, through its title.
 	 *
 	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
@@ -11,6 +13,7 @@
 	 * hidden from screen readers, which hear the title's link once.
 	 */
 	import { has, isDate } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
 	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
@@ -44,9 +47,13 @@
 
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
 	const pictured = $derived(variant_layout !== 'text');
+	// Latest pictures its newest entry alone; the earlier ones are rows of words.
+	const showsPicture = (item, i) => pictured && has(item.image) && (variant_layout !== 'latest' || i === 0);
 	const dated = (item) => showDate && has(item.dateLabel);
 	const authored = (item) => showAuthor && has(item.byline);
 </script>
+
+{#snippet picture(item)}<SoImage image={item.image} sizes="auto, 100vw" class={['posts__image', so_o?.cardImage]} />{/snippet}
 
 <section
 	class={[
@@ -72,14 +79,12 @@
 			</div>
 		{/if}
 		{#if entries.length > 0}
-			<ul class={['posts__list', so_o?.list]}>
-				{#each entries as item (item.id)}
+			<ul class={['posts__list', so_o?.list]} role="list">
+				{#each entries as item, i (item.id)}
 					<li class="posts__item">
-						<article class={['posts__card', pictured && has(item.image) && 'posts__card--pictured', so_o?.card]}>
-							{#if pictured && has(item.image)}<SoImage image={item.image} sizes="auto, 100vw" class={['posts__image', so_o?.cardImage]} />{/if}
+						<article class={['posts__card', showsPicture(item, i) && 'posts__card--pictured', so_o?.card]}>
+							{#if showsPicture(item, i) && variant_layout !== 'latest'}{@render picture(item)}{/if}
 							<div class={['posts__body', so_o?.cardBody]}>
-								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-								<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink>
 								{#if dated(item) || authored(item)}
 									<p class={['posts__meta', so_o?.cardMeta]}>
 										{#if dated(item)}
@@ -88,6 +93,10 @@
 										{#if authored(item)}<span class="posts__byline">{item.byline}</span>{/if}
 									</p>
 								{/if}
+								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+								<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}{#if variant_layout === 'latest'}<SoIcon name="arrow-right" class="posts__cue" />{/if}</SoLink>
+								<!-- Latest reads in the order it shows: date, title, then the newest update's picture and its words. -->
+								{#if showsPicture(item, i) && variant_layout === 'latest'}{@render picture(item)}{/if}
 								{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
 								{#if showReadMore && has(readMoreLabel)}
 									<SoLink link={item.pageLink} appearance="text" tabindex="-1" aria-hidden="true" class={['posts__more', so_o?.cardReadMore]}>{readMoreLabel}</SoLink>
@@ -334,6 +343,72 @@
 		}
 		:where(.posts__card--pictured) .posts__body {
 			align-self: start;
+		}
+	}
+
+	/* Latest: the newest entry is a picture over ruled words; the earlier ones are ruled rows, beside it from desktop.
+	   Every title carries an arrow at its end, so a row of words reads as a way in without a Read more under it. */
+	:where(.posts--layout-latest) .posts__list {
+		border-block-start: 0;
+	}
+	:where(.posts--layout-latest) .posts__item:where(:first-child) {
+		margin-block-end: var(--so-space-xl);
+		border-block-end: 0;
+	}
+	/* The newest update leads with its date and title, then its picture, then its words: what changed comes first. */
+	:where(.posts--layout-latest .posts__item:first-child) .posts__card {
+		row-gap: var(--so-space-sm);
+		padding-block: var(--so-space-md) 0;
+		border-block-start: 1px solid var(--posts-strong);
+	}
+	:where(.posts--layout-latest .posts__item:first-child) :global(.posts__image) {
+		order: 1;
+		margin-block: var(--so-space-sm);
+	}
+	:where(.posts--layout-latest .posts__item:first-child) .posts__text {
+		order: 2;
+	}
+	:where(.posts--layout-latest .posts__item:first-child) :global(.posts__more) {
+		order: 3;
+	}
+	:where(.posts--layout-latest) .posts__item:where(:nth-child(2)) {
+		border-block-start: 1px solid var(--posts-strong);
+	}
+	/* The arrow follows the title's last word, however the title wraps. */
+	:where(.posts--layout-latest .posts__body) :global(.posts__title) {
+		display: block;
+		padding-block: var(--so-space-2xs);
+	}
+	:where(.posts__body :global(.posts__title)) :global(.posts__cue) {
+		display: inline-block;
+		width: 0.8em;
+		height: 0.8em;
+		margin-inline-start: 0.3em;
+		vertical-align: -0.05em;
+		color: var(--so-color-brand);
+	}
+	:where(.posts--tone-inverse .posts__body :global(.posts__title)) :global(.posts__cue) {
+		color: var(--so-color-accent);
+	}
+	:where(.posts__body :global(.posts__title:dir(rtl))) :global(.posts__cue) {
+		transform: scaleX(-1);
+	}
+	@media (min-width: 1024px) {
+		:where(.posts--layout-latest) .posts__list {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: var(--so-space-2xl);
+			align-items: start;
+		}
+		:where(.posts--layout-latest .posts__item:first-child) {
+			grid-column: 1;
+			grid-row: 1 / span 12;
+			margin-block-end: 0;
+		}
+		:where(.posts--layout-latest .posts__item:not(:first-child)) {
+			grid-column: 2;
+		}
+		:where(.posts--layout-latest .posts__item:not(:first-child)) .posts__card {
+			padding-block: var(--so-space-lg);
 		}
 	}
 
