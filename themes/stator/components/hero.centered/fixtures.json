@@ -1,0 +1,163 @@
+{
+	"with-actions": {
+		"props": {
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "Talk to us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"start-aligned": {
+		"props": {
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "Talk to us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"layout": "start"
+		}
+	},
+	"brand": {
+		"props": {
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "Talk to us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"dark-start": {
+		"props": {
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "Talk to us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "start"
+		}
+	},
+	"primary-only": {
+		"props": {
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			}
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"note": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"primaryLabel": "An action",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "A secondary action",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"note": ""
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"note": ""
+		}
+	},
+	"one-word-heading": {
+		"props": {
+			"heading": "Taskline",
+			"lead": "",
+			"note": "",
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "Talk to us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "تنسيق المشاريع",
+			"heading": "خطط له وكلّف به وراجعه",
+			"lead": "يجمع Taskline مهام الفريق الصغير ومسؤولياته ومراجعاته في مساحة عمل واحدة.",
+			"note": "يعمل في أي متصفح حديث، على الحاسوب والهاتف.",
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "Talk to us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "プロジェクト管理",
+			"heading": "計画し、割り当て、レビューする",
+			"lead": "Tasklineは小さなチームのタスク、担当、レビューを一つの場所にまとめます。",
+			"note": "最新のブラウザで、デスクトップでも携帯でも動きます。",
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "Talk to us",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	}
+}

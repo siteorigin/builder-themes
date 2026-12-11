@@ -319,9 +319,10 @@ Foundation's space tokens: `space.2xs` 4, `space.xs` 8, `space.sm` 12, `space.md
 - **Section padding [Theme]** is `space.section`. A component never sets its own except for a
   deliberately compact option (a logo strip, a page introduction), and never below 80 px on
   desktop for a section that stands alone. The padding is the same at top and bottom, and a section on
-  another ground (a band, the footer) takes the same padding inside its edges: it is never
-  trimmed because the neighbouring section has a different ground. Sections on one ground share
-  one gap.
+  another ground (a band) takes the same padding inside its edges: it is never trimmed because the
+  neighbouring section has a different ground. Sections on one ground share one gap. The footer
+  takes `space.section` at its top and ends on its small-print row at `space.xl`: the page's foot,
+  not a section.
 - **Containers [Theme].** `container.content` (1200 px) for sections, `container.reading`
   (720 px) for prose, `container.gutter` at the edges. Every element inside a section starts
   on the same start edge.

@@ -1,0 +1,267 @@
+{
+	"componentId": "logos.strip",
+	"contractVersion": 1,
+	"name": "Logo strip",
+	"description": "A credit line: a short label with the names or logos of the galleries, publishers or clients the owner chooses to show, as plain wordmarks or flat greyscale marks. Never boxed, never counted, never moving.",
+	"category": "social-proof",
+	"tags": [
+		"logos",
+		"clients",
+		"partners",
+		"brands",
+		"trusted by",
+		"press",
+		"stockists",
+		"ticker",
+		"marquee"
+	],
+	"icon": "gallery-horizontal",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Worked with",
+			"sampleDefault": true
+		},
+		"logos": {
+			"type": "list",
+			"label": "Logos",
+			"itemLabel": "Logo",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Name",
+					"sampleDefault": true
+				},
+				"logo": {
+					"type": "image",
+					"label": "Logo image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"name": "A gallery",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "A magazine",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "A publisher",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "A practice",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "A foundation",
+					"logo": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"max": 12,
+			"titleField": "name",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"heading",
+		"logos.logo"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": "p",
+					"text": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "row",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-logos",
+							"list": "logos",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-logo",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "wordmark",
+											"tag": "span",
+											"text": {
+												"$item": "name"
+											},
+											"unless": {
+												"$item": "logo"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"textAlign",
+				"maxWidth"
+			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "Logo row",
+			"styleControls": [
+				"gap",
+				"justify"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
+			],
+			"list": "logos"
+		},
+		"wordmark": {
+			"nodeId": "wordmark",
+			"label": "Wordmark",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"fontFamily"
+			],
+			"list": "logos"
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Page background"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "wrap",
+			"options": {
+				"wrap": {
+					"label": "Wrapping row"
+				},
+				"ruled": {
+					"label": "Ruled list"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "Where a photographer's work has been published",
+			"props": {
+				"heading": "Published in",
+				"logos": [
+					{
+						"id": "a",
+						"name": "A regional magazine",
+						"logo": {
+							"assetId": null,
+							"alt": ""
+						}
+					},
+					{
+						"id": "b",
+						"name": "A design quarterly",
+						"logo": {
+							"assetId": null,
+							"alt": ""
+						}
+					},
+					{
+						"id": "c",
+						"name": "A local newspaper",
+						"logo": {
+							"assetId": null,
+							"alt": ""
+						}
+					}
+				]
+			}
+		}
+	]
+}

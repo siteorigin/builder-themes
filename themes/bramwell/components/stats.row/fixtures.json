@@ -1,0 +1,387 @@
+{
+	"three-items": {
+		"props": {
+			"items": [
+				{
+					"id": "s1",
+					"value": "30",
+					"unit": "minutes",
+					"label": "Introductory conversation",
+					"context": "No charge and no obligation to continue."
+				},
+				{
+					"id": "s2",
+					"value": "5",
+					"unit": "working days",
+					"label": "Written proposal",
+					"context": "Scope and fee, after the first conversation."
+				},
+				{
+					"id": "s3",
+					"value": "1",
+					"unit": "adviser",
+					"label": "Named lead",
+					"context": "The same person from scoping to review."
+				}
+			]
+		}
+	},
+	"two-items": {
+		"props": {
+			"items": [
+				{
+					"id": "s1",
+					"value": "30",
+					"unit": "minutes",
+					"label": "Introductory conversation",
+					"context": "No charge and no obligation to continue."
+				},
+				{
+					"id": "s2",
+					"value": "5",
+					"unit": "working days",
+					"label": "Written proposal",
+					"context": "Scope and fee, after the first conversation."
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "s1",
+					"value": "30",
+					"unit": "minutes",
+					"label": "Introductory conversation",
+					"context": "No charge and no obligation to continue."
+				}
+			],
+			"note": ""
+		}
+	},
+	"five-items": {
+		"props": {
+			"items": [
+				{
+					"id": "s1",
+					"value": "30",
+					"unit": "minutes",
+					"label": "Introductory conversation",
+					"context": "No charge and no obligation to continue."
+				},
+				{
+					"id": "s2",
+					"value": "5",
+					"unit": "working days",
+					"label": "Written proposal",
+					"context": "Scope and fee, after the first conversation."
+				},
+				{
+					"id": "s3",
+					"value": "1",
+					"unit": "adviser",
+					"label": "Named lead",
+					"context": "The same person from scoping to review."
+				},
+				{
+					"id": "s4",
+					"value": "Monthly",
+					"unit": "",
+					"label": "Progress review",
+					"context": "A short written update and a call with you."
+				},
+				{
+					"id": "s5",
+					"value": "2",
+					"unit": "reviews",
+					"label": "Closing sessions",
+					"context": "One at the midpoint and one at the end."
+				}
+			]
+		}
+	},
+	"eight-items": {
+		"props": {
+			"items": [
+				{
+					"id": "s0",
+					"value": "10",
+					"unit": "",
+					"label": "Figure 1 measured in the sample",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "s1",
+					"value": "17",
+					"unit": "days",
+					"label": "Figure 2 measured in the sample",
+					"context": ""
+				},
+				{
+					"id": "s2",
+					"value": "24",
+					"unit": "",
+					"label": "Figure 3 measured in the sample",
+					"context": ""
+				},
+				{
+					"id": "s3",
+					"value": "31",
+					"unit": "days",
+					"label": "Figure 4 measured in the sample",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "s4",
+					"value": "38",
+					"unit": "",
+					"label": "Figure 5 measured in the sample",
+					"context": ""
+				},
+				{
+					"id": "s5",
+					"value": "45",
+					"unit": "days",
+					"label": "Figure 6 measured in the sample",
+					"context": ""
+				},
+				{
+					"id": "s6",
+					"value": "52",
+					"unit": "",
+					"label": "Figure 7 measured in the sample",
+					"context": "When or how it was measured"
+				},
+				{
+					"id": "s7",
+					"value": "59",
+					"unit": "days",
+					"label": "Figure 8 measured in the sample",
+					"context": ""
+				}
+			]
+		}
+	},
+	"split": {
+		"variants": {
+			"layout": "split"
+		},
+		"props": {
+			"lead": "The terms that apply before any work begins, so there is nothing to discover later."
+		}
+	},
+	"split-three": {
+		"variants": {
+			"layout": "split"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "s1",
+					"value": "30",
+					"unit": "minutes",
+					"label": "Introductory conversation",
+					"context": "No charge and no obligation to continue."
+				},
+				{
+					"id": "s2",
+					"value": "5",
+					"unit": "working days",
+					"label": "Written proposal",
+					"context": "Scope and fee, after the first conversation."
+				},
+				{
+					"id": "s3",
+					"value": "1",
+					"unit": "adviser",
+					"label": "Named lead",
+					"context": "The same person from scoping to review."
+				}
+			]
+		}
+	},
+	"inverse-split": {
+		"variants": {
+			"layout": "split",
+			"tone": "inverse"
+		},
+		"props": {}
+	},
+	"muted-three": {
+		"variants": {
+			"layout": "three-columns",
+			"tone": "muted"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "s1",
+					"value": "30",
+					"unit": "minutes",
+					"label": "Introductory conversation",
+					"context": "No charge and no obligation to continue."
+				},
+				{
+					"id": "s2",
+					"value": "5",
+					"unit": "working days",
+					"label": "Written proposal",
+					"context": "Scope and fee, after the first conversation."
+				},
+				{
+					"id": "s3",
+					"value": "1",
+					"unit": "adviser",
+					"label": "Named lead",
+					"context": "The same person from scoping to review."
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over several lines on a phone to show how it sits above the panel",
+			"note": "A longer note of three or four sentences to show how the line under the panel holds more text. It names a source and a date, and says what the figures leave out, so the reader can judge them.",
+			"items": [
+				{
+					"id": "s1",
+					"value": "£1,250,000",
+					"unit": "per year in a very long unit that wraps",
+					"label": "A label that runs to two lines on a narrow phone",
+					"context": "A longer line of context that runs to three or four sentences to show how a cell holds more text than its default. Nothing here describes a real firm."
+				},
+				{
+					"id": "s2",
+					"value": "5",
+					"unit": "working days",
+					"label": "Written proposal",
+					"context": "Scope and fee, after the first conversation."
+				},
+				{
+					"id": "s3",
+					"value": "1",
+					"unit": "adviser",
+					"label": "Named lead",
+					"context": "The same person from scoping to review."
+				},
+				{
+					"id": "s4",
+					"value": "Monthly",
+					"unit": "",
+					"label": "Progress review",
+					"context": "A short written update and a call with you."
+				}
+			]
+		}
+	},
+	"empty-panel": {
+		"props": {
+			"items": []
+		}
+	},
+	"no-intro-no-note": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"note": ""
+		}
+	},
+	"engineering": {
+		"props": {
+			"eyebrow": "Capability",
+			"heading": "What we machine",
+			"note": "Limits for standard quotations. Tell us if your part needs more.",
+			"items": [
+				{
+					"id": "s1",
+					"value": "±0.01",
+					"unit": "mm",
+					"label": "Standard tolerance",
+					"context": "Held on machined features."
+				},
+				{
+					"id": "s2",
+					"value": "650",
+					"unit": "mm",
+					"label": "Largest part",
+					"context": "Longest side on our bed."
+				},
+				{
+					"id": "s3",
+					"value": "1–500",
+					"unit": "parts",
+					"label": "Batch size",
+					"context": "Prototype to short production runs."
+				},
+				{
+					"id": "s4",
+					"value": "STEP, PDF",
+					"unit": "",
+					"label": "Drawings accepted",
+					"context": "Send either with your request."
+				}
+			]
+		}
+	},
+	"japanese": {
+		"props": {
+			"eyebrow": "進め方",
+			"heading": "ご依頼の流れ",
+			"note": "新規のご依頼に適用されます。書面の業務範囲で確認します。",
+			"items": [
+				{
+					"id": "s1",
+					"value": "30",
+					"unit": "分",
+					"label": "初回面談",
+					"context": "無料で、継続の義務はありません。"
+				},
+				{
+					"id": "s2",
+					"value": "5",
+					"unit": "営業日",
+					"label": "提案書",
+					"context": "初回面談の後、範囲と費用をお送りします。"
+				},
+				{
+					"id": "s3",
+					"value": "1",
+					"unit": "名",
+					"label": "担当者",
+					"context": "着手から最終レビューまで同じ担当です。"
+				}
+			]
+		}
+	},
+	"rtl": {
+		"props": {
+			"eyebrow": "في الممارسة",
+			"heading": "كيف يسير الارتباط",
+			"note": "شروط الارتباطات الجديدة، تُؤكَّد كتابةً قبل بدء العمل.",
+			"items": [
+				{
+					"id": "s1",
+					"value": "30",
+					"unit": "دقيقة",
+					"label": "محادثة تمهيدية",
+					"context": "دون مقابل ودون التزام بالمتابعة."
+				},
+				{
+					"id": "s2",
+					"value": "5",
+					"unit": "أيام عمل",
+					"label": "عرض مكتوب",
+					"context": "النطاق والأتعاب بعد المحادثة الأولى."
+				},
+				{
+					"id": "s3",
+					"value": "1",
+					"unit": "مستشار",
+					"label": "مسؤول مسمّى",
+					"context": "الشخص نفسه من التحديد حتى المراجعة."
+				}
+			]
+		}
+	}
+}

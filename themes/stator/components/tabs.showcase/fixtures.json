@@ -1,0 +1,1082 @@
+{
+	"with-actions": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Plans",
+					"summary": "Tasks, owners and dates",
+					"icon": "clipboard-list",
+					"heading": "Every task has an owner and a date",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Build a plan from tasks and read it as a board, a list or a timeline. Moving a task updates every view."
+								}
+							]
+						}
+					],
+					"actionLabel": "Explore plans",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/plans"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Reviews",
+					"summary": "Feedback on the task itself",
+					"icon": "clipboard-check",
+					"heading": "Reviews stay with the work",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Request a review, comment in place and approve from your inbox. The history stays on the task."
+								}
+							]
+						}
+					],
+					"actionLabel": "How reviews work",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/reviews"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Timeline",
+					"summary": "Dates across the whole plan",
+					"icon": "calendar-days",
+					"heading": "See the plan as dates",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Move a deadline and see what else it touches before you commit to the change."
+								}
+							]
+						}
+					],
+					"actionLabel": "About the timeline",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/timeline"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Inbox",
+					"summary": "What needs you today",
+					"icon": "inbox",
+					"heading": "One list for what needs you",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Mentions, reviews and due dates arrive in a single inbox, newest first."
+								}
+							]
+						}
+					],
+					"actionLabel": "Inbox settings",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/inbox"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"dark": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Plans",
+					"summary": "Tasks, owners and dates",
+					"icon": "clipboard-list",
+					"heading": "Every task has an owner and a date",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Build a plan from tasks and read it as a board, a list or a timeline. Moving a task updates every view."
+								}
+							]
+						}
+					],
+					"actionLabel": "Explore plans",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/plans"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Reviews",
+					"summary": "Feedback on the task itself",
+					"icon": "clipboard-check",
+					"heading": "Reviews stay with the work",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Request a review, comment in place and approve from your inbox. The history stays on the task."
+								}
+							]
+						}
+					],
+					"actionLabel": "How reviews work",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/reviews"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Timeline",
+					"summary": "Dates across the whole plan",
+					"icon": "calendar-days",
+					"heading": "See the plan as dates",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Move a deadline and see what else it touches before you commit to the change."
+								}
+							]
+						}
+					],
+					"actionLabel": "About the timeline",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/timeline"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Inbox",
+					"summary": "What needs you today",
+					"icon": "inbox",
+					"heading": "One list for what needs you",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Mentions, reviews and due dates arrive in a single inbox, newest first."
+								}
+							]
+						}
+					],
+					"actionLabel": "Inbox settings",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/inbox"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"soft": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Plans",
+					"summary": "Tasks, owners and dates",
+					"icon": "clipboard-list",
+					"heading": "Every task has an owner and a date",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Build a plan from tasks and read it as a board, a list or a timeline. Moving a task updates every view."
+								}
+							]
+						}
+					],
+					"actionLabel": "Explore plans",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/plans"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Reviews",
+					"summary": "Feedback on the task itself",
+					"icon": "clipboard-check",
+					"heading": "Reviews stay with the work",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Request a review, comment in place and approve from your inbox. The history stays on the task."
+								}
+							]
+						}
+					],
+					"actionLabel": "How reviews work",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/reviews"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Timeline",
+					"summary": "Dates across the whole plan",
+					"icon": "calendar-days",
+					"heading": "See the plan as dates",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Move a deadline and see what else it touches before you commit to the change."
+								}
+							]
+						}
+					],
+					"actionLabel": "About the timeline",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/timeline"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Inbox",
+					"summary": "What needs you today",
+					"icon": "inbox",
+					"heading": "One list for what needs you",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Mentions, reviews and due dates arrive in a single inbox, newest first."
+								}
+							]
+						}
+					],
+					"actionLabel": "Inbox settings",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/inbox"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"caption-narrow": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Plans",
+					"summary": "Tasks, owners and dates",
+					"icon": "clipboard-list",
+					"heading": "Every task has an owner and a date",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Build a plan from tasks and read it as a board, a list or a timeline. Moving a task updates every view."
+								}
+							]
+						}
+					],
+					"actionLabel": "Explore plans",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/plans"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Reviews",
+					"summary": "Feedback on the task itself",
+					"icon": "clipboard-check",
+					"heading": "Reviews stay with the work",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Request a review, comment in place and approve from your inbox. The history stays on the task."
+								}
+							]
+						}
+					],
+					"actionLabel": "How reviews work",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/reviews"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Timeline",
+					"summary": "Dates across the whole plan",
+					"icon": "calendar-days",
+					"heading": "See the plan as dates",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Move a deadline and see what else it touches before you commit to the change."
+								}
+							]
+						}
+					],
+					"actionLabel": "About the timeline",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/timeline"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Inbox",
+					"summary": "What needs you today",
+					"icon": "inbox",
+					"heading": "One list for what needs you",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Mentions, reviews and due dates arrive in a single inbox, newest first."
+								}
+							]
+						}
+					],
+					"actionLabel": "Inbox settings",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/inbox"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"panels": {
+				"base": {
+					"var:copyShare": 6
+				}
+			}
+		}
+	},
+	"no-icons": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Plans",
+					"summary": "Tasks, owners and dates",
+					"icon": "clipboard-list",
+					"heading": "Every task has an owner and a date",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Build a plan from tasks and read it as a board, a list or a timeline. Moving a task updates every view."
+								}
+							]
+						}
+					],
+					"actionLabel": "Explore plans",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/plans"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Reviews",
+					"summary": "Feedback on the task itself",
+					"icon": "clipboard-check",
+					"heading": "Reviews stay with the work",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Request a review, comment in place and approve from your inbox. The history stays on the task."
+								}
+							]
+						}
+					],
+					"actionLabel": "How reviews work",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/reviews"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Timeline",
+					"summary": "Dates across the whole plan",
+					"icon": "calendar-days",
+					"heading": "See the plan as dates",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Move a deadline and see what else it touches before you commit to the change."
+								}
+							]
+						}
+					],
+					"actionLabel": "About the timeline",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/timeline"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Inbox",
+					"summary": "What needs you today",
+					"icon": "inbox",
+					"heading": "One list for what needs you",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Mentions, reviews and due dates arrive in a single inbox, newest first."
+								}
+							]
+						}
+					],
+					"actionLabel": "Inbox settings",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/inbox"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"tabIcons": false
+		}
+	},
+	"no-summary": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Plans",
+					"summary": "",
+					"icon": "clipboard-list",
+					"heading": "Every task has an owner and a date",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Build a plan from tasks and read it as a board, a list or a timeline. Moving a task updates every view."
+								}
+							]
+						}
+					],
+					"actionLabel": "Explore plans",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/plans"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Reviews",
+					"summary": "",
+					"icon": "clipboard-check",
+					"heading": "Reviews stay with the work",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Request a review, comment in place and approve from your inbox. The history stays on the task."
+								}
+							]
+						}
+					],
+					"actionLabel": "How reviews work",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/reviews"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Timeline",
+					"summary": "",
+					"icon": "calendar-days",
+					"heading": "See the plan as dates",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Move a deadline and see what else it touches before you commit to the change."
+								}
+							]
+						}
+					],
+					"actionLabel": "About the timeline",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/timeline"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Inbox",
+					"summary": "",
+					"icon": "inbox",
+					"heading": "One list for what needs you",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Mentions, reviews and due dates arrive in a single inbox, newest first."
+								}
+							]
+						}
+					],
+					"actionLabel": "Inbox settings",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/inbox"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"six-tabs": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Plans 1",
+					"summary": "Tasks, owners and dates",
+					"icon": "clipboard-list",
+					"heading": "Every task has an owner and a date",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Build a plan from tasks and read it as a board, a list or a timeline. Moving a task updates every view."
+								}
+							]
+						}
+					],
+					"actionLabel": "Explore plans",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/plans"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Reviews 1",
+					"summary": "Feedback on the task itself",
+					"icon": "clipboard-check",
+					"heading": "Reviews stay with the work",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Request a review, comment in place and approve from your inbox. The history stays on the task."
+								}
+							]
+						}
+					],
+					"actionLabel": "How reviews work",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/reviews"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Timeline 1",
+					"summary": "Dates across the whole plan",
+					"icon": "calendar-days",
+					"heading": "See the plan as dates",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Move a deadline and see what else it touches before you commit to the change."
+								}
+							]
+						}
+					],
+					"actionLabel": "About the timeline",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/timeline"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Inbox 1",
+					"summary": "What needs you today",
+					"icon": "inbox",
+					"heading": "One list for what needs you",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Mentions, reviews and due dates arrive in a single inbox, newest first."
+								}
+							]
+						}
+					],
+					"actionLabel": "Inbox settings",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/inbox"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Plans 2",
+					"summary": "Tasks, owners and dates",
+					"icon": "clipboard-list",
+					"heading": "Every task has an owner and a date",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Build a plan from tasks and read it as a board, a list or a timeline. Moving a task updates every view."
+								}
+							]
+						}
+					],
+					"actionLabel": "Explore plans",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/plans"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Reviews 2",
+					"summary": "Feedback on the task itself",
+					"icon": "clipboard-check",
+					"heading": "Reviews stay with the work",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Request a review, comment in place and approve from your inbox. The history stays on the task."
+								}
+							]
+						}
+					],
+					"actionLabel": "How reviews work",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/reviews"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it above the tabs",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give.",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "A tab label long enough to wrap in the list",
+					"summary": "A summary line that is long enough to wrap onto a second line in the narrow selector column",
+					"icon": "clipboard-list",
+					"heading": "A panel heading long enough to wrap onto a second line under its frame at desktop",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer description that runs to four or five sentences, to show how a caption holds more words than the defaults give. Long words such as interoperability wrap as they should."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph follows the first."
+								}
+							]
+						}
+					],
+					"actionLabel": "Explore plans",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/plans"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Reviews",
+					"summary": "Feedback on the task itself",
+					"icon": "clipboard-check",
+					"heading": "Reviews stay with the work",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Request a review, comment in place and approve from your inbox. The history stays on the task."
+								}
+							]
+						}
+					],
+					"actionLabel": "How reviews work",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/reviews"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Timeline",
+					"summary": "Dates across the whole plan",
+					"icon": "calendar-days",
+					"heading": "See the plan as dates",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Move a deadline and see what else it touches before you commit to the change."
+								}
+							]
+						}
+					],
+					"actionLabel": "About the timeline",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/timeline"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Inbox",
+					"summary": "What needs you today",
+					"icon": "inbox",
+					"heading": "One list for what needs you",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Mentions, reviews and due dates arrive in a single inbox, newest first."
+								}
+							]
+						}
+					],
+					"actionLabel": "Inbox settings",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/inbox"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"one-tab": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Plans",
+					"summary": "Tasks, owners and dates",
+					"icon": "clipboard-list",
+					"heading": "Every task has an owner and a date",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Build a plan from tasks and read it as a board, a list or a timeline. Moving a task updates every view."
+								}
+							]
+						}
+					],
+					"actionLabel": "Explore plans",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/plans"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"tabs": []
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "شاهد تاسكلاين في العمل",
+			"lead": "اختر جزءا من المنتج.",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "خطط",
+					"summary": "ملخص قصير",
+					"icon": "clipboard-list",
+					"heading": "عنوان اللوحة",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "وصف قصير لهذا الجزء."
+								}
+							]
+						}
+					],
+					"actionLabel": "اقرأ المزيد",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/plans"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "مراجعات",
+					"summary": "ملخص قصير",
+					"icon": "clipboard-check",
+					"heading": "عنوان اللوحة",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "وصف قصير لهذا الجزء."
+								}
+							]
+						}
+					],
+					"actionLabel": "اقرأ المزيد",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/reviews"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "جدول زمني",
+					"summary": "ملخص قصير",
+					"icon": "calendar-days",
+					"heading": "عنوان اللوحة",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "وصف قصير لهذا الجزء."
+								}
+							]
+						}
+					],
+					"actionLabel": "اقرأ المزيد",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/product/timeline"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	}
+}

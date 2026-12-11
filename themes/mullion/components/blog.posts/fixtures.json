@@ -1,0 +1,2647 @@
+{
+	"grid-six": {
+		"props": {
+			"eyebrow": "Work",
+			"heading": "Selected work",
+			"lead": "Projects and series from the last three years.",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "Still life"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/4"
+					},
+					"title": "Estuary",
+					"date": "2022-11-06",
+					"dateLabel": "2022",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary"
+					},
+					"category": "Landscape"
+				},
+				{
+					"id": "post-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/5"
+					},
+					"title": "Roofs, October",
+					"date": "2023-10-28",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "Roofs, October"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/6"
+					},
+					"title": "Coffee",
+					"date": "2024-08-09",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-coffee-1",
+						"alt": "Coffee"
+					},
+					"category": "Commercial"
+				}
+			]
+		}
+	},
+	"grid-two": {
+		"props": {
+			"heading": "Selected work",
+			"columns": "2",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "Still life"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/4"
+					},
+					"title": "Estuary",
+					"date": "2022-11-06",
+					"dateLabel": "2022",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary"
+					},
+					"category": "Landscape"
+				}
+			]
+		}
+	},
+	"grid-four": {
+		"props": {
+			"heading": "All the work",
+			"columns": "4",
+			"imageShape": "4/3",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "Still life"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/4"
+					},
+					"title": "Estuary",
+					"date": "2022-11-06",
+					"dateLabel": "2022",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary"
+					},
+					"category": "Landscape"
+				},
+				{
+					"id": "post-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/5"
+					},
+					"title": "Roofs, October",
+					"date": "2023-10-28",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "Roofs, October"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/6"
+					},
+					"title": "Coffee",
+					"date": "2024-08-09",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-coffee-1",
+						"alt": "Coffee"
+					},
+					"category": "Commercial"
+				},
+				{
+					"id": "post-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/7"
+					},
+					"title": "The long house",
+					"date": "2025-01-15",
+					"dateLabel": "2025",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "The long house"
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "post-8",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/8"
+					},
+					"title": "Courtyard extension",
+					"date": "2025-03-03",
+					"dateLabel": "2025",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ar-court-1",
+						"alt": "Courtyard extension"
+					},
+					"category": "Residential"
+				}
+			]
+		}
+	},
+	"grid-portrait": {
+		"props": {
+			"heading": "Portraits",
+			"imageShape": "3/4",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "Still life"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/4"
+					},
+					"title": "Estuary",
+					"date": "2022-11-06",
+					"dateLabel": "2022",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary"
+					},
+					"category": "Landscape"
+				},
+				{
+					"id": "post-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/5"
+					},
+					"title": "Roofs, October",
+					"date": "2023-10-28",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "Roofs, October"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/6"
+					},
+					"title": "Coffee",
+					"date": "2024-08-09",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-coffee-1",
+						"alt": "Coffee"
+					},
+					"category": "Commercial"
+				}
+			]
+		}
+	},
+	"masonry": {
+		"variants": {
+			"layout": "masonry"
+		},
+		"props": {
+			"heading": "Selected work",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "Still life"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/4"
+					},
+					"title": "Estuary",
+					"date": "2022-11-06",
+					"dateLabel": "2022",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary"
+					},
+					"category": "Landscape"
+				},
+				{
+					"id": "post-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/5"
+					},
+					"title": "Roofs, October",
+					"date": "2023-10-28",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "Roofs, October"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/6"
+					},
+					"title": "Coffee",
+					"date": "2024-08-09",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-coffee-1",
+						"alt": "Coffee"
+					},
+					"category": "Commercial"
+				},
+				{
+					"id": "post-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/7"
+					},
+					"title": "The long house",
+					"date": "2025-01-15",
+					"dateLabel": "2025",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "The long house"
+					},
+					"category": "Residential"
+				}
+			]
+		}
+	},
+	"featured": {
+		"variants": {
+			"layout": "featured"
+		},
+		"props": {
+			"heading": "Selected work",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "Still life"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/4"
+					},
+					"title": "Estuary",
+					"date": "2022-11-06",
+					"dateLabel": "2022",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary"
+					},
+					"category": "Landscape"
+				},
+				{
+					"id": "post-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/5"
+					},
+					"title": "Roofs, October",
+					"date": "2023-10-28",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "Roofs, October"
+					},
+					"category": "Documentary"
+				}
+			]
+		}
+	},
+	"sequence": {
+		"variants": {
+			"layout": "sequence"
+		},
+		"props": {
+			"heading": "Concept projects",
+			"lead": "Unbuilt studies. Each says what it is for, where it would stand, and what we would need to know to build it.",
+			"imageShape": "auto",
+			"showExcerpt": true,
+			"showCategories": false,
+			"showDate": false,
+			"linkLabel": "All projects",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/projects/"
+			},
+			"items": [
+				{
+					"id": "project-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/1"
+					},
+					"title": "Meadow House",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a long, low house on a sloping meadow, one room deep so every room has light on two sides.",
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "A long timber house in a meadow at dusk"
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "project-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/2"
+					},
+					"title": "Courtyard Extension",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a glazed room that turns the end of a brick terrace into a courtyard.",
+					"image": {
+						"assetId": "@media:ar-court-1",
+						"alt": "A glazed extension at the end of a brick terrace, seen from the garden"
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "project-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/3"
+					},
+					"title": "Terrace House",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a house that steps down a hillside, each room opening onto its own terrace.",
+					"image": {
+						"assetId": "@media:ar-terrace-1",
+						"alt": "A concrete and timber house stepping down a hillside"
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "project-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/4"
+					},
+					"title": "Corner Bakery",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a small shopfront that is mostly window, with a lime plaster counter inside.",
+					"image": {
+						"assetId": "@media:ar-corner-1",
+						"alt": "A corner shopfront with tall windows at dusk"
+					},
+					"category": "Commercial"
+				},
+				{
+					"id": "project-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/5"
+					},
+					"title": "Workshop Studio",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a studio raised above a workshop yard, under a single zinc roof.",
+					"image": {
+						"assetId": "@media:ar-studio-1",
+						"alt": "A timber studio raised above a workshop yard"
+					},
+					"category": "Commercial"
+				},
+				{
+					"id": "project-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/6"
+					},
+					"title": "Orchard Pavilion",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for an open timber pavilion and a long table in a village orchard.",
+					"image": {
+						"assetId": "@media:ar-orchard-1",
+						"alt": "An open timber pavilion among fruit trees in the evening"
+					},
+					"category": "Community"
+				}
+			]
+		}
+	},
+	"sequence-no-pictures": {
+		"variants": {
+			"layout": "sequence"
+		},
+		"props": {
+			"heading": "Concept projects",
+			"lead": "Unbuilt studies. Each says what it is for, where it would stand, and what we would need to know to build it.",
+			"imageShape": "auto",
+			"showExcerpt": true,
+			"showCategories": false,
+			"showDate": false,
+			"linkLabel": "All projects",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/projects/"
+			},
+			"items": [
+				{
+					"id": "project-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/1"
+					},
+					"title": "Meadow House",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a long, low house on a sloping meadow, one room deep so every room has light on two sides.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "project-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/2"
+					},
+					"title": "Courtyard Extension",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a glazed room that turns the end of a brick terrace into a courtyard.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "project-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/3"
+					},
+					"title": "Terrace House",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a house that steps down a hillside, each room opening onto its own terrace.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Residential"
+				}
+			]
+		}
+	},
+	"sequence-inverse": {
+		"variants": {
+			"layout": "sequence",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "Concept projects",
+			"lead": "Unbuilt studies. Each says what it is for, where it would stand, and what we would need to know to build it.",
+			"imageShape": "auto",
+			"showExcerpt": true,
+			"showCategories": false,
+			"showDate": false,
+			"linkLabel": "All projects",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/projects/"
+			},
+			"items": [
+				{
+					"id": "project-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/1"
+					},
+					"title": "Meadow House",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a long, low house on a sloping meadow, one room deep so every room has light on two sides.",
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "A long timber house in a meadow at dusk"
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "project-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/2"
+					},
+					"title": "Courtyard Extension",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a glazed room that turns the end of a brick terrace into a courtyard.",
+					"image": {
+						"assetId": "@media:ar-court-1",
+						"alt": "A glazed extension at the end of a brick terrace, seen from the garden"
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "project-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/projects/3"
+					},
+					"title": "Terrace House",
+					"date": "2026-10-02",
+					"dateLabel": "2026",
+					"byline": "",
+					"excerpt": "An unbuilt study for a house that steps down a hillside, each room opening onto its own terrace.",
+					"image": {
+						"assetId": "@media:ar-terrace-1",
+						"alt": "A concrete and timber house stepping down a hillside"
+					},
+					"category": "Residential"
+				}
+			]
+		}
+	},
+	"standard": {
+		"variants": {
+			"layout": "standard"
+		},
+		"props": {
+			"heading": "Journal",
+			"showExcerpt": true,
+			"showAuthor": true,
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "Still life"
+				}
+			]
+		}
+	},
+	"rows-left": {
+		"variants": {
+			"layout": "image-left"
+		},
+		"props": {
+			"heading": "Projects",
+			"showExcerpt": true,
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "Still life"
+				}
+			]
+		}
+	},
+	"rows-right": {
+		"variants": {
+			"layout": "image-right"
+		},
+		"props": {
+			"heading": "Projects",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "Still life"
+				}
+			]
+		}
+	},
+	"rows-alternating": {
+		"variants": {
+			"layout": "alternating"
+		},
+		"props": {
+			"heading": "Projects",
+			"showExcerpt": true,
+			"showReadMore": true,
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "Still life"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/4"
+					},
+					"title": "Estuary",
+					"date": "2022-11-06",
+					"dateLabel": "2022",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary"
+					},
+					"category": "Landscape"
+				}
+			]
+		}
+	},
+	"text-index": {
+		"variants": {
+			"layout": "text"
+		},
+		"props": {
+			"heading": "Index",
+			"showExcerpt": false,
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "Still life"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/4"
+					},
+					"title": "Estuary",
+					"date": "2022-11-06",
+					"dateLabel": "2022",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary"
+					},
+					"category": "Landscape"
+				},
+				{
+					"id": "post-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/5"
+					},
+					"title": "Roofs, October",
+					"date": "2023-10-28",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "Roofs, October"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/6"
+					},
+					"title": "Coffee",
+					"date": "2024-08-09",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-coffee-1",
+						"alt": "Coffee"
+					},
+					"category": "Commercial"
+				},
+				{
+					"id": "post-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/7"
+					},
+					"title": "The long house",
+					"date": "2025-01-15",
+					"dateLabel": "2025",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "The long house"
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "post-8",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/8"
+					},
+					"title": "Courtyard extension",
+					"date": "2025-03-03",
+					"dateLabel": "2025",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ar-court-1",
+						"alt": "Courtyard extension"
+					},
+					"category": "Residential"
+				}
+			]
+		}
+	},
+	"text-index-excerpts": {
+		"variants": {
+			"layout": "text"
+		},
+		"props": {
+			"heading": "Journal",
+			"showExcerpt": true,
+			"showAuthor": true,
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "Still life"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/4"
+					},
+					"title": "Estuary",
+					"date": "2022-11-06",
+					"dateLabel": "2022",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary"
+					},
+					"category": "Landscape"
+				}
+			]
+		}
+	},
+	"options": {
+		"props": {
+			"heading": "Every detail on",
+			"columns": "2",
+			"imageShape": "1/1",
+			"showExcerpt": true,
+			"showDate": true,
+			"showAuthor": true,
+			"showCategories": true,
+			"showReadMore": true,
+			"readMoreLabel": "Continue reading",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "Still life"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/4"
+					},
+					"title": "Estuary",
+					"date": "2022-11-06",
+					"dateLabel": "2022",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary"
+					},
+					"category": "Landscape"
+				}
+			]
+		}
+	},
+	"bare": {
+		"props": {
+			"heading": "Titles only",
+			"showDate": false,
+			"showAuthor": false,
+			"showCategories": false,
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "Still life"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/4"
+					},
+					"title": "Estuary",
+					"date": "2022-11-06",
+					"dateLabel": "2022",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary"
+					},
+					"category": "Landscape"
+				},
+				{
+					"id": "post-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/5"
+					},
+					"title": "Roofs, October",
+					"date": "2023-10-28",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "Roofs, October"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/6"
+					},
+					"title": "Coffee",
+					"date": "2024-08-09",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-coffee-1",
+						"alt": "Coffee"
+					},
+					"category": "Commercial"
+				}
+			]
+		}
+	},
+	"date-only": {
+		"props": {
+			"heading": "Date only",
+			"showCategories": false,
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "Still life"
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"heading": "One entry",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "Documentary"
+				}
+			]
+		}
+	},
+	"max-items": {
+		"props": {
+			"heading": "Twenty-four entries",
+			"count": 24,
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "Still life"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/4"
+					},
+					"title": "Estuary",
+					"date": "2022-11-06",
+					"dateLabel": "2022",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary"
+					},
+					"category": "Landscape"
+				},
+				{
+					"id": "post-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/5"
+					},
+					"title": "Roofs, October",
+					"date": "2023-10-28",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "Roofs, October"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/6"
+					},
+					"title": "Coffee",
+					"date": "2024-08-09",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-coffee-1",
+						"alt": "Coffee"
+					},
+					"category": "Commercial"
+				},
+				{
+					"id": "post-7",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/7"
+					},
+					"title": "The long house",
+					"date": "2025-01-15",
+					"dateLabel": "2025",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "The long house"
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "post-8",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/8"
+					},
+					"title": "Courtyard extension",
+					"date": "2025-03-03",
+					"dateLabel": "2025",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ar-court-1",
+						"alt": "Courtyard extension"
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "post-9",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/9"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-10",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/10"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-11",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/11"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "Still life"
+				},
+				{
+					"id": "post-12",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/12"
+					},
+					"title": "Estuary",
+					"date": "2022-11-06",
+					"dateLabel": "2022",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary"
+					},
+					"category": "Landscape"
+				},
+				{
+					"id": "post-13",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/13"
+					},
+					"title": "Roofs, October",
+					"date": "2023-10-28",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "Roofs, October"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-14",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/14"
+					},
+					"title": "Coffee",
+					"date": "2024-08-09",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-coffee-1",
+						"alt": "Coffee"
+					},
+					"category": "Commercial"
+				},
+				{
+					"id": "post-15",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/15"
+					},
+					"title": "The long house",
+					"date": "2025-01-15",
+					"dateLabel": "2025",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "The long house"
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "post-16",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/16"
+					},
+					"title": "Courtyard extension",
+					"date": "2025-03-03",
+					"dateLabel": "2025",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ar-court-1",
+						"alt": "Courtyard extension"
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "post-17",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/17"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-18",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/18"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-19",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/19"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "Still life"
+				},
+				{
+					"id": "post-20",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/20"
+					},
+					"title": "Estuary",
+					"date": "2022-11-06",
+					"dateLabel": "2022",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary"
+					},
+					"category": "Landscape"
+				},
+				{
+					"id": "post-21",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/21"
+					},
+					"title": "Roofs, October",
+					"date": "2023-10-28",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "Roofs, October"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-22",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/22"
+					},
+					"title": "Coffee",
+					"date": "2024-08-09",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-coffee-1",
+						"alt": "Coffee"
+					},
+					"category": "Commercial"
+				},
+				{
+					"id": "post-23",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/23"
+					},
+					"title": "The long house",
+					"date": "2025-01-15",
+					"dateLabel": "2025",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "The long house"
+					},
+					"category": "Residential"
+				},
+				{
+					"id": "post-24",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/24"
+					},
+					"title": "Courtyard extension",
+					"date": "2025-03-03",
+					"dateLabel": "2025",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ar-court-1",
+						"alt": "Courtyard extension"
+					},
+					"category": "Residential"
+				}
+			]
+		}
+	},
+	"missing-image": {
+		"props": {
+			"heading": "A picture still to come",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "Still life"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/4"
+					},
+					"title": "Estuary",
+					"date": "2022-11-06",
+					"dateLabel": "2022",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"category": "Landscape"
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones wrap as they should.",
+			"showExcerpt": true,
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "A very long title for a single project that names the place, the client, the year and the materials all at once",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "A long category name that wraps"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "Still life"
+				}
+			]
+		}
+	},
+	"long-copy-text": {
+		"variants": {
+			"layout": "text"
+		},
+		"props": {
+			"heading": "Long titles",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "A very long title for a single project that names the place, the client, the year and the materials all at once",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "A long category name that wraps"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "Still life"
+				}
+			]
+		}
+	},
+	"filtered": {
+		"props": {
+			"collection": "posts",
+			"category": "a-category",
+			"tag": "a-tag",
+			"count": 1,
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "Documentary"
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "أعمال",
+			"heading": "أعمال مختارة",
+			"lead": "مشاريع وسلاسل من السنوات الثلاث الأخيرة.",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "مخبز عند السادسة",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "توثيقي"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "بيت في الصباح",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "بورتريه"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "غرفة الطلاء",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "طبيعة صامتة"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/4"
+					},
+					"title": "مد وجزر",
+					"date": "2022-11-06",
+					"dateLabel": "2022",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary"
+					},
+					"category": "منظر طبيعي"
+				}
+			]
+		}
+	},
+	"rtl-rows": {
+		"lang": "ar",
+		"variants": {
+			"layout": "image-left"
+		},
+		"props": {
+			"heading": "أعمال مختارة",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "مخبز عند السادسة",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "توثيقي"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "بيت في الصباح",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "بورتريه"
+				}
+			]
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "作品",
+			"heading": "選りすぐりの仕事",
+			"lead": "この三年間のプロジェクトとシリーズ。",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "朝六時のパン屋",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "ドキュメンタリー"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "自宅の午後",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "ポートレート"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "釉薬の部屋",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "静物"
+				},
+				{
+					"id": "post-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/4"
+					},
+					"title": "干潮の河口",
+					"date": "2022-11-06",
+					"dateLabel": "2022",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary"
+					},
+					"category": "風景"
+				},
+				{
+					"id": "post-5",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/5"
+					},
+					"title": "十月の屋根",
+					"date": "2023-10-28",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "Roofs, October"
+					},
+					"category": "ドキュメンタリー"
+				},
+				{
+					"id": "post-6",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/6"
+					},
+					"title": "コーヒー",
+					"date": "2024-08-09",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-coffee-1",
+						"alt": "Coffee"
+					},
+					"category": "商業"
+				}
+			]
+		}
+	},
+	"inverse-grid": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "On a dark band",
+			"items": [
+				{
+					"id": "post-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/1"
+					},
+					"title": "Salt",
+					"date": "2024-05-12",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt"
+					},
+					"category": "Documentary"
+				},
+				{
+					"id": "post-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/2"
+					},
+					"title": "Chapter",
+					"date": "2023-10-02",
+					"dateLabel": "2023",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter"
+					},
+					"category": "Portraits"
+				},
+				{
+					"id": "post-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/work/3"
+					},
+					"title": "Ceramics",
+					"date": "2024-02-20",
+					"dateLabel": "2024",
+					"byline": "Mira Field",
+					"excerpt": "A short note on the commission: what was asked for, where it was made and how the pictures were chosen.",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics"
+					},
+					"category": "Still life"
+				}
+			]
+		}
+	}
+}

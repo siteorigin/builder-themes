@@ -1,0 +1,59 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"frameTitle": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"caption": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"primaryLabel": "An action",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "A secondary action",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"caption": ""
+		}
+	},
+	"picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:records-room",
+				"alt": ""
+			},
+			"primaryLabel": "Arrange a first conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See a sample plan",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/sample"
+			}
+		}
+	},
+	"plain-sand": {
+		"props": {
+			"image": {
+				"assetId": "@media:private-office",
+				"alt": ""
+			},
+			"frameTitle": "",
+			"caption": "Our office on Mercer Street, where most first conversations happen."
+		},
+		"variants": {
+			"tone": "muted",
+			"frame": "plain"
+		}
+	}
+}

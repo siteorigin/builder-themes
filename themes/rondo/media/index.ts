@@ -1,0 +1,71 @@
+/**
+ * Rondo's sample pictures: original, fictional, AI-generated stills in the public domain (see NOTICE.md), shown by its
+ * site kits, layouts and patterns through `sampleImage('<id>')`. The build makes each into `media/<id>.webp`. The ids
+ * are grouped by the kit that uses them: `fs-` Form & Signal, `gm-` Good Measure, `ar-` Alex Rowan, `fc-` Frame Current,
+ * `gd-` Gathered Days.
+ */
+import { fileURLToPath } from 'node:url';
+import type { PackMediaSource } from '@catalogue/pack';
+
+/** Public domain (NOTICE.md): the only licence the Builder accepts for a first-party theme's sample picture. */
+const LICENSE = 'CC0-1.0';
+
+const photo = (id: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${id}.jpg`, import.meta.url)), name, alt, license: LICENSE });
+
+export const RONDO_MEDIA: PackMediaSource[] = [
+  photo('fs-wall', 'Name: Studio wall', 'Posters and abstract type specimens in violet, lime and black pinned to a studio wall'),
+  photo('fs-kettle-cover', 'Kettle & Fold cover', 'Bakery packaging and stationery with a bold geometric mark on an oat-coloured table'),
+  photo('fs-kettle-detail', 'Kettle & Fold detail', 'Close view of a kraft paper bag with a violet croissant stamp beside a card with a brush squiggle'),
+  photo('fs-marrow-cover', 'Marrow Health Co-op cover', 'Folded leaflet, appointment card and entrance sign with a three-circle mark and flat illustrated landscape on a sage-green wall'),
+  photo('fs-marrow-detail', 'Marrow Health Co-op detail', 'Pictogram wayfinding signs along a corridor wall'),
+  photo('fs-lowtide-cover', 'Lowtide Cycles cover', 'Workshop apron, tags and stickers for a bicycle repair collective'),
+  photo('fs-lowtide-detail', 'Lowtide Cycles detail', 'Orange stencil mark on a workshop shutter beside a bicycle wheel'),
+  photo('fs-orchard-cover', 'Orchard Row cover', 'Annual report, newsletter and door plate with a row-of-houses mark on a pale timber table'),
+  photo('fs-orchard-detail', 'Orchard Row detail', 'Embossed door-number plates in a row on a painted green door'),
+  photo('fs-process', 'Process boards', 'Sketches, colour chips and tracing paper layered on a desk'),
+  photo('fs-person-1', 'Portrait: Maya Lindqvist', 'Portrait of Maya Lindqvist, creative director'),
+  photo('fs-person-2', 'Portrait: Tomas Adeyemi', 'Portrait of Tomas Adeyemi, strategy lead'),
+  photo('gm-workshop', 'Discovery workshop', 'A workshop table with channel maps, index cards and sticky notes'),
+  photo('gm-case-fieldstone', 'Fieldstone Garden Centre cover', 'Seasonal flyer, printed email layout and plant labels for a garden centre'),
+  photo('gm-case-ledgerlamp', 'Ledger & Lamp cover', 'Printed guide booklets and a content calendar on a desk'),
+  photo('gm-case-parcelunion', 'Parcel Union cover', 'Landing page wireframes, a flow diagram and a parcel on a table'),
+  photo('gm-board', 'Planning wall', 'Printed timeline and cards on a planning wall'),
+  photo('gm-person-1', 'Portrait: Priya Raman', 'Portrait of Priya Raman, channel lead'),
+  photo('gm-person-2', 'Portrait: Daniel Okafor', 'Portrait of Daniel Okafor, founder and strategist'),
+  photo('gm-person-3', 'Portrait: Sasha Brenner', 'Portrait of Sasha Brenner, analyst'),
+  photo('ar-portrait', 'Portrait: Alex Rowan', 'Portrait of Alex Rowan, a designer with short wavy dark hair in a violet overshirt, seated at a desk of printed proofs'),
+  photo('ar-desk', 'Desk', 'A designer’s desk with printed proofs, a ruler, a mug and pencils beside a sunlit window'),
+  photo('ar-saltmarsh-cover', 'Saltmarsh Press cover', 'Three type-led paperback covers in marsh green, bone and rust fanned on a pale surface'),
+  photo('ar-saltmarsh-spread', 'Saltmarsh Press spread', 'An open book spread with a pull quote shape and generous margins'),
+  photo('ar-saltmarsh-detail', 'Saltmarsh Press detail', 'Close view of an embossed green paperback spine and foil letterform'),
+  photo('ar-tern-cover', 'Tern & Co. cover', 'Tea tins and a paper pouch with a stylised bird mark'),
+  photo('ar-tern-detail', 'Tern & Co. detail', 'Debossed bird mark on a pale blue tea tin lid beside scattered tea leaves'),
+  photo('ar-tern-flatlay', 'Tern & Co. flat lay', 'Printed card inserts and tissue wrap with a bird mark for a tea brand'),
+  photo('ar-commonground-cover', 'Common Ground cover', 'Printed phone screens for a community garden app beside a trowel'),
+  photo('ar-commonground-detail', 'Common Ground detail', 'A hand sketching an interface wireframe on grid paper'),
+  photo('ar-commonground-flow', 'Common Ground flow', 'A user-flow diagram made from paper cards and string on a wall'),
+  photo('fc-reel', 'Reel poster', 'Film crew in silhouette setting up a camera on a shingle beach at blue hour, a ship far off'),
+  photo('fc-ferry', 'The Last Ferry poster', 'A small ferry crossing misty water at dawn with a deckhand in a yellow coat coiling rope'),
+  photo('fc-ferry-still', 'The Last Ferry still', 'Wet passenger deck benches and a thermos in early light'),
+  photo('fc-kiln', 'Kiln Season poster', 'A potter’s hands lifting a glowing bowl from a kiln'),
+  photo('fc-kiln-still', 'Kiln Season still', 'Rows of unglazed bowls on workshop shelves'),
+  photo('fc-tidewater', 'Tidewater Co-op poster', 'Crates of fish on ice at a harbour market stall at sunrise, a vendor weighing a fish'),
+  photo('fc-tidewater-still', 'Tidewater Co-op still', 'Stacked blue crates on a harbour wall'),
+  photo('fc-nightshift', 'Night Shift poster', 'A glowing bakery window at 3am with a baker in silhouette'),
+  photo('fc-nightshift-still', 'Night Shift still', 'Flour dust in light over a steel bakery bench'),
+  photo('fc-set', 'On set', 'A cinema camera, monitor and reflector set up on a quiet street'),
+  photo('fc-person-1', 'Portrait: Ines Duarte', 'Portrait of Ines Duarte, director'),
+  photo('fc-person-2', 'Portrait: Kofi Mensah', 'Portrait of Kofi Mensah, producer'),
+  photo('fc-person-3', 'Portrait: Lena Voss', 'Portrait of Lena Voss, director of photography'),
+  photo('gd-orchard', 'Orchard supper', 'A long supper table set in an orchard at golden hour'),
+  photo('gd-orchard-portrait', 'Orchard supper (portrait)', 'A stoneware plate with a blank paper card, olive napkin and apricot blossom on a timber table'),
+  photo('gd-orchard-detail', 'Orchard supper detail', 'Apricots and cream roses in a stoneware bowl on an olive linen runner'),
+  photo('gd-townhall', 'Town hall wedding', 'A civic hall set for a ceremony with plum aisle runner and chairs'),
+  photo('gd-townhall-portrait', 'Town hall wedding (portrait)', 'A paper suite of invitation, envelope and menu card in plum and cream on a marble ledge'),
+  photo('gd-townhall-detail', 'Town hall wedding detail', 'A wooden chair tied with plum ribbon'),
+  photo('gd-coast', 'Coastal elopement', 'Two chairs and a driftwood arch on a coastal headland'),
+  photo('gd-coast-portrait', 'Coastal elopement (portrait)', 'A hand-tied bouquet resting on a weathered bench by the sea'),
+  photo('gd-coast-detail', 'Coastal elopement detail', 'Two glasses of rose wine and a bottle on a flat stone at the shore, with apricots'),
+  photo('gd-planner', 'Portrait: Elodie Marsh', 'Portrait of Elodie Marsh, planner, smiling in an apricot linen shirt'),
+  photo('gd-planning', 'Planning table', 'A planner’s table with a timeline, fabric swatches and a floor plan sketch')
+];

@@ -1,0 +1,102 @@
+{
+	"with-actions": {
+		"props": {
+			"primaryLabel": "Read the docs",
+			"primaryLink": { "type": "url", "target": "https://example.com/docs" },
+			"secondaryLabel": "View on GitHub",
+			"secondaryLink": { "type": "url", "target": "https://example.com/repo" }
+		}
+	},
+	"one-command": {
+		"props": {
+			"commands": [{ "id": "item-1", "label": "npm", "command": "npm install -g example-cli" }],
+			"primaryLabel": "Get started",
+			"primaryLink": { "type": "url", "target": "https://example.com/docs" }
+		}
+	},
+	"five-commands": {
+		"props": {
+			"commands": [
+				{ "id": "item-1", "label": "npm", "command": "npm install -g example-cli" },
+				{ "id": "item-2", "label": "pnpm", "command": "pnpm add -g example-cli" },
+				{ "id": "item-3", "label": "Homebrew", "command": "brew install example-cli" },
+				{ "id": "item-4", "label": "Windows (winget)", "command": "winget install ExampleCLI.ExampleCLI" },
+				{ "id": "item-5", "label": "curl", "command": "curl -fsSL https://example.com/install.sh | sh" }
+			],
+			"primaryLabel": "Read the docs",
+			"primaryLink": { "type": "url", "target": "https://example.com/docs" },
+			"secondaryLabel": "Changelog",
+			"secondaryLink": { "type": "url", "target": "https://example.com/changelog" }
+		},
+		"variants": { "tone": "muted" }
+	},
+	"no-commands": {
+		"props": {
+			"commands": [],
+			"note": "",
+			"primaryLabel": "Read the docs",
+			"primaryLink": { "type": "url", "target": "https://example.com/docs" }
+		}
+	},
+	"long-unbroken-command": {
+		"props": {
+			"commands": [
+				{ "id": "item-1", "label": "curl", "command": "curl --proto '=https' --tlsv1.2 -fsSL https://downloads.example.com/example-cli/releases/latest/download/example-cli-installer-x86_64-unknown-linux-gnu-with-a-very-long-asset-name.sh | sh -s -- --yes" },
+				{ "id": "item-2", "label": "Docker", "command": "docker run --rm -it -v $(pwd):/workspace ghcr.io/example/example-cli:2.14.0-rc.1-alpine-3.20-amd64 --help" }
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A longer eyebrow that names the tool and the platform it is built for",
+			"heading": "A much longer heading that runs over three or four lines on a phone to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a version such as 2.14.0 and a second clause all wrap as they should.",
+			"note": "Requires Node.js 20 or later, 2 GB of free disk space and a terminal that supports ANSI colour. Windows users should run it inside WSL 2 or Git Bash.",
+			"primaryLabel": "A longer primary action label",
+			"primaryLink": { "type": "url", "target": "https://example.com/docs" },
+			"secondaryLabel": "A longer secondary action",
+			"secondaryLink": { "type": "url", "target": "https://example.com/repo" }
+		}
+	},
+	"with-picture": {
+		"props": {
+			"image": { "assetId": null, "alt": "A terminal showing the output of the list command" },
+			"frameTitle": "~/projects/taskline",
+			"caption": "Sample output. The tasks and names are made up.",
+			"primaryLabel": "Read the docs",
+			"primaryLink": { "type": "url", "target": "https://example.com/docs" }
+		}
+	},
+	"centered": {
+		"props": {
+			"image": { "assetId": null, "alt": "A terminal showing the output of the list command" },
+			"frameTitle": "~/projects/taskline",
+			"caption": "Sample output. The tasks and names are made up.",
+			"primaryLabel": "Read the docs",
+			"primaryLink": { "type": "url", "target": "https://example.com/docs" },
+			"secondaryLabel": "View on GitHub",
+			"secondaryLink": { "type": "url", "target": "https://example.com/repo" }
+		},
+		"variants": { "layout": "centered" }
+	},
+	"centered-inverse": {
+		"props": {
+			"primaryLabel": "Read the docs",
+			"primaryLink": { "type": "url", "target": "https://example.com/docs" }
+		},
+		"variants": { "layout": "centered", "tone": "inverse" }
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "سطر الأوامر",
+			"heading": "أدر مهام الفريق من الطرفية",
+			"lead": "أضف المهام وأسندها وراجعها من سطر الأوامر، بجوار الشيفرة التي تخصها.",
+			"note": "يتطلب Node.js 20 أو أحدث.",
+			"copyLabel": "نسخ",
+			"copiedLabel": "تم النسخ",
+			"primaryLabel": "اقرأ الوثائق",
+			"primaryLink": { "type": "url", "target": "https://example.com/docs" }
+		}
+	}
+}

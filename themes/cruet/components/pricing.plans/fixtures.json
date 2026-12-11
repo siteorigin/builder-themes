@@ -1,0 +1,374 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Catering for every kind of day",
+			"heading": "Set menus and packages for offices, birthdays, weddings and everything between them",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give: the menu is built around what is in season, so the dishes change a little with every booking, and a tasting is always offered first.",
+			"plans": [
+				{
+					"id": "a",
+					"name": "Buffet for a very large office party with a longer name than the others",
+					"pricePrefix": "From",
+					"price": "$1,250",
+					"period": "per event",
+					"priceNote": "plus tax and delivery within the city, quoted on the day",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give: the menu is built around what is in season, so the dishes change a little with every booking, and a tasting is always offered first.",
+					"badge": "",
+					"features": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give: the menu is built around what is in season, so the dishes change a little with every booking, and a tasting is always offered first."
+								}
+							]
+						},
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A longer inclusion that runs over two or three lines on a phone, to show how the list holds it"
+									}
+								],
+								[
+									{
+										"text": "A short one"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Seated dinner",
+					"pricePrefix": "",
+					"price": "$48",
+					"period": "per guest",
+					"priceNote": "",
+					"description": "Three courses.",
+					"badge": "Recommended for parties of twenty or more",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A starter, a main and a sweet"
+									}
+								],
+								[
+									{
+										"text": "Servers included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Canapés",
+					"pricePrefix": "",
+					"price": "By quote",
+					"period": "",
+					"priceNote": "",
+					"description": "",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Six pieces a guest"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Seated dinner",
+					"pricePrefix": "From",
+					"price": "$48",
+					"period": "per guest",
+					"priceNote": "",
+					"description": "Three courses from the seasonal menu.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A starter, a main and a sweet"
+									}
+								],
+								[
+									{
+										"text": "Servers included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"two-packages": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Lunch boxes",
+					"pricePrefix": "From",
+					"price": "$16",
+					"period": "per guest",
+					"priceNote": "",
+					"description": "A sandwich or salad, a side and something sweet.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Choice of two mains"
+									}
+								],
+								[
+									{
+										"text": "Individually packed"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Seated dinner",
+					"pricePrefix": "From",
+					"price": "$48",
+					"period": "per guest",
+					"priceNote": "",
+					"description": "Three courses from the seasonal menu.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A starter, a main and a sweet"
+									}
+								],
+								[
+									{
+										"text": "Servers included"
+									}
+								],
+								[
+									{
+										"text": "One tasting visit"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"four-packages-no-badge": {
+		"props": {
+			"plans": [
+				{
+					"id": "a",
+					"name": "Breakfast trays",
+					"pricePrefix": "From",
+					"price": "$9",
+					"period": "per guest",
+					"priceNote": "",
+					"description": "Pastries, fruit and coffee for a morning meeting.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Delivered hot"
+									}
+								],
+								[
+									{
+										"text": "Coffee included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "b",
+					"name": "Lunch boxes",
+					"pricePrefix": "From",
+					"price": "$16",
+					"period": "per guest",
+					"priceNote": "",
+					"description": "A sandwich or salad, a side and something sweet.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Choice of two mains"
+									}
+								],
+								[
+									{
+										"text": "Individually packed"
+									}
+								],
+								[
+									{
+										"text": "Delivery within 15 miles"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Seated dinner",
+					"pricePrefix": "From",
+					"price": "$48",
+					"period": "per guest",
+					"priceNote": "",
+					"description": "Three courses from the seasonal menu.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A starter, a main and a sweet"
+									}
+								],
+								[
+									{
+										"text": "Servers included"
+									}
+								],
+								[
+									{
+										"text": "One tasting visit"
+									}
+								],
+								[
+									{
+										"text": "Dietary needs planned in advance"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "d",
+					"name": "Large events",
+					"pricePrefix": "",
+					"price": "By quote",
+					"period": "",
+					"priceNote": "",
+					"description": "Weddings and parties of a hundred or more.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A tasting for two"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Ask about this package",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"plans": []
+		}
+	}
+}

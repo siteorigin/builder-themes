@@ -1,0 +1,1888 @@
+{
+	"index-links": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "Advice built around how your business actually runs",
+			"lead": "Three kinds of engagement, each with a written scope and one named adviser. We begin with a conversation, not a proposal template.",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Operating review",
+					"tag": "Project",
+					"description": "We map how work, money and decisions move through the business, then agree the three changes worth making first.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/operating-review"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Pricing and margin",
+					"tag": "Project",
+					"description": "Work out what each service really costs to deliver, and set prices that still hold when the work doubles.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hiring and roles",
+					"tag": "Project",
+					"description": "Define what the next hire owns, how their work is judged and how it is handed over from you.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hiring"
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "calendar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Ongoing advisory",
+					"tag": "Retainer",
+					"description": "A standing monthly session with the same adviser, for owners who want a second view on decisions as they come.",
+					"linkLabel": "How it works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/advisory"
+					}
+				}
+			]
+		}
+	},
+	"index-pictures": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "Advice built around how your business actually runs",
+			"lead": "Three kinds of engagement, each with a written scope and one named adviser. We begin with a conversation, not a proposal template.",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": "@media:workshop-table",
+						"alt": "Colleagues reviewing a printed process diagram"
+					},
+					"title": "Operating review",
+					"tag": "Project",
+					"description": "We map how work, money and decisions move through the business, then agree the three changes worth making first.",
+					"linkLabel": "Operating review",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/operating-review"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": "A bookkeeper's desk with a ledger"
+					},
+					"title": "Pricing and margin",
+					"tag": "Project",
+					"description": "Work out what each service really costs to deliver.",
+					"linkLabel": "Pricing and margin",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": "@media:interview-room",
+						"alt": "An interview room"
+					},
+					"title": "Hiring and roles",
+					"tag": "Project",
+					"description": "Define what the next hire owns and how their work is handed over.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "calendar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Ongoing advisory",
+					"tag": "Retainer",
+					"description": "A standing monthly session with the same adviser.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"index-long-copy": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the rail holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Operating review for owner-managed businesses with between ten and forty people and more than one site",
+					"tag": "A tag that is rather long for its column, project",
+					"description": "A much longer description that runs to several lines on a phone, to show how a row holds more words than its defaults give. It includes a figure such as 1,250, a second clause and a long unbroken word: internationalisation.",
+					"linkLabel": "Read the full scope of the operating review",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Pricing",
+					"tag": "",
+					"description": "Short.",
+					"linkLabel": "More",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hiring and roles",
+					"tag": "Project",
+					"description": "Define what the next hire owns and how their work is handed over.",
+					"linkLabel": "Hiring and roles",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				}
+			]
+		}
+	},
+	"index-one-item": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "Advice built around how your business actually runs",
+			"lead": "Three kinds of engagement, each with a written scope and one named adviser. We begin with a conversation, not a proposal template.",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Operating review",
+					"tag": "Project",
+					"description": "We map how work, money and decisions move through the business, then agree the three changes worth making first.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/operating-review"
+					}
+				}
+			]
+		}
+	},
+	"index-twelve": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "Advice built around how your business actually runs",
+			"lead": "Three kinds of engagement, each with a written scope and one named adviser. We begin with a conversation, not a proposal template.",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service area 1",
+					"tag": "Retainer",
+					"description": "A sentence about service area 1 and who it is for.",
+					"linkLabel": "Service area 1",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s0"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service area 2",
+					"tag": "Project",
+					"description": "A sentence about service area 2 and who it is for.",
+					"linkLabel": "Service area 2",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s1"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service area 3",
+					"tag": "Retainer",
+					"description": "A sentence about service area 3 and who it is for.",
+					"linkLabel": "Service area 3",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s2"
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "calendar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service area 4",
+					"tag": "Project",
+					"description": "A sentence about service area 4 and who it is for.",
+					"linkLabel": "Service area 4",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s3"
+					}
+				},
+				{
+					"id": "s5",
+					"icon": "scale",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service area 5",
+					"tag": "Retainer",
+					"description": "A sentence about service area 5 and who it is for.",
+					"linkLabel": "Service area 5",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s4"
+					}
+				},
+				{
+					"id": "s6",
+					"icon": "landmark",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service area 6",
+					"tag": "Project",
+					"description": "A sentence about service area 6 and who it is for.",
+					"linkLabel": "Service area 6",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s5"
+					}
+				},
+				{
+					"id": "s7",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service area 7",
+					"tag": "Retainer",
+					"description": "A sentence about service area 7 and who it is for.",
+					"linkLabel": "Service area 7",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s6"
+					}
+				},
+				{
+					"id": "s8",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service area 8",
+					"tag": "Project",
+					"description": "A sentence about service area 8 and who it is for.",
+					"linkLabel": "Service area 8",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s7"
+					}
+				},
+				{
+					"id": "s9",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service area 9",
+					"tag": "Retainer",
+					"description": "A sentence about service area 9 and who it is for.",
+					"linkLabel": "Service area 9",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s8"
+					}
+				},
+				{
+					"id": "s10",
+					"icon": "calendar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service area 10",
+					"tag": "Project",
+					"description": "A sentence about service area 10 and who it is for.",
+					"linkLabel": "Service area 10",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s9"
+					}
+				},
+				{
+					"id": "s11",
+					"icon": "scale",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service area 11",
+					"tag": "Retainer",
+					"description": "A sentence about service area 11 and who it is for.",
+					"linkLabel": "Service area 11",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s10"
+					}
+				},
+				{
+					"id": "s12",
+					"icon": "landmark",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service area 12",
+					"tag": "Project",
+					"description": "A sentence about service area 12 and who it is for.",
+					"linkLabel": "Service area 12",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s11"
+					}
+				}
+			]
+		}
+	},
+	"index-no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Operating review",
+					"tag": "Project",
+					"description": "We map how work, money and decisions move through the business, then agree the three changes worth making first.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/operating-review"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Pricing and margin",
+					"tag": "Project",
+					"description": "Work out what each service really costs to deliver, and set prices that still hold when the work doubles.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hiring and roles",
+					"tag": "Project",
+					"description": "Define what the next hire owns, how their work is judged and how it is handed over from you.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hiring"
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "calendar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Ongoing advisory",
+					"tag": "Retainer",
+					"description": "A standing monthly session with the same adviser, for owners who want a second view on decisions as they come.",
+					"linkLabel": "How it works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/advisory"
+					}
+				}
+			]
+		}
+	},
+	"index-inverse": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "Advice built around how your business actually runs",
+			"lead": "Three kinds of engagement, each with a written scope and one named adviser. We begin with a conversation, not a proposal template.",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Operating review",
+					"tag": "Project",
+					"description": "We map how work, money and decisions move through the business, then agree the three changes worth making first.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/operating-review"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Pricing and margin",
+					"tag": "Project",
+					"description": "Work out what each service really costs to deliver, and set prices that still hold when the work doubles.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hiring and roles",
+					"tag": "Project",
+					"description": "Define what the next hire owns, how their work is judged and how it is handed over from you.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hiring"
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "calendar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Ongoing advisory",
+					"tag": "Retainer",
+					"description": "A standing monthly session with the same adviser, for owners who want a second view on decisions as they come.",
+					"linkLabel": "How it works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/advisory"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"index-muted-law": {
+		"props": {
+			"eyebrow": "Practice areas",
+			"heading": "Advice for people and businesses in the county",
+			"lead": "Four areas of law, each handled by one partner from the first call to the last letter.",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "landmark",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Residential property",
+					"tag": "Buying, selling, leases",
+					"description": "Conveyancing explained at each stage, with one fixed fee quoted before we start.",
+					"linkLabel": "Property services",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/property"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "file-text",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Wills and estates",
+					"tag": "Wills, probate, trusts",
+					"description": "Wills written around your family, and the practical steps after a death.",
+					"linkLabel": "Wills and estates",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/estates"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Employment",
+					"tag": "Employers and employees",
+					"description": "Contracts, policies and difficult conversations, handled before they become disputes.",
+					"linkLabel": "Employment law",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/employment"
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "briefcase",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Commercial contracts",
+					"tag": "Small and medium firms",
+					"description": "Supplier, customer and lease agreements written in language both sides can read.",
+					"linkLabel": "Commercial work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/commercial"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"index-least-rail": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "Advice built around how your business actually runs",
+			"lead": "Three kinds of engagement, each with a written scope and one named adviser. We begin with a conversation, not a proposal template.",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Operating review",
+					"tag": "Project",
+					"description": "We map how work, money and decisions move through the business, then agree the three changes worth making first.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/operating-review"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Pricing and margin",
+					"tag": "Project",
+					"description": "Work out what each service really costs to deliver, and set prices that still hold when the work doubles.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hiring and roles",
+					"tag": "Project",
+					"description": "Define what the next hire owns, how their work is judged and how it is handed over from you.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hiring"
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "calendar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Ongoing advisory",
+					"tag": "Retainer",
+					"description": "A standing monthly session with the same adviser, for owners who want a second view on decisions as they come.",
+					"linkLabel": "How it works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/advisory"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"index-most-rail": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "Advice built around how your business actually runs",
+			"lead": "Three kinds of engagement, each with a written scope and one named adviser. We begin with a conversation, not a proposal template.",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Operating review",
+					"tag": "Project",
+					"description": "We map how work, money and decisions move through the business, then agree the three changes worth making first.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/operating-review"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Pricing and margin",
+					"tag": "Project",
+					"description": "Work out what each service really costs to deliver, and set prices that still hold when the work doubles.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hiring and roles",
+					"tag": "Project",
+					"description": "Define what the next hire owns, how their work is judged and how it is handed over from you.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hiring"
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "calendar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Ongoing advisory",
+					"tag": "Retainer",
+					"description": "A standing monthly session with the same adviser, for owners who want a second view on decisions as they come.",
+					"linkLabel": "How it works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/advisory"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"cells-three": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "Advice built around how your business actually runs",
+			"lead": "Three kinds of engagement, each with a written scope and one named adviser. We begin with a conversation, not a proposal template.",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Operating review",
+					"tag": "Project",
+					"description": "We map how work, money and decisions move through the business, then agree the three changes worth making first.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/operating-review"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Pricing and margin",
+					"tag": "Project",
+					"description": "Work out what each service really costs to deliver, and set prices that still hold when the work doubles.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hiring and roles",
+					"tag": "Project",
+					"description": "Define what the next hire owns, how their work is judged and how it is handed over from you.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hiring"
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "calendar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Ongoing advisory",
+					"tag": "Retainer",
+					"description": "A standing monthly session with the same adviser, for owners who want a second view on decisions as they come.",
+					"linkLabel": "How it works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/advisory"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"cells-engineering": {
+		"props": {
+			"eyebrow": "Capabilities",
+			"heading": "Parts made to drawing, in the volumes you need",
+			"lead": "Milling, turning and sheet-metal work under one roof, with inspection reports on request.",
+			"items": [
+				{
+					"id": "e0",
+					"icon": "wrench",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "CNC milling",
+					"tag": "",
+					"description": "Aluminium, steel and plastics from prototype runs to repeat orders.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "e1",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Turned parts",
+					"tag": "",
+					"description": "Round and hex parts from bar, with secondary operations in house.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "e2",
+					"icon": "layers",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Sheet metal",
+					"tag": "",
+					"description": "Laser cutting, bending and welding for enclosures and brackets.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"cells-two": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "Advice built around how your business actually runs",
+			"lead": "Three kinds of engagement, each with a written scope and one named adviser. We begin with a conversation, not a proposal template.",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Operating review",
+					"tag": "Project",
+					"description": "We map how work, money and decisions move through the business, then agree the three changes worth making first.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/operating-review"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Pricing and margin",
+					"tag": "Project",
+					"description": "Work out what each service really costs to deliver, and set prices that still hold when the work doubles.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hiring and roles",
+					"tag": "Project",
+					"description": "Define what the next hire owns, how their work is judged and how it is handed over from you.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hiring"
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "calendar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Ongoing advisory",
+					"tag": "Retainer",
+					"description": "A standing monthly session with the same adviser, for owners who want a second view on decisions as they come.",
+					"linkLabel": "How it works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/advisory"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "two-columns"
+		}
+	},
+	"cells-compact-many": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "Advice built around how your business actually runs",
+			"lead": "Three kinds of engagement, each with a written scope and one named adviser. We begin with a conversation, not a proposal template.",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service area 1",
+					"tag": "Retainer",
+					"description": "A sentence about service area 1 and who it is for.",
+					"linkLabel": "Service area 1",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s0"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service area 2",
+					"tag": "Project",
+					"description": "A sentence about service area 2 and who it is for.",
+					"linkLabel": "Service area 2",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s1"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service area 3",
+					"tag": "Retainer",
+					"description": "A sentence about service area 3 and who it is for.",
+					"linkLabel": "Service area 3",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s2"
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "calendar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service area 4",
+					"tag": "Project",
+					"description": "A sentence about service area 4 and who it is for.",
+					"linkLabel": "Service area 4",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s3"
+					}
+				},
+				{
+					"id": "s5",
+					"icon": "scale",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service area 5",
+					"tag": "Retainer",
+					"description": "A sentence about service area 5 and who it is for.",
+					"linkLabel": "Service area 5",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s4"
+					}
+				},
+				{
+					"id": "s6",
+					"icon": "landmark",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service area 6",
+					"tag": "Project",
+					"description": "A sentence about service area 6 and who it is for.",
+					"linkLabel": "Service area 6",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s5"
+					}
+				},
+				{
+					"id": "s7",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service area 7",
+					"tag": "Retainer",
+					"description": "A sentence about service area 7 and who it is for.",
+					"linkLabel": "Service area 7",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s6"
+					}
+				},
+				{
+					"id": "s8",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Service area 8",
+					"tag": "Project",
+					"description": "A sentence about service area 8 and who it is for.",
+					"linkLabel": "Service area 8",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s7"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "four-columns"
+		}
+	},
+	"cells-pictures": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "Advice built around how your business actually runs",
+			"lead": "Three kinds of engagement, each with a written scope and one named adviser. We begin with a conversation, not a proposal template.",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": "An advisory desk with reports and a pen"
+					},
+					"title": "Operating review",
+					"tag": "Project",
+					"description": "We map how work, money and decisions move through the business.",
+					"linkLabel": "Operating review",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Pricing and margin",
+					"tag": "Project",
+					"description": "Work out what each service really costs to deliver.",
+					"linkLabel": "Pricing and margin",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hiring and roles",
+					"tag": "Project",
+					"description": "Define what the next hire owns and how their work is handed over.",
+					"linkLabel": "Hiring and roles",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"cells-inverse": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "Advice built around how your business actually runs",
+			"lead": "Three kinds of engagement, each with a written scope and one named adviser. We begin with a conversation, not a proposal template.",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Operating review",
+					"tag": "Project",
+					"description": "We map how work, money and decisions move through the business, then agree the three changes worth making first.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/operating-review"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Pricing and margin",
+					"tag": "Project",
+					"description": "Work out what each service really costs to deliver, and set prices that still hold when the work doubles.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hiring and roles",
+					"tag": "Project",
+					"description": "Define what the next hire owns, how their work is judged and how it is handed over from you.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hiring"
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "calendar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Ongoing advisory",
+					"tag": "Retainer",
+					"description": "A standing monthly session with the same adviser, for owners who want a second view on decisions as they come.",
+					"linkLabel": "How it works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/advisory"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default",
+			"tone": "inverse"
+		}
+	},
+	"cells-one-item": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "Advice built around how your business actually runs",
+			"lead": "Three kinds of engagement, each with a written scope and one named adviser. We begin with a conversation, not a proposal template.",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Operating review",
+					"tag": "Project",
+					"description": "We map how work, money and decisions move through the business, then agree the three changes worth making first.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/operating-review"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"cells-long-copy": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "Three kinds of engagement, each with a written scope and one named adviser. We begin with a conversation, not a proposal template.",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Operating review for owner-managed businesses with between ten and forty people and more than one site",
+					"tag": "A tag that is rather long for its column, project",
+					"description": "A much longer description that runs to several lines on a phone, to show how a row holds more words than its defaults give. It includes a figure such as 1,250, a second clause and a long unbroken word: internationalisation.",
+					"linkLabel": "Read the full scope of the operating review",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Pricing",
+					"tag": "",
+					"description": "Short.",
+					"linkLabel": "More",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hiring and roles",
+					"tag": "Project",
+					"description": "Define what the next hire owns and how their work is handed over.",
+					"linkLabel": "Hiring and roles",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "two-columns"
+		}
+	},
+	"pinned-links": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "Advice built around how your business actually runs",
+			"lead": "Three kinds of engagement, each with a written scope and one named adviser. We begin with a conversation, not a proposal template.",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Operating review",
+					"tag": "Project",
+					"description": "We map how work, money and decisions move through the business, then agree the three changes worth making first.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/operating-review"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Pricing and margin",
+					"tag": "Project",
+					"description": "Work out what each service really costs to deliver, and set prices that still hold when the work doubles.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hiring and roles",
+					"tag": "Project",
+					"description": "Define what the next hire owns, how their work is judged and how it is handed over from you.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hiring"
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "calendar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Ongoing advisory",
+					"tag": "Retainer",
+					"description": "A standing monthly session with the same adviser, for owners who want a second view on decisions as they come.",
+					"linkLabel": "How it works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/advisory"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "sticky-split"
+		}
+	},
+	"pinned-no-intro": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Operating review",
+					"tag": "Project",
+					"description": "We map how work, money and decisions move through the business, then agree the three changes worth making first.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/operating-review"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Pricing and margin",
+					"tag": "Project",
+					"description": "Work out what each service really costs to deliver, and set prices that still hold when the work doubles.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hiring and roles",
+					"tag": "Project",
+					"description": "Define what the next hire owns, how their work is judged and how it is handed over from you.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hiring"
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "calendar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Ongoing advisory",
+					"tag": "Retainer",
+					"description": "A standing monthly session with the same adviser, for owners who want a second view on decisions as they come.",
+					"linkLabel": "How it works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/advisory"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "sticky-split"
+		}
+	},
+	"pinned-least": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "Advice built around how your business actually runs",
+			"lead": "Three kinds of engagement, each with a written scope and one named adviser. We begin with a conversation, not a proposal template.",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Operating review",
+					"tag": "Project",
+					"description": "We map how work, money and decisions move through the business, then agree the three changes worth making first.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/operating-review"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Pricing and margin",
+					"tag": "Project",
+					"description": "Work out what each service really costs to deliver, and set prices that still hold when the work doubles.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hiring and roles",
+					"tag": "Project",
+					"description": "Define what the next hire owns, how their work is judged and how it is handed over from you.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hiring"
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "calendar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Ongoing advisory",
+					"tag": "Retainer",
+					"description": "A standing monthly session with the same adviser, for owners who want a second view on decisions as they come.",
+					"linkLabel": "How it works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/advisory"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "sticky-split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"pinned-most": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "Advice built around how your business actually runs",
+			"lead": "Three kinds of engagement, each with a written scope and one named adviser. We begin with a conversation, not a proposal template.",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Operating review",
+					"tag": "Project",
+					"description": "We map how work, money and decisions move through the business, then agree the three changes worth making first.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/operating-review"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Pricing and margin",
+					"tag": "Project",
+					"description": "Work out what each service really costs to deliver, and set prices that still hold when the work doubles.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Hiring and roles",
+					"tag": "Project",
+					"description": "Define what the next hire owns, how their work is judged and how it is handed over from you.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hiring"
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "calendar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Ongoing advisory",
+					"tag": "Retainer",
+					"description": "A standing monthly session with the same adviser, for owners who want a second view on decisions as they come.",
+					"linkLabel": "How it works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/advisory"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "sticky-split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "ما نقدمه",
+			"heading": "استشارات مبنية على طريقة عمل نشاطك",
+			"lead": "ثلاثة أنواع من الارتباط، لكل منها نطاق مكتوب ومستشار واحد باسمه.",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "مراجعة التشغيل",
+					"tag": "مشروع",
+					"description": "نرسم كيف يتحرك العمل والمال والقرارات داخل نشاطك، ثم نتفق على ثلاثة تغييرات تبدأ بها.",
+					"linkLabel": "مراجعة التشغيل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "التسعير والهامش",
+					"tag": "مشروع",
+					"description": "نحسب التكلفة الفعلية لكل خدمة ونحدد أسعارًا تصمد عند نمو العمل.",
+					"linkLabel": "التسعير والهامش",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "التوظيف والأدوار",
+					"tag": "مشروع",
+					"description": "نحدد ما سيتولاه الموظف الجديد وكيف يُقاس عمله وكيف تُسلَّم المهام إليه.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"rtl-cells": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "ما نقدمه",
+			"heading": "استشارات مبنية على طريقة عمل نشاطك",
+			"lead": "ثلاثة أنواع من الارتباط، لكل منها نطاق مكتوب ومستشار واحد باسمه.",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "مراجعة التشغيل",
+					"tag": "مشروع",
+					"description": "نرسم كيف يتحرك العمل والمال والقرارات داخل نشاطك، ثم نتفق على ثلاثة تغييرات تبدأ بها.",
+					"linkLabel": "مراجعة التشغيل",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "التسعير والهامش",
+					"tag": "مشروع",
+					"description": "نحسب التكلفة الفعلية لكل خدمة ونحدد أسعارًا تصمد عند نمو العمل.",
+					"linkLabel": "التسعير والهامش",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "التوظيف والأدوار",
+					"tag": "مشروع",
+					"description": "نحدد ما سيتولاه الموظف الجديد وكيف يُقاس عمله وكيف تُسلَّم المهام إليه.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"cjk": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "私たちの仕事",
+			"heading": "事業の実際の動きに合わせた助言",
+			"lead": "三つの関わり方があり、いずれも書面の範囲と担当アドバイザー一名がつきます。",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "業務レビュー",
+					"tag": "プロジェクト",
+					"description": "仕事・お金・意思決定が事業の中をどう動いているかを整理し、最初に着手する三つの変更を決めます。",
+					"linkLabel": "業務レビュー",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "価格と利益率",
+					"tag": "プロジェクト",
+					"description": "各サービスの実際のコストを明らかにし、仕事が倍になっても通用する価格を設定します。",
+					"linkLabel": "価格と利益率",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "採用と役割",
+					"tag": "プロジェクト",
+					"description": "次の採用者が担う範囲と評価の方法、引き継ぎの流れを定めます。",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	}
+}

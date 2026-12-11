@@ -1,0 +1,507 @@
+{
+	"one-quote": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"quote": "Sample quote: say what the engagement was for, what changed afterwards and who you would recommend it to.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Where and when this was said",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				}
+			]
+		}
+	},
+	"one-quote-no-source": {
+		"props": {
+			"heading": "Feedback",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"quote": "Sample quote: a single plain sentence from one client, with permission.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"one-quote-portrait": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"quote": "Sample quote: a single plain sentence from one client, with permission.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Where and when this was said",
+					"portrait": {
+						"assetId": "@media:p-helen-marsh",
+						"alt": "Client name"
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"two-quotes": {
+		"props": {
+			"items": [
+				{
+					"id": "b",
+					"quote": "Sample quote: one or two plain sentences in the client’s own words.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Where and when this was said",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "c",
+					"quote": "Sample quote: keep it specific.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"four-with-portraits": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"quote": "Sample quote: the first in a set of four, from a client with a portrait.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Where and when this was said",
+					"portrait": {
+						"assetId": "@media:p-daniel-reyes",
+						"alt": "Client name"
+					},
+					"featured": false
+				},
+				{
+					"id": "b",
+					"quote": "Sample quote: the second.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": "@media:p-clara-vance",
+						"alt": "Client name"
+					},
+					"featured": false
+				},
+				{
+					"id": "c",
+					"quote": "Sample quote: the third, a little longer than the others, to show rows that differ in height.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": "@media:p-marcus-boateng",
+						"alt": "Client name"
+					},
+					"featured": false
+				},
+				{
+					"id": "d",
+					"quote": "Sample quote: the fourth.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"twelve": {
+		"props": {
+			"items": [
+				{
+					"id": "t0",
+					"quote": "Sample quote 1: a sentence or two in the client’s own words, to show a long list.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Where and when this was said",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "t1",
+					"quote": "Sample quote 2: a sentence or two in the client’s own words, to show a long list.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "t2",
+					"quote": "Sample quote 3: a sentence or two in the client’s own words, to show a long list.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "t3",
+					"quote": "Sample quote 4: a sentence or two in the client’s own words, to show a long list.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Where and when this was said",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "t4",
+					"quote": "Sample quote 5: a sentence or two in the client’s own words, to show a long list.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "t5",
+					"quote": "Sample quote 6: a sentence or two in the client’s own words, to show a long list.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "t6",
+					"quote": "Sample quote 7: a sentence or two in the client’s own words, to show a long list.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Where and when this was said",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "t7",
+					"quote": "Sample quote 8: a sentence or two in the client’s own words, to show a long list.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "t8",
+					"quote": "Sample quote 9: a sentence or two in the client’s own words, to show a long list.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "t9",
+					"quote": "Sample quote 10: a sentence or two in the client’s own words, to show a long list.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Where and when this was said",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "t10",
+					"quote": "Sample quote 11: a sentence or two in the client’s own words, to show a long list.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "t11",
+					"quote": "Sample quote 12: a sentence or two in the client’s own words, to show a long list.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over several lines on a phone to show how the rail holds it",
+			"items": [
+				{
+					"id": "a",
+					"quote": "A much longer quote that runs to several sentences to show how a large quote holds more text than its default. It describes what the work was for, what changed in the business afterwards, how long that took and what the client would tell a colleague considering the same step.",
+					"name": "A client with a rather long name for a narrow phone",
+					"role": "A long role title at a long organisation name that wraps",
+					"source": "Where and when this was said, written out in full by the firm so a reader can check it",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "b",
+					"quote": "A long quote in the ordinary size that also runs to several sentences, to show how a half-width quote holds more text than its default and how the rows beside it stay level.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "c",
+					"quote": "Short.",
+					"name": "Client name",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"names-only": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"quote": "Sample quote with only a name beneath it.",
+					"name": "Client name",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "b",
+					"quote": "Sample quote with nothing beneath it.",
+					"name": "",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"plain-ground-two": {
+		"variants": {
+			"tone": "default"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"quote": "Sample quote: say what the engagement was for, what changed afterwards and who you would recommend it to.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Where and when this was said",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "b",
+					"quote": "Sample quote: one or two plain sentences in the client’s own words.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"inverse-set": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"quote": "Sample quote: say what the engagement was for, what changed afterwards and who you would recommend it to.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "Where and when this was said",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "b",
+					"quote": "Sample quote: one or two plain sentences in the client’s own words.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "c",
+					"quote": "Sample quote: keep it specific.",
+					"name": "Client name",
+					"role": "Role, organisation",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"japanese": {
+		"props": {
+			"heading": "お客様の声",
+			"lead": "サンプルです。お客様ご自身の言葉に差し替えてください。",
+			"items": [
+				{
+					"id": "a",
+					"quote": "サンプル: 依頼の目的と、その後に何が変わったか、どなたに勧めたいかを具体的に書きます。",
+					"name": "お客様のお名前",
+					"role": "役職、会社名",
+					"source": "出典と日付",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "b",
+					"quote": "サンプル: お客様ご自身の言葉で一、二文。",
+					"name": "お客様のお名前",
+					"role": "役職、会社名",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"rtl": {
+		"props": {
+			"heading": "آراء العملاء",
+			"lead": "عينات: استبدلها بكلمات عملائك بإذنهم.",
+			"items": [
+				{
+					"id": "a",
+					"quote": "عيّنة: اذكر الغرض من الارتباط وما الذي تغيّر بعده ومن تنصح به.",
+					"name": "اسم العميل",
+					"role": "المنصب، المؤسسة",
+					"source": "المصدر والتاريخ",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "b",
+					"quote": "عيّنة: جملة أو جملتان بكلمات العميل نفسه.",
+					"name": "اسم العميل",
+					"role": "المنصب، المؤسسة",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	}
+}

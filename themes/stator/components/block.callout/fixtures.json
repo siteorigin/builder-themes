@@ -1,0 +1,90 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			}
+		}
+	},
+	"no-icon": {
+		"props": {
+			"icon": "",
+			"eyebrow": "Short label"
+		}
+	},
+	"empty": {
+		"props": {
+			"text": ""
+		}
+	},
+	"with-action": {
+		"props": {
+			"actionLabel": "How reviews work",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/reviews"
+			}
+		}
+	},
+	"dark": {
+		"props": {
+			"actionLabel": "How reviews work",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/reviews"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"soft": {
+		"props": {
+			"actionLabel": "How reviews work",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/reviews"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"no-eyebrow": {
+		"props": {
+			"eyebrow": "",
+			"actionLabel": "How reviews work",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/reviews"
+			}
+		}
+	},
+	"text-only": {
+		"props": {
+			"icon": "",
+			"eyebrow": "",
+			"actionLabel": "",
+			"heading": "A heading and a sentence",
+			"text": "A note with no icon and no button."
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "ملاحظة",
+			"heading": "تبقى المراجعات مع المهمة",
+			"text": "تحفظ التعليقات على المهمة نفسها.",
+			"actionLabel": "اقرأ المزيد",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/x"
+			}
+		}
+	}
+}

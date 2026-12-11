@@ -1,0 +1,131 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Good to know before you come to the restaurant",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"items": [
+				{
+					"id": "a",
+					"question": "A much longer question that runs over two or three lines on a phone, to show how a row holds it and keeps its plus where it was?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A first point in a list"
+									}
+								],
+								[
+									{
+										"text": "A second point, a little longer than the first"
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "b",
+					"question": "A short one?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A short answer."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"not-questions": {
+		"props": {
+			"eyebrow": "Weekend brunch",
+			"heading": "What is on, and when",
+			"lead": "",
+			"items": [
+				{
+					"id": "a",
+					"question": "Saturday",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Pancakes, eggs and the long coffee list, 9 am to 2 pm."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "b",
+					"question": "Sunday",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "The roast, from noon."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "a",
+					"question": "Do I need to book a table?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Walk-ins are always welcome."
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"heading-only": {
+		"props": {
+			"items": []
+		}
+	},
+	"list-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"items": []
+		}
+	}
+}

@@ -1,0 +1,49 @@
+{
+	"own-words": {
+		"props": {
+			"eyebrow": "Search",
+			"heading": "Find something on this site",
+			"lead": "Search our guides, our people and the notes we publish.",
+			"label": "Words to look for",
+			"placeholder": "Pensions, wills, fees",
+			"buttonLabel": "Search",
+			"emptyMessage": "Type something to search for first.",
+			"noResultsMessage": "Try another word, or a shorter one.",
+			"clearLabel": "Clear"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A longer label that runs on past a few words",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"label": "A longer label for the search box that names what the visitor can type into it",
+			"placeholder": "A longer placeholder that may not fit the box on a phone",
+			"buttonLabel": "A longer button label"
+		}
+	},
+	"page-title": {
+		"props": {
+			"heading": "Search",
+			"headingLevel": "h1",
+			"lead": ""
+		}
+	},
+	"box-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		}
+	}
+}

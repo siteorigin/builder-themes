@@ -1,0 +1,285 @@
+{
+  "componentId": "content.text",
+  "contractVersion": 1,
+  "name": "Text section",
+  "description": "A heading and rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For longer copy, policies and stories.",
+  "category": "content",
+  "tags": [
+    "text",
+    "copy",
+    "article",
+    "paragraphs",
+    "story",
+    "prose",
+    "policy",
+    "terms"
+  ],
+  "icon": "type",
+  "properties": {
+    "eyebrow": {
+      "type": "string",
+      "label": "Eyebrow",
+      "default": "From the notebook",
+      "sampleDefault": true
+    },
+    "heading": {
+      "type": "string",
+      "label": "Heading",
+      "default": "What the bus shelter taught the town",
+      "sampleDefault": true
+    },
+    "headingLevel": {
+      "type": "enum",
+      "label": "Heading level",
+      "default": "h2",
+      "options": [
+        {
+          "value": "h1",
+          "label": "Heading 1 (page title)"
+        },
+        {
+          "value": "h2",
+          "label": "Heading 2"
+        },
+        {
+          "value": "h3",
+          "label": "Heading 3"
+        },
+        {
+          "value": "h4",
+          "label": "Heading 4"
+        },
+        {
+          "value": "h5",
+          "label": "Heading 5"
+        },
+        {
+          "value": "h6",
+          "label": "Heading 6"
+        }
+      ],
+      "description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+    },
+    "body": {
+      "type": "richtext",
+      "label": "Text",
+      "default": [
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "spans": [
+            {
+              "text": "By the end of the month it carried the date of the market, a lost glove and a drawing of a heron. Nobody asked permission, and nobody took it down."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "spans": [
+            {
+              "text": "What we counted"
+            }
+          ]
+        },
+        {
+          "type": "ul",
+          "items": [
+            [
+              {
+                "text": "Most people looked for under four seconds."
+              }
+            ],
+            [
+              {
+                "text": "A few looked for a minute or more."
+              }
+            ],
+            [
+              {
+                "text": "The longest readers were waiting for someone else's bus."
+              }
+            ]
+          ]
+        }
+      ],
+      "codeForm": "blocks",
+      "sampleDefault": true
+    }
+  },
+  "copyFields": [
+    "eyebrow",
+    "heading",
+    "body"
+  ],
+  "outline": {
+    "root": {
+      "kind": "element",
+      "id": "root",
+      "tag": "section",
+      "children": [
+        {
+          "kind": "text",
+          "id": "eyebrow",
+          "tag": "p",
+          "text": {
+            "$prop": "eyebrow"
+          }
+        },
+        {
+          "kind": "text",
+          "id": "heading",
+          "tag": {
+            "$prop": "headingLevel"
+          },
+          "text": {
+            "$prop": "heading"
+          },
+          "when": {
+            "$prop": "heading"
+          }
+        },
+        {
+          "kind": "rich",
+          "id": "body",
+          "text": {
+            "$prop": "body"
+          }
+        }
+      ]
+    }
+  },
+  "parts": {
+    "root": {
+      "nodeId": "root",
+      "label": "Section",
+      "styleControls": [
+        "paddingBlock",
+        "background",
+        "minHeight"
+      ]
+    },
+    "container": {
+      "nodeId": "container",
+      "label": "Container",
+      "styleControls": [
+        "maxWidth",
+        "rowGap"
+      ],
+      "variables": {
+        "headingShare": {
+          "css": "--text-split",
+          "kind": "number",
+          "label": "Heading width",
+          "description": "How many of twelve columns the heading takes beside the text, from a section about 900 px wide up; the text takes the rest. Three puts the text on the seam the page's other headed sections share.",
+          "min": 3,
+          "max": 6,
+          "step": 1,
+          "default": 3,
+          "presets": [
+            {
+              "value": 3,
+              "label": "On the shared seam"
+            },
+            {
+              "value": 4,
+              "label": "A wider heading"
+            },
+            {
+              "value": 5,
+              "label": "Wider still"
+            },
+            {
+              "value": 6,
+              "label": "The widest heading"
+            }
+          ]
+        }
+      }
+    },
+    "intro": {
+      "nodeId": "intro",
+      "label": "Intro",
+      "styleControls": [
+        "gap"
+      ]
+    },
+    "heading": {
+      "nodeId": "heading",
+      "label": "Heading",
+      "styleControls": [
+        "textStyle",
+        "color",
+        "maxWidth"
+      ]
+    },
+    "content": {
+      "nodeId": "content",
+      "label": "Text column",
+      "styleControls": [
+        "paddingBlock",
+        "paddingInline"
+      ]
+    },
+    "body": {
+      "nodeId": "body",
+      "label": "Text",
+      "styleControls": [
+        "textStyle",
+        "color",
+        "maxWidth"
+      ]
+    }
+  },
+  "handles": [
+    {
+      "kind": "split",
+      "label": "Heading and text",
+      "part": "container",
+      "variable": "headingShare",
+      "between": [
+        "intro",
+        "content"
+      ],
+      "of": 12,
+      "sizing": "tracks"
+    }
+  ],
+  "variantAxes": {
+    "tone": {
+      "label": "Tone",
+      "prop": "variant_tone",
+      "default": "default",
+      "options": {
+        "default": {
+          "label": "Default"
+        },
+        "muted": {
+          "label": "Soft background"
+        },
+        "inverse": {
+          "label": "Dark"
+        }
+      }
+    },
+    "layout": {
+      "label": "Layout",
+      "prop": "variant_layout",
+      "default": "default",
+      "options": {
+        "default": {
+          "label": "Heading beside text"
+        },
+        "stacked": {
+          "label": "Heading above text"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+	"long-copy": {
+		"props": {
+			"quote": "A longer note that runs to three or four sentences, to show how the card holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about a real business.",
+			"name": "A longer name for the person who wrote the note",
+			"role": "A longer line about the occasion, running onto a second line on a phone",
+			"sourceLabel": "Where the note first appeared",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/source"
+			},
+			"disclosure": "A longer note that runs to three or four sentences, to show how the card holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about a real business."
+		}
+	},
+	"featured": {
+		"variants": {
+			"size": "featured"
+		},
+		"props": {}
+	},
+	"featured-long": {
+		"variants": {
+			"size": "featured"
+		},
+		"props": {
+			"quote": "A longer note that runs to three or four sentences, to show how the card holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about a real business.",
+			"sourceLabel": "Where the note first appeared",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/source"
+			}
+		}
+	},
+	"no-initials": {
+		"props": {
+			"initials": ""
+		}
+	},
+	"name-only": {
+		"props": {
+			"initials": "",
+			"role": "",
+			"disclosure": ""
+		}
+	},
+	"quote-only": {
+		"props": {
+			"initials": "",
+			"name": "",
+			"role": "",
+			"disclosure": ""
+		}
+	},
+	"empty": {
+		"props": {
+			"role": "",
+			"disclosure": ""
+		}
+	}
+}

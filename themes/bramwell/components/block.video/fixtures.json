@@ -1,0 +1,77 @@
+{
+	"youtube": {
+		"props": {
+			"title": "How an introductory call works",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:meeting-room",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "Four minutes on what we ask, what we do not and what you receive afterwards."
+		}
+	},
+	"no-poster": {
+		"props": {
+			"title": "How an introductory call works",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			}
+		}
+	},
+	"long-caption": {
+		"props": {
+			"title": "A much longer title that runs over two or three lines",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:consultation-room",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should."
+		}
+	},
+	"file": {
+		"props": {
+			"title": "Site tour",
+			"url": {
+				"url": "https://example.com/tour.mp4"
+			},
+			"playback": "controls",
+			"caption": "A file played in the browser."
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"title": "初回相談の流れ",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"caption": "初回のご相談でお聞きすること、お届けするものを4分で紹介します。"
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"title": "كيف تسير المكالمة الأولى",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"caption": "أربع دقائق عما نسأل عنه وما نقدمه بعد المكالمة."
+		}
+	},
+	"empty": {
+		"props": {
+			"title": "",
+			"url": {
+				"url": ""
+			},
+			"caption": "Hidden when there is nothing to play"
+		}
+	}
+}

@@ -1,0 +1,306 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer note that runs to three or four sentences, to show how the section holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about a real business.",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A longer note that runs to three or four sentences, to show how the section holds more words than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about a real business.",
+					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"role": "Their role or occasion",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "Add a note from a guest here, in their own words.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "Add a note from a guest here, in their own words.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-4",
+					"quote": "Add a note from a guest here, in their own words.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-5",
+					"quote": "Add a note from a guest here, in their own words.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-6",
+					"quote": "Add a note from a guest here, in their own words.",
+					"name": "Sixth client",
+					"role": "Their role or occasion",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-7",
+					"quote": "Add a note from a guest here, in their own words.",
+					"name": "Seventh client",
+					"role": "Their role or occasion",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-8",
+					"quote": "Add a note from a guest here, in their own words.",
+					"name": "Eighth client",
+					"role": "Their role or occasion",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Add a note from a guest here, in their own words.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				}
+			]
+		}
+	},
+	"none-featured": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "Add a note from a guest here, in their own words.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "Add a note from a guest here, in their own words.",
+					"name": "Guest name",
+					"role": "",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "Add a note from a guest here, in their own words.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	},
+	"many-notes": {
+		"props": {
+			"heading": "Notes from our guest book",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A guest's note goes here, in their own words.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A shorter note goes here.",
+					"name": "Guest name",
+					"role": "Their occasion",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A longer note from a guest goes here, as they wrote it in the guest book or a message, with their name below it.",
+					"name": "Guest name",
+					"role": "Their role, or the occasion they came for",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-4",
+					"quote": "A note of a line or two goes here, in the guest's words.",
+					"name": "Guest name",
+					"role": "Their occasion",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-5",
+					"quote": "A short note goes here.",
+					"name": "Guest name",
+					"role": "Their role",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-6",
+					"quote": "A note goes here, quoted exactly as it was written.",
+					"name": "Guest name",
+					"role": "Their occasion",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-7",
+					"quote": "A note of middling length goes here, in their own words.",
+					"name": "Guest name",
+					"role": "Their role or occasion",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-8",
+					"quote": "A last note goes here.",
+					"name": "Guest name",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"name-only": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A note with a name and nothing else goes here.",
+					"name": "Guest name",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A note with no name at all goes here.",
+					"name": "",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	}
+}

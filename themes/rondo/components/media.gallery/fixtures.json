@@ -1,0 +1,205 @@
+{
+  "work-run": {
+    "props": {
+      "eyebrow": "Selected work",
+      "heading": "Recent projects",
+      "lead": "Four jobs from this year, shown the way we show them to clients: the thing itself, then the thinking.",
+      "images": [
+        {
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "action": "image"
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-marrow-detail",
+            "alt": "Pictogram wayfinding signs along a corridor wall"
+          },
+          "caption": "Marrow Health Co-op: signs you can read at a glance",
+          "action": "image"
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-lowtide-detail",
+            "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel"
+          },
+          "caption": "Lowtide Cycles: one stencil, many shutters",
+          "action": "image"
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-orchard-cover",
+            "alt": "Annual report, door plate and newsletter for a housing association"
+          },
+          "caption": "Orchard Row: the annual report",
+          "action": "image"
+        }
+      ]
+    }
+  },
+  "many-and-uneven": {
+    "props": {
+      "eyebrow": "Selected work",
+      "heading": "Everything we are allowed to show, in the order it was finished, with nothing held back",
+      "lead": "",
+      "images": [
+        {
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "action": "image"
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-marrow-detail",
+            "alt": "Pictogram wayfinding signs along a corridor wall"
+          },
+          "caption": "",
+          "action": "image"
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-lowtide-detail",
+            "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel"
+          },
+          "caption": "Lowtide Cycles: one stencil, many shutters",
+          "action": "image"
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-orchard-cover",
+            "alt": "Annual report, door plate and newsletter for a housing association"
+          },
+          "caption": "Orchard Row: the annual report",
+          "action": "image"
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "Sketches, colour chips and tracing paper layered on a desk"
+          },
+          "caption": "",
+          "action": "image"
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "Posters and type specimens pinned to a studio wall"
+          },
+          "caption": "The studio wall, mid-project",
+          "action": "image"
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-orchard-detail",
+            "alt": "Embossed door-number plates in a row on a painted green door"
+          },
+          "caption": "Door plates, embossed",
+          "action": "image"
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-kettle-detail",
+            "alt": "Close view of a stamped paper bag and price card"
+          },
+          "caption": "A stamped bag and price card",
+          "action": "image"
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-marrow-cover",
+            "alt": "Leaflet, appointment card and entrance sign for a community health co-operative"
+          },
+          "caption": "Marrow Health Co-op: the leaflet set",
+          "action": "image"
+        }
+      ]
+    }
+  },
+  "one-picture": {
+    "props": {
+      "eyebrow": "",
+      "heading": "One project, one picture",
+      "images": [
+        {
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          },
+          "caption": "Kettle & Fold: a mark for a bakery",
+          "action": "image"
+        }
+      ]
+    }
+  },
+  "long-captions": {
+    "props": {
+      "eyebrow": "Selected work",
+      "heading": "Long captions",
+      "images": [
+        {
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          },
+          "caption": "Kettle & Fold: a mark for a bakery, with a long line of credit and context that has to wrap onto a second and third line without breaking the rhythm of the run",
+          "action": "image"
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-marrow-detail",
+            "alt": "Pictogram wayfinding signs along a corridor wall"
+          },
+          "caption": "Marrow Health Co-op: signs you can read at a glance, with a long line of credit and context that has to wrap onto a second and third line without breaking the rhythm of the run",
+          "action": "image"
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-lowtide-detail",
+            "alt": "Orange stencil mark on a workshop shutter beside a bicycle wheel"
+          },
+          "caption": "Lowtide Cycles: one stencil, many shutters, with a long line of credit and context that has to wrap onto a second and third line without breaking the rhythm of the run",
+          "action": "image"
+        }
+      ]
+    }
+  },
+  "cjk": {
+    "props": {
+      "eyebrow": "作品",
+      "heading": "最近のプロジェクト",
+      "lead": "今年手がけたブランドとウェブサイトの仕事から。",
+      "images": [
+        {
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "パン屋のパッケージ"
+          },
+          "caption": "ケトル＆フォールド：パン屋のためのマーク",
+          "action": "image"
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-process",
+            "alt": "机の上のスケッチ"
+          },
+          "caption": "最初の提案のためのプロセスボード",
+          "action": "image"
+        },
+        {
+          "image": {
+            "assetId": "@media:fs-wall",
+            "alt": "スタジオの壁"
+          },
+          "caption": "制作中のスタジオの壁",
+          "action": "image"
+        }
+      ]
+    }
+  }
+}

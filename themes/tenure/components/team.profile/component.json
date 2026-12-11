@@ -1,0 +1,815 @@
+{
+	"componentId": "team.profile",
+	"contractVersion": 1,
+	"name": "Adviser profile",
+	"description": "One person's page, opened: their portrait beside their role, name, what they work on and a line in their own words; how to reach them as a ledger with an action that names them; their background; and their registration, quiet, under the portrait. Without a portrait, their initials on a small plate.",
+	"category": "social-proof",
+	"tags": [
+		"person",
+		"adviser",
+		"profile",
+		"biography",
+		"team",
+		"contact",
+		"registration"
+	],
+	"icon": "user",
+	"properties": {
+		"showBreadcrumbs": {
+			"type": "boolean",
+			"label": "Show breadcrumbs",
+			"default": true,
+			"description": "The trail from Home to this page above the name, so a visitor can go back to everyone.",
+			"group": "Text"
+		},
+		"portrait": {
+			"type": "image",
+			"label": "Portrait",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "A 4:5 portrait in natural light, the face in the upper third. It sits beside the name, so it needs no description. Without one, the person's initials are shown on a small plate.",
+			"group": "Person"
+		},
+		"eyebrow": {
+			"type": "string",
+			"label": "Role",
+			"default": "Founding principal",
+			"group": "Person",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Name",
+			"default": "Eleanor Harrow",
+			"group": "Person",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Person"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Works on",
+			"default": "Retirement income and later-life planning",
+			"description": "What they do for people, in a line.",
+			"group": "Person",
+			"sampleDefault": true
+		},
+		"quote": {
+			"type": "string",
+			"label": "In their words",
+			"default": "A plan you understand is a plan you will keep.",
+			"description": "One line the person would say about how they work, set in italic as their own voice. Leave it empty for none.",
+			"group": "Person",
+			"sampleDefault": true
+		},
+		"contactLabel": {
+			"type": "string",
+			"label": "Contact heading",
+			"default": "Contact",
+			"group": "Contact"
+		},
+		"contacts": {
+			"type": "list",
+			"label": "Contact ledger",
+			"itemLabel": "Row",
+			"description": "How to reach them, each a label beside its value: a telephone number and an email address are set large and open a call or a message. Rows with no value are left out.",
+			"group": "Contact",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Label",
+					"sampleDefault": true
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "A telephone number or an email address to open when the value is clicked. Leave it empty for words that go nowhere, such as qualifications."
+				}
+			},
+			"default": [
+				{
+					"id": "row-1",
+					"label": "Office phone, ask for Eleanor",
+					"value": "+44 20 7946 0321",
+					"link": {
+						"type": "tel",
+						"target": "+442079460321"
+					}
+				},
+				{
+					"id": "row-2",
+					"label": "Email",
+					"value": "eleanor@harrowlane.example",
+					"link": {
+						"type": "email",
+						"target": "eleanor@harrowlane.example"
+					}
+				}
+			],
+			"max": 6,
+			"titleField": "label",
+			"sampleDefault": true
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"description": "The next step with this person, in words that name them, such as Arrange a conversation with Eleanor.",
+			"group": "Contact"
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Contact"
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Text link label",
+			"default": "",
+			"description": "A quieter second route, such as to the service they advise on.",
+			"group": "Contact"
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Text link destination",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Contact"
+		},
+		"bodyLabel": {
+			"type": "string",
+			"label": "Background heading",
+			"default": "Background",
+			"group": "Background"
+		},
+		"body": {
+			"type": "richtext",
+			"label": "Background",
+			"default": [],
+			"codeForm": "blocks",
+			"group": "Background"
+		},
+		"registrationLabel": {
+			"type": "string",
+			"label": "Credentials heading",
+			"default": "Qualifications and registration",
+			"group": "Registration"
+		},
+		"qualifications": {
+			"type": "string",
+			"label": "Qualifications",
+			"default": "[Professional qualifications]",
+			"description": "Their professional qualifications, in a line.",
+			"group": "Registration",
+			"sampleDefault": true
+		},
+		"registration": {
+			"type": "string",
+			"label": "Registration",
+			"default": "[Name] is registered with [regulator]. Individual reference [number].",
+			"multiline": true,
+			"description": "Their regulatory status in the regulator's words. Leave it empty for someone who is not individually registered.",
+			"group": "Registration",
+			"sampleDefault": true
+		},
+		"verifyLabel": {
+			"type": "string",
+			"label": "Register link label",
+			"default": "",
+			"description": "The words of a link to their own entry on the regulator's public register, such as Check the public register. Shown only when it has a destination.",
+			"group": "Registration"
+		},
+		"verifyLink": {
+			"type": "link",
+			"label": "Register link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Their entry on the regulator's public register.",
+			"group": "Registration"
+		},
+		"firmLabel": {
+			"type": "string",
+			"label": "Firm link label",
+			"default": "",
+			"description": "A link to the firm's own registration and complaints information, such as The firm's registration and complaints.",
+			"group": "Registration"
+		},
+		"firmLink": {
+			"type": "link",
+			"label": "Firm link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Registration"
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"grid": {
+			"nodeId": "grid",
+			"label": "Layout",
+			"styleControls": [
+				"columns",
+				"rowGap"
+			]
+		},
+		"portrait": {
+			"nodeId": "portrait",
+			"label": "Portrait",
+			"styleControls": [
+				"aspectRatio",
+				"width",
+				"radius"
+			]
+		},
+		"identity": {
+			"nodeId": "identity",
+			"label": "Name and role",
+			"styleControls": []
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Role",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Works on and their words",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Works on",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"quote": {
+			"nodeId": "quote",
+			"label": "In their words",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"contact": {
+			"nodeId": "contact",
+			"label": "Contact",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"ledger": {
+			"nodeId": "ledger",
+			"label": "Contact ledger",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"ledgerRow": {
+			"nodeId": "ledgerRow",
+			"label": "Ledger row",
+			"styleControls": [
+				"paddingBlock",
+				"gap"
+			],
+			"list": "contacts"
+		},
+		"ledgerValue": {
+			"nodeId": "ledgerValue",
+			"label": "Ledger value",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "contacts"
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Buttons",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Text link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"story": {
+			"nodeId": "story",
+			"label": "Background",
+			"styleControls": [
+				"gap",
+				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Background text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"aside": {
+			"nodeId": "aside",
+			"label": "Contact and credentials column",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"registration": {
+			"nodeId": "registration",
+			"label": "Credentials",
+			"styleControls": [
+				"gap",
+				"border",
+				"paddingBlock"
+			]
+		},
+		"qualifications": {
+			"nodeId": "qualifications",
+			"label": "Qualifications",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"statement": {
+			"nodeId": "statement",
+			"label": "Registration statement",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Ground",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Paper"
+				},
+				"muted": {
+					"label": "Sand"
+				}
+			}
+		}
+	},
+	"examples": [],
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"quote",
+		"contactLabel",
+		"primaryLabel",
+		"secondaryLabel",
+		"bodyLabel",
+		"body",
+		"registrationLabel",
+		"qualifications",
+		"registration",
+		"contacts.label",
+		"contacts.value",
+		"verifyLabel",
+		"firmLabel",
+		"portrait"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "grid",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "identity",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											},
+											"when": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "intro",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											},
+											"when": {
+												"$prop": "lead"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "quote",
+											"tag": "p",
+											"text": {
+												"$prop": "quote"
+											},
+											"when": {
+												"$prop": "quote"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "aside",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "contact",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-contact-label",
+													"tag": "h2",
+													"text": {
+														"$prop": "contactLabel"
+													},
+													"when": {
+														"$prop": "contacts"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "ledger",
+													"tag": "dl",
+													"when": {
+														"$prop": "contacts"
+													},
+													"children": [
+														{
+															"kind": "repeat",
+															"id": "md-contacts",
+															"list": "contacts",
+															"children": [
+																{
+																	"kind": "element",
+																	"id": "ledgerRow",
+																	"tag": "div",
+																	"when": {
+																		"$item": "value"
+																	},
+																	"children": [
+																		{
+																			"kind": "text",
+																			"id": "md-term",
+																			"tag": "dt",
+																			"text": {
+																				"$item": "label"
+																			},
+																			"when": {
+																				"$item": "label"
+																			}
+																		},
+																		{
+																			"kind": "element",
+																			"id": "ledgerValue",
+																			"tag": "dd",
+																			"children": [
+																				{
+																					"kind": "text",
+																					"id": "md-value",
+																					"tag": "span",
+																					"text": {
+																						"$item": "value"
+																					},
+																					"unless": {
+																						"$item": "link"
+																					}
+																				},
+																				{
+																					"kind": "link",
+																					"id": "md-value-link",
+																					"link": {
+																						"$item": "link"
+																					},
+																					"label": {
+																						"$item": "value"
+																					},
+																					"appearance": "plain",
+																					"when": {
+																						"$item": "link"
+																					}
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "actions",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "link",
+															"id": "action",
+															"link": {
+																"$prop": "primaryLink"
+															},
+															"label": {
+																"$prop": "primaryLabel"
+															},
+															"appearance": "primary",
+															"when": {
+																"$prop": "primaryLabel"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "link",
+															"link": {
+																"$prop": "secondaryLink"
+															},
+															"label": {
+																"$prop": "secondaryLabel"
+															},
+															"appearance": "text",
+															"when": {
+																"$prop": "secondaryLabel"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "registration",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-registration-label",
+											"tag": "h2",
+											"text": {
+												"$prop": "registrationLabel"
+											},
+											"when": {
+												"$prop": "registrationLabel"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "qualifications",
+											"tag": "p",
+											"text": {
+												"$prop": "qualifications"
+											},
+											"when": {
+												"$prop": "qualifications"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "statement",
+											"tag": "p",
+											"text": {
+												"$prop": "registration"
+											},
+											"when": {
+												"$prop": "registration"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "md-checks",
+											"tag": "ul",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-check-verify",
+													"tag": "li",
+													"when": {
+														"$prop": "verifyLink"
+													},
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-verify-link",
+															"link": {
+																"$prop": "verifyLink"
+															},
+															"label": {
+																"$prop": "verifyLabel"
+															},
+															"appearance": "text"
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "md-check-firm",
+													"tag": "li",
+													"when": {
+														"$prop": "firmLink"
+													},
+													"children": [
+														{
+															"kind": "link",
+															"id": "md-firm-link",
+															"link": {
+																"$prop": "firmLink"
+															},
+															"label": {
+																"$prop": "firmLabel"
+															},
+															"appearance": "text"
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "story",
+									"tag": "div",
+									"when": {
+										"$prop": "body"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-body-label",
+											"tag": "h2",
+											"text": {
+												"$prop": "bodyLabel"
+											},
+											"when": {
+												"$prop": "bodyLabel"
+											}
+										},
+										{
+											"kind": "rich",
+											"id": "body",
+											"text": {
+												"$prop": "body"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,42 @@
+{
+	"introduced": {
+		"props": {
+			"eyebrow": "Insights",
+			"heading": "The latest from our planners",
+			"lead": "Written for the families we advise, and for anyone deciding whether to talk to us."
+		}
+	},
+	"standard-sand": {
+		"props": {
+			"eyebrow": "Insights",
+			"heading": "Worth reading this month"
+		},
+		"variants": { "layout": "standard", "tone": "muted" }
+	},
+	"narrow-picture": {
+		"props": {},
+		"overrides": { "card": { "base": { "var:pictureShare": 4 } } }
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+		}
+	},
+	"filtered": {
+		"props": {
+			"heading": "A heading for this section",
+			"collection": "posts",
+			"category": "a-category",
+			"tag": "a-tag"
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	}
+}

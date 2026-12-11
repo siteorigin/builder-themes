@@ -1,0 +1,196 @@
+{
+	"componentId": "block.table",
+	"contractVersion": 1,
+	"name": "Table",
+	"description": "A table with named columns and an optional caption, such as a price list, a timetable or a comparison, with no heading or section of its own. Every cell keeps its column header, and a wide table scrolls sideways on a phone. A block: it goes inside a column, a grid cell or a component’s slot, or into a design that supplies the heading and spacing around it.",
+	"category": "content",
+	"tags": [
+		"table",
+		"data table",
+		"rows",
+		"columns",
+		"price list",
+		"timetable",
+		"schedule",
+		"comparison",
+		"specifications",
+		"block"
+	],
+	"icon": "table",
+	"properties": {
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"description": "A short title for the table, shown above it and read out before it. It also names the table’s scrolling area. Leave it empty when a heading beside the table already says what it is."
+		},
+		"table": {
+			"type": "table",
+			"label": "Table",
+			"published": true,
+			"default": {
+				"columns": [
+					{
+						"id": "col_item",
+						"label": "Meeting"
+					},
+					{
+						"id": "col_when",
+						"label": "When"
+					},
+					{
+						"id": "col_price",
+						"label": "Fee",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "row_1",
+						"cells": {
+							"col_item": [
+								{
+									"text": "First conversation"
+								}
+							],
+							"col_when": [
+								{
+									"text": "Before you decide anything"
+								}
+							],
+							"col_price": [
+								{
+									"text": "No charge"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_2",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Progress check-in"
+								}
+							],
+							"col_when": [
+								{
+									"text": "Six months into your plan"
+								}
+							],
+							"col_price": [
+								{
+									"text": "Included"
+								}
+							]
+						}
+					},
+					{
+						"id": "row_3",
+						"cells": {
+							"col_item": [
+								{
+									"text": "Full review"
+								}
+							],
+							"col_when": [
+								{
+									"text": "Every twelve months"
+								}
+							],
+							"col_price": [
+								{
+									"text": "Included"
+								}
+							]
+						}
+					}
+				]
+			},
+			"sampleDefault": true
+		},
+		"rowHeaders": {
+			"type": "boolean",
+			"label": "Use the first column as row headings",
+			"default": false
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Table",
+			"styleControls": [
+				"background",
+				"color",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"maxWidth"
+			]
+		},
+		"table": {
+			"nodeId": "table",
+			"label": "Table",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border"
+			]
+		},
+		"columnHead": {
+			"nodeId": "columnHead",
+			"label": "Column heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"rowHead": {
+			"nodeId": "rowHead",
+			"label": "Row heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"cell": {
+			"nodeId": "cell",
+			"label": "Cell",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"paddingBlock",
+				"paddingInline"
+			]
+		}
+	},
+	"variantAxes": {
+		"density": {
+			"label": "Density",
+			"prop": "variant_density",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Standard"
+				},
+				"compact": {
+					"label": "Compact"
+				}
+			}
+		}
+	},
+	"insertAs": "element"
+}

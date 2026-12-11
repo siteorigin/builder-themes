@@ -1,0 +1,201 @@
+{
+	"filled": {
+		"props": {}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "Every rate we charge, from a month online to a classroom set of the winter issue, with the terms that come with each",
+			"lead": "Prices are in US dollars and include postage inside the United States. Abroad we post at cost, currently $24 a year for a subscription or $6 for a single issue. Libraries, schools and bookshops can be invoiced, and a print subscription can be paused for up to two issues.",
+			"note": "Every essay from an out-of-print issue is in the archive for every subscriber. Bookshops wanting to stock the Review should write to the publisher for trade terms, which are the usual ones.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Subscriptions",
+					"name": "Online",
+					"price": "$6 a month",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": ""
+				},
+				{
+					"id": "item-2",
+					"category": "Subscriptions",
+					"name": "Print and online",
+					"price": "$80 a year",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US"
+				},
+				{
+					"id": "item-3",
+					"category": "Subscriptions",
+					"name": "Student",
+					"price": "$30 a year",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": ""
+				},
+				{
+					"id": "item-4",
+					"category": "Single issues",
+					"name": "The winter issue",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now"
+				},
+				{
+					"id": "item-5",
+					"category": "Single issues",
+					"name": "Back issues",
+					"price": "$18 each",
+					"description": "Issues 1 to 13, while copies last. Issues 2 and 5 are out of print.",
+					"tags": ""
+				},
+				{
+					"id": "item-6",
+					"category": "Libraries and schools",
+					"name": "Institutional subscription",
+					"price": "$300 a year",
+					"description": "Two printed copies of each issue, and online access for everyone on your network.",
+					"tags": "Invoiced"
+				},
+				{
+					"id": "item-7",
+					"category": "Libraries and schools",
+					"name": "Classroom sets",
+					"price": "By quote",
+					"description": "Thirty copies of any issue, with a reading guide for teachers.",
+					"tags": ""
+				},
+				{
+					"id": "item-8",
+					"category": "Libraries, schools and other institutions that want the Review for their readers",
+					"name": "An institutional subscription for a university library with several campuses and a reading room open to the public",
+					"price": "From $300 a year, by quote above five sites",
+					"description": "Two printed copies of each issue for each site, online access for everyone on your network and through your proxy, and the full index as a spreadsheet each season.",
+					"tags": "Invoiced, Network access, Index included"
+				}
+			]
+		}
+	},
+	"without-categories": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "",
+					"name": "Online",
+					"price": "$6 a month",
+					"description": "The new issue on the day it is published, and every essay before it. Cancel any month.",
+					"tags": ""
+				},
+				{
+					"id": "item-2",
+					"category": "",
+					"name": "Print and online",
+					"price": "$80 a year",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US"
+				},
+				{
+					"id": "item-3",
+					"category": "",
+					"name": "Student",
+					"price": "$30 a year",
+					"description": "Online, with a current student email address. Renews at the student rate while you study.",
+					"tags": ""
+				},
+				{
+					"id": "item-4",
+					"category": "",
+					"name": "The winter issue",
+					"price": "$22",
+					"description": "Issue 14, posted within three working days of your order.",
+					"tags": "In print now"
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Subscriptions",
+					"name": "Print and online",
+					"price": "$80 a year",
+					"description": "Four sewn paperbacks, posted in the first week of each season, with everything online.",
+					"tags": "Postage included in the US"
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"items": [],
+			"note": ""
+		}
+	},
+	"two-columns": {
+		"props": {},
+		"variants": {
+			"layout": "columns"
+		}
+	},
+	"other-business": {
+		"props": {
+			"heading": "Haircuts and colour",
+			"lead": "Prices are for a first visit. Ask about a patch test before any colour.",
+			"note": "Children under twelve are half price on weekdays.",
+			"items": [
+				{
+					"id": "item-1",
+					"category": "Cuts",
+					"name": "Cut and finish",
+					"price": "$48",
+					"description": "Wash, cut and a blow-dry.",
+					"tags": "45 min"
+				},
+				{
+					"id": "item-2",
+					"category": "Cuts",
+					"name": "Clipper cut",
+					"price": "$28",
+					"description": "One grade all over, or a fade.",
+					"tags": "20 min"
+				},
+				{
+					"id": "item-3",
+					"category": "Colour",
+					"name": "Full colour",
+					"price": "From $95",
+					"description": "Root to tip, one shade.",
+					"tags": "2 hours, Patch test"
+				},
+				{
+					"id": "item-4",
+					"category": "Colour",
+					"name": "Highlights",
+					"price": "From $120",
+					"description": "Half or full head.",
+					"tags": "2 hours"
+				}
+			]
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "muted"
+		}
+	},
+	"inverse": {
+		"props": {},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "Rates",
+			"heading": ""
+		}
+	}
+}

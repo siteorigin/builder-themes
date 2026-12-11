@@ -1,0 +1,183 @@
+{
+  "image-left": {
+    "props": {
+      "eyebrow": "Latest project",
+      "heading": "",
+      "items": [
+        {
+          "id": "f1",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/1"
+          },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "image-left"
+    }
+  },
+  "standard": {
+    "props": {
+      "eyebrow": "Latest project",
+      "items": [
+        {
+          "id": "f1",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/1"
+          },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "standard"
+    }
+  },
+  "standard-dark": {
+    "props": {
+      "items": [
+        {
+          "id": "f1",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/1"
+          },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "standard",
+      "tone": "inverse"
+    }
+  },
+  "muted": {
+    "props": {
+      "items": [
+        {
+          "id": "f1",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/1"
+          },
+          "title": "A mark for a bakery that sells by the loaf",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "Maya Lindqvist",
+          "excerpt": "How a one-colour stamp, a kraft bag and a very patient printer made a brand that works at 6am.",
+          "category": "Identity",
+          "image": {
+            "assetId": "@media:fs-kettle-cover",
+            "alt": "Bakery packaging and stationery with a bold geometric mark"
+          }
+        }
+      ]
+    },
+    "variants": {
+      "tone": "muted"
+    }
+  },
+  "long": {
+    "props": {
+      "heading": "Featured",
+      "items": [
+        {
+          "id": "f1",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/1"
+          },
+          "title": "A very long project title that keeps going well past the end of a sensible line so the field has to grow with it",
+          "date": "2026-11-18",
+          "dateLabel": "18 Nov 2026",
+          "byline": "A long author name that wraps",
+          "excerpt": "An excerpt that runs on for a good while so the field is clearly taller than the picture beside it and the layout has to cope with that without the picture stretching.",
+          "category": "Identity, wayfinding and a very long category name",
+          "image": {
+            "assetId": "@media:fs-marrow-cover",
+            "alt": "Leaflet and sign"
+          }
+        }
+      ]
+    },
+    "variants": {}
+  },
+  "no-picture": {
+    "props": {
+      "items": [
+        {
+          "id": "f1",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/1"
+          },
+          "title": "Two weeks, one wordmark, no committee",
+          "date": "2026-11-18",
+          "dateLabel": "14 Aug 2026",
+          "byline": "Tomas Adeyemi",
+          "excerpt": "A short account of a fast project.",
+          "category": "Notes",
+          "image": {
+            "assetId": null,
+            "alt": ""
+          }
+        }
+      ]
+    },
+    "variants": {}
+  },
+  "cjk": {
+    "props": {
+      "items": [
+        {
+          "id": "f1",
+          "pageLink": {
+            "type": "url",
+            "target": "https://example.com/work/1"
+          },
+          "title": "品牌与网站设计：为一家小型工作室重新绘制标志",
+          "date": "2026-11-18",
+          "dateLabel": "2026年6月1日",
+          "byline": "林",
+          "excerpt": "一段较长的中文摘要，用来检查换行与行高是否合理。",
+          "category": "品牌",
+          "image": {
+            "assetId": "@media:fs-lowtide-cover",
+            "alt": "Workshop apron"
+          }
+        }
+      ]
+    },
+    "variants": {}
+  }
+}

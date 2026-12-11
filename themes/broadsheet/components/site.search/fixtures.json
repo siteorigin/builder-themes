@@ -1,0 +1,69 @@
+{
+	"site": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Search the Review",
+			"headingLevel": "h2",
+			"lead": "Every essay, dispatch and letter the Review has published. Search by title, by a writer or by a line you remember.",
+			"placeholder": "A title, a writer or a line"
+		}
+	},
+	"own-words": {
+		"props": {
+			"heading": "Find a letter",
+			"lead": "Every letter we have printed, with the writer’s town and the issue it ran in.",
+			"label": "Words from the letter",
+			"placeholder": "A writer, a town or a phrase",
+			"buttonLabel": "Find",
+			"clearLabel": "Empty the box",
+			"emptyMessage": "Type a word or two from the letter first.",
+			"noResultsMessage": "Try a shorter phrase, or the writer’s last name alone."
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "Search every essay, dispatch and letter the Review has published since the autumn of 2023",
+			"lead": "The archive keeps every long essay on the city’s bridges and last ferries, every dispatch from its reading rooms, and the letters readers sent back about them. Search by a title, by a writer’s name, or by a line you remember from a piece. Subscribers can read every result in full; everyone else can read a few pieces each month.",
+			"label": "A title, a writer’s name or a line you remember from a piece in any issue",
+			"placeholder": "For example, the night ferry from the old pier",
+			"buttonLabel": "Search the archive"
+		}
+	},
+	"page-title": {
+		"props": {
+			"heading": "Search",
+			"headingLevel": "h1",
+			"lead": ""
+		}
+	},
+	"box-only": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"muted": {
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"inverse": {
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"clinic": {
+		"props": {
+			"heading": "Search our patient guides",
+			"lead": "Find what to bring to an appointment, how to prepare for a scan, and when the clinic is open on holidays.",
+			"placeholder": "Parking or fasting"
+		}
+	},
+	"kicker": {
+		"props": {
+			"eyebrow": "The archive",
+			"heading": ""
+		}
+	}
+}

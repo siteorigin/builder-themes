@@ -1,0 +1,108 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"title": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it"
+		}
+	},
+	"video-file": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"title": "A short video",
+			"url": {
+				"url": "https://example.com/video.mp4"
+			}
+		}
+	},
+	"muted-loop": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"title": "A short video",
+			"url": {
+				"url": "https://example.com/video.mp4"
+			},
+			"playback": "loop"
+		}
+	},
+	"no-video": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"url": {
+				"url": ""
+			}
+		}
+	},
+	"hosted-poster": {
+		"props": {
+			"eyebrow": "Film",
+			"heading": "Estuary, a short film",
+			"lead": "Six minutes at low tide.",
+			"title": "Estuary, a short film",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:ph-estuary-pano",
+				"alt": "A wide estuary at dusk"
+			}
+		}
+	},
+	"hosted-no-poster": {
+		"props": {
+			"heading": "Without a poster",
+			"title": "A short film",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			}
+		}
+	},
+	"no-intro": {
+		"props": {
+			"title": "A short film",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:ph-estuary-pano",
+				"alt": "A wide estuary at dusk"
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "فيلم",
+			"heading": "مصب النهر، فيلم قصير",
+			"lead": "ست دقائق عند الجزر.",
+			"title": "مصب النهر",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:ph-estuary-pano",
+				"alt": "A wide estuary at dusk"
+			}
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "映像",
+			"heading": "河口、短い映像",
+			"lead": "干潮の六分間。",
+			"title": "河口",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"poster": {
+				"assetId": "@media:ph-estuary-pano",
+				"alt": "A wide estuary at dusk"
+			}
+		}
+	}
+}

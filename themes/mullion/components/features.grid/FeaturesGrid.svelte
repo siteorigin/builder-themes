@@ -1,0 +1,281 @@
+<script>
+	/**
+	 * Services: ruled rows of a title and one line, not cards. One firm rule at the head, a hairline under each row; from
+	 * desktop the mark, title and line share columns across the rows and the link ends each row. Two and four columns hang
+	 * each item from its own rule; the pinned layout holds the heading in a rail beside the rows while they scroll. A picture
+	 * sits whole in a 3:2 slot, an icon is a small mark in the quiet ink.
+	 */
+	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
+
+	let {
+		eyebrow = '',
+		heading = 'A heading for this section',
+		headingLevel = 'h2',
+		lead = 'A sentence or two that introduces this section and says who it is for.',
+		items,
+		variant_tone = 'default',
+		variant_layout = 'default',
+		so_text,
+		so_oi,
+		so_o = undefined,
+		so_id = undefined,
+		so_appear = undefined,
+		so_stagger = undefined,
+		class: className = ''
+	} = $props();
+
+	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
+	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
+	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
+</script>
+
+{#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
+
+<section
+	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, so_o?.root, className]}
+	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+>
+	<div class={['features__inner', so_o?.container]}>
+		{#if hasIntro}
+			<div class={['features__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="features__eyebrow">{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['features__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['features__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
+		{#if has(items)}
+			<ul class={['features__grid', so_o?.grid]}>
+				{#each items as item (item.id)}
+					<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
+						{#if has(item.image)}
+							<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+						{:else}
+							<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
+						{/if}
+						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
+						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
+						{#if has(item.linkLabel)}
+							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
+						{/if}
+					</li>
+				{/each}
+			</ul>
+		{/if}
+	</div>
+</section>
+
+<style>
+	.features {
+		padding-block: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
+		align-content: center;
+		--features-quiet: var(--so-color-muted);
+		--features-line: var(--so-color-border);
+		--features-rule: var(--so-color-text);
+		background: var(--so-color-background);
+		color: var(--so-color-text);
+	}
+	.features:where(.features--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.features:where(.features--tone-inverse) {
+		--features-quiet: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
+		--features-line: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
+		--features-rule: var(--so-color-on-inverse);
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	.features__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xl);
+		width: 100%;
+		max-width: var(--so-container-content);
+		margin-inline: auto;
+	}
+
+	.features__intro {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xs);
+		min-width: 0;
+	}
+	.features__eyebrow {
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+		color: var(--features-quiet);
+	}
+	.features__heading {
+		max-width: 16em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	.features__lead {
+		max-width: 32em;
+		margin-block-start: var(--so-space-xs);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		color: var(--features-quiet);
+	}
+
+	/* The list: ruled rows, not cards. One firm rule at the head, a hairline under each row. */
+	.features__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		border-block-start: 1px solid var(--features-rule);
+		min-width: 0;
+	}
+	.features__card {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-xs);
+		padding-block: var(--so-space-lg);
+		border-block-end: 1px solid var(--features-line);
+		min-width: 0;
+	}
+	/* The mark: a small icon in the quiet ink, or a picture whole in a 3:2 slot. */
+	:where(.features__card) :global(.features__icon) {
+		width: 1.5em;
+		height: 1.5em;
+		color: var(--features-quiet);
+	}
+	:where(.features__card) :global(.features__image) {
+		width: 100%;
+		aspect-ratio: 3 / 2;
+		margin-block-end: var(--so-space-xs);
+		border-radius: var(--so-radius-sm);
+		object-fit: cover;
+	}
+	.features__title {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+	}
+	.features__text {
+		max-width: 32em;
+		color: var(--features-quiet);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+	/* A text link keeps a 44px target and gives the room back with a negative margin, so rows keep their rhythm. */
+	:where(.features__card) :global(.features__link) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		margin-block: 0 calc(-1 * var(--so-space-xs));
+	}
+
+	/* Rows, from desktop: the mark, the title and the one line on a single row, their columns shared by every row
+	   (each row takes the list's columns as its own), the link at the end. */
+	@media (min-width: 1024px) {
+		:where(.features--layout-default) .features__grid {
+			grid-template-columns: auto minmax(0, 4fr) minmax(0, 6fr) auto;
+		}
+		:where(.features--layout-default) .features__card {
+			display: grid;
+			grid-template-columns: subgrid;
+			grid-column: 1 / -1;
+			align-items: baseline;
+			column-gap: 0;
+		}
+		:where(.features--layout-default) :global(.features__icon),
+		:where(.features--layout-default) :global(.features__image) {
+			align-self: start;
+			margin-block-end: 0;
+			margin-inline-end: var(--so-grid-gutter);
+		}
+		:where(.features--layout-default) :global(.features__image) {
+			width: 7rem;
+		}
+		:where(.features--layout-default) .features__title,
+		:where(.features--layout-default) .features__text {
+			padding-inline-end: var(--so-grid-gutter);
+		}
+		/* Each part keeps its own column, so a row without a mark, a line or a link leaves that column empty rather
+		   than shifting its other parts into the wrong ones. */
+		:where(.features--layout-default) :global(:is(.features__icon, .features__image)) {
+			grid-column: 1;
+		}
+		:where(.features--layout-default) .features__title {
+			grid-column: 2;
+		}
+		:where(.features--layout-default) .features__text {
+			grid-column: 3;
+		}
+		:where(.features--layout-default) :global(.features__link) {
+			grid-column: 4;
+		}
+	}
+
+	/* Two and four columns: each item hangs from its own hairline, so the columns read as short separate lists. */
+	@media (min-width: 768px) {
+		:where(.features--layout-two-columns, .features--layout-four-columns) .features__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			border-block-start: 0;
+		}
+		:where(.features--layout-two-columns, .features--layout-four-columns) .features__card {
+			border-block-start: 1px solid var(--features-line);
+			border-block-end: 0;
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.features--layout-four-columns) .features__grid {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+
+	/* The heading pinned beside the list: the heading takes its share of the site grid's columns and stays in view
+	   while the rows scroll. The Container's split is how many of twelve columns that is. */
+	.features__inner {
+		--features-split: 5;
+	}
+	@media (min-width: 1024px) {
+		:where(.features--layout-sticky-split) .features__inner {
+			--features-columns: max(2, var(--so-grid-columns));
+			--features-span: round(max(1, min(var(--features-columns) - 1, var(--features-columns) * var(--features-split) / 12)), 1);
+			--features-line-at: calc(var(--features-span) + 1);
+			display: grid;
+			grid-template-columns: repeat(var(--features-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		:where(.features--layout-sticky-split) .features__intro {
+			grid-row: 1;
+			grid-column: 1 / var(--features-line-at);
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
+		}
+		:where(.features--layout-sticky-split) .features__grid {
+			grid-row: 1;
+			grid-column: var(--features-line-at) / -1;
+		}
+	}
+</style>

@@ -1,0 +1,102 @@
+{
+	"index": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "",
+			"collection": "essays",
+			"category": "",
+			"tag": "",
+			"count": 12,
+			"columns": "3",
+			"showExcerpt": true,
+			"showDate": false,
+			"showAuthor": true,
+			"showCategories": true
+		},
+		"variants": {
+			"layout": "grid"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "From the archive, essays and dispatches",
+			"heading": "Everything we have published about rivers, bridges, ferries and the people who keep a city's water moving",
+			"lead": "Seven years of essays about the working waterfront, from the volunteers who rebuild the riverbanks by hand to the last ferry crew on the estuary. Each piece is as long as it needs to be, and most of them run to 6,000 words or more. Read them in order, or start with the one that names your own street."
+		}
+	},
+	"options": {
+		"props": {
+			"count": 6,
+			"columns": "2",
+			"imageShape": "1/1",
+			"showExcerpt": false,
+			"showDate": false,
+			"showAuthor": false,
+			"showCategories": false,
+			"showReadMore": true,
+			"readMoreLabel": "Continue reading"
+		}
+	},
+	"four-columns": {
+		"props": {
+			"count": 8,
+			"columns": "4",
+			"imageShape": "3/4",
+			"showReadMore": true
+		}
+	},
+	"filtered": {
+		"props": {
+			"heading": "Dispatches",
+			"lead": "Short reports from the places our essays come from.",
+			"collection": "posts",
+			"category": "dispatches",
+			"tag": "",
+			"count": 1
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": ""
+		}
+	},
+	"compact-index": {
+		"props": {
+			"eyebrow": "",
+			"heading": "The archive",
+			"lead": "",
+			"count": 8,
+			"showExcerpt": false
+		},
+		"variants": {
+			"layout": "text"
+		}
+	},
+	"front-page": {
+		"props": {
+			"eyebrow": "Issue 14",
+			"heading": "Inside the winter issue",
+			"lead": "",
+			"count": 4
+		},
+		"variants": {
+			"layout": "featured"
+		}
+	},
+	"newsletter": {
+		"props": {
+			"eyebrow": "Fieldnotes",
+			"heading": "Past letters from the garden",
+			"lead": "A weekly letter on gardening and the weather, sent every Sunday morning.",
+			"count": 4,
+			"showCategories": false
+		},
+		"variants": {
+			"layout": "standard",
+			"tone": "muted"
+		}
+	}
+}

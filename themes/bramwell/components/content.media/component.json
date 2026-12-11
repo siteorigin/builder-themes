@@ -1,0 +1,548 @@
+{
+	"componentId": "content.media",
+	"contractVersion": 1,
+	"name": "Content with image",
+	"description": "A picture in a hairline frame with a caption line, beside a heading, text, an optional list of ruled points and up to two actions, the picture placed first or last.",
+	"category": "content",
+	"tags": [
+		"image",
+		"text",
+		"about",
+		"story",
+		"media",
+		"split",
+		"feature",
+		"spotlight",
+		"checklist"
+	],
+	"icon": "panel-left",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Our approach",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Work that starts from the business you actually run",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"body": {
+			"type": "richtext",
+			"label": "Text",
+			"default": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Before we recommend anything, we spend time in the business: the books, the people and the way decisions get made. Most of what we find is already known inside the firm, but has never been written down in one place."
+						}
+					]
+				}
+			],
+			"group": "Text",
+			"codeForm": "blocks",
+			"sampleDefault": true
+		},
+		"points": {
+			"type": "list",
+			"label": "Points",
+			"itemLabel": "Point",
+			"fields": {
+				"text": {
+					"type": "string",
+					"label": "Point",
+					"default": "A short, specific point",
+					"sampleDefault": true
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"text": "One named lead from the first call to the final summary"
+				},
+				{
+					"id": "item-2",
+					"text": "A written scope agreed before any work begins"
+				},
+				{
+					"id": "item-3",
+					"text": "Plain-language findings you can act on without us"
+				}
+			],
+			"max": 6,
+			"titleField": "text",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"image": {
+			"type": "image",
+			"label": "Image",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media"
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "",
+			"description": "A short line under the picture, such as where it was taken or who is in it. Leave it empty to show none.",
+			"group": "Media"
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Text link label",
+			"default": "",
+			"group": "Actions"
+		},
+		"link": {
+			"type": "link",
+			"label": "Text link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"body",
+		"image",
+		"caption",
+		"points.text",
+		"actionLabel",
+		"linkLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "content",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "rich",
+									"id": "body",
+									"text": {
+										"$prop": "body"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "points",
+									"tag": "ul",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-points",
+											"list": "points",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-point",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-point-text",
+															"tag": "span",
+															"text": {
+																"$item": "text"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "actions",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "action",
+											"link": {
+												"$prop": "actionLink"
+											},
+											"label": {
+												"$prop": "actionLabel"
+											},
+											"appearance": "primary",
+											"when": {
+												"$prop": "actionLabel"
+											}
+										},
+										{
+											"kind": "link",
+											"id": "link",
+											"link": {
+												"$prop": "link"
+											},
+											"label": {
+												"$prop": "linkLabel"
+											},
+											"appearance": "text",
+											"when": {
+												"$prop": "linkLabel"
+											}
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "frame",
+							"tag": "figure",
+							"children": [
+								{
+									"kind": "text",
+									"id": "caption",
+									"tag": "figcaption",
+									"text": {
+										"$prop": "caption"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--media-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns the picture takes beside the copy, from desktop up; the copy takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide copy"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide picture"
+						},
+						{
+							"value": 8,
+							"label": "Widest picture"
+						}
+					]
+				}
+			}
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Copy column",
+			"styleControls": []
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"points": {
+			"nodeId": "points",
+			"label": "Points",
+			"styleControls": [
+				"gap",
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"mark": {
+			"nodeId": "mark",
+			"label": "Check mark",
+			"styleControls": [
+				"color"
+			],
+			"list": "points"
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Buttons",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Image frame",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Image",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Text link",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Picture and copy",
+			"part": "container",
+			"variable": "pictureShare",
+			"between": [
+				"frame",
+				"content"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Image first"
+				},
+				"media-end": {
+					"label": "Image last"
+				}
+			}
+		},
+		"ratio": {
+			"label": "Picture shape",
+			"prop": "variant_ratio",
+			"default": "four-three",
+			"options": {
+				"four-three": {
+					"label": "Landscape 4:3"
+				},
+				"three-two": {
+					"label": "Wide 3:2"
+				},
+				"portrait": {
+					"label": "Portrait 4:5"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "An engineering firm showing its inspection bay",
+			"props": {
+				"eyebrow": "Stonebridge Engineering",
+				"heading": "Inspection before anything leaves the bay",
+				"body": "Every batch is measured against the drawing and the result is filed with the order, so a part can be traced back to the day it was made.",
+				"points": [
+					{
+						"text": "First-off and final inspection on every batch"
+					},
+					{
+						"text": "Measurement records kept with the job"
+					}
+				],
+				"caption": "The inspection bay at the end of the machining line",
+				"actionLabel": "Request a quotation"
+			}
+		},
+		{
+			"description": "A law firm introducing how it works with clients",
+			"props": {
+				"eyebrow": "Alder Practice",
+				"heading": "A named solicitor from the first call",
+				"body": "You deal with the same person throughout, who explains each step before it is taken and confirms the cost in writing.",
+				"linkLabel": "Meet the team"
+			}
+		}
+	]
+}

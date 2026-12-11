@@ -1,0 +1,239 @@
+{
+	"componentId": "intro.page",
+	"contractVersion": 1,
+	"name": "Page introduction",
+	"description": "A compact page title for the top of inner pages: an eyebrow with a small gold mark, a heading with its description beside it from desktop up, one hairline beneath, and an optional meta line (a date, a reference, a reading time) under it. With breadcrumbs on, the trail back up to Home stands above the eyebrow.",
+	"category": "hero",
+	"tags": [
+		"intro",
+		"title",
+		"page header",
+		"heading",
+		"inner page",
+		"breadcrumb",
+		"breadcrumbs"
+	],
+	"icon": "heading-1",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Our approach",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "How we work with owner-managed businesses",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Description",
+			"default": "Four steps from a first conversation to a signed engagement, with a fixed fee agreed before any work starts.",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"meta": {
+			"type": "string",
+			"label": "Meta line",
+			"default": "",
+			"description": "A short line under the rule: a last-updated date, a reference or a reading time. Leave empty to show none."
+		},
+		"showBreadcrumbs": {
+			"type": "boolean",
+			"label": "Show breadcrumb",
+			"default": false,
+			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"meta"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "eyebrow",
+					"tag": "p",
+					"text": {
+						"$prop": "eyebrow"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "meta",
+					"tag": "p",
+					"text": {
+						"$prop": "meta"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Copy",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"meta": {
+			"nodeId": "meta",
+			"label": "Meta line",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "muted",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "A service page for an advisory firm",
+			"props": {
+				"eyebrow": "Services",
+				"heading": "Advisory retainers for owner-managed businesses",
+				"lead": "A standing monthly arrangement: one named adviser, a quarterly review and a fixed fee, agreed in writing before work starts."
+			}
+		},
+		{
+			"description": "A law firm’s article with its date and reading time",
+			"props": {
+				"eyebrow": "Insights",
+				"heading": "What to do when an employee raises a grievance",
+				"lead": "The first seven days matter most. This note sets out what to record, who to involve and when to take advice.",
+				"meta": "Updated 14 March 2027 · 6 minute read"
+			}
+		},
+		{
+			"description": "An engineering firm’s capability page, title only",
+			"props": {
+				"eyebrow": "Capabilities",
+				"heading": "CNC machining in aluminium, steel and engineering plastics",
+				"lead": ""
+			}
+		}
+	]
+}

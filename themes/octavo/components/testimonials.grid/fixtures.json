@@ -1,0 +1,328 @@
+{
+	"long-copy": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A much longer quote that runs to three or four sentences, to show how a pull quote holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. It keeps its marks and its source.",
+					"name": "A reader with a rather long name",
+					"role": "A long role, and the organisation they work for",
+					"source": "Letter to the editors, March",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "Reader 2",
+					"role": "Role",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "Reader 3",
+					"role": "Role",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-4",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "Reader 4",
+					"role": "Role",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-5",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "Reader 5",
+					"role": "Role",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-6",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "Reader 6",
+					"role": "Role",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-7",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "Reader 7",
+					"role": "Role",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-8",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "Reader 8",
+					"role": "Role",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"one-quote": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "First reader",
+					"role": "Where they read",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"none-featured": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "Reader 1",
+					"role": "Where they read",
+					"source": "Letter, March",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "Reader 2",
+					"role": "Where they read",
+					"source": "Letter, March",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "Reader 3",
+					"role": "Where they read",
+					"source": "Letter, March",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"with-portraits": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "First reader",
+					"role": "Where they read",
+					"source": "Letter, March",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "Second reader",
+					"role": "Where they read",
+					"source": "",
+					"portrait": {
+						"assetId": "@media:portrait-tomas",
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "Third reader",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": "@media:portrait-dara",
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-4",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "Fourth reader",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	},
+	"inverse": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "Reader 1",
+					"role": "Where they read",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "Reader 2",
+					"role": "Where they read",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "Reader 3",
+					"role": "Where they read",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-4",
+					"quote": "A line or two from a reader about what the magazine gave them, in their own words.",
+					"name": "Reader 4",
+					"role": "Where they read",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"empty": {
+		"props": {
+			"lead": "",
+			"items": []
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "ما يكتبه القرّاء",
+			"lead": "اقتباسات تجريبية: استبدلها بكلمات قرّائك.",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "سطر أو سطران من قارئ عمّا قدمته له المجلة، بكلماته.",
+					"name": "القارئ الأول",
+					"role": "أين يقرأ",
+					"source": "رسالة، آذار",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "سطر أو سطران من قارئ.",
+					"name": "القارئ الثاني",
+					"role": "أين يقرأ",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "سطر أو سطران من قارئ.",
+					"name": "القارئ الثالث",
+					"role": "",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		}
+	}
+}

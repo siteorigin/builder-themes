@@ -1,0 +1,441 @@
+{
+	"long-copy": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"pricePrefix": "From",
+					"price": "$20",
+					"period": "per month",
+					"priceNote": "plus tax",
+					"description": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+					"badge": "",
+					"features": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+								}
+							]
+						},
+						{
+							"type": "h3",
+							"spans": [
+								{
+									"text": "A subheading inside the text"
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A first point in a list"
+									}
+								],
+								[
+									{
+										"text": "A second point, a little longer than the first"
+									}
+								],
+								[
+									{
+										"text": "A third point with "
+									},
+									{
+										"text": "a link",
+										"link": {
+											"type": "url",
+											"target": "https://example.com/"
+										}
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Second plan",
+					"pricePrefix": "",
+					"price": "$40",
+					"period": "per month",
+					"priceNote": "",
+					"description": "A sentence or two about the second plan.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Third plan",
+					"pricePrefix": "",
+					"price": "By quote",
+					"period": "",
+					"priceNote": "",
+					"description": "A sentence or two about the third plan.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Fourth plan",
+					"pricePrefix": "",
+					"price": "$80",
+					"period": "per month",
+					"priceNote": "",
+					"description": "A sentence or two about the fourth plan.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "Fifth plan",
+					"pricePrefix": "",
+					"price": "$100",
+					"period": "per month",
+					"priceNote": "",
+					"description": "A sentence or two about the fifth plan.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-6",
+					"name": "Sixth plan",
+					"pricePrefix": "",
+					"price": "$120",
+					"period": "per month",
+					"priceNote": "",
+					"description": "A sentence or two about the sixth plan.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "First plan",
+					"pricePrefix": "",
+					"price": "$20",
+					"period": "per month",
+					"priceNote": "",
+					"description": "A sentence or two about the first plan.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "First feature"
+									}
+								],
+								[
+									{
+										"text": "Second feature"
+									}
+								],
+								[
+									{
+										"text": "Third feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Choose this plan",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"plans": []
+		}
+	},
+	"sand": {
+		"props": {},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"estate-fixed-fees": {
+		"props": {
+			"eyebrow": "Fixed fees",
+			"heading": "Wills and estates, at a fixed fee",
+			"lead": "Each fee covers everything listed. If something falls outside it, we tell you the cost before we do the work.",
+			"plans": [
+				{
+					"id": "a",
+					"name": "Single will",
+					"pricePrefix": "",
+					"price": "[amount]",
+					"period": "",
+					"priceNote": "Plus VAT",
+					"description": "For one person, with one meeting and a draft to read at home.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Meeting and draft"
+									}
+								],
+								[
+									{
+										"text": "Signing arranged with witnesses"
+									}
+								],
+								[
+									{
+										"text": "Stored safely at no charge"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"name": "Mirror wills",
+					"pricePrefix": "",
+					"price": "[amount]",
+					"period": "",
+					"priceNote": "Plus VAT",
+					"description": "For a couple leaving things to each other and then to the same people.",
+					"badge": "Recommended for couples",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Joint meeting and drafts"
+									}
+								],
+								[
+									{
+										"text": "Signing arranged with witnesses"
+									}
+								],
+								[
+									{
+										"text": "Stored safely at no charge"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Book a consultation",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/book"
+					}
+				},
+				{
+					"id": "c",
+					"name": "Estate administration",
+					"pricePrefix": "From",
+					"price": "[amount]",
+					"period": "",
+					"priceNote": "Quoted in writing once we know the estate",
+					"description": "We act for the executors from the first week to the final accounts.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Probate application"
+									}
+								],
+								[
+									{
+										"text": "Collecting and paying out the estate"
+									}
+								],
+								[
+									{
+										"text": "Estate accounts"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Talk to us",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			]
+		}
+	},
+	"with-note": {
+		"props": {
+			"eyebrow": "",
+			"heading": "What each stage costs",
+			"lead": "",
+			"noteLabel": "Not included in our fees",
+			"note": "Platform and fund charges are paid to those providers, not to us, and shown in pounds in your plan and every review. [Say whether VAT is added.]"
+		}
+	}
+}

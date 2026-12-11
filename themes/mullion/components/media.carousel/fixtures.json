@@ -1,0 +1,933 @@
+{
+	"six-slides": {
+		"props": {
+			"eyebrow": "Recent work",
+			"heading": "Six projects from this year",
+			"lead": "Drag, swipe or use the arrows.",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt, a bakery at six, Margate, 2024"
+					},
+					"caption": "Salt, a bakery at six, Margate, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter, an afternoon at home, Leeds, 2023"
+					},
+					"caption": "Chapter, an afternoon at home, Leeds, 2023",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics, the glaze room, Stoke, 2024"
+					},
+					"caption": "Ceramics, the glaze room, Stoke, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary, low tide, Essex, 2022"
+					},
+					"caption": "Estuary, low tide, Essex, 2022",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "Roofs, October, Porto, 2023"
+					},
+					"caption": "Roofs, October, Porto, 2023",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:ph-coffee-1",
+						"alt": "Coffee, early shift, Bristol, 2024"
+					},
+					"caption": "Coffee, early shift, Bristol, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-at-a-time": {
+		"variants": {
+			"layout": "one-column"
+		},
+		"props": {
+			"heading": "One at a time",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt, a bakery at six, Margate, 2024"
+					},
+					"caption": "Salt, a bakery at six, Margate, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter, an afternoon at home, Leeds, 2023"
+					},
+					"caption": "Chapter, an afternoon at home, Leeds, 2023",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics, the glaze room, Stoke, 2024"
+					},
+					"caption": "Ceramics, the glaze room, Stoke, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary, low tide, Essex, 2022"
+					},
+					"caption": "Estuary, low tide, Essex, 2022",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"three-at-a-time": {
+		"variants": {
+			"layout": "default"
+		},
+		"props": {
+			"heading": "Three at a time",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt, a bakery at six, Margate, 2024"
+					},
+					"caption": "Salt, a bakery at six, Margate, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter, an afternoon at home, Leeds, 2023"
+					},
+					"caption": "Chapter, an afternoon at home, Leeds, 2023",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics, the glaze room, Stoke, 2024"
+					},
+					"caption": "Ceramics, the glaze room, Stoke, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary, low tide, Essex, 2022"
+					},
+					"caption": "Estuary, low tide, Essex, 2022",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "Roofs, October, Porto, 2023"
+					},
+					"caption": "Roofs, October, Porto, 2023",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:ph-coffee-1",
+						"alt": "Coffee, early shift, Bristol, 2024"
+					},
+					"caption": "Coffee, early shift, Bristol, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "The long house, concept, 2025"
+					},
+					"caption": "The long house, concept, 2025",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"links": {
+		"props": {
+			"heading": "Slides that link",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt, a bakery at six, Margate, 2024"
+					},
+					"caption": "Salt, a bakery at six, Margate, 2024",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/0"
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter, an afternoon at home, Leeds, 2023"
+					},
+					"caption": "Chapter, an afternoon at home, Leeds, 2023",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics, the glaze room, Stoke, 2024"
+					},
+					"caption": "Ceramics, the glaze room, Stoke, 2024",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary, low tide, Essex, 2022"
+					},
+					"caption": "Estuary, low tide, Essex, 2022",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "Roofs, October, Porto, 2023"
+					},
+					"caption": "Roofs, October, Porto, 2023",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, and a second clause all wrap as they should.",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "A caption that runs on for a long while, naming the project, the place, the year, the materials and the people who helped, so the label under the picture has to hold several lines."
+					},
+					"caption": "A caption that runs on for a long while, naming the project, the place, the year, the materials and the people who helped, so the label under the picture has to hold several lines.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "A caption for the second slide"
+					},
+					"caption": "A caption for the second slide",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": ""
+					},
+					"caption": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Fourth"
+					},
+					"caption": "Fourth",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"one-item": {
+		"props": {
+			"heading": "One slide",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt, a bakery at six, Margate, 2024"
+					},
+					"caption": "Salt, a bakery at six, Margate, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"max-items": {
+		"props": {
+			"heading": "Twenty-four slides",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt, a bakery at six, Margate, 2024"
+					},
+					"caption": "Salt, a bakery at six, Margate, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter, an afternoon at home, Leeds, 2023"
+					},
+					"caption": "Chapter, an afternoon at home, Leeds, 2023",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics, the glaze room, Stoke, 2024"
+					},
+					"caption": "Ceramics, the glaze room, Stoke, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary, low tide, Essex, 2022"
+					},
+					"caption": "Estuary, low tide, Essex, 2022",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "Roofs, October, Porto, 2023"
+					},
+					"caption": "Roofs, October, Porto, 2023",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:ph-coffee-1",
+						"alt": "Coffee, early shift, Bristol, 2024"
+					},
+					"caption": "Coffee, early shift, Bristol, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "The long house, concept, 2025"
+					},
+					"caption": "The long house, concept, 2025",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"image": {
+						"assetId": "@media:ar-court-1",
+						"alt": "Courtyard extension, concept, 2025"
+					},
+					"caption": "Courtyard extension, concept, 2025",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-9",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt, a bakery at six, Margate, 2024"
+					},
+					"caption": "Salt, a bakery at six, Margate, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-10",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter, an afternoon at home, Leeds, 2023"
+					},
+					"caption": "Chapter, an afternoon at home, Leeds, 2023",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-11",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics, the glaze room, Stoke, 2024"
+					},
+					"caption": "Ceramics, the glaze room, Stoke, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-12",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary, low tide, Essex, 2022"
+					},
+					"caption": "Estuary, low tide, Essex, 2022",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-13",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "Roofs, October, Porto, 2023"
+					},
+					"caption": "Roofs, October, Porto, 2023",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-14",
+					"image": {
+						"assetId": "@media:ph-coffee-1",
+						"alt": "Coffee, early shift, Bristol, 2024"
+					},
+					"caption": "Coffee, early shift, Bristol, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-15",
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "The long house, concept, 2025"
+					},
+					"caption": "The long house, concept, 2025",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-16",
+					"image": {
+						"assetId": "@media:ar-court-1",
+						"alt": "Courtyard extension, concept, 2025"
+					},
+					"caption": "Courtyard extension, concept, 2025",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-17",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt, a bakery at six, Margate, 2024"
+					},
+					"caption": "Salt, a bakery at six, Margate, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-18",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter, an afternoon at home, Leeds, 2023"
+					},
+					"caption": "Chapter, an afternoon at home, Leeds, 2023",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-19",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics, the glaze room, Stoke, 2024"
+					},
+					"caption": "Ceramics, the glaze room, Stoke, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-20",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary, low tide, Essex, 2022"
+					},
+					"caption": "Estuary, low tide, Essex, 2022",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-21",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "Roofs, October, Porto, 2023"
+					},
+					"caption": "Roofs, October, Porto, 2023",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-22",
+					"image": {
+						"assetId": "@media:ph-coffee-1",
+						"alt": "Coffee, early shift, Bristol, 2024"
+					},
+					"caption": "Coffee, early shift, Bristol, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-23",
+					"image": {
+						"assetId": "@media:ar-long-1",
+						"alt": "The long house, concept, 2025"
+					},
+					"caption": "The long house, concept, 2025",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-24",
+					"image": {
+						"assetId": "@media:ar-court-1",
+						"alt": "Courtyard extension, concept, 2025"
+					},
+					"caption": "Courtyard extension, concept, 2025",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"missing-image": {
+		"props": {
+			"heading": "A picture still to come",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt, a bakery at six, Margate, 2024"
+					},
+					"caption": "Salt, a bakery at six, Margate, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "No file yet",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics, the glaze room, Stoke, 2024"
+					},
+					"caption": "Ceramics, the glaze room, Stoke, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "No file yet either",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"empty": {
+		"props": {
+			"heading": "Nothing here yet",
+			"lead": "A sentence or two that introduces this section.",
+			"slides": []
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "أعمال حديثة",
+			"heading": "ستة مشاريع من هذا العام",
+			"lead": "اسحب أو استخدم الأسهم.",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "مخبز عند السادسة، 2024"
+					},
+					"caption": "مخبز عند السادسة، 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "بيت في الصباح، 2023"
+					},
+					"caption": "بيت في الصباح، 2023",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "غرفة الطلاء، 2024"
+					},
+					"caption": "غرفة الطلاء، 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "مد وجزر، 2022"
+					},
+					"caption": "مد وجزر، 2022",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "最近の仕事",
+			"heading": "今年の六つのプロジェクト",
+			"lead": "スワイプするか、矢印を使ってください。",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "朝六時のパン屋、2024"
+					},
+					"caption": "朝六時のパン屋、2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "自宅の午後、2023"
+					},
+					"caption": "自宅の午後、2023",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "釉薬の部屋、2024"
+					},
+					"caption": "釉薬の部屋、2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "干潮の河口、2022"
+					},
+					"caption": "干潮の河口、2022",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "十月の屋根、2023"
+					},
+					"caption": "十月の屋根、2023",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"tone-inverse-fixture": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "On a dark band",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ph-salt-2",
+						"alt": "Salt, a bakery at six, Margate, 2024"
+					},
+					"caption": "Salt, a bakery at six, Margate, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:ph-chapter-1",
+						"alt": "Chapter, an afternoon at home, Leeds, 2023"
+					},
+					"caption": "Chapter, an afternoon at home, Leeds, 2023",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:ph-ceramics-1",
+						"alt": "Ceramics, the glaze room, Stoke, 2024"
+					},
+					"caption": "Ceramics, the glaze room, Stoke, 2024",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:ph-estuary-1",
+						"alt": "Estuary, low tide, Essex, 2022"
+					},
+					"caption": "Estuary, low tide, Essex, 2022",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:ph-roofs-1",
+						"alt": "Roofs, October, Porto, 2023"
+					},
+					"caption": "Roofs, October, Porto, 2023",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,651 @@
+{
+	"menu": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "Menus",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/lunch"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Dinner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dinner"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Wine list",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wine"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Private dining",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/private-dining"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "Visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				}
+			],
+			"ctaLabel": "Reserve a table",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"showSearch": false
+		}
+	},
+	"submenu-without-a-page": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "Menus",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/lunch"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Dinner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dinner"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				}
+			]
+		}
+	},
+	"current-page": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "Menus",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Our story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "This page",
+					"link": {
+						"type": "page",
+						"target": "pg_capture3"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				}
+			],
+			"ctaLabel": "Reserve a table",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			}
+		}
+	},
+	"full": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "Menus",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Private dining",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/private-dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Our story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "Visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				}
+			],
+			"ctaLabel": "Reserve a table",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"showSearch": true
+		}
+	},
+	"notice": {
+		"props": {
+			"notice": "We are closed on Monday 24 December and open again on Wednesday at five.",
+			"noticeLabel": "Holiday hours",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/holiday"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "Menus",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Private dining",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/private-dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Our story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"ctaLabel": "Reserve a table",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			}
+		}
+	},
+	"notice-long": {
+		"props": {
+			"notice": "A longer notice that runs to the most the field allows, to show how the header holds two or three lines of it on a phone with its link after.",
+			"noticeLabel": "A longer link label for it",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/notice"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "Menus",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Private dining",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/private-dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Our story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			],
+			"ctaLabel": "Reserve a table",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			}
+		}
+	},
+	"notice-without-a-link": {
+		"props": {
+			"notice": "Kitchen closes at nine tonight for a private event.",
+			"links": [
+				{
+					"id": "n4",
+					"label": "Visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				}
+			]
+		}
+	},
+	"search": {
+		"props": {
+			"showSearch": true,
+			"links": [
+				{
+					"id": "n1",
+					"label": "Menus",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Private dining",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/private-dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Our story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			]
+		}
+	},
+	"secondary-action": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "Menus",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Private dining",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/private-dining"
+					}
+				}
+			],
+			"ctaLabel": "Reserve a table",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"ctaStyle": "secondary"
+		}
+	},
+	"action-only": {
+		"props": {
+			"ctaLabel": "Reserve a table",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			}
+		}
+	},
+	"one-link": {
+		"props": {
+			"links": [
+				{
+					"id": "n4",
+					"label": "Visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"siteName": "Juniper Table Restaurant, Bar and Private Dining Rooms at the Old Mill on Alder Lane",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Seasonal menus and the wine list",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Private dining and events for large parties",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/private-dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "A link label long enough to wrap inside its submenu on a phone",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/long"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Visit us",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				}
+			],
+			"ctaLabel": "Reserve a table for the evening",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"showSearch": true
+		}
+	},
+	"surface": {
+		"props": {
+			"surface": "surface",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Menus",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Private dining",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/private-dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Our story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "Visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				}
+			],
+			"ctaLabel": "Reserve a table",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			}
+		}
+	},
+	"subtle": {
+		"props": {
+			"surface": "subtle",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Menus",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Private dining",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/private-dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Our story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "Visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				}
+			],
+			"ctaLabel": "Reserve a table",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			}
+		}
+	},
+	"inverse": {
+		"props": {
+			"surface": "inverse",
+			"notice": "Open for dinner Tuesday to Sunday.",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Menus",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/lunch"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Dinner",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dinner"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Wine list",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wine"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Private dining",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/private-dining"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "Visit",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				}
+			],
+			"ctaLabel": "Reserve a table",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			},
+			"showSearch": true
+		}
+	},
+	"not-sticky": {
+		"props": {
+			"sticky": false,
+			"links": [
+				{
+					"id": "n1",
+					"label": "Menus",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Private dining",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/private-dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Our story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				}
+			]
+		}
+	},
+	"brand-only": {
+		"props": {
+			"links": []
+		}
+	},
+	"japanese": {
+		"props": {
+			"siteName": "ジュニパー・テーブル",
+			"links": [
+				{
+					"id": "n1",
+					"label": "メニュー",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "貸切のご予約",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/private-dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "店について",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "アクセス",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/visit"
+					}
+				}
+			],
+			"ctaLabel": "席を予約する",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/reserve"
+			}
+		}
+	}
+}

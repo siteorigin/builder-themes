@@ -1,0 +1,111 @@
+{
+	"with-actions": {
+		"props": {
+			"primaryLabel": "Start a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See recent work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"reading-column-actions": {
+		"variants": {
+			"layout": "start"
+		},
+		"props": {
+			"primaryLabel": "Start a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See recent work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"inverse-actions": {
+		"variants": {
+			"tone": "inverse"
+		},
+		"props": {
+			"primaryLabel": "Start a conversation",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See recent work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		}
+	},
+	"heading-only": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"note": "",
+			"heading": "Photographs of people, places and the things they make"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "A much longer label that runs to a second line on a narrow screen",
+			"heading": "A much longer heading that runs over four or five lines on a phone, to show how the opener holds a headline that goes on and on",
+			"lead": "A longer statement that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a place and a year, and a second clause all wrap as they should.",
+			"note": "A longer note under the actions that runs to two or three lines, such as when the studio is open and how long a reply takes.",
+			"primaryLabel": "Start a conversation about your project",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Read about how the studio works with families",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/about"
+			}
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "العمارة والتصميم الداخلي",
+			"heading": "منازل وإضافات من الطوب والخشب، مرسومة لتناسب طريقة عيشك",
+			"lead": "استوديو صغير يعمل مع العائلات على منازل من طابق إلى ثلاثة طوابق، من أول حديث حتى تسلم المفاتيح.",
+			"note": "نستقبل الآن الطلبات للمشاريع التي تبدأ العام القادم.",
+			"primaryLabel": "ابدأ محادثة",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"japanese": {
+		"lang": "ja",
+		"props": {
+			"eyebrow": "建築とインテリア",
+			"heading": "レンガと木で建てる住まいと増築を、暮らし方に合わせて設計します",
+			"lead": "一階から三階までの住まいを、最初の相談から鍵のお渡しまで、家族とともに手がける小さな設計事務所です。",
+			"note": "来年着工のプロジェクトのご相談を受け付けています。",
+			"primaryLabel": "相談を始める",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			}
+		}
+	},
+	"empty": {
+		"props": {
+			"eyebrow": "",
+			"lead": "",
+			"note": ""
+		}
+	}
+}
