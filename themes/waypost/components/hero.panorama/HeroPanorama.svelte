@@ -202,6 +202,7 @@
 <style>
 	/* The root is the page's ground; the tone paints the title panel and everything joined to it. */
 	.hero {
+		align-content: center;
 		--hero-ratio: 16 / 10;
 		--hero-overlap: 0px;
 		--hero-panel-ground: var(--so-color-surface);

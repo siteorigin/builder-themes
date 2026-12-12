@@ -95,6 +95,7 @@
 
 <style>
 	.cycle {
+		align-content: center;
 		--cycle-ground: var(--so-color-background);
 		--cycle-mark: var(--so-color-brand);
 		--cycle-quiet: var(--so-color-muted);

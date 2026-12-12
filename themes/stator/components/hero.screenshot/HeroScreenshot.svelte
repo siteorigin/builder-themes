@@ -116,6 +116,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.hero {
+		align-content: center;
 		/* Open with air above the heading, none below: the frame stands on the section's own bottom edge. */
 		padding-block-start: min(var(--so-space-section), var(--so-space-3xl));
 		padding-block-end: var(--so-space-section);

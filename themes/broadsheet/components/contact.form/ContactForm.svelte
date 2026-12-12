@@ -670,6 +670,7 @@
 	 * colours a field is drawn in are set here once for every ground.
 	 */
 	.so-form {
+		align-content: center;
 		--so-form-ink: var(--so-color-text);
 		--so-form-quiet: var(--so-color-muted);
 		--so-form-field: var(--so-color-background);

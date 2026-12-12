@@ -108,6 +108,7 @@
 
 	/* A compact band: a page introduction is the one section that sets less room than the standard (DESIGN 3.3). */
 	.intro {
+		align-content: center;
 		padding-block: var(--so-space-2xl);
 	}
 	.intro__inner {

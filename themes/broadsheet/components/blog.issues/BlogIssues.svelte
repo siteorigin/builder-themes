@@ -99,6 +99,7 @@
 
 <style>
 	.issues {
+		align-content: center;
 		container: issues / inline-size;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));

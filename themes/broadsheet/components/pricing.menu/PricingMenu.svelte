@@ -103,6 +103,7 @@
 
 <style>
 	.menu {
+		align-content: center;
 		/* The prices' column, wide enough for "$300 a year" (REVIEW.md D49). */
 		--menu-price: 10rem;
 		padding-block: var(--so-space-section);

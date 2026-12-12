@@ -114,7 +114,7 @@
 	:where(.tabs--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.tabs--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); --tabs-rule: color-mix(in srgb, currentColor 24%, transparent); --tabs-quiet: color-mix(in srgb, currentColor 80%, transparent); }
 
-	.tabs { padding-block: var(--so-space-section); }
+	.tabs { align-content: center; padding-block: var(--so-space-section); }
 	.tabs__inner {
 		display: grid;
 		gap: var(--so-space-xl);

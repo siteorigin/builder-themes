@@ -137,6 +137,7 @@
 		--shop-search-hover: var(--so-color-brand);
 	}
 	.shop-search {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.shop-search--tone-default) {

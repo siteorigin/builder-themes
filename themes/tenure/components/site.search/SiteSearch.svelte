@@ -257,6 +257,7 @@
 		--site-search-box-edge: color-mix(in srgb, var(--so-color-text) 45%, transparent);
 	}
 	.site-search {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.site-search--tone-default) {

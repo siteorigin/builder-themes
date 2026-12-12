@@ -70,6 +70,7 @@
 
 	/* A compact band: the one strip a page can lose without noticing (DESIGN 3.3). */
 	.logos {
+		align-content: center;
 		padding-block: var(--so-space-xl);
 	}
 	.logos__inner {

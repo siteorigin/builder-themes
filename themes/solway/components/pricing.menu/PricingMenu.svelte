@@ -149,6 +149,7 @@
 
 <style>
 	.menu {
+		align-content: center;
 		--menu-quiet: var(--so-color-muted);
 		--menu-rule: var(--so-color-border);
 		padding-block: var(--so-space-section);

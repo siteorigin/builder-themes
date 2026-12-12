@@ -55,6 +55,15 @@ describe('the check', () => {
     expect(places.find((p) => p.part === 'table')).toMatchObject({ classes: ['demo__table'], helper: true });
   });
 
+  it('offers both vertical handles on section roots, leaving blocks and inner parts free to choose', () => {
+    const section = markup.replace("['demo', so_o?.root]", "['demo', 'so-section', so_o?.root]");
+    const check = (source: string, styleControls: string[]) => styleControlProblems(subject('demo', source, { root: { styleControls }, container: {} }));
+    expect(check(section, ['paddingBlock'])).toEqual(['The section’s root is missing minHeight.']);
+    expect(check(section, ['minHeight'])).toEqual(['The section’s root is missing paddingBlock.']);
+    expect(check(section, ['paddingBlock', 'minHeight'])).toEqual([]);
+    expect(check(markup, [])).toEqual([]);
+  });
+
   it('wants a gap on flex or grid, never on the site grid’s gutter or hairlines, and only a column gap over subgrid items', () => {
     const css = (rules: string) => `${markup}\n<style>${rules}</style>`;
     const parts = { root: {}, container: { styleControls: ['gap'] }, grid: { styleControls: ['gap'] } };

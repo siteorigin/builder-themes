@@ -98,6 +98,7 @@
 	}
 
 	.hero {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.hero__container {

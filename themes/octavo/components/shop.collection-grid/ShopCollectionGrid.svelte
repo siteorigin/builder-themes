@@ -65,6 +65,7 @@
 		--collection-grid-muted: var(--so-color-muted);
 	}
 	.collection-grid {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	/* Each tone paints its ground at no specificity (the base stylesheet reads the tone class to colour links and buttons for it). */

@@ -267,6 +267,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.site-search {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.site-search__inner {

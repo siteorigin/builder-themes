@@ -124,6 +124,7 @@
 	}
 
 	.schedule {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.schedule__inner {

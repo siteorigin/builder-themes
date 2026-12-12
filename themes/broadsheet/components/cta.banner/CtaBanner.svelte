@@ -75,6 +75,7 @@
 	 * a ground of its own it keeps the whole of it inside both edges, so a toned notice is an even band whose edges are
 	 * larger than the gaps inside it (REVIEW.md D1, D3). */
 	.cta {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);

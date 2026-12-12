@@ -67,6 +67,7 @@
 		--map-section-field: var(--so-color-surface);
 	}
 	.map-section {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.map-section--tone-inverse) {

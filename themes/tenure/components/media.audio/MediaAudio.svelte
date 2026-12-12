@@ -90,6 +90,7 @@
 		--audio-hover: var(--so-color-brand);
 	}
 	.audio {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.audio--tone-default) {

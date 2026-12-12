@@ -70,6 +70,7 @@
 <style>
 	/* The tone paints the whole band; the band's width and gutters are the page's. */
 	.cta {
+		align-content: center;
 		container-type: inline-size;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);

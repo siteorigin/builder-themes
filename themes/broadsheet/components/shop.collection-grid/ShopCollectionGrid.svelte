@@ -78,6 +78,7 @@
 
 <style>
 	.collection-grid {
+		align-content: center;
 		counter-reset: collection-grid-entry;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));

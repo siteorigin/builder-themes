@@ -70,6 +70,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.video {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.video__inner {

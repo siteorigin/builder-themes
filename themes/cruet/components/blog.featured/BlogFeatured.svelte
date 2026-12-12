@@ -82,6 +82,7 @@
 	}
 
 	.featured-post {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	/* The section's column, unruled: the masthead rule is kept for a page's key heads. */

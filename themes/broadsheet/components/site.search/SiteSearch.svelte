@@ -281,6 +281,7 @@
 
 <style>
 	.site-search {
+		align-content: center;
 		--search-ink: var(--so-color-text);
 		--search-quiet: var(--so-color-muted);
 		--search-field: var(--so-color-background);

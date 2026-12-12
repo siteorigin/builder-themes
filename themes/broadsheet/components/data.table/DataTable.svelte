@@ -93,6 +93,7 @@
 <style>
 	/* Inside a row or grid the section may shrink to its container: only the table's own region scrolls. */
 	.data-table {
+		align-content: center;
 		min-width: 0;
 		max-width: 100%;
 		padding-block: var(--so-space-section);

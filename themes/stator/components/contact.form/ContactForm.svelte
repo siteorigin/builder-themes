@@ -594,6 +594,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.so-form {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.so-form__inner {

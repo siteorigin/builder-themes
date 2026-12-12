@@ -118,6 +118,7 @@
 		--posts-field: var(--so-color-surface);
 	}
 	.posts {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.posts--tone-inverse) {

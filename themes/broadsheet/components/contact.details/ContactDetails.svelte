@@ -90,6 +90,7 @@
 
 <style>
 	.contact {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);

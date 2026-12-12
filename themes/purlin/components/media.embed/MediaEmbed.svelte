@@ -63,6 +63,7 @@
 		--embed-section-field: var(--so-color-surface);
 	}
 	.embed-section {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.embed-section--tone-inverse) {

@@ -67,6 +67,7 @@
 	/* The page's lead, with a section's room above and below: the next section follows at the ordinary section gap, so
 	   the page has one section gap (REVIEW.md D1, D11). */
 	.hero {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);

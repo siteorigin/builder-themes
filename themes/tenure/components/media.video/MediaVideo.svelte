@@ -57,6 +57,7 @@
 		--video-soft: var(--so-color-muted);
 	}
 	.video {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.video--tone-default) {

@@ -119,6 +119,7 @@
 		--posts-cols: 3;
 	}
 	.posts {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.posts--tone-default) {

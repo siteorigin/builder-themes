@@ -153,6 +153,7 @@
 		--logos-line: var(--so-color-border);
 	}
 	.logos {
+		align-content: center;
 		/* A compact band: the strip is evidence between sections, not a section of its own. */
 		padding-block: var(--so-space-2xl);
 		padding-inline: var(--so-container-gutter);

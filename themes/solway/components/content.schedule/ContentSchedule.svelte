@@ -166,6 +166,7 @@
 
 <style>
 	.schedule {
+		align-content: center;
 		--schedule-quiet: var(--so-color-muted);
 		--schedule-rule: var(--so-color-border);
 		--schedule-time: var(--so-color-brand);

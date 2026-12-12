@@ -114,6 +114,7 @@
 		--page-list-hover: var(--so-color-brand);
 	}
 	.page-list {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.page-list--tone-default) {

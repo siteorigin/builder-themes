@@ -94,6 +94,7 @@
 		--audio-field: var(--so-color-surface);
 	}
 	.audio {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.audio--tone-inverse) {

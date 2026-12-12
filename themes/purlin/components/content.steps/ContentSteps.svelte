@@ -85,7 +85,7 @@
 	:where(.steps--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.steps--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); --steps-rule: color-mix(in srgb, currentColor 24%, transparent); --steps-quiet: color-mix(in srgb, currentColor 80%, transparent); }
 
-	.steps { container: steps / inline-size; padding-block: var(--so-space-section); }
+	.steps { align-content: center; container: steps / inline-size; padding-block: var(--so-space-section); }
 	.steps__inner {
 		display: grid;
 		gap: var(--so-space-2xl);

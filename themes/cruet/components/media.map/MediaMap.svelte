@@ -53,6 +53,7 @@
 <style>
 	/* design-lint-allow-component selector-weight: a runtime part (the table, the map frame) carries its own scoping class, so its rules weigh two; these rules restyle it from the section and need the same weight to lead it. */
 	.map-section {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	/* The colours the parts read, set at no weight so each tone below can restate them. */

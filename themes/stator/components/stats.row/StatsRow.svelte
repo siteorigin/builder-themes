@@ -86,6 +86,7 @@
 		--stats-line: color-mix(in srgb, var(--so-color-on-inverse) 18%, transparent);
 	}
 	.stats {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 	}

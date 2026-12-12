@@ -146,6 +146,7 @@
 
 <style>
 	.posts {
+		align-content: center;
 		/* The dated index's date column: wide enough for the longest English date in its tracked capitals ("September
 		 * 30, 2026") on one line; a longer localised date wraps. */
 		--posts-date-track: 12rem;

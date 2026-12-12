@@ -127,6 +127,7 @@
 		--scope-on-key: var(--so-color-inverse);
 	}
 	.scope {
+		align-content: center;
 		container: scope / inline-size;
 		padding-block: var(--so-space-section);
 	}

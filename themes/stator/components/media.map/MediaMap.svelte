@@ -63,6 +63,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.map-section {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.map-section__inner {

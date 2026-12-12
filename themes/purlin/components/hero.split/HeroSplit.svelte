@@ -93,7 +93,7 @@
 	:where(.hero--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.hero--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
 
-	.hero { padding-block: var(--so-space-xl) var(--so-space-section); }
+	.hero { align-content: center; padding-block: var(--so-space-xl) var(--so-space-section); }
 	.hero__container {
 		--hero-split: 7;
 		display: grid;

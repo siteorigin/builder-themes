@@ -169,6 +169,7 @@
 
 <style>
 	.compare {
+		align-content: center;
 		--compare-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);

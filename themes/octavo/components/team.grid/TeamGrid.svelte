@@ -74,6 +74,7 @@
 	 * Each tone sets its ground and the three colours the rest reads: the rule, the muted text and the kicker.
 	 */
 	.team {
+		align-content: center;
 		container-type: inline-size;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);

@@ -637,6 +637,7 @@
 		--sx-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
 	}
 	.so-form {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 

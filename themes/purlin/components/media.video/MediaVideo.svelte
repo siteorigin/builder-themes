@@ -64,6 +64,7 @@
 		--video-field: var(--so-color-surface);
 	}
 	.video {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.video--tone-inverse) {

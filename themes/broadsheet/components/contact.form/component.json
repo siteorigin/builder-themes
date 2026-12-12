@@ -348,7 +348,12 @@
 	"parts": {
 		"root": {
 			"nodeId": "root",
-			"label": "Form section"
+			"label": "Form section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
 		}
 	},
 	"variantAxes": {

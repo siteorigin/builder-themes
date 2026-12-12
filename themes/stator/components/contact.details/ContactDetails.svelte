@@ -76,6 +76,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.contact {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.contact__inner {

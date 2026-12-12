@@ -81,6 +81,7 @@
 		--gallery-soft: var(--so-color-muted);
 	}
 	.gallery {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.gallery--tone-default) {

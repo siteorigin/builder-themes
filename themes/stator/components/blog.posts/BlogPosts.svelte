@@ -123,6 +123,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.posts {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.posts__inner {

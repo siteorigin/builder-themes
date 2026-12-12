@@ -84,6 +84,7 @@
 		--faq-field: var(--so-color-surface);
 	}
 	.faq {
+		align-content: center;
 		container-type: inline-size;
 		padding-block: var(--so-space-section);
 	}

@@ -2,6 +2,7 @@
  * Whether the style controls a component's parts declare can work as the canvas drags them (docs/SVELTE.md, "What the
  * canvas lets an owner drag"), read from its Svelte source:
  *
+ * - a section offers the same handles for its band’s padding and minimum height on every site;
  * - a gap control (`gap`, `rowGap`, `columnGap`) is on an element the stylesheet lays out as flex or grid, whose items
  *   are not hairline-collapsed with negative margins, only `columnGap` where its items lay their rows on it (subgrid),
  *   and never `gap` or `columnGap` on a container whose column gap is the site grid's gutter (`--so-grid-gutter`);
@@ -204,6 +205,11 @@ export function styleControlProblems(def: StyleControlsSubject): string[] {
   const places = partPlaces(def.source);
   const sheet = readStylesheet(def.source);
   const own = (part: string) => places.filter((p) => p.part === part && !p.helper && p.classes.length);
+
+  if (own('root').some((place) => place.classes.includes('so-section'))) {
+    for (const control of ['paddingBlock', 'minHeight'])
+      if (!def.parts.root?.styleControls?.includes(control)) problems.push(`The section’s root is missing ${control}.`);
+  }
 
   for (const [partId, part] of Object.entries(def.parts)) {
     const controls = part.styleControls ?? [];

@@ -76,7 +76,7 @@
 	:where(.intro--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.intro--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
 
-	.intro { padding-block: var(--so-space-2xl) var(--so-space-xl); }
+	.intro { align-content: center; padding-block: var(--so-space-2xl) var(--so-space-xl); }
 	:where(.intro--tone-muted, .intro--tone-inverse) { padding-block-end: var(--so-space-2xl); }
 	.intro__inner { max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); margin-inline: auto; padding-inline: var(--so-container-gutter); }
 	.intro__content { display: grid; gap: var(--so-space-sm); max-width: 48rem; }

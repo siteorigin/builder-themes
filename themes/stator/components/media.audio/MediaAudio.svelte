@@ -93,6 +93,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.audio {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.audio__inner {

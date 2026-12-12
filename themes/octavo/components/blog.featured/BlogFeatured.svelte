@@ -92,6 +92,7 @@
 	 * reads: the rule, the muted text and the kicker.
 	 */
 	.featured-post {
+		align-content: center;
 		container: featured / inline-size;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);

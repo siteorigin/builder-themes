@@ -186,6 +186,7 @@
 
 <style>
 	.dir {
+		align-content: center;
 		--dir-ground: var(--so-color-background);
 		--dir-mat: var(--so-color-surface-alt);
 		--dir-quiet: var(--so-color-muted);

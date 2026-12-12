@@ -66,6 +66,7 @@
 
 <style>
 	.contact {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	/* The colours the parts read, set at no weight so each tone below can restate them. */

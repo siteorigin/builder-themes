@@ -114,6 +114,7 @@
 
 <style>
 	.gallery {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);

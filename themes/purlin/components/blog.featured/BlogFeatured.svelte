@@ -84,6 +84,7 @@
 		--featured-post-field: var(--so-color-surface);
 	}
 	.featured-post {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.featured-post--tone-inverse) {

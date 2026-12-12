@@ -105,6 +105,7 @@
 	   colours. Its ground is the dark one lifted by a little of its own ink, so it stays a band of its own above the darker
 	   footer; the accent takes a little of the ink too, to keep its labels clear on that lighter ground. */
 	.booking {
+		align-content: center;
 		--booking-ground: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
 		--booking-ink: var(--so-color-on-inverse);
 		--booking-line: color-mix(in srgb, var(--so-color-on-inverse) 24%, transparent);

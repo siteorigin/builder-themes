@@ -54,7 +54,7 @@
 	:where(.text--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.text--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
 
-	.text { padding-block: var(--so-space-section); }
+	.text { align-content: center; padding-block: var(--so-space-section); }
 	.text__inner {
 		--text-split: 4;
 		display: grid;

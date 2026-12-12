@@ -582,6 +582,7 @@
 <style>
 	/* The section's ground: the page's, the soft one, or the dark one. --so-form-edge is a field's edge, at least 3:1 on it. */
 	.so-form {
+		align-content: center;
 		--so-form-edge: var(--so-color-muted);
 		container-type: inline-size;
 		padding-block: var(--so-space-section);

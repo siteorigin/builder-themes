@@ -118,6 +118,7 @@
 		--menu-kicker: var(--so-color-accent);
 	}
 	.menu {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.menu__inner {

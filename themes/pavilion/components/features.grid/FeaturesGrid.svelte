@@ -86,6 +86,7 @@
 <style>
 	/* The band: its own ground, from the core tokens. The panel's lines are the 1px gaps between its cells. */
 	.features {
+		align-content: center;
 		--features-cell: var(--so-color-surface);
 		--features-rule: var(--so-color-border);
 		--features-label: var(--so-surface-ink, var(--so-color-brand));

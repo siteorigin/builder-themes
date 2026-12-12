@@ -157,7 +157,8 @@
 				"paddingBlock",
 				"background",
 				"color",
-				"hidden"
+				"hidden",
+				"minHeight"
 			]
 		}
 	},

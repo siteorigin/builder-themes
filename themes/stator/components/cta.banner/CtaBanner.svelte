@@ -69,6 +69,7 @@
 	 * colours drawn on its ground, since the root's tone class is not always the panel's.
 	 */
 	.cta {
+		align-content: center;
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 		padding-block: var(--so-space-section);

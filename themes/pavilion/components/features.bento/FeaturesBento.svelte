@@ -143,6 +143,7 @@
 <style>
 	/* The band, and the panel's lines (the 1px gaps between cells) and cells, opaque on every tone. */
 	.bento {
+		align-content: center;
 		--bento-cell: var(--so-color-surface);
 		--bento-rule: var(--so-color-border);
 		--bento-label: var(--so-surface-ink, var(--so-color-brand));

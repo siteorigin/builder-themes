@@ -116,6 +116,7 @@
 	}
 
 	.product-grid {
+		align-content: center;
 		--so-radius-pill: var(--so-radius-sm);
 		--so-text-card-title-family: var(--so-text-h3-family);
 		--so-text-card-title-size: var(--so-text-lead-size);

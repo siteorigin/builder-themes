@@ -249,6 +249,7 @@
 <style>
 	/* Each tone paints its ground from the core tokens and sets the quiet colours its ground needs. */
 	.site-search {
+		align-content: center;
 		padding-block: var(--so-space-xl);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);

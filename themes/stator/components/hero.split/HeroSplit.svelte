@@ -98,6 +98,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.hero {
+		align-content: center;
 		/* How far the frame runs past the container's edge to the page's own: the page gutter plus the margin the
 		   content width leaves. The section clips what is beyond, so the viewport crops the picture. */
 		--hero-bleed: calc((100vw - min(100vw, var(--so-container-content))) / 2 + var(--so-container-gutter));

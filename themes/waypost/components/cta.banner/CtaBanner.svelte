@@ -66,6 +66,7 @@
 	/* The band is the panel: it runs the section's full width and keeps its content on the page's content edge. The
 	   section itself carries no padding, so the band's own is the only room above and below. */
 	.cta {
+		align-content: center;
 		padding: 0;
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);

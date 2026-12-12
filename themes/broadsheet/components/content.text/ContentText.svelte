@@ -47,6 +47,7 @@
 	 * content.pullquote sets its columns from the same three values, so a quote lines up with the article around it.
 	 */
 	.text {
+		align-content: center;
 		--text-measure: var(--so-container-reading);
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));

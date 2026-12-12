@@ -54,6 +54,7 @@
 	 * otherwise space parts them. On a phone they stack, Primary first, parted by space.
 	 */
 	.split {
+		align-content: center;
 		/* The article measure: the page's reading measure whole, and prose in a column takes its column, no narrower
 		   cap of its own (REVIEW.md D4). */
 		--split-measure: var(--so-container-reading);

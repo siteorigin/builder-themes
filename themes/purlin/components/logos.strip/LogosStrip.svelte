@@ -75,6 +75,7 @@
 		--logos-field: var(--so-color-surface);
 	}
 	.logos {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.logos--tone-inverse) {

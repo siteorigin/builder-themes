@@ -67,6 +67,7 @@
 	}
 
 	.data-table {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.data-table__inner {

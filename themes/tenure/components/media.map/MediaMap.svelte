@@ -58,6 +58,7 @@
 		--map-section-soft: var(--so-color-muted);
 	}
 	.map-section {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.map-section--tone-default) {

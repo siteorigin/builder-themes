@@ -81,6 +81,7 @@
 		--carousel-field: var(--so-color-surface);
 	}
 	.carousel {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.carousel--tone-inverse) {

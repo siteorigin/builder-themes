@@ -58,6 +58,7 @@
 		--embed-section-soft: var(--so-color-muted);
 	}
 	.embed-section {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.embed-section--tone-default) {

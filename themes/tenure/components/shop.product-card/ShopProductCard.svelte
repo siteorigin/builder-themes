@@ -70,6 +70,7 @@
 		--product-feature-soft: var(--so-color-muted);
 	}
 	.product-feature {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.product-feature--tone-default) {

@@ -621,6 +621,7 @@
 		--so-form-rule: var(--so-color-border);
 	}
 	.so-form {
+		align-content: center;
 		container-type: inline-size; padding-block: var(--so-space-section); }
 	:where(.so-form--tone-inverse) {
 		--so-form-ink: var(--so-color-on-inverse);

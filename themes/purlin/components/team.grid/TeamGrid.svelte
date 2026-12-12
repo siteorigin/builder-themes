@@ -80,6 +80,7 @@
 		--team-field: var(--so-color-surface);
 	}
 	.team {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.team--tone-inverse) {

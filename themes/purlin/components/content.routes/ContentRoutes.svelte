@@ -151,6 +151,7 @@
 		--routes-ink: currentColor;
 	}
 	.routes {
+		align-content: center;
 		container: routes / inline-size;
 		padding-block: var(--so-space-section);
 	}

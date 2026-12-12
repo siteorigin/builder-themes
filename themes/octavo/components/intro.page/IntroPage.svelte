@@ -75,6 +75,7 @@
 <style>
 	/* Each tone paints its ground from the core tokens; the section sits on the page by default, never in a band. */
 	.intro {
+		align-content: center;
 		padding-block: var(--so-space-xl) var(--so-space-2xl);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);

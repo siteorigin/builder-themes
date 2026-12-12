@@ -224,6 +224,7 @@
 	 * phone does. Each tone sets its ground and the three colours the rest reads: the rule, the muted text, the kicker.
 	 */
 	.posts {
+		align-content: center;
 		container: posts / inline-size;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
