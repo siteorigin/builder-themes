@@ -348,7 +348,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
               { title: 'We assemble and finish', description: 'Assembly, deburring and, where the drawing asks, finishing arranged with partners. Parts are packed in the order they are used.', image: sampleImage('shopfloor-team') },
               { title: 'We inspect and ship', description: 'Measured against the drawing revision you named, with a report where you asked for one. Anything out of tolerance is reported with the batch.', image: sampleImage('inspection-bench') }
             ]
-          }, { overrides: { layout: { base: { 'var:stepsShare': 4 } } } }),
+          }, { overrides: { layout: { base: { 'var:stepsShare': 4 }, tablet: { 'var:stepsShare': 6 } } } }),
           rows,
           b.place(
             'content.media',

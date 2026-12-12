@@ -94,7 +94,7 @@
 								<SoImage image={item.image} sizes="auto, 6rem" class={['features__thumb', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 							{/if}
 						{:else if marked}
-							<div class={['features__mark', has(item.image) && wide(item.image) && (split || allWide) && 'features__mark--wide']}>
+							<div class={['features__mark', has(item.image) && wide(item.image) && (split || allWide) && 'features__mark--wide', has(item.image) && wide(item.image) && (split || allWide) && so_o?.widePicture]}>
 								{#if has(item.image)}
 									{#if wide(item.image) && (split || allWide)}
 										<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['features__image', 'features__image--wide', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
@@ -423,13 +423,16 @@
 		border: 1px solid var(--features-rule);
 		border-radius: var(--so-radius-md);
 	}
+	/* The Wide picture part holds the shape and the picture takes it; its height is the picture's own. */
 	.features__mark--wide {
 		width: 100%;
+		height: fit-content;
+		aspect-ratio: 3 / 2;
 	}
 	:where(.features__mark) :global(.features__image--wide) {
 		width: 100%;
 		height: auto;
-		aspect-ratio: 3 / 2;
+		aspect-ratio: inherit;
 		object-fit: cover;
 		border: 1px solid var(--features-rule);
 		border-radius: var(--so-radius-md);

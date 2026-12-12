@@ -48,14 +48,14 @@
 			</div>
 		{/if}
 		{#if has(slides)}
-			<SoCarousel class="carousel__track" aria-label={has(heading) ? heading : undefined}>
+			<SoCarousel class={['carousel__track', so_o?.track]} aria-label={has(heading) ? heading : undefined}>
 				{#each slides as item (item.id)}
 					<li class="carousel__slide">
 						<SoLink link={item.link} card="div" class={['carousel__card', has(item.caption) && 'carousel__card--captioned', so_o?.slide]}>
 							<figure class="carousel__figure">
 								<SoImage image={item.image} fallbackAlt="Slide" sizes="auto, 100vw" class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
 								{#if has(item.caption)}
-									<figcaption class="carousel__strip">
+									<figcaption class={['carousel__strip', so_o?.captionBand]}>
 										<span data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</span>
 										{#if has(item.link)}<span class="carousel__arrow" aria-hidden="true"><SoIcon name="arrow-right" /></span>{/if}
 									</figcaption>

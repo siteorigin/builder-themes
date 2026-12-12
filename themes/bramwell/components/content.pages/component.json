@@ -289,6 +289,11 @@
 				"maxWidth"
 			]
 		},
+		"main": {
+			"nodeId": "main",
+			"label": "List and filter",
+			"styleControls": []
+		},
 		"grid": {
 			"nodeId": "grid",
 			"label": "Rows",
@@ -304,6 +309,14 @@
 				"paddingBlock",
 				"gap"
 			]
+		},
+		"thumbnail": {
+			"nodeId": "thumbnail",
+			"label": "Picture frame",
+			"styleControls": [
+				"maxWidth"
+			],
+			"list": "items"
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
@@ -331,7 +344,8 @@
 			"label": "Card description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"cardMeta": {
@@ -385,7 +399,7 @@
 			"variable": "railShare",
 			"between": [
 				"intro",
-				"grid"
+				"main"
 			],
 			"of": 12,
 			"sizing": "tracks"

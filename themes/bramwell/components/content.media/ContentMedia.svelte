@@ -47,28 +47,37 @@
 >
 	<div class={['media__inner', so_o?.container]}>
 		<div class={['media__content', so_o?.content]}>
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
-			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
-			{/if}
-			{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
-			{#if has(points)}
-				<ul class={['media__points', so_o?.points]}>
-					{#each points as point (point.id)}
-						<li class="media__point">
-							<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
-							<span data-so-text={so_text?.('points.text', point.id)} class="media__point-text">{point.text}</span>
-						</li>
-					{/each}
-				</ul>
-			{/if}
-			{#if has(actionLabel) || has(linkLabel)}
-				<div class={['media__actions', so_o?.actions]}>
-					{#if has(actionLabel)}
-						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+			<!-- With no picture the heading stands in a rail of its own beside the text, from desktop up. -->
+			{#if has(eyebrow) || has(heading)}
+				<div class={['media__rail', !pictured && so_o?.headingColumn]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
-					{#if has(linkLabel)}
-						<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+				</div>
+			{/if}
+			{#if has(body) || has(points) || has(actionLabel) || has(linkLabel)}
+				<div class={['media__words', !pictured && so_o?.textColumn]}>
+					{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
+					{#if has(points)}
+						<ul class={['media__points', so_o?.points]}>
+							{#each points as point (point.id)}
+								<li class="media__point">
+									<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
+									<span data-so-text={so_text?.('points.text', point.id)} class="media__point-text">{point.text}</span>
+								</li>
+							{/each}
+						</ul>
+					{/if}
+					{#if has(actionLabel) || has(linkLabel)}
+						<div class={['media__actions', so_o?.actions]}>
+							{#if has(actionLabel)}
+								<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+							{/if}
+							{#if has(linkLabel)}
+								<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+							{/if}
+						</div>
 					{/if}
 				</div>
 			{/if}
@@ -115,14 +124,24 @@
 		margin-inline: auto;
 	}
 
-	/* The copy's column: one strong rule on top, level with the picture's top edge. */
+	/* The copy's column: one strong rule on top, level with the picture's top edge. Its split is how many of twelve
+	   columns the heading takes beside the text when there is no picture, from desktop up. */
 	.media__content {
+		--media-heading-share: 4;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
 		min-width: 0;
 		padding-block-start: var(--so-space-lg);
 		border-block-start: 1px solid currentColor;
+	}
+	.media__rail,
+	.media__words {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		width: 100%;
+		min-width: 0;
 	}
 	.media__eyebrow {
 		display: flex;
@@ -296,45 +315,28 @@
 		.media__content:where(:only-child) {
 			grid-column: 1 / -1;
 		}
-		/* With no picture the copy takes the theme's rail: its eyebrow and heading in the first four of twelve columns,
-		   its words, points and actions in the wide column beside them, as every other ruled section sets them. */
+		/* With no picture the copy takes the theme's rail: its eyebrow and heading in their share of the columns (four of
+		   twelve by default), its words, points and actions beside them, as every other ruled section sets them. */
 		.media__content:where(:only-child) {
-			--media-rail: calc(max(1, round(var(--media-columns) / 3, 1)) + 1);
+			--media-rail: calc(round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-heading-share) / 12)), 1) + 1);
 			display: grid;
 			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
-			grid-template-rows: auto auto auto auto 1fr;
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		:where(.media__content:only-child) > * {
-			grid-column: var(--media-rail) / -1;
+		.media__rail {
+			grid-column: 1 / var(--media-rail);
 		}
-		:where(.media__content:only-child) .media__eyebrow {
+		.media__words {
 			grid-row: 1;
-			grid-column: 1 / var(--media-rail);
-		}
-		:where(.media__content:only-child) .media__heading {
-			grid-row: 2 / -1;
-			grid-column: 1 / var(--media-rail);
-		}
-		/* With no eyebrow over it the heading starts on the text's own first line. */
-		:where(.media__content:only-child) .media__heading:where(:first-child) {
-			grid-row: 1 / -1;
-		}
-		/* The text is the rich-text helper's own element, which the scoped rule above never reaches. */
-		:where(.media__content:only-child) :global(.media__body) {
 			grid-column: var(--media-rail) / -1;
-			grid-row: 1 / span 2;
+		}
+		/* The words start level with the rail's first line. */
+		:where(.media__content:only-child > .media__words) > .media__points:where(:first-child) {
 			margin-block-start: 0;
 		}
-		:where(.media__content:only-child) .media__points {
-			grid-row: 3;
-		}
-		:where(.media__content:only-child) .media__points:where(:first-child) {
+		:where(.media__content:only-child > .media__words) > :global(.media__body:where(:first-child)) {
 			margin-block-start: 0;
-		}
-		:where(.media__content:only-child) .media__actions {
-			grid-row: 4;
 		}
 	}
 </style>

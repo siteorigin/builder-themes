@@ -37,6 +37,18 @@
 	const lineAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'text' : 'primary');
 </script>
 
+{#snippet actions()}
+	<div class={['cta__actions', so_o?.actions]}>
+		{#if has(primaryLabel)}
+			<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}</SoLink>
+		{/if}
+		{#if has(secondaryLabel)}
+			<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={lineAppearance} class={['cta__link', so_o?.link]}>{secondaryLabel}</SoLink>
+		{/if}
+		{#if has(note)}<p data-so-text={so_text?.('note')} class={['cta__note', so_o?.note]}>{note}</p>{/if}
+	</div>
+{/snippet}
+
 <section
 	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -54,15 +66,11 @@
 				</div>
 			{/if}
 			{#if hasActions}
-				<div class={['cta__actions', so_o?.actions]}>
-					{#if has(primaryLabel)}
-						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['cta__action', so_o?.action]}>{primaryLabel}</SoLink>
-					{/if}
-					{#if has(secondaryLabel)}
-						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={lineAppearance} class={['cta__link', so_o?.link]}>{secondaryLabel}</SoLink>
-					{/if}
-					{#if has(note)}<p data-so-text={so_text?.('note')} class={['cta__note', so_o?.note]}>{note}</p>{/if}
-				</div>
+				{#if variant_layout === 'line'}
+					{@render actions()}
+				{:else}
+					<div class={['cta__actions-column', so_o?.actionsColumn]}>{@render actions()}</div>
+				{/if}
 			{/if}
 		</div>
 	</div>
@@ -274,8 +282,11 @@
 			--cta-inset: clamp(0, var(--cta-span) - 3, 1);
 			padding-inline-end: calc((100% + var(--so-grid-gutter)) * var(--cta-inset) / var(--cta-span));
 		}
-		:where(.cta--layout-default) .cta__actions {
+		:where(.cta--layout-default) .cta__actions-column {
 			grid-column: calc(var(--cta-span) + 1) / -1;
+			min-width: 0;
+		}
+		:where(.cta--layout-default) .cta__actions {
 			padding-inline-start: var(--so-space-lg);
 			border-inline-start: 1px solid var(--so-color-border);
 		}
@@ -283,8 +294,10 @@
 			border-inline-start-color: color-mix(in srgb, currentColor 28%, transparent);
 		}
 		/* With no copy beside it, the actions keep the first columns. */
-		:where(.cta--layout-default) .cta__actions:where(:first-child) {
+		:where(.cta--layout-default) .cta__actions-column:where(:first-child, :not(:has(:global(.cta__action), :global(.cta__link)))) {
 			grid-column: 1 / span round(var(--cta-columns) * 7 / 12, 1);
+		}
+		:where(.cta--layout-default .cta__actions-column:first-child) .cta__actions {
 			padding-inline-start: 0;
 			border-inline-start: 0;
 		}
@@ -294,7 +307,6 @@
 		}
 		/* A note with no button beside it is a line of the copy, not an action: no hairline, on the copy's edge. */
 		:where(.cta--layout-default) .cta__actions:where(:not(:has(:global(.cta__action), :global(.cta__link)))) {
-			grid-column: 1 / span round(var(--cta-columns) * 7 / 12, 1);
 			padding-inline-start: 0;
 			border-inline-start: 0;
 		}

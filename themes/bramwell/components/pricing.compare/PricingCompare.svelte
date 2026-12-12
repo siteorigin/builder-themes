@@ -58,7 +58,9 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['compare__inner', !hasIntro && 'compare__inner--bare', so_o?.container]}>
+		<div class={['compare__split', so_o?.split]}>
 		{#if hasIntro}
+			<div class={['compare__rail', so_o?.rail]}>
 			<div class={['compare__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="compare__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
@@ -66,8 +68,9 @@
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['compare__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
+			</div>
 		{/if}
-		<div class="compare__body">
+		<div class={['compare__body', so_o?.body]}>
 			<table class="compare__table">
 				<thead>
 					<tr class={['compare__plans', so_o?.plans]}>
@@ -128,6 +131,7 @@
 			</table>
 			{#if has(note)}<p data-so-text={so_text?.('note')} class={['compare__note', so_o?.note]}>{note}</p>{/if}
 		</div>
+		</div>
 	</div>
 </section>
 
@@ -153,12 +157,20 @@
 		align-content: center;
 	}
 	.compare__inner {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-2xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+	}
+	/* The heading and the comparison: how many of twelve columns the heading takes, from desktop up. The space between them
+	   is the container's. */
+	.compare__split {
+		--compare-heading-share: 4;
+		display: flex;
+		flex-direction: column;
+		gap: inherit;
 	}
 
 	/* The rail. */
@@ -517,17 +529,24 @@
 		}
 	}
 
-	/* From desktop, up to three plans sit in the wide column beside the heading rail; four take the whole width. */
+	/* From desktop, up to three plans sit in the wide column beside the heading rail. Four plans, or no heading, take the
+	   whole width. */
 	@media (min-width: 1024px) {
-		.compare__inner {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-			column-gap: var(--so-space-2xl);
-			align-items: start;
+		.compare__split:where(:not(.compare--wide .compare__split, .compare__inner--bare .compare__split)) {
+			flex-direction: row;
+			align-items: flex-start;
 		}
-		/* Four plans, or no heading, take the whole width. */
-		:where(.compare--wide) .compare__inner,
-		.compare__inner:where(.compare__inner--bare) {
-			grid-template-columns: minmax(0, 1fr);
+		:where(:not(.compare--wide) > .compare__inner:not(.compare__inner--bare)) .compare__rail {
+			flex: var(--compare-heading-share) 1 0;
+			min-width: 0;
+		}
+		:where(:not(.compare--wide) > .compare__inner:not(.compare__inner--bare)) .compare__body {
+			flex: calc(12 - var(--compare-heading-share)) 1 0;
+		}
+		/* A narrow comparison brings its plans' names down a little, so a long one holds its column. */
+		.compare__plan-name:where(:not(.compare--wide) > .compare__inner:not(.compare__inner--bare) .compare__plan-name) {
+			/* design-lint-allow literal-font-size: the heading's own size, capped by the comparison's share of the window */
+			font-size: min(var(--so-text-h3-size), calc((12 - var(--compare-heading-share)) * 0.33vw));
 		}
 	}
 </style>

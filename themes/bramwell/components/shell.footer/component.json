@@ -311,7 +311,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"color"
+				"color",
+				"minHeight"
 			]
 		},
 		"container": {
@@ -324,6 +325,76 @@
 		"columns": {
 			"nodeId": "columns",
 			"label": "Columns",
+			"styleControls": [
+				"rowGap",
+				"paddingBlockStart"
+			],
+			"variables": {
+				"brandShare": {
+					"css": "--footer-brand-share",
+					"kind": "number",
+					"label": "Brand width",
+					"description": "How many of twelve columns the firm’s name takes beside its details and links, from desktop up, in the Default layout with three or four groups of links, or with details or links alone.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide links"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				},
+				"stripBrandShare": {
+					"css": "--footer-strip-brand-share",
+					"kind": "number",
+					"label": "Brand width with one or two link groups",
+					"description": "How many of twelve columns the firm’s name takes where its details and one or two groups of links stand beside it, from desktop up.",
+					"min": 2.5,
+					"max": 5,
+					"step": 0.5,
+					"default": 3.5,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide links"
+						},
+						{
+							"value": 3.5,
+							"label": "Standard"
+						},
+						{
+							"value": 5,
+							"label": "Wide name"
+						}
+					]
+				}
+			}
+		},
+		"brandColumn": {
+			"nodeId": "brandColumn",
+			"label": "Brand column",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"informationColumn": {
+			"nodeId": "informationColumn",
+			"label": "Details and links",
+			"styleControls": []
+		},
+		"linkGroups": {
+			"nodeId": "linkGroups",
+			"label": "Link groups",
 			"styleControls": [
 				"rowGap"
 			]
@@ -382,6 +453,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Brand and links",
+			"part": "columns",
+			"variable": "brandShare",
+			"between": [
+				"brandColumn",
+				"informationColumn"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"slots": {
 		"newsletter": {
 			"label": "Newsletter sign-up",

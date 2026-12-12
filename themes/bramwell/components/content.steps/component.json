@@ -426,7 +426,33 @@
 			"label": "Intro",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"variables": {
+				"titleShare": {
+					"css": "--steps-title-share",
+					"kind": "number",
+					"label": "Title width",
+					"description": "How many of twelve columns the heading takes beside the lead, from tablet up, in the Side by side layout.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide lead"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide title"
+						}
+					]
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -437,6 +463,11 @@
 				"maxWidth"
 			]
 		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Title column",
+			"styleControls": []
+		},
 		"lead": {
 			"nodeId": "lead",
 			"label": "Supporting text",
@@ -445,6 +476,11 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Lead column",
+			"styleControls": []
 		},
 		"list": {
 			"nodeId": "list",
@@ -455,7 +491,8 @@
 			"label": "Step",
 			"styleControls": [
 				"paddingBlock",
-				"border"
+				"border",
+				"paddingInline"
 			],
 			"list": "steps"
 		},
@@ -482,7 +519,8 @@
 			"label": "Step description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "steps"
 		},
@@ -564,6 +602,18 @@
 			],
 			"of": 12,
 			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Title and lead",
+			"part": "intro",
+			"variable": "titleShare",
+			"between": [
+				"titleColumn",
+				"leadColumn"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	],
 	"examples": [

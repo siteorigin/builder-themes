@@ -309,7 +309,7 @@
 				}
 			]
 		},
-		"variant": {
+		"variants": {
 			"layout": "stacked",
 			"sections": "hung"
 		}
@@ -408,7 +408,7 @@
 				}
 			]
 		},
-		"variant": {
+		"variants": {
 			"layout": "stacked",
 			"sections": "sheet"
 		}
@@ -507,7 +507,7 @@
 				}
 			]
 		},
-		"variant": {
+		"variants": {
 			"layout": "stacked",
 			"sections": "columns"
 		}
@@ -606,7 +606,7 @@
 				}
 			]
 		},
-		"variant": {
+		"variants": {
 			"layout": "stacked",
 			"sections": "stages"
 		}
@@ -705,7 +705,7 @@
 				}
 			]
 		},
-		"variant": {
+		"variants": {
 			"layout": "stacked",
 			"sections": "chapters"
 		}
@@ -804,7 +804,7 @@
 				}
 			]
 		},
-		"variant": {
+		"variants": {
 			"sections": "sheet"
 		}
 	}

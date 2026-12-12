@@ -90,7 +90,7 @@
 				{#each entries as item, index (item.id)}
 					{@const first = variant_layout === 'featured' && index === 0}
 					{@const image = pictured && has(item.image)}
-					<li class={['posts__item', first && 'posts__item--lead']}>
+					<li class={['posts__item', first && 'posts__item--lead', variant_layout === 'masonry' && so_o?.entry]}>
 						<article
 							class={[
 								'posts__card',
@@ -236,7 +236,11 @@
 	}
 
 	/* The entries. Rows hang from one ink rule with a hairline under each; columns give each entry a rule of its own. */
+	/* The List part. Its shares are how many of twelve columns a picture takes beside its words: in every entry of the
+	   picture layouts, and in the first entry of the Featured one. */
 	.posts__list {
+		--posts-picture-share: 5;
+		--posts-featured-picture-share: 7;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		min-width: 0;
@@ -435,13 +439,13 @@
 
 		/* Picture beside the words: a share of the row each way. */
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--pictured {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: calc((100% - var(--so-space-lg)) * var(--posts-picture-share) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
 			align-items: start;
 		}
 		:where(.posts--layout-image-right) .posts__card--pictured,
 		:where(.posts--layout-alternating) .posts__card--flip {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, 1fr) calc((100% - var(--so-space-lg)) * var(--posts-picture-share) / 12);
 		}
 		:where(.posts--layout-image-right) .posts__media,
 		:where(.posts--layout-alternating .posts__card--flip) .posts__media {
@@ -464,7 +468,7 @@
 			grid-column: 1 / -1;
 		}
 		:where(.posts--layout-featured) .posts__card--split {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc((100% - var(--so-space-lg)) * var(--posts-featured-picture-share) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
 			align-items: center;
 		}

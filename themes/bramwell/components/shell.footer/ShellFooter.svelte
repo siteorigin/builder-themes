@@ -104,6 +104,8 @@
 	// The notice's link to its full text is left out on that page itself, where the current-page policy link marks it.
 	const noticeMore = $derived(has(noticeLinkLabel) && has(noticeLink) && !isCurrent(noticeLink));
 	const noticeShown = $derived(has(notice) || noticeMore);
+	/** Details and one or two groups of links stand beside the name as two columns, rather than one over the other. */
+	const strip = $derived(!oneRow && contactRows.length > 0 && columns.length >= 1 && columns.length <= 2);
 	const bottomShown = $derived(has(copyright) || has(legal));
 </script>
 
@@ -115,77 +117,99 @@
 	{/if}
 {/snippet}
 
+{#snippet firm()}
+	<div class={['footer__brand', so_o?.brandColumn]}>
+		{#if logoShown}
+			<div class={['footer__lockup', nameHidden && 'footer__lockup--alone']}>
+				<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="220px" />
+				<p data-so-text={so_text?.('siteName')} class={['footer__name', nameHidden && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
+			</div>
+		{:else}
+			<p data-so-text={so_text?.('siteName')} class={['footer__name', so_o?.brand]}>{siteName}</p>
+		{/if}
+		{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
+		{#if has(social)}
+			<ul class="footer__social">
+				{#each social as item (item.id)}
+					{#if has(item.link)}
+						<li class="footer__social-item">
+							<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
+								<SoIcon name={item.icon} class="footer__social-icon" />
+							</SoLink>
+						</li>
+					{/if}
+				{/each}
+			</ul>
+		{/if}
+	</div>
+{/snippet}
+
+{#snippet reach()}
+	{#if contactRows.length}
+		<div class="footer__contact">
+			{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class={['footer__heading', oneRow && 'so-visually-hidden']} id={uid + '-contact'}>{contactHeading}</h2>{/if}
+			{#if termed}
+				<dl class="footer__panel" aria-labelledby={has(contactHeading) ? uid + '-contact' : undefined}>
+					{#each contactRows as item (item.id)}
+						<div class="footer__row">
+							<dt data-so-text={so_text?.('contact.term', item.id)} class="footer__term">{item.term}</dt>
+							<dd class="footer__value">{@render detail(item)}</dd>
+						</div>
+					{/each}
+				</dl>
+			{:else}
+				<ul class="footer__panel" aria-labelledby={has(contactHeading) ? uid + '-contact' : undefined}>
+					{#each contactRows as item (item.id)}
+						<li class={['footer__row', !has(item.term) && 'footer__row--bare']}>
+							{#if has(item.term)}<span data-so-text={so_text?.('contact.term', item.id)} class="footer__term">{item.term}</span>{/if}
+							<span class="footer__value">{@render detail(item)}</span>
+						</li>
+					{/each}
+				</ul>
+			{/if}
+		</div>
+	{/if}
+{/snippet}
+
+{#snippet pages()}
+	{#if columns.length}
+		<div class={['footer__groups', so_o?.linkGroups]}>
+			{#each columns as column (column.key)}
+				<nav class="footer__group" aria-label={column.label}>
+					{#if has(column.heading) && !oneRow}
+						{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
+						{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
+						{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
+						{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
+					{/if}
+					<ul class="footer__list">
+						{#each column.items as item (item.id)}
+							<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+						{/each}
+					</ul>
+				</nav>
+			{/each}
+		</div>
+	{/if}
+{/snippet}
+
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, !columns.length && 'footer--no-links', !contactRows.length && 'footer--no-contact', !oneRow && columns.length >= 1 && columns.length <= 3 && `footer--groups-${columns.length}`, so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__top', so_o?.columns]}>
-			<div class="footer__lead">
-				<div class="footer__brand">
-					{#if logoShown}
-						<div class={['footer__lockup', nameHidden && 'footer__lockup--alone']}>
-							<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="220px" />
-							<p data-so-text={so_text?.('siteName')} class={['footer__name', nameHidden && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
-						</div>
-					{:else}
-						<p data-so-text={so_text?.('siteName')} class={['footer__name', so_o?.brand]}>{siteName}</p>
-					{/if}
-					{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
-					{#if has(social)}
-						<ul class="footer__social">
-							{#each social as item (item.id)}
-								{#if has(item.link)}
-									<li class="footer__social-item">
-										<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
-											<SoIcon name={item.icon} class="footer__social-icon" />
-										</SoLink>
-									</li>
-								{/if}
-							{/each}
-						</ul>
-					{/if}
+			{#if oneRow}
+				<div class="footer__lead">
+					{@render firm()}
+					{@render reach()}
 				</div>
-				{#if contactRows.length}
-					<div class="footer__contact">
-						{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class={['footer__heading', oneRow && 'so-visually-hidden']} id={uid + '-contact'}>{contactHeading}</h2>{/if}
-						{#if termed}
-							<dl class="footer__panel" aria-labelledby={has(contactHeading) ? uid + '-contact' : undefined}>
-								{#each contactRows as item (item.id)}
-									<div class="footer__row">
-										<dt data-so-text={so_text?.('contact.term', item.id)} class="footer__term">{item.term}</dt>
-										<dd class="footer__value">{@render detail(item)}</dd>
-									</div>
-								{/each}
-							</dl>
-						{:else}
-							<ul class="footer__panel" aria-labelledby={has(contactHeading) ? uid + '-contact' : undefined}>
-								{#each contactRows as item (item.id)}
-									<li class={['footer__row', !has(item.term) && 'footer__row--bare']}>
-										{#if has(item.term)}<span data-so-text={so_text?.('contact.term', item.id)} class="footer__term">{item.term}</span>{/if}
-										<span class="footer__value">{@render detail(item)}</span>
-									</li>
-								{/each}
-							</ul>
-						{/if}
+				{@render pages()}
+			{:else}
+				{@render firm()}
+				{#if contactRows.length || columns.length}
+					<div class={['footer__information', !strip && so_o?.informationColumn]}>
+						{@render reach()}
+						{@render pages()}
 					</div>
 				{/if}
-			</div>
-			{#if columns.length}
-				<div class="footer__groups">
-					{#each columns as column (column.key)}
-						<nav class="footer__group" aria-label={column.label}>
-							{#if has(column.heading) && !oneRow}
-								{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
-								{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
-								{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
-								{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
-							{/if}
-							<ul class="footer__list">
-								{#each column.items as item (item.id)}
-									<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-								{/each}
-							</ul>
-						</nav>
-					{/each}
-				</div>
 			{/if}
 		</div>
 		{#if noticeShown}
@@ -235,6 +259,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 	}
 	.footer:where(.footer--tone-light) {
 		--so-surface-ink: initial;
@@ -261,6 +287,8 @@
 	   groups; from tablet up the rail takes a third of the width (four of the site's twelve columns) and the groups the
 	   rest, as a section's heading rail and its content do. */
 	.footer__top {
+		--footer-brand-share: 4;
+		--footer-strip-brand-share: 3.5;
 		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -279,6 +307,19 @@
 		background: var(--so-color-accent);
 	}
 
+	/* How to reach the firm, then its pages. On a phone the details stand closer to the name than the pages do. */
+	.footer__information {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: start;
+		gap: inherit;
+		min-width: 0;
+	}
+	@media (max-width: 767.98px) {
+		.footer__information:where(:has(> .footer__contact)) {
+			margin-block-start: calc(var(--so-space-lg) - var(--so-space-xl));
+		}
+	}
 	.footer__lead {
 		display: flex;
 		flex-direction: column;
@@ -613,14 +654,8 @@
 	/* Tablet: the firm's name across the top, then how to reach it and the page links side by side, a half each. The
 	   notice keeps its heading over its text, at its reading measure. */
 	@media (min-width: 768px) {
-		.footer__top {
+		.footer__information {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-		:where(.footer--layout-default) .footer__lead {
-			display: contents;
-		}
-		:where(.footer--layout-default) .footer__brand {
-			grid-column: 1 / -1;
 		}
 		:where(.footer--no-contact) .footer__groups,
 		:where(.footer--no-links) .footer__contact {
@@ -634,16 +669,22 @@
 	   page of a prospectus, each value as large as a service's title. One or two groups of page links stand beside
 	   that, so the footer is three columns and no taller than its contact details; three or four run under it. */
 	@media (min-width: 1024px) {
-		.footer__top,
 		.footer__notice {
 			grid-template-columns: minmax(0, calc((100% + var(--so-grid-gutter)) * 4 / 12 - var(--so-grid-gutter))) minmax(0, 1fr);
 		}
-		:where(.footer--layout-default) .footer__brand {
-			grid-row: 1 / span 2;
-			grid-column: 1;
+		:where(.footer--layout-default) .footer__top {
+			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
-		:where(.footer--layout-default) :is(.footer__contact, .footer__groups) {
-			grid-column: 2;
+		:where(.footer--layout-default) .footer__brand {
+			grid-column: 1 / span var(--footer-brand-share);
+		}
+		/* Links or details alone keep a step of air under them, before the small print. */
+		:where(.footer--layout-default:is(.footer--no-contact, .footer--no-links)) .footer__brand {
+			grid-row: 1 / span 2;
+		}
+		.footer__information {
+			grid-template-columns: minmax(0, 1fr);
+			grid-column: calc(var(--footer-brand-share) + 1) / -1;
 		}
 		.footer__notice-body {
 			grid-column: 2;
@@ -659,13 +700,14 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		:where(.footer--layout-default:is(.footer--groups-1, .footer--groups-2):not(.footer--no-contact, .footer--no-links)) .footer__top {
-			grid-template-columns: minmax(0, 3.5fr) minmax(0, 5.5fr) minmax(0, 3fr);
+			grid-template-columns: minmax(0, calc((100% - 2 * var(--so-grid-gutter)) * var(--footer-strip-brand-share) / 12)) minmax(0, 1fr);
 		}
-		:where(.footer--layout-default:is(.footer--groups-1, .footer--groups-2):not(.footer--no-contact, .footer--no-links)) .footer__brand {
-			grid-row: 1;
+		:where(.footer--layout-default:is(.footer--groups-1, .footer--groups-2):not(.footer--no-contact, .footer--no-links)) .footer__brand,
+		:where(.footer--layout-default:is(.footer--groups-1, .footer--groups-2):not(.footer--no-contact, .footer--no-links)) .footer__information {
+			grid-column: auto;
 		}
-		:where(.footer--layout-default:is(.footer--groups-1, .footer--groups-2):not(.footer--no-contact, .footer--no-links)) .footer__groups {
-			grid-column: 3;
+		:where(.footer--layout-default:is(.footer--groups-1, .footer--groups-2):not(.footer--no-contact, .footer--no-links)) .footer__information {
+			grid-template-columns: minmax(0, 5.5fr) minmax(0, 3fr);
 		}
 		/* One group alone runs its links in columns, rather than down one side of an empty band. */
 		:where(.footer--groups-1) .footer__groups {

@@ -434,6 +434,14 @@
 				"background"
 			]
 		},
+		"frameBar": {
+			"nodeId": "frameBar",
+			"label": "Title bar",
+			"styleControls": [
+				"paddingInline",
+				"minHeight"
+			]
+		},
 		"media": {
 			"nodeId": "media",
 			"label": "Picture",
@@ -447,7 +455,9 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth",
+				"marginBlockStart"
 			]
 		}
 	},

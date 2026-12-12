@@ -36,6 +36,15 @@
 	const hasContent = $derived(has(eyebrow) || has(heading) || hasCopy);
 </script>
 
+{#snippet title()}
+	<svelte:element
+		this={headingLevel}
+		data-so-text={so_text?.('heading')}
+		data-appear={headingEntrance === 'words' ? 'words' : undefined}
+		class={['hero__heading', so_o?.heading]}
+	>{heading}</svelte:element>
+{/snippet}
+
 <section
 	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_px?.root && 'so-px', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -45,14 +54,10 @@
 		{#if hasContent}
 			<div class={['hero__content', so_o?.content]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element
-						this={headingLevel}
-						data-so-text={so_text?.('heading')}
-						data-appear={headingEntrance === 'words' ? 'words' : undefined}
-						class={['hero__heading', so_o?.heading]}
-					>{heading}</svelte:element>
-				{/if}
+				{#if has(heading) && variant_layout === 'start'}
+					<!-- Beside the copy the heading fills its share of the row, and keeps its own measure inside it. -->
+					<div class={['hero__title-column', so_o?.titleColumn]}>{@render title()}</div>
+				{:else if has(heading)}{@render title()}{/if}
 				{#if hasCopy}
 					<div class={['hero__copy', so_o?.copy]}>
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
@@ -222,14 +227,16 @@
 			grid-column: 1 / -1;
 			grid-row: 1;
 		}
-		:where(.hero--layout-start) .hero__heading {
+		:where(.hero--layout-start) .hero__title-column {
 			grid-column: 1 / span var(--hero-span);
+			grid-row: 2;
+			min-width: 0;
+		}
+		:where(.hero--layout-start) .hero__heading {
 			/* Leave the last track clear inside the wider rail, keeping the divider on the gutter. */
 			--hero-inset: clamp(0, var(--hero-span) - 3, 1);
 			padding-inline-end: calc((100% + var(--so-grid-gutter)) * var(--hero-inset) / var(--hero-span));
 			max-width: none;
-			min-width: 0;
-			grid-row: 2;
 		}
 		:where(.hero--layout-start) .hero__copy {
 			grid-column: calc(var(--hero-span) + 1) / -1;

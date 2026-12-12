@@ -1884,5 +1884,81 @@
 				}
 			]
 		}
+	},
+	"pinned-pictures": {
+		"props": {
+			"eyebrow": "What we do",
+			"heading": "Advice built around how your business actually runs",
+			"lead": "Three kinds of engagement, each with a written scope and one named adviser. We begin with a conversation, not a proposal template.",
+			"items": [
+				{
+					"id": "s1",
+					"icon": "compass",
+					"image": {
+						"assetId": "@media:strategy-desk",
+						"alt": ""
+					},
+					"title": "Operating review",
+					"tag": "Project",
+					"description": "We map how work, money and decisions move through the business, then agree the three changes worth making first.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/operating-review"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "ruler",
+					"image": {
+						"assetId": "@media:ledger-desk",
+						"alt": ""
+					},
+					"title": "Pricing and margin",
+					"tag": "Project",
+					"description": "Work out what each service really costs to deliver, and set prices that still hold when the work doubles.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/pricing"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "users",
+					"image": {
+						"assetId": "@media:interview-room",
+						"alt": ""
+					},
+					"title": "Hiring and roles",
+					"tag": "Project",
+					"description": "Define what the next hire owns, how their work is judged and how it is handed over from you.",
+					"linkLabel": "See the scope",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/hiring"
+					}
+				},
+				{
+					"id": "s4",
+					"icon": "calendar",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Ongoing advisory",
+					"tag": "Retainer",
+					"description": "A standing monthly session with the same adviser, for owners who want a second view on decisions as they come.",
+					"linkLabel": "How it works",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/advisory"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "sticky-split"
+		}
 	}
 }

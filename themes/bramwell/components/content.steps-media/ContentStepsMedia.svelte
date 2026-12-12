@@ -374,14 +374,9 @@
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + 1.5rem);
 			align-self: start;
 		}
-		/* On a tablet the words need at least half the row to read as sentences, whatever the split is from desktop up. */
 		@media (max-width: 1023.98px) {
 			.tour__layout {
 				gap: var(--so-space-lg);
-			}
-			.tour__steps,
-			.tour__stage {
-				flex: 1 1 0;
 			}
 		}
 	}

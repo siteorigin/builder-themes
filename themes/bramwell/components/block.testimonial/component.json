@@ -184,6 +184,14 @@
 			"nodeId": "attribution",
 			"label": "Attribution",
 			"styleControls": [
+				"gap",
+				"paddingBlockStart"
+			]
+		},
+		"byline": {
+			"nodeId": "byline",
+			"label": "Portrait and name",
+			"styleControls": [
 				"gap"
 			]
 		},
@@ -196,7 +204,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"aspectRatio"
 			]
 		},
 		"source": {

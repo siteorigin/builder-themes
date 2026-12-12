@@ -53,8 +53,9 @@
 <section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['intro__inner', so_o?.container]}>
 		{#if hasContent}
+			<div class={['intro__copy', layout === 'split' && so_o?.copyColumn, layout === 'portrait' && so_o?.portraitCopyColumn]}>
 			<div class={['intro__content', has(lead) && 'intro__content--lead', so_o?.content]}>
-				<div class="intro__head">
+				<div class={['intro__head', so_o?.titleGroup]}>
 					{#if steps.length}
 						<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
 						<nav class="intro__breadcrumb" aria-labelledby={nameId}>
@@ -77,14 +78,19 @@
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
 				</div>
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(lead)}
+					<div class={['intro__lead-column', (layout === 'default' || layout === 'panorama') && so_o?.leadColumn]}><p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p></div>
+				{/if}
 			</div>
 			{#if has(meta)}<p data-so-text={so_text?.('meta')} class={['intro__meta', so_o?.meta]}>{meta}</p>{/if}
+			</div>
 		{/if}
 		{#if pictured}
+			<div class={['intro__picture', layout === 'split' && so_o?.pictureColumn, layout === 'portrait' && so_o?.portraitColumn]}>
 			<figure class={['intro__figure', so_o?.figure]}>
 				<SoImage {image} eager={so_eager} sizes={pictureSizes} frame={so_px?.media} class={['intro__media', so_o?.media]} />
 			</figure>
+			</div>
 		{/if}
 	</div>
 </section>
@@ -128,6 +134,9 @@
 	}
 
 	.intro__inner {
+		--intro-copy-share: 6;
+		--intro-portrait-copy-share: 7;
+		--intro-plate-share: 7;
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -135,6 +144,7 @@
 
 	/* The block: the title group, and beside it from desktop up the description, over one hairline. */
 	.intro__content {
+		--intro-heading-share: 7;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: end;
@@ -254,10 +264,11 @@
 			column-gap: var(--so-grid-gutter);
 		}
 		:where(.intro__content--lead) > .intro__head {
-			grid-column: 1 / span 7;
+			grid-column: 1 / span var(--intro-heading-share);
 		}
-		:where(.intro__content--lead) > .intro__lead {
-			grid-column: 8 / -1;
+		:where(.intro__content--lead) > .intro__lead-column {
+			grid-column: calc(var(--intro-heading-share) + 1) / -1;
+			min-width: 0;
 		}
 	}
 
@@ -314,8 +325,10 @@
 		display: flex;
 		flex-direction: column;
 	}
-	:where(.intro--layout-panorama, .intro--layout-plate) .intro__figure {
+	:where(.intro--layout-panorama, .intro--layout-plate) .intro__picture {
 		order: -1;
+	}
+	:where(.intro--layout-panorama, .intro--layout-plate) .intro__figure {
 		margin-block: calc(-1 * var(--so-space-2xl)) var(--so-space-xl);
 	}
 	/* The upright picture keeps its frame on every screen. */
@@ -339,8 +352,10 @@
 		:where(.intro--layout-statement .intro__content--lead) > .intro__head {
 			grid-column: 1 / -1;
 		}
-		:where(.intro--layout-statement .intro__content--lead) > .intro__lead {
+		:where(.intro--layout-statement .intro__content--lead) > .intro__lead-column {
 			grid-column: 5 / span 7;
+		}
+		:where(.intro--layout-statement .intro__content--lead) .intro__lead {
 			font-size: calc(var(--so-text-lead-size) * 1.15);
 		}
 
@@ -352,27 +367,37 @@
 		:where(.intro--layout-split) .intro__inner {
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
-			grid-template-rows: minmax(0, 1fr) auto;
 			column-gap: var(--so-grid-gutter);
 			min-height: min(32rem, calc(100vh - 12rem));
+		}
+		:where(.intro--layout-split, .intro--layout-portrait) .intro__copy {
+			display: flex;
+			flex-direction: column;
+			min-width: 0;
+		}
+		:where(.intro--layout-split, .intro--layout-portrait) .intro__content {
+			flex: 1 0 auto;
+		}
+		:where(.intro--layout-split) .intro__copy {
+			grid-column: 1 / span var(--intro-copy-share);
+		}
+		:where(.intro--layout-split) .intro__picture {
+			display: grid;
+			grid-column: calc(var(--intro-copy-share) + 1) / -1;
+			min-width: 0;
 		}
 		:where(.intro--layout-split) .intro__content {
 			display: flex;
 			flex-direction: column;
 			align-items: start;
 			justify-content: space-between;
-			grid-column: 1 / span 6;
 			gap: var(--so-space-2xl);
 			padding-block: calc(var(--so-space-2xl) + var(--so-space-2xs)) var(--so-space-2xl);
 		}
 		:where(.intro--layout-split) .intro__meta {
-			grid-row: 2;
-			grid-column: 1 / span 6;
 			margin-block: calc(var(--so-space-lg) - var(--so-space-2xl)) var(--so-space-2xl);
 		}
 		:where(.intro--layout-split) .intro__figure {
-			grid-row: 1 / -1;
-			grid-column: 7 / -1;
 			aspect-ratio: auto;
 			margin-block: 0;
 			margin-inline: var(--so-space-md) calc(-1 * var(--intro-bleed));
@@ -392,25 +417,31 @@
 		:where(.intro--layout-plate) .intro__inner {
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
-			grid-template-rows: minmax(0, 1fr) auto auto;
+			grid-template-rows: minmax(0, 1fr) auto;
 			column-gap: var(--so-grid-gutter);
 			min-height: min(40rem, calc(100vh - 10rem));
 		}
-		:where(.intro--layout-plate) .intro__figure {
+		:where(.intro--layout-plate) .intro__picture {
+			display: grid;
 			grid-row: 1 / -1;
 			grid-column: 1 / -1;
+		}
+		:where(.intro--layout-plate) .intro__copy {
+			position: relative;
+			z-index: 1;
+			grid-row: 2;
+			grid-column: 1 / span var(--intro-plate-share);
+			min-width: 0;
+		}
+		:where(.intro--layout-plate) .intro__figure {
 			aspect-ratio: auto;
 			margin: 0;
 			margin-inline: calc(-1 * var(--intro-bleed));
 		}
 		:where(.intro--layout-plate) .intro__content {
-			position: relative;
-			z-index: 1;
 			display: flex;
 			flex-direction: column;
 			align-items: start;
-			grid-row: 2;
-			grid-column: 1 / span 7;
 			gap: var(--so-space-md);
 			margin-inline-start: calc(-1 * var(--intro-bleed));
 			padding-block: var(--so-space-xl);
@@ -418,10 +449,6 @@
 			background: var(--intro-ground);
 		}
 		:where(.intro--layout-plate) .intro__meta {
-			position: relative;
-			z-index: 1;
-			grid-row: 3;
-			grid-column: 1 / span 7;
 			margin-block-start: 0;
 			margin-inline-start: calc(-1 * var(--intro-bleed));
 			padding-block-end: var(--so-space-lg);
@@ -433,20 +460,22 @@
 		:where(.intro--layout-portrait) .intro__inner {
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
-			grid-template-rows: minmax(0, 1fr) auto;
 			column-gap: var(--so-grid-gutter);
+		}
+		:where(.intro--layout-portrait) .intro__copy {
+			grid-column: 1 / span var(--intro-portrait-copy-share);
+		}
+		/* The picture's side keeps its first column clear. */
+		:where(.intro--layout-portrait) .intro__picture {
+			grid-column: calc(var(--intro-portrait-copy-share) + 1) / -1;
+			padding-inline-start: calc((100% + var(--so-grid-gutter)) / (12 - var(--intro-portrait-copy-share)));
 		}
 		:where(.intro--layout-portrait) .intro__content {
 			display: flex;
 			flex-direction: column;
 			align-items: start;
 			justify-content: space-between;
-			grid-column: 1 / span 7;
 			gap: var(--so-space-2xl);
-		}
-		:where(.intro--layout-portrait) .intro__meta {
-			grid-row: 2;
-			grid-column: 1 / span 7;
 		}
 		:where(.intro--layout-portrait) .intro__heading {
 			font-size: calc(var(--so-text-display-size) * 0.94);
@@ -454,8 +483,6 @@
 			letter-spacing: var(--so-text-display-tracking);
 		}
 		:where(.intro--layout-portrait) .intro__figure {
-			grid-row: 1 / -1;
-			grid-column: 9 / -1;
 			aspect-ratio: 4 / 5;
 			margin: 0;
 		}

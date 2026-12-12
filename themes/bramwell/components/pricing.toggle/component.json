@@ -463,6 +463,46 @@
 				"gap"
 			]
 		},
+		"split": {
+			"nodeId": "split",
+			"label": "Heading and plans",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--billing-heading-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the plans, from desktop up; the plans take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide plans"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"rail": {
+			"nodeId": "rail",
+			"label": "Heading column",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
@@ -548,6 +588,20 @@
 			"list": "plans"
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and plans",
+			"part": "split",
+			"variable": "headingShare",
+			"between": [
+				"rail",
+				"grid"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

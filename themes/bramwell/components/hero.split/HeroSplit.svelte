@@ -90,6 +90,15 @@
 	// A plan along the foot with a picture: the stages step down across it, and the picture opens up above them.
 	const vista = $derived(variant_layout === 'foot' && panel === 'cascade' && aside === 'both' && variant_size !== 'compact');
 	// Three people beside the words: the first is the principal, with a picture twice the size of the others'.
+	/** Which two boxes an owner can set against each other here, and so which share of the container moves them. */
+	const pair = $derived.by(() => {
+		if (vista) return 'vista';
+		if (layout === 'column-end' && panel === 'portraits') return 'portraits';
+		if (layout === 'column' || layout === 'column-end') return 'tall';
+		if (layout === 'foot' && ['compare', 'cascade', 'flow'].includes(panel) && variant_size !== 'compact') return 'opening';
+		if (layout === 'patch') return 'patch';
+		return layout === 'default' || layout === 'media-start' ? 'beside' : '';
+	});
 	const principal = $derived(variant_layout === 'column-end' && panel === 'portraits' && aside === 'panel' && rows.length === 3 && variant_size !== 'compact');
 	// The longest word among the stages' names: they are all set at the size it fits its column at.
 	const stageWord = $derived(Math.max(1, ...rows.flatMap((fact) => String(fact.label ?? '').split(/\s+/).map((word) => word.length))));
@@ -118,7 +127,7 @@
 >
 	<div class={['hero__inner', so_o?.container]} style:--hero-across={across} style:--hero-stages={vista ? rows.length : undefined} style:--hero-word={vista ? stageWord : undefined}>
 		{#if hasMasthead}
-			<div class={['hero__masthead', so_o?.masthead]}>
+			<div class={['hero__masthead', so_o?.masthead, pair === 'opening' && so_o?.openingHeading, pair === 'patch' && so_o?.patchHeading]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element
@@ -131,7 +140,7 @@
 			</div>
 		{/if}
 		{#if hasContent}
-			<div class={['hero__content', so_o?.content]}>
+			<div class={['hero__content', so_o?.content, pair === 'beside' && so_o?.copyColumn, pair === 'tall' && so_o?.tallCopy, pair === 'portraits' && so_o?.portraitsCopy, pair === 'vista' && so_o?.vistaCopy, pair === 'opening' && so_o?.openingCopy, pair === 'patch' && so_o?.patchCopy]}>
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if hasActions}
 					<div class={['hero__actions', so_o?.actions]}>
@@ -146,7 +155,7 @@
 			</div>
 		{/if}
 		{#if aside !== 'none'}
-			<div class={['hero__aside', so_o?.aside]}>
+			<div class={['hero__aside', so_o?.aside, pair === 'beside' && so_o?.fieldColumn, pair === 'tall' && so_o?.tallField, pair === 'portraits' && so_o?.portraitsField, pair === 'vista' && so_o?.vistaField]}>
 				{#if hasPanel}
 					<div class={['hero__panel', !has(factsHeading) && 'hero__panel--untitled', so_o?.panel]}>
 						{#if has(factsHeading)}<p data-so-text={so_text?.('factsHeading')} class={['hero__panel-title', so_o?.panelTitle]}>{factsHeading}</p>{/if}
@@ -194,7 +203,7 @@
 									{@const labelled = has(fact.label) && has(fact.value) && panel !== 'portraits' && panel !== 'compare'}
 									<svelte:element this={labelled ? 'dl' : 'div'} class={['hero__fact', goes(fact.link) && 'hero__fact--linked', so_o?.fact, so_oi?.[fact.id]?.fact]} style:--hero-at={panel === 'cascade' ? rows.indexOf(fact) + 1 : undefined}>
 										{#if panel === 'portraits'}
-											<div class="hero__portrait">{#if has(fact.image)}<SoImage image={fact.image} eager={so_eager} sizes="(min-width: 1024px) 30vw, 40vw" class="hero__portrait-image" />{/if}</div>
+											<div class={['hero__portrait', layout === 'column-end' && !principal && so_o?.portrait, layout === 'column-end' && !principal && so_oi?.[fact.id]?.portrait]}>{#if has(fact.image)}<SoImage image={fact.image} eager={so_eager} sizes="(min-width: 1024px) 30vw, 40vw" class="hero__portrait-image" />{/if}</div>
 										{/if}
 										{#if has(fact.label)}<svelte:element this={labelled ? 'dt' : 'p'} data-so-text={so_text?.('facts.label', fact.id)} class={['hero__fact-label', so_o?.factLabel, so_oi?.[fact.id]?.factLabel]}>{#if goes(fact.link)}<SoLink link={fact.link} appearance="plain" class="hero__fact-link">{fact.label}</SoLink>{:else}{fact.label}{/if}</svelte:element>{/if}
 										{#if has(fact.value)}<svelte:element this={labelled ? 'dd' : 'p'} data-so-text={so_text?.('facts.value', fact.id)} class={['hero__fact-value', so_o?.factValue, so_oi?.[fact.id]?.factValue]}>{#if panel === 'compare' && has(beforeLabel)}<span class="hero__compare-label hero__compare-label--row">{beforeLabel}</span>{/if}{#if goes(fact.link) && !labelled}<SoLink link={fact.link} appearance="plain" class="hero__fact-link">{fact.value}</SoLink>{:else}{fact.value}{/if}</svelte:element>{/if}
@@ -257,6 +266,11 @@
 	   twelve columns the text takes beside the field from desktop up. */
 	.hero__inner {
 		--hero-split: 4;
+		--hero-tall-split: 5;
+		--hero-portraits-split: 4;
+		--hero-vista-split: 5;
+		--hero-heading-split: 7;
+		--hero-patch-split: 8;
 		display: flex;
 		flex-direction: column;
 		width: 100%;
@@ -347,6 +361,7 @@
 	/* The field: its ground runs past the container on both sides of a phone, and past its end from desktop up. What is
 	   drawn straight on it (links, focus rings) takes the field's own ink. */
 	.hero__aside {
+		--hero-panel-width-adjustment: 0;
 		--so-surface-ink: var(--hero-on-field);
 		--so-surface-ink-text: var(--hero-field);
 		--so-surface-ink-secondary: currentColor;
@@ -361,6 +376,7 @@
 		color: var(--hero-on-field);
 	}
 	.hero__panel {
+		--hero-stage-drop: 3.75;
 		display: flex;
 		flex-direction: column;
 		min-width: 0;
@@ -844,7 +860,7 @@
 		   at the field's foot, flush to one edge, with the record beside it. */
 		:where(.hero--aside-both.hero--panel-ledger:not(.hero--layout-column, .hero--layout-foot, .hero--layout-panorama, .hero--layout-picture-rail, .hero--layout-cover, .hero--layout-patch)) .hero__aside {
 			display: grid;
-			grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+			grid-template-columns: minmax(0, calc(22rem + var(--hero-panel-width-adjustment) * 1rem)) minmax(0, 1fr);
 			grid-template-rows: auto minmax(0, 1fr);
 		}
 		:where(.hero--aside-both.hero--panel-ledger:not(.hero--layout-column, .hero--layout-foot, .hero--layout-panorama, .hero--layout-picture-rail, .hero--layout-cover, .hero--layout-patch)) .hero__panel {
@@ -878,7 +894,7 @@
 			grid-column: 2;
 		}
 		:where(.hero--aside-both.hero--panel-ledger.hero--layout-media-start) .hero__aside {
-			grid-template-columns: minmax(0, 1fr) minmax(0, calc(21rem + var(--hero-bleed)));
+			grid-template-columns: minmax(0, 1fr) minmax(0, calc(21rem + var(--hero-panel-width-adjustment) * 1rem + var(--hero-bleed)));
 		}
 		:where(.hero--aside-both.hero--panel-ledger.hero--layout-media-start) .hero__facts {
 			grid-column: 2;
@@ -896,10 +912,10 @@
 			flex: 0 0 auto;
 		}
 
-		/* Full height: the heading joins the rail, a column wider unless the owner sets the split, and the field runs the
+		/* Full height: the heading joins the rail, a column wider by a split of its own, and the field runs the
 		   whole height of the opening, from the header down. */
 		:where(.hero--layout-column) .hero__inner {
-			--hero-line: calc(min(var(--hero-columns), var(--hero-span) + 1) + 1);
+			--hero-line: calc(round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-tall-split) / 12)), 1) + 1);
 			grid-template-rows: minmax(0, 1fr) auto;
 		}
 		:where(.hero--layout-column) .hero__masthead {
@@ -907,8 +923,10 @@
 			align-self: end;
 			padding-block-end: var(--so-space-lg);
 		}
+		/* A narrow share brings the heading's size down with it, and a narrow field its titles', so a long word holds. */
 		:where(.hero--layout-column) .hero__heading {
-			font-size: calc(var(--so-text-display-size) * 1.02);
+			/* design-lint-allow literal-font-size: the display size, capped by the column's own share of the window */
+			font-size: min(calc(var(--so-text-display-size) * 1.02), calc(var(--hero-tall-split) * 1.31vw));
 		}
 		:where(.hero--layout-column) .hero__aside {
 			grid-row: 1 / -1;
@@ -975,7 +993,8 @@
 		}
 		:where(.hero--layout-column.hero--panel-index.hero--aside-panel) .hero__fact-label {
 			font-family: var(--so-text-h1-family);
-			font-size: calc(var(--so-text-h1-size) * 0.84);
+			/* design-lint-allow literal-font-size: a page heading's size, capped by the field's own share of the window */
+			font-size: min(calc(var(--so-text-h1-size) * 0.84), calc((12 - var(--hero-tall-split)) * 0.75vw));
 			line-height: var(--so-text-h1-line-height);
 			font-weight: var(--so-text-h1-weight);
 			letter-spacing: var(--so-text-h1-tracking);
@@ -984,7 +1003,8 @@
 			grid-column: 2;
 		}
 		:where(.hero--layout-column.hero--panel-index.hero--aside-panel) .hero__fact:where(.hero__fact--linked)::after {
-			font-size: calc(var(--so-text-h1-size) * 0.84);
+			/* design-lint-allow literal-font-size: a page heading's size, capped by the field's own share of the window */
+			font-size: min(calc(var(--so-text-h1-size) * 0.84), calc((12 - var(--hero-tall-split)) * 0.75vw));
 		}
 
 		/* A short index beside the text is the firm's register: each title as large as a section's heading, its line under it. */
@@ -1642,7 +1662,7 @@
 		}
 		/* Three faces need room: the field takes a column more than an index does, and the pictures stand closer together. */
 		:where(.hero--layout-column-end.hero--panel-portraits) .hero__inner {
-			--hero-line: min(var(--hero-columns), var(--hero-span) + 1);
+			--hero-line: calc(round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-portraits-split) / 12)), 1) + 1);
 		}
 		:where(.hero--layout-column-end.hero--panel-portraits) .hero__facts {
 			grid-template-rows: auto auto minmax(0, 1fr);
@@ -1758,11 +1778,12 @@
 
 		/* ---- The picture runs into the facts: the two open the page edge to edge, and a wide heading closes the opening ---- */
 		:where(.hero--layout-patch) .hero__inner {
+			--hero-line: calc(round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-patch-split) / 12)), 1) + 1);
 			grid-template-rows: minmax(0, 1fr) auto;
 		}
 		:where(.hero--layout-patch) .hero__masthead {
 			grid-row: 2;
-			grid-column: 1 / span 8;
+			grid-column: 1 / var(--hero-line);
 			align-self: end;
 			padding-block: var(--so-space-xl) calc(var(--so-space-xl) + var(--so-space-2xs));
 		}
@@ -1772,7 +1793,7 @@
 		}
 		:where(.hero--layout-patch) .hero__content {
 			grid-row: 2;
-			grid-column: 9 / -1;
+			grid-column: var(--hero-line) / -1;
 			align-self: end;
 			padding-block: var(--so-space-xl);
 			border-block-start: 0;
@@ -1794,7 +1815,7 @@
 			flex: 1 1 64%;
 		}
 		:where(.hero--layout-patch) .hero__panel {
-			flex: 1 0 calc(22rem + var(--hero-bleed));
+			flex: 1 0 calc((22rem + var(--hero-panel-width-adjustment) * 1rem) + var(--hero-bleed));
 			padding-inline: var(--so-space-xl) var(--hero-bleed);
 		}
 		:where(.hero--layout-patch.hero--panel-index) .hero__fact {
@@ -1805,10 +1826,11 @@
 		/* ---- A comparison or a plan along the foot of a home page is the opening: it is set as large as a poster, and the
 		   heading over it is a line or two ---- */
 		:where(.hero--layout-foot:is(.hero--panel-compare, .hero--panel-cascade, .hero--panel-flow):not(.hero--size-compact)) .hero__inner {
+			--hero-line: calc(round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-heading-split) / 12)), 1) + 1);
 			grid-template-rows: auto minmax(0, 1fr);
 		}
 		:where(.hero--layout-foot:is(.hero--panel-compare, .hero--panel-cascade, .hero--panel-flow):not(.hero--size-compact)) .hero__masthead {
-			grid-column: 1 / span 7;
+			grid-column: 1 / var(--hero-line);
 			padding-block-end: var(--so-space-xl);
 		}
 		:where(.hero--layout-foot:is(.hero--panel-compare, .hero--panel-cascade, .hero--panel-flow):not(.hero--size-compact)) .hero__heading:where(:not(.hero__heading--long)) {
@@ -1818,7 +1840,7 @@
 		}
 		:where(.hero--layout-foot:is(.hero--panel-compare, .hero--panel-cascade, .hero--panel-flow):not(.hero--size-compact)) .hero__content {
 			grid-row: 1;
-			grid-column: 8 / -1;
+			grid-column: var(--hero-line) / -1;
 			align-self: end;
 			flex-direction: column;
 			align-items: start;
@@ -1983,10 +2005,11 @@
 		:where(.hero--vista) .hero__inner {
 			grid-template-rows: auto minmax(0, 1fr);
 			min-height: min(46rem, calc(100svh - 4.5rem));
+			--hero-line: calc(round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-vista-split) / 12)), 1) + 1);
 		}
 		:where(.hero--vista) .hero__masthead {
 			grid-row: 1;
-			grid-column: 1 / span 5;
+			grid-column: 1 / var(--hero-line);
 			padding-block: var(--so-space-2xl) 0;
 			padding-inline-end: var(--so-space-lg);
 		}
@@ -1995,14 +2018,14 @@
 		}
 		:where(.hero--vista) .hero__content {
 			grid-row: 2;
-			grid-column: 1 / span 5;
+			grid-column: 1 / var(--hero-line);
 			align-self: end;
 			padding-block: var(--so-space-lg) var(--so-space-2xl);
 			padding-inline-end: var(--so-space-xl);
 		}
 		:where(.hero--vista) .hero__aside {
 			grid-row: 1 / -1;
-			grid-column: 6 / -1;
+			grid-column: var(--hero-line) / -1;
 			margin-inline: 0 calc(-1 * var(--hero-bleed));
 		}
 		:where(.hero--vista) .hero__figure {
@@ -2030,7 +2053,7 @@
 			gap: var(--so-space-sm);
 			border-block-start: 0;
 			border-inline-end: 1px solid color-mix(in srgb, currentColor 22%, transparent);
-			min-height: calc(12.5rem + (var(--hero-stages, 4) - var(--hero-at)) * 3.75rem);
+			min-height: calc(12.5rem + (var(--hero-stages, 4) - var(--hero-at)) * var(--hero-stage-drop) * 1rem);
 			container-type: inline-size;
 			margin-inline-start: 0;
 			padding: var(--so-space-md);

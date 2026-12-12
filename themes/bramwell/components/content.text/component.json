@@ -218,7 +218,57 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"variables": {
+				"sectionHeadingShare": {
+					"css": "--text-section-heading-share",
+					"kind": "number",
+					"label": "Section heading width",
+					"description": "How many of twelve columns each section’s heading takes beside its text (or, with large headings, how far the text stands in from them), where there is room for two columns.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide text"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				},
+				"stageInset": {
+					"css": "--text-stage-inset",
+					"kind": "number",
+					"label": "Stage number inset",
+					"description": "How far numbered stages stand in from their numbers, as a percentage of the theme’s own distance.",
+					"min": 75,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Tight"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 125,
+							"label": "Wide"
+						}
+					]
+				}
+			}
 		},
 		"body": {
 			"nodeId": "body",

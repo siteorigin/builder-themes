@@ -50,6 +50,9 @@
 	};
 </script>
 
+{#snippet title()}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['team__heading', so_o?.heading]}>{heading}</svelte:element>{/snippet}
+{#snippet opening()}<p data-so-text={so_text?.('lead')} class={['team__lead', so_o?.lead]}>{lead}</p>{/snippet}
+
 <!-- With nothing to list the section leaves the published page, heading and all; the editor keeps it to fill in. -->
 {#if has(people) || so_editing}
 <section class={['team', 'so-section', `team--tone-${variant_tone}`, `team--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
@@ -57,10 +60,14 @@
 		{#if hasIntro}
 			<div class={['team__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="team__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['team__heading', so_o?.heading]}>{heading}</svelte:element>
+				{#if (variant_layout === 'wide' || variant_layout === 'rows') && has(heading) && has(lead)}
+					<!-- Over people set across the page the heading and the lead each fill a share of the row, and keep their own measure inside it. -->
+					<div class={['team__title-column', so_o?.titleColumn]}>{@render title()}</div>
+					<div class={['team__lead-column', so_o?.leadColumn]}>{@render opening()}</div>
+				{:else}
+					{#if has(heading)}{@render title()}{/if}
+					{#if has(lead)}{@render opening()}{/if}
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['team__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if has(people)}
@@ -86,7 +93,7 @@
 							</svelte:element>
 							{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class={['team__role', so_o?.role, so_oi?.[person.id]?.role]}>{person.role}</p>{/if}
 							{#if has(person.specialism)}<p data-so-text={so_text?.('people.specialism', person.id)} class={['team__specialism', so_o?.specialism, so_oi?.[person.id]?.specialism]}>{person.specialism}</p>{/if}
-							{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
+							{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class={['team__bio', so_o?.bio, so_oi?.[person.id]?.bio]}>{person.bio}</p>{/if}
 						</div>
 					</li>
 				{/each}
@@ -144,7 +151,10 @@
 			row-gap: var(--so-space-2xl);
 		}
 	}
+	/* The Intro part. Its split is how many of twelve columns the heading takes beside the lead, where the people run
+	   across the page. */
 	.team__intro {
+		--team-title-share: 7;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
@@ -187,7 +197,9 @@
 	}
 
 	/* The people: a row of entries, each hung from its own ink rule. */
+	/* Its share is how many of twelve columns each portrait takes beside the words, one person to a row. */
 	.team__grid {
+		--team-portrait-share: 5;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		column-gap: var(--so-space-lg);
@@ -567,7 +579,7 @@
 		}
 		:where(.team--layout-rows .team__grid:not(.team__grid--plain)) :global(.team__portrait) {
 			grid-row: 1;
-			grid-column: 1 / span 5;
+			grid-column: 1 / span var(--team-portrait-share);
 			aspect-ratio: 5 / 4;
 			object-position: 50% 22%;
 		}
@@ -575,7 +587,7 @@
 			display: flex;
 			flex-direction: column;
 			grid-row: 1;
-			grid-column: 6 / -1;
+			grid-column: calc(var(--team-portrait-share) + 1) / -1;
 			gap: var(--so-space-xs);
 			max-width: none;
 			margin-block-start: 0;
@@ -583,10 +595,10 @@
 			border-block-start: 1px solid currentColor;
 		}
 		:where(.team--layout-rows .team__grid:not(.team__grid--plain) .team__member:nth-child(2n)) :global(.team__portrait) {
-			grid-column: 8 / -1;
+			grid-column: calc(13 - var(--team-portrait-share)) / -1;
 		}
 		.team__text:where(.team--layout-rows .team__grid:not(.team__grid--plain) .team__member:nth-child(2n) .team__text) {
-			grid-column: 1 / span 7;
+			grid-column: 1 / span calc(12 - var(--team-portrait-share));
 		}
 	}
 	.team__name:where(.team--layout-rows .team__grid:not(.team__grid--plain) .team__name) {
@@ -615,11 +627,14 @@
 		:where(:is(.team--layout-wide, .team--layout-rows) .team__intro) .team__eyebrow {
 			grid-column: 1 / -1;
 		}
-		:where(:is(.team--layout-wide, .team--layout-rows) .team__intro) .team__heading {
-			grid-column: 1 / span 7;
-		}
 		:where(:is(.team--layout-wide, .team--layout-rows) .team__intro) .team__lead {
 			grid-column: 8 / -1;
+		}
+		.team__title-column {
+			grid-column: 1 / span var(--team-title-share);
+		}
+		.team__lead-column {
+			grid-column: calc(var(--team-title-share) + 1) / -1;
 		}
 	}
 </style>

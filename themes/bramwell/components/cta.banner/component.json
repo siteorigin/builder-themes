@@ -285,6 +285,11 @@
 				"gap"
 			]
 		},
+		"actionsColumn": {
+			"nodeId": "actionsColumn",
+			"label": "Actions column",
+			"styleControls": []
+		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
 			"label": "Eyebrow",
@@ -315,7 +320,8 @@
 			"nodeId": "actions",
 			"label": "Buttons",
 			"styleControls": [
-				"gap"
+				"gap",
+				"paddingInlineStart"
 			]
 		},
 		"action": {
@@ -407,7 +413,7 @@
 			"variable": "copyShare",
 			"between": [
 				"content",
-				"actions"
+				"actionsColumn"
 			],
 			"of": 12,
 			"sizing": "tracks"

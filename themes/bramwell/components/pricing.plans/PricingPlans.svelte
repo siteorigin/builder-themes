@@ -39,13 +39,16 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['pricing__inner', !hasIntro && 'pricing__inner--bare', so_o?.container]}>
+		<div class={['pricing__split', so_o?.split]}>
 		{#if hasIntro}
+			<div class={['pricing__rail', so_o?.rail]}>
 			<div class={['pricing__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="pricing__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['pricing__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['pricing__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
 			</div>
 		{/if}
 		{#if has(plans)}
@@ -76,6 +79,7 @@
 				{/each}
 			</ul>
 		{/if}
+		</div>
 	</div>
 </section>
 
@@ -101,12 +105,20 @@
 		align-content: center;
 	}
 	.pricing__inner {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-2xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+	}
+	/* The heading and the plans: how many of twelve columns the heading takes, from desktop up. The space between them
+	   is the container's. */
+	.pricing__split {
+		--pricing-heading-share: 4;
+		display: flex;
+		flex-direction: column;
+		gap: inherit;
 	}
 
 	/* The rail. */
@@ -297,16 +309,20 @@
 		letter-spacing: var(--so-text-body-tracking);
 	}
 
-	/* From desktop the rail takes four of twelve columns and the plans the wide column beside it. */
+	/* From desktop the heading takes its share of twelve columns (four by default) and the rest stands beside it; with no
+	   heading it keeps to the container. */
 	@media (min-width: 1024px) {
-		.pricing__inner {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-			column-gap: var(--so-space-2xl);
-			align-items: start;
+		.pricing__split:where(:has(> .pricing__rail + *)) {
+			flex-direction: row;
+			align-items: flex-start;
 		}
-		/* Plans with no rail keep to the container rather than the wide column. */
-		.pricing__inner:where(.pricing__inner--bare) {
-			grid-template-columns: minmax(0, 1fr);
+		.pricing__rail:where(:not(:only-child)) {
+			flex: var(--pricing-heading-share) 1 0;
+			min-width: 0;
+		}
+		:where(.pricing__rail) + .pricing__plans {
+			flex: calc(12 - var(--pricing-heading-share)) 1 0;
+			min-width: 0;
 		}
 	}
 </style>

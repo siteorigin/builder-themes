@@ -465,6 +465,13 @@
 			],
 			"list": "items"
 		},
+		"widePicture": {
+			"nodeId": "widePicture",
+			"label": "Wide picture",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
 		"cardIcon": {
 			"nodeId": "cardIcon",
 			"label": "Card icon",

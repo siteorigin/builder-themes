@@ -301,10 +301,11 @@
 			column-gap: var(--so-space-2xl);
 		}
 		:where(.featured-post--layout-standard) .featured-post__intro {
-			flex: var(--featured-rail) 1 0;
+			flex: 0 0 calc((100% - var(--so-space-2xl)) * var(--featured-rail) / 12);
 		}
 		:where(.featured-post--layout-standard) .featured-post__card {
-			flex: calc(12 - var(--featured-rail)) 1 0;
+			flex: 1 1 0;
+			min-width: 0;
 		}
 		:where(.featured-post--layout-standard) .featured-post__card:where(:only-child) {
 			flex-basis: 100%;

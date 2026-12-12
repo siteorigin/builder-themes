@@ -124,14 +124,14 @@
 	style:--logos-seam={moving ? `${seam}px` : undefined}
 >
 	<div class={['logos__inner', so_o?.container]}>
-		{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
+		{#if has(heading)}<div class={['logos__heading-column', so_o?.headingColumn]}><p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p></div>{/if}
 		{#if items.length}
-			<div class="logos__viewport" bind:this={viewport}>
+			<div class={['logos__viewport', so_o?.itemsColumn]} bind:this={viewport}>
 				<div class="logos__track">
 					<ul class={['logos__row', so_o?.row]} bind:this={row} style:--logos-across={Math.min(Math.max(items.length, 1), items.length === 6 ? 3 : 4)}>
 						{#each logos ?? [] as logo (logo.id)}
 							{#if items.includes(logo)}
-								<li class="logos__item">
+								<li class={['logos__item', so_o?.item, so_oi?.[logo.id]?.item]}>
 									<div class="logos__label">
 										{#if has(logo.logo)}
 											<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, (min-width: 1024px) 160px, 120px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
@@ -150,7 +150,7 @@
 						<ul class={['logos__row', 'logos__copy', so_o?.row]} aria-hidden="true" inert>
 							{#each logos ?? [] as logo (logo.id)}
 								{#if items.includes(logo)}
-									<li class="logos__item">
+									<li class={['logos__item', so_o?.item, so_oi?.[logo.id]?.item]}>
 									<div class="logos__label">
 										{#if has(logo.logo)}
 											<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, (min-width: 1024px) 160px, 120px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
@@ -201,8 +201,10 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* The label and the items: stacked until desktop, then the label in the start rail beside the ruled items. */
+	/* The label and the items: stacked until desktop, then the label in the start rail beside the ruled items. The split
+	   is how many of twelve columns the label takes there. */
 	.logos__inner {
+		--logos-heading-share: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
@@ -347,15 +349,17 @@
 			padding-block: var(--so-space-3xl);
 		}
 		.logos__inner {
+			--logos-columns: max(2, var(--so-grid-columns));
+			--logos-span: round(max(1, min(var(--logos-columns) - 1, var(--logos-columns) * var(--logos-heading-share) / 12)), 1);
 			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			grid-template-columns: repeat(var(--logos-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-md);
 			align-items: start;
 		}
 		/* The label stands in the rail the other sections' headings stand in, and the names in the wide column beside it,
 		   on the same line as every index and list. A moving row takes the whole width. */
-		.logos__heading {
+		.logos__heading-column {
 			grid-column: 1 / -1;
 			grid-row: 1;
 		}
@@ -366,12 +370,12 @@
 		.logos__toggle {
 			grid-column: 1 / -1;
 		}
-		:where(.logos--layout-wrap) .logos__heading {
-			grid-column: 1 / span round(calc(var(--so-grid-columns) / 3), 1);
+		:where(.logos--layout-wrap) .logos__heading-column {
+			grid-column: 1 / span var(--logos-span);
 		}
 		:where(.logos--layout-wrap) .logos__viewport:where(:not(:first-child)) {
 			grid-row: 1;
-			grid-column: calc(round(calc(var(--so-grid-columns) / 3), 1) + 1) / -1;
+			grid-column: calc(var(--logos-span) + 1) / -1;
 		}
 		:where(.logos:not(.logos--live, .logos--layout-wrap)) .logos__row {
 			grid-template-columns: repeat(var(--logos-across, 3), minmax(0, 1fr));

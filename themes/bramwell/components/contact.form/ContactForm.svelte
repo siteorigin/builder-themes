@@ -131,6 +131,8 @@
 	// A hidden field is sent with the answers and never shown.
 	const isHidden = (field) => field?.type === 'hidden';
 	// The first field drawn: a group heading above it needs no rule of its own, the form's ink rule being right above it.
+	/** The guided form opens on its first question with choices. */
+	const firstChoice = $derived((fields ?? []).findIndex((field) => field.type === 'choice' || field.type === 'checkboxes'));
 	const firstShown = $derived((fields ?? []).findIndex((field) => !isHidden(field)));
 	// An even number of answers of a word or two can pair up on a phone; longer ones, or an odd number, keep a row each.
 	const shortChoices = (field) => {
@@ -518,66 +520,81 @@
 	</button>
 {/snippet}
 
+<!-- What the form is for; then the ways to write or call; then what happens once it is sent. -->
+{#snippet purpose()}
+	{#if intro}
+		<div class="so-form__intro">
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+			<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
+			{#if has(heading)}
+				{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
+				{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
+				{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
+				{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
+				{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
+				{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
+				{/if}
+			{/if}
+			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+		</div>
+	{/if}
+{/snippet}
+
+{#snippet ways()}
+	{#if has(contactsHeading)}<svelte:element this={subLevel} data-so-text={so_text?.('contactsHeading')} class="so-form__aside-heading">{contactsHeading}</svelte:element>{/if}
+	<dl class="so-form__direct-list">
+		{#each shownContacts as item, i (item.id ?? i)}
+			<div class={['so-form__direct-row', !reachable(item) && 'so-form__direct-row--later']}>
+				<dt class="so-form__direct-term">
+					{#if has(item.icon)}<span class="so-form__direct-icon" aria-hidden="true"><SoIcon name={item.icon} /></span>{/if}
+					<span data-so-text={so_text?.('contacts.label', item.id)}>{item.label}</span>
+				</dt>
+				<dd class="so-form__direct-value">
+					<SoLink data-so-text={so_text?.('contacts.value', item.id)} link={item.link} appearance="link" class="so-form__direct-link">{item.value}</SoLink>
+				</dd>
+			</div>
+		{/each}
+	</dl>
+{/snippet}
+
+{#snippet after()}
+	{#if has(stepsHeading)}<svelte:element this={subLevel} data-so-text={so_text?.('stepsHeading')} class="so-form__aside-heading">{stepsHeading}</svelte:element>{/if}
+	<ol class="so-form__step-list">
+		{#each shownSteps as step, i (step.id ?? i)}
+			<li class="so-form__step">
+				<span class="so-form__step-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+				<span class="so-form__step-words">
+					{#if has(step.title)}<span data-so-text={so_text?.('steps.title', step.id)} class="so-form__step-title">{step.title}</span>{/if}
+					{#if has(step.text)}<span data-so-text={so_text?.('steps.text', step.id)} class="so-form__step-text">{step.text}</span>{/if}
+				</span>
+			</li>
+		{/each}
+	</ol>
+{/snippet}
+
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, rail && `so-form--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', rail && 'so-form__inner--split', so_o?.container]}>
 		{#if rail}
 		<!-- The rail: what the form is for, what happens once it is sent, and the ways to write or call instead. It rides
 		     beside a long form on a wide screen; on a narrow one the ways to write or call come before the first field and
 		     the steps after the button. -->
-		<div class={['so-form__rail', so_o?.intro]}>
-		{#if intro}
-			<div class="so-form__intro">
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
-				{#if has(heading)}
-					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
-					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
-					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
-					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
-					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
-					{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
-					{/if}
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+		{#if variant_layout !== 'default'}
+			{@render purpose()}
+			{#if shownContacts.length}
+				<div class={['so-form__aside', 'so-form__direct', allLater && 'so-form__direct--later', so_o?.contactPanel, variant_layout === 'desk' && so_o?.deskPanel, (variant_layout === 'guided' || variant_layout === 'sheet') && so_o?.contactColumn]}>{@render ways()}</div>
+			{/if}
+			{#if shownSteps.length}
+				<div class={['so-form__aside', 'so-form__steps', so_o?.nextSteps, variant_layout === 'direct' && so_o?.stepsColumn, (variant_layout === 'guided' || variant_layout === 'sheet') && so_o?.footColumn]}>{@render after()}</div>
+			{/if}
+		{:else}
+			<div class={['so-form__rail', so_o?.intro]}>
+				{@render purpose()}
+				{#if shownContacts.length}<div class={['so-form__aside', 'so-form__direct', allLater && 'so-form__direct--later', so_o?.contactPanel]}>{@render ways()}</div>{/if}
+				{#if shownSteps.length}<div class={['so-form__aside', 'so-form__steps', so_o?.nextSteps]}>{@render after()}</div>{/if}
 			</div>
 		{/if}
-		{#if shownContacts.length}
-			<div class={['so-form__aside', 'so-form__direct', allLater && 'so-form__direct--later']}>
-				{#if has(contactsHeading)}<svelte:element this={subLevel} data-so-text={so_text?.('contactsHeading')} class="so-form__aside-heading">{contactsHeading}</svelte:element>{/if}
-				<dl class="so-form__direct-list">
-					{#each shownContacts as item, i (item.id ?? i)}
-						<div class={['so-form__direct-row', !reachable(item) && 'so-form__direct-row--later']}>
-							<dt class="so-form__direct-term">
-								{#if has(item.icon)}<span class="so-form__direct-icon" aria-hidden="true"><SoIcon name={item.icon} /></span>{/if}
-								<span data-so-text={so_text?.('contacts.label', item.id)}>{item.label}</span>
-							</dt>
-							<dd class="so-form__direct-value">
-								<SoLink data-so-text={so_text?.('contacts.value', item.id)} link={item.link} appearance="link" class="so-form__direct-link">{item.value}</SoLink>
-							</dd>
-						</div>
-					{/each}
-				</dl>
-			</div>
 		{/if}
-		{#if shownSteps.length}
-			<div class="so-form__aside so-form__steps">
-				{#if has(stepsHeading)}<svelte:element this={subLevel} data-so-text={so_text?.('stepsHeading')} class="so-form__aside-heading">{stepsHeading}</svelte:element>{/if}
-				<ol class="so-form__step-list">
-					{#each shownSteps as step, i (step.id ?? i)}
-						<li class="so-form__step">
-							<span class="so-form__step-number" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-							<span class="so-form__step-words">
-								{#if has(step.title)}<span data-so-text={so_text?.('steps.title', step.id)} class="so-form__step-title">{step.title}</span>{/if}
-								{#if has(step.text)}<span data-so-text={so_text?.('steps.text', step.id)} class="so-form__step-text">{step.text}</span>{/if}
-							</span>
-						</li>
-					{/each}
-				</ol>
-			</div>
-		{/if}
-		</div>
-		{/if}
-		<div class={['so-form__body', so_o?.body]}>
+		<div class={['so-form__body', so_o?.body, variant_layout === 'direct' && so_o?.formColumn, variant_layout === 'desk' && so_o?.deskForm]}>
 			<form
 				class={['so-form__form', so_o?.form]}
 				method="POST"
@@ -604,7 +621,7 @@
 						<!-- Radio buttons are a radio group, so it can say its answer is missing; a group of checkboxes is a group by
 						     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
 						     group is required: a required checkbox would have to be ticked itself. -->
-						<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
+						<fieldset class={['so-form__field', 'so-form__choices', variant_layout === 'guided' && i === firstChoice && so_o?.choiceGroup]} role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
 							<!-- A required group of checkboxes says how many it takes, in its legend so it is read with the group, unless
 							     the owner's own hint under it already says so. -->
 							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}{#if field.type === 'checkboxes' && field.required && !hintOf(field)}<span class="so-form__legend-note">{text().formChooseSome}</span>{/if}</legend>
@@ -769,6 +786,9 @@
 	/* In one column the parts sit a step closer, so the first field is reached sooner. */
 	.so-form__inner {
 		--form-split: 4;
+		--form-steps-split: 4;
+		--form-panel-split: 4;
+		--form-contact-split: 4;
 		display: grid;
 		gap: var(--so-space-lg);
 		max-width: var(--so-container-reading);
@@ -1602,9 +1622,6 @@
 			flex-direction: column;
 			align-items: stretch;
 		}
-		.so-form__rail:where(.so-form--layout-direct .so-form__rail, .so-form--layout-desk .so-form__rail, .so-form--layout-letter .so-form__rail, .so-form--layout-guided .so-form__rail, .so-form--layout-sheet .so-form__rail) {
-			display: contents;
-		}
 		.so-form__step-list:where(.so-form--layout-letter .so-form__step-list) {
 			/* Side by side in the form's full measure; one under another where it shares the page with a picture. */
 			display: grid;
@@ -1614,6 +1631,7 @@
 
 		/* Ways to reach you first. */
 		.so-form__inner:where(.so-form--layout-direct .so-form__inner--split) {
+			--form-line: calc(round(max(1, min(var(--form-columns) - 1, var(--form-columns) * var(--form-steps-split) / 12)), 1) + 1);
 			row-gap: 0;
 		}
 		.so-form__intro:where(.so-form--layout-direct .so-form__intro) {
@@ -1646,6 +1664,7 @@
 		.so-form__steps:where(.so-form--layout-direct .so-form__steps) {
 			grid-row: 3;
 			grid-column: 1 / var(--form-line);
+			max-width: none;
 			padding-inline-end: var(--so-space-lg);
 		}
 		.so-form__body:where(.so-form--layout-direct .so-form__body) {
@@ -1659,6 +1678,7 @@
 		/* Form first: the panel is the section's own end, from its top edge to its foot. */
 		.so-form__inner:where(.so-form--layout-desk .so-form__inner--split) {
 			position: relative;
+			--form-line: calc(round(max(1, min(var(--form-columns) - 1, var(--form-columns) * var(--form-panel-split) / 12)), 1) + 1);
 			--form-end: calc(var(--form-columns) - var(--form-line) + 2);
 			grid-template-rows: auto auto minmax(0, 1fr);
 			row-gap: 0;
@@ -1680,7 +1700,19 @@
 		}
 		.so-form__body:where(.so-form--layout-desk .so-form__body) {
 			grid-row: 2 / -1;
-			grid-column: 1 / calc(var(--form-end) - 1);
+			grid-column: 1 / var(--form-end);
+			/* A column stays clear before the panel, the rule over the form included. */
+			--form-clear: calc((100% + var(--so-grid-gutter)) / (var(--form-end) - 1));
+			position: relative;
+			padding-inline-end: var(--form-clear);
+			border-block-start-color: transparent;
+		}
+		.so-form__body:where(.so-form--layout-desk .so-form__body)::before {
+			content: '';
+			position: absolute;
+			inset-block-start: -1px;
+			inset-inline: 0 var(--form-clear);
+			border-block-start: 1px solid currentColor;
 		}
 		.so-form__direct:where(.so-form--layout-desk .so-form__direct),
 		.so-form__steps:where(.so-form--layout-desk .so-form__steps) {
@@ -1706,12 +1738,6 @@
 			grid-row: 1 / -1;
 		}
 	}
-	@media (min-width: 1024px) and (min-height: 56rem) {
-		.so-form__rail:where(.so-form--layout-direct .so-form__rail, .so-form--layout-desk .so-form__rail, .so-form--layout-letter .so-form__rail, .so-form--layout-guided .so-form__rail, .so-form--layout-sheet .so-form__rail) {
-			position: static;
-		}
-	}
-
 	/* ---- A guided choice: the form's first question is the opening, its answers large cells on the strong field ---- */
 	.so-form__intro:where(.so-form--layout-guided .so-form__intro, .so-form--layout-sheet .so-form__intro) {
 		max-width: none;
@@ -1793,6 +1819,7 @@
 	}
 	@media (min-width: 1024px) {
 		.so-form__inner:where(.so-form--layout-guided .so-form__inner--split, .so-form--layout-sheet .so-form__inner--split) {
+			--form-line: calc(round(max(1, min(var(--form-columns) - 1, var(--form-columns) * var(--form-contact-split) / 12)), 1) + 1);
 			row-gap: var(--so-space-xl);
 		}
 		.so-form__intro:where(.so-form--layout-guided .so-form__intro, .so-form--layout-sheet .so-form__intro) {
@@ -1821,6 +1848,7 @@
 		.so-form__direct:where(.so-form--layout-guided .so-form__direct) {
 			grid-row: 3;
 			grid-column: 1 / var(--form-line);
+			max-width: none;
 		}
 		.so-form__steps:where(.so-form--layout-guided .so-form__steps) {
 			grid-row: 3;
@@ -1834,6 +1862,7 @@
 		.so-form__direct:where(.so-form--layout-sheet .so-form__direct) {
 			grid-row: 3;
 			grid-column: 1 / var(--form-line);
+			max-width: none;
 		}
 		.so-form__steps:where(.so-form--layout-sheet .so-form__steps) {
 			grid-row: 3;

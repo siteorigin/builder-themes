@@ -407,7 +407,10 @@
 
 <div class={['so-form', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', so_o?.inner]}>
+		<div class={['so-form__split', so_o?.split]}>
+		<div class="so-form__row">
 		{#if has(eyebrow) || has(heading) || has(lead)}
+			<div class={['so-form__side', so_o?.introColumn]}>
 			<div class={['so-form__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
@@ -422,9 +425,11 @@
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
+			</div>
 		{/if}
+		<div class={['so-form__main', so_o?.formColumn]}>
 		<form
-			class="so-form__form"
+			class={['so-form__form', so_o?.form]}
 			method="POST"
 			action={nativeAction}
 			enctype={sendsFiles ? 'multipart/form-data' : undefined}
@@ -518,11 +523,16 @@
 				</button>
 			</div>
 		</form>
+		</div>
+		</div>
 		<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
 		     yet or how sending goes, and an error. Empty, they show nothing. -->
-		<div class="so-form__messages">
-			<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
-			<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
+		<div class={['so-form__messages', (has(eyebrow) || has(heading) || has(lead)) && 'so-form__messages--beside']}>
+			<div class="so-form__says">
+				<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
+				<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
+			</div>
+		</div>
 		</div>
 	</div>
 </div>
@@ -578,33 +588,61 @@
 
 	/* One column; from a medium card the offer takes a start rail and the form hangs from one hairline beside it. */
 	.so-form__inner {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-lg);
 		padding: var(--so-space-lg);
 	}
+	/* How many of twelve columns the offer takes beside the form. The space between them is the inner box's own. */
+	.so-form__split {
+		--signup-split: 4;
+		display: flex;
+		flex-direction: column;
+		gap: inherit;
+	}
+	.so-form__row {
+		display: flex;
+		flex-direction: column;
+		gap: inherit;
+	}
+	.so-form__main {
+		min-width: 0;
+	}
 	@container so-form (min-width: 720px) {
 		.so-form__inner {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
 			column-gap: var(--so-space-xl);
-			align-items: start;
 		}
-		.so-form__inner:where(:not(:has(.so-form__intro))) {
-			grid-template-columns: minmax(0, 1fr);
+		.so-form__row {
+			flex-direction: row;
+			align-items: flex-start;
 		}
-		:where(.so-form__intro) ~ .so-form__form,
-		:where(.so-form__intro) ~ .so-form__messages {
-			grid-column: 2;
+		.so-form__side {
+			flex: var(--signup-split) 1 0;
+			min-width: 0;
+		}
+		.so-form__main {
+			flex: calc(12 - var(--signup-split)) 1 0;
+		}
+		.so-form__form:where(.so-form__side + .so-form__main > .so-form__form) {
+			max-width: 38rem;
 			padding-inline-start: var(--so-space-xl);
 			border-inline-start: 1px solid var(--so-form-hairline);
 		}
-		:where(.so-form__intro) ~ .so-form__form {
-			grid-row: 1;
-			max-width: 38rem;
+		/* What the form has to say stands under it, on its words' edge: the offer's share kept clear beside it. */
+		.so-form__messages:where(.so-form__messages--beside) {
+			display: flex;
+			gap: inherit;
 		}
-		:where(.so-form__intro) ~ .so-form__messages {
-			grid-row: 2;
-			border-inline-start-color: transparent;
+		.so-form__messages:where(.so-form__messages--beside)::before {
+			content: '';
+			flex: var(--signup-split) 1 0;
+		}
+		.so-form__says:where(.so-form__messages--beside > .so-form__says) {
+			flex: calc(12 - var(--signup-split)) 1 0;
+			min-width: 0;
+		}
+		.so-form__status:where(.so-form__messages--beside .so-form__status) {
+			margin-inline-start: calc(var(--so-space-xl) + 1px);
 		}
 	}
 
@@ -908,13 +946,13 @@
 	}
 
 	/* The form's own words, as ruled notes: a 2px rule in the colour of what happened. Empty, they take no room. */
-	.so-form__messages {
+	.so-form__says {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
 	.so-form__status {
-		margin: 0;
+		margin-block: 0;
 		padding-block: var(--so-space-2xs);
 		padding-inline-start: var(--so-space-sm);
 		border-inline-start: 2px solid var(--so-form-muted);

@@ -418,7 +418,7 @@
 					"css": "--hero-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns the copy takes beside the field, from desktop up; the field takes the rest. Four matches the heading rail of the sections below. The Full height layout gives the copy one column more.",
+					"description": "How many of twelve columns the copy takes beside the field, from desktop up, in the Beside the copy and Picture start layouts; the field takes the rest. Four matches the heading rail of the sections below. In the Picture rail layout it is the picture’s width.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
@@ -437,6 +437,126 @@
 							"label": "Equal"
 						}
 					]
+				},
+				"tallCopyShare": {
+					"css": "--hero-tall-split",
+					"kind": "number",
+					"label": "Copy width at full height",
+					"description": "How many of twelve columns the copy takes beside a field the whole height of the opening, from desktop up.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide field"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				},
+				"portraitsCopyShare": {
+					"css": "--hero-portraits-split",
+					"kind": "number",
+					"label": "Copy width beside portraits",
+					"description": "How many of twelve columns the copy takes beside the portraits at full height, from desktop up.",
+					"min": 3,
+					"max": 5,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide portraits"
+						},
+						{
+							"value": 4,
+							"label": "Standard"
+						},
+						{
+							"value": 5,
+							"label": "Wide copy"
+						}
+					]
+				},
+				"vistaCopyShare": {
+					"css": "--hero-vista-split",
+					"kind": "number",
+					"label": "Copy width beside the view",
+					"description": "How many of twelve columns the copy takes beside the picture and its stages, from desktop up.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide view"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				},
+				"headingShare": {
+					"css": "--hero-heading-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the copy, from desktop up, over a comparison, a plan or a line of work along the foot.",
+					"min": 5,
+					"max": 9,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Standard"
+						},
+						{
+							"value": 9,
+							"label": "Wide heading"
+						}
+					]
+				},
+				"patchHeadingShare": {
+					"css": "--hero-patch-split",
+					"kind": "number",
+					"label": "Heading width under the picture",
+					"description": "How many of twelve columns the heading takes beside the copy, from desktop up, where the picture runs into the facts.",
+					"min": 6,
+					"max": 9,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Standard"
+						},
+						{
+							"value": 9,
+							"label": "Wide heading"
+						}
+					]
 				}
 			}
 		},
@@ -453,7 +573,8 @@
 			"label": "Copy beside the facts",
 			"styleControls": [
 				"gap",
-				"align"
+				"align",
+				"paddingBlock"
 			]
 		},
 		"eyebrow": {
@@ -535,7 +656,93 @@
 			"styleControls": [
 				"background",
 				"color"
-			]
+			],
+			"variables": {
+				"panelWidthAdjustment": {
+					"css": "--hero-panel-width-adjustment",
+					"kind": "number",
+					"label": "Panel width adjustment",
+					"description": "How much wider than usual the facts are beside their picture, in rem, from desktop up; less than nothing gives the picture more.",
+					"min": -4,
+					"max": 4,
+					"step": 0.5,
+					"default": 0,
+					"presets": [
+						{
+							"value": -2,
+							"label": "Wider picture"
+						},
+						{
+							"value": 0,
+							"label": "Standard"
+						},
+						{
+							"value": 2,
+							"label": "Wider panel"
+						}
+					]
+				}
+			}
+		},
+		"copyColumn": {
+			"nodeId": "copyColumn",
+			"label": "Copy column",
+			"styleControls": []
+		},
+		"fieldColumn": {
+			"nodeId": "fieldColumn",
+			"label": "Field column",
+			"styleControls": []
+		},
+		"tallCopy": {
+			"nodeId": "tallCopy",
+			"label": "Copy column at full height",
+			"styleControls": []
+		},
+		"tallField": {
+			"nodeId": "tallField",
+			"label": "Field at full height",
+			"styleControls": []
+		},
+		"portraitsCopy": {
+			"nodeId": "portraitsCopy",
+			"label": "Copy column beside portraits",
+			"styleControls": []
+		},
+		"portraitsField": {
+			"nodeId": "portraitsField",
+			"label": "Portraits column",
+			"styleControls": []
+		},
+		"vistaCopy": {
+			"nodeId": "vistaCopy",
+			"label": "Copy column beside the view",
+			"styleControls": []
+		},
+		"vistaField": {
+			"nodeId": "vistaField",
+			"label": "View column",
+			"styleControls": []
+		},
+		"openingHeading": {
+			"nodeId": "openingHeading",
+			"label": "Opening heading",
+			"styleControls": []
+		},
+		"openingCopy": {
+			"nodeId": "openingCopy",
+			"label": "Opening copy",
+			"styleControls": []
+		},
+		"patchHeading": {
+			"nodeId": "patchHeading",
+			"label": "Closing heading",
+			"styleControls": []
+		},
+		"patchCopy": {
+			"nodeId": "patchCopy",
+			"label": "Closing copy",
+			"styleControls": []
 		},
 		"figure": {
 			"nodeId": "figure",
@@ -561,8 +768,36 @@
 			"styleControls": [
 				"background",
 				"border",
-				"radius"
-			]
+				"radius",
+				"paddingBlock",
+				"paddingInline"
+			],
+			"variables": {
+				"stageDrop": {
+					"css": "--hero-stage-drop",
+					"kind": "number",
+					"label": "Stage height difference",
+					"description": "How much taller each stage stands than the one after it, in rem, from desktop up, where the stages stand over a picture.",
+					"min": 0,
+					"max": 5,
+					"step": 0.25,
+					"default": 3.75,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Level"
+						},
+						{
+							"value": 2,
+							"label": "Shallow"
+						},
+						{
+							"value": 3.75,
+							"label": "Standard"
+						}
+					]
+				}
+			}
 		},
 		"panelTitle": {
 			"nodeId": "panelTitle",
@@ -577,7 +812,16 @@
 			"label": "Fact row",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
+			],
+			"list": "facts"
+		},
+		"portrait": {
+			"nodeId": "portrait",
+			"label": "Portrait frame",
+			"styleControls": [
+				"aspectRatio"
 			],
 			"list": "facts"
 		},
@@ -595,7 +839,8 @@
 			"label": "Fact value",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "facts"
 		}
@@ -607,8 +852,68 @@
 			"part": "container",
 			"variable": "copyShare",
 			"between": [
-				"content",
-				"aside"
+				"copyColumn",
+				"fieldColumn"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Copy and tall field",
+			"part": "container",
+			"variable": "tallCopyShare",
+			"between": [
+				"tallCopy",
+				"tallField"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Copy and portraits",
+			"part": "container",
+			"variable": "portraitsCopyShare",
+			"between": [
+				"portraitsCopy",
+				"portraitsField"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Copy and view",
+			"part": "container",
+			"variable": "vistaCopyShare",
+			"between": [
+				"vistaCopy",
+				"vistaField"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Heading and copy",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"openingHeading",
+				"openingCopy"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Closing heading and copy",
+			"part": "container",
+			"variable": "patchHeadingShare",
+			"between": [
+				"patchHeading",
+				"patchCopy"
 			],
 			"of": 12,
 			"sizing": "tracks"

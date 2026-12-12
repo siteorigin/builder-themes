@@ -118,8 +118,11 @@
 		text-transform: var(--so-text-h2-transform, none);
 	}
 
-	/* The one strong rule the text hangs from. */
+	/* The one strong rule the text hangs from. Where the text is set in sections, the Text column part also says how many
+	   of twelve columns a section's heading takes, and how far numbered stages stand in from their numbers. */
 	.text__content {
+		--text-section-heading-share: 4;
+		--text-stage-inset: 100;
 		min-width: 0;
 		padding-block-start: var(--so-space-lg);
 		border-block-start: 1px solid currentColor;
@@ -238,7 +241,7 @@
 
 	/* Numbered stages: the number stands in a margin of its own, over a line that runs the length of its stage. */
 	:where(.text--sections-stages) :global(.text__body) {
-		--text-margin: clamp(2.75rem, 12cqi, 6rem);
+		--text-margin: calc(clamp(2.75rem, 12cqi, 6rem) * var(--text-stage-inset) / 100);
 		counter-reset: stage;
 	}
 	:where(.text--sections-stages) :global(.text__body > :where(h2, h2 ~ *)) {
@@ -281,7 +284,7 @@
 		   pushes the second paragraph down. */
 		:where(.text--sections-hung, .text--sections-sheet) :global(.text__body) {
 			display: grid;
-			grid-template-columns: calc((100% + var(--so-grid-gutter)) / 3) minmax(0, 1fr);
+			grid-template-columns: calc((100% + var(--so-grid-gutter)) * var(--text-section-heading-share) / 12) minmax(0, 1fr);
 			align-items: start;
 		}
 		:where(.text--sections-hung, .text--sections-sheet) :global(.text__body > *) {
@@ -316,7 +319,7 @@
 		}
 		/* Large headings run across; the text stands in from them. */
 		:where(.text--sections-chapters) :global(.text__body > :where(h2 ~ :not(h2))) {
-			margin-inline-start: calc((100% + var(--so-grid-gutter)) / 3);
+			margin-inline-start: calc((100% + var(--so-grid-gutter)) * var(--text-section-heading-share) / 12);
 		}
 	}
 	@container (min-width: 42rem) {

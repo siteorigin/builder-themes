@@ -65,7 +65,7 @@
 						{#if pictured && pictureFirst}
 							<SoImage image={item.image} sizes="auto, (min-width: 1024px) 60vw, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 						{/if}
-						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
+						<div class={['alternating__copy', pictured && so_o?.rowCopy, pictured && so_oi?.[item.id]?.rowCopy]}>
 							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
 							{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
 							{#if has(item.linkLabel)}

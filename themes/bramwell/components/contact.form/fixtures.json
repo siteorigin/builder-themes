@@ -840,5 +840,427 @@
 				}
 			]
 		}
+	},
+	"narrow-direct-steps": {
+		"variants": {
+			"layout": "direct"
+		},
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "Contact",
+			"heading": "Talk to the person who does the work",
+			"lead": "Call, write, or send the form. Whichever is easier.",
+			"contacts": [
+				{
+					"id": "c1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0182",
+					"link": {
+						"type": "tel",
+						"target": "+15550182"
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@alderpractice.example",
+					"link": {
+						"type": "email",
+						"target": "hello@alderpractice.example"
+					}
+				}
+			],
+			"steps": [
+				{
+					"id": "s1",
+					"title": "We reply by email",
+					"text": "Usually to arrange a first call."
+				},
+				{
+					"id": "s2",
+					"title": "First conversation",
+					"text": "You say what has happened; we say what we would do."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:stepsShare": 3
+				}
+			}
+		}
+	},
+	"wide-direct-steps": {
+		"variants": {
+			"layout": "direct"
+		},
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "Contact",
+			"heading": "Talk to the person who does the work",
+			"lead": "Call, write, or send the form. Whichever is easier.",
+			"contacts": [
+				{
+					"id": "c1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0182",
+					"link": {
+						"type": "tel",
+						"target": "+15550182"
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@alderpractice.example",
+					"link": {
+						"type": "email",
+						"target": "hello@alderpractice.example"
+					}
+				}
+			],
+			"steps": [
+				{
+					"id": "s1",
+					"title": "We reply by email",
+					"text": "Usually to arrange a first call."
+				},
+				{
+					"id": "s2",
+					"title": "First conversation",
+					"text": "You say what has happened; we say what we would do."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:stepsShare": 7
+				}
+			}
+		}
+	},
+	"narrow-desk-panel": {
+		"variants": {
+			"layout": "desk"
+		},
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "Contact",
+			"heading": "Talk to the person who does the work",
+			"lead": "Call, write, or send the form. Whichever is easier.",
+			"contacts": [
+				{
+					"id": "c1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0182",
+					"link": {
+						"type": "tel",
+						"target": "+15550182"
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@alderpractice.example",
+					"link": {
+						"type": "email",
+						"target": "hello@alderpractice.example"
+					}
+				}
+			],
+			"steps": [
+				{
+					"id": "s1",
+					"title": "We reply by email",
+					"text": "Usually to arrange a first call."
+				},
+				{
+					"id": "s2",
+					"title": "First conversation",
+					"text": "You say what has happened; we say what we would do."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:panelShare": 3
+				}
+			}
+		}
+	},
+	"wide-desk-panel": {
+		"variants": {
+			"layout": "desk"
+		},
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "Contact",
+			"heading": "Talk to the person who does the work",
+			"lead": "Call, write, or send the form. Whichever is easier.",
+			"contacts": [
+				{
+					"id": "c1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0182",
+					"link": {
+						"type": "tel",
+						"target": "+15550182"
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@alderpractice.example",
+					"link": {
+						"type": "email",
+						"target": "hello@alderpractice.example"
+					}
+				}
+			],
+			"steps": [
+				{
+					"id": "s1",
+					"title": "We reply by email",
+					"text": "Usually to arrange a first call."
+				},
+				{
+					"id": "s2",
+					"title": "First conversation",
+					"text": "You say what has happened; we say what we would do."
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:panelShare": 6
+				}
+			}
+		}
+	},
+	"narrow-guided-contact": {
+		"variants": {
+			"layout": "guided"
+		},
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "Contact",
+			"heading": "Ask about the books",
+			"lead": "Start with the work, then tell us who you are.",
+			"contacts": [
+				{
+					"id": "c1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0182",
+					"link": {
+						"type": "tel",
+						"target": "+15550182"
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@alderpractice.example",
+					"link": {
+						"type": "email",
+						"target": "hello@alderpractice.example"
+					}
+				}
+			],
+			"steps": [
+				{
+					"id": "s1",
+					"title": "We reply by email",
+					"text": "Usually to arrange a first call."
+				},
+				{
+					"id": "s2",
+					"title": "First conversation",
+					"text": "You say what has happened; we say what we would do."
+				}
+			],
+			"fields": [
+				{
+					"id": "f1",
+					"label": "What would you like to hand over?",
+					"name": "services",
+					"type": "checkboxes",
+					"required": true,
+					"options": [
+						{
+							"id": "o1",
+							"label": "Bookkeeping"
+						},
+						{
+							"id": "o2",
+							"label": "Payroll"
+						},
+						{
+							"id": "o3",
+							"label": "Annual accounts and tax returns"
+						},
+						{
+							"id": "o4",
+							"label": "Management reports"
+						},
+						{
+							"id": "o5",
+							"label": "Not sure yet"
+						}
+					]
+				},
+				{
+					"id": "f2",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f3",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f4",
+					"label": "Anything else?",
+					"name": "message",
+					"type": "textarea",
+					"required": false,
+					"placeholder": ""
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:contactShare": 3
+				}
+			}
+		}
+	},
+	"wide-guided-contact": {
+		"variants": {
+			"layout": "guided"
+		},
+		"props": {
+			"headingLevel": "h1",
+			"eyebrow": "Contact",
+			"heading": "Ask about the books",
+			"lead": "Start with the work, then tell us who you are.",
+			"contacts": [
+				{
+					"id": "c1",
+					"icon": "phone",
+					"label": "Phone",
+					"value": "+1 555 0182",
+					"link": {
+						"type": "tel",
+						"target": "+15550182"
+					}
+				},
+				{
+					"id": "c2",
+					"icon": "mail",
+					"label": "Email",
+					"value": "hello@alderpractice.example",
+					"link": {
+						"type": "email",
+						"target": "hello@alderpractice.example"
+					}
+				}
+			],
+			"steps": [
+				{
+					"id": "s1",
+					"title": "We reply by email",
+					"text": "Usually to arrange a first call."
+				},
+				{
+					"id": "s2",
+					"title": "First conversation",
+					"text": "You say what has happened; we say what we would do."
+				}
+			],
+			"fields": [
+				{
+					"id": "f1",
+					"label": "What would you like to hand over?",
+					"name": "services",
+					"type": "checkboxes",
+					"required": true,
+					"options": [
+						{
+							"id": "o1",
+							"label": "Bookkeeping"
+						},
+						{
+							"id": "o2",
+							"label": "Payroll"
+						},
+						{
+							"id": "o3",
+							"label": "Annual accounts and tax returns"
+						},
+						{
+							"id": "o4",
+							"label": "Management reports"
+						},
+						{
+							"id": "o5",
+							"label": "Not sure yet"
+						}
+					]
+				},
+				{
+					"id": "f2",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f3",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "f4",
+					"label": "Anything else?",
+					"name": "message",
+					"type": "textarea",
+					"required": false,
+					"placeholder": ""
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:contactShare": 7
+				}
+			}
+		}
 	}
 }

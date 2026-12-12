@@ -44,6 +44,9 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
+{#snippet title()}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>{/snippet}
+{#snippet opening()}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/snippet}
+
 <!-- With nothing to list the section leaves the published page, heading and all; the editor keeps it to fill in. -->
 {#if shown.length > 0 || has(actionLabel) || so_editing}
 <section
@@ -54,10 +57,14 @@
 		{#if hasIntro}
 			<div class={['steps__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
+				{#if variant_layout === 'across' && has(heading) && has(lead)}
+					<!-- Side by side the heading and the lead each fill a share of the row, and keep their own measure inside it. -->
+					<div class={['steps__title-column', so_o?.titleColumn]}>{@render title()}</div>
+					<div class={['steps__lead-column', so_o?.leadColumn]}>{@render opening()}</div>
+				{:else}
+					{#if has(heading)}{@render title()}{/if}
+					{#if has(lead)}{@render opening()}{/if}
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if has(shown)}
@@ -141,7 +148,9 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
+	/* The Intro part. Its split is how many of twelve columns the heading takes beside the lead, side by side. */
 	.steps__intro {
+		--steps-title-share: 6;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
@@ -392,7 +401,7 @@
 	@media (min-width: 768px) {
 		:where(.steps--layout-across) .steps__intro:where(:has(.steps__lead)) {
 			display: grid;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--steps-title-share) / 12) minmax(0, 1fr);
 			align-items: end;
 			column-gap: var(--so-grid-gutter);
 		}

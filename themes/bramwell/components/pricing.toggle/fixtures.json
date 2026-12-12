@@ -630,5 +630,169 @@
 				}
 			]
 		}
+	},
+	"narrow-heading": {
+		"props": {
+			"eyebrow": "A short label that runs longer than most",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"monthlyLabel": "Pay monthly",
+			"annualLabel": "Pay for the year",
+			"plans": [
+				{
+					"id": "p1",
+					"name": "A plan with a rather long name that wraps",
+					"description": "A longer description of what this plan covers, running to a few sentences so the start column has to hold more words than a short one would.",
+					"badge": "",
+					"monthlyPrice": "$12,400",
+					"monthlyNote": "per month, billed monthly in advance, plus taxes",
+					"annualPrice": "$124,000",
+					"annualNote": "per year, billed once in advance, plus taxes",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A feature with a long description that wraps onto a second line to show how the list holds"
+									}
+								],
+								[
+									{
+										"text": "Another feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss this plan",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "p2",
+					"name": "Recommended plan",
+					"description": "A shorter description.",
+					"badge": "Recommended",
+					"monthlyPrice": "$24,000",
+					"monthlyNote": "per month",
+					"annualPrice": "$240,000",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "One feature"
+									}
+								],
+								[
+									{
+										"text": "Another feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"split": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"wide-heading": {
+		"props": {
+			"eyebrow": "A short label that runs longer than most",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"monthlyLabel": "Pay monthly",
+			"annualLabel": "Pay for the year",
+			"plans": [
+				{
+					"id": "p1",
+					"name": "A plan with a rather long name that wraps",
+					"description": "A longer description of what this plan covers, running to a few sentences so the start column has to hold more words than a short one would.",
+					"badge": "",
+					"monthlyPrice": "$12,400",
+					"monthlyNote": "per month, billed monthly in advance, plus taxes",
+					"annualPrice": "$124,000",
+					"annualNote": "per year, billed once in advance, plus taxes",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "A feature with a long description that wraps onto a second line to show how the list holds"
+									}
+								],
+								[
+									{
+										"text": "Another feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss this plan",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				},
+				{
+					"id": "p2",
+					"name": "Recommended plan",
+					"description": "A shorter description.",
+					"badge": "Recommended",
+					"monthlyPrice": "$24,000",
+					"monthlyNote": "per month",
+					"annualPrice": "$240,000",
+					"annualNote": "per year",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "One feature"
+									}
+								],
+								[
+									{
+										"text": "Another feature"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Discuss this",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/enquire"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"split": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
 	}
 }
