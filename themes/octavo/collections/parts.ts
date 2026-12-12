@@ -39,13 +39,13 @@ export interface MetaCell {
  * A line of small facts on one baseline, each shown only while the entry has it, with no stray separators. A group of
  * cells (`[date, readingTime]`) stays together and wraps as one, so a line never leaves one fact alone under the rest.
  */
-export function metaLine(b: ContentBuilder, id: string, name: string, cells: Array<MetaCell | MetaCell[]>): string {
+export function metaLine(b: ContentBuilder, id: string, name: string, cells: Array<MetaCell | MetaCell[]>, onInk = false): string {
   const row = { layout: 'row', wrap: true, columnGap: tok('space.md'), rowGap: tok('space.2xs'), align: 'baseline' };
   const cell = (c: MetaCell) =>
     c.rich
       ? b.rich(c.id, { $entry: c.field }, { name: c.name, when: { $entry: c.field } })
       : b.text(c.id, 'span', { $entry: c.field }, { name: c.name, when: { $entry: c.field }, ...(c.datetime ? { datetime: { $entry: c.field } } : {}) });
-  return b.el(id, 'div', { name, collapseEmpty: true, styles: { base: { ...row, textStyle: tok('text.small'), color: tok('color.muted'), customCss: 'font-variant-numeric: tabular-nums' } } }, cells.map((c) =>
+  return b.el(id, 'div', { name, collapseEmpty: true, styles: { base: { ...row, textStyle: tok('text.small'), ...(onInk ? {} : { color: tok('color.muted') }), customCss: 'font-variant-numeric: tabular-nums' } } }, cells.map((c) =>
     Array.isArray(c) ? b.el(`${c[0].id}-group`, 'span', { name: c.map((x) => x.name).join(' and '), collapseEmpty: true, styles: { base: row } }, c.map(cell)) : cell(c)
   ));
 }
@@ -54,13 +54,6 @@ export interface HeaderOptions {
   /** The entry field shown above the headline as a kicker (a topic, an issue number). */
   kicker?: string;
   meta?: Array<MetaCell | MetaCell[]>;
-  /**
-   * A small square picture (an episode's artwork) set like a record sleeve beside the facts, under the deck, so the
-   * headline keeps the reading edge at every width. The header is complete without it.
-   */
-  sleeve?: string;
-  /** A credit line under the facts ("With" and the guests' links), shown only while the entry has them. */
-  credit?: { label: string; field: string };
 }
 
 /**
@@ -69,23 +62,7 @@ export interface HeaderOptions {
  * space, not on a second rule.
  */
 export function entryHeader(b: ContentBuilder, o: HeaderOptions = {}): string {
-  const facts = [
-    ...(o.meta?.length ? [metaLine(b, 'meta', 'Facts', o.meta)] : []),
-    ...(o.credit
-      ? [
-          b.el('credit', 'div', { name: 'Credit', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.xs'), align: 'baseline', textStyle: tok('text.small'), color: tok('color.muted') } } }, [
-            b.text('credit-label', 'span', o.credit.label, { name: 'Label', when: { $entry: o.credit.field } }),
-            b.rich('credit-names', { $entry: o.credit.field }, { name: 'Names', when: { $entry: o.credit.field }, styles: { color: tok('color.text') } })
-          ])
-        ]
-      : [])
-  ];
-  const factsBlock = o.sleeve
-    ? b.el('facts', 'div', { name: 'Facts and artwork', collapseEmpty: true, styles: { base: { layout: 'row', gap: tok('space.md'), align: 'center', paddingBlockStart: tok('space.sm'), borderBlockStart: tok('border.default') } } }, [
-        b.image('art', { $entry: o.sleeve }, { name: 'Artwork', when: { $entry: o.sleeve }, styles: { base: { width: '88px', radius: tok('radius.sm'), aspectRatio: '1 / 1', customCss: 'flex: 0 0 auto' }, phone: { width: '72px' } } }),
-        b.el('facts-text', 'div', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.2xs'), customCss: 'flex: 1 1 0; min-width: 0' } } }, facts)
-      ])
-    : b.el('facts', 'div', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.2xs'), paddingBlockStart: tok('space.sm'), borderBlockStart: tok('border.default') } } }, facts);
+  const factsBlock = b.el('facts', 'div', { name: 'Facts', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.2xs'), paddingBlockStart: tok('space.sm'), borderBlockStart: tok('border.default') } } }, o.meta?.length ? [metaLine(b, 'meta', 'Facts', o.meta)] : []);
   return b.el('header', 'header', { name: 'Header', styles: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
     b.el('header-column', 'div', { name: 'Header column', styles: { base: measure({ gap: tok('space.sm') }) } }, [
       ...(o.kicker ? [b.text('kicker', 'p', { $entry: o.kicker }, { name: 'Kicker', when: { $entry: o.kicker }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } })] : []),
@@ -93,6 +70,95 @@ export function entryHeader(b: ContentBuilder, o: HeaderOptions = {}): string {
       b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Deck', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), customCss: 'text-wrap: pretty; margin-block-end: var(--so-space-xs)' } }),
       factsBlock
     ])
+  ]);
+}
+
+/** The theme's cover fields, each with the ink that is read on it. */
+export type CoverInk = 'cover' | 'cover-2' | 'cover-3';
+export const onInk = (ink: CoverInk) => ({ background: tok(`color.${ink}`), color: tok(`color.on-${ink}`) });
+
+/** The page's start and end edges for words on a band that itself runs to the window's edges. */
+const EDGE = 'max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))';
+
+/**
+ * The start edge for words whose picture stands before them, shown only while the entry has none: beside a picture the
+ * words keep `space.xl` from it, and with no picture they start where the page's other words do.
+ */
+export function startEdge(b: ContentBuilder): string {
+  return b.el('start-edge', 'div', {
+    name: 'Page edge',
+    unless: { $entry: 'featuredImage' },
+    styles: { base: { customCss: `flex: 0 0 0; margin-inline-end: calc(${EDGE} - var(--so-space-xl))` }, phone: { customCss: 'flex: 0 0 0; margin-inline-end: 0' } }
+  }, []);
+}
+
+export interface OpeningOptions {
+  ink: CoverInk;
+  /** Which side the picture fills. */
+  picture: 'start' | 'end';
+  /** The picture's shape while it stands alone above the words; beside them it takes the band's whole height. */
+  shape: string;
+  kicker?: string;
+  facts?: Array<MetaCell | MetaCell[]>;
+}
+
+/**
+ * Bars on one even beat, the taller ones rarer: layer by layer, each bar's beat, height and offset. Beats that share no
+ * factor keep the row from repeating within a page's width.
+ */
+const WAVE_BARS: Array<[beat: number, height: number, offset: number]> = [[1, 9, 0], [2, 20, 0], [3, 34, 1], [5, 48, 2], [7, 62, 3], [11, 78, 4], [13, 90, 9], [17, 100, 6]];
+/** A row of bars drawn as a voice's waveform: an ornament for a show's episodes. Nothing plays. */
+export const WAVE = [
+  'height: clamp(4rem, 9vw, 8rem)',
+  `background-image: ${WAVE_BARS.map(() => 'linear-gradient(90deg,currentColor 3px,#0000 0)').join(',')}`,
+  `background-size: ${WAVE_BARS.map(([beat, height]) => `${beat * 8}px ${height}%`).join(', ')}`,
+  `background-position: ${WAVE_BARS.map(([, , offset]) => `${offset * 8}px 50%`).join(', ')}`,
+  'background-repeat: repeat-x'
+].join('; ');
+
+/**
+ * An opening printed as a cover: the entry's picture fills one side of the page, edge to edge, and the headline, the
+ * deck and the facts stand on a field of cover ink beside it, or under it where there is no room for both. An entry
+ * with no picture opens on the field alone. Links stay out of it (they sit in the text below), so every word on the
+ * field is the field's own ink.
+ */
+export function coverOpening(b: ContentBuilder, o: OpeningOptions): string {
+  const start = o.picture === 'start';
+  const picture = b.image('art', { $entry: 'featuredImage' }, {
+    name: 'Picture',
+    when: { $entry: 'featuredImage' },
+    styles: { base: { aspectRatio: o.shape, customCss: 'flex: 1.5 1 min(100%, 36rem); min-width: 0; max-width: 100%; height: auto; object-fit: cover' }, phone: { customCss: 'flex: 1 1 100%; min-width: 0; max-width: 100%; height: auto; min-height: 0; object-fit: cover' } }
+  });
+  const words = b.el('header-column', 'div', {
+    name: 'Headline',
+    styles: {
+      base: {
+        layout: 'stack',
+        gap: tok('space.sm'),
+        justify: 'end',
+        paddingBlock: tok('space.2xl'),
+        customCss: `flex: 1 1 min(100%, 26rem); min-width: 0; padding-inline: ${start ? `var(--so-space-xl) ${EDGE}` : `${EDGE} var(--so-space-xl)`}`
+      },
+      phone: { paddingBlock: tok('space.lg'), customCss: 'flex: 1 1 100%; min-width: 0; padding-inline: var(--so-container-gutter)' }
+    }
+  }, [
+    ...(o.kicker ? [b.text('kicker', 'p', { $entry: o.kicker }, { name: 'Kicker', when: { $entry: o.kicker }, styles: { textStyle: tok('text.eyebrow') } })] : []),
+    b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.display'), customCss: 'text-wrap: balance; max-width: 16em' } }),
+    b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Deck', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), customCss: 'text-wrap: pretty; max-width: 34em' } }),
+    ...(o.facts?.length ? [b.el('facts', 'div', { name: 'Facts', collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.sm') } } }, [metaLine(b, 'meta', 'Facts', o.facts, true)])] : [])
+  ]);
+  return b.el('header', 'header', { name: 'Opening', styles: { base: { layout: 'row', wrap: true, align: 'stretch', gap: 0, marginBlockEnd: tok('space.2xl'), ...onInk(o.ink) } } }, start ? [picture, startEdge(b), words] : [words, picture]);
+}
+
+/** Who made the entry, on the reading measure under an opening, shown only while the entry names someone. */
+export function credits(b: ContentBuilder, rows: Array<{ id: string; label: string; field: string }>): string {
+  return b.el('credits-band', 'div', { name: 'Credits', collapseEmpty: true, styles: { base: { paddingBlockEnd: tok('space.lg'), paddingInline: tok('container.gutter') } } }, [
+    b.el('credits', 'div', { name: 'Credits', collapseEmpty: true, styles: { base: measure({ layout: 'row', wrap: true, columnGap: tok('space.lg'), rowGap: tok('space.2xs'), align: 'baseline' }) } }, rows.map((r) =>
+      b.el(`${r.id}-credit`, 'div', { name: r.label, collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.xs'), align: 'baseline', textStyle: tok('text.h4') } } }, [
+        b.text(`${r.id}-credit-label`, 'span', r.label, { name: 'Label', when: { $entry: r.field }, styles: { color: tok('color.muted') } }),
+        b.rich(`${r.id}-names`, { $entry: r.field }, { name: 'Names', when: { $entry: r.field } })
+      ])
+    ))
   ]);
 }
 
@@ -164,6 +230,34 @@ export function reading(b: ContentBuilder, o: ReadingOptions = {}): string {
 }
 
 /**
+ * What a person is known for saying, across the page: their note, then a sentence of theirs at the display size. The
+ * column is an aside, which is what base.css.ts sets that sentence by; like any note it takes no end mark.
+ */
+export function saying(b: ContentBuilder): string {
+  return b.el('content', 'div', { name: 'Content', collapseEmpty: true, styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+    b.el('column', 'aside', { name: 'In their words', collapseEmpty: true, styles: { base: wide() } }, [
+      b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } })
+    ])
+  ]);
+}
+
+/**
+ * The text of a page of prose, larger than an article's on the same measure, its date and topic under it. A section within a
+ * section is what base.css.ts indents the paragraphs by.
+ */
+export function prose(b: ContentBuilder): string {
+  return b.el('content', 'section', { name: 'Content', collapseEmpty: true, styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+    b.el('column', 'section', { name: 'Page', collapseEmpty: true, styles: { base: measure({ gap: tok('space.xl') }) } }, [
+      b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } }),
+      metaLine(b, 'meta', 'Date and topic', [
+        { id: 'date', field: 'publishedAt', name: 'Date', datetime: true },
+        { id: 'topic', field: 'categories.links', name: 'Topic', rich: true }
+      ])
+    ])
+  ]);
+}
+
+/**
  * The signup a newsletter edition earns: after the reader has read the sample, never inside it. Not connected to a
  * form service until the owner connects one, and it says so rather than claiming success.
  */
@@ -175,7 +269,7 @@ export function editionSignup(b: ContentBuilder): string {
     lead: 'New editions by email, on the day they are published.',
     endpoint: '',
     accessKey: ''
-  });
+  }, { variant: { frame: 'band' } });
   return b.el('signup-band', 'div', { name: 'Signup', styles: { base: { paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
     b.el('signup-column', 'div', { name: 'Signup column', styles: { base: measure() } }, [signup])
   ]);
@@ -185,11 +279,11 @@ export function editionSignup(b: ContentBuilder): string {
  * More from the same collection, never the entry itself (the Builder's feed leaves it out on an entry's own page)
  * nor the two entries the previous and next links already offer: it asks for five and shows three of the rest.
  */
-export function related(b: ContentBuilder, heading: string, layout: 'rows' | 'ledger' | 'grid' = 'rows', count = 3, showAuthor = true, thumbnail: 'landscape' | 'square' = 'landscape'): string {
+export function related(b: ContentBuilder, heading: string, layout: 'rows' | 'ledger' | 'grid' = 'rows', count = 3, showAuthor = true, thumbnail: 'landscape' | 'square' = 'landscape', numbers = false): string {
   return b.place(
     'blog.posts',
     { heading, eyebrow: '', count: count + 2, limit: count, leaveOut: { $entry: 'prevEntry' }, leaveOutAlso: { $entry: 'nextEntry' }, hideWhenEmpty: true, collection: '', showAuthor },
-    { id: 'related', variant: { layout, tone: 'muted', ...(thumbnail === 'square' ? { thumbnail } : {}) } }
+    { id: 'related', variant: { layout, tone: 'muted', ...(thumbnail === 'square' ? { thumbnail } : {}), ...(numbers ? { numbers: 'title' } : {}) } }
   );
 }
 
@@ -204,19 +298,20 @@ export const SCHEDULED: [string, string] = ['Later', 'Earlier'];
 /**
  * Previous and next entries, closing the reading measure before the related band: two cells hung from a hairline,
  * each one link holding its direction and the entry's title in heading type, so the link names where it goes. A lone
- * link keeps the start edge. `inline` places it inside a layout's own text column, at that column's width.
+ * link keeps the start edge. `inline` places it inside a layout's own text column, at that column's width; `stacked` gives each link the
+ * whole measure, for stories whose headlines run long.
  */
-export function neighbours(b: ContentBuilder, place: 'reading' | 'inline' = 'reading', labels: [string, string] = ['Previous', 'Next']): string {
+export function neighbours(b: ContentBuilder, place: 'reading' | 'inline' | 'stacked' = 'reading', labels: [string, string] = ['Previous', 'Next']): string {
   const span = place === 'inline' ? (extra: Record<string, unknown>) => ({ layout: 'row', width: 'fill', ...extra }) : measure;
   const band: StyleProps = place === 'inline' ? { paddingBlockStart: tok('space.lg') } : { paddingBlockStart: 0, paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') };
   const cell = (id: string, field: 'prevEntry' | 'nextEntry', label: string) =>
-    b.el(id, 'div', { name: label, link: { $entry: field }, interactionGroup: true, when: { $entry: field }, styles: { base: { layout: 'stack', gap: tok('space.2xs'), paddingBlock: tok('space.sm'), borderBlockStart: tok('border.default'), color: tok('color.text'), customCss: 'flex: 1 1 14rem; min-width: 0; min-height: 44px' } } }, [
+    b.el(id, 'div', { name: label, link: { $entry: field }, interactionGroup: true, when: { $entry: field }, styles: { base: { layout: 'stack', gap: tok('space.2xs'), paddingBlock: tok('space.sm'), borderBlockStart: tok('border.default'), color: tok('color.text'), customCss: `flex: 1 1 ${place === 'stacked' ? '100%' : '14rem'}; min-width: 0; min-height: 44px` } } }, [
       b.text(`${id}-label`, 'span', label, { name: 'Direction', styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
       b.text(`${id}-title`, 'span', { $entry: `${field}.title` }, {
         name: 'Title',
         styles: {
           base: { textStyle: tok('text.h4'), customCss: 'text-wrap: pretty; text-decoration-line: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; text-decoration-thickness: 1px; transition: text-decoration-color 150ms' },
-          'base:groupHover': { customCss: 'text-decoration-color: currentColor' }
+          'base:groupHover': { textDecorationColor: 'currentColor' }
         }
       })
     ]);

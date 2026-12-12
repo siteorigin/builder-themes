@@ -2,7 +2,7 @@
 	"componentId": "contact.details",
 	"contractVersion": 1,
 	"name": "Contact details",
-	"description": "A ruled list of the ways to get in touch: an icon, a label and a value for each (the value a link where it has one), under an optional heading, a line of copy and an action.",
+	"description": "A ruled list of the ways to get in touch: an icon, a label and a value for each (the value a link where it has one), under an optional heading, a line of copy and an action. Invitation opens a page that is mostly a welcome to write: the heading set large, beside a picture of whoever answers when there is one, and each address under it. Departments gives each way in a block of its own beside a large heading.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -157,6 +157,16 @@
 				"target": ""
 			},
 			"group": "Action"
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Picture",
+			"description": "Shown only in the Invitation layout: whoever answers, or where they write, filling the start of the section from edge to edge. Complete with no picture."
 		}
 	},
 	"copyFields": [
@@ -165,7 +175,8 @@
 		"lead",
 		"actionLabel",
 		"items.label",
-		"items.value"
+		"items.value",
+		"image"
 	],
 	"outline": {
 		"root": {
@@ -314,12 +325,71 @@
 							"label": "Wide introduction"
 						}
 					]
+				},
+				"desksIntroShare": {
+					"css": "--contact-desks-split",
+					"kind": "number",
+					"label": "Departments heading width",
+					"description": "In the departments layout, how many of twelve columns the introduction takes beside the departments.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide departments"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide introduction"
+						}
+					]
+				},
+				"picturePercent": {
+					"css": "--contact-picture-percent",
+					"kind": "number",
+					"label": "Picture width (%)",
+					"description": "In the invitation layout, how much of the page’s width the picture takes beside the words, from tablet up.",
+					"min": 32,
+					"max": 50,
+					"step": 1,
+					"default": 42,
+					"presets": [
+						{
+							"value": 36,
+							"label": "Narrow picture"
+						},
+						{
+							"value": 42,
+							"label": "Standard"
+						},
+						{
+							"value": 48,
+							"label": "Wide picture"
+						}
+					]
 				}
 			}
 		},
 		"content": {
 			"nodeId": "content",
 			"label": "Introduction",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"desksContent": {
+			"nodeId": "desksContent",
+			"label": "Departments introduction",
 			"styleControls": [
 				"gap"
 			]
@@ -394,6 +464,14 @@
 				"background"
 			],
 			"list": "items"
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Picture",
+			"styleControls": [
+				"objectFit",
+				"objectPosition"
+			]
 		}
 	},
 	"handles": [
@@ -404,6 +482,18 @@
 			"variable": "introShare",
 			"between": [
 				"content",
+				"list"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Departments introduction and list",
+			"part": "container",
+			"variable": "desksIntroShare",
+			"between": [
+				"desksContent",
 				"list"
 			],
 			"of": 12,
@@ -424,6 +514,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "list",
+			"options": {
+				"list": {
+					"label": "Ruled list"
+				},
+				"statement": {
+					"label": "Invitation"
+				},
+				"desks": {
+					"label": "Departments"
 				}
 			}
 		}

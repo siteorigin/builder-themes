@@ -91,6 +91,33 @@
 		--intro-quiet: var(--so-color-accent);
 	}
 
+	/* A cover ink: the page opens on a printed field, its title set large and low in it, as a section opener is. */
+	.intro:where(.intro--tone-cover) {
+		--intro-field: var(--so-color-cover, var(--so-color-brand));
+		--intro-on-field: var(--so-color-on-cover, var(--so-color-on-brand));
+	}
+	.intro:where(.intro--tone-cover-2) {
+		--intro-field: var(--so-color-cover-2, var(--so-color-inverse));
+		--intro-on-field: var(--so-color-on-cover-2, var(--so-color-on-inverse));
+	}
+	.intro:where(.intro--tone-cover-3) {
+		--intro-field: var(--so-color-cover-3, var(--so-color-accent));
+		--intro-on-field: var(--so-color-on-cover-3, var(--so-color-inverse));
+	}
+	.intro:where(.intro--tone-cover, .intro--tone-cover-2, .intro--tone-cover-3) {
+		background-color: var(--intro-field);
+		color: var(--intro-on-field);
+		--so-surface-ink: var(--intro-on-field);
+		--so-surface-ink-text: var(--intro-field);
+		--so-surface-ink-hover: color-mix(in srgb, var(--intro-on-field) 86%, var(--intro-field));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--intro-quiet: currentColor;
+	}
+	.intro:where(.intro--tone-cover, .intro--tone-cover-2, .intro--tone-cover-3) {
+		padding-block: var(--so-space-section) var(--so-space-xl);
+	}
+
 	.intro__inner {
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -178,6 +205,18 @@
 		text-transform: var(--so-text-h1-transform);
 		text-wrap: balance;
 		overflow-wrap: anywhere;
+	}
+
+	:where(.intro--tone-cover, .intro--tone-cover-2, .intro--tone-cover-3) :is(.intro__eyebrow, .intro__current) {
+		color: inherit;
+	}
+	:where(.intro--tone-cover, .intro--tone-cover-2, .intro--tone-cover-3) .intro__heading {
+		max-width: 14em;
+		font-size: calc(var(--so-text-h1-size) * 1.3);
+		line-height: 1;
+	}
+	:where(.intro--tone-cover, .intro--tone-cover-2, .intro--tone-cover-3) .intro__content {
+		max-width: none;
 	}
 
 	/* The deck: serif, a size above reading text, held to a reading measure. */

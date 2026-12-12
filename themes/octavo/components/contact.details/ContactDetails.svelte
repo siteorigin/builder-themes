@@ -3,10 +3,13 @@
 	 * Contact details, Octavo's way. The move: a dense ruled list with a strong first column. Each way to get in touch
 	 * is a row held by hairlines under one strong rule: a small icon and a muted label at the start, the value (a link
 	 * where it has one) beside it. On a wide section the heading and its line sit in a rail beside the list; narrower,
-	 * the list runs beneath, and on a phone each value sits under its label.
+	 * the list runs beneath, and on a phone each value sits under its label. Two more layouts drop the rules: Invitation
+	 * sets the heading very large, beside a picture of whoever answers, with the addresses under it at a reading size;
+	 * Departments gives each its own tinted block.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
+	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
@@ -15,26 +18,33 @@
 		headingLevel = 'h2',
 		lead = 'Email is quickest, and every message is read.',
 		items,
+		image = { assetId: null, alt: '' },
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
+		variant_layout = 'list',
 		so_text,
 		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
-		class: className = ''
+		class: className = '',
+		so_eager = false
 	} = $props();
+
+	// Only an invitation has room for a picture.
+	const pictured = $derived(variant_layout === 'statement' && has(image));
 </script>
 
 <section
-	class={['contact', 'so-section', `contact--tone-${variant_tone}`, so_o?.root, className]}
+	class={['contact', 'so-section', `contact--tone-${variant_tone}`, `contact--layout-${variant_layout}`, pictured && 'contact--pictured', headingLevel === 'h1' && 'contact--page', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['contact__inner', (has(eyebrow) || has(heading) || has(lead) || has(actionLabel)) && 'contact__inner--rail', so_o?.container]}>
+	<div class={['contact__inner', (has(eyebrow) || has(heading) || has(lead) || has(actionLabel)) && variant_layout !== 'statement' && 'contact__inner--rail', so_o?.container]}>
+		{#if pictured}<SoImage {image} eager={so_eager} sizes="(min-width: 44rem) 42vw, 100vw" class={['contact__image', so_o?.image]} />{/if}
 		{#if has(eyebrow) || has(heading) || has(lead) || has(actionLabel)}
-			<div class={['contact__content', so_o?.content]}>
+			<div class={['contact__content', variant_layout === 'desks' ? so_o?.desksContent : so_o?.content]}>
 				{#if has(eyebrow) || has(heading) || has(lead)}
 					<div class={['contact__intro', so_o?.intro]}>
 						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="contact__eyebrow">{eyebrow}</p>{/if}
@@ -82,6 +92,8 @@
 	}
 	.contact__inner {
 		--contact-split: 3;
+		--contact-desks-split: 5;
+		--contact-picture-percent: 42;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -236,6 +248,168 @@
 		}
 		.contact__list {
 			grid-column: calc(var(--contact-rail) + 1) / -1;
+		}
+	}
+
+	/*
+	 * Invitation and Departments open a page: no rules and no icons, the heading at the display size. Departments'
+	 * heading has a share of its own, wider than the rail's, for the larger words.
+	 */
+	@container (min-width: 56rem) {
+		.contact__inner:where(.contact--layout-desks .contact__inner--rail) {
+			--contact-rail: round(max(1, min(var(--contact-columns) - 1, var(--contact-columns) * var(--contact-desks-split) / 12)), 1);
+		}
+	}
+	:where(.contact--layout-statement, .contact--layout-desks) .contact__content {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.contact--layout-statement) .contact__intro {
+		max-width: 46rem;
+	}
+	:where(.contact--layout-statement, .contact--layout-desks) .contact__heading {
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1), 11cqi);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+		text-wrap: balance;
+	}
+	:where(.contact--layout-statement, .contact--layout-desks) .contact__lead {
+		color: inherit;
+	}
+	:where(.contact--layout-statement, .contact--layout-desks) .contact__icon {
+		display: none;
+	}
+	:where(.contact--layout-statement, .contact--layout-desks) .contact__list {
+		gap: var(--so-space-lg);
+		border-block-start: 0;
+	}
+	:where(.contact--layout-statement, .contact--layout-desks) .contact__method {
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		padding-block: 0;
+		border-block-end: 0;
+	}
+	:where(.contact--layout-statement, .contact--layout-desks) .contact__label {
+		grid-column: 1;
+	}
+	:where(:is(.contact--layout-statement, .contact--layout-desks) .contact__method) :global(.contact__value) {
+		grid-column: 1;
+	}
+	:where(.contact--layout-statement) .contact__label {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		color: inherit;
+	}
+	/* Each address reads as a line of the letter's heading, a good step under the invitation itself. */
+	:where(.contact--layout-statement .contact__method) :global(.contact__value) {
+		padding-block: 0;
+		font-family: var(--so-text-h2-family);
+		font-size: min(var(--so-text-h2-size), 6cqi);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	:where(.contact--layout-statement .contact__method) :global(a.contact__value) {
+		text-decoration-thickness: max(1px, 0.04em);
+		text-underline-offset: 0.18em;
+	}
+	/* As the page's own opening the invitation is as large as its column allows. */
+	:where(.contact--layout-statement.contact--page) .contact__heading {
+		font-size: min(calc(var(--so-text-display-size) * 1.9), 17cqi);
+		line-height: 0.95;
+	}
+	:where(.contact--layout-statement.contact--page) .contact__intro {
+		gap: var(--so-space-md);
+	}
+	.contact:where(.contact--pictured) {
+		position: relative;
+	}
+	/* Beside whoever answers, the welcome is what is read first, and the addresses are small print under it. */
+	:where(.contact--pictured) .contact__lead {
+		font-size: calc((var(--so-text-lead-size) + var(--so-text-h2-size)) / 2);
+		text-wrap: pretty;
+	}
+	.contact__list:where(.contact--pictured .contact__list) {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+		gap: var(--so-space-md) var(--so-space-lg);
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid currentColor;
+	}
+	:where(.contact--pictured) .contact__label {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+	:where(.contact--pictured .contact__method) :global(.contact__value) {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: normal;
+	}
+	/* The picture runs to the section's edges: over the words on a phone, and down its whole start side from a tablet up. */
+	:where(.contact--pictured) :global(.contact__image) {
+		display: block;
+		inline-size: calc(100% + 2 * var(--so-container-gutter));
+		max-inline-size: none;
+		margin-block: calc(-1 * var(--so-space-section)) calc(var(--so-space-lg) - var(--so-space-xl));
+		margin-inline: calc(-1 * var(--so-container-gutter));
+		aspect-ratio: 5 / 6;
+		object-fit: cover;
+		object-position: 50% 50%;
+	}
+	/* Departments: a tinted block for each, its name as the headline and the way in at its foot. */
+	.contact__list:where(.contact--layout-desks .contact__list) {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+		gap: var(--so-space-sm);
+	}
+	.contact__method:where(.contact--layout-desks .contact__method) {
+		align-content: start;
+		row-gap: var(--so-space-2xs);
+		padding: var(--so-space-md);
+		background-color: color-mix(in srgb, currentColor 7%, transparent);
+	}
+	:where(.contact--layout-desks) .contact__label {
+		font-family: var(--so-text-h2-family);
+		font-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		color: inherit;
+	}
+	:where(.contact--layout-desks .contact__method) :global(.contact__value) {
+		font-size: min(var(--so-text-body-size), 4.4cqi);
+	}
+	@container (min-width: 56rem) {
+		.contact__inner:where(.contact--layout-statement .contact__inner) {
+			gap: var(--so-space-xl);
+		}
+		.contact__list:where(.contact--layout-statement:not(.contact--pictured) .contact__list) {
+			grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr));
+		}
+	}
+	@container (min-width: 40rem) {
+		:where(.contact--pictured) :global(.contact__image) {
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: 0;
+			inline-size: calc(var(--contact-picture-percent) * 1%);
+			block-size: 100%;
+			margin: 0;
+			aspect-ratio: auto;
+		}
+		/* The words keep the page's own end edge and start clear of the picture, however wide the page is. */
+		.contact__inner:where(.contact--pictured .contact__inner) {
+			justify-content: center;
+			min-block-size: 34rem;
+			padding-inline-start: calc(var(--contact-picture-percent) / 100 * (100cqi + 2 * var(--so-container-gutter)) + var(--so-space-xl) - var(--so-container-gutter) - max(0px, (100cqi - var(--so-container-content)) / 2));
+		}
+		:where(.contact--pictured.contact--page) .contact__heading {
+			font-size: min(calc(var(--so-text-display-size) * 1.9), 9.4cqi);
 		}
 	}
 </style>

@@ -216,5 +216,291 @@
 			"tag": "",
 			"count": 3
 		}
+	},
+	"feature-labelled": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"count": 3,
+			"leadLabel": "Latest episode",
+			"railLabel": "Earlier episodes",
+			"showAuthor": false,
+			"showReadMore": true,
+			"readMoreLabel": "Read the episode notes"
+		},
+		"variants": {
+			"layout": "feature",
+			"side": "end",
+			"thumbnail": "square"
+		}
+	},
+	"books-pair": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Also by the author",
+			"columns": "2",
+			"count": 2,
+			"showAuthor": false
+		},
+		"variants": {
+			"layout": "grid",
+			"thumbnail": "portrait"
+		}
+	},
+	"feature-under-numbered": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"count": 3,
+			"leadLabel": "Latest episode",
+			"railLabel": "Earlier episodes",
+			"showAuthor": false,
+			"showReadMore": true,
+			"readMoreLabel": "Read the episode notes"
+		},
+		"variants": {
+			"layout": "feature",
+			"side": "end",
+			"thumbnail": "landscape",
+			"rail": "under",
+			"numbers": "title"
+		}
+	},
+	"rows-numbered": {
+		"props": {
+			"heading": "Earlier episodes",
+			"count": 5,
+			"showAuthor": false
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "muted",
+			"thumbnail": "square",
+			"numbers": "title"
+		}
+	},
+	"ledger-numbered-page": {
+		"props": {
+			"eyebrow": "Useful on Fridays",
+			"heading": "Every edition",
+			"count": 9,
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "ledger",
+			"numbers": "title"
+		}
+	},
+	"text-numbered": {
+		"props": {
+			"count": 9
+		},
+		"variants": {
+			"layout": "text",
+			"numbers": "title"
+		}
+	},
+	"books-three": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Also by the author",
+			"columns": "3",
+			"count": 3,
+			"showAuthor": false
+		},
+		"variants": {
+			"layout": "grid",
+			"thumbnail": "portrait"
+		}
+	},
+	"heading-narrow": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"count": 4
+		},
+		"variants": {
+			"layout": "rows"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 2
+				}
+			}
+		}
+	},
+	"heading-wide": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should.",
+			"count": 4
+		},
+		"variants": {
+			"layout": "rows"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"lead-story-narrow": {
+		"props": {
+			"count": 9
+		},
+		"variants": {
+			"layout": "lead"
+		},
+		"overrides": {
+			"stories": {
+				"base": {
+					"var:featuredShare": 6
+				}
+			}
+		}
+	},
+	"lead-opening-end-narrow": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"count": 6
+		},
+		"variants": {
+			"layout": "lead",
+			"side": "end"
+		},
+		"overrides": {
+			"stories": {
+				"base": {
+					"var:featuredShare": 6
+				}
+			}
+		}
+	},
+	"feature-picture-narrow": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"count": 4
+		},
+		"variants": {
+			"layout": "feature"
+		},
+		"overrides": {
+			"stories": {
+				"base": {
+					"var:pictureShare": 5
+				}
+			}
+		}
+	},
+	"feature-under-picture-narrow": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"count": 3,
+			"leadLabel": "Latest episode",
+			"railLabel": "Earlier episodes",
+			"showAuthor": false,
+			"showReadMore": true,
+			"readMoreLabel": "Read the episode notes"
+		},
+		"variants": {
+			"layout": "feature",
+			"side": "end",
+			"thumbnail": "landscape",
+			"rail": "under",
+			"numbers": "title"
+		},
+		"overrides": {
+			"stories": {
+				"base": {
+					"var:pictureShare": 5
+				}
+			}
+		}
+	},
+	"feature-cover-narrow": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"count": 3,
+			"leadLabel": "Latest episode",
+			"railLabel": "Earlier episodes",
+			"showAuthor": false,
+			"showReadMore": true,
+			"readMoreLabel": "Read the episode notes"
+		},
+		"variants": {
+			"layout": "feature",
+			"side": "end",
+			"thumbnail": "square"
+		},
+		"overrides": {
+			"stories": {
+				"base": {
+					"var:coverPictureShare": 4
+				}
+			}
+		}
+	},
+	"feature-cover-wide": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"count": 3,
+			"leadLabel": "Latest episode",
+			"railLabel": "Earlier episodes",
+			"showAuthor": false,
+			"showReadMore": true,
+			"readMoreLabel": "Read the episode notes"
+		},
+		"variants": {
+			"layout": "feature",
+			"side": "end",
+			"thumbnail": "square"
+		},
+		"overrides": {
+			"stories": {
+				"base": {
+					"var:coverPictureShare": 8
+				}
+			}
+		}
+	},
+	"feature-across-copy-narrow": {
+		"props": {
+			"count": 4
+		},
+		"variants": {
+			"layout": "feature",
+			"side": "across"
+		},
+		"overrides": {
+			"stories": {
+				"base": {
+					"var:featureCopyShare": 4
+				}
+			}
+		}
+	},
+	"feature-across-copy-wide": {
+		"props": {
+			"count": 4
+		},
+		"variants": {
+			"layout": "feature",
+			"side": "across"
+		},
+		"overrides": {
+			"stories": {
+				"base": {
+					"var:featureCopyShare": 8
+				}
+			}
+		}
 	}
 }

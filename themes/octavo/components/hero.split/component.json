@@ -266,7 +266,8 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap",
-				"align"
+				"align",
+				"minHeight"
 			],
 			"variables": {
 				"copyShare": {
@@ -304,7 +305,9 @@
 			"label": "Copy",
 			"styleControls": [
 				"gap",
-				"align"
+				"align",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"eyebrow": {
@@ -399,6 +402,14 @@
 				"shadow"
 			]
 		},
+		"coverMedia": {
+			"nodeId": "coverMedia",
+			"label": "Cover picture",
+			"styleControls": [
+				"objectFit",
+				"objectPosition"
+			]
+		},
 		"caption": {
 			"nodeId": "caption",
 			"label": "Caption",
@@ -436,6 +447,15 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"cover": {
+					"label": "Cover ink 1"
+				},
+				"cover-2": {
+					"label": "Cover ink 2"
+				},
+				"cover-3": {
+					"label": "Cover ink 3"
 				}
 			}
 		},

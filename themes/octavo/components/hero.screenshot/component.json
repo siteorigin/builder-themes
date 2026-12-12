@@ -406,7 +406,8 @@
 			"label": "Screenshot",
 			"styleControls": [
 				"width",
-				"maxWidth"
+				"maxWidth",
+				"rowGap"
 			]
 		},
 		"frame": {
@@ -417,6 +418,14 @@
 				"shadow",
 				"border",
 				"background"
+			]
+		},
+		"frameTitle": {
+			"nodeId": "frameTitle",
+			"label": "Window title",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"media": {

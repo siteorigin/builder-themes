@@ -243,5 +243,74 @@
       }
     ]
   },
-  "empty": {}
+  "empty": {},
+  "tone-cover-content": {
+    "variants": {
+      "tone": "cover"
+    },
+    "slots": {
+      "content": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "What the bus shelter taught the town"
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+        },
+        {
+          "component": "block.callout"
+        }
+      ]
+    },
+    "props": {}
+  },
+  "tone-cover-2-content": {
+    "variants": {
+      "tone": "cover-2"
+    },
+    "slots": {
+      "content": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "What the bus shelter taught the town"
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+        },
+        {
+          "component": "block.callout"
+        }
+      ]
+    },
+    "props": {}
+  },
+  "tone-cover-3-content": {
+    "variants": {
+      "tone": "cover-3"
+    },
+    "slots": {
+      "content": [
+        {
+          "kind": "text",
+          "tag": "h2",
+          "text": "What the bus shelter taught the town"
+        },
+        {
+          "kind": "text",
+          "tag": "p",
+          "text": "The shelter on Mill Road was built in a hurry, from a catalogue, with a bench that slopes forward and a panel for a timetable nobody updated. For eleven years it did very little. Then someone waiting for the 14 wrote the name of the street on the blank panel in chalk."
+        },
+        {
+          "component": "block.callout"
+        }
+      ]
+    },
+    "props": {}
+  }
 }

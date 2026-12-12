@@ -257,6 +257,16 @@
 			grid-column: 1 / span 2;
 			grid-row: 1 / span 2;
 		}
+		/* The picture takes all the height the words leave, so the large cell is full whatever stands beside it. */
+		:where(.bento__featured:has(:global(.bento__featured-image))) .bento__body {
+			flex: none;
+		}
+		:where(.bento__featured) :global(.bento__featured-image) {
+			flex: 1 1 auto;
+			block-size: 0;
+			min-block-size: 24rem;
+			aspect-ratio: auto;
+		}
 		/* With no picture the featured note is a wide cell of one row, so it never holds an empty panel under its words. */
 		.bento__featured:where(:not(:has(:global(.bento__featured-image)))) {
 			grid-row: 1;

@@ -1,11 +1,15 @@
 <script>
 	/**
-	 * Posts: the editorial hierarchy that shows several stories at once. The strong move is the Lead layout, a
-	 * broadsheet group: one dominant story set at the display size, two supporting stories under it and a narrow,
-	 * ruled "latest" rail of compact rows beside them, in reading order (lead, supporting, rail). The other layouts are
-	 * the same stories at other densities and all hang from 1px rules, so each one is complete with no picture: Rows
-	 * (kicker, title, deck, byline and date, with a small thumbnail at the end when there is one), Ledger (the date at
-	 * the start, for an archive), Grid (3:2 covers) and Text (headlines only).
+	 * Posts: one large story and a working rail beside it. The strong move is the Lead layout, a magazine cover made of
+	 * HTML: the illustration runs off the page's edge, the headline stands on a flat panel of cover ink printed straight
+	 * under it, and a narrow rail of compact stories fills the column beside them, two supporting stories below. Feature
+	 * keeps the same two levels with every other story in the rail, and no panel: a topic's section on a front page, or,
+	 * with square art, an opening whose picture fills one side of the screen. Either way the large story can stand at the
+	 * start or the end. With a heading over it the group stays inside the page's columns; without one it is the page's
+	 * opening and bleeds. The other layouts are the same stories at other densities and all hang from 1px rules, so each
+	 * one is complete with no picture: Rows (kicker, title, deck, byline and date, with a thumbnail when there is one: a
+	 * landscape, a square, or a book's upright cover at the start), Ledger (the date at the start, for an archive), Grid
+	 * (3:2 covers) and Text (headlines only).
 	 *
 	 * The Builder fills `items` from the collection, category, tag and count chosen; the component draws what an entry
 	 * has and nothing it lacks (no empty wrappers, no stray separators). The whole card is the title's link: the title
@@ -22,6 +26,7 @@
 		headingLevel = 'h2',
 		lead = '',
 		railLabel = 'Latest',
+		leadLabel = '',
 		collection = '',
 		category = '',
 		tag = '',
@@ -45,6 +50,10 @@
 		variant_tone = 'default',
 		variant_layout = 'rows',
 		variant_thumbnail = 'landscape',
+		variant_cover = 'first',
+		variant_side = 'start',
+		variant_rail = 'beside',
+		variant_numbers = 'none',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -76,23 +85,53 @@
 	const itemHeading = $derived(`h${level}`);
 	const headingFor = (kind) => (kind === 'support' || kind === 'brief' ? `h${Math.min(level + 1, 6)}` : itemHeading);
 
-	// The Lead layout's three parts: the lead story, up to two supporting stories, and the rest as the rail.
-	const isLead = $derived(variant_layout === 'lead');
+	// The group's parts: the large story, up to two supporting stories (Lead alone has them), and the rest as the rail.
+	const isLead = $derived(variant_layout === 'lead' || variant_layout === 'feature');
+	const supports = $derived(variant_layout === 'lead' ? 2 : 0);
 	const leadStory = $derived(isLead ? entries[0] : undefined);
-	const supporting = $derived(isLead ? entries.slice(1, 3) : []);
-	const rail = $derived(isLead ? entries.slice(3) : []);
+	const supporting = $derived(isLead ? entries.slice(1, 1 + supports) : []);
+	const rail = $derived(isLead ? entries.slice(1 + supports) : []);
 	// With a rail, the lead group is two thirds of the width; without one (three stories or fewer) it spans it all.
 	const railed = $derived(rail.length > 0);
+	const feature = $derived(variant_layout === 'feature');
 
 	const headed = $derived(has(eyebrow) || has(heading) || has(lead));
+	// A group with no heading of its own opens the page: its picture runs off the edge and its headline takes the ink.
+	const opener = $derived(isLead && !headed);
+	// Where the large picture is cut to the height of what stands beside it, rather than keeping a shape of its own.
+	const squareOpener = $derived(opener && feature && variant_thumbnail === 'square');
+	const cropped = $derived(railed && (feature ? variant_rail !== 'under' && !(headed && variant_side === 'across') : opener));
+	const inked = $derived(variant_layout === 'lead' && variant_cover !== 'none');
 	// Rows, Ledger and Text hang the heading in a rail beside the list from desktop up; Lead and Grid keep it above.
-	const hungHead = $derived(headed && ['rows', 'ledger', 'text'].includes(variant_layout));
+	// A list whose heading is the page's own title opens the page: the title runs across it at the display size.
+	const pageHead = $derived(headed && headingLevel === 'h1' && !['lead', 'feature'].includes(variant_layout));
+	const hungHead = $derived(headed && !pageHead && ['rows', 'ledger', 'text'].includes(variant_layout));
+
+	/**
+	 * A numbered series ("6. The notebook that outlived three apps"): the number a title starts with is set apart from
+	 * its words, so a list reads as an index. A title with no number keeps its words, and its place in the column.
+	 */
+	const NUMBERED = /^(?:(?:episode|ep|no)\.?\s*|#)?(\p{Nd}{1,4})\s*[.:·–—]\s+(?=\S)/iu;
+	const numbered = $derived(variant_numbers === 'title');
+	const numberOf = (item) => (numbered ? (NUMBERED.exec(item.title)?.[1] ?? '') : '');
+	const wordsOf = (item) => (numberOf(item) ? item.title.replace(NUMBERED, '') : item.title);
+	/** A drawing of a voice, the same every time for one title. It is an ornament: nothing plays. */
+	const waveform = (title) => {
+		let seed = 7;
+		for (const letter of String(title)) seed = (seed * 31 + letter.codePointAt(0)) % 2147483647;
+		return Array.from({ length: 72 }, (_, i) => {
+			seed = (seed * 48271) % 2147483647;
+			const swell = 0.35 + 0.65 * Math.abs(Math.sin(i / 5.3 + (seed % 7) / 9));
+			const half = Math.max(1.5, 19 * swell * (0.35 + 0.65 * (seed / 2147483647)));
+			return `M${i * 5 + 1.5} ${(20 - half).toFixed(1)}v${(half * 2).toFixed(1)}`;
+		}).join('');
+	};
 
 	// What each kind of card shows. A kind is where the story sits, not the layout: the Lead layout has three.
-	const PICTURED = ['lead', 'support', 'row', 'grid'];
+	const PICTURED = ['lead', 'support', 'brief', 'row', 'grid'];
 	const DECKED = ['lead', 'support', 'brief', 'row', 'ledger', 'grid'];
 	const TITLED = ['lead', 'support', 'brief', 'row', 'ledger', 'grid', 'text'];
-	const SIZES = { lead: '(min-width: 56rem) 64vw, 100vw', support: '(min-width: 56rem) 32vw, (min-width: 40rem) 50vw, 100vw', row: '30vw', grid: '(min-width: 56rem) 33vw, (min-width: 40rem) 50vw, 100vw' };
+	const SIZES = { brief: '96px', lead: '(min-width: 56rem) 68vw, 100vw', support: '(min-width: 56rem) 32vw, (min-width: 40rem) 50vw, 100vw', row: '30vw', grid: '(min-width: 56rem) 33vw, (min-width: 40rem) 50vw, 100vw' };
 	const dated = (item) => showDate && has(item.dateLabel);
 	// A section filtered to one topic names it in its heading, so its stories do not repeat it as a kicker each.
 	const kickered = (item) => showCategories && !has(category) && has(item.category);
@@ -123,23 +162,55 @@
 	{/if}
 {/snippet}
 
+{#snippet words(item, kind)}
+	{@const show = kinds(kind)}
+	{@const number = numberOf(item)}
+	{#if kind === 'lead' && has(leadLabel)}<p data-so-text={so_text?.('leadLabel')} class="posts__lead-label">{leadLabel}</p>{/if}
+	{#if show.kicker && kickered(item)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+	{#if numbered && kind === 'lead'}
+		<div class="posts__cue">
+			{#if number}<p class="posts__number">{number}</p>{/if}
+			<svg class={['posts__wave', so_o?.waveform]} viewBox="0 0 360 40" preserveAspectRatio="none" aria-hidden="true"><path d={waveform(item.title)} /></svg>
+		</div>
+	{/if}
+	<svelte:element this={headingFor(kind)} class="posts__headline">
+		<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{wordsOf(item)}</SoLink>
+	</svelte:element>
+	{#if kind === 'row'}{@render meta(item, kind)}{/if}
+	{#if show.deck && showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+	{#if kind !== 'ledger' && kind !== 'row'}{@render meta(item, kind)}{/if}
+	{#if show.more && showReadMore && has(readMoreLabel)}
+		<span aria-hidden="true" class={['posts__more', so_o?.cardReadMore]}>{readMoreLabel}</span>
+	{/if}
+{/snippet}
+
 {#snippet card(item, kind)}
 	{@const show = kinds(kind)}
 	{@const picture = show.picture && has(item.image)}
-	<article class={['posts__card', `posts__card--${kind}`, picture && 'posts__card--pictured', isLead && !railed && 'posts__card--open', so_o?.card]}>
+	{@const number = numberOf(item)}
+	<article class={['posts__card', `posts__card--${kind}`, numbered && kind !== 'lead' && kind !== 'support' && kind !== 'grid' && 'posts__card--numbered', picture && 'posts__card--pictured', isLead && !railed && 'posts__card--open', so_o?.card]}>
 		{#if kind === 'ledger'}{@render meta(item, kind)}{/if}
-		{#if picture}<SoImage image={item.image} sizes={SIZES[kind]} class={['posts__image', so_o?.cardImage]} />{/if}
+		{#if picture}<SoImage image={item.image} sizes={SIZES[kind]} class={['posts__image', so_o?.cardImage, kind === 'lead' && cropped && so_o?.openingImage]} />{/if}
+		{#if numbered && kind !== 'lead'}<p class="posts__number">{number}</p>{/if}
 		<div class={['posts__body', so_o?.cardBody]}>
-			{#if show.kicker && kickered(item)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-			<svelte:element this={headingFor(kind)} class="posts__headline">
-				<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink>
-			</svelte:element>
-			{#if kind === 'row'}{@render meta(item, kind)}{/if}
-			{#if show.deck && showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
-			{#if kind !== 'ledger' && kind !== 'row'}{@render meta(item, kind)}{/if}
-			{#if show.more && showReadMore && has(readMoreLabel)}
-				<span aria-hidden="true" class={['posts__more', so_o?.cardReadMore]}>{readMoreLabel}</span>
-			{/if}
+			{@render words(item, kind)}
+		</div>
+	</article>
+{/snippet}
+
+<!-- The Feature layout's large story: its picture and its words are each a column of the group, beside the others. -->
+{#snippet featured(item)}
+	{@const picture = has(item.image)}
+	<article class={['posts__card', 'posts__card--lead', picture && 'posts__card--pictured', !railed && 'posts__card--open']}>
+		{#if picture}
+			<SoImage
+				image={item.image}
+				sizes={SIZES.lead}
+				class={['posts__image', cropped && so_o?.cardImage, squareOpener ? so_o?.coverImage : so_o?.leadImage, !cropped && so_o?.cardImage]}
+			/>
+		{/if}
+		<div class={['posts__body', so_o?.cardBody, so_o?.leadText]}>
+			{@render words(item, 'lead')}
 		</div>
 	</article>
 {/snippet}
@@ -155,9 +226,15 @@
 		`posts--layout-${variant_layout}`,
 		`posts--thumbnail-${variant_thumbnail}`,
 		`posts--columns-${columns}`,
+		`posts--side-${variant_side}`,
+		variant_rail === 'under' && variant_layout === 'feature' && 'posts--under',
+		inked && `posts--cover-${variant_cover}`,
+		opener && 'posts--opener',
+		isLead && 'posts--group',
 		headed && 'posts--headed',
 		railed && 'posts--railed',
 		hungHead && 'posts--hung',
+		pageHead && 'posts--page',
 		so_o?.root,
 		className
 	]}
@@ -165,7 +242,7 @@
 >
 	<div class={['posts__inner', so_o?.container]}>
 		{#if headed}
-			<div class="posts__head">
+			<div class={['posts__head', so_o?.headingRail]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -175,17 +252,23 @@
 		{/if}
 		{#if entries.length > 0}
 			{#if isLead}
-				<div class="posts__stories">
-					<ul class={['posts__list', 'posts__list--grouped', supporting.length === 1 && 'posts__list--solo', so_o?.list]}>
-						<li class="posts__item posts__item--lead">{@render card(leadStory, 'lead')}</li>
-						{#each supporting as item (item.id)}
-							<li class="posts__item posts__item--support">{@render card(item, 'support')}</li>
-						{/each}
-					</ul>
+				<div class={['posts__stories', so_o?.stories]}>
+					{#if feature}
+						{@render featured(leadStory)}
+					{:else}
+						<div class={['posts__item', 'posts__item--lead', so_o?.leadArea]}>{@render card(leadStory, 'lead')}</div>
+					{/if}
+					{#if supporting.length > 0}
+						<ul class={['posts__list', 'posts__list--grouped', supporting.length === 1 && 'posts__list--solo', so_o?.list]}>
+							{#each supporting as item (item.id)}
+								<li class="posts__item posts__item--support">{@render card(item, 'support')}</li>
+							{/each}
+						</ul>
+					{/if}
 					{#if rail.length > 0}
-						<section class="posts__rail" aria-labelledby={has(railLabel) ? `${uid}-rail` : undefined}>
+						<section class={['posts__rail', so_o?.rail]} aria-labelledby={has(railLabel) ? `${uid}-rail` : undefined}>
 							{#if has(railLabel)}<p id="{uid}-rail" class="posts__rail-label">{railLabel}</p>{/if}
-							<ul class={['posts__list', 'posts__list--rail', so_o?.list]}>
+							<ul class={['posts__list', 'posts__list--rail', supporting.length > 0 ? so_o?.railList : so_o?.list]}>
 								{#each rail as item (item.id)}
 									<li class="posts__item">{@render card(item, 'brief')}</li>
 								{/each}
@@ -194,11 +277,13 @@
 					{/if}
 				</div>
 			{:else}
-				<ul class={['posts__list', so_o?.list]}>
-					{#each entries as item (item.id)}
-						<li class="posts__item">{@render card(item, variant_layout === 'rows' ? 'row' : variant_layout)}</li>
-					{/each}
-				</ul>
+				<div class={['posts__run', so_o?.storyList]}>
+					<ul class={['posts__list', so_o?.list]}>
+						{#each entries as item (item.id)}
+							<li class="posts__item">{@render card(item, variant_layout === 'rows' ? 'row' : variant_layout)}</li>
+						{/each}
+					</ul>
+				</div>
 			{/if}
 		{:else if has(emptyText)}
 			<!-- Nothing to list yet: a plain line in the list's place. A lead group with no heading of its own gives it the
@@ -227,7 +312,8 @@
 		align-content: center;
 		container: posts / inline-size;
 		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		--posts-gutter: var(--so-container-gutter);
+		padding-inline: var(--posts-gutter);
 	}
 	:where(.posts--tone-default, .posts--tone-muted) {
 		color: var(--so-color-text);
@@ -252,6 +338,8 @@
 	}
 
 	.posts__inner {
+		--posts-heading-split: 3;
+		--posts-thumbnail: 100;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-lg);
@@ -266,6 +354,7 @@
 		align-content: start;
 		padding-block-start: var(--so-space-sm);
 		border-block-start: 1px solid currentColor;
+		border-block-start-color: currentColor;
 	}
 	.posts__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -294,12 +383,6 @@
 		color: var(--posts-muted);
 	}
 
-	/* A lead group with no head above it opens on the strong rule itself. */
-	:where(.posts--layout-lead:not(.posts--headed)) .posts__stories {
-		padding-block-start: var(--so-space-sm);
-		border-block-start: 1px solid currentColor;
-	}
-
 	/* The stories. */
 	.posts__list {
 		display: grid;
@@ -307,7 +390,8 @@
 		column-gap: var(--so-space-xl);
 		row-gap: var(--so-space-lg);
 	}
-	.posts__item {
+	.posts__item,
+	.posts__run {
 		min-width: 0;
 	}
 	/* A list of rows, a ledger or headlines is one ruled run: its closing rule is the last row's. */
@@ -339,11 +423,28 @@
 		object-fit: cover;
 		border-radius: var(--so-radius-sm);
 	}
-	/* Square row pictures, for cover art (an episode's, an edition's) that the archive shows square too. */
+	/* Square row pictures, for cover art (an episode's, an edition's) that the archive shows square too. Art is shown whole,
+	   so a wide picture among the squares keeps both its ends. */
 	:where(.posts--thumbnail-square .posts__card--row) :global(.posts__image) {
 		aspect-ratio: 1;
+		object-fit: contain;
+		object-position: top;
 	}
 
+	/* What the large story is ("Latest episode"), printed as a square tab of ink over its kicker. */
+	.posts__lead-label {
+		grid-column: 1 / -1;
+		justify-self: start;
+		align-self: flex-start;
+		padding: var(--so-space-2xs) var(--so-space-sm);
+		background-color: var(--so-surface-ink, var(--so-color-brand));
+		color: var(--so-surface-ink-text, var(--so-color-on-brand));
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+	}
 	.posts__category {
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -436,9 +537,12 @@
 		outline: none;
 	}
 
-	/* Lead layout: the lead story. Its picture is a 16:9 band, so the headline under it is on the first screen. */
+	/* The large story. Its picture is a band a little under 2:1, tall enough to be read from across a room. */
 	:where(.posts__card--lead) :global(.posts__image) {
 		aspect-ratio: 16 / 9;
+	}
+	:where(.posts--layout-feature.posts--thumbnail-square .posts__card--lead) :global(.posts__image) {
+		aspect-ratio: 1;
 	}
 	.posts__card:where(.posts__card--lead) {
 		border-block-start: 0;
@@ -470,19 +574,148 @@
 		overflow: visible;
 	}
 
-	/* The supporting stories. */
-	:where(.posts__card--support) .posts__headline {
+	/* In a headed group (a topic's section) the large story steps down to the second heading, under the topic's name. */
+	:where(.posts--headed.posts--group .posts__card--lead) .posts__headline {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 	}
+	:where(.posts--headed.posts--group .posts__card--lead) .posts__text {
+		font-size: var(--so-text-body-size);
+		line-height: 1.5;
+	}
+
+	/*
+	 * The panel: the large story's words on a flat field of cover ink, straight under its picture with no gap, so the two
+	 * read as one printed cover. The card carries the field, so a story with no picture is a cover of type alone.
+	 */
+	.posts:where(.posts--cover-first) {
+		--posts-cover: var(--so-color-cover, var(--so-color-brand));
+		--posts-on-cover: var(--so-color-on-cover, var(--so-color-on-brand));
+	}
+	.posts:where(.posts--cover-second) {
+		--posts-cover: var(--so-color-cover-2, var(--so-color-inverse));
+		--posts-on-cover: var(--so-color-on-cover-2, var(--so-color-on-inverse));
+	}
+	.posts:where(.posts--cover-third) {
+		--posts-cover: var(--so-color-cover-3, var(--so-color-accent));
+		--posts-on-cover: var(--so-color-on-cover-3, var(--so-color-inverse));
+	}
+	/* On the panel the byline closes the kicker's line, at the far end, so the headline and deck run uninterrupted. */
+	.posts__body:where(.posts--group .posts__card--lead > .posts__body:has(> .posts__category):has(> .posts__meta)) {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		column-gap: var(--so-space-md);
+	}
+	:where(.posts--group .posts__card--lead) .posts__body > :where(:not(.posts__category, .posts__meta, .posts__lead-label)) {
+		grid-column: 1 / -1;
+	}
+	:where(.posts--group .posts__card--lead .posts__body:has(> .posts__category)) .posts__meta {
+		grid-column: 2;
+		grid-row: 1;
+		align-self: baseline;
+		text-align: end;
+	}
+	/* With a label, the three stand on the one line: the tab, the topic, the byline. */
+	.posts__body:where(.posts--group .posts__card--lead .posts__body:has(> .posts__lead-label):has(> .posts__category):has(> .posts__meta)) {
+		grid-template-columns: auto auto minmax(0, 1fr);
+		align-items: center;
+	}
+	:where(.posts--group .posts__card--lead .posts__body:has(> .posts__lead-label):has(> .posts__category):has(> .posts__meta)) > .posts__lead-label {
+		grid-column: 1;
+		grid-row: 1;
+	}
+	:where(.posts--group .posts__card--lead .posts__body:has(> .posts__lead-label):has(> .posts__category):has(> .posts__meta)) > .posts__category {
+		grid-column: 2;
+		grid-row: 1;
+	}
+	:where(.posts--group .posts__card--lead .posts__body:has(> .posts__lead-label):has(> .posts__category):has(> .posts__meta)) > .posts__meta {
+		grid-column: 3;
+		grid-row: 1;
+		align-self: center;
+	}
+	/* Too narrow for the three: the tab has the first line, the topic and byline the second. */
+	@container posts (max-width: 24rem) {
+		.posts__body:where(.posts--group .posts__card--lead .posts__body:has(> .posts__lead-label):has(> .posts__category):has(> .posts__meta)) {
+			grid-template-columns: auto minmax(0, 1fr);
+		}
+		:where(.posts--group .posts__card--lead .posts__body:has(> .posts__lead-label):has(> .posts__category):has(> .posts__meta)) > .posts__lead-label {
+			grid-column: 1 / -1;
+		}
+		:where(.posts--group .posts__card--lead .posts__body:has(> .posts__lead-label):has(> .posts__category):has(> .posts__meta)) > .posts__category {
+			grid-column: 1;
+			grid-row: 2;
+		}
+		:where(.posts--group .posts__card--lead .posts__body:has(> .posts__lead-label):has(> .posts__category):has(> .posts__meta)) > .posts__meta {
+			grid-column: 2;
+			grid-row: 2;
+		}
+	}
+	/* The large story's way in is set as a heading's link is, in weight and size. */
+	:where(.posts__card--lead) .posts__more {
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		text-decoration-thickness: 2px;
+	}
+	.posts__card:where(.posts--cover-first .posts__card--lead, .posts--cover-second .posts__card--lead, .posts--cover-third .posts__card--lead) {
+		row-gap: 0;
+		background-color: var(--posts-cover);
+		color: var(--posts-on-cover);
+		--posts-kicker: var(--posts-on-cover);
+		--posts-muted: var(--posts-on-cover);
+		--so-surface-ink: var(--posts-on-cover);
+		--so-surface-ink-text: var(--posts-cover);
+		--so-surface-ink-hover: color-mix(in srgb, var(--posts-on-cover) 86%, var(--posts-cover));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	:where(.posts--cover-first .posts__card--lead, .posts--cover-second .posts__card--lead, .posts--cover-third .posts__card--lead) > .posts__body {
+		padding: var(--so-space-md) var(--so-space-md) var(--so-space-lg);
+	}
+
+	/* An opening meets the masthead: no room above it, and its picture and panel run to the page's edges. */
+	.posts:where(.posts--opener) {
+		--posts-bleed: calc(var(--posts-gutter) + max(0px, (100cqi - var(--so-container-content)) / 2));
+		padding-block-start: 0;
+	}
+	.posts:where(.posts--opener.posts--layout-feature) {
+		padding-block-end: 0;
+	}
+	.posts__card:where(.posts--opener .posts__card--lead) {
+		margin-inline: calc(-1 * var(--posts-gutter));
+	}
+	:where(.posts--opener .posts__card--lead) > .posts__body {
+		padding-inline: var(--posts-gutter);
+	}
+	:where(.posts--opener .posts__card--lead) :global(.posts__image) {
+		border-radius: 0;
+	}
+
+	/* The supporting stories. */
+	:where(.posts__card--support) .posts__headline {
+		font-family: var(--so-text-h2-family);
+		font-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
 
 	.posts__stories {
+		--posts-lead-split: 8;
+		--posts-picture-split: 8;
+		--posts-cover-split: 6;
+		--posts-copy-split: 7;
+		/* Where a Feature divides its twelve columns: the line the picture ends on. Square art opening a page takes half. */
+		--posts-split: calc(var(--posts-picture-split) + 1);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-lg);
+	}
+
+	.posts__stories:where(.posts--layout-feature.posts--opener.posts--thumbnail-square .posts__stories) {
+		--posts-split: calc(var(--posts-cover-split) + 1);
 	}
 
 	/* Nothing to list yet: a line under the list's rule, in the muted summary voice. */
@@ -506,7 +739,7 @@
 		color: var(--posts-ink);
 	}
 
-	/* The rail: compact rows, no pictures; a short summary only beside the lead on a wide screen. */
+	/* The rail: compact rows, each with its picture in miniature; a short summary only beside the lead on a wide screen. */
 	.posts__rail {
 		display: grid;
 		row-gap: var(--so-space-sm);
@@ -535,6 +768,53 @@
 	.posts__list--rail {
 		row-gap: 0;
 	}
+	/* In a topic's section one further story needs no label of its own: the rule over it is enough. */
+	:where(.posts--headed.posts--layout-feature .posts__rail:not(:has(.posts__item:nth-child(2)))) .posts__rail-label {
+		position: absolute;
+		inline-size: 1px;
+		block-size: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+	:where(.posts--headed.posts--layout-feature .posts__rail:not(:has(.posts__item:nth-child(2)))) .posts__card {
+		border-block-start: 0;
+		padding-block-start: 0;
+	}
+	/* A rail story's picture is a small square at the end of its row, a spot of colour beside the headline. */
+	.posts__card:where(.posts__card--brief.posts__card--pictured) {
+		grid-template-columns: minmax(0, 1fr) calc(5.5rem * var(--posts-thumbnail) / 100);
+		column-gap: var(--so-space-md);
+		align-items: start;
+	}
+	:where(.posts__card--brief.posts__card--pictured) > .posts__body {
+		grid-column: 1;
+		grid-row: 1;
+	}
+	:where(.posts__card--brief) :global(.posts__image) {
+		grid-column: 2;
+		grid-row: 1;
+		aspect-ratio: 1;
+	}
+	/* Its kicker and its byline share the first line, so four stories stand beside a cover. */
+	.posts__body:where(.posts__card--brief .posts__body) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-2xs) var(--so-space-sm);
+	}
+	@container (min-width: 30rem) {
+		.posts__body:where(.posts__card--brief .posts__body:has(> .posts__category):has(> .posts__meta)) {
+			grid-template-columns: auto minmax(0, 1fr);
+		}
+		:where(.posts__card--brief) .posts__body > :where(:not(.posts__category, .posts__meta)) {
+			grid-column: 1 / -1;
+		}
+		:where(.posts__card--brief .posts__body:has(> .posts__category)) .posts__meta {
+			grid-column: 2;
+			grid-row: 1;
+			align-self: baseline;
+		}
+	}
 	:where(.posts__card--brief) .posts__text {
 		display: none;
 	}
@@ -544,7 +824,7 @@
 		padding-block: var(--so-space-md);
 	}
 	.posts__card:where(.posts__card--row.posts__card--pictured) {
-		grid-template-columns: minmax(0, 1fr) clamp(5.5rem, 24cqi, 10rem);
+		grid-template-columns: minmax(0, 1fr) calc(clamp(5.5rem, 24cqi, 10rem) * var(--posts-thumbnail) / 100);
 		column-gap: var(--so-space-md);
 		align-items: start;
 	}
@@ -562,7 +842,7 @@
 	 */
 	@container posts (min-width: 40rem) {
 		.posts__card:where(.posts__list:has(.posts__card--pictured) .posts__card--row:not(.posts__card--pictured)) {
-			grid-template-columns: minmax(0, 1fr) clamp(5.5rem, 24cqi, 10rem);
+			grid-template-columns: minmax(0, 1fr) calc(clamp(5.5rem, 24cqi, 10rem) * var(--posts-thumbnail) / 100);
 			column-gap: var(--so-space-md);
 		}
 	}
@@ -573,6 +853,20 @@
 		-webkit-line-clamp: unset;
 		line-clamp: none;
 		overflow: visible;
+	}
+
+	/* Books: the cover whole, upright at the start of its row, its words beside it. */
+	.posts__card:where(.posts--thumbnail-portrait .posts__card--row.posts__card--pictured) {
+		grid-template-columns: calc(clamp(5.5rem, 22cqi, 11rem) * var(--posts-thumbnail) / 100) minmax(0, 1fr);
+		column-gap: var(--so-space-lg);
+	}
+	:where(.posts--thumbnail-portrait .posts__card--row.posts__card--pictured) :global(.posts__image) {
+		grid-column: 1;
+		aspect-ratio: 2 / 3;
+	}
+	:where(.posts--thumbnail-portrait .posts__card--row.posts__card--pictured) .posts__body {
+		grid-column: 2;
+		align-self: center;
 	}
 
 	/* The ledger, the rail and headlines are ruled runs of rows. */
@@ -609,6 +903,45 @@
 	}
 	:where(.posts__card--text) .posts__headline {
 		flex: 1 1 18em;
+		font-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2);
+	}
+
+	/* Too narrow for the date at the end of the line: it closes up under its headline, clear of the next rule. */
+	@container posts (max-width: 39.99rem) {
+		:where(.posts__card--text) :global(.posts__title) {
+			padding-block-end: 0;
+		}
+		:where(.posts__card--text) .posts__body {
+			padding-block-end: var(--so-space-sm);
+		}
+	}
+
+	/* Sleeves: square art in a grid stays square, whole. */
+	:where(.posts--layout-grid.posts--thumbnail-square .posts__card--pictured) :global(.posts__image) {
+		aspect-ratio: 1;
+		object-fit: contain;
+	}
+	/* Books as a pair: each cover whole and large, its words beside it and level with its foot. */
+	.posts__card:where(.posts--layout-grid.posts--thumbnail-portrait .posts__card--pictured) {
+		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		column-gap: var(--so-space-md);
+		align-items: end;
+	}
+	:where(.posts--layout-grid.posts--thumbnail-portrait .posts__card--pictured) :global(.posts__image) {
+		grid-column: 1;
+		grid-row: 1;
+		aspect-ratio: 2 / 3;
+	}
+	:where(.posts--layout-grid.posts--thumbnail-portrait .posts__card--pictured) .posts__body {
+		grid-column: 2;
+		grid-row: 1;
+	}
+
+	:where(.posts--layout-grid.posts--thumbnail-portrait .posts__card--pictured) .posts__text {
+		display: block;
+		-webkit-line-clamp: unset;
+		line-clamp: none;
+		overflow: visible;
 	}
 
 	/* Hover is the card's, since the whole card is the link. */
@@ -631,7 +964,7 @@
 	 */
 	@container posts (max-width: 39.99rem) {
 		.posts__card:where(.posts__card--support.posts__card--pictured) {
-			grid-template-columns: minmax(0, 1fr) clamp(5.5rem, 28cqi, 8rem);
+			grid-template-columns: minmax(0, 1fr) calc(clamp(5.5rem, 28cqi, 8rem) * var(--posts-thumbnail) / 100);
 			column-gap: var(--so-space-md);
 			align-items: start;
 		}
@@ -714,12 +1047,28 @@
 		}
 	}
 
+	/* A book's row is the same on a phone: the cover at the start, all its words in one block beside it. */
+	@container posts (max-width: 39.99rem) {
+		.posts__card:where(.posts--thumbnail-portrait .posts__card--row.posts__card--pictured) {
+			grid-template-rows: auto;
+			column-gap: var(--so-space-md);
+		}
+		:where(.posts--thumbnail-portrait .posts__card--row.posts__card--pictured) :global(.posts__image) {
+			grid-column: 1;
+			grid-row: 1;
+		}
+		:where(.posts--thumbnail-portrait .posts__card--row.posts__card--pictured) .posts__body {
+			display: flex;
+			flex-direction: column;
+			grid-column: 2;
+		}
+	}
+
 	/* From tablet up. */
 	@container posts (min-width: 40rem) {
 		.posts__list--grouped {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		:where(.posts--layout-lead) .posts__item--lead,
 		:where(.posts__list--solo) .posts__item--support {
 			grid-column: 1 / -1;
 		}
@@ -752,14 +1101,14 @@
 		:where(.posts--layout-lead) .posts__item--support {
 			grid-column: 1 / -1;
 		}
-		/* The lead's picture gives up some height, so a supporting headline is on the first screen too. */
+		/* The picture gives up some height, so its headline is on the first screen too. */
 		:where(.posts__card--lead) :global(.posts__image) {
-			max-block-size: 20rem;
+			max-block-size: 25rem;
 		}
 		.posts__card:where(.posts__card--support.posts__card--pictured) {
-			grid-template-columns: minmax(0, 1fr) clamp(8rem, 26cqi, 12rem);
+			grid-template-columns: minmax(0, 1fr) calc(clamp(8rem, 26cqi, 12rem) * var(--posts-thumbnail) / 100);
 			column-gap: var(--so-space-lg);
-			align-items: start;
+			align-items: center;
 		}
 		:where(.posts__card--support.posts__card--pictured) :global(.posts__image) {
 			grid-column: 2;
@@ -774,46 +1123,34 @@
 	/* Desktop: the lead group's rail beside the stories, the heading hung beside a list. */
 	@container posts (min-width: 56rem) {
 		/*
-		 * The front page: the lead story and the rail share the first row, so the rail ends with the lead; the supporting
-		 * stories run beneath both, each with its picture beside its text. The story list is a subgrid of the group, so
-		 * the reading order stays lead, supporting, rail.
+		 * The group on twelve columns: the large story on eight, the rail on four, level with it; the supporting stories run
+		 * beneath both, each with its picture beside its text. The reading order stays lead, supporting, rail.
 		 */
 		:where(.posts--railed) .posts__stories {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-space-lg);
+			row-gap: var(--so-space-xl);
 		}
 		:where(.posts--railed) .posts__list--grouped {
 			grid-column: 1 / -1;
-			grid-row: 1 / span 2;
-			grid-template-columns: subgrid;
-			grid-template-rows: subgrid;
+			grid-row: 2;
 			column-gap: var(--so-space-lg);
-			row-gap: var(--so-space-lg);
+		}
+		:where(.posts--railed.posts--layout-feature) .posts__stories {
+			row-gap: 0;
 		}
 		:where(.posts--railed) .posts__item--lead {
-			grid-column: 1 / 9;
+			grid-column: 1 / calc(var(--posts-lead-split) + 1);
 			grid-row: 1;
 		}
-		:where(.posts--railed) .posts__item--support {
-			grid-column: span 6;
-			grid-row: 2;
+		:where(.posts--railed.posts--side-end) .posts__item--lead {
+			grid-column: calc(13 - var(--posts-lead-split)) / -1;
 		}
-		:where(.posts--railed .posts__list--solo) .posts__item--support {
-			grid-column: 1 / -1;
-		}
-		/* A third for the picture, so a long supporting headline keeps a measure beside it. */
+		/* Near half for the picture, so a supporting story is a picture story too, in miniature. */
 		.posts__card:where(.posts--railed .posts__card--support.posts__card--pictured) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
 			column-gap: var(--so-space-lg);
 			align-items: start;
-		}
-		/*
-		 * The rail ends with its last story, so its rule never runs on beside empty paper, and each of its stories brings
-		 * a two-line summary, so a short rail still holds its column beside the lead. The lead's picture gives way on a
-		 * short screen, so its headline and byline are on the first one.
-		 */
-		:where(.posts--railed .posts__card--lead) :global(.posts__image) {
-			max-block-size: max(15rem, 100svh - 32rem);
 		}
 		:where(.posts--railed .posts__card--brief) .posts__text {
 			display: -webkit-box;
@@ -822,12 +1159,191 @@
 		}
 		:where(.posts--railed) .posts__rail {
 			align-self: start;
-			grid-column: 9 / -1;
+			grid-column: calc(var(--posts-lead-split) + 1) / -1;
 			grid-row: 1;
 			padding-block-start: 0;
-			padding-inline-start: var(--so-space-lg);
 			border-block-start: 0;
-			border-inline-start: 1px solid var(--posts-rule);
+		}
+		:where(.posts--railed.posts--side-end) .posts__rail {
+			grid-column: 1 / calc(13 - var(--posts-lead-split));
+		}
+		:where(.posts--railed.posts--headed) .posts__rail-label:where(:empty) {
+			display: none;
+		}
+
+		/*
+		 * The opening: the picture and its panel bleed off the side the large story stands on, and the words keep the
+		 * page's own edge, under the masthead's name. On the panel the headline takes the wide column and the deck and
+		 * byline stand beside its foot, so the cover stays shallow and the picture keeps the height.
+		 */
+		.posts__card:where(.posts--railed.posts--opener .posts__card--lead) {
+			block-size: 100%;
+			grid-template-rows: minmax(clamp(20rem, 100svh - 25.5rem, min(34rem, 31.5vw)), 1fr) auto;
+			margin-inline: calc(-1 * var(--posts-bleed)) 0;
+		}
+		.posts__card:where(.posts--railed.posts--opener.posts--side-end .posts__card--lead) {
+			margin-inline: 0 calc(-1 * var(--posts-bleed));
+		}
+		:where(.posts--railed.posts--opener .posts__card--lead) > .posts__body {
+			padding-inline: var(--posts-bleed) var(--so-space-lg);
+		}
+		:where(.posts--railed.posts--opener.posts--side-end .posts__card--lead) > .posts__body {
+			padding-inline: var(--so-space-lg) var(--posts-bleed);
+		}
+		/* The picture takes what the first screen has left once the panel is on it, and any height a longer rail adds. */
+		:where(.posts--railed.posts--opener.posts--layout-lead .posts__card--lead) :global(.posts__image) {
+			block-size: 0;
+			min-block-size: 100%;
+			max-block-size: none;
+			aspect-ratio: auto;
+		}
+		.posts__body:where(.posts--railed.posts--opener.posts--layout-lead .posts__card--lead > .posts__body) {
+			row-gap: var(--so-space-xs);
+			padding-block: var(--so-space-md) calc(var(--so-space-md) + var(--so-space-2xs));
+		}
+		:where(.posts--railed.posts--opener.posts--layout-lead .posts__card--lead) .posts__text {
+			max-inline-size: 64ch;
+			font-size: var(--so-text-body-size);
+			line-height: 1.4;
+		}
+		:where(.posts--opener) .posts__rail {
+			padding-block-start: var(--so-space-md);
+		}
+
+		/*
+		 * Feature: the picture stands alone on its columns, and everything else is one column beside it, the large story's
+		 * words over the rail. The card is a subgrid across both, so the rail lies over the card's own link.
+		 */
+		:where(.posts--railed.posts--layout-feature) .posts__stories {
+			grid-template-rows: auto minmax(0, 1fr);
+			min-block-size: 27rem;
+		}
+		:where(.posts--railed.posts--opener.posts--layout-feature) .posts__stories {
+			min-block-size: clamp(34rem, 100svh - 6rem, 46rem);
+		}
+		.posts__card:where(.posts--railed.posts--layout-feature .posts__card--lead) {
+			grid-column: 1 / -1;
+			grid-row: 1 / span 2;
+			grid-template-columns: subgrid;
+			grid-template-rows: subgrid;
+			margin-inline: 0;
+			row-gap: 0;
+		}
+		:where(.posts--railed.posts--layout-feature .posts__card--lead) :global(.posts__image) {
+			grid-column: 1 / var(--posts-split);
+			grid-row: 1 / span 2;
+			block-size: 0;
+			max-block-size: none;
+			min-block-size: 100%;
+			aspect-ratio: auto;
+		}
+		.posts__body:where(.posts--railed.posts--layout-feature .posts__card--lead > .posts__body) {
+			grid-column: var(--posts-split) / -1;
+			grid-row: 1;
+			padding: 0 0 var(--so-space-lg);
+		}
+		:where(.posts--railed.posts--layout-feature) .posts__rail {
+			position: relative;
+			z-index: 1;
+			grid-column: var(--posts-split) / -1;
+			grid-row: 2;
+			align-self: end;
+			padding-block-start: var(--so-space-sm);
+			border-block-start: 1px solid currentColor;
+		}
+		:where(.posts--railed.posts--layout-feature.posts--side-end .posts__card--lead) :global(.posts__image) {
+			grid-column: calc(14 - var(--posts-split)) / -1;
+		}
+		.posts__body:where(.posts--railed.posts--layout-feature.posts--side-end .posts__card--lead > .posts__body),
+		.posts__rail:where(.posts--railed.posts--layout-feature.posts--side-end .posts__rail) {
+			grid-column: 1 / calc(14 - var(--posts-split));
+		}
+		/* Across: the picture runs the whole width as a panorama, the large story's words and the rail side by side under it. */
+		:where(.posts--railed.posts--headed.posts--layout-feature.posts--side-across) .posts__stories {
+			grid-template-rows: auto auto;
+			row-gap: var(--so-space-lg);
+		}
+		:where(.posts--railed.posts--headed.posts--layout-feature.posts--side-across) .posts__card--lead {
+			row-gap: var(--so-space-lg);
+		}
+		:where(.posts--railed.posts--headed.posts--layout-feature.posts--side-across .posts__card--lead) :global(.posts__image) {
+			grid-column: 1 / -1;
+			grid-row: 1;
+			block-size: auto;
+			min-block-size: 0;
+			aspect-ratio: 5 / 2;
+		}
+		.posts__body:where(.posts--railed.posts--headed.posts--layout-feature.posts--side-across .posts__card--lead > .posts__body) {
+			grid-column: 1 / calc(var(--posts-copy-split) + 1);
+			grid-row: 2;
+			padding-block-end: 0;
+		}
+		.posts__rail:where(.posts--railed.posts--headed.posts--layout-feature.posts--side-across .posts__rail) {
+			grid-column: calc(var(--posts-copy-split) + 1) / -1;
+			grid-row: 2;
+			align-self: start;
+		}
+		/* Opening a page, the picture runs from the masthead down one side of the screen and off its edge. */
+		:where(.posts--railed.posts--opener.posts--layout-feature .posts__card--lead) :global(.posts__image) {
+			inline-size: calc(100% + var(--posts-bleed));
+			max-inline-size: none;
+			margin-inline: calc(-1 * var(--posts-bleed)) 0;
+		}
+		:where(.posts--railed.posts--opener.posts--layout-feature.posts--side-end .posts__card--lead) :global(.posts__image) {
+			margin-inline: 0 calc(-1 * var(--posts-bleed));
+		}
+		.posts__body:where(.posts--railed.posts--opener.posts--layout-feature .posts__card--lead > .posts__body) {
+			padding-block-start: var(--so-space-xl);
+		}
+		/*
+		 * The others in a row under the large story: the picture keeps its own wide shape, so nothing at its sides is cut
+		 * off, its words stand beside it, and each of the others is a column with its picture.
+		 */
+		:where(.posts--railed.posts--under.posts--layout-feature) .posts__stories {
+			grid-template-rows: auto auto;
+			min-block-size: 0;
+		}
+		:where(.posts--railed.posts--under.posts--layout-feature .posts__card--lead) :global(.posts__image) {
+			grid-row: 1;
+			block-size: auto;
+			aspect-ratio: 3 / 2;
+		}
+		.posts__body:where(.posts--railed.posts--under.posts--layout-feature .posts__card--lead > .posts__body) {
+			align-self: end;
+			padding-block: var(--so-space-lg);
+		}
+		:where(.posts--under.posts--railed.posts--layout-feature) .posts__headline:where(.posts__card--lead *) {
+			font-size: min(calc(var(--so-text-display-size) * 1.05), 4.3cqi);
+		}
+		.posts__rail:where(.posts--railed.posts--under.posts--layout-feature .posts__rail) {
+			grid-column: 1 / -1;
+			grid-row: 2;
+			align-self: start;
+			padding-block: var(--so-space-md) var(--so-space-lg);
+			border-block-start: 0;
+		}
+		:where(.posts--railed.posts--under.posts--layout-feature .posts__rail) .posts__list {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+			column-gap: var(--so-space-lg);
+		}
+		:where(.posts--under .posts__card--numbered.posts__card--brief.posts__card--pictured) :global(.posts__image) {
+			display: block;
+			grid-column: 3;
+			grid-row: 1;
+			inline-size: calc(5.5rem * var(--posts-thumbnail) / 100);
+			block-size: auto;
+			aspect-ratio: 1;
+		}
+		.posts__card:where(.posts--under .posts__card--numbered.posts__card--brief.posts__card--pictured) {
+			grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+		}
+		/* Beside art at poster size the headline is one too. */
+		:where(.posts--railed.posts--opener.posts--layout-feature.posts--thumbnail-square .posts__card--lead) .posts__headline {
+			font-size: calc(var(--so-text-display-size) * 1.2);
+		}
+		:where(.posts--railed.posts--opener.posts--layout-feature) .posts__rail {
+			padding-block-end: var(--so-space-md);
 		}
 		/* The lead story without a rail: the cover and the headline side by side. */
 		.posts__card:where(.posts__card--lead.posts__card--open.posts__card--pictured) {
@@ -835,17 +1351,32 @@
 			column-gap: var(--so-space-lg);
 			align-items: end;
 		}
+		/* A headed group names its topic at the start of the rule and leads to the rest of it at the end. */
+		:where(.posts--group.posts--headed) .posts__inner {
+			grid-template-columns: minmax(0, 1fr) auto;
+		}
+		:where(.posts--group.posts--headed) :is(.posts__head, .posts__stories) {
+			grid-column: 1 / -1;
+		}
+		:where(.posts--group.posts--headed) .posts__head {
+			grid-row: 1;
+		}
+		:where(.posts--group.posts--headed) .posts__action {
+			grid-column: 2;
+			grid-row: 1;
+			align-self: end;
+		}
 		:where(.posts--layout-grid.posts--columns-3) .posts__list {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 		/*
 		 * The section grid every headed band shares: the site's columns and gutter, the heading in the rail (a quarter of
-		 * the columns, three of twelve) and the list from the next column line, the seam the prose, questions, schedules,
+		 * the columns to begin with, three of twelve) and the list from the next column line, the seam the prose, questions, schedules,
 		 * contact and signup bands start on too.
 		 */
 		:where(.posts--hung) .posts__inner {
 			--posts-columns: max(2, var(--so-grid-columns));
-			--posts-rail: round(max(1, var(--posts-columns) / 4), 1);
+			--posts-rail: round(max(1, min(var(--posts-columns) - 1, var(--posts-columns) * var(--posts-heading-split) / 12)), 1);
 			grid-template-columns: repeat(var(--posts-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
@@ -854,12 +1385,255 @@
 			grid-column: 1 / span var(--posts-rail);
 			grid-row: 1;
 		}
-		:where(.posts--hung) .posts__list {
+		:where(.posts--hung) .posts__run {
 			grid-column: calc(var(--posts-rail) + 1) / -1;
 			grid-row: 1;
 		}
 		:where(.posts--hung) .posts__action {
 			grid-column: calc(var(--posts-rail) + 1) / -1;
+		}
+	}
+
+	/*
+	 * Numbers: a series' own count, set in the display face. In a list it has a column of its own at the start; over the
+	 * large story it stands beside a drawn waveform, which says this is something to hear.
+	 */
+	.posts__number {
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-h1-size) * 1.1);
+		line-height: 0.9;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		font-variant-numeric: tabular-nums;
+		color: var(--posts-kicker);
+	}
+	.posts__cue {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		column-gap: var(--so-space-md);
+		margin-block: var(--so-space-sm) var(--so-space-2xs);
+		color: var(--posts-kicker);
+	}
+	:where(.posts__cue) .posts__number {
+		font-size: calc(var(--so-text-display-size) * 2.1);
+		line-height: 0.76;
+	}
+	.posts__wave {
+		grid-column: -2 / -1;
+		inline-size: 100%;
+		block-size: calc(var(--so-text-display-size) * 1.45);
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2.4px;
+	}
+	.posts__card:where(.posts__card--numbered:not(.posts__card--pictured)) {
+		grid-template-columns: clamp(2.75rem, 9cqi, 6.5rem) minmax(0, 1fr);
+		column-gap: var(--so-space-sm);
+	}
+	.posts__card:where(.posts__card--numbered.posts__card--pictured) {
+		grid-template-columns: clamp(2.75rem, 9cqi, 6.5rem) minmax(0, 1fr) calc(clamp(5.5rem, 22cqi, 10rem) * var(--posts-thumbnail) / 100);
+		column-gap: var(--so-space-sm);
+	}
+	:where(.posts__card--numbered) > .posts__number {
+		grid-column: 1;
+		grid-row: 1;
+	}
+	:where(.posts__card--numbered) > .posts__body {
+		grid-column: 2;
+		grid-row: 1;
+	}
+	:where(.posts__card--numbered.posts__card--pictured) :global(.posts__image) {
+		grid-column: 3;
+		grid-row: 1;
+	}
+	/* A numbered row keeps its three columns at every width: the number, the words, the picture. */
+	.posts__card:where(.posts__card--numbered.posts__card--row) {
+		grid-template-rows: auto;
+	}
+	.posts__body:where(.posts__card--numbered.posts__card--row > .posts__body) {
+		display: flex;
+		flex-direction: column;
+	}
+	:where(.posts__card--numbered.posts__card--row) .posts__headline {
+		font-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2);
+	}
+	/* On a phone the summary runs on under the picture, rather than down a strip beside it. */
+	@container posts (max-width: 39.99rem) {
+		.posts__card:where(.posts__card--numbered.posts__card--row.posts__card--pictured) {
+			grid-template-columns: 2rem minmax(0, 1fr) calc(4.75rem * var(--posts-thumbnail) / 100);
+			grid-template-rows: auto auto 1fr;
+			row-gap: var(--so-space-xs);
+		}
+		:where(.posts__card--numbered.posts__card--row) .posts__headline {
+			font-size: var(--so-text-h3-size);
+		}
+		.posts__body:where(.posts__card--numbered.posts__card--row.posts__card--pictured > .posts__body) {
+			display: contents;
+		}
+		:where(.posts__card--numbered.posts__card--row.posts__card--pictured) > .posts__number {
+			grid-row: 1 / span 3;
+		}
+		:where(.posts__card--numbered.posts__card--row.posts__card--pictured) :global(.posts__image) {
+			grid-row: 1 / span 3;
+		}
+		:where(.posts__card--numbered.posts__card--row.posts__card--pictured) :is(.posts__category, .posts__headline, .posts__meta) {
+			grid-column: 2;
+		}
+		:where(.posts__card--numbered.posts__card--row.posts__card--pictured) .posts__text {
+			grid-column: 2 / -1;
+		}
+	}
+	/* In the rail and among headlines the number keeps the headline's size, on its baseline. */
+	:where(.posts__card--brief, .posts__card--text) > .posts__number {
+		align-self: start;
+		font-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2);
+		line-height: var(--so-text-h2-line-height);
+	}
+	.posts__card:where(.posts__card--numbered.posts__card--text) {
+		align-items: baseline;
+	}
+	:where(.posts__card--text) > .posts__number {
+		align-self: baseline;
+	}
+	/* In the rail a numbered story is its number, topic, date and title: the large story has the one picture. */
+	.posts__card:where(.posts__card--numbered.posts__card--brief) {
+		grid-template-columns: 2.25rem minmax(0, 1fr);
+		column-gap: var(--so-space-xs);
+	}
+	:where(.posts__card--numbered.posts__card--brief) :global(.posts__image) {
+		display: none;
+	}
+	:where(.posts__card--numbered.posts__card--brief) .posts__text {
+		display: none;
+	}
+	/* Three covers or portraits to a row from a tablet up: each whole over its title, as on a shop's table. */
+	@container posts (min-width: 40rem) {
+		.posts__list:where(.posts--layout-grid.posts--thumbnail-portrait.posts--columns-3 .posts__list) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.posts__card:where(.posts--layout-grid.posts--thumbnail-portrait.posts--columns-3 .posts__card--pictured) {
+			grid-template-columns: minmax(0, 1fr);
+			padding-block-start: 0;
+			border-block-start: 0;
+		}
+		:where(.posts--layout-grid.posts--thumbnail-portrait.posts--columns-3 .posts__card--pictured) .posts__body {
+			grid-column: 1;
+			grid-row: 2;
+		}
+	}
+
+	/* The page's own title over its list. */
+	:where(.posts--page) .posts__head {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	.posts__inner:where(.posts--page .posts__inner) {
+		row-gap: var(--so-space-xl);
+	}
+	:where(.posts--page) .posts__heading {
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.35), 13cqi);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+		text-wrap: balance;
+	}
+
+	/* A numbered ledger: the number very large, the words, then the date and the names in the last column. */
+	.posts__card:where(.posts__card--numbered.posts__card--ledger) {
+		grid-template-columns: clamp(3rem, 14cqi, 9rem) minmax(0, 1fr);
+		align-items: start;
+	}
+	:where(.posts__card--numbered.posts__card--ledger) > .posts__number {
+		font-size: calc(var(--so-text-display-size) * 1.2);
+		line-height: 0.82;
+	}
+	.posts__body:where(.posts__card--numbered.posts__card--ledger > .posts__body) {
+		display: flex;
+		flex-direction: column;
+	}
+	:where(.posts__card--numbered.posts__card--ledger) .posts__headline {
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+	}
+	.posts__meta:where(.posts__card--numbered.posts__card--ledger > .posts__meta) {
+		grid-column: 2;
+		grid-row: 2;
+	}
+	@container posts (min-width: 56rem) {
+		.posts__card:where(.posts__card--numbered.posts__card--ledger) {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 7fr) minmax(0, 3fr);
+			column-gap: var(--so-space-lg);
+		}
+		.posts__meta:where(.posts__card--numbered.posts__card--ledger > .posts__meta) {
+			grid-column: 3;
+			grid-row: 1;
+		}
+	}
+
+	/* With nothing to list, the line that says so stands where the list would. */
+	@container posts (min-width: 56rem) {
+		:where(.posts--hung) .posts__empty {
+			grid-column: calc(var(--posts-rail) + 1) / -1;
+		}
+	}
+
+	/*
+	 * With no picture the large story is a cover made of type: its headline grows into the room the picture had and
+	 * stands at the panel's foot, and no column is kept for a picture that is not there.
+	 */
+	.posts__body:where(.posts--opener .posts__card--lead:not(.posts__card--pictured) > .posts__body) {
+		padding-block-start: var(--so-space-lg);
+	}
+	@container posts (min-width: 56rem) {
+		.posts__card:where(.posts--railed.posts--opener.posts--layout-lead .posts__card--lead:not(.posts__card--pictured)) {
+			grid-template-rows: minmax(0, 1fr);
+		}
+		.posts__body:where(.posts--railed.posts--opener.posts--layout-lead .posts__card--lead:not(.posts__card--pictured) > .posts__body) {
+			align-content: end;
+			padding-block: var(--so-space-md) var(--so-space-lg);
+		}
+		.posts__body:where(.posts--railed.posts--opener.posts--layout-lead .posts__card--lead:not(.posts__card--pictured) > .posts__body:has(> .posts__category)) {
+			grid-template-rows: auto minmax(0, 1fr);
+		}
+		.posts__headline:where(.posts--opener .posts__card--lead:not(.posts__card--pictured) .posts__headline) {
+			align-self: end;
+			font-size: min(calc(var(--so-text-display-size) * 2.1), 9cqi);
+		}
+		.posts__body:where(.posts--railed.posts--layout-feature:not(.posts--under) .posts__card--lead:not(.posts__card--pictured) > .posts__body) {
+			grid-column: 1 / calc(var(--posts-copy-split) + 1);
+			grid-row: 1;
+		}
+		.posts__rail:where(.posts--railed.posts--layout-feature:not(.posts--under) .posts__stories:has(.posts__card--lead:not(.posts__card--pictured)) .posts__rail) {
+			grid-column: calc(var(--posts-copy-split) + 1) / -1;
+			grid-row: 1;
+			align-self: start;
+		}
+		.posts__stories:where(.posts--railed.posts--layout-feature .posts__stories:has(.posts__card--lead:not(.posts__card--pictured))) {
+			grid-template-rows: auto;
+			min-block-size: 0;
+		}
+		.posts__body:where(.posts--railed.posts--under.posts--layout-feature .posts__card--lead:not(.posts__card--pictured) > .posts__body) {
+			grid-column: 1 / 11;
+		}
+		.posts__headline:where(.posts--under .posts__card--lead:not(.posts__card--pictured) .posts__headline) {
+			font-size: min(calc(var(--so-text-display-size) * 1.7), 7.4cqi);
+		}
+	}
+
+	/* On a phone the picture keeps its own wide shape too, so the air drawn around its subject is not cut off. */
+	@container posts (max-width: 39.99rem) {
+		:where(.posts--opener.posts--under .posts__card--lead) :global(.posts__image) {
+			aspect-ratio: 3 / 2;
+		}
+		/* A numbered opening says which episode it is first: number, waveform and headline, then the whole picture. */
+		:where(.posts--opener.posts--under .posts__card--lead:has(.posts__cue)) :global(.posts__image) {
+			order: 1;
+		}
+		.posts__body:where(.posts--opener.posts--under .posts__card--lead:has(.posts__cue) > .posts__body) {
+			padding-block-start: var(--so-space-md);
 		}
 	}
 </style>

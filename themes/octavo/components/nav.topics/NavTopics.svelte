@@ -71,7 +71,7 @@
 
 <section class={['topics', 'so-section', `topics--tone-${variant_tone}`, variant_rule === 'none' && 'topics--unruled', so_o?.root, className]} id={so_id}>
 	{#if items.length || allShown}
-		<nav class="topics__inner" aria-labelledby={has(label) ? labelId : undefined} aria-label={has(label) ? undefined : 'Topics'}>
+		<nav class={['topics__inner', so_o?.container]} aria-labelledby={has(label) ? labelId : undefined} aria-label={has(label) ? undefined : 'Topics'}>
 			{#if has(label)}<p id={labelId} data-so-text={so_text?.('label')} class={['topics__label', so_o?.label]}>{label}</p>{/if}
 			<ul class={['topics__list', so_o?.list]}>
 				{#each items as item, at (item.id)}
@@ -152,7 +152,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-		color: var(--so-color-muted);
+		color: inherit;
 	}
 	:where(.topics--tone-inverse) .topics__label {
 		color: var(--so-color-accent);
@@ -216,29 +216,17 @@
 		text-decoration-color: currentColor;
 	}
 
-	/*
-	 * Wide enough for the page's grid: the label hangs in the start rail (three of twelve columns) and the topics begin
-	 * on the column-4 seam, under the masthead's first route and level with the first line of every band below. The
-	 * label and the first row of topics share a baseline, and a wrapped second row starts on the seam again.
-	 */
-	@container (min-width: 56rem) {
+	/* From a tablet up: the label, then the topics straight after it, on one line closed up under the masthead. */
+	@container (min-width: 36rem) {
 		.topics__inner {
-			--topics-cols: max(2, var(--so-grid-columns));
-			--topics-rail-span: round(max(1, min(var(--topics-cols) - 1, var(--topics-cols) * 3 / 12)), 1);
 			align-items: baseline;
-			column-gap: var(--so-grid-gutter);
 		}
 		.topics__label {
-			flex: 0 0 calc((100% - (var(--topics-cols) - 1) * var(--so-grid-gutter)) / var(--topics-cols) * var(--topics-rail-span) + (var(--topics-rail-span) - 1) * var(--so-grid-gutter));
 			max-inline-size: none;
 		}
 		.topics__list {
 			flex: 1 1 0;
 			align-items: baseline;
-		}
-		/* With no label the topics still start on the seam. */
-		.topics__list:where(.topics__inner:not(:has(.topics__label)) > *) {
-			margin-inline-start: calc((100% - (var(--topics-cols) - 1) * var(--so-grid-gutter)) / var(--topics-cols) * var(--topics-rail-span) + var(--topics-rail-span) * var(--so-grid-gutter));
 		}
 	}
 
@@ -246,7 +234,7 @@
 	 * Narrower than the grid the kicker takes its own line and the topics wrap under it, as the masthead's routes do
 	 * there; on a phone the all-stories link follows the last topic.
 	 */
-	@container (max-width: 55.99rem) {
+	@container (max-width: 35.99rem) {
 		.topics__label {
 			flex-basis: 100%;
 			padding-block-start: var(--so-space-sm);
@@ -256,6 +244,16 @@
 		}
 	}
 	@media (max-width: 767.98px) {
+		/* The label stays for a screen reader; what is seen is one row of topics. */
+		.topics__label {
+			position: absolute;
+			inline-size: 1px;
+			block-size: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			padding: 0;
+			white-space: nowrap;
+		}
 		.topics__inner {
 			column-gap: var(--so-space-md);
 		}

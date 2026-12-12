@@ -301,7 +301,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* A button that cannot be used yet (a signup with no form service) says so: no fill, the dashed edge its unready fields
    have, its label a step quieter than the text around it (still well above 4.5:1), and no hover or press, because no
    click lands. */
-button.so-btn:disabled, button.so-btn:disabled:hover { cursor: default; background: transparent; color: color-mix(in srgb, currentColor 78%, transparent); border-style: dashed; border-color: color-mix(in srgb, currentColor 64%, transparent); }
+button.so-btn:disabled, button.so-btn:disabled:hover { cursor: default; background: transparent; color: color-mix(in srgb, currentColor var(--so-surface-quiet, 78%), transparent); border-style: dashed; border-color: color-mix(in srgb, currentColor 64%, transparent); }
 /* Site styles > Buttons: the secondary button's text, edge and edge width. Untouched, its text is the text around it and
    its edge a softer shade of that (about 3:1 against the page), quieter than the label. On a dark or brand ground the
    colours drawn on it (--so-surface-ink-secondary and its edge) follow the text there instead, so a colour chosen for
@@ -441,13 +441,33 @@ body .so-rich.so-article-body > :first-child { margin-top: 0; }
 body .so-rich.so-article-body > * + h2 { margin-top: 1.4em; }
 body .so-rich.so-article-body > * + :is(h3, h4) { margin-top: 1.5em; }
 body .so-rich.so-article-body > :is(h2, h3, h4) + * { margin-top: 0.55em; }
-/* A quotation is the theme's one pull style, as the Text section sets it: the deck's size, upright, between two hairlines. */
-body .so-rich.so-article-body > blockquote { margin-block: 1.6em; margin-inline: 0; padding-block: var(--so-space-md); padding-inline-start: 0; border-inline-start: 0; border-block: 1px solid color-mix(in srgb, currentColor 28%, transparent); font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); font-style: normal; text-wrap: pretty; }
-body .so-rich.so-article-body > blockquote + * { margin-top: 0; }
+/* A conversation: a paragraph that opens with a bold name on a line of its own. The name stands over the words, and
+   hangs in the margin beside them where the page has one. */
+body .so-rich.so-article-body > p > strong:first-child:has(+ br) { font-family: var(--so-text-h3-family); font-weight: var(--so-text-h3-weight); color: var(--so-color-brand); }
+@media (min-width: 1100px) {
+  body .so-rich.so-article-body > p:has(> strong:first-child + br) { position: relative; }
+  body .so-rich.so-article-body > p > strong:first-child:has(+ br) { position: absolute; inset-inline-end: calc(100% + var(--so-space-lg)); inline-size: 9rem; text-align: end; }
+  body .so-rich.so-article-body > p > strong:first-child + br { display: none; }
+}
+/* The sentence a piece turns on: larger than anything in the column but the headlines, in the reading face, and where the
+   page has a margin it steps out into it on both sides. */
+body .so-rich.so-article-body > blockquote { margin-block: 1.35em; margin-inline: 0; padding: 0; border: 0; font-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.125rem); line-height: 1.28; font-style: normal; text-wrap: pretty; }
+@media (min-width: 1100px) { body .so-rich.so-article-body > blockquote { margin-inline: -4rem; } }
+/* In a person's note the quotation is what they said, and the largest thing after their name. */
+body .so-rich.so-article-body > p:first-child + blockquote:last-child { margin: var(--so-space-sm) 0 0; font-family: var(--so-text-h2-family); font-size: calc(var(--so-text-h1-size) * 0.9); font-weight: var(--so-text-h2-weight); line-height: 1.12; letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
+/* The same across a whole page (an aside, collections/parts.ts): a writer's sentence in the reading face, as large as a
+   headline, with the piece it comes from over it. */
+body aside > .so-rich.so-article-body > p:first-child + blockquote:last-child { max-inline-size: 19em; font-family: var(--so-text-body-family); font-size: clamp(2rem, 1.1rem + 3.6vw, 4.25rem); font-weight: var(--so-text-body-weight); line-height: 1.1; letter-spacing: -0.02em; }
+/* A page of prose (a section within a section, collections/parts.ts): larger, and its paragraphs run on with an indent
+   as a book's do, except the first and any that follows something else. */
+body section > section > .so-rich.so-article-body { font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem); line-height: 1.55; }
+body section > section > .so-rich.so-article-body > p { text-wrap: pretty; }
+@media (min-width: 768px) { body section > section > .so-rich.so-article-body > p:last-child { text-wrap: balance; } }
+body section > section > .so-rich.so-article-body > p + p { margin-top: 0; text-indent: 1.6em; }
 body .so-rich.so-article-body > :is(p, blockquote):last-child::after,
 body .so-rich.so-article-body > :is(ul, ol):last-child > li:last-child::after { content: ''; display: inline-block; inline-size: 0.5em; block-size: 0.5em; margin-inline-start: 0.4em; background: currentColor; vertical-align: 0.02em; }
-body section > .so-rich.so-article-body > :is(p, blockquote):last-child::after,
-body section > .so-rich.so-article-body > :is(ul, ol):last-child > li:last-child::after { content: none; }
+body :is(article > div > section, aside) > .so-rich.so-article-body > :is(p, blockquote):last-child::after,
+body :is(article > div > section, aside) > .so-rich.so-article-body > :is(ul, ol):last-child > li:last-child::after { content: none; }
 /* A table in a piece reads as the Text section's do: the whole of it in the small sans with tabular figures, the header
    row a step heavier on its rule. */
 body .so-rich.so-article-body table { font-family: var(--so-text-small-family); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); font-variant-numeric: tabular-nums; }
@@ -492,7 +512,7 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
   .so-archive .so-archive__inner:has(> :is(.so-archive__list, .so-archive__grid)) { row-gap: var(--so-space-lg); }
 }
 @container (min-width: 56rem) {
-  .so-archive .so-archive__inner:has(> :is(.so-archive__list, .so-archive__grid)) {
+  .so-archive .so-archive__inner:has(> .so-archive__list) {
     /* The rail is the section grid's own (three of twelve columns and their gutters), so the list starts on the column-4
        seam under the masthead's first route. */
     --archive-cols: max(2, var(--so-grid-columns));
@@ -500,13 +520,72 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
     display: grid; grid-template-columns: calc((100% - (var(--archive-cols) - 1) * var(--so-grid-gutter)) / var(--archive-cols) * var(--archive-span) + (var(--archive-span) - 1) * var(--so-grid-gutter)) minmax(0, 1fr);
     column-gap: var(--so-grid-gutter); row-gap: var(--so-space-xl); align-items: start;
   }
-  .so-archive .so-archive__inner:has(> :is(.so-archive__list, .so-archive__grid)) > * { grid-column: 2; }
+  .so-archive .so-archive__inner:has(> .so-archive__list) > * { grid-column: 2; }
   /* The heading takes the first row beside the list; page links, when there are any, make the only row after it. */
-  .so-archive .so-archive__inner:has(> :is(.so-archive__list, .so-archive__grid)) > .so-archive__header { grid-column: 1; grid-row: 1; }
+  .so-archive .so-archive__inner:has(> .so-archive__list) > .so-archive__header { grid-column: 1; grid-row: 1; }
   /* In the rail the page's heading takes the section heading's size, so a long collection name fits its column. */
-  .so-archive .so-archive__inner > .so-archive__header .so-archive__heading {
+  .so-archive .so-archive__inner:has(> .so-archive__list) > .so-archive__header .so-archive__heading {
     font-size: var(--so-text-h2-size); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); overflow-wrap: anywhere;
   }
+}
+/* A list of words alone (Text only) has nothing but type to open on: the collection's name at the display size over the
+   run, and every title a step up, in the heading face. */
+.so-archive .so-archive__inner:has(> .so-archive__list--narrow) > .so-archive__header { padding-block-start: 0; border-block-start: 0; }
+.so-archive .so-archive__inner:has(> .so-archive__list--narrow) > .so-archive__header .so-archive__heading {
+  font-family: var(--so-text-display-family); font-size: min(calc(var(--so-text-display-size) * 1.35), 13vw); font-weight: var(--so-text-display-weight);
+  line-height: var(--so-text-display-line-height); letter-spacing: var(--so-text-display-tracking); overflow-wrap: break-word;
+}
+.so-archive .so-archive__inner .so-archive__list--narrow .so-archive__title {
+  font-family: var(--so-text-h2-family); font-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2); font-weight: var(--so-text-h2-weight);
+  line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking);
+}
+@container (min-width: 56rem) {
+  .so-archive .so-archive__inner:has(> .so-archive__list--narrow) { row-gap: var(--so-space-2xl); }
+  .so-archive .so-archive__inner:has(> .so-archive__list--narrow) > .so-archive__header { grid-column: 1 / -1; }
+  .so-archive .so-archive__inner:has(> .so-archive__list--narrow) > .so-archive__header ~ * { grid-row: auto; }
+  .so-archive .so-archive__inner:has(> .so-archive__list--narrow) > ul.so-archive__list--narrow { grid-column: 1 / -1; }
+}
+@media (min-width: 1024px) {
+  .so-archive .so-archive__list--narrow:has(:is(.so-archive__meta, .so-archive__facts)) .so-archive__card > .so-archive__text { grid-template-columns: minmax(10rem, 3fr) minmax(0, 9fr); column-gap: var(--so-grid-gutter); }
+}
+/* Records with their portrait at the row's end (a directory of people): the collection's name across the page, each name
+   at the heading size, and the portraits large. */
+.so-archive .so-archive__inner:has(> .so-archive__list .so-archive__card--flip .so-archive__facts) > .so-archive__header { padding-block-start: 0; border-block-start: 0; }
+.so-archive .so-archive__inner:has(> .so-archive__list .so-archive__card--flip .so-archive__facts) > .so-archive__header .so-archive__heading {
+  font-family: var(--so-text-display-family); font-size: min(calc(var(--so-text-display-size) * 1.35), 13vw); font-weight: var(--so-text-display-weight);
+  line-height: var(--so-text-display-line-height); letter-spacing: var(--so-text-display-tracking); overflow-wrap: break-word;
+}
+@container (min-width: 56rem) {
+  .so-archive .so-archive__inner:has(> .so-archive__list .so-archive__card--flip .so-archive__facts) > .so-archive__header { grid-column: 1 / -1; }
+  .so-archive .so-archive__inner:has(> .so-archive__list .so-archive__card--flip .so-archive__facts) > .so-archive__header ~ * { grid-row: auto; grid-column: 1 / -1; }
+}
+/* The run itself is a sheet of paper on the first cover ink, as an edition's own page is. */
+.so-archive:has(> .so-archive__inner > .so-archive__list--narrow):not(:has(.so-archive__post)) { background-color: var(--so-color-cover); color: var(--so-color-on-cover); padding-block-end: 0; }
+.so-archive:has(> .so-archive__inner > .so-archive__list--narrow):not(:has(.so-archive__post)) .so-archive__header * { color: inherit; }
+.so-archive .so-archive__inner > ul.so-archive__list--narrow:not(:has(.so-archive__post)) { padding: var(--so-space-sm) clamp(var(--so-space-md), 6vw, var(--so-space-2xl)) var(--so-space-2xl); border-block: 0; background-color: var(--so-color-surface); color: var(--so-color-text); }
+.so-archive:has(> .so-archive__inner > .so-archive__list--narrow):not(:has(.so-archive__post)) .so-archive__inner:has(> .so-archive__pages) { padding-block-end: var(--so-space-xl); }
+
+/* Full posts read as an open notebook: each piece's date and subject in the margin, its title at the first heading's
+   size, then the picture and the words down one generous column. */
+.so-archive .so-archive__inner > ul.so-archive__list--narrow:has(.so-archive__post) { border-block-end: 0; }
+.so-archive .so-archive__inner > ul.so-archive__list--narrow:has(.so-archive__post) > li { padding-block: var(--so-space-lg) var(--so-space-2xl); }
+.so-archive .so-archive__post .so-article-body { max-inline-size: 38em; font-size: var(--so-text-body-size); }
+@media (min-width: 900px) {
+  .so-archive .so-archive__inner .so-archive__post { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); grid-template-rows: auto auto 1fr; gap: var(--so-space-lg) var(--so-grid-gutter); align-items: start; }
+  .so-archive .so-archive__inner .so-archive__post > .so-archive__text { display: contents; }
+  .so-archive .so-archive__inner .so-archive__post :is(.so-archive__category, .so-archive__meta) { grid-column: 1; grid-row: 1; margin: 0; }
+  .so-archive .so-archive__inner .so-archive__post .so-archive__category + .so-archive__post-title + .so-archive__meta { padding-block-start: 2lh; }
+  .so-archive .so-archive__inner .so-archive__post .so-archive__post-title { grid-column: 2; grid-row: 1; margin: 0; max-inline-size: 18em; font-family: var(--so-text-display-family); font-size: min(calc(var(--so-text-display-size) * 1.05), 7vw); line-height: var(--so-text-display-line-height); letter-spacing: var(--so-text-display-tracking); font-weight: var(--so-text-display-weight); text-wrap: balance; }
+  .so-archive .so-archive__inner .so-archive__post .so-archive__photo { grid-column: 2; grid-row: 2; margin: 0; inline-size: 100%; aspect-ratio: 2 / 1; object-fit: cover; }
+  .so-archive .so-archive__inner .so-archive__post > .so-article-body { grid-column: 2; margin: 0; font-size: var(--so-text-lead-size); }
+}
+
+/* A grid of pictures is the page itself: no rail and no rule, the collection's name at the display size over the whole
+   width, and covers edge to edge with no hairline over them. */
+.so-archive .so-archive__inner:has(> :is(.so-archive__grid, .so-archive__masonry)) > .so-archive__header { padding-block-start: 0; border-block-start: 0; }
+.so-archive .so-archive__inner:has(> :is(.so-archive__grid, .so-archive__masonry)) > .so-archive__header .so-archive__heading {
+  font-family: var(--so-text-display-family); font-size: min(calc(var(--so-text-display-size) * 1.35), 13vw); font-weight: var(--so-text-display-weight);
+  line-height: var(--so-text-display-line-height); letter-spacing: var(--so-text-display-tracking); overflow-wrap: break-word;
 }
 /* The list opens on a hairline: level with the heading's strong rule beside it, or under the heading on a narrow screen. */
 .so-archive .so-archive__inner > ul.so-archive__list { border-block-start: 1px solid var(--so-color-border); }
@@ -604,6 +683,138 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
 }
 .so-archive .so-archive__list--narrow .so-archive__facts > div + div dd { color: var(--so-color-muted); }
 
+/* Dated entries with their pictures at the row's start (episodes, each with its art) are a run of sleeves: the pictures
+   stand one on the next in a single strip down the page, and each title is large beside its own. The collection's name
+   goes over the whole width. Art is shown whole, so a wide picture among the squares keeps both its ends. */
+.so-archive:has(.so-archive__list .so-archive__card--side):not(:has(:is(.so-archive__facts, .so-archive__card--flip))) .so-archive__inner > .so-archive__header { grid-column: 1 / -1; padding-block-start: 0; border-block-start: 0; }
+.so-archive:has(.so-archive__list .so-archive__card--side):not(:has(:is(.so-archive__facts, .so-archive__card--flip))) .so-archive__inner > .so-archive__header .so-archive__heading { font-family: var(--so-text-display-family); font-size: min(calc(var(--so-text-display-size) * 1.35), 13vw); font-weight: var(--so-text-display-weight); line-height: var(--so-text-display-line-height); letter-spacing: var(--so-text-display-tracking); overflow-wrap: break-word; }
+.so-archive:has(.so-archive__list .so-archive__card--side):not(:has(:is(.so-archive__facts, .so-archive__card--flip))) .so-archive__inner > .so-archive__header ~ * { grid-column: 1 / -1; grid-row: auto; }
+.so-archive:has(.so-archive__list .so-archive__card--side):not(:has(:is(.so-archive__facts, .so-archive__card--flip))) .so-archive__inner > ul.so-archive__list { --so-archive-thumb: clamp(6.5rem, 36vw, 10rem); border-block: 0; }
+.so-archive:has(.so-archive__list .so-archive__card--side):not(:has(:is(.so-archive__facts, .so-archive__card--flip))) .so-archive__inner > ul.so-archive__list > li + li { border-block-start: 0; }
+.so-archive:has(.so-archive__list .so-archive__card--side):not(:has(:is(.so-archive__facts, .so-archive__card--flip))) .so-archive__inner .so-archive__list .so-archive__card--shaped .so-archive__image { object-fit: contain; }
+.so-archive:has(.so-archive__list .so-archive__card--side):not(:has(:is(.so-archive__facts, .so-archive__card--flip))) .so-archive__inner .so-archive__list .so-archive__title { font-family: var(--so-text-h2-family); font-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); }
+@media (min-width: 640px) {
+  .so-archive:has(.so-archive__list .so-archive__card--side):not(:has(:is(.so-archive__facts, .so-archive__card--flip))) .so-archive__inner > ul.so-archive__list { --so-archive-thumb: clamp(14rem, 27%, 20rem); gap: 3px; }
+  .so-archive:has(.so-archive__list .so-archive__card--side):not(:has(:is(.so-archive__facts, .so-archive__card--flip))) .so-archive__inner > ul.so-archive__list > li { padding-block: 0; }
+  .so-archive:has(.so-archive__list .so-archive__card--side):not(:has(:is(.so-archive__facts, .so-archive__card--flip))) .so-archive__inner .so-archive__list .so-archive__card { align-items: center; column-gap: var(--so-space-xl); }
+  .so-archive:has(.so-archive__list .so-archive__card--side):not(:has(:is(.so-archive__facts, .so-archive__card--flip))) .so-archive__inner .so-archive__list .so-archive__card:not(.so-archive__card--side) { padding-block: var(--so-space-xl); }
+  .so-archive:has(.so-archive__list .so-archive__card--side):not(:has(:is(.so-archive__facts, .so-archive__card--flip))) .so-archive__inner .so-archive__list .so-archive__image { border-radius: 0; }
+  .so-archive:has(.so-archive__list .so-archive__card--side):not(:has(:is(.so-archive__facts, .so-archive__card--flip))) .so-archive__inner .so-archive__list .so-archive__card > .so-archive__text { padding-block: var(--so-space-xs); }
+  .so-archive:has(.so-archive__list .so-archive__card--side):not(:has(:is(.so-archive__facts, .so-archive__card--flip))) .so-archive__inner .so-archive__list .so-archive__title { font-size: var(--so-text-h2-size); max-inline-size: 16em; }
+}
+@media (min-width: 1180px) {
+  .so-archive:has(.so-archive__list .so-archive__card--side):not(:has(:is(.so-archive__facts, .so-archive__card--flip))) .so-archive__inner .so-archive__list .so-archive__title { font-family: var(--so-text-h1-family); font-size: var(--so-text-h1-size); font-weight: var(--so-text-h1-weight); line-height: var(--so-text-h1-line-height); letter-spacing: var(--so-text-h1-tracking); max-inline-size: 16em; }
+  .so-archive:has(.so-archive__list .so-archive__card--side):not(:has(:is(.so-archive__facts, .so-archive__card--flip))) .so-archive__inner .so-archive__list .so-archive__excerpt { font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); }
+}
+
+@media (min-width: 1024px) {
+  .so-archive .so-archive__list:has(.so-archive__card--flip):has(.so-archive__facts) { --so-archive-thumb: clamp(13rem, 25%, 18rem); }
+  .so-archive .so-archive__list:has(.so-archive__card--flip):has(.so-archive__facts) .so-archive__card { align-items: end; }
+  .so-archive .so-archive__list:has(.so-archive__card--flip):has(.so-archive__facts) .so-archive__title { font-size: var(--so-text-h1-size); line-height: var(--so-text-h1-line-height); font-family: var(--so-text-h1-family); letter-spacing: var(--so-text-h1-tracking); font-weight: var(--so-text-h1-weight); }
+  .so-archive .so-archive__list:has(.so-archive__card--flip):has(.so-archive__facts) .so-archive__excerpt { font-size: var(--so-text-lead-size); }
+}
+
+/* On a phone a portrait keeps its size: the name, large, stands level with its foot, and open ground parts the people. */
+@media (max-width: 639.98px) {
+  .so-archive .so-archive__inner:has(> .so-archive__list .so-archive__card--flip .so-archive__facts) > ul.so-archive__list { --so-archive-thumb: clamp(7rem, 35vw, 9rem); border-block: 0; }
+  .so-archive .so-archive__inner:has(> .so-archive__list .so-archive__card--flip .so-archive__facts) > ul.so-archive__list > li { padding-block: 0 var(--so-space-xl); border-block: 0; }
+  .so-archive .so-archive__inner:has(> .so-archive__list .so-archive__card--flip .so-archive__facts) > ul.so-archive__list .so-archive__card.so-archive__card--side { grid-template-rows: 1fr auto auto; }
+  .so-archive .so-archive__inner:has(> .so-archive__list .so-archive__card--flip .so-archive__facts) > ul.so-archive__list .so-archive__card .so-archive__title { align-self: end; font-family: var(--so-text-h1-family); font-size: min(var(--so-text-h1-size), 9vw); font-weight: var(--so-text-h1-weight); line-height: var(--so-text-h1-line-height); letter-spacing: var(--so-text-h1-tracking); }
+  .so-archive .so-archive__inner:has(> .so-archive__list .so-archive__card--flip .so-archive__facts) > ul.so-archive__list .so-archive__card .so-archive__excerpt { font-size: var(--so-text-body-size); }
+}
+
+/* Records that begin with a date, each with its picture at the row's start, are a programme: the date is the headline,
+   as it is on the appearance's own page, the title under it, and the pictures large on the first cover ink. */
+.so-archive:has(.so-archive__list .so-archive__facts > div:first-child time) { background-color: var(--so-color-cover); color: var(--so-color-on-cover); }
+.so-archive:has(.so-archive__list .so-archive__facts > div:first-child time):not(:has(.so-archive__list--narrow)) { --so-color-text: var(--so-color-on-cover); --so-color-muted: var(--so-color-on-cover); --so-color-brand: var(--so-color-on-cover); --so-color-link: var(--so-color-on-cover); --so-color-border: color-mix(in srgb, var(--so-color-on-cover) 34%, transparent); }
+.so-archive .so-archive__inner:has(> .so-archive__list:not(.so-archive__list--narrow) .so-archive__facts > div:first-child time) > .so-archive__header { padding-block-start: 0; border-block-start: 0; }
+.so-archive .so-archive__inner:has(> .so-archive__list:not(.so-archive__list--narrow) .so-archive__facts > div:first-child time) > .so-archive__header .so-archive__heading { font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); }
+.so-archive .so-archive__list:not(.so-archive__list--narrow):has(.so-archive__facts > div:first-child time) .so-archive__text { display: flex; flex-direction: column; gap: var(--so-space-sm); }
+.so-archive .so-archive__list:not(.so-archive__list--narrow) .so-archive__facts:has(> div:first-child time) { order: -1; }
+.so-archive .so-archive__inner .so-archive__list:not(.so-archive__list--narrow):has(.so-archive__facts > div:first-child time) .so-archive__title { font-family: var(--so-text-h2-family); font-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); }
+.so-archive .so-archive__inner .so-archive__list:not(.so-archive__list--narrow) .so-archive__facts:has(> div:first-child time) dt { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.so-archive .so-archive__inner .so-archive__list:not(.so-archive__list--narrow) .so-archive__facts:has(> div:first-child time) > div:first-child { flex: 1 0 100%; margin-block-end: var(--so-space-2xs); }
+.so-archive .so-archive__list:not(.so-archive__list--narrow) .so-archive__facts > div:first-child time { font-family: var(--so-text-display-family); font-size: min(calc(var(--so-text-display-size) * 1.1), 9vw); font-weight: var(--so-text-display-weight); line-height: 1; letter-spacing: var(--so-text-display-tracking); text-wrap: balance; }
+@container (min-width: 56rem) {
+  .so-archive .so-archive__inner:has(> .so-archive__list:not(.so-archive__list--narrow) .so-archive__facts > div:first-child time) > :is(.so-archive__header, .so-archive__list) { grid-column: 1 / -1; grid-row: auto; }
+}
+@media (min-width: 768px) {
+  .so-archive .so-archive__list:has(.so-archive__card--side):has(.so-archive__facts > div:first-child time) { --so-archive-thumb: minmax(0, 6fr); }
+  .so-archive .so-archive__inner .so-archive__list:has(.so-archive__card--side):has(.so-archive__facts > div:first-child time) .so-archive__card { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: end; }
+}
+@media (max-width: 767.98px) {
+  .so-archive .so-archive__inner .so-archive__list:has(.so-archive__facts > div:first-child time) .so-archive__card--side { display: flex; flex-direction: column; align-items: stretch; gap: var(--so-space-sm); }
+}
+
+/* Dated entries with their pictures at the row's end are an index of objects on the first cover ink: each headline large,
+   and what it is about lying beside it. A cut-out picture keeps its outline there. */
+.so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) {
+  --so-color-text: var(--so-color-on-cover); --so-color-muted: var(--so-color-on-cover); --so-color-brand: var(--so-color-on-cover); --so-color-link: var(--so-color-on-cover); --so-color-border: color-mix(in srgb, var(--so-color-on-cover) 34%, transparent);
+  --so-surface-ink: var(--so-color-on-cover); background-color: var(--so-color-cover); color: var(--so-color-on-cover);
+}
+.so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner > .so-archive__header { grid-column: 1 / -1; padding-block-start: 0; border-block-start: 0; }
+.so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner > .so-archive__header .so-archive__heading { font-family: var(--so-text-display-family); font-size: min(calc(var(--so-text-display-size) * 1.35), 13vw); font-weight: var(--so-text-display-weight); line-height: var(--so-text-display-line-height); letter-spacing: var(--so-text-display-tracking); overflow-wrap: break-word; }
+.so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner > .so-archive__header ~ * { grid-column: 1 / -1; grid-row: auto; }
+.so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner > ul.so-archive__list { border-block-end: 0; }
+.so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner .so-archive__list { --so-archive-thumb: clamp(6.5rem, 30vw, 9rem); }
+.so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner .so-archive__list .so-archive__title { font-family: var(--so-text-h2-family); font-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); font-weight: var(--so-text-h2-weight); }
+.so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner .so-archive__list .so-archive__meta { order: -1; }
+@media (min-width: 768px) {
+  .so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner .so-archive__list { --so-archive-thumb: clamp(13rem, 28%, 20rem); }
+  .so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner .so-archive__list .so-archive__card { align-items: center; }
+  .so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner .so-archive__list .so-archive__title { font-size: var(--so-text-h1-size); line-height: var(--so-text-h1-line-height); max-inline-size: 16em; }
+  .so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner .so-archive__list .so-archive__excerpt { font-size: var(--so-text-lead-size); }
+  .so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner > ul.so-archive__list > li { padding-block: var(--so-space-sm); }
+}
+
+/* Records led by the newest, in upright pictures, are books: every cover is shown whole, two by three. The newest stands
+   on the second cover ink, so a pale cover keeps its edge; the rest are a shelf, each cover beside its title and facts. */
+.so-archive .so-archive__inner > .so-archive__card--lead.so-archive__card--shaped:has(.so-archive__facts) {
+  --so-color-text: var(--so-color-on-cover-2); --so-color-muted: var(--so-color-on-cover-2); --so-color-brand: var(--so-color-on-cover-2); --so-color-link: var(--so-color-on-cover-2);
+  padding: var(--so-space-lg); border: 0; background-color: var(--so-color-cover-2); color: var(--so-color-on-cover-2);
+}
+.so-archive .so-archive__inner > .so-archive__card--lead.so-archive__card--shaped:has(.so-archive__facts) .so-archive__image,
+.so-archive .so-archive__inner > .so-archive__card--lead.so-archive__card--shaped:has(.so-archive__facts) ~ .so-archive__grid .so-archive__image { aspect-ratio: 2 / 3; }
+.so-archive .so-archive__inner > .so-archive__card--lead.so-archive__card--shaped:has(.so-archive__facts) .so-archive__excerpt { font-size: var(--so-text-lead-size); }
+/* What the book is comes before how many pages it has. */
+.so-archive .so-archive__inner > .so-archive__card--lead.so-archive__card--shaped:has(.so-archive__facts) .so-archive__text { gap: var(--so-space-md); }
+.so-archive .so-archive__inner > .so-archive__card--lead.so-archive__card--shaped:has(.so-archive__facts) .so-archive__facts { order: 1; }
+@container (min-width: 40rem) {
+  .so-archive .so-archive__inner > .so-archive__card--lead.so-archive__card--shaped:has(.so-archive__facts) { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--so-space-2xl); align-items: center; }
+  .so-archive .so-archive__inner > .so-archive__card--lead.so-archive__card--shaped:has(.so-archive__facts) .so-archive__title { font-family: var(--so-text-display-family); font-size: min(calc(var(--so-text-display-size) * 1.8), 9cqi); line-height: 0.96; letter-spacing: var(--so-text-display-tracking); font-weight: var(--so-text-display-weight); }
+}
+@container (min-width: 56rem) {
+  .so-archive .so-archive__inner > .so-archive__card--lead.so-archive__card--shaped:has(.so-archive__facts) ~ .so-archive__grid .so-archive__card { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--so-space-lg); align-items: end; }
+}
+
+/* The newest story opens the index as a plate: its headline across the whole page, the drawing large under it, and what
+   it is about beside the drawing's foot. With no drawing the headline does it alone. */
+.so-archive .so-archive__inner:has(> .so-archive__card--lead):not(:has(.so-archive__facts)) > .so-archive__header .so-archive__heading { font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); }
+.so-archive .so-archive__inner > .so-archive__card--lead:not(:has(.so-archive__facts)) { border: 0; padding-block-end: var(--so-space-lg); }
+.so-archive .so-archive__inner > .so-archive__card--lead:not(:has(.so-archive__facts)) .so-archive__title { font-family: var(--so-text-display-family); font-size: min(calc(var(--so-text-display-size) * 1.6), 11.5cqi); font-weight: var(--so-text-display-weight); line-height: var(--so-text-display-line-height); letter-spacing: var(--so-text-display-tracking); text-wrap: balance; overflow-wrap: break-word; }
+.so-archive .so-archive__inner > .so-archive__card--lead:not(:has(.so-archive__facts)) .so-archive__excerpt { font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); }
+.so-archive .so-archive__inner > .so-archive__card--lead:not(:has(.so-archive__facts)):has(.so-archive__image) { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--so-space-sm) var(--so-grid-gutter); }
+.so-archive .so-archive__inner > .so-archive__card--lead:not(:has(.so-archive__facts)):has(.so-archive__image) > .so-archive__text { display: contents; }
+.so-archive .so-archive__inner > .so-archive__card--lead:not(:has(.so-archive__facts)):has(.so-archive__image) .so-archive__title { order: -1; margin-block-end: var(--so-space-xs); }
+@container (min-width: 48rem) {
+  .so-archive .so-archive__inner > .so-archive__card--lead:not(:has(.so-archive__facts)):has(.so-archive__image) { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); grid-template-rows: auto 1fr auto auto; }
+  .so-archive .so-archive__inner > .so-archive__card--lead:not(:has(.so-archive__facts)) .so-archive__image { grid-column: 1; grid-row: 2 / span 3; }
+  .so-archive .so-archive__inner > .so-archive__card--lead:not(:has(.so-archive__facts)):has(.so-archive__image) .so-archive__title { grid-column: 1 / -1; grid-row: 1; margin-block-end: var(--so-space-sm); }
+  .so-archive .so-archive__inner > .so-archive__card--lead:not(:has(.so-archive__facts)):has(.so-archive__image) .so-archive__category { grid-column: 2; grid-row: 2; align-self: end; }
+  .so-archive .so-archive__inner > .so-archive__card--lead:not(:has(.so-archive__facts)):has(.so-archive__image) .so-archive__excerpt { grid-column: 2; grid-row: 3; }
+  .so-archive .so-archive__inner > .so-archive__card--lead:not(:has(.so-archive__facts)):has(.so-archive__image) .so-archive__meta { grid-column: 2; grid-row: 4; }
+}
+
+/* On a phone it is the one picture as wide as the page: every story after it is its headline beside a small one. */
+@container (max-width: 35.99rem) {
+  .so-archive .so-archive__inner:has(> .so-archive__card--lead):not(:has(.so-archive__facts)) > .so-archive__grid { row-gap: var(--so-space-lg); }
+  .so-archive .so-archive__inner:has(> .so-archive__card--lead):not(:has(.so-archive__facts)) > .so-archive__grid .so-archive__card:has(.so-archive__image) { display: grid; grid-template-columns: minmax(0, 1fr) clamp(6rem, 32cqi, 9rem); grid-template-rows: auto auto 1fr; gap: var(--so-space-xs) var(--so-space-md); }
+  .so-archive .so-archive__inner:has(> .so-archive__card--lead):not(:has(.so-archive__facts)) > .so-archive__grid .so-archive__card:has(.so-archive__image) > .so-archive__text { display: contents; }
+  .so-archive .so-archive__inner:has(> .so-archive__card--lead):not(:has(.so-archive__facts)) > .so-archive__grid .so-archive__card:has(.so-archive__image) .so-archive__text > * { grid-column: 1; }
+  .so-archive .so-archive__inner:has(> .so-archive__card--lead):not(:has(.so-archive__facts)) > .so-archive__grid .so-archive__card:has(.so-archive__image) .so-archive__text > :is(.so-archive__excerpt, .so-archive__more) { grid-column: 1 / -1; }
+  .so-archive .so-archive__inner:has(> .so-archive__card--lead):not(:has(.so-archive__facts)) > .so-archive__grid .so-archive__card:has(.so-archive__image) .so-archive__image { grid-column: 2; grid-row: 1 / span 3; }
+}
+
 /* A record's facts beside a portrait (or in any list row): each label and value on one line, wrapping as a run. */
 .so-archive .so-archive__inner .so-archive__list:not(.so-archive__list--narrow) .so-archive__facts { display: flex; flex-wrap: wrap; gap: 0 var(--so-space-md); }
 .so-archive .so-archive__inner .so-archive__list:not(.so-archive__list--narrow) .so-archive__facts > div { display: flex; flex-wrap: wrap; gap: 0 0.3em; }
@@ -614,7 +825,7 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
    and every title starts on one line under its cover. */
 .so-archive .so-archive__inner > .so-archive__grid .so-archive__card,
 .so-archive .so-archive__inner > .so-archive__masonry .so-archive__card {
-  padding: var(--so-space-md) 0 0; border: 0; border-block-start: 1px solid var(--so-color-border); border-radius: 0; gap: var(--so-space-sm);
+  padding: 0; border: 0; border-radius: 0; gap: var(--so-space-sm);
 }
 .so-archive .so-archive__inner > .so-archive__grid { column-gap: var(--so-space-lg); row-gap: var(--so-space-xl); }
 /* Narrower than the page's grid a record's grid (books) is one column of catalogue rows: the cover held to a book's
@@ -622,7 +833,7 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
    stays short. */
 @container (max-width: 55.99rem) {
   .so-archive .so-archive__inner > .so-archive__grid:has(.so-archive__facts) { grid-template-columns: minmax(0, 1fr); }
-  .so-archive .so-archive__inner > .so-archive__grid:has(.so-archive__facts) .so-archive__card:has(> .so-archive__image) {
+  .so-archive .so-archive__inner > .so-archive__grid:has(.so-archive__facts) .so-archive__card:has(.so-archive__image) {
     display: grid; grid-template-columns: minmax(6rem, min(36%, 11rem)) minmax(0, 1fr); column-gap: var(--so-space-md); align-items: start;
   }
   .so-archive .so-archive__inner > .so-archive__grid:has(.so-archive__facts) .so-archive__image { max-inline-size: none; }
@@ -647,6 +858,27 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
   .so-choice-group > .so-btn--secondary[aria-pressed='true']::after {
     content: ''; position: absolute; inset-inline: 25%; inset-block-end: 4px; border-block-end: 2px solid ButtonText; pointer-events: none;
   }
+}
+
+/* An address the site does not have is a leaf the publication never printed: one sheet of its first cover ink, the
+   words at the head and the folio, 404, standing off the foot of the page. */
+main:has(> .so-not-found) { display: flex; flex-direction: column; }
+.so-not-found.so-not-found {
+  --so-surface-ink: var(--so-color-on-cover); --so-surface-ink-text: var(--so-color-cover);
+  --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-cover) 88%, var(--so-color-cover));
+  container-type: inline-size; overflow: clip; padding-block: var(--so-space-2xl) 0;
+  background-color: var(--so-color-cover); color: var(--so-color-on-cover);
+}
+.so-not-found .so-not-found__inner.so-not-found__inner { max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); }
+.so-not-found .so-not-found__inner > .so-not-found__heading { font-family: var(--so-text-display-family); font-size: var(--so-text-display-size); font-weight: var(--so-text-display-weight); line-height: var(--so-text-display-line-height); letter-spacing: var(--so-text-display-tracking); text-wrap: balance; }
+.so-not-found .so-not-found__inner > .so-not-found__message { max-inline-size: 34em; text-wrap: pretty; }
+.so-not-found .so-not-found__inner::after {
+  content: '404'; content: '404' / ''; align-self: flex-end; margin-block: var(--so-space-lg) -0.17em; margin-inline-end: 0.02em;
+  font-family: var(--so-text-display-family); font-size: 42cqi; font-weight: var(--so-text-display-weight); line-height: 0.8;
+  letter-spacing: -0.05em; font-variant-numeric: lining-nums; white-space: nowrap; pointer-events: none;
+}
+@container (min-width: 56rem) {
+  .so-not-found .so-not-found__inner::after { margin-block-start: calc(-1 * var(--so-space-2xl)); font-size: min(37cqi, 34rem); }
 }
 
 /* Two neighbouring sections on the same tone read as one band (from PageSugar's section wrapper, with the Section

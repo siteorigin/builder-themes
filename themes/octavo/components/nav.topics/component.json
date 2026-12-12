@@ -281,6 +281,14 @@
 				"minHeight"
 			]
 		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
 		"label": {
 			"nodeId": "label",
 			"label": "Label",

@@ -2,7 +2,7 @@
 	"componentId": "book.feature",
 	"contractVersion": 1,
 	"name": "Book feature",
-	"description": "A book on the page: its cover shown whole at trade proportion beside its title, deck and description, a compact list of facts (format, pages, imprint, publication date), a primary action such as “Read an excerpt” and a uniform group of outline buttons, one for each retailer that has a link. With no cover the entry stands on type alone from the start edge; with no retailer the group is left out. Use for an author's book page, a featured title or a publication's latest volume.",
+	"description": "A book on the page: its cover shown whole at trade proportion beside its title, deck and description, a compact list of facts (format, pages, imprint, publication date), a primary action such as “Read an excerpt” and a uniform group of outline buttons, one for each retailer that has a link. The Jacket layout opens a page: the book large on a field of ink off the page’s edge, its title set like a title page. With no cover the entry stands on type alone from the start edge; with no retailer the group is left out. Use for an author's book page, a featured title or a publication's latest volume.",
 	"category": "content",
 	"tags": [
 		"book",
@@ -82,6 +82,19 @@
 			},
 			"group": "Cover",
 			"description": "The book’s cover, shown whole in its own proportions (a trade cover is 2:3) and never cropped. Leave it empty and the entry is set on type alone, from the start edge."
+		},
+		"coverTitle": {
+			"type": "string",
+			"label": "Title on the cover",
+			"default": "",
+			"group": "Cover",
+			"description": "Typeset over the top of the cover’s artwork, for a cover picture with no lettering of its own. Leave it empty when the picture already carries the title."
+		},
+		"coverAuthor": {
+			"type": "string",
+			"label": "Author on the cover",
+			"default": "",
+			"group": "Cover"
 		},
 		"body": {
 			"type": "richtext",
@@ -206,6 +219,8 @@
 		"heading",
 		"subtitle",
 		"cover",
+		"coverTitle",
+		"coverAuthor",
 		"body",
 		"facts.label",
 		"facts.value",
@@ -623,6 +638,30 @@
 							"label": "Wide cover"
 						}
 					]
+				},
+				"jacketCoverShare": {
+					"css": "--book-jacket-split",
+					"kind": "number",
+					"label": "Cover field width",
+					"description": "In the jacket layout, how many elevenths of the width the cover’s field takes beside the words.",
+					"min": 4,
+					"max": 6,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide words"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Wide cover"
+						}
+					]
 				}
 			}
 		},
@@ -630,6 +669,22 @@
 			"nodeId": "figure",
 			"label": "Cover container",
 			"styleControls": []
+		},
+		"jacketField": {
+			"nodeId": "jacketField",
+			"label": "Cover field",
+			"styleControls": [
+				"minHeight",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"jacket": {
+			"nodeId": "jacket",
+			"label": "Book cover and shadow",
+			"styleControls": [
+				"maxWidth"
+			]
 		},
 		"cover": {
 			"nodeId": "cover",
@@ -643,7 +698,9 @@
 			"nodeId": "content",
 			"label": "Text",
 			"styleControls": [
-				"rowGap"
+				"rowGap",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"eyebrow": {
@@ -757,6 +814,18 @@
 			],
 			"of": 12,
 			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Cover field and words",
+			"part": "container",
+			"variable": "jacketCoverShare",
+			"between": [
+				"jacketField",
+				"content"
+			],
+			"of": 11,
+			"sizing": "space"
 		}
 	],
 	"variantAxes": {
@@ -770,6 +839,9 @@
 				},
 				"cover-end": {
 					"label": "Cover last"
+				},
+				"jacket": {
+					"label": "Page opening, book on ink"
 				}
 			}
 		},
@@ -786,6 +858,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"ink": {
+			"label": "Opening’s ink",
+			"prop": "variant_ink",
+			"default": "second",
+			"options": {
+				"first": {
+					"label": "Cover ink 1"
+				},
+				"second": {
+					"label": "Cover ink 2"
+				},
+				"third": {
+					"label": "Cover ink 3"
 				}
 			}
 		}

@@ -3,7 +3,8 @@
 	 * Contact form, Octavo's way. A conventional primitive, made clear: plain labelled fields (the label above, 8 px
 	 * from a square field with a strong edge), a visible focus and error state on each, 44 px targets, and the send
 	 * button after them. On a wide section the heading and its line sit in a rail beside the form, which stays one
-	 * readable column; short answers pair up two to a row, long ones and choices take the whole width.
+	 * readable column; short answers pair up two to a row, long ones and choices take the whole width. Letter sets the
+	 * form as a sheet of writing paper: the heading is the salutation and every field a ruled line to write on.
 	 *
 	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
@@ -42,6 +43,8 @@
 		privacyNotice = [],
 		redirect = null,
 		variant_tone = 'default',
+		variant_layout = 'rail',
+		variant_ink = 'first',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -447,10 +450,11 @@
 	{/if}
 {/snippet}
 
-<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<!-- A letter is a light sheet whatever lies under it, so its tone names the desk, not the colours the form is drawn in. -->
+<section class={['so-form', 'so-section', variant_layout === 'letter' ? `so-form--desk-${variant_tone}` : `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, variant_layout === 'split' && `so-form--ink-${variant_ink} so-form--spacing-none`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', (has(eyebrow) || has(heading) || has(lead)) && 'so-form__inner--rail', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
-		<div class={['so-form__intro', so_o?.intro]}>
+		<div class={['so-form__intro', variant_layout === 'split' ? so_o?.panelIntro : so_o?.intro]}>
 		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 		<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
 		{#if has(heading)}
@@ -466,12 +470,6 @@
 		</div>
 		{/if}
 		<div class={['so-form__main', so_o?.body]}>
-		<!-- Live regions stay in the page, outside the busy form, so their changes are announced; empty, they take no room.
-		     Why the form cannot send yet comes before it, so it is said before anything is asked, and the form names it as
-		     its description. How sending went comes after the button, where the reader finishes. -->
-		<div class="so-form__messages">
-			<p class={['so-form__status', 'so-form__status--setup']} id={uid + '-status'} role="status">{ready ? '' : notice}</p>
-		</div>
 		<form
 			class={['so-form__form', so_o?.form]}
 			method="POST"
@@ -571,7 +569,11 @@
 				</button>
 			</div>
 		</form>
+		<!-- Live regions stay in the page, outside the busy form, so their changes are announced; empty, they take no room.
+		     Why the form cannot send yet is one quiet line beside the button it explains, and the form names it as its
+		     description. How sending went is said in the same place, where the reader finishes. -->
 		<div class="so-form__messages">
+			<p class={['so-form__status', 'so-form__status--setup']} id={uid + '-status'} role="status">{ready ? '' : notice}</p>
 			<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{ready ? notice : ''}</p>
 			<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
 		</div>
@@ -584,6 +586,12 @@
 	.so-form {
 		align-content: center;
 		--so-form-edge: var(--so-color-muted);
+		/* A field's fill and words, and a ticked box with its tick, for the parts the browser would draw its own way. */
+		--so-form-field: var(--so-color-surface);
+		--so-form-ink: var(--so-color-text);
+		--so-form-tick: var(--so-color-brand);
+		--so-form-on-tick: var(--so-color-on-brand);
+		--so-form-error: var(--so-color-error);
 		container-type: inline-size;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -596,11 +604,17 @@
 	}
 	.so-form:where(.so-form--tone-inverse) {
 		--so-form-edge: color-mix(in srgb, var(--so-color-on-inverse) 64%, transparent);
+		--so-form-field: var(--so-color-inverse);
+		--so-form-ink: var(--so-color-on-inverse);
+		--so-form-tick: var(--so-color-on-inverse);
+		--so-form-on-tick: var(--so-color-inverse);
+		--so-form-error: var(--so-color-error-on-inverse);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
 	.so-form__inner {
 		--form-split: 3;
+		--form-panel-split: 5;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -686,6 +700,8 @@
 		margin-inline-start: 0.2em;
 	}
 	.so-form__control {
+		/* Moved to from below, a field stops far enough under the site header to keep its label in view. */
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
 		box-sizing: border-box;
 		width: 100%;
 		min-height: 48px;
@@ -721,6 +737,22 @@
 	:where(.so-form--tone-inverse) .so-form__control:where([aria-invalid='true']) {
 		border-color: var(--so-color-error-on-inverse);
 		box-shadow: inset 0 0 0 1px var(--so-color-error-on-inverse);
+	}
+	/* Filled in by the browser, a field keeps its own fill and ink. */
+	.so-form__control:where(:autofill) {
+		-webkit-text-fill-color: var(--so-form-ink);
+		box-shadow: inset 0 0 0 100vmax var(--so-form-field);
+	}
+	/* The calendar and clock buttons in the field's own ink: the browser's follow the page's colour scheme, not the
+	   field's, so they all but vanish on a dark ground. */
+	.so-form__control::-webkit-calendar-picker-indicator {
+		background: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4M16 2v4M3 10h18'/%3E%3Cpath d='M3 4h18v18H3z'/%3E%3C/svg%3E") center / 1.125em no-repeat;
+		forced-color-adjust: none;
+		cursor: pointer;
+	}
+	.so-form__control:where([type='time'])::-webkit-calendar-picker-indicator {
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
 	}
 	.so-form__error {
 		margin: calc(var(--so-space-2xs) * -1) 0 0;
@@ -770,16 +802,49 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
+	/* Drawn in the form's own colours, so an empty box is never a white hole in a dark section. */
 	.so-form__toggle {
 		flex: none;
+		box-sizing: border-box;
 		width: 20px;
 		height: 20px;
 		margin: 0;
 		margin-block-start: max(0px, (var(--so-text-small-size) * var(--so-text-small-line-height) - 20px) / 2);
-		accent-color: var(--so-color-brand);
+		appearance: none;
+		color: inherit;
+		border: 1px solid var(--so-form-edge);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-form-field);
+		cursor: inherit;
 	}
-	:where(.so-form--tone-inverse) .so-form__toggle {
-		accent-color: var(--so-color-on-inverse);
+	.so-form__toggle:where([type='radio']) {
+		border-radius: 50%;
+	}
+	.so-form__toggle:where([aria-invalid='true'], [aria-invalid='true'] *) {
+		border-color: var(--so-form-error);
+	}
+	.so-form__toggle:where(:checked) {
+		border-color: var(--so-form-tick);
+		background: var(--so-form-tick);
+	}
+	.so-form__toggle:where([type='checkbox']:checked)::before {
+		content: '';
+		display: block;
+		height: 100%;
+		background: var(--so-form-on-tick);
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.75 8.25 6.75 11.25 12.25 5'/%3E%3C/svg%3E") center / contain no-repeat;
+	}
+	/* The chosen radio button: a dot in the middle. */
+	.so-form__toggle:where([type='radio']:checked) {
+		background: radial-gradient(circle, var(--so-form-on-tick) 0 28%, var(--so-form-tick) 32%);
+	}
+	@media (forced-colors: active) {
+		.so-form__toggle {
+			appearance: auto;
+		}
+		.so-form__toggle:where([type='checkbox']:checked)::before {
+			content: none;
+		}
 	}
 
 	.so-form__actions {
@@ -833,12 +898,15 @@
 	}
 
 	/*
-	 * What the form says of its own progress: a plain line above the fields, marked by a rule as well as by its words. A
+	 * What the form says of its own progress: a plain line under the form, marked by a rule as well as by its words. A
 	 * form that cannot send yet gives its fields a dashed edge, so nothing looks ready to type into, as the signup does.
 	 */
 	:where(.so-form__main:has(.so-form__status--setup:not(:empty))) .so-form__control {
 		border-style: dashed;
 		background-color: transparent;
+	}
+	:where(.so-form__main:has(.so-form__status--setup:not(:empty))) .so-form__toggle {
+		border-style: dashed;
 	}
 	.so-form__messages {
 		display: flex;
@@ -862,13 +930,13 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
-	.so-form__status:where(:not(:empty)) {
+	.so-form__status:where(:not(:empty, .so-form__status--setup)) {
 		padding-inline-start: var(--so-space-sm);
 		border-inline-start: 2px solid currentColor;
 	}
-	/* Why the form cannot send yet is said in the full ink, in every frame: it is the one thing to read first. */
+	/* Why the form cannot send yet: a small line by the button, as quiet as the form's other small print. */
 	.so-form__status:where(.so-form__status--setup) {
-		color: inherit;
+		color: color-mix(in srgb, currentColor 74%, transparent);
 	}
 	.so-form__status:where(.so-form__status--error) {
 		color: var(--so-color-error);
@@ -888,7 +956,7 @@
 	 * kicker under the rail's rule.
 	 */
 	@container (min-width: 56rem) {
-		.so-form__inner:where(.so-form__inner--rail) {
+		.so-form__inner:where(.so-form__inner--rail:not(.so-form--layout-letter *)) {
 			--form-columns: max(2, var(--so-grid-columns));
 			--form-rail: round(max(1, min(var(--form-columns) - 1, var(--form-columns) * var(--form-split) / 12)), 1);
 			display: grid;
@@ -920,5 +988,168 @@
 			align-self: stretch;
 			justify-content: flex-end;
 		}
+	}
+
+	/*
+	 * Cover ink: the heading and its line on a field that runs off the page's start edge and the section's whole height,
+	 * the form on the section's own ground beside it. The field has a share of its own, five twelfths to begin with.
+	 */
+	.so-form:where(.so-form--ink-first) {
+		--form-field: var(--so-color-cover, var(--so-color-brand));
+		--form-on-field: var(--so-color-on-cover, var(--so-color-on-brand));
+	}
+	.so-form:where(.so-form--ink-second) {
+		--form-field: var(--so-color-cover-2, var(--so-color-inverse));
+		--form-on-field: var(--so-color-on-cover-2, var(--so-color-on-inverse));
+	}
+	.so-form:where(.so-form--ink-third) {
+		--form-field: var(--so-color-cover-3, var(--so-color-accent));
+		--form-on-field: var(--so-color-on-cover-3, var(--so-color-inverse));
+	}
+	.so-form:where(.so-form--layout-split) {
+		padding-block: 0;
+	}
+	.so-form__inner:where(.so-form--layout-split .so-form__inner) {
+		gap: 0;
+	}
+	:where(.so-form--layout-split) .so-form__intro {
+		max-width: none;
+		margin-inline: calc(-1 * var(--so-container-gutter));
+		padding: var(--so-space-xl) var(--so-container-gutter);
+		border-block-start: 0;
+		background-color: var(--form-field);
+		color: var(--form-on-field);
+		--so-surface-ink: var(--form-on-field);
+		--so-surface-ink-text: var(--form-field);
+		--so-surface-ink-hover: color-mix(in srgb, var(--form-on-field) 86%, var(--form-field));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	:where(.so-form--layout-split) :is(.so-form__eyebrow, .so-form__lead) {
+		color: inherit;
+	}
+	:where(.so-form--layout-split) .so-form__heading {
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.1), 12cqi);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+		text-wrap: balance;
+	}
+	:where(.so-form--layout-split) .so-form__lead {
+		max-width: 26em;
+	}
+	:where(.so-form--layout-split) .so-form__main {
+		padding-block: var(--so-space-xl) var(--so-space-section);
+	}
+	/* The form has half the page to itself, so its fields are filled, with a firm edge and labels at the reading size. */
+	.so-form:where(.so-form--layout-split) {
+		--so-form-edge: color-mix(in srgb, currentColor 82%, transparent);
+	}
+	:where(.so-form--layout-split) .so-form__label {
+		font-size: var(--so-text-body-size);
+	}
+	.so-form__control:where(.so-form--layout-split .so-form__control) {
+		min-height: 56px;
+		border-style: solid;
+		background-color: var(--so-form-field);
+	}
+	.so-form__control:where(.so-form--layout-split textarea) {
+		min-height: 11em;
+	}
+	@container (min-width: 56rem) {
+		.so-form__inner:where(.so-form--layout-split .so-form__inner--rail) {
+			--form-columns: max(2, var(--so-grid-columns));
+			--form-rail: round(max(1, min(var(--form-columns) - 1, var(--form-columns) * var(--form-panel-split) / 12)), 1);
+			--form-bleed: calc(var(--so-container-gutter) + max(0px, (100cqi - var(--so-container-content)) / 2));
+			align-items: stretch;
+			min-block-size: min(46rem, 100svh - 5rem);
+		}
+		:where(.so-form--layout-split) .so-form__intro {
+			justify-content: flex-end;
+			margin-inline: calc(-1 * var(--form-bleed)) 0;
+			padding-block: var(--so-space-2xl);
+			padding-inline: var(--form-bleed) var(--so-space-xl);
+		}
+		:where(.so-form--layout-split .so-form__inner--rail) .so-form__main {
+			justify-content: center;
+			padding-block: var(--so-space-2xl);
+			padding-inline-start: var(--so-space-xl);
+		}
+	}
+
+	/*
+	 * Letter: a sheet of writing paper on the section's ground, a second sheet askew under it. The heading is the
+	 * salutation, and the fields have no boxes: each is a line to write on, and the long answer a ruled page.
+	 */
+	.so-form:where(.so-form--desk-muted) {
+		background-color: var(--so-color-surface-alt);
+	}
+	.so-form:where(.so-form--desk-inverse) {
+		background-color: var(--so-color-inverse);
+	}
+	.so-form__inner:where(.so-form--layout-letter .so-form__inner) {
+		position: relative;
+		isolation: isolate;
+		display: flex;
+		gap: var(--so-space-lg);
+		max-width: 54rem;
+		padding: clamp(var(--so-space-lg), 7cqi, 5rem) clamp(var(--so-space-md), 8cqi, 6rem);
+		background-color: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	.so-form__inner:where(.so-form--layout-letter .so-form__inner)::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background-color: var(--so-color-cover, var(--so-color-accent));
+		transform: rotate(-1.6deg);
+	}
+	.so-form__inner:where(.so-form--layout-letter .so-form__inner)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background-color: inherit;
+	}
+	:where(.so-form--layout-letter) .so-form__intro {
+		max-width: none;
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.so-form--layout-letter) .so-form__heading {
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.35), 15cqi);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+		text-wrap: balance;
+	}
+	.so-form__main:where(.so-form--layout-letter .so-form__main) {
+		gap: var(--so-space-md);
+		padding-block-start: 0;
+	}
+	:where(.so-form--layout-letter) :is(.so-form__form, .so-form__messages) {
+		max-width: none;
+	}
+	.so-form__control:where(.so-form--layout-letter .so-form__control) {
+		--form-line: round(calc(var(--so-text-lead-size) * 1.9), 1px);
+		padding-inline: 0;
+		border-width: 0 0 1px;
+		border-radius: 0;
+		background-color: transparent;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-lead-size);
+	}
+	.so-form__control:where(.so-form--layout-letter textarea) {
+		min-height: calc(var(--form-line) * 7);
+		padding-block: 0;
+		border: 0;
+		background-image: repeating-linear-gradient(transparent 0 calc(var(--form-line) - 1px), var(--so-form-edge) calc(var(--form-line) - 1px) var(--form-line));
+		background-attachment: local;
+		line-height: var(--form-line);
 	}
 </style>

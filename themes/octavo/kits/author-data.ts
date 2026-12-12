@@ -16,7 +16,7 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
       kind: 'structured',
       route: '/books/',
       pageSize: 12,
-      archivePreset: { layout: 'grid', columns: 3, imageShape: '3/4' },
+      archivePreset: { layout: 'featured', columns: 2, imageShape: '3/4' },
       // A card names the kind of book, its length and its imprint; the binding is on the book's own page.
       cardFields: ['format', 'pages', 'imprint'],
       hasBody: true,
@@ -38,13 +38,12 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         title: 'The Salt Ledger',
         publishedAt: '2026-03-12',
         draft: false,
-        excerpt: 'A quiet novel about a family that keeps the tide tables for a small harbour, and the winter one of them stops.',
-        featuredImage: sampleRef('cover-salt-ledger'),
-        values: { format: 'Novel', binding: 'Hardback', pages: '288 pages', imprint: 'Fictional Press (sample)', buyLabel: 'Find a bookseller' },
+        excerpt: 'A quiet novel about a family that keeps the tide tables for a forgotten harbour, and the winter one of them stops.',
+        featuredImage: sampleRef('book-salt-ledger'),
+        values: { format: 'Novel', binding: 'Hardback', pages: '288 pages', imprint: 'Quay Row Press', buyLabel: 'Find a bookseller' },
         body: md(
           'For four generations the Aldous family has written the tide tables for a harbour too small to appear on most maps. Every autumn the new year’s figures are copied out by hand into a ledger bound in salt-stained cloth.',
-          'When the ledger’s keeper, Ines, leaves a single column blank, her brother and daughter must decide whether to fill it in, and what the harbour will do if they do not.',
-          'This is a sample description for a fictional book.'
+          'When the ledger’s keeper, Ines, leaves a single column blank, her brother and daughter must decide whether to fill it in, and what the harbour will do if they do not.'
         )
       },
       {
@@ -53,10 +52,9 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'Linked stories about the people who stay up late in one apartment building.',
         featuredImage: sampleRef('cover-night-window'),
-        values: { format: 'Stories', binding: 'Paperback', pages: '214 pages', imprint: 'Fictional Press (sample)' },
+        values: { format: 'Stories', binding: 'Paperback', pages: '214 pages', imprint: 'Quay Row Press' },
         body: md(
-          'Eleven stories, one building, one lit window on each floor. A night nurse, a translator, a boy who cannot sleep and a woman who has stopped trying.',
-          'This is a sample description for a fictional book.'
+          'Eleven stories, one building, one lit window on each floor. A night nurse, a translator, a boy who cannot sleep and a woman who has stopped trying.'
         )
       },
       {
@@ -65,10 +63,9 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'Essays on the weather inside ordinary days: patience, boredom, small kindnesses.',
         featuredImage: sampleRef('cover-small-weather'),
-        values: { format: 'Essays', binding: 'Paperback', pages: '176 pages', imprint: 'Fictional Press (sample)' },
+        values: { format: 'Essays', binding: 'Paperback', pages: '176 pages', imprint: 'Quay Row Press' },
         body: md(
-          'Fourteen short essays about the weather that does not make the forecast: the patience of waiting rooms, the boredom of long train journeys, the small kindness of a held door.',
-          'This is a sample description for a fictional book.'
+          'Fourteen short essays about the weather that does not make the forecast: the patience of waiting rooms, the boredom of long train journeys, the small kindness of a held door.'
         )
       }
     ]
@@ -81,8 +78,8 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
       kind: 'structured',
       route: '/events/',
       pageSize: 12,
-      archivePreset: { layout: 'text' },
-      cardFields: ['date', 'status', 'venue'],
+      archivePreset: { layout: 'image-left' },
+      cardFields: ['date', 'venue', 'status'],
       hasBody: true,
       fields: {
         date: { type: 'date', label: 'Date' },
@@ -96,20 +93,22 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
     inMenu: true,
     entries: [
       {
-        title: 'An evening of readings (example event)',
+        title: 'An evening of readings',
         publishedAt: '2027-02-18',
         draft: false,
-        excerpt: 'A reading from The Salt Ledger, then questions from the room. An example appearance.',
-        values: { date: '2027-02-18', status: 'Upcoming', venue: 'The Reading Room', city: 'Fictional City' },
-        body: md('Mara reads from the first chapters of The Salt Ledger, then takes questions from the room.', 'This is an example appearance.')
+        excerpt: 'A reading from The Salt Ledger, then questions from the room.',
+        featuredImage: sampleRef('reading-room'),
+        values: { date: '2027-02-18', status: 'Upcoming', venue: 'The Reading Room', city: 'Harbour Town' },
+        body: md('Mara reads from the first chapters of The Salt Ledger, then takes questions from the room.', 'To ask about the evening, or to invite her to another, [write to Mara](/contact/).')
       },
       {
-        title: 'A morning talk on writing small (example event)',
+        title: 'A morning talk on writing small',
         publishedAt: '2026-06-02',
         draft: false,
-        excerpt: 'A short talk on cutting a long draft down to a small book, and what goes first.',
-        values: { date: '2026-06-02', status: 'Past', venue: 'Harbour Library', city: 'Fictional City' },
-        body: md('Mara talked about the drafts of Small Weather, which began at twice its length, and about the essays that were cut first.', 'This is an example of a past appearance.')
+        excerpt: 'A short talk on cutting a long draft down to a short book, and what goes first.',
+        featuredImage: sampleRef('morning-talk'),
+        values: { date: '2026-06-02', status: 'Past', venue: 'Harbour Library', city: 'Harbour Town' },
+        body: md('Mara talked about the drafts of Small Weather, which began at twice its length, and about the essays that were cut first.')
       }
     ]
   },
@@ -121,29 +120,29 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
       kind: 'editorial',
       route: '/journal/',
       pageSize: 9,
-      archivePreset: { layout: 'text', show: { categories: true } },
+      archivePreset: { layout: 'full', show: { author: false, categories: true } },
       rss: true,
       taxonomies: {
         categories: { label: 'Topics', terms: { writing: { label: 'Writing' }, reading: { label: 'Reading' }, places: { label: 'Places' } } }
       }
     },
-    entryLayout: 'article',
+    entryLayout: 'essay',
     inMenu: true,
     entries: [
       {
         title: 'Writing at the speed of a tide table',
         terms: { categories: ['writing'] },
-        publishedAt: '2026-11-12',
+        publishedAt: '2026-08-22',
         draft: false,
         authors: [{ credit: 'Mara Linden' }],
         excerpt: 'What a book about slow figures taught me about a slow draft.',
         body: md(
-          'The book I have just finished is about a family that copies out numbers by hand. I did not expect it to change how I draft.',
+          'My latest book is about a family that copies out numbers by hand. I did not expect it to change how I draft.',
           'I used to write fast and revise slowly. The tide tables taught me the reverse: the figures are checked twice before they are copied once.'
         )
       },
       {
-        title: 'Three books for a long train journey',
+        title: 'What I take to read on the train',
         terms: { categories: ['reading'] },
         publishedAt: '2026-10-03',
         draft: false,
@@ -157,10 +156,11 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
       {
         title: 'The harbour that inspired a harbour',
         terms: { categories: ['places'] },
-        publishedAt: '2026-08-22',
+        publishedAt: '2026-11-12',
         draft: false,
         authors: [{ credit: 'Mara Linden' }],
         excerpt: 'Where the novel’s harbour came from, and where it did not.',
+        featuredImage: sampleRef('harbour'),
         body: md(
           'The harbour in the book is invented, but it borrows from three places I have loved: a breakwater, a slipway and a bench with a view of the bar.',
           'None of them is the harbour. All of them are in it.'

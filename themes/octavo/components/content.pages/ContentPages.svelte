@@ -102,7 +102,7 @@
 								{#if pictured}
 									<SoImage image={item.image} sizes="8rem" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 								{/if}
-								<div class="page-list__copy">
+								<div class={['page-list__copy', so_o?.cardCopy]}>
 									<svelte:element this={itemHeading} class="page-list__headline">
 										<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle]}>{item.title}</SoLink>
 									</svelte:element>
@@ -202,6 +202,7 @@
 
 	/* The rows: one ruled run, its closing rule the last row's. */
 	.page-list__cards {
+		--pages-thumbnail-scale: 100;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		column-gap: var(--so-space-xl);
@@ -217,7 +218,7 @@
 		border-block-start: 1px solid var(--pages-rule);
 	}
 	.page-list__card:where(.page-list__cards--thumbs .page-list__card) {
-		grid-template-columns: 5.5rem minmax(0, 1fr) auto;
+		grid-template-columns: calc(5.5rem * var(--pages-thumbnail-scale) / 100) minmax(0, 1fr) auto;
 	}
 	.page-list__copy:where(.page-list__cards--thumbs .page-list__card:not(.page-list__card--pictured) .page-list__copy) {
 		grid-column: 2;
@@ -299,7 +300,7 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		.page-list__card:where(.page-list__cards--thumbs .page-list__card) {
-			grid-template-columns: 7rem minmax(0, 1fr) auto;
+			grid-template-columns: calc(7rem * var(--pages-thumbnail-scale) / 100) minmax(0, 1fr) auto;
 		}
 	}
 	/*

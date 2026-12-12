@@ -5,16 +5,15 @@
  * menu, an optional strapline, and the navigation: the site's links, each link marked to show under the one above in
  * the submenu of the nearest top-level link.
  *
- * The strong move: a compact masthead on the page's own grid, closed by one heavy line. The wordmark (a sans at
- * weight 700, 32 to 41px) leads the first line, with search and the action (Subscribe, Listen) at its far end. On the
- * second, the strapline (what the publication is, in the reading face) hangs in the same start rail every headed band
- * below uses, and the routes begin on the column-4 seam beside it, so the first route, the first topic and the first
- * line of every band share one edge. Nothing divides the two lines; the strong 1px ink rule closes them, the only
- * heavy line in the theme's chrome. It does not stick by default, so reading text never slides under it. On a phone
- * the name shares its line with a labelled Menu button, and the strapline its line with the action, so the action is
- * never folded away; the routes open in an opaque, ruled panel (the native disclosure, so keys and focus work without
- * script). There is no swipe rail at any width. A route is marked when it is the page being read or the section the
- * page sits in (an article under Articles); only the page itself is aria-current.
+ * The strong move: a nameplate. The publication's name is set at cover size (about 52px at desktop), its strapline runs
+ * beside it in two short lines of the reading face, the routes and the one action (Subscribe, Listen) stand at the far
+ * end of the same line, and the heaviest rule on the page closes it, so the topics and the cover under it start at once.
+ * A name too long to share its line keeps the line and the strapline moves under it. It does not stick by default, so
+ * reading text never slides under it. On a phone the name shares its line with a labelled Menu button, and the
+ * strapline its line with the action, so the action is never folded away; the routes open in an opaque, ruled panel
+ * (the native disclosure, so keys and focus work without script). There is no swipe rail at any width. A route is marked
+ * when it is the page being read or the section the page sits in (an article under Articles); only the page itself is
+ * aria-current. On a cover ink the masthead is printed on the same field as the opening under it.
  *
  * It keeps the behaviour the Builder and the theme rely on. The phone menu is a native disclosure (.so-header__menu)
 	 * whose open attribute is its only state, and choosing a link, Escape, or a press or focus outside the header closes
@@ -144,6 +143,8 @@
 	const noticeText = $derived(typeof notice === 'string' ? notice.trim() : '');
 	const noticeLinked = $derived(!!noticeText && has(noticeLabel) && !!noticeLink?.href);
 	const ctaShown = $derived(has(ctaLabel) && !!ctaLink?.href);
+	// On a phone the name, the action and Menu share one line only while the two labels are short enough together.
+	const longAction = $derived(ctaLabel.length > 12 || name.length + ctaLabel.length > 18);
 	// The strapline: what the publication is, in a line, beside the routes.
 	const strap = $derived(typeof tagline === 'string' ? tagline.trim() : '');
 	// Only a header with links has a menu: a button that opens nothing is left out. The action is never in it.
@@ -443,7 +444,7 @@
 
 <header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', live && 'so-header--live', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
-		<p class="so-header__notice">
+		<p class={['so-header__notice', so_o?.notice]}>
 			<span data-so-text={so_text?.('notice')}>{noticeText}</span>
 			{#if noticeLinked}
 				<SoLink data-so-text={so_text?.('noticeLabel')} link={noticeLink} data-siteorigin-event={noticeLink.event} onclick={chose} class="so-header__notice-link">{noticeLabel}</SoLink>
@@ -458,7 +459,7 @@
 			aria-label={nameShown || logoAlt ? undefined : name || text().home}
 			lang={nameShown || logoAlt || name ? undefined : textLang('home')}
 		>
-			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class="so-header__logo" />{/if}
+			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class={['so-header__logo', so_o?.logo]} />{/if}
 			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', longName && 'so-header__name--long', midName && 'so-header__name--mid', so_o?.brand]}>{name}</span>{/if}
 		</a>
 		{#if searchRoute}
@@ -472,25 +473,12 @@
 				<summary class="so-header__toggle" aria-controls="so-site-nav" bind:this={toggle}><span lang={textLang('menu')}>{text().menu}</span><span class="so-header__bars" aria-hidden="true"></span></summary>
 			</details>
 		{/if}
-		{#if ctaShown}
-			<!-- The one action stays in view at every width, never folded into the phone menu; it follows the Menu button,
-		     as it does on the screen, where it opens the line under the name. -->
-			<SoLink
-				data-so-text={so_text?.('ctaLabel')}
-				link={ctaLink}
-				appearance={ctaStyle === 'secondary' ? 'secondary' : 'primary'}
-				aria-current={ctaLink && leadsHere(ctaLink) ? 'page' : undefined}
-				data-siteorigin-event={ctaLink.event}
-				onclick={chose}
-				class={['so-header__cta', (leadsHere(ctaLink) || inSection(ctaLink)) && 'so-header__cta--current', so_o?.action]}>{ctaLabel}</SoLink
-			>
-		{/if}
 		{#if strap}<p data-so-text={so_text?.('tagline')} class={['so-header__strap', so_o?.strap]}>{strap}</p>{/if}
 		{#if hasMenu}
 			<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
 			<nav id="so-site-nav" class="so-header__nav" aria-labelledby={navNameId} bind:this={nav}>
 				<span id={navNameId} hidden lang={textLang('mainNav')}>{text().mainNav}</span>
-				<ul class="so-header__list">
+				<ul class={['so-header__list', so_o?.navigationList]}>
 					{#each groups as { item, children } (item.id)}
 						{#if children.length}
 							<!-- A link with others under it keeps going to its own page; the button beside it shows and hides them. -->
@@ -530,6 +518,18 @@
 				</ul>
 			</nav>
 		{/if}
+		{#if ctaShown}
+			<!-- The one action stays in view at every width, never folded into the phone menu. It closes the line, after the routes. -->
+			<SoLink
+				data-so-text={so_text?.('ctaLabel')}
+				link={ctaLink}
+				appearance={ctaStyle === 'secondary' ? 'secondary' : 'primary'}
+				aria-current={ctaLink && leadsHere(ctaLink) ? 'page' : undefined}
+				data-siteorigin-event={ctaLink.event}
+				onclick={chose}
+				class={['so-header__cta', longAction && 'so-header__cta--long', (leadsHere(ctaLink) || inSection(ctaLink)) && 'so-header__cta--current', so_o?.action]}>{ctaLabel}</SoLink
+			>
+		{/if}
 	</div>
 </header>
 
@@ -557,7 +557,8 @@
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--header-ground);
 		color: var(--header-ink);
-		border-block-end: 1px solid var(--header-edge);
+		border-block-end: var(--so-border-masthead, var(--so-border-strong));
+		border-block-end-color: var(--header-edge);
 		--header-ground: var(--so-color-background);
 		--header-ink: var(--so-color-text);
 		--header-edge: var(--so-color-text);
@@ -582,6 +583,19 @@
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+	}
+	/* A cover ink: the masthead printed on the same field as the opening below it. */
+	.so-header:where(.so-header--surface-cover) {
+		--header-ground: var(--so-color-cover, var(--so-color-brand));
+		--header-ink: var(--so-color-on-cover, var(--so-color-on-brand));
+		--header-edge: var(--header-ink);
+		--header-rule: color-mix(in srgb, var(--header-ink) 34%, transparent);
+		--header-quiet: var(--header-ink);
+		--so-surface-ink: var(--header-ink);
+		--so-surface-ink-text: var(--header-ground);
+		--so-surface-ink-hover: color-mix(in srgb, var(--header-ink) 86%, var(--header-ground));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
 	}
 	/* Stays at the top only when asked. The notice scrolls away first: the header is pinned that far above the window. */
 	.so-header:where(.so-header--sticky) {
@@ -627,11 +641,9 @@
 
 
 	/*
-	 * The masthead is two lines on the page's own grid. The first carries the name, with search and the one action at
-	 * its far end. The second hangs the strapline in the start rail (three of twelve columns, the rail every headed band
-	 * below uses) and starts the routes on the column-4 seam, so the first route, the first topic under the masthead
-	 * and the first line of every band share one edge. No rule divides the two lines: the strong rule closes them.
-	 * A zero-height item (::after) ends the first line; everything after it in the order below falls to the second.
+	 * One line on a wide page: the name, the strapline beside it, then the routes, search and the action at the far end.
+	 * Narrower, a zero-height item (::after) ends the first line after the name and the action, and the strapline and the
+	 * routes fall under it.
 	 */
 	.so-header {
 		container-type: inline-size;
@@ -643,9 +655,7 @@
 		gap: 0 var(--so-space-md);
 		max-width: var(--so-container-content);
 		margin-inline: auto;
-		padding-block: var(--so-space-md) var(--so-space-sm);
-		--header-cols: max(2, var(--so-grid-columns));
-		--header-rail-span: round(max(1, min(var(--header-cols) - 1, var(--header-cols) * 3 / 12)), 1);
+		padding-block: var(--so-space-sm);
 	}
 	.so-header__inner::after {
 		content: '';
@@ -670,15 +680,17 @@
 		color: inherit;
 		text-decoration: none;
 	}
-	/* The wordmark: the display face at weight 700, a step over the second heading, so it spans 32 to 41px. */
+	/* The nameplate: the lead headline's own cut, a step under its size, about 31px on a phone to 54px. */
 	.so-header__name {
 		font-family: var(--so-text-display-family);
-		font-size: calc(var(--so-text-h2-size) * 1.35);
-		line-height: var(--so-text-display-line-height);
+		font-size: calc(var(--so-text-display-size) * 0.82);
+		line-height: 1.04;
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
 		text-wrap: balance;
-		overflow-wrap: anywhere;
+		/* Only a word wider than the line itself may break: `anywhere` would let the line squeeze the name mid-word. */
+		overflow-wrap: break-word;
 	}
 	:where(.so-header__brand) :global(.so-header__logo) {
 		width: auto;
@@ -730,8 +742,8 @@
 		text-decoration-thickness: 2px;
 		text-decoration-color: var(--so-color-brand);
 	}
-	:where(.so-header--surface-inverse) .so-header__search:where([aria-current='page']) {
-		text-decoration-color: var(--so-color-accent);
+	:where(:is(.so-header--surface-inverse, .so-header--surface-cover)) .so-header__search:where([aria-current='page']) {
+		text-decoration-color: currentColor;
 	}
 	@media (hover: hover) {
 		.so-header__search:where(:hover) {
@@ -860,8 +872,8 @@
 		text-decoration-thickness: 2px;
 		text-decoration-color: var(--so-color-brand);
 	}
-	:where(.so-header--surface-inverse .so-header__item--current) > :global(.so-header__link) {
-		text-decoration-color: var(--so-color-accent);
+	:where(:is(.so-header--surface-inverse, .so-header--surface-cover) .so-header__item--current) > :global(.so-header__link) {
+		text-decoration-color: currentColor;
 	}
 
 	/*
@@ -904,8 +916,8 @@
 		text-underline-offset: 0.4em;
 		text-decoration-color: var(--so-color-brand);
 	}
-	:where(.so-header--surface-inverse .so-header__item--current > .so-header__sub-toggle--label) .so-header__sub-label {
-		text-decoration-color: var(--so-color-accent);
+	:where(:is(.so-header--surface-inverse, .so-header--surface-cover) .so-header__item--current > .so-header__sub-toggle--label) .so-header__sub-label {
+		text-decoration-color: currentColor;
 	}
 	@media (hover: hover) {
 		:where(.so-header__sub-toggle--label:hover) .so-header__sub-label {
@@ -992,26 +1004,65 @@
 		padding-inline: var(--so-space-md);
 	}
 
-	/* Wide enough for the page's grid: the strapline takes the start rail and the routes begin on the seam beside it. */
+	/*
+	 * With a short name one line is enough on a tablet and a phone too, so the page under it starts at once: the
+	 * strapline, which the page's own opening repeats, waits for a wide page. (On a phone the line is the name, the
+	 * action and Menu.) A longer name keeps the line to itself and the strapline shares the next one with the action.
+	 */
+	@container (max-width: 55.99rem) {
+		:where(.so-header__inner:not(:has(.so-header__name--mid, .so-header__name--long))) .so-header__strap,
+		.so-header__inner:where(:not(:has(.so-header__name--mid, .so-header__name--long)))::after {
+			display: none;
+		}
+		:where(.so-header__inner:not(:has(.so-header__name--mid, .so-header__name--long))) .so-header__brand {
+			flex: 0 1 auto;
+			margin-inline-end: auto;
+		}
+	}
+	@container (min-width: 40rem) and (max-width: 55.99rem) {
+		:where(.so-header__inner:not(:has(.so-header__name--mid, .so-header__name--long))) .so-header__nav {
+			order: 0;
+			flex: 0 1 auto;
+			align-self: center;
+		}
+	}
+
+	/* A wide page: everything on the name's line. A name of three words or more keeps the line, and the strapline goes under it. */
 	@container (min-width: 56rem) {
 		.so-header__inner {
-			column-gap: var(--so-grid-gutter);
-			--header-rail: calc((100% - (var(--header-cols) - 1) * var(--so-grid-gutter)) / var(--header-cols) * var(--header-rail-span) + (var(--header-rail-span) - 1) * var(--so-grid-gutter));
+			column-gap: var(--so-space-lg);
+		}
+		.so-header__inner::after {
+			display: none;
+		}
+		.so-header__brand {
+			flex: 0 1 auto;
 		}
 		.so-header__strap {
-			flex: 0 0 var(--header-rail);
-			max-inline-size: none;
-			align-self: baseline;
+			order: 1;
+			/* It narrows before the action would leave the line. */
+			flex: 1 1 9rem;
+			max-inline-size: 16.5rem;
+			align-self: center;
 			margin-block-start: 0;
-			padding-block-start: var(--so-space-xs);
+			line-height: 1.3;
 		}
 		.so-header__nav {
-			flex: 1 1 0;
-			align-self: baseline;
+			order: 2;
+			flex: 0 1 auto;
+			align-self: center;
+			margin-inline-start: auto;
 		}
-		/* With no strapline the routes still start on the seam. */
-		.so-header__nav:where(.so-header__inner:not(:has(.so-header__strap)) > *) {
-			margin-inline-start: calc(var(--header-rail) + var(--so-grid-gutter));
+		.so-header__search {
+			order: 3;
+		}
+		:where(.so-header__inner) :global(.so-header__cta) {
+			order: 4;
+		}
+		.so-header__strap:where(.so-header__inner:has(.so-header__name--mid, .so-header__name--long) > *) {
+			order: 5;
+			flex: 1 0 100%;
+			max-inline-size: none;
 		}
 	}
 
@@ -1031,16 +1082,52 @@
 		}
 		.so-header__menu {
 			display: block;
+			margin-inline-start: auto;
+			white-space: nowrap;
 		}
 		:where(.so-header__inner) :global(.so-header__cta) {
 			order: 3;
 			margin-block-start: var(--so-space-xs);
 			padding-inline: var(--so-space-md);
 		}
+		.so-header__inner:where(:not(:has(.so-header__name--mid, .so-header__name--long))) {
+			column-gap: var(--so-space-sm);
+		}
+		:where(.so-header__inner:not(:has(.so-header__name--mid, .so-header__name--long))) :global(.so-header__cta) {
+			order: 0;
+			margin-block-start: 0;
+			padding-inline: var(--so-space-sm);
+		}
+		:where(.so-header__inner:not(:has(.so-header__name--mid, .so-header__name--long))) .so-header__menu {
+			order: 1;
+		}
+		/* With a short action between them, the two controls sit together at the line's end. */
+		.so-header__menu:where(.so-header__inner:has(> :global(.so-header__cta:not(.so-header__cta--long))):not(:has(.so-header__name--mid, .so-header__name--long)) > *) {
+			margin-inline-start: 0;
+		}
+		/* The narrowest phones: the three stay on one line in the widest of the faces too. */
+		@media (max-width: 389.98px) {
+			:where(.so-header__inner:not(:has(.so-header__name--mid, .so-header__name--long))) :global(.so-header__cta:where(:not(.so-header__cta--long))) {
+				padding-inline: var(--so-space-xs);
+			}
+			.so-header__toggle:where(.so-header__inner:has(> :global(.so-header__cta:not(.so-header__cta--long))) .so-header__toggle) {
+				padding-inline-start: 0;
+			}
+		}
+		/* A long action leaves the name and Menu their line and takes the next. */
+		:where(.so-header__inner:not(:has(.so-header__name--mid, .so-header__name--long))) :global(.so-header__cta--long) {
+			order: 2;
+			margin-block-start: var(--so-space-xs);
+		}
 		.so-header__strap {
 			flex: 1 1 8rem;
 			align-self: center;
 			margin-block-start: var(--so-space-xs);
+		}
+		/* A long action under a short name has the strapline beside it, never a line to itself. */
+		.so-header__strap:where(.so-header__inner:has(> :global(.so-header__cta--long)):not(:has(.so-header__name--mid, .so-header__name--long)) > *) {
+			display: block;
+			order: 2;
 		}
 		.so-header__nav {
 			display: none;

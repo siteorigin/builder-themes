@@ -73,7 +73,7 @@
 				{#if has(group.label)}
 					<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
 				{/if}
-				<ul class="menu__items">
+				<ul class={['menu__items', so_o?.items]}>
 					{#each group.items as item (item.id)}
 						<li class={['menu__item', so_o?.item]}>
 							{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
@@ -122,6 +122,7 @@
 		padding-block: var(--so-space-section);
 	}
 	.menu__inner {
+		--menu-category-share: 4;
 		display: grid;
 		row-gap: var(--so-space-2xl);
 		width: 100%;
@@ -259,7 +260,7 @@
 		/* One column: each category's name beside its rows. */
 		:where(.menu--layout-default) .menu__group {
 			--menu-columns: max(2, var(--so-grid-columns));
-			--menu-line: calc(max(1, round(var(--menu-columns) / 3, 1)) + 1);
+			--menu-line: calc(round(max(1, min(var(--menu-columns) - 1, var(--menu-columns) * var(--menu-category-share) / 12)), 1) + 1);
 			grid-template-columns: repeat(var(--menu-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}

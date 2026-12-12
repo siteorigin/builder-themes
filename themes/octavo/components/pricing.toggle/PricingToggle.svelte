@@ -95,7 +95,7 @@
 					<li class={['billing__plan', featured && 'billing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
 						<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="billing__name">{plan.name}</svelte:element>
 						{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="billing__badge">{plan.badge}</p>{/if}
-						{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="billing__description">{@render prose(plan.description)}</p>{/if}
+						{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class={['billing__description', so_o?.description, so_oi?.[plan.id]?.description]}>{@render prose(plan.description)}</p>{/if}
 						<div class="billing__prices">
 							{@render price('monthly', plan.monthlyPrice, plan.monthlyNote)}
 							{@render price('annual', plan.annualPrice, plan.annualNote)}
@@ -217,9 +217,21 @@
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px solid currentColor;
 	}
-	/* The recommended plan: its label says so in text, and its rule is the strong one, three times as heavy. */
+	/* The recommended plan: its label says so in text, and the whole column is printed on the cover ink. */
 	.billing__plan--featured {
-		border-block-start-width: 3px;
+		margin-inline: calc(-1 * var(--so-space-xs));
+		padding: var(--so-space-md);
+		border-block-start-color: transparent;
+		background-color: var(--so-color-cover, var(--so-color-brand));
+		color: var(--so-color-on-cover, var(--so-color-on-brand));
+		--billing-rule: currentColor;
+		--billing-muted: currentColor;
+		--billing-kicker: currentColor;
+		--so-surface-ink: var(--so-color-on-cover, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-cover, var(--so-color-brand));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-cover, var(--so-color-on-brand)) 86%, var(--so-color-cover, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
 	}
 	.billing__badge {
 		font-family: var(--so-text-eyebrow-family);
@@ -300,6 +312,10 @@
 	@media (min-width: 768px) {
 		.billing__plans {
 			grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+		}
+		/* Three plans are always compared side by side, never two and a stray. */
+		.billing__plans:where(:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
 </style>

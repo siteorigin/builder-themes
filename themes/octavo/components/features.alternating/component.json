@@ -385,7 +385,8 @@
 			"nodeId": "row",
 			"label": "Row",
 			"styleControls": [
-				"rowGap"
+				"rowGap",
+				"paddingBlock"
 			],
 			"list": "items"
 		},
@@ -393,7 +394,8 @@
 			"nodeId": "rowCopy",
 			"label": "Row copy",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"rowGap"
 			],
 			"list": "items"
 		},

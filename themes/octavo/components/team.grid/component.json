@@ -2,7 +2,7 @@
 	"componentId": "team.grid",
 	"contractVersion": 1,
 	"name": "Team",
-	"description": "People as ruled cells: a square portrait (a quiet placeholder where others have one), name, role in small type and a short biography, with an optional profile link, in two to four columns by width. Use for a publication's contributors, a podcast's guests, an author's collaborators or an about page's team. Works with no portraits at all.",
+	"description": "People as ruled cells: a square portrait (a quiet placeholder where others have one), name, role in small type and a short biography, with an optional profile link, in two to four columns by width. Use for a publication's contributors, a podcast's guests, an author's collaborators or an about page's team. Works with no portraits at all. Large portraits puts each person under a tall picture, side by side across the page.",
 	"category": "social-proof",
 	"tags": [
 		"team",
@@ -396,6 +396,14 @@
 				"color"
 			],
 			"list": "people"
+		},
+		"bio": {
+			"nodeId": "bio",
+			"label": "Biography",
+			"styleControls": [
+				"maxWidth"
+			],
+			"list": "people"
 		}
 	},
 	"handles": [
@@ -426,6 +434,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Beside small portraits"
+				},
+				"portraits": {
+					"label": "Large portraits"
 				}
 			}
 		}

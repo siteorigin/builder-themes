@@ -317,6 +317,22 @@
 				"rowGap"
 			]
 		},
+		"list": {
+			"nodeId": "list",
+			"label": "Steps",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"step": {
+			"nodeId": "step",
+			"label": "Step",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "steps"
+		},
 		"marker": {
 			"nodeId": "marker",
 			"label": "Step number",
@@ -339,7 +355,8 @@
 			"label": "Step description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "steps"
 		},
@@ -404,6 +421,19 @@
 				},
 				"split": {
 					"label": "Heading beside steps"
+				}
+			}
+		},
+		"marker": {
+			"label": "Step marker",
+			"prop": "variant_marker",
+			"default": "auto",
+			"options": {
+				"auto": {
+					"label": "A step’s icon, or its number"
+				},
+				"number": {
+					"label": "Always the number"
 				}
 			}
 		}

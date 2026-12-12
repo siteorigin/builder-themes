@@ -15,8 +15,8 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
       singularName: 'Article',
       kind: 'editorial',
       route: '/articles/',
-      pageSize: 9,
-      archivePreset: { layout: 'image-right', show: { excerpt: true, date: true, author: true, categories: true } },
+      pageSize: 7,
+      archivePreset: { layout: 'featured', columns: 3, show: { excerpt: true, date: true, author: true, categories: true } },
       rss: true,
       taxonomies: {
         categories: { label: 'Topics', terms: { objects: { label: 'Objects' }, streets: { label: 'Streets' }, rooms: { label: 'Rooms' } } },
@@ -48,7 +48,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
           '- Who they talked to: whoever else was waiting, which on a quiet road is usually a neighbour.',
           '## What a lamp is for',
           'The lamp was an accident of the electrical supply. It also made the shelter the one place on the road where you could read a page at five in the afternoon in November, and people did.',
-          'A bench is the same argument at a smaller scale: it asks nothing of you, which is why it is rare. [More from Streets](/articles/category/streets/) follows the same road from other stops.',
+          'A bench is the same argument at a smaller scale: it asks nothing of you, which is why it is rare. [More from Streets](/articles/category/streets/) looks at benches, markets and window frames.',
           'This is not an argument for more furniture. It is an argument for noticing which small additions carry the most weight, and for asking the people who stand there before taking them away.'
         )
       },
@@ -96,7 +96,8 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         publishedAt: '2026-10-09',
         draft: false,
         authors: [{ credit: 'Tomas Reyes' }],
-        excerpt: 'A bench asks nothing of you, which is why it is rare. A short defence of sitting in public.',
+        excerpt: 'A short defence of sitting in public and wanting nothing.',
+        featuredImage: sampleRef('park-bench'),
         body: md(
           'A bench is the cheapest invitation a street can make. It says you may stop here without buying anything, and that is more unusual than it sounds.',
           'Walk any high street and count the places where you can sit for ten minutes without a purchase. In most towns the answer is a handful, and they are often angled to face the traffic rather than each other.',
@@ -106,10 +107,11 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
       {
         title: 'Why every kitchen has a drawer nobody planned',
         terms: { categories: ['rooms'], tags: ['dara-quill'] },
-        publishedAt: '2026-09-25',
+        publishedAt: '2026-09-04',
         draft: false,
         authors: [{ credit: 'Dara Quill' }],
         excerpt: 'Batteries, string, a key to nothing. The unplanned drawer is a sign the room is working.',
+        featuredImage: sampleRef('kitchen-drawer'),
         body: md(
           'Every designed kitchen has a drawer that was meant for cutlery and became something else. It holds string, a torch, three keys to doors nobody can name and a screwdriver that belongs to the garage.',
           'Architects tend to treat this drawer as a failure of storage planning. I think it is the opposite: the one place in the room that belongs to the household rather than the plan.',
@@ -117,12 +119,48 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         )
       },
       {
-        title: 'The pencil on the desk',
-        terms: { categories: ['objects'], tags: ['dara-quill'] },
-        publishedAt: '2026-09-11',
+        title: 'Where the keys go when you come home',
+        terms: { categories: ['rooms'], tags: ['dara-quill'] },
+        publishedAt: '2026-10-02',
         draft: false,
         authors: [{ credit: 'Dara Quill' }],
-        excerpt: 'A short note on the oldest writing tool in most houses, and the one drawer where it always turns up.',
+        excerpt: 'A hook, a bowl or a pocket, and what each one costs.',
+        featuredImage: sampleRef('door-keys'),
+        body: md(
+          'There are three places for keys in this house, and for eleven years the keys have been in a fourth.',
+          'The hook is the sensible one. It is by the door, at the height of a hand, and nobody has hung anything on it but an umbrella. The bowl is friendlier: it takes the keys, and then the post, and then everything else.',
+          '## A week with each',
+          'I tried them in turn. The hook lost two mornings, because a hook only works if you are not carrying anything. The bowl lost none, but it took a minute each time to find the keys in it. The coat pocket was perfect until it rained and I wore the other coat.',
+          'The bowl won, once it was made too small to hold a letter. A place for keys has to be a place for nothing else.'
+        )
+      },
+      {
+        title: 'How a street decides it is evening',
+        terms: { categories: ['streets'], tags: ['nell-okafor'] },
+        publishedAt: '2026-09-18',
+        draft: false,
+        authors: [{ credit: 'Nell Okafor' }],
+        excerpt: 'Not when the lamps come on. A slow walk to find out.',
+        featuredImage: sampleRef('evening-street'),
+        body: md(
+          'The lamps on our road come on at a set time, and nobody pays them any attention.',
+          'Evening starts with a sound: the first shutter, halfway down, and then a pause while somebody inside remembers the sign. After that it moves along the road like a rumour.',
+          '## Four signs, in order',
+          '- A shutter comes down halfway.',
+          '- Somebody carries a chair indoors.',
+          '- The first kitchen window lights up.',
+          '- People walk home on the side with the trees.',
+          'By the time the lamps catch up, the street has already made up its mind.'
+        )
+      },
+      {
+        title: 'The pencil on the desk',
+        terms: { categories: ['objects'], tags: ['dara-quill'] },
+        publishedAt: '2026-09-25',
+        draft: false,
+        authors: [{ credit: 'Dara Quill' }],
+        excerpt: 'The oldest writing tool in the house, and why it stays.',
+        featuredImage: sampleRef('pencil'),
         body: md(
           'Look under the sofa cushions of almost any house and you will find a pencil. It is the most frequently lost and most reliably replaced object in domestic life.',
           'What it offers is permission to be wrong. A pen commits; a pencil says you may change your mind.'
@@ -134,7 +172,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         publishedAt: '2026-08-28',
         draft: false,
         authors: [{ credit: 'Nell Okafor' }],
-        excerpt: 'An hour in a market square at six in the morning, when the crates are stacked and the awnings are not yet up.',
+        excerpt: 'An hour in a market square at six in the morning, when the crates are stacked and the first awning is up.',
         featuredImage: sampleRef('market-morning'),
         body: md(
           'At six the square belongs to the pigeons and the people who set up. They move in a pattern that looks accidental and is not: crates first, then poles, then the striped cloth that makes the place look like itself.',
@@ -147,12 +185,13 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         publishedAt: '2026-08-14',
         draft: false,
         authors: [{ credit: 'Nell Okafor' }],
-        excerpt: 'A paint chart went from door to door for a summer. What each house argued for, and the small compromise that settled it.',
+        excerpt: 'A paint chart went door to door for a summer. What each house argued for.',
+        featuredImage: sampleRef('window-frames'),
         body: md(
-          'It started with one green frame. Within a fortnight the house next door had asked what the colour was called, and by the autumn the whole terrace was talking about a shared chart.',
+          'It started with one green frame. Within a fortnight the house next door had asked what the colour was called, and by the summer the whole terrace was talking about a shared chart.',
           'The disagreement, when it came, was not about taste. It was about who gets to decide what a street looks like, and whether a window belongs to the house or to the road.',
           '## A chart on the corner shop wall',
-          'The compromise was a pinned chart with six approved colours and a rule that nobody had to use one. Nine households did.'
+          'The compromise was a pinned chart with four approved colours and a rule that nobody had to use one. Nine households did.'
         )
       },
       {
@@ -161,9 +200,10 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         publishedAt: '2026-07-31',
         draft: false,
         authors: [{ credit: 'Tomas Reyes' }],
-        excerpt: 'The spare room, the best dining room, the attic. What it costs to keep a room waiting, and what it gives back.',
+        excerpt: 'What it costs to keep a spare room waiting, and what it gives back.',
+        featuredImage: sampleRef('spare-room'),
         body: md(
-          'Most houses have a room that is kept for an occasion. It is dusted, it is warm in December and it is entered, on average, a few times a year.',
+          'Most houses have a room that is kept for an occasion. It is dusted, it is warm in December and it is used, on average, once a year.',
           'I used to think this was wasteful. After visiting a dozen of them I changed my mind: a room kept for an occasion changes how a household talks about its own life.'
         )
       }
@@ -177,25 +217,25 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
       kind: 'structured',
       route: '/contributors/',
       pageSize: 12,
-      archivePreset: { layout: 'image-left', imageShape: '1/1' },
+      archivePreset: { layout: 'grid', columns: 3, imageShape: '3/4' },
       hasBody: true,
       fields: {
         role: { type: 'string', label: 'Role' }
       }
     },
-    entryLayout: 'person',
+    entryLayout: 'contributor',
     inMenu: true,
     entries: [
       {
         title: 'Nell Okafor',
         publishedAt: '2026-01-10',
         draft: false,
-        excerpt: 'Writes about streets and the small things that change how a place feels.',
+        excerpt: 'Writes about streets and the details that change how a place feels.',
         featuredImage: sampleRef('portrait-nell'),
         values: { role: 'Contributing writer' },
         body: md(
-          'Nell writes about streets: stops, markets, frontages and the arrangements neighbours make without meaning to.',
-          '[Read her stories](/articles/tag/nell-okafor/)'
+          'From [What the bus shelter taught the town](/articles/what-the-bus-shelter-taught-the-town/)',
+          '> A stop is a small room with no walls.'
         )
       },
       {
@@ -206,8 +246,8 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         featuredImage: sampleRef('portrait-tomas'),
         values: { role: 'Contributing writer' },
         body: md(
-          'Tomas tests ordinary objects, handles, benches, chairs, by living with them and noting what he notices on the fortieth try.',
-          '[Read his stories](/articles/tag/tomas-reyes/)'
+          'From [The quiet argument for benches](/articles/the-quiet-argument-for-benches/)',
+          '> A bench is the cheapest invitation a street can make.'
         )
       },
       {
@@ -218,8 +258,8 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         featuredImage: sampleRef('portrait-dara'),
         values: { role: 'Contributing writer' },
         body: md(
-          'Dara writes short notes about rooms and the objects that collect in them.',
-          '[Read her stories](/articles/tag/dara-quill/)'
+          'From [The pencil on the desk](/articles/the-pencil-on-the-desk/)',
+          '> A pen commits; a pencil says you may change your mind.'
         )
       }
     ]

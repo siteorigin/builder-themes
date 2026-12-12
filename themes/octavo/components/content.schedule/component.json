@@ -420,7 +420,17 @@
 		},
 		"body": {
 			"nodeId": "body",
-			"label": "Schedule"
+			"label": "Schedule",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"dayGroup": {
+			"nodeId": "dayGroup",
+			"label": "Day",
+			"styleControls": [
+				"rowGap"
+			]
 		},
 		"day": {
 			"nodeId": "day",
@@ -441,7 +451,8 @@
 			"nodeId": "item",
 			"label": "Items",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"rowGap"
 			]
 		},
 		"time": {
@@ -458,6 +469,13 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"itemDetails": {
+			"nodeId": "itemDetails",
+			"label": "Details",
+			"styleControls": [
+				"maxWidth"
 			]
 		},
 		"status": {

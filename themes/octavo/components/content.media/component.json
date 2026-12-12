@@ -1,529 +1,613 @@
 {
-  "componentId": "content.media",
-  "contractVersion": 1,
-  "name": "Content with image",
-  "description": "An editorial figure beside text: a 3:2 picture with a small caption and credit, a heading, text, an optional list of ruled points and up to two actions, the picture placed first or last. With no picture the text stands alone.",
-  "category": "content",
-  "tags": [
-    "image",
-    "text",
-    "about",
-    "story",
-    "media",
-    "split",
-    "feature",
-    "spotlight",
-    "checklist"
-  ],
-  "icon": "panel-left",
-  "properties": {
-    "eyebrow": {
-      "type": "string",
-      "label": "Eyebrow",
-      "default": "Field report",
-      "group": "Text"
-    },
-    "heading": {
-      "type": "string",
-      "label": "Heading",
-      "default": "Why the 14 is always late on Fridays",
-      "group": "Text",
-      "sampleDefault": true
-    },
-    "headingLevel": {
-      "type": "enum",
-      "label": "Heading level",
-      "default": "h2",
-      "options": [
-        {
-          "value": "h1",
-          "label": "Heading 1 (page title)"
-        },
-        {
-          "value": "h2",
-          "label": "Heading 2"
-        },
-        {
-          "value": "h3",
-          "label": "Heading 3"
-        },
-        {
-          "value": "h4",
-          "label": "Heading 4"
-        },
-        {
-          "value": "h5",
-          "label": "Heading 5"
-        },
-        {
-          "value": "h6",
-          "label": "Heading 6"
-        }
-      ],
-      "description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
-      "group": "Text"
-    },
-    "body": {
-      "type": "richtext",
-      "label": "Text",
-      "default": [
-        {
-          "type": "p",
-          "spans": [
-            {
-              "text": "We rode it every Friday for a winter with a clipboard. The bus is not slow; the stop before ours is where the market sets up, and the driver waits for the last stallholder to cross."
-            }
-          ]
-        },
-        {
-          "type": "p",
-          "spans": [
-            {
-              "text": "Once you know that, the timetable stops looking careless and starts looking like a negotiation."
-            }
-          ]
-        }
-      ],
-      "group": "Text",
-      "codeForm": "blocks",
-      "sampleDefault": true
-    },
-    "points": {
-      "type": "list",
-      "label": "Points",
-      "itemLabel": "Point",
-      "fields": {
-        "text": {
-          "type": "string",
-          "label": "Point",
-          "default": "A short detail worth noting",
-          "sampleDefault": true
-        }
-      },
-      "default": [
-        {
-          "id": "item-1",
-          "text": "Arrival times logged at the stop"
-        },
-        {
-          "id": "item-2",
-          "text": "Three winters of weekday counts"
-        },
-        {
-          "id": "item-3",
-          "text": "No sensors, only a clipboard"
-        }
-      ],
-      "max": 6,
-      "titleField": "text",
-      "group": "Text",
-      "sampleDefault": true
-    },
-    "image": {
-      "type": "image",
-      "label": "Image",
-      "default": {
-        "assetId": null,
-        "alt": ""
-      },
-      "group": "Media"
-    },
-    "caption": {
-      "type": "string",
-      "label": "Caption",
-      "default": "The stop on Mill Road, a little before eight on a Friday morning.",
-      "description": "Set small beneath the picture. Leave it empty for a picture with no caption.",
-      "group": "Media",
-      "multiline": true,
-      "sampleDefault": true
-    },
-    "credit": {
-      "type": "string",
-      "label": "Credit",
-      "default": "Photograph: Field Notes Quarterly",
-      "description": "Who made the picture, set after the caption.",
-      "group": "Media",
-      "sampleDefault": true
-    },
-    "actionLabel": {
-      "type": "string",
-      "label": "Button label",
-      "default": "",
-      "group": "Actions"
-    },
-    "actionLink": {
-      "type": "link",
-      "label": "Button link",
-      "default": {
-        "type": "none",
-        "target": ""
-      },
-      "group": "Actions"
-    },
-    "linkLabel": {
-      "type": "string",
-      "label": "Text link label",
-      "default": "",
-      "group": "Actions"
-    },
-    "link": {
-      "type": "link",
-      "label": "Text link",
-      "default": {
-        "type": "none",
-        "target": ""
-      },
-      "group": "Actions"
-    }
-  },
-  "copyFields": [
-    "eyebrow",
-    "heading",
-    "body",
-    "image",
-    "caption",
-    "credit",
-    "points.text",
-    "actionLabel",
-    "linkLabel"
-  ],
-  "outline": {
-    "root": {
-      "kind": "element",
-      "id": "root",
-      "tag": "section",
-      "children": [
-        {
-          "kind": "element",
-          "id": "content",
-          "tag": "div",
-          "children": [
-            {
-              "kind": "text",
-              "id": "eyebrow",
-              "tag": "p",
-              "text": {
-                "$prop": "eyebrow"
-              }
-            },
-            {
-              "kind": "text",
-              "id": "heading",
-              "tag": {
-                "$prop": "headingLevel"
-              },
-              "text": {
-                "$prop": "heading"
-              },
-              "when": {
-                "$prop": "heading"
-              }
-            },
-            {
-              "kind": "rich",
-              "id": "body",
-              "text": {
-                "$prop": "body"
-              }
-            },
-            {
-              "kind": "element",
-              "id": "points",
-              "tag": "ul",
-              "children": [
-                {
-                  "kind": "repeat",
-                  "id": "md-points",
-                  "list": "points",
-                  "children": [
-                    {
-                      "kind": "element",
-                      "id": "md-point",
-                      "tag": "li",
-                      "children": [
-                        {
-                          "kind": "text",
-                          "id": "md-point-text",
-                          "tag": "span",
-                          "text": {
-                            "$item": "text"
-                          }
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "kind": "link",
-              "id": "action",
-              "link": {
-                "$prop": "actionLink"
-              },
-              "label": {
-                "$prop": "actionLabel"
-              },
-              "appearance": "primary",
-              "when": {
-                "$prop": "actionLabel"
-              }
-            },
-            {
-              "kind": "link",
-              "id": "link",
-              "link": {
-                "$prop": "link"
-              },
-              "label": {
-                "$prop": "linkLabel"
-              },
-              "appearance": "text",
-              "when": {
-                "$prop": "linkLabel"
-              }
-            }
-          ]
-        },
-        {
-          "kind": "element",
-          "id": "frame",
-          "tag": "figure",
-          "children": [
-            {
-              "kind": "element",
-              "id": "caption",
-              "tag": "figcaption",
-              "children": [
-                {
-                  "kind": "text",
-                  "id": "note",
-                  "tag": "span",
-                  "text": {
-                    "$prop": "caption"
-                  },
-                  "when": {
-                    "$prop": "caption"
-                  }
-                },
-                {
-                  "kind": "text",
-                  "id": "credit",
-                  "tag": "span",
-                  "text": {
-                    "$prop": "credit"
-                  },
-                  "when": {
-                    "$prop": "credit"
-                  }
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
-  },
-  "parts": {
-    "root": {
-      "nodeId": "root",
-      "label": "Section",
-      "styleControls": [
-        "paddingBlock",
-        "background",
-        "minHeight"
-      ]
-    },
-    "container": {
-      "nodeId": "container",
-      "label": "Container",
-      "styleControls": [
-        "maxWidth",
-        "rowGap"
-      ],
-      "variables": {
-        "pictureShare": {
-          "css": "--media-split",
-          "kind": "number",
-          "label": "Picture width",
-          "description": "How many of twelve columns the picture takes beside the copy when the section has at least 40rem of room. On wider pages with the picture last, the heading sits in the start rail.",
-          "min": 3,
-          "max": 6,
-          "step": 1,
-          "default": 4,
-          "presets": [
-            {
-              "value": 3,
-              "label": "Narrow picture"
-            },
-            {
-              "value": 4,
-              "label": "Standard"
-            },
-            {
-              "value": 5,
-              "label": "Wide picture"
-            },
-            {
-              "value": 6,
-              "label": "Equal"
-            }
-          ]
-        }
-      }
-    },
-    "content": {
-      "nodeId": "content",
-      "label": "Copy column",
-      "styleControls": []
-    },
-    "heading": {
-      "nodeId": "heading",
-      "label": "Heading",
-      "styleControls": [
-        "textStyle",
-        "color",
-        "maxWidth"
-      ]
-    },
-    "body": {
-      "nodeId": "body",
-      "label": "Text",
-      "styleControls": [
-        "textStyle",
-        "color",
-        "maxWidth"
-      ]
-    },
-    "points": {
-      "nodeId": "points",
-      "label": "Points",
-      "styleControls": [
-        "gap",
-        "textStyle",
-        "color",
-        "maxWidth"
-      ]
-    },
-    "mark": {
-      "nodeId": "mark",
-      "label": "Check mark",
-      "styleControls": [
-        "color"
-      ],
-      "list": "points"
-    },
-    "actions": {
-      "nodeId": "actions",
-      "label": "Buttons",
-      "styleControls": [
-        "gap"
-      ]
-    },
-    "frame": {
-      "nodeId": "frame",
-      "label": "Image frame",
-      "styleControls": [
-        "background",
-        "border",
-        "radius",
-        "paddingBlock",
-        "paddingInline",
-        "gap"
-      ]
-    },
-    "media": {
-      "nodeId": "media",
-      "label": "Image",
-      "styleControls": [
-        "aspectRatio",
-        "radius"
-      ]
-    },
-    "caption": {
-      "nodeId": "caption",
-      "label": "Caption and credit",
-      "styleControls": [
-        "textStyle",
-        "color",
-        "gap"
-      ]
-    },
-    "action": {
-      "nodeId": "action",
-      "label": "Button",
-      "styleControls": [
-        "textStyle",
-        "fontSize",
-        "fontWeight",
-        "letterSpacing",
-        "textTransform",
-        "color",
-        "background",
-        "border",
-        "radius",
-        "shadow",
-        "paddingBlock",
-        "paddingInline",
-        "minHeight"
-      ]
-    },
-    "link": {
-      "nodeId": "link",
-      "label": "Text link",
-      "styleControls": [
-        "textStyle",
-        "fontSize",
-        "fontWeight",
-        "letterSpacing",
-        "textTransform",
-        "color"
-      ]
-    }
-  },
-  "handles": [
-    {
-      "kind": "split",
-      "label": "Picture and copy",
-      "part": "container",
-      "variable": "pictureShare",
-      "between": [
-        "frame",
-        "content"
-      ],
-      "of": 12,
-      "sizing": "tracks"
-    }
-  ],
-  "variantAxes": {
-    "tone": {
-      "label": "Tone",
-      "prop": "variant_tone",
-      "default": "default",
-      "options": {
-        "default": {
-          "label": "Default"
-        },
-        "muted": {
-          "label": "Soft background"
-        },
-        "inverse": {
-          "label": "Dark"
-        }
-      }
-    },
-    "layout": {
-      "label": "Layout",
-      "prop": "variant_layout",
-      "default": "default",
-      "options": {
-        "default": {
-          "label": "Image first"
-        },
-        "media-end": {
-          "label": "Image last"
-        }
-      }
-    }
-  }
+	"componentId": "content.media",
+	"contractVersion": 1,
+	"name": "Content with image",
+	"description": "An editorial figure beside text: a 3:2 picture with a small caption and credit, a heading, text, an optional list of ruled points and up to two actions, the picture placed first or last. With no picture the text stands alone. The Poster layouts run a square picture off the page’s edge, from the top of the section to its foot, with the heading large beside it: for a person, or a picture that deserves half a screen.",
+	"category": "content",
+	"tags": [
+		"image",
+		"text",
+		"about",
+		"story",
+		"media",
+		"split",
+		"feature",
+		"spotlight",
+		"checklist"
+	],
+	"icon": "panel-left",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "Field report",
+			"group": "Text"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Why the 14 is always late on Fridays",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"body": {
+			"type": "richtext",
+			"label": "Text",
+			"default": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We rode it every Friday for a winter with a clipboard. The bus is not slow; the stop before ours is where the market sets up, and the driver waits for the last stallholder to cross."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Once you know that, the timetable stops looking careless and starts looking like a negotiation."
+						}
+					]
+				}
+			],
+			"group": "Text",
+			"codeForm": "blocks",
+			"sampleDefault": true
+		},
+		"points": {
+			"type": "list",
+			"label": "Points",
+			"itemLabel": "Point",
+			"fields": {
+				"text": {
+					"type": "string",
+					"label": "Point",
+					"default": "A short detail worth noting",
+					"sampleDefault": true
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"text": "Arrival times logged at the stop"
+				},
+				{
+					"id": "item-2",
+					"text": "Three winters of weekday counts"
+				},
+				{
+					"id": "item-3",
+					"text": "No sensors, only a clipboard"
+				}
+			],
+			"max": 6,
+			"titleField": "text",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"image": {
+			"type": "image",
+			"label": "Image",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media"
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": "The stop on Mill Road, a little before eight on a Friday morning.",
+			"description": "Set small beneath the picture. Leave it empty for a picture with no caption.",
+			"group": "Media",
+			"multiline": true,
+			"sampleDefault": true
+		},
+		"credit": {
+			"type": "string",
+			"label": "Credit",
+			"default": "Photograph: Field Notes Quarterly",
+			"description": "Who made the picture, set after the caption.",
+			"group": "Media",
+			"sampleDefault": true
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Actions"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"linkLabel": {
+			"type": "string",
+			"label": "Text link label",
+			"default": "",
+			"group": "Actions"
+		},
+		"link": {
+			"type": "link",
+			"label": "Text link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"body",
+		"image",
+		"caption",
+		"credit",
+		"points.text",
+		"actionLabel",
+		"linkLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "content",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "rich",
+							"id": "body",
+							"text": {
+								"$prop": "body"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "points",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-points",
+									"list": "points",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-point",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-point-text",
+													"tag": "span",
+													"text": {
+														"$item": "text"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "actionLabel"
+							}
+						},
+						{
+							"kind": "link",
+							"id": "link",
+							"link": {
+								"$prop": "link"
+							},
+							"label": {
+								"$prop": "linkLabel"
+							},
+							"appearance": "text",
+							"when": {
+								"$prop": "linkLabel"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "frame",
+					"tag": "figure",
+					"children": [
+						{
+							"kind": "element",
+							"id": "caption",
+							"tag": "figcaption",
+							"children": [
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "span",
+									"text": {
+										"$prop": "caption"
+									},
+									"when": {
+										"$prop": "caption"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "credit",
+									"tag": "span",
+									"text": {
+										"$prop": "credit"
+									},
+									"when": {
+										"$prop": "credit"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap",
+				"minHeight"
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--media-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns the picture takes beside the copy when the section has at least 40rem of room. On wider pages with the picture last, the heading sits in the start rail.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow picture"
+						},
+						{
+							"value": 4,
+							"label": "Standard"
+						},
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				},
+				"posterPictureShare": {
+					"css": "--media-poster-split",
+					"kind": "number",
+					"label": "Poster width",
+					"description": "In the poster layouts, how many of twelve columns the picture takes beside the words.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide words"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide poster"
+						}
+					]
+				}
+			}
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Copy column",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"posterContent": {
+			"nodeId": "posterContent",
+			"label": "Poster text",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"copyText": {
+			"nodeId": "copyText",
+			"label": "Text",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"points": {
+			"nodeId": "points",
+			"label": "Points",
+			"styleControls": [
+				"gap",
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"point": {
+			"nodeId": "point",
+			"label": "Point",
+			"styleControls": [
+				"paddingBlock",
+				"columnGap"
+			],
+			"list": "points"
+		},
+		"mark": {
+			"nodeId": "mark",
+			"label": "Check mark",
+			"styleControls": [
+				"color"
+			],
+			"list": "points"
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Buttons",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"frame": {
+			"nodeId": "frame",
+			"label": "Image frame",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"gap"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Image",
+			"styleControls": [
+				"aspectRatio",
+				"radius"
+			]
+		},
+		"posterMedia": {
+			"nodeId": "posterMedia",
+			"label": "Poster picture",
+			"styleControls": [
+				"radius"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption and credit",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"gap"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Text link",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Picture and copy",
+			"part": "container",
+			"variable": "pictureShare",
+			"between": [
+				"frame",
+				"content"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Poster and words",
+			"part": "container",
+			"variable": "posterPictureShare",
+			"between": [
+				"frame",
+				"posterContent"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Image first"
+				},
+				"media-end": {
+					"label": "Image last"
+				},
+				"poster": {
+					"label": "Poster, picture first"
+				},
+				"poster-end": {
+					"label": "Poster, picture last"
+				},
+				"nameplate": {
+					"label": "Name across the page, picture in the text"
+				}
+			}
+		}
+	}
 }

@@ -34,6 +34,9 @@
 		so_eager = false,
 		class: className = ''
 	} = $props();
+
+	// A site shows no empty frame where an owner has chosen no picture; the editor does, so there is one to choose.
+	const picture = $derived(has(image) || !!so_text);
 </script>
 
 <section
@@ -81,15 +84,15 @@
 				{/if}
 			</div>
 		{/if}
-		<figure class={['hero__figure', so_o?.figure]}>
+		{#if picture}<figure class={['hero__figure', so_o?.figure]}>
 			<div class={['hero__frame', so_o?.frame]}>
 				{#if variant_frame === 'window' && has(frameTitle)}
-					<p data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</p>
+					<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.frameTitle]}>{frameTitle}</p>
 				{/if}
 				<SoImage {image} eager={so_eager} sizes="100vw" class={['hero__media', so_o?.media]} />
 			</div>
 			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
-		</figure>
+		</figure>{/if}
 	</div>
 </section>
 

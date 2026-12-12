@@ -654,5 +654,238 @@
 				}
 			}
 		}
+	},
+	"portraits": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Nell Okafor"
+					},
+					"name": "Nell Okafor",
+					"role": "Features editor",
+					"bio": "Edits the long pieces and writes about the places people wait.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:portrait-tomas",
+						"alt": "Tomas Reyes"
+					},
+					"name": "Tomas Reyes",
+					"role": "Writer",
+					"bio": "Writes about signs, kerbs and the small decisions built into streets.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:portrait-dara",
+						"alt": "Dara Quill"
+					},
+					"name": "Dara Quill",
+					"role": "Illustrator",
+					"bio": "Draws the maps and plans that run beside each feature.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "portraits"
+		}
+	},
+	"portraits-some": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Nell Okafor"
+					},
+					"name": "Nell Okafor",
+					"role": "Features editor",
+					"bio": "Edits the long pieces.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "A contributor with no picture yet",
+					"role": "Writer",
+					"bio": "Writes about benches.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:portrait-dara",
+						"alt": "Dara Quill"
+					},
+					"name": "Dara Quill",
+					"role": "Illustrator",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:portrait-mara",
+						"alt": "Mara Linden"
+					},
+					"name": "Mara Linden",
+					"role": "",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "portraits",
+			"tone": "muted"
+		}
+	},
+	"portraits-two": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:portrait-nell",
+						"alt": "Nell Okafor"
+					},
+					"name": "Nell Okafor",
+					"role": "Features editor",
+					"bio": "Edits the long pieces and writes about the places people wait.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:portrait-tomas",
+						"alt": "Tomas Reyes"
+					},
+					"name": "Tomas Reyes",
+					"role": "Writer",
+					"bio": "Writes about signs, kerbs and the small decisions built into streets.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "portraits"
+		}
+	},
+	"portraits-none": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Nell Okafor",
+					"role": "Features editor",
+					"bio": "Edits the long pieces and writes about the places people wait.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tomas Reyes",
+					"role": "Writer",
+					"bio": "Writes about signs, kerbs and the small decisions built into streets.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Dara Quill",
+					"role": "Illustrator",
+					"bio": "Draws the maps and plans that run beside each feature.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Mara Linden",
+					"role": "Columnist",
+					"bio": "A column on the walk to work, every other issue.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Ellis Marlow",
+					"role": "Guest",
+					"bio": "Talks about how a town decides where its benches go.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "portraits"
+		}
 	}
 }

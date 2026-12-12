@@ -29,7 +29,7 @@ const topics = [
 const person = (id: string, name: string, role: string, bio: string, picture: string, term: string) => ({ id, portrait: sampleImage(picture, `Portrait of ${name}`), name, role, bio, link: termLink('articles', 'tags', term) });
 
 const CONTRIBUTORS = [
-  person('p1', 'Nell Okafor', 'Contributing writer', 'Writes about streets and the small things that change how a place feels.', 'portrait-nell', 'nell-okafor'),
+  person('p1', 'Nell Okafor', 'Contributing writer', 'Writes about streets and the details that change how a place feels.', 'portrait-nell', 'nell-okafor'),
   person('p2', 'Tomas Reyes', 'Contributing writer', 'Tests ordinary objects the slow way and writes down what he finds.', 'portrait-tomas', 'tomas-reyes'),
   person('p3', 'Dara Quill', 'Contributing writer', 'Writes short notes about rooms, drawers and the things households keep.', 'portrait-dara', 'dara-quill')
 ];
@@ -47,35 +47,61 @@ export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
         b.place('nav.topics', { label: 'Everyday design, by topic', links: topics, allLabel: 'All stories', allLink: collectionLink('articles') }, { variant: { rule: 'none' } }),
         // The lead story's headline is the front page's one Heading 1; the rest sit under it. The rail holds the stories
         // after the lead group, so it is named for what it holds rather than for being newest.
-        b.place('blog.posts', { collection: ARTICLES, heading: '', eyebrow: '', headingLevel: 'h1', railLabel: 'More stories', count: 6 }, { variant: { layout: 'lead' } }),
+        b.place('blog.posts', { collection: ARTICLES, heading: '', eyebrow: '', headingLevel: 'h1', railLabel: 'More stories', count: 7 }, { variant: { layout: 'lead' } }),
         // Topic sections pass over the stories the front page already shows (its lead group and the rail beside it), so a
-        // reader meets each story once.
-        // The two topic sections share one form (rows) and each ends on its topic's archive.
-        b.place('blog.posts', { collection: ARTICLES, category: 'streets', skip: 2, heading: 'Streets', eyebrow: 'Topic', count: 4, hideWhenEmpty: true, actionLabel: 'More in Streets', actionLink: termLink('articles', 'categories', 'streets') }, { variant: { layout: 'rows', tone: 'muted' } }),
-        b.place('blog.posts', { collection: ARTICLES, category: 'rooms', skip: 1, heading: 'Rooms', eyebrow: 'Topic', count: 3, hideWhenEmpty: true, showExcerpt: true, actionLabel: 'More in Rooms', actionLink: termLink('articles', 'categories', 'rooms') }, { variant: { layout: 'rows' } }),
+        // reader meets each story once. Each repeats the front page's two levels, one large story and a rail, the second
+        // with its picture right across the page.
+        b.place('blog.posts', { collection: ARTICLES, category: 'streets', skip: 3, heading: 'Streets', eyebrow: '', railLabel: 'Also in Streets', count: 6, hideWhenEmpty: true, actionLabel: 'More in Streets', actionLink: termLink('articles', 'categories', 'streets') }, { variant: { layout: 'feature', tone: 'muted' } }),
+        b.place('blog.posts', { collection: ARTICLES, category: 'rooms', skip: 1, heading: 'Rooms', eyebrow: '', railLabel: 'Also in Rooms', count: 4, hideWhenEmpty: true, actionLabel: 'More in Rooms', actionLink: termLink('articles', 'categories', 'rooms') }, { variant: { layout: 'feature', side: 'across' } }),
         b.place('team.grid', { eyebrow: 'Contributors', heading: 'Who writes here', lead: 'Three writers, each on their own beat.', people: CONTRIBUTORS }, { variant: { tone: 'muted' } }),
-        signupSection(b, { eyebrow: 'Stay in touch', heading: 'New issue updates', lead: 'Add your address and we will write when a new issue is out, and at no other time.', endpoint: '', accessKey: '' }, 'default', 'subscribe')
+        signupSection(b, { eyebrow: '', heading: 'The next issue, in your inbox', lead: 'One email on the day each quarterly issue comes out.', endpoint: '', accessKey: '', privacyNotice: ['Your address is used only to announce new issues, and every email has a link to unsubscribe. To join by email instead, write to [subscribe@fieldnotes.example](mailto:subscribe@fieldnotes.example).'] }, 'cover-3', 'subscribe', 'poster')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'What {siteName} is and who writes it.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'About', lead: 'A small magazine about everyday design: the objects, streets and rooms people use without noticing.' }),
-        b.place('content.media', {
+        // A spread: the market before it opens, and what the magazine is for beside it.
+        b.place('hero.split', {
+          eyebrow: 'About the magazine',
+          heading: 'We look twice at ordinary things',
+          lead: 'Field Notes Quarterly is about the objects, streets and rooms people use every day without noticing.',
+          image: sampleImage('market-morning', 'An illustration of an empty market square at dawn'),
+          caption: '',
+          primaryLabel: 'Read the stories',
+          primaryLink: collectionLink('articles'),
+          secondaryLabel: ''
+        }, { variant: { tone: 'cover-2', layout: 'media-start' } }),
+        b.place('content.text', {
           eyebrow: '',
           heading: 'What we cover',
-          image: sampleImage('market-morning', 'An illustration of an empty market square at dawn'),
-          caption: 'A market square at dawn: a sample illustration.',
-          credit: '',
           body: [
-            'Field Notes Quarterly looks closely at ordinary things: why a bench is the height it is, how a stop works on a market day, what collects on a kitchen shelf.',
-            'Each issue gathers a handful of short, careful pieces under three topics: objects, streets and rooms. This is sample copy for a fictional magazine.'
-          ],
-          points: [],
-          actionLabel: '',
-          linkLabel: 'Read the stories',
-          link: collectionLink('articles')
-        }, { variant: { layout: 'media-end' } }),
-        b.place('team.grid', { eyebrow: '', heading: 'Contributors', lead: 'Three writers, each on their own beat.', people: CONTRIBUTORS }, { variant: { tone: 'muted' } })
+            'Why a bench is the height it is. How a bus stop works on a market day. What collects on a kitchen shelf, and who moves it. We go and look, we measure, and we ask the people who were there first.',
+            'Each issue gathers a handful of careful pieces under three topics: objects, streets and rooms.'
+          ]
+        }, { variant: { layout: 'passage' } }),
+        b.place('team.grid', { eyebrow: '', heading: 'The people who write it', lead: 'Three writers, each on their own beat.', people: CONTRIBUTORS }, { variant: { tone: 'muted', layout: 'portraits' } })
       ]),
-      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', layout: 'contact', description: 'Write to {siteName}.' })
+      kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Write to {siteName}.' }, (b) => [
+        // The letterbox stands on its own marigold wall, so the field and the picture are one.
+        b.place('hero.split', {
+          eyebrow: '',
+          heading: 'Post it to the right desk',
+          lead: 'Pitches, corrections and subscriptions each have someone who opens them.',
+          image: sampleImage('letterbox', 'An illustration of a red letterbox with an envelope half posted'),
+          caption: '',
+          primaryLabel: '',
+          secondaryLabel: ''
+        }, { variant: { tone: 'cover-3' } }),
+        b.place('contact.details', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          items: [
+            { id: 'c1', icon: 'mail', label: 'Pitch a story', value: 'pitches@fieldnotes.example', link: { type: 'email', target: 'pitches@fieldnotes.example' } },
+            { id: 'c2', icon: 'mail', label: 'Correct something', value: 'corrections@fieldnotes.example', link: { type: 'email', target: 'corrections@fieldnotes.example' } },
+            { id: 'c3', icon: 'mail', label: 'Ask about a subscription', value: 'subscribe@fieldnotes.example', link: { type: 'email', target: 'subscribe@fieldnotes.example' } }
+          ]
+        }, { variant: { layout: 'desks' } }),
+        // Not connected to any form service until its owner connects one; the desks above take email meanwhile.
+        b.place('contact.form', { eyebrow: '', heading: 'Anything else', lead: 'A letter to the editors, or a street we ought to walk down.', endpoint: '', accessKey: '' }, { variant: { tone: 'muted' } })
+      ])
     ],
     collections: PUBLICATION_COLLECTIONS
   },

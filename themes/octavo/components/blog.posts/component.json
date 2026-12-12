@@ -2,7 +2,7 @@
 	"componentId": "blog.posts",
 	"contractVersion": 1,
 	"name": "Posts",
-	"description": "The newest entries of a collection (the blog unless you choose another), filled in automatically, in the layout you choose: Lead story (one dominant story, two supporting and a ruled “latest” rail), Story rows, Ledger (an archive with the date first), Grid of 3:2 covers or Headlines only. Each entry shows its title (its link) and, as you choose, its category, deck, author, date and picture; every layout is complete with no picture. Choose a category or tag, and how many to show. Use for the home page's latest stories, a topic or blog index, an edition archive or “Related reading”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related reading”.",
+	"description": "The newest entries of a collection (the blog unless you choose another), filled in automatically, in the layout you choose: Lead story (one dominant story, two supporting and a ruled “latest” rail), Story rows, Ledger (an archive with the date first), Grid of 3:2 covers or Headlines only. Each entry shows its title (its link) and, as you choose, its category, deck, author, date and picture; every layout is complete with no picture. Choose a category or tag, and how many to show. Use for the home page's latest stories, a topic or blog index, an edition archive or “Related reading”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related reading”. For a podcast or a numbered series, Numbers takes the number a title starts with (\"6. The notebook\") and sets it large beside the story, with a drawn waveform over the large story.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -86,6 +86,12 @@
 			"label": "Latest rail label",
 			"default": "Latest",
 			"description": "The small heading over the rail of compact rows in the Lead story layout."
+		},
+		"leadLabel": {
+			"type": "string",
+			"label": "Large story label",
+			"default": "",
+			"description": "A short label over the large story in the Lead and Feature layouts, such as “Latest episode”. Empty shows none."
 		},
 		"collection": {
 			"type": "string",
@@ -305,7 +311,8 @@
 		"lead",
 		"readMoreLabel",
 		"emptyText",
-		"actionLabel"
+		"actionLabel",
+		"leadLabel"
 	],
 	"outline": {
 		"root": {
@@ -469,6 +476,63 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--posts-heading-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the list, in the rows, ledger and headlines layouts.",
+					"min": 2,
+					"max": 5,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 2,
+							"label": "Wide list"
+						},
+						{
+							"value": 3,
+							"label": "One quarter"
+						},
+						{
+							"value": 5,
+							"label": "Wide heading"
+						}
+					]
+				},
+				"thumbnailScale": {
+					"css": "--posts-thumbnail",
+					"kind": "number",
+					"label": "Small picture size (%)",
+					"description": "The size of the small pictures beside headlines, against the usual one.",
+					"min": 75,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 85,
+							"label": "Compact"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 115,
+							"label": "Large"
+						}
+					]
+				}
+			}
+		},
+		"headingRail": {
+			"nodeId": "headingRail",
+			"label": "Section heading",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"heading": {
@@ -487,6 +551,170 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"storyList": {
+			"nodeId": "storyList",
+			"label": "Stories"
+		},
+		"stories": {
+			"nodeId": "stories",
+			"label": "Story group",
+			"styleControls": [
+				"minHeight"
+			],
+			"variables": {
+				"featuredShare": {
+					"css": "--posts-lead-split",
+					"kind": "number",
+					"label": "Featured width",
+					"description": "In the Lead story layout, how many of twelve columns the large story takes beside the others.",
+					"min": 6,
+					"max": 8,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide others"
+						},
+						{
+							"value": 8,
+							"label": "Standard"
+						}
+					]
+				},
+				"pictureShare": {
+					"css": "--posts-picture-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "In the Feature layout, how many of twelve columns the large picture takes beside the words.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide words"
+						},
+						{
+							"value": 8,
+							"label": "Standard"
+						}
+					]
+				},
+				"coverPictureShare": {
+					"css": "--posts-cover-split",
+					"kind": "number",
+					"label": "Cover art width",
+					"description": "Where square art opens the page, how many of twelve columns it takes beside the words.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide words"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide art"
+						}
+					]
+				},
+				"featureCopyShare": {
+					"css": "--posts-copy-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "With the picture across the page, or none, how many of twelve columns the large story’s words take beside the others.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Standard"
+						},
+						{
+							"value": 8,
+							"label": "Wide copy"
+						}
+					]
+				}
+			}
+		},
+		"leadArea": {
+			"nodeId": "leadArea",
+			"label": "Large story"
+		},
+		"leadImage": {
+			"nodeId": "leadImage",
+			"label": "Large picture",
+			"styleControls": [
+				"radius"
+			]
+		},
+		"coverImage": {
+			"nodeId": "coverImage",
+			"label": "Large cover art",
+			"styleControls": [
+				"radius"
+			]
+		},
+		"openingImage": {
+			"nodeId": "openingImage",
+			"label": "Opening picture",
+			"styleControls": [
+				"radius"
+			]
+		},
+		"leadText": {
+			"nodeId": "leadText",
+			"label": "Large story words",
+			"styleControls": [
+				"rowGap",
+				"paddingBlock"
+			]
+		},
+		"rail": {
+			"nodeId": "rail",
+			"label": "Other stories",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"railList": {
+			"nodeId": "railList",
+			"label": "Other stories list",
+			"styleControls": [
+				"gap",
+				"maxWidth"
+			]
+		},
+		"waveform": {
+			"nodeId": "waveform",
+			"label": "Waveform",
+			"styleControls": [
+				"height"
 			]
 		},
 		"list": {
@@ -566,7 +794,8 @@
 			"label": "Deck",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"cardReadMore": {
@@ -582,7 +811,10 @@
 			"label": "Action",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	},
@@ -611,6 +843,9 @@
 				"lead": {
 					"label": "Lead story"
 				},
+				"feature": {
+					"label": "Feature and rail"
+				},
 				"rows": {
 					"label": "Story rows"
 				},
@@ -626,7 +861,7 @@
 			}
 		},
 		"thumbnail": {
-			"label": "Row pictures",
+			"label": "Pictures",
 			"prop": "variant_thumbnail",
 			"default": "landscape",
 			"options": {
@@ -635,8 +870,134 @@
 				},
 				"square": {
 					"label": "Square"
+				},
+				"portrait": {
+					"label": "Upright cover"
+				}
+			}
+		},
+		"cover": {
+			"label": "Lead headline panel",
+			"prop": "variant_cover",
+			"default": "first",
+			"options": {
+				"first": {
+					"label": "Cover ink 1"
+				},
+				"second": {
+					"label": "Cover ink 2"
+				},
+				"third": {
+					"label": "Cover ink 3"
+				},
+				"none": {
+					"label": "No panel"
+				}
+			}
+		},
+		"side": {
+			"label": "Large story",
+			"prop": "variant_side",
+			"default": "start",
+			"options": {
+				"start": {
+					"label": "At the start"
+				},
+				"end": {
+					"label": "At the end"
+				},
+				"across": {
+					"label": "Across the page (Feature)"
+				}
+			}
+		},
+		"numbers": {
+			"label": "Numbers",
+			"prop": "variant_numbers",
+			"default": "none",
+			"options": {
+				"none": {
+					"label": "None"
+				},
+				"title": {
+					"label": "From the titles, with a waveform"
+				}
+			}
+		},
+		"rail": {
+			"label": "Other stories",
+			"prop": "variant_rail",
+			"default": "beside",
+			"options": {
+				"beside": {
+					"label": "Beside the large story"
+				},
+				"under": {
+					"label": "In a row under it (Feature)"
 				}
 			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and stories",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"headingRail",
+				"storyList"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Large story and the others",
+			"part": "stories",
+			"variable": "featuredShare",
+			"between": [
+				"leadArea",
+				"rail"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Picture and words",
+			"part": "stories",
+			"variable": "pictureShare",
+			"between": [
+				"leadImage",
+				"leadText"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Cover art and words",
+			"part": "stories",
+			"variable": "coverPictureShare",
+			"between": [
+				"coverImage",
+				"leadText"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Words and the others",
+			"part": "stories",
+			"variable": "featureCopyShare",
+			"between": [
+				"leadText",
+				"rail"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	]
 }

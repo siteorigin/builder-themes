@@ -299,6 +299,13 @@
 				"gap"
 			]
 		},
+		"masthead": {
+			"nodeId": "masthead",
+			"label": "Section heading",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -363,6 +370,30 @@
 							"label": "Wide picture"
 						}
 					]
+				},
+				"sleeveWidth": {
+					"css": "--featured-sleeve",
+					"kind": "number",
+					"label": "Cover size on phones (rem)",
+					"description": "With a square picture beside the text, how wide it is on a phone.",
+					"min": 4,
+					"max": 8,
+					"step": 0.5,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Compact"
+						},
+						{
+							"value": 6,
+							"label": "Standard"
+						},
+						{
+							"value": 7,
+							"label": "Large"
+						}
+					]
 				}
 			}
 		},
@@ -403,6 +434,13 @@
 				"color"
 			]
 		},
+		"headline": {
+			"nodeId": "headline",
+			"label": "Headline",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
 		"cardMeta": {
 			"nodeId": "cardMeta",
 			"label": "Date and author",
@@ -416,7 +454,8 @@
 			"label": "Deck",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},

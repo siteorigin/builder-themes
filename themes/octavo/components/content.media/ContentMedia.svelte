@@ -40,29 +40,37 @@
 
 	// A site shows no empty frame where an owner has chosen no picture; the editor does, so there is one to choose.
 	const picture = $derived(has(image) || !!so_text);
+	const poster = $derived(variant_layout.startsWith('poster'));
+	const nameplate = $derived(variant_layout === 'nameplate');
+	const words = $derived(has(body) || has(points) || has(actionLabel) || has(linkLabel));
 </script>
 
+{#snippet titleBlock()}
+	{#if has(eyebrow) || has(heading)}
+		<div class="media__title">
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
+			{#if has(heading)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
+			{/if}
+		</div>
+	{/if}
+{/snippet}
+
 <section
-	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, !picture && 'media--text-only', so_o?.root, className]}
+	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, poster && 'media--spacing-none', nameplate && String(heading ?? '').length > 24 && 'media--long', !picture && 'media--text-only', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
-		<div class={['media__content', so_o?.content]}>
-			{#if has(eyebrow) || has(heading)}
-				<div class="media__title">
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-				</div>
-			{/if}
-			{#if has(body) || has(points) || has(actionLabel) || has(linkLabel)}
-				<div class="media__text">
+		{#if nameplate}{@render titleBlock()}{/if}
+		{#if words || !nameplate}<div class={['media__content', poster ? so_o?.posterContent : so_o?.content]}>
+			{#if !nameplate}{@render titleBlock()}{/if}
+			{#if words}
+				<div class={['media__text', so_o?.copyText]}>
 					{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
 					{#if has(points)}
 						<ul class={['media__points', so_o?.points]}>
 							{#each points as point (point.id)}
-								<li class="media__point">
+								<li class={['media__point', so_o?.point, so_oi?.[point.id]?.point]}>
 									<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
 									<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
 								</li>
@@ -81,10 +89,10 @@
 					{/if}
 				</div>
 			{/if}
-		</div>
+		</div>{/if}
 		{#if picture}
 			<figure class={['media__frame', so_o?.frame]}>
-				<SoImage {image} eager={so_eager} sizes="(min-width: 64rem) 34vw, 100vw" class={['media__image', so_o?.media]} />
+				<SoImage {image} eager={so_eager} sizes="(min-width: 64rem) 34vw, 100vw" class={['media__image', so_o?.media, poster && so_o?.posterMedia]} />
 				{#if has(caption) || has(credit)}
 					<figcaption class={['media__caption', so_o?.caption]}>
 						{#if has(caption)}<span data-so-text={so_text?.('caption')} class="media__note">{caption}</span>{/if}
@@ -120,6 +128,7 @@
 	}
 	.media__inner {
 		--media-split: 4;
+		--media-poster-split: 5;
 		display: flex;
 		flex-direction: column;
 		row-gap: var(--so-space-xl);
@@ -282,6 +291,80 @@
 		}
 	}
 
+	/*
+	 * Poster: the picture fills five of twelve columns, the section's whole height and the page's edge; the heading takes
+	 * the first heading's size at the top of the other side and the text stands at its foot.
+	 */
+	.media:where(.media--layout-poster, .media--layout-poster-end) {
+		padding-block: 0;
+	}
+	.media__inner:where(:is(.media--layout-poster, .media--layout-poster-end) .media__inner) {
+		row-gap: 0;
+	}
+	:where(.media--layout-poster, .media--layout-poster-end) .media__frame {
+		order: -1;
+		max-inline-size: none;
+		margin-inline: calc(-1 * var(--so-container-gutter));
+	}
+	:where(:is(.media--layout-poster, .media--layout-poster-end) .media__frame) :global(.media__image) {
+		aspect-ratio: 1;
+		border-radius: 0;
+	}
+	:where(.media--layout-poster, .media--layout-poster-end) .media__caption {
+		padding: 0 var(--so-container-gutter);
+	}
+	:where(.media--layout-poster, .media--layout-poster-end) .media__content {
+		padding-block: var(--so-space-lg) var(--so-space-section);
+	}
+	:where(.media--layout-poster, .media--layout-poster-end) .media__title {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.media--layout-poster, .media--layout-poster-end) .media__heading {
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.2), 13cqi);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+	}
+	@container (min-width: 40rem) {
+		.media__inner:where(:is(.media--layout-poster, .media--layout-poster-end) .media__inner) {
+			/* The poster has a share of its own, five twelfths to begin with. */
+			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-poster-split) / 12)), 1);
+			--media-bleed: calc(var(--so-container-gutter) + max(0px, (100cqi - var(--so-container-content)) / 2));
+			align-items: stretch;
+		}
+		:where(.media--layout-poster, .media--layout-poster-end) .media__frame {
+			margin-inline: calc(-1 * var(--media-bleed)) 0;
+		}
+		:where(.media--layout-poster-end) .media__frame {
+			grid-column: calc(var(--media-columns) - var(--media-span) + 1) / -1;
+			margin-inline: 0 calc(-1 * var(--media-bleed));
+		}
+		:where(:is(.media--layout-poster, .media--layout-poster-end) .media__frame) :global(.media__image) {
+			flex: 1 1 auto;
+			block-size: 0;
+			min-block-size: clamp(22rem, 42cqi, 34rem);
+			aspect-ratio: auto;
+		}
+		:where(.media--layout-poster, .media--layout-poster-end) .media__content {
+			justify-content: flex-end;
+			row-gap: var(--so-space-md);
+			padding-block: var(--so-space-xl);
+		}
+		:where(.media--layout-poster) .media__content {
+			padding-inline-start: var(--so-space-lg);
+		}
+		:where(.media--layout-poster-end) .media__content {
+			grid-column: 1 / calc(var(--media-columns) - var(--media-span) + 1);
+			padding-inline-end: var(--so-space-lg);
+		}
+		:where(.media--layout-poster, .media--layout-poster-end) .media__text {
+			margin-block-start: 0;
+		}
+	}
+
 	/* On wider pages the title and text share the space beside the picture, on the publication’s heading rail. */
 	@container (min-width: 56rem) {
 		:where(.media--layout-media-end, .media--text-only) .media__content {
@@ -299,6 +382,88 @@
 		:where(.media--layout-media-end, .media--text-only) :where(.media__title) + .media__text {
 			margin-block-start: 0;
 			padding-block-start: calc(var(--so-space-sm) + 1px);
+		}
+	}
+
+	/*
+	 * Nameplate: a page about one person opens as a book's title page does. The heading runs across the whole width, as
+	 * large as the page allows a short name to be; under it the text reads in the middle of the page and the picture
+	 * stands upright at its shoulder.
+	 */
+	:where(.media--layout-nameplate) .media__title {
+		order: -2;
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.media--layout-nameplate) .media__frame {
+		order: -1;
+	}
+	:where(.media--layout-nameplate .media__frame) :global(.media__image) {
+		aspect-ratio: 4 / 5;
+	}
+	:where(.media--layout-nameplate) .media__heading {
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 2.9), 16cqi);
+		line-height: 0.94;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+	}
+	.media__text:where(.media--layout-nameplate .media__text) {
+		margin-block-start: 0;
+	}
+	:where(.media--layout-nameplate .media__text) :global(.media__body) {
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	@container (min-width: 40rem) {
+		:where(.media--layout-nameplate) .media__title {
+			grid-column: 1 / -1;
+			grid-row: 1;
+		}
+		:where(.media--layout-nameplate) .media__content {
+			grid-column: 1 / calc(var(--media-columns) - var(--media-span) + 1);
+			grid-row: 2;
+		}
+		:where(.media--layout-nameplate) .media__frame {
+			grid-column: calc(var(--media-columns) - var(--media-span) + 1) / -1;
+			grid-row: 2;
+		}
+	}
+	@container (min-width: 56rem) {
+		/* A wide margin before the text, the measure the rest of the author's pages keep. */
+		:where(.media--layout-nameplate) .media__content {
+			display: grid;
+			grid-template-columns: subgrid;
+		}
+		.media__text:where(.media--layout-nameplate .media__text) {
+			grid-column: calc(round(var(--media-columns) / 4, 1) + 1) / -1;
+		}
+		.media__text:where(.media--layout-nameplate.media--text-only .media__text) {
+			padding-block-start: calc(var(--so-space-sm) + 1px);
+		}
+	}
+
+	/* A heading of more words than a name keeps the page's ordinary display size. */
+	.media__heading:where(.media--layout-nameplate.media--long .media__heading) {
+		font-size: min(calc(var(--so-text-display-size) * 1.4), 11cqi);
+		line-height: var(--so-text-display-line-height);
+	}
+
+	/* A poster with no picture is the heading across the page and the text under it, on the publication's heading rail. */
+	@container (min-width: 40rem) {
+		.media__content:where(:is(.media--layout-poster, .media--layout-poster-end).media--text-only .media__content) {
+			grid-column: 1 / -1;
+			padding-inline: 0;
+		}
+	}
+	@container (min-width: 56rem) {
+		.media__title:where(:is(.media--layout-poster, .media--layout-poster-end).media--text-only .media__title) {
+			grid-column: 1 / -1;
+		}
+		.media__text:where(:is(.media--layout-poster, .media--layout-poster-end).media--text-only .media__text) {
+			grid-column: calc(var(--media-rail) + 1) / -1;
+			padding-block-start: 0;
 		}
 	}
 </style>
