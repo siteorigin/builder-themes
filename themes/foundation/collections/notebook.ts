@@ -9,7 +9,7 @@
 import type { GraphNode, StyleProps } from '@shared/types';
 import { tok } from '@catalogue/dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import { collectionLayout } from '@catalogue/content-dsl';
+import { collectionLayout, pageLink } from '@catalogue/content-dsl';
 
 /** The margin's line: the look's own ink, thinned, so there is one on every ground. */
 const RULE = '2px solid color-mix(in srgb, var(--so-color-brand) 38%, transparent)';
@@ -126,10 +126,10 @@ export const SPREAD_LAYOUT = collectionLayout(
       name: 'Note',
       link: { $item: 'entryLink' },
       styles: {
-        base: { layout: 'stack', gap: tok('space.md'), minWidth: '0px', paddingBlock: tok('space.2xl'), paddingInline: tok('space.2xl'), color: tok('color.text'), textDecorationLine: 'none' },
+        base: { layout: 'stack', gap: tok('space.md'), minWidth: '0px', paddingBlock: tok('space.2xl'), paddingInline: tok('space.2xl'), color: tok('color.text'), textDecorationLine: 'none', customCss: 'flex: 0 0 50%' },
         'base:hover': { color: tok('color.brand') },
         tablet: { paddingBlock: tok('space.xl'), paddingInline: tok('space.lg') },
-        phone: { paddingBlock: tok('space.lg'), paddingInline: tok('space.md') }
+        phone: { paddingBlock: tok('space.lg'), paddingInline: tok('space.md'), customCss: 'flex: 1 0 100%' }
       }
     }, [
       b.image('drawing', { $item: 'field.drawing' }, { name: 'Drawing', when: { $item: 'field.drawing' }, styles: art }),
@@ -151,14 +151,27 @@ export const SPREAD_LAYOUT = collectionLayout(
       list: { $query: { collectionId: '$current', limit: 1 }, empty: 'The first page is still blank. Please come back soon.' },
       children: [b.el('found', 'div', { name: 'Nothing to draw', styles: { base: { customCss: 'display: none' } } }, [])]
     } as GraphNode;
+    // The reader's page: ruled and left blank. After an odd note it is the page facing it; after an even one it runs
+    // across the foot of both.
+    const yours = b.el('yours', 'div', {
+      name: 'Your page',
+      styles: {
+        base: { layout: 'stack', gap: '0px', justify: 'center', radius: tok('radius.frame'), minWidth: '0px', paddingInline: tok('space.2xl'), paddingBlock: tok('space.2xl'), customCss: 'flex: 1 1 50%; align-self: stretch; min-height: 15rem; background-image: repeating-linear-gradient(180deg, transparent 0 2.9375rem, color-mix(in srgb, var(--so-color-brand) 26%, transparent) 2.9375rem 3rem); background-size: auto' },
+        tablet: { paddingInline: tok('space.lg') },
+        phone: { paddingInline: tok('space.md'), customCss: 'flex: 1 1 100%; min-height: 12rem' }
+      }
+    }, [
+      b.text('yours-words', 'p', 'This page is yours. Tried it at home?', { name: 'Words', styles: { base: { textStyle: tok('text.h2'), color: tok('color.brand'), customCss: 'font-style: italic; font-weight: 400; line-height: 3rem; max-width: 10em' }, phone: { customCss: 'font-style: italic; font-weight: 400; font-size: 1.5rem; line-height: 3rem' } } }),
+      b.link('yours-link', pageLink('contact'), 'Tell us how it went', 'link', { name: 'Link', styles: { base: { textStyle: tok('text.lead'), customCss: 'line-height: 3rem; align-self: start' } } })
+    ]);
     // The fold runs down the middle of the sheet whatever lies on it: a note alone has a blank page facing it.
     const spread = b.el('spread', 'div', {
       name: 'Open notebook',
       styles: {
-        base: { ...SHEET, layout: 'grid', gridTemplate: 'repeat(2, minmax(0, 1fr))', gap: '0px', align: 'start', background: 'linear-gradient(90deg, transparent 47%, color-mix(in srgb, var(--so-color-text) 7%, transparent) 49.9%, color-mix(in srgb, var(--so-color-text) 22%, transparent) 50%, color-mix(in srgb, var(--so-color-text) 5%, transparent) 50.1%, transparent 52%), var(--so-color-surface)' },
-        phone: { gridTemplate: 'minmax(0, 1fr)', background: tok('color.surface') }
+        base: { ...SHEET, layout: 'row', wrap: true, gap: '0px', align: 'start', background: 'linear-gradient(90deg, transparent 47%, color-mix(in srgb, var(--so-color-text) 7%, transparent) 49.9%, color-mix(in srgb, var(--so-color-text) 22%, transparent) 50%, color-mix(in srgb, var(--so-color-text) 5%, transparent) 50.1%, transparent 52%), var(--so-color-surface)' },
+        phone: { background: tok('color.surface') }
       }
-    }, ['loop', 'none']);
+    }, ['loop', 'none', yours]);
     return [b.el('index', 'section', { name: 'Index', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section') }, phone: { paddingInline: tok('space.sm') } } }, [spread])];
   }
 );

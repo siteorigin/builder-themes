@@ -10,6 +10,7 @@ import { pageLayout, pageLink, sampleImage } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { defaultItems, teamWithPortraits } from '../defaults';
 import { cardAndIndex, indexHeading, letterForm, OPEN_FACTS } from './parts';
+import { policyPage, processPage, questionsPage, servicesPage } from './pages';
 import { tok } from '@catalogue/dsl';
 
 /** A page's own title over its introduction, with nothing else said yet. */
@@ -17,12 +18,6 @@ const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.plac
 
 const muted = { variant: { tone: 'muted' } };
 
-/** What a client checks at each stage of the Process page, each with its picture. */
-export const REVIEWS = [
-  { title: 'The measured plan', description: 'Every wall, window and socket drawn to scale, with two ways to arrange the rooms. You mark it up and we redraw it.', image: sampleImage('studio', 'Drawings and material samples spread across a studio table') },
-  { title: 'The materials board', description: 'The timber, cloth and stone for each room laid out together, to handle in your own light before anything is ordered.', image: sampleImage('samples', 'Hands laying green wool beside timber blocks and a floor plan') },
-  { title: 'The finished-room checklist', description: 'We walk each room with you and write down every door, drawer and lamp that still needs attention, then put it right.', image: sampleImage('green-kitchen', 'A finished kitchen with a deep green island and oak stools') }
-];
 const dark = { variant: { tone: 'inverse' } };
 
 /**
@@ -36,14 +31,23 @@ const mediaLinks = { actionLabel: 'Book a first visit', actionLink: pageLink('co
 /** The plans' buttons, which start as an email to an example address, go to Contact. */
 const plans = (componentId: 'pricing.plans' | 'pricing.toggle') => ({ plans: defaultItems(componentId, 'plans', () => ({ actionLink: pageLink('contact') })) });
 
+/** A policy's full text. Topics are Heading 3 marks: a text section reads those, and a "## " line only an article does. */
+const POLICY = [
+  '### Who we are',
+  '{siteName} runs this website and looks after the information sent through it. For anything about this policy, write to hello@example.com or call +1 555 0134.',
+  '### What we collect',
+  'When you send us a message we keep your name, your email address and whatever you tell us about your project. We use them to answer you and to plan the work, and for nothing else. We never sell them or pass them to advertisers.',
+  'If a project goes ahead, we share your address and the drawings with the builders and suppliers working on it, and with nobody else.',
+  '### How long we keep it',
+  'Messages that do not lead to a project are deleted after twelve months. Drawings, contracts and invoices stay on file for seven years, in case you need them again.',
+  '### What you can ask for',
+  'You can ask to see what we hold about you, to correct it or to have it removed. Write to us and we will reply within two working days.'
+].join('\n\n');
+
 export const FOUNDATION_LAYOUTS: PageLayout[] = [
   // The page starters every theme offered before layouts: the same sections, in the same order.
   pageLayout({ id: 'intro', name: 'Page introduction', description: 'The page title on its own, ready for the sections you add.', category: 'other', tags: ['blank', 'simple', 'title'] }, (b) => [intro(b)]),
-  pageLayout({ id: 'services', name: 'Services', description: 'An introduction, a grid of services and a passage of text on a soft background.', category: 'services', tags: ['services', 'what we do', 'offer'] }, (b) => [
-    intro(b),
-    b.place('features.grid'),
-    b.place('content.text', {}, muted)
-  ]),
+  pageLayout({ id: 'services', name: 'Services', description: 'What each service costs, in a column of the brand color down the page, with what happens and what you keep beside it.', category: 'services', tags: ['services', 'what we do', 'offer'] }, (b) => servicesPage(b)),
   pageLayout({ id: 'about', name: 'About', description: 'An introduction, the story beside a picture, and the team.', category: 'about', tags: ['about', 'story', 'team', 'who we are'] }, (b) => [
     intro(b, { lead: 'Who we are, how we work and the people you will meet.' }),
     // Its button and link would have nowhere to go from the About page itself. A kit with its own story says it in its
@@ -73,7 +77,7 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
     b.place('pricing.plans', { eyebrow: '', ...plans('pricing.plans') }),
     b.place('faq.list', { eyebrow: '', heading: 'Questions about pricing' }, muted)
   ]),
-  pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and a list of questions with their answers.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' })]),
+  pageLayout({ id: 'faq', name: 'Questions', description: 'The questions at the size of headlines, each opening to its answer, and a line for the question that is missing.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => questionsPage(b)),
 
   // Home pages.
   pageLayout({ id: 'home-studio', name: 'Home: studio', description: 'A hero that opens on the work in its frame, services, the approach beside a picture, what a client takes away and a call to action.', category: 'home', tags: ['home', 'studio', 'agency', 'business'] }, (b) => [
@@ -128,20 +132,7 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
     b.place('faq.list', {}, muted),
     b.place('cta.banner', { primaryLabel: 'See the plans', primaryLink: { type: 'anchor', target: 'plans' }, secondaryLabel: '' }, dark)
   ]),
-  pageLayout({ id: 'process', name: 'How we work', description: 'An introduction, the steps of the work with a picture for each, the questions people ask and a call to action.', category: 'services', tags: ['process', 'how it works', 'method', 'steps'] }, (b) => [
-    intro(b, { lead: 'From the first call to the day we hand the rooms back.' }),
-    b.place('content.steps', { actionLabel: 'Book a home visit', actionLink: pageLink('contact') }),
-    // What the client sees at each stage, each with its picture, so it says something the four steps above do not.
-    b.place('content.steps-media', {
-      eyebrow: 'Along the way',
-      heading: 'What you will review at each stage',
-      lead: 'Three stages, each ending with something on paper or in the room for you to check.',
-      steps: REVIEWS
-    }, muted),
-    b.place('faq.list'),
-    // On the brand colour: a dark panel here would sit straight on the dark footer.
-    b.place('cta.banner', ctaLinks)
-  ]),
+  pageLayout({ id: 'process', name: 'How we work', description: 'Who does what: your part on one side and ours on the other, meeting in a band at the end of each stage.', category: 'services', tags: ['process', 'how it works', 'method', 'steps'] }, (b) => processPage(b)),
   pageLayout({ id: 'team', name: 'Team', description: 'An introduction, the people, a passage about how they work together and a call to action.', category: 'team', tags: ['team', 'people', 'staff', 'who we are'] }, (b) => [
     intro(b),
     b.place('team.grid'),
@@ -174,25 +165,7 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
     }, muted),
     b.place('cta.banner', ctaLinks)
   ]),
-  pageLayout({ id: 'legal', name: 'Policy', description: 'A plain page for a privacy policy, terms or another policy: the title and the text in one reading column.', category: 'legal', tags: ['privacy', 'terms', 'policy', 'legal', 'cookies'] }, (b) => [
-    intro(b, { lead: 'What we keep when you write to us, why we keep it and how to have it removed.' }),
-    // Topics are Heading 3 marks: a text section reads those, and a "## " line only an article does.
-    b.place('content.text', {
-      eyebrow: '',
-      heading: 'Your information, and what we do with it',
-      body: [
-        '### Who we are',
-        '{siteName} runs this website and looks after the information sent through it. For anything about this policy, write to hello@example.com or call +1 555 0134.',
-        '### What we collect',
-        'When you send us a message we keep your name, your email address and whatever you tell us about your project. We use them to answer you and to plan the work, and for nothing else. We never sell them or pass them to advertisers.',
-        'If a project goes ahead, we share your address and the drawings with the builders and suppliers working on it, and with nobody else.',
-        '### How long we keep it',
-        'Messages that do not lead to a project are deleted after twelve months. Drawings, contracts and invoices stay on file for seven years, in case you need them again.',
-        '### What you can ask for',
-        'You can ask to see what we hold about you, to correct it or to have it removed. Write to us and we will reply within two working days.'
-      ].join('\n\n')
-    }, { variant: { layout: 'stacked' } })
-  ]),
+  pageLayout({ id: 'legal', name: 'Policy', description: 'A privacy policy or terms: the whole of it in a few large lines first, then the full text.', category: 'legal', tags: ['privacy', 'terms', 'policy', 'legal', 'cookies'] }, (b) => policyPage(b, POLICY)),
   // One feed: a featured post above a grid of the latest would show the newest post twice.
   pageLayout({ id: 'blog', name: 'Blog', description: "An introduction, then the latest posts in a grid: the site's journal or news page.", category: 'blog', tags: ['blog', 'news', 'journal', 'posts', 'articles'] }, (b) => [
     intro(b),
