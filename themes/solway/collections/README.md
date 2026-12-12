@@ -16,7 +16,7 @@ The entry layouts open with the theme's `intro.page` in one of its layouts, its 
 | Layout id | Target | Use it for |
 | --- | --- | --- |
 | `service-entry` | entry | an area of support, service, treatment, class or programme |
-| `service-entry-framed`, `service-entry-picture-first`, `service-entry-centered`, `service-entry-headline` | entry | the same page with another opening and its own way to set the practical facts: a ruled record beside the words, a first visit and each one after drawn to their length, down the middle under one large sentence, or large on a dark band (`service-entry` sets them along one line). Each ends on the collection's other entries |
+| `service-entry-framed`, `service-entry-picture-first`, `service-entry-centered`, `service-entry-headline` | entry | the same page with another opening and its own way to set the practical facts: a raised hand and what is left to the patient, then a ruled record beside the words, a first visit and each one after drawn to their length, down the middle under one large sentence, or the week written as a set on a dark band (`service-entry` sets them along one line). Each ends on the collection's other entries |
 | `service-archive` | archive | the index of those, rows on one long card |
 | `service-list` | archive | the same card, words first: large titles and who each suits, for services that share their length and fee |
 | `service-cards`, `service-centered`, `service-rows` | archive | the same index as cards two across, centred cards, or wide rows with a slanted picture |
@@ -46,6 +46,8 @@ shows it, or adds it to the layout's look (`without`, `full`).
 | `field.duration` | string | "How long": "50 minutes" |
 | `field.firstMinutes`, `field.firstFee`, `field.firstNote` | string | the first visit, drawn to its length: "45", "£65", "In the clinic, with Helen Marsh." (`service-entry-picture-first`) |
 | `field.nextMinutes`, `field.nextFee`, `field.nextNote` | string | each visit after it, beside the first |
+| `field.sets`, `field.setLength`, `field.setWords` | string | the week as a set: "2 or 3" × "60 min", "A week, for twelve weeks" (`service-entry-headline`; without them, How long stands in their place) |
+| `field.choice` | string | the line under the raised hand: "Your dentist explains the materials, and you decide together." (`service-entry-framed`) |
 | `field.reassurance` | string | one large sentence before the facts: "There is no need to join in with everything." (`service-entry-centered`) |
 | `field.format` | string | "Format": "In person or online" |
 | `field.location` | string | "Where" |

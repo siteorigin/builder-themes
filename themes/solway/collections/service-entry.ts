@@ -19,8 +19,8 @@ interface Look {
   /**
    * How the practical facts are set, each kit its own way, so the visit card is not the one idea on every inner page:
    * `visits` as the appointments drawn to their length (a clinic); `card` on the visit card crossing the opening; `line` along one ruled line, who it suits leading the
-   * words (a counsellor); `record` as a ruled record beside the words (a dental practice); `centred` down the middle
-   * (a studio); `band` large on a dark band across the page (a trainer).
+   * words (a counsellor); `record` as a ruled record beside the words, then the hand that stops everything (a dental practice); `centred` down the middle
+   * (a studio); `band` as a set, the week written large on a dark band (a trainer).
    */
   facts: 'visits' | 'card' | 'line' | 'record' | 'centred' | 'band';
   /** The heading over the collection's other entries. */
@@ -44,7 +44,9 @@ const serviceEntry = (look: Look) => collectionLayout(
     // breadcrumb that leads back to the collection's index (Home / Treatments / Fillings) and Home.
     const opening = b.place('intro.page', { eyebrow: entry('categories'), heading: entry('title'), lead: entry('excerpt'), image: entry('featuredImage'), showBreadcrumbs: true }, { id: 'opening', name: 'Opening', variant: { layout: look.opening },
       // Where the picture leads on a phone the words come last, so they keep clear of the card that crosses their ground.
-      overrides: look.opening === 'media-start' ? { root: { tablet: { paddingBlockEnd: tok('space.xl') }, phone: { paddingBlockEnd: tok('space.xl') } } } : undefined });
+      overrides: look.opening === 'media-start' ? { root: { tablet: { paddingBlockEnd: tok('space.xl') }, phone: { paddingBlockEnd: tok('space.xl') } } }
+        // The picture's coloured ground runs on into the band under it, as one shape.
+        : look.facts === 'record' ? { root: { desktop: { paddingBlockEnd: '0', 'var:hangScale': 0 } } } : undefined });
 
     const has = (fact: Fact) => !look.without.includes(fact);
     const body = b.rich('body', entry('body'), { name: 'Explanation', when: entry('body'), styles: { base: { ...READING } } });
@@ -116,7 +118,9 @@ const serviceEntry = (look: Look) => collectionLayout(
             feeBlock(),
             action()
           ]);
-          return [content([columns([record, main([body, close()])])])];
+          // The signal that stops everything, before the details, with what this treatment in particular leaves to the patient.
+          const signal = b.place('content.signal', { heading: 'Raise a hand, and we stop.', text: entry('field.choice') }, { id: 'signal', name: 'The raised hand' });
+          return [signal, content([columns([record, main([body])])])];
         }
         case 'centred': {
           // What nobody has to worry about, in the class's own words, before anything practical.
@@ -132,13 +136,21 @@ const serviceEntry = (look: Look) => collectionLayout(
           return [content([b.el('stack', 'div', { name: 'Facts and explanation', styles: { base: { layout: 'stack', gap: tok('space.2xl') } } }, [ease, middle, main([body, close()], { ...READING, marginInline: 'auto', paddingBlockStart: tok('space.2xl'), borderBlockStart: tok('border.default') })])])];
         }
         case 'band': {
-          const band = b.el('band', 'div', { name: 'Facts band', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), marginBlockStart: '0' }, phone: { paddingBlock: tok('space.xl') } } }, [
-            list([plainFact(b, 'duration', 'How long', 'field.duration', { strong: true, dark: true }), plainFact(b, 'format', 'Format', 'field.format', { strong: true, dark: true }), ...level({ strong: true, dark: true }), feeFact(true)], {
-              base: { ...WIDTH, customCss: grid('repeat(auto-fit, minmax(min(100%, 14rem), 1fr))') }
-            })
+          // The week as a set is written down in a training book: how many times, and how long each one is.
+          const figure = (id: string, text: ReturnType<typeof entry> | string, when: ReturnType<typeof entry>) => b.text(id, 'span', text, { name: 'Set', when });
+          const set = b.el('set', 'p', { name: 'The week as a set', when: entry('field.sets'), styles: { base: { textStyle: tok('text.display'), customCss: 'display: flex; flex-wrap: wrap; gap: 0 0.22em; font-size: clamp(2.5rem, 0.9rem + 7.2vw, 8rem); line-height: 1; font-variant-numeric: lining-nums' } } }, [
+            figure('set-count', entry('field.sets'), entry('field.sets')), figure('set-times', '×', entry('field.setLength')), figure('set-length', entry('field.setLength'), entry('field.setLength'))
           ]);
-          const side = b.el('side', 'div', { name: 'Who it suits and the next step', styles: { base: { layout: 'stack', gap: tok('space.lg'), flexShrink: 0 }, desktop: { width: '24rem', order: 1 } } }, [suits(), b.el('place', 'ul', { name: 'Where', collapseEmpty: true, styles: { base: { customCss: LIST } } }, [plainFact(b, 'where', 'Where', 'field.location')]), b.el('steps', 'div', { name: 'Next steps', styles: { base: { layout: 'stack', align: 'start', gap: tok('space.xs') } } }, [action(), ...feeLink()])]);
-          return [band, content([columns([side, main([body, close()])])])];
+          const band = b.el('band', 'div', { name: 'The week', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), marginBlockStart: '0' }, phone: { paddingBlock: tok('space.xl') } } }, [
+            b.el('band-inner', 'div', { name: 'The week', styles: { base: { layout: 'stack', gap: tok('space.md'), ...WIDTH } } }, [
+              set,
+              b.text('set-words', 'p', entry('field.setWords'), { name: 'What the set is', when: entry('field.setWords'), styles: { base: { textStyle: tok('text.h3'), color: tok('color.accent') } } }),
+              b.text('duration', 'p', entry('field.duration'), { name: 'How long', unless: entry('field.sets'), styles: { base: { textStyle: tok('text.h2') } } })
+            ])
+          ]);
+          const details = list([plainFact(b, 'format', 'Format', 'field.format'), plainFact(b, 'where', 'Where', 'field.location'), ...level()], { base: { layout: 'stack', gap: tok('space.md'), customCss: LIST } });
+          const side = b.el('side', 'div', { name: 'Who it suits and the next step', styles: { base: { layout: 'stack', gap: tok('space.lg'), flexShrink: 0 }, desktop: { width: '24rem', order: 1 } } }, [suits(), details, feeBlock(), action()]);
+          return [band, content([columns([side, main([body])])])];
         }
         default: {
           const facts = list([

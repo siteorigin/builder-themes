@@ -894,6 +894,9 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           route: '/programmes/',
           taxonomies: {},
           fields: {
+            sets: { type: 'string', label: 'Sessions a week', description: 'Set very large on the programme’s page, as a set is written down: 2, or 2 or 3.', default: '' },
+            setLength: { type: 'string', label: 'Length of a session', description: 'After the multiplication sign: 60 min.', default: '' },
+            setWords: { type: 'string', label: 'What the set is', default: '' },
             duration: { type: 'string', label: 'How long', default: '' },
             format: { type: 'string', label: 'Format', default: '' },
             location: { type: 'string', label: 'Where', default: '' },
@@ -921,6 +924,9 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             excerpt: 'Eight weeks of two short sessions a week to learn the main movements and settle into a routine.',
             featuredImage: sampleRef('trainer-coaching'),
             values: {
+              sets: '2',
+              setLength: '45 min',
+              setWords: 'A week, for eight weeks',
               duration: '8 weeks, two sessions a week',
               format: 'In the studio, or online',
               location: 'Unit 4, Foundry Yard, Calder Bridge, or by video',
@@ -956,6 +962,9 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             excerpt: 'Twelve weeks of steady, progressive lifting built around a handful of main lifts, with a review at the end.',
             featuredImage: sampleRef('trainer-strength'),
             values: {
+              sets: '2 or 3',
+              setLength: '60 min',
+              setWords: 'A week, for twelve weeks',
               duration: '12 weeks, two or three sessions a week',
               format: 'In the studio',
               location: 'Unit 4, Foundry Yard, Calder Bridge',
@@ -991,6 +1000,9 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             excerpt: 'Six weeks of walking, carrying and bodyweight work in the park, with two short routines to do on your own.',
             featuredImage: sampleRef('trainer-outdoor'),
             values: {
+              sets: '1',
+              setLength: '60 min',
+              setWords: 'A week in the park, for six weeks, and two short routines of your own',
               duration: '6 weeks, one session a week',
               format: 'Outdoors, one to one or in a pair',
               location: 'A park in Calder Bridge, agreed when we book',
@@ -1026,6 +1038,9 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             excerpt: 'A written plan you follow in your own time, with a weekly video check-in and changes whenever your week changes.',
             featuredImage: sampleRef('trainer-online'),
             values: {
+              sets: '1',
+              setLength: '20 min',
+              setWords: 'A video check-in a week, and you train in your own time',
               duration: 'Rolling, month to month',
               format: 'Online: a shared plan and a weekly video check-in',
               location: 'Wherever you train, at home or in a gym',

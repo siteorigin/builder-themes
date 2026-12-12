@@ -1,0 +1,49 @@
+{
+	"with-words": {
+		"props": {
+			"text": "Your dentist explains the materials, and you decide together."
+		}
+	},
+	"long": {
+		"props": {
+			"heading": "Raise a hand at any time at all, for any reason, and whoever is with you will stop",
+			"text": "A longer explanation of what happens then, which runs over a few lines on a phone, to show how the words and the hand share the section when there is more to say than usual.",
+			"actionLabel": "Tell us before you come",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com"
+			}
+		}
+	},
+	"heading-only": {
+		"props": {}
+	},
+	"every-size": {
+		"props": {
+			"text": "A line about it."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"rowGap": "4rem",
+					"columnGap": "8rem"
+				}
+			},
+			"words": {
+				"base": {
+					"gap": "3rem"
+				}
+			},
+			"hand": {
+				"base": {
+					"maxWidth": "6rem"
+				}
+			},
+			"root": {
+				"base": {
+					"paddingBlock": "9rem"
+				}
+			}
+		}
+	}
+}
