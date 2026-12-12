@@ -67,7 +67,7 @@ const HELP = help({ title: 'Find your size', description: 'Chest, length and sle
 const BELT_HELP = help({ title: 'Choosing a belt', description: 'Measure one you wear, from the buckle to the hole you use.', linkLabel: 'The leather belt', link: productRoute('leather-belt') });
 
 /** Its product pages: how wide the gallery stands, and how the other categories are offered. */
-const LOOK: ProductLook = { browse: { layout: 'board' } };
+const LOOK: ProductLook = { layout: 'order', browse: { layout: 'board' } };
 
 export const ALDER_THREAD_SHOP = {
   collections: [

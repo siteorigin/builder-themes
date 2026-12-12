@@ -2,7 +2,7 @@
 	"componentId": "shop.product-details",
 	"contractVersion": 1,
 	"name": "Product details",
-	"description": "One product’s own section: gallery, options, price, quantity, add to cart and description, which follow the options a visitor chooses. Use the built-in arrangement, or your own blocks in its two columns.",
+	"description": "One product’s own section: gallery, options, price, quantity, add to cart and description, which follow the options a visitor chooses. Use the built-in arrangement, or your own blocks in its two columns. Four layouts open on the product’s big fact: order on top for clothes, measured for furniture, label for anything sold by its ingredients, counter for anything sold by its taste.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -149,6 +149,20 @@
 			"default": "",
 			"group": "Built-in arrangement",
 			"description": "Empty: the site’s own wording."
+		},
+		"statement": {
+			"type": "string",
+			"label": "The big fact",
+			"default": "",
+			"multiline": true,
+			"description": "The one thing this product is chosen by, set very large: its height, its tasting notes, its ingredients, its cloth. Empty: the layout closes up without it."
+		},
+		"statementNote": {
+			"type": "string",
+			"label": "Line under the big fact",
+			"default": "",
+			"multiline": true,
+			"description": "What the big fact means, such as “high, the height of a dining chair’s seat”."
 		},
 		"choiceNote": {
 			"type": "string",
@@ -321,6 +335,8 @@
 	},
 	"copyFields": [
 		"trail.label",
+		"statement",
+		"statementNote",
 		"choiceNote",
 		"choiceLinkLabel",
 		"buyNote",
@@ -448,6 +464,23 @@
 		"price": {
 			"nodeId": "price",
 			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"statement": {
+			"nodeId": "statement",
+			"label": "The big fact",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"statementNote": {
+			"nodeId": "statementNote",
+			"label": "Line under the big fact",
 			"styleControls": [
 				"textStyle",
 				"color"
@@ -603,6 +636,18 @@
 				},
 				"stacked": {
 					"label": "Stacked"
+				},
+				"order": {
+					"label": "Order on top, for clothes"
+				},
+				"bay": {
+					"label": "Measured, for furniture"
+				},
+				"label": {
+					"label": "Label, for skin care and food"
+				},
+				"counter": {
+					"label": "Counter, for coffee and drinks"
 				}
 			}
 		}

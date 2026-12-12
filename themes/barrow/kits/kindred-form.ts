@@ -65,7 +65,7 @@ const HELP = (b: ContentBuilder) =>
   }, { variant: { layout: 'routes' } });
 
 /** Its product pages: how wide the gallery stands, and how the other categories are offered. */
-const LOOK: ProductLook = { gallery: 5, browse: { tone: 'muted' } };
+const LOOK: ProductLook = { layout: 'label', browse: { tone: 'muted' } };
 
 export const KINDRED_FORM_SHOP = {
   collections: [
@@ -151,11 +151,11 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
         productBody(b, {
           product: KINDRED_FORM_SHOP.products.find((p) => p.handle === 'daily-serum')!,
           category: { title: 'Treat and moisturise', handle: 'treat-and-moisturise' },
-          choice: { note: 'The same serum in both sizes, with no fragrance added. The full ingredient list is in Details.', linkLabel: 'Ingredient guide', link: pageLink('ingredients') },
+          statement: 'Aqua, Glycerin, Propanediol, Niacinamide, Sodium Hyaluronate, Panthenol, Xanthan Gum, Citric Acid, Phenoxyethanol', statementNote: 'Everything in it, in order, starting with the most.',
+          choice: { note: 'The same serum in both sizes, with no fragrance added.', linkLabel: 'Ingredient guide', link: pageLink('ingredients') },
           facts: [
             { label: 'Size', value: '15 ml or 30 ml, in amber glass with a dropper' },
             { label: 'How to use', value: 'A few drops on clean skin, before moisturiser, morning and evening' },
-            { label: 'Ingredients (INCI)', value: 'Aqua, Glycerin, Propanediol, Niacinamide, Sodium Hyaluronate, Panthenol, Xanthan Gum, Citric Acid, Phenoxyethanol' },
             { label: 'Fragrance', value: 'None added' },
             { label: 'Ingredient guide', value: 'Common ingredients', link: pageLink('ingredients') }
           ],
@@ -267,70 +267,70 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
       ]),
       ...sampleProductPages(KINDRED_FORM_SHOP, ['daily-serum'], {
         'gel-cleanser': {
+          statement: 'Aqua, Glycerin, Decyl Glucoside, Coco-Glucoside, Xanthan Gum, Panthenol, Citric Acid, Phenoxyethanol', statementNote: 'Everything in it, in order, starting with the most.',
           note: 'Rinses clean and suits morning and evening.',
           facts: [
             { label: 'How to use', value: 'Massage onto damp skin, then rinse with water' },
-            { label: 'Ingredients (INCI)', value: 'Aqua, Glycerin, Decyl Glucoside, Coco-Glucoside, Xanthan Gum, Panthenol, Citric Acid, Phenoxyethanol' },
             { label: 'Ingredient guide', value: 'Common ingredients', link: pageLink('ingredients') }
           ],
           care: KEEP,
           careTitle: 'Storage and use'
         },
         'balancing-toner': {
+          statement: 'Aqua, Glycerin, Propanediol, Panthenol, Allantoin, Citric Acid, Phenoxyethanol', statementNote: 'Everything in it, in order, starting with the most.',
           note: 'Optional, after cleansing and before serum.',
           facts: [
             { label: 'How to use', value: 'Press onto clean skin with hands or a cotton pad' },
-            { label: 'Ingredients (INCI)', value: 'Aqua, Glycerin, Propanediol, Panthenol, Allantoin, Citric Acid, Phenoxyethanol' },
             { label: 'Ingredient guide', value: 'Common ingredients', link: pageLink('ingredients') }
           ],
           care: KEEP,
           careTitle: 'Storage and use'
         },
         'daily-moisturiser': {
+          statement: 'Aqua, Glycerin, Caprylic/Capric Triglyceride, Butyrospermum Parkii Butter, Cetearyl Alcohol, Glyceryl Stearate, Tocopherol, Phenoxyethanol', statementNote: 'Everything in it, in order, starting with the most.',
           note: 'The same cream in both sizes, with no fragrance added.',
           facts: [
             { label: 'How to use', value: 'Smooth over face and neck, morning and night' },
-            { label: 'Ingredients (INCI)', value: 'Aqua, Glycerin, Caprylic/Capric Triglyceride, Butyrospermum Parkii Butter, Cetearyl Alcohol, Glyceryl Stearate, Tocopherol, Phenoxyethanol' },
             { label: 'Ingredient guide', value: 'Common ingredients', link: pageLink('ingredients') }
           ],
           care: KEEP,
           careTitle: 'Storage and use'
         },
         'clay-mask': {
+          statement: 'Aqua, Kaolin, Glycerin, Illite, Avena Sativa Kernel Flour, Xanthan Gum, Panthenol, Phenoxyethanol', statementNote: 'Everything in it, in order, starting with the most.',
           note: 'For once a week.',
           facts: [
             { label: 'How to use', value: 'Leave on for ten minutes, then rinse' },
-            { label: 'Ingredients (INCI)', value: 'Aqua, Kaolin, Glycerin, Illite, Avena Sativa Kernel Flour, Xanthan Gum, Panthenol, Phenoxyethanol' },
             { label: 'Ingredient guide', value: 'Common ingredients', link: pageLink('ingredients') }
           ],
           care: KEEP,
           careTitle: 'Storage and use'
         },
         'body-oil': {
+          statement: 'Helianthus Annuus Seed Oil, Simmondsia Chinensis Seed Oil, Squalane, Tocopherol', statementNote: 'Everything in it, in order, starting with the most.',
           note: 'A little goes a long way on damp skin.',
           facts: [
             { label: 'How to use', value: 'Smooth over damp skin after a shower' },
-            { label: 'Ingredients (INCI)', value: 'Helianthus Annuus Seed Oil, Simmondsia Chinensis Seed Oil, Squalane, Tocopherol' },
             { label: 'Ingredient guide', value: 'Common ingredients', link: pageLink('ingredients') }
           ],
           care: KEEP,
           careTitle: 'Storage and use'
         },
         'hand-balm': {
+          statement: 'Butyrospermum Parkii Butter, Helianthus Annuus Seed Oil, Cera Alba, Tocopherol', statementNote: 'Everything in it, in order, starting with the most.',
           note: 'Pocket size, with no fragrance added.',
           facts: [
             { label: 'How to use', value: 'Warm a little between the palms' },
-            { label: 'Ingredients (INCI)', value: 'Butyrospermum Parkii Butter, Helianthus Annuus Seed Oil, Cera Alba, Tocopherol' },
             { label: 'Ingredient guide', value: 'Common ingredients', link: pageLink('ingredients') }
           ],
           care: KEEP,
           careTitle: 'Storage and use'
         },
         'lip-balm': {
+          statement: 'Ricinus Communis Seed Oil, Cera Alba, Butyrospermum Parkii Butter, Tocopherol', statementNote: 'Everything in it, in order, starting with the most.',
           note: 'Pocket size, with no fragrance added.',
           facts: [
             { label: 'How to use', value: 'Apply as often as you like' },
-            { label: 'Ingredients (INCI)', value: 'Ricinus Communis Seed Oil, Cera Alba, Butyrospermum Parkii Butter, Tocopherol' },
             { label: 'Ingredient guide', value: 'Common ingredients', link: pageLink('ingredients') }
           ],
           care: KEEP,

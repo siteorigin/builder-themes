@@ -570,6 +570,7 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 .shop-card__add.shop-card__add.shop-card__add.so-btn--secondary { border-color: var(--so-surface-ink-secondary-edge, var(--so-color-text)); color: var(--so-surface-ink-secondary, var(--so-color-text)); }
 
 /* Options: exposed buttons, never hidden in a dropdown. The chosen one is filled and heavier, so it never relies on colour. */
+.shop-options.shop-options.shop-options { flex-flow: var(--options-flow, column nowrap); column-gap: var(--so-space-lg); }
 .shop-options__legend.shop-options__legend.shop-options__legend { font-size: var(--so-text-small-size); font-weight: 600; }
 .shop-options__chosen.shop-options__chosen.shop-options__chosen { color: var(--so-surface-ink-secondary, var(--so-color-muted)); }
 .shop-options__value.shop-options__value.shop-options__value { border-color: var(--so-surface-ink-secondary-edge, var(--so-color-muted)); border-radius: var(--so-radius-sm); min-width: 44px; min-height: 44px; justify-content: center; align-items: center; padding: 0.5rem 0.9rem; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; }

@@ -61,7 +61,7 @@ const HELP = (b: ContentBuilder) =>
   }, { variant: { layout: 'media-end', tone: 'muted' } });
 
 /** Its product pages: how wide the gallery stands, and how the other categories are offered. */
-const LOOK: ProductLook = { gallery: 7, browse: { tone: 'muted' } };
+const LOOK: ProductLook = { layout: 'bay', browse: { tone: 'muted' } };
 
 export const FORM_AND_GRAIN_SHOP = {
   collections: [
@@ -156,7 +156,8 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
         productBody(b, {
           product: FORM_AND_GRAIN_SHOP.products.find((p) => p.handle === 'oak-coffee-table')!,
           category: { title: 'Furniture', handle: 'furniture' },
-          choice: { note: '120\u00a0cm wide, 60\u00a0cm deep, 32\u00a0cm high. Natural oak shows the grain; smoked oak is deeper and hides marks better.', linkLabel: 'Oak and its care', link: pageLink('materials-and-care') },
+          statement: '32 cm', statementNote: 'high. It stands 120\u00a0cm wide and 60\u00a0cm deep.',
+          choice: { note: 'Natural oak shows the grain; smoked oak is deeper and hides marks better.', linkLabel: 'Oak and its care', link: pageLink('materials-and-care') },
           facts: [
             { label: 'Dimensions', value: '120\u00a0cm wide, 60\u00a0cm deep, 32\u00a0cm high' },
             { label: 'Material', value: 'Solid oak, hand-oiled' },
@@ -173,12 +174,12 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
         productBody(b, {
           product: FORM_AND_GRAIN_SHOP.products.find((p) => p.handle === 'tall-shelving')!,
           category: { title: 'Furniture', handle: 'furniture' },
-          choice: { note: '40\u00a0cm wide, 30\u00a0cm deep, 190\u00a0cm high, with a wall fixing for safety.' },
+          statement: '190 cm', statementNote: 'high, on 40 by 30\u00a0cm of floor.',
+          choice: { note: 'Comes with a wall fixing for safety.' },
           facts: [
             { label: 'Dimensions', value: '40\u00a0cm wide, 30\u00a0cm deep, 190\u00a0cm high' },
             { label: 'Material', value: 'Solid oak, hand-oiled' },
-            { label: 'Shelves', value: 'Five, fixed' },
-            { label: 'Fixing', value: 'Comes with a wall fixing for safety' }
+            { label: 'Shelves', value: 'Five, fixed' }
           ],
           care: 'Dust with a dry cloth. Keep heavier books on the lower shelves.',
           moreHeading: 'Keep browsing',
@@ -294,7 +295,8 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
       ]),
       ...sampleProductPages(FORM_AND_GRAIN_SHOP, ['oak-coffee-table', 'tall-shelving'], {
         'oak-stool': {
-          note: '35\u00a0cm across and 46\u00a0cm high, the height of a dining chair’s seat.',
+          statement: '46 cm', statementNote: 'high, the height of a dining chair’s seat.',
+          note: 'Hand-oiled, in natural or smoked oak.',
           facts: [
             { label: 'Dimensions', value: '35\u00a0cm across the seat, 46\u00a0cm high' },
             { label: 'Material', value: 'Solid oak, turned legs with stretchers' },
@@ -304,7 +306,8 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           care: 'Wipe with a damp cloth and dry at once. Re-oil along the grain once a year, or when the wood looks dry.'
         },
         'stoneware-vase': {
-          note: 'Each vase is thrown by hand, so the glaze and height vary a little.',
+          statement: '34 cm', statementNote: 'high, more or less: each one is thrown by hand.',
+          note: '',
           facts: [
             { label: 'Dimensions', value: 'About 34\u00a0cm high, 16\u00a0cm at its widest' },
             { label: 'Material', value: 'Stoneware with a speckled glaze' },
@@ -313,7 +316,8 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           care: 'Wash by hand in warm water with a soft brush. Stand it on a mat on oiled wood.'
         },
         'floor-lamp': {
-          note: '155\u00a0cm high, with a 38\u00a0cm shade.',
+          statement: '155 cm', statementNote: 'high, under a shade 38\u00a0cm across.',
+          note: '',
           facts: [
             { label: 'Dimensions', value: '155\u00a0cm high, 28\u00a0cm across the base' },
             { label: 'Material', value: 'Oak stem and base, linen shade' },
@@ -322,7 +326,8 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           care: 'Dust the shade with a soft brush. Wipe the stem with a dry cloth.'
         },
         'linen-cushion': {
-          note: '50\u00a0cm square, with the insert.',
+          statement: '50 cm', statementNote: 'square, with the insert.',
+          note: '',
           facts: [
             { label: 'Dimensions', value: '50\u00a0×\u00a050\u00a0cm' },
             { label: 'Material', value: 'Washed linen cover, feather insert' },
@@ -331,7 +336,8 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           care: 'Remove the insert and machine wash the cover cool. Dry flat.'
         },
         'round-mirror': {
-          note: '60\u00a0cm or 80\u00a0cm across, to lean or to hang.',
+          statement: '60 cm', statementNote: 'across, or 80\u00a0cm. To lean or to hang.',
+          note: '',
           facts: [
             { label: 'Dimensions', value: '60 or 80\u00a0cm across, 3\u00a0cm deep' },
             { label: 'Material', value: 'Oak frame, clear mirror glass' },
@@ -340,7 +346,8 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           care: 'Wipe the glass with a dry microfibre cloth and keep water off the oak.'
         },
         'serving-bowl': {
-          note: '32\u00a0cm across and 8\u00a0cm deep.',
+          statement: '32 cm', statementNote: 'across and 8\u00a0cm deep.',
+          note: '',
           facts: [
             { label: 'Dimensions', value: '32\u00a0cm across, 8\u00a0cm deep' },
             { label: 'Material', value: 'Stoneware with a speckled glaze' },
@@ -349,7 +356,8 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           care: 'Hand wash, or use the dishwasher.'
         },
         'wool-throw': {
-          note: '130\u00a0×\u00a0180\u00a0cm, for a sofa or the foot of a bed.',
+          statement: '180 cm', statementNote: 'long and 130\u00a0cm wide, for a sofa or the foot of a bed.',
+          note: '',
           facts: [
             { label: 'Dimensions', value: '130\u00a0×\u00a0180\u00a0cm' },
             { label: 'Material', value: 'Heavy woven wool' }
@@ -357,7 +365,8 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           care: 'Spot clean, and dry clean when it needs it. Air it between seasons.'
         },
         'oak-tray': {
-          note: '45\u00a0cm long and 30\u00a0cm wide.',
+          statement: '45 cm', statementNote: 'long and 30\u00a0cm wide.',
+          note: '',
           facts: [
             { label: 'Dimensions', value: '45\u00a0×\u00a030\u00a0cm, 5\u00a0cm deep' },
             { label: 'Material', value: 'Solid oak with brass handles' },

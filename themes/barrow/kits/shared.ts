@@ -170,6 +170,8 @@ const away = (product: NamedProduct) => {
 
 /** How one shop sets its product pages: the room the gallery takes, and how its other categories are offered after it. */
 export interface ProductLook {
+  /** The trade's own opening: the order on top (clothes), measured (furniture), a label (skin care), a counter (coffee). */
+  layout?: 'order' | 'bay' | 'label' | 'counter';
   /** How many of twelve columns the gallery takes. */
   gallery?: number;
   browse?: Record<string, string>;
@@ -190,6 +192,9 @@ export function productBody(
     product: NamedProduct;
     /** The product's category, which the breadcrumb and the sold-out link lead back to. */
     category: { title: string; handle: string };
+    /** The one fact the product is chosen by, as large as the layout sets it, and what it means. */
+    statement?: string;
+    statementNote?: string;
     /** The fact that decides between the options, right over them, and where it goes on. */
     choice: { note: string; linkLabel?: string; link?: LinkValue; before?: boolean };
     facts: Array<{ label: string; value: string; link?: LinkValue }>;
@@ -202,7 +207,9 @@ export function productBody(
   }
 ): string[] {
   const look = what.look ?? {};
-  const facts = b.place('block.facts', { heading: 'Details', headingLevel: 'h2', items: what.facts.map((f) => ({ ...f, link: f.link ?? NO_LINK })) });
+  const facts = b.place('block.facts', { heading: 'Details', headingLevel: 'h2', items: what.facts.map((f) => ({ ...f, link: f.link ?? NO_LINK })) },
+    // The trade openings already draw their own edges, so the facts under them are set in pairs with no rules.
+    look.layout && look.layout !== 'order' ? { variant: { layout: 'grid' }, overrides: { row: { base: { border: 'none', paddingBlock: { token: 'space.xs' } } } } } : {});
   const notes = [
     { id: 'note-delivery', title: 'Delivery', body: 'You choose how your order is delivered at checkout, where the options and their cost for your address are shown before you pay.', linkLabel: '', link: NO_LINK },
     { id: 'note-returns', title: 'Returns', body: 'Email us with your order number and what you would like to send back, and we will reply with how to return it. Our returns policy, shown at checkout, says how long you have.', linkLabel: 'Delivery and returns', link: pageLink('delivery-and-returns') },
@@ -220,6 +227,8 @@ export function productBody(
           { id: 'step-home', label: 'Home', link: homeLink },
           { id: 'step-category', label: what.category.title, link: collectionRoute(what.category.handle) }
         ],
+        statement: what.statement ?? '',
+        statementNote: what.statementNote ?? '',
         choiceNote: what.choice.note,
         choicePlacement: what.choice.before === false ? 'after' : 'before',
         choiceLinkLabel: what.choice.link ? (what.choice.linkLabel ?? '') : '',
@@ -230,7 +239,7 @@ export function productBody(
         soldOutLabel: `Browse the rest of ${what.category.title}`,
         notes
       },
-      { ...(look.gallery ? { overrides: { columns: { base: { 'var:galleryShare': look.gallery } } } } : {}), slots: { details: [facts] } }
+      { ...(look.layout ? { variant: { layout: look.layout } } : {}), ...(look.gallery ? { overrides: { columns: { base: { 'var:galleryShare': look.gallery } } } } : {}), slots: { details: [facts] } }
     ),
     b.place('shop.collection-grid', { heading: what.moreHeading, lead: '' }, { variant: look.browse ?? {} })
   ];
@@ -267,6 +276,8 @@ export function collectionKitPage(handle: string, title: string, description: st
 
 /** What a product's own page says beyond the store's description: its facts and how to look after it. */
 export interface ProductNotes {
+  statement?: string;
+  statementNote?: string;
   note: string;
   facts: Array<{ label: string; value: string; link?: LinkValue }>;
   care?: string;
@@ -290,7 +301,7 @@ export function sampleProductPages(samples: ShopSamples, featured: readonly stri
       },
       (b) =>
         more && category
-          ? productBody(b, { product, category: { title: category.title, handle: category.handle }, choice: { note: more.note }, facts: more.facts, care: more.care, careTitle: more.careTitle, moreHeading: 'Keep browsing', look })
+          ? productBody(b, { product, category: { title: category.title, handle: category.handle }, statement: more.statement, statementNote: more.statementNote, choice: { note: more.note }, facts: more.facts, care: more.care, careTitle: more.careTitle, moreHeading: 'Keep browsing', look })
           : [b.place('shop.product-details', { trail, emptyMessage: SHOP_UNAVAILABLE, ...away(product) }), b.place('shop.collection-grid', { heading: 'Keep browsing', lead: '' })]
     );
   });

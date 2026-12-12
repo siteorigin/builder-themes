@@ -55,7 +55,7 @@ const STORE = 'Store in the bag, sealed, away from light and heat, and grind jus
 const HELP = (b: ContentBuilder) => b.place('blog.posts', { collection: BREW_GUIDES, eyebrow: '', heading: 'Then brew it well', lead: '', count: 3, showDate: false, showAuthor: false });
 
 /** Its product pages: how wide the gallery stands, and how the other categories are offered. */
-const LOOK: ProductLook = { gallery: 6, browse: { tone: 'campaign' } };
+const LOOK: ProductLook = { layout: 'counter', browse: { tone: 'campaign' } };
 
 export const EMBER_PARCEL_SHOP = {
   collections: [
@@ -133,13 +133,12 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
         productBody(b, {
           product: EMBER_PARCEL_SHOP.products.find((p) => p.handle === 'lantern-honey')!,
           category: { title: 'Single origin', handle: 'single-origin' },
-          choice: { note: 'Red apple, caramel, almond. Colombia, Huila, roasted medium.', linkLabel: 'Brewing guide', link: pageLink('brewing') },
+          statement: 'Red apple, caramel, almond',
+          choice: { note: 'Best for pour-over, moka pot and espresso.', linkLabel: 'Brewing guide', link: pageLink('brewing') },
           facts: [
             { label: 'Origin', value: 'Colombia, Huila' },
             { label: 'Process', value: 'Honey' },
             { label: 'Roast', value: 'Medium' },
-            { label: 'Tasting notes', value: 'Red apple, caramel, almond' },
-            { label: 'Best for', value: 'Pour-over, moka pot and espresso' },
             { label: 'Brewing', value: 'Ratios and steps by method', link: pageLink('brewing') }
           ],
           care: STORE,
@@ -225,89 +224,85 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
       ]),
       ...sampleProductPages(EMBER_PARCEL_SHOP, ['lantern-honey'], {
         'ridge-washed': {
-          note: 'Lemon, black tea, jasmine. Ethiopia, roasted light.',
+          statement: 'Lemon, black tea, jasmine',
+          note: 'Best for pour-over and filter.',
           facts: [
             { label: 'Origin', value: 'Ethiopia' },
             { label: 'Process', value: 'Washed' },
             { label: 'Roast', value: 'Light' },
-            { label: 'Tasting notes', value: 'Lemon, black tea, jasmine' },
-            { label: 'Best for', value: 'Pour-over and filter' },
             { label: 'Brewing', value: 'Ratios and steps by method', link: pageLink('brewing') }
           ],
           care: STORE,
           careTitle: 'Storage'
         },
         'harbour-natural': {
-          note: 'Chocolate, hazelnut, dried fig. Brazil, roasted medium-dark.',
+          statement: 'Chocolate, hazelnut, dried fig',
+          note: 'Best for espresso, moka pot and milk.',
           facts: [
             { label: 'Origin', value: 'Brazil' },
             { label: 'Process', value: 'Natural' },
             { label: 'Roast', value: 'Medium-dark' },
-            { label: 'Tasting notes', value: 'Chocolate, hazelnut, dried fig' },
-            { label: 'Best for', value: 'Espresso, moka pot and milk' },
             { label: 'Brewing', value: 'Ratios and steps by method', link: pageLink('brewing') }
           ],
           care: STORE,
           careTitle: 'Storage'
         },
         'house-espresso': {
-          note: 'Cocoa, toffee, almond. Brazil and Colombia, roasted medium-dark.',
+          statement: 'Cocoa, toffee, almond',
+          note: 'Best for espresso and moka pot.',
           facts: [
             { label: 'Origin', value: 'Brazil and Colombia' },
             { label: 'Process', value: 'Natural and washed' },
             { label: 'Roast', value: 'Medium-dark' },
-            { label: 'Tasting notes', value: 'Cocoa, toffee, almond' },
-            { label: 'Best for', value: 'Espresso and moka pot' },
             { label: 'Brewing', value: 'Ratios and steps by method', link: pageLink('brewing') }
           ],
           care: STORE,
           careTitle: 'Storage'
         },
         'house-filter': {
-          note: 'Red berries, honey, citrus. Ethiopia and Colombia, roasted light to medium.',
+          statement: 'Red berries, honey, citrus',
+          note: 'Best for pour-over and French press.',
           facts: [
             { label: 'Origin', value: 'Ethiopia and Colombia' },
             { label: 'Process', value: 'Washed' },
             { label: 'Roast', value: 'Light to medium' },
-            { label: 'Tasting notes', value: 'Red berries, honey, citrus' },
-            { label: 'Best for', value: 'Pour-over and French press' },
             { label: 'Brewing', value: 'Ratios and steps by method', link: pageLink('brewing') }
           ],
           care: STORE,
           careTitle: 'Storage'
         },
         'night-decaf': {
-          note: 'Dark chocolate, cherry. Colombia, roasted dark.',
+          statement: 'Dark chocolate, cherry',
+          note: 'Good by any method.',
           facts: [
             { label: 'Origin', value: 'Colombia' },
             { label: 'Process', value: 'Washed, then decaffeinated' },
             { label: 'Roast', value: 'Dark' },
-            { label: 'Tasting notes', value: 'Dark chocolate, cherry' },
-            { label: 'Best for', value: 'Any method' },
             { label: 'Brewing', value: 'Ratios and steps by method', link: pageLink('brewing') }
           ],
           care: STORE,
           careTitle: 'Storage'
         },
         'ceramic-dripper': {
+          statement: 'One cup, or two',
           note: 'Fits standard cone papers. The server in the picture is not included.',
           facts: [
             { label: 'Material', value: 'Glazed ceramic' },
-            { label: 'Makes', value: 'One or two cups' },
             { label: 'Brewing', value: 'Pour-over, step by step', link: pageLink('brewing') }
           ],
           care: 'Rinse after each use. Safe in the dishwasher.'
         },
         'stoneware-mug': {
-          note: 'Holds 300\u00a0ml.',
+          statement: '300\u00a0ml of coffee',
+          note: '',
           facts: [
-            { label: 'Material', value: 'Stoneware with a matt sand glaze' },
-            { label: 'Holds', value: '300\u00a0ml' }
+            { label: 'Material', value: 'Stoneware with a matt sand glaze' }
           ],
           care: 'Hand wash, or use the dishwasher.'
         },
         'hand-grinder': {
-          note: 'Adjusts from espresso to French press.',
+          statement: 'Espresso to French press',
+          note: '',
           facts: [
             { label: 'Material', value: 'Brushed steel and walnut' },
             { label: 'Burrs', value: 'Conical, adjustable' },
