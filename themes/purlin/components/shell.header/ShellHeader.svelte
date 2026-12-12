@@ -850,7 +850,7 @@
 	}
 
 	/* With room for two lines of the name, the links never wrap on its account. */
-	@media (min-width: 1200px) { .so-header__brand { flex-shrink: 1000; } }
+	@media (min-width: 1200px) { .so-header__brand { flex-shrink: 100000; } }
 
 	/* Below 1024 px the links fold into an opaque panel hanging from the bar. */
 	@media (max-width: 1023.98px) {
@@ -996,13 +996,31 @@
 		:where(.so-header--centered) .so-header__inner { grid-template-columns: minmax(max-content, 1fr) minmax(0, max-content) minmax(max-content, 1fr); }
 		:where(.so-header--centered) .so-header__brand { max-width: 14rem; }
 	}
-	/* On a phone the bar, plate and centred builds keep the handset and say the number only to a screen reader. */
-	@media (max-width: 599.98px) {
-		:where(.so-header--bar, .so-header--plate, .so-header--centered) :global(.so-header__call:where([href^='tel:'])) { justify-content: center; min-width: 48px; min-height: 44px; padding: 0; font-size: var(--so-text-h3-size); }
+	/* Where the row is short, on a phone and again on a small laptop with the links inline, the bar and plate keep the
+	   handset and say the number only to a screen reader, so the links stay on one line. */
+	@media (max-width: 599.98px), (min-width: 1024px) and (max-width: 1279.98px) {
+		:where(.so-header--bar, .so-header--plate) :global(.so-header__call:where([href^='tel:'])) { justify-content: center; min-width: 48px; min-height: 44px; padding: 0; font-size: var(--so-text-h3-size); }
 		:where(.so-header--bar) :global(.so-header__call:where([href^='tel:'])) { min-width: 3.75rem; }
 		:where(.so-header--plate) :global(.so-header__call:where([href^='tel:'])) { border: 1.5px solid currentColor; border-radius: var(--so-radius-md); }
+		:where(.so-header--bar, .so-header--plate) :global(:where(.so-header__call[href^='tel:']) .so-header__call-text) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+	}
+	/* In those two a long name takes its second line before the links would. The ratio is this steep because a link
+	   wraps as soon as the list loses a fraction of a pixel. */
+	@media (min-width: 1024px) and (max-width: 1439.98px) {
+		:where(.so-header--bar, .so-header--plate) .so-header__brand { flex-shrink: 100000; }
+	}
+	@media (min-width: 1280px) and (max-width: 1439.98px) {
+		:where(.so-header--bar) :global(.so-header__call) { padding-inline: var(--so-space-md); font-size: calc(var(--so-text-h3-size) * 0.85); }
+	}
+	/* The stacked build keeps its number: there the action stands over the links, as the name stands over the number. */
+	@media (min-width: 1024px) and (max-width: 1279.98px) {
+		:where(.so-header--stacked) .so-header__nav { flex-direction: column-reverse; align-items: flex-end; gap: 0; padding-block: var(--so-space-xs) 0; }
+	}
+	/* The centred build has room for its number from a small tablet up. */
+	@media (max-width: 599.98px) {
+		:where(.so-header--centered) :global(.so-header__call:where([href^='tel:'])) { justify-content: center; min-width: 48px; min-height: 44px; padding: 0; font-size: var(--so-text-h3-size); }
 		:where(.so-header--centered) :global(.so-header__call:where([href^='tel:'])) { border-radius: var(--so-radius-md); background: var(--so-color-call, var(--so-color-accent)); color: var(--so-color-on-call, var(--so-color-text)); }
-		:where(.so-header--bar, .so-header--plate, .so-header--centered) :global(:where(.so-header__call[href^='tel:']) .so-header__call-text) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+		:where(.so-header--centered) :global(:where(.so-header__call[href^='tel:']) .so-header__call-text) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 	}
 	@media (forced-colors: active) {
 		:where(.so-header__item--current) > :global(.so-header__link)::after { background: Highlight; }

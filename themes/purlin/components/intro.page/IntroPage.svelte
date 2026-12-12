@@ -37,6 +37,8 @@
 	// search engines. Nothing on Home, or where no page hands one down.
 	const trail = getContext('siteorigin:breadcrumb');
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
+	// These layouts run the photograph across the page; the others stand it beside the title from desktop up.
+	const sizes = $derived(['stacked', 'photo-first', 'plate', 'centered'].includes(variant_layout) ? '100vw' : '(min-width: 1024px) 45vw, 100vw');
 	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead) || has(actionLabel));
 	// The breadcrumb's name and Home's, in the language of the page.
 	const text = visitorText();
@@ -77,7 +79,7 @@
 			</div>
 		{/if}
 		{#if has(image)}
-			<figure class="intro__figure"><SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 45vw, 100vw" class={['intro__image', so_o?.image]} /></figure>
+			<figure class="intro__figure"><SoImage {image} eager={so_eager} {sizes} class={['intro__image', so_o?.image]} /></figure>
 		{/if}
 		{#if has(choices)}
 			<ul class={['intro__choices', so_o?.choices]} style:--intro-count={choices.length}>
