@@ -456,10 +456,13 @@
 {#snippet setupNotice()}<p class="so-form__setup">{@render mark('setup')}<span>{setup}</span></p>{/snippet}
 
 <!-- While the form cannot send, the first way that can, as the form's own main button, in front of the one that is off. -->
-{#snippet instead()}{#if setup && fallback}<SoLink link={fallback.link} appearance="primary" class="so-form__instead">{fallback.value}</SoLink>{/if}{/snippet}
+{#snippet instead()}{#if setup && fallback && variant_layout !== 'marks'}<SoLink link={fallback.link} appearance="primary" class="so-form__instead">{fallback.value}</SoLink>{/if}{/snippet}
 
 <!-- The way round a form that did not send: the rail's first linked method, as its label and its link. -->
 {#snippet way()}<span class="so-form__way">{#if has(fallback.label)}<span>{fallback.label}</span>{/if}<SoLink link={fallback.link} appearance="plain" class="so-form__setup-route">{fallback.value}</SoLink></span>{/snippet}
+
+<!-- The required mark at the size of a drawing, for the Marks layout. The control itself says it is required. -->
+{#snippet star(field)}{#if variant_layout === 'marks' && field.required}<svg class="so-form__star" viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M39 0h22v31l26.8-15.5 11 19L72 50l26.8 15.5-11 19L61 69v31H39V69L12.200 84.500l-11-19L28 50 1.200 34.500l11-19L39 31z" /></svg>{/if}{/snippet}
 
 {#snippet required(field)}{#if field.required}<span class="so-form__required" aria-hidden="true">*</span>{/if}{/snippet}
 
@@ -565,31 +568,37 @@
 	</button>
 {/snippet}
 
+<!-- The opening: at the head of the rail, or, with the required answers marked, across the page over it. -->
+{#snippet introduction()}
+	{#if intro}
+	<div class={['so-form__intro', so_o?.intro]}>
+		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+		<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
+		{#if has(heading)}
+			{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
+			{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
+			{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
+			{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
+			{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
+			{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
+			{/if}
+		{/if}
+		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+	</div>
+	{/if}
+{/snippet}
+
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${rail ? variant_layout : 'default'}`, !ready && 'so-form--off', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', rail && 'so-form__inner--split', picture && longOpening && 'so-form__inner--overlap', so_o?.container]}>
-		{#if rail}
-			<div class={['so-form__rail', setup && direct && 'so-form__rail--setup', so_o?.rail, besideForm && so_o?.introSide, variant_layout === 'form-first' && so_o?.introEnd]}>
+		{#if variant_layout === 'marks'}{@render introduction()}{/if}
+		{#if rail && (direct || variant_layout !== 'marks')}
+			<div class={['so-form__rail', setup && direct && 'so-form__rail--setup', so_o?.rail, besideForm && so_o?.introSide, variant_layout === 'form-first' && so_o?.introEnd, variant_layout === 'marks' && so_o?.asideEnd]}>
 			{#if picture}
 				<figure class={['so-form__figure', so_o?.picture]}>
 					<SoImage {image} eager={so_eager} sizes="(min-width: 768px) 50vw, 100vw" class={['so-form__media', so_o?.media]} />
 				</figure>
 			{/if}
-			{#if intro}
-			<div class={['so-form__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
-				{#if has(heading)}
-					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
-					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
-					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
-					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
-					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
-					{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
-					{/if}
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-			{/if}
+			{#if variant_layout !== 'marks'}{@render introduction()}{/if}
 			{#if direct}
 				<!-- The solid field: how to reach the business without the form, and what happens after either. -->
 				<div class={['so-form__direct', so_o?.direct]}>
@@ -622,7 +631,7 @@
 			{/if}
 			</div>
 		{/if}
-		<div class={['so-form__body', so_o?.body, besideForm && so_o?.formSide, variant_layout === 'form-first' && so_o?.formStart]}>
+		<div class={['so-form__body', so_o?.body, besideForm && so_o?.formSide, variant_layout === 'form-first' && so_o?.formStart, variant_layout === 'marks' && so_o?.formBeside]}>
 			<form
 				class={['so-form__form', so_o?.form]}
 				method="POST"
@@ -647,8 +656,9 @@
 						<!-- Disabled while a message sends, as the text fields are read-only: its answers were already taken. -->
 						<!-- Radio buttons are a radio group, so it can say its answer is missing; each button is read with the group's
 						     problem. A group of checkboxes is a group by its legend. -->
-						<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending' || !ready}>
+						<fieldset class={['so-form__field so-form__choices', variant_layout === 'marks' && field.required && 'so-form__field--marked']} role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending' || !ready}>
 							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
+							{@render star(field)}
 							<div class="so-form__options">
 								{#if needsSome(field)}<p class="so-form__hint" id={uid + '-' + i + '-need'}>{text().formChooseSome}</p>{/if}
 								{@render hint(field, i)}
@@ -710,7 +720,8 @@
 							{@render fieldError(i)}
 						</div>
 					{:else}
-						<div class={['so-form__field', paired[i] && 'so-form__field--paired', longOpening && i === opening && 'so-form__field--opening']}>
+						<div class={['so-form__field', paired[i] && 'so-form__field--paired', variant_layout === 'marks' && field.required && 'so-form__field--marked', variant_layout === 'marks' && field.type === 'textarea' && 'so-form__field--long', longOpening && i === opening && 'so-form__field--opening']}>
+							{@render star(field)}
 							<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
 							<!-- A hint shares the control's row of the field, above the control, so it guides the answer before it is typed. -->
 							{#if field.type !== 'file' && hintOf(field)}<div class="so-form__hinted">{@render hint(field, i)}{@render control(field, i)}</div>{:else}{@render control(field, i)}{/if}
@@ -792,6 +803,7 @@
 		--form-direct-split: 4;
 		--form-first-split: 5;
 		--form-split: 6;
+		--marks-split: 4;
 		display: grid;
 		gap: var(--so-space-2xl);
 		max-width: var(--so-container-reading);
@@ -2260,6 +2272,213 @@
 			grid-row: 2;
 			padding-inline-start: var(--so-space-md);
 			margin-block-start: calc(var(--brief-drop) + var(--so-space-xl));
+		}
+	}
+
+	/* Marks. The required mark is drawn large beside each answer that is needed, and every control stands clear of it on
+	   one line. What helps with the answers is on the solid field beside the form. */
+	.so-form__inner:where(.so-form--layout-marks *) {
+		--marks-size: 2.5rem;
+		max-width: var(--so-container-content);
+		gap: var(--so-space-xl);
+	}
+	.so-form__inner:where(.so-form--layout-marks *) > * {
+		max-width: none;
+	}
+	.so-form__heading:where(.so-form--layout-marks *) {
+		max-width: 11em;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.so-form__direct:where(.so-form--layout-marks *) {
+		--so-surface-ink: var(--so-color-on-field, var(--so-color-on-brand));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 56%, transparent);
+		flex: 1;
+		gap: var(--so-space-lg);
+		padding: var(--so-space-lg) 0;
+		border: 0;
+		background: var(--so-color-field, var(--so-color-brand));
+		border-image: linear-gradient(var(--so-color-field, var(--so-color-brand)) 0 0) fill 0 / 0 / 0 100vmax;
+		color: var(--so-color-on-field, var(--so-color-on-brand));
+	}
+	.so-form__routes:where(.so-form--layout-marks *) {
+		gap: var(--so-space-md);
+		border: 0;
+	}
+	.so-form__route:where(.so-form--layout-marks *) {
+		padding-block: 0;
+		border: 0;
+	}
+	:where(.so-form--layout-marks .so-form__route) :global(.so-form__route-value) {
+		font-family: var(--so-text-h3-family);
+		font-size: min(var(--so-text-h3-size), 9.4cqi);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.so-form__direct-note:where(.so-form--layout-marks *) {
+		padding-block-start: 0;
+		border: 0;
+	}
+	.so-form__form:where(.so-form--layout-marks *) {
+		padding-block-start: 0;
+		border: 0;
+	}
+	/* Every field keeps the mark's column, so the controls line up whether an answer is needed or not. */
+	.so-form__field:where(.so-form--layout-marks *) {
+		grid-template-columns: var(--marks-size) minmax(0, 1fr);
+		column-gap: var(--so-space-sm);
+	}
+	.so-form__field:where(.so-form--layout-marks *) > * {
+		grid-column: 2;
+	}
+	.so-form__star {
+		grid-row: 1 / span 2;
+		align-self: start;
+		width: 100%;
+		height: auto;
+		color: var(--so-color-brand);
+	}
+	.so-form__star:where(.so-form__field > *) {
+		grid-column: 1;
+	}
+	.so-form__choices:where(.so-form--layout-marks *) {
+		position: relative;
+	}
+	.so-form__star:where(.so-form__choices > *) {
+		position: absolute;
+		inset-block-start: 0;
+		inset-inline-start: 0;
+		width: var(--marks-size);
+	}
+	:where(.so-form--tone-inverse) .so-form__star {
+		color: var(--so-color-accent);
+	}
+	.so-form__star:where(:has(~ * [aria-invalid='true'], ~ [aria-invalid='true'])) {
+		color: var(--so-form-error);
+	}
+	.so-form__required:where(.so-form__field--marked *) {
+		display: none;
+	}
+	.so-form__control:where(.so-form__field--long *, .so-form__field--long > *):where(textarea) {
+		min-height: 15rem;
+	}
+	.so-form__stub:where(.so-form--layout-marks *) > :global(*),
+	:where(.so-form--layout-marks) :global(.so-form__privacy),
+	.so-form__messages:where(.so-form--layout-marks *) {
+		margin-inline-start: calc(var(--marks-size) + var(--so-space-sm));
+	}
+	/* On a phone the questions come where they help: after the short answers, right above the long one. The controls share
+	   the section's grid so nothing is copied, and the keyboard follows the order shown. */
+	@media (max-width: 767.98px) {
+		.so-form__body:where(.so-form--layout-marks *),
+		.so-form__form:where(.so-form--layout-marks *) {
+			display: contents;
+		}
+		.so-form__inner:where(.so-form--layout-marks *) {
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: 0;
+			reading-flow: grid-order;
+		}
+		.so-form__intro:where(.so-form--layout-marks *) {
+			order: -1;
+			margin-block-end: var(--so-space-xl);
+		}
+		.so-form__rail:where(.so-form--layout-marks *) {
+			order: 1;
+			margin-block: var(--so-space-sm) var(--so-space-xl);
+		}
+		.so-form__field--long {
+			order: 2;
+		}
+		:where(.so-form--layout-marks .so-form__field--long) ~ :global(*),
+		.so-form__stub:where(.so-form--layout-marks *) > :global(*),
+		.so-form__messages:where(.so-form--layout-marks *) {
+			order: 3;
+		}
+	}
+	/* The mark turns one arm on while its answer is being given. */
+	@media (prefers-reduced-motion: no-preference) {
+		.so-form__star {
+			transition: rotate 320ms cubic-bezier(0.2, 0, 0, 1);
+		}
+		.so-form__star:where(.so-form__field:focus-within > *) {
+			rotate: 60deg;
+		}
+	}
+	@media (min-width: 768px) {
+		.so-form__inner:where(.so-form--layout-marks *) {
+			--marks-size: 5.5rem;
+		}
+		.so-form__form:where(.so-form--layout-marks *) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-lg);
+		}
+		/* Four lines each (label, hint, control, error), as in the panel, so two controls stay level. */
+		.so-form__field:where(.so-form__field--paired):where(.so-form--layout-marks *) {
+			grid-row: span 4;
+			grid-column: auto;
+		}
+		.so-form__hinted:where(.so-form--layout-marks .so-form__field--paired > *) {
+			display: grid;
+			grid-template-rows: subgrid;
+			grid-row: 2 / 4;
+		}
+		.so-form__label:where(.so-form--layout-marks .so-form__field--paired > *) {
+			grid-row: 1;
+		}
+		.so-form__control:where(.so-form--layout-marks .so-form__field--paired > *),
+		.so-form__select:where(.so-form--layout-marks .so-form__field--paired > *) {
+			grid-row: 3;
+		}
+		.so-form__star:where(.so-form__field--paired > *) {
+			grid-row: 1 / span 3;
+			align-self: end;
+		}
+		.so-form__error:where(.so-form--layout-marks .so-form__field--paired > *) {
+			grid-row: 4;
+		}
+	}
+	@media (min-width: 1024px) {
+		.so-form__inner:where(.so-form--layout-marks *) {
+			--marks-from: calc(var(--form-columns) - round(max(1, min(var(--form-columns) - 1, var(--form-columns) * var(--marks-split) / 12)), 1) + 1);
+			row-gap: var(--so-space-2xl);
+		}
+		.so-form__intro:where(.so-form--layout-marks *) {
+			grid-row: 1;
+			grid-column: 1 / -1;
+		}
+		.so-form__body:where(.so-form--layout-marks *) {
+			grid-row: 2;
+			grid-column: 1 / var(--marks-from);
+			margin-block-start: 0;
+			padding-inline-end: var(--so-space-lg);
+		}
+		.so-form__rail:where(.so-form--layout-marks *) {
+			position: static;
+			grid-row: 2;
+			grid-column: var(--marks-from) / -1;
+			align-self: stretch;
+			padding-inline-end: 0;
+		}
+		.so-form__direct:where(.so-form--layout-marks *) {
+			padding-block: var(--so-space-xl);
+			padding-inline: var(--so-space-xl) 0;
+			border-image-outset: 0 100vmax 0 0;
+		}
+		/* The questions at the head of the field and the direct route at its foot, beside the button. */
+		.so-form__routes:where(.so-form--layout-marks *) {
+			flex: 1;
+		}
+		.so-form__route:where(.so-form--layout-marks *):where(:last-child:not(:first-child)) {
+			margin-block-start: auto;
+		}
+		.so-form__direct:where(.so-form--layout-marks *):where(:dir(rtl)) {
+			border-image-outset: 0 0 0 100vmax;
 		}
 	}
 </style>

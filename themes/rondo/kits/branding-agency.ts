@@ -229,7 +229,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
         b.place(
           'contact.form',
           {
-            eyebrow: 'Start a project',
+            eyebrow: '',
             heading: 'Bring us the problem, not the logo.',
             headingLevel: 'h1',
             lead: 'Your name, an address to reply to and the problem in your own words. Everything else is optional.',
@@ -263,7 +263,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
                 ]
               },
               {
-                label: 'Budget range (optional)',
+                label: 'Budget range',
                 name: 'budget',
                 type: 'select',
                 required: false,
@@ -283,9 +283,9 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             formName: 'brief',
             directHeading: 'Stuck on the brief? Answer these three',
             details: [
-              { label: 'One', value: 'What do people get wrong about you?', link: NO_LINK },
-              { label: 'Two', value: 'What should they say instead?', link: NO_LINK },
-              { label: 'Three', value: 'What forces the date?', link: NO_LINK },
+              { label: '', value: 'What do people get wrong about you?', link: NO_LINK },
+              { label: '', value: 'What should they say instead?', link: NO_LINK },
+              { label: '', value: 'What forces the date?', link: NO_LINK },
               { label: 'Or write directly', value: 'hello@example.com', link: EMAIL }
             ],
             actionNote: 'Maya or Tomas reads every brief and replies within three working days.',
@@ -293,10 +293,10 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             successMessage: 'Thank you. Your brief has reached us. Maya or Tomas will read it and reply within three working days, either with questions or with a suggested first call.',
             errorMessage: 'We could not confirm that your brief arrived. Try again in a moment, or email it to us.'
           },
-          { variant: { layout: 'panel' } }
+          { variant: { layout: 'marks' } }
         ),
         b.place('faq.list', {
-          eyebrow: 'Before you send it',
+          eyebrow: '',
           heading: 'Questions we are usually asked.',
           lead: '',
           items: [

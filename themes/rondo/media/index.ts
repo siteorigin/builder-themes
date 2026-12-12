@@ -94,12 +94,18 @@ export const RONDO_MEDIA: PackMediaSource[] = [
   photo('gd-orchard', 'Orchard supper', 'A long supper table set in an orchard at golden hour'),
   photo('gd-orchard-portrait', 'Orchard supper (portrait)', 'A stoneware plate with a blank paper card, olive napkin and apricot blossom on a timber table'),
   photo('gd-orchard-detail', 'Orchard supper detail', 'Apricots and cream roses in a stoneware bowl on an olive linen runner'),
+  photo('gd-orchard-guests', 'Orchard supper: the guests', 'Two guests passing a stoneware bowl of roast vegetables across a full supper table under orchard lights'),
+  photo('gd-orchard-evening', 'Orchard supper: after dark', 'Guests talking over empty plates by candlelight while a couple walk away under the orchard trees'),
   photo('gd-townhall', 'Town hall wedding', 'A civic hall set for a ceremony with plum aisle runner and chairs'),
   photo('gd-townhall-portrait', 'Town hall wedding (portrait)', 'A paper suite of invitation, envelope and menu card in plum and cream on a marble ledge'),
   photo('gd-townhall-detail', 'Town hall wedding detail', 'A wooden chair tied with plum ribbon'),
+  photo('gd-townhall-ceremony', 'Town hall wedding: the ceremony', 'A couple standing under a flower arch, seen between the shoulders of seated guests'),
+  photo('gd-townhall-meal', 'Town hall wedding: the meal', 'Guests talking over supper in the same hall, the flower arch and tall windows behind them'),
   photo('gd-coast', 'Coastal elopement', 'Two chairs and a driftwood arch on a coastal headland'),
   photo('gd-coast-portrait', 'Coastal elopement (portrait)', 'A hand-tied bouquet resting on a weathered bench by the sea'),
   photo('gd-coast-detail', 'Coastal elopement detail', 'Two glasses of rose wine and a bottle on a flat stone at the shore, with apricots'),
+  photo('gd-coast-vows', 'Coastal elopement: the vows', 'A couple holding hands beneath a driftwood arch above the sea, two witnesses watching'),
+  photo('gd-coast-walk', 'Coastal elopement: the shore', 'A couple in coats walking away along wet shingle at low tide'),
   photo('gd-planner', 'Portrait: Elodie Marsh', 'Portrait of Elodie Marsh, planner, smiling in an apricot linen shirt'),
   photo('gd-planning', 'Planning table', 'A planner’s table with a timeline, fabric swatches and a floor plan sketch')
 ];

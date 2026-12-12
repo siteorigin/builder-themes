@@ -2,9 +2,11 @@
  * The collection layouts of the Gathered Days kit: one celebration's page, and the celebrations index.
  *
  * A celebration opens on its pictures, the cover and a portrait edge to edge, then its kind, the example note on its own
- * line, its title at display size, and a ruled row of facts (setting, season, scope, guests). Below, a detail
- * stands at the start beside the text; the gallery takes the entry's gallery field (squares, portraits and landscapes
- * alike). Every part reads a field and vanishes when the field is empty.
+ * line, its title at display size, and a ruled row of facts (setting, season, scope, guests). Then a picture from among
+ * the guests, from edge to edge, a line from the day and the text; the detail joined to a field with one piece of the
+ * planning; and a last picture with how the day closed. Without the planning, the detail stands beside the text. The
+ * gallery takes the entry's gallery field (squares, portraits and landscapes alike). Every part reads a field and
+ * vanishes when the field is empty.
  */
 import { tok } from '@catalogue/dsl';
 import type { CollectionLayout } from '@catalogue/content';
@@ -22,7 +24,7 @@ const celebration = collectionLayout(
   {
     id: 'wedding-planner-celebration',
     name: 'Celebration',
-    description: 'A celebration: its cover and a portrait edge to edge, then its kind, an example note, the title at display size, a ruled row of setting, season, scope and guests, a detail beside the text, supplier credits, a gallery, an enquiry row and the next and previous celebrations.',
+    description: 'A celebration: its cover and a portrait edge to edge, then its kind, an example note, the title at display size, a ruled row of setting, season, scope and guests, a picture from among the guests, a line from the day and the text, a detail joined to one piece of the planning, a last picture with how the day closed, supplier credits, a gallery, an enquiry row and the next and previous celebrations.',
     tags: ['celebration', 'wedding', 'event', 'case study', 'planner'],
     target: 'entry',
     kind: 'structured'
@@ -77,7 +79,41 @@ const celebration = collectionLayout(
       ])
     ]);
 
-    // The detail in a rail at the start, beside the text. The text keeps to the end of the row, under the excerpt's
+    // A picture from edge to edge, tall on a phone, so the people in it stay people.
+    const wide = (id: string, field: string, name: string) =>
+      b.el(id, 'div', { name, when: { $entry: `field.${field}` } }, [
+        b.image(`${id}-image`, { $entry: `field.${field}` }, { name, styles: { base: { width: 'fill', aspectRatio: '2 / 1', objectFit: 'cover' }, phone: { aspectRatio: '4 / 5' } } })
+      ]);
+    // The line the day is remembered by, in display type, a step in from the start; the text follows under the excerpt's step.
+    const line = b.el('line', 'div', { name: 'A line from the day', when: { $entry: 'field.arrivalLine' }, styles: { base: { paddingBlockStart: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+      b.el('line-column', 'div', { name: 'A line from the day (content)', styles: { base: { ...WIDTH } } }, [
+        b.text('line-text', 'p', { $entry: 'field.arrivalLine' }, { name: 'Line', styles: { base: { textStyle: tok('text.h1'), maxWidth: '18em', textWrap: 'balance' } } })
+      ])
+    ]);
+    // Square, and as tall as the field beside it when its words run longer.
+    const square = { base: { width: 'fill', aspectRatio: '1 / 1', objectFit: 'cover', minHeight: '100%' } } as const;
+    const planning = b.el('planning', 'div', { name: 'Planning', when: { $entry: 'field.planningLine' }, styles: { base: { layout: 'grid', gridTemplate: '1fr 2fr', gap: '0', marginBlockStart: tok('space.3xl') }, phone: { gridTemplate: '1fr', marginBlockStart: tok('space.2xl') } } }, [
+      b.el('planning-pictures', 'div', { name: 'Detail', collapseEmpty: true, styles: { base: { layout: 'row', gap: '0', minWidth: '0' } } }, [
+        b.el('planning-detail', 'div', { name: 'Detail', when: { $entry: 'field.detail' }, styles: { base: { minWidth: '0', customCss: 'flex: 1 1 0' } } }, [
+          b.image('planning-detail-image', { $entry: 'field.detail' }, { name: 'Detail picture', styles: square })
+        ]),
+        // The opening shows one picture on a phone; its second comes here, beside the detail.
+        b.el('planning-portrait', 'div', { name: 'Portrait on a phone', when: { $entry: 'field.portrait' }, styles: { base: { hidden: true, minWidth: '0', customCss: 'flex: 1 1 0' }, phone: { hidden: false } } }, [
+          b.image('planning-portrait-image', { $entry: 'field.portrait' }, { name: 'Portrait picture', styles: square })
+        ])
+      ]),
+      b.el('planning-field', 'div', { name: 'Planning field', styles: { base: { layout: 'stack', justify: 'center', gap: tok('space.md'), minWidth: '0', paddingBlock: tok('space.2xl'), paddingInline: tok('space.3xl'), background: tok('color.field'), color: tok('color.on-field') }, tablet: { paddingInline: tok('space.xl') }, phone: { paddingInline: tok('container.gutter') } } }, [
+        b.text('planning-line', 'h2', { $entry: 'field.planningLine' }, { name: 'Planning line', styles: { base: { textStyle: tok('text.h2'), color: 'inherit', textWrap: 'balance' } } }),
+        b.text('planning-text', 'p', { $entry: 'field.planningText' }, { name: 'Planning text', when: { $entry: 'field.planningText' }, styles: { base: { textStyle: tok('text.lead'), color: 'inherit', maxWidth: '32em' } } })
+      ])
+    ]);
+    const closing = b.el('closing', 'div', { name: 'Close of the day', when: { $entry: 'field.closingText' }, styles: { base: { paddingBlockStart: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+      b.el('closing-column', 'div', { name: 'Close of the day (content)', styles: { base: { ...WIDTH } } }, [
+        b.text('closing-text', 'p', { $entry: 'field.closingText' }, { name: 'Close of the day', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em' } } })
+      ])
+    ]);
+
+    // Without a piece of planning, the detail in a rail at the start, beside the text. The text keeps to the end of the row, under the excerpt's
     // step, so a celebration with no pictures yet still reads as a stepped column rather than a half beside nothing.
     const rail = b.el(
       'pictures',
@@ -88,7 +124,7 @@ const celebration = collectionLayout(
         styles: { base: { layout: 'stack', gap: tok('space.lg'), width: '34%', flexShrink: 0 }, phone: { width: 'fill' } }
       },
       [
-        b.el('detail', 'div', { name: 'Detail', when: { $entry: 'field.detail' } }, [
+        b.el('detail', 'div', { name: 'Detail', when: { $entry: 'field.detail' }, unless: { $entry: 'field.planningLine' } }, [
           b.image('detail-image', { $entry: 'field.detail' }, { name: 'Detail picture', styles: { width: 'fill', aspectRatio: '3 / 4', objectFit: 'cover' } })
         ])
       ]
@@ -125,7 +161,7 @@ const celebration = collectionLayout(
     const enquire = enquiryRow(b, 'Where are you imagining the table?', 'Enquire about your date', pageLink('enquire'), 'field');
     const nav = entryNav(b, 'Next celebration', 'Previous celebration', { label: 'All celebrations', link: collectionLink('celebrations') }, 'pair');
 
-    return [b.el('article', 'article', { name: 'Celebration' }, [cover, opening, story, gallery, enquire, nav])];
+    return [b.el('article', 'article', { name: 'Celebration' }, [cover, opening, wide('arrival', 'arrivalImage', 'Among the guests'), line, story, planning, wide('close-of-day', 'closingImage', 'Close of the day'), closing, gallery, enquire, nav])];
   }
 );
 

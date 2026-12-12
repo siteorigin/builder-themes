@@ -682,5 +682,272 @@
 				}
 			}
 		}
+	},
+	"marks": {
+		"variants": {
+			"layout": "marks"
+		},
+		"props": {
+			"eyebrow": "Production brief",
+			"heading": "What could we film you doing?",
+			"lead": "",
+			"image": {
+				"assetId": "@media:fc-kiln",
+				"alt": "A potter lifting a bowl out of the kiln"
+			},
+			"endpoint": "https://formspree.io/f/example",
+			"fields": [
+				{
+					"label": "One moment",
+					"name": "moment",
+					"type": "textarea",
+					"required": true,
+					"placeholder": "I lift a bowl from the kiln."
+				},
+				{
+					"label": "Your name",
+					"name": "name",
+					"type": "text",
+					"required": true
+				},
+				{
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true
+				}
+			]
+		}
+	},
+	"marks-least": {
+		"props": {
+			"eyebrow": "Start a project",
+			"heading": "Tell us what you need",
+			"lead": "A few lines is plenty. A designer reads every message and replies within two working days.",
+			"endpoint": "https://formspree.io/f/example",
+			"fields": [
+				{
+					"label": "Full name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"label": "What is the project?",
+					"name": "project",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "c1",
+							"label": "An identity: name, mark, type and colour",
+							"value": "identity"
+						},
+						{
+							"id": "c2",
+							"label": "A website, with or without a new identity",
+							"value": "website"
+						},
+						{
+							"id": "c3",
+							"label": "Not sure yet",
+							"value": "unsure"
+						}
+					]
+				},
+				{
+					"label": "What would you like help with?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "I am happy to be called back on the number above",
+					"name": "callback",
+					"type": "checkbox",
+					"required": false,
+					"placeholder": ""
+				}
+			],
+			"submitLabel": "Send the brief"
+		},
+		"variants": {
+			"layout": "marks",
+			"tone": "muted"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:asideShare": 3
+				}
+			}
+		}
+	},
+	"marks-most": {
+		"props": {
+			"eyebrow": "Start a project",
+			"heading": "Tell us what you need",
+			"lead": "A few lines is plenty. A designer reads every message and replies within two working days.",
+			"endpoint": "https://formspree.io/f/example",
+			"fields": [
+				{
+					"label": "Full name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"label": "What is the project?",
+					"name": "project",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "c1",
+							"label": "An identity: name, mark, type and colour",
+							"value": "identity"
+						},
+						{
+							"id": "c2",
+							"label": "A website, with or without a new identity",
+							"value": "website"
+						},
+						{
+							"id": "c3",
+							"label": "Not sure yet",
+							"value": "unsure"
+						}
+					]
+				},
+				{
+					"label": "What would you like help with?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "I am happy to be called back on the number above",
+					"name": "callback",
+					"type": "checkbox",
+					"required": false,
+					"placeholder": ""
+				}
+			],
+			"submitLabel": "Send the brief"
+		},
+		"variants": {
+			"layout": "marks",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:asideShare": 6
+				}
+			}
+		}
+	},
+	"marks-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "تواصل معنا",
+			"heading": "أرسل لنا رسالة",
+			"lead": "أخبرنا قليلًا عمّا تحتاجه وسنرد عليك خلال يومي عمل.",
+			"endpoint": "https://formspree.io/f/example",
+			"fields": [
+				{
+					"label": "الاسم",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "البريد الإلكتروني",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"label": "الهاتف",
+					"name": "phone",
+					"type": "tel",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"label": "كيف تفضّل أن نتواصل معك؟",
+					"name": "contact-method",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "r1",
+							"label": "بالبريد الإلكتروني",
+							"value": "email"
+						},
+						{
+							"id": "r2",
+							"label": "بمكالمة هاتفية في المساء",
+							"value": "phone"
+						}
+					]
+				},
+				{
+					"label": "الرسالة",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"label": "أوافق على أن يحتفظ الاستوديو ببياناتي للرد على رسالتي فقط",
+					"name": "consent",
+					"type": "checkbox",
+					"required": true,
+					"placeholder": ""
+				}
+			],
+			"submitLabel": "إرسال الرسالة"
+		},
+		"variants": {
+			"layout": "marks"
+		}
 	}
 }

@@ -500,6 +500,12 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
             exampleNote: { type: 'string', label: 'Example note', default: '', description: 'Shown above the title and on the celebration’s row in the index: clear this when the celebration is a real one.' },
             portrait: { type: 'image', label: 'Portrait picture', default: { assetId: null, alt: '' } },
             detail: { type: 'image', label: 'Detail picture (square)', default: { assetId: null, alt: '' } },
+            arrivalImage: { type: 'image', label: 'Picture among the guests', default: { assetId: null, alt: '' } },
+            arrivalLine: { type: 'string', label: 'A line from the day', default: '' },
+            planningLine: { type: 'string', label: 'Planning line', default: '', description: 'The one decision the day turned on, shown on a solid field beside the detail picture. Left empty, the detail stands beside the text.' },
+            planningText: { type: 'string', label: 'Planning text', default: '', multiline: true },
+            closingImage: { type: 'image', label: 'Last picture', default: { assetId: null, alt: '' } },
+            closingText: { type: 'string', label: 'Close of the day', default: '', multiline: true },
             gallery: { type: 'gallery', label: 'More pictures', default: [] }
           },
           cardFields: ['setting', 'season', 'scope']
@@ -525,17 +531,17 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
               credits: '',
               exampleNote: 'Example celebration: fictional people and a fictional day.',
               portrait: sampleRef('gd-orchard-portrait'),
-              detail: sampleRef('gd-orchard-detail')
+              detail: sampleRef('gd-orchard-detail'),
+              arrivalImage: sampleRef('gd-orchard-guests'),
+              arrivalLine: 'The bowls went round before everyone had found a seat.',
+              planningLine: 'Nobody sat out of earshot of the cook.',
+              planningText: 'We began with the table. A single run of trestles, ending a few metres short of the far wall, decided the lighting, the walk from the ceremony lawn and where the kitchen tent stood. The barn at the end of the lane was cleared and measured in case of rain, and not needed.',
+              closingImage: sampleRef('gd-orchard-evening'),
+              closingText: 'The speeches came after the main course and were short. When the lamps came on nobody moved to the dance floor, because there wasn’t one: people pulled their chairs closer, finished the apricots and talked across the table until the candles went. The couple walked the length of the orchard once, on their own, and came back to their seats.'
             },
             body: [
-              'This is an example celebration, written to show how a celebration page on this site reads. The couple, the day and the orchard are invented.',
-              '## The brief',
-              'Two families, forty-eight guests and one long table. The couple wanted a supper that felt like a very good Sunday lunch: no top table, no speeches before the main course and nobody seated out of earshot of the cook.',
-              '## What we planned',
-              'We began with the table, because everything else in the orchard depended on it. A single run of trestles, ending a few metres short of the far wall, dictated the lighting, the walking route from the ceremony lawn and the position of the kitchen tent.',
-              'The design stayed close to what was growing: stoneware bowls of apricots and roses, olive linen, and place cards written by hand the week before. Nothing was bought that the couple could not have found in the orchard or the village.',
-              '## What we kept in reserve',
-              'Every outdoor plan has an indoor one. Here it was the barn at the end of the lane, cleared and measured before the invitations were sent, and not needed on the day.'
+              'Two families, forty-eight guests and one long table. The couple wanted a supper that felt like a very good Sunday lunch, so the food came out in stoneware bowls too heavy to hold for long, and everyone had to pass them on.',
+              'By the second bowl, cousins who had not met were serving each other. The design stayed close to what was growing: apricots and roses, olive linen, and place cards written by hand the week before. Nothing was bought that the couple could not have found in the orchard or the village.'
             ].join('\n\n')
           },
           {
@@ -555,17 +561,17 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
               credits: '',
               exampleNote: 'Example celebration: fictional people and a fictional day.',
               portrait: sampleRef('gd-townhall-portrait'),
-              detail: sampleRef('gd-townhall-detail')
+              detail: sampleRef('gd-townhall-detail'),
+              arrivalImage: sampleRef('gd-townhall-ceremony'),
+              arrivalLine: 'Eighty people, one room and one long plum runner.',
+              planningLine: 'One hour, and not a single table dragged.',
+              planningText: 'The hall’s floor could not be scraped, and there was an hour between the vows and the meal. So the tables stood dressed along the walls from the morning, and only the chairs moved: out in rows for the ceremony, then back in around supper. The caterers walked it through twice beforehand.',
+              closingImage: sampleRef('gd-townhall-meal'),
+              closingText: 'By the time the sun came round to the tall windows, the aisle had gone and there was bread where it had been. Guests sat down in the chairs they had been married from, more or less, beside people they had only seen the backs of an hour before. The ribbon stayed on until somebody’s niece collected the lot.'
             },
             body: [
-              'This is an example celebration, written to show how a celebration page on this site reads. The couple, the hall and the day are invented.',
-              '## The brief',
-              'A civil ceremony for eighty in a hall the couple loved for its floor and its windows, followed by a meal in the same room. They asked for a day that looked designed and was not fussy, in two colours they could actually find.',
-              '## What we planned',
-              'We chose plum and cream and held to them. A plum runner for the aisle, plum ribbon on the end chair of every row, and a paper suite (invitation, envelope and menu) that carried the same two colours onto the tables.',
-              'The hall had one hour between the ceremony and the meal, and a floor that could not be dragged. The seating plan was drawn so that no table moved: the ceremony chairs came out in rows and went back in as the meal, in a set-up the caterers walked through twice beforehand.',
-              '## What the couple decided',
-              'Everything visible. We brought three options for each choice and left the couple to say which. The only thing we decided alone was the order of the run sheet.'
+              'The couple loved the hall for its floor and its windows, and wanted to be married and fed in the same light. They asked for a day that looked designed and was not fussy, in two colours they could actually find.',
+              'We chose plum and cream and held to them: the runner, a ribbon on the end chair of every row, and a paper suite that carried both colours onto the tables. We brought three options for each choice and left the couple to say which.'
             ].join('\n\n')
           },
           {
@@ -585,17 +591,17 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
               credits: '',
               exampleNote: 'Example celebration: fictional people and a fictional day.',
               portrait: sampleRef('gd-coast-portrait'),
-              detail: sampleRef('gd-coast-detail')
+              detail: sampleRef('gd-coast-detail'),
+              arrivalImage: sampleRef('gd-coast-vows'),
+              arrivalLine: 'The sea was so loud that the vows were said twice.',
+              planningLine: 'The tide had the first say.',
+              planningText: 'Elopements fail on small things: a path that is shut, a licence that needs a venue, a beach that is under water at the wrong hour. We walked the headland, read the tide table and set the ceremony for the ebb, with a sheltered second spot a few minutes inland.',
+              closingImage: sampleRef('gd-coast-walk'),
+              closingText: 'The run sheet was one page, and its last line was the time the tide turned. Until then the beach was theirs. The witnesses took the chairs back to the car, we took the arch, and the two of them walked out along the wet shingle in their coats with nowhere to be until dinner.'
             },
             body: [
-              'This is an example celebration, written to show how a celebration page on this site reads. The couple, the headland and the day are invented.',
-              '## The brief',
               'Two people who wanted to marry somewhere quiet, with two witnesses and an afternoon to themselves afterwards. They had chosen the headland. They wanted someone to make sure it worked.',
-              '## What we planned',
-              'Elopements fail on small things: a path that is shut, a licence that needs a venue, a tide that covers the beach at the wrong hour. We walked the headland, read the tide table and agreed the ceremony for the ebb, with a sheltered second spot a few minutes inland.',
-              'The styling was a driftwood arch, two chairs and a bouquet tied by hand that morning. Everything went into the car in one trip and out again in the same one.',
-              '## What stayed simple',
-              'A flat stone, two glasses and a bottle. Nobody needed a table. The run sheet was a single page, and the most important line on it was the time the tide turned.'
+              'The styling was a driftwood arch, two chairs and a bouquet tied by hand that morning. Everything went up from the car in one trip and came back down in the same one. Afterwards there were two glasses, a bottle and a flat stone. Nobody needed a table.'
             ].join('\n\n')
           }
         ]

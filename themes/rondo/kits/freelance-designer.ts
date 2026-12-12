@@ -210,15 +210,16 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}: an independent designer working with independent publishers, food and drink brands and community projects.' }, (b) => [
-        // Alex and a print, whole, with the sentence the rest of the page follows from beside them.
-        b.place('hero.split', {
-          eyebrow: '',
-          heading: 'I grew up above a newsagent.',
-          lead: 'I’m Alex. Those first years probably explain why I like things that are printed, folded and handed across a counter.',
-          primaryLabel: '',
-          secondaryLabel: '',
-          image: sampleImage('ar-portrait')
-        }, { variant: { tone: 'default', layout: 'advert' }, overrides: { container: { base: { 'var:copyShare': 4 } }, figure: { phone: { minHeight: '24rem' } }, media: { base: { objectPosition: '30% 50%' } } } }),
+        // The sentence the page follows from, all the way across, then Alex with a print, whole, off the page's end edge.
+        b.el('about-opening', 'header', { name: 'Opening', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.xl'), customCss: 'overflow-x: clip' }, phone: { paddingBlock: tok('space.lg') } } }, [
+          b.el('about-grid', 'div', { name: 'Opening (content)', styles: { base: { layout: 'grid', columns: 12, columnGap: tok('space.lg'), rowGap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', containerType: 'inline-size', gridTemplateAreas: '"title title title title title title title title title title title title" "words words words picture picture picture picture picture picture picture picture picture"' }, phone: { columns: 1, gridTemplateAreas: '"title" "picture" "words"', rowGap: tok('space.lg') } } }, [
+            b.text('about-title', 'h1', 'I grew up above a newsagent.', { name: 'Title', styles: { base: { gridArea: 'title', textStyle: tok('text.display'), fontSize: 'min(calc(var(--so-text-display-size) * 1.3), 7.4cqi)', textWrap: 'balance' }, phone: { gridArea: 'title', fontSize: 'min(var(--so-text-display-size), 12cqi)' } } }),
+            b.el('about-picture', 'div', { name: 'Portrait', styles: { base: { gridArea: 'picture', minWidth: '0', customCss: 'margin-inline-end: calc(-1 * max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2))' }, phone: { gridArea: 'picture', customCss: 'margin-inline: calc(-1 * var(--so-container-gutter))' } } }, [
+              b.image('about-portrait', sampleImage('ar-portrait'), { name: 'Portrait', styles: { base: { width: 'fill', aspectRatio: '1268 / 800', objectFit: 'cover' }, phone: { aspectRatio: '1 / 1' } } })
+            ]),
+            b.text('about-lead', 'p', 'I’m Alex. Those first years probably explain why I like things that are printed, folded and handed across a counter.', { name: 'Introduction', styles: { base: { gridArea: 'words', alignSelf: 'end', textStyle: tok('text.lead') }, phone: { gridArea: 'words' } } })
+          ])
+        ]),
         b.place('content.media', {
           eyebrow: '',
           heading: 'Guidebooks, tide tables, then everything else',

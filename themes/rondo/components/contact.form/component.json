@@ -569,6 +569,30 @@
 							"label": "Deep"
 						}
 					]
+				},
+				"asideShare": {
+					"css": "--marks-split",
+					"kind": "number",
+					"label": "Side field width",
+					"description": "Required answers marked large: how many of twelve columns the solid field beside the form takes, from desktop up.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow"
+						},
+						{
+							"value": 4,
+							"label": "A third"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						}
+					]
 				}
 			}
 		},
@@ -793,6 +817,16 @@
 			"nodeId": "formStart",
 			"label": "Form before the introduction",
 			"styleControls": []
+		},
+		"asideEnd": {
+			"nodeId": "asideEnd",
+			"label": "Side field",
+			"styleControls": []
+		},
+		"formBeside": {
+			"nodeId": "formBeside",
+			"label": "Form beside the field",
+			"styleControls": []
 		}
 	},
 	"handles": [
@@ -816,6 +850,18 @@
 			"between": [
 				"introEnd",
 				"formStart"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Form and side field",
+			"part": "container",
+			"variable": "asideShare",
+			"between": [
+				"asideEnd",
+				"formBeside"
 			],
 			"of": 12,
 			"sizing": "tracks"
@@ -863,6 +909,9 @@
 				},
 				"ticket": {
 					"label": "Job ticket with a stub"
+				},
+				"marks": {
+					"label": "Required answers marked large"
 				}
 			}
 		}

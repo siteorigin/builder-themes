@@ -53,7 +53,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: '',
           image: sampleImage('gm-placements')
-        }, { variant: { tone: 'brand', layout: 'advert' }, overrides: { container: { base: { 'var:copyShare': 4 } }, media: { base: { objectPosition: '50% 45%' } } } }),
+        }, { variant: { tone: 'brand', layout: 'advert' }, overrides: { container: { base: { 'var:copyShare': 5 } }, media: { base: { objectPosition: '50% 45%' } } } }),
         // 2. The four channels, stepping down the page in colour.
         b.place('features.grid', {
           eyebrow: 'Services',

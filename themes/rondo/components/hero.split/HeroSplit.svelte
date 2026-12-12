@@ -730,8 +730,9 @@
 	}
 	.hero__heading:where(.hero--layout-advert:not(.hero--bare) *) {
 		margin-block-start: 0;
-		font-size: min(var(--so-text-display-size), 18cqi);
-		line-height: 0.96;
+		/* Two words to a line, so a sentence breaks where it is said. */
+		font-size: min(var(--so-text-display-size), 12.4cqi);
+		line-height: 1;
 	}
 	.hero__eyebrow:where(.hero--layout-advert:not(.hero--bare) *) {
 		margin-block-end: var(--so-space-sm);
