@@ -287,34 +287,24 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
               { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } }
             ]
           },
+          object: { frame: 'rota' },
           form: {
-            eyebrow: '',
-            heading: 'Send the details',
-            lead: 'A rough idea is fine. We ask if we need more. Questions marked * need an answer.',
             fields: [
-              { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-              { label: 'Phone', name: 'phone', type: 'tel', required: true, placeholder: '' },
-              { label: 'Email', name: 'email', type: 'email', required: false, placeholder: '' },
+              { label: 'How often?', name: 'frequency', type: 'choice', required: true, hint: 'Each dot is a clean, over eight weeks. Questions marked * need an answer.', options: choices(['One-off', 'Every week', 'Every two weeks', 'Every month', 'Not sure yet']) },
               { label: 'Property type', name: 'property_type', type: 'select', required: true, placeholder: 'Choose one', options: choices(['House', 'Flat or apartment', 'Office', 'Shop or studio']) },
               { label: 'Approximate size', name: 'size', type: 'text', required: false, placeholder: '', hint: 'Bedrooms, rooms or floor area' },
-              { label: 'How often', name: 'frequency', type: 'select', required: true, placeholder: 'Choose one', options: choices(['One-off', 'Every week', 'Every two weeks', 'Every month', 'Not sure yet']) },
               { label: 'Area', name: 'area', type: 'select', required: true, placeholder: 'Choose one', options: choices([...AREAS, 'Somewhere else']), hint: 'Somewhere else? Name the town in your notes.' },
               { label: 'Preferred day or time', name: 'preferred_time', type: 'text', required: false, placeholder: '', hint: 'This is a request. We confirm a time with you.' },
-              { label: 'Anything else we should know?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Say if you want a deep clean, and how we get in.' }
+              { label: 'Anything else we should know?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Say if you want a deep clean, and how we get in.' },
+              { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+              { label: 'Phone', name: 'phone', type: 'tel', required: true, placeholder: '' },
+              { label: 'Email', name: 'email', type: 'email', required: false, placeholder: '' }
             ],
             endpoint: '',
             accessKey: '',
             submitLabel: 'Send request'
-          },
-          next: {
-            heading: 'Once the details reach us',
-            steps: [
-              { icon: 'inbox', title: 'We read your request', description: 'We look at the property, its size and how often you want it cleaned.' },
-              { icon: 'file-text', title: 'We send a quote', description: 'We quote from your details and ask if anything is unclear. For a bigger workplace we look round first.' },
-              { icon: 'calendar', title: 'We agree a first clean', description: 'Once you are happy with the quote, we agree a day and time with you.' }
-            ]
           }
-        }, 'ground'))
+        }))
     ]
   },
   {

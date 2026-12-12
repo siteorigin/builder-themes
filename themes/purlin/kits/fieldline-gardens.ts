@@ -238,7 +238,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Request a site visit from {siteName}, or call us.', inMenu: false }, (b) => [
         ...requestPage(b, {
-          intro: { eyebrow: 'Contact', heading: 'Request a site visit', lead: 'Tell us about the garden and what you want done. We will come and look.' },
+          intro: { eyebrow: 'Contact', heading: 'Request a site visit', lead: 'We’ll come and look at the garden with you, then quote for design and maintenance separately.' },
           call: {
             heading: 'Rather call?',
             items: [
@@ -248,33 +248,22 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
               { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } }
             ]
           },
+          object: { frame: 'plan', tone: 'default' },
           form: {
-            eyebrow: '',
-            heading: 'Send the details',
-            lead: 'Choose the work and the area so your request reaches the right person. Questions marked * need an answer.',
             fields: [
-              { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-              { label: 'Phone', name: 'phone', type: 'tel', required: true, placeholder: '' },
-              { label: 'Email', name: 'email', type: 'email', required: false, placeholder: '' },
-              { label: 'Service', name: 'service', type: 'select', required: true, placeholder: 'Choose one', options: choices(['Garden design', 'Patio, wall or paving', 'Lawn and planting', 'Regular maintenance', 'Seasonal clear-up', 'Not sure yet']) },
+              { label: 'What does the garden need?', name: 'service', type: 'choice', required: true, hint: 'Choose one. Questions marked * need an answer.', options: choices(['Garden design', 'Patio, wall or paving', 'Lawn and planting', 'Regular maintenance', 'Seasonal clear-up', 'Not sure yet']) },
               { label: 'Area', name: 'area', type: 'select', required: true, placeholder: 'Choose one', options: choices([...AREAS, 'Somewhere else']), hint: 'Somewhere else? Name the town in your notes.' },
               { label: 'Approximate size of the garden', name: 'site_size', type: 'text', required: false, placeholder: '', hint: 'If you know it' },
-              { label: 'What would you like done?', name: 'message', type: 'textarea', required: true, placeholder: '' }
+              { label: 'What would you like done?', name: 'message', type: 'textarea', required: true, placeholder: '' },
+              { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+              { label: 'Phone', name: 'phone', type: 'tel', required: true, placeholder: '' },
+              { label: 'Email', name: 'email', type: 'email', required: false, placeholder: '' }
             ],
             endpoint: '',
             accessKey: '',
             submitLabel: 'Send request'
-          },
-          next: {
-            heading: 'From your note to our visit',
-            steps: [
-              { icon: 'inbox', title: 'We read your request', description: 'We see whether it is design work or regular care, and where the garden is.' },
-              { icon: 'calendar', title: 'We arrange a site visit', description: 'We agree a time to come and look at the garden with you.' },
-              { icon: 'file-text', title: 'You get a written quote', description: 'We quote design and maintenance separately, after the visit.' }
-            ]
-          },
-          image: sampleImage('fieldline-planting')
-        }, 'garden'),
+          }
+        }),
         b.place('faq.list', {
           eyebrow: 'Before you ask',
           heading: 'Common questions',

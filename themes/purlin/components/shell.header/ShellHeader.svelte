@@ -511,6 +511,8 @@
 		/* Pinned by the bar: the utility line above it scrolls away with the page (publishOffset measures it). */
 		inset-block-start: calc(-1 * var(--so-header-notice, 0px));
 	}
+	/* On a very short window, or at four times the size, a pinned header would cover half of what is being read. */
+	@media (max-height: 24rem) { .so-header:where(.so-header--sticky) { position: relative; inset-block-start: 0; } }
 	.so-header:where(.so-header--sticky:has(:global(.so-header__notice-link):focus-visible)) { position: relative; inset-block-start: 0; transition-property: none; }
 
 	/* The utility line: a dark strip with the service area and hours at the start and the phone link at the end. */

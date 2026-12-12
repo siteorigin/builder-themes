@@ -5,7 +5,7 @@
  */
 import type { PageLayout } from '@catalogue/content';
 import { pageLayout, pageLink } from '@catalogue/content-dsl';
-import { requestPage } from '../kits/request-page';
+import { requestDesk } from '../kits/request-page';
 
 export const PURLIN_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'intro', name: 'Page introduction', description: 'A page title with its breadcrumb and a short plain introduction.', category: 'other', tags: ['page', 'title', 'blank', 'intro'] }, (b) => [
@@ -31,7 +31,7 @@ export const PURLIN_LAYOUTS: PageLayout[] = [
   ]),
 
   pageLayout({ id: 'contact', name: 'Contact', description: 'The request page: a call card first (phone, hours, area), the request form beside it, and what happens after sending.', category: 'contact', tags: ['contact', 'quote', 'enquiry', 'phone', 'request', 'booking'] }, (b) =>
-    requestPage(b, {
+    requestDesk(b, {
       intro: { eyebrow: 'Contact', heading: '{pageTitle}', lead: 'Call us, or send the details and we will come back to you.' },
       call: {
         heading: 'Rather call?',
@@ -50,7 +50,7 @@ export const PURLIN_LAYOUTS: PageLayout[] = [
           { icon: 'file-text', title: 'You get a quote', description: 'Before any work is agreed.' }
         ]
       }
-    }, 'desk')
+    })
   ),
 
   pageLayout({ id: 'pricing', name: 'Pricing', description: 'Packages or a price list the owner supplies, what each includes, and a note on what changes a price.', category: 'pricing', tags: ['pricing', 'prices', 'packages', 'rates', 'quote'] }, (b) => [

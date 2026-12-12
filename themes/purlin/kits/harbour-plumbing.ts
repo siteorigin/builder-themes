@@ -251,7 +251,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
               { label: 'Email (optional)', name: 'email', type: 'email', required: false }
             ]
           }
-        }, 'object'))
+        }))
     ],
     collections: [
       {

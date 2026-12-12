@@ -512,6 +512,61 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"object": {
+			"nodeId": "object",
+			"label": "Object",
+			"styleControls": [],
+			"variables": {
+				"objectScale": {
+					"css": "--form-object-scale",
+					"kind": "number",
+					"label": "Object size",
+					"description": "How large the wall control, the rota’s rows or the dogs are drawn, in percent. Only those three frames have it.",
+					"min": 80,
+					"max": 110,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 110,
+							"label": "Large"
+						}
+					]
+				},
+				"planShare": {
+					"css": "--form-plan-share",
+					"kind": "number",
+					"label": "Plan width",
+					"description": "How many of twelve columns the garden plan takes beside its choices, from desktop up. Only the garden plan has it.",
+					"min": 6,
+					"max": 9,
+					"step": 1,
+					"default": 9,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide plan"
+						},
+						{
+							"value": 9,
+							"label": "Widest plan"
+						}
+					]
+				}
+			}
 		}
 	},
 	"handles": [
@@ -570,6 +625,18 @@
 				},
 				"drawing": {
 					"label": "Drawing of a house, a room for each choice"
+				},
+				"plan": {
+					"label": "Garden plan"
+				},
+				"control": {
+					"label": "Wall control, a setting for each choice"
+				},
+				"rota": {
+					"label": "Cleaning rota, eight weeks of it"
+				},
+				"dogs": {
+					"label": "Dogs by size"
 				}
 			}
 		}

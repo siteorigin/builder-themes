@@ -1060,5 +1060,1578 @@
 				}
 			]
 		}
+	},
+	"plan-garden": {
+		"variants": {
+			"frame": "plan"
+		},
+		"props": {
+			"heading": "Request a site visit",
+			"headingLevel": "h1",
+			"lead": "We’ll come and look at the garden with you, then quote for design and maintenance separately.",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "service",
+					"label": "What does the garden need?",
+					"name": "service",
+					"type": "choice",
+					"required": true,
+					"hint": "Choose one. Questions marked * need an answer.",
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "Garden design",
+							"value": "Garden design"
+						},
+						{
+							"id": "choice-2",
+							"label": "Patio, wall or paving",
+							"value": "Patio, wall or paving"
+						},
+						{
+							"id": "choice-3",
+							"label": "Lawn and planting",
+							"value": "Lawn and planting"
+						},
+						{
+							"id": "choice-4",
+							"label": "Regular maintenance",
+							"value": "Regular maintenance"
+						},
+						{
+							"id": "choice-5",
+							"label": "Seasonal clear-up",
+							"value": "Seasonal clear-up"
+						},
+						{
+							"id": "choice-6",
+							"label": "Not sure yet",
+							"value": "Not sure yet"
+						}
+					]
+				},
+				{
+					"id": "message",
+					"label": "What would you like done?",
+					"name": "message",
+					"type": "textarea",
+					"required": true
+				},
+				{
+					"id": "name",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "phone",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true
+				},
+				{
+					"id": "email",
+					"label": "Email",
+					"name": "email",
+					"type": "email"
+				}
+			]
+		}
+	},
+	"plan-long-labels": {
+		"variants": {
+			"frame": "plan"
+		},
+		"props": {
+			"heading": "Tell us about the work",
+			"lead": "",
+			"fields": [
+				{
+					"id": "description",
+					"label": "What would you like to change about the way you use your garden?",
+					"name": "description",
+					"type": "textarea",
+					"required": true
+				},
+				{
+					"id": "name",
+					"label": "Full name of the person we should ask for when we call",
+					"name": "name",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "phone",
+					"label": "The best number to reach you on during the working day",
+					"name": "phone",
+					"type": "tel"
+				},
+				{
+					"id": "email",
+					"label": "Email address for questions about your drawings and photographs",
+					"name": "email",
+					"type": "email"
+				}
+			]
+		}
+	},
+	"control": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Tell us about the job",
+			"headingLevel": "h1",
+			"lead": "A sentence on what happens once you have sent it.",
+			"endpoint": "https://forms.example.com/send",
+			"submitLabel": "Send request",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "What do you need?",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "A new installation",
+							"value": "A new installation"
+						},
+						{
+							"id": "o1",
+							"label": "A repair",
+							"value": "A repair"
+						},
+						{
+							"id": "o2",
+							"label": "Maintenance",
+							"value": "Maintenance"
+						},
+						{
+							"id": "o3",
+							"label": "Not sure",
+							"value": "Not sure"
+						}
+					],
+					"hint": "Choose one. Questions marked * need an answer."
+				},
+				{
+					"id": "item-2",
+					"label": "What needs doing?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Area",
+					"name": "area",
+					"type": "select",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Harbour Bay",
+							"value": "Harbour Bay"
+						},
+						{
+							"id": "o1",
+							"label": "Millbrook",
+							"value": "Millbrook"
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			]
+		},
+		"variants": {
+			"tone": "brand",
+			"frame": "control"
+		}
+	},
+	"control-eight-long": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Tell us about the job",
+			"headingLevel": "h1",
+			"lead": "A sentence on what happens once you have sent it.",
+			"endpoint": "https://forms.example.com/send",
+			"submitLabel": "Send request",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "What do you need?",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "A new installation",
+							"value": "A new installation"
+						},
+						{
+							"id": "o1",
+							"label": "Repairs after a breakdown",
+							"value": "Repairs after a breakdown"
+						},
+						{
+							"id": "o2",
+							"label": "Yearly maintenance for a landlord",
+							"value": "Yearly maintenance for a landlord"
+						},
+						{
+							"id": "o3",
+							"label": "Hot water cylinder replacement",
+							"value": "Hot water cylinder replacement"
+						},
+						{
+							"id": "o4",
+							"label": "Underfloor heating",
+							"value": "Underfloor heating"
+						},
+						{
+							"id": "o5",
+							"label": "Ventilation and air conditioning",
+							"value": "Ventilation and air conditioning"
+						},
+						{
+							"id": "o6",
+							"label": "Something else altogether",
+							"value": "Something else altogether"
+						},
+						{
+							"id": "o7",
+							"label": "Not sure",
+							"value": "Not sure"
+						}
+					],
+					"hint": "Choose one. Questions marked * need an answer."
+				},
+				{
+					"id": "item-2",
+					"label": "What needs doing?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Area",
+					"name": "area",
+					"type": "select",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Harbour Bay",
+							"value": "Harbour Bay"
+						},
+						{
+							"id": "o1",
+							"label": "Millbrook",
+							"value": "Millbrook"
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"frame": "control"
+		}
+	},
+	"control-small": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Tell us about the job",
+			"headingLevel": "h1",
+			"lead": "A sentence on what happens once you have sent it.",
+			"endpoint": "https://forms.example.com/send",
+			"submitLabel": "Send request",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "What do you need?",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "A new installation",
+							"value": "A new installation"
+						},
+						{
+							"id": "o1",
+							"label": "A repair",
+							"value": "A repair"
+						},
+						{
+							"id": "o2",
+							"label": "Maintenance",
+							"value": "Maintenance"
+						},
+						{
+							"id": "o3",
+							"label": "Not sure",
+							"value": "Not sure"
+						}
+					],
+					"hint": "Choose one. Questions marked * need an answer."
+				},
+				{
+					"id": "item-2",
+					"label": "What needs doing?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Area",
+					"name": "area",
+					"type": "select",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Harbour Bay",
+							"value": "Harbour Bay"
+						},
+						{
+							"id": "o1",
+							"label": "Millbrook",
+							"value": "Millbrook"
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"frame": "control"
+		},
+		"overrides": {
+			"object": {
+				"base": {
+					"var:objectScale": 80
+				}
+			}
+		}
+	},
+	"control-large": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Tell us about the job",
+			"headingLevel": "h1",
+			"lead": "A sentence on what happens once you have sent it.",
+			"endpoint": "https://forms.example.com/send",
+			"submitLabel": "Send request",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "What do you need?",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "A new installation",
+							"value": "A new installation"
+						},
+						{
+							"id": "o1",
+							"label": "A repair",
+							"value": "A repair"
+						},
+						{
+							"id": "o2",
+							"label": "Maintenance",
+							"value": "Maintenance"
+						},
+						{
+							"id": "o3",
+							"label": "Not sure",
+							"value": "Not sure"
+						}
+					],
+					"hint": "Choose one. Questions marked * need an answer."
+				},
+				{
+					"id": "item-2",
+					"label": "What needs doing?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Area",
+					"name": "area",
+					"type": "select",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Harbour Bay",
+							"value": "Harbour Bay"
+						},
+						{
+							"id": "o1",
+							"label": "Millbrook",
+							"value": "Millbrook"
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"frame": "control"
+		},
+		"overrides": {
+			"object": {
+				"base": {
+					"var:objectScale": 110
+				}
+			}
+		}
+	},
+	"rota": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Tell us about the job",
+			"headingLevel": "h1",
+			"lead": "A sentence on what happens once you have sent it.",
+			"endpoint": "https://forms.example.com/send",
+			"submitLabel": "Send request",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "How often?",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "One-off",
+							"value": "One-off"
+						},
+						{
+							"id": "o1",
+							"label": "Every week",
+							"value": "Every week"
+						},
+						{
+							"id": "o2",
+							"label": "Every two weeks",
+							"value": "Every two weeks"
+						},
+						{
+							"id": "o3",
+							"label": "Every month",
+							"value": "Every month"
+						},
+						{
+							"id": "o4",
+							"label": "Not sure yet",
+							"value": "Not sure yet"
+						}
+					],
+					"hint": "Choose one. Questions marked * need an answer."
+				},
+				{
+					"id": "item-2",
+					"label": "What needs doing?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Area",
+					"name": "area",
+					"type": "select",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Harbour Bay",
+							"value": "Harbour Bay"
+						},
+						{
+							"id": "o1",
+							"label": "Millbrook",
+							"value": "Millbrook"
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			]
+		},
+		"variants": {
+			"tone": "brand",
+			"frame": "rota"
+		}
+	},
+	"rota-other-list": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Tell us about the job",
+			"headingLevel": "h1",
+			"lead": "A sentence on what happens once you have sent it.",
+			"endpoint": "https://forms.example.com/send",
+			"submitLabel": "Send request",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "How often?",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Mornings before eight",
+							"value": "Mornings before eight"
+						},
+						{
+							"id": "o1",
+							"label": "Evenings",
+							"value": "Evenings"
+						},
+						{
+							"id": "o2",
+							"label": "Weekends only",
+							"value": "Weekends only"
+						}
+					],
+					"hint": "Choose one. Questions marked * need an answer."
+				},
+				{
+					"id": "item-2",
+					"label": "What needs doing?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Area",
+					"name": "area",
+					"type": "select",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Harbour Bay",
+							"value": "Harbour Bay"
+						},
+						{
+							"id": "o1",
+							"label": "Millbrook",
+							"value": "Millbrook"
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"frame": "rota"
+		}
+	},
+	"rota-small": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Tell us about the job",
+			"headingLevel": "h1",
+			"lead": "A sentence on what happens once you have sent it.",
+			"endpoint": "https://forms.example.com/send",
+			"submitLabel": "Send request",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "How often?",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "One-off",
+							"value": "One-off"
+						},
+						{
+							"id": "o1",
+							"label": "Every week",
+							"value": "Every week"
+						},
+						{
+							"id": "o2",
+							"label": "Every two weeks",
+							"value": "Every two weeks"
+						},
+						{
+							"id": "o3",
+							"label": "Every month",
+							"value": "Every month"
+						},
+						{
+							"id": "o4",
+							"label": "Not sure yet",
+							"value": "Not sure yet"
+						}
+					],
+					"hint": "Choose one. Questions marked * need an answer."
+				},
+				{
+					"id": "item-2",
+					"label": "What needs doing?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Area",
+					"name": "area",
+					"type": "select",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Harbour Bay",
+							"value": "Harbour Bay"
+						},
+						{
+							"id": "o1",
+							"label": "Millbrook",
+							"value": "Millbrook"
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"frame": "rota"
+		},
+		"overrides": {
+			"object": {
+				"base": {
+					"var:objectScale": 80
+				}
+			}
+		}
+	},
+	"rota-large": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Tell us about the job",
+			"headingLevel": "h1",
+			"lead": "A sentence on what happens once you have sent it.",
+			"endpoint": "https://forms.example.com/send",
+			"submitLabel": "Send request",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "How often?",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "One-off",
+							"value": "One-off"
+						},
+						{
+							"id": "o1",
+							"label": "Every week",
+							"value": "Every week"
+						},
+						{
+							"id": "o2",
+							"label": "Every two weeks",
+							"value": "Every two weeks"
+						},
+						{
+							"id": "o3",
+							"label": "Every month",
+							"value": "Every month"
+						},
+						{
+							"id": "o4",
+							"label": "Not sure yet",
+							"value": "Not sure yet"
+						}
+					],
+					"hint": "Choose one. Questions marked * need an answer."
+				},
+				{
+					"id": "item-2",
+					"label": "What needs doing?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Area",
+					"name": "area",
+					"type": "select",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Harbour Bay",
+							"value": "Harbour Bay"
+						},
+						{
+							"id": "o1",
+							"label": "Millbrook",
+							"value": "Millbrook"
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"frame": "rota"
+		},
+		"overrides": {
+			"object": {
+				"base": {
+					"var:objectScale": 110
+				}
+			}
+		}
+	},
+	"dogs": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Tell us about the job",
+			"headingLevel": "h1",
+			"lead": "A sentence on what happens once you have sent it.",
+			"endpoint": "https://forms.example.com/send",
+			"submitLabel": "Send request",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "How big is your dog?",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Small, up to about 10 kg",
+							"value": "Small, up to about 10 kg"
+						},
+						{
+							"id": "o1",
+							"label": "Medium, about 10 to 25 kg",
+							"value": "Medium, about 10 to 25 kg"
+						},
+						{
+							"id": "o2",
+							"label": "Large, over about 25 kg",
+							"value": "Large, over about 25 kg"
+						},
+						{
+							"id": "o3",
+							"label": "Not sure",
+							"value": "Not sure"
+						}
+					],
+					"hint": "Choose one. Questions marked * need an answer."
+				},
+				{
+					"id": "item-2",
+					"label": "What needs doing?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Area",
+					"name": "area",
+					"type": "select",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Harbour Bay",
+							"value": "Harbour Bay"
+						},
+						{
+							"id": "o1",
+							"label": "Millbrook",
+							"value": "Millbrook"
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			]
+		},
+		"variants": {
+			"tone": "brand",
+			"frame": "dogs"
+		}
+	},
+	"dogs-six-long": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Tell us about the job",
+			"headingLevel": "h1",
+			"lead": "A sentence on what happens once you have sent it.",
+			"endpoint": "https://forms.example.com/send",
+			"submitLabel": "Send request",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "How big is your dog?",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Small, up to about 10 kg",
+							"value": "Small, up to about 10 kg"
+						},
+						{
+							"id": "o1",
+							"label": "Medium, about 10 to 25 kg",
+							"value": "Medium, about 10 to 25 kg"
+						},
+						{
+							"id": "o2",
+							"label": "Large, over about 25 kg",
+							"value": "Large, over about 25 kg"
+						},
+						{
+							"id": "o3",
+							"label": "Not sure",
+							"value": "Not sure"
+						},
+						{
+							"id": "o4",
+							"label": "Two dogs from the same household",
+							"value": "Two dogs from the same household"
+						},
+						{
+							"id": "o5",
+							"label": "A puppy under sixteen weeks",
+							"value": "A puppy under sixteen weeks"
+						}
+					],
+					"hint": "Choose one. Questions marked * need an answer."
+				},
+				{
+					"id": "item-2",
+					"label": "What needs doing?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Area",
+					"name": "area",
+					"type": "select",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Harbour Bay",
+							"value": "Harbour Bay"
+						},
+						{
+							"id": "o1",
+							"label": "Millbrook",
+							"value": "Millbrook"
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			]
+		},
+		"variants": {
+			"tone": "default",
+			"frame": "dogs"
+		}
+	},
+	"dogs-small": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Tell us about the job",
+			"headingLevel": "h1",
+			"lead": "A sentence on what happens once you have sent it.",
+			"endpoint": "https://forms.example.com/send",
+			"submitLabel": "Send request",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "How big is your dog?",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Small, up to about 10 kg",
+							"value": "Small, up to about 10 kg"
+						},
+						{
+							"id": "o1",
+							"label": "Medium, about 10 to 25 kg",
+							"value": "Medium, about 10 to 25 kg"
+						},
+						{
+							"id": "o2",
+							"label": "Large, over about 25 kg",
+							"value": "Large, over about 25 kg"
+						},
+						{
+							"id": "o3",
+							"label": "Not sure",
+							"value": "Not sure"
+						}
+					],
+					"hint": "Choose one. Questions marked * need an answer."
+				},
+				{
+					"id": "item-2",
+					"label": "What needs doing?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Area",
+					"name": "area",
+					"type": "select",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Harbour Bay",
+							"value": "Harbour Bay"
+						},
+						{
+							"id": "o1",
+							"label": "Millbrook",
+							"value": "Millbrook"
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			]
+		},
+		"variants": {
+			"tone": "inverse",
+			"frame": "dogs"
+		},
+		"overrides": {
+			"object": {
+				"base": {
+					"var:objectScale": 80
+				}
+			}
+		}
+	},
+	"dogs-large": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Tell us about the job",
+			"headingLevel": "h1",
+			"lead": "A sentence on what happens once you have sent it.",
+			"endpoint": "https://forms.example.com/send",
+			"submitLabel": "Send request",
+			"fields": [
+				{
+					"id": "item-1",
+					"label": "How big is your dog?",
+					"name": "choice",
+					"type": "choice",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Small, up to about 10 kg",
+							"value": "Small, up to about 10 kg"
+						},
+						{
+							"id": "o1",
+							"label": "Medium, about 10 to 25 kg",
+							"value": "Medium, about 10 to 25 kg"
+						},
+						{
+							"id": "o2",
+							"label": "Large, over about 25 kg",
+							"value": "Large, over about 25 kg"
+						},
+						{
+							"id": "o3",
+							"label": "Not sure",
+							"value": "Not sure"
+						}
+					],
+					"hint": "Choose one. Questions marked * need an answer."
+				},
+				{
+					"id": "item-2",
+					"label": "What needs doing?",
+					"name": "message",
+					"type": "textarea",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-3",
+					"label": "Area",
+					"name": "area",
+					"type": "select",
+					"required": true,
+					"placeholder": "",
+					"options": [
+						{
+							"id": "o0",
+							"label": "Harbour Bay",
+							"value": "Harbour Bay"
+						},
+						{
+							"id": "o1",
+							"label": "Millbrook",
+							"value": "Millbrook"
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-5",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true,
+					"placeholder": ""
+				},
+				{
+					"id": "item-6",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": false,
+					"placeholder": "",
+					"hint": "Optional"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"frame": "dogs"
+		},
+		"overrides": {
+			"object": {
+				"base": {
+					"var:objectScale": 110
+				}
+			}
+		}
+	},
+	"plan-narrow": {
+		"variants": {
+			"frame": "plan"
+		},
+		"props": {
+			"heading": "Request a site visit",
+			"headingLevel": "h1",
+			"lead": "We’ll come and look at the garden with you, then quote for design and maintenance separately.",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "service",
+					"label": "What does the garden need?",
+					"name": "service",
+					"type": "choice",
+					"required": true,
+					"hint": "Choose one. Questions marked * need an answer.",
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "Garden design",
+							"value": "Garden design"
+						},
+						{
+							"id": "choice-2",
+							"label": "Patio, retaining wall or replacement paving",
+							"value": "Patio, wall or paving"
+						},
+						{
+							"id": "choice-3",
+							"label": "Lawn and planting",
+							"value": "Lawn and planting"
+						},
+						{
+							"id": "choice-4",
+							"label": "Regular maintenance",
+							"value": "Regular maintenance"
+						},
+						{
+							"id": "choice-5",
+							"label": "Seasonal clear-up",
+							"value": "Seasonal clear-up"
+						},
+						{
+							"id": "choice-6",
+							"label": "Not sure yet",
+							"value": "Not sure yet"
+						}
+					]
+				},
+				{
+					"id": "message",
+					"label": "What would you like done?",
+					"name": "message",
+					"type": "textarea",
+					"required": true
+				},
+				{
+					"id": "name",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "phone",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true
+				},
+				{
+					"id": "email",
+					"label": "Email",
+					"name": "email",
+					"type": "email"
+				}
+			]
+		},
+		"overrides": {
+			"object": {
+				"base": {
+					"var:planShare": 6
+				}
+			}
+		}
+	},
+	"plan-wide": {
+		"variants": {
+			"frame": "plan"
+		},
+		"props": {
+			"heading": "Request a site visit",
+			"headingLevel": "h1",
+			"lead": "We’ll come and look at the garden with you, then quote for design and maintenance separately.",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "service",
+					"label": "What does the garden need?",
+					"name": "service",
+					"type": "choice",
+					"required": true,
+					"hint": "Choose one. Questions marked * need an answer.",
+					"options": [
+						{
+							"id": "choice-1",
+							"label": "Garden design",
+							"value": "Garden design"
+						},
+						{
+							"id": "choice-2",
+							"label": "Patio, retaining wall or replacement paving",
+							"value": "Patio, wall or paving"
+						},
+						{
+							"id": "choice-3",
+							"label": "Lawn and planting",
+							"value": "Lawn and planting"
+						},
+						{
+							"id": "choice-4",
+							"label": "Regular maintenance",
+							"value": "Regular maintenance"
+						},
+						{
+							"id": "choice-5",
+							"label": "Seasonal clear-up",
+							"value": "Seasonal clear-up"
+						},
+						{
+							"id": "choice-6",
+							"label": "Not sure yet",
+							"value": "Not sure yet"
+						}
+					]
+				},
+				{
+					"id": "message",
+					"label": "What would you like done?",
+					"name": "message",
+					"type": "textarea",
+					"required": true
+				},
+				{
+					"id": "name",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": true
+				},
+				{
+					"id": "phone",
+					"label": "Phone",
+					"name": "phone",
+					"type": "tel",
+					"required": true
+				},
+				{
+					"id": "email",
+					"label": "Email",
+					"name": "email",
+					"type": "email"
+				}
+			]
+		},
+		"overrides": {
+			"object": {
+				"base": {
+					"var:planShare": 9
+				}
+			}
+		}
 	}
 }

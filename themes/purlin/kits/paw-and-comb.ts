@@ -490,11 +490,43 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
               detail('mail', 'Email', EMAIL, EMAIL_LINK)
             ]
           },
+            object: { frame: 'dogs' },
             form: {
-              eyebrow: '',
-              heading: 'Request an appointment',
-              lead: 'Not sure of the size or the groom? Choose “Not sure” and we will help. Questions marked * need an answer.',
               fields: [
+                {
+                  label: 'How big is your dog?',
+                  name: 'size',
+                  type: 'choice',
+                  required: true,
+                  options: choices('Small, up to about 10 kg', 'Medium, about 10 to 25 kg', 'Large, over about 25 kg', 'Not sure'),
+                  hint: 'A guess is fine. Questions marked * need an answer.'
+                },
+                {
+                  label: 'Coat and groom',
+                  name: 'service',
+                  type: 'select',
+                  required: true,
+                  placeholder: 'Choose one',
+                  options: choices('Bath and brush', 'Full groom, long coat', 'Full groom, short coat', 'De-shedding treatment', 'Nails and tidy-up', 'Package: Fresh-up', 'Package: Full groom', 'Package: Groom and de-shed', 'Not sure'),
+                  hint: ''
+                },
+                {
+                  label: 'Anything we should know',
+                  name: 'message',
+                  type: 'textarea',
+                  required: false,
+                  placeholder: '',
+                  hint: 'Your dog’s name, breed and coat. Please do not send health records here.'
+                },
+                {
+                  label: 'Preferred day',
+                  name: 'preferred-day',
+                  type: 'date',
+                  required: false,
+                  placeholder: '',
+                  minDate: 'today',
+                  hint: 'A request, not a confirmed time'
+                },
                 {
                   label: 'Your name',
                   name: 'name',
@@ -518,56 +550,13 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
                   required: false,
                   placeholder: '',
                   hint: 'Optional'
-                },
-                {
-                  label: 'Size',
-                  name: 'size',
-                  type: 'select',
-                  required: true,
-                  placeholder: 'Choose one',
-                  options: choices('Small, up to about 10 kg', 'Medium, about 10 to 25 kg', 'Large, over about 25 kg', 'Not sure'),
-                  hint: ''
-                },
-                {
-                  label: 'Coat and groom',
-                  name: 'service',
-                  type: 'select',
-                  required: true,
-                  placeholder: 'Choose one',
-                  options: choices('Bath and brush', 'Full groom, long coat', 'Full groom, short coat', 'De-shedding treatment', 'Nails and tidy-up', 'Package: Fresh-up', 'Package: Full groom', 'Package: Groom and de-shed', 'Not sure'),
-                  hint: ''
-                },
-                {
-                  label: 'Preferred day',
-                  name: 'preferred-day',
-                  type: 'date',
-                  required: false,
-                  placeholder: '',
-                  minDate: 'today',
-                  hint: 'A request, not a confirmed time'
-                },
-                {
-                  label: 'Anything we should know',
-                  name: 'message',
-                  type: 'textarea',
-                  required: false,
-                  placeholder: '',
-                  hint: 'Your dog’s name, breed and coat. Please do not send health records here.'
                 }
               ],
               submitLabel: 'Send request',
               endpoint: '',
               accessKey: ''
-            },
-            next: {
-              heading: 'From form to first groom',
-              steps: [
-                { icon: 'inbox', title: 'We read the request', description: 'We look at your dog’s size and coat and the groom you chose.' },
-                { icon: 'phone-call', title: 'We reply', description: 'We agree a time with you. The appointment is confirmed then.' },
-                { icon: 'dog', title: 'You bring your dog', description: 'Come to the salon at the agreed time.' }
-              ]
             }
-        }, 'salon')
+        })
       )
     ]
   },

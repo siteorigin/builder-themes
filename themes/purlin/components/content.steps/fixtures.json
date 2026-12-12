@@ -117,7 +117,7 @@
 		"overrides": {
 			"container": {
 				"base": {
-					"var:introShare": 3
+					"var:headingShare": 3
 				}
 			}
 		},
@@ -176,7 +176,7 @@
 		"overrides": {
 			"container": {
 				"base": {
-					"var:introShare": 6
+					"var:headingShare": 6
 				}
 			}
 		},

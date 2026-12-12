@@ -313,24 +313,19 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
               { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } }
             ]
           },
+          object: { frame: 'control' },
           form: {
-            eyebrow: '',
-            heading: 'Your request',
-            lead: 'If you do not know the system, choose “Not sure”. Questions marked * need an answer.',
             provider: 'endpoint',
             endpoint: '',
             accessKey: '',
             submitLabel: 'Send request',
             fields: [
-              { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-              { label: 'Phone', name: 'phone', type: 'tel', required: true, placeholder: '' },
-              { label: 'Email', name: 'email', type: 'email', required: false, placeholder: '' },
               {
                 label: 'What do you need?',
                 name: 'job',
-                type: 'select',
+                type: 'choice',
                 required: true,
-                placeholder: 'Choose one',
+                hint: 'Choose one. Questions marked * need an answer.',
                 options: [
                   { id: 'job-install', label: 'A new installation', value: 'installation' },
                   { id: 'job-repair', label: 'A repair', value: 'repair' },
@@ -367,24 +362,13 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
                 ],
                 hint: 'Somewhere else? Name the town in your notes.'
               },
-              { label: 'About the request', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'The make and age of the system if you know them, and what you would like done.' }
+              { label: 'About the request', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'The make and age of the system if you know them, and what you would like done.' },
+              { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+              { label: 'Phone', name: 'phone', type: 'tel', required: true, placeholder: '' },
+              { label: 'Email', name: 'email', type: 'email', required: false, placeholder: '' }
             ]
-          },
-          next: {
-            heading: 'How we handle a request',
-            steps: [
-              { icon: 'inbox', title: 'We read your request', description: 'We see whether it is an installation, a repair or a service visit.' },
-              { icon: 'phone-call', title: 'We get in touch', description: 'For a new system we arrange a survey; for a repair, a visit. A service visit is quoted for your system before we book it.' },
-              { icon: 'file-text', title: 'You get a written estimate', description: 'We set out the equipment, the work and the cost.' }
-            ]
-          },
-          image: sampleImage('northwind-visit'),
-          choices: [
-            { label: PHONE, note: 'Talk to us first', link: PHONE_LINK },
-            { label: 'Mon to Fri', note: '8:00 to 17:00', link: { type: 'none', target: '' } },
-            { label: 'Email', note: EMAIL, link: { type: 'email', target: EMAIL } }
-          ]
-        }, 'visit'),
+          }
+        }),
         b.place('faq.list', {
           eyebrow: 'Questions',
           heading: 'Before you ask us',

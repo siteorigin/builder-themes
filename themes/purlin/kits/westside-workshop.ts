@@ -394,7 +394,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
               { label: 'Email', name: 'email', type: 'email', required: false, placeholder: '', hint: 'Optional' }
             ]
           }
-        }, 'object'),
+        }),
         b.place(
             'faq.list',
             {

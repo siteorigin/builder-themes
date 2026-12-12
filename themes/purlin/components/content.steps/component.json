@@ -258,10 +258,10 @@
 				"rowGap"
 			],
 			"variables": {
-				"introShare": {
+				"headingShare": {
 					"css": "--steps-split",
 					"kind": "number",
-					"label": "Introduction width",
+					"label": "Heading width",
 					"description": "How many of twelve columns the introduction takes beside the steps, from desktop up, in the split layout. The steps start a column after it.",
 					"min": 3,
 					"max": 6,
@@ -383,7 +383,7 @@
 			"kind": "split",
 			"label": "Introduction and steps",
 			"part": "container",
-			"variable": "introShare",
+			"variable": "headingShare",
 			"between": [
 				"introColumn",
 				"listColumn"
