@@ -726,6 +726,18 @@
 		line-height: 1.18;
 	}
 
+	/* Beside a notebook page they are its contents: each on a rule, the date and the writer in the same hand. */
+	:where(.posts--notebook.posts--spread) .posts__card--index {
+		padding-block-end: var(--so-space-md);
+		border-block-end: 1px solid var(--so-color-sheet-rule, transparent);
+	}
+	:where(.posts--notebook.posts--spread .posts__card--index) .posts__meta {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		font-style: italic;
+		color: var(--so-color-brand);
+	}
+
 	/* At phone width the title is a fingertip tall however short it is (WCAG 2.5.5's 44 px). */
 	@media (max-width: 767.98px) {
 		:where(.posts__card) :global(a.posts__title) {

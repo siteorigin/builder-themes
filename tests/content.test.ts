@@ -82,7 +82,7 @@ describe("Foundation's content", () => {
       ['dining-dusk', 'Dining room at dusk', 'A long dark oak table under one wide glowing lamp, in a deep green room at dusk', 'CC0-1.0'],
       ['staircase', 'Staircase', 'A curved plaster staircase with pale oak treads beside an arched window', 'CC0-1.0'],
       ['shopfront', 'Shopfront', 'A dark green painted shopfront with an olive tree by its step, in low morning sun', 'CC0-1.0'],
-      ['practice', 'Practice', 'Two designers leaning over a floor plan and green cloth under a low lamp', 'CC0-1.0'],
+      ['lamp-on', 'Lamp left on', 'A small lamp left on beside an old green armchair, with a book face down on its arm and a mug on the floor', 'CC0-1.0'],
       ['door', 'Open door', 'A dark green front door standing ajar at dusk, warm light on the steps', 'CC0-1.0'],
       ['desk', 'Writing desk', 'An open notebook and a blue pen on a white desk by a window', 'CC0-1.0'],
       ['model', 'Card model', 'A hand setting a tiny stool into a card model of a kitchen, on the worktop of the same kitchen at full size', 'CC0-1.0'],

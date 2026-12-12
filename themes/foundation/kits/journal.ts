@@ -23,6 +23,12 @@ const WRITERS = [
   { name: 'Marcus Lee', asks: 'Did we measure with the stool pulled out?', does: 'Checks every measurement, price and date before a note goes out.', part: '100% 50%' }
 ];
 
+/** What each thing on the table is doing there, down the margin beside the picture of them. */
+const LEFT_OUT = ['The blue is the chair’s. There was not enough left for the cushion.', 'A chair we drew before we sat in one.', 'Three whites. By four o’clock two of them were gray.', 'The handle that hit the oven door.'];
+
+/** Where the index beside the newest note starts: eight of the grid's twelve columns and a gap along. */
+const UNDER_THE_INDEX = 'calc((100% + var(--so-space-xl)) * 8 / 12)';
+
 /** What a reader can put right. */
 const NOTES = ['Start with the chair, not the sofa', 'Three questions to ask before you plan a kitchen', 'Choosing a white that stays white', 'A reading corner in a square meter', 'Something else'];
 
@@ -63,6 +69,13 @@ const WRITTEN_ON = {
   }
 };
 
+/** The part of a sheet a form is written on: the margin's line runs down it, behind the questions and their answers. */
+const ANSWERED = {
+  base: { layout: 'stack', gap: tok('space.lg'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.2xl'), customCss: 'background-image: linear-gradient(color-mix(in srgb, var(--so-color-brand) 38%, transparent), color-mix(in srgb, var(--so-color-brand) 38%, transparent)); background-size: 2px 100%; background-position: 25% 0; background-repeat: no-repeat' },
+  tablet: { ...SLIM, marginInlineStart: tok('space.md'), paddingInlineEnd: tok('space.lg'), customCss: 'background-size: 0px 100%' },
+  phone: { ...SLIM, marginInlineStart: tok('space.sm'), paddingInlineEnd: tok('space.md'), customCss: 'background-size: 0px 100%' }
+};
+
 export const JOURNAL_KIT: SiteKit = siteKit(
   {
     id: 'journal',
@@ -86,25 +99,45 @@ export const JOURNAL_KIT: SiteKit = siteKit(
         // The way on from the four newest, for a reader who wants the rest.
         b.el('more-notes', 'div', { name: 'More notes', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.xl') } } }, [
           b.el('more-notes-row', 'div', { name: 'Row', styles: { base: { layout: 'row', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
-            b.link('all-notes', collectionLink('journal'), 'All notes', 'text', { icon: 'arrow-right', iconPosition: 'end', styles: { base: { minHeight: '44px' } } })
+            b.link('all-notes', collectionLink('journal'), 'All notes', 'text', { icon: 'arrow-right', iconPosition: 'end', styles: { base: { minHeight: '44px', marginInlineStart: UNDER_THE_INDEX }, tablet: { marginInlineStart: '0px' }, phone: { marginInlineStart: '0px' } } })
           ])
         ]),
-        // What was on the table when the notes were written, across the page, and the two ways to go on from it.
-        b.el('table', 'section', { name: 'On the table', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.2xl') } } }, [
-          b.el('table-inner', 'div', { name: 'Content', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, phone: { gap: tok('space.lg') } } }, [
-            b.text('table-heading', 'h2', 'Written at the table, not from the showroom', { name: 'Heading', styles: { base: { textStyle: tok('text.h1'), maxWidth: '18em', customCss: 'text-wrap: balance' } } }),
-            b.image('table-picture', sampleImage('on-the-table'), { name: 'Picture', styles: { base: { width: 'fill', aspectRatio: '3/1', objectFit: 'cover', radius: tok('radius.picture') }, tablet: { aspectRatio: '2/1' }, phone: { aspectRatio: '1/1' } } }),
-            b.el('table-words', 'div', { name: 'Words', styles: { base: { layout: 'row', wrap: true, align: 'baseline', justify: 'space-between', columnGap: tok('space.xl'), rowGap: tok('space.sm') } } }, [
+        // The next page of the notebook: what was on the table, each thing named in the margin beside the picture of it, then
+        // who writes, and the last line left for the reader's address.
+        b.el('table', 'section', { name: 'On the table', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.3xl') }, phone: { paddingInline: tok('space.sm'), paddingBlockStart: '0px', paddingBlockEnd: tok('space.2xl') } } }, [
+          b.el('table-sheet', 'div', { name: 'Sheet', styles: { base: SHEET } }, [
+            row(b, 'table-opening', 'Opening', [], [
+              b.text('table-heading', 'h2', 'Written at the table, not from the showroom', { name: 'Heading', styles: { base: { textStyle: tok('text.h1'), maxWidth: '14em', customCss: 'text-wrap: balance' } } })
+            ], { start: 'space.2xl', end: 'space.lg' }),
+            row(b, 'lying-there', 'What was lying there', [
+              b.el('left-out', 'div', { name: 'Notes', styles: { base: { layout: 'stack', gap: tok('space.md'), justify: 'space-between', paddingInlineEnd: tok('space.md'), paddingBlock: tok('space.sm'), customCss: 'flex: 1 1 auto' }, tablet: { paddingBlock: '0px' }, phone: { paddingBlock: '0px' } } }, LEFT_OUT.map((words, n) =>
+                b.text(`left-out-${n + 1}`, 'p', words, { name: 'Note', styles: { base: { ...BY_HAND, customCss: 'font-style: italic; font-weight: 400; font-size: 1.3125rem; line-height: 1.35; text-wrap: balance' } } })
+              ))
+            ], [
+              b.image('table-picture', sampleImage('on-the-table'), { name: 'Picture', styles: { base: { aspectRatio: '16/9', objectFit: 'cover', objectPosition: '50% 60%', radius: tok('radius.picture'), width: 'auto', customCss: 'width: calc(100% + 4.5rem); max-width: none; margin-inline-start: -3.25rem; rotate: -0.9deg' }, tablet: { customCss: 'width: calc(100% + 2rem); max-width: none; margin-inline-start: -1.5rem; rotate: -0.9deg' }, phone: { aspectRatio: '5/4', customCss: 'width: calc(100% + 1.25rem); max-width: none; margin-inline-start: -1.25rem; rotate: -0.9deg' } } })
+            ], { start: 'space.md', end: 'space.lg' }, true),
+            row(b, 'who-writes', 'Who writes', [], [
               b.text('table-text', 'p', 'What was lying there when the last four notes were written. The people who design the rooms write them: what worked, what we changed and what we would do differently next time.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em' } } }),
               b.link('table-about', pageLink('about'), 'About us', 'text', { icon: 'arrow-right', iconPosition: 'end', styles: { base: { minHeight: '44px' } } })
+            ], { start: 'space.md', end: 'space.xl' }),
+            row(b, 'next-note', 'The next note', [], [
+              b.text('next-title', 'h2', 'A new note, now and then', { name: 'Heading', styles: { base: { textStyle: tok('text.h2') } } }),
+              b.text('next-text', 'p', 'We write when a project teaches us something. No spam, and you can leave at any time.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em' } } })
+            ], { start: 'space.lg', end: 'space.sm' }),
+            // Not connected to any form service until the author connects it.
+            b.el('your-address', 'div', { name: 'Your address', styles: ANSWERED }, [
+              b.place('block.signup', {
+                eyebrow: '',
+                heading: '',
+                lead: '',
+                fields: [{ label: 'Where shall we send it?', name: 'email', type: 'email', required: true, placeholder: '' }],
+                submitLabel: 'Send me the next one',
+                endpoint: '',
+                accessKey: ''
+              }, { overrides: { ...WRITTEN_ON, oneRow: { base: { border: '0px solid transparent', radius: '0px', background: 'transparent', paddingBlock: '0px', paddingInline: '0px', columnGap: tok('space.md') } } } })
             ])
           ])
-        ]),
-        // Not connected to any form service until the author connects it. It tears off the foot of the page.
-        b.place('layout.section', {}, {
-          slots: { content: [b.place('block.signup', { headingLevel: 'h2', heading: 'A new note, now and then', lead: 'We write when a project teaches us something. No spam, and you can leave at any time.', endpoint: '', accessKey: '' }, { overrides: OPEN_FORM })] },
-          overrides: { root: { base: { paddingBlock: tok('space.2xl'), borderBlockStart: '2px dashed color-mix(in srgb, var(--so-color-brand) 38%, transparent)' } } }
-        })
+        ])
       ]),
       // A publication's About: what it is for and who writes it, with no pictures of rooms to sell.
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Who writes {siteName}.' }, (b) => [
@@ -161,11 +194,7 @@ export const JOURNAL_KIT: SiteKit = siteKit(
             ], { start: 'space.md', end: 'space.lg' }, true),
             b.el('yours', 'div', {
               name: 'Your correction',
-              styles: {
-                base: { layout: 'stack', gap: tok('space.lg'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.2xl'), customCss: 'background-image: linear-gradient(color-mix(in srgb, var(--so-color-brand) 38%, transparent), color-mix(in srgb, var(--so-color-brand) 38%, transparent)); background-size: 2px 100%; background-position: 25% 0; background-repeat: no-repeat' },
-                tablet: { ...SLIM, marginInlineStart: tok('space.md'), paddingInlineEnd: tok('space.lg'), customCss: 'background-size: 0px 100%' },
-                phone: { ...SLIM, marginInlineStart: tok('space.sm'), paddingInlineEnd: tok('space.md'), customCss: 'background-size: 0px 100%' }
-              }
+              styles: ANSWERED
             }, [
               b.place('block.signup', {
                 eyebrow: '',

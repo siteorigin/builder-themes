@@ -69,6 +69,65 @@ const ACROSS: ResponsiveStyles['base'] = { width: 'fill', maxWidth: 'calc(var(--
 const SAME_SPOT: ResponsiveStyles['base'] = { width: 'fill', aspectRatio: '6/5', objectFit: 'cover', objectPosition: '50% 72%', radius: '0px' };
 const SAME_SPOT_NARROW: ResponsiveStyles['base'] = { aspectRatio: '4/7', objectPosition: '34% 50%' };
 
+/** What is asked before anything is drawn, each with a room that answers it and how much of the row it takes. */
+const QUESTIONS: { id: string; name: string; asks: string; answer: string; room: string; roomFirst?: boolean; columns: string; shape: ResponsiveStyles }[] = [
+  {
+    id: 'waking', name: 'Waking', asks: 'What wakes you up?', room: 'bedroom', columns: 'minmax(0, 8fr) minmax(0, 4fr)',
+    answer: 'If it is the sun, we turn the bed to the wall it reaches at seven. If it is the garbage truck, we move the room.',
+    shape: { base: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', objectPosition: '30% 40%', radius: '0px' }, phone: { aspectRatio: '4/3' } }
+  },
+  {
+    id: 'cooking', name: 'Cooking', asks: 'Do you ever chop in your own shadow?', room: 'kitchen', roomFirst: true, columns: 'minmax(0, 5fr) minmax(0, 7fr)',
+    answer: 'Then the worktop goes where the daylight lands, and for the evening the lamp hangs in front of you, never behind.',
+    shape: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover', radius: '0px' }, phone: { aspectRatio: '4/3', customCss: 'order: 1' } }
+  },
+  {
+    id: 'ending', name: 'Last light', asks: 'Which light do you leave on?', room: 'lamp-on', columns: 'minmax(0, 9fr) minmax(0, 3fr)',
+    answer: 'We choose that lamp first, and let the corners go.',
+    shape: { base: { width: 'fill', aspectRatio: '3/4', objectFit: 'cover', radius: '0px' }, phone: { aspectRatio: '4/3' } }
+  }
+];
+/** The picture before the words, or after them. */
+const put = (roomFirst: boolean | undefined, [words, room]: string[]) => (roomFirst ? [room, words] : [words, room]);
+
+/**
+ * The grounds of one day, morning to night, each mixed from the look's own two ends so the page darkens in every look,
+ * with the ink that reads on it. `sinks` runs a ground down into the next one behind the picture, never behind words.
+ */
+const GROUND = {
+  seven: 'color-mix(in srgb, var(--so-color-on-inverse) 45%, white)',
+  noon: 'color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-accent))',
+  dusk: 'color-mix(in srgb, var(--so-color-inverse) 80%, var(--so-color-brand))',
+  dark: 'var(--so-color-inverse)'
+};
+const sinking = (from: string, to: string, start: string) => `background-image: linear-gradient(to bottom, ${from} ${start}, ${to})`;
+const NIGHTFALL: { id: string; name: string; title: string; text: string; picture: string; ground: string; ink: string; sinks?: string; reach: ResponsiveStyles }[] = [
+  {
+    id: 'seven', name: 'Seven in the morning', title: 'A day at Ashford', picture: 'staircase', ink: 'color.inverse',
+    text: 'At seven the sun comes in over the garden. The stair is plastered as one curve, so the light follows it up.',
+    ground: GROUND.seven, sinks: sinking(GROUND.seven, GROUND.noon, '40%'),
+    reach: { base: { width: 'fill', aspectRatio: '2/1', objectFit: 'cover', objectPosition: '50% 60%', radius: '0px' }, phone: { aspectRatio: '1/1' } }
+  },
+  {
+    id: 'noon', name: 'Midday', title: 'A bench for the hard light', picture: 'midday', ink: 'color.inverse',
+    text: 'At noon the sun comes straight down and nobody wants to face it. So the seat runs along the wall beneath the window, and the bright patch is left on the floor.',
+    ground: GROUND.noon, sinks: sinking(GROUND.noon, GROUND.dusk, '40%'),
+    reach: { base: { width: '72%', aspectRatio: '3/2', objectFit: 'cover', radius: '0px' }, phone: { width: '86%' } }
+  },
+  {
+    id: 'dusk', name: 'Dusk', title: 'The hall light goes on first', picture: 'door', ink: 'color.on-inverse',
+    text: 'It is on a timer, ten minutes before the family gets home. You see the step before you see the door.',
+    ground: GROUND.dusk, sinks: sinking(GROUND.dusk, GROUND.dark, '25%'),
+    reach: { base: { width: '48%', aspectRatio: '1/1', objectFit: 'cover', objectPosition: '24% 50%', radius: '0px' }, phone: { width: '72%' } }
+  },
+  {
+    id: 'dark', name: 'After dark', title: 'After dark, one lamp', picture: 'dining-dusk', ink: 'color.on-inverse',
+    text: 'It hangs low enough to light the faces round the table, and nothing past the chairs. We left the walls in shadow on purpose.',
+    ground: GROUND.dark, 
+    reach: { base: { width: '32%', aspectRatio: '4/5', objectFit: 'cover', objectPosition: '50% 50%', radius: '0px' }, phone: { width: '60%' } }
+  }
+];
+
 const lit = (b: ContentBuilder, id: string) => {
   (b.nodes[id] as InstanceNode).itemOverrides = {
     card: hourStyles(([ground, ink]) => ({ base: { background: ground, color: tok(ink) } })),
@@ -108,27 +167,21 @@ export const STUDIO_KIT: SiteKit = siteKit(
             ])
           ])
         ]),
-        b.place('media.gallery', {
-          eyebrow: '',
-          heading: 'Other houses, other hours',
-          lead: '',
-          images: [
-            { image: sampleImage('bedroom'), caption: 'Seven in the morning. The bed faces east, and the wall lamp leaves the table clear for a book.', action: 'image' },
-            { image: sampleImage('kitchen'), caption: 'Noon. The worktop sits where the daylight lands, so nobody chops in their own shadow.', action: 'image' },
-            { image: sampleImage('dining'), caption: 'Three o’clock. The long table stands by the tall window, so lunch can run on.', action: 'image' }
-          ]
-        }),
-        b.place('tabs.showcase', {
-          eyebrow: '',
-          heading: 'Three things settled before anything is drawn',
-          lead: '',
-          tabIcons: false,
-          tabs: [
-            { label: 'Light', heading: 'Where the day comes in', copy: 'We sit in the empty room at the hour you will use it, and mark where the light falls and where it leaves. The plan starts from those marks.', actionLabel: 'How we read a room', actionLink: pageLink('process'), image: sampleImage('staircase') },
-            { label: 'Touch', heading: 'What the hand finds first', copy: 'Walnut, oak and forest wool for a house in Millbrook, laid side by side on the table before anything is ordered.', actionLabel: 'How we test materials', actionLink: pageLink('process'), image: sampleImage('samples') },
-            { label: 'Dark', heading: 'What is left at night', copy: 'Every room has an evening. We choose one lamp for it and let the corners go.', actionLabel: 'How we finish one', actionLink: pageLink('process'), image: sampleImage('practice') }
-          ]
-        }, { variant: { tone: 'muted' } }),
+        // What the studio asks first, as large as the opening, and beside each a room that answers it.
+        b.el('asked-first', 'section', { name: 'Asked first', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.xl') } } }, [
+          b.el('asked-first-inner', 'div', { name: 'Content', styles: { base: { layout: 'stack', gap: 'clamp(3.5rem, 7vw, 7rem)', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, phone: { gap: tok('space.2xl') } } }, [
+            ...QUESTIONS.map((q) => b.el(q.id, 'div', { name: q.name, styles: { base: { layout: 'grid', gridTemplate: q.columns, columnGap: tok('space.2xl'), align: 'end' }, tablet: { columnGap: tok('space.lg') }, phone: { layout: 'stack', gap: tok('space.md'), align: 'stretch' } } }, [
+              ...put(q.roomFirst, [
+                b.el(`${q.id}-words`, 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.md'), minWidth: '0px' }, phone: { gap: tok('space.sm') } } }, [
+                  b.text(`${q.id}-question`, 'h2', q.asks, { name: 'Question', styles: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' } } }),
+                  b.text(`${q.id}-answer`, 'p', q.answer, { name: 'Answer', styles: { base: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: '28em', customCss: 'text-wrap: pretty' } } })
+                ]),
+                b.image(`${q.id}-room`, sampleImage(q.room), { name: 'The room that answers it', styles: q.shape })
+              ])
+            ])),
+            b.link('how-we-ask', pageLink('process'), 'How we read a room', 'text', { icon: 'arrow-right', iconPosition: 'end', name: 'To the process', styles: { base: { minHeight: '44px', customCss: 'align-self: flex-start' } } })
+          ])
+        ]),
         b.place('cta.banner', {
           eyebrow: '',
           heading: 'Which hour is yours?',
@@ -139,35 +192,22 @@ export const STUDIO_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'start' } })
       ]),
       kitPage({ key: 'work', title: 'Work', route: '/work/', description: 'One house by {siteName}, from first light to after dark.' }, (b) => [
-        // One house told through a day: the stair at seven, then a room at noon and the front door at dusk.
-        b.place('media.carousel', {
-          eyebrow: '',
-          heading: 'Ashford, from first light',
-          headingLevel: 'h1',
-          lead: '',
-          slides: [
-            { image: sampleImage('staircase'), caption: 'Seven in the morning. The stair is plastered as one curve, so the light follows it up.' }
-          ]
-        }, { variant: { layout: 'one-column' }, overrides: { root: { base: { paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.2xl') } }, container: { base: { gap: tok('space.xl') } }, heading: { base: { textStyle: tok('text.h1') } }, image: { base: { aspectRatio: '2/1' }, phone: { aspectRatio: '4/3' } } } }),
-        b.place('features.alternating', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
-          items: [
-            { image: sampleImage('midday'), eyebrow: 'Midday', title: 'A bench for the hard light', text: 'At noon the sun comes straight down and nobody wants to face it. So the seat runs along the wall beneath the window, and the bright patch is left on the floor.', linkLabel: '', link: { type: 'none', target: '' } },
-            { image: sampleImage('door'), side: 'start', eyebrow: 'Dusk', title: 'The hall light goes on first', text: 'It is on a timer, ten minutes before the family gets home. You see the step before you see the door.', linkLabel: '', link: { type: 'none', target: '' } }
-          ]
-        }, { variant: { tone: 'muted' } }),
-        // The day ends in the dining room, after dark.
-        b.place('hero.screenshot', {
-          eyebrow: '',
-          heading: 'After dark, one lamp',
-          headingLevel: 'h2',
-          lead: 'It hangs low enough to light the faces round the table, and nothing past the chairs. We left the walls in shadow on purpose.',
-          image: sampleImage('dining-dusk'),
-          caption: ''
-        }, { variant: { frame: 'plain' }, overrides: { heading: { base: { textStyle: tok('text.h2') } }, container: { base: { rowGap: tok('space.xl') } }, media: { base: { aspectRatio: '2/1' }, phone: { aspectRatio: '4/3' } } } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Show us your room', lead: 'Tell us where it is and when you use it. We reply within two working days.', primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start', tone: 'muted' }, overrides: OPEN_INVITATION })
+        // One house through a day, and the page goes dark as it does: each ground sinks into the next behind a picture, and
+        // the pictures draw in as the light's reach does, from the width of the window to the circle of one lamp.
+        ...NIGHTFALL.map((hour) => b.el(hour.id, 'section', { name: hour.name, styles: { base: { layout: 'stack', align: 'center', gap: tok('space.2xl'), paddingBlockStart: tok('space.3xl'), color: tok(hour.ink), background: hour.ground }, phone: { gap: tok('space.xl'), paddingBlockStart: tok('space.2xl') } } }, [
+          b.el(`${hour.id}-words`, 'div', { name: 'Words', styles: { base: { ...ACROSS, layout: 'stack', align: 'center', gap: tok('space.md'), customCss: 'text-align: center' } } }, [
+            b.text(`${hour.id}-title`, hour.id === 'seven' ? 'h1' : 'h2', hour.title, { name: 'Heading', styles: { base: { textStyle: tok(hour.id === 'seven' ? 'text.display' : 'text.h1'), color: tok(hour.ink), maxWidth: '16em', customCss: 'text-wrap: balance' } } }),
+            b.text(`${hour.id}-text`, 'p', hour.text, { name: 'Text', styles: { base: { textStyle: tok('text.lead'), color: tok(hour.ink), maxWidth: '34em', customCss: 'text-wrap: pretty' } } })
+          ]),
+          b.el(`${hour.id}-falls`, 'div', { name: 'Behind the picture', styles: { base: { layout: 'stack', align: 'center', gap: '0px', width: 'fill', ...(hour.sinks ? { customCss: hour.sinks } : {}) } } }, [
+            b.image(`${hour.id}-picture`, sampleImage(hour.picture), { name: 'Picture', styles: hour.reach })
+          ])
+        ])),
+        b.el('invitation', 'section', { name: 'Invitation', styles: { base: { layout: 'stack', align: 'center', gap: tok('space.md'), paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.inverse'), color: tok('color.on-inverse'), customCss: 'text-align: center' } } }, [
+          b.text('invitation-title', 'h2', 'Show us your room', { name: 'Heading', styles: { base: { textStyle: tok('text.h2'), color: tok('color.on-inverse') } } }),
+          b.text('invitation-text', 'p', 'Tell us where it is and when you use it. We reply within two working days.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), color: tok('color.on-inverse'), maxWidth: '30em', paddingBlockEnd: tok('space.sm') } } }),
+          b.link('invitation-button', pageLink('contact'), 'Start a project', 'light', { name: 'Button', styles: { base: { background: tok('color.on-inverse'), color: tok('color.inverse') } } })
+        ])
       ]),
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How {siteName} takes a project from the first conversation to handover.' }, (b) => [
         // One room, one day: four strips of the same photograph from first light to after dark, edge to edge, and each
