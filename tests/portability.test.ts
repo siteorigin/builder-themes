@@ -13,11 +13,15 @@ import { componentOf } from './helpers/contract';
 /** Every class any theme's base stylesheet names: a component relying on one outside the core would break elsewhere. */
 const themeClasses = new Set(THEMES.flatMap((t) => [...classesIn(t.baseCss)]));
 
+/** What Foundation sets round its pictures, beyond the core tokens. */
+const SURROUND = ['color.mat', 'color.mat-soft', 'color.mat-strong', 'border.mat', 'space.mat', 'radius.frame', 'radius.picture', 'shadow.frame', 'space.hero', 'ratio.hero'];
+
 describe('the theme contract', () => {
-  it('is taken from Foundation: its tokens are the core tokens, its own Heading 4 and its secondary button, and its stylesheet styles every core class', () => {
+  it('is taken from Foundation: its tokens are the core tokens, its own Heading 4, secondary button and picture surrounds, and its stylesheet styles every core class', () => {
     // Heading 4 styles subheadings inside Foundation's own rich text, and the secondary button's colours and edge style
-    // its own .so-btn--secondary, which no component reads: a theme need not define them.
-    expect(FOUNDATION_TOKENS.map((t) => t.id).sort()).toEqual([...CORE_TOKEN_IDS, 'text.h4', 'color.button-secondary', 'color.button-secondary-edge', 'space.button-secondary-edge'].sort());
+    // its own .so-btn--secondary, which no component reads: a theme need not define them. Its components read the
+    // surround of a picture, the picture's corners and shadow and an opening's room only with a fallback.
+    expect(FOUNDATION_TOKENS.map((t) => t.id).sort()).toEqual([...CORE_TOKEN_IDS, 'text.h4', 'color.button-secondary', 'color.button-secondary-edge', 'space.button-secondary-edge', ...SURROUND].sort());
     const styled = classesIn(FOUNDATION_BASE_CSS);
     expect(CORE_CLASSES.filter((c) => !styled.has(c))).toEqual([]);
     expect(new Set(CORE_CLASSES).size).toBe(CORE_CLASSES.length);
