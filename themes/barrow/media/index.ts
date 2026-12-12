@@ -26,7 +26,7 @@ export const BARROW_MEDIA: PackMediaSource[] = [
   photo("ember-story", "ember-story.jpg", "Roastery bench", "Jute sacks of green coffee, a steel scoop and a small roaster on a wooden bench"),
   photo("alder-tee", "alder-tee.jpg", "Heavyweight tee", "A plain heavyweight off-white cotton t-shirt, laid flat on a neutral ground"),
   photo("alder-tote", "alder-tote.jpg", "Canvas tote", "A natural canvas tote bag with two tan leather handles, standing upright"),
-  photo("alder-scarf", "alder-scarf.jpg", "Lambswool scarf", "A rust-coloured lambswool scarf, loosely folded on a neutral ground"),
+  photo("alder-scarf", "alder-scarf.jpg", "Lambswool scarf", "A rust-coloured lambswool scarf, looped with its fringed ends hanging, on a neutral ground"),
   photo("alder-beanie", "alder-beanie.jpg", "Ribbed beanie", "A charcoal ribbed wool beanie with a folded cuff on a neutral ground"),
   photo("alder-belt", "alder-belt.jpg", "Leather belt", "A brown leather belt coiled beside its plain brushed-metal buckle"),
   photo("alder-fabric", "alder-fabric.jpg", "Alder fabrics", "Close view of olive herringbone cotton twill beside oat merino knit"),

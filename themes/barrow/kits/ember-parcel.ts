@@ -63,14 +63,14 @@ export const EMBER_PARCEL_SHOP = {
     { handle: 'brewing-gear', title: 'Brewing gear', description: 'A pour-over dripper, a hand grinder and a stoneware mug.', image: img('ember-dripper', 'A white ceramic pour-over dripper on a glass server'), products: ['ceramic-dripper', 'stoneware-mug', 'hand-grinder'] }
   ],
   products: [
-    { handle: 'ridge-washed', title: 'Ridge, washed', vendor: 'Ember Parcel', price: '16.00', description: 'A light-roasted washed coffee from Ethiopia, bright and tea-like.\n\nRoast date is printed on every bag. Best brewed as a filter coffee.', images: [img('ember-ridge', 'A kraft coffee bag with a mountain and sun on its label'), img('ember-hero', 'Coffee dripping from a ceramic dripper into a glass server')], options: [SIZE, GRIND] },
+    { handle: 'ridge-washed', title: 'Ridge, washed', vendor: 'Ember Parcel', price: '16.00', description: 'A light-roasted washed coffee from Ethiopia, bright and tea-like.\n\nRoast date is printed on every bag. Best brewed as a filter coffee.', images: [img('ember-ridge', 'A kraft coffee bag with a mountain and sun on its label')], options: [SIZE, GRIND] },
     { handle: 'lantern-honey', title: 'Lantern, honey process', vendor: 'Ember Parcel', price: '15.00', description: 'A medium-roasted honey-processed coffee from Colombia. Sweet, round and easy to like.\n\nRoast date is printed on every bag.', images: [img('ember-lantern', 'A terracotta coffee bag with a rising sun on its label'), img('ember-farm', 'Sloping shaded coffee terraces with green hills and low cloud')], options: [SIZE, GRIND] },
     { handle: 'harbour-natural', title: 'Harbour, natural', vendor: 'Ember Parcel', price: '14.00', description: 'A medium-dark natural-process coffee from Brazil. Chocolatey and low in acidity, good for espresso and for milk.', images: [img('ember-harbour', 'A sage-green coffee bag with waves on its label')], options: [SIZE, GRIND] },
     { handle: 'house-espresso', title: 'House espresso', vendor: 'Ember Parcel', price: '14.00', description: 'Our everyday espresso blend, roasted medium-dark. Balanced, sweet and forgiving.', images: [img('ember-espresso', 'A cream coffee bag with a cup on its label')], options: [SIZE, GRIND] },
     { handle: 'house-filter', title: 'House filter', vendor: 'Ember Parcel', price: '13.00', description: 'Our everyday filter blend, roasted light to medium. Clean and fruity.', images: [img('ember-filter', 'An oat-coloured coffee bag with a filter cone on its label')], options: [SIZE, GRIND] },
     { handle: 'night-decaf', title: 'Night, decaf', vendor: 'Ember Parcel', price: '15.00', description: 'A dark-roasted decaffeinated coffee for the evening. Dark chocolate and cherry.', available: false, images: [img('ember-night', 'A charcoal coffee bag with a crescent moon on its label')], options: [SIZE, GRIND] },
     { handle: 'ceramic-dripper', title: 'Ceramic dripper', vendor: 'Ember Parcel', price: '38.00', description: 'A white ceramic pour-over dripper with a single large hole, for papers sold in any shop.', images: [img('ember-dripper', 'A white ceramic pour-over dripper on a glass server')] },
-    { handle: 'stoneware-mug', title: 'Stoneware mug', vendor: 'Ember Parcel', price: '24.00', description: 'A speckled stoneware mug in sand, 300 ml.', images: [img('ember-mug', 'A speckled stoneware mug with a matt sand glaze')] },
+    { handle: 'stoneware-mug', title: 'Stoneware mug', vendor: 'Ember Parcel', price: '24.00', description: 'A speckled stoneware mug in sand, 300\u00a0ml.', images: [img('ember-mug', 'A speckled stoneware mug with a matt sand glaze')] },
     { handle: 'hand-grinder', title: 'Hand grinder', vendor: 'Ember Parcel', price: '79.00', description: 'A compact hand grinder in brushed steel and walnut, with adjustable burrs, for filter and espresso.', images: [img('ember-grinder', 'A compact hand coffee grinder in brushed steel and walnut')] }
   ]
 };
@@ -82,7 +82,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
     description: 'A coffee roaster’s online shop: origin, process, roast and grind by brew method on every bag, brewing gear, a brew ratios page, and brew guides and producer stories as blogs, for a connected Shopify store.',
     siteTypes: ['shop', 'business'],
     tags: ['coffee', 'coffee roaster', 'specialty coffee', 'food and drink', 'packaged goods', 'brewing', 'online store', 'ecommerce', 'shopify'],
-    siteDescription: '{siteName}: small-batch coffee, roasted to order and named for where it grew.',
+    siteDescription: '{siteName}: small-batch coffee, roasted to order, with its origin on every page.',
     variation: 'bright-goods',
     shopSamples: EMBER_PARCEL_SHOP,
     pages: [
@@ -104,8 +104,8 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
           heading: 'How do you brew?',
           lead: '',
           items: [
-            { icon: 'coffee', image: sampleImage('ember-dripper', 'A white ceramic pour-over dripper on a glass server'), title: 'Pour-over and filter', description: 'The single origins, roasted to show where they grew.', linkLabel: 'Single origins', link: collectionRoute('single-origin') },
-            { icon: 'flame', image: sampleImage('ember-pull', 'Two streams of espresso falling into a speckled stoneware cup'), title: 'Espresso and moka pot', description: 'The house blends, roasted for the machine and for milk.', linkLabel: 'Blends and decaf', link: collectionRoute('blends-and-decaf') },
+            { icon: 'coffee', image: sampleImage('ember-dripper', 'A white ceramic pour-over dripper on a glass server'), title: 'Pour-over and filter', description: 'Single origins such as Ridge and Lantern, roasted to show where they grew.', linkLabel: 'Single origins', link: collectionRoute('single-origin') },
+            { icon: 'flame', image: sampleImage('ember-pull', 'Two streams of espresso falling into a speckled stoneware cup'), title: 'Espresso and moka pot', description: 'House espresso, roasted for the machine and for milk.', linkLabel: 'Blends and decaf', link: collectionRoute('blends-and-decaf') },
             { icon: 'timer', image: sampleImage('ember-grinder-wide', 'A compact hand coffee grinder in brushed steel and walnut'), title: 'What to brew it with', description: 'A dripper, a hand grinder and a mug worth having on the counter.', linkLabel: 'Brewing gear', link: collectionRoute('brewing-gear') }
           ]
         }, { variant: { cards: 'pictures' } }),
@@ -160,7 +160,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Espresso: one recipe, repeated',
           headingLevel: 'h2',
-          lead: '18 g in, 36 g out, in 25 to 30 seconds. Then change only the grind.',
+          lead: '18\u00a0g in, 36\u00a0g out, in 25 to 30 seconds. Then change only the grind.',
           primaryLabel: 'Shop blends',
           primaryLink: collectionRoute('blends-and-decaf'),
           secondaryLabel: '',
@@ -172,7 +172,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
           heading: 'A pour-over, step by step',
           lead: '',
           steps: [
-            { icon: 'scale', title: 'Weigh', description: '20 g of coffee, ground medium, and 320 g of water.' },
+            { icon: 'scale', title: 'Weigh', description: '20\u00a0g of coffee, ground medium, and 320\u00a0g of water.' },
             { icon: 'droplet', title: 'Bloom', description: 'Wet the grounds with twice their weight in water and wait 30 seconds.' },
             { icon: 'timer', title: 'Pour', description: 'Add the rest in slow circles, finishing at about three minutes.' },
             { icon: 'coffee', title: 'Drink', description: 'Swirl the server and taste.' }
@@ -297,10 +297,10 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
           care: 'Rinse after each use. Safe in the dishwasher.'
         },
         'stoneware-mug': {
-          note: 'Holds 300 ml.',
+          note: 'Holds 300\u00a0ml.',
           facts: [
             { label: 'Material', value: 'Stoneware with a matt sand glaze' },
-            { label: 'Holds', value: '300 ml' }
+            { label: 'Holds', value: '300\u00a0ml' }
           ],
           care: 'Hand wash, or use the dishwasher.'
         },
@@ -348,7 +348,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             authors: [{ credit: 'Ember Parcel' }],
             excerpt: 'Twenty grams, three hundred and twenty of water and about three minutes.',
             featuredImage: sampleRef('ember-hero'),
-            body: ['A pour-over is the simplest way to taste a coffee clearly.', '## You will need', 'A dripper, a paper filter, a scale, a kettle and 20 g of coffee, ground medium.', '## Brew', 'Rinse the paper, add the coffee, bloom with 40 g of water for 30 seconds, then pour to 320 g in slow circles. It should finish around three minutes.', 'The [ceramic dripper and hand grinder](/collections/brewing-gear/) are in Brewing gear; for a first pour-over, try a [single origin](/collections/single-origin/).'].join('\n\n')
+            body: ['A pour-over is the simplest way to taste a coffee clearly.', '## You will need', 'A dripper, a paper filter, a scale, a kettle and 20\u00a0g of coffee, ground medium.', '## Brew', 'Rinse the paper, add the coffee, bloom with 40\u00a0g of water for 30 seconds, then pour to 320\u00a0g in slow circles. It should finish around three minutes.', 'The [ceramic dripper and hand grinder](/collections/brewing-gear/) are in Brewing gear; for a first pour-over, try a [single origin](/collections/single-origin/).'].join('\n\n')
           },
           {
             title: 'Brewing espresso at home',
@@ -357,7 +357,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             authors: [{ credit: 'Ember Parcel' }],
             excerpt: 'Weigh the dose, weigh the shot and change only the grind.',
             featuredImage: sampleRef('ember-pull'),
-            body: ['A good home espresso comes from repeating one recipe.', '## Start with', '18 g of ground coffee in, 36 g of espresso out, in 25 to 30 seconds.', '## Then adjust', 'If it runs fast and tastes sharp, grind finer. If it runs slowly and tastes bitter, grind coarser. Change one thing at a time.', 'The [house espresso](/collections/blends-and-decaf/) is roasted for this recipe.'].join('\n\n')
+            body: ['A good home espresso comes from repeating one recipe.', '## Start with', '18\u00a0g of ground coffee in, 36\u00a0g of espresso out, in 25 to 30 seconds.', '## Then adjust', 'If it runs fast and tastes sharp, grind finer. If it runs slowly and tastes bitter, grind coarser. Change one thing at a time.', 'The [house espresso](/collections/blends-and-decaf/) is roasted for this recipe.'].join('\n\n')
           },
           {
             title: 'Choosing a grind',
@@ -413,7 +413,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
       ], { surface: 'campaign' }),
     footer: (b) =>
       shopFooter(b, {
-        tagline: 'Small-batch coffee, roasted to order and named for where it grew.',
+        tagline: 'Small-batch coffee, roasted to order, with its origin on every page.',
         shop: [
           { label: 'All products', link: SHOP_LINK },
           { label: 'Single origin', link: collectionRoute('single-origin') },

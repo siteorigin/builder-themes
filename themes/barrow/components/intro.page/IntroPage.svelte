@@ -414,6 +414,30 @@
 			mask-image: linear-gradient(to left, black 62%, transparent);
 		}
 	}
+	/* On a phone the words would cover most of the picture, so it stands whole above them, on the band's dark ground. */
+	@media (max-width: 767.98px) {
+		.intro:where(.intro--layout-cover.intro--pictured) {
+			min-height: 0;
+			padding-block-start: 0;
+		}
+		.intro__inner:where(.intro--layout-cover.intro--pictured *) {
+			display: flex;
+			flex-direction: column;
+			gap: var(--so-space-lg);
+		}
+		.intro__figure:where(.intro--layout-cover *) {
+			position: relative;
+			inset: auto;
+			z-index: auto;
+			order: -1;
+			margin-inline: calc(-1 * var(--so-container-gutter));
+			aspect-ratio: 4 / 3;
+		}
+		.intro__figure:where(.intro--layout-cover *)::after,
+		.intro__content:where(.intro--layout-cover.intro--pictured *)::before {
+			content: none;
+		}
+	}
 	:where(.intro--layout-cover) :is(.intro__eyebrow, .intro__lead, .intro__crumb-link, .intro__crumb-sep) {
 		color: var(--so-color-on-inverse);
 		opacity: 1;

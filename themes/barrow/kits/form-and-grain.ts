@@ -51,7 +51,7 @@ const HELP = (b: ContentBuilder) =>
   b.place('content.media', {
     eyebrow: '',
     heading: 'See the pieces in a room',
-    body: ['Three rooms put together from the same ten pieces, with what to choose first in each.'],
+    body: ['Three rooms put together around our ten pieces, with what to choose first in each.'],
     points: [],
     image: ROOM,
     actionLabel: 'See the rooms',
@@ -120,11 +120,11 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
                 heading: 'Sizes and materials',
                 headingLevel: 'h2',
                 items: [
-                  { label: 'Oak stool', value: '35 cm across, 46 cm high', link: productRoute('oak-stool') },
-                  { label: 'Oak coffee table', value: '120 cm wide, 60 cm deep, 32 cm high', link: productRoute('oak-coffee-table') },
-                  { label: 'Tall shelving unit', value: '40 cm wide, 30 cm deep, 190 cm high', link: productRoute('tall-shelving') },
+                  { label: 'Oak stool', value: '35\u00a0cm across, 46\u00a0cm high', link: productRoute('oak-stool') },
+                  { label: 'Oak coffee table', value: '120\u00a0cm wide, 60\u00a0cm deep, 32\u00a0cm high', link: productRoute('oak-coffee-table') },
+                  { label: 'Tall shelving unit', value: '40\u00a0cm wide, 30\u00a0cm deep, 190\u00a0cm high', link: productRoute('tall-shelving') },
                   { label: 'Oak', value: 'Solid and hand-oiled, natural or smoked', link: collectionRoute('furniture') },
-                  { label: 'Stoneware', value: 'Hand-thrown, with a matt glaze', link: collectionRoute('decor') },
+                  { label: 'Stoneware', value: 'Hand-thrown, with a speckled glaze', link: collectionRoute('decor') },
                   { label: 'Linen and wool', value: 'Washed soft, for sofas and beds', link: collectionRoute('textiles') }
                 ]
               }, { overrides: { heading: { base: { textStyle: { token: 'text.h2' } } } } })
@@ -144,7 +144,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           }
         }),
         // The way into the rest of the shop: the rooms the pieces stand in, then every category.
-        b.place('content.media', { eyebrow: '', heading: 'Start from the table', body: ['Its height sets the sofa, the lamp and what goes on the shelf. See three rooms put together from the same ten pieces.'], points: [], image: ROOM, actionLabel: 'See the rooms', actionLink: pageLink('rooms'), linkLabel: '' }, { variant: { layout: 'media-end' } }),
+        b.place('content.media', { eyebrow: '', heading: 'Start from the table', body: ['Its height sets the sofa, the lamp and what goes on the shelf. See three rooms put together around our ten pieces.'], points: [], image: ROOM, actionLabel: 'See the rooms', actionLink: pageLink('rooms'), linkLabel: '' }, { variant: { layout: 'media-end' } }),
         b.place('shop.product-grid', { heading: 'From the workshop', lead: '', linkLabel: 'All ten pieces', link: SHOP_LINK, source: 'manual', pageSize: 8, showBadge: true }, { variant: { layout: 'default', tone: 'muted' } }),
         signupBand(b, { heading: 'Notes from the workshop', lead: 'A short email when something new is made. Nothing else.' })
       ]),
@@ -156,9 +156,9 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
         productBody(b, {
           product: FORM_AND_GRAIN_SHOP.products.find((p) => p.handle === 'oak-coffee-table')!,
           category: { title: 'Furniture', handle: 'furniture' },
-          choice: { note: '120 cm wide, 60 cm deep, 32 cm high. Natural oak shows the grain; smoked oak is deeper and hides marks better.', linkLabel: 'Oak and its care', link: pageLink('materials-and-care') },
+          choice: { note: '120\u00a0cm wide, 60\u00a0cm deep, 32\u00a0cm high. Natural oak shows the grain; smoked oak is deeper and hides marks better.', linkLabel: 'Oak and its care', link: pageLink('materials-and-care') },
           facts: [
-            { label: 'Dimensions', value: '120 cm wide, 60 cm deep, 32 cm high' },
+            { label: 'Dimensions', value: '120\u00a0cm wide, 60\u00a0cm deep, 32\u00a0cm high' },
             { label: 'Material', value: 'Solid oak, hand-oiled' },
             { label: 'Finish', value: 'Natural or smoked oak' },
             { label: 'Assembly', value: 'Arrives assembled' },
@@ -173,9 +173,9 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
         productBody(b, {
           product: FORM_AND_GRAIN_SHOP.products.find((p) => p.handle === 'tall-shelving')!,
           category: { title: 'Furniture', handle: 'furniture' },
-          choice: { note: '40 cm wide, 30 cm deep, 190 cm high, with a wall fixing for safety.' },
+          choice: { note: '40\u00a0cm wide, 30\u00a0cm deep, 190\u00a0cm high, with a wall fixing for safety.' },
           facts: [
-            { label: 'Dimensions', value: '40 cm wide, 30 cm deep, 190 cm high' },
+            { label: 'Dimensions', value: '40\u00a0cm wide, 30\u00a0cm deep, 190\u00a0cm high' },
             { label: 'Material', value: 'Solid oak, hand-oiled' },
             { label: 'Shelves', value: 'Five, fixed' },
             { label: 'Fixing', value: 'Comes with a wall fixing for safety' }
@@ -192,11 +192,11 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           heading: '',
           lead: '',
           items: [
-            { eyebrow: 'Bedroom', title: 'Something to sit on, something to fold', text: 'A bench or a stool at the foot of the bed, a heavy throw on it and one cushion in a colour. That is the whole room.', image: sampleImage('form-bedroom', 'An oat wool throw and a sage linen cushion on a low oak bench at the foot of a bed'), side: 'end', linkLabel: 'See the textiles', link: collectionRoute('textiles') },
+            { eyebrow: 'Bedroom', title: 'Something to fold, something to lean on', text: 'A heavy throw at the foot of the bed and one cushion in a colour. That is the whole room.', image: sampleImage('form-bedroom', 'An oat wool throw and a sage linen cushion on a low oak bench at the foot of a bed'), side: 'end', linkLabel: 'See the textiles', link: collectionRoute('textiles') },
             { eyebrow: 'Hallway', title: 'Small pieces that earn their place', text: 'A stool, a vase and a round mirror give a hall somewhere to put things down and a place to look up.', image: sampleImage('form-hero', 'A turned oak stool seen close, the foot of a speckled stoneware vase on its seat'), side: 'start', linkLabel: 'See the oak stool', link: productRoute('oak-stool') }
           ]
         }),
-        b.place('shop.product-grid', { heading: 'The pieces in these rooms', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, source: 'manual', pageSize: 6, showBadge: true }, { variant: { layout: 'three-columns', tone: 'muted' } })
+        b.place('shop.product-grid', { heading: 'From the shop', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, source: 'manual', pageSize: 6, showBadge: true }, { variant: { layout: 'three-columns', tone: 'muted' } })
       ]),
       // Three materials, each with its picture, then one sheet of how to look after them.
       kitPage({ key: 'materials-and-care', title: 'Materials and care', route: '/materials-and-care/', description: 'Materials and care at {siteName}.' }, (b) => [
@@ -205,7 +205,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           heading: '',
           lead: '',
           caption: 'Materials, finishes and their care',
-          table: table(['Material', 'Finish', 'Care'], [['Solid oak', 'Natural or smoked, hand-oiled', 'Wipe damp, dry; re-oil once a year'], ['Stoneware', 'Matt speckled glaze', 'Hand wash, or dishwasher for tableware'], ['Linen', 'Stone-washed', 'Machine wash cool; dry flat or tumble low'], ['Wool', 'Heavy woven', 'Spot clean; dry clean when needed']]),
+          table: table(['Material', 'Finish', 'Care'], [['Solid oak', 'Natural or smoked, hand-oiled', 'Wipe damp, dry; re-oil once a year'], ['Stoneware', 'Speckled glaze', 'Hand wash, or dishwasher for tableware'], ['Linen', 'Stone-washed', 'Machine wash cool; dry flat or tumble low'], ['Wool', 'Heavy woven', 'Spot clean; dry clean when needed']]),
           rowHeaders: true
         })] } }),
         b.place('features.alternating', {
@@ -228,7 +228,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
         // The workshop's argument in one object: the piece it is known for, with its price.
         b.place('hero.split', {
           eyebrow: '',
-          heading: 'Start with the stool',
+          heading: 'A stool for any room',
           headingLevel: 'h2',
           lead: 'Turned legs, a solid seat, and a height that suits a table or a hallway.',
           primaryLabel: 'See the oak stool',
@@ -264,9 +264,9 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
               heading: 'Sizes to get through the door',
               headingLevel: 'h2',
               items: [
-                { label: 'Oak coffee table', value: '120 cm wide, 60 cm deep, 32 cm high', link: productRoute('oak-coffee-table') },
-                { label: 'Tall shelving unit', value: '40 cm wide, 30 cm deep, 190 cm high', link: productRoute('tall-shelving') },
-                { label: 'Floor lamp', value: '155 cm high, with a 38 cm shade', link: productRoute('floor-lamp') }
+                { label: 'Oak coffee table', value: '120\u00a0cm wide, 60\u00a0cm deep, 32\u00a0cm high', link: productRoute('oak-coffee-table') },
+                { label: 'Tall shelving unit', value: '40\u00a0cm wide, 30\u00a0cm deep, 190\u00a0cm high', link: productRoute('tall-shelving') },
+                { label: 'Floor lamp', value: '155\u00a0cm high, with a 38\u00a0cm shade', link: productRoute('floor-lamp') }
               ]
             })],
             secondary: [b.place('block.feature', {
@@ -294,9 +294,9 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
       ]),
       ...sampleProductPages(FORM_AND_GRAIN_SHOP, ['oak-coffee-table', 'tall-shelving'], {
         'oak-stool': {
-          note: '35 cm across and 46 cm high, the height of a dining chair’s seat.',
+          note: '35\u00a0cm across and 46\u00a0cm high, the height of a dining chair’s seat.',
           facts: [
-            { label: 'Dimensions', value: '35 cm across the seat, 46 cm high' },
+            { label: 'Dimensions', value: '35\u00a0cm across the seat, 46\u00a0cm high' },
             { label: 'Material', value: 'Solid oak, turned legs with stretchers' },
             { label: 'Finish', value: 'Hand-oiled, natural or smoked', link: pageLink('materials-and-care') },
             { label: 'Assembly', value: 'Arrives assembled' }
@@ -306,60 +306,60 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
         'stoneware-vase': {
           note: 'Each vase is thrown by hand, so the glaze and height vary a little.',
           facts: [
-            { label: 'Dimensions', value: 'About 34 cm high, 16 cm at its widest' },
-            { label: 'Material', value: 'Stoneware with a matt speckled glaze' },
+            { label: 'Dimensions', value: 'About 34\u00a0cm high, 16\u00a0cm at its widest' },
+            { label: 'Material', value: 'Stoneware with a speckled glaze' },
             { label: 'Holds water', value: 'Yes' }
           ],
           care: 'Wash by hand in warm water with a soft brush. Stand it on a mat on oiled wood.'
         },
         'floor-lamp': {
-          note: '155 cm high, with a 38 cm shade.',
+          note: '155\u00a0cm high, with a 38\u00a0cm shade.',
           facts: [
-            { label: 'Dimensions', value: '155 cm high, 28 cm across the base' },
+            { label: 'Dimensions', value: '155\u00a0cm high, 28\u00a0cm across the base' },
             { label: 'Material', value: 'Oak stem and base, linen shade' },
-            { label: 'Shade', value: 'Oat or chalk linen, 38 cm across' }
+            { label: 'Shade', value: 'Oat or chalk linen, 38\u00a0cm across' }
           ],
           care: 'Dust the shade with a soft brush. Wipe the stem with a dry cloth.'
         },
         'linen-cushion': {
-          note: '50 cm square, with the insert.',
+          note: '50\u00a0cm square, with the insert.',
           facts: [
-            { label: 'Dimensions', value: '50 × 50 cm' },
+            { label: 'Dimensions', value: '50\u00a0×\u00a050\u00a0cm' },
             { label: 'Material', value: 'Washed linen cover, feather insert' },
             { label: 'Closure', value: 'Hidden zip' }
           ],
           care: 'Remove the insert and machine wash the cover cool. Dry flat.'
         },
         'round-mirror': {
-          note: '60 cm or 80 cm across, to lean or to hang.',
+          note: '60\u00a0cm or 80\u00a0cm across, to lean or to hang.',
           facts: [
-            { label: 'Dimensions', value: '60 or 80 cm across, 3 cm deep' },
+            { label: 'Dimensions', value: '60 or 80\u00a0cm across, 3\u00a0cm deep' },
             { label: 'Material', value: 'Oak frame, clear mirror glass' },
             { label: 'Fixing', value: 'Hangs from one wall hook' }
           ],
           care: 'Wipe the glass with a dry microfibre cloth and keep water off the oak.'
         },
         'serving-bowl': {
-          note: '32 cm across and 8 cm deep.',
+          note: '32\u00a0cm across and 8\u00a0cm deep.',
           facts: [
-            { label: 'Dimensions', value: '32 cm across, 8 cm deep' },
-            { label: 'Material', value: 'Stoneware with a matt speckled glaze' },
+            { label: 'Dimensions', value: '32\u00a0cm across, 8\u00a0cm deep' },
+            { label: 'Material', value: 'Stoneware with a speckled glaze' },
             { label: 'Use', value: 'Safe for food' }
           ],
           care: 'Hand wash, or use the dishwasher.'
         },
         'wool-throw': {
-          note: '130 × 180 cm, for a sofa or the foot of a bed.',
+          note: '130\u00a0×\u00a0180\u00a0cm, for a sofa or the foot of a bed.',
           facts: [
-            { label: 'Dimensions', value: '130 × 180 cm' },
+            { label: 'Dimensions', value: '130\u00a0×\u00a0180\u00a0cm' },
             { label: 'Material', value: 'Heavy woven wool' }
           ],
           care: 'Spot clean, and dry clean when it needs it. Air it between seasons.'
         },
         'oak-tray': {
-          note: '45 cm long and 30 cm wide.',
+          note: '45\u00a0cm long and 30\u00a0cm wide.',
           facts: [
-            { label: 'Dimensions', value: '45 × 30 cm, 5 cm deep' },
+            { label: 'Dimensions', value: '45\u00a0×\u00a030\u00a0cm, 5\u00a0cm deep' },
             { label: 'Material', value: 'Solid oak with brass handles' },
             { label: 'Finish', value: 'Hand-oiled', link: pageLink('materials-and-care') }
           ],
@@ -381,7 +381,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'Three things to measure first',
           body: ['The space itself, the gap you want around the piece, and the narrowest door on the way in.'],
-          points: [{ text: 'A coffee table wants about 40 cm to the sofa' }, { text: 'A shelf needs a wall that takes a fixing' }, { text: 'A lamp needs a socket within reach' }],
+          points: [{ text: 'A coffee table wants about 40\u00a0cm to the sofa' }, { text: 'A shelf needs a wall that takes a fixing' }, { text: 'A lamp needs a socket within reach' }],
           image: ROOM,
           actionLabel: '',
           linkLabel: 'How to choose a coffee table',
@@ -403,7 +403,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
             authors: [{ credit: 'Form & Grain' }],
             excerpt: 'Height, length and the gap to the sofa: three measurements settle most of it.',
             featuredImage: sampleRef('form-table'),
-            body: ['A coffee table should sit a little lower than the seat of your sofa, so cups are within easy reach.', '## Three measurements', 'Leave about 40 cm between the table and the sofa for legs. Choose a length around two thirds of the sofa. Pick a height within 5 cm of the seat.', '## Then the finish', 'Natural oak shows the grain and lightens a room; smoked oak is deeper and hides marks better.', 'The [oak coffee table](/products/oak-coffee-table/) is 120 cm long, 60 cm deep and 32 cm high.'].join('\n\n')
+            body: ['A coffee table should sit a little lower than the seat of your sofa, so cups are within easy reach.', '## Three measurements', 'Leave about 40\u00a0cm between the table and the sofa for legs. Choose a length around two thirds of the sofa. Pick a height a little below the seat, up to about 10\u00a0cm.', '## Then the finish', 'Natural oak shows the grain and lightens a room; smoked oak is deeper and hides marks better.', 'The [oak coffee table](/products/oak-coffee-table/) is 120\u00a0cm long, 60\u00a0cm deep and 32\u00a0cm high.'].join('\n\n')
           },
           {
             title: 'Looking after oiled oak',

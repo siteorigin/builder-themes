@@ -81,7 +81,7 @@ export const KINDRED_FORM_SHOP = {
     { handle: 'clay-mask', title: 'Clay mask', vendor: 'Kindred Form', price: '28.00', description: 'A clay mask for once a week. Leave on for ten minutes and rinse.', images: [img('kindred-mask', 'A short terracotta-toned jar of clay mask')], options: [{ name: 'Size', values: ['75 ml'] }] },
     { handle: 'body-oil', title: 'Body oil', vendor: 'Kindred Form', price: '32.00', description: 'A light body oil in an amber glass bottle with a pump.', images: [img('kindred-oil', 'A body oil in an amber glass bottle with a pump')], options: [{ name: 'Size', values: ['100 ml'] }] },
     { handle: 'hand-balm', title: 'Hand balm', vendor: 'Kindred Form', price: '18.00', description: 'A rich balm in a pocket-size aluminium tin.', images: [img('kindred-balm', 'A squat aluminium tin of hand balm')], options: [{ name: 'Size', values: ['50 ml'] }] },
-    { handle: 'lip-balm', title: 'Lip balm', vendor: 'Kindred Form', price: '9.00', description: 'An unscented lip balm in a flat tube.', available: false, images: [img('kindred-lip', 'A lip balm tube lying flat')] }
+    { handle: 'lip-balm', title: 'Lip balm', vendor: 'Kindred Form', price: '9.00', description: 'An unscented lip balm in a twist-up tube.', available: false, images: [img('kindred-lip', 'A lip balm tube lying flat')] }
   ]
 };
 
@@ -177,7 +177,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
             { icon: 'sun', title: 'Moisturise', description: 'A layer of daily moisturiser to finish.' }
           ],
           actionLabel: 'Shop the routine',
-          actionLink: collectionRoute('treat-and-moisturise')
+          actionLink: SHOP_LINK
         }, { variant: { layout: 'split' } }),
         // The three products the steps name, to buy where they are read about.
         shelf(b, 3, 3),
@@ -200,7 +200,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'ingredients', title: 'Ingredients', route: '/ingredients/', description: 'How to read an ingredient list, and the lists at {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'What is in it, and why', lead: 'Every product page lists all of its ingredients, in the order the label does: the most first, the least last.' }, { variant: { layout: 'rail', tone: 'campaign' }, slots: { beside: [b.place('data.table', {
+        b.place('intro.page', { eyebrow: '', heading: 'What is in it, and why', lead: 'Every product page lists all of its ingredients, in the order the label does, starting with the most.' }, { variant: { layout: 'rail', tone: 'campaign' }, slots: { beside: [b.place('data.table', {
           eyebrow: '',
           heading: '',
           lead: '',
@@ -229,7 +229,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           lead: '',
           items: [
             { eyebrow: '', title: 'Few products, used well', text: 'We would rather make a few products we use ourselves than a long range. Each one is made in small batches and tested for how it feels before it is sold.', image: STORY, side: 'start', linkLabel: 'See the range', link: SHOP_LINK },
-            { eyebrow: '', title: 'Every ingredient, every time', text: 'The full list is on the product page and on the pack, and the two always match. The packs are glass and aluminium.', image: TEXTURE, side: 'end', linkLabel: 'Ingredients', link: pageLink('ingredients') }
+            { eyebrow: '', title: 'Every ingredient, every time', text: 'The full list is on the product page and on the pack. If the two ever differ, go by the pack. Most of the packs are glass or aluminium.', image: TEXTURE, side: 'end', linkLabel: 'Ingredients', link: pageLink('ingredients') }
           ]
         }, { variant: { tone: 'muted', shape: 'square' } })
       ]),
@@ -302,7 +302,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           note: 'For once a week.',
           facts: [
             { label: 'How to use', value: 'Leave on for ten minutes, then rinse' },
-            { label: 'Ingredients (INCI)', value: 'Aqua, Kaolin, Glycerin, Illite, Xanthan Gum, Panthenol, Phenoxyethanol' },
+            { label: 'Ingredients (INCI)', value: 'Aqua, Kaolin, Glycerin, Illite, Avena Sativa Kernel Flour, Xanthan Gum, Panthenol, Phenoxyethanol' },
             { label: 'Ingredient guide', value: 'Common ingredients', link: pageLink('ingredients') }
           ],
           care: KEEP,
