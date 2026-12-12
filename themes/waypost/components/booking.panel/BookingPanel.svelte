@@ -44,7 +44,10 @@
 	const secondaryAppearance = $derived(primaryShown ? 'secondary' : 'primary');
 	const hasContact = $derived(has(phone) || has(email));
 	const hasAside = $derived(facts.length > 0);
-	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || has(note));
+	const hasTitle = $derived(has(eyebrow) || has(heading));
+	const hasRequest = $derived(has(lead) || hasActions || has(note));
+	const hasCopy = $derived(hasTitle || hasRequest);
+	const splitCopy = $derived(variant_layout !== 'stacked' && hasTitle && hasRequest);
 	// The runtime link reads a resolved href, so the dial string and the address are written as tel: and mailto: here.
 	const dial = $derived(String(phone ?? '').replace(/[^\d+]/g, ''));
 	const address = $derived(String(email ?? '').trim());
@@ -57,24 +60,26 @@
 		<div class={['booking__inner', so_o?.inner]}>
 			{#if hasCopy}
 				<div class={['booking__copy', so_o?.copy]}>
-					{#if has(eyebrow) || has(heading)}
-						<div class="booking__title">
-							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="booking__eyebrow">{eyebrow}</p>{/if}
-							{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['booking__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
-						</div>
-					{/if}
-					{#if has(lead) || hasActions || has(note)}
-					<div class="booking__ask">
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['booking__lead', so_o?.lead]}>{lead}</p>{/if}
-					{#if hasActions}
-						<div class={['booking__actions', so_o?.actions]}>
-							{#if primaryShown}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['booking__primary', so_o?.primary]}>{primaryLabel}</SoLink>{/if}
-							{#if secondaryShown}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryAppearance} class={['booking__secondary', so_o?.secondary]}>{secondaryLabel}</SoLink>{/if}
-						</div>
-					{/if}
-					{#if has(note)}<p data-so-text={so_text?.('note')} class={['booking__note', so_o?.note]}>{note}</p>{/if}
+					<div class={['booking__layout', so_o?.copyLayout]}>
+						{#if hasTitle}
+							<div class={['booking__title', splitCopy && so_o?.titleColumn]}>
+								{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="booking__eyebrow">{eyebrow}</p>{/if}
+								{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['booking__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
+							</div>
+						{/if}
+						{#if hasRequest}
+							<div class={['booking__ask', splitCopy && so_o?.requestColumn]}>
+								{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['booking__lead', so_o?.lead]}>{lead}</p>{/if}
+								{#if hasActions}
+									<div class={['booking__actions', so_o?.actions]}>
+										{#if primaryShown}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['booking__primary', so_o?.primary]}>{primaryLabel}</SoLink>{/if}
+										{#if secondaryShown}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance={secondaryAppearance} class={['booking__secondary', so_o?.secondary]}>{secondaryLabel}</SoLink>{/if}
+									</div>
+								{/if}
+								{#if has(note)}<p data-so-text={so_text?.('note')} class={['booking__note', so_o?.note]}>{note}</p>{/if}
+							</div>
+						{/if}
 					</div>
-					{/if}
 				</div>
 			{/if}
 			{#if hasAside || hasContact}
@@ -153,18 +158,20 @@
 		gap: var(--so-space-lg);
 		min-width: 0;
 	}
-	.booking__title {
-		display: grid;
+	.booking__layout {
+		--booking-split: 7;
+		display: contents;
+	}
+	.booking__title,
+	.booking__ask {
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-sm);
-		align-content: start;
-		min-width: 0;
+		min-inline-size: 0;
 	}
 	.booking__ask {
-		display: grid;
 		gap: var(--so-space-md);
-		align-content: start;
-		justify-items: start;
-		min-width: 0;
+		align-items: flex-start;
 	}
 	.booking__eyebrow,
 	.booking__label {
@@ -336,18 +343,26 @@
 			padding-block: max(var(--so-space-section) * 0.9, 4.5rem) var(--so-space-3xl);
 		}
 		:where(.booking--layout-split, .booking--layout-line) .booking__copy {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			column-gap: var(--so-space-2xl);
-			align-items: end;
 		}
-		:where(.booking--layout-split, .booking--layout-line) .booking__copy:where(:has(> :only-child)) {
-			grid-template-columns: minmax(0, 1fr);
+		:where(.booking--layout-split, .booking--layout-line) .booking__layout:where(:has(> :nth-child(2))) {
+			display: flex;
+			column-gap: inherit;
+			align-items: flex-end;
+		}
+		:where(.booking__layout) .booking__title {
+			flex: var(--booking-split) 1 0px;
+			overflow-wrap: break-word;
+		}
+		:where(.booking__layout) .booking__ask {
+			flex: calc(12 - var(--booking-split)) 1 0px;
+			overflow-wrap: break-word;
 		}
 		.booking:where(.booking--layout-line) {
 			padding-block: var(--so-space-2xl) 0;
 		}
-		.booking__copy:where(.booking--layout-line *) {
-			align-items: start;
+		.booking__layout:where(.booking--layout-line *) {
+			align-items: flex-start;
 		}
 		.booking__foot,
 		.booking__foot:where(:has(> :only-child)) {

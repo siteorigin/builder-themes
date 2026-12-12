@@ -422,7 +422,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -451,7 +452,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -473,6 +475,14 @@
 				"aspectRatio"
 			],
 			"list": "items"
+		},
+		"person": {
+			"nodeId": "person",
+			"label": "Attribution",
+			"list": "items",
+			"styleControls": [
+				"columnGap"
+			]
 		}
 	},
 	"examples": [

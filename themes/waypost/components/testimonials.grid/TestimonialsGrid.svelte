@@ -62,7 +62,7 @@
 								>{item.quote}</p>
 							</blockquote>
 							{#if has(item.portrait) || has(item.name) || has(item.role) || has(item.source)}
-								<div class="testimonials__person">
+								<div class={['testimonials__person', so_o?.person, so_oi?.[item.id]?.person]}>
 									{#if has(item.portrait)}<SoImage image={item.portrait} sizes="auto, 64px" class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />{/if}
 									<div class="testimonials__who">
 										{#if has(item.name)}<cite data-so-text={so_text?.('items.name', item.id)} class="testimonials__name">{item.name}</cite>{/if}

@@ -154,6 +154,8 @@
 	// While the form sends nowhere, the ways in that do work (a call, an email) stand in the form's own place.
 	const ways = $derived(hasRoutes && !ready ? routes.filter((route) => linked(route.link)) : []);
 	const hasNext = $derived(desk && Array.isArray(next) && next.length > 0);
+	const formBesideAside = $derived(hasNext && (layout === 'key' || (layout === 'direct' && intro && hasRoutes)));
+	const headingBesideLead = $derived((layout === 'direct' || layout === 'sheet') && has(heading) && has(lead));
 
 	// Short answers (a name, an email address, a phone number) pair up side by side on a wide form. In a run of an odd
 	// number of them the first takes the whole row, so no field is left alone in half of one.
@@ -593,19 +595,25 @@
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${layout}`, desk && 'so-form--enquiry', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', intro && !desk && 'so-form__inner--split', desk && 'so-form__inner--enquiry', layout === 'desk' && 'so-form__inner--desk', so_o?.container]}>
 		{#if intro}
-			<div class={['so-form__intro', so_o?.intro]}>
+			<div class={['so-form__intro', so_o?.intro, (layout === 'ledger' || layout === 'desk') && so_o?.introColumn]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 				{#if has(heading)}
-					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
-					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
-					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
-					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
-					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
-					{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
-					{/if}
+					<div class={['so-form__heading-cell', headingBesideLead && so_o?.headingColumn]}>
+						{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
+						{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
+						{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
+						{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
+						{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
+						{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
+						{/if}
+					</div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(lead)}
+					<div class={['so-form__lead-cell', headingBesideLead && so_o?.leadColumn]}>
+						<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>
+					</div>
+				{/if}
 			</div>
 		{/if}
 		{#if hasRoutes}
@@ -633,7 +641,7 @@
 				</ul>
 			</div>
 		{/if}
-		<div class={['so-form__body', so_o?.panel]}>
+		<div class={['so-form__body', so_o?.panel, intro && (layout === 'ledger' || layout === 'desk') && so_o?.formPanelColumn, formBesideAside && so_o?.formColumn]}>
 			<!-- Not connected: said first, where the visitor starts, with the way in that does work. A static line, so it is not announced twice. -->
 			{#if desk && !ready}
 				<div class="so-form__setup" id={uid + '-setup'}>
@@ -763,7 +771,7 @@
 			</div>
 		</div>
 		{#if hasNext}
-			<div class="so-form__next">
+			<div class={['so-form__next', so_o?.nextPanel, formBesideAside && so_o?.asideColumn]}>
 				{#if has(nextHeading)}<p data-so-text={so_text?.('nextHeading')} class="so-form__aside-label">{nextHeading}</p>{/if}
 				<ol class={['so-form__steps', so_o?.steps]} role="list">
 					{#each next as step (step.id)}
@@ -828,6 +836,9 @@
 
 	.so-form__inner {
 		--form-split: 4;
+		--form-panel-intro-width: 11;
+		--form-sheet-share: 6;
+		--form-aside-split: 8;
 		display: grid;
 		gap: var(--so-space-2xl);
 		max-width: var(--so-container-reading);
@@ -852,12 +863,17 @@
 
 	/* The eyebrow sits on the heading; the lead takes a step of its own. */
 	.so-form__intro {
+		--form-heading-split: 7;
 		min-width: 0;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
 		padding-block-start: var(--so-space-lg);
 		border-block-start: 1px solid var(--so-form-strong);
+	}
+	.so-form__heading-cell,
+	.so-form__lead-cell {
+		display: contents;
 	}
 	.so-form__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -1729,7 +1745,7 @@
 	@media (min-width: 1024px) {
 		/* Panel: the colour takes the start of the window from top to bottom; the form is on the page beside it. */
 		.so-form__inner:where(.so-form--layout-panel > *) {
-			grid-template-columns: minmax(0, 11fr) minmax(0, 13fr);
+			grid-template-columns: minmax(0, calc(100% * var(--form-panel-intro-width) / 24)) minmax(0, 1fr);
 			grid-template-rows: auto auto 1fr;
 		}
 		:is(.so-form__intro, .so-form__routes, .so-form__next):where(.so-form--layout-panel *) {
@@ -1749,9 +1765,14 @@
 			padding-inline: var(--so-space-2xl) var(--form-edge);
 		}
 
+		.so-form__inner:where(.so-form--layout-key > *, .so-form--layout-direct > *) {
+			grid-template-columns: minmax(0, calc(100% * var(--form-aside-split) / 12)) minmax(0, 1fr);
+			/* A wider form borrows some of the aside's outer inset so its text still has room. */
+			--form-aside-edge: max(var(--so-container-gutter), calc(var(--form-edge) - max(0, var(--form-aside-split) - 8) * 100cqw / 12));
+		}
+
 		/* Key: the heading and the form at the start, the key colour down the end. */
 		.so-form__inner:where(.so-form--layout-key > *) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
 			grid-template-rows: auto 1fr;
 		}
 		.so-form__intro:where(.so-form--layout-key *) {
@@ -1766,7 +1787,7 @@
 		}
 		:is(.so-form__routes, .so-form__next):where(.so-form--layout-key *) {
 			grid-column: 2;
-			padding-inline: var(--so-space-xl) var(--form-edge);
+			padding-inline: var(--so-space-xl) var(--form-aside-edge);
 		}
 		.so-form__routes:where(.so-form--layout-key *) {
 			grid-row: 1;
@@ -1816,24 +1837,27 @@
 		}
 
 		/* Direct: the heading with its lead beside it, the ways in as one ruled row, then the form beside what follows. */
-		.so-form__inner:where(.so-form--layout-direct > *) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-		}
 		:is(.so-form__intro, .so-form__routes):where(.so-form--layout-direct *) {
 			grid-column: 1 / -1;
 		}
 		.so-form__intro:where(.so-form--layout-direct *) {
 			display: grid;
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--form-heading-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			align-items: end;
 			padding-block: var(--so-space-2xl) var(--so-space-xl);
 		}
-		:is(.so-form__eyebrow, .so-form__heading):where(.so-form--layout-direct .so-form__intro > *) {
+		:is(.so-form__eyebrow, .so-form__heading-cell):where(.so-form--layout-direct .so-form__intro > *) {
 			grid-column: 1;
 		}
-		.so-form__lead:where(.so-form--layout-direct *) {
+		:is(.so-form__heading-cell, .so-form__lead-cell):where(.so-form--layout-direct *, .so-form--layout-sheet *) {
+			display: flow-root;
+			min-inline-size: 0;
+		}
+		.so-form__lead-cell:where(.so-form--layout-direct *, .so-form--layout-sheet *) {
 			grid-column: 2;
+		}
+		.so-form__lead:where(.so-form--layout-direct *) {
 			max-width: 26em;
 			margin: 0;
 		}
@@ -1878,29 +1902,29 @@
 			grid-column: 2;
 			grid-row: 3;
 			padding-block: var(--so-space-2xl);
-			padding-inline: 0 var(--form-edge);
+			padding-inline: 0 var(--form-aside-edge);
 		}
 
 		/* Sheet: the title block across the top, and under it the ways in, the form and what follows in ruled columns. */
 		.so-form__inner:where(.so-form--layout-sheet > *) {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 3fr);
+			--form-sheet-wing: calc(100% * (12 - var(--form-sheet-share)) / 24);
+			grid-template-columns: minmax(0, var(--form-sheet-wing)) minmax(0, 1fr) minmax(0, var(--form-sheet-wing));
 			gap: 0;
 		}
 		.so-form__intro:where(.so-form--layout-sheet *) {
 			grid-column: 1 / -1;
 			display: grid;
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--form-heading-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			align-items: end;
 			padding-block: 0 var(--so-space-xl);
 			border-block-start: 0;
 		}
 		.so-form__eyebrow:where(.so-form--layout-sheet *),
-		.so-form__heading:where(.so-form--layout-sheet *) {
+		.so-form__heading-cell:where(.so-form--layout-sheet *) {
 			grid-column: 1;
 		}
-		.so-form__lead:where(.so-form--layout-sheet *) {
-			grid-column: 2;
+		.so-form__lead-cell:where(.so-form--layout-sheet *) {
 			grid-row: 1 / span 2;
 		}
 		:is(.so-form__routes, .so-form__body, .so-form__next):where(.so-form--layout-sheet *) {

@@ -262,7 +262,9 @@
 			"styleControls": [
 				"fontWeight",
 				"color",
-				"background"
+				"background",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"action": {
@@ -280,6 +282,29 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
+			]
+		},
+		"navList": {
+			"nodeId": "navList",
+			"label": "Desktop links",
+			"styleControls": [
+				"columnGap"
+			]
+		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Announcement",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
 			]
 		}
 	}

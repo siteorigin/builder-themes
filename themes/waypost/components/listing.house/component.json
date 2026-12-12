@@ -473,7 +473,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"minHeight"
+				"minHeight",
+				"rowGap"
 			]
 		},
 		"title": {
@@ -713,6 +714,68 @@
 			"styleControls": [
 				"gap"
 			]
+		},
+		"detailLayout": {
+			"nodeId": "detailLayout",
+			"label": "Description and photograph layout",
+			"styleControls": [],
+			"variables": {
+				"detailCopyShare": {
+					"css": "--house-detail-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "Share of twelve taken by the description beside the second photograph on desktop.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide photograph"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"secondView": {
+			"nodeId": "secondView",
+			"label": "Second photograph",
+			"styleControls": [],
+			"variables": {
+				"photoInset": {
+					"css": "--house-photo-inset",
+					"kind": "number",
+					"label": "Second photograph inset",
+					"description": "Percentage inset from the start edge below 900 pixels.",
+					"min": 0,
+					"max": 25,
+					"step": 1,
+					"default": 15,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 15,
+							"label": "Original"
+						},
+						{
+							"value": 20,
+							"label": "Deep inset"
+						}
+					]
+				}
+			}
 		}
 	},
 	"handles": [
@@ -724,6 +787,18 @@
 			"between": [
 				"view",
 				"summary"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Description and second photograph",
+			"part": "detailLayout",
+			"variable": "detailCopyShare",
+			"between": [
+				"copy",
+				"secondView"
 			],
 			"of": 12,
 			"sizing": "space"

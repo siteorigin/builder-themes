@@ -74,7 +74,7 @@
 				</p>
 			{/if}
 			{#if has(linkLabel)}
-				<div class="notice__act">
+				<div class={['notice__act', so_o?.actionGroup]}>
 					<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="primary" class={['notice__action', so_o?.link]}>{linkLabel}</SoLink>
 					{#if has(note)}<p data-so-text={so_text?.('note')} class={['notice__note', so_o?.note]}>{note}</p>{/if}
 				</div>

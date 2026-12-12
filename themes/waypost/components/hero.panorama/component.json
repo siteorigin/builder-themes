@@ -509,14 +509,126 @@
 				"paddingBlock",
 				"background",
 				"minHeight"
-			]
+			],
+			"variables": {
+				"overlapDepth": {
+					"css": "--hero-overlap-depth",
+					"kind": "number",
+					"label": "Panel overlap",
+					"description": "The depth of the Overlap panel over the picture, as a percentage of its usual step.",
+					"min": 0,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 50,
+							"label": "Shallow"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						}
+					]
+				}
+			}
 		},
 		"container": {
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"besidePictureWidth": {
+					"css": "--hero-beside-picture-width",
+					"kind": "number",
+					"label": "Beside photograph width",
+					"description": "How many of twenty-four parts the photograph takes in the Beside layout on desktop.",
+					"min": 11,
+					"max": 15,
+					"step": 1,
+					"default": 13,
+					"presets": [
+						{
+							"value": 12,
+							"label": "Equal"
+						},
+						{
+							"value": 13,
+							"label": "Original"
+						},
+						{
+							"value": 15,
+							"label": "Wide photograph"
+						}
+					]
+				},
+				"pictureShare": {
+					"css": "--hero-index-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns the Index picture takes beside the routes on desktop.",
+					"min": 7,
+					"max": 9,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 7,
+							"label": "Wide routes"
+						},
+						{
+							"value": 8,
+							"label": "Wide picture"
+						}
+					]
+				},
+				"sequencePictureShare": {
+					"css": "--hero-sequence-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns the first Sequence picture takes beside the second on desktop.",
+					"min": 7,
+					"max": 10,
+					"step": 1,
+					"default": 9,
+					"presets": [
+						{
+							"value": 8,
+							"label": "Wide second picture"
+						},
+						{
+							"value": 9,
+							"label": "Three quarters"
+						}
+					]
+				},
+				"copyShare": {
+					"css": "--hero-homes-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the Homes copy takes beside the picture on desktop when there are no routes.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				}
+			}
 		},
 		"media": {
 			"nodeId": "media",
@@ -559,7 +671,33 @@
 				"color",
 				"gap",
 				"shadow"
-			]
+			],
+			"variables": {
+				"panelStep": {
+					"css": "--hero-panel-step",
+					"kind": "number",
+					"label": "Sideways title step",
+					"description": "The sideways step of the Beside title over the picture, as a percentage of its usual step.",
+					"min": 0,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 50,
+							"label": "Shallow"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						}
+					]
+				}
+			}
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -657,7 +795,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"border"
+				"border",
+				"gap"
 			],
 			"list": "facts"
 		},
@@ -736,6 +875,44 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"indexPicture": {
+			"nodeId": "indexPicture",
+			"label": "Index picture",
+			"styleControls": []
+		},
+		"indexRoutes": {
+			"nodeId": "indexRoutes",
+			"label": "Index routes",
+			"styleControls": []
+		},
+		"firstPicture": {
+			"nodeId": "firstPicture",
+			"label": "First picture",
+			"styleControls": []
+		},
+		"secondPicture": {
+			"nodeId": "secondPicture",
+			"label": "Second picture",
+			"styleControls": []
+		},
+		"homesCopy": {
+			"nodeId": "homesCopy",
+			"label": "Homes copy",
+			"styleControls": []
+		},
+		"homesPicture": {
+			"nodeId": "homesPicture",
+			"label": "Homes picture",
+			"styleControls": []
+		},
+		"routeImage": {
+			"nodeId": "routeImage",
+			"label": "Route picture",
+			"styleControls": [
+				"aspectRatio"
+			],
+			"list": "routes"
 		}
 	},
 	"variantAxes": {
@@ -1251,6 +1428,44 @@
 				"primaryLabel": "Register your interest",
 				"caption": "Illustrative rendering"
 			}
+		}
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Picture and routes",
+			"part": "container",
+			"variable": "pictureShare",
+			"between": [
+				"indexPicture",
+				"indexRoutes"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "First and second pictures",
+			"part": "container",
+			"variable": "sequencePictureShare",
+			"between": [
+				"firstPicture",
+				"secondPicture"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Copy and picture",
+			"part": "container",
+			"variable": "copyShare",
+			"between": [
+				"homesCopy",
+				"homesPicture"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	]
 }

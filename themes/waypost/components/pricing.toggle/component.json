@@ -525,7 +525,9 @@
 			"styleControls": [
 				"background",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"rowGap",
+				"columnGap"
 			],
 			"list": "plans"
 		},
@@ -538,6 +540,22 @@
 				"minHeight"
 			],
 			"list": "plans"
+		},
+		"planHeader": {
+			"nodeId": "planHeader",
+			"label": "Plan heading",
+			"list": "plans",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"purchaseStack": {
+			"nodeId": "purchaseStack",
+			"label": "Price and action",
+			"list": "plans",
+			"styleControls": [
+				"rowGap"
+			]
 		}
 	},
 	"variantAxes": {

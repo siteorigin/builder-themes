@@ -537,5 +537,168 @@
 				"target": "https://example.com/rooms"
 			}
 		}
+	},
+	"heading-width-min": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "A quiet base beside the river",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Come for a night or stay for a week. The village is a short walk away and the river path begins at the gate."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Fourteen rooms in the house, the garden wing and the gatehouse"
+				},
+				{
+					"id": "item-2",
+					"text": "Breakfast at the long oak table, with local bread and eggs"
+				},
+				{
+					"id": "item-3",
+					"text": "River and hill walks from the front door"
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"actionLabel": "Explore the rooms",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
+	},
+	"heading-width-max": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "A quiet base beside the river",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Alder House is a country house of fourteen rooms in a river valley, with a walled garden and a long table where breakfast is served."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Come for a night or stay for a week. The village is a short walk away and the river path begins at the gate."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "Fourteen rooms in the house, the garden wing and the gatehouse"
+				},
+				{
+					"id": "item-2",
+					"text": "Breakfast at the long oak table, with local bread and eggs"
+				},
+				{
+					"id": "item-3",
+					"text": "River and hill walks from the front door"
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"actionLabel": "Explore the rooms",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/rooms"
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 7
+				}
+			}
+		}
+	},
+	"all-handles": {
+		"variants": {
+			"layout": "programme",
+			"tone": "muted"
+		},
+		"props": {
+			"eyebrow": "Experiences",
+			"heading": "Four things we can arrange",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Each is arranged for guests of the house. Ask when you request your dates and we will say what runs when."
+						}
+					]
+				}
+			],
+			"points": [
+				{
+					"id": "item-1",
+					"text": "A morning on the river"
+				},
+				{
+					"id": "item-2",
+					"text": "Breakfast at the market"
+				},
+				{
+					"id": "item-3",
+					"text": "An evening under the stars"
+				},
+				{
+					"id": "item-4",
+					"text": "An afternoon at the pottery"
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"linkLabel": "See the experiences",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/experiences"
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"rowGap": "46px",
+					"var:headingShare": 6
+				}
+			}
+		}
 	}
 }

@@ -665,5 +665,115 @@
 			"lead": "",
 			"tabs": []
 		}
+	},
+	"all-handles": {
+		"props": {
+			"eyebrow": "Alder House",
+			"heading": "One house, three ways to spend a day",
+			"lead": "Choose a tab to see the rooms, the table or the grounds.",
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "Rooms",
+					"icon": "bed",
+					"heading": "Fourteen quiet rooms",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Each room has its own character, from a loft under the timbers to a garden room with a terrace."
+								}
+							]
+						}
+					],
+					"actionLabel": "See the rooms",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "Loft Suite"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Dining",
+					"icon": "utensils",
+					"heading": "Breakfast at one long table",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Eat together at the oak table, or take a window seat over the garden."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Grounds",
+					"icon": "mountain",
+					"heading": "A walled garden and the river",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Paths start at the gate and follow the water into the valley."
+								}
+							]
+						}
+					],
+					"actionLabel": "Explore the area",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/area"
+					},
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"tab": {
+				"base": {
+					"paddingBlock": "20px",
+					"paddingInline": "20px",
+					"minHeight": "78px"
+				}
+			},
+			"action": {
+				"base": {
+					"paddingBlock": "19px",
+					"paddingInline": "17px",
+					"minHeight": "75px"
+				}
+			},
+			"title": {
+				"base": {
+					"maxWidth": "8em"
+				}
+			},
+			"copy": {
+				"base": {
+					"maxWidth": "17em"
+				}
+			}
+		}
 	}
 }

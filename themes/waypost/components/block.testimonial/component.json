@@ -196,7 +196,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"aspectRatio"
 			]
 		},
 		"source": {

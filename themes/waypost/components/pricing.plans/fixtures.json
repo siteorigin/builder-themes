@@ -597,5 +597,125 @@
 				}
 			]
 		}
+	},
+	"all-handles": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Garden room",
+					"pricePrefix": "From",
+					"price": "£165",
+					"period": "a night",
+					"priceNote": "Illustrative rate",
+					"description": "A quiet room on the ground floor.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sleeps 2"
+									}
+								],
+								[
+									{
+										"text": "Breakfast included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Request availability",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "River suite",
+					"pricePrefix": "From",
+					"price": "£240",
+					"period": "a night",
+					"priceNote": "Illustrative rate",
+					"description": "A first-floor suite with a sitting room and a valley view.",
+					"badge": "Our pick",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sleeps 3"
+									}
+								],
+								[
+									{
+										"text": "Breakfast included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Request availability",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "The gatehouse",
+					"pricePrefix": "From",
+					"price": "£390",
+					"period": "a night",
+					"priceNote": "Illustrative rate",
+					"description": "The whole gatehouse, with a private terrace.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sleeps 4"
+									}
+								],
+								[
+									{
+										"text": "Two bedrooms"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Request availability",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"plan": {
+				"base": {
+					"rowGap": "38px",
+					"columnGap": "58px"
+				}
+			},
+			"planHeader": {
+				"base": {
+					"rowGap": "21px"
+				}
+			},
+			"purchaseStack": {
+				"base": {
+					"rowGap": "37px"
+				}
+			}
+		}
 	}
 }

@@ -537,5 +537,169 @@
 				}
 			]
 		}
+	},
+	"all-handles": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "Choose a plan",
+			"lead": "Each home type is drawn to the same scale. Select a plan to see it full size.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Quay One",
+					"image": {
+						"assetId": "@media:sr-plan-a",
+						"alt": "Floorplan of Quay One, a one-bedroom apartment"
+					},
+					"caption": "One bedroom, 54 m². Open living, kitchen and dining room, one bedroom and a balcony.",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-one.pdf"
+					},
+					"downloadLabel": "Download the plan (PDF)"
+				},
+				{
+					"id": "item-2",
+					"label": "Quay Two",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Floorplan of Quay Two"
+					},
+					"caption": "Two bedrooms. Sizes are given as the owner supplied them.",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-one.pdf"
+					},
+					"downloadLabel": "Download the plan (PDF)"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "58rem",
+					"rowGap": "48px"
+				}
+			},
+			"plate": {
+				"base": {
+					"paddingBlock": "64px",
+					"paddingInline": "40px"
+				}
+			},
+			"tab": {
+				"base": {
+					"paddingBlock": "17px",
+					"paddingInline": "20px",
+					"minHeight": "60px"
+				}
+			},
+			"caption": {
+				"base": {
+					"paddingBlock": "26px",
+					"paddingInline": "28px"
+				}
+			},
+			"download": {
+				"base": {
+					"paddingBlock": "14px",
+					"paddingInline": "14px",
+					"minHeight": "56px"
+				}
+			},
+			"introLayout": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"headingShare-min": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "Choose a plan",
+			"lead": "Each home type is drawn to the same scale. Select a plan to see it full size.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Quay One",
+					"image": {
+						"assetId": "@media:sr-plan-a",
+						"alt": "Floorplan of Quay One, a one-bedroom apartment"
+					},
+					"caption": "One bedroom, 54 m². Open living, kitchen and dining room, one bedroom and a balcony.",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-one.pdf"
+					},
+					"downloadLabel": "Download the plan (PDF)"
+				},
+				{
+					"id": "item-2",
+					"label": "Quay Two",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Floorplan of Quay Two"
+					},
+					"caption": "Two bedrooms. Sizes are given as the owner supplied them.",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-one.pdf"
+					},
+					"downloadLabel": "Download the plan (PDF)"
+				}
+			]
+		},
+		"overrides": {
+			"introLayout": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"headingShare-max": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "Choose a plan",
+			"lead": "Each home type is drawn to the same scale. Select a plan to see it full size.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Quay One",
+					"image": {
+						"assetId": "@media:sr-plan-a",
+						"alt": "Floorplan of Quay One, a one-bedroom apartment"
+					},
+					"caption": "One bedroom, 54 m². Open living, kitchen and dining room, one bedroom and a balcony.",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-one.pdf"
+					},
+					"downloadLabel": "Download the plan (PDF)"
+				},
+				{
+					"id": "item-2",
+					"label": "Quay Two",
+					"image": {
+						"assetId": "@media:sr-plan-b",
+						"alt": "Floorplan of Quay Two"
+					},
+					"caption": "Two bedrooms. Sizes are given as the owner supplied them.",
+					"downloadLink": {
+						"type": "url",
+						"target": "https://example.com/plans/quay-one.pdf"
+					},
+					"downloadLabel": "Download the plan (PDF)"
+				}
+			]
+		},
+		"overrides": {
+			"introLayout": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
 	}
 }

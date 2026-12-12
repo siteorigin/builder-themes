@@ -489,6 +489,15 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"stepContent": {
+			"nodeId": "stepContent",
+			"label": "Step content",
+			"list": "items",
+			"styleControls": [
+				"rowGap",
+				"paddingBlock"
+			]
 		}
 	},
 	"examples": [

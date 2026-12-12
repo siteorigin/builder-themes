@@ -106,7 +106,7 @@
 				{/if}
 				{#if summary}
 					<div class={['house__summary', so_o?.summary]}>
-						{#if has(lead)}<p class={['house__lead', so_o?.lead]} data-so-text={so_text?.('lead')}>{lead}</p>{/if}
+						{#if has(lead)}<div class="house__lead-cell"><p class={['house__lead', so_o?.lead]} data-so-text={so_text?.('lead')}>{lead}</p></div>{/if}
 						{#if factList.length}
 							<dl class={['house__facts', so_o?.facts]}>
 								{#each facts as fact (fact.id)}
@@ -136,33 +136,35 @@
 
 		{#if account || rooms.length > 1}
 			<div class={['house__details', so_o?.details]}>
-				{#if account}
-					<div class={['house__copy', so_o?.copy]}>
-						{#if has(body)}<SoRichText value={body} class={['house__body', so_o?.body]} data-so-text={so_text?.('body')} />{/if}
-						{#if groups.length}
-							<div class={['house__groups', so_o?.groups]}>
-								{#each groups as name (name)}
-									<div>
-										{#if name}<svelte:element this={groupHeading} class={['house__group', so_o?.group]}>{name}</svelte:element>{/if}
-										<ul class={['house__list', so_o?.list]} role="list">
-											{#each items as item (item.id)}
-												{#if has(item.title) && groupOf(item) === name}
-													<li>
-														<p class={['house__item', so_o?.itemTitle, so_oi?.[item.id]?.itemTitle]} data-so-text={so_text?.('items.title', item.id)}>{item.title}</p>
-														{#if has(item.description)}<p class={['house__description', so_o?.description]} data-so-text={so_text?.('items.description', item.id)}>{item.description}</p>{/if}
-													</li>
-												{/if}
-											{/each}
-										</ul>
-									</div>
-								{/each}
-							</div>
-						{/if}
-					</div>
-				{/if}
-				{#if rooms.length > 1}
-					<div class="house__second">{@render walk(1, 2, '(min-width: 1280px) 780px, (min-width: 900px) 62vw, 85vw')}</div>
-				{/if}
+				<div class={['house__detail-layout', so_o?.detailLayout]}>
+					{#if account}
+						<div class={['house__copy', so_o?.copy]}>
+							{#if has(body)}<div class="house__body-cell"><SoRichText value={body} class={['house__body', so_o?.body]} data-so-text={so_text?.('body')} /></div>{/if}
+							{#if groups.length}
+								<div class={['house__groups', so_o?.groups]}>
+									{#each groups as name (name)}
+										<div>
+											{#if name}<svelte:element this={groupHeading} class={['house__group', so_o?.group]}>{name}</svelte:element>{/if}
+											<ul class={['house__list', so_o?.list]} role="list">
+												{#each items as item (item.id)}
+													{#if has(item.title) && groupOf(item) === name}
+														<li>
+															<p class={['house__item', so_o?.itemTitle, so_oi?.[item.id]?.itemTitle]} data-so-text={so_text?.('items.title', item.id)}>{item.title}</p>
+															{#if has(item.description)}<p class={['house__description', so_o?.description]} data-so-text={so_text?.('items.description', item.id)}>{item.description}</p>{/if}
+														</li>
+													{/if}
+												{/each}
+											</ul>
+										</div>
+									{/each}
+								</div>
+							{/if}
+						</div>
+					{/if}
+					{#if rooms.length > 1}
+						<div class={['house__second', so_o?.secondView]}>{@render walk(1, 2, '(min-width: 1280px) 780px, (min-width: 900px) 62vw, 85vw')}</div>
+					{/if}
+				</div>
 			</div>
 		{/if}
 
@@ -174,9 +176,9 @@
 
 <style>
 	.house {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		align-content: start;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
 		gap: var(--so-space-xl);
 		padding-block: var(--so-space-xl) var(--so-space-2xl);
 		background: var(--so-color-background);
@@ -340,12 +342,19 @@
 
 	/* The quieter room stands in from the start edge, with the account before it. */
 	.house__details {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-xl);
 	}
+	.house__detail-layout {
+		--house-detail-split: 4;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: inherit;
+	}
 	.house__second {
-		margin-inline-start: 15%;
+		--house-photo-inset: 15;
+		margin-inline-start: calc(var(--house-photo-inset) * 1%);
 	}
 	.house__copy {
 		display: grid;
@@ -410,7 +419,7 @@
 			grid-template-rows: auto 1fr;
 			column-gap: var(--so-space-xl);
 		}
-		.house__facts:where(.house__lead + *) {
+		.house__facts:where(.house__lead-cell + *) {
 			grid-row: 1 / span 2;
 			grid-column: 2;
 			align-content: start;
@@ -434,19 +443,28 @@
 			flex: calc(12 - var(--house-split)) 1 0;
 		}
 		/* With no picture of the outside, the opening words take its place and the facts stand beside them. */
-		.house__summary:where(:only-child:has(.house__lead:not(:only-child))) {
+		.house__summary:where(:only-child:has(.house__lead-cell:not(:only-child))) {
 			grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
 			align-content: start;
 		}
-		.house__lead:where(.house__summary:only-child *) {
+		.house__lead-cell:where(.house__summary:only-child *) {
 			grid-row: span 2;
+		}
+		.house__lead:where(.house__summary:only-child *) {
 			font-size: var(--so-text-h2-size);
 			line-height: var(--so-text-h2-line-height);
 		}
-		.house__details:where(:has(> :nth-child(2))) {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-			gap: var(--so-space-xl);
+		.house__detail-layout:where(:has(> :nth-child(2))) {
+			display: flex;
 			align-items: end;
+		}
+		.house__copy:where(:not(:only-child)) {
+			flex: var(--house-detail-split) 1 0;
+			min-inline-size: 0;
+		}
+		.house__second:where(:not(:only-child)) {
+			flex: calc(12 - var(--house-detail-split)) 1 0;
+			min-inline-size: 0;
 		}
 		.house__second {
 			margin-inline-start: 0;

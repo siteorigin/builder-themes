@@ -359,7 +359,7 @@
 					"css": "--alternating-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns each row's copy takes beside its picture, from desktop up; the picture takes the rest.",
+					"description": "How many of twelve columns each row’s copy takes beside its picture in Rows, from tablet up.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -382,6 +382,54 @@
 							"label": "Wide copy"
 						}
 					]
+				},
+				"daylightPictureWidth": {
+					"css": "--alternating-daylight-width",
+					"kind": "number",
+					"label": "Daylight picture width",
+					"description": "The percentage of each Daylight row taken by its picture below desktop.",
+					"min": 25,
+					"max": 45,
+					"step": 1,
+					"default": 34,
+					"presets": [
+						{
+							"value": 28,
+							"label": "Narrow"
+						},
+						{
+							"value": 34,
+							"label": "Original"
+						},
+						{
+							"value": 40,
+							"label": "Wide"
+						}
+					]
+				},
+				"daylightHeightScale": {
+					"css": "--alternating-daylight-height",
+					"kind": "number",
+					"label": "Daylight photograph height",
+					"description": "The height of the Daylight photograph row from desktop up, as a percentage of its usual height.",
+					"min": 75,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Shorter"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 120,
+							"label": "Taller"
+						}
+					]
 				}
 			}
 		},
@@ -389,7 +437,8 @@
 			"nodeId": "row",
 			"label": "Row",
 			"styleControls": [
-				"rowGap"
+				"rowGap",
+				"minHeight"
 			],
 			"list": "items"
 		},
@@ -397,7 +446,10 @@
 			"nodeId": "rowCopy",
 			"label": "Row copy",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"gap",
+				"paddingBlock",
+				"paddingInline"
 			],
 			"list": "items"
 		},

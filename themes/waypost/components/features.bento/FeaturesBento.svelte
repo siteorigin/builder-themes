@@ -36,6 +36,8 @@
 	} = $props();
 
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
+	const hasFeaturedCopy = $derived(has(featured?.title) || has(featured?.description) || has(featured?.linkLabel));
+	const hasFeaturedSplit = $derived(hasFeaturedCopy && has(featured?.image));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
@@ -61,8 +63,12 @@
 		{/if}
 		<ul class={['bento__grid', so_o?.grid]}>
 			<li class={['bento__featured', so_o?.featured]}>
-				{#if has(featured?.title) || has(featured?.description) || has(featured?.linkLabel)}
-					<div class={['bento__body', so_o?.featuredBody]}>
+				{#if hasFeaturedCopy}
+					<div class={[
+						'bento__body',
+						hasFeaturedSplit && (variant_layout === 'featured-end' ? so_o?.endCopy : so_o?.featuredCopy),
+						so_o?.featuredBody
+					]}>
 						{#if has(featured?.title)}<svelte:element this={itemHeading} class="bento__title">{featured.title}</svelte:element>{/if}
 						{#if has(featured?.description)}<p class="bento__text">{@render prose(featured.description)}</p>{/if}
 						{#if has(featured?.linkLabel)}
@@ -70,7 +76,11 @@
 						{/if}
 					</div>
 				{/if}
-				<SoImage image={featured?.image} eager={so_eager} sizes="100vw" class={['bento__featured-image', so_o?.featuredImage]} />
+				<SoImage image={featured?.image} eager={so_eager} sizes="100vw" class={[
+					'bento__featured-image',
+					hasFeaturedSplit && (variant_layout === 'featured-end' ? so_o?.endPicture : so_o?.featuredPicture),
+					so_o?.featuredImage
+				]} />
 			</li>
 			{#each items as item (item.id)}
 				<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
@@ -173,6 +183,8 @@
 		list-style: none;
 	}
 	.bento__featured {
+		--bento-split: 5;
+		--bento-end-split: 7;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
@@ -236,7 +248,9 @@
 		/* The leading item: copy in a rail beside a wide picture, the picture on the side the layout picks. */
 		.bento__featured {
 			display: grid;
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns:
+				minmax(0, calc((100% - var(--so-grid-gutter)) * var(--bento-split) / 12))
+				minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
@@ -249,7 +263,12 @@
 			grid-column: 1;
 			grid-row: 1;
 		}
-		:where(.bento--layout-featured-end) .bento__body {
+		:where(.bento--layout-featured-end) .bento__featured {
+			grid-template-columns:
+				minmax(0, calc((100% - var(--so-grid-gutter)) * (12 - var(--bento-end-split)) / 12))
+				minmax(0, 1fr);
+		}
+		:where(.bento--layout-featured-end .bento__featured) .bento__body {
 			grid-column: 2;
 		}
 		:where(.bento--layout-featured-end) :global(.bento__featured-image) {

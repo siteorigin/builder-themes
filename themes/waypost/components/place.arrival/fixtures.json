@@ -357,5 +357,221 @@
 			"tone": "inverse",
 			"layout": "map"
 		}
+	},
+	"directions-min": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": ""
+			},
+			"caption": "The house from the river bridge.",
+			"directionsLabel": "Open directions",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			},
+			"mapNote": "The map opens in your maps app. This page does not need it."
+		},
+		"overrides": {
+			"body": {
+				"base": {
+					"var:copyShare": 5
+				}
+			}
+		}
+	},
+	"directions-max": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": ""
+			},
+			"caption": "The house from the river bridge.",
+			"directionsLabel": "Open directions",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			},
+			"mapNote": "The map opens in your maps app. This page does not need it."
+		},
+		"overrides": {
+			"body": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"map-directions-min": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": ""
+			},
+			"caption": "The house from the river bridge.",
+			"directionsLabel": "Open directions",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			},
+			"mapNote": "The map opens in your maps app. This page does not need it."
+		},
+		"variants": {
+			"layout": "map"
+		},
+		"overrides": {
+			"body": {
+				"base": {
+					"var:mapCopyShare": 4
+				}
+			}
+		}
+	},
+	"map-directions-max": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": ""
+			},
+			"caption": "The house from the river bridge.",
+			"directionsLabel": "Open directions",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			},
+			"mapNote": "The map opens in your maps app. This page does not need it."
+		},
+		"variants": {
+			"layout": "map"
+		},
+		"overrides": {
+			"body": {
+				"base": {
+					"var:mapCopyShare": 8
+				}
+			}
+		}
+	},
+	"all-handles": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": ""
+			},
+			"caption": "The house from the river bridge.",
+			"directionsLabel": "Open directions",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			},
+			"mapNote": "The map opens in your maps app. This page does not need it."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "52rem"
+				}
+			},
+			"intro": {
+				"base": {
+					"paddingBlock": "1.25rem",
+					"paddingInline": "2rem",
+					"maxWidth": "22rem"
+				}
+			},
+			"body": {
+				"base": {
+					"var:copyShare": 5
+				}
+			},
+			"media": {
+				"base": {
+					"aspectRatio": "1/1"
+				}
+			},
+			"list": {
+				"base": {
+					"maxWidth": "19rem"
+				}
+			},
+			"text": {
+				"base": {
+					"maxWidth": "15em"
+				}
+			}
+		},
+		"after": [
+			{
+				"component": "place.arrival",
+				"props": {
+					"image": {
+						"assetId": "@media:alder-hero",
+						"alt": ""
+					},
+					"caption": "The house from the river bridge.",
+					"directionsLabel": "Open directions",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					},
+					"mapNote": "The map opens in your maps app. This page does not need it."
+				},
+				"variants": {
+					"layout": "map"
+				},
+				"overrides": {
+					"body": {
+						"base": {
+							"var:mapCopyShare": 4
+						}
+					},
+					"container": {
+						"base": {
+							"var:mapWidthScale": 120
+						}
+					},
+					"mapList": {
+						"base": {
+							"rowGap": "2.5rem"
+						}
+					},
+					"media": {
+						"base": {
+							"aspectRatio": "3/4"
+						}
+					}
+				}
+			},
+			{
+				"component": "place.arrival",
+				"props": {
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": ""
+					},
+					"caption": "The river path below the house.",
+					"directionsLabel": "Open directions",
+					"directionsLink": {
+						"type": "url",
+						"target": "https://example.com/directions"
+					}
+				},
+				"variants": {
+					"layout": "stacked"
+				},
+				"overrides": {
+					"address": {
+						"base": {
+							"var:addressLift": 45
+						}
+					},
+					"list": {
+						"base": {
+							"maxWidth": "20rem"
+						}
+					}
+				}
+			}
+		]
 	}
 }

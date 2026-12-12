@@ -805,13 +805,41 @@
 			"styleControls": [
 				"background",
 				"color"
-			]
+			],
+			"variables": {
+				"coverWidth": {
+					"css": "--route-cover-width",
+					"kind": "number",
+					"label": "Route photograph width",
+					"description": "Width of the photograph beside the short introduction on desktop.",
+					"min": 55,
+					"max": 75,
+					"step": 1,
+					"default": 65,
+					"presets": [
+						{
+							"value": 60,
+							"label": "Wide introduction"
+						},
+						{
+							"value": 65,
+							"label": "Original"
+						},
+						{
+							"value": 70,
+							"label": "Wide photograph"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Introduction",
 			"styleControls": [
-				"gap"
+				"gap",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"image": {
@@ -825,7 +853,9 @@
 			"nodeId": "words",
 			"label": "Stop details",
 			"styleControls": [
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"time": {
@@ -867,14 +897,30 @@
 			"label": "Note about times",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"summary": {
 			"nodeId": "summary",
 			"label": "Practical details",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"gap"
+			]
+		},
+		"coverFrame": {
+			"nodeId": "coverFrame",
+			"label": "Route photograph",
+			"styleControls": [
+				"minHeight"
+			]
+		},
+		"facts": {
+			"nodeId": "facts",
+			"label": "Route facts",
+			"styleControls": [
+				"gap"
 			]
 		}
 	}

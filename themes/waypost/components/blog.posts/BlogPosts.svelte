@@ -77,7 +77,7 @@
 >
 	<div class={['posts__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class="posts__intro">
+			<div class={['posts__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -209,6 +209,7 @@
 
 	/* The list is ruled rows by default: one strong rule on top, a hairline under each entry. */
 	.posts__list {
+		--posts-picture-scale: 100;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		margin: 0;
@@ -221,6 +222,10 @@
 		border-block-end: 1px solid var(--posts-rule);
 	}
 	.posts__card {
+		/* Beside the words a picture takes five of twelve columns, or seven when it leads, at the list's picture width. */
+		--posts-columns: calc((100% - var(--so-space-xl)) * var(--posts-picture-scale) / 1200);
+		--posts-row-picture: calc(var(--posts-columns) * 5);
+		--posts-lead-picture: calc(var(--posts-columns) * 7);
 		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -333,23 +338,23 @@
 			padding-block: var(--so-space-xl);
 		}
 		:where(.posts--layout-standard, .posts--layout-image-right) .posts__card:where(.posts__card--pictured) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+			grid-template-columns: minmax(0, 1fr) minmax(0, calc(15rem * var(--posts-picture-scale) / 100));
 		}
 		:where(.posts--layout-image-right) .posts__card:where(.posts__card--pictured) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, 1fr) minmax(0, var(--posts-row-picture));
 		}
 		:where(.posts--layout-image-left) .posts__card:where(.posts__card--pictured) {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: minmax(0, var(--posts-row-picture)) minmax(0, 1fr);
 		}
 		:where(.posts--layout-alternating) .posts__card:where(.posts__card--pictured) {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: minmax(0, var(--posts-row-picture)) minmax(0, 1fr);
 		}
 		/* At the end of the row the picture comes after the words, from tablet up. */
 		:where(.posts--layout-standard .posts__card, .posts--layout-image-right .posts__card) :global(.posts__image) {
 			order: 1;
 		}
 		:where(.posts--layout-alternating .posts__item:nth-child(even)) .posts__card:where(.posts__card--pictured) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, 1fr) minmax(0, var(--posts-row-picture));
 		}
 		:where(.posts--layout-alternating .posts__item:nth-child(even) .posts__card) :global(.posts__image) {
 			order: 1;
@@ -479,7 +484,7 @@
 			grid-column: 1 / -1;
 		}
 		:where(.posts--layout-featured .posts__item:first-child) .posts__card:where(.posts__card--pictured) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, var(--posts-lead-picture)) minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 		}
 		:where(.posts--layout-featured .posts__item:first-child) .posts__card {
@@ -499,7 +504,7 @@
 	}
 	@media (max-width: 767.98px) {
 		:where(.posts--layout-log .posts__item:not(:first-child)) .posts__card:where(.posts__card--pictured) {
-			grid-template-columns: minmax(0, 1fr) 6.5rem;
+			grid-template-columns: minmax(0, 1fr) calc(6.5rem * var(--posts-picture-scale) / 100);
 			align-items: start;
 		}
 		:where(.posts--layout-log .posts__item:not(:first-child) .posts__card) :global(.posts__image) {
@@ -508,13 +513,13 @@
 	}
 	@media (min-width: 768px) {
 		:where(.posts--layout-log .posts__item:not(:first-child)) .posts__card:where(.posts__card--pictured) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+			grid-template-columns: minmax(0, 1fr) minmax(0, calc(15rem * var(--posts-picture-scale) / 100));
 		}
 		:where(.posts--layout-log .posts__item:not(:first-child) .posts__card) :global(.posts__image) {
 			order: 1;
 		}
 		:where(.posts--layout-log .posts__item:first-child) .posts__card:where(.posts__card--pictured) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, var(--posts-lead-picture)) minmax(0, 1fr);
 		}
 	}
 	@media (min-width: 1024px) {

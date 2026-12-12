@@ -23,5 +23,25 @@
 				"alt": "The garden at Alder House"
 			}
 		}
+	},
+	"all-handles": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "A walk through Alder House",
+			"caption": "A short walk through the house and garden.",
+			"poster": {
+				"assetId": "@media:alder-garden",
+				"alt": "The garden at Alder House"
+			}
+		},
+		"overrides": {
+			"player": {
+				"base": {
+					"minHeight": "48rem"
+				}
+			}
+		}
 	}
 }

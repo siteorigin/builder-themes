@@ -62,11 +62,21 @@
 		<div class={['carousel__inner', so_o?.container]}>
 			{#if hasIntro}
 				<div class={['carousel__intro', has(heading) && has(lead) && 'carousel__intro--split', so_o?.intro]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="carousel__eyebrow">{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['carousel__heading', so_o?.heading]}>{heading}</svelte:element>
+					{#if has(eyebrow) || has(heading)}
+						<div class={['carousel__heading-column', has(heading) && has(lead) && so_o?.titleColumn]}>
+							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="carousel__eyebrow">{eyebrow}</p>{/if}
+							{#if has(heading)}
+								<div class="carousel__heading-cell">
+									<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['carousel__heading', so_o?.heading]}>{heading}</svelte:element>
+								</div>
+							{/if}
+						</div>
 					{/if}
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['carousel__lead', so_o?.lead]}>{lead}</p>{/if}
+					{#if has(lead)}
+						<div class={['carousel__lead-column', has(heading) && so_o?.leadColumn]}>
+							<p data-so-text={so_text?.('lead')} class={['carousel__lead', so_o?.lead]}>{lead}</p>
+						</div>
+					{/if}
 				</div>
 			{/if}
 			{#if has(shown)}
@@ -75,7 +85,7 @@
 						{#if shown.includes(item)}
 							<li class="carousel__slide">
 								<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
-									<figure class="carousel__figure">
+									<figure class={['carousel__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
 										{#if has(item.image)}
 											<SoImage image={item.image} fallbackAlt="Slide" sizes="auto, 100vw" class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
 										{:else}
@@ -122,10 +132,22 @@
 	}
 
 	.carousel__intro {
+		--carousel-heading-split: 7;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
 		max-width: 44rem;
+	}
+
+	.carousel__heading-column {
+		display: flex;
+		flex-direction: column;
+		row-gap: inherit;
+		min-inline-size: 0;
+	}
+	.carousel__heading-cell,
+	.carousel__lead-column {
+		min-inline-size: 0;
 	}
 	.carousel__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -179,6 +201,9 @@
 		display: block;
 	}
 	.carousel__figure {
+		display: flex;
+		flex-direction: column;
+		row-gap: var(--so-space-xs);
 		margin: 0;
 		counter-increment: slide;
 	}
@@ -206,7 +231,6 @@
 	.carousel__caption {
 		display: flex;
 		gap: var(--so-space-sm);
-		margin-block-start: var(--so-space-xs);
 		padding-block-start: var(--so-space-xs);
 		border-block-start: 1px solid color-mix(in srgb, currentColor 26%, transparent);
 		font-family: var(--so-text-small-family);
@@ -256,17 +280,20 @@
 		/* Heading at the start, supporting text at the end, level with the heading's last line. */
 		.carousel__intro:where(.carousel__intro--split) {
 			display: grid;
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--carousel-heading-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 			row-gap: 0;
 			max-width: none;
 		}
-		:where(.carousel__intro--split) > :where(.carousel__eyebrow, .carousel__heading) {
+		.carousel__heading-column:where(.carousel__intro:where(.carousel__intro--split) > *) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
 			grid-column: 1;
+			grid-template-rows: auto auto;
 		}
-		.carousel__lead:where(.carousel__intro--split > *) {
+		.carousel__lead-column:where(.carousel__intro:where(.carousel__intro--split) > *) {
 			grid-column: 2;
-			grid-row: 1 / span 2;
+			grid-row: 1;
 			align-self: end;
 		}
 		:where(.carousel__intro--split) .carousel__eyebrow {

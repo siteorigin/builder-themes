@@ -295,6 +295,13 @@
 				"color"
 			],
 			"list": "items"
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Facts grid",
+			"styleControls": [
+				"columnGap"
+			]
 		}
 	},
 	"variantAxes": {

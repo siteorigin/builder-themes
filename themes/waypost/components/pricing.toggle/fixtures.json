@@ -533,5 +533,135 @@
 				}
 			]
 		}
+	},
+	"all-handles": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Garden room",
+					"description": "A quiet room onto the garden.",
+					"badge": "",
+					"monthlyPrice": "£165",
+					"monthlyNote": "a night, illustrative",
+					"annualPrice": "£1,050",
+					"annualNote": "a week, illustrative",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sleeps 2"
+									}
+								],
+								[
+									{
+										"text": "Breakfast included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Request availability",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "River suite",
+					"description": "A quiet room onto the garden.",
+					"badge": "Our pick",
+					"monthlyPrice": "£240",
+					"monthlyNote": "a night, illustrative",
+					"annualPrice": "£1,540",
+					"annualNote": "a week, illustrative",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sleeps 3"
+									}
+								],
+								[
+									{
+										"text": "Breakfast included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Request availability",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "The gatehouse",
+					"description": "A quiet room onto the garden.",
+					"badge": "",
+					"monthlyPrice": "£390",
+					"monthlyNote": "a night, illustrative",
+					"annualPrice": "£2,520",
+					"annualNote": "a week, illustrative",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Sleeps 4"
+									}
+								],
+								[
+									{
+										"text": "Breakfast included"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Request availability",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/3"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"maxWidth": "19rem"
+				}
+			},
+			"grid": {
+				"base": {
+					"maxWidth": "52rem"
+				}
+			},
+			"plan": {
+				"base": {
+					"rowGap": "38px",
+					"columnGap": "58px"
+				}
+			},
+			"planHeader": {
+				"base": {
+					"rowGap": "21px"
+				}
+			},
+			"purchaseStack": {
+				"base": {
+					"rowGap": "37px"
+				}
+			}
+		}
 	}
 }

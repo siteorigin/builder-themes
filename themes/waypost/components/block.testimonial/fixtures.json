@@ -22,5 +22,27 @@
 			"role": "",
 			"disclosure": ""
 		}
+	},
+	"all-handles": {
+		"props": {
+			"quote": "A short quote from a guest, in their own words.",
+			"name": "Maren H.",
+			"role": "Walked the headland path",
+			"portrait": {
+				"assetId": "@media:ot-guide-1",
+				"alt": "A smiling guest in a green fleece"
+			}
+		},
+		"variants": {
+			"size": "featured"
+		},
+		"overrides": {
+			"portrait": {
+				"base": {
+					"width": "5rem",
+					"aspectRatio": "1/1"
+				}
+			}
+		}
 	}
 }

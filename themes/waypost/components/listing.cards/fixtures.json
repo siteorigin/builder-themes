@@ -2898,5 +2898,417 @@
 			"factLabel2": "Good to know",
 			"factLabel3": "Included"
 		}
+	},
+	"all-handles": {
+		"props": {
+			"eyebrow": "Stonewater Residences",
+			"heading": "Four homes beside the water",
+			"lead": "Fourteen rooms across the main house, the loft and the gatehouse. Rates shown are illustrative.",
+			"cardCue": "See the floorplan",
+			"imageLabel": "Illustrative rendering",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:sr-unit-a",
+						"alt": ""
+					},
+					"title": "Quay One",
+					"kicker": "One bedroom",
+					"summary": "Illustrative rendering. Layouts and finishes may change before completion.",
+					"fact1": "1",
+					"fact2": "54 m²",
+					"fact3": "Balcony",
+					"price": "From £325,000",
+					"priceNote": "Illustrative, subject to contract",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/u/0"
+					},
+					"statusKind": "open",
+					"plan": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:sr-unit-b",
+						"alt": ""
+					},
+					"title": "Quay Two",
+					"kicker": "Two bedrooms",
+					"summary": "Illustrative rendering. Layouts and finishes may change before completion.",
+					"fact1": "2",
+					"fact2": "78 m²",
+					"fact3": "Balcony",
+					"price": "From £435,000",
+					"priceNote": "Illustrative, subject to contract",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/u/1"
+					},
+					"statusKind": "open",
+					"plan": {
+						"assetId": "@media:sr-plan-b",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:sr-unit-c",
+						"alt": ""
+					},
+					"title": "Terrace Three",
+					"kicker": "Three-bedroom townhouse",
+					"summary": "Illustrative rendering. Layouts and finishes may change before completion.",
+					"fact1": "3",
+					"fact2": "124 m²",
+					"fact3": "Garden terrace",
+					"price": "From £690,000",
+					"priceNote": "Illustrative, subject to contract",
+					"status": "Under offer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/u/2"
+					},
+					"statusKind": "pending",
+					"plan": {
+						"assetId": "@media:sr-plan-c",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:sr-unit-d",
+						"alt": ""
+					},
+					"title": "Roof Four",
+					"kicker": "Penthouse",
+					"summary": "Illustrative rendering. Layouts and finishes may change before completion.",
+					"fact1": "3",
+					"fact2": "146 m²",
+					"fact3": "Roof terrace",
+					"price": "On application",
+					"priceNote": "Illustrative, subject to contract",
+					"status": "Reserved",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/u/3"
+					},
+					"statusKind": "pending",
+					"plan": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			],
+			"factLabel1": "Bedrooms",
+			"factLabel2": "Size",
+			"factLabel3": "Outside",
+			"leadWith": "plan"
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "muted"
+		},
+		"overrides": {
+			"introLayout": {
+				"base": {
+					"var:headingShare": 5
+				}
+			},
+			"list": {
+				"base": {
+					"var:pictureWidthScale": 85
+				}
+			},
+			"media": {
+				"base": {
+					"aspectRatio": "2/1"
+				}
+			},
+			"plan": {
+				"base": {
+					"maxWidth": "75%"
+				}
+			},
+			"body": {
+				"base": {
+					"paddingInline": "16px"
+				}
+			},
+			"foot": {
+				"base": {
+					"gap": "18px",
+					"paddingBlock": "22px"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "14ch"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "24ch"
+				}
+			}
+		}
+	},
+	"headingShare-min": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Choose a day on the coast path",
+			"lead": "Small groups, a local guide and a packed lunch. Prices are per person.",
+			"cardCue": "See the itinerary",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ot-headland-1",
+						"alt": ""
+					},
+					"title": "Headland Path Day Walk",
+					"kicker": "Easy, 9 miles",
+					"summary": "Open headland, a lunch stop above the bay and a bus back to the start.",
+					"fact1": "6 hours",
+					"fact2": "Groups up to 8",
+					"fact3": "Lunch",
+					"price": "£58 a person",
+					"priceNote": "Illustrative price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/item-1"
+					},
+					"statusKind": "open"
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:ot-paddle-1",
+						"alt": ""
+					},
+					"title": "Estuary Paddle",
+					"kicker": "Gentle, 3 hours",
+					"summary": "Sea kayaks on the flat water between the reed beds, with a guide in each pair.",
+					"fact1": "3 hours",
+					"fact2": "Ages 12 and over",
+					"fact3": "Kit provided",
+					"price": "£46 a person",
+					"priceNote": "Illustrative price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/item-2"
+					},
+					"statusKind": "open"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:ot-ridge-1",
+						"alt": ""
+					},
+					"title": "Ridge and Ruins Hike",
+					"kicker": "Moderate, 7 miles",
+					"summary": "A stone ruin on the ridge, with the hills beyond and a steady climb.",
+					"fact1": "5 hours",
+					"fact2": "Groups up to 10",
+					"fact3": "",
+					"price": "£52 a person",
+					"priceNote": "Illustrative price",
+					"status": "Dates on request",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/item-3"
+					},
+					"statusKind": "stage"
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:ot-marsh-1",
+						"alt": ""
+					},
+					"title": "Marsh Dawn Walk",
+					"kicker": "Easy, 3 miles",
+					"summary": "A boardwalk through the marsh at first light, with a flask of tea.",
+					"fact1": "2 hours",
+					"fact2": "Starts at 6:00",
+					"fact3": "",
+					"price": "£34 a person",
+					"priceNote": "Illustrative price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/item-4"
+					},
+					"statusKind": "open"
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:ot-cycle-1",
+						"alt": ""
+					},
+					"title": "Lanes and Hills Cycle",
+					"kicker": "Moderate, 22 miles",
+					"summary": "Quiet lanes between hedgerows, climbing to a hill crest and back.",
+					"fact1": "4 hours",
+					"fact2": "Bikes can be hired",
+					"fact3": "",
+					"price": "£62 a person",
+					"priceNote": "Illustrative price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/item-5"
+					},
+					"statusKind": "open"
+				}
+			],
+			"factLabel1": "Length",
+			"factLabel2": "Good to know",
+			"factLabel3": "Included"
+		},
+		"overrides": {
+			"introLayout": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"headingShare-max": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Choose a day on the coast path",
+			"lead": "Small groups, a local guide and a packed lunch. Prices are per person.",
+			"cardCue": "See the itinerary",
+			"items": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:ot-headland-1",
+						"alt": ""
+					},
+					"title": "Headland Path Day Walk",
+					"kicker": "Easy, 9 miles",
+					"summary": "Open headland, a lunch stop above the bay and a bus back to the start.",
+					"fact1": "6 hours",
+					"fact2": "Groups up to 8",
+					"fact3": "Lunch",
+					"price": "£58 a person",
+					"priceNote": "Illustrative price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/item-1"
+					},
+					"statusKind": "open"
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:ot-paddle-1",
+						"alt": ""
+					},
+					"title": "Estuary Paddle",
+					"kicker": "Gentle, 3 hours",
+					"summary": "Sea kayaks on the flat water between the reed beds, with a guide in each pair.",
+					"fact1": "3 hours",
+					"fact2": "Ages 12 and over",
+					"fact3": "Kit provided",
+					"price": "£46 a person",
+					"priceNote": "Illustrative price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/item-2"
+					},
+					"statusKind": "open"
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:ot-ridge-1",
+						"alt": ""
+					},
+					"title": "Ridge and Ruins Hike",
+					"kicker": "Moderate, 7 miles",
+					"summary": "A stone ruin on the ridge, with the hills beyond and a steady climb.",
+					"fact1": "5 hours",
+					"fact2": "Groups up to 10",
+					"fact3": "",
+					"price": "£52 a person",
+					"priceNote": "Illustrative price",
+					"status": "Dates on request",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/item-3"
+					},
+					"statusKind": "stage"
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:ot-marsh-1",
+						"alt": ""
+					},
+					"title": "Marsh Dawn Walk",
+					"kicker": "Easy, 3 miles",
+					"summary": "A boardwalk through the marsh at first light, with a flask of tea.",
+					"fact1": "2 hours",
+					"fact2": "Starts at 6:00",
+					"fact3": "",
+					"price": "£34 a person",
+					"priceNote": "Illustrative price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/item-4"
+					},
+					"statusKind": "open"
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:ot-cycle-1",
+						"alt": ""
+					},
+					"title": "Lanes and Hills Cycle",
+					"kicker": "Moderate, 22 miles",
+					"summary": "Quiet lanes between hedgerows, climbing to a hill crest and back.",
+					"fact1": "4 hours",
+					"fact2": "Bikes can be hired",
+					"fact3": "",
+					"price": "£62 a person",
+					"priceNote": "Illustrative price",
+					"status": "Available",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/tours/item-5"
+					},
+					"statusKind": "open"
+				}
+			],
+			"factLabel1": "Length",
+			"factLabel2": "Good to know",
+			"factLabel3": "Included"
+		},
+		"overrides": {
+			"introLayout": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
 	}
 }

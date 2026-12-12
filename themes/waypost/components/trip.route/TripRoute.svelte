@@ -118,14 +118,14 @@
 			<div class={['route__field', long && 'route__field--long', !has(cover) && 'route__field--bare', stops.length && 'route__field--path', so_o?.field]}>
 				<div class="route__opening">
 					{#if has(cover)}
-						<div class="route__view">
+						<div class={['route__view', so_o?.coverFrame]}>
 							<SoImage image={cover} eager={so_eager} sizes={long ? '100vw' : '(min-width: 1024px) 66vw, 100vw'} class={['route__image', so_o?.image]} />
 						</div>
 					{/if}
 					{#if has(heading) || has(lead)}
 						<div class={['route__intro', so_o?.intro]}>
 							{#if has(heading)}<svelte:element this={headingLevel} class={['route__heading', so_o?.heading]} data-so-text={so_text?.('heading')}>{heading}</svelte:element>{/if}
-							{#if has(lead)}<p class={['route__lead', so_o?.lead]} data-so-text={so_text?.('lead')}>{lead}</p>{/if}
+							{#if has(lead)}<div class="route__lead-cell"><p class={['route__lead', so_o?.lead]} data-so-text={so_text?.('lead')}>{lead}</p></div>{/if}
 							{#if stops.length && summary && has(jumpLabel)}
 								<SoLink link={{ href: `#${uid}-facts` }} appearance="plain" class="route__jump" data-so-text={so_text?.('jumpLabel')}>{jumpLabel}<span aria-hidden="true">↓</span></SoLink>
 							{/if}
@@ -190,7 +190,7 @@
 						<dd class={['route__value', so_o?.pace]} data-so-text={so_text?.('facts.value', first.id)}>{first.value}</dd>
 					</dl>
 					{#if factList.length > 1}
-						<dl class="route__facts">
+						<dl class={['route__facts', so_o?.facts]}>
 							{#each facts as fact (fact.id)}
 								{#if fact !== first && factList.includes(fact)}
 									<div class="route__fact">
@@ -242,7 +242,7 @@
 						{/each}
 					</div>
 				{/if}
-				{#if has(body)}<SoRichText value={body} class={['route__body', so_o?.body]} data-so-text={so_text?.('body')} />{/if}
+				{#if has(body)}<div class="route__body-cell"><SoRichText value={body} class={['route__body', so_o?.body]} data-so-text={so_text?.('body')} /></div>{/if}
 				{#each details.slice(groups.length ? 1 : 0) as item (item.id)}
 					<div class="route__wide">{@render photo(item)}</div>
 				{/each}
@@ -267,6 +267,7 @@
 		letter-spacing: var(--so-text-body-tracking);
 	}
 	.route__field {
+		--route-cover-width: 65;
 		background: var(--so-color-intro, var(--so-color-surface-alt));
 		color: var(--so-color-intro-text, var(--so-color-text));
 		padding-block-end: var(--so-space-2xl);
@@ -479,7 +480,7 @@
 	   below the stroke. Outside turns span the copy tracks in the page margin. */
 	@media (min-width: 1024px) {
 		.route__field {
-			--route-view: calc(65% - var(--route-edge) * 0.3);
+			--route-view: calc(var(--route-cover-width) * 1% - var(--route-edge) * 0.3);
 		}
 		.route__field:where(.route__field--long:not(.route__field--bare), :not(:has(.route__intro))) {
 			--route-view: 100%;
@@ -733,8 +734,9 @@
 		:where(.route__wide) :global(.route__photo) {
 			aspect-ratio: 3 / 1;
 		}
-		:where(.route__more) :global(.route__body) {
+		.route__body-cell {
 			justify-self: center;
+			min-inline-size: 0;
 		}
 	}
 	@media (min-width: 768px) and (max-width: 1023.98px) {

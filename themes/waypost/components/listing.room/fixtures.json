@@ -339,5 +339,119 @@
 			],
 			"status": "Unavailable"
 		}
+	},
+	"all-handles": {
+		"props": {
+			"price": "From £165 a night",
+			"priceNote": "Illustrative rate",
+			"actionLabel": "Request availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book/"
+			},
+			"note": "Nothing is booked until you confirm.",
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Sleeps",
+					"value": "2 adults"
+				},
+				{
+					"id": "f1",
+					"label": "Bed",
+					"value": "King, 180 cm"
+				},
+				{
+					"id": "f2",
+					"label": "Size",
+					"value": "28 m²"
+				},
+				{
+					"id": "f3",
+					"label": "Outlook",
+					"value": "River valley"
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The bed beside the window"
+			},
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": ""
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "The bath under the window"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bed is right by the window. There’s a deep bath as well as a walk-in shower."
+						}
+					]
+				}
+			],
+			"items": [
+				{
+					"id": "i1",
+					"group": "In the room",
+					"title": "King bed",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i2",
+					"group": "Around the house",
+					"title": "Breakfast downstairs",
+					"description": "From half past seven"
+				}
+			]
+		},
+		"overrides": {
+			"title": {
+				"base": {
+					"maxWidth": "42rem"
+				}
+			},
+			"opening": {
+				"base": {
+					"maxWidth": "54rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "17ch"
+				}
+			},
+			"details": {
+				"base": {
+					"maxWidth": "54rem",
+					"marginBlockStart": "52px",
+					"var:detailCopyWidth": 50
+				}
+			},
+			"panorama": {
+				"base": {
+					"marginBlockStart": "52px"
+				}
+			},
+			"body": {
+				"base": {
+					"maxWidth": "24ch"
+				}
+			}
+		}
 	}
 }

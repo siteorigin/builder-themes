@@ -710,6 +710,15 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"featureCell": {
+			"nodeId": "featureCell",
+			"label": "Feature label cell",
+			"list": "features",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
 		}
 	},
 	"variantAxes": {

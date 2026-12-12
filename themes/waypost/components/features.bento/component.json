@@ -357,6 +357,32 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Featured copy and picture",
+			"part": "featured",
+			"variable": "copyShare",
+			"between": [
+				"featuredCopy",
+				"featuredPicture"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Featured-end copy and picture",
+			"part": "featured",
+			"variable": "endCopyShare",
+			"between": [
+				"endCopy",
+				"endPicture"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -423,15 +449,68 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
-			]
+				"transitionEasing",
+				"rowGap",
+				"paddingBlock"
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--bento-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the copy takes beside the featured picture in Default, from tablet up.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				},
+				"endCopyShare": {
+					"css": "--bento-end-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the copy takes beside the featured picture in Featured-end, from tablet up.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				}
+			}
 		},
 		"featuredBody": {
 			"nodeId": "featuredBody",
 			"label": "Featured card text",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"rowGap"
 			]
 		},
 		"featuredImage": {
@@ -442,7 +521,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"aspectRatio"
 			]
 		},
 		"card": {
@@ -459,7 +539,9 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"gap",
+				"paddingBlock"
 			],
 			"list": "items"
 		},
@@ -468,7 +550,8 @@
 			"label": "Card text",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -493,6 +576,26 @@
 				"transitionEasing"
 			],
 			"list": "items"
+		},
+		"featuredCopy": {
+			"nodeId": "featuredCopy",
+			"label": "Featured copy column",
+			"styleControls": []
+		},
+		"featuredPicture": {
+			"nodeId": "featuredPicture",
+			"label": "Featured picture column",
+			"styleControls": []
+		},
+		"endCopy": {
+			"nodeId": "endCopy",
+			"label": "Featured-end copy column",
+			"styleControls": []
+		},
+		"endPicture": {
+			"nodeId": "endPicture",
+			"label": "Featured-end picture column",
+			"styleControls": []
 		}
 	},
 	"variantAxes": {

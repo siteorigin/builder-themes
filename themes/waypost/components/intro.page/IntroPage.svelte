@@ -34,6 +34,8 @@
 	const trail = getContext('siteorigin:breadcrumb');
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
 	const hasTitle = $derived(has(eyebrow) || has(heading));
+	const rail = $derived(variant_layout === 'rail' && hasTitle && has(lead));
+	const key = $derived(variant_layout === 'key' && hasTitle && has(lead));
 	const hasContent = $derived(steps.length > 0 || hasTitle || has(lead));
 	// The breadcrumb's name and Home's, in the language of the page.
 	const text = visitorText();
@@ -45,12 +47,12 @@
 <section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['intro__inner', so_o?.container]}>
 		{#if hasContent}
-			<div class={['intro__content', hasTitle && has(lead) && 'intro__content--rail', so_o?.content]}>
+			<div class={['intro__content', rail && 'intro__content--rail', so_o?.content]}>
 				{#if steps.length}
 					<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
 					<nav class="intro__breadcrumb" aria-labelledby={nameId}>
 						<span id={nameId} hidden lang={textLang('breadcrumb')}>{text().breadcrumb}</span>
-						<ol class="intro__crumbs">
+						<ol class={['intro__crumbs', so_o?.breadcrumbs]}>
 							{#each steps as step, i (i)}
 								<li class="intro__crumb">
 									{#if i < steps.length - 1}
@@ -63,15 +65,23 @@
 						</ol>
 					</nav>
 				{/if}
-				{#if hasTitle}
-					<div class="intro__title">
-						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-						{#if has(heading)}
-							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
-						{/if}
-					</div>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
+				<div class={['intro__layout', rail && 'intro__layout--rail', key && 'intro__layout--key', so_o?.titleLayout]}>
+					{#if hasTitle}
+						<div class={['intro__title-side', rail && so_o?.railTitle, key && so_o?.keyTitle]}>
+							<div class="intro__title">
+								{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+								{#if has(heading)}
+									<div class="intro__heading-cell"><svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element></div>
+								{/if}
+							</div>
+						</div>
+					{/if}
+					{#if has(lead)}
+						<div class={['intro__lead-side', rail && so_o?.railLead, key && so_o?.keyLead]}>
+							<div class="intro__lead-cell"><p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p></div>
+						</div>
+					{/if}
+				</div>
 			</div>
 		{/if}
 	</div>
@@ -121,6 +131,17 @@
 	.intro__content:where(.intro:not(.intro--tone-panel) *) {
 		padding-block-end: var(--so-space-lg);
 		border-block-end: 1px solid var(--intro-rule);
+	}
+
+	.intro__layout {
+		--intro-rail-split: 7;
+		--intro-key-split: 8;
+		display: contents;
+	}
+
+	.intro__title-side,
+	.intro__lead-side {
+		display: contents;
 	}
 
 	.intro__breadcrumb {
@@ -204,6 +225,10 @@
 		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h1-transform, none);
 	}
+	.intro__heading-cell,
+	.intro__lead-cell {
+		min-inline-size: 0;
+	}
 	.intro__lead {
 		max-width: 34em;
 		font-family: var(--so-text-lead-family);
@@ -239,21 +264,50 @@
 		align-content: end;
 		padding: var(--so-space-2xl) var(--intro-edge) var(--so-space-xl);
 	}
-	.intro__lead:where(.intro--layout-key *) {
-		max-width: none;
+	.intro__lead-cell:where(.intro--layout-key *) {
 		padding: var(--so-space-lg) var(--intro-edge);
 		background: var(--so-color-key, var(--so-color-surface-alt));
 		color: var(--so-color-key-text, var(--so-color-text));
 	}
+	.intro__lead:where(.intro--layout-key *) {
+		max-width: none;
+		color: inherit;
+	}
+	.intro__lead:where(.intro--layout-key.intro--tone-inverse *) {
+		color: var(--so-color-key-text, var(--so-color-text));
+	}
 
 	@media (min-width: 1024px) {
-		.intro__content:where(.intro--layout-key *):where(:has(.intro__title):has(.intro__lead)) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-			align-items: stretch;
+		.intro__layout:where(.intro__layout--rail, .intro__layout--key) {
+			display: flex;
+			column-gap: inherit;
 		}
-		.intro__lead:where(.intro--layout-key *) {
-			display: grid;
-			align-content: end;
+		.intro__layout:where(.intro__layout--rail) {
+			--intro-heading-share: var(--intro-rail-split);
+			align-items: flex-end;
+		}
+		.intro__layout:where(.intro__layout--key) {
+			--intro-heading-share: var(--intro-key-split);
+		}
+		:is(.intro__title-side, .intro__lead-side):where(:is(.intro__layout--rail, .intro__layout--key) > *) {
+			display: flex;
+			flex-direction: column;
+			min-inline-size: 0;
+			overflow-wrap: break-word;
+		}
+		.intro__title-side:where(:is(.intro__layout--rail, .intro__layout--key) > *) {
+			flex: var(--intro-heading-share) 1 0px;
+		}
+		.intro__lead-side:where(:is(.intro__layout--rail, .intro__layout--key) > *) {
+			flex: calc(12 - var(--intro-heading-share)) 1 0px;
+		}
+		:is(.intro__title, .intro__lead-cell):where(.intro__layout--key *) {
+			flex: 1;
+		}
+		.intro__lead-cell:where(.intro--layout-key *) {
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-end;
 			padding-block: var(--so-space-3xl) var(--so-space-xl);
 			padding-inline: var(--so-space-xl) var(--intro-edge);
 		}
@@ -270,10 +324,9 @@
 		.intro:where(.intro--layout-sheet) {
 			padding-block: var(--so-space-2xl) var(--so-space-md);
 		}
-		.intro__content--rail:where(:not(.intro--layout-key *)) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		.intro__content--rail,
+		.intro__content:where(.intro--layout-sheet *):where(:has(.intro__title):has(.intro__lead)) {
 			column-gap: var(--so-space-3xl);
-			align-items: end;
 		}
 		/* Sheet: the location and the summary share one ruled line, and the title stands under it at Home's size. */
 		.intro__content:where(.intro--layout-sheet *) {
@@ -287,15 +340,17 @@
 		.intro__eyebrow:where(.intro--layout-sheet *) {
 			grid-column: 1;
 		}
-		.intro__lead:where(.intro--layout-sheet *) {
+		.intro__lead-cell:where(.intro--layout-sheet *) {
 			grid-column: 2;
 			grid-row: 1;
 		}
-		.intro__lead:where(.intro--layout-sheet .intro__breadcrumb ~ *) {
+		.intro__lead-cell:where(.intro--layout-sheet .intro__breadcrumb ~ .intro__layout *) {
 			grid-row: 2;
 		}
-		.intro__heading:where(.intro--layout-sheet *) {
+		.intro__heading-cell:where(.intro--layout-sheet *) {
 			grid-column: 1 / -1;
+		}
+		.intro__heading:where(.intro--layout-sheet *) {
 			padding-block-start: var(--so-space-lg);
 			border-block-start: 1px solid color-mix(in srgb, currentColor 40%, transparent);
 			font-family: var(--so-text-display-family);

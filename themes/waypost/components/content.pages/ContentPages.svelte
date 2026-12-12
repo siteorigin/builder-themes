@@ -88,7 +88,7 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['page-list__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class="page-list__main">
+		<div class={['page-list__main', so_o?.main]}>
 			{#if filtering}
 				<div class="page-list__filter so-filter" role="group" aria-label={text().filterLabel} {@attach remember}>
 					<button type="button" class="so-filter__pill" aria-pressed={active === null} disabled={!ready} onclick={() => (chosen = null)}>{text().filterAll}</button>
@@ -188,11 +188,13 @@
 		color: var(--pages-muted);
 	}
 	.page-list__main {
-		min-width: 0;
+		display: flex;
+		flex-direction: column;
+		row-gap: var(--so-space-xl);
+		min-inline-size: 0;
 	}
-	/* The filter: square outlined buttons, in the ground's own ink and hairline. */
 	.page-list__filter {
-		margin-block-end: var(--so-space-xl);
+		margin-block-end: 0;
 	}
 
 	/* The index: one column on a phone, each entry a picture over a ruled caption. */

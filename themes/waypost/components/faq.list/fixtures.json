@@ -531,5 +531,175 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"all-handles": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "item-1",
+					"question": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+								}
+							]
+						},
+						{
+							"type": "h3",
+							"spans": [
+								{
+									"text": "A subheading inside the text"
+								}
+							]
+						},
+						{
+							"type": "ul",
+							"items": [
+								[
+									{
+										"text": "A first point in a list"
+									}
+								],
+								[
+									{
+										"text": "A second point, a little longer than the first"
+									}
+								],
+								[
+									{
+										"text": "A third point with "
+									},
+									{
+										"text": "a link",
+										"link": {
+											"type": "url",
+											"target": "https://example.com/"
+										}
+									}
+								]
+							]
+						}
+					]
+				},
+				{
+					"id": "item-2",
+					"question": "Second question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the second question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-3",
+					"question": "Third question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the third question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-4",
+					"question": "Fourth question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the fourth question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-5",
+					"question": "Fifth question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the fifth question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-6",
+					"question": "Sixth question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the sixth question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-7",
+					"question": "Seventh question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the seventh question."
+								}
+							]
+						}
+					]
+				},
+				{
+					"id": "item-8",
+					"question": "Eighth question?",
+					"answer": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two that answers the eighth question."
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"summary": {
+				"base": {
+					"paddingInline": "24px",
+					"minHeight": "100px"
+				}
+			},
+			"answer": {
+				"base": {
+					"paddingBlock": "30px",
+					"paddingInline": "24px"
+				}
+			}
+		}
 	}
 }

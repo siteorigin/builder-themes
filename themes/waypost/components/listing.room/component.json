@@ -653,8 +653,35 @@
 			"label": "Room details",
 			"styleControls": [
 				"maxWidth",
-				"gap"
-			]
+				"gap",
+				"marginBlockStart"
+			],
+			"variables": {
+				"detailCopyWidth": {
+					"css": "--room-detail-width",
+					"kind": "number",
+					"label": "Description width",
+					"description": "Percentage of the available width taken by the description beside the remaining photographs.",
+					"min": 45,
+					"max": 70,
+					"step": 1,
+					"default": 60,
+					"presets": [
+						{
+							"value": 50,
+							"label": "Equal"
+						},
+						{
+							"value": 60,
+							"label": "Original"
+						},
+						{
+							"value": 65,
+							"label": "Wide description"
+						}
+					]
+				}
+			}
 		},
 		"copy": {
 			"nodeId": "copy",
@@ -730,6 +757,13 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"panorama": {
+			"nodeId": "panorama",
+			"label": "Panorama",
+			"styleControls": [
+				"marginBlockStart"
 			]
 		}
 	},

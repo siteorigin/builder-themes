@@ -69,14 +69,26 @@
 		class={['floorplan', !hasIntro && 'floorplan--bare', 'so-section', `floorplan--tone-${variant_tone}`, so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	>
-		<div class="floorplan__inner">
+		<div class={['floorplan__inner', so_o?.container]}>
 			{#if hasIntro}
 				<div class={['floorplan__intro', so_o?.intro]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="floorplan__eyebrow">{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['floorplan__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['floorplan__lead', so_o?.lead]}>{lead}</p>{/if}
+					<div class={['floorplan__intro-layout', so_o?.introLayout]}>
+						{#if has(eyebrow) || has(heading)}
+							<div class={['floorplan__heading-column', has(heading) && has(lead) && so_o?.titleColumn]}>
+								{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="floorplan__eyebrow">{eyebrow}</p>{/if}
+								{#if has(heading)}
+									<div class="floorplan__heading-cell">
+										<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['floorplan__heading', so_o?.heading]}>{heading}</svelte:element>
+									</div>
+								{/if}
+							</div>
+						{/if}
+						{#if has(lead)}
+							<div class={['floorplan__lead-column', has(heading) && so_o?.leadColumn]}>
+								<p data-so-text={so_text?.('lead')} class={['floorplan__lead', so_o?.lead]}>{lead}</p>
+							</div>
+						{/if}
+					</div>
 				</div>
 			{/if}
 			{#if has(plans)}
@@ -116,7 +128,7 @@
 							<figure class={['floorplan__figure', so_o?.figure, so_oi?.[plan.id]?.figure]}>
 								{#if has(plan.image)}
 									<SoAction mode="image" image={plan.image} group={[uid, 'plans']}>
-										<div class="floorplan__plate">
+										<div class={['floorplan__plate', so_o?.plate, so_oi?.[plan.id]?.plate]}>
 											<SoImage
 												image={plan.image}
 												fallbackAlt={`Floorplan: ${label(plan, i)}`}
@@ -205,6 +217,23 @@
 		flex-direction: column;
 		gap: var(--so-space-sm);
 		max-width: 44rem;
+	}
+
+	.floorplan__intro-layout {
+		--floorplan-split: 7;
+		display: flex;
+		flex-direction: column;
+		gap: inherit;
+	}
+	.floorplan__heading-column {
+		display: flex;
+		flex-direction: column;
+		row-gap: inherit;
+		min-inline-size: 0;
+	}
+	.floorplan__heading-cell,
+	.floorplan__lead-column {
+		min-inline-size: 0;
 	}
 	.floorplan__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -424,18 +453,22 @@
 	@media (min-width: 1024px) {
 		/* The heading and its lead share a line, so the plan follows close. */
 		.floorplan__intro:where(:has(.floorplan__heading):has(.floorplan__lead)) {
-			display: grid;
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-			column-gap: var(--so-space-xl);
-			align-items: end;
 			max-width: none;
+			column-gap: var(--so-space-xl);
 		}
-		.floorplan__lead {
-			grid-column: 2;
-			grid-row: 1 / span 2;
+		.floorplan__intro-layout:where(:has(.floorplan__heading):has(.floorplan__lead)) {
+			flex-direction: row;
 		}
-		:is(.floorplan__eyebrow, .floorplan__heading) {
-			grid-column: 1;
+		.floorplan__heading-column:where(.floorplan__intro-layout:has(.floorplan__heading):has(.floorplan__lead) > *) {
+			display: grid;
+			flex: var(--floorplan-split) 1 0;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: auto auto;
+			align-items: end;
+		}
+		.floorplan__lead-column:where(.floorplan__intro-layout:has(.floorplan__heading):has(.floorplan__lead) > *) {
+			flex: calc(12 - var(--floorplan-split)) 1 0;
+			align-self: end;
 		}
 		.floorplan__plaque {
 			grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr) auto;

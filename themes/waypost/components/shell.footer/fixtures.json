@@ -1177,5 +1177,423 @@
 				}
 			]
 		}
+	},
+	"brand-share-min": {
+		"props": {
+			"siteName": "Alder House",
+			"tagline": "A country house hotel in the river valley. Fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+			"linksHeading": "Stay",
+			"links2Heading": "The valley",
+			"links": [
+				{
+					"id": "l1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Things to do",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/do"
+					},
+					"column": "2"
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Alder House on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Alder House on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"brandLayout": {
+				"base": {
+					"var:brandShare": 4
+				}
+			}
+		}
+	},
+	"brand-share-max": {
+		"props": {
+			"siteName": "Alder House",
+			"tagline": "A country house hotel in the river valley. Fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+			"linksHeading": "Stay",
+			"links2Heading": "The valley",
+			"links": [
+				{
+					"id": "l1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Things to do",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/do"
+					},
+					"column": "2"
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Alder House on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Alder House on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"brandLayout": {
+				"base": {
+					"var:brandShare": 7
+				}
+			}
+		}
+	},
+	"desktop-brand-width-min": {
+		"props": {
+			"siteName": "Alder House",
+			"tagline": "A country house hotel in the river valley. Fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+			"linksHeading": "Stay",
+			"links2Heading": "The valley",
+			"links": [
+				{
+					"id": "l1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Things to do",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/do"
+					},
+					"column": "2"
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Alder House on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Alder House on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:brandWidth": 30
+				}
+			}
+		}
+	},
+	"desktop-brand-width-max": {
+		"props": {
+			"siteName": "Alder House",
+			"tagline": "A country house hotel in the river valley. Fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+			"linksHeading": "Stay",
+			"links2Heading": "The valley",
+			"links": [
+				{
+					"id": "l1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Things to do",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/do"
+					},
+					"column": "2"
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Alder House on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Alder House on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:brandWidth": 55
+				}
+			}
+		}
+	},
+	"all-handles": {
+		"props": {
+			"siteName": "Alder House",
+			"tagline": "A country house hotel in the river valley. Fourteen rooms, a walled garden and a kitchen that cooks from the valley.",
+			"linksHeading": "Stay",
+			"links2Heading": "The valley",
+			"links": [
+				{
+					"id": "l1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "The valley",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/valley"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Things to do",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/do"
+					},
+					"column": "2"
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms of stay",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Alder House on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/instagram"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Alder House on Facebook",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/facebook"
+					}
+				}
+			],
+			"showLogo": true,
+			"logo": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House exterior"
+			}
+		},
+		"overrides": {
+			"brandLayout": {
+				"base": {
+					"var:brandShare": 5
+				}
+			},
+			"links": {
+				"base": {
+					"gap": "1rem"
+				}
+			},
+			"tagline": {
+				"base": {
+					"maxWidth": "17em"
+				}
+			},
+			"legal": {
+				"base": {
+					"gap": "1.5rem"
+				}
+			},
+			"root": {
+				"base": {
+					"minHeight": "34rem"
+				}
+			},
+			"logo": {
+				"base": {
+					"maxWidth": "4rem"
+				}
+			},
+			"columns": {
+				"base": {
+					"var:brandWidth": 50
+				}
+			}
+		}
 	}
 }

@@ -330,7 +330,9 @@
 			"label": "Intro",
 			"styleControls": [
 				"gap",
-				"maxWidth"
+				"maxWidth",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"eyebrow": {
@@ -375,7 +377,33 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"variables": {
+				"addressLift": {
+					"css": "--arrival-address-lift",
+					"kind": "number",
+					"label": "Address overlap",
+					"description": "How far the address steps over the stacked picture, as a percentage of its usual lift.",
+					"min": 0,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 50,
+							"label": "Shallow"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						}
+					]
+				}
+			}
 		},
 		"list": {
 			"nodeId": "list",
@@ -448,6 +476,117 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			],
+			"variables": {
+				"mapWidthScale": {
+					"css": "--arrival-map-width-scale",
+					"kind": "number",
+					"label": "Wide map column",
+					"description": "The width of the map column on wide screens, as a percentage of its usual width.",
+					"min": 75,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Narrower"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 120,
+							"label": "Wider"
+						}
+					]
+				}
+			}
+		},
+		"mapList": {
+			"nodeId": "mapList",
+			"label": "Map directions list",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Directions and picture",
+			"styleControls": [],
+			"variables": {
+				"copyShare": {
+					"css": "--arrival-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the directions take beside the picture in Split on desktop.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide directions"
+						}
+					]
+				},
+				"mapCopyShare": {
+					"css": "--arrival-map-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the directions take beside the map at intermediate widths.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide map"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide directions"
+						}
+					]
+				}
+			}
+		},
+		"picturePanel": {
+			"nodeId": "picturePanel",
+			"label": "Directions",
+			"styleControls": []
+		},
+		"pictureSide": {
+			"nodeId": "pictureSide",
+			"label": "Picture",
+			"styleControls": []
+		},
+		"mapPanel": {
+			"nodeId": "mapPanel",
+			"label": "Directions beside map",
+			"styleControls": []
+		},
+		"mapSide": {
+			"nodeId": "mapSide",
+			"label": "Map column",
+			"styleControls": []
 		}
 	},
 	"variantAxes": {
@@ -531,6 +670,32 @@
 					}
 				]
 			}
+		}
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Directions and picture",
+			"part": "body",
+			"variable": "copyShare",
+			"between": [
+				"picturePanel",
+				"pictureSide"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Directions and map",
+			"part": "body",
+			"variable": "mapCopyShare",
+			"between": [
+				"mapPanel",
+				"mapSide"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	]
 }

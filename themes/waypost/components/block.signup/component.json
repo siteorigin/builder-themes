@@ -299,7 +299,9 @@
 				"border",
 				"radius",
 				"shadow",
-				"maxWidth"
+				"maxWidth",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"inner": {
@@ -308,7 +310,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"gap"
+				"gap",
+				"maxWidth"
 			]
 		},
 		"intro": {
@@ -380,6 +383,13 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"form": {
+			"nodeId": "form",
+			"label": "Form",
+			"styleControls": [
+				"rowGap"
 			]
 		}
 	},

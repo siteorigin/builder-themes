@@ -65,7 +65,6 @@
 	const oddEnd = $derived((shown.length - 1) % 2 === 1);
 
 	const itemClass = (i) => [
-		'gallery__item',
 		i === 0 ? 'gallery__item--lead' : shape === 'pair' ? 'gallery__item--side' : `gallery__item--span-${spans[i - 1]}`,
 		shape === 'many' && i === shown.length - 1 && oddEnd && 'gallery__item--odd-end'
 	];
@@ -78,12 +77,14 @@
 	>
 		<div class={['gallery__inner', so_o?.container]}>
 			{#if hasIntro}
-				<div class={['gallery__intro', so_o?.intro]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="gallery__eyebrow">{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['gallery__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['gallery__lead', so_o?.lead]}>{lead}</p>{/if}
+				<div class="gallery__intro-cell">
+					<div class={['gallery__intro', so_o?.intro]}>
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="gallery__eyebrow">{eyebrow}</p>{/if}
+						{#if has(heading)}
+							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['gallery__heading', so_o?.heading]}>{heading}</svelte:element>
+						{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['gallery__lead', so_o?.lead]}>{lead}</p>{/if}
+					</div>
 				</div>
 			{/if}
 			{#if has(shown)}
@@ -91,7 +92,7 @@
 					{#each images ?? [] as item (item.id)}
 						{#if shown.includes(item)}
 							{@const i = shown.indexOf(item)}
-							<li class={itemClass(i)}>
+							<li class={['gallery__item', ...itemClass(i), so_o?.tile, so_oi?.[item.id]?.tile]}>
 								<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
 									<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
 										<SoImage
@@ -146,6 +147,7 @@
 	}
 
 	.gallery__inner {
+		--gallery-rail-share: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
@@ -154,6 +156,11 @@
 		margin-inline: auto;
 	}
 
+	.gallery__intro-cell {
+		display: flex;
+		flex-direction: column;
+		min-inline-size: 0;
+	}
 	.gallery__intro {
 		display: flex;
 		flex-direction: column;
@@ -291,12 +298,14 @@
 				grid-template-columns: repeat(12, minmax(0, 1fr));
 				column-gap: var(--so-grid-gutter);
 			}
-			:where(.gallery--shape-many.gallery--intro) .gallery__intro {
-				grid-column: 1 / span 4;
+			:where(.gallery--shape-many.gallery--intro) .gallery__intro-cell {
+				grid-column: 1 / span var(--gallery-rail-share);
 				grid-row: 1;
 				position: relative;
 				z-index: 1;
 				align-self: start;
+			}
+			:where(.gallery--shape-many.gallery--intro) .gallery__intro {
 				padding-inline-end: var(--so-space-lg);
 			}
 			:where(.gallery--shape-many.gallery--intro) .gallery__grid {
@@ -305,7 +314,7 @@
 				grid-template-rows: subgrid;
 			}
 			:where(.gallery--shape-many.gallery--intro) .gallery__item--lead {
-				grid-column: 5 / -1;
+				grid-column: calc(var(--gallery-rail-share) + 1) / -1;
 			}
 		}
 	}
@@ -325,9 +334,11 @@
 	.gallery__inner:where(.gallery--layout-panel.gallery--intro *) {
 		row-gap: 0;
 	}
+	.gallery__intro-cell:where(.gallery--layout-panel *) {
+		margin-inline: calc(-1 * var(--gallery-bleed));
+	}
 	.gallery__intro:where(.gallery--layout-panel *) {
 		max-width: none;
-		margin-inline: calc(-1 * var(--gallery-bleed));
 		padding-block: var(--so-space-2xl) var(--so-space-xl);
 		padding-inline: var(--gallery-bleed);
 		background: var(--so-color-intro, var(--so-color-surface-alt));
@@ -359,9 +370,12 @@
 	}
 	@media (min-width: 1024px) {
 		@supports (grid-template-rows: subgrid) {
-			:where(.gallery--layout-panel.gallery--shape-many.gallery--intro) .gallery__intro {
+			:where(.gallery--layout-panel.gallery--shape-many.gallery--intro) .gallery__intro-cell {
 				align-self: stretch;
 				margin-inline: calc(-1 * var(--gallery-bleed)) 0;
+			}
+			:where(.gallery--layout-panel.gallery--shape-many.gallery--intro) .gallery__intro {
+				flex: auto;
 				padding-block: var(--so-space-3xl);
 				padding-inline: var(--gallery-bleed) var(--so-space-lg);
 			}

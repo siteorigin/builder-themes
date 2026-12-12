@@ -86,7 +86,7 @@
 				{/if}
 				{#if summary}
 					<div class={['room__summary', so_o?.summary]}>
-						{#if has(lead)}<p class={['room__lead', so_o?.lead]} data-so-text={so_text?.('lead')}>{lead}</p>{/if}
+						{#if has(lead)}<div class="room__lead-cell"><p class={['room__lead', so_o?.lead]} data-so-text={so_text?.('lead')}>{lead}</p></div>{/if}
 						{#if factList.length}
 							<dl class={['room__facts', so_o?.facts]}>
 								{#each facts as fact (fact.id)}
@@ -122,7 +122,7 @@
 		{/if}
 
 		{#if has(image)}
-			<div class="room__panorama">
+			<div class={['room__panorama', so_o?.panorama]}>
 				<SoAction mode="image" {image} group={[uid, 'photos']}>
 					<SoImage {image} eager={!pictures.length && so_eager} sizes="100vw" class={['room__bedroom', so_o?.image]} />
 				</SoAction>
@@ -133,7 +133,7 @@
 			<div class={['room__details', so_o?.details]}>
 				{#if has(body) || groups.length}
 					<div class={['room__copy', so_o?.copy]}>
-						{#if has(body)}<SoRichText value={body} class={['room__body', so_o?.body]} data-so-text={so_text?.('body')} />{/if}
+						{#if has(body)}<div class="room__body-cell"><SoRichText value={body} class={['room__body', so_o?.body]} data-so-text={so_text?.('body')} /></div>{/if}
 						{#if groups.length}
 							<div class={['room__groups', so_o?.groups]}>
 								{#each groups as name (name)}
@@ -171,9 +171,9 @@
 
 <style>
 	.room {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		align-content: center;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
 		padding-block: var(--so-space-xl) var(--so-space-2xl);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
@@ -315,6 +315,7 @@
 	}
 	.room__panorama,
 	.room__details {
+		--room-detail-width: 60;
 		margin-block-start: var(--so-space-2xl);
 	}
 	.room__details,
@@ -384,8 +385,10 @@
 		.room__summary:where(:has(.room__facts + .room__offer)) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		.room__lead {
+		.room__lead-cell {
 			grid-column: 1 / -1;
+		}
+		.room__lead {
 			max-inline-size: 34ch;
 		}
 	}
@@ -403,11 +406,13 @@
 			flex: calc(12 - var(--room-split)) 1 0;
 		}
 		/* With no detail photograph the lead takes its place beside the practical information. */
-		.room__summary:where(:only-child:has(.room__lead:not(:only-child))) {
+		.room__summary:where(:only-child:has(.room__lead-cell:not(:only-child))) {
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 		}
-		.room__lead:where(.room__summary:only-child *) {
+		.room__lead-cell:where(.room__summary:only-child *) {
 			grid-row: span 2;
+		}
+		.room__lead:where(.room__summary:only-child *) {
 			font-size: var(--so-text-h1-size);
 		}
 		.room__panorama,
@@ -415,7 +420,7 @@
 			margin-block-start: var(--so-space-3xl);
 		}
 		.room__details:where(:has(> :nth-child(2))) {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-3xl)) * var(--room-detail-width) / 100)) minmax(0, 1fr);
 			column-gap: var(--so-space-3xl);
 			align-items: center;
 		}

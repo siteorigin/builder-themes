@@ -295,6 +295,15 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "File row",
+			"styleControls": [
+				"paddingBlock",
+				"minHeight"
+			],
+			"list": "files"
 		}
 	},
 	"variantAxes": {

@@ -85,15 +85,17 @@
 				{/if}
 			</div>
 		{/if}
-		<figure class={['hero__figure', !has(image) && 'hero__figure--empty', styled(so_o?.figure) && 'hero__figure--sized', so_o?.figure]}>
-			{#if has(image)}
-				<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 60vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
-			{:else}
-				<svg class="hero__art" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-					{#each contours as d}<path class="hero__contour" {d} />{/each}
-				</svg>
-			{/if}
-		</figure>
+		<div class="hero__picture">
+			<figure class={['hero__figure', !has(image) && 'hero__figure--empty', styled(so_o?.figure) && 'hero__figure--sized', so_o?.figure]}>
+				{#if has(image)}
+					<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 60vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+				{:else}
+					<svg class="hero__art" viewBox="0 0 600 450" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+						{#each contours as d}<path class="hero__contour" {d} />{/each}
+					</svg>
+				{/if}
+			</figure>
+		</div>
 	</div>
 </section>
 
@@ -192,6 +194,9 @@
 	}
 
 	/* The picture bleeds to the page's edges on a phone and a tablet, and to its end edge beside the copy. */
+	.hero__picture {
+		display: contents;
+	}
 	.hero__figure {
 		position: relative;
 		margin: 0;
@@ -246,7 +251,9 @@
 			grid-column: 1 / var(--hero-line);
 			align-self: start;
 		}
-		.hero__figure {
+		.hero__picture {
+			display: block;
+			container-type: inline-size;
 			grid-row: 1;
 			grid-column: var(--hero-line) / -1;
 			margin-inline: 0 calc(var(--hero-edge) * -1);
@@ -254,11 +261,21 @@
 			   page's facts and its next step) reaches the first screen; a wide screen crops it wider still. The width
 			   is set, not left to stretch, so the height limit cannot narrow the picture off the page's edge. */
 			width: calc(100% + var(--hero-edge));
-			aspect-ratio: 3 / 2;
 			align-self: start;
+		}
+		.hero__figure {
+			margin: 0;
+			width: 100%;
+			aspect-ratio: 3 / 2;
 		}
 		.hero__figure:where(:not(.hero__figure--sized)) {
 			max-height: min(40rem, 52svh);
+		}
+		@supports (aspect-ratio: calc(1px / 1px)) {
+			.hero__figure:where(:not(.hero__figure--sized)) {
+				aspect-ratio: max(1.5, calc(100cqi / min(40rem, 52svh)));
+				max-height: none;
+			}
 		}
 		/* The picture first: the copy keeps its columns, at the end, and the picture runs out to the start edge. */
 		:where(.hero--layout-media-start) .hero__container {
@@ -267,7 +284,7 @@
 		:where(.hero--layout-media-start) .hero__content {
 			grid-column: var(--hero-line) / -1;
 		}
-		:where(.hero--layout-media-start) .hero__figure {
+		:where(.hero--layout-media-start) .hero__picture {
 			grid-column: 1 / var(--hero-line);
 			margin-inline: calc(var(--hero-edge) * -1) 0;
 		}

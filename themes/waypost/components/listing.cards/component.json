@@ -747,7 +747,33 @@
 			"label": "Entries",
 			"styleControls": [
 				"columnGap"
-			]
+			],
+			"variables": {
+				"pictureWidthScale": {
+					"css": "--listing-picture-scale",
+					"kind": "number",
+					"label": "Listing picture width",
+					"description": "Percentage of the usual picture width when a listing places its picture beside the text.",
+					"min": 75,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Narrower"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 120,
+							"label": "Wider"
+						}
+					]
+				}
+			}
 		},
 		"item": {
 			"nodeId": "item",
@@ -780,7 +806,8 @@
 			"label": "Text block",
 			"styleControls": [
 				"gap",
-				"paddingBlock"
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"kicker": {
@@ -862,7 +889,8 @@
 			"nodeId": "plan",
 			"label": "Plan",
 			"styleControls": [
-				"radius"
+				"radius",
+				"maxWidth"
 			],
 			"list": "items"
 		},
@@ -884,6 +912,52 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"foot": {
+			"nodeId": "foot",
+			"label": "Price and link",
+			"list": "items",
+			"styleControls": [
+				"gap",
+				"paddingBlock"
+			]
+		},
+		"headingColumn": {
+			"nodeId": "headingColumn",
+			"label": "Heading column",
+			"styleControls": []
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Lead column",
+			"styleControls": []
+		},
+		"introLayout": {
+			"nodeId": "introLayout",
+			"label": "Introduction layout",
+			"styleControls": [],
+			"variables": {
+				"headingShare": {
+					"css": "--listing-heading-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "Share of twelve taken by the heading beside the lead on desktop.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
 		}
 	},
 	"variantAxes": {
@@ -998,6 +1072,20 @@
 				"factLabel3": "Size",
 				"factLabel4": "Tenure"
 			}
+		}
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and lead",
+			"part": "introLayout",
+			"variable": "headingShare",
+			"between": [
+				"headingColumn",
+				"leadColumn"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	]
 }

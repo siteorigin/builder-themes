@@ -32,12 +32,16 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['logos__inner', so_o?.container]}>
-		{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
+		{#if has(heading)}
+			<div class={['logos__label-column', so_o?.labelColumn]}>
+				<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>
+			</div>
+		{/if}
 		{#if names.length > 0}
 			<ul class={['logos__row', !has(heading) && 'logos__row--alone', so_o?.row]} tabindex={single ? 0 : undefined} aria-label={single && has(heading) ? heading : undefined}>
 				{#each logos ?? [] as logo (logo.id)}
 					{#if names.includes(logo)}
-						<li class="logos__item">
+						<li class={['logos__item', so_o?.cell, so_oi?.[logo.id]?.cell]}>
 							{#if has(logo.logo)}
 								<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 160px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
 							{:else}
@@ -84,6 +88,7 @@
 	}
 
 	.logos__inner {
+		--logos-split: 3;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-md);
@@ -92,6 +97,9 @@
 		margin-inline: auto;
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px solid var(--logos-rule);
+	}
+	.logos__label-column {
+		min-inline-size: 0;
 	}
 	.logos__heading {
 		max-width: 22em;
@@ -165,7 +173,7 @@
 	@media (min-width: 1024px) {
 		.logos__inner {
 			display: grid;
-			grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--logos-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}

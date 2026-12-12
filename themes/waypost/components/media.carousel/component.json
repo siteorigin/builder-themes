@@ -205,7 +205,29 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--carousel-heading-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "Share of twelve taken by the heading beside the lead on desktop.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -263,6 +285,24 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Slide figure",
+			"list": "slides",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Heading column",
+			"styleControls": []
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Lead column",
+			"styleControls": []
 		}
 	},
 	"variantAxes": {
@@ -298,5 +338,19 @@
 				}
 			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and lead",
+			"part": "intro",
+			"variable": "headingShare",
+			"between": [
+				"titleColumn",
+				"leadColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	]
 }

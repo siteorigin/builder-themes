@@ -71,7 +71,7 @@
 						{#if name}
 							<svelte:element this={groupHeading} class="features__group-title" id={`${uid}-group-${g}`}>{name}</svelte:element>
 						{/if}
-						<ul class="features__list">
+						<ul class={['features__list', groups.length === 1 && variant_layout !== 'sticky-split' && so_o?.list]}>
 							{#each items as item (item.id)}
 								{#if groupOf(item) === name}
 									<li class={['features__card', has(item.image) || has(item.icon) ? 'features__card--marked' : '', so_o?.card]}>
@@ -80,7 +80,7 @@
 										{:else if has(item.icon)}
 											<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 										{/if}
-										<div class="features__body">
+										<div class={['features__body', so_o?.cardBody]}>
 											<p data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle]}>{item.title}</p>
 											{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText]}>{@render prose(item.description)}</p>{/if}
 											{#if has(item.linkLabel)}
@@ -182,6 +182,7 @@
 
 	/* The groups: one across on a phone, two on a tablet, the layout's count from desktop. */
 	.features__grid {
+		--feature-group-split: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xl) var(--so-space-xl);
@@ -255,6 +256,11 @@
 		min-height: 44px;
 	}
 
+	.features__list:where(.features__grid--one *):where(:not(.features--layout-sticky-split *)) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
 	/* One list alone (no group names, or a single one) is wide: its rows run in the layout's columns. */
 	@media (min-width: 768px) {
 		.features__grid {
@@ -312,7 +318,9 @@
 	@media (min-width: 1024px) {
 		:where(.features--layout-sticky-split) .features__group {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-columns:
+				minmax(0, calc((100% - var(--so-space-xl)) * var(--feature-group-split) / 12))
+				minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 		}
 		:where(.features--layout-sticky-split) .features__group-title {

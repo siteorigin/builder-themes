@@ -60,7 +60,13 @@
 					{@const pictureFirst = item.side === 'start'}
 					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, !has(item.image) && 'alternating__row--bare', so_o?.row, so_oi?.[item.id]?.row]}>
 						{#if pictureFirst && has(item.image)}
-							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							{#if variant_layout === 'daylight'}
+								<div class={['alternating__crop', so_o?.rowImage, so_oi?.[item.id]?.rowImage]}>
+									<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class="alternating__crop-image" />
+								</div>
+							{:else}
+								<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							{/if}
 						{/if}
 						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
 							{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
@@ -71,7 +77,13 @@
 							{/if}
 						</div>
 						{#if !pictureFirst && has(item.image)}
-							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							{#if variant_layout === 'daylight'}
+								<div class={['alternating__crop', so_o?.rowImage, so_oi?.[item.id]?.rowImage]}>
+									<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class="alternating__crop-image" />
+								</div>
+							{:else}
+								<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
+							{/if}
 						{/if}
 					</li>
 				{/each}
@@ -156,6 +168,8 @@
 	/* The Rows' split: how many of twelve columns each row's copy takes beside its picture, from tablet up. */
 	.alternating__rows {
 		--alternating-split: 5;
+		--alternating-daylight-width: 34;
+		--alternating-daylight-height: 100;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-3xl);
@@ -267,7 +281,7 @@
 	}
 	.alternating__row:where(.alternating--layout-daylight *) {
 		display: grid;
-		grid-template-columns: 34% minmax(0, 1fr);
+		grid-template-columns: calc(var(--alternating-daylight-width) * 1%) minmax(0, 1fr);
 		gap: 0;
 		min-height: 15rem;
 		background: var(--day-1);
@@ -289,15 +303,25 @@
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
 	}
-	:where(.alternating--layout-daylight .alternating__row) :global(.alternating__picture:where(:nth-child(n))) {
+	.alternating__crop {
+		position: relative;
 		grid-column: 1;
 		grid-row: 1;
-		order: 0;
-		height: 100%;
-		min-height: 0;
-		aspect-ratio: auto;
-		/* The words set the row's height; the picture fills it. */
-		contain: size;
+		/* The ribbon fills the copy's row until a picture has a crop of its own. */
+		align-self: normal;
+		inline-size: 100%;
+		min-block-size: 0;
+		min-inline-size: 0;
+	}
+	:where(.alternating__crop) :global(.alternating__crop-image) {
+		position: absolute;
+		inset: 0;
+		display: block;
+		inline-size: 100%;
+		block-size: 100%;
+		min-block-size: 0;
+		object-fit: cover;
+		object-position: inherit;
 	}
 	.alternating__copy:where(.alternating--layout-daylight *) {
 		grid-column: 2;
@@ -386,8 +410,18 @@
 		}
 		.alternating__row:where(.alternating--layout-daylight *):where(:nth-child(n)) {
 			grid-template-columns: minmax(0, 1fr);
-			grid-template-rows: clamp(24rem, 60svh, 38rem) minmax(0, 1fr);
+			--daylight-photo-height: calc(clamp(24rem, 60svh, 38rem) * var(--alternating-daylight-height) / 100);
+			container-type: inline-size;
+			grid-template-rows: var(--daylight-photo-height) minmax(0, 1fr);
 			align-items: stretch;
+		}
+		@supports (aspect-ratio: calc(1px / 1px)) {
+			.alternating__row:where(.alternating--layout-daylight *):where(:not(.alternating__row--bare)) {
+				grid-template-rows: auto minmax(0, 1fr);
+			}
+			.alternating__crop {
+				aspect-ratio: calc(100cqi / var(--daylight-photo-height));
+			}
 		}
 		.alternating__copy:where(.alternating--layout-daylight *):where(:nth-child(n)) {
 			display: flex;

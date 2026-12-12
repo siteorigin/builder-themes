@@ -367,13 +367,36 @@
 			"label": "Places",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"distanceShare": {
+					"css": "--guide-distance-share",
+					"kind": "number",
+					"label": "Distance column width",
+					"description": "How many of twelve columns the distance takes beside its place in the Distances layout.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide distance"
+						}
+					]
+				}
+			}
 		},
 		"item": {
 			"nodeId": "item",
 			"label": "Place",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"gap"
 			],
 			"list": "items"
 		},
@@ -419,6 +442,60 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--guide-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the places in Rows on desktop.",
+					"min": 3,
+					"max": 5,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide list"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						}
+					]
+				}
+			}
+		},
+		"headingRail": {
+			"nodeId": "headingRail",
+			"label": "Heading rail",
+			"styleControls": []
+		},
+		"main": {
+			"nodeId": "main",
+			"label": "Places column",
+			"styleControls": []
+		},
+		"columns": {
+			"nodeId": "columns",
+			"label": "Places in columns",
+			"styleControls": [
+				"columnGap"
+			]
+		},
+		"distances": {
+			"nodeId": "distances",
+			"label": "Places by distance",
+			"styleControls": [
+				"rowGap"
 			]
 		}
 	},
@@ -524,6 +601,20 @@
 					}
 				]
 			}
+		}
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and places",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"headingRail",
+				"main"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	]
 }

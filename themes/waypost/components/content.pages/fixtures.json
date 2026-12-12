@@ -719,5 +719,83 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"all-handles": {
+		"props": {
+			"eyebrow": "Around Alder House",
+			"heading": "Choose by what you like",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/1"
+					},
+					"title": "The river path",
+					"description": "A flat walk beside the water.",
+					"image": {
+						"assetId": "@media:alder-exp-river",
+						"alt": "River"
+					},
+					"group": "Walks"
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/2"
+					},
+					"title": "Aldermoor market",
+					"description": "Saturday mornings in the square.",
+					"image": {
+						"assetId": "@media:alder-exp-market",
+						"alt": "Market"
+					},
+					"group": "Food"
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/3"
+					},
+					"title": "Pottery workshop",
+					"description": "Beginners welcome.",
+					"image": {
+						"assetId": "@media:alder-exp-pottery",
+						"alt": "Pottery"
+					},
+					"group": "Making"
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/area/4"
+					},
+					"title": "Valley ridge",
+					"description": "A steady climb for the view.",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "Window"
+					},
+					"group": "Walks"
+				}
+			]
+		},
+		"overrides": {
+			"main": {
+				"base": {
+					"rowGap": "54px"
+				}
+			},
+			"cardTitle": {
+				"base": {
+					"paddingBlock": "24px",
+					"minHeight": "84px"
+				}
+			}
+		}
 	}
 }

@@ -1116,5 +1116,626 @@
 				}
 			}
 		}
+	},
+	"intro-share-min": {
+		"props": {
+			"eyebrow": "Book",
+			"heading": "Ask about your dates",
+			"headingLevel": "h1",
+			"lead": "This is a request, not a booking. We reply within a day.",
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "desk"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"intro-share-max": {
+		"props": {
+			"eyebrow": "Book",
+			"heading": "Ask about your dates",
+			"headingLevel": "h1",
+			"lead": "This is a request, not a booking. We reply within a day.",
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "desk"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 7
+				}
+			}
+		}
+	},
+	"key-form-share-min": {
+		"props": {
+			"eyebrow": "Book",
+			"heading": "Ask about your dates",
+			"headingLevel": "h1",
+			"lead": "This is a request, not a booking. We reply within a day.",
+			"routesHeading": "Or reach us directly",
+			"routes": [
+				{
+					"id": "r1",
+					"icon": "phone",
+					"label": "Phone, 8am to 8pm",
+					"value": "+44 1632 960120",
+					"link": {
+						"type": "tel",
+						"target": "+441632960120"
+					}
+				},
+				{
+					"id": "r2",
+					"icon": "mail",
+					"label": "Email, answered within a day",
+					"value": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				}
+			],
+			"nextHeading": "What happens next",
+			"next": [
+				{
+					"id": "n1",
+					"title": "We reply",
+					"text": "Within a day, with what is free and the rate."
+				},
+				{
+					"id": "n2",
+					"title": "You decide",
+					"text": "Nothing is held until we agree the details."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "key"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:formShare": 6
+				}
+			}
+		}
+	},
+	"direct-form-share-min": {
+		"props": {
+			"eyebrow": "Book",
+			"heading": "Ask about your dates",
+			"headingLevel": "h1",
+			"lead": "This is a request, not a booking. We reply within a day.",
+			"routesHeading": "Or reach us directly",
+			"routes": [
+				{
+					"id": "r1",
+					"icon": "phone",
+					"label": "Phone, 8am to 8pm",
+					"value": "+44 1632 960120",
+					"link": {
+						"type": "tel",
+						"target": "+441632960120"
+					}
+				},
+				{
+					"id": "r2",
+					"icon": "mail",
+					"label": "Email, answered within a day",
+					"value": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				}
+			],
+			"nextHeading": "What happens next",
+			"next": [
+				{
+					"id": "n1",
+					"title": "We reply",
+					"text": "Within a day, with what is free and the rate."
+				},
+				{
+					"id": "n2",
+					"title": "You decide",
+					"text": "Nothing is held until we agree the details."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "direct"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:formShare": 6
+				}
+			}
+		}
+	},
+	"key-form-share-max": {
+		"props": {
+			"eyebrow": "Book",
+			"heading": "Ask about your dates",
+			"headingLevel": "h1",
+			"lead": "This is a request, not a booking. We reply within a day.",
+			"routesHeading": "Or reach us directly",
+			"routes": [
+				{
+					"id": "r1",
+					"icon": "phone",
+					"label": "Phone, 8am to 8pm",
+					"value": "+44 1632 960120",
+					"link": {
+						"type": "tel",
+						"target": "+441632960120"
+					}
+				},
+				{
+					"id": "r2",
+					"icon": "mail",
+					"label": "Email, answered within a day",
+					"value": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				}
+			],
+			"nextHeading": "What happens next",
+			"next": [
+				{
+					"id": "n1",
+					"title": "We reply",
+					"text": "Within a day, with what is free and the rate."
+				},
+				{
+					"id": "n2",
+					"title": "You decide",
+					"text": "Nothing is held until we agree the details."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "key"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:formShare": 8
+				}
+			}
+		}
+	},
+	"direct-form-share-max": {
+		"props": {
+			"eyebrow": "Book",
+			"heading": "Ask about your dates",
+			"headingLevel": "h1",
+			"lead": "This is a request, not a booking. We reply within a day.",
+			"routesHeading": "Or reach us directly",
+			"routes": [
+				{
+					"id": "r1",
+					"icon": "phone",
+					"label": "Phone, 8am to 8pm",
+					"value": "+44 1632 960120",
+					"link": {
+						"type": "tel",
+						"target": "+441632960120"
+					}
+				},
+				{
+					"id": "r2",
+					"icon": "mail",
+					"label": "Email, answered within a day",
+					"value": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				}
+			],
+			"nextHeading": "What happens next",
+			"next": [
+				{
+					"id": "n1",
+					"title": "We reply",
+					"text": "Within a day, with what is free and the rate."
+				},
+				{
+					"id": "n2",
+					"title": "You decide",
+					"text": "Nothing is held until we agree the details."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "direct"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:formShare": 8
+				}
+			}
+		}
+	},
+	"panel-intro-width-min": {
+		"props": {
+			"eyebrow": "Book",
+			"heading": "Ask about your dates",
+			"headingLevel": "h1",
+			"lead": "This is a request, not a booking. We reply within a day.",
+			"routesHeading": "Or reach us directly",
+			"routes": [
+				{
+					"id": "r1",
+					"icon": "phone",
+					"label": "Phone, 8am to 8pm",
+					"value": "+44 1632 960120",
+					"link": {
+						"type": "tel",
+						"target": "+441632960120"
+					}
+				},
+				{
+					"id": "r2",
+					"icon": "mail",
+					"label": "Email, answered within a day",
+					"value": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				}
+			],
+			"nextHeading": "What happens next",
+			"next": [
+				{
+					"id": "n1",
+					"title": "We reply",
+					"text": "Within a day, with what is free and the rate."
+				},
+				{
+					"id": "n2",
+					"title": "You decide",
+					"text": "Nothing is held until we agree the details."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "panel"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:panelIntroShare": 9
+				}
+			}
+		}
+	},
+	"panel-intro-width-max": {
+		"props": {
+			"eyebrow": "Book",
+			"heading": "Ask about your dates",
+			"headingLevel": "h1",
+			"lead": "This is a request, not a booking. We reply within a day.",
+			"routesHeading": "Or reach us directly",
+			"routes": [
+				{
+					"id": "r1",
+					"icon": "phone",
+					"label": "Phone, 8am to 8pm",
+					"value": "+44 1632 960120",
+					"link": {
+						"type": "tel",
+						"target": "+441632960120"
+					}
+				},
+				{
+					"id": "r2",
+					"icon": "mail",
+					"label": "Email, answered within a day",
+					"value": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				}
+			],
+			"nextHeading": "What happens next",
+			"next": [
+				{
+					"id": "n1",
+					"title": "We reply",
+					"text": "Within a day, with what is free and the rate."
+				},
+				{
+					"id": "n2",
+					"title": "You decide",
+					"text": "Nothing is held until we agree the details."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "panel"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:panelIntroShare": 14
+				}
+			}
+		}
+	},
+	"sheet-form-width-min": {
+		"props": {
+			"eyebrow": "Book",
+			"heading": "Ask about your dates",
+			"headingLevel": "h1",
+			"lead": "This is a request, not a booking. We reply within a day.",
+			"routesHeading": "Or reach us directly",
+			"routes": [
+				{
+					"id": "r1",
+					"icon": "phone",
+					"label": "Phone, 8am to 8pm",
+					"value": "+44 1632 960120",
+					"link": {
+						"type": "tel",
+						"target": "+441632960120"
+					}
+				},
+				{
+					"id": "r2",
+					"icon": "mail",
+					"label": "Email, answered within a day",
+					"value": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				}
+			],
+			"nextHeading": "What happens next",
+			"next": [
+				{
+					"id": "n1",
+					"title": "We reply",
+					"text": "Within a day, with what is free and the rate."
+				},
+				{
+					"id": "n2",
+					"title": "You decide",
+					"text": "Nothing is held until we agree the details."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "sheet"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:sheetFormShare": 4
+				}
+			}
+		}
+	},
+	"sheet-form-width-max": {
+		"props": {
+			"eyebrow": "Book",
+			"heading": "Ask about your dates",
+			"headingLevel": "h1",
+			"lead": "This is a request, not a booking. We reply within a day.",
+			"routesHeading": "Or reach us directly",
+			"routes": [
+				{
+					"id": "r1",
+					"icon": "phone",
+					"label": "Phone, 8am to 8pm",
+					"value": "+44 1632 960120",
+					"link": {
+						"type": "tel",
+						"target": "+441632960120"
+					}
+				},
+				{
+					"id": "r2",
+					"icon": "mail",
+					"label": "Email, answered within a day",
+					"value": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				}
+			],
+			"nextHeading": "What happens next",
+			"next": [
+				{
+					"id": "n1",
+					"title": "We reply",
+					"text": "Within a day, with what is free and the rate."
+				},
+				{
+					"id": "n2",
+					"title": "You decide",
+					"text": "Nothing is held until we agree the details."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "sheet"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:sheetFormShare": 7
+				}
+			},
+			"intro": {
+				"base": {
+					"rowGap": "1.75rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "18em"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "13ch"
+				}
+			}
+		}
+	},
+	"heading-share-min": {
+		"props": {
+			"eyebrow": "Book",
+			"heading": "Ask about your dates",
+			"headingLevel": "h1",
+			"lead": "This is a request, not a booking. We reply within a day.",
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "direct"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"heading-share-max": {
+		"props": {
+			"eyebrow": "Book",
+			"heading": "Ask about your dates",
+			"headingLevel": "h1",
+			"lead": "This is a request, not a booking. We reply within a day.",
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "sheet"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
+	},
+	"all-handles": {
+		"props": {
+			"eyebrow": "Book",
+			"heading": "Ask about your dates",
+			"headingLevel": "h1",
+			"lead": "This is a request, not a booking. We reply within a day.",
+			"routesHeading": "Or reach us directly",
+			"routes": [
+				{
+					"id": "r1",
+					"icon": "phone",
+					"label": "Phone, 8am to 8pm",
+					"value": "+44 1632 960120",
+					"link": {
+						"type": "tel",
+						"target": "+441632960120"
+					}
+				},
+				{
+					"id": "r2",
+					"icon": "mail",
+					"label": "Email, answered within a day",
+					"value": "stay@alderhouse.example",
+					"link": {
+						"type": "email",
+						"target": "stay@alderhouse.example"
+					}
+				}
+			],
+			"nextHeading": "What happens next",
+			"next": [
+				{
+					"id": "n1",
+					"title": "We reply",
+					"text": "Within a day, with what is free and the rate."
+				},
+				{
+					"id": "n2",
+					"title": "You decide",
+					"text": "Nothing is held until we agree the details."
+				}
+			],
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "direct"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6,
+					"var:panelIntroShare": 14,
+					"var:sheetFormShare": 7,
+					"var:formShare": 7
+				}
+			},
+			"intro": {
+				"base": {
+					"rowGap": "1.75rem",
+					"var:headingShare": 6
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "13ch"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "18em"
+				}
+			},
+			"field": {
+				"base": {
+					"minHeight": "3.75rem"
+				}
+			},
+			"step": {
+				"base": {
+					"paddingBlock": "1rem"
+				}
+			},
+			"nextPanel": {
+				"base": {
+					"paddingBlock": "2.5rem",
+					"paddingInline": "2rem"
+				}
+			}
+		}
 	}
 }

@@ -54,12 +54,12 @@
 				{#each plans as plan (plan.id)}
 					{@const featured = has(plan.badge)}
 					<li class={['pricing__plan', featured && 'pricing__plan--featured', !has(plan.features) && 'pricing__plan--bare', so_o?.plan, so_oi?.[plan.id]?.plan]}>
-						<div class="pricing__head">
+						<div class={['pricing__head', so_o?.planHeader, so_oi?.[plan.id]?.planHeader]}>
 							<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
 							{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
 							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="pricing__description">{@render prose(plan.description)}</p>{/if}
 						</div>
-						<div class="pricing__buy">
+						<div class={['pricing__buy', so_o?.purchaseStack, so_oi?.[plan.id]?.purchaseStack]}>
 							<p class="pricing__price-row">
 								{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
 								<span data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.price}</span>

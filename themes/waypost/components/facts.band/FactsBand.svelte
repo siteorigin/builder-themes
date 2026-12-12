@@ -82,7 +82,8 @@
 	.facts__inner {
 		max-width: var(--so-container-content);
 		margin-inline: auto;
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-md);
 	}
 
@@ -93,9 +94,8 @@
 		border-block-end: 1px solid var(--facts-line);
 	}
 	.facts__item {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		align-content: start;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-2xs);
 		min-width: 0;
 		padding: var(--so-space-md);
@@ -111,8 +111,10 @@
 		grid-column: 1 / -1;
 	}
 	:where(.facts__item) :global(.facts__icon) {
-		width: 1.5rem;
-		height: 1.5rem;
+		inline-size: 1.5rem;
+		block-size: auto;
+		aspect-ratio: 1;
+		flex: none;
 		margin-block-end: var(--so-space-xs);
 		color: var(--so-color-brand);
 	}

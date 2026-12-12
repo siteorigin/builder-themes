@@ -159,7 +159,7 @@
 	:where(.cta__actions) :global(.cta__action) {
 		justify-content: center;
 	}
-:where(.cta__actions) :global(.cta__link) {
+	:where(.cta__actions) :global(.cta__link) {
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;

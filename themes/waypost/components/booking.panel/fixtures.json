@@ -508,5 +508,162 @@
 			"email": "stay@alderhouse.example",
 			"note": "الطلب ليس حجزًا مؤكدًا."
 		}
+	},
+	"heading-width-min": {
+		"props": {
+			"heading": "Ask about your dates",
+			"lead": "Tell us when you would like to stay and we will reply within one working day.",
+			"primaryLabel": "Request availability",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"details": [
+				{
+					"id": "d1",
+					"label": "Check-in",
+					"value": "From 3pm"
+				},
+				{
+					"id": "d2",
+					"label": "Check-out",
+					"value": "By 11am"
+				},
+				{
+					"id": "d3",
+					"label": "Dogs",
+					"value": "Welcome, by arrangement"
+				}
+			],
+			"phone": "+44 1632 960 014",
+			"email": "stay@alderhouse.example",
+			"note": "A request is not a confirmed booking.",
+			"secondaryLabel": "Call us instead",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441632960014"
+			},
+			"eyebrow": "Direct with the house"
+		},
+		"overrides": {
+			"copyLayout": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"heading-width-max": {
+		"props": {
+			"heading": "Ask about your dates",
+			"lead": "Tell us when you would like to stay and we will reply within one working day.",
+			"primaryLabel": "Request availability",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"details": [
+				{
+					"id": "d1",
+					"label": "Check-in",
+					"value": "From 3pm"
+				},
+				{
+					"id": "d2",
+					"label": "Check-out",
+					"value": "By 11am"
+				},
+				{
+					"id": "d3",
+					"label": "Dogs",
+					"value": "Welcome, by arrangement"
+				}
+			],
+			"phone": "+44 1632 960 014",
+			"email": "stay@alderhouse.example",
+			"note": "A request is not a confirmed booking.",
+			"secondaryLabel": "Call us instead",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441632960014"
+			},
+			"eyebrow": "Direct with the house"
+		},
+		"overrides": {
+			"copyLayout": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
+	},
+	"all-handles": {
+		"props": {
+			"heading": "Ask about your dates",
+			"lead": "Tell us when you would like to stay and we will reply within one working day.",
+			"primaryLabel": "Request availability",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"details": [
+				{
+					"id": "d1",
+					"label": "Check-in",
+					"value": "From 3pm"
+				},
+				{
+					"id": "d2",
+					"label": "Check-out",
+					"value": "By 11am"
+				},
+				{
+					"id": "d3",
+					"label": "Dogs",
+					"value": "Welcome, by arrangement"
+				}
+			],
+			"phone": "+44 1632 960 014",
+			"email": "stay@alderhouse.example",
+			"note": "A request is not a confirmed booking.",
+			"secondaryLabel": "Call us instead",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441632960014"
+			},
+			"eyebrow": "Direct with the house"
+		},
+		"overrides": {
+			"inner": {
+				"base": {
+					"paddingBlock": "2rem"
+				}
+			},
+			"detail": {
+				"base": {
+					"paddingInline": "2rem"
+				}
+			},
+			"copyLayout": {
+				"base": {
+					"var:headingShare": 5
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "9em"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "18em"
+				}
+			},
+			"note": {
+				"base": {
+					"maxWidth": "15em"
+				}
+			}
+		}
 	}
 }
