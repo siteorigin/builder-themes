@@ -395,7 +395,19 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
           fields: {
             delivery: { type: 'string', label: 'How it is delivered', default: '' },
             suits: { type: 'string', label: 'Suits', default: '' },
-            covers: { type: 'string', label: 'Typically covers', default: '' }
+            covers: { type: 'string', label: 'Typically covers', default: '' },
+            event: { type: 'string', label: 'Everyday event', default: '' },
+            first: { type: 'string', label: 'First requirement', default: '' },
+            firstA: { type: 'string', label: 'First requirement · input A', default: '' },
+            firstANote: { type: 'string', label: 'Input A detail', default: '' },
+            firstB: { type: 'string', label: 'First requirement · input B', default: '' },
+            firstBNote: { type: 'string', label: 'Input B detail', default: '' },
+            second: { type: 'string', label: 'Second requirement', default: '' },
+            secondA: { type: 'string', label: 'Second requirement · input C', default: '' },
+            secondANote: { type: 'string', label: 'Input C detail', default: '' },
+            secondB: { type: 'string', label: 'Second requirement · highlighted input', default: '' },
+            secondBNote: { type: 'string', label: 'Highlighted input detail', default: '' },
+            finding: { type: 'string', label: 'Question for the client', default: '' }
           },
           cardFields: ['delivery', 'covers'],
           termArchives: false,
@@ -410,17 +422,28 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             slug: 'managed-it-support',
             publishedAt: '2026-11-05',
             draft: false,
-            excerpt: 'Day-to-day help for your staff, devices and accounts, from a team that already knows how your business is set up.',
-            values: { delivery: 'Recurring service', suits: 'Businesses with no IT team, or a small one', covers: 'Staff support, devices, accounts, updates, monitoring' },
+            excerpt: 'We keep a record of your setup and use it to handle everyday IT requests.',
+            values: {
+              delivery: 'Ongoing support by phone and email',
+              suits: 'Small firms with a part-time IT lead or no IT staff',
+              covers: 'Staff requests, accounts, devices, updates and monitoring',
+              event: 'Someone starts on Monday.',
+              first: 'A laptop',
+              firstA: 'Assigned hardware',
+              firstANote: 'Serial number and owner',
+              firstB: 'Standard build',
+              firstBNote: 'Updates and work apps',
+              second: 'An account',
+              secondA: 'A spare licence',
+              secondANote: 'Email and shared files',
+              secondB: 'Access approval',
+              secondBNote: 'From the folder owner',
+              finding: 'Who can approve access on Friday?'
+            },
             body: [
-              '## What it covers',
-              'Help for staff when something does not work, setting up and removing accounts as people join and leave, looking after laptops, phones and printers, keeping software up to date, and watching the things that fail quietly: backups, disk space and expiring licences.',
-              '## How it works',
-              'We begin by writing down what you have: devices, accounts, the network, who has access to what and what depends on what. That record is the base for everything after. Staff contact us by email or phone; each request is logged, answered by someone with the record in front of them and closed with a note of what was done. Urgent problems are looked at before routine ones.',
-              '## What we ask of you',
-              'One person on your side who can say yes to changes, and who we can call. And a heads-up about anything unusual: a new system being bought, a move, a person leaving.',
-              '## Where it stops',
-              'Support covers the setup we have written down. Large changes, such as moving to a new system or rebuilding the network, are agreed as separate projects so you know what they involve before they start. Response expectations are agreed in writing, not assumed.'
+              'A job title rarely tells us which client files someone should see. When you send a start date, we check the equipment register and ask the folder owner to confirm access. We can prepare the laptop while we wait.',
+              'The same record helps when someone calls about a fault. We can see which machine they use, what changed recently and who else might be affected. We log the request, deal with interruptions to work first and record the fix.',
+              'Between calls we check for missed updates, failed backups and licences due to expire. Your agreement sets out the equipment we cover and the response times. We quote separately for larger changes such as an office move.'
             ].join('\n\n')
           }),
           known('en_networks', {
@@ -428,17 +451,28 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             slug: 'network-and-infrastructure',
             publishedAt: '2026-11-04',
             draft: false,
-            excerpt: 'Office networks, Wi-Fi, servers and cabling, designed around how the building is used.',
-            values: { delivery: 'Project, with optional ongoing support', suits: 'New premises, growth, or a network that has been patched for years', covers: 'Survey, design, cabling, Wi-Fi, firewalls, servers' },
+            excerpt: 'We design and install office networks around the rooms people use and the work they do there.',
+            values: {
+              delivery: 'A survey and installation, with support available afterwards',
+              suits: 'Teams moving office, adding desks or working around dead spots',
+              covers: 'Cabling, switches, Wi-Fi, firewalls and on-site servers',
+              event: 'The team joins a video call.',
+              first: 'Room Wi-Fi',
+              firstA: 'Signal at the table',
+              firstANote: 'With the door closed',
+              firstB: 'A cable run',
+              firstBNote: 'Access point to switch',
+              second: 'Internet service',
+              secondA: 'Upload capacity',
+              secondANote: 'For the other calls too',
+              secondB: 'A live circuit',
+              secondBNote: 'Confirmed by the carrier',
+              finding: 'When will the line actually be live?'
+            },
             body: [
-              '## What it covers',
-              'The network a business sits on: the cabling in the walls, the switches and Wi-Fi that serve each room, the firewall at the edge and any servers that remain on site.',
-              '## How we approach it',
-              'We start with a survey of how the space is used: where people sit, where the awkward rooms are, what must stay connected without a break. Then we write a design, with a plan of the building and a list of equipment, and agree it with you before anything is bought. The work is scheduled around your day, and we leave a diagram and a record of what is where.',
-              '## Repair or replace',
-              'We tell you plainly which parts are worth keeping. Sometimes an old network needs a few changes, and sometimes the honest answer is a new one. Either way you see the reasoning before you decide.',
-              '## Afterwards',
-              'We hand over the documentation and explain it. You can look after the network yourselves, or we can support it as part of a managed service.'
+              'The carrier’s installation date and your move date can be weeks apart. We check the order early. If the dates do not line up, we price a temporary connection and explain how much work it can carry.',
+              'On site, we trace the cabling, measure coverage and ask which rooms fill up at the same time. The design marks what can stay, what needs moving and where new equipment will go. You see the costs before we order it.',
+              'We agree a window for the change and test from the desks and meeting rooms. We leave a diagram and a port list so the next person can trace a cable without moving the furniture.'
             ].join('\n\n')
           }),
           known('en_cloud', {
@@ -446,17 +480,28 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             slug: 'cloud-and-workplace-migration',
             publishedAt: '2026-11-03',
             draft: false,
-            excerpt: 'Moving email, files and shared tools to the cloud without losing anything or stopping the day’s work.',
-            values: { delivery: 'Project, with optional ongoing support', suits: 'Businesses with files on an old server or email on old hosting', covers: 'Email, files, sharing and access, staff guidance' },
+            excerpt: 'We move mail and files to the cloud in stages. Staff test the work they normally do before we switch over.',
+            values: {
+              delivery: 'A staged move with help on the first working days',
+              suits: 'Firms retiring a file server or changing email providers',
+              covers: 'Mailboxes, calendars, shared files, permissions and staff guidance',
+              event: 'Two people edit a quote.',
+              first: 'One shared file',
+              firstA: 'Current version',
+              firstANote: 'Last edits copied across',
+              firstB: 'A working link',
+              firstBNote: 'In the team’s bookmarks',
+              second: 'Shared access',
+              secondA: 'Cloud accounts',
+              secondANote: 'Both users signed in',
+              secondB: 'Edit rights',
+              secondBNote: 'For the sales group',
+              finding: 'Can both people save a change?'
+            },
             body: [
-              '## What it covers',
-              'Moving a business’s email, shared files and everyday tools from old servers and hosting to cloud services, and setting up who can see and do what.',
-              '## How we approach it',
-              'We begin with an inventory: every mailbox, every shared folder, who uses them and what depends on them. From that we plan the order of the move, usually in stages out of hours, and agree it with you. We test access with the people who will use it before anyone depends on it.',
-              '## Keeping people working',
-              'Staff get short, practical guidance on what is different, and we are on hand in the first days. The old system stays available, read-only, for a period, so that nothing is lost if something was missed.',
-              '## Afterwards',
-              'You receive a record of how it is set up, and a plan for who looks after it. We can do that as a managed service or leave it with you.'
+              'A folder can look complete while half the team has read-only access. We ask two people who share a document to open it, edit it and check that each can see the other’s change.',
+              'First we inventory the mailboxes, calendars and folders. You confirm who owns each one and who needs access. We move a small group first, check the results with them and agree times for the remaining groups.',
+              'At the switch we copy the final changes and give staff the new links. The old files stay available for reference, read-only, until the date we agree. We record the new settings and who will maintain them.'
             ].join('\n\n')
           }),
           known('en_backup', {
@@ -464,17 +509,28 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             slug: 'backup-and-recovery-planning',
             publishedAt: '2026-11-02',
             draft: false,
-            excerpt: 'Working out what must be recoverable and setting up backups that are tested, not just switched on.',
-            values: { delivery: 'Project, then recurring checks', suits: 'Businesses that are not sure what would happen if a system failed', covers: 'What to protect, how, where it is kept, restore tests' },
+            excerpt: 'We work out which records you need back first, then time a recovery with your team.',
+            values: {
+              delivery: 'Initial setup followed by scheduled restore tests',
+              suits: 'Businesses that have yet to try recovering a working file',
+              covers: 'Backup scope, storage, retention periods and recovery tests',
+              event: 'A lost folder is restored.',
+              first: 'An earlier copy',
+              firstA: 'Backup scope',
+              firstANote: 'The folder is included',
+              firstB: 'Version history',
+              firstBNote: 'From before the deletion',
+              second: 'A restore test',
+              secondA: 'A test folder',
+              secondANote: 'Clear of current work',
+              secondB: 'A file check',
+              secondBNote: 'By someone who uses it',
+              finding: 'Is it the right version?'
+            },
             body: [
-              '## What it covers',
-              'Deciding what a business could not do without, how quickly it would want it back, and setting up copies of that data kept somewhere else.',
-              '## How we approach it',
-              'We ask what you would need first if something went wrong: the client files, the accounting system, the email. From that we write down what must be protected and how fast you would want it back, set up the backups to match and tell you where the copies are kept.',
-              '## Testing',
-              'A backup you have never restored is a hope. We restore real data on a schedule, check it opens and report what happened, including what did not work.',
-              '## What it does not do',
-              'No backup arrangement removes every risk, and we do not promise one. We tell you what is covered, what is not and what it would take to cover more.'
+              'Yesterday’s folder may be missing this morning’s orders. We restore a copy to a separate location and ask the person who entered the orders to check the last one they can see.',
+              'That gives us two figures to discuss. How much work could you reasonably enter again? How long could you run without the folder? The answers determine how often we take copies, where we keep them and what we restore first.',
+              'We repeat the test on an agreed schedule. You get a record of what opened, how long it took and any gaps we found. We list systems outside the plan so you can decide whether to include them.'
             ].join('\n\n')
           }),
           known('en_planning', {
@@ -482,17 +538,28 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             slug: 'technology-planning',
             publishedAt: '2026-11-01',
             draft: false,
-            excerpt: 'A written view of what you have, what is ageing and what to do next, in an order we can argue for.',
-            values: { delivery: 'Project (consulting)', suits: 'Owners deciding what to replace, move or leave alone', covers: 'Review, written plan, priorities and costs' },
+            excerpt: 'We put proposed changes in order and show what each one costs, including the cost of waiting.',
+            values: {
+              delivery: 'A review, a written plan and a meeting to go through it',
+              suits: 'Owners deciding which purchases can wait until next year',
+              covers: 'Equipment life, contract dates, priorities and estimated costs',
+              event: 'The team swaps laptops.',
+              first: 'A decision',
+              firstA: 'Equipment register',
+              firstANote: 'Which laptops are leased',
+              firstB: 'Renewal terms',
+              firstBNote: 'Notice period and cost',
+              second: 'A handover',
+              secondA: 'Time to transfer',
+              secondANote: 'Files and work apps',
+              secondB: 'A delivery date',
+              secondBNote: 'For the new laptops',
+              finding: 'Which date sets the deadline?'
+            },
             body: [
-              '## What it covers',
-              'A review of the technology a business runs on and a written plan for what to do about it: what to keep, what to replace, what to move and in what order.',
-              '## How we approach it',
-              'We look at the systems, the devices, the network and how people use them, and we talk to the people who rely on them. We then write a plan with the reasoning for each recommendation, the order we would do things in and the costs we expect, with the assumptions behind them.',
-              '## What you get',
-              'A document you can read without a technical background, and a conversation to go through it. The plan belongs to you; you can carry it out with us, with someone else or yourselves.',
-              '## What it is not',
-              'It is not a sales document. If the right answer is to leave something alone, the plan says so.'
+              'The return date on a laptop lease is a poor day to order replacements. We work back through delivery, setup and staff handovers, then check the last date you can give notice.',
+              'We do the same for the rest of your equipment and software. We read the contracts with you and ask staff which tasks would stop if a system went away. Sometimes extending a lease is the least expensive way to finish another change first.',
+              'The plan records what to keep, what to replace and when to decide. Each estimate has its assumptions alongside it. You can use the document to get quotes from us or any other supplier.'
             ].join('\n\n')
           })
         ]

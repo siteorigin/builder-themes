@@ -50,7 +50,7 @@ const CONTACT = [
 const entry = (entryId: string) => ({ type: 'entry', target: entryId });
 /** An entry with an ID of its own, so that a row on Home can name it. The kit type leaves `entryId` out. */
 type KitEntry = NonNullable<SiteKit['collections']>[number]['entries'][number];
-const known = (entryId: string, fields: KitEntry): KitEntry => ({ ...fields, entryId }) as KitEntry;
+export const known = (entryId: string, fields: KitEntry): KitEntry => ({ ...fields, entryId }) as KitEntry;
 
 export const LAW_FIRM_KIT: SiteKit = siteKit(
   {

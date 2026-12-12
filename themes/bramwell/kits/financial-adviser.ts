@@ -26,7 +26,7 @@
 import type { SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
-import { connect } from './law-firm';
+import { connect, known } from './law-firm';
 
 const NO_LINK = { type: 'none', target: '' };
 
@@ -141,50 +141,53 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'brand' } });
         return [hero, situations, process, scope, team, resources, cta];
       }),
-      kitPage({ key: 'how-we-help', title: 'How we help', route: '/how-we-help/', description: 'The situations {siteName} helps with and what is in and out of scope.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'How we help', heading: 'What we help with, and what we do not', lead: 'The situations people come to us with, and the scope of the work we do.', showBreadcrumbs: true }, { variant: { layout: 'statement', tone: 'default' } }),
-        b.place('content.text', {
-          eyebrow: 'Scope',
-          heading: 'Planning first, products second',
-          body: [
-            'Our work is financial planning: understanding what you have, what you need and when, and deciding how to get from one to the other. Products come into the conversation only once the plan says what they are for.',
-            'We help with retirement and later-life planning, with the financial side of family changes, and with the personal finances of people who own their own businesses.',
-            'We do not do everything. We do not manage a business’s accounts, prepare tax returns or act as lawyers. Where another professional is the right person, we say so and, if you wish, work alongside them.'
-          ]
-        }),
-        b.place(
-          'faq.list',
-          {
-            eyebrow: 'Situations',
-            heading: 'If this sounds like you',
-            lead: 'Open a situation to see how we would usually approach it.',
-            items: SITUATIONS.map((s) => ({
-              question: s.label,
-              answer: [
-                s.value,
-                s.label === 'Approaching retirement'
-                  ? 'We look at what you have, what you expect to spend and when you want to stop work, then set out the choices for drawing an income and what each means for flexibility.'
-                  : s.label === 'A change in the family'
-                    ? 'We start by working out what has changed, who depends on you and what is urgent, and leave decisions that are not urgent until you are ready to make them.'
-                    : s.label === 'Running your own business'
-                      ? 'We look at how you take income from the business, what you would need if you stopped, and how your own plan fits with any plans for the business’s future.'
-                      : 'We list everything in one place, explain what each part is for, and recommend what to keep, what to change and what to leave alone.'
-              ]
-            }))
-          },
-          // The list of situations can be linked to on its own (/how-we-help/#situations).
-          { anchor: 'situations', variant: { tone: 'muted' } }
-        ),
-        (() => {
-          const id = b.place(
-            'features.grid',
-            { eyebrow: 'Services', heading: 'The three services', lead: 'Each page says who the service suits and what it covers.' },
-            { variant: { layout: 'index' } }
-          );
-          return connect(b, id, 'items', 'services', { title: 'title', description: 'excerpt', link: 'entryLink' });
-        })(),
-        b.place('cta.banner', { eyebrow: '', heading: 'Not sure which applies?', lead: 'That is a normal place to start. The introduction is a conversation, not a form to fill.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
-      ]),
+      // What somebody might say on the first call, as large as the page, and then the answer to each part of it; last, what
+      // the firm would hand to somebody else.
+      kitPage({ key: 'how-we-help', title: 'How we help', route: '/how-we-help/', description: 'The situations {siteName} helps with and what is in and out of scope.' }, (b) => {
+        const column = { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' };
+        const said = (id: string, words: string) =>
+          b.el(id, 'span', { name: 'What they said', link: { type: 'anchor', target: `reply-${id}` } as never, styles: { base: { color: tok('color.field-mark'), customCss: 'display: inline; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em' }, 'base:hover': { customCss: 'display: inline; text-decoration: underline; text-decoration-thickness: 5px; text-underline-offset: 0.16em' } } }, [b.text(`${id}-words`, 'span', words, { name: 'Words' })]);
+        const line = (id: string, words: string) => b.text(id, 'span', words, { name: 'Words' });
+        const speech = b.el('speech', 'section', { name: 'What people say', styles: { base: { background: tok('color.field'), color: tok('color.on-field'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.3xl') } } }, [
+          b.el('speech-column', 'div', { name: 'Title and words', styles: { base: { ...column, gap: tok('space.xl') } } }, [
+            b.el('speech-title', 'div', { name: 'Title', styles: { base: { layout: 'stack', gap: tok('space.xs') } } }, [
+              b.text('title', 'h1', 'How we help', { name: 'Title', styles: { textStyle: tok('text.h3'), fontWeight: '600' } }),
+              b.text('lead', 'p', 'Nobody rings and asks for financial planning. It comes out more like this.', { name: 'Lead', styles: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: pretty' } })
+            ]),
+            b.el('words', 'p', { name: 'What people say', styles: { base: { textStyle: tok('text.display'), fontWeight: '400', customCss: 'line-height: 1.22; text-wrap: pretty' }, phone: { textStyle: tok('text.h1'), fontWeight: '400', customCss: 'line-height: 1.3' } } }, [
+              line('w1', '“I’m 61, and I keep'), said('retiring', 'thinking about stopping work.'),
+              line('w2', 'Our daughter'), said('family', 'has just had a baby,'),
+              line('w3', 'and we want to help. I still'), said('business', 'run the firm with my brother.'),
+              line('w4', 'And the pensions? I’ve'), said('mess', 'honestly lost track.”')
+            ])
+          ])
+        ]);
+        const entry = (target: string) => ({ type: 'entry', target });
+        const reply = (id: string, quoted: string, answer: string, label: string, link: unknown) =>
+          b.el(`reply-${id}`, 'article', { name: quoted, anchor: `reply-${id}`, styles: { base: { layout: 'stack', gap: tok('space.sm') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
+            b.text(`reply-${id}-said`, 'h3', quoted, { name: 'What they said', styles: { base: { textStyle: tok('text.h2'), color: tok('color.brand'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '4' } } }),
+            b.el(`reply-${id}-words`, 'div', { name: 'Reply', styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start' }, desktop: { columnSpan: '8', customCss: 'padding-block-start: 0.35em' } } }, [
+              b.text(`reply-${id}-text`, 'p', answer, { name: 'Reply', styles: { textStyle: tok('text.h3'), fontWeight: '400', maxWidth: '34em', customCss: 'line-height: 1.5; text-wrap: pretty' } }),
+              b.link(`reply-${id}-link`, link as never, label, 'text', { name: 'More', icon: 'arrow-right' })
+            ])
+          ]);
+        const replies = b.el('replies', 'section', { name: 'Reply', anchor: 'situations', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.3xl') } } }, [
+          b.el('replies-column', 'div', { name: 'Replies', styles: { base: { ...column, gap: tok('space.2xl') } } }, [
+            b.text('replies-title', 'h2', 'And we’d say', { name: 'Heading', styles: { textStyle: tok('text.h1') } }),
+            reply('retiring', '“thinking about stopping work”', 'Then the first thing is what a year costs you, not what your pensions are worth. Once we know that, we can set out when you could stop, what you would draw on first, and what each choice leaves you able to change.', 'Retirement and later-life planning', entry('en_retirement')),
+            reply('family', '“has just had a baby”', 'Congratulations. Nothing here is urgent, so we’d separate what needs deciding this year from what can wait. Helping now and helping later are different sums, and neither should cost you your own plans.', 'Planning around a family change', entry('en_family')),
+            reply('business', '“run the firm with my brother”', 'Then your pay, your savings and your way out are all in one place. We’d look at what you would need if the firm stopped paying you, and what you and your brother have agreed, and written down, about one of you leaving.', 'Planning for owner-managed businesses', entry('en_owners')),
+            reply('mess', '“I’ve honestly lost track”', 'Most people have. Bring whatever you can find, in whatever state it is in. We list it on one page, say what each thing is for, and tell you what to keep, what to change and what to leave alone.', 'How the work goes', pageLink('our-process'))
+          ])
+        ]);
+        const limits = b.el('limits', 'section', { name: 'What we do not do', styles: { base: { background: tok('color.surface-alt'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.3xl') } } }, [
+          b.el('limits-column', 'div', { name: 'What we do not do', styles: { base: { ...column, gap: tok('space.lg') } } }, [
+            b.text('limits-title', 'h2', 'We don’t do your books, file your tax return or act as your solicitor.', { name: 'Heading', styles: { textStyle: tok('text.h1'), maxWidth: '20em', customCss: 'text-wrap: balance' } }),
+            b.text('limits-text', 'p', 'When one of those is what you need, we say so and, if you like, work alongside them. And we won’t mention a product until the plan says what it is for.', { name: 'Text', styles: { textStyle: tok('text.lead'), maxWidth: '36em', customCss: 'text-wrap: pretty' } })
+          ])
+        ]);
+        return [speech, replies, limits, b.place('cta.banner', { eyebrow: '', heading: 'Say it however it comes out', lead: 'Two lines will do. The introduction is a conversation, not a form to fill.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand', layout: 'line' } })];
+      }),
       kitPage({ key: 'our-process', title: 'Our process', route: '/our-process/', description: 'How an engagement with {siteName} works, from the first conversation to regular reviews.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Our process', heading: 'Five stages, at your pace', lead: 'A planning engagement is a sequence of conversations. Each has one purpose, so you always know what the next is for.', showBreadcrumbs: true }, { variant: { tone: 'field' } }),
         b.place(
@@ -365,7 +368,11 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           fields: {
             suitedTo: { type: 'string', label: 'Who it suits' },
             covers: { type: 'string', label: 'What it covers' },
-            firstStep: { type: 'string', label: 'First step' }
+            firstStep: { type: 'string', label: 'First step' },
+decideNow: { type: 'string', label: 'To decide now', description: 'The page opens on the decisions in the order they matter, each set smaller than the one before. Leave any of them empty.' },
+            decideYear: { type: 'string', label: 'This year' },
+            decideLater: { type: 'string', label: 'Later' },
+            decideWait: { type: 'string', label: 'It can wait' }
           },
           cardFields: ['suitedTo']
         },
@@ -373,13 +380,17 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
         archiveLayout: 'financial-adviser-service-archive',
         inMenu: true,
         entries: [
-          {
+          known('en_retirement', {
             title: 'Retirement and later-life planning',
             slug: 'retirement-planning',
             draft: false,
             publishedAt: '2026-06-03',
             excerpt: 'Working out whether what you have will support the life you want, and how and when to draw on it.',
             values: {
+              decideNow: 'What does a year cost you?',
+              decideYear: 'When would you like to stop?',
+              decideLater: 'Which savings go first?',
+              decideWait: 'The house.',
               suitedTo: 'People within a few years of retiring, and people already retired',
               covers: 'Reviewing what you have, planning income, deciding when and how to draw on pensions and savings, planning for care',
               firstStep: 'A conversation about when you would like to stop work and what a good retirement looks like to you'
@@ -395,14 +406,18 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
               '## Later life',
               'We help you think ahead about care, about who may need to act for you, and about what you want your family to know, so that decisions are made with you rather than for you.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_family', {
             title: 'Planning around a family change',
             slug: 'family-change-planning',
             draft: false,
             publishedAt: '2026-06-02',
             excerpt: 'Working out which financial decisions need attention now and which can wait, at a pace you can manage.',
             values: {
+              decideNow: 'Who depends on you?',
+              decideYear: 'Is there a bill with a date on it?',
+              decideLater: 'Whose name should be in the will?',
+              decideWait: 'Moving.',
               suitedTo: 'Families dealing with a change: a marriage, a separation, a new child, an inheritance or a bereavement',
               covers: 'Working out what the change means for income and commitments, protecting the people who depend on you, setting priorities',
               firstStep: 'A conversation about what has changed and what feels most pressing'
@@ -418,14 +433,18 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
               '## At your pace',
               'Some changes, such as a bereavement, are not the moment for large decisions. We will tell you honestly which ones can wait, and we will be there when you are ready.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_owners', {
             title: 'Planning for owner-managed businesses',
             slug: 'business-owner-planning',
             draft: false,
             publishedAt: '2026-06-01',
             excerpt: 'Personal financial planning for people who own a company or partnership, including taking income and planning for a sale or step back.',
             values: {
+              decideNow: 'What if the firm stopped paying you?',
+              decideYear: 'What have you and your partners agreed?',
+              decideLater: 'Who would buy it?',
+              decideWait: 'What to do on the first Monday.',
               suitedTo: 'Owners of small companies and partnerships',
               covers: 'Separating business and personal finances, planning how to take income, preparing for a sale, a succession or stepping back',
               firstStep: 'A conversation about how the business pays you, and what you want from it in the next few years'
@@ -441,7 +460,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
               '## Working with your other advisers',
               'We do not replace your accountant or your lawyer. We work with them, with your permission, so that advice points the same way.'
             ].join('\n\n')
-          }
+          })
         ]
       },
       {
