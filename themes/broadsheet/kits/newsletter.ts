@@ -67,7 +67,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
           eyebrow: 'About',
           heading: 'One garden, one writer, every Friday',
           lead: 'A letter about what grows, what does not and what the weather had to do with it.',
-          image: { assetId: sampleRef('print-sea-holly'), alt: 'A sun print of two stems of sea holly, spiny heads and jagged leaves, ivory on navy' },
+          image: { assetId: sampleRef('print-sea-holly'), alt: 'A sun print of a forked stem of sea holly, two spiny heads and jagged leaves, ivory on navy' },
           printed: true
         }, { variant: { tone: 'inverse' }, overrides: PRINT }),
         b.place('layout.split', {}, {

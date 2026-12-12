@@ -158,7 +158,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             'Each issue leads with three essays, then a few shorter dispatches and a book review or two. Each piece starts with a person whose work keeps some part of a city going: a bridge keeper, a librarian, a crew that resurfaces a road between midnight and six.',
             'We ask our writers to spend a season with them before they write a word. Most come back with more than they can use, and the essays are better for what was left out.',
             'Every essay is checked against the writer’s notes and recordings before it goes to print.',
-            'We take no advertising inside the issue. Subscriptions pay for the writing, the printing and the post, and nothing else pays for any of it.',
+            'We take no advertising inside the issue. Subscriptions pay for the writing, the printing and the post.',
             'If you have a story about the place where you live, the pitch guide below says how to send it.'
           ]
         }, { variant: { layout: 'default' } }),
@@ -269,7 +269,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             publishedAt: '2026-12-05',
             draft: false,
             authors: [{ credit: 'Tomas Lindqvist' }],
-            excerpt: 'One night in October, from the rail bridge at the river’s mouth to the footbridge by the waterworks: what nine crossings say about the city that argued over each of them.',
+            excerpt: 'One night in October, from the rail bridge at the river’s mouth to the road bridge by the waterworks: what nine crossings say about the city that argued over each of them.',
             values: { pullQuote: 'A bridge is an argument that two places belong to each other. Every one of these nine was opposed by somebody.' },
             body: [
               'I started at the rail bridge a little after ten, because the last freight train crosses at a quarter to eleven and I wanted to feel it go over. The bridge shook, and so did I, and then the river was quiet again and I set off upstream.',
@@ -354,7 +354,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
         {
           handle: 'a-year-as-a-gift',
           title: 'A year as a gift',
-          description: 'A year of the quarterly for someone else, starting with the issue you choose, and a card with your name in the first parcel.',
+          description: 'A year of the quarterly for someone else, starting with the issue you choose, and a card with your note in the first parcel.',
           images: cover('gift', 'An issue with a gift card tucked against it'),
           vendor: '{siteName}',
           price: '80.00',

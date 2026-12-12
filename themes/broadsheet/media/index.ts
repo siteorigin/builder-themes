@@ -29,6 +29,6 @@ export const BROADSHEET_MEDIA: PackMediaSource[] = [
   picture('print-fennel', 'Sun print: fennel', 'A sun print of a tall fennel stem gone to seed, ivory on navy'),
   picture('print-leaves', 'Sun print: fallen leaves', 'A sun print of oak, maple and other fallen leaves with their veins showing, ivory on navy'),
   picture('print-garlic', 'Sun print: garlic', 'A sun print of a garlic plant with its roots and three loose cloves, ivory on navy'),
-  picture('print-sea-holly', 'Sun print: sea holly', 'A sun print of two stems of sea holly, spiny heads and jagged leaves, ivory on navy'),
+  picture('print-sea-holly', 'Sun print: sea holly', 'A sun print of a forked stem of sea holly, two spiny heads and jagged leaves, ivory on navy'),
   picture('print-tools', 'Sun print: the pocket', 'A sun print of a worn trowel, string, a snapped plant label and a sprig of rosemary, ivory on navy')
 ];
