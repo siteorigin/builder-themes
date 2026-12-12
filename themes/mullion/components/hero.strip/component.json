@@ -1,0 +1,249 @@
+{
+	"componentId": "hero.strip",
+	"contractVersion": 1,
+	"name": "Test strip",
+	"description": "One photograph across the window in steps of exposure, too pale to too dark with one step just right, as a printmaker proves a print, and the title and words under it. For a photographer, a printmaker or anyone who works by trying.",
+	"category": "hero",
+	"tags": [
+		"photographer",
+		"printmaker",
+		"portrait",
+		"test strip",
+		"exposure",
+		"about",
+		"studio"
+	],
+	"icon": "panel-right",
+	"properties": {
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"steps": {
+			"type": "number",
+			"label": "Steps",
+			"default": 7,
+			"min": 3,
+			"max": 9,
+			"step": 1,
+			"description": "How many exposures the picture is divided into."
+		},
+		"rightStep": {
+			"type": "number",
+			"label": "The right one",
+			"default": 4,
+			"min": 1,
+			"max": 9,
+			"step": 1,
+			"description": "Which step, counted from the start, shows the picture exactly as it is."
+		},
+		"caption": {
+			"type": "string",
+			"label": "Caption",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Who you are",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true,
+			"group": "Text"
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"background",
+				"color",
+				"paddingBlock",
+				"rowGap",
+				"minHeight"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture and caption",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition"
+			],
+			"variables": {
+				"stepContrast": {
+					"css": "--strip-step",
+					"kind": "number",
+					"label": "Difference between steps",
+					"description": "How much paler or darker each step is than the one beside it.",
+					"min": 0.08,
+					"max": 0.3,
+					"step": 0.01,
+					"default": 0.21,
+					"presets": [
+						{
+							"value": 0.12,
+							"label": "Gentle"
+						},
+						{
+							"value": 0.21,
+							"label": "Original"
+						},
+						{
+							"value": 0.28,
+							"label": "Strong"
+						}
+					]
+				}
+			}
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"content": {
+			"nodeId": "content",
+			"label": "Title and words",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--strip-heading-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the title takes beside the words from tablet up.",
+					"min": 3,
+					"max": 8,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide words"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 7,
+							"label": "Wide title"
+						}
+					]
+				}
+			}
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Lead",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead",
+		"caption"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
+					}
+				}
+			]
+		}
+	}
+}

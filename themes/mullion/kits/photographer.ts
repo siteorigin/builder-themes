@@ -180,18 +180,15 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted', layout: 'picture' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About Mira Field and how a session works.' }, (b) => [
-        b.place('hero.split', {
-          eyebrow: '',
+        // She was a printmaker first, so her own portrait is a test strip: one picture in seven exposures, one of them right.
+        b.place('hero.strip', {
+          image: sampleImage('ph-mira-strip', 'Mira Field looking straight into the lens, her studio wall of prints behind her'),
+          steps: 7,
+          rightStep: 4,
+          caption: 'Mira Field. A test strip: seven exposures of one picture, and the fourth is right.',
           heading: 'About Mira',
-          lead: 'Mira trained as a printmaker before turning to photography, and still thinks of every session as a small edition: a few pictures, made carefully, that hold up on a wall.',
-          image: sampleImage('ph-mira', 'Mira Field in her studio doorway, holding a camera low'),
-          captionTitle: 'Mira Field',
-          captionLink: NO_LINK,
-          caption: 'In the studio doorway'
-        }, {
-          variant: { layout: 'media-start', width: 'full' },
-          // An upright portrait on five columns, whole, at the window's edge, with who she is beside it in a title's size.
-          overrides: { container: { base: { 'var:copyShare': 7 } }, lead: { base: { textStyle: tok('text.h2'), color: tok('color.text'), maxWidth: '24em' }, phone: { textStyle: tok('text.lead') } } }
+          headingLevel: 'h1',
+          lead: 'Mira trained as a printmaker before turning to photography, and still thinks of every session as a small edition: a few pictures, made carefully, that hold up on a wall.'
         }),
         b.place('content.text', {
           eyebrow: '',
@@ -222,29 +219,39 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Enquire about a session with Mira Field Photography.' }, (b) => [
-        // The room the session happens in, hung as Home hangs its picture, with the enquiry beside it.
+        // Seen from the sitter's chair, before anything has been photographed: the camera is still in its case.
+        b.place('hero.screenshot', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          primaryLabel: '',
+          secondaryLabel: '',
+          image: sampleImage('ph-opposite', 'Mira across a small table with two cups of tea, listening, her camera shut in its case'),
+          frameTitle: '',
+          captionTitle: 'The studio',
+          captionLink: NO_LINK,
+          caption: 'By appointment, on the north coast'
+        }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlock: '0px' } }, frame: { base: { aspectRatio: '9/4' }, phone: { aspectRatio: '1/1' } }, media: { base: { objectPosition: '50% 15%' }, phone: { objectPosition: '62% 50%' } } } }),
         b.place('contact.form', {
           eyebrow: '',
-          heading: 'Choose a session',
+          heading: 'Tea first, then the camera',
           headingLevel: 'h1',
-          lead: 'A few details are enough. Mira replies within two working days.',
+          lead: 'Tell Mira who or what needs photographing, and anything you are dreading. She replies within two working days.',
           directNote: 'Or write to her directly',
           directLabel: 'hello@mirafield.example',
           directLink: { type: 'email', target: 'hello@mirafield.example' },
-          image: sampleImage('ph-window', 'An empty chair beside a tall studio window, a camera on a tripod turned towards it'),
-          captionTitle: 'The studio',
-          caption: 'By appointment, on the north coast',
           endpoint: '',
           accessKey: '',
           fields: [
-            { id: 'f-service', label: 'Which session?', name: 'service', type: 'choice', required: true, options: choices('Portrait session, from £320\nCommercial day, from £780\nPlaces and landscape, by commission\nNot sure yet'), placeholder: '' },
-            { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-            { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
             { id: 'f-message', label: 'Who or what needs photographing?', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'A few lines are enough. If a project from the Work page is close to what you want, name it.' },
-            { id: 'f-when', label: 'Roughly where and when?', name: 'when', type: 'text', required: false, placeholder: '', hint: 'A town and a month, or a season.' }
+            { id: 'f-avoid', label: 'What would you rather avoid?', name: 'avoid', type: 'textarea', required: false, placeholder: '', hint: 'Your left side, a fixed smile, the good chairs.' },
+            { id: 'f-service', label: 'Which session?', name: 'service', type: 'select', required: true, options: choices('Portrait session, from £320\nCommercial day, from £780\nPlaces and landscape, by commission\nNot sure yet'), placeholder: '' },
+            { id: 'f-when', label: 'Roughly where and when?', name: 'when', type: 'text', required: false, placeholder: '', hint: 'A town and a month, or a season.' },
+            { id: 'f-name', label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+            { id: 'f-email', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' }
           ],
           submitLabel: 'Send enquiry'
-        }, { variant: { layout: 'picture' } })
+        }, { variant: { layout: 'columns' }, overrides: { root: { base: { paddingBlockStart: tok('space.xl') } } } })
       ])
     ],
     collections: [

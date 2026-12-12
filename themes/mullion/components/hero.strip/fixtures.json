@@ -1,0 +1,118 @@
+{
+	"test-strip": {
+		"props": {
+			"image": {
+				"assetId": "@media:ph-mira-strip",
+				"alt": "The photographer looking straight into the lens"
+			},
+			"heading": "Mira Field",
+			"lead": "She trained as a printmaker before turning to photography, and still thinks of every session as a small edition.",
+			"caption": "A test strip. The fourth step is the right one."
+		}
+	},
+	"three-steps": {
+		"props": {
+			"image": {
+				"assetId": "@media:ph-mira-strip",
+				"alt": "The photographer looking straight into the lens"
+			},
+			"heading": "Mira Field",
+			"lead": "She trained as a printmaker before turning to photography, and still thinks of every session as a small edition.",
+			"caption": "A test strip. The fourth step is the right one.",
+			"steps": 3,
+			"rightStep": 2
+		}
+	},
+	"nine-last-right": {
+		"props": {
+			"image": {
+				"assetId": "@media:ph-mira-strip",
+				"alt": "The photographer looking straight into the lens"
+			},
+			"heading": "Mira Field",
+			"lead": "She trained as a printmaker before turning to photography, and still thinks of every session as a small edition.",
+			"caption": "A test strip. The fourth step is the right one.",
+			"steps": 9,
+			"rightStep": 9
+		}
+	},
+	"no-picture": {
+		"props": {
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"heading": "Mira Field",
+			"lead": "She trained as a printmaker before turning to photography, and still thinks of every session as a small edition.",
+			"caption": ""
+		}
+	},
+	"title-only": {
+		"props": {
+			"image": {
+				"assetId": "@media:ph-mira-strip",
+				"alt": "The photographer looking straight into the lens"
+			},
+			"heading": "Mira Field",
+			"lead": "",
+			"caption": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"image": {
+				"assetId": "@media:ph-mira-strip",
+				"alt": "The photographer looking straight into the lens"
+			},
+			"heading": "Alexandrina Featherstonehaugh-Montgomery and the people she photographs",
+			"lead": "She trained as a printmaker before turning to photography, and still thinks of every session as a small edition. She trained as a printmaker before turning to photography, and still thinks of every session as a small edition.",
+			"caption": "A test strip. The fourth step is the right one."
+		}
+	},
+	"gentle-narrow-title": {
+		"props": {
+			"image": {
+				"assetId": "@media:ph-mira-strip",
+				"alt": "The photographer looking straight into the lens"
+			},
+			"heading": "Mira Field",
+			"lead": "She trained as a printmaker before turning to photography, and still thinks of every session as a small edition.",
+			"caption": "A test strip. The fourth step is the right one."
+		},
+		"overrides": {
+			"picture": {
+				"base": {
+					"var:stepContrast": 0.08
+				}
+			},
+			"content": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"strong-wide-title": {
+		"props": {
+			"image": {
+				"assetId": "@media:ph-mira-strip",
+				"alt": "The photographer looking straight into the lens"
+			},
+			"heading": "Mira Field",
+			"lead": "She trained as a printmaker before turning to photography, and still thinks of every session as a small edition.",
+			"caption": "A test strip. The fourth step is the right one."
+		},
+		"overrides": {
+			"picture": {
+				"base": {
+					"var:stepContrast": 0.3
+				}
+			},
+			"content": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
+	}
+}

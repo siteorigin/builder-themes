@@ -90,6 +90,8 @@ export const MULLION_MEDIA: PackMediaSource[] = [
   pic('ph-estuary-1', 'Photo: Estuary 1', 'A wide estuary at low tide at dawn, wet mud reflecting a pale sky'),
   pic('ph-estuary-2', 'Photo: Estuary 2', 'A small wooden rowing boat resting on the mud at low tide'),
   pic('ph-estuary-pano', 'Photo: Estuary Pano', 'A panoramic estuary at dusk, long flat mud and water with distant posts'),
+  pic('ph-mira-strip', 'Portrait: Photographer, close', 'A photographer looking straight into the lens, a wall of small prints behind her'),
+  pic('ph-opposite', 'Photo: Across the table', 'A photographer across a small table with two cups of tea, listening, her camera shut in its case'),
   pic('ph-mira', 'Portrait: Photographer', 'A woman photographer in her late thirties in a studio doorway, holding a camera low'),
   pic('ph-roofs-1', 'Photo: Roofs 1', 'Terracotta and slate rooftops of an old town in autumn haze'),
   pic('ph-roofs-2', 'Photo: Roofs 2', 'A narrow alley between tall brick houses with a washing line, low light on the upper walls'),
