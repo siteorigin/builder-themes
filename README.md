@@ -21,14 +21,32 @@ The collection grows one theme at a time, each with its own audience, mood and t
 [catalogue](https://themes.siteorigin.com/) lists every published theme with its site kits and style variations, and
 the Builder installs themes from it.
 
-Every theme is written here in Svelte 5, in a folder of its own under [`themes/`](themes/). The lists in
-[`themes/index.ts`](themes/index.ts) put each one in one of two states:
+Every theme is written here in Svelte 5, in a folder of its own under [`themes/`](themes/). All fourteen are
+published: finished, signed and offered in the catalogue. A new theme starts **in progress**, built and tested here but
+never published, until it moves into `PUBLISHED_THEMES` in [`themes/index.ts`](themes/index.ts).
 
-- **Published**: finished, signed and offered in the catalogue.
-- **In progress**: built and tested here, never published.
+| Theme | For | Look |
+|---|---|---|
+| [Foundation](themes/foundation/) | Interior designers, architects, small service businesses, studio portfolios and blogs | Fraunces serif over Inter on warm paper, hairline rules, deep green with a sparing amber |
+| [Broadsheet](themes/broadsheet/) | Magazines, email newsletters, essayists and research groups | Newsreader headlines, Libre Franklin capital bylines, ruled columns, black ink on off-white with one red |
+| [Barrow](themes/barrow/) | Small shops on a connected Shopify store: clothing, homeware, skin care, coffee, packaged goods | Flat and light, Inter throughout, 4:5 product grids, the facts and delivery beside the buy button |
+| [Bramwell](themes/bramwell/) | Consultants, accountants, law firms, financial advisers, recruiters, IT and engineering firms | DM Sans on warm paper and navy ink, numbered ruled rows instead of cards, one green action |
+| [Cruet](themes/cruet/) | Restaurants, cafés, bakeries, caterers and food trucks | Fraunces over DM Sans on cream and espresso, a menu card's dotted and double rules, one rust action |
+| [Mullion](themes/mullion/) | Photographers, architects, interior designers, artists and illustrators | Image-led on off-white gallery paper, Plus Jakarta Sans, a caption under every picture |
+| [Octavo](themes/octavo/) | Independent magazines and blogs, newsletters, authors, interview podcasts | Inter headlines over Lora reading text on cream, a compact masthead, one rust accent |
+| [Pavilion](themes/pavilion/) | Charities, community and faith groups, preschools and nurseries, tutors, small conferences | DM Sans over Inter on soft neutrals, white ruled panels of practical facts, date-led agendas, deep blue |
+| [Purlin](themes/purlin/) | Local trades and home services: plumbers, electricians, heating, builders, landscapers, cleaners, garages | Space Grotesk over Inter on chalk, evergreen with amber markers, a dark line with service area, hours and phone |
+| [Rondo](themes/rondo/) | Branding and marketing agencies, freelance designers, video studios, wedding planners | Huge Space Grotesk headlines, stepped asymmetric columns, solid violet or ink colour fields |
+| [Solway](themes/solway/) | Therapists, physiotherapy and dental practices, yoga and Pilates studios, trainers, hair salons | Lora over Inter on sage, sand or clinic white, rounded visit cards, practitioner portraits |
+| [Stator](themes/stator/) | Software products: SaaS apps, AI tools, mobile apps and developer tools | Inter with JetBrains Mono labels, screenshots in interface frames on a cool canvas, one blue |
+| [Tenure](themes/tenure/) | Financial planners, wealth managers, family offices, insurance brokers, wills and probate practices | Newsreader over Inter on paper and sand, a claret hero and footer, the advisers at the centre of each page |
+| [Waypost](themes/waypost/) | Boutique hotels, B&Bs, holiday cottages, tour operators, estate agents, new-build developments | Playfair Display over Inter, wide panoramas under a title panel, ruled bands of facts, stone and teal |
 
-A development fixture, Foundation Alt, sits outside both: Foundation's components with other tokens, kept so the
-Builder's tests cover switching themes.
+A theme gains its row here when it is published. Each theme's `pack.ts` describes it in full, and its `kits/` folder
+holds its site kits.
+
+A development fixture, Foundation Alt, is neither published nor in progress: Foundation's components with other
+tokens, kept so the Builder's tests cover switching themes.
 
 Themes keep to one shared contract, so a site can place a component from any installed theme. Foundation, the first
 theme and MIT-0, is the reference: the contract is its tokens and classes, and every new theme starts from plain
@@ -64,6 +82,13 @@ Or every component of a theme, one page per category (Foundation's, unless `--th
 
 ```sh
 npm run showcase
+```
+
+Or any theme, published or in progress, in SiteOrigin Builder itself, with no release (with no theme named, the themes
+in progress; [`docs/BUILDER.md`](docs/BUILDER.md) has the options):
+
+```sh
+npm run builder -- waypost
 ```
 
 `npm test`, `npm run typecheck` and `npm run build:fast` are what CI runs on every pull request. Review captures, the
