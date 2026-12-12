@@ -310,10 +310,12 @@ when it first appeared (`firstPublishedAt`, `kitDebuts`): kept from the publishe
 `catalogue/debuts.json` (reviewed dates of releases the index no longer lists), else the earliest release offering it.
 `catalogue/featured.json` is the order the gallery leads with; a publish applies it and stops on a design no listed
 release offers, and a renewal applies it too (leaving such a design out), so a change to it reaches the catalogue at
-the next renewal or a dispatch of the workflow with no run, with no theme release. scripts/catalogue-upload.sh then
-writes each new archive (`releases/<id>/<version>/<sha256>.sopack`), cover (`covers/<sha256>.webp`) and render
-(`renders/<sha256>.webp`) only where nothing is, immutable and
-cached for a year, and the index last, only over the index it was built from (If-Match), cached for a minute. A daily
+the next renewal or a dispatch of the workflow with no run, with no theme release. `npm run catalogue:upload`
+(scripts/catalogue-upload.ts, shared/catalogue-upload.ts) then writes each new archive
+(`releases/<id>/<version>/<sha256>.sopack`), cover (`covers/<sha256>.webp`) and render (`renders/<sha256>.webp`) only
+where nothing is, immutable and cached for a year, 32 at a time, each fetched back from its public URL as it is
+written, and the index last, only once every one is served as uploaded and only over the index it was built from
+(If-Match), cached for a minute. The renewal, which writes the index alone, uses scripts/catalogue-upload.sh. A daily
 sweep (scripts/catalogue-sweep.sh, `npm run catalogue:sweep`) deletes the archives, covers and renders the index no
 longer names, 14 days after the release that replaced them (counted from the index's newest `publishedAt`, which the
 weekly renewal never moves), so the bucket holds each theme's current release and nothing else. A weekly scheduled run, in the `theme-catalogue-renewal`

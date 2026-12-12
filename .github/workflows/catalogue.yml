@@ -6,7 +6,7 @@ name: Catalogue
 # Publishing (a manual dispatch of `develop` naming a Sopack release run): the releases that run signed and `/release`
 # verified are published as they are, never rebuilt, since a version is published once and another build of it could
 # differ. `npm run catalogue` (scripts/catalogue.ts) builds the next index from the one published now and those
-# releases, checks each from its own archive, and signs it with the catalogue key; scripts/catalogue-upload.sh writes
+# releases, checks each from its own archive, and signs it with the catalogue key; scripts/catalogue-upload.ts writes
 # each new archive and cover to its content-addressed path where nothing is, then the index, only over the index it was
 # built from. It runs in `theme-release`, the environment that holds the catalogue key for publishing, which allows
 # `develop` alone.
@@ -87,10 +87,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - name: The AWS CLI writes conditionally
-        run: |
-          aws --version
-          aws s3api put-object help | grep -q -- '--if-none-match' && aws s3api put-object help | grep -q -- '--if-match'
       - name: The release run's signed releases
         env:
           GH_TOKEN: ${{ github.token }}
@@ -153,32 +149,18 @@ jobs:
           if [ "$ETAG" = --first ]; then from=(--first); else from=(--current .tmp/publish/current.json); fi
           npm run catalogue -- --releases .tmp/publish/releases "${from[@]}" --out .tmp/publish/out \
             --require-production --key-id "$SOPACK_CATALOGUE_KEY_ID" --base-url "$CATALOGUE_BASE_URL"
-      - name: Upload the releases and covers
+      # Every new archive, cover and capture, many at once (scripts/catalogue-upload.ts): each written only where nothing
+      # is, then fetched back from the URL the index gives it; only when every one is served as uploaded, the index, last
+      # and only over the index this run read.
+      - name: Upload the releases, check each is served, then the index
         env:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
-        run: scripts/catalogue-upload.sh .tmp/publish/out/uploads.json objects
-      # Before the index names them, every archive and cover comes back from the URL the index gives it, as uploaded.
-      - name: Served at the catalogue's URL
-        env:
           CATALOGUE_BASE_URL: ${{ vars.CATALOGUE_BASE_URL }}
-        run: |
-          base=${CATALOGUE_BASE_URL%/}
-          jq -r '.[] | select(.immutable) | "\(.key) \(.sha256)"' .tmp/publish/out/uploads.json | while read -r key sha; do
-            got=$(curl -fsS "$base/$key" | sha256sum | cut -d' ' -f1)
-            test "$got" = "$sha" || { echo "::error::$base/$key does not serve what was uploaded."; exit 1; }
-          done
-          echo "Every new object is served as uploaded."
-      - name: Upload the index
-        env:
-          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
-          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
-          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
-          R2_BUCKET: ${{ vars.R2_BUCKET }}
           ETAG: ${{ steps.current.outputs.etag }}
-        run: scripts/catalogue-upload.sh .tmp/publish/out/uploads.json index "$ETAG"
+        run: npm run catalogue:upload -- .tmp/publish/out/uploads.json "$ETAG"
       - uses: actions/upload-artifact@v7
         with:
           name: catalogue-index

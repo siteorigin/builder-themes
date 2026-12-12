@@ -47,7 +47,8 @@ version; it takes no per-theme input. Its jobs:
 Then the Catalogue workflow (`gh workflow run catalogue.yml --ref develop -f release_run=<run-id>`) publishes that
 run's releases as they were signed, never rebuilt: it builds the next catalogue index from the one published now and
 those releases (`npm run catalogue`, scripts/catalogue.ts), signs it with the catalogue key, uploads each new archive,
-cover and full-length capture to its content-addressed path, then the index (scripts/catalogue-upload.sh). The index lists each theme's
+cover and full-length capture to its content-addressed path, 32 at a time, each checked at its public URL as it goes, then
+the index (`npm run catalogue:upload`, scripts/catalogue-upload.ts): a wave of new themes publishes in minutes. The index lists each theme's
 current release alone, so a new one replaces the one before, and the workflow's daily sweep (scripts/catalogue-sweep.sh)
 deletes the replaced release's archive, covers and captures 14 days after. A version is published once and versions only rise: a release the index already lists at the same digest is left as it is, and one
 at another digest, or older than the one listed, stops the publish. Its
