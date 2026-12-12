@@ -210,7 +210,7 @@
 			"type": "string",
 			"label": "Link label",
 			"default": "",
-			"description": "A link to the full menu, such as the menus page or one menu on it. Under the note, or under the heading in the Excerpt layout. A label needs a link."
+			"description": "A link to the full menu, such as the menus page or one menu on it. Shown at the foot of the menu, under the note. A label needs a link."
 		},
 		"link": {
 			"type": "link",
@@ -243,7 +243,7 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A plate from this menu, about 4:3, on a paper mat. Shown in the Excerpt layout only: beside the dishes on wide screens, after them on a phone. Left empty, the excerpt is one centred column."
+			"description": "A plate from this menu, in the Excerpt layout only. On wide screens it fills the side beside the dishes, cropped to their height; on a tablet or phone it follows them. Left empty, the courses stand side by side."
 		}
 	},
 	"copyFields": [

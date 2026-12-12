@@ -70,10 +70,10 @@
 					"label": "Tan background"
 				},
 				"inverse": {
-					"label": "Dark brown"
+					"label": "Dark"
 				},
 				"brand": {
-					"label": "Rust"
+					"label": "Brand color"
 				}
 			}
 		},

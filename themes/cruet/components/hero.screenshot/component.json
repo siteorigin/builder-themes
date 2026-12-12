@@ -2,7 +2,7 @@
 	"componentId": "hero.screenshot",
 	"contractVersion": 1,
 	"name": "Screenshot hero",
-	"description": "An opening for a page built on one wide picture: a centred masthead (an eyebrow, a heading, supporting text and up to two actions) over a photograph of the table or the room, on a paper mat with a plate line (Window) or bare (Plain), with a caption under it. Without a picture the masthead stands alone and closes on a double rule.",
+	"description": "An opening for a page built on one wide picture: a centred masthead (an eyebrow, a heading, supporting text and up to two actions) over a photograph of the table or the room, on a paper mat with a plate line (Mat with plate line) or bare (Edge to edge), with a caption under it. Without a picture the masthead stands alone and closes on a double rule.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -170,7 +170,7 @@
 			"type": "string",
 			"label": "Plate line",
 			"default": "The long table, Friday at seven",
-			"description": "Shown above the picture on its mat when the frame is the Window, such as the room or the occasion. Shown only with a picture. Leave it empty for none.",
+			"description": "Shown above the picture on its mat when the frame is Mat with plate line, such as the room or the occasion. Shown only with a picture. Leave it empty for none.",
 			"group": "Picture",
 			"sampleDefault": true
 		},
@@ -603,7 +603,7 @@
 					"label": "Centred masthead"
 				},
 				"split": {
-					"label": "Heading beside text"
+					"label": "Heading beside text (under it with a service strip)"
 				},
 				"picture-first": {
 					"label": "Picture first, heading under it"

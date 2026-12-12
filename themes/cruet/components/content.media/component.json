@@ -486,7 +486,7 @@
 					"label": "Picture last"
 				},
 				"rail": {
-					"label": "Heading in a rail, picture last"
+					"label": "Picture last, or heading in a rail without one"
 				}
 			}
 		}
