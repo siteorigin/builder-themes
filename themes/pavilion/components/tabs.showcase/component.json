@@ -306,37 +306,44 @@
 									"shownWhenChosen": true,
 									"children": [
 										{
-											"kind": "text",
-											"id": "md-heading",
-											"tag": "h3",
-											"text": {
-												"$item": "heading"
-											},
-											"when": {
-												"$item": "heading"
-											},
-											"itemHeading": true
-										},
-										{
-											"kind": "rich",
-											"id": "md-copy",
-											"text": {
-												"$item": "copy"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "md-action",
-											"link": {
-												"$item": "actionLink"
-											},
-											"label": {
-												"$item": "actionLabel"
-											},
-											"appearance": "text",
-											"when": {
-												"$item": "actionLabel"
-											}
+											"kind": "element",
+											"id": "panelCopy",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-heading",
+													"tag": "h3",
+													"text": {
+														"$item": "heading"
+													},
+													"when": {
+														"$item": "heading"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "rich",
+													"id": "md-copy",
+													"text": {
+														"$item": "copy"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "md-action",
+													"link": {
+														"$item": "actionLink"
+													},
+													"label": {
+														"$item": "actionLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "actionLabel"
+													}
+												}
+											]
 										}
 									]
 								}
@@ -399,6 +406,15 @@
 				"justify"
 			]
 		},
+		"tab": {
+			"nodeId": "md-tab",
+			"label": "Tabs",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
 		"panels": {
 			"nodeId": "panels",
 			"label": "Panels",
@@ -438,6 +454,21 @@
 					]
 				}
 			}
+		},
+		"panelCopy": {
+			"nodeId": "panelCopy",
+			"label": "Panel copy",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"panelText": {
+			"nodeId": "md-copy",
+			"label": "Panel text",
+			"styleControls": [
+				"maxWidth"
+			]
 		},
 		"frame": {
 			"nodeId": "frame",

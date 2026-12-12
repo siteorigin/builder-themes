@@ -2,7 +2,7 @@
 	"componentId": "routes.audience",
 	"contractVersion": 1,
 	"name": "Audience routes",
-	"description": "Two to four routes for different visitors (families, volunteers, supporters), set in one ruled panel: a label for who it is for, a title, one sentence and an arrow. Each route is a single link. The Week layout lists up to seven regular routes as a timetable, each row led by its day and time.",
+	"description": "Two to four routes for different visitors (families, volunteers, supporters), set in one ruled panel: a label for who it is for, a title, one sentence and an arrow. Each route is a single link. The Week layout lists up to seven regular routes as a timetable, each row led by its day and time. The Pictures layout gives each route a tall photograph over its title set large, the three joined edge to edge.",
 	"category": "content",
 	"tags": [
 		"routes",
@@ -113,6 +113,15 @@
 					"multiline": true,
 					"sampleDefault": true
 				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Shown by the Pictures layout, over the route's words."
+				},
 				"linkLabel": {
 					"type": "string",
 					"label": "Link label",
@@ -176,7 +185,8 @@
 		"items.schedule",
 		"items.joining",
 		"items.description",
-		"items.linkLabel"
+		"items.linkLabel",
+		"items.image"
 	],
 	"outline": {
 		"root": {
@@ -185,33 +195,40 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
+					"kind": "element",
+					"id": "introColumn",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							}
+						}
+					]
 				},
 				{
 					"kind": "element",
@@ -336,14 +353,43 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"introShare": {
+					"css": "--routes-intro-share",
+					"kind": "number",
+					"label": "Intro width",
+					"description": "In the Stacked rows and Week layouts, how many of twelve columns the heading and supporting text take beside the routes on a desktop; the routes take the rest.",
+					"min": 4,
+					"max": 5,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide routes"
+						},
+						{
+							"value": 5,
+							"label": "Wide intro"
+						}
+					]
+				}
+			}
+		},
+		"introColumn": {
+			"nodeId": "introColumn",
+			"label": "Intro column",
+			"styleControls": []
 		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
 				"gap",
-				"maxWidth"
+				"maxWidth",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"heading": {
@@ -372,7 +418,33 @@
 				"border",
 				"radius",
 				"columns"
-			]
+			],
+			"variables": {
+				"phonePictureShare": {
+					"css": "--routes-phone-picture",
+					"kind": "number",
+					"label": "Picture width on a phone (%)",
+					"description": "In the Pictures layout, how much of each route its picture takes beside the words on a phone.",
+					"min": 30,
+					"max": 50,
+					"step": 5,
+					"default": 40,
+					"presets": [
+						{
+							"value": 30,
+							"label": "Wide text"
+						},
+						{
+							"value": 40,
+							"label": "Wide picture"
+						},
+						{
+							"value": 50,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"route": {
 			"nodeId": "route",
@@ -380,7 +452,8 @@
 			"styleControls": [
 				"background",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			],
 			"list": "items"
 		},
@@ -438,8 +511,39 @@
 				"color"
 			],
 			"list": "items"
+		},
+		"routeFrame": {
+			"nodeId": "routeFrame",
+			"label": "Picture frame",
+			"styleControls": [
+				"minHeight"
+			],
+			"list": "items"
+		},
+		"routeImage": {
+			"nodeId": "routeImage",
+			"label": "Picture",
+			"styleControls": [
+				"objectFit",
+				"objectPosition"
+			],
+			"list": "items"
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Intro and routes",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"introColumn",
+				"list"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -454,6 +558,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Page opening"
 				}
 			}
 		},
@@ -470,6 +577,9 @@
 				},
 				"week": {
 					"label": "Week"
+				},
+				"pictures": {
+					"label": "Pictures"
 				}
 			}
 		}

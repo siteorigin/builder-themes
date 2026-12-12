@@ -296,7 +296,7 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
-	.billing__action {
+	:where(.billing__plan) :global(.billing__action) {
 		margin-block-start: auto;
 	}
 

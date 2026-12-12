@@ -52,7 +52,7 @@
 				{#each slides as item (item.id)}
 					<li class="carousel__slide">
 						<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
-							<figure class="carousel__figure">
+							<figure class={['carousel__figure', so_o?.slideFigure]}>
 								<SoImage image={item.image} fallbackAlt="Slide" sizes="auto, 100vw" class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
 								{#if has(item.caption)}<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
 							</figure>
@@ -130,7 +130,8 @@
 
 	/* The row: the runtime makes it a scrolling flex box; the slide widths and the space between are set here. */
 	.carousel__inner {
-		--carousel-gap: var(--so-space-md);
+		--carousel-gap-scale: 100;
+		--carousel-gap: calc(var(--so-space-md) * var(--carousel-gap-scale) / 100);
 		--carousel-slide: 82%;
 	}
 	:where(.carousel--layout-one-column) .carousel__inner {
@@ -214,7 +215,7 @@
 			--carousel-slide: calc((100% - 2 * var(--carousel-gap)) / 3);
 		}
 		.carousel__inner {
-			--carousel-gap: var(--so-space-lg);
+			--carousel-gap: calc(var(--so-space-lg) * var(--carousel-gap-scale) / 100);
 		}
 	}
 </style>

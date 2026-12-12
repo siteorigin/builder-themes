@@ -497,5 +497,1232 @@
 			"legal": [],
 			"social": []
 		}
+	},
+	"split-brand-narrow": {
+		"props": {
+			"linksHeading": "Our work",
+			"links2Heading": "Get involved",
+			"links3Heading": "About us",
+			"links4Heading": "Policies",
+			"links": [
+				{
+					"id": "l1",
+					"label": "Food and advice",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/food-and-advice"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Home visits",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/home-visits"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Community lunches",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/community-lunches"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "Volunteer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volunteer"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Donate",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/donate"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "Events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l7",
+					"label": "Our story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/our-story"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l8",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l9",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					},
+					"column": "4"
+				},
+				{
+					"id": "l10",
+					"label": "Safeguarding",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/safeguarding"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"term": "Where",
+					"label": "Community Hall, 14 Orchard Road",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"term": "Open",
+					"label": "Open Tuesday to Saturday, 9:00 to 16:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"term": "Email",
+					"label": "hello@example.org",
+					"link": {
+						"type": "email",
+						"target": "hello@example.org"
+					}
+				},
+				{
+					"id": "c4",
+					"term": "Phone",
+					"label": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Open Hands on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.instagram.com/"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Open Hands on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.facebook.com/"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "linkedin",
+					"label": "Open Hands on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.linkedin.com/"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:brandShare": 7
+				}
+			}
+		}
+	},
+	"split-brand-wide": {
+		"props": {
+			"linksHeading": "Our work",
+			"links2Heading": "Get involved",
+			"links3Heading": "About us",
+			"links4Heading": "Policies",
+			"links": [
+				{
+					"id": "l1",
+					"label": "Food and advice",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/food-and-advice"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Home visits",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/home-visits"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Community lunches",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/community-lunches"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "Volunteer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volunteer"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Donate",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/donate"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "Events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l7",
+					"label": "Our story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/our-story"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l8",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l9",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					},
+					"column": "4"
+				},
+				{
+					"id": "l10",
+					"label": "Safeguarding",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/safeguarding"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"term": "Where",
+					"label": "Community Hall, 14 Orchard Road",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"term": "Open",
+					"label": "Open Tuesday to Saturday, 9:00 to 16:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"term": "Email",
+					"label": "hello@example.org",
+					"link": {
+						"type": "email",
+						"target": "hello@example.org"
+					}
+				},
+				{
+					"id": "c4",
+					"term": "Phone",
+					"label": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Open Hands on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.instagram.com/"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Open Hands on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.facebook.com/"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "linkedin",
+					"label": "Open Hands on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.linkedin.com/"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:brandShare": 9
+				}
+			}
+		}
+	},
+	"split-identity-narrow": {
+		"props": {
+			"linksHeading": "Our work",
+			"links2Heading": "Get involved",
+			"links3Heading": "About us",
+			"links4Heading": "Policies",
+			"links": [
+				{
+					"id": "l1",
+					"label": "Food and advice",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/food-and-advice"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Home visits",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/home-visits"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Community lunches",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/community-lunches"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "Volunteer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volunteer"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Donate",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/donate"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "Events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l7",
+					"label": "Our story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/our-story"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l8",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l9",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					},
+					"column": "4"
+				},
+				{
+					"id": "l10",
+					"label": "Safeguarding",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/safeguarding"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"term": "Where",
+					"label": "Community Hall, 14 Orchard Road",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"term": "Open",
+					"label": "Open Tuesday to Saturday, 9:00 to 16:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"term": "Email",
+					"label": "hello@example.org",
+					"link": {
+						"type": "email",
+						"target": "hello@example.org"
+					}
+				},
+				{
+					"id": "c4",
+					"term": "Phone",
+					"label": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Open Hands on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.instagram.com/"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Open Hands on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.facebook.com/"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "linkedin",
+					"label": "Open Hands on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.linkedin.com/"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"contactLead": {
+				"base": {
+					"var:identityShare": 3
+				}
+			}
+		}
+	},
+	"split-identity-wide": {
+		"props": {
+			"linksHeading": "Our work",
+			"links2Heading": "Get involved",
+			"links3Heading": "About us",
+			"links4Heading": "Policies",
+			"links": [
+				{
+					"id": "l1",
+					"label": "Food and advice",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/food-and-advice"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Home visits",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/home-visits"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Community lunches",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/community-lunches"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "Volunteer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volunteer"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Donate",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/donate"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "Events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l7",
+					"label": "Our story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/our-story"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l8",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l9",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					},
+					"column": "4"
+				},
+				{
+					"id": "l10",
+					"label": "Safeguarding",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/safeguarding"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"term": "Where",
+					"label": "Community Hall, 14 Orchard Road",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"term": "Open",
+					"label": "Open Tuesday to Saturday, 9:00 to 16:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"term": "Email",
+					"label": "hello@example.org",
+					"link": {
+						"type": "email",
+						"target": "hello@example.org"
+					}
+				},
+				{
+					"id": "c4",
+					"term": "Phone",
+					"label": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Open Hands on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.instagram.com/"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Open Hands on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.facebook.com/"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "linkedin",
+					"label": "Open Hands on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.linkedin.com/"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"contactLead": {
+				"base": {
+					"var:identityShare": 5
+				}
+			}
+		}
+	},
+	"split-brand-narrow-identity-wide": {
+		"props": {
+			"linksHeading": "Our work",
+			"links2Heading": "Get involved",
+			"links3Heading": "About us",
+			"links4Heading": "Policies",
+			"links": [
+				{
+					"id": "l1",
+					"label": "Food and advice",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/food-and-advice"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Home visits",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/home-visits"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Community lunches",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/community-lunches"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "Volunteer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volunteer"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Donate",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/donate"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "Events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l7",
+					"label": "Our story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/our-story"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l8",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l9",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					},
+					"column": "4"
+				},
+				{
+					"id": "l10",
+					"label": "Safeguarding",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/safeguarding"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"term": "Where",
+					"label": "Community Hall, 14 Orchard Road",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"term": "Open",
+					"label": "Open Tuesday to Saturday, 9:00 to 16:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"term": "Email",
+					"label": "hello@example.org",
+					"link": {
+						"type": "email",
+						"target": "hello@example.org"
+					}
+				},
+				{
+					"id": "c4",
+					"term": "Phone",
+					"label": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Open Hands on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.instagram.com/"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Open Hands on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.facebook.com/"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "linkedin",
+					"label": "Open Hands on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.linkedin.com/"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:brandShare": 7
+				}
+			},
+			"contactLead": {
+				"base": {
+					"var:identityShare": 5
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"linksHeading": "Our work",
+			"links2Heading": "Get involved",
+			"links3Heading": "About us",
+			"links4Heading": "Policies",
+			"links": [
+				{
+					"id": "l1",
+					"label": "Food and advice",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/food-and-advice"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Home visits",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/home-visits"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Community lunches",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/community-lunches"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "Volunteer",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/volunteer"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l5",
+					"label": "Donate",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/donate"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l6",
+					"label": "Events",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/events"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l7",
+					"label": "Our story",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/our-story"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l8",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"column": "3"
+				},
+				{
+					"id": "l9",
+					"label": "Accessibility",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/accessibility"
+					},
+					"column": "4"
+				},
+				{
+					"id": "l10",
+					"label": "Safeguarding",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/safeguarding"
+					},
+					"column": "4"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"term": "Where",
+					"label": "Community Hall, 14 Orchard Road",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c2",
+					"term": "Open",
+					"label": "Open Tuesday to Saturday, 9:00 to 16:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "c3",
+					"term": "Email",
+					"label": "hello@example.org",
+					"link": {
+						"type": "email",
+						"target": "hello@example.org"
+					}
+				},
+				{
+					"id": "c4",
+					"term": "Phone",
+					"label": "+1 555 0134",
+					"link": {
+						"type": "tel",
+						"target": "+15550134"
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p1",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				},
+				{
+					"id": "p3",
+					"label": "Cookies",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/cookies"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Open Hands on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.instagram.com/"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "facebook",
+					"label": "Open Hands on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.facebook.com/"
+					}
+				},
+				{
+					"id": "s3",
+					"icon": "linkedin",
+					"label": "Open Hands on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.linkedin.com/"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"minHeight": "60rem"
+				}
+			},
+			"container": {
+				"base": {
+					"rowGap": "7rem"
+				}
+			},
+			"tagline": {
+				"base": {
+					"maxWidth": "10rem"
+				}
+			},
+			"nav": {
+				"base": {
+					"gap": "4rem"
+				}
+			},
+			"contactRow": {
+				"base": {
+					"paddingBlock": "2rem",
+					"paddingInline": "2rem",
+					"minHeight": "9rem"
+				}
+			}
+		}
 	}
 }

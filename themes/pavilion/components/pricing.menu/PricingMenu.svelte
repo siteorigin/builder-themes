@@ -72,7 +72,7 @@
 			</div>
 		{/if}
 		{#each groups as group (group.key)}
-			<div class="menu__group">
+			<div class={['menu__group', so_o?.group]}>
 				{#if has(group.label)}
 					<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
 				{/if}
@@ -82,7 +82,9 @@
 							{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
 							<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
 							{#if has(item.price)}<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>{/if}
-							{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p>{/if}
+							{#if has(item.description)}
+								<div class="menu__detail"><p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p></div>
+							{/if}
 							{#if has(badges(item.tags))}
 								<ul class="menu__badges">
 									{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
@@ -114,7 +116,9 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	/* The category's share: how many of twelve columns its name takes beside its items, from tablets up. */
 	.menu__inner {
+		--menu-category-split: 3;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -213,8 +217,10 @@
 		font-variant-numeric: tabular-nums;
 		text-align: end;
 	}
-	.menu__description {
+	.menu__detail {
 		grid-column: 1 / -1;
+	}
+	.menu__description {
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -249,8 +255,12 @@
 	/* Beside: the category in a rail, the panel taking the rest. */
 	@media (min-width: 768px) {
 		:where(.menu--layout-default) .menu__group {
-			grid-template-columns: minmax(9rem, 1fr) minmax(0, 3fr);
+			grid-template-columns: max(9rem, calc((100% - var(--so-space-lg)) * var(--menu-category-split) / 12)) minmax(0, 1fr);
 			gap: var(--so-space-lg);
+		}
+		/* Items with no category keep one width, whatever share the named categories take. */
+		.menu__group:where(.menu--layout-default :not(:has(> .menu__category))) {
+			grid-template-columns: max(9rem, calc((100% - var(--so-space-lg)) / 4)) minmax(0, 1fr);
 		}
 		:where(.menu--layout-default) .menu__category {
 			padding-block-start: var(--so-space-md);

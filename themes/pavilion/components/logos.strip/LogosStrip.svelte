@@ -49,7 +49,7 @@
 				<ul class={['logos__row', so_o?.row]}>
 					{#each logos as logo (logo.id)}
 						{#if filled(logo) || so_editing}
-							<li class="logos__item">
+							<li class={['logos__item', so_o?.tile]}>
 								{#if has(logo.logo)}
 									<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 160px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
 								{:else}
@@ -209,5 +209,36 @@
 		.logos {
 			padding-block: var(--so-space-3xl);
 		}
+	}
+
+	/* A joined strip: every name has its own cell, the same height, on shared hairlines. */
+	.logos__inner:where(:not(.logos--layout-ticker *)) {
+		padding-block: 0;
+		border-block: 0;
+	}
+	.logos__row:where(:not(.logos--layout-ticker *)) {
+		align-items: stretch;
+		gap: 1px;
+		overflow: hidden;
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-md);
+		/* The hairlines are the row's ground between the cells; padding round the cells is the panel's own white. */
+		background: linear-gradient(var(--so-color-border), var(--so-color-border)) content-box, var(--so-color-surface);
+	}
+	.logos__item:where(:not(.logos--layout-ticker *)) {
+		flex: 1 1 9rem;
+		justify-content: center;
+		min-height: 5.5rem;
+		padding: var(--so-space-md);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+		text-align: center;
+	}
+	.logos__wordmark:where(:not(.logos--layout-ticker *)) {
+		color: var(--so-color-text);
+		opacity: 1;
+	}
+	:where(.logos--tone-inverse:not(.logos--layout-ticker) .logos__item) :global(.logos__image) {
+		filter: grayscale(1) contrast(1.15) opacity(0.7);
 	}
 </style>

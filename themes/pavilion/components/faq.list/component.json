@@ -361,7 +361,8 @@
 			"nodeId": "summary",
 			"label": "Question row",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"minHeight"
 			],
 			"list": "items"
 		},
@@ -413,6 +414,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Page opening"
 				}
 			}
 		}

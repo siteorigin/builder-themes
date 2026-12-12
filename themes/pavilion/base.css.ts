@@ -47,6 +47,8 @@ const SURFACES = `:where(
  * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, so it is
  * never taken for a neighbour on the same ground.
  */
+// An opening (.hero, .intro) stands on the opening ground, which a look may colour apart from the page, so the section
+// after it always keeps its own top padding.
 const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
@@ -57,8 +59,11 @@ const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
  */
 const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-default')}), [class*='--height-']:not(${ends('--height-default')}))`;
 const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
-  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
+  .map((tone) => `${SECTION_ROOT}:not(.hero, .intro)${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
+const AFTER_INTRO = `${SECTION_ROOT}:where(.intro)${ends('--tone-muted')} + ${SECTION_ROOT}${ends('--tone-default')}:not(${EXPLICIT_SPACING})`;
+
+const OPENED = `${SECTION_ROOT}${ends('--tone-opening')} + ${SECTION_ROOT}${ends('--tone-default')}:not(${EXPLICIT_SPACING})`;
 
 /**
  * Every tab's panel shown at once, each under its tab's label, without the row of tabs: in print, and on screen inside
@@ -161,6 +166,8 @@ address, cite { font-style: normal; }
 /* Dark and brand sections set the colours drawn on them (--so-surface-ink and its pair); elsewhere the theme's own apply. */
 ${SURFACES}
 :focus-visible { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 3px; border-radius: 4px; }
+/* A text link a collection page sets straight on its ground (the opening's included) is ringed in its own ink, which reads on it. */
+:is(.so-link, .so-plain-link):where([class*='so-n-']):focus-visible { outline-color: currentColor; }
 ::selection { background: color-mix(in srgb, var(--so-color-brand) 22%, transparent); }
 
 /* Moved up by its own height, so it stays out of sight at any text size until it is focused. */
@@ -364,7 +371,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   border: solid var(--so-surface-ink, var(--so-color-brand)); border-width: 0 2px 2px 0; transform: rotate(45deg);
 }
 .so-rich--bullet li { position: relative; padding-inline-start: 1.25em; }
-.so-rich--bullet li::before { content: ''; position: absolute; inset-inline-start: 0.2em; top: 0.7em; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.6; }
+.so-rich--bullet li::before { content: ''; position: absolute; inset-inline-start: 0.2em; top: calc(0.5lh - 3px); width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: 0.6; }
 
 details > summary { list-style: none; cursor: pointer; }
 details > summary::-webkit-details-marker { display: none; }
@@ -469,7 +476,16 @@ ${ALL_PANELS()}
    than two. A jump to the second stops a little further below the sticky header, since its heading now sits at its
    top edge. Neighbours on different tones, a section whose ground or padding the page has restyled, and one whose
    author chose its spacing, keep both paddings. */
-${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+/* A page introduction on the opening ground (its standard tone) and a section on the page's own after it: where a look
+   gives the two one colour the section stands closer, so the page reaches its content sooner. */
+${AFTER_INTRO},
+${OPENED} { padding-block-start: var(--so-space-after-intro, var(--so-space-section)); }
+/* An index page's own heading, which the Builder draws above the index's layout, stands on the opening ground as every
+   other page's title does. A listing the Builder draws itself keeps the page's ground. */
+section.so-archive:has(> .so-archive__inner > .so-archive__header:only-child) { background: var(--so-color-opening, var(--so-color-background)); color: var(--so-color-on-opening, var(--so-color-text)); padding-block-end: var(--so-space-md); }
+section.so-archive:has(> .so-archive__inner > .so-archive__header:only-child) .so-archive__eyebrow:is(p) { color: var(--so-color-on-opening-muted, inherit); }
+section.so-archive:has(> .so-archive__inner > .so-archive__header:only-child) .so-archive__eyebrow a { color: var(--so-color-board-link, inherit); }
+${SAME_TONE} { padding-block-start: var(--so-space-join, 0rem); scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
 `;
 
 /** Foundation base stylesheet: reset, document defaults and shared primitive styles. */

@@ -10,9 +10,9 @@
  *   /programme/category/<id>/  one track's sessions (the same layout; the term archive of "categories")
  *   /speakers/                 the speakers collection's index (conference-speakers)
  *   /speakers/<slug>/          a speaker (conference-speaker)
- *   /venue/                    Venue (kit page): practical facts, arriving, rooms
- *   /register/                 Register (kit page): registration provider not connected yet, what to know
- *   /contact/                  Contact (kit page): details and a form that says it is not connected
+ *   /venue/                    Venue (kit page): opens on the door time and the hall; practical facts, arriving, rooms
+ *   /register/                 Register (kit page): opens on the dates panel; the steps once the registration provider is connected, what to know
+ *   /contact/                  Contact (kit page): opens on the contact details; a form that says it is not connected
  * Collections own /programme/ and /speakers/, so no kit page claims either.
  *
  * Dates are all counted from the demo anchor (dates.ts). The programme lists every session of both days, so a site
@@ -144,6 +144,23 @@ const TOMAS = 'en_cgftomas';
 const PRIYA = 'en_cgfpriya';
 const ELENA = 'en_cgfelena';
 
+const entryLink = (id: string) => ({ type: 'entry', target: id });
+
+/** Who each speaker is, as a session's page introduces them. */
+const WHO: Record<string, { name: string; role: string; organisation: string; portrait: string }> = {
+  [IMANI]: { name: 'Imani Adeyemi', role: 'Hall manager', organisation: 'Harbour Lane Community Trust', portrait: 'conference-speaker-imani' },
+  [TOMAS]: { name: 'Tomas Brandt', role: 'Neighbourhood coordinator', organisation: 'Alder Bridge Neighbours’ Forum', portrait: 'conference-speaker-tomas' },
+  [PRIYA]: { name: 'Priya Raman', role: 'Access and inclusion lead', organisation: 'Willow Row Community Centre', portrait: 'conference-speaker-priya' },
+  [ELENA]: { name: 'Elena Voss', role: 'Facilities and partnerships manager', organisation: 'Eastside Commons Cooperative', portrait: 'conference-speaker-elena' }
+};
+const introduce = (id: string) => {
+  const { portrait, ...who } = WHO[id]!;
+  return { ...who, portrait: sampleImage(portrait), link: entryLink(id) };
+};
+
+/** One of a speaker's sessions, as their page lists it. */
+const talk = (day: number, time: string, title: string, room: string) => ({ when: `${longDay(day)}, ${time} CET`, title, room });
+
 /** A sample entry with a fixed ID, which the kit's entry type leaves out but the Builder's entry.create takes. */
 const entry = (entryId: string, fields: Record<string, unknown>): KitCollection['entries'][number] => ({ entryId, ...fields }) as unknown as KitCollection['entries'][number];
 
@@ -163,7 +180,7 @@ const session = (fields: {
   draft: false,
   terms: { categories: [fields.track] },
   excerpt: fields.excerpt,
-  values: { start: demoDateTime(fields.day, fields.time), duration: fields.duration, room: fields.room, speakers: fields.speakers },
+  values: { start: demoDateTime(fields.day, fields.time), duration: fields.duration, room: fields.room, speakers: fields.speakers, introductions: fields.speakers.map(introduce) },
   body: fields.body.join('\n\n')
 });
 
@@ -175,29 +192,32 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
       'A two-day conference or forum that leads with both days at a glance, with a programme of sessions in two tracks, speaker pages, venue and access details, a registration page and a contact form. Setup incomplete: add the ticketing link, connect the form and replace the sample venue.',
     siteTypes: ['community', 'business'],
     tags: ['conference', 'forum', 'summit', 'event schedule', 'agenda', 'speakers', 'venue', 'registration'],
+    variation: 'civic',
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: two days of sessions on running shared places, in Alder Bridge.' }, (b) => [
-        // The forum's opening is type-first (the date range is joined across its dash, so it never breaks after it): no picture, the statement across the page and the three facts a visitor
-        // decides on (when, where, the time zone) as the event's card, straight after the heading on a phone. Booking is
-        // the provider's: the action leads to the registration details, and the note says where tickets are sold and
-        // where to look, true before and after the owner adds the provider's link. The hall's picture is the venue's.
+        // The forum's opening is led by its date, large on its own cell (joined across its dash, so it never breaks after it),
+        // with the place under it and the hall in session across the foot. Its action goes to the two days below; booking
+        // is the provider's, so the quieter link leads to the registration details.
         b.place('hero.split', {
-          eyebrow: 'A two-day forum',
+          eyebrow: 'The Quay Hall, Alder Bridge',
           heading: 'Two days on running places people share',
           lead: 'Talks and workshops for people who run halls, local groups and community services.',
-          primaryLabel: 'Registration details',
-          primaryLink: pageLink('register'),
-          secondaryLabel: 'See both days',
-          secondaryLink: { type: 'anchor', target: 'both-days' },
+          primaryLabel: 'See both days',
+          primaryLink: { type: 'anchor', target: 'both-days' },
+          secondaryLabel: 'Registration details',
+          secondaryLink: pageLink('register'),
+          dateLabel: 'Thursday and Friday',
+          dateDay: SHORT_RANGE.split(' ')[0].replace('–', '\u2060–\u2060'),
+          dateTime: SHORT_RANGE.split(' ').slice(1).join(' '),
           facts: [
-            { label: 'When', value: `Thursday and Friday, ${SHORT_RANGE.replace('–', '\u2060–\u2060')}` },
-            { label: 'Where', value: 'The Quay Hall, Alder Bridge' },
-            { label: 'Time zone', value: ZONE }
+            { label: 'Thursday', value: 'Opening keynote at 9:30' },
+            { label: 'Friday', value: 'First session at 9:45' },
+            { label: 'Where', value: 'The Quay Hall, Alder Bridge' }
           ],
-          note: 'Tickets are sold through an external ticketing provider. The Register page has the latest on when booking opens.',
-          image: { assetId: null, alt: '' }
-        }),
+          note: '',
+          image: sampleImage('conference-session')
+        }, { variant: { layout: 'stage' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),
         // The agenda leads the page: both days side by side, every session time first, from the sessions collection. The
         // hero's second action jumps here (a phone reaches it a screen and more down); the full programme is below it.
         connectSessions(b, b.place('content.schedule', {
@@ -231,24 +251,21 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
               }
             ]
           },
-          { variant: { tone: 'muted' } }
+          { variant: { tone: 'muted', layout: 'rows' } }
         ),
         connectSpeakers(b, b.place('team.grid', { eyebrow: 'Speakers', heading: 'Who is speaking', lead: 'Practitioners from community venues, local groups and public services. Each name opens their page.' })),
         b.place(
-          'info.panel',
+          'content.media',
           {
             eyebrow: 'Venue',
             heading: 'The Quay Hall, Alder Bridge',
-            lead: 'A civic hall a short walk from the tram stop.',
-            items: [
-              { label: 'Address', value: 'The Quay Hall\n12 Cedar Lane\nAlder Bridge', link: NO_LINK },
-              { label: 'Getting there', value: 'Tram 4 to Cedar Lane, then two minutes on foot. Bicycle racks by the main entrance.', link: NO_LINK },
-              { label: 'Access', value: 'Step-free entrance and lifts to every floor. Ask us about a quiet room or any other need.', link: NO_LINK },
-              { label: 'Doors', value: `8:30 on both days, ${ZONE}`, link: NO_LINK },
-              { label: 'Questions', value: EMAIL, link: { type: 'email', target: EMAIL } }
-            ],
+            body: ['A civic hall two minutes on foot from the tram. Sessions run in two rooms, with coffee and conversation in the foyer between them.'],
+            points: [{ text: 'Doors at 8:30 on both days' }, { text: 'Tram 4 to Cedar Lane' }, { text: 'Step-free entrance and lifts to every floor' }],
+            image: sampleImage('conference-foyer'),
             actionLabel: 'Venue and travel',
-            actionLink: pageLink('venue')
+            actionLink: pageLink('venue'),
+            linkLabel: '',
+            link: NO_LINK
           },
           { variant: { tone: 'muted' } }
         ),
@@ -268,11 +285,28 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
         )
       ]),
       kitPage({ key: 'venue', title: 'Venue', route: '/venue/', description: 'Where {siteName} takes place, how to get there and what access is like.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Venue',
-          heading: 'The Quay Hall',
-          lead: 'Everything you need to find us, get in and feel at home for two days.'
-        }),
+        b.place(
+          'hero.split',
+          {
+            eyebrow: 'Venue',
+            heading: 'The Quay Hall',
+            lead: 'A civic hall on the quay in Alder Bridge, two minutes from the tram.',
+            primaryLabel: 'Ask about access',
+            primaryLink: pageLink('contact'),
+            secondaryLabel: '',
+            secondaryLink: NO_LINK,
+            dateLabel: 'Doors, both mornings',
+            dateDay: '8:30',
+            dateTime: 'Sessions from 9:30 Thursday, 9:45 Friday',
+            facts: [
+            { label: 'Address', value: '12 Cedar Lane, Alder Bridge' },
+            { label: 'Tram', value: 'Line 4 to Cedar Lane' }
+            ],
+            note: '',
+            image: sampleImage('conference-hall')
+          },
+          { variant: { layout: 'stage', size: 'page' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }
+        ),
         b.place(
           'info.panel',
           {
@@ -320,7 +354,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
               'Each session page names its room, so you always know where to go next.'
             ],
             points: [{ text: 'Main hall: keynotes and larger sessions' }, { text: 'Lecture room: workshops and smaller sessions' }, { text: 'Foyer: registration, coffee and quiet corners' }],
-            image: sampleImage('conference-foyer'),
+            image: sampleImage('conference-lecture-room'),
             actionLabel: 'View the programme',
             actionLink: collectionLink('sessions'),
             linkLabel: '',
@@ -334,7 +368,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             eyebrow: DATE_RANGE,
             heading: 'Plan your two days',
             lead: 'See the sessions, then check the Register page for when booking opens.',
-            primaryLabel: 'Register',
+            primaryLabel: 'Registration details',
             primaryLink: pageLink('register'),
             secondaryLabel: 'View the programme',
             secondaryLink: collectionLink('sessions')
@@ -343,44 +377,34 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
         )
       ]),
       kitPage({ key: 'register', title: 'Register', route: '/register/', description: 'How registration for {siteName} works and what to know before you book.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Register',
-          heading: 'Register for the forum',
-          lead: `Tickets for ${DATE_RANGE} are sold through an external ticketing provider.`
-        }),
-        b.place('layout.section', {}, { variant: { width: 'default', spacing: 'compact' }, slots: { content: [b.place('block.callout', {
-          icon: 'info',
-          eyebrow: 'Registration',
-          heading: 'The ticketing link has not been added yet',
-          // The callout sits straight under the page's h1, so its heading is the next level down.
-          headingLevel: 'h2',
-          text: 'We will add our ticketing provider’s link to this page once it is confirmed. The programme, speakers, venue and contact details are here now, and you can write to us to hear when registration opens.',
-          actionLabel: 'Contact the organisers',
-          actionLink: pageLink('contact')
-        })] } }),
         b.place(
-          'info.panel',
+          'hero.split',
           {
-            eyebrow: '',
-            heading: 'Before you register',
-            lead: '',
-            items: [
-              { label: 'Dates', value: WHEN, link: NO_LINK },
-              // Ticket types and fees are the organisers' own: empty, their rows stay hidden until they are added.
-              { label: 'Ticket types', value: '', link: NO_LINK },
-              { label: 'Fees', value: '', link: NO_LINK },
-              { label: 'Group bookings', value: 'Write to the organisers to ask.', link: pageLink('contact') },
-              { label: 'Venue', value: ADDRESS, link: pageLink('venue') }
+            eyebrow: 'Register',
+            heading: 'Registration opens soon',
+            lead: 'Ticket options and prices will appear here when booking opens, through an external ticketing provider.',
+            primaryLabel: 'Contact the organisers',
+            primaryLink: pageLink('contact'),
+            secondaryLabel: 'View the programme',
+            secondaryLink: collectionLink('sessions'),
+            dateLabel: 'Thursday and Friday',
+            dateDay: SHORT_RANGE.split(' ')[0].replace('–', '\u2060–\u2060'),
+            dateTime: SHORT_RANGE.split(' ').slice(1).join(' '),
+            facts: [
+            { label: 'Thursday', value: '9:30 to 15:00' },
+            { label: 'Friday', value: '9:45 to 15:30' },
+            { label: 'Where', value: 'The Quay Hall, Alder Bridge', link: pageLink('venue') },
+            { label: 'Group bookings', value: 'Write to the organisers', link: pageLink('contact') }
             ],
-            actionLabel: 'View the programme',
-            actionLink: collectionLink('sessions')
+            note: '',
+            image: null
           },
-          { variant: { tone: 'muted', layout: 'beside' } }
+          { variant: { layout: 'stage', size: 'page' } }
         ),
         b.place('content.steps', {
           eyebrow: 'When registration opens',
           heading: 'How it will work',
-          lead: 'The steps once the ticketing link is added.',
+          lead: 'Three steps, from choosing your days to arriving.',
           steps: [
             { icon: 'calendar', title: 'Choose your days', description: 'Pick the ticket that fits, from the options the organisers list here.' },
             { icon: 'external-link', title: 'Book with the provider', description: 'Registration and any payment happen on the ticketing provider’s own page, not on this site.' },
@@ -407,11 +431,11 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
         b.place('faq.list', { eyebrow: 'Questions', heading: 'About registering', lead: '', items: [{ ...FAQ[0], answer: registerAnswer(true) }, FAQ[1], FAQ[4]] }, { variant: { tone: 'default' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact the organisers of {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Write to the organisers', lead: 'Questions about sessions, access, group bookings or when registration opens.' }),
         b.place('contact.details', {
-          eyebrow: '',
-          heading: 'Contact details',
-          lead: 'The quickest way to reach us is by email.',
+          eyebrow: 'Contact',
+          heading: 'Write to the organisers',
+          headingLevel: 'h1',
+          lead: 'Questions about sessions, access, group bookings or when registration opens. Email is the quickest way.',
           items: [
             { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
             { icon: 'phone', label: 'Telephone', value: PHONE, link: { type: 'tel', target: '+15550142' } },
@@ -419,7 +443,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
           ],
           actionLabel: '',
           actionLink: NO_LINK
-        }),
+        }, { variant: { tone: 'opening' } }),
         b.place(
           'contact.form',
           {
@@ -444,7 +468,19 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
           description: 'The people speaking at the forum.',
           fields: {
             role: { type: 'string', label: 'Role' },
-            organisation: { type: 'string', label: 'Organisation' }
+            organisation: { type: 'string', label: 'Organisation' },
+            talks: {
+              type: 'list',
+              label: 'Their sessions',
+              itemLabel: 'Session',
+              titleField: 'title',
+              fields: {
+                when: { type: 'string', label: 'When', default: '' },
+                title: { type: 'string', label: 'Session', default: '' },
+                room: { type: 'string', label: 'Room', default: '' }
+              },
+              default: []
+            }
           },
           archiveSort: { field: 'title', direction: 'asc' },
           termArchives: false,
@@ -462,7 +498,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Manages a volunteer-run community hall and writes about keeping it open to everyone.',
             featuredImage: sampleRef('conference-speaker-imani'),
-            values: { role: 'Hall manager', organisation: 'Harbour Lane Community Trust' },
+            values: { role: 'Hall manager', organisation: 'Harbour Lane Community Trust', talks: [talk(DAY1, '09:30', 'Opening keynote: building places people share', 'Main hall')] },
             body: [
               'Imani manages a volunteer-run community hall and has spent years working out how a shared building stays open, useful and affordable.',
               'She opens the forum with a talk on what makes a place feel like it belongs to the people who use it.'
@@ -474,7 +510,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Coordinates a neighbourhood forum and the volunteers who keep it going.',
             featuredImage: sampleRef('conference-speaker-tomas'),
-            values: { role: 'Neighbourhood coordinator', organisation: 'Alder Bridge Neighbours’ Forum' },
+            values: { role: 'Neighbourhood coordinator', organisation: 'Alder Bridge Neighbours’ Forum', talks: [talk(DAY1, '11:15', 'Running a neighbourhood forum people come back to', 'Lecture room'), talk(DAY2, '11:30', 'Volunteers, staff and the work in between', 'Main hall')] },
             body: [
               'Tomas coordinates a neighbourhood forum that meets every month, and the small team of volunteers behind it.',
               'He leads two sessions: one on running a forum people return to, and one on how volunteers and paid staff share the work.'
@@ -486,7 +522,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Leads access and inclusion at a busy community centre.',
             featuredImage: sampleRef('conference-speaker-priya'),
-            values: { role: 'Access and inclusion lead', organisation: 'Willow Row Community Centre' },
+            values: { role: 'Access and inclusion lead', organisation: 'Willow Row Community Centre', talks: [talk(DAY1, '11:15', 'Running a neighbourhood forum people come back to', 'Lecture room'), talk(DAY2, '09:45', 'Keeping a community venue accessible and affordable', 'Lecture room')] },
             body: [
               'Priya leads access and inclusion at a community centre that hosts classes, meetings and events every day of the week.',
               'She speaks in two sessions: a conversation with Tomas on running a forum, and her own on keeping a venue accessible and affordable.'
@@ -498,7 +534,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Manages shared rooms and the partnerships that fund them.',
             featuredImage: sampleRef('conference-speaker-elena'),
-            values: { role: 'Facilities and partnerships manager', organisation: 'Eastside Commons Cooperative' },
+            values: { role: 'Facilities and partnerships manager', organisation: 'Eastside Commons Cooperative', talks: [talk(DAY1, '14:00', 'Designing a public room that works for everyone', 'Main hall'), talk(DAY2, '14:15', 'Local partnerships for shared spaces', 'Lecture room')] },
             body: [
               'Elena manages a cooperative’s shared rooms and the local partnerships that help pay for them.',
               'She leads a session on designing a public room that works for everyone, and another on building partnerships around shared spaces.'
@@ -527,7 +563,21 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
             start: { type: 'date', time: true, label: 'Starts', description: `Date and start time in ${ZONE}.` },
             duration: { type: 'string', label: 'Length', description: 'For example 60 minutes.' },
             room: { type: 'string', label: 'Room' },
-            speakers: { type: 'reference', collection: 'speakers', multiple: true, label: 'Speakers' }
+            speakers: { type: 'reference', collection: 'speakers', multiple: true, label: 'Speakers' },
+            introductions: {
+              type: 'list',
+              label: 'Speakers, as the session introduces them',
+              itemLabel: 'Speaker',
+              titleField: 'name',
+              fields: {
+                name: { type: 'string', label: 'Name', default: '' },
+                role: { type: 'string', label: 'Role', default: '' },
+                organisation: { type: 'string', label: 'Organisation', default: '' },
+                portrait: { type: 'image', label: 'Portrait', default: { assetId: null, alt: '' } },
+                link: { type: 'link', label: 'Speaker page', default: NO_LINK }
+              },
+              default: []
+            }
           },
           // Time order, every session of both days: a programme republished on day two still shows day one.
           archiveSort: { field: 'field.start', direction: 'asc' },
@@ -639,12 +689,8 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
           { label: 'Venue', link: pageLink('venue') },
           { label: 'Contact', link: pageLink('contact') }
         ],
-        ctaLabel: 'Register',
+        ctaLabel: 'Registration',
         ctaLink: pageLink('register'),
-        noticeTag: SHORT_RANGE,
-        notice: 'Two days at the Quay Hall, Alder Bridge.',
-        noticeLabel: 'View the programme',
-        noticeLink: collectionLink('sessions')
       })
     ],
     footer: (b) => [

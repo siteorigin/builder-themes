@@ -325,6 +325,14 @@
 				"gap"
 			]
 		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -395,6 +403,16 @@
 				}
 			}
 		},
+		"pictureColumn": {
+			"nodeId": "pictureColumn",
+			"label": "Picture side",
+			"styleControls": []
+		},
+		"textColumn": {
+			"nodeId": "textColumn",
+			"label": "Text side",
+			"styleControls": []
+		},
 		"cardImage": {
 			"nodeId": "cardImage",
 			"label": "Featured image",
@@ -445,7 +463,8 @@
 			"label": "Excerpt",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"cardMore": {
@@ -464,8 +483,8 @@
 			"part": "card",
 			"variable": "pictureShare",
 			"between": [
-				"cardImage",
-				"cardBody"
+				"pictureColumn",
+				"textColumn"
 			],
 			"of": 12,
 			"sizing": "space"

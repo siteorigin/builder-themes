@@ -22,5 +22,6 @@ export const CONFERENCE_MEDIA: PackMediaSource[] = [
   photo('conference-speaker-imani', 'speaker-imani.jpg', 'Portrait of Imani Adeyemi', 'Portrait of Imani Adeyemi'),
   photo('conference-speaker-tomas', 'speaker-tomas.jpg', 'Portrait of Tomas Brandt', 'Portrait of Tomas Brandt'),
   photo('conference-speaker-priya', 'speaker-priya.jpg', 'Portrait of Priya Raman', 'Portrait of Priya Raman'),
-  photo('conference-speaker-elena', 'speaker-elena.jpg', 'Portrait of Elena Voss', 'Portrait of Elena Voss')
+  photo('conference-speaker-elena', 'speaker-elena.jpg', 'Portrait of Elena Voss', 'Portrait of Elena Voss'),
+  photo('conference-session', 'session.jpg', 'A session in the hall', 'A speaker at the front of a timber-lined hall, seen from the aisle between rows of seated people')
 ];

@@ -200,7 +200,7 @@
 	>
 		<div class={['posts__inner', variant_layout === 'standard' && hasIntro && 'posts__inner--rail', so_o?.container]}>
 			{#if hasIntro}
-				<div class="posts__intro">
+				<div class={['posts__intro', so_o?.intro]}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
 					{#if has(heading)}
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -210,14 +210,16 @@
 			{/if}
 			{#if entries.length > 0}
 				{#if feature}
-					<div class="posts__feature">
-						{@render card(leadEntry, 0, true)}
+					<div class={['posts__feature', so_o?.feature]}>
+						<div class={['posts__side', so_o?.leadColumn]}>{@render card(leadEntry, 0, true)}</div>
 						{#if others.length > 0}
-							<ul class={['posts__list', 'posts__list--rows', so_o?.list]}>
-								{#each others as item (item.id)}
-									<li class="posts__item">{@render row(item, true)}</li>
-								{/each}
-							</ul>
+							<div class={['posts__side', so_o?.relatedColumn]}>
+								<ul class={['posts__list', 'posts__list--rows', so_o?.list]}>
+									{#each others as item (item.id)}
+										<li class="posts__item">{@render row(item, true)}</li>
+									{/each}
+								</ul>
+							</div>
 						{/if}
 					</div>
 				{:else if rows}
@@ -326,7 +328,10 @@
 		opacity: 0.82;
 	}
 
+	/* --posts-picture-share: how many of twelve columns a picture takes beside its words, where a layout sets them side by side. */
 	.posts__list {
+		--posts-picture-share: 5;
+		--posts-masonry-gap: 100;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-md);
@@ -585,11 +590,11 @@
 	:where(.posts--layout-masonry) .posts__list {
 		display: block;
 		column-count: 1;
-		column-gap: var(--so-space-md);
+		column-gap: calc(var(--so-space-md) * var(--posts-masonry-gap) / 100);
 	}
 	:where(.posts--layout-masonry) .posts__item {
 		break-inside: avoid;
-		margin-block-end: var(--so-space-md);
+		margin-block-end: calc(var(--so-space-md) * var(--posts-masonry-gap) / 100);
 	}
 	:where(.posts--layout-masonry) .posts__card {
 		height: auto;
@@ -623,10 +628,14 @@
 
 	/* Featured first: the lead card, then the other entries as compact rows. */
 	.posts__feature {
+		--posts-featured-share: 7;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-lg);
 		align-items: start;
+	}
+	.posts__side {
+		min-width: 0;
 	}
 	.posts__card--lead {
 		height: auto;
@@ -668,15 +677,15 @@
 		}
 		:where(.posts--layout-masonry) .posts__list {
 			column-count: 2;
-			column-gap: var(--so-space-lg);
+			column-gap: calc(var(--so-space-lg) * var(--posts-masonry-gap) / 100);
 		}
 		:where(.posts--layout-masonry) .posts__item {
-			margin-block-end: var(--so-space-lg);
+			margin-block-end: calc(var(--so-space-lg) * var(--posts-masonry-gap) / 100);
 		}
 		/* The picture beside the text, on the reading side unless the layout says otherwise. */
 		.posts__card--side:where(:has(.posts__media)) {
 			display: grid;
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: calc(100% * var(--posts-picture-share) / 12) minmax(0, 1fr);
 			align-items: stretch;
 			gap: var(--so-space-lg);
 		}
@@ -694,7 +703,7 @@
 		.posts__card--flip:where(:has(.posts__media)),
 		:where(.posts--layout-image-right) .posts__card--side:where(:has(.posts__media):dir(ltr)),
 		:where(.posts--layout-image-left) .posts__card--side:where(:has(.posts__media):dir(rtl)) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, 1fr) calc(100% * var(--posts-picture-share) / 12);
 		}
 		:where(.posts__card--flip:has(.posts__media)) .posts__media,
 		:where(.posts--layout-image-right .posts__card--side:has(.posts__media):dir(ltr)) .posts__media,
@@ -789,7 +798,7 @@
 			column-count: 3;
 		}
 		.posts__feature {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc((100% - var(--so-space-xl)) * var(--posts-featured-share) / 12) minmax(0, 1fr);
 			gap: var(--so-space-xl);
 		}
 		.posts__card--lead:where(:has(.posts__media)) {
@@ -873,6 +882,62 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			align-items: center;
 			gap: var(--so-space-lg);
+		}
+	}
+
+	/* A card with a picture is a board: the picture fills it to the edge and the words sit in the cell beside or under it. */
+	.posts__card:where(:has(.posts__media)) {
+		gap: 0;
+		padding: 0;
+		overflow: hidden;
+		border-radius: var(--so-radius-board, var(--so-radius-lg));
+	}
+	:where(.posts__card:has(.posts__media)) .posts__media {
+		display: grid;
+		align-self: stretch;
+	}
+	:where(.posts__card:has(.posts__media)) :global(.posts__image) {
+		min-height: 100%;
+		border-radius: 0;
+	}
+	:where(.posts__card:has(.posts__media)) .posts__body {
+		padding: var(--so-space-lg);
+	}
+	@media (min-width: 768px) {
+		:where(.posts__card--lead:has(.posts__media), .posts__card--side:has(.posts__media)) .posts__body {
+			padding: var(--so-space-xl);
+		}
+	}
+
+	/* Opening: the section opens its page, on the ground of the look's openings and with the title at a page's size. */
+	.posts:where(.posts--tone-opening) {
+		padding-block-start: var(--so-space-xl);
+		background: var(--so-color-opening, var(--so-color-background));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	.posts__intro:where(.posts--tone-opening *) {
+		--so-surface-ink: var(--so-color-board-link, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-opening, var(--so-color-background));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+	}
+	.posts__eyebrow:where(.posts--tone-opening *) {
+		color: var(--so-color-board-link, var(--so-color-brand));
+	}
+	.posts__heading:where(.posts--tone-opening *) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
+	.posts__lead:where(.posts--tone-opening *) {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
+	@media (min-width: 768px) {
+		.posts:where(.posts--tone-opening) {
+			padding-block-start: var(--so-space-2xl);
 		}
 	}
 </style>

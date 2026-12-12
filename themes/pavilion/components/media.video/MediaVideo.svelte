@@ -46,11 +46,12 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['video__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<VideoPlayer {url} {title} {poster} {playback} class={['video__player', so_o?.player]} />
+		<div class="video__frame"><VideoPlayer {url} {title} {poster} {playback} class={['video__player', so_o?.player]} /></div>
 	</div>
 </section>
 
 <style>
+	/* design-lint-allow-component selector-weight: the runtime's own frame is drawn by two-class rules (its class and Svelte's scope class), so the one rule that reaches its ::before takes more; it is no part, and the section's own parts are one class. */
 	/* The section: the theme's ground, one inner column at the content width, the intro above it. */
 	.video {
 		padding-block: var(--so-space-section);
@@ -121,5 +122,21 @@
 	/* Wide enough to read, never a whole screen tall: the frame stops at 60rem, at the start of the column. */
 	:where(.video__inner) :global(.video__player) {
 		max-width: 60rem;
+	}
+	/* The frame's shape is the player's own, and what holds its height takes it from there; a long title still makes it taller. */
+	.video__frame {
+		width: 100%;
+		min-width: 0;
+	}
+	:where(.video__frame) :global(.so-video) {
+		box-sizing: content-box;
+		aspect-ratio: 16 / 9;
+	}
+	:where(.video__frame) :global(.so-video.so-video.so-video.so-video.so-video) {
+		min-height: auto;
+		overflow: clip;
+	}
+	:where(.video__frame) :global(.so-video.so-video.so-video)::before {
+		aspect-ratio: inherit;
 	}
 </style>

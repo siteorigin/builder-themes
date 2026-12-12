@@ -395,5 +395,194 @@
 				}
 			]
 		}
+	},
+	"every-control": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "First tab",
+					"icon": "calendar",
+					"heading": "What the first tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the first tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Second tab",
+					"icon": "users",
+					"heading": "What the second tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the second tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Third tab",
+					"icon": "map-pin",
+					"heading": "What the third tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the third tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"tab": {
+				"base": {
+					"paddingBlock": "20px",
+					"paddingInline": "40px",
+					"minHeight": "88px"
+				}
+			},
+			"panelCopy": {
+				"base": {
+					"paddingBlock": "96px",
+					"paddingInline": "72px"
+				}
+			},
+			"panelText": {
+				"base": {
+					"maxWidth": "220px"
+				}
+			}
+		}
+	},
+	"square-picture": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "First tab",
+					"icon": "calendar",
+					"heading": "What the first tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the first tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Second tab",
+					"icon": "users",
+					"heading": "What the second tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the second tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Third tab",
+					"icon": "map-pin",
+					"heading": "What the third tab covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A sentence or two about the third tab."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"image": {
+				"base": {
+					"aspectRatio": "1 / 1"
+				}
+			}
+		}
 	}
 }

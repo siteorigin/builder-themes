@@ -12,7 +12,7 @@ export const PAVILION = createPack({
   name: "Pavilion",
   version: '0.1.0',
   license: "MIT-0",
-  description: "A calm, light civic theme: DM Sans headings over Inter text on soft neutral grounds, white ruled panels for times, places and practical facts, date-led agendas and one deep blue action. For charities, community and faith groups, preschools and nurseries, tutors and small conferences.",
+  description: "A warm, bold theme for places people take part in. Pages open on one joined board: headline, photograph, date and practical details. Nunito Sans headings over Source Sans 3, in five looks: misty blue-green, civic blue, brick and cream, golden yellow and quiet lavender. For charities, community and faith groups, preschools, tutors and small conferences.",
   tokens: PAVILION_TOKENS,
   contrastPairs: PAVILION_CONTRAST_PAIRS,
   baseCss: PAVILION_BASE_CSS,
@@ -24,7 +24,8 @@ export const PAVILION = createPack({
     guidance: [
       "Pavilion is for organisations that explain what they do, route several kinds of visitor and ask them to take part. The house organisation is Open Hands Initiative, a small fictional community charity; its other kits are Cedar Community, Clear Path Learning, Little Oaks Early Learning and Common Ground Forum.",
       "Keep the modular hierarchy: a plain statement, then routes (routes.audience; its Week layout for groups and gatherings that meet on set days, each row led by its day and time), then programmes or dates (blog.posts as programme cards or date rows, content.schedule for an agenda, its days side by side for an event of two or three days), then practical information (info.panel, contact.details), then one participation call (cta.banner). Choose the pattern from the content, not a hero-and-three-cards page every time.",
-      "Alternate the default and muted tones down a page and finish on the inverse tone once, in the closing call to action or the footer. Use the lime highlight only as a small cue (a date chip or tag), never as a section ground.",
+      "Alternate the default and muted tones down a page and finish on the inverse tone once, in the closing call to action or the footer. The highlight colour belongs to real dates: the date cell of an opening, a date chip or the header's notice tag, never a section ground.",
+      "Open a home page with hero.split, a board that joins the title, the picture, the date and the facts. Fill dateLabel, dateDay and dateTime only for a real next date and leave dateDay empty otherwise. Choose the layout from the content: default for a next session, bleed for a welcome over a wide photograph, stage for an event's dates, wide for a place or an illustration, ledger when the visitor first picks a level or a subject (give each fact a link).",
       "Write plain sentence case. Name the audience in a route label (For families, For volunteers) and say what happens in a button (View the programme, Arrange a visit, Volunteer, Register). Always keep where, when, who it is for and what it takes beside the action.",
       "Programmes, events, sessions, groups, people and stories belong in collections, and pages show them through the feed components; do not retype a programme into several sections. A date is always written out in full beside any date chip.",
       "Never invent impact numbers, beneficiaries, donations, accreditation, inspection ratings, staffing ratios, places left, ticket sales, prices, qualifications, results, testimonials, sponsors, religious affiliations or attendance. Leave a proof or stats section out, or empty, until the owner supplies it.",

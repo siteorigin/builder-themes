@@ -3,6 +3,12 @@
 	"shell.footer",
 	"hero.centered",
 	"hero.split",
+	"hero.activities",
+	"hero.marked",
+	"hero.notice",
+	"hero.slide",
+	"hero.credential",
+	"hero.circle",
 	"hero.screenshot",
 	"intro.page",
 	"logos.strip",
@@ -14,6 +20,8 @@
 	"content.steps-media",
 	"content.schedule",
 	"content.steps",
+	"content.worked",
+	"content.story",
 	"content.text",
 	"stats.row",
 	"testimonials.grid",
@@ -62,5 +70,6 @@
 	"shop.price",
 	"shop.purchase",
 	"routes.audience",
+	"routes.doors",
 	"info.panel"
 ]

@@ -246,5 +246,110 @@
 				}
 			]
 		}
+	},
+	"split-intro-narrow": {
+		"props": {
+			"eyebrow": "A short label that runs longer than most",
+			"heading": "A much longer heading that runs over two or three lines in a narrow column, to show how the block holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "The email address the updates should go to, written in full",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "A placeholder long enough to run past the end of the field"
+				}
+			],
+			"submitLabel": "A send button with a much longer label"
+		},
+		"overrides": {
+			"split": {
+				"base": {
+					"var:introShare": 4
+				}
+			}
+		}
+	},
+	"split-intro-wide": {
+		"props": {
+			"eyebrow": "A short label that runs longer than most",
+			"heading": "A much longer heading that runs over two or three lines in a narrow column, to show how the block holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the block holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "The email address the updates should go to, written in full",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "A placeholder long enough to run past the end of the field"
+				}
+			],
+			"submitLabel": "A send button with a much longer label"
+		},
+		"overrides": {
+			"split": {
+				"base": {
+					"var:introShare": 7
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"fields": [
+				{
+					"id": "field-1",
+					"label": "Name",
+					"name": "name",
+					"type": "text",
+					"required": false,
+					"placeholder": ""
+				},
+				{
+					"id": "field-2",
+					"label": "Email",
+					"name": "email",
+					"type": "email",
+					"required": true,
+					"placeholder": "name@example.com"
+				},
+				{
+					"id": "field-3",
+					"label": "A checkbox the visitor may tick",
+					"name": "optional-checkbox",
+					"type": "checkbox",
+					"required": false
+				}
+			]
+		},
+		"overrides": {
+			"inner": {
+				"base": {
+					"gap": "3rem"
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "14rem"
+				}
+			},
+			"split": {
+				"base": {
+					"rowGap": "5rem"
+				}
+			},
+			"form": {
+				"base": {
+					"rowGap": "3rem",
+					"maxWidth": "18rem"
+				}
+			}
+		}
 	}
 }

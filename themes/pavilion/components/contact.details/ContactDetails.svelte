@@ -63,7 +63,9 @@
 				{#each items ?? [] as item (item.id)}
 					{#if methods.includes(item)}
 						<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
-							<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]} aria-hidden="true"><SoIcon name={item.icon} /></div>
+							<div class="contact__mark" aria-hidden="true">
+								<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
+							</div>
 							<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
 							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" class="contact__value">{item.value}</SoLink>
 						</li>
@@ -162,7 +164,7 @@
 	}
 	.contact__method {
 		display: grid;
-		grid-template-columns: 1.5rem minmax(0, 1fr);
+		grid-template-columns: minmax(1.5rem, auto) minmax(0, 1fr);
 		column-gap: var(--so-space-sm);
 		row-gap: var(--so-space-2xs);
 		align-items: center;
@@ -171,9 +173,12 @@
 	.contact__method:where(:not(:first-child)) {
 		border-block-start: 1px solid var(--contact-rule);
 	}
-	.contact__icon {
+	/* The icon's cell, as wide as the icon and never narrower than the first column at rest. */
+	.contact__mark {
 		grid-column: 1;
 		grid-row: 1;
+	}
+	.contact__icon {
 		display: grid;
 		place-items: center;
 		color: var(--so-surface-ink, var(--so-color-brand));
@@ -213,7 +218,7 @@
 
 	@media (min-width: 768px) {
 		.contact__method {
-			grid-template-columns: 1.5rem 9rem minmax(0, 1fr);
+			grid-template-columns: minmax(1.5rem, auto) 9rem minmax(0, 1fr);
 			column-gap: var(--so-space-md);
 			padding-inline: var(--so-space-lg);
 		}
@@ -232,5 +237,48 @@
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}
+	}
+
+	/* Opening: the section opens its page, on the ground of the look's openings and with the title at a page's size. */
+	.contact:where(.contact--tone-opening) {
+		padding-block-start: var(--so-space-xl);
+		background: var(--so-color-opening, var(--so-color-background));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	.contact__intro:where(.contact--tone-opening *) {
+		--so-surface-ink: var(--so-color-board-link, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-opening, var(--so-color-background));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+	}
+	.contact__eyebrow:where(.contact--tone-opening *) {
+		color: var(--so-color-board-link, var(--so-color-brand));
+	}
+	.contact__heading:where(.contact--tone-opening *) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
+	.contact__lead:where(.contact--tone-opening *) {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
+	:where(.contact--tone-opening) :global(:is(.contact__action)) {
+		--so-surface-ink: var(--so-color-board-action, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-on-board-action, var(--so-color-on-brand));
+		--so-surface-ink-hover: var(--so-color-board-action-hover, var(--so-color-brand-strong));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+	}
+	@media (min-width: 768px) {
+		.contact:where(.contact--tone-opening) {
+			padding-block-start: var(--so-space-2xl);
+		}
+	}
+
+	.contact__label:where(.contact--tone-opening *) {
+		color: var(--so-color-muted);
 	}
 </style>

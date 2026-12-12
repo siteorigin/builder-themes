@@ -99,5 +99,268 @@
 			"lead": "",
 			"steps": []
 		}
+	},
+	"every-control": {
+		"props": {
+			"steps": [
+				{
+					"id": "a",
+					"title": "Arrive and sign in",
+					"description": "A volunteer meets you at the door, shows you where to leave your coat and gives you a name badge.",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": ""
+					}
+				},
+				{
+					"id": "b",
+					"title": "Introductions and responsibilities",
+					"description": "Groups of six or fewer sit together with a facilitator.",
+					"image": {
+						"assetId": "@media:charity-hero",
+						"alt": ""
+					}
+				},
+				{
+					"id": "c",
+					"title": "Take a break",
+					"description": "Tea and coffee are on hand halfway through.",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"maxWidth": "360px"
+				}
+			},
+			"stage": {
+				"base": {
+					"minHeight": "760px"
+				}
+			},
+			"stepTitle": {
+				"base": {
+					"paddingBlock": "40px"
+				}
+			},
+			"stepText": {
+				"base": {
+					"maxWidth": "300px",
+					"paddingBlockEnd": "56px"
+				}
+			}
+		}
+	},
+	"every-control-picture-first": {
+		"props": {
+			"steps": [
+				{
+					"id": "a",
+					"title": "Arrive and sign in",
+					"description": "A volunteer meets you at the door, shows you where to leave your coat and gives you a name badge.",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": ""
+					}
+				},
+				{
+					"id": "b",
+					"title": "Introductions and responsibilities",
+					"description": "Groups of six or fewer sit together with a facilitator.",
+					"image": {
+						"assetId": "@media:charity-hero",
+						"alt": ""
+					}
+				},
+				{
+					"id": "c",
+					"title": "Take a break",
+					"description": "Tea and coffee are on hand halfway through.",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"maxWidth": "360px"
+				}
+			},
+			"stage": {
+				"base": {
+					"minHeight": "760px"
+				}
+			},
+			"stepTitle": {
+				"base": {
+					"paddingBlock": "40px"
+				}
+			},
+			"stepText": {
+				"base": {
+					"maxWidth": "300px",
+					"paddingBlockEnd": "56px"
+				}
+			}
+		}
+	},
+	"every-control-no-pictures": {
+		"overrides": {
+			"intro": {
+				"base": {
+					"maxWidth": "360px"
+				}
+			},
+			"stage": {
+				"base": {
+					"minHeight": "760px"
+				}
+			},
+			"stepTitle": {
+				"base": {
+					"paddingBlock": "40px"
+				}
+			},
+			"stepText": {
+				"base": {
+					"maxWidth": "300px",
+					"paddingBlockEnd": "56px"
+				}
+			}
+		}
+	},
+	"square-pictures": {
+		"props": {
+			"steps": [
+				{
+					"id": "a",
+					"title": "Arrive and sign in",
+					"description": "A volunteer meets you at the door, shows you where to leave your coat and gives you a name badge.",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": ""
+					}
+				},
+				{
+					"id": "b",
+					"title": "Introductions and responsibilities",
+					"description": "Groups of six or fewer sit together with a facilitator.",
+					"image": {
+						"assetId": "@media:charity-hero",
+						"alt": ""
+					}
+				},
+				{
+					"id": "c",
+					"title": "Take a break",
+					"description": "Tea and coffee are on hand halfway through.",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"picture": {
+				"base": {
+					"aspectRatio": "1 / 1"
+				}
+			}
+		}
+	},
+	"split-steps-narrow": {
+		"props": {
+			"steps": [
+				{
+					"id": "a",
+					"title": "Arrive and sign in",
+					"description": "A volunteer meets you at the door, shows you where to leave your coat and gives you a name badge.",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": ""
+					}
+				},
+				{
+					"id": "b",
+					"title": "Introductions and responsibilities",
+					"description": "Groups of six or fewer sit together with a facilitator.",
+					"image": {
+						"assetId": "@media:charity-hero",
+						"alt": ""
+					}
+				},
+				{
+					"id": "c",
+					"title": "Take a break",
+					"description": "Tea and coffee are on hand halfway through.",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 4
+				}
+			}
+		}
+	},
+	"split-steps-wide": {
+		"props": {
+			"steps": [
+				{
+					"id": "a",
+					"title": "Arrive and sign in",
+					"description": "A volunteer meets you at the door, shows you where to leave your coat and gives you a name badge.",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": ""
+					}
+				},
+				{
+					"id": "b",
+					"title": "Introductions and responsibilities",
+					"description": "Groups of six or fewer sit together with a facilitator.",
+					"image": {
+						"assetId": "@media:charity-hero",
+						"alt": ""
+					}
+				},
+				{
+					"id": "c",
+					"title": "Take a break",
+					"description": "Tea and coffee are on hand halfway through.",
+					"image": {
+						"assetId": "@media:charity-hands",
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-first"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 8
+				}
+			}
+		}
 	}
 }

@@ -24,6 +24,7 @@
 	import { has, isDate } from '../runtime/util.js';
 	import { visitorText } from '../runtime/visitor-text.js';
 	import { siteAddress } from '../runtime/site-address.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 	import SoTurnstile from '../runtime/Turnstile.svelte';
 
@@ -43,8 +44,10 @@
 		successMessage = '',
 		errorMessage = '',
 		privacyNotice = [],
+		contacts = [],
 		redirect = null,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_editing,
 		so_o = undefined,
@@ -55,6 +58,8 @@
 	} = $props();
 
 	const uid = $props.id();
+	// The other ways to reach you, beside the form: only those that say something.
+	const reachable = $derived((contacts ?? []).filter((way) => has(way?.value)));
 	// Each arrival on a page, the form's first included: a form in the header or footer stays as the visitor moves on.
 	let visits = 0;
 	// Set while the page after sending waits for the analytics' reports (count).
@@ -103,7 +108,7 @@
 	const unchoosable = $derived((fields ?? []).some((field) => ['choice', 'select', 'checkboxes'].includes(field?.type) && !choicesOf(field).length));
 	const ready = $derived(connected && !ambiguous && !unchoosable);
 	// The heading rail is there only with something in it; without it the form stands alone at the start.
-	const intro = $derived(has(eyebrow) || has(heading) || has(lead));
+	const intro = $derived(has(eyebrow) || has(heading) || has(lead) || reachable.length > 0);
 	// A hidden field is sent with the answers and never shown.
 	const isHidden = (field) => field?.type === 'hidden';
 
@@ -451,7 +456,7 @@
 	{/if}
 {/snippet}
 
-<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', intro && 'so-form__inner--split', so_o?.container]}>
 		{#if intro}
 			<div class={['so-form__intro', so_o?.intro]}>
@@ -467,11 +472,21 @@
 					{/if}
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if reachable.length}
+					<dl class="so-form__contacts">
+						{#each reachable as way (way.id)}
+							<div class={['so-form__contact', so_o?.contactRow]}>
+								<dt data-so-text={so_text?.('contacts.label', way.id)} class="so-form__contact-label">{way.label}</dt>
+								<dd class="so-form__contact-value">
+									{#if has(way.link)}<SoLink data-so-text={so_text?.('contacts.value', way.id)} link={way.link} appearance="plain" class="so-form__contact-link">{way.value}</SoLink>{:else}<span data-so-text={so_text?.('contacts.value', way.id)}>{way.value}</span>{/if}
+								</dd>
+							</div>
+						{/each}
+					</dl>
+				{/if}
 			</div>
 		{/if}
 		<div class={['so-form__panel', 'so-surface', so_o?.panel]}>
-			<!-- Why the form cannot send yet, said first, so nobody fills it in before reading it. -->
-			{#if !ready}<div class="so-form__messages"><p class="so-form__status so-form__status--setup so-form__setup" role="status">{notice}</p></div>{/if}
 			<form
 				class={['so-form__form', so_o?.form]}
 				method="POST"
@@ -567,6 +582,8 @@
 				{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
 				<!-- While a message sends the button keeps its focus and says so; it cannot send again until the reply. -->
 				<div class="so-form__actions">
+					<!-- Why the form cannot send yet: a quiet line beside the button it has switched off. -->
+					{#if !ready}<p class="so-form__status so-form__status--setup so-form__setup" role="status">{notice}</p>{/if}
 					<button class={['so-btn', 'so-btn--primary', 'so-form__send', so_o?.submit]} type="submit" disabled={!ready || unchecked} aria-disabled={status === 'sending' ? 'true' : undefined}>
 						{status === 'sending' ? text().formSending : submitLabel || text().formSubmit}
 					</button>
@@ -716,6 +733,8 @@
 	}
 
 	.so-form__control {
+		/* A field jumped to, as the first wrong one is, stops below the header with its label in view. */
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
 		display: block;
 		width: 100%;
 		min-width: 0;
@@ -1036,23 +1055,142 @@
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-form-muted);
 	}
-	/* Cannot send yet: a ruled note above the first field, at reading size, so it is read before the form is filled in. */
+	/* Cannot send yet: small and quiet after the button, where a visitor looks to send. */
 	.so-form__status:where(.so-form__setup) {
-		margin: 0 0 var(--so-space-lg);
-		padding: var(--so-space-sm) var(--so-space-md);
-		border: 1px solid var(--so-color-border);
-		border-inline-start: 3px solid var(--so-color-brand);
-		border-radius: var(--so-radius-sm);
-		background: var(--so-color-surface-alt);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		color: var(--so-color-text);
+		order: 1;
+		flex: 1 1 14rem;
+		margin: 0;
+		padding: 0;
+		border: 0;
 	}
 	.so-form__status:where(.so-form__status--sent, .so-form__status--error) {
 		font-weight: var(--so-text-eyebrow-weight);
 	}
 	.so-form__status:where(.so-form__status--error) {
 		color: var(--so-form-error);
+	}
+
+	/* Opening: the section opens its page, on the ground of the look's openings and with the title at a page's size. */
+	.so-form:where(.so-form--tone-opening) {
+		padding-block-start: var(--so-space-xl);
+		background: var(--so-color-opening, var(--so-color-background));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	.so-form__intro:where(.so-form--tone-opening *) {
+		--so-surface-ink: var(--so-color-board-link, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-opening, var(--so-color-background));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+	}
+	.so-form__eyebrow:where(.so-form--tone-opening *) {
+		color: var(--so-color-board-link, var(--so-color-brand));
+	}
+	.so-form__heading:where(.so-form--tone-opening *) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
+	.so-form__lead:where(.so-form--tone-opening *) {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
+	@media (min-width: 768px) {
+		.so-form:where(.so-form--tone-opening) {
+			padding-block-start: var(--so-space-2xl);
+		}
+	}
+
+	/* The other ways to reach you, ruled under the words on the section's own ground. */
+	.so-form__contacts {
+		margin-block: var(--so-space-lg) 0;
+		border-block-start: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+	}
+	.so-form__contact {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: var(--so-space-md);
+		align-items: center;
+		min-height: 3.5rem;
+		padding-block: var(--so-space-xs);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+	}
+	.so-form__contact-label {
+		flex: 0 0 5rem;
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	.so-form__contact-value {
+		flex: 1 1 0;
+		margin: 0;
+		/* Beside its label while its longest word fits there, under it when not. */
+		min-width: min-content;
+		max-width: 100%;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		line-height: 1.35;
+		font-weight: var(--so-text-h3-weight);
+		white-space: pre-line;
+		overflow-wrap: break-word;
+	}
+	:where(.so-form__contact-value) :global(a.so-form__contact-link) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.22em;
+	}
+
+	/* Joined board: the words and the ways to reach you in the board's detail colour, the form the white cell beside. */
+	.so-form__inner:where(.so-form--layout-board *) {
+		gap: 0;
+		overflow: hidden;
+		border-radius: var(--so-radius-board, var(--so-radius-lg));
+	}
+	.so-form__intro:where(.so-form--layout-board *) {
+		--so-surface-ink: var(--so-color-on-strip, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-strip, var(--so-color-brand));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+		padding: var(--so-space-board, var(--so-space-xl));
+		background: var(--so-color-strip, var(--so-color-brand));
+		color: var(--so-color-on-strip, var(--so-color-on-brand));
+	}
+	.so-form__eyebrow:where(.so-form--layout-board *),
+	.so-form__lead:where(.so-form--layout-board *) {
+		color: var(--so-color-on-strip-muted, var(--so-color-on-brand));
+	}
+	.so-form__panel:where(.so-form--layout-board *) {
+		border: 0;
+		border-radius: 0;
+	}
+	@media (min-width: 1024px) {
+		.so-form__inner:where(.so-form--layout-board .so-form__inner--split) {
+			grid-template-columns: calc(100% * var(--form-split) / 12) minmax(0, 1fr);
+			column-gap: 0;
+			align-items: stretch;
+		}
+	}
+
+	/* Short answers stand side by side where the panel has room for two. */
+	.so-form__choices {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+		column-gap: var(--so-space-md);
+	}
+	.so-form__choices > :where(:not(.so-form__option)) {
+		grid-column: 1 / -1;
+	}
+	/* Beside a long form the introduction and the contacts stay in view. */
+	@media (min-width: 1024px) {
+		.so-form__intro:where(:not(.so-form--layout-board *)) {
+			position: sticky;
+			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
+			align-self: start;
+		}
 	}
 </style>

@@ -242,5 +242,244 @@
 			"layout": "default",
 			"tone": "muted"
 		}
+	},
+	"split-board-narrow": {
+		"props": {
+			"eyebrow": "Get involved",
+			"heading": "Come to a welcome session",
+			"lead": "No booking and nothing to bring. Someone will meet you at the door and show you round.",
+			"primaryLabel": "A longer action label that runs to several words",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "A secondary action whose label is longer than most",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			}
+		},
+		"overrides": {
+			"boardRow": {
+				"base": {
+					"var:boardCopyShare": 7
+				}
+			}
+		}
+	},
+	"split-board-wide": {
+		"props": {
+			"eyebrow": "Get involved",
+			"heading": "Come to a welcome session",
+			"lead": "No booking and nothing to bring. Someone will meet you at the door and show you round.",
+			"primaryLabel": "A longer action label that runs to several words",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "A secondary action whose label is longer than most",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			}
+		},
+		"overrides": {
+			"boardRow": {
+				"base": {
+					"var:boardCopyShare": 9
+				}
+			}
+		}
+	},
+	"split-band-narrow": {
+		"props": {
+			"eyebrow": "Get involved",
+			"heading": "Come to a welcome session",
+			"lead": "No booking and nothing to bring. Someone will meet you at the door and show you round.",
+			"primaryLabel": "A longer action label that runs to several words",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "A secondary action whose label is longer than most",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			}
+		},
+		"variants": {
+			"layout": "band"
+		},
+		"overrides": {
+			"bandRow": {
+				"base": {
+					"var:bandCopyShare": 6
+				}
+			}
+		}
+	},
+	"split-band-wide": {
+		"props": {
+			"eyebrow": "Get involved",
+			"heading": "Come to a welcome session",
+			"lead": "No booking and nothing to bring. Someone will meet you at the door and show you round.",
+			"primaryLabel": "A longer action label that runs to several words",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "A secondary action whose label is longer than most",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			}
+		},
+		"variants": {
+			"layout": "band"
+		},
+		"overrides": {
+			"bandRow": {
+				"base": {
+					"var:bandCopyShare": 9
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"eyebrow": "Get involved",
+			"heading": "Come to a welcome session",
+			"lead": "No booking and nothing to bring. Someone will meet you at the door and show you round.",
+			"primaryLabel": "See the dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/dates"
+			},
+			"secondaryLabel": "Read the visitor guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"paddingBlock": "5rem",
+					"paddingInline": "4rem",
+					"maxWidth": "30rem"
+				}
+			},
+			"actions": {
+				"base": {
+					"paddingBlock": "3rem",
+					"paddingInline": "1.5rem"
+				}
+			},
+			"boardRow": {
+				"base": {
+					"rowGap": "2rem"
+				}
+			}
+		}
+	},
+	"every-control-start": {
+		"props": {
+			"eyebrow": "Get involved",
+			"heading": "Come to a welcome session",
+			"lead": "No booking and nothing to bring. Someone will meet you at the door and show you round.",
+			"primaryLabel": "See the dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/dates"
+			},
+			"secondaryLabel": "Read the visitor guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"layout": "start"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"paddingBlock": "5rem",
+					"paddingInline": "4rem",
+					"maxWidth": "30rem"
+				}
+			},
+			"actions": {
+				"base": {
+					"paddingBlock": "3rem",
+					"paddingInline": "1.5rem"
+				}
+			}
+		}
+	},
+	"every-control-band": {
+		"props": {
+			"eyebrow": "Not sure yet?",
+			"heading": "Send us your question first, before you decide anything at all",
+			"lead": "Ask about access, children, parking or anything else on your mind. A volunteer reads every message and replies within two working days, usually sooner.",
+			"primaryLabel": "Contact us",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Read the visitor guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"variants": {
+			"layout": "band"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"paddingBlock": "5rem",
+					"paddingInline": "4rem",
+					"maxWidth": "30rem"
+				}
+			},
+			"actions": {
+				"base": {
+					"paddingBlock": "3rem",
+					"paddingInline": "1.5rem"
+				}
+			},
+			"bandRow": {
+				"base": {
+					"rowGap": "4rem"
+				}
+			}
+		}
+	},
+	"tall-panel": {
+		"props": {
+			"eyebrow": "Get involved",
+			"heading": "Come to a welcome session",
+			"lead": "No booking and nothing to bring. Someone will meet you at the door and show you round.",
+			"primaryLabel": "See the dates",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/dates"
+			},
+			"secondaryLabel": "Read the visitor guide",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/visit"
+			}
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"minHeight": "36rem",
+					"gap": "1rem"
+				}
+			}
+		}
 	}
 }

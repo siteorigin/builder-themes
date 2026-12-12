@@ -208,7 +208,18 @@
 			"label": "Logo row",
 			"styleControls": [
 				"gap",
-				"justify"
+				"justify",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"tile": {
+			"nodeId": "md-logo",
+			"label": "Logo cell",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"logo": {

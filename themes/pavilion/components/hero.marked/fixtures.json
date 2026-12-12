@@ -1,0 +1,187 @@
+{
+	"with-actions": {
+		"props": {
+			"primaryLabel": "Ask about lessons",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/ask"
+			},
+			"secondaryLabel": "See the programmes",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/programmes"
+			}
+		}
+	},
+	"spelling": {
+		"props": {
+			"eyebrow": "Reading and writing club",
+			"heading": "I don’t like reading",
+			"addition": "yet",
+			"question": "We walked",
+			"attempt": "their",
+			"answer": "there",
+			"remark": "There is the place: here and there share the same ending.",
+			"primaryLabel": "Ask about lessons",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/ask"
+			},
+			"secondaryLabel": "See the programmes",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/programmes"
+			}
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"brand": {
+		"props": {
+			"primaryLabel": "Ask about lessons",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/ask"
+			},
+			"secondaryLabel": "See the programmes",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/programmes"
+			}
+		},
+		"variants": {
+			"tone": "brand"
+		}
+	},
+	"headline-only": {
+		"props": {
+			"addition": "",
+			"question": "",
+			"attempt": "",
+			"answer": "",
+			"remark": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "One-to-one and small-group lessons in maths, reading and writing with Anastasia Featherstonehaugh",
+			"heading": "I will never understand simultaneous equations",
+			"addition": "without practice",
+			"lead": "Patient lessons for learners of every age who have lost confidence, in person or online, after school, at weekends and during the holidays by arrangement.",
+			"question": "3 × (14 + 26) ÷ 8 =",
+			"attempt": "45.25",
+			"answer": "15",
+			"remark": "Brackets first, then work from left to right: 3 × 40 = 120, and 120 ÷ 8 = 15.",
+			"primaryLabel": "Ask about lessons for yourself or your child",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/ask"
+			},
+			"secondaryLabel": "See the programmes",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/programmes"
+			}
+		}
+	},
+	"split-copy-narrow": {
+		"props": {
+			"eyebrow": "One-to-one and small-group lessons in maths, reading and writing with Anastasia Featherstonehaugh",
+			"heading": "I will never understand simultaneous equations",
+			"addition": "without practice",
+			"lead": "Patient lessons for learners of every age who have lost confidence, in person or online, after school, at weekends and during the holidays by arrangement.",
+			"question": "3 × (14 + 26) ÷ 8 =",
+			"attempt": "45.25",
+			"answer": "15",
+			"remark": "Brackets first, then work from left to right: 3 × 40 = 120, and 120 ÷ 8 = 15.",
+			"primaryLabel": "Ask about lessons for yourself or your child",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/ask"
+			},
+			"secondaryLabel": "See the programmes",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/programmes"
+			}
+		},
+		"overrides": {
+			"foot": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"split-copy-wide": {
+		"props": {
+			"eyebrow": "One-to-one and small-group lessons in maths, reading and writing with Anastasia Featherstonehaugh",
+			"heading": "I will never understand simultaneous equations",
+			"addition": "without practice",
+			"lead": "Patient lessons for learners of every age who have lost confidence, in person or online, after school, at weekends and during the holidays by arrangement.",
+			"question": "3 × (14 + 26) ÷ 8 =",
+			"attempt": "45.25",
+			"answer": "15",
+			"remark": "Brackets first, then work from left to right: 3 × 40 = 120, and 120 ÷ 8 = 15.",
+			"primaryLabel": "Ask about lessons for yourself or your child",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/ask"
+			},
+			"secondaryLabel": "See the programmes",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/programmes"
+			}
+		},
+		"overrides": {
+			"foot": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"work-alone": {
+		"props": {
+			"lead": ""
+		}
+	},
+	"every-control": {
+		"props": {
+			"primaryLabel": "Ask about lessons",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/ask"
+			},
+			"secondaryLabel": "See the programmes",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/programmes"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"gap": "96px"
+				}
+			},
+			"foot": {
+				"base": {
+					"var:copyShare": 7
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "640px"
+				}
+			},
+			"content": {
+				"base": {
+					"maxWidth": "360px"
+				}
+			}
+		}
+	}
+}

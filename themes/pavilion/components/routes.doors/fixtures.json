@@ -1,0 +1,326 @@
+{
+	"pictured": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"when": "Every Sunday, 10:30 am to 11:45 am",
+					"title": "Weekly gathering",
+					"description": "A shared time together, then tea and coffee.",
+					"image": {
+						"assetId": "@media:community-faith-tea",
+						"alt": "Tea being poured at a table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/sunday"
+					}
+				},
+				{
+					"id": "item-2",
+					"when": "Every Wednesday, 6:30 pm to 8:00 pm",
+					"title": "Midweek meal",
+					"description": "Supper at long tables, with time to talk.",
+					"image": {
+						"assetId": "@media:community-faith-lunch",
+						"alt": "A shared meal at a long table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wednesday"
+					}
+				}
+			]
+		}
+	},
+	"three-soft": {
+		"props": {
+			"heading": "Three mornings",
+			"items": [
+				{
+					"id": "item-1",
+					"when": "Mondays, 9:30 to 11:00",
+					"title": "Toddler group",
+					"description": "Songs, toys and a hot drink for grown-ups.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "item-2",
+					"when": "Wednesdays, 10:00 to 12:00",
+					"title": "Coffee morning",
+					"description": "Drop in for ten minutes or stay all morning.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "item-3",
+					"when": "Saturdays",
+					"title": "Garden club",
+					"description": "Tools and gloves are here for you.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"one": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"when": "Every Sunday, 10:30 am to 11:45 am",
+					"title": "Weekly gathering",
+					"description": "A shared time together, then tea and coffee.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/sunday"
+					}
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Gatherings at the community centre",
+			"heading": "Every regular thing that happens here through the week, and who it is for",
+			"lead": "Come to whichever suits you. There is no list at the door, no charge, and nobody will mind if you leave halfway through or only stay for the tea afterwards.",
+			"items": [
+				{
+					"id": "item-1",
+					"when": "First and third Wednesdays of the month, 10:30 am to 11:45 am",
+					"title": "Conversation and companionship for newcomers",
+					"description": "A shared time together led by a volunteer, then tea and coffee with as much or as little talking as you like. The first time, you can sit at the back and simply watch.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "item-2",
+					"when": "Sundays",
+					"title": "Meal",
+					"description": "Supper.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				}
+			]
+		}
+	},
+	"level-doors": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"when": "Every Sunday, 10:30 am to 11:45 am",
+					"title": "Weekly gathering",
+					"description": "A shared time together, then tea and coffee.",
+					"image": {
+						"assetId": "@media:community-faith-tea",
+						"alt": "Tea being poured at a table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/sunday"
+					}
+				},
+				{
+					"id": "item-2",
+					"when": "Every Wednesday, 6:30 pm to 8:00 pm",
+					"title": "Midweek meal",
+					"description": "Supper at long tables, with time to talk.",
+					"image": {
+						"assetId": "@media:community-faith-lunch",
+						"alt": "A shared meal at a long table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wednesday"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:doorOffset": 0
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"when": "Every Sunday, 10:30 am to 11:45 am",
+					"title": "Weekly gathering",
+					"description": "A shared time together, then tea and coffee.",
+					"image": {
+						"assetId": "@media:community-faith-tea",
+						"alt": "Tea being poured at a table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/sunday"
+					}
+				},
+				{
+					"id": "item-2",
+					"when": "Every Wednesday, 6:30 pm to 8:00 pm",
+					"title": "Midweek meal",
+					"description": "Supper at long tables, with time to talk.",
+					"image": {
+						"assetId": "@media:community-faith-lunch",
+						"alt": "A shared meal at a long table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/wednesday"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:doorOffset": 150
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "420px"
+				}
+			},
+			"arch": {
+				"base": {
+					"aspectRatio": "3 / 4"
+				}
+			},
+			"step": {
+				"base": {
+					"paddingBlock": "72px",
+					"paddingInline": "72px",
+					"minHeight": "480px",
+					"rowGap": "40px"
+				}
+			}
+		}
+	},
+	"every-control-one": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"when": "Every Sunday, 10:30 am to 11:45 am",
+					"title": "Weekly gathering",
+					"description": "A shared time together, then tea and coffee.",
+					"image": {
+						"assetId": "@media:community-faith-tea",
+						"alt": "Tea being poured at a table"
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/sunday"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:doorOffset": 150
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "420px"
+				}
+			},
+			"arch": {
+				"base": {
+					"aspectRatio": "3 / 4"
+				}
+			},
+			"step": {
+				"base": {
+					"paddingBlock": "72px",
+					"paddingInline": "72px",
+					"minHeight": "480px",
+					"rowGap": "40px"
+				}
+			}
+		}
+	},
+	"every-control-arched": {
+		"props": {
+			"heading": "Three mornings",
+			"items": [
+				{
+					"id": "item-1",
+					"when": "Mondays, 9:30 to 11:00",
+					"title": "Toddler group",
+					"description": "Songs, toys and a hot drink for grown-ups.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "item-2",
+					"when": "Wednesdays, 10:00 to 12:00",
+					"title": "Coffee morning",
+					"description": "Drop in for ten minutes or stay all morning.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/b"
+					}
+				},
+				{
+					"id": "item-3",
+					"when": "Saturdays",
+					"title": "Garden club",
+					"description": "Tools and gloves are here for you.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/c"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:doorOffset": 150
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "420px"
+				}
+			},
+			"step": {
+				"base": {
+					"paddingBlock": "72px",
+					"paddingInline": "72px",
+					"minHeight": "480px",
+					"rowGap": "40px"
+				}
+			}
+		}
+	}
+}

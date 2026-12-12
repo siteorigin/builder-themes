@@ -357,7 +357,7 @@
 					"min": 4,
 					"max": 8,
 					"step": 1,
-					"default": 5,
+					"default": 6,
 					"presets": [
 						{
 							"value": 4,
@@ -383,7 +383,8 @@
 			"nodeId": "row",
 			"label": "Row",
 			"styleControls": [
-				"rowGap"
+				"rowGap",
+				"paddingBlockStart"
 			],
 			"list": "items"
 		},
@@ -391,7 +392,8 @@
 			"nodeId": "rowCopy",
 			"label": "Row copy",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"rowGap"
 			],
 			"list": "items"
 		},

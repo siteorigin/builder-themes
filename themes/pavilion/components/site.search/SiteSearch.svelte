@@ -192,7 +192,7 @@
 			<p class={['site-search__unavailable', 'so-state-off']} data-search-ignore lang={textLang('searchUnavailable')}>{text().searchUnavailable}</p>
 		{/if}
 		<form
-			class="site-search__form"
+			class={['site-search__form', so_o?.form]}
 			role="search"
 			aria-labelledby={has(heading) ? uid + '-heading' : undefined}
 			aria-label={has(heading) ? undefined : text().searchLandmark}
@@ -428,5 +428,49 @@
 		border-radius: var(--so-radius-sm);
 		background: var(--so-color-accent);
 		color: var(--so-color-text);
+	}
+
+	/* The search is one large bar: the box and its button joined on a single edge, the full width of the results. */
+	.site-search__form,
+	.site-search__status,
+	.site-search__results {
+		max-width: 60rem;
+	}
+	.site-search__field {
+		gap: 0;
+		border: 2px solid var(--so-color-brand);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	.site-search__field:where(.site-search--tone-inverse *) {
+		border-color: var(--so-color-accent);
+	}
+	.site-search__input {
+		min-height: 4rem;
+		border: 0;
+		border-radius: var(--so-radius-md);
+		background: transparent;
+		font-size: var(--so-text-lead-size);
+	}
+	.site-search__clear {
+		padding-inline: var(--so-space-md);
+	}
+	.site-search__button {
+		min-height: 4rem;
+		margin: 0;
+		padding-inline: var(--so-space-xl);
+		/* Rounded where it meets the bar's corners: a pixel under its 2px edge, so no ground shows between them. */
+		border-radius: 0;
+		border-start-end-radius: calc(var(--so-radius-md) - 3px);
+		border-end-end-radius: calc(var(--so-radius-md) - 3px);
+	}
+	@media (max-width: 479.98px) {
+		.site-search__button {
+			flex: 1 1 100%;
+			min-height: 3.5rem;
+			border-start-end-radius: 0;
+			border-end-start-radius: calc(var(--so-radius-md) - 3px);
+		}
 	}
 </style>

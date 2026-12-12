@@ -80,6 +80,37 @@
 			"description": "One plain line under the send button saying what happens once a message is sent. Say only what is true for your organisation, or clear it.",
 			"sampleDefault": true
 		},
+		"contacts": {
+			"type": "list",
+			"label": "Ways to reach you",
+			"itemLabel": "Way",
+			"titleField": "label",
+			"max": 5,
+			"description": "Shown under the introduction, beside the form: a phone number, an email address, where and when. One with no value is left out.",
+			"group": "Text",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Phone"
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "",
+					"multiline": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": []
+		},
 		"fields": {
 			"type": "list",
 			"label": "Fields",
@@ -402,7 +433,9 @@
 			"nodeId": "intro",
 			"label": "Introduction",
 			"styleControls": [
-				"rowGap"
+				"rowGap",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"eyebrow": {
@@ -431,6 +464,15 @@
 				"maxWidth"
 			]
 		},
+		"contactRow": {
+			"nodeId": "contactRow",
+			"label": "Ways to reach you",
+			"styleControls": [
+				"paddingBlock",
+				"minHeight",
+				"columnGap"
+			]
+		},
 		"form": {
 			"nodeId": "form",
 			"label": "Form",
@@ -456,7 +498,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"submit": {
@@ -479,7 +522,8 @@
 			"label": "Form panel",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	},
@@ -511,6 +555,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Page opening"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Introduction beside the form"
+				},
+				"board": {
+					"label": "One joined board"
 				}
 			}
 		}

@@ -2,7 +2,8 @@
 	/**
 	 * Steps with pictures: the steps are one ruled panel of numbered rows beside one framed picture (4:3, the picture
 	 * first with Picture first). The chosen row's number fills in brand colour and opens its description; a step with
-	 * no picture shows a typographic plate of its number and title instead of an empty box.
+	 * no picture shows a typographic plate of its number and title instead of an empty box, and when none has one the steps
+	 * take the whole panel.
 	 *
 	 * One step is open at a time, the first until the visitor chooses another: its title is a button that opens its
 	 * description and shows its picture. The closed ones take so-state-off rather than leaving the page, so they still
@@ -36,10 +37,13 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const open = $derived(activeItem(steps, chosen, 0));
 
+	/** With no picture in any step there is no stage: the steps take the whole panel. */
+	const pictured = $derived((steps ?? []).some((step) => has(step.image)));
+
 	const detailsId = (step) => `${uid}-details-${itemKey(step.id)}`;
 	const pictureId = (step) => `${uid}-picture-${itemKey(step.id)}`;
 	/** What a step's button opens: its description, when it has one, and its picture. */
-	const controls = (step) => [has(step.description) && detailsId(step), pictureId(step)].filter(Boolean).join(' ');
+	const controls = (step) => [has(step.description) && detailsId(step), pictured && pictureId(step)].filter(Boolean).join(' ') || undefined;
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -65,7 +69,7 @@
 {/snippet}
 
 <section
-	class={['tour', 'so-section', `tour--tone-${variant_tone}`, `tour--layout-${variant_layout}`, so_o?.root, className]}
+	class={['tour', 'so-section', `tour--tone-${variant_tone}`, `tour--layout-${variant_layout}`, !pictured && 'tour--words', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['tour__inner', so_o?.container]}>
@@ -80,7 +84,7 @@
 		{/if}
 		{#if has(steps)}
 			<div class={['tour__layout', so_o?.layout]}>
-				{#if variant_layout === 'media-first'}{@render pictures()}{/if}
+				{#if pictured && variant_layout === 'media-first'}{@render pictures()}{/if}
 				<ol class={['tour__steps', so_o?.list]}>
 					{#each steps as step (step.id)}
 						<li class={['tour__step', so_o?.step, so_oi?.[step.id]?.step]}>
@@ -104,7 +108,7 @@
 						</li>
 					{/each}
 				</ol>
-				{#if variant_layout !== 'media-first'}{@render pictures()}{/if}
+				{#if pictured && variant_layout !== 'media-first'}{@render pictures()}{/if}
 			</div>
 		{/if}
 	</div>
@@ -138,7 +142,8 @@
 		--tour-panel: color-mix(in srgb, currentColor 6%, transparent);
 	}
 	.tour__inner {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-xl);
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -212,12 +217,12 @@
 	.tour__step:where(:not(:first-child)) {
 		border-block-start: 1px solid var(--tour-rule);
 	}
-	/* The number sits beside the title, filled once its step is the open one. */
-	.tour__step::before {
+	/* The number sits beside the title's first line, in the room its padding keeps, filled once its step is the open one. */
+	:where(.tour__steps) :global(.tour__trigger::before) {
 		content: counter(tour);
 		position: absolute;
-		inset-block-start: var(--so-space-sm);
-		inset-inline-start: var(--so-space-md);
+		align-self: flex-start;
+		margin-inline-start: calc(-2rem - var(--so-space-sm));
 		display: grid;
 		place-items: center;
 		width: 2rem;
@@ -229,9 +234,10 @@
 		font-weight: var(--so-text-h3-weight);
 		font-variant-numeric: tabular-nums;
 		line-height: 1;
+		letter-spacing: normal;
 		pointer-events: none;
 	}
-	.tour__step:where(:has(:global([aria-expanded='true'])))::before {
+	:where(.tour__steps) :global(.tour__trigger:where([aria-expanded='true'])::before) {
 		border-color: var(--so-surface-ink, var(--so-color-brand));
 		background: var(--so-surface-ink, var(--so-color-brand));
 		color: var(--so-surface-ink-text, var(--so-color-on-brand));
@@ -262,14 +268,19 @@
 		color: var(--so-color-muted);
 	}
 
-	/* The picture: one frame, 4:3, so choosing a step never moves the page. */
+	/* The picture: one frame, 4:3, so choosing a step never moves the page. It fills a column made taller than its shape. */
+	.tour__stage {
+		display: grid;
+	}
 	.tour__figure {
+		display: grid;
 		overflow: hidden;
 		border: 1px solid var(--tour-rule);
 		border-radius: var(--so-radius-md);
 		background: var(--so-color-surface-alt);
 	}
 	:where(.tour__figure) :global(.tour__picture) {
+		align-self: stretch;
 		width: 100%;
 		min-height: 0;
 		aspect-ratio: 4 / 3;
@@ -313,6 +324,71 @@
 	@media (min-width: 768px) {
 		:where(.tour--layout-media-first) .tour__stage {
 			order: -1;
+		}
+	}
+
+	/* From tablets the steps and their picture are one joined board: the rows share its height, the picture fills its side. */
+	@media (min-width: 768px) {
+		.tour__layout {
+			align-items: stretch;
+			gap: 0;
+			overflow: hidden;
+			border: 1px solid var(--tour-rule);
+			border-radius: var(--so-radius-lg);
+		}
+		.tour__steps:where(.tour__layout > *) {
+			display: flex;
+			flex: 0 0 calc(100% * var(--tour-split) / 12);
+			flex-direction: column;
+			border: 0;
+			border-radius: 0;
+		}
+		.tour__step {
+			display: flex;
+			flex: 1 1 auto;
+			flex-direction: column;
+			padding-block: var(--so-space-sm);
+		}
+		:where(.tour__steps) :global(.tour__trigger::before) {
+			margin-inline-start: calc(-2rem - var(--so-space-md));
+		}
+		.tour__step:where(:has(:global([aria-expanded='true']))) {
+			background: color-mix(in srgb, var(--so-surface-ink, var(--so-color-brand)) 9%, transparent);
+		}
+		:where(.tour__steps) :global(.tour__trigger) {
+			padding-inline: calc(var(--so-space-lg) + 2rem + var(--so-space-md)) var(--so-space-lg);
+			font-size: var(--so-text-h3-size);
+		}
+		.tour__text {
+			padding-inline: calc(var(--so-space-lg) + 2rem + var(--so-space-md)) var(--so-space-lg);
+		}
+		.tour__figure {
+			height: 100%;
+			border: 0;
+			border-radius: 0;
+		}
+		:where(.tour__figure) :global(.tour__picture) {
+			height: 100%;
+		}
+	}
+	/* No pictures at all: each row runs the width of the panel, its description beside its title. */
+	@media (min-width: 768px) {
+		.tour__steps:where(.tour--words *) {
+			flex: 1 1 100%;
+		}
+		.tour__step:where(.tour--words *) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			align-items: center;
+		}
+		:where(.tour--words .tour__steps) :global(.tour__trigger::before) {
+			align-self: center;
+		}
+		.tour__text:where(.tour--words *) {
+			padding-inline-start: 0;
+			padding-block: var(--so-space-sm);
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
 		}
 	}
 </style>

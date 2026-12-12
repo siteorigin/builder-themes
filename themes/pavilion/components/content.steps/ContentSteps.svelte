@@ -2,7 +2,9 @@
 	/**
 	 * Participation steps: the strong move is one hairline that runs through numbered markers (across them on desktop,
 	 * down their side on a phone), so the order reads at a glance. A marker shows the step's number, or its icon when
-	 * Markers is set to Icons. The "split" layout puts the heading in a rail beside a vertical list.
+	 * Markers is set to Icons. The "split" layout puts the heading in a rail beside a vertical list. The "words" layout is
+	 * for moments nobody counts: no markers and no rule, each title as large as the section's heading with its sentence
+	 * beside it.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -59,7 +61,7 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['steps__inner', so_o?.container]}>
-		<div class="steps__head">
+		<div class={['steps__head', so_o?.headingRail]}>
 			{#if hasIntro}
 				<div class={['steps__intro', so_o?.intro]}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
@@ -70,15 +72,15 @@
 				</div>
 			{/if}
 		</div>
-		<div class="steps__body">
+		<div class={['steps__body', so_o?.stepsBody]}>
 			{#if has(steps)}
 				<ol class={['steps__list', `steps__list--${across}`]}>
 					{#each steps as step, index (step.id)}
-						<li class="steps__step">
-							<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true">
+						<li class={['steps__step', so_o?.step, so_oi?.[step.id]?.step]}>
+							{#if variant_layout !== 'words'}<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true">
 								{#if markers === 'icon' && has(step.icon)}<SoIcon name={step.icon} />{:else}{index + 1}{/if}
-							</span>
-							<div class="steps__content">
+							</span>{/if}
+							<div class={['steps__content', so_o?.stepCopy, so_oi?.[step.id]?.stepCopy]}>
 								<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
 								{#if has(step.description)}
 									<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
@@ -122,7 +124,13 @@
 	:where(.steps--tone-inverse) {
 		--steps-rule: color-mix(in srgb, currentColor 28%, transparent);
 	}
+	/*
+	 * The Container's two values: how many of eleven columns the heading takes beside the steps (Heading beside steps),
+	 * and how much of its full climb the staircase makes, in percent (Steps in a row, four or fewer).
+	 */
 	.steps__inner {
+		--steps-heading-share: 4;
+		--steps-step-rise: 100;
 		display: grid;
 		gap: var(--so-space-xl);
 		max-width: var(--so-container-content);
@@ -177,11 +185,23 @@
 		gap: var(--steps-gap);
 		width: 100%;
 	}
-	/* Each step draws the rule from its own marker to the next one, so together they are one line. */
+	/*
+	 * Each step draws the rule from its own marker to the foot of its box and over the gap, and the next one from the top
+	 * of its box to its marker, so together they are one line whatever padding the steps have.
+	 */
 	.steps__step:where(:not(:last-child))::before {
 		content: '';
 		position: absolute;
+		grid-area: 1 / 1 / auto / 2;
 		inset-block: var(--steps-marker) calc(-1 * var(--steps-gap));
+		inset-inline-start: calc(var(--steps-marker) / 2);
+		border-inline-start: 1px solid var(--steps-rule);
+	}
+	.steps__step:where(:not(:first-child))::after {
+		content: '';
+		position: absolute;
+		grid-area: auto / 1 / 1 / 2;
+		inset-block: 0;
 		inset-inline-start: calc(var(--steps-marker) / 2);
 		border-inline-start: 1px solid var(--steps-rule);
 	}
@@ -279,13 +299,222 @@
 
 		/* Split: the heading in a rail, the steps as one vertical rule beside it. */
 		:where(.steps--layout-split) .steps__inner {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--steps-heading-share) / 11) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}
 		:where(.steps--layout-split) .steps__head {
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
+		}
+	}
+
+	/* Titles at the title size and text at reading size: the steps are the section's content, not its caption. */
+	.steps__title {
+		font-size: var(--so-text-h3-size);
+	}
+	.steps__text {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	/*
+	 * Default, desktop: one joined board, a cell for each step, its number large at the head of the cell.
+	 */
+	@media (min-width: 1024px) {
+		:where(.steps--layout-default) .steps__list {
+			--steps-gap: 1px;
+			gap: 1px;
+			overflow: hidden;
+			border: 1px solid var(--so-color-border);
+			border-radius: var(--so-radius-board, var(--so-radius-lg));
+			background: var(--so-color-border);
+		}
+		:where(.steps--layout-default) .steps__list:where(.steps__list--fours, .steps__list--threes) {
+			row-gap: 1px;
+		}
+		:where(.steps--layout-default) .steps__step {
+			padding: var(--so-space-lg) var(--so-space-lg) var(--so-space-xl);
+			row-gap: var(--so-space-lg);
+			background: var(--so-color-surface);
+			color: var(--so-color-text);
+		}
+		:where(.steps--layout-default) .steps__step:where(:not(:last-child))::before,
+		:where(.steps--layout-default) .steps__step:where(:not(:first-child))::after {
+			content: none;
+		}
+		:where(.steps--layout-default) .steps__marker {
+			place-items: center start;
+			width: auto;
+			background: none;
+			color: var(--so-color-brand);
+			font-family: var(--so-text-date-family, var(--so-text-stat-family));
+			font-size: var(--so-text-date-size, var(--so-text-stat-size));
+			font-weight: var(--so-text-date-weight, var(--so-text-stat-weight));
+			letter-spacing: var(--so-text-date-tracking, var(--so-text-stat-tracking));
+		}
+		:where(.steps--layout-default.steps--tone-inverse) .steps__list {
+			border-color: transparent;
+			background: color-mix(in srgb, var(--so-color-on-inverse) 24%, var(--so-color-inverse));
+		}
+		:where(.steps--layout-default.steps--tone-inverse) .steps__step {
+			background: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
+			color: var(--so-color-on-inverse);
+		}
+		:where(.steps--layout-default.steps--tone-inverse) .steps__marker {
+			color: var(--so-color-accent);
+		}
+	}
+
+	/* Opening: the section opens its page, on the ground of the look's openings and with the title at a page's size. */
+	.steps:where(.steps--tone-opening) {
+		padding-block-start: var(--so-space-xl);
+		background: var(--so-color-opening, var(--so-color-background));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	.steps__intro:where(.steps--tone-opening *) {
+		--so-surface-ink: var(--so-color-board-link, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-opening, var(--so-color-background));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+	}
+	.steps__eyebrow:where(.steps--tone-opening *) {
+		color: var(--so-color-board-link, var(--so-color-brand));
+	}
+	.steps__heading:where(.steps--tone-opening *) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
+	.steps__lead:where(.steps--tone-opening *) {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
+	:where(.steps--tone-opening) :global(:is(.steps__action)) {
+		--so-surface-ink: var(--so-color-board-action, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-on-board-action, var(--so-color-on-brand));
+		--so-surface-ink-hover: var(--so-color-board-action-hover, var(--so-color-brand-strong));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+	}
+	@media (min-width: 768px) {
+		.steps:where(.steps--tone-opening) {
+			padding-block-start: var(--so-space-2xl);
+		}
+	}
+	.steps__text:where(.steps--tone-opening.steps--layout-split *) {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
+	.steps:where(.steps--tone-opening) {
+		--steps-rule: color-mix(in srgb, currentColor 32%, transparent);
+	}
+	.steps__marker:where(.steps--tone-opening.steps--layout-split *) {
+		background: var(--so-color-board-action, var(--so-color-brand));
+		color: var(--so-color-on-board-action, var(--so-color-on-brand));
+	}
+	@media (max-width: 1023.98px) {
+		.steps__text:where(.steps--tone-opening *) {
+			color: var(--so-color-on-opening-muted, var(--so-color-muted));
+		}
+		.steps__marker:where(.steps--tone-opening *) {
+			background: var(--so-color-board-action, var(--so-color-brand));
+			color: var(--so-color-on-board-action, var(--so-color-on-brand));
+		}
+	}
+
+	/*
+	 * The steps climb: joined columns on one floor, each a step taller than the one before and a tone nearer the brand,
+	 * the last one solid. Only for the steps that share one row; longer lists wrap as level cells.
+	 */
+	@media (min-width: 1024px) {
+		.steps__list:where(.steps--layout-default .steps__list--row) {
+			align-items: stretch;
+			gap: 0;
+			/* The first step starts low: the list rises towards the heading by as much. */
+			margin-block-start: calc(-1 * var(--so-space-xl) * var(--steps-step-rise) / 100);
+			overflow: visible;
+			border: 0;
+			border-radius: 0;
+			background: none;
+		}
+		.steps__step:where(.steps--layout-default .steps__list--row > *) {
+			--steps-rise: 0;
+			margin-block-start: calc((3 - var(--steps-rise)) * var(--so-space-xl) * var(--steps-step-rise) / 100);
+			border-start-start-radius: var(--so-radius-md);
+			border-start-end-radius: var(--so-radius-md);
+		}
+		.steps__step:where(.steps--layout-default .steps__list--row > :nth-child(2)) {
+			--steps-rise: 1;
+			background: color-mix(in srgb, var(--so-color-brand) 9%, var(--so-color-surface));
+		}
+		.steps__step:where(.steps--layout-default .steps__list--row > :nth-child(3)) {
+			--steps-rise: 2;
+			background: color-mix(in srgb, var(--so-color-brand) 18%, var(--so-color-surface));
+		}
+		.steps__step:where(.steps--layout-default .steps__list--row > :nth-child(4)) {
+			--steps-rise: 3;
+		}
+		.steps__step:where(.steps--layout-default .steps__list--row > :last-child:not(:first-child)) {
+			background: var(--so-color-brand);
+			color: var(--so-color-on-brand);
+		}
+		.steps__marker:where(.steps--layout-default .steps__list--row > :last-child:not(:first-child) *),
+		.steps__text:where(.steps--layout-default .steps__list--row > :last-child:not(:first-child) *) {
+			color: inherit;
+		}
+		.steps__text:where(.steps--layout-default .steps__list--row *) {
+			color: inherit;
+		}
+		/* On the dark ground the climb is in lighter tones of that ground, so the light words stay readable. */
+		.steps__step:where(.steps--tone-inverse.steps--layout-default .steps__list--row > :nth-child(2):not(:last-child)) {
+			background: color-mix(in srgb, var(--so-color-on-inverse) 11%, var(--so-color-inverse));
+		}
+		.steps__step:where(.steps--tone-inverse.steps--layout-default .steps__list--row > :nth-child(3):not(:last-child)) {
+			background: color-mix(in srgb, var(--so-color-on-inverse) 16%, var(--so-color-inverse));
+		}
+	}
+
+	/* Large words: the titles carry the section, one under another, each with its sentence on the same line. */
+	.steps__step:where(.steps--layout-words *) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.steps__step:where(.steps--layout-words *)::before,
+	.steps__step:where(.steps--layout-words *)::after {
+		content: none;
+	}
+	.steps__content:where(.steps--layout-words *) {
+		max-width: none;
+		padding-block-start: 0;
+	}
+	.steps__title:where(.steps--layout-words *) {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: 1.05;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		color: var(--so-surface-ink, var(--so-color-brand));
+		text-wrap: balance;
+	}
+	.steps__title:where(.steps--layout-words.steps--tone-inverse *) {
+		color: var(--so-color-accent);
+	}
+	.steps__title:where(.steps--layout-words.steps--tone-opening *) {
+		color: var(--so-color-board-link, inherit);
+	}
+	.steps__text:where(.steps--layout-words *) {
+		max-width: 30em;
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+	}
+	@media (min-width: 1024px) {
+		.steps__content:where(.steps--layout-words *) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: var(--so-space-2xl);
+			align-items: baseline;
+		}
+		.steps__intro:where(.steps--layout-words *) {
+			max-width: none;
 		}
 	}
 </style>

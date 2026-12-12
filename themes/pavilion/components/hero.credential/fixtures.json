@@ -1,0 +1,171 @@
+{
+	"two-sessions": {
+		"props": {
+			"backLabel": "All speakers",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/speakers"
+			},
+			"organisation": "Eastside Commons Cooperative",
+			"portrait": {
+				"assetId": "@media:conference-speaker-elena",
+				"alt": "Elena Voss"
+			},
+			"talks": [
+				{
+					"id": "item-1",
+					"when": "Thursday 18 March, 14:00 CET",
+					"title": "Designing a public room that works for everyone",
+					"room": "Main hall"
+				},
+				{
+					"id": "item-2",
+					"when": "Friday 19 March, 14:15 CET",
+					"title": "Local partnerships for shared spaces",
+					"room": "Lecture room"
+				}
+			]
+		}
+	},
+	"no-portrait": {
+		"props": {
+			"backLabel": "All speakers",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/speakers"
+			},
+			"heading": "Tomas Brandt",
+			"role": "Neighbourhood coordinator",
+			"organisation": "Alder Bridge Neighbours’ Forum",
+			"talks": [
+				{
+					"id": "item-1",
+					"when": "Thursday 18 March, 14:00 CET",
+					"title": "Designing a public room that works for everyone",
+					"room": "Main hall"
+				}
+			]
+		}
+	},
+	"name-only": {
+		"props": {
+			"role": "",
+			"label": "Host"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"backLabel": "All the speakers at the forum",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/speakers"
+			},
+			"heading": "Anastasia Featherstonehaugh-Cholmondeley",
+			"role": "Facilities, partnerships and neighbourhood development manager",
+			"organisation": "The Eastside Commons Cooperative for Shared Buildings and Local Enterprise",
+			"portrait": {
+				"assetId": "@media:conference-speaker-elena",
+				"alt": "Elena Voss"
+			},
+			"label": "Keynote speaker and workshop host",
+			"talks": [
+				{
+					"id": "item-1",
+					"when": "Thursday 18 March, 14:00 CET",
+					"title": "Designing a public room that works for everyone",
+					"room": "Main hall"
+				},
+				{
+					"id": "item-2",
+					"when": "Friday 19 March, 14:15 CET",
+					"title": "Local partnerships for shared spaces",
+					"room": "Lecture room"
+				},
+				{
+					"id": "item-3",
+					"when": "Thursday 18 March, 14:00 CET",
+					"title": "Volunteers, staff, trustees and the work in between: who does what, and who decides",
+					"room": "Main hall"
+				}
+			]
+		}
+	},
+	"every-control": {
+		"props": {
+			"backLabel": "All speakers",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/speakers"
+			},
+			"organisation": "Eastside Commons Cooperative",
+			"portrait": {
+				"assetId": "@media:conference-speaker-elena",
+				"alt": "Elena Voss"
+			},
+			"talks": [
+				{
+					"id": "item-1",
+					"when": "Thursday 18 March, 14:00 CET",
+					"title": "Designing a public room that works for everyone",
+					"room": "Main hall"
+				},
+				{
+					"id": "item-2",
+					"when": "Friday 19 March, 14:15 CET",
+					"title": "Local partnerships for shared spaces",
+					"room": "Lecture room"
+				}
+			]
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"maxWidth": "640px",
+					"minHeight": "900px"
+				}
+			},
+			"lanyard": {
+				"base": {
+					"width": "200px",
+					"marginBlockEnd": "0px"
+				}
+			},
+			"person": {
+				"base": {
+					"paddingBlock": "64px",
+					"paddingInline": "24px",
+					"gap": "24px"
+				}
+			},
+			"portrait": {
+				"base": {
+					"width": "160px",
+					"aspectRatio": "3 / 4"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "240px"
+				}
+			},
+			"sessions": {
+				"base": {
+					"paddingBlock": "64px",
+					"paddingInline": "24px",
+					"rowGap": "48px"
+				}
+			},
+			"talkList": {
+				"base": {
+					"gap": "48px"
+				}
+			},
+			"label": {
+				"base": {
+					"paddingBlock": "32px",
+					"paddingInline": "24px"
+				}
+			}
+		}
+	}
+}

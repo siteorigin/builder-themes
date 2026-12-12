@@ -569,5 +569,380 @@
 				}
 			]
 		}
+	},
+	"one-pictured": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines, to show how the section holds it",
+			"lead": "A longer passage that shows how the section holds more text than its defaults give.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Aisha Rahman",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"split-heading-narrow": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines, to show how the section holds it",
+			"lead": "A longer passage that shows how the section holds more text than its defaults give.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Aisha Rahman",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"profile": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
+	},
+	"split-heading-wide": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines, to show how the section holds it",
+			"lead": "A longer passage that shows how the section holds more text than its defaults give.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Aisha Rahman",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"profile": {
+				"base": {
+					"var:headingShare": 7
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"heading": "Speakers",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Aisha Rahman",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": ""
+					},
+					"name": "Tomas Novak",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"portrait": {
+				"base": {
+					"width": "6rem"
+				}
+			},
+			"bio": {
+				"base": {
+					"maxWidth": "9rem"
+				}
+			}
+		}
+	},
+	"every-control-one": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines, to show how the section holds it",
+			"lead": "A longer passage that shows how the section holds more text than its defaults give.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Aisha Rahman",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"portrait": {
+				"base": {
+					"width": "6rem"
+				}
+			},
+			"bio": {
+				"base": {
+					"maxWidth": "9rem"
+				}
+			},
+			"profile": {
+				"base": {
+					"rowGap": "5rem"
+				}
+			}
+		}
+	},
+	"every-control-grid": {
+		"props": {
+			"heading": "Speakers",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Aisha Rahman",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:conference-speaker-tomas",
+						"alt": ""
+					},
+					"name": "Tomas Novak",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": "@media:conference-speaker-priya",
+						"alt": ""
+					},
+					"name": "Grace Okafor",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": "@media:conference-speaker-elena",
+						"alt": ""
+					},
+					"name": "Daniel Mensah",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": "@media:conference-speaker-imani",
+						"alt": ""
+					},
+					"name": "Lucia Ferreira",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"portrait": {
+				"base": {
+					"width": "6rem"
+				}
+			},
+			"bio": {
+				"base": {
+					"maxWidth": "9rem"
+				}
+			}
+		}
+	},
+	"every-control-directory": {
+		"props": {
+			"heading": "Our trustees",
+			"lead": "",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Aisha Rahman",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Tomas Novak",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Grace Okafor",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Daniel Mensah",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Lucia Ferreira",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Owen Price",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-7",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Mei Lin Tan",
+					"role": "Trustee",
+					"bio": "A sentence or two about this person and what they look after.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"portrait": {
+				"base": {
+					"width": "6rem"
+				}
+			},
+			"bio": {
+				"base": {
+					"maxWidth": "9rem"
+				}
+			}
+		}
 	}
 }

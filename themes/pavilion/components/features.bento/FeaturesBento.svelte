@@ -53,6 +53,7 @@
 	 * so the other three share a row beneath rather than one of them running alone across the panel.
 	 */
 	const besideCount = (n) => (n === 5 ? 2 : 4);
+	const isBeside = (i, n) => showFeatured && i < besideCount(n);
 	/** The rows of text cells beside the featured one on wide screens, two cells to a row. */
 	const cardRows = $derived(Math.min(besideCount(items?.length ?? 0) / 2, Math.max(1, Math.ceil((items?.length ?? 0) / 2))));
 	/**
@@ -121,7 +122,7 @@
 			</li>
 			{/if}
 			{#each items as item, i (item.id)}
-				<li class={['bento__card', `bento__card--span-${wideSpan(i, items.length)}`, so_o?.card, so_oi?.[item.id]?.card]}>
+				<li class={['bento__card', `bento__card--span-${wideSpan(i, items.length)}`, isBeside(i, items.length) && 'bento__card--beside', so_o?.card, so_oi?.[item.id]?.card]}>
 					<div class={['bento__body', so_o?.cardBody, so_oi?.[item.id]?.cardBody]}>
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
 						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="bento__text">{@render prose(item.description)}</p>{/if}
@@ -216,6 +217,7 @@
 
 	/* One panel: the featured cell and the text cells, ruled by the gaps between them. */
 	.bento__grid {
+		--bento-featured-share: 6;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: 1px;
@@ -349,28 +351,37 @@
 	}
 
 	/*
-	 * Wide: twelve tracks, so a last row of any length can share the panel equally. The featured cell takes half and
-	 * every row beside it; the text cells fill the rest, a quarter each unless their row is shared (wideSpan, above).
+	 * Wide: twelve tracks, so a last row of any length can share the panel equally, each of them halved where the
+	 * featured cell takes an odd share, so the two cells beside it can halve what it leaves. The featured cell takes the panel's share and every
+	 * row beside it; the text cells beneath take a quarter each unless their row is shared (wideSpan, above).
 	 */
 	@media (min-width: 1024px) {
 		.bento__grid {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			--bento-parts: calc(1 + mod(var(--bento-featured-share), 2));
+			--bento-line: calc(var(--bento-parts) * var(--bento-featured-share) + 1);
+			grid-template-columns: repeat(calc(12 * var(--bento-parts)), minmax(0, 1fr));
 		}
 		.bento__featured {
-			grid-column: 1 / 7;
+			grid-column: 1 / var(--bento-line);
 			grid-row: 1 / span var(--bento-rows);
 		}
 		:where(.bento--layout-featured-end) .bento__featured {
-			grid-column: 7 / 13;
+			grid-column: calc(12 * var(--bento-parts) + 2 - var(--bento-line)) / -1;
 		}
 		.bento__card {
-			grid-column: span 3;
+			grid-column: span calc(3 * var(--bento-parts));
 		}
 		.bento__card:where(.bento__card--span-4) {
-			grid-column: span 4;
+			grid-column: span calc(4 * var(--bento-parts));
 		}
 		.bento__card:where(.bento__card--span-6) {
-			grid-column: span 6;
+			grid-column: span calc(6 * var(--bento-parts));
+		}
+		.bento__card:where(.bento__card--beside) {
+			grid-column: span calc(var(--bento-parts) * (12 - var(--bento-featured-share)) / 2);
+		}
+		.bento__card:where(.bento__card--beside.bento__card--span-6) {
+			grid-column: span calc(var(--bento-parts) * (12 - var(--bento-featured-share)));
 		}
 		.bento__card:where(.bento__card--span-12) {
 			grid-column: 1 / -1;
@@ -382,6 +393,11 @@
 			flex: 1 1 0;
 			height: 0;
 			min-height: 18rem;
+		}
+		/* Beside a picture the words take their own height, so the picture has all the rest of the cell. */
+		:where(.bento__featured:not(.bento__featured--type)) .bento__body {
+			flex: 0 0 auto;
+			padding: var(--so-space-xl);
 		}
 		:where(.bento__featured--type) .bento__body {
 			padding: var(--so-space-2xl);

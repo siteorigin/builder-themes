@@ -1,7 +1,7 @@
 /**
  * Pavilion's two layouts for any collection, the ones a new collection starts with:
  *
- * - `detail`, an entry's page: a header band on a hairline with the category as a small highlighted tag, the title,
+ * - `detail`, an entry's page: a header band on the opening ground with the category as a small highlighted tag, the title,
  *   the excerpt and a line of date, author and reading time; the featured image and the text in one 720 px column; and
  *   the previous and next entries as two ruled cards.
  * - `listing`, an index or archive page: the entries as programme cards, a white panel on a hairline with a 4:3
@@ -17,7 +17,7 @@ import { tok } from '@catalogue/dsl';
 import { collectionLayout } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
-import { entryNeighbours } from './dated';
+import { OPENING, entryNeighbours } from './dated';
 
 
 /** The reading column every part of an entry's page sits in. */
@@ -60,14 +60,14 @@ export const DETAIL_LAYOUT = collectionLayout(
             }
           }),
           b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } }),
-          b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Excerpt', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
+          b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Excerpt', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.on-opening-muted') } }),
           b.el(
             'meta',
             'p',
             {
               name: 'Date, author and reading time',
               collapseEmpty: true,
-              styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.lg'), rowGap: tok('space.2xs'), paddingBlockStart: tok('space.sm'), textStyle: tok('text.small'), color: tok('color.muted'), fontFeatureSettings: '"tnum"' } }
+              styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.lg'), rowGap: tok('space.2xs'), paddingBlockStart: tok('space.sm'), textStyle: tok('text.small'), color: tok('color.on-opening-muted'), fontFeatureSettings: '"tnum"' } }
             },
             [
               b.text('date', 'span', { $entry: 'publishedAt' }, { name: 'Date', datetime: { $entry: 'publishedAt' }, when: { $entry: 'publishedAt' } }),
@@ -139,7 +139,7 @@ export const LISTING_LAYOUT = collectionLayout(
       },
       [loop]
     );
-    return [b.el('section', 'section', { name: 'Entries', styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [row])];
+    return [b.el('section', 'section', { name: 'Entries', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [row])];
   }
 );
 

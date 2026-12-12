@@ -82,7 +82,7 @@
 						"assetId": null,
 						"alt": ""
 					},
-					"description": "A full-colour logo, app icon or thumbnail shown in place of the icon. A picture of a photo’s shape runs across the card; a logo, icon or wordmark shows as a mark."
+					"description": "A photograph shown in place of the icon, cropped to 3:2 across the top of the card. Not for logos: they would be cut off."
 				},
 				"title": {
 					"type": "string",
@@ -402,7 +402,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowGap"
 			],
 			"list": "items"
 		},

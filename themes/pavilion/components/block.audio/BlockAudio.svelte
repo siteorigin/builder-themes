@@ -42,7 +42,7 @@
 <figure class={['audio-block', `audio-block--tone-${variant_tone}`, empty && 'audio-block--empty', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if empty}<p class="audio-block__note">Add a recording, a title or a transcript to this block.</p>{/if}
 	{#if has(title) || has(artist) || src}
-		<div class="audio-block__main">
+		<div class={['audio-block__main', so_o?.main]}>
 			{#if has(title) || has(artist)}
 				<div class="audio-block__caption">
 					{#if has(title)}<p data-so-text={so_text?.('title')} class={['audio-block__title', so_o?.title]}>{title}</p>{/if}

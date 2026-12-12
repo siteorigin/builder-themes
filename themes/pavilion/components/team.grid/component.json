@@ -290,6 +290,44 @@
 				"gap"
 			]
 		},
+		"profile": {
+			"nodeId": "profile",
+			"label": "Heading and profile",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--team-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "With one person, how many of twelve columns the heading takes beside their profile, from desktop up; the profile takes the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide profile"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"introColumn": {
+			"nodeId": "introColumn",
+			"label": "Heading column",
+			"styleControls": []
+		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
@@ -315,6 +353,11 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"profileColumn": {
+			"nodeId": "profileColumn",
+			"label": "Profile column",
+			"styleControls": []
 		},
 		"grid": {
 			"nodeId": "grid",
@@ -370,8 +413,30 @@
 				"color"
 			],
 			"list": "people"
+		},
+		"bio": {
+			"nodeId": "md-bio",
+			"label": "About them",
+			"styleControls": [
+				"maxWidth"
+			],
+			"list": "people"
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and profile",
+			"part": "profile",
+			"variable": "headingShare",
+			"between": [
+				"introColumn",
+				"profileColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -386,6 +451,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Page opening"
 				}
 			}
 		}

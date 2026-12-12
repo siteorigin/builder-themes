@@ -172,5 +172,108 @@
 				}
 			}
 		}
+	},
+	"every-control": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"contacts": [
+				{
+					"id": "way-1",
+					"label": "Phone",
+					"value": "020 7946 0000",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "way-2",
+					"label": "Visit",
+					"value": "Weekdays, 10:00 to 16:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"paddingBlock": "3rem",
+					"paddingInline": "2rem"
+				}
+			},
+			"field": {
+				"base": {
+					"minHeight": "5rem"
+				}
+			},
+			"panel": {
+				"base": {
+					"minHeight": "60rem"
+				}
+			},
+			"contactRow": {
+				"base": {
+					"paddingBlock": "1.5rem",
+					"minHeight": "7rem",
+					"columnGap": "4rem"
+				}
+			}
+		}
+	},
+	"every-control-board": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample",
+			"contacts": [
+				{
+					"id": "way-1",
+					"label": "Phone",
+					"value": "020 7946 0000",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "way-2",
+					"label": "Visit",
+					"value": "Weekdays, 10:00 to 16:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "board"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"paddingBlock": "3rem",
+					"paddingInline": "2rem"
+				}
+			},
+			"field": {
+				"base": {
+					"minHeight": "5rem"
+				}
+			},
+			"panel": {
+				"base": {
+					"minHeight": "60rem"
+				}
+			},
+			"contactRow": {
+				"base": {
+					"paddingBlock": "1.5rem",
+					"minHeight": "7rem",
+					"columnGap": "4rem"
+				}
+			}
+		}
 	}
 }

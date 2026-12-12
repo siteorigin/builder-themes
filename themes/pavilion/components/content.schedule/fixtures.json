@@ -595,5 +595,782 @@
 				}
 			]
 		}
+	},
+	"picture-book": {
+		"props": {
+			"eyebrow": "Typical day",
+			"heading": "From arrival to home time",
+			"lead": "Times move a little with each age group.",
+			"items": [
+				{
+					"id": "a",
+					"day": "Morning",
+					"time": "8:00 to 9:00",
+					"title": "Arrival and free play",
+					"details": "A low peg for each coat and time to choose what to play with.",
+					"place": "Entrance hall",
+					"image": {
+						"assetId": "@media:preschool-entrance",
+						"alt": ""
+					}
+				},
+				{
+					"id": "b",
+					"day": "Morning",
+					"time": "10:30 AM to 12:45 PM",
+					"length": "2 hours 15 minutes",
+					"label": "Everyone together",
+					"title": "Outdoor play, gardening and the long walk to the allotment and back",
+					"people": "Amina and Tom",
+					"details": "Garden time for digging, climbing, water and mud, with coats and boots for all weathers.",
+					"place": "The garden behind the main building",
+					"image": {
+						"assetId": "@media:preschool-mud-kitchen",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					}
+				},
+				{
+					"id": "c",
+					"day": "Midday",
+					"time": "11:45",
+					"title": "Lunch",
+					"details": "",
+					"place": "",
+					"image": {
+						"assetId": "@media:preschool-lunch",
+						"alt": ""
+					}
+				},
+				{
+					"id": "d",
+					"day": "Afternoon",
+					"time": "Late afternoon",
+					"title": "Stories",
+					"details": "An item with no picture and its time in words.",
+					"place": "Reading corner"
+				},
+				{
+					"id": "e",
+					"day": "Afternoon",
+					"time": "17:00",
+					"title": "Home time",
+					"details": "A few words about the day.",
+					"place": "Entrance hall"
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "book"
+		}
+	},
+	"split-heading-narrow": {
+		"props": {
+			"eyebrow": "Typical day",
+			"heading": "Neighbourhood responsibilities and the day",
+			"lead": "Times move a little with each age group.",
+			"items": [
+				{
+					"id": "a",
+					"day": "Morning",
+					"time": "8:00 to 9:00",
+					"title": "Arrival and free play",
+					"details": "A low peg for each coat and time to choose what to play with.",
+					"place": "Entrance hall",
+					"image": {
+						"assetId": "@media:preschool-entrance",
+						"alt": ""
+					}
+				},
+				{
+					"id": "b",
+					"day": "Morning",
+					"time": "10:30 AM to 12:45 PM",
+					"length": "2 hours 15 minutes",
+					"label": "Everyone together",
+					"title": "Outdoor play, gardening and the long walk to the allotment and back",
+					"people": "Amina and Tom",
+					"details": "Garden time for digging, climbing, water and mud, with coats and boots for all weathers.",
+					"place": "The garden behind the main building",
+					"image": {
+						"assetId": "@media:preschool-mud-kitchen",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					}
+				},
+				{
+					"id": "c",
+					"day": "Midday",
+					"time": "11:45",
+					"title": "Lunch",
+					"details": "",
+					"place": "",
+					"image": {
+						"assetId": "@media:preschool-lunch",
+						"alt": ""
+					}
+				},
+				{
+					"id": "d",
+					"day": "Afternoon",
+					"time": "Late afternoon",
+					"title": "Stories",
+					"details": "An item with no picture and its time in words.",
+					"place": "Reading corner"
+				},
+				{
+					"id": "e",
+					"day": "Afternoon",
+					"time": "17:00",
+					"title": "Home time",
+					"details": "A few words about the day.",
+					"place": "Entrance hall"
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "book"
+		},
+		"overrides": {
+			"introColumns": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"split-heading-wide": {
+		"props": {
+			"eyebrow": "Typical day",
+			"heading": "Neighbourhood responsibilities and the day",
+			"lead": "Times move a little with each age group.",
+			"items": [
+				{
+					"id": "a",
+					"day": "Morning",
+					"time": "8:00 to 9:00",
+					"title": "Arrival and free play",
+					"details": "A low peg for each coat and time to choose what to play with.",
+					"place": "Entrance hall",
+					"image": {
+						"assetId": "@media:preschool-entrance",
+						"alt": ""
+					}
+				},
+				{
+					"id": "b",
+					"day": "Morning",
+					"time": "10:30 AM to 12:45 PM",
+					"length": "2 hours 15 minutes",
+					"label": "Everyone together",
+					"title": "Outdoor play, gardening and the long walk to the allotment and back",
+					"people": "Amina and Tom",
+					"details": "Garden time for digging, climbing, water and mud, with coats and boots for all weathers.",
+					"place": "The garden behind the main building",
+					"image": {
+						"assetId": "@media:preschool-mud-kitchen",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					}
+				},
+				{
+					"id": "c",
+					"day": "Midday",
+					"time": "11:45",
+					"title": "Lunch",
+					"details": "",
+					"place": "",
+					"image": {
+						"assetId": "@media:preschool-lunch",
+						"alt": ""
+					}
+				},
+				{
+					"id": "d",
+					"day": "Afternoon",
+					"time": "Late afternoon",
+					"title": "Stories",
+					"details": "An item with no picture and its time in words.",
+					"place": "Reading corner"
+				},
+				{
+					"id": "e",
+					"day": "Afternoon",
+					"time": "17:00",
+					"title": "Home time",
+					"details": "A few words about the day.",
+					"place": "Entrance hall"
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "book"
+		},
+		"overrides": {
+			"introColumns": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
+	},
+	"book-picture-narrow": {
+		"props": {
+			"eyebrow": "Typical day",
+			"heading": "From arrival to home time",
+			"lead": "Times move a little with each age group.",
+			"items": [
+				{
+					"id": "a",
+					"day": "Morning",
+					"time": "8:00 to 9:00",
+					"title": "Arrival and free play",
+					"details": "A low peg for each coat and time to choose what to play with.",
+					"place": "Entrance hall",
+					"image": {
+						"assetId": "@media:preschool-entrance",
+						"alt": ""
+					}
+				},
+				{
+					"id": "b",
+					"day": "Morning",
+					"time": "10:30 AM to 12:45 PM",
+					"length": "2 hours 15 minutes",
+					"label": "Everyone together",
+					"title": "Outdoor play, gardening and the long walk to the allotment and back",
+					"people": "Amina and Tom",
+					"details": "Garden time for digging, climbing, water and mud, with coats and boots for all weathers.",
+					"place": "The garden behind the main building",
+					"image": {
+						"assetId": "@media:preschool-mud-kitchen",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					}
+				},
+				{
+					"id": "c",
+					"day": "Midday",
+					"time": "11:45",
+					"title": "Lunch",
+					"details": "",
+					"place": "",
+					"image": {
+						"assetId": "@media:preschool-lunch",
+						"alt": ""
+					}
+				},
+				{
+					"id": "d",
+					"day": "Afternoon",
+					"time": "Late afternoon",
+					"title": "Stories",
+					"details": "An item with no picture and its time in words.",
+					"place": "Reading corner"
+				},
+				{
+					"id": "e",
+					"day": "Afternoon",
+					"time": "17:00",
+					"title": "Home time",
+					"details": "A few words about the day.",
+					"place": "Entrance hall"
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "book"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 5
+				}
+			}
+		}
+	},
+	"book-picture-wide": {
+		"props": {
+			"eyebrow": "Typical day",
+			"heading": "From arrival to home time",
+			"lead": "Times move a little with each age group.",
+			"items": [
+				{
+					"id": "a",
+					"day": "Morning",
+					"time": "8:00 to 9:00",
+					"title": "Arrival and free play",
+					"details": "A low peg for each coat and time to choose what to play with.",
+					"place": "Entrance hall",
+					"image": {
+						"assetId": "@media:preschool-entrance",
+						"alt": ""
+					}
+				},
+				{
+					"id": "b",
+					"day": "Morning",
+					"time": "10:30 AM to 12:45 PM",
+					"length": "2 hours 15 minutes",
+					"label": "Everyone together",
+					"title": "Outdoor play, gardening and the long walk to the allotment and back",
+					"people": "Amina and Tom",
+					"details": "Garden time for digging, climbing, water and mud, with coats and boots for all weathers.",
+					"place": "The garden behind the main building",
+					"image": {
+						"assetId": "@media:preschool-mud-kitchen",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					}
+				},
+				{
+					"id": "c",
+					"day": "Midday",
+					"time": "11:45",
+					"title": "Lunch",
+					"details": "",
+					"place": "",
+					"image": {
+						"assetId": "@media:preschool-lunch",
+						"alt": ""
+					}
+				},
+				{
+					"id": "d",
+					"day": "Afternoon",
+					"time": "Late afternoon",
+					"title": "Stories",
+					"details": "An item with no picture and its time in words.",
+					"place": "Reading corner"
+				},
+				{
+					"id": "e",
+					"day": "Afternoon",
+					"time": "17:00",
+					"title": "Home time",
+					"details": "A few words about the day.",
+					"place": "Entrance hall"
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "book"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"actionLabel": "Book a place",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"maxWidth": "420px"
+				}
+			},
+			"body": {
+				"base": {
+					"rowGap": "96px"
+				}
+			},
+			"day": {
+				"base": {
+					"paddingBlock": "40px",
+					"paddingInline": "72px"
+				}
+			},
+			"item": {
+				"base": {
+					"minHeight": "260px"
+				}
+			},
+			"session": {
+				"base": {
+					"rowGap": "32px",
+					"paddingBlock": "28px"
+				}
+			},
+			"title": {
+				"base": {
+					"maxWidth": "220px"
+				}
+			},
+			"details": {
+				"base": {
+					"maxWidth": "260px"
+				}
+			}
+		}
+	},
+	"every-control-days": {
+		"props": {
+			"eyebrow": "Programme",
+			"heading": "Two days at a glance",
+			"lead": "The sessions in time order. All times are Central European Time.",
+			"items": [
+				{
+					"id": "1",
+					"day": "March 18, 2027 at 9:30 AM",
+					"time": "March 18, 2027 at 9:30 AM",
+					"length": "45 minutes",
+					"label": "Community practice",
+					"title": "Opening keynote: building places people share",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s1"
+					},
+					"people": "Imani Adeyemi",
+					"place": "Main hall",
+					"details": ""
+				},
+				{
+					"id": "2",
+					"day": "March 18, 2027 at 11:15 AM",
+					"time": "March 18, 2027 at 11:15 AM",
+					"length": "60 minutes",
+					"label": "Community practice",
+					"title": "Running a neighbourhood forum people come back to",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s2"
+					},
+					"people": "Tomas Brandt",
+					"place": "Lecture room",
+					"details": ""
+				},
+				{
+					"id": "3",
+					"day": "March 18, 2027 at 2:00 PM",
+					"time": "March 18, 2027 at 2:00 PM",
+					"length": "60 minutes",
+					"label": "Shared spaces",
+					"title": "Designing a public room that works for everyone",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s3"
+					},
+					"people": "Priya Raman",
+					"place": "Main hall",
+					"details": ""
+				},
+				{
+					"id": "4",
+					"day": "March 19, 2027 at 9:45 AM",
+					"time": "March 19, 2027 at 9:45 AM",
+					"length": "60 minutes",
+					"label": "Shared spaces",
+					"title": "Keeping a community venue accessible and affordable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s4"
+					},
+					"people": "Elena Voss",
+					"place": "Lecture room",
+					"details": ""
+				},
+				{
+					"id": "5",
+					"day": "March 19, 2027 at 11:30 AM",
+					"time": "March 19, 2027 at 11:30 AM",
+					"length": "60 minutes",
+					"label": "Community practice",
+					"title": "Volunteers, staff and the work in between",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"people": "",
+					"place": "Main hall",
+					"details": ""
+				},
+				{
+					"id": "6",
+					"day": "March 19, 2027 at 2:15 PM",
+					"time": "March 19, 2027 at 2:15 PM",
+					"length": "75 minutes",
+					"label": "Shared spaces",
+					"title": "Local partnerships for shared spaces",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/s6"
+					},
+					"people": "",
+					"place": "Lecture room",
+					"details": ""
+				}
+			],
+			"actionLabel": "Book a place",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		},
+		"variants": {
+			"layout": "days"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"maxWidth": "420px"
+				}
+			},
+			"body": {
+				"base": {
+					"rowGap": "96px"
+				}
+			},
+			"day": {
+				"base": {
+					"paddingBlock": "40px",
+					"paddingInline": "72px"
+				}
+			},
+			"item": {
+				"base": {
+					"minHeight": "260px"
+				}
+			},
+			"session": {
+				"base": {
+					"rowGap": "32px",
+					"paddingBlock": "28px"
+				}
+			},
+			"title": {
+				"base": {
+					"maxWidth": "220px"
+				}
+			},
+			"details": {
+				"base": {
+					"maxWidth": "260px"
+				}
+			}
+		}
+	},
+	"every-control-book": {
+		"props": {
+			"eyebrow": "Typical day",
+			"heading": "From arrival to home time",
+			"lead": "Times move a little with each age group.",
+			"items": [
+				{
+					"id": "a",
+					"day": "Morning",
+					"time": "8:00 to 9:00",
+					"title": "Arrival and free play",
+					"details": "A low peg for each coat and time to choose what to play with.",
+					"place": "Entrance hall",
+					"image": {
+						"assetId": "@media:preschool-entrance",
+						"alt": ""
+					}
+				},
+				{
+					"id": "b",
+					"day": "Morning",
+					"time": "10:30 AM to 12:45 PM",
+					"length": "2 hours 15 minutes",
+					"label": "Everyone together",
+					"title": "Outdoor play, gardening and the long walk to the allotment and back",
+					"people": "Amina and Tom",
+					"details": "Garden time for digging, climbing, water and mud, with coats and boots for all weathers.",
+					"place": "The garden behind the main building",
+					"image": {
+						"assetId": "@media:preschool-mud-kitchen",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					}
+				},
+				{
+					"id": "c",
+					"day": "Midday",
+					"time": "11:45",
+					"title": "Lunch",
+					"details": "",
+					"place": "",
+					"image": {
+						"assetId": "@media:preschool-lunch",
+						"alt": ""
+					}
+				},
+				{
+					"id": "d",
+					"day": "Afternoon",
+					"time": "Late afternoon",
+					"title": "Stories",
+					"details": "An item with no picture and its time in words.",
+					"place": "Reading corner"
+				},
+				{
+					"id": "e",
+					"day": "Afternoon",
+					"time": "17:00",
+					"title": "Home time",
+					"details": "A few words about the day.",
+					"place": "Entrance hall"
+				}
+			],
+			"actionLabel": "Book a place",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "book"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"maxWidth": "420px"
+				}
+			},
+			"body": {
+				"base": {
+					"rowGap": "96px"
+				}
+			},
+			"day": {
+				"base": {
+					"paddingBlock": "40px",
+					"paddingInline": "72px"
+				}
+			},
+			"item": {
+				"base": {
+					"minHeight": "900px"
+				}
+			},
+			"session": {
+				"base": {
+					"rowGap": "32px",
+					"paddingBlock": "28px"
+				}
+			},
+			"title": {
+				"base": {
+					"maxWidth": "220px"
+				}
+			},
+			"details": {
+				"base": {
+					"maxWidth": "260px"
+				}
+			}
+		}
+	},
+	"book-square-pictures": {
+		"props": {
+			"eyebrow": "Typical day",
+			"heading": "From arrival to home time",
+			"lead": "Times move a little with each age group.",
+			"items": [
+				{
+					"id": "a",
+					"day": "Morning",
+					"time": "8:00 to 9:00",
+					"title": "Arrival and free play",
+					"details": "A low peg for each coat and time to choose what to play with.",
+					"place": "Entrance hall",
+					"image": {
+						"assetId": "@media:preschool-entrance",
+						"alt": ""
+					}
+				},
+				{
+					"id": "b",
+					"day": "Morning",
+					"time": "10:30 AM to 12:45 PM",
+					"length": "2 hours 15 minutes",
+					"label": "Everyone together",
+					"title": "Outdoor play, gardening and the long walk to the allotment and back",
+					"people": "Amina and Tom",
+					"details": "Garden time for digging, climbing, water and mud, with coats and boots for all weathers.",
+					"place": "The garden behind the main building",
+					"image": {
+						"assetId": "@media:preschool-mud-kitchen",
+						"alt": ""
+					},
+					"link": {
+						"type": "url",
+						"target": "https://example.com/garden"
+					}
+				},
+				{
+					"id": "c",
+					"day": "Midday",
+					"time": "11:45",
+					"title": "Lunch",
+					"details": "",
+					"place": "",
+					"image": {
+						"assetId": "@media:preschool-lunch",
+						"alt": ""
+					}
+				},
+				{
+					"id": "d",
+					"day": "Afternoon",
+					"time": "Late afternoon",
+					"title": "Stories",
+					"details": "An item with no picture and its time in words.",
+					"place": "Reading corner"
+				},
+				{
+					"id": "e",
+					"day": "Afternoon",
+					"time": "17:00",
+					"title": "Home time",
+					"details": "A few words about the day.",
+					"place": "Entrance hall"
+				}
+			]
+		},
+		"variants": {
+			"tone": "opening",
+			"layout": "book"
+		},
+		"overrides": {
+			"photoFrame": {
+				"base": {
+					"aspectRatio": "1 / 1"
+				}
+			}
+		}
 	}
 }

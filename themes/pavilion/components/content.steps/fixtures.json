@@ -310,5 +310,158 @@
 				"target": "https://example.com/volunteer"
 			}
 		}
+	},
+	"large-words": {
+		"props": {
+			"eyebrow": "",
+			"heading": "When you arrive",
+			"lead": "Four moments, and none of them is compulsory.",
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "smile",
+					"title": "Say hello",
+					"description": "A welcomer at the door will greet you and answer any questions."
+				},
+				{
+					"id": "item-2",
+					"icon": "armchair",
+					"title": "Find a seat",
+					"description": "Sit wherever you like."
+				},
+				{
+					"id": "item-3",
+					"icon": "users",
+					"title": "Take part as much or as little as you wish",
+					"description": "Listening is fine."
+				},
+				{
+					"id": "item-4",
+					"icon": "coffee",
+					"title": "Stay for tea",
+					"description": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "words"
+		}
+	},
+	"split-heading-narrow": {
+		"props": {
+			"heading": "Neighbourhood volunteering responsibilities",
+			"eyebrow": "How to take part"
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
+	},
+	"split-heading-wide": {
+		"props": {
+			"heading": "Neighbourhood volunteering responsibilities",
+			"eyebrow": "How to take part"
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"actionLabel": "Come along",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/join"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"rowGap": "96px",
+					"var:stepRise": 40
+				}
+			},
+			"step": {
+				"base": {
+					"paddingBlock": "40px",
+					"paddingInline": "56px"
+				}
+			},
+			"stepCopy": {
+				"base": {
+					"rowGap": "36px"
+				}
+			}
+		}
+	},
+	"every-control-split": {
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"rowGap": "96px",
+					"var:stepRise": 40
+				}
+			},
+			"step": {
+				"base": {
+					"paddingBlock": "40px",
+					"paddingInline": "56px"
+				}
+			},
+			"stepCopy": {
+				"base": {
+					"rowGap": "36px"
+				}
+			}
+		}
+	},
+	"every-control-words": {
+		"variants": {
+			"layout": "words"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"rowGap": "96px",
+					"var:stepRise": 40
+				}
+			},
+			"step": {
+				"base": {
+					"paddingBlock": "40px",
+					"paddingInline": "56px"
+				}
+			},
+			"stepCopy": {
+				"base": {
+					"rowGap": "36px"
+				}
+			}
+		}
+	},
+	"steepest-rise": {
+		"overrides": {
+			"container": {
+				"base": {
+					"var:stepRise": 150
+				}
+			}
+		}
 	}
 }

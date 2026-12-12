@@ -312,5 +312,14 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"every-control": {
+		"overrides": {
+			"summary": {
+				"base": {
+					"minHeight": "7rem"
+				}
+			}
+		}
 	}
 }

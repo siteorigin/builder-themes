@@ -71,6 +71,8 @@
 		const columnOf = (item) => (all.some((c) => c.key === item.column) ? item.column : '1');
 		return all.map((c) => ({ ...c, items: items.filter((item) => columnOf(item) === c.key) })).filter((c) => c.items.length);
 	});
+	/** The contact details beside the name, with columns of links after them: the composition the footer's splits divide. */
+	const besideContact = $derived(!oneRow && has(contact) && columns.length > 1);
 	const logoShown = $derived(!!showLogo && !!logo?.src);
 	// The contact rows in runs, in their order: labelled rows are a description list (each label, then what it labels),
 	// and rows with no label a plain list, so a detail is never read as belonging to the label above it.
@@ -93,20 +95,22 @@
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__columns', columns.length < 2 && 'footer__columns--few', so_o?.columns]}>
-			<div class="footer__lead">
-				<div class="footer__identity">
-					{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
-					<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
+			<div class={['footer__lead', besideContact && so_o?.contactLead]}>
+				<div class={['footer__who', so_o?.identity]}>
+					<div class="footer__identity">
+						{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
+						<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
+					</div>
+					{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
 				</div>
-				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
 				{#if has(contact) && !oneRow}
-					<div class="footer__contact-panel">
+					<div class={['footer__contact-panel', so_o?.contactPanel]}>
 						{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
 						{#each runs as run (run.id)}
 							{#if run.labelled}
 								<dl class="footer__contact footer__contact--facts">
 									{#each run.items as item (item.id)}
-										<div class="footer__contact-row">
+										<div class={['footer__contact-row', so_o?.contactRow]}>
 											<dt data-so-text={so_text?.('contact.term', item.id)} class="footer__term">{item.term}</dt>
 											<dd class="footer__detail">{@render contactLink(item)}</dd>
 										</div>
@@ -115,7 +119,7 @@
 							{:else}
 								<ul class="footer__contact">
 									{#each run.items as item (item.id)}
-										<li class="footer__contact-row">{@render contactLink(item)}</li>
+										<li class={['footer__contact-row', so_o?.contactRow]}>{@render contactLink(item)}</li>
 									{/each}
 								</ul>
 							{/if}
@@ -124,7 +128,7 @@
 				{/if}
 			</div>
 			{#if columns.length}
-				<div class={['footer__nav', `footer__nav--${columns.length}`]}>
+				<div class={['footer__nav', `footer__nav--${columns.length}`, columns.length > 1 && so_o?.nav]}>
 					{#each columns as column (column.key)}
 						<nav class="footer__column" aria-label={has(column.heading) ? column.heading : column.name}>
 							{#if has(column.heading) && !oneRow}
@@ -189,6 +193,8 @@
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -217,16 +223,27 @@
 
 	/* The Columns part: the lead (identity and contact) first, then the navigation. A column on a phone. */
 	.footer__columns {
+		--footer-brand-split: 9;
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xl);
+		gap: var(--so-space-xl);
 	}
 	.footer__lead {
+		--footer-identity-split: 4;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
 		gap: var(--so-space-sm);
 		min-width: 0;
+	}
+	/* The name and the line under it. */
+	.footer__who {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-sm);
+		min-width: 0;
+		max-width: 100%;
 	}
 	.footer__identity {
 		display: flex;
@@ -324,10 +341,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--so-color-accent);
-	}
-	:where(.footer--tone-light) .footer__heading {
-		color: var(--so-color-brand);
+		color: inherit;
 	}
 	:where(.footer__column) > .footer__heading {
 		margin-block-end: var(--so-space-xs);
@@ -337,6 +351,14 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
+	}
+	/* On a phone the page lists stand two side by side. */
+	@media (min-width: 360px) and (max-width: 767.98px) {
+		.footer__nav {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--so-space-lg) var(--so-space-md);
+		}
 	}
 	.footer__list {
 		display: flex;
@@ -495,6 +517,96 @@
 		:where(.footer--layout-minimal) .footer__lead,
 		:where(.footer--layout-minimal) .footer__nav {
 			grid-column: auto;
+		}
+	}
+
+	/*
+	 * The footer leads with who and where: the name set large at the start and the contact facts joined beside it in one
+	 * panel, a cell each; the page links follow in their own row.
+	 */
+	.footer:where(.footer--layout-default) {
+		padding-block-end: var(--so-space-xl);
+	}
+	:where(.footer--layout-default) .footer__name {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		overflow-wrap: anywhere;
+	}
+	:where(.footer--layout-default) .footer__tagline {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	@media (min-width: 768px) {
+		:where(.footer--layout-default) .footer__contact--facts {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 1px;
+			overflow: hidden;
+			border: 0;
+			border-radius: var(--so-radius-board, var(--so-radius-lg));
+		}
+		.footer__contact--facts:where(.footer--layout-default *):where(:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.footer--layout-default .footer__contact--facts) > .footer__contact-row {
+			display: block;
+			padding: var(--so-space-lg);
+			border: 0;
+			background: color-mix(in srgb, currentColor 11%, transparent);
+		}
+		:where(.footer--layout-default .footer__contact--facts:not(:has(> :nth-child(3):last-child))) > .footer__contact-row:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
+		:where(.footer--layout-default .footer__contact--facts) .footer__term {
+			padding: 0;
+		}
+		:where(.footer--layout-default .footer__contact--facts) :global(.footer__link) {
+			font-size: var(--so-text-lead-size);
+			overflow-wrap: anywhere;
+		}
+	}
+	@media (min-width: 1024px) {
+		.footer:where(.footer--layout-default) {
+			padding-block: var(--so-space-3xl) var(--so-space-lg);
+		}
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few)) .footer__lead:where(:has(> .footer__contact-panel)) {
+			flex-direction: row;
+			column-gap: var(--so-grid-gutter);
+			grid-column: 1 / span var(--footer-brand-split);
+		}
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few) .footer__lead:has(> .footer__contact-panel)) > .footer__who {
+			/* The hair keeps a share that is whole pixels from rounding down to just under them. */
+			flex: 0 0 calc((100% - var(--so-grid-gutter)) * var(--footer-identity-split) / 12 + 0.005px);
+		}
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few) .footer__lead) > .footer__contact-panel {
+			flex: 1 1 0;
+			min-width: 0;
+			margin-block-start: 0;
+		}
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few) .footer__contact--facts) > .footer__contact-row {
+			padding: var(--so-space-md);
+		}
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few) .footer__contact--facts) :global(.footer__link) {
+			font-size: var(--so-text-body-size);
+		}
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few) .footer__lead:has(> .footer__contact-panel)) + .footer__nav {
+			grid-column: calc(var(--footer-brand-split) + 1) / -1;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-md);
+		}
+	}
+	/* A small desktop: the name and the contact panel take the whole row and the page links the next one, so the cells stay
+	   wide enough for an email address and a list for its longest page name. */
+	@media (min-width: 1024px) and (max-width: 1279.98px) {
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few)) .footer__lead:where(:has(> .footer__contact-panel)) {
+			grid-column: 1 / -1;
+		}
+		:where(.footer--layout-default .footer__columns:not(.footer__columns--few) .footer__lead:has(> .footer__contact-panel)) + .footer__nav {
+			grid-column: 1 / -1;
+			grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
 		}
 	}
 </style>

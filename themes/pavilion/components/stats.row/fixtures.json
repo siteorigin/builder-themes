@@ -512,5 +512,45 @@
 				}
 			]
 		}
+	},
+	"every-control": {
+		"props": {
+			"lead": "A sentence that introduces the figures and says what they describe.",
+			"items": [
+				{
+					"id": "item-1",
+					"value": "1,250",
+					"unit": "units",
+					"label": "A figure with a unit after it",
+					"context": "A line on when or how it was measured"
+				},
+				{
+					"id": "item-2",
+					"value": "48",
+					"unit": "hours",
+					"label": "A figure in hours",
+					"context": "A line on when or how it was measured"
+				},
+				{
+					"id": "item-3",
+					"value": "4.5",
+					"unit": "%",
+					"label": "A figure in per cent",
+					"context": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"paddingInline": "3.5rem",
+					"minHeight": "16rem",
+					"rowGap": "2rem"
+				}
+			}
+		}
 	}
 }

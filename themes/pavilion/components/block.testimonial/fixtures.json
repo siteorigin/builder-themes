@@ -22,5 +22,29 @@
 			"role": "",
 			"disclosure": ""
 		}
+	},
+	"every-control": {
+		"overrides": {
+			"portrait": {
+				"base": {
+					"width": "128px",
+					"aspectRatio": "3 / 4"
+				}
+			}
+		},
+		"props": {
+			"portrait": {
+				"assetId": "@media:conference-speaker-elena",
+				"alt": "Elena Voss"
+			}
+		}
+	},
+	"portrait": {
+		"props": {
+			"portrait": {
+				"assetId": "@media:conference-speaker-elena",
+				"alt": "Elena Voss"
+			}
+		}
 	}
 }

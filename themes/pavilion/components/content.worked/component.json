@@ -1,0 +1,549 @@
+{
+	"componentId": "content.worked",
+	"contractVersion": 1,
+	"name": "Worked problem",
+	"description": "One question worked step by step down a page of squared paper: each line of the working written large, with what happens at that point beside it. For tutors, classes and courses, and anyone who explains how a thing is done. No picture.",
+	"category": "content",
+	"tags": [
+		"steps",
+		"how it works",
+		"tutor",
+		"teacher",
+		"lessons",
+		"maths",
+		"exercise",
+		"method",
+		"learning"
+	],
+	"icon": "pencil",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": "How a lesson goes",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "One question, worked through together",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Every lesson moves the same way: from what is secure to a question the learner can do alone.",
+			"multiline": true,
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"steps": {
+			"type": "list",
+			"label": "Steps",
+			"itemLabel": "Step",
+			"fields": {
+				"working": {
+					"type": "string",
+					"label": "Working",
+					"default": "",
+					"description": "The line as it would be written down, shown large. A fraction typed 3/4 is set as one. Put a number in square brackets to draw it in a box, [ ] for an empty box, and stars round anything to highlight it, such as *15*."
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Step title",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "Description",
+					"default": "A sentence on what happens at this step.",
+					"multiline": true,
+					"sampleDefault": true
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"working": "3/4 of 20",
+					"title": "Start with what is secure",
+					"description": "What does the 4 tell you? Four equal parts. The learner has that already, so the lesson begins there."
+				},
+				{
+					"id": "item-2",
+					"working": "[5] [5] [5] [5]",
+					"title": "Draw it before working it out",
+					"description": "Twenty shared into four boxes. Now the question can be seen, not only read."
+				},
+				{
+					"id": "item-3",
+					"working": "*[5] [5] [5]* [5]",
+					"title": "Say it back",
+					"description": "The learner shades three of the boxes and says why, in their own words."
+				},
+				{
+					"id": "item-4",
+					"working": "2/3 of 18 = [ ]",
+					"title": "Try one alone",
+					"description": "The same idea with new numbers and no help."
+				}
+			],
+			"max": 8,
+			"min": 1,
+			"titleField": "title",
+			"sampleDefault": true
+		},
+		"numbered": {
+			"type": "boolean",
+			"label": "Number the steps",
+			"default": true,
+			"description": "Turn this off when the lines are examples rather than steps to follow in order."
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Action label",
+			"default": "",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Action link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"steps.working",
+		"steps.title",
+		"steps.description",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "opening",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "headline",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "eyebrow",
+													"tag": "p",
+													"text": {
+														"$prop": "eyebrow"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "heading",
+													"tag": {
+														"$prop": "headingLevel"
+													},
+													"text": {
+														"$prop": "heading"
+													},
+													"when": {
+														"$prop": "heading"
+													}
+												}
+											]
+										},
+										{
+											"kind": "element",
+											"id": "aside",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "lead",
+													"tag": "p",
+													"text": {
+														"$prop": "lead"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "action",
+													"link": {
+														"$prop": "actionLink"
+													},
+													"label": {
+														"$prop": "actionLabel"
+													},
+													"appearance": "primary",
+													"when": {
+														"$prop": "actionLabel"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "md-steps",
+							"tag": "ol",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-step",
+									"list": "steps",
+									"children": [
+										{
+											"kind": "element",
+											"id": "step",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "working",
+													"tag": "p",
+													"text": {
+														"$item": "working"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "stepTitle",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "stepText",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													}
+												}
+											]
+										}
+									]
+								}
+							],
+							"when": {
+								"$prop": "numbered"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "md-lines",
+							"tag": "ul",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-line-step",
+									"list": "steps",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-line-step-item",
+											"tag": "li",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-line-working",
+													"tag": "p",
+													"text": {
+														"$item": "working"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "md-line-stepTitle",
+													"tag": "h3",
+													"text": {
+														"$item": "title"
+													},
+													"itemHeading": true
+												},
+												{
+													"kind": "text",
+													"id": "md-line-stepText",
+													"tag": "p",
+													"text": {
+														"$item": "description"
+													}
+												}
+											]
+										}
+									]
+								}
+							],
+							"unless": {
+								"$prop": "numbered"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"workingShare": {
+					"css": "--worked-working-share",
+					"kind": "number",
+					"label": "Working width (%)",
+					"description": "How much of each step’s row the working takes beside its explanation, from tablet up.",
+					"min": 50,
+					"max": 70,
+					"step": 5,
+					"default": 60,
+					"presets": [
+						{
+							"value": 50,
+							"label": "Equal"
+						},
+						{
+							"value": 60,
+							"label": "Original working width"
+						},
+						{
+							"value": 70,
+							"label": "Wide working"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"maxWidth",
+				"gap"
+			]
+		},
+		"opening": {
+			"nodeId": "opening",
+			"label": "Heading and text",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--worked-heading-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the text, from tablet up; the text takes the rest.",
+					"min": 6,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"headline": {
+			"nodeId": "headline",
+			"label": "Heading column",
+			"styleControls": []
+		},
+		"aside": {
+			"nodeId": "aside",
+			"label": "Text column",
+			"styleControls": []
+		},
+		"step": {
+			"nodeId": "step",
+			"label": "Step",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"list": "steps"
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"working": {
+			"nodeId": "working",
+			"label": "Working",
+			"styleControls": [
+				"color"
+			],
+			"list": "steps"
+		},
+		"stepTitle": {
+			"nodeId": "stepTitle",
+			"label": "Step title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "steps"
+		},
+		"stepText": {
+			"nodeId": "stepText",
+			"label": "Step description",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "steps"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Action",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and text",
+			"part": "opening",
+			"variable": "headingShare",
+			"between": [
+				"headline",
+				"aside"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "White paper"
+				},
+				"muted": {
+					"label": "Soft background"
+				}
+			}
+		}
+	},
+	"examples": []
+}
