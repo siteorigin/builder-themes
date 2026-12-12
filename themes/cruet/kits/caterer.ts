@@ -128,8 +128,8 @@ export const CATERER_KIT: SiteKit = siteKit(
     variation: 'garden-party',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: catering for weddings, office lunches and celebrations.' }, (b) => [
-        // 1. Lunch on one long linen cloth, seen from above: hands and platters reach in from the far side, and who we cook
-        //    for, the way to ask and the three sample menus stand on the bare linen in front of them.
+        // 1. The whole table, seen from above: dishes come in from every edge, and who we cook for, the way to ask and the
+        //    three sample menus stand on the bare cloth in the middle.
         b.place('hero.split', {
           eyebrow: '',
           heading: 'Catering for weddings and working lunches',
@@ -147,8 +147,8 @@ export const CATERER_KIT: SiteKit = siteKit(
             { label: 'A standing reception', link: pageLink('menus') }
           ],
           facts: [],
-          image: sampleImage('linen-table', 'Hands passing a platter of roasted vegetables across a linen-covered table, with salad, bread and white flowers')
-        }, { variant: { layout: 'tablecloth' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }),
+          image: sampleImage('feast-table', 'A table laid from edge to edge with roast vegetables, sliced lamb, peas, tomatoes and a plum tart, seen from above, two guests reaching in')
+        }, { variant: { tone: 'inverse', layout: 'banquet' } }),
         // 2. Event types, compared: guests, service and notice in aligned columns, each name linking to its own page.
         b.place('services.compare', {
           eyebrow: 'Events we cater',

@@ -449,6 +449,30 @@
 							"label": "Wide copy"
 						}
 					]
+				},
+				"tableEdge": {
+					"css": "--hero-table-edge",
+					"kind": "number",
+					"label": "Room for the table",
+					"description": "How much of the opening's height is kept clear of words at the top and at the foot, in hundredths, in the Laid table layout, so they stay on the bare middle of the picture.",
+					"min": 10,
+					"max": 30,
+					"step": 1,
+					"default": 20,
+					"presets": [
+						{
+							"value": 14,
+							"label": "Less"
+						},
+						{
+							"value": 20,
+							"label": "Original"
+						},
+						{
+							"value": 26,
+							"label": "More"
+						}
+					]
 				}
 			}
 		},
@@ -680,6 +704,9 @@
 				},
 				"menu": {
 					"label": "Framed menu page beside the picture"
+				},
+				"banquet": {
+					"label": "Laid table (words on the bare middle of the picture)"
 				}
 			}
 		}

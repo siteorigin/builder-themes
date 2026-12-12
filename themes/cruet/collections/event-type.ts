@@ -74,7 +74,7 @@ export const EVENT_TYPES_LAYOUT = collectionLayout(
   {
     id: 'event-types',
     name: 'Event types index',
-    description: 'Every type of event as its picture in the shape of what is served, with its name and usual size: two to a row on a phone, four across on a wide screen.',
+    description: 'Every type of event as its picture in the shape of what is served, with its name and usual size: two to a row, large on a wide screen.',
     tags: ['event', 'catering', 'index', 'archive'],
     target: 'archive',
     kind: 'structured'
@@ -89,14 +89,14 @@ export const EVENT_TYPES_LAYOUT = collectionLayout(
     }, [
       b.el('stand', 'div', { name: 'Piece', collapseEmpty: true, styles: { base: { customCss: 'grid-row: 1; align-self: center' } } }, [servingPiece(b, '$item')]),
       b.el('words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.2xs'), customCss: 'grid-row: 2' } } }, [
-        b.text('name', 'h2', { $item: 'title' }, { name: 'Name', styles: { base: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' }, 'base:groupHover': { textDecorationLine: 'underline' } } }),
-        b.text('size', 'p', { $item: 'field.guests' }, { name: 'Usual size', when: { $item: 'field.guests' }, styles: { color: tok('color.muted') } })
+        b.text('name', 'h2', { $item: 'title' }, { name: 'Name', styles: { base: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' }, phone: { textStyle: tok('text.h3') }, 'base:groupHover': { textDecorationLine: 'underline' } } }),
+        b.text('size', 'p', { $item: 'field.guests' }, { name: 'Usual size', when: { $item: 'field.guests' }, styles: { base: { textStyle: tok('text.lead'), color: tok('color.muted') }, phone: { textStyle: tok('text.body') } } })
       ])
     ]);
     return [
       b.el('section', 'section', { name: 'Event types', styles: { base: { paddingBlock: 'var(--so-space-2xl) var(--so-space-section)', paddingInline: tok('container.gutter') } } }, [
         b.el('entries', 'div', { name: 'Pieces', styles: {
-          base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', columnGap: tok('space.xl'), rowGap: tok('space.2xl'), customCss: 'display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))' },
+          base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', columnGap: tok('space.3xl'), rowGap: tok('space.3xl'), customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))' },
           tablet: { columnGap: tok('space.xl'), rowGap: tok('space.2xl'), customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))' },
           phone: { columnGap: tok('space.md'), rowGap: tok('space.xl'), customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))' }
         } }, [archiveLoop(b, 'entries-loop', 'Event types on this page', [entry])])

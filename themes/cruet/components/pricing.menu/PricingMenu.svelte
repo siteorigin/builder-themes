@@ -1179,7 +1179,7 @@
 	@media (min-width: 640px) {
 		:where(.menu--layout-cabinet) {
 			--card-count: 3;
-			--card-space: var(--so-space-md);
+			--card-space: var(--so-space-lg);
 		}
 	}
 	@media (min-width: 1024px) {

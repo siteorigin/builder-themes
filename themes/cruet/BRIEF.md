@@ -92,7 +92,8 @@ owner has not supplied.
   menus, so the header never offers the same page twice.
 - **hero**: `hero.split` sets the copy beside a picture; its `masthead` layout is a restaurant's front page, the display
   heading stacked against a tall dish with the dish's name and price under it, and its `serving` layout runs a tall
-  picture to the window's edge with the links as large menu lines beside the words. Its `tablecloth` layout sets the words on
+  picture to the window's edge with the links as large menu lines beside the words. Its `banquet` layout lays one table across the
+  whole opening, seen from above, dishes coming in from every edge and the words on the bare cloth in the middle. Its `tablecloth` layout sets the words on
   the bare part of one wide picture that fades into the page's ground (Gather Catering's lunch on linen). `hero.screenshot` is a wide picture under
   a centred masthead, or above its words with the `picture-first` layout; `hero.centered` is the name and the day's offer
   between rules. The first two take `facts`, which draw the service strip and move the actions into it. Without a

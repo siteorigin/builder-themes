@@ -957,5 +957,153 @@
 				}
 			}
 		}
+	},
+	"banquet": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Catering for weddings and working lunches",
+			"lead": "From 8 guests to 300.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"note": "Three menus to start from",
+			"links": [
+				{
+					"id": "l1",
+					"label": "A summer garden table",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "A working lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "l3",
+					"label": "A standing reception",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:feast-table",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "banquet",
+			"tone": "inverse"
+		}
+	},
+	"banquet-long-more-table": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Wholegrain sourdough, marmalades and Wednesday’s farmers’ market",
+			"lead": "From 8 guests to 300.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"note": "Three menus to start from",
+			"links": [
+				{
+					"id": "l1",
+					"label": "A summer garden table",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "A working lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "l3",
+					"label": "A standing reception",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:feast-table",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "banquet",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:tableEdge": 26
+				}
+			}
+		}
+	},
+	"banquet-no-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Catering for weddings and working lunches",
+			"lead": "From 8 guests to 300.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"note": "Three menus to start from",
+			"links": [
+				{
+					"id": "l1",
+					"label": "A summer garden table",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "A working lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "l3",
+					"label": "A standing reception",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "banquet",
+			"tone": "inverse"
+		}
 	}
 }

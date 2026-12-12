@@ -7,6 +7,8 @@
 	 *
 	 * - The `masthead` layout sets the heading at display size, stacked beside a picture that fills the other side of the
 	 *   opening to its full height. The other layouts set it a size down over the double rule, beside a 3:2 picture.
+	 * - The `banquet` layout lays the picture across the whole opening, a table seen from above with food round its edges,
+	 *   and sets the words on the bare cloth in the middle of it.
 	 * - The `tablecloth` layout sets the words on the bare part of one wide picture, such as a table seen from above: the
 	 *   picture runs to the window's edge at the end and fades into the page's ground under the words, so they always
 	 *   stand on the ground's own colour whatever the picture is.
@@ -64,7 +66,7 @@
 	const wordedPrice = $derived(has(dishPrice) && (String(dishPrice).trim().length > 12 || !/\p{N}/u.test(String(dishPrice))));
 	const worded = $derived(headed || has(lead) || (actioned && !stripped) || has(note) || has(serviceLinks));
 	/** The picture comes before the copy: beside it at the start, above it on a phone. */
-	const pictureFirst = $derived(['media-start', 'serving', 'tablecloth', 'menu'].includes(variant_layout));
+	const pictureFirst = $derived(['media-start', 'serving', 'tablecloth', 'banquet', 'menu'].includes(variant_layout));
 	/** The letters in the heading's longest word, so the menu page can set it whole inside its frame. A script written
 	 *  without spaces breaks anywhere, so the count stops at 18. */
 	const longest = $derived(Math.min(18, Math.max(10, ...String(heading ?? '').split(/[\s-]+/).map((word) => word.length))));
@@ -88,7 +90,7 @@
 {#snippet picture()}
 	{#if pictured}
 		<figure class={['hero__figure', so_o?.figure]}>
-			<SoImage {image} eager={so_eager} sizes="100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+			<SoImage {image} eager={so_eager} sizes={variant_layout === 'banquet' ? 'max(100vw, 178vh)' : '100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
 		</figure>
 	{/if}
 {/snippet}
@@ -223,6 +225,7 @@
 	 */
 	.hero__container {
 		--hero-split: 5;
+		--hero-table-edge: 20;
 		display: grid;
 		row-gap: var(--so-space-lg);
 		width: 100%;
@@ -912,6 +915,122 @@
 	}
 
 	/*
+	 * The banquet layout: the whole opening is one laid table seen from above, dishes coming in from every edge, and the
+	 * words stand on the bare cloth in the middle of it. The opening takes the picture's own shape, so the cloth grows
+	 * with the window; on a phone the picture is as tall as the opening, so dishes lie above the words and below them.
+	 */
+	.hero:where(.hero--layout-banquet.hero--picture) {
+		position: relative;
+		padding-block: 0;
+		overflow: clip;
+	}
+	:where(.hero--layout-banquet.hero--picture) .hero__container {
+		--banquet-height: clamp(37rem, 100svh - 5.2rem, 50rem);
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		min-block-size: var(--banquet-height);
+		padding-block: calc(var(--banquet-height) * var(--hero-table-edge) / 100) calc(var(--banquet-height) * var(--hero-table-edge) / 100 + var(--so-space-md));
+	}
+	:where(.hero--layout-banquet.hero--picture) .hero__figure {
+		position: absolute;
+		inset-block: 0;
+		inset-inline-start: 50%;
+		inline-size: 100vw;
+		margin: 0;
+		margin-inline-start: -50vw;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		aspect-ratio: auto;
+	}
+	:where(.hero--layout-banquet .hero__figure) :global(.hero__media) {
+		border-radius: 0;
+		outline: 0;
+	}
+	:where(.hero--layout-banquet.hero--picture) .hero__content {
+		position: relative;
+		container-type: inline-size;
+		align-items: center;
+		inline-size: 100%;
+		max-inline-size: 40rem;
+		margin-inline: auto;
+		padding-inline: 0;
+		text-align: center;
+	}
+	:where(.hero--layout-banquet) .hero__heading {
+		max-width: none;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+	}
+	:where(.hero--layout-banquet) .hero__heading::after {
+		content: none;
+	}
+	:where(.hero--layout-banquet.hero--picture) .hero__lead {
+		max-inline-size: 26em;
+		margin-block-start: var(--so-space-md);
+		color: inherit;
+		text-wrap: balance;
+	}
+	:where(.hero--layout-banquet.hero--picture) .hero__actions {
+		align-self: center;
+		flex-flow: row wrap;
+		justify-content: center;
+		margin-block-start: var(--so-space-md);
+	}
+	:where(.hero--layout-banquet.hero--picture .hero__actions) :global(.hero__action) {
+		inline-size: auto;
+	}
+	:where(.hero--layout-banquet.hero--picture) .hero__service {
+		max-inline-size: none;
+		margin-block-start: var(--so-space-md);
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	/* The ways into the menus, in the menus' own type, one after another on the cloth. */
+	:where(.hero--layout-banquet.hero--picture) .hero__links {
+		display: flex;
+		flex-flow: row wrap;
+		justify-content: center;
+		gap: 0 var(--so-space-md);
+	}
+	:where(.hero--layout-banquet.hero--picture .hero__links) :global(.hero__link) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
+		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
+		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
+		color: inherit;
+	}
+	@media (min-width: 1024px) {
+		:where(.hero--layout-banquet.hero--picture) .hero__container {
+			--banquet-height: min(56.25vw, max(40rem, 100svh - 5.2rem, 44vw));
+		}
+		:where(.hero--layout-banquet.hero--picture) .hero__content {
+			max-inline-size: 56vw;
+		}
+		/* Two lines of an ordinary heading, so the cloth has room for what follows it. */
+		:where(.hero--layout-banquet.hero--picture) .hero__heading {
+			font-size: min(var(--so-text-display-size), 10.35cqi);
+		}
+		/* On one line, so each is underlined rather than followed by an arrow. */
+		:where(.hero--layout-banquet.hero--picture .hero__links) :global(.hero__link) {
+			text-decoration: underline dotted 1px;
+			text-underline-offset: 0.3em;
+		}
+		:where(.hero--layout-banquet.hero--picture .hero__links) :global(.hero__link)::after {
+			content: none;
+		}
+	}
+
+	/*
 	 * The menu layout: the dish and the page of the menu it is on. The picture runs from the header down to the strip and
 	 * on to the window's edge; the page beside it has a keyline inside its edge, the heading centred over the double rule
 	 * and the dish under it, its price as large as a heading.
@@ -1013,7 +1132,7 @@
 	@media (min-width: 1024px) {
 		.hero__container:where(.hero--layout-menu.hero--picture *) {
 			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
-			min-block-size: clamp(30rem, 100svh - 10.2rem, 40rem);
+			min-block-size: clamp(30rem, 100svh - 11.4rem, 40rem);
 			padding-block-end: 0;
 		}
 		:where(.hero--layout-menu.hero--picture) .hero__content {
