@@ -284,6 +284,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
     description:
       'For contract engineering and manufacturing firms selling to other businesses: leads with a capability-led hero and a capabilities index, with capabilities, example projects and technical resources (with optional downloads) as collections, the sectors served, About and a quotation request form.',
     siteTypes: ['business'],
+    variation: 'charcoal',
     tags: ['engineering', 'manufacturing', 'machine shop', 'cnc machining', 'fabrication', 'sheet metal', 'contract manufacturing', 'industrial', 'b2b'],
     siteDescription: DESCRIPTION,
     pages: [
@@ -313,21 +314,21 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
         return [
           b.place('hero.split', {
             eyebrow: 'Contract machining and fabrication',
-            heading: 'Machined and fabricated parts, made to your drawings',
+            heading: 'Parts made to your drawings',
             lead: 'We machine, fabricate, assemble and inspect parts for equipment builders, in metal and engineering plastics.',
             primaryLabel: 'Request a quotation',
             primaryLink: pageLink('quote'),
             secondaryLabel: 'See our capabilities',
             secondaryLink: collectionLink('capabilities'),
-            factsHeading: 'What we work with',
-            // Facts the owner can edit: material families and process types, and the files a quotation starts from.
+            image: sampleImage('turned-parts'),
+            factsHeading: '',
+            // Facts the owner can edit: what the shop runs, what it runs it in, and what a quotation starts from.
             facts: [
-              { label: 'We quote from', value: 'A PDF drawing and the quantity, with a STEP model or DXF where you have one' },
-              { label: 'Material families', value: 'Aluminum, carbon and stainless steel, engineering plastics' },
-              { label: 'Processes', value: 'CNC milling and turning, laser cutting, brake forming, welding' },
-              { label: 'Order pattern', value: 'One-off prototypes through to repeat orders' }
+              { label: 'Processes', value: 'Milling, turning, laser cutting, welding' },
+              { label: 'Materials', value: 'Aluminum, steels, engineering plastics' },
+              { label: 'We quote from', value: 'A PDF drawing and the quantity' }
             ]
-          }, { variant: { tone: 'inverse' } }),
+          }, { variant: { panel: 'ledger', layout: 'column' }, overrides: { media: { base: { objectPosition: '100% 60%' } } } }),
           rows,
           b.place(
             'logos.strip',
@@ -734,6 +735,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
+        ctaStyle: 'secondary',
         links: [
           { label: 'Capabilities', link: collectionLink('capabilities') },
           { label: 'Sectors', link: pageLink('sectors') },

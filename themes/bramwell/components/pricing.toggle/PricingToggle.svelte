@@ -2,7 +2,7 @@
 	/**
 	 * Pricing with a billing switch: the ruled plan rows of Pricing plans, with a square segmented Monthly / Annual
 	 * switch in the heading rail that swaps every price and its billing note at once. The recommended plan sits on the
-	 * navy ground. Without scripts every price shows with its own note and the switch is left out, and a printed page
+	 * dark ground. Without scripts every price shows with its own note and the switch is left out, and a printed page
 	 * shows the period chosen.
 	 *
 	 * The switch is a pair of toggle buttons (aria-pressed) in a named group. The prices of the period not chosen stay
@@ -231,7 +231,7 @@
 		}
 	}
 
-	/* The recommended plan: the navy ground, set a step out so its text keeps the rows' edge. On a navy section it is
+	/* The recommended plan: the dark ground, set a step out so its text keeps the rows' edge. On a dark section it is
 	   white instead, and its buttons take the white ground's colours through so-surface. */
 	.billing__plan:where(.billing__plan--featured:not(.so-surface)) {
 		--so-surface-ink: var(--so-color-on-inverse);
@@ -274,7 +274,7 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 	}
-	/* The badge reads above the name, as a small label: gold on the navy ground, the brand colour on the light ones. */
+	/* The badge reads above the name, as a small label: gold on the dark ground, the brand colour on the light ones. */
 	.billing__badge {
 		order: -1;
 		font-family: var(--so-text-eyebrow-family);

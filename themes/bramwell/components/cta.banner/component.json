@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Call to action",
-	"description": "A closing ask: start-aligned copy, one primary button, a direct line such as a phone or email link, and a line of microcopy saying what happens next. A ruled white panel, the navy band, or the green band that closes a page above a navy footer.",
+	"description": "A closing ask: start-aligned copy, one primary button, a direct line such as a phone or email link, and a line of microcopy saying what happens next. A ruled white panel, the dark band, or the closing band that closes a page above a dark footer.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -426,10 +426,10 @@
 					"label": "Soft band"
 				},
 				"inverse": {
-					"label": "Navy band"
+					"label": "Dark band"
 				},
 				"brand": {
-					"label": "Green band"
+					"label": "Closing band"
 				}
 			}
 		},

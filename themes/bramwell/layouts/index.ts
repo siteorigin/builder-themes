@@ -17,7 +17,7 @@ import { defaultItems, enquiryRail, teamWithPortraits } from '../defaults';
 const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
 
 const muted = { variant: { tone: 'muted' } };
-/** The page's closing ask: the green band, set apart from the navy footer under it. */
+/** The page's closing ask: the closing band, set apart from the dark footer under it. */
 const closingBand = { variant: { tone: 'brand' as const } };
 
 /**

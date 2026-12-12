@@ -2,7 +2,7 @@
 	/**
 	 * Pricing plans: the strong move is ruled plan rows hung from one ink rule beside the heading rail, each row a name,
 	 * description and price in a start column and its inclusions and action in the next, with the one recommended plan
-	 * lifted onto the navy ground (onto white when the section itself is navy). No cards, no resting shadow.
+	 * lifted onto the dark ground (onto white when the section itself is dark). No cards, no resting shadow.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -185,7 +185,7 @@
 		}
 	}
 
-	/* The recommended plan: the navy ground, set a step out so its text keeps the rows' edge. On a navy section it is
+	/* The recommended plan: the dark ground, set a step out so its text keeps the rows' edge. On a dark section it is
 	   white instead, and its buttons take the white ground's colours through so-surface. */
 	.pricing__plan:where(.pricing__plan--featured:not(.so-surface)) {
 		--so-surface-ink: var(--so-color-on-inverse);
@@ -228,7 +228,7 @@
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 	}
-	/* The badge reads above the name, as a small label: gold on the navy ground, the brand colour on the light ones. */
+	/* The badge reads above the name, as a small label: gold on the dark ground, the brand colour on the light ones. */
 	.pricing__badge {
 		order: -1;
 		font-family: var(--so-text-eyebrow-family);

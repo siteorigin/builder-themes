@@ -76,41 +76,23 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
         b.place(
           'hero.split',
           {
-            eyebrow: 'Operations and strategy advisory',
-            heading: 'Operations advice for firms that have outgrown the way they work',
-            lead: 'We help owners and leadership teams look hard at how the business runs, decide what to change, and put the change in place with their own people.',
+            eyebrow: 'For owner-led and mid-sized firms',
+            heading: 'Operations advice for growing businesses',
+            lead: 'When decisions pile up and familiar ways of working stop working, we help your team redesign how the business runs.',
             primaryLabel: 'Discuss your needs',
             primaryLink: pageLink('contact'),
             secondaryLabel: 'See our services',
             secondaryLink: collectionLink('services'),
-            factsHeading: 'At a glance',
+            // The kit opens on a piece of its work: one example engagement, as a record beside its picture.
+            image: sampleImage('production-table'),
+            factsHeading: 'A new quoting process for a regional installer',
             facts: [
-              { label: 'First step', value: 'A short introductory conversation' },
-              { label: 'Works with', value: 'Owners and leadership teams of small and mid-sized firms' },
-              { label: 'Typical work', value: 'A defined engagement, scoped and agreed in writing before it starts' },
-              { label: 'Format', value: 'On site or remote: working sessions, then a written report' }
+              { label: 'The bottleneck', value: 'Each estimator kept a price sheet of their own. Most quotes waited for the owner.' },
+              { label: 'The change', value: 'One shared price sheet. Only the exceptions go to the owner.' },
+              { label: 'Explore the case studies', value: '', link: collectionLink('case-studies') }
             ]
-          }
-        ),
-        // The kit opens on a piece of its work: the example engagement straight under the hero, then the services and
-        // the sectors they serve.
-        b.place(
-          'content.media',
-          {
-            eyebrow: 'An example engagement',
-            heading: 'Rebuilding the quoting process for a regional installer',
-            body: [
-              'Quotes were taking longer than customers expected, and the owner approved most of them himself because he did not trust the numbers. We followed recent enquiries from first contact to sent quote, drew the process as it really ran, and redesigned it with the estimators.',
-              'The new process needed no new software, and it left the people who make the commercial judgments still making them.'
-            ],
-            points: [{ text: 'Shadowing the estimating team on live enquiries' }, { text: 'One set of pricing assumptions, agreed by the team' }, { text: 'Clear rules for which quotes the owner reviews' }],
-            image: sampleImage('workshop-table'),
-            // A way further into the site, not the enquiry: a text link, as engineering's example project has.
-            actionLabel: '',
-            linkLabel: 'Read the case studies',
-            link: collectionLink('case-studies')
           },
-          { variant: { layout: 'media-end', tone: 'muted' } }
+          { variant: { panel: 'ledger', layout: 'media-start' } }
         ),
         connected(
           b,
@@ -132,10 +114,10 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           heading: 'Four steps from first call to handover',
           lead: 'The same shape every time, whatever the problem.',
           steps: [
-            { title: 'Introductory conversation', description: 'We listen to the problem as you see it, ask what has been tried, and agree whether there is a useful engagement to scope.', outcome: 'A view on whether there is work worth scoping' },
-            { title: 'Scope and brief', description: 'A short written brief sets the questions, the people involved, the timetable and what you will receive. You approve it before work starts.', outcome: 'A written brief you approve' },
-            { title: 'Working together', description: 'We work alongside your team, share findings as we go, and check what we hear with the people who described it.', outcome: 'Findings checked with your team as we go' },
-            { title: 'Handover', description: 'We take your leadership team through it in a readout. Further support is agreed separately.', outcome: 'A report, a plan and the working papers' }
+            { title: 'Introductory conversation', description: 'You describe the problem and what has been tried. We say whether there is work worth scoping.' },
+            { title: 'Scope and brief', description: 'A short written brief sets the questions, the timetable and what you will receive. Nothing starts until you approve it.' },
+            { title: 'Working together', description: 'We work alongside your team and check every finding with the people who described it.' },
+            { title: 'Handover', description: 'Your leadership team gets a report, a plan and the working papers, and a readout to go with them.' }
           ],
           actionLabel: 'How an engagement runs',
           actionStyle: 'secondary',
@@ -170,8 +152,8 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           'cta.banner',
           {
             eyebrow: 'Get in touch',
-            heading: 'Tell us what you are dealing with',
-            lead: 'A first conversation costs you an hour and a few notes. We will say plainly whether we are the right people to help.',
+            heading: 'Start with a conversation',
+            lead: 'Tell us where work is getting stuck. We will arrange an hour to talk it through, and say plainly whether we are the right people to help.',
             primaryLabel: 'Discuss your needs',
             primaryLink: pageLink('contact'),
             secondaryLabel: '',
@@ -215,14 +197,14 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             heading: 'Advice from the people who do the work',
             body: [
               '{siteName} began because the founders kept seeing the same pattern in the businesses they worked for: a firm grows, its habits do not change, and the owner ends up as the bottleneck in every decision.',
-              'We keep the practice small so that each engagement is led by one of us, from the first conversation to the final readout. You will not meet a senior adviser at the start and a junior one afterwards.'
+              'We keep the practice small so that each engagement is led by one of us, start to finish.'
             ],
             points: [{ text: 'Each engagement is led by one named adviser' }, { text: 'Scopes, findings and plans written in plain language' }, { text: 'We say when another specialist would serve you better' }],
             image: sampleImage('meeting-room'),
             actionLabel: '',
             linkLabel: ''
           },
-          { variant: { layout: 'media-end' } }
+          { variant: { layout: 'media-end', ratio: 'three-two' }, overrides: { container: { base: { 'var:pictureShare': 8 } } } }
         ),
         b.place(
           'team.grid',
@@ -535,7 +517,8 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           { label: 'About', link: pageLink('about') }
         ],
         ctaLabel: 'Discuss your needs',
-        ctaLink: pageLink('contact')
+        ctaLink: pageLink('contact'),
+        ctaStyle: 'secondary'
       })
     ],
     footer: (b) => [

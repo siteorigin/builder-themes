@@ -2,7 +2,7 @@
 	"componentId": "pricing.compare",
 	"contractVersion": 1,
 	"name": "Pricing comparison",
-	"description": "A ruled comparison table of up to four plans: each plan’s name, price and period over a row for each feature (a check, a dash or a short note), the plans’ actions underneath and a note after it. The recommended plan’s column is set on the navy ground. On a phone the table stacks.",
+	"description": "A ruled comparison table of up to four plans: each plan’s name, price and period over a row for each feature (a check, a dash or a short note), the plans’ actions underneath and a note after it. The recommended plan’s column is set on the dark ground. On a phone the table stacks.",
 	"category": "conversion",
 	"tags": [
 		"pricing",

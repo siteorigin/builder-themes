@@ -110,6 +110,7 @@
 		'so-section',
 		`logos--tone-${variant_tone}`,
 		`logos--layout-${variant_layout}`,
+		items.length === 3 && 'logos--threes',
 		ticker && live && 'logos--live',
 		moving && 'logos--moving',
 		moving && direction === 'end' && 'logos--toward-end',
@@ -314,7 +315,7 @@
 
 	/* On a phone a short list stays short: the index sits beside the name on one line, and the rows are closer. */
 	@media (max-width: 479.98px) {
-		:where(.logos:not(.logos--live)) .logos__item {
+		:where(.logos:not(.logos--live, .logos--layout-wrap)) .logos__item {
 			display: grid;
 			grid-template-columns: 2.25em minmax(0, 1fr);
 			align-items: baseline;
@@ -335,6 +336,20 @@
 		}
 	}
 
+	/* The index is set as a list of names: fewer across than the row, and without numbers, which are the services' and the
+	   steps' own. */
+	:where(.logos--layout-wrap) .logos__item::before {
+		display: none;
+	}
+	@media (min-width: 768px) {
+		:where(.logos--layout-wrap) .logos__row {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.logos--layout-wrap.logos--threes) .logos__row {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
 	@media (min-width: 1024px) {
 		.logos {
 			padding-block: var(--so-space-3xl);
@@ -346,8 +361,8 @@
 			row-gap: var(--so-space-md);
 			align-items: start;
 		}
-		/* The label is a line over the register, not a rail beside it: a short label alone in four columns would leave
-		   the rail empty under it. The items take the whole width, as many across as there are, up to four. */
+		/* The label stands in the rail the other sections' headings stand in, and the names in the wide column beside it,
+		   on the same line as every index and list. A moving row takes the whole width. */
 		.logos__heading {
 			grid-column: 1 / -1;
 			grid-row: 1;
@@ -359,7 +374,14 @@
 		.logos__toggle {
 			grid-column: 1 / -1;
 		}
-		:where(.logos:not(.logos--live)) .logos__row {
+		:where(.logos--layout-wrap) .logos__heading {
+			grid-column: 1 / span round(calc(var(--so-grid-columns) / 3), 1);
+		}
+		:where(.logos--layout-wrap) .logos__viewport:where(:not(:first-child)) {
+			grid-row: 1;
+			grid-column: calc(round(calc(var(--so-grid-columns) / 3), 1) + 1) / -1;
+		}
+		:where(.logos:not(.logos--live, .logos--layout-wrap)) .logos__row {
 			grid-template-columns: repeat(var(--logos-across, 3), minmax(0, 1fr));
 		}
 		/* With no label, the items take the whole width. */

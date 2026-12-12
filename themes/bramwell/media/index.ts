@@ -13,6 +13,10 @@ const photo = (id: string, name: string, alt: string): PackMediaSource => ({ id,
 
 export const BRAMWELL_MEDIA: PackMediaSource[] = [
   photo("meeting-room", "Meeting room", "A calm meeting room with a long oak table, notebooks, a teapot and a window onto a city street"),
+  photo("production-table", "Production table", "Two planners in blue workwear reviewing trays of metal brackets laid out in stages along a factory table"),
+  photo("turned-parts", "Turned parts", "Turned and milled aluminium parts on a granite inspection plate beside a dial indicator, in hard side light"),
+  photo("rack-technician", "Rack technician", "A technician in a blue shirt fitting a patch cable into an orderly network rack"),
+  photo("hill-walk", "Hill walk", "Two people walking together along a pale track across open green hills"),
   photo("workshop-table", "Workshop table", "Colleagues reviewing a printed process diagram on a pale oak table"),
   photo("strategy-desk", "Strategy desk", "A tidy advisory desk with reports, a pen and a cup of tea"),
   photo("ledger-desk", "Ledger desk", "A bookkeeper's desk with a calculator, an open ledger and a lamp"),

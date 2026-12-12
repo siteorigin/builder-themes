@@ -48,5 +48,12 @@ export const BRAMWELL_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'callout-text', use: 'Text in callout boxes', fg: 'color.text', bg: calloutTint, state: 'rest', group: 'text' },
   { id: 'callout-muted', use: 'Muted text in callout boxes', fg: 'color.muted', bg: calloutTint, state: 'rest', group: 'muted' },
   { id: 'callout-brand', use: 'Brand-colored icons and eyebrows in callout boxes', fg: 'color.brand', bg: calloutTint, state: 'rest', group: 'brand-text', fixable: false },
-  { id: 'callout-focus', use: 'Keyboard focus outline in callout boxes', fg: 'color.focus', bg: calloutTint, state: 'rest', group: 'focus', fixable: false, min: 3 }
+  { id: 'callout-focus', use: 'Keyboard focus outline in callout boxes', fg: 'color.focus', bg: calloutTint, state: 'rest', group: 'focus', fixable: false, min: 3 },
+  // The evidence field, the field on a dark opening, and the second of two doors: their text.
+  { id: 'field-text', use: 'Text on the evidence field', fg: 'color.on-field', bg: 'color.field', state: 'rest', group: 'field' },
+  { id: 'field-mark', use: 'Numbers on the evidence field', fg: 'color.field-mark', bg: 'color.field', state: 'rest', group: 'field-mark', fixable: false },
+  { id: 'plate-text', use: 'Text on the field of a dark opening', fg: 'color.on-plate', bg: 'color.plate', state: 'rest', group: 'plate' },
+  { id: 'close-text', use: 'Text on the closing band', fg: 'color.on-close', bg: 'color.close', state: 'rest', group: 'close' },
+  { id: 'intro-text', use: 'Text in a page introduction', fg: 'color.on-intro', bg: 'color.intro', state: 'rest', group: 'intro' },
+  { id: 'door-text', use: 'Text on the second route', fg: 'color.on-door', bg: 'color.door', state: 'rest', group: 'door' }
 ];

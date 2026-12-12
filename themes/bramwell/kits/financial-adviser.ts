@@ -50,25 +50,23 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
     description:
       'For financial advisers and planning practices: leads with a planning proposition and the situations clients come with, with services as a collection, how the engagement works, the planners, plain-language guides and a form to arrange an introduction.',
     siteTypes: ['business'],
+    variation: 'evergreen',
     tags: ['financial adviser', 'financial advisor', 'financial planner', 'financial planning', 'retirement planning', 'ifa', 'money guides', 'professional services'],
     siteDescription: '{siteName} is a financial planning practice for individuals, families and owner-managed businesses. General information, not personal advice.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: financial planning for retirement, family changes and owner-managed businesses, explained in plain words.' }, (b) => {
         const hero = b.place('hero.split', {
           eyebrow: 'Financial planning and advice',
-          heading: 'Financial planning for the big decisions in family, work and retirement',
-          lead: '{siteName} helps people and owner-managed businesses understand where they stand, weigh their options and make a plan they can keep to.',
+          heading: 'Financial planning for life’s big decisions',
+          lead: 'Retirement, family changes and the business you own: where you stand, what your options are, and a plan you can keep to.',
           primaryLabel: 'Arrange an introduction',
           primaryLink: pageLink('contact'),
           secondaryLabel: 'How we help',
           secondaryLink: pageLink('how-we-help'),
-          image: sampleImage('consultation-room'),
-          factsHeading: 'How it begins',
-          facts: [
-            { label: 'First', value: 'An introductory conversation about your goals and circumstances' },
-            { label: 'If you go further', value: 'A written summary of what we heard, before any product is discussed' }
-          ]
-        });
+          image: sampleImage('hill-walk'),
+          factsHeading: '',
+          facts: []
+        }, { variant: { tone: 'inverse', layout: 'panorama' } });
         // Four starting points, read here rather than chosen: each is one reader's situation, set out in a sentence, and
         // How we help (the hero's second action) says how each is usually approached.
         const situations = b.place(
@@ -533,6 +531,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
+        ctaStyle: 'secondary',
         links: [
           { label: 'How we help', link: pageLink('how-we-help') },
           { label: 'Services', link: collectionLink('services') },

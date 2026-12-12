@@ -81,11 +81,18 @@
 		--intro-hair: var(--so-color-border);
 		--intro-quiet: var(--so-color-muted);
 		--intro-label: var(--so-color-brand);
+		--intro-mark: var(--so-color-accent);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
+	/* The soft ground of a page's introduction is its own where the theme gives it one, with its own ink. */
 	.intro:where(.intro--tone-muted) {
-		background: var(--so-color-surface-alt);
+		--intro-mark: var(--so-color-intro-mark, var(--so-color-accent));
+		--intro-hair: color-mix(in srgb, currentColor 30%, transparent);
+		--intro-quiet: color-mix(in srgb, currentColor 82%, transparent);
+		--intro-label: currentColor;
+		background: var(--so-color-intro, var(--so-color-surface-alt));
+		color: var(--so-color-on-intro, var(--so-color-text));
 	}
 	.intro:where(.intro--tone-inverse) {
 		--intro-hair: color-mix(in srgb, currentColor 24%, transparent);
@@ -154,7 +161,7 @@
 		text-underline-offset: 0.28em;
 	}
 	:where(.intro__crumb) > :where([aria-current='page']) {
-		color: var(--so-color-text);
+		color: inherit;
 	}
 	:where(.intro--tone-inverse .intro__crumb) > :where([aria-current='page']) {
 		color: var(--so-color-on-inverse);
@@ -186,7 +193,7 @@
 		height: 8px;
 		/* Level with the first line, however many lines the eyebrow takes. */
 		margin-block: calc((1lh - 8px) / 2);
-		background: var(--so-color-accent);
+		background: var(--intro-mark);
 	}
 
 	.intro__heading {

@@ -680,7 +680,7 @@
 				{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
 				<div class="so-form__actions">
 					{@render send()}
-					{#if has(whatNext)}<p data-so-text={so_text?.('whatNext')} class={['so-form__next', so_o?.next]}>{whatNext}</p>{/if}
+					{#if has(whatNext) && ready}<p data-so-text={so_text?.('whatNext')} class={['so-form__next', so_o?.next]}>{whatNext}</p>{/if}
 				</div>
 			</form>
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
@@ -740,7 +740,7 @@
 	.so-form:where(.so-form--tone-muted) {
 		background: var(--so-color-surface-alt);
 	}
-	/* On the navy band the fields are a step above the ground rather than white holes in it, and the browser draws its
+	/* On the dark band the fields are a step above the ground rather than white holes in it, and the browser draws its
 	   own parts of them (the caret, autofill) for a dark page. */
 	.so-form:where(.so-form--tone-inverse) {
 		--so-form-ink: var(--so-color-on-inverse);

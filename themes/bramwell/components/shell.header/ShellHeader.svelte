@@ -669,20 +669,23 @@
 		overflow-wrap: anywhere;
 		color: inherit;
 		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-lead-size);
-		font-weight: var(--so-text-button-weight);
-		line-height: 1.2;
-		letter-spacing: var(--so-text-h3-tracking);
+		font-size: var(--so-header-brand-size, calc(var(--so-text-lead-size) * 1.18));
+		font-weight: var(--so-text-h3-weight);
+		line-height: 1.1;
+		letter-spacing: var(--so-text-h2-tracking);
 		text-decoration: none;
 	}
-	/* A name with no logo gets a small gold square before it: decoration, never the only mark of the brand. */
+	/* A name with no logo gets the firm's small identifying mark before it: a square divided as the page is, a narrow
+	   ochre rail beside the ink field. Decoration, never the only mark of the brand. */
 	.so-header__brand:where(.so-header__brand--mark)::before {
 		content: '';
 		flex: none;
-		width: 8px;
-		height: 8px;
+		box-sizing: border-box;
+		width: 0.95em;
+		height: 0.95em;
 		margin-inline-end: var(--so-space-2xs);
-		background: var(--so-color-accent);
+		border-inline-start: 0.3em solid var(--so-color-accent);
+		background: currentColor;
 	}
 	.so-header__brand:where(.so-header__brand--lockup) {
 		gap: var(--so-space-sm);
@@ -818,6 +821,23 @@
 	:where(.so-header__item--current) > :global(.so-header__link) {
 		border-block-end-color: currentColor;
 		color: inherit;
+	}
+
+	/* From the width the links lie in the bar, the brand takes the page's start rail and the first link stands on the line
+	   every section's wide column starts on; the action closes the bar at its end. */
+	@media (min-width: 1100px) {
+		.so-header__brand {
+			flex: 0 1 calc((100% + var(--so-grid-gutter)) * 4 / 12 - var(--so-space-lg));
+			min-width: 9rem;
+			margin-inline-end: 0;
+		}
+		.so-header__nav {
+			flex: 1 0 auto;
+			max-width: calc(100% - 9rem - var(--so-space-lg));
+		}
+		.so-header__list {
+			margin-inline: calc(-1 * var(--so-header-link-x)) auto;
+		}
 	}
 
 	/* A link with others under it: the link, then a button that opens them in a panel hanging from the bar's foot. */

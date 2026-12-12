@@ -72,25 +72,27 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
     description:
       'For accountants and bookkeepers who serve freelancers and small businesses: leads with a service-led hero, routes by kind of client straight after it, then a services index with services as a collection, a three-stage onboarding, the team, FAQs and a consultation request form.',
     siteTypes: ['business'],
+    variation: 'ledger',
     tags: ['accountant', 'accounting firm', 'bookkeeping', 'bookkeeper', 'tax returns', 'payroll', 'small business', 'professional services'],
     siteDescription: '{siteName} provides bookkeeping, payroll, year-end accounts and tax returns for independent and owner-managed businesses.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} provides bookkeeping, payroll, year-end accounts and tax returns for independent and owner-managed businesses.' }, (b) => [
         b.place('hero.split', {
           eyebrow: 'Accounting and bookkeeping',
-          heading: 'Accounting\u00a0support for growing independent businesses',
-          lead: 'We keep your books, run your payroll, prepare your accounts and tax returns, and explain what the numbers mean, so you can get on with running the business.',
+          heading: 'Accounting for independent businesses',
+          lead: 'We keep the books, run the payroll, file what is due and explain what the numbers mean. Freelancers are welcome too.',
           primaryLabel: 'Request a consultation',
           primaryLink: pageLink('contact'),
-          secondaryLabel: 'See our services',
-          secondaryLink: collectionLink('services'),
-          factsHeading: 'How it starts',
+          secondaryLabel: '',
+          factsHeading: '',
+          // The kit opens on what the firm does: the four services as one large index, each a way into them.
           facts: [
-            { label: 'Works with', value: 'Freelancers, small firms and businesses in their first year' },
-            { label: 'First conversation', value: 'About half an hour on how the business runs and what you need' },
-            { label: 'Then', value: 'An agreement in writing: what we do, how often and what it costs' }
+            { label: 'Bookkeeping', value: '', link: collectionLink('services') },
+            { label: 'Payroll', value: '', link: collectionLink('services') },
+            { label: 'Accounts and tax', value: '', link: collectionLink('services') },
+            { label: 'Reports you can read', value: '', link: collectionLink('services') }
           ]
-        }),
+        }, { variant: { panel: 'index', layout: 'column' } }),
         // The kit routes by kind of client first: three cells across straight under the hero, on the muted ground, before
         // the numbered services index.
         b.place('features.grid', {
@@ -460,6 +462,7 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
+        ctaStyle: 'secondary',
         links: [
           { label: 'Services', link: collectionLink('services') },
           { label: 'Who we help', link: pageLink('who-we-help') },

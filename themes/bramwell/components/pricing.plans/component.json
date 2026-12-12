@@ -2,7 +2,7 @@
 	"componentId": "pricing.plans",
 	"contractVersion": 1,
 	"name": "Pricing",
-	"description": "Simple static pricing plans as ruled rows with their features and a call to action, the recommended plan set on the navy ground. There is no checkout.",
+	"description": "Simple static pricing plans as ruled rows with their features and a call to action, the recommended plan set on the dark ground. There is no checkout.",
 	"category": "conversion",
 	"tags": [
 		"pricing",

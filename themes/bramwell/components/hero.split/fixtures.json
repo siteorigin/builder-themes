@@ -547,5 +547,273 @@
 		"variants": {
 			"tone": "muted"
 		}
+	},
+	"index-full-height": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none"
+			},
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "Bookkeeping",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Payroll",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Accounts and tax",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Reports you can read",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"panel": "index",
+			"layout": "column"
+		}
+	},
+	"index-along-the-foot": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none"
+			},
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "Property and tenancy",
+					"value": "Buying, selling and letting",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Employment",
+					"value": "For employees and employers",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Wills and estates",
+					"value": "Wills, powers and probate",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Business agreements",
+					"value": "Contracts and partnerships",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					}
+				}
+			]
+		},
+		"variants": {
+			"panel": "index",
+			"layout": "foot"
+		}
+	},
+	"two-doors": {
+		"props": {
+			"primaryLabel": "",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none"
+			},
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "I’m hiring",
+					"value": "Brief us on the role, and we send a shortlist.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "I’m looking",
+					"value": "Send your details. We introduce you only with your agreement.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				}
+			]
+		},
+		"variants": {
+			"panel": "routes",
+			"layout": "foot",
+			"tone": "inverse"
+		}
+	},
+	"picture-in-the-rail": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none"
+			},
+			"factsHeading": "",
+			"image": {
+				"assetId": "@media:rack-technician",
+				"alt": "A technician in a navy overshirt fitting a cable in a server rack"
+			},
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "Managed support",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/1"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Networks",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/2"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Cloud migration",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/3"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Backup and recovery",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/4"
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Technology planning",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/5"
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Example projects",
+					"value": "",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/6"
+					}
+				}
+			]
+		},
+		"variants": {
+			"panel": "index",
+			"layout": "picture-rail"
+		}
+	},
+	"panorama-steps": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "",
+			"secondaryLink": {
+				"type": "none"
+			},
+			"factsHeading": "How it begins",
+			"image": {
+				"assetId": "@media:hill-walk",
+				"alt": "Two people walking a track across open hills"
+			},
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "A first conversation",
+					"value": "What you have and what you want next."
+				},
+				{
+					"id": "item-2",
+					"label": "A written plan",
+					"value": "The options, with our reasons."
+				},
+				{
+					"id": "item-3",
+					"label": "Regular reviews",
+					"value": "At intervals you choose."
+				}
+			]
+		},
+		"variants": {
+			"panel": "steps",
+			"layout": "panorama"
+		}
 	}
 }

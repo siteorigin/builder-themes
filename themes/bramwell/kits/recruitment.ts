@@ -77,6 +77,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
     description:
       'For recruitment agencies with two audiences: leads with separate routes for employers and candidates, with specialisms and job listings as collections (a closed role drops out of every list), an employer process, the consultants and separate vacancy and candidate forms.',
     siteTypes: ['business'],
+    variation: 'signal',
     tags: ['recruitment agency', 'recruiter', 'staffing agency', 'job listings', 'vacancies', 'jobs', 'careers', 'hiring'],
     siteDescription: '{siteName} is a specialist recruitment firm for finance and operations, technology, engineering and healthcare administration roles.',
     pages: [
@@ -84,20 +85,16 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
         b.place('hero.split', {
           eyebrow: 'Specialist recruitment',
           heading: 'Recruiters who know the work in your sector',
-          lead: 'Permanent, contract and interim roles in finance, technology, engineering and healthcare. Employers and candidates each have their own page, form and consultant.',
-          // One action for each side of the hire, the employer's filled and the candidate's outlined, so a candidate on a
-          // phone finds their route on the first screen; the ledger under them says what each side gets.
-          primaryLabel: 'Register a vacancy',
-          primaryLink: EMPLOYERS_ROUTE,
-          secondaryLabel: 'Looking for work',
-          secondaryLink: pageLink('candidates'),
-          factsHeading: 'Which side of the hire are you on?',
-          // Routes, not facts: each row is a link to that visitor's own page.
+          lead: 'Permanent, contract and interim roles in finance, technology, engineering and healthcare.',
+          primaryLabel: '',
+          secondaryLabel: '',
+          factsHeading: '',
+          // Two doors instead of two buttons: everyone who arrives is on one side of the hire or the other.
           facts: [
-            { label: 'I am hiring', value: 'Brief us on the role and we send a shortlist with our notes', link: pageLink('employers') },
-            { label: 'I am looking', value: 'Send your details; we introduce you only with your agreement', link: pageLink('candidates') }
+            { label: 'I’m hiring', value: 'Brief us on the role, and we send a shortlist with our notes.', link: pageLink('employers') },
+            { label: 'I’m looking', value: 'Send your details. We introduce you only with your agreement.', link: pageLink('candidates') }
           ]
-        }),
+        }, { variant: { tone: 'inverse', panel: 'routes', layout: 'foot' } }),
         b.place(
           'blog.posts',
           {
@@ -114,7 +111,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             readMoreLabel: 'See the specialism',
             columns: '2'
           },
-          { variant: { layout: 'grid', tone: 'muted' } }
+          { variant: { layout: 'grid' } }
         ),
         b.place(
           'content.steps',
@@ -748,6 +745,8 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
+        surface: 'inverse',
+        ctaStyle: 'secondary',
         links: [
           { label: 'For employers', link: pageLink('employers') },
           { label: 'For candidates', link: pageLink('candidates') },

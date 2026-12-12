@@ -53,6 +53,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
     description:
       'For small law firms and solicitors: leads with a practice proposition and the areas of law, with practice areas and lawyer profiles as collections, how an engagement works, practical articles and an enquiry form that asks for the practice area.',
     siteTypes: ['business'],
+    variation: 'paper',
     tags: ['law firm', 'lawyer', 'solicitor', 'attorney', 'legal services', 'practice areas', 'wills and estates', 'property law', 'employment law'],
     siteDescription: '{siteName} is a small law firm acting for individuals, families and owner-run businesses on property, employment, estates and business agreements.',
     pages: [
@@ -61,21 +62,21 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           'hero.split',
           {
             eyebrow: 'Solicitors for people and businesses',
-            heading: 'Legal advice on property, work, estates and business, in plain words',
-            lead: '{siteName} is a small firm. We act for individuals, families and owner-run businesses, explain each step before we take it, and tell you early whether we are the right firm for your matter.',
+            heading: 'Legal advice in plain words, from a small firm',
+            lead: 'We explain each step before we take it, and tell you early whether we are the right firm for your matter.',
             primaryLabel: 'Contact the firm',
             primaryLink: pageLink('contact'),
-            secondaryLabel: 'Practice areas',
-            secondaryLink: collectionLink('practice-areas'),
-            factsHeading: 'How we work',
+            secondaryLabel: '',
+            factsHeading: '',
+            // The practice areas along the foot of the page, as they would run along the foot of a letterhead.
             facts: [
-              { label: 'First step', value: 'A short conversation to see whether we can help' },
-              { label: 'Practice areas', value: 'Property and tenancy, employment, wills and estates, business agreements' },
-              { label: 'Who we act for', value: 'Individuals, families and businesses run by their owners' },
-              { label: 'Before work starts', value: 'What we will do and how it is charged, agreed in writing' }
+              { label: 'Property and tenancy', value: 'Buying, selling and letting', link: collectionLink('practice-areas') },
+              { label: 'Employment', value: 'For employees and employers', link: collectionLink('practice-areas') },
+              { label: 'Wills and estates', value: 'Wills, powers and probate', link: collectionLink('practice-areas') },
+              { label: 'Business agreements', value: 'Contracts and partnerships', link: collectionLink('practice-areas') }
             ]
           },
-          { variant: { tone: 'muted' } }
+          { variant: { panel: 'steps', layout: 'foot' } }
         );
         const areas = connect(
           b,
@@ -119,10 +120,10 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             actionStyle: 'secondary',
             actionLink: pageLink('our-approach')
           },
-          { variant: { tone: 'inverse' } }
+          { variant: { tone: 'default' } }
         );
-        const article = b.place('blog.posts', { eyebrow: 'Insights', heading: 'A practical read', lead: 'Plain explanations of things people ask us before they instruct a firm.', collection: INSIGHTS, count: 1, showReadMore: true, readMoreLabel: 'Read the article' }, { variant: { layout: 'image-left' } });
-        // The contact-and-location close is the green closing band: where the office is and when it is open, the intake
+        const article = b.place('blog.posts', { eyebrow: 'Insights', heading: 'A practical read', lead: 'Plain explanations of things people ask us before they instruct a firm.', collection: INSIGHTS, count: 1, showReadMore: true, readMoreLabel: 'Read the article' }, { variant: { layout: 'image-left', tone: 'muted' } });
+        // The contact-and-location close is the closing band: where the office is and when it is open, the intake
         // guidance and the one action. Email, phone and hours are in the footer directly below.
         const contact = b.place(
           'cta.banner',
@@ -547,6 +548,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
+        ctaStyle: 'secondary',
         links: [
           { label: 'Practice areas', link: collectionLink('practice-areas') },
           { label: 'People', link: collectionLink('people') },

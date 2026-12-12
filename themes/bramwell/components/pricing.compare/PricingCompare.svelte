@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Pricing comparison: the strong move is a ruled table hung from one ink rule, with the recommended plan's whole
-	 * column set on the navy ground from its name down to its button (white when the section itself is navy). Everything
+	 * column set on the dark ground from its name down to its button (white when the section itself is dark). Everything
 	 * is flush to the start edge; figures are tabular so prices and notes line up. On a phone the table stacks: each
 	 * plan's heading, then each feature with its values labelled by plan.
 	 *
@@ -48,7 +48,7 @@
 	);
 	const actions = $derived(plans.some((plan) => has(plan.actionLabel)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	/** The recommended plan's column, set on the navy ground (white on a navy section, through so-surface). */
+	/** The recommended plan's column, set on the dark ground (white on a dark section, through so-surface). */
 	const flat = (plan) => plan.key === variant_highlight;
 	const lift = (plan) => (flat(plan) ? ['compare__lift', variant_tone === 'inverse' && 'so-surface'] : []);
 </script>
@@ -386,7 +386,7 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
-	/* The recommended plan's heading on a phone: the navy ground (white on a navy section), set a step out. */
+	/* The recommended plan's heading on a phone: the dark ground (white on a dark section), set a step out. */
 	.compare__plan:where(.compare__lift) {
 		margin-inline: calc(var(--so-space-md) * -1);
 		padding-inline: var(--so-space-md);

@@ -1,6 +1,6 @@
 <script>
 	/**
-	 * Footer, set as the firm's letterhead. The navy band hangs its whole content from one firm rule with a short gold
+	 * Footer, set as the firm's letterhead. The dark band hangs its whole content from one firm rule with a short gold
 	 * mark at its start. The start rail (a third of the width from tablet up) holds who the firm is and how to reach it:
 	 * the name, tagline and social links, then the contact details as a compact ruled panel, each row's label (Email,
 	 * Phone, Office) beside its value. The wide column beside it holds up to four titled groups of page links (a link
@@ -16,7 +16,7 @@
 	 *
 	 * The footer is on every page, so search services that index the site leave it out (data-search-ignore).
 	 *
-	 * Its Dark tone (the default) is the navy band, every word in the dark ground's own ink (the pair the theme checks),
+	 * Its Dark tone (the default) is the dark band, every word in the dark ground's own ink (the pair the theme checks),
 	 * with hierarchy from size, weight and labels rather than a dimmer grey; Light takes the soft alternate ground.
 	 */
 	import { page } from '$app/state';
@@ -115,7 +115,7 @@
 	{/if}
 {/snippet}
 
-<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, !columns.length && 'footer--no-links', !contactRows.length && 'footer--no-contact', !oneRow && columns.length === 3 && 'footer--groups-3', so_o?.root, className]} id={so_id} data-search-ignore>
+<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, !columns.length && 'footer--no-links', !contactRows.length && 'footer--no-contact', !oneRow && columns.length >= 1 && columns.length <= 3 && `footer--groups-${columns.length}`, so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__top', so_o?.columns]}>
 			<div class="footer__lead">
@@ -218,7 +218,7 @@
 </footer>
 
 <style>
-	/* The navy band. Every word on it is in the dark ground's own ink, the pair the theme checks (Text in dark
+	/* The dark band. Every word on it is in the dark ground's own ink, the pair the theme checks (Text in dark
 	   sections), so an owner's colours that pass there pass here; what is drawn straight on it (focus rings, links,
 	   the sign-up's buttons) takes that ink too. Labels and headings are told apart by size and weight, not by a dimmer
 	   grey. Gold stays a mark (the short rule where the top rule starts), never words. */
@@ -231,7 +231,7 @@
 		--footer-label: var(--so-color-on-inverse);
 		--footer-quiet: var(--so-color-on-inverse);
 		--footer-hair: color-mix(in srgb, currentColor 22%, transparent);
-		padding-block: var(--so-space-2xl) var(--so-space-lg);
+		padding-block: var(--so-space-3xl) var(--so-space-lg);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
@@ -288,17 +288,17 @@
 	.footer__brand {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-xs);
+		gap: var(--so-space-md);
 		min-width: 0;
 	}
 	.footer__name {
 		overflow-wrap: anywhere;
-		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
-		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
-		letter-spacing: var(--so-text-h3-tracking);
-		text-transform: var(--so-text-h3-transform, none);
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: 1;
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
 	}
 	.footer__lockup {
 		display: flex;
@@ -547,7 +547,7 @@
 	}
 
 	/* The sign-up: the Signup form in the Newsletter sign-up slot is a panel of its own across the footer, between the
-	   notice and the small print. A light panel on the navy band draws its focus rings and links in its own ink. */
+	   notice and the small print. A light panel on the dark band draws its focus rings and links in its own ink. */
 	:where(.footer__inner) :global(.so-form) {
 		margin-block-start: var(--so-space-xl);
 	}
@@ -630,37 +630,67 @@
 			justify-content: end;
 		}
 	}
-	/* Desktop: three zones on the same line under the rule, a third each: who the firm is, how to reach it, and the
-	   page links two groups across (a third or fourth group starts a second row under them). */
+	/* Desktop: the page's own 4/8 rail. The firm stands in the rail; beside it how to reach it is set like the address
+	   page of a prospectus, each value as large as a service's title, and the page links run under that, four groups
+	   across. */
 	@media (min-width: 1024px) {
 		.footer__top,
 		.footer__notice {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: minmax(0, calc((100% + var(--so-grid-gutter)) * 4 / 12 - var(--so-grid-gutter))) minmax(0, 1fr);
 		}
 		:where(.footer--layout-default) .footer__brand {
-			grid-column: auto;
+			grid-row: 1 / span 2;
+			grid-column: 1;
 		}
-		:where(.footer--no-links) .footer__contact {
-			grid-column: auto;
+		:where(.footer--layout-default) :is(.footer__contact, .footer__groups) {
+			grid-column: 2;
 		}
 		.footer__notice-body {
-			grid-column: 2 / -1;
+			grid-column: 2;
 		}
 		.footer__groups {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			row-gap: var(--so-space-xl);
-		}
-		:where(.footer--no-contact) .footer__groups {
-			grid-column: span 2;
 			grid-template-columns: repeat(4, minmax(0, 1fr));
-		}
-		/* Three groups sit in one row rather than leaving one alone on a second: the name's zone gives up a quarter of
-		   its width to the links (three, four and five parts of twelve), and the notice follows the same edges. */
-		:where(.footer--groups-3) :is(.footer__top, .footer__notice) {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr);
+			row-gap: var(--so-space-xl);
 		}
 		:where(.footer--groups-3) .footer__groups {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.footer--groups-2) .footer__groups {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		/* One group alone runs its links in columns, rather than down one side of an empty band. */
+		:where(.footer--groups-1) .footer__groups {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.footer--groups-1 .footer__groups) ul {
+			columns: 3;
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(.footer--groups-1 .footer__groups) li {
+			break-inside: avoid;
+		}
+		:where(.footer--layout-default .footer__contact) .footer__heading {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+		}
+		:where(.footer--layout-default) .footer__panel {
+			border-block-start: 0;
+		}
+		:where(.footer--layout-default) .footer__row {
+			grid-template-columns: 7.5rem minmax(0, 1fr);
+		}
+		:where(.footer--layout-default) .footer__row:where(.footer__row--bare) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:where(.footer--layout-default) .footer__value {
+			font-family: var(--so-text-h3-family);
+			font-size: var(--so-text-h3-size);
+			line-height: var(--so-text-h3-line-height);
+			font-weight: var(--so-text-h3-weight);
+			letter-spacing: var(--so-text-h3-tracking);
 		}
 	}
 	@media (max-width: 767.98px) {

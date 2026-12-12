@@ -49,25 +49,29 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
     description:
       'For managed IT providers and technology consultancies serving small businesses: leads with a business-problem hero and a services index, with services and project examples as collections, the sectors served, a support page, FAQs and a quote request form.',
     siteTypes: ['business'],
+    variation: 'slate',
     tags: ['it services', 'managed it', 'msp', 'it support', 'tech support', 'cloud migration', 'backup and recovery', 'technology consulting'],
     siteDescription: '{siteName} provides managed IT support, infrastructure and technology projects for small and mid-sized businesses.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} provides managed IT support, network and cloud projects and technology planning for growing businesses.' }, (b) => [
         b.place('hero.split', {
           eyebrow: 'Managed IT and technology projects',
-          heading: 'Managed IT for businesses without an IT team of their own',
-          lead: '{siteName} looks after the devices, accounts, networks and backups you run on, and plans the bigger changes with you when they come.',
+          heading: 'Managed IT for businesses without an IT team',
+          lead: 'We look after the devices, accounts, networks and backups you run on, and plan the bigger changes with you.',
           primaryLabel: 'Discuss your needs',
           primaryLink: CONTACT,
-          secondaryLabel: 'Our services',
-          secondaryLink: SERVICES_INDEX,
-          factsHeading: 'How we work',
+          secondaryLabel: '',
+          image: sampleImage('rack-technician'),
+          factsHeading: '',
           facts: [
-            { label: 'First step', value: 'A conversation about how the business runs and what is in place' },
-            { label: 'Delivered as', value: 'Ongoing support, or a defined project' },
-            { label: 'You get', value: 'A named team that has your setup written down' }
+            { label: 'Managed support', value: '', link: SERVICES_INDEX },
+            { label: 'Networks', value: '', link: SERVICES_INDEX },
+            { label: 'Cloud migration', value: '', link: SERVICES_INDEX },
+            { label: 'Backup and recovery', value: '', link: SERVICES_INDEX },
+            { label: 'Technology planning', value: '', link: SERVICES_INDEX },
+            { label: 'Example projects', value: '', link: collectionLink('projects') }
           ]
-        }),
+        }, { variant: { panel: 'index', layout: 'picture-rail' }, overrides: { media: { base: { objectPosition: '26% 50%' } } } }),
         // The work first: the example projects, with their pictures, right under the opening, which no other kit leads with.
         b.place(
           'blog.posts',
@@ -590,6 +594,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
+        ctaStyle: 'secondary',
         links: [
           { label: 'Services', link: SERVICES_INDEX },
           { label: 'Industries', link: pageLink('industries') },

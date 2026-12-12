@@ -3,8 +3,8 @@
 	 * The closing ask: start-aligned copy, one primary action, a direct line (a phone or email link) beside it and a
 	 * line of microcopy saying what happens next. Beside layout, the actions hang from a hairline in their own
 	 * columns; stacked, they sit under the copy. The soft and default tones are a flat white panel in a hairline; the
-	 * dark tone is the navy band itself, its content ruled from the top, and the green tone is the same band on the
-	 * brand colour: the page's closing ask, set apart from a navy footer below it.
+	 * dark tone is the dark band itself, its content ruled from the top, and the green tone is the same band on the
+	 * brand colour: the page's closing ask, set apart from a dark footer below it.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -69,7 +69,7 @@
 </section>
 
 <style>
-	/* The band is the page's ground, or the soft ground, or the navy one: whatever the tone, the base stylesheet sets
+	/* The band is the page's ground, or the soft ground, or the dark one: whatever the tone, the base stylesheet sets
 	   the colours drawn on it (buttons, links, focus rings) from the tone class on this root. */
 	.cta {
 		padding-block: var(--so-space-section);
@@ -86,9 +86,18 @@
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	/* The closing band has a ground of its own where the theme gives it one, else the brand colour. */
 	.cta:where(.cta--tone-brand) {
-		background: var(--so-color-brand);
-		color: var(--so-color-on-brand);
+		--cta-close: var(--so-color-close, var(--so-color-brand));
+		--cta-on-close: var(--so-color-on-close, var(--so-color-on-brand));
+		--cta-mark: var(--so-color-close-mark, var(--so-color-accent));
+		--so-surface-ink: var(--cta-on-close);
+		--so-surface-ink-text: var(--cta-close);
+		--so-surface-ink-hover: color-mix(in srgb, var(--cta-on-close) 88%, var(--cta-close));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 56%, transparent);
+		background: var(--cta-close);
+		color: var(--cta-on-close);
 	}
 
 	.cta__inner {
@@ -156,7 +165,7 @@
 		height: 7px;
 		/* Level with the first line, however many lines the eyebrow takes. */
 		margin-block: calc((1lh - 7px) / 2);
-		background: var(--so-color-accent);
+		background: var(--cta-mark, var(--so-color-accent));
 	}
 	:where(.cta--tone-inverse) .cta__eyebrow {
 		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
@@ -164,37 +173,37 @@
 	}
 	/* Gold words would be faint on the green, so the label takes the band's own ink and the gold stays the square. */
 	:where(.cta--tone-brand) .cta__eyebrow {
-		color: var(--so-color-on-brand);
+		color: var(--cta-on-close);
 	}
 
 	.cta__heading {
 		margin-block-start: var(--so-space-sm);
-		max-width: 18em;
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform, none);
+		max-width: 13em;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
 	}
 	.cta__heading:where(:first-child) {
 		margin-block-start: 0;
 	}
 	.cta__lead {
-		margin-block-start: var(--so-space-sm);
-		max-width: 34em;
-		font-family: var(--so-text-body-family);
-		font-size: var(--so-text-body-size);
-		line-height: var(--so-text-body-line-height);
-		font-weight: var(--so-text-body-weight);
-		letter-spacing: var(--so-text-body-tracking);
+		margin-block-start: var(--so-space-lg);
+		max-width: 32em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
 		color: var(--so-color-muted);
 	}
 	:where(.cta--tone-inverse) .cta__lead {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 	:where(.cta--tone-brand) .cta__lead {
-		color: color-mix(in srgb, var(--so-color-on-brand) 86%, var(--so-color-brand));
+		color: color-mix(in srgb, var(--cta-on-close) 86%, var(--cta-close));
 	}
 
 	/* The button, the direct line and the microcopy: stacked and full width on a phone. */
@@ -227,7 +236,7 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
 	}
 	:where(.cta--tone-brand) .cta__note {
-		color: color-mix(in srgb, var(--so-color-on-brand) 82%, var(--so-color-brand));
+		color: color-mix(in srgb, var(--cta-on-close) 82%, var(--cta-close));
 	}
 
 	@media (min-width: 768px) {
@@ -267,7 +276,7 @@
 			--cta-span: round(max(1, min(var(--cta-columns) - 1, var(--cta-columns) * var(--cta-split) / 12)), 1);
 			grid-template-columns: repeat(var(--cta-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
-			align-items: end;
+			align-items: center;
 		}
 		:where(.cta--layout-default) .cta__copy {
 			grid-column: 1 / span var(--cta-span);

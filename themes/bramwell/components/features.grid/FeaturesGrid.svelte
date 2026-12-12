@@ -279,10 +279,11 @@
 	.features__num {
 		grid-area: num;
 		align-self: baseline;
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
+		font-family: var(--so-text-numeral-family, var(--so-text-h3-family));
+		font-size: var(--so-text-numeral-size, var(--so-text-lead-size));
+		line-height: calc(var(--so-text-h3-size) * var(--so-text-h3-line-height));
+		font-weight: var(--so-text-numeral-weight, var(--so-text-h3-weight));
+		letter-spacing: var(--so-text-numeral-tracking, normal);
 		font-variant-numeric: tabular-nums;
 		color: var(--features-quiet);
 	}
@@ -292,6 +293,7 @@
 	}
 	:where(.features--layout-index) .features__tag {
 		grid-area: tag;
+		margin-block-start: var(--so-space-2xs);
 	}
 	:where(.features--layout-index) .features__more {
 		grid-area: more;

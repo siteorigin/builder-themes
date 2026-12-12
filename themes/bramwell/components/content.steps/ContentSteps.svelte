@@ -205,7 +205,7 @@
 	/* A phone row: the number in a slim gutter on the title's baseline, everything else on the text edge. */
 	.steps__step {
 		display: grid;
-		grid-template-columns: 2rem minmax(0, 1fr);
+		grid-template-columns: 1.5rem minmax(0, 1fr);
 		align-items: baseline;
 		column-gap: var(--so-space-sm);
 		min-width: 0;
@@ -215,12 +215,11 @@
 	.steps__marker {
 		grid-column: 1;
 		grid-row: 1;
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		/* The small style's size with the eyebrow's weight: a mark, set firmer than the words it numbers. */
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-small-tracking);
+		font-family: var(--so-text-numeral-family, var(--so-text-h3-family));
+		font-size: var(--so-text-numeral-size, var(--so-text-lead-size));
+		line-height: calc(var(--so-text-h3-size) * var(--so-text-h3-line-height));
+		font-weight: var(--so-text-numeral-weight, var(--so-text-h3-weight));
+		letter-spacing: var(--so-text-numeral-tracking, normal);
 		font-variant-numeric: tabular-nums;
 		color: var(--steps-quiet);
 	}
@@ -294,7 +293,7 @@
 		}
 		.steps__step {
 			grid-template-columns: 2.75rem minmax(0, 1fr);
-			column-gap: var(--so-space-md);
+			column-gap: var(--so-space-lg);
 			padding-block: var(--so-space-lg);
 		}
 		.steps__step:where(.steps__step--meta) {
@@ -328,7 +327,18 @@
 		:where(.steps__inner) :global(.steps__action) {
 			margin-block-start: calc(var(--so-space-lg) - var(--so-space-2xl));
 		}
+	}	/* Where no step has an outcome or a time, the title and its description stand side by side on the index's columns. */
+	@media (min-width: 1024px) {
+		:where(.steps__list:not(:has(.steps__step--meta))) > .steps__step {
+			grid-template-columns: 2.75rem minmax(0, 1fr) minmax(0, 1.35fr);
+		}
+		:where(.steps__list:not(:has(.steps__step--meta))) .steps__text {
+			grid-column: 3;
+			grid-row: 1;
+			margin-block-start: 0;
+		}
 	}
+
 
 	/* ---- Desktop: the heading in its rail beside the ledger (the default layout) ---- */
 	@media (min-width: 1024px) {

@@ -320,6 +320,32 @@
 		letter-spacing: var(--so-text-body-tracking);
 	}
 
+	/* On a phone the portrait, name and role are one row, and the bio runs the full width under them. */
+	@media (max-width: 599.98px) {
+		:where(.team__member) :global(.team__portrait) {
+			align-self: start;
+		}
+		.team__text {
+			display: contents;
+		}
+		.team__name {
+			grid-column: 2;
+			align-self: end;
+		}
+		.team__role,
+		.team__specialism {
+			grid-column: 2;
+		}
+		:where(.team__member:has(.team__bio)) :global(.team__portrait) {
+			grid-row: 1 / span 3;
+		}
+		.team__bio {
+			grid-row: 4;
+			grid-column: 1 / -1;
+			margin-block-start: var(--so-space-md);
+		}
+	}
+
 	/* From 600px the portraits stand above their names, across as many columns as the team fills. */
 	@media (min-width: 600px) {
 		.team__grid {
