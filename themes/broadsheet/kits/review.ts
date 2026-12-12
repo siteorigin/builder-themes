@@ -52,6 +52,9 @@ const CONTENTS_14 = [
   piece('A city you can walk across', 'Samuel Petrakis')
 ];
 
+/** The current issue's cover, at the end of every piece in it. */
+const CROSSINGS = sampleImage('issue-14-cover', 'The cover of Issue 14, Crossings: a white bridge drawn on red');
+
 export const REVIEW_KIT: SiteKit = siteKit(
   {
     id: 'review',
@@ -272,7 +275,12 @@ export const REVIEW_KIT: SiteKit = siteKit(
             }
           },
           // The line the Essay layout lifts out of the piece and sets large before the text.
-          fields: { pullQuote: { type: 'string', label: 'Pull quote', default: '', multiline: true } }
+          fields: {
+            pullQuote: { type: 'string', label: 'Pull quote', default: '', multiline: true },
+            // The colophon the essay ends on: how it was made, and the cover of the issue it ran in.
+            note: { type: 'string', label: 'About the piece', default: '', multiline: true },
+            cover: { type: 'image', label: 'Cover of its issue', default: { assetId: null, alt: '' } }
+          }
         },
         entryLayout: 'essay',
         archiveLayout: 'index',
@@ -285,7 +293,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Ruth Ainsley' }],
             excerpt: 'Ruth Ainsley spent four seasons with the volunteers who rebuild a riverbank in woven willow, and found a kind of civic life that keeps no minutes.',
-            values: { pullQuote: 'The bank does not care who paid for it. It only knows whether somebody came back after the last flood.' },
+            values: { pullQuote: 'The bank does not care who paid for it. It only knows whether somebody came back after the last flood.', note: 'Ruth Ainsley went out with the volunteers from October to the following September. They asked her to bring gloves.', cover: CROSSINGS },
             body: [
               'The river is lowest in October, and that is when the volunteers come down to the bank. They arrive in ones and twos from half past seven, park on the verge by the old pumping station, and carry the tools down the steps in the order they will need them: the stakes first, then the mallets, then the bundles of willow cut the afternoon before.',
               'Nobody is in charge, exactly. A retired surveyor named Alan keeps the tide table and decides which stretch to work on, and a woman who runs the bakery on the high street brings a flask and a tin of something, and between them the morning gets organized. By nine there are usually eleven or twelve people standing in the shallows.',
@@ -305,7 +313,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Tomas Lindqvist' }],
             excerpt: 'One night in October, from the rail bridge at the river’s mouth to the road bridge by the waterworks: what nine crossings say about the city that argued over each of them.',
-            values: { pullQuote: 'A bridge is an argument that two places belong to each other. Every one of these nine was opposed by somebody.' },
+            values: { pullQuote: 'A bridge is an argument that two places belong to each other. Every one of these nine was opposed by somebody.', note: 'Tomas Lindqvist walked the nine bridges between ten at night and seven in the morning, and went home by bus.', cover: CROSSINGS },
             body: [
               'I started at the rail bridge a little after ten, because the last freight train crosses at a quarter to eleven and I wanted to feel it go over. The bridge shook, and so did I, and then the river was quiet again and I set off upstream.',
               'There are nine bridges between the mouth of the river and the waterworks, and you can walk all of them in a night if you do not stop for long. I stopped for a long time at most of them.',
@@ -321,7 +329,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Priya Natarajan' }],
             excerpt: 'Four branch libraries still stay open until ten. A season at their desks with the people who use them after dark, and the staff who keep the lights on.',
-            values: { pullQuote: 'After eight o’clock the library stops being a place to borrow books and becomes a place to be.' },
+            values: { pullQuote: 'After eight o’clock the library stops being a place to borrow books and becomes a place to be.', note: 'Priya Natarajan is the Review’s research editor. She returned every book.', cover: CROSSINGS },
             body: [
               'The Wren Street library closes its doors at ten, and at a quarter to the librarian walks the floor saying the same thing to everyone, quietly, by name. Most of them already have their coats on.',
               'Four branches in the city still keep these hours. They were kept on, the story goes, because nobody remembered to cut them, and now that the evening readers are counted, nobody wants to.',
@@ -337,6 +345,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Daniel Reyes' }],
             excerpt: 'The crew who rebuilt the bridge’s east span worked from midnight to six. Notes from the deck, between the welding and the first bus.',
+            values: { note: 'Daniel Reyes wore a borrowed hard hat for all eleven nights, and has been asked to give it back.', cover: CROSSINGS },
             body: [
               'The bridge closes to traffic at midnight, and the crew arrive ten minutes later in two vans and a flatbed. By half past, the floodlights are up and the east span looks like a stage set.',
               'I went back on eleven nights over a month. The work changed every time; the rhythm never did. Tea at two, a break at four, and at a quarter to six everything packed away so the first bus could cross on time.'
@@ -349,6 +358,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Joel Okafor' }],
             excerpt: 'The keeper on the Mill Cut opens the span eleven times on a busy day. A shift in the control room, watching the water.',
+            values: { note: 'Joel Okafor spent one shift in the control room, from the morning tide to the evening one.', cover: CROSSINGS },
             body: [
               'The control room sits on a steel stalk above the bridge, and from it you can see a mile of river in both directions. The keeper watches it the way other people watch the weather.',
               'Every opening is logged by hand in a ledger that goes back to 1964. On the day I visited there were seven, and the keeper knew five of the boats by name.'
@@ -361,6 +371,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Samuel Petrakis' }],
             excerpt: 'Hannah Cole’s The Walking Map argues that a city is the size of the walk its oldest residents can still manage. It is a better argument than it first sounds.',
+            values: { note: 'Samuel Petrakis is the Review’s deputy editor. He measured his own walk before writing this: eleven minutes.', cover: CROSSINGS },
             body: [
               'Hannah Cole begins with her grandmother, who at ninety could still walk from her flat to the market and back, and measured her city by that walk. Everything inside it was home; everything beyond it was somewhere else.',
               'The book stretches that idea further than it will go in places, but its best chapters, on benches, crossings and the width of pavements, should be read by anyone who draws a street plan.'

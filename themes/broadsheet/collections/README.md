@@ -1,4 +1,6 @@
 Collection layouts: the entry and archive layouts a site's collections (a blog, a portfolio) start with.
 
-`article.ts` holds the three: Article, the entry layout a new blog starts with (`defaults.entryLayout`); Essay, the
-Article with a pull quote read from the collection's `pullQuote` field; and Index, the archive layout.
+`article.ts` holds them. For an entry: Article, the layout a new blog starts with (`defaults.entryLayout`); Essay, a title
+page and a printed piece's ending; Letter with a print, a letter on its own sheet; and Report, led by its key figure. For
+an archive: Index, and Index with pictures. Essay, Letter and Report read fields their kit's collection declares, and leave
+out what an entry has none of.

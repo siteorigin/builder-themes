@@ -229,10 +229,14 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           fields: {
             figure: { type: 'string', label: 'Key figure', default: '' },
             figureUnit: { type: 'string', label: 'Key figure’s unit', default: '' },
-            figureMeaning: { type: 'string', label: 'What the figure is', default: '', multiline: true }
+            figureMeaning: { type: 'string', label: 'What the figure is', default: '', multiline: true },
+            // What a reader needs to check it, in the report's margin.
+            checkedBy: { type: 'string', label: 'Checked by', default: '' },
+            source: { type: 'string', label: 'Source', default: '', multiline: true },
+            tables: { type: 'link', label: 'Where its tables are', default: NO_LINK }
           }
         },
-        entryLayout: 'article',
+        entryLayout: 'report',
         archiveLayout: 'index',
         inMenu: true,
         entries: [
@@ -243,14 +247,14 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Lena Ortiz' }, { credit: 'Sam Adeyemi' }],
             excerpt: 'Asking rents within half a mile of the container terminal rose by more than three quarters, the most of any distance band we measured. Ten years of listings, matched to the streets they came from.',
-            values: { figure: '$1,860', figureUnit: 'a month', figureMeaning: 'The asking rent for a one-bedroom apartment within half a mile of the terminal' },
+            values: { figure: '$1,860', figureUnit: 'a month', figureMeaning: 'The asking rent for a one-bedroom apartment within half a mile of the terminal', checkedBy: 'Ruth Kimani', source: 'One-bedroom listings on three rental sites, first week of January, 2016 to 2026. Each figure is the median of its distance band.', tables: pageLink('data') },
             body: [
               'In 2016 the streets closest to the container terminal were the cheapest place to rent a one-bedroom apartment in Harbor City. Ten years later they are the most expensive.',
               '## What we did',
               'We collected every one-bedroom listing on three rental sites in the first week of January, each year from 2016 to 2026, and matched each to its street. We then grouped the streets by their distance from the terminal gate and took the median of each group.',
               'Listings are asking rents, not what tenants pay. They show the price a new tenant meets, which is where a rise shows first.',
               '## What we found',
-              markdownTable(RENTS_HEAD, RENTS),
+              markdownTable(RENTS_HEAD, RENTS.map(([band, ...years]) => [band, ...years.slice(0, -1), `**${years.at(-1)}**`])),
               'Rents in the band closest to the terminal rose by more than three quarters over the decade. In the rest of the city they rose by about a quarter.',
               '## What it means',
               'The order has turned over. In 2016 the streets nearest the port were the cheapest band in the table. They are now the dearest, and every band farther out costs less than the one before it.'
@@ -263,7 +267,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Ruth Kimani' }],
             excerpt: 'Most riders after midnight are going to or from work. A survey on four night routes, and what it says about where the next cuts should not fall.',
-            values: { figure: '69%', figureUnit: 'of riders', figureMeaning: 'On the N9 night bus are going to or from work' },
+            values: { figure: '69%', figureUnit: 'of riders', figureMeaning: 'On the N9 night bus are going to or from work', checkedBy: 'Sam Adeyemi', source: 'Our own rider survey on routes N1, N4, N7 and N9, October 2026. Each rider gave one main reason.', tables: pageLink('data') },
             body: [
               'Night buses are the first thing a transit budget looks at when it needs to save money, because so few people seem to ride them.',
               'We spent October on four night routes and asked every rider who would talk to us why they were traveling. Most were going to work or coming home from it.',
@@ -282,7 +286,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Tom Bell' }],
             excerpt: 'Twelve-hour shifts, rotas posted four days ahead, and what that does to childcare, second jobs and sleep.',
-            values: { figure: '4', figureUnit: 'days', figureMeaning: 'Between the rota going up at the terminal and the first shift on it' },
+            values: { figure: '4', figureUnit: 'days', figureMeaning: 'Between the rota going up at the terminal and the first shift on it', checkedBy: 'Lena Ortiz', source: 'Interviews with forty people who work at the terminal, summer 2026.' },
             body: [
               'The terminal runs around the clock, and so do the people who work there. We interviewed forty of them over the summer about how their shifts are set.',
               'The rota is posted four days ahead. Almost everyone we spoke to said that was the hardest part of the job: harder than the hours, harder than the weather.',
@@ -300,7 +304,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Ruth Kimani' }],
             excerpt: 'The ferry is the fastest way across the harbor and the most expensive. Who pays the fare, who takes the long way round, and what a single fare would change.',
-            values: { figure: '11', figureUnit: 'minutes', figureMeaning: 'To cross the harbor by ferry. The bus takes forty' },
+            values: { figure: '11', figureUnit: 'minutes', figureMeaning: 'To cross the harbor by ferry. The bus takes forty', checkedBy: 'Sam Adeyemi', source: 'A hundred east side commuters, followed for one week.' },
             body: [
               'For people on the east side of the harbor the ferry takes eleven minutes to reach the city center. The bus takes forty, and costs a third as much.',
               'We followed a hundred commuters for a week to see which they chose, and why.',

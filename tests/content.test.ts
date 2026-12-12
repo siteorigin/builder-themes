@@ -306,11 +306,13 @@ describe("Broadsheet's content", () => {
     // and the review cases that show a picture component filled in (the gallery's covers, REVIEW.md D62).
     const fixtures = readdirSync('themes/broadsheet/components').flatMap((id) => (existsSync(`themes/broadsheet/components/${id}/fixtures.json`) ? readFileSync(`themes/broadsheet/components/${id}/fixtures.json`, 'utf8').match(/@media:[\w-]+/g) ?? [] : []));
     expect((BROADSHEET_PACK.media ?? []).map((m) => `@media:${m.id}`).sort()).toEqual([...new Set([...shop, ...home, ...prints(newsletter), ...fixtures])].sort());
-    const { shopSamples: _shop, pages, ...rest } = review;
+    // Every essay ends on the cover of the issue it ran in.
+    const { shopSamples: _shop, pages, collections: essays, ...rest } = review;
+    expect(essays!.flatMap((c) => c.entries ?? []).map((e) => prints(e))).toEqual(Array(6).fill(['@media:issue-14-cover']));
     const elsewhere = JSON.stringify([rest, pages.filter((p) => !['home', 'letters', 'subscribe'].includes(p.key)), newsletterRest, BROADSHEET_PACK.siteKits!.filter((k) => k.id !== 'review' && k.id !== 'newsletter'), BROADSHEET_PACK.pageLayouts, BROADSHEET_PACK.patterns, BROADSHEET_PACK.collectionLayouts]);
     expect(elsewhere).not.toContain('@media:');
     expect(startersFor(THEME)[0]).toMatchObject({ id: 'review', kit: true });
-    expect(BROADSHEET_PACK.collectionLayouts!.map((l) => [l.id, l.target])).toEqual([['article', 'entry'], ['essay', 'entry'], ['print-letter', 'entry'], ['index', 'archive'], ['prints', 'archive']]);
+    expect(BROADSHEET_PACK.collectionLayouts!.map((l) => [l.id, l.target])).toEqual([['article', 'entry'], ['essay', 'entry'], ['print-letter', 'entry'], ['report', 'entry'], ['index', 'archive'], ['prints', 'archive']]);
   });
 
   it('has the page layouts the Builder asks for by name, and one of every kind', () => {
@@ -354,12 +356,13 @@ describe("Broadsheet's content", () => {
     expect(leftovers(s)).toEqual([]);
   });
 
-  it('puts the Review’s essays on the essay layout, its pull quote from each essay’s own field, and leads Home with the issue’s lead essay', () => {
+  it('puts the Review’s essays on the essay layout, its pull quote, note and cover from each essay’s own fields, and leads Home with the issue’s lead essay', () => {
     const s = createStarterState('review', 'Harbor Review', false, THEME);
     const essays = s.collections.essays;
     const used = Object.values(essays.settings.template!.nodes).map((n) => (n as { definitionId?: string }).definitionId).filter(Boolean);
-    expect(used).toEqual(expect.arrayContaining(['broadsheet.content.pullquote', 'broadsheet.content.text']));
-    expect(Object.keys(essays.settings.fields ?? {})).toContain('pullQuote');
+    expect(used).toContain('broadsheet.content.text');
+    expect(Object.keys(essays.settings.fields ?? {})).toEqual(['pullQuote', 'note', 'cover']);
+    expect(JSON.stringify(essays.settings.template)).toContain('field.pullQuote');
     expect(Object.values(essays.entries).filter((e) => e.values?.pullQuote).length).toBeGreaterThan(0);
     const home = pageAt(s, '/');
     const placed = instances(s, home.id);

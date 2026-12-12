@@ -201,6 +201,22 @@
 					"label": "Heading beside text"
 				}
 			}
+		},
+		"initial": {
+			"label": "First letter of the text",
+			"prop": "variant_initial",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Large under a heading"
+				},
+				"large": {
+					"label": "Large, in the brand color"
+				},
+				"plain": {
+					"label": "Same as the text"
+				}
+			}
 		}
 	}
 }

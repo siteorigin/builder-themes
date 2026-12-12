@@ -215,6 +215,14 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
           taxonomies: {
             categories: { label: 'Seasons', terms: { autumn: { label: 'Autumn' }, winter: { label: 'Winter' } } },
             tags: { label: 'Tags', terms: { frost: { label: 'Frost' }, rain: { label: 'Rain' }, soil: { label: 'Soil' }, bulbs: { label: 'Bulbs' }, leaves: { label: 'Leaves' } } }
+          },
+          // What a letter has beside its text, which its layout sets in their places on the sheet.
+          fields: {
+            greeting: { type: 'string', label: 'Greeting', default: 'Dear gardener,' },
+            notebook: { type: 'string', label: 'From the weather notebook', default: '', multiline: true },
+            weekend: { type: 'string', label: 'This weekend', default: '', multiline: true },
+            postscript: { type: 'string', label: 'Postscript', default: '', multiline: true },
+            printCaption: { type: 'string', label: 'About the print', default: '', multiline: true }
           }
         },
         // Layouts of the letter's own: its print at the head of each letter, and beside its date in the archive.
@@ -230,16 +238,18 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: WRITER }],
             excerpt: 'Why one corner of the garden loses its dahlias in October while the rest hold on until November, how to find your frost pocket without a thermometer, and what to move before the next clear night.',
+            values: {
+              notebook: 'Tuesday, 7 a.m. 29°F at the top of the garden, 24°F by the compost bins. Clear, no wind.',
+              weekend: 'If a frost pocket is where you have put the fuchsias, the lemon verbena or anything else that sulks below freezing, lift them into pots and move them up the slope, or under the eaves of the house, before the next clear night.',
+              postscript: 'P.S. Next week: the seed catalogs are in, and the three pages of each I read before anything else.',
+              printCaption: 'From my coat pocket on Tuesday. The rosemary is for the kitchen.'
+            },
             body: [
               'On Tuesday morning the lawn at the top of the garden was green and the lawn at the bottom was white. Same grass, same night, forty feet apart. If you have ever wondered why one corner of your garden loses its dahlias in October while the rest hold on until November, this is why.',
               'Cold air is heavy. On a still, clear night the ground gives up its heat to the sky, the air just above it chills, and that chilled air slides downhill like water, pooling in every hollow it finds. Gardeners call these hollows frost pockets, and most gardens have one.',
               'Mine is the corner by the compost bins, where the fence stops the cold from draining any further.',
               'You can find yours without a thermometer. Go out early on the next clear, still morning after a cold night and look for the place where the frost lies longest. That is where the cold collects, and that is where the tender plants should not go.',
-              '## What to do this weekend',
-              'If a frost pocket is where you have put the fuchsias, the lemon verbena or anything else that sulks below freezing, lift them into pots and move them up the slope, or under the eaves of the house, before the next clear night.',
-              'And if you are planning a hedge, think about where it stops. A hedge across the bottom of a slope makes a dam for cold air. Leave a gap at the lowest point and the cold will drain through it and away.',
-              'This week’s print is what came out of my coat pocket on Tuesday, and it is all you need for this weekend’s job. The rosemary is for the kitchen.',
-              'Next week: the seed catalogs are in, and the three pages of each I read before anything else.'
+              'If you are planning a hedge, think about where it stops. A hedge across the bottom of a slope makes a dam for cold air. Leave a gap at the lowest point and the cold will drain through it and away.'
             ].join('\n\n')
           },
           {
@@ -250,12 +260,16 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: WRITER }],
             excerpt: 'Why I stopped raking the borders, what the blackbirds found under the leaves, and the one place I still clear them.',
+            values: {
+              notebook: 'Tuesday, 7 a.m. 41°F, gray and dry. Four blackbirds under the hedge, all of them busy.',
+              weekend: 'Rake the lawn, and tip the leaves onto the borders instead of into a bag.',
+              postscript: 'P.S. Next week: why one end of the garden freezes first.',
+              printCaption: 'Picked up on the way to the compost. The holes were there already.'
+            },
             body: [
               'For years I raked every leaf off the borders by the middle of November and felt good about it. Then I stopped, one wet autumn when I had no time, and the borders did better the next spring than they ever had.',
               'Leaves left on the soil break down over the winter into exactly what the soil needs. The worms pull them under. The blackbirds turn them over looking for what lives beneath, and by March most of them have gone.',
-              'The one place I still clear them is the lawn: left there, they smother the grass and leave yellow patches.',
-              'This week’s print is five of them, picked up on the way to the compost. The holes were there already.',
-              'This weekend: rake the lawn, and tip the leaves onto the borders instead of into a bag.'
+              'The one place I still clear them is the lawn: left there, they smother the grass and leave yellow patches.'
             ].join('\n\n')
           },
           {
@@ -265,11 +279,14 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: WRITER }],
             excerpt: 'Five inches of rain in three weeks, and what it means for clay: stay off the beds, and let the worms do the digging.',
+            values: {
+              notebook: 'Wednesday, 7 a.m. 44°F. Five inches in the gauge since the first, and water standing on the lower lawn.',
+              weekend: 'Lay a plank across any bed you must work on, and spread your weight. Everything else can wait for a dry week.',
+              postscript: 'P.S. There is no print this week. It takes twenty minutes of sun to make one, and there were not twenty minutes.'
+            },
             body: [
               'The rain gauge has been emptied every morning for three weeks, and the notebook says this is the wettest November in the eleven years I have kept it.',
-              'On clay, the worst thing you can do now is walk on the beds. Wet clay squashes flat and stays flat, and the air that roots need is squeezed out of it until spring.',
-              'There is no print this week. It takes twenty minutes of sun to make one, and there were not twenty minutes.',
-              'This weekend: lay a plank across any bed you must work on, and spread your weight. Everything else can wait for a dry week.'
+              'On clay, the worst thing you can do now is walk on the beds. Wet clay squashes flat and stays flat, and the air that roots need is squeezed out of it until spring.'
             ].join('\n\n')
           },
           {
@@ -280,10 +297,14 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: WRITER }],
             excerpt: 'The packet says October. The soil says when it is ready. How to tell, and why it matters more than the date.',
+            values: {
+              notebook: 'Wednesday, 7 a.m. 46°F. Rain in the night, sun by ten.',
+              weekend: 'Do the finger test on Saturday morning. If it comes out cool and damp, plant the cloves a hand apart with their points up.',
+              printCaption: 'My first print for the letter: last summer’s last bulb, roots and all.'
+            },
             body: [
               'Garlic wants a cold spell to split into cloves, and it wants to have rooted before the ground freezes. Between those two is a window that moves a little every year.',
-              'The test is simple: push a finger into the soil to the second knuckle. If it comes out cool and only damp, plant. If it comes out wet and sticky, wait a week.',
-              'I made my first sun print for the letter this week, with last summer’s last bulb, roots and all, on blue paper on the kitchen step.'
+              'The test is simple: push a finger into the soil to the second knuckle. If it comes out cool and only damp, plant. If it comes out wet and sticky, wait a week.'
             ].join('\n\n')
           },
           {
@@ -293,6 +314,11 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: WRITER }],
             excerpt: 'It came on a clear night after a warm day, as it always does. What it took, what it left, and how I knew it was coming.',
+            values: {
+              notebook: 'Thursday, 7 a.m. 30°F, after 61°F the afternoon before. Still and clear.',
+              weekend: 'Lift the dahlias now their leaves have gone black, and dry the tubers somewhere the frost cannot follow.',
+              postscript: 'P.S. Next week: garlic, and how to tell when the ground is ready for it.'
+            },
             body: [
               'The first frost came nine days earlier than the notebook’s average, on a clear night after a still, warm afternoon. Those are the nights to watch for.',
               'It took the dahlias and the last of the beans, and left the kale sweeter than it was the day before.'

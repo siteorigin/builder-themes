@@ -3,7 +3,7 @@
 	 * Broadsheet's article: running text on the reading measure, container.reading taken whole (REVIEW.md D4). The
 	 * kicker and headline stand centred over the article's column; in the other layout they take a wide column of their
 	 * own beside it from desktop (REVIEW.md D37). Under a headline the first paragraph
-	 * opens with a drop cap; text without one continues an article and opens plainly. A quote block in the text
+	 * opens with a drop cap; text without one continues an article and opens plainly, unless its first letter is set. A quote block in the text
 	 * is an extract that stays in the article's column: the body's type, stepped in space.lg from its start edge, with a
 	 * body line of room above and below; nothing moves into the margin (D15).
 	 */
@@ -17,6 +17,7 @@
 		body = [],
 		variant_tone = 'default',
 		variant_layout = 'stacked',
+		variant_initial = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -27,7 +28,7 @@
 </script>
 
 <section
-	class={['text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`, (has(eyebrow) || has(heading)) && 'text--opening', so_o?.root, className]}
+	class={['text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`, `text--initial-${variant_initial}`, (has(eyebrow) || has(heading)) && 'text--opening', (variant_initial === 'large' || (variant_initial === 'default' && (has(eyebrow) || has(heading)))) && 'text--initial', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if has(eyebrow) || has(heading)}
@@ -122,10 +123,10 @@
 	 * worked from the body's line height (three lines of 1.6 and a cap height), not a type step.
 	 */
 	/* The opening paragraph holds its letter, so a short one never pushes the next paragraph's first line in. */
-	:where(.text--opening) :global(.text__body > p:where(:first-child)) {
+	:where(.text--initial) :global(.text__body > p:where(:first-child)) {
 		display: flow-root;
 	}
-	:where(.text--opening) :global(.text__body > p:where(:first-child)::first-letter) {
+	:where(.text--initial) :global(.text__body > p:where(:first-child)::first-letter) {
 		float: inline-start;
 		margin-block-start: 0.04em;
 		margin-inline-end: 0.08em;
@@ -137,7 +138,7 @@
 		text-transform: var(--so-text-display-transform, none);
 	}
 	@supports (initial-letter: 3) {
-		:where(.text--opening) :global(.text__body > p:where(:first-child)::first-letter) {
+		:where(.text--initial) :global(.text__body > p:where(:first-child)::first-letter) {
 			float: none;
 			margin-block-start: 0;
 			margin-inline-end: var(--so-space-2xs);
@@ -148,22 +149,26 @@
 	}
 	/* On a phone's narrow column the letter sinks two lines, so it never takes a third of the measure. */
 	@media (max-width: 599.98px) {
-		:where(.text--opening) :global(.text__body > p:where(:first-child)::first-letter) {
+		:where(.text--initial) :global(.text__body > p:where(:first-child)::first-letter) {
 			font-size: 3.3em;
 		}
 		@supports (initial-letter: 2) {
-			:where(.text--opening) :global(.text__body > p:where(:first-child)::first-letter) {
+			:where(.text--initial) :global(.text__body > p:where(:first-child)::first-letter) {
 				font-size: inherit;
 				initial-letter: 2;
 			}
 		}
 	}
 	/* Japanese, Chinese and Korean have no first letter to drop. */
-	:where(.text--opening) :global(.text__body:where(:lang(ja), :lang(zh), :lang(ko)) > p:where(:first-child)::first-letter) {
+	:where(.text--initial) :global(.text__body:where(:lang(ja), :lang(zh), :lang(ko)) > p:where(:first-child)::first-letter) {
 		float: none;
 		margin: 0;
 		font: inherit;
 		initial-letter: normal;
+	}
+
+	:where(.text--initial-large) :global(.text__body > p:where(:first-child)::first-letter) {
+		color: var(--so-color-brand);
 	}
 
 	/* An extract: in the column, the body's own type, stepped in space.lg from the start edge with no rule or italic of
