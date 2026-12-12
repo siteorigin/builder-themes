@@ -631,6 +631,8 @@
 		color: var(--so-form-ink);
 		font: inherit;
 		transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+		/* Jumped to (the first wrong field), it stops clear of the header with its label in view. */
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
 	}
 	.so-form__control::placeholder {
 		color: var(--so-form-quiet);
@@ -647,6 +649,22 @@
 	}
 	.so-form__control:where([aria-invalid='true']) {
 		border-color: var(--so-form-error);
+	}
+	/* The browser's autofill keeps the field's own ink and fill. */
+	.so-form__control:where(:autofill) {
+		-webkit-text-fill-color: var(--so-form-ink);
+		box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--so-form-ink) 6%, var(--so-form-field));
+	}
+	/* The browser's calendar and clock buttons, drawn in the field's own ink: its own icons follow the page's colour
+	   scheme, not the field's, so they all but vanish on a dark look's field. */
+	.so-form__control::-webkit-calendar-picker-indicator {
+		background: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4M16 2v4M3 10h18'/%3E%3Cpath d='M3 4h18v18H3z'/%3E%3C/svg%3E") center / 1.125em no-repeat;
+		forced-color-adjust: none;
+		cursor: pointer;
+	}
+	.so-form__control:where([type='time'])::-webkit-calendar-picker-indicator {
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
 	}
 	/* A phone number or email address is typed left to right, whichever way the page runs. */
 	.so-form__control:where([type='email'], [type='tel'], [type='url']) {
@@ -666,7 +684,7 @@
 		color: var(--so-form-quiet);
 	}
 
-	/* Choices: each a row at least 44px tall, all of it the target, the native box in the form's ink. */
+	/* Choices: each a row at least 44px tall, all of it the target, its box drawn in the form's own colours. */
 	.so-form__choices {
 		min-inline-size: 0;
 		margin: 0;
@@ -685,8 +703,50 @@
 		flex: none;
 		width: 1.125rem;
 		height: 1.125rem;
+		appearance: none;
+		position: relative;
+		font: inherit;
 		margin: calc((1lh - 1.125rem) / 2) 0 0;
-		accent-color: var(--so-form-ink);
+		border: 1px solid var(--so-form-edge);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-form-field);
+		color: var(--so-form-field);
+		cursor: inherit;
+	}
+	.so-form__toggle:where([type='radio']) {
+		border-radius: var(--so-radius-pill);
+	}
+	.so-form__toggle:where(:checked) {
+		border-color: var(--so-form-ink);
+		background: var(--so-form-ink);
+	}
+	/* A tick drawn from two borders, and a radio's dot as a ring of the field's own fill. */
+	.so-form__toggle:where([type='checkbox']:checked)::after {
+		content: '';
+		position: absolute;
+		inset-inline-start: 0.31rem;
+		inset-block-start: 0.1rem;
+		width: 0.3rem;
+		height: 0.55rem;
+		border: solid currentColor;
+		border-width: 0;
+		border-inline-end-width: 2px;
+		border-block-end-width: 2px;
+		transform: rotate(45deg);
+	}
+	.so-form__toggle:where([type='radio']:checked) {
+		box-shadow: inset 0 0 0 0.25rem var(--so-form-field);
+	}
+	.so-form__toggle:where([aria-invalid='true'], .so-form__choices[aria-invalid='true'] *):where(:not(:checked)) {
+		border-color: var(--so-form-error);
+	}
+	@media (forced-colors: active) {
+		.so-form__toggle {
+			appearance: auto;
+		}
+		.so-form__toggle:where([type='checkbox']:checked)::after {
+			content: none;
+		}
 	}
 	.so-form__option-text {
 		min-width: 0;

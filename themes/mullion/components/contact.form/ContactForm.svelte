@@ -769,11 +769,12 @@
 	/* A sheet on the wall: the form on the theme's card surface, in from its edge as a work is in its mat. */
 	:where(.so-form--layout-wall) .so-form__body {
 		--so-form-field: transparent;
+		--so-form-sheet: var(--so-color-surface);
 		padding: clamp(1.25rem, 5cqi, var(--so-space-mat, 2.5rem));
-		background: var(--so-color-surface);
+		background: var(--so-form-sheet);
 	}
 	:where(.so-form--layout-wall.so-form--tone-inverse) .so-form__body {
-		background: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
+		--so-form-sheet: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
 	}
 
 	.so-form__intro:where(.so-form:not(.so-form--layout-default) *) {
@@ -850,6 +851,8 @@
 		font: inherit;
 		/* design-lint-allow literal-font-size: a field never drops below 16px, or phones zoom the page when it is focused */
 		font-size: max(var(--so-text-body-size), 16px);
+		/* Jumped to (the first wrong field), it stops clear of the header with its label in view. */
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
 	}
 	.so-form__control::placeholder {
 		color: var(--so-form-muted);
@@ -897,9 +900,21 @@
 		border-color: var(--so-form-error);
 		box-shadow: inset 0 0 0 1px var(--so-form-error);
 	}
+	/* The browser's autofill keeps the field's own ink and fill: the sheet's where the field has none of its own. */
 	.so-form__control:where(:autofill) {
 		-webkit-text-fill-color: var(--so-form-ink);
-		box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--so-form-tick) 6%, var(--so-form-field));
+		box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--so-form-tick) 6%, var(--so-form-sheet, var(--so-form-field)));
+	}
+	/* The browser's calendar and clock buttons, drawn in the field's own ink: its own icons follow the page's colour
+	   scheme, not the field's, so they all but vanish on a dark look's field. */
+	.so-form__control::-webkit-calendar-picker-indicator {
+		background: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4M16 2v4M3 10h18'/%3E%3Cpath d='M3 4h18v18H3z'/%3E%3C/svg%3E") center / 1.125em no-repeat;
+		forced-color-adjust: none;
+		cursor: pointer;
+	}
+	.so-form__control:where([type='time'])::-webkit-calendar-picker-indicator {
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
 	}
 	/* Email addresses and phone numbers are typed left to right, whichever way the page runs. */
 	.so-form__control:where([type='email'], [type='tel'], [type='url']) {
@@ -1008,7 +1023,7 @@
 		transform: rotate(45deg);
 	}
 	.so-form__toggle:where([type='radio']:checked) {
-		box-shadow: inset 0 0 0 0.25rem var(--so-form-field);
+		box-shadow: inset 0 0 0 0.25rem var(--so-form-sheet, var(--so-form-field));
 	}
 	.so-form__toggle:where(:focus-visible) {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
