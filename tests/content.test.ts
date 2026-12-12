@@ -293,10 +293,10 @@ describe("Broadsheet's content", () => {
     const shop = (review.shopSamples!.products ?? []).flatMap((p) => (p.images ?? []).map((i) => ('assetId' in i ? i.assetId : '')));
     const home = JSON.stringify(review.pages.find((p) => p.key === 'home')).match(/@media:[\w-]+/g) ?? [];
     expect(home).toEqual(['@media:issue-14-cover']);
-    // The Newsletter's four sun prints: the letterhead on its Home, the pocket on About, and the letters they were made for.
+    // The Newsletter's five sun prints: the letterhead on its Home, the sea holly on About, and the letters the others were made for.
     const newsletter = BROADSHEET_PACK.siteKits!.find((k) => k.id === 'newsletter')!;
     const prints = (value: unknown) => JSON.stringify(value).match(/@media:[\w-]+/g) ?? [];
-    expect(newsletter.pages.map((p) => [p.key, prints(p)]).filter(([, used]) => used.length)).toEqual([['home', ['@media:print-fennel']], ['about', ['@media:print-tools']]]);
+    expect(newsletter.pages.map((p) => [p.key, prints(p)]).filter(([, used]) => used.length)).toEqual([['home', ['@media:print-fennel']], ['about', ['@media:print-sea-holly']]]);
     expect(newsletter.collections!.flatMap((c) => c.entries ?? []).map((e) => prints(e))).toEqual([['@media:print-tools'], ['@media:print-leaves'], [], ['@media:print-garlic'], []]);
     const { pages: _pages, collections: _collections, ...newsletterRest } = newsletter;
     // and the review cases that show a picture component filled in (the gallery's covers, REVIEW.md D62).
