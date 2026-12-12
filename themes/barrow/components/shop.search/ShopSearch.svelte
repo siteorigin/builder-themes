@@ -355,4 +355,16 @@
 		color: var(--so-color-text);
 		caret-color: var(--so-color-text);
 	}
+	/* The browser's own clear button is drawn for a white box and is a few pixels wide: this one takes the box's ink and
+	   is a fingertip across, its cross in the middle. Escape clears the box as well. */
+	.shop-search__field::-webkit-search-cancel-button {
+		appearance: none;
+		width: 44px;
+		height: 44px;
+		margin-block: -12px;
+		margin-inline-end: calc(-1 * var(--so-space-sm));
+		background: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M1 1l12 12M13 1L1 13' stroke='%23000' stroke-width='1.75' stroke-linecap='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+		cursor: pointer;
+	}
 </style>

@@ -320,6 +320,12 @@
 		scroll-snap-type: x proximity;
 		scrollbar-width: none;
 	}
+	/* Four whole products on a tablet, and the same edge of the fifth. */
+	@media (min-width: 768px) {
+		.product-grid__grid:where(.product-grid--layout-shelf *) {
+			grid-auto-columns: minmax(calc((100% - var(--so-space-md) - 4 * var(--so-space-shelf-gap, 2px)) / 4), 1fr);
+		}
+	}
 	/* Three are the whole shelf on a phone too: side by side, nothing to scroll for. */
 	.product-grid__grid:where(.product-grid--layout-shelf *):where(:has(> .product-grid__item:nth-child(3):last-child)) {
 		grid-auto-columns: minmax(0, 1fr);
@@ -403,8 +409,10 @@
 		object-fit: cover;
 	}
 	.product-grid__staged:where(.product-grid__item:has(:global(.shop-card__link:focus-visible)) *) {
+		/* Two rings, light and dark, so one of them shows on any photograph. */
+		border: 4px solid var(--so-color-inverse);
 		outline: 2px solid var(--so-color-focus);
-		outline-offset: -4px;
+		outline-offset: -2px;
 	}
 	:where(.product-grid--layout-bays .product-grid__item) > :global(.shop-card) {
 		--shop-card-inset: var(--so-container-gutter);

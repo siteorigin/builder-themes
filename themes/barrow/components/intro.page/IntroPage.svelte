@@ -8,7 +8,8 @@
 	 * a shop sign; or in a column of its own that stays in view beside what the page is for (a product grid, a table, a
 	 * form, questions). What belongs to the title, such as the shop's categories, goes under it in a slot of its own.
 	 * The Listing size heads a category page: a smaller title and a shorter band, so the products start sooner and the
-	 * category links under it read as part of the same heading.
+	 * category links under it read as part of the same heading. The Tall size gives a picture a deeper band; with no picture the band is
+	 * the title's own height, as at the Page size.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -306,6 +307,12 @@
 		}
 	}
 
+	@media (min-width: 1024px) {
+		.intro__inner:where(.intro--pictured.intro--size-tall:is(.intro--layout-default, .intro--layout-media-start) *) {
+			min-height: 38rem;
+		}
+	}
+
 	/* Picture first: stacked, it opens the band. */
 	@media (max-width: 1023.98px) {
 		.intro:where(.intro--pictured.intro--layout-media-start) {
@@ -353,6 +360,14 @@
 		padding-block: var(--so-space-2xl) clamp(1.5rem, 1rem + 1.6vw, 2.5rem);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+	.intro:where(.intro--layout-cover.intro--size-tall) {
+		min-height: 26rem;
+	}
+	@media (min-width: 768px) {
+		.intro:where(.intro--layout-cover.intro--size-tall) {
+			min-height: 36rem;
+		}
 	}
 	/* With no picture there is nothing to leave room for: the dark band is the title's own height. */
 	.intro:where(.intro--layout-cover:not(.intro--pictured)) {
@@ -488,9 +503,13 @@
 	@media (min-width: 1024px) {
 		.intro__inner:where(.intro--layout-rail *) {
 			display: grid;
-			grid-template-columns: minmax(0, calc((100% + var(--so-space-2xl)) * var(--intro-span) / var(--intro-columns) - var(--so-space-2xl))) minmax(0, 1fr);
+			/* The title's column is never narrower than its longest word, so a short category name in capitals stays whole. */
+			grid-template-columns: minmax(min-content, calc((100% + var(--so-space-2xl)) * var(--intro-span) / var(--intro-columns) - var(--so-space-2xl))) minmax(0, 1fr);
 			align-items: start;
 			column-gap: var(--so-space-2xl);
+		}
+		:where(.intro--layout-rail) .intro__heading {
+			overflow-wrap: break-word;
 		}
 		.intro__content:where(.intro--layout-rail *) {
 			position: sticky;

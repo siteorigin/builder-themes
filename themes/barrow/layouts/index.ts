@@ -133,13 +133,13 @@ export const BARROW_LAYOUTS: PageLayout[] = [
     intro(b),
     b.place('content.text', {
       eyebrow: '',
-      heading: '',
+      heading: 'How we use your information',
       body: [
-        '## Who we are',
+        '### Who we are',
         '{siteName} runs this shop and decides how the information you give it is used. Write to us through the contact page about anything here.',
-        '## What we collect',
+        '### What we collect',
         'The details an order needs: your name, your address, your email and what you bought. If you send a message through the site, we keep the message and the address to answer it.',
-        '## How long we keep it',
+        '### How long we keep it',
         'Order records are kept for as long as tax and consumer law asks. Messages are deleted once the question is settled. You can ask for a copy of what we hold, or for it to be removed.'
       ].join('\n\n')
     }, { variant: { layout: 'stacked' } })

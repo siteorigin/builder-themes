@@ -71,4 +71,5 @@ export const BARROW_MEDIA: PackMediaSource[] = [
   photo("ember-dripper", "ember-dripper.jpg", "Ceramic dripper", "A white ceramic pour-over dripper resting on a clear glass server"),
   photo("ember-mug", "ember-mug.jpg", "Stoneware mug", "A speckled stoneware mug with a matte sand-coloured glaze"),
   photo("ember-grinder", "ember-grinder.jpg", "Hand grinder", "A compact hand coffee grinder in brushed steel and walnut wood"),
+  photo("ember-grinder-wide", "ember-grinder-wide.jpg", "Hand grinder, landscape", "A compact hand coffee grinder in brushed steel and walnut wood, its crank out to one side, with sand-coloured space around it"),
 ];

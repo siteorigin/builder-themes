@@ -150,7 +150,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
         })
       ),
       kitPage({ key: 'routine', title: 'Routine', route: '/routine/', description: 'A simple skin care routine from {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Two minutes, morning and evening', lead: 'Cleanse and moisturise. Put a serum between them if you want one.', image: DROP }, { variant: { layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 6 } }, root: { base: { minHeight: '40rem' }, phone: { minHeight: 'auto' } } } }),
+        b.place('intro.page', { eyebrow: '', heading: 'Two minutes, morning and evening', lead: 'Cleanse and moisturise. Put a serum between them if you want one.', image: DROP }, { variant: { layout: 'media-start', size: 'tall' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }),
         b.place('content.steps', {
           eyebrow: '',
           heading: 'In order',
@@ -339,6 +339,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
         key: 'guides',
         settings: { name: 'Guides', singularName: 'Guide', route: '/guides/', kind: 'editorial' },
         entryLayout: 'article',
+        archiveLayout: 'titles',
         inMenu: true,
         entries: [
           {
@@ -365,7 +366,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Kindred Form' }],
             excerpt: 'Try a little on the inside of your forearm and wait a day before it goes on your face.',
-            featuredImage: sampleRef('kindred-moisturiser'),
+            featuredImage: sampleRef('kindred-drop'),
             body: ['Before a new product goes on your face, try a little where the skin is less visible.', '## How', 'Apply a small amount to the inside of your forearm, leave it for a day and watch for redness or itching. If anything bothers you, rinse it off and stop using it.', 'If a reaction is severe, speak to a doctor or pharmacist.', 'The unscented daily moisturiser and the rest of [Treat and moisturise](/collections/treat-and-moisturise/) can be tried this way.'].join('\n\n')
           }
         ]

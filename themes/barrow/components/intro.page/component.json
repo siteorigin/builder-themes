@@ -208,6 +208,9 @@
 				},
 				"listing": {
 					"label": "Listing"
+				},
+				"tall": {
+					"label": "Tall, with a picture"
 				}
 			}
 		},

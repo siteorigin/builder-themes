@@ -456,7 +456,7 @@
 			margin: 0;
 		}
 		.hero__content:where(.hero--layout-wall *) {
-			padding-block: var(--so-space-xl);
+			padding-block: var(--so-space-lg);
 		}
 		.hero__figure:where(.hero--layout-wall .hero__inner:has(.hero__products > :global(*)) *) {
 			grid-row: 2;
@@ -569,7 +569,38 @@
 		display: none;
 	}
 	:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture) .hero__content {
+		grid-column: 1 / -1;
 		padding-block: var(--so-space-section);
+		padding-inline-start: var(--hero-edge);
+	}
+	/* The words start on the page's own edge whichever side the picture was to stand, and any products follow at full
+	   width, so no half of the band is left empty. */
+	:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture) .hero__inner {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		justify-content: center;
+		gap: 0;
+		min-height: 0;
+	}
+	:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture) .hero__products {
+		margin-block: 0;
+	}
+	:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture) .hero__products:where(:has(> :global(.facts))) {
+		max-width: 56rem;
+	}
+	:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture .hero__inner:has(.hero__products > :global(*))) .hero__content {
+		padding-block: var(--so-space-xl) var(--so-space-lg);
+	}
+	/* The wall keeps its two sides from desktop: the words beside the products, over both rows. */
+	@media (min-width: 1024px) {
+		:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture.hero--layout-wall) .hero__inner:where(:has(.hero__products > :global(*))) {
+			display: grid;
+		}
+		:global(:where(html:not([data-so-editing]))) :where(.hero--no-picture.hero--layout-wall .hero__inner:has(.hero__products > :global(*))) .hero__content {
+			grid-row: 1 / -1;
+			grid-column: 1 / var(--hero-line);
+		}
 	}
 	:global(:where(html:not([data-so-editing]))) .hero:where(.hero--no-picture:not(:has(.hero__content, .hero__products > :global(*)))) {
 		display: none;

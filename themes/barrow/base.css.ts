@@ -541,7 +541,11 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 .shop-card.shop-card.shop-card:where(.product-grid--layout-shelf *, .product-grid--layout-wall *, .product-grid--layout-bays *) { gap: 0; }
 .shop-card__body.shop-card__body.shop-card__body:where(.product-grid--layout-shelf *, .product-grid--layout-wall *, .product-grid--layout-bays *) { gap: 1px; padding-block: var(--so-space-sm); padding-inline: var(--shop-card-inset, var(--so-space-md)) var(--so-space-xs); }
 .shop-card__image.shop-card__image.shop-card__image:where(.product-grid--layout-shelf *, .product-grid--layout-wall *, .product-grid--layout-bays *) { border-radius: 0; aspect-ratio: var(--shelf-picture, 4 / 5); height: var(--shelf-picture-height, auto); }
-.shop-card:has(.shop-card__link:focus-visible):where(.product-grid--layout-shelf *, .product-grid--layout-wall *, .product-grid--layout-bays *) .shop-card__image { outline-offset: -4px; }
+/* With no pictures a price stays under its name, however tall the row. */
+.shop-card__body.shop-card__body.shop-card__body.shop-card__body:where(ul:not(:has(img.shop-card__image)) *) { flex: 0 1 auto; }
+/* With no pictures a shelf's tag stands over the name, on its inset. */
+.shop-card__badge.shop-card__badge.shop-card__badge.shop-card__badge:where(.product-grid--layout-shelf *, .product-grid--layout-wall *, .product-grid--layout-bays *):where(ul:not(:has(img.shop-card__image)) *) { inset-inline: var(--shop-card-inset, var(--so-space-md)) auto; }
+.shop-card:has(.shop-card__link:focus-visible):where(.product-grid--layout-shelf *, .product-grid--layout-wall *, .product-grid--layout-bays *) .shop-card__image { outline-offset: -2px; border: 4px solid var(--so-color-inverse); }
 /* Three side by side on a phone are narrow: their names take the small text size. */
 @media (max-width: 767.98px) { .shop-card__link.shop-card__link.shop-card__link:where(.product-grid--layout-shelf ul:has(> li:nth-child(3):last-child) *) { font-size: var(--so-text-small-size); letter-spacing: -0.02em; } }
 /* On the picture: the words straight on the panel, in its own ink. */
@@ -703,10 +707,12 @@ const CART_SKIN = `.so-cart-page {
  * The archive page of a collection of guides or stories, which the Builder draws with its own scoped rules (two to four
  * classes, so these name theirs more often): Barrow's flat index, as on its home pages. The cards after the lead have
  * no box; they take as many columns as there are of them, up to three, and one alone lies beside its picture (when it
- * has one) like the lead. Every picture stands whole in its frame on the quiet product ground, so a portrait product shot is never cut.
+ * has one) like the lead. The
+ * title stands on the campaign ground, the width of the page, so an index opens as the shop's other pages do.
  */
 const ARCHIVE_SKIN = `.so-archive__grid.so-archive__grid .so-archive__card.so-archive__card.so-archive__card { padding: 0; border: 0; border-radius: 0; }
-.so-archive__card .so-archive__image.so-archive__image.so-archive__image { object-fit: contain; background: var(--so-color-surface-alt); border-radius: var(--so-radius-sm); }
+.so-archive__card .so-archive__image.so-archive__image.so-archive__image { border-radius: var(--so-radius-picture, var(--so-radius-sm)); }
+.so-archive .so-archive__header.so-archive__header { padding-block-end: var(--so-space-xl); background: var(--so-color-campaign, var(--so-color-surface-alt)); box-shadow: 0 0 0 100vmax var(--so-color-campaign, var(--so-color-surface-alt)); clip-path: inset(-12rem -100vmax 0); }
 @media (min-width: 1024px) {
   .so-archive__grid.so-archive__grid.so-archive__grid:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

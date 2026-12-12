@@ -70,6 +70,13 @@ Past Home each shop keeps a system of its own:
 | Kindred Form | picture and title in halves | the step in the routine first; a 5-column gallery | what to do with a sealed, damaged or opened product |
 | Ember Parcel | a large title on orange over an edge-to-edge wall | tasting notes and origin first | the email address as the page's sign |
 
+The index of a collection opens on the campaign ground, and lists its entries in one of three ways: a lead story over
+cards (Form & Grain's and Ember Parcel's guides), large stories one to a row (Ember Parcel's producers), or a ruled list
+of titles (Kindred Form's guides).
+
+A page whose pictures have been removed is laid out again from its words: an opening is the title's own height on its
+ground, the words start on the page's edge, and a shelf reads as a price list.
+
 Every product page carries its own facts. Every figure in a kit is a sample for the owner to replace, and no kit claims a
 rating, a review, a delivery time or a certification.
 

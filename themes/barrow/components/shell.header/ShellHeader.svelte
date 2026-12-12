@@ -862,6 +862,13 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-decoration: none;
 	}
+	/* A long name on the narrowest phones keeps to two lines in the widest face. */
+	@media (max-width: 389.98px) {
+		.so-header__brand {
+			/* design-lint-allow literal-font-size: the header's own scale (notice, brand, navigation), which no text style carries yet */
+			font-size: 1.5rem;
+		}
+	}
 	.so-header__brand:where(.so-header__brand--small) {
 		--so-header-mark: 26px;
 		gap: 8px;

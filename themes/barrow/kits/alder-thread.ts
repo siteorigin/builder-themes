@@ -138,7 +138,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
         })
       ),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'How {siteName} makes its clothes.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'About', heading: 'Few clothes, worn often', lead: '{siteName} designs clothes for working days and weekends, and makes them in small runs.', image: sampleImage('alder-story', 'A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread') }, { variant: { layout: 'cover' }, overrides: { root: { base: { minHeight: '36rem' }, phone: { minHeight: '26rem' } } } }),
+        b.place('intro.page', { eyebrow: 'About', heading: 'Few clothes, worn often', lead: '{siteName} designs clothes for working days and weekends, and makes them in small runs.', image: sampleImage('alder-story', 'A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread') }, { variant: { layout: 'cover', size: 'tall' } }),
         b.place('content.text', {
           eyebrow: '',
           heading: 'We start with the cloth and work out',

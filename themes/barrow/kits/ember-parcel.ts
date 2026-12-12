@@ -102,7 +102,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
           items: [
             { icon: 'coffee', image: sampleImage('ember-dripper', 'A white ceramic pour-over dripper on a glass server'), title: 'Pour-over and filter', description: 'The single origins, roasted to show where they grew.', linkLabel: 'Single origins', link: collectionRoute('single-origin') },
             { icon: 'flame', image: sampleImage('ember-pull', 'Two streams of espresso falling into a speckled stoneware cup'), title: 'Espresso and moka pot', description: 'The house blends, roasted for the machine and for milk.', linkLabel: 'Blends and decaf', link: collectionRoute('blends-and-decaf') },
-            { icon: 'timer', image: sampleImage('ember-grinder', 'A compact hand coffee grinder in brushed steel and walnut'), title: 'What to brew it with', description: 'A dripper, a hand grinder and a mug worth having on the counter.', linkLabel: 'Brewing gear', link: collectionRoute('brewing-gear') }
+            { icon: 'timer', image: sampleImage('ember-grinder-wide', 'A compact hand coffee grinder in brushed steel and walnut'), title: 'What to brew it with', description: 'A dripper, a hand grinder and a mug worth having on the counter.', linkLabel: 'Brewing gear', link: collectionRoute('brewing-gear') }
           ]
         }, { variant: { cards: 'pictures' } }),
         // Provenance last, tied to a coffee on the shelf: the farm photograph is Lantern's own second picture.
@@ -177,7 +177,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The roastery behind {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'We taste it before you do', lead: 'At {siteName} every batch goes on the table before it goes in a bag.', image: sampleImage('ember-cupping', 'Cups of dark coffee in a row on a tasting table, with a spoon and roasted beans') }, { variant: { tone: 'inverse', layout: 'default' }, overrides: { heading: { base: { textStyle: { token: 'text.display' } } }, root: { base: { minHeight: '38rem' }, phone: { minHeight: 'auto' } } } }),
+        b.place('intro.page', { eyebrow: '', heading: 'We taste it before you do', lead: 'At {siteName} every batch goes on the table before it goes in a bag.', image: sampleImage('ember-cupping', 'Cups of dark coffee in a row on a tasting table, with a spoon and roasted beans') }, { variant: { tone: 'inverse', layout: 'default', size: 'tall' }, overrides: { heading: { base: { textStyle: { token: 'text.display' } } } } }),
         b.place('content.steps', {
           eyebrow: '',
           heading: 'Green to brown, a batch at a time',
@@ -342,7 +342,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Ember Parcel' }],
             excerpt: 'Twenty grams, three hundred and twenty of water and about three minutes.',
-            featuredImage: sampleRef('ember-dripper'),
+            featuredImage: sampleRef('ember-hero'),
             body: ['A pour-over is the simplest way to taste a coffee clearly.', '## You will need', 'A dripper, a paper filter, a scale, a kettle and 20 g of coffee, ground medium.', '## Brew', 'Rinse the paper, add the coffee, bloom with 40 g of water for 30 seconds, then pour to 320 g in slow circles. It should finish around three minutes.', 'The [ceramic dripper and hand grinder](/collections/brewing-gear/) are in Brewing gear; for a first pour-over, try a [single origin](/collections/single-origin/).'].join('\n\n')
           },
           {
@@ -360,7 +360,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Ember Parcel' }],
             excerpt: 'Grind is named by how you brew, so you pick the method and we do the rest.',
-            featuredImage: sampleRef('ember-grinder'),
+            featuredImage: sampleRef('ember-grinder-wide'),
             body: ['Grind size controls how fast water moves through the coffee.', '## By method', 'Espresso is very fine, a moka pot fine, a pour-over medium, a French press coarse. Whole bean is best if you own a grinder.', '## If it tastes off', 'Sour and thin usually means too coarse; bitter and heavy, too fine.', 'Each coffee is sold whole or ground for your method: choose the grind on its page, as on [Lantern, honey process](/products/lantern-honey/).'].join('\n\n')
           }
         ]
@@ -371,6 +371,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
         key: 'producers',
         settings: { name: 'Producers', singularName: 'Producer', route: '/producers/', kind: 'editorial' },
         entryLayout: 'article',
+        archiveLayout: 'stories',
         inMenu: true,
         entries: [
           {

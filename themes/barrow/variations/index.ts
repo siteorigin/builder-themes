@@ -56,7 +56,7 @@ const VARIATIONS: StyleVariation[] = [
       'radius.picture': '6px',
       'space.section': 'clamp(4rem, 2.75rem + 4.6vw, 7.5rem)',
       'space.shelf-gap': '12px',
-      'space.bay-height': 'clamp(18rem, 38vw, 44rem)',
+      'space.bay-height': 'clamp(18rem, 36.75vw, 44rem)',
       'space.opening': '1.75rem',
       'space.product-gap': '36px'
     }
