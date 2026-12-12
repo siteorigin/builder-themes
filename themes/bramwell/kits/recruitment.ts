@@ -31,6 +31,67 @@
 import type { SiteKit } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { tok } from '@catalogue/dsl';
+
+const COLUMN = { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' };
+
+/** Who has the CV, at each of three moments: the same sheet, on the candidate's side of the line until they say yes. */
+function notSent(b: ContentBuilder): string[] {
+  /** The sheets run from the window's edge; what is on the near side of the line starts where the page does. */
+  const EDGE = 'max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))';
+  const moment = (id: string, when: string, word: string, sent: boolean) =>
+    b.el(id, 'li', { name: word, styles: { base: { layout: 'grid', customCss: 'grid-template-columns: repeat(2, minmax(0, 1fr))' } } }, [
+      b.el(`${id}-sheet`, 'div', { name: 'Your CV', styles: { base: { background: sent ? tok('color.accent') : tok('color.background'), color: sent ? tok('color.inverse') : tok('color.text'), layout: 'stack', justify: 'space-between', gap: tok('space.lg'), paddingBlock: tok('space.sm'), paddingInline: tok('space.sm'), customCss: `grid-row: 1; grid-column: ${sent ? 2 : 1}; min-height: clamp(9rem, 19vw, 17rem)` }, desktop: { paddingBlock: tok('space.md'), paddingInlineStart: sent ? tok('container.gutter') : EDGE } } }, [
+        b.text(`${id}-cv`, 'span', 'Your CV', { name: 'What it is', styles: { textStyle: tok('text.lead'), fontWeight: '600' } }),
+        b.text(`${id}-word`, 'span', word, { name: 'Where it is', styles: { fontWeight: '700', customCss: 'font-size: clamp(2rem, 7.4vw, 6rem); line-height: 0.9; letter-spacing: -0.045em; text-wrap: balance' } })
+      ]),
+      b.text(`${id}-when`, 'p', when, { name: 'What has happened', styles: { base: { textStyle: tok('text.lead'), paddingBlock: tok('space.sm'), paddingInline: tok('space.sm'), customCss: `grid-row: 1; grid-column: ${sent ? 1 : 2}; align-self: end; max-width: 24em; text-wrap: pretty` }, desktop: { textStyle: tok('text.h3'), paddingBlock: tok('space.md'), paddingInlineStart: sent ? EDGE : tok('container.gutter'), paddingInlineEnd: tok('container.gutter'), customCss: `grid-row: 1; grid-column: ${sent ? 1 : 2}; align-self: end; max-width: none; text-wrap: balance` } } })
+    ]);
+  const side = (id: string, text: string, start: unknown) => b.text(id, 'p', text, { name: 'Side', styles: { base: { textStyle: tok('text.h3'), paddingBlockEnd: tok('space.sm'), paddingInline: tok('space.sm') }, desktop: { paddingInlineStart: start } } } as never);
+  return [
+    b.el('cv', 'section', { name: 'Who sees your CV', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse') } } }, [
+      b.el('cv-head', 'div', { name: 'Introduction', styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+        b.el('cv-column', 'div', { name: 'Introduction', styles: { base: { ...COLUMN, gap: tok('space.md') } } }, [
+          b.text('cv-title', 'h1', 'You decide who sees your CV', { name: 'Heading', styles: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' } }),
+          b.link('cv-roles', { type: 'anchor', target: 'open-roles' } as never, 'Roles open now', 'text', { name: 'To the open roles', icon: 'arrow-down', styles: { color: tok('color.on-inverse') } })
+        ])
+      ]),
+      b.el('cv-sides', 'div', { name: 'Two sides', styles: { base: { customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))' } } }, [side('cv-you', 'You and us', EDGE), side('cv-them', 'The employer', tok('container.gutter'))]),
+      b.el('cv-moments', 'ol', { name: 'Three moments', styles: { base: { layout: 'stack', gap: '3px', customCss: 'list-style-type: none; padding-inline-start: 0' } } }, [
+        moment('cv-read', 'We have read it, and talked about what you want next.', 'Not sent', false),
+        moment('cv-told', 'We have told you about a job, and who it is with.', 'Still not sent', false),
+        moment('cv-yes', 'You have said yes to this one.', 'Sent', true)
+      ])
+    ])
+  ];
+}
+
+/** A first morning by the clock, with the waits between its moments as long as they feel, and the two people who ask about it. */
+function firstMorning(b: ContentBuilder): string[] {
+  const at = (id: string, time: string, text: string, wait: string) =>
+    b.el(id, 'li', { name: time, styles: { base: { customCss: `display: grid; grid-template-columns: 3.1em minmax(0, 1fr); align-items: baseline; padding-block-start: ${wait}` } } }, [
+      b.text(`${id}-time`, 'span', time, { name: 'Time', styles: { fontWeight: '400' } }),
+      b.text(`${id}-text`, 'span', text, { name: 'What happens', styles: { customCss: 'text-wrap: balance' } })
+    ]);
+  return [
+    b.el('morning', 'section', { name: 'A first morning', styles: { base: { background: tok('color.field'), color: tok('color.on-field'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockEnd: tok('space.2xl') } } }, [
+      b.el('morning-column', 'div', { name: 'A first morning', styles: { base: { ...COLUMN, gap: tok('space.md') } } }, [
+        b.text('morning-title', 'h1', 'Imagine your first morning', { name: 'Heading', styles: { textStyle: tok('text.h1') } }),
+        b.el('morning-clock', 'ol', { name: 'By the clock', styles: { base: { fontWeight: '600', customCss: 'list-style-type: none; padding-inline-start: 0; font-size: clamp(1.875rem, 6.6vw, 6rem); line-height: 1.04; letter-spacing: -0.035em' } } }, [
+          at('morning-early', '8:50', 'You are ten minutes early.', '0.3em'),
+          at('morning-desk', '8:55', 'Reception was not expecting you.', '0.35em'),
+          at('morning-wait', '9:20', 'You are still holding your coat.', '1.75em')
+        ])
+      ])
+    ]),
+    b.el('monday', 'section', { name: 'What we ask', styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.2xl') } } }, [
+      b.el('monday-column', 'div', { name: 'What we ask', styles: { base: { ...COLUMN, gap: tok('space.md') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'end' } } }, [
+        b.text('monday-title', 'h2', '“Who is expecting them on Monday?”', { name: 'The question', styles: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '7' } } }),
+        b.text('monday-text', 'p', 'We ask the employer that before you accept. One of these two asks it, and it is the same one you have been talking to all along.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '32em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '5' } } })
+      ])
+    ])
+  ];
+}
 
 const SPECIALISMS = '@collection:specialisms';
 
@@ -255,32 +316,14 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'candidates', title: 'For candidates', route: '/candidates/', description: 'How {siteName} works with candidates, the roles open now and how to send your details.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: '',
-          heading: 'You decide who sees your CV',
-          lead: 'We hear what you are looking for first. Your details go to an employer only when you have agreed to the role and the introduction.'
-        }, { variant: { tone: 'default', layout: 'statement' } }),
+        ...notSent(b),
+        b.el('open-roles', 'div', { name: 'Open roles', anchor: 'open-roles' }, [
         openRoles(b, {
           eyebrow: '',
           heading: 'Roles open now',
           lead: 'Each role names where it is, how it is worked and how to apply. A role leaves this list when it closes.'
-        }, 6),
-        b.place(
-          'content.steps',
-          {
-            eyebrow: 'How it works',
-            heading: 'From your details to an introduction',
-            lead: 'Three stages, and you decide at each one whether to go on.',
-            steps: [
-              { title: 'Send your details', description: 'Tell us about your last role and what you want next. A link to an online profile helps; so does an email with your CV.', outcome: 'Your details with a consultant, and nowhere else' },
-              { title: 'We talk it through', description: 'A consultant calls or writes to hear what you want, tell you what the market is paying and agree which roles to chase.', outcome: 'A realistic range, and a list of roles to chase' },
-              { title: 'Introductions, with your agreement', description: 'When a role fits, we tell you about it first. Nothing goes to an employer until you say so.', outcome: 'An introduction only when you say so' }
-            ],
-            actionLabel: 'Send your details',
-            actionLink: CANDIDATES_ROUTE
-          },
-          { variant: { tone: 'inverse', layout: 'across' } }
-        ),
+        }, 6)
+        ]),
         b.place('faq.list', {
           eyebrow: 'Questions',
           heading: 'What candidates ask before they get in touch',
@@ -309,21 +352,13 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}: a small specialist recruitment firm, and the two consultants you will talk to.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'We know what the first day looks like', lead: '{siteName} is two consultants who each know their sectors well enough to tell a good brief from a vague one.', image: sampleImage('first-day') }, { variant: { tone: 'field', layout: 'split' } }),
-        b.place('content.text', {
-          eyebrow: '',
-          heading: 'A conversation before it is a search',
-          body: [
-            'Most hiring goes wrong at the start: a role described in a hurry, or a candidate pushed into one they did not want. We spend the time at the beginning, on both sides, so that the shortlist is short because it is right.',
-            'We stay in a few sectors on purpose. A consultant who has recruited for the same kinds of team for a long time knows what the work is, who does it well and what a believable pay range looks like.'
-          ]
-        }),
+        ...firstMorning(b),
         b.place(
           'team.grid',
           {
-            eyebrow: 'People',
-            heading: 'Your consultants',
-            lead: 'Each employer and each candidate deals with one named consultant.',
+            eyebrow: '',
+            heading: '',
+            lead: '',
             people: [
               {
                 portrait: sampleImage('p-anita-sharma', 'Anita Sharma'),
@@ -347,7 +382,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
           'cta.banner',
           {
             note: '',
-            eyebrow: 'Contact',
+            eyebrow: '',
             heading: 'Talk to the person who would take your brief',
             lead: 'Employers register a vacancy; candidates send their details. A consultant reads it and replies by email.',
             primaryLabel: 'Register a vacancy',

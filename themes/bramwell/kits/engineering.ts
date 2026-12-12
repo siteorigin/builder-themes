@@ -31,6 +31,61 @@
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
+import { tok } from '@catalogue/dsl';
+
+const COLUMN = { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' };
+
+/** Three sectors by the one thing each one's part must do, and the part doing it: seated in its slot, on its size, washed clean. */
+function whatThePartMustDo(b: ContentBuilder): string[] {
+  const about = (id: string, title: string, text: string) =>
+    b.el(id, 'div', { name: title, styles: { base: { layout: 'stack', gap: tok('space.xs') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
+      b.text(`${id}-title`, 'h2', title, { name: 'Sector', styles: { base: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '5' } } }),
+      b.text(`${id}-text`, 'p', text, { name: 'What they send us', styles: { base: { textStyle: tok('text.lead'), maxWidth: '36em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '7' } } })
+    ]);
+  const plate = (id: string, css: string) => b.el(id, 'div', { name: 'The plate', styles: { base: { background: tok('color.muted'), customCss: css } } }, []);
+  const limit = (id: string, text: string) => b.text(id, 'span', text, { name: 'Limit', styles: { customCss: 'display: block; font-size: 0.3em; line-height: 1.1; letter-spacing: -0.02em; font-weight: 400' } });
+  return [
+    b.el('must', 'section', { name: 'Introduction', styles: { base: { paddingBlockStart: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockStart: tok('space.2xl') } } }, [
+      b.el('must-column', 'div', { name: 'Introduction', styles: { base: { ...COLUMN, gap: tok('space.xs') } } }, [
+        b.text('must-title', 'h1', 'What must your part do?', { name: 'Heading', styles: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' } }),
+        b.text('must-lead', 'p', 'Three kinds of equipment builder send us most of our work. Each asks for something different.', { name: 'Lead', styles: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: pretty' } })
+      ])
+    ]),
+    b.el('fits', 'section', { name: 'Industrial machinery', styles: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl') } } }, [
+      // A block seated in a slot: half of it above the plate, a hair's breadth on either side.
+      b.el('fits-joint', 'div', { name: 'A block in its slot', styles: { base: { customCss: 'display: grid; grid-template-columns: 1fr auto 1fr; grid-template-rows: 1fr 1fr clamp(1rem, 3vw, 3rem); column-gap: 3px' } } }, [
+        plate('fits-left', 'grid-row: 2; grid-column: 1'),
+        b.text('fits-word', 'p', 'Fits.', { name: 'The block', styles: { background: tok('color.field'), color: tok('color.on-field'), fontWeight: '600', customCss: 'grid-row: 1 / 3; grid-column: 2; font-size: clamp(7rem, 29vw, 27rem); line-height: 0.8; letter-spacing: -0.055em; padding-block: 0.1em 0.14em; padding-inline: 0.12em 0.16em; margin-block-end: 3px' } }),
+        plate('fits-right', 'grid-row: 2; grid-column: 3'),
+        plate('fits-base', 'grid-row: 3; grid-column: 1 / 4')
+      ]),
+      b.el('fits-words', 'div', { name: 'Industrial machinery', styles: { base: { paddingBlockStart: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+        b.el('fits-column', 'div', { name: 'Industrial machinery', styles: { base: COLUMN } }, [
+          about('fits-about', 'Industrial machinery', 'Brackets, shafts, housings, fixtures and guards, in carbon steel, stainless or aluminum. They have to go together without rework, so we work from the revision you name and say before we quote if something cannot be made as drawn.')
+        ])
+      ])
+    ]),
+    b.el('size', 'section', { name: 'Test and measurement equipment', styles: { base: { background: tok('color.field'), color: tok('color.on-field'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+      b.el('size-column', 'div', { name: 'Test and measurement equipment', styles: { base: { ...COLUMN, gap: tok('space.xl') } } }, [
+        b.el('size-drawing', 'p', { name: 'A dimension and its limits', styles: { base: { fontWeight: '600', customCss: 'display: flex; align-items: center; gap: 0.12em; font-size: clamp(5rem, 25.5vw, 21.5rem); line-height: 0.8; white-space: nowrap; letter-spacing: -0.06em; padding-block: 0.06em' } } }, [
+          b.text('size-number', 'span', '40.00', { name: 'The number on the drawing' }),
+          b.el('size-limits', 'span', { name: 'Limits', styles: { base: { customCss: 'display: grid; row-gap: 0.18em' } } }, [limit('size-over', '40.02'), limit('size-under', '39.98')])
+        ]),
+        b.text('size-note', 'p', 'An example, in millimeters: the number on the drawing, and how far either side of it the part may be.', { name: 'What it shows', styles: { textStyle: tok('text.lead'), maxWidth: '36em', customCss: 'text-wrap: pretty' } }),
+        about('size-about', 'Test and measurement equipment', 'Manifolds, enclosures and mounting plates in smaller runs, in aluminum, stainless steel and plastics. The inspection record agreed when we quote goes in the box with them.')
+      ])
+    ]),
+    b.el('clean', 'section', { name: 'Food and packaging equipment', styles: { base: { paddingBlockEnd: tok('space.2xl') } } }, [
+      b.image('clean-picture', sampleImage('washed-corner'), { name: 'A corner that washes clean', styles: { base: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', objectPosition: '70% 50%' }, tablet: { aspectRatio: '2/1' }, desktop: { aspectRatio: '21/9' } } }),
+      b.el('clean-words', 'div', { name: 'Food and packaging equipment', styles: { base: { paddingBlockStart: tok('space.lg'), paddingInline: tok('container.gutter') } } }, [
+        b.el('clean-column', 'div', { name: 'Food and packaging equipment', styles: { base: { ...COLUMN, gap: tok('space.xl') } } }, [
+          b.text('clean-line', 'p', 'Nowhere to hide', { name: 'What it must do', styles: { fontWeight: '600', customCss: 'font-size: clamp(3rem, 12.6vw, 10.5rem); line-height: 0.95; letter-spacing: -0.05em; text-wrap: balance' } }),
+          about('clean-about', 'Food and packaging equipment', 'Guards, frames and covers in stainless steel and aluminum, with the welds ground smooth so the corners wash clean. We pack them as kits, in the order the line goes together.')
+        ])
+      ])
+    ])
+  ];
+}
 
 const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} machines, fabricates, assembles and inspects parts for equipment builders, in metal and engineering plastics.';
@@ -424,89 +479,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
       }),
 
       kitPage({ key: 'sectors', title: 'Sectors', route: '/sectors/', description: 'The kinds of equipment builder we make parts for, and what each usually sends us.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Sectors',
-          heading: 'Who we make parts for',
-          lead: 'We make parts for equipment builders. These three sectors send most of our work, and each brings a different kind of drawing.'
-        }, { variant: { tone: 'default', layout: 'statement' } }),
-        b.place('features.alternating', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
-          items: [
-            {
-              eyebrow: 'Industrial machinery',
-              title: 'Parts that fit the first time',
-              text: 'Machine builders need brackets, guards, shafts, housings and fixtures that go together without rework. We work from your drawing, flag anything that cannot be made as drawn, and quote and build against the revision you name.',
-              image: sampleImage('machine-shop'),
-              side: 'end',
-              linkLabel: '',
-              link: NO_LINK
-            },
-            {
-              eyebrow: 'Test and measurement equipment',
-              title: 'Smaller runs, with the report that goes with them',
-              text: 'Instrument makers send housings, manifolds, mounting plates and enclosures in smaller runs with close attention to fit and finish. We machine and fabricate them, and issue the inspection record agreed at quotation.',
-              image: sampleImage('inspection-bench'),
-              side: 'start',
-              linkLabel: '',
-              link: NO_LINK
-            },
-            {
-              eyebrow: 'Food and packaging equipment',
-              title: 'Guards and frames you can clean',
-              text: 'Line builders need guards, frames and covers in stainless steel and aluminum, with welds and edges finished so they can be cleaned. We fabricate and pack them as kits in the order the line is installed.',
-              image: sampleImage('fabrication-bay'),
-              side: 'end',
-              linkLabel: '',
-              link: NO_LINK
-            }
-          ]
-        }),
-        b.place(
-          'data.table',
-          {
-            eyebrow: 'At a glance',
-            heading: 'What each sector usually sends us',
-            lead: 'A summary of the work, not a limit on it. If your parts are not described here, ask.',
-            caption: '',
-            rowHeaders: true,
-            table: {
-              columns: [
-                { id: 'col_sector', label: 'Sector' },
-                { id: 'col_parts', label: 'Typical parts' },
-                { id: 'col_materials', label: 'Common materials' }
-              ],
-              rows: [
-                {
-                  id: 'row_machinery',
-                  cells: {
-                    col_sector: [{ text: 'Industrial machinery' }],
-                    col_parts: [{ text: 'Brackets, shafts, housings, fixtures, guards' }],
-                    col_materials: [{ text: 'Carbon and stainless steel, aluminum' }]
-                  }
-                },
-                {
-                  id: 'row_instruments',
-                  cells: {
-                    col_sector: [{ text: 'Test and measurement equipment' }],
-                    col_parts: [{ text: 'Manifolds, enclosures, mounting plates' }],
-                    col_materials: [{ text: 'Aluminum alloys, stainless steel, plastics' }]
-                  }
-                },
-                {
-                  id: 'row_packaging',
-                  cells: {
-                    col_sector: [{ text: 'Food and packaging equipment' }],
-                    col_parts: [{ text: 'Guards, frames, covers, kits' }],
-                    col_materials: [{ text: 'Stainless steel, aluminum' }]
-                  }
-                }
-              ]
-            }
-          },
-          muted
-        ),
+        ...whatThePartMustDo(b),
         b.place('cta.banner', { note: '', eyebrow: '', heading: 'Not sure which sector you fit?', lead: 'Describe the part and what it goes into. We will tell you whether we are the right shop for it.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { tone: 'brand' } })
       ]),
 

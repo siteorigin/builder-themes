@@ -84,5 +84,7 @@ export const BRAMWELL_MEDIA: PackMediaSource[] = [
   photo("solberg-papers", "The biscuit tin", "Ingrid Solberg helping an older man sort a tin of old papers and photographs into piles at a dining table"),
   photo("roller-lifted", "Roller out of its bracket", "Two hands holding a small roller on its pin just above a bare steel bracket, beside a sheet of paper"),
   photo("coated-fold", "Coated and bare", "The corner of a blue powder-coated bracket beside the bare turned end of a roller"),
+  photo("grey-box", "The grey box", "An open cupboard under a staircase, with a small grey metal box on its back wall among a mop, a ladder and a coat"),
+  photo("washed-corner", "A corner washed clean", "Water draining from the rounded inside corner of a brushed steel guard"),
   photo("gap-measured", "Measuring the gap", "The jaws of a caliper set inside the two cheeks of a coated bracket, with nothing between them"),
 ];

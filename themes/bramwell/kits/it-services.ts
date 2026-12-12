@@ -141,6 +141,35 @@ function whatCannotStop(b: ContentBuilder): string[] {
   ];
 }
 
+/** One page of the record, about the least of the things in the building, in words for whoever opens the cupboard. */
+function theGreyBox(b: ContentBuilder): string[] {
+  const line = (id: string, text: string) => b.text(id, 'p', text, { name: 'What the record says', styles: { base: { textStyle: tok('text.h1'), fontWeight: '400', customCss: 'line-height: 1.2; text-wrap: balance' } } });
+  return [
+    b.el('box', 'section', { name: 'The grey box', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse') } } }, [
+      b.el('box-head', 'div', { name: 'Introduction', styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+        b.el('box-head-column', 'div', { name: 'Introduction', styles: { base: COLUMN } }, [
+          b.text('box-title', 'h1', 'The grey box in the cupboard under the stairs', { name: 'Heading', styles: { textStyle: tok('text.display'), customCss: 'font-size: clamp(2.75rem, 7.4vw, 6.5rem); line-height: 0.98; text-wrap: balance' } })
+        ])
+      ]),
+      b.image('box-picture', sampleImage('grey-box'), { name: 'The cupboard', styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover', objectPosition: '62% 50%' }, tablet: { aspectRatio: '16/9' }, desktop: { aspectRatio: '2/1' } } })
+    ]),
+    b.el('entry', 'section', { name: 'What the record says', styles: { base: { background: tok('color.surface'), color: tok('color.text'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.2xl') } } }, [
+      b.el('entry-column', 'div', { name: 'What the record says', styles: { base: { ...COLUMN, gap: tok('space.lg') } } }, [
+        line('entry-does', 'It runs the Wi‑Fi upstairs.'),
+        line('entry-who', 'We fitted it when the upstairs rooms became offices.'),
+        line('entry-unplug', 'Unplug it to use the vacuum cleaner and everyone up there goes offline.'),
+        b.text('entry-note', 'p', 'An example of one entry in a client’s record.', { name: 'Whose record', styles: { textStyle: tok('text.lead') } })
+      ])
+    ]),
+    b.el('known', 'section', { name: 'Why we write it down', styles: { base: { background: tok('color.accent'), color: tok('color.inverse'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.2xl') } } }, [
+      b.el('known-column', 'div', { name: 'Why we write it down', styles: { base: { ...COLUMN, gap: tok('space.md') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'end' } } }, [
+        b.text('known-title', 'h2', 'Nobody has to guess', { name: 'Heading', styles: { base: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '7' } } }),
+        b.text('known-text', 'p', 'Every machine, account, cable and backup you have is written down like that: what it is for, who looks after it and what we last changed. You hold a copy, and it stays yours if you ever leave us.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '5' } } })
+      ])
+    ])
+  ];
+}
+
 const EMAIL = 'hello@northpoint.example';
 const PHONE = '+1 555 010 0100';
 
@@ -312,54 +341,13 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}: a small team that looks after business technology, and the three people you will deal with.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Your IT department, down the road', lead: '{siteName} supports businesses that depend on technology but do not want to run it themselves.' }, { variant: { tone: 'field', layout: 'statement' } }),
-        b.place(
-          'content.media',
-          {
-            eyebrow: '',
-            heading: 'A record that outlives anyone’s memory',
-            body: [
-              'Most IT problems start as things nobody wrote down. We write down what you have, why it is set up the way it is and what we changed, and we keep that record up to date. It makes support quicker and it means you are never dependent on one person’s memory, including ours.',
-              'We also say no. If a project is not worth doing, or a system should be replaced rather than repaired, we tell you, with the reasons.'
-            ],
-            points: [{ text: 'A written record of your setup, shared with you' }, { text: 'Recommendations with reasons, including when the answer is to do nothing' }, { text: 'No hidden dependencies on us' }],
-            image: sampleImage('network-cabinet'),
-            actionLabel: 'Discuss your business needs',
-            actionLink: CONTACT
-          },
-          { variant: { layout: 'media-end' } }
-        ),
-        b.place(
-          'data.table',
-          {
-            eyebrow: '',
-            heading: 'What the record holds',
-            lead: 'You get a copy, and it is yours if you ever leave.',
-            caption: '',
-            rowHeaders: true,
-            table: {
-              columns: [
-                { id: 'col_part', label: 'Item' },
-                { id: 'col_record', label: 'On file' },
-                { id: 'col_keeper', label: 'Owner' }
-              ],
-              rows: [
-                { id: 'row_machines', cells: { col_part: [{ text: 'Computers and phones' }], col_record: [{ text: 'Who has it, what is on it, when it is due to be replaced' }], col_keeper: [{ text: 'Marcus Boateng' }] } },
-                { id: 'row_accounts', cells: { col_part: [{ text: 'Accounts and licences' }], col_record: [{ text: 'Who can open what, and who approved it' }], col_keeper: [{ text: 'Sofia Lindqvist' }] } },
-                { id: 'row_network', cells: { col_part: [{ text: 'Network and Wi‑Fi' }], col_record: [{ text: 'What is plugged in where, with a drawing of each cabinet' }], col_keeper: [{ text: 'Marcus Boateng' }] } },
-                { id: 'row_backups', cells: { col_part: [{ text: 'Backups' }], col_record: [{ text: 'What is copied, where it goes and the last restore we tried' }], col_keeper: [{ text: 'Marcus Boateng' }] } },
-                { id: 'row_plans', cells: { col_part: [{ text: 'Planned changes' }], col_record: [{ text: 'What we recommend next, why, and what can wait' }], col_keeper: [{ text: 'Rahul Mehta' }] } }
-              ]
-            }
-          },
-          { variant: { tone: 'muted' } }
-        ),
+        ...theGreyBox(b),
         b.place(
           'team.grid',
           {
-            eyebrow: 'People',
-            heading: 'Your team',
-            lead: 'The same three people from the first visit onward.',
+            eyebrow: '',
+            heading: 'Three people write it',
+            lead: 'The same three from the first visit onward.',
             people: [
               { portrait: sampleImage('p-rahul-mehta', 'Rahul Mehta'), name: 'Rahul Mehta', role: 'Technical director', specialism: 'Planning, cloud and infrastructure projects', bio: 'Rahul designs the larger changes and writes the plans. He is the person to talk to when the question is what to do about a system, not how to fix it.', link: NO_LINK },
               { portrait: sampleImage('p-sofia-lindqvist', 'Sofia Lindqvist'), name: 'Sofia Lindqvist', role: 'Service delivery lead', specialism: 'Managed support', bio: 'Sofia runs the support team and the regular reviews. She makes sure what was asked, and what was done, is written down.', link: NO_LINK },
