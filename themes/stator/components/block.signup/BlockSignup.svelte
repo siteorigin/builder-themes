@@ -545,6 +545,9 @@
 		--form-edge: color-mix(in srgb, var(--so-color-muted) 70%, var(--so-color-border));
 		--form-muted: var(--so-color-muted);
 		--form-error: var(--so-color-error);
+		--form-ink: var(--so-color-text);
+		--form-tick: var(--so-color-brand);
+		--form-on-tick: var(--so-color-on-brand);
 	}
 	:where(.so-form--tone-default) {
 		--form-ground: var(--so-color-surface);
@@ -564,6 +567,9 @@
 		--form-edge: color-mix(in srgb, var(--so-color-on-inverse) 48%, var(--so-color-inverse));
 		--form-muted: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
 		--form-error: var(--so-color-error-on-inverse);
+		--form-ink: var(--so-color-on-inverse);
+		--form-tick: var(--so-color-on-inverse);
+		--form-on-tick: var(--so-color-inverse);
 		background-color: var(--form-ground);
 		color: var(--so-color-on-inverse);
 		border: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 14%, var(--so-color-inverse));
@@ -646,6 +652,8 @@
 	}
 
 	.so-form__control {
+		/* Moved to from below, a field stops far enough under the site's header to keep its label in view. */
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
 		display: block;
 		width: 100%;
 		min-height: 3rem;
@@ -661,6 +669,21 @@
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 		transition: border-color 150ms cubic-bezier(0.2, 0, 0, 1);
+	}
+	/* The browser draws its own parts of a field for a light page. Autofill keeps the field's own fill and ink, and the
+	   calendar and clock buttons are drawn in that ink, so both hold in a dark look. */
+	.so-form__control:where(:autofill) {
+		-webkit-text-fill-color: var(--form-ink);
+		box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--form-tick) 6%, var(--form-field));
+	}
+	.so-form__control::-webkit-calendar-picker-indicator {
+		background: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4M16 2v4M3 10h18'/%3E%3Cpath d='M3 4h18v18H3z'/%3E%3C/svg%3E") center / 1.125em no-repeat;
+		forced-color-adjust: none;
+		cursor: pointer;
+	}
+	.so-form__control:where([type='time'])::-webkit-calendar-picker-indicator {
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
 	}
 	.so-form__control::placeholder {
 		color: var(--form-muted);
@@ -764,8 +787,41 @@
 		width: 1.25rem;
 		height: 1.25rem;
 		margin: 0.125rem 0 0;
-		accent-color: var(--so-surface-ink, var(--so-color-brand));
+		/* Drawn in the form's own colours, so a box is never a white hole in a dark look. */
+		appearance: none;
+		border: 1px solid var(--form-edge);
+		border-radius: min(var(--so-radius-sm), 0.375rem);
+		background: var(--form-field);
 		cursor: inherit;
+	}
+	.so-form__toggle:where([type='radio']) {
+		border-radius: 50%;
+	}
+	.so-form__toggle:where(:checked) {
+		border-color: var(--form-tick);
+		background: var(--form-tick);
+	}
+	.so-form__toggle:where([type='checkbox']:checked)::before {
+		content: '';
+		display: block;
+		height: 100%;
+		background: var(--form-on-tick);
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.75 8.25 6.75 11.25 12.25 5'/%3E%3C/svg%3E") center / contain no-repeat;
+	}
+	/* The chosen radio button: a dot, with the field's own fill ringing it. */
+	.so-form__toggle:where([type='radio']:checked) {
+		background: radial-gradient(circle, var(--form-tick) 0 42%, var(--form-field) 46%);
+	}
+	.so-form__toggle:where([aria-invalid='true']:not(:checked), .so-form__choices[aria-invalid='true'] *) {
+		border-color: var(--form-error);
+	}
+	@media (forced-colors: active) {
+		.so-form__toggle {
+			appearance: auto;
+		}
+		.so-form__toggle:where([type='checkbox']:checked)::before {
+			content: none;
+		}
 	}
 	:where(.so-form__choices) .so-form__toggle {
 		margin-block: 0;
