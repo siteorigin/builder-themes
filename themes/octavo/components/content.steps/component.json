@@ -255,14 +255,40 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
-			]
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--steps-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many twelfths of the available width the introduction takes beside the steps.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide steps"
+						},
+						{
+							"value": 5,
+							"label": "Balanced"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},
@@ -282,6 +308,13 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Steps",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"marker": {
@@ -330,6 +363,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and steps",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"body"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

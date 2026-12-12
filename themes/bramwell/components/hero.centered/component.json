@@ -264,7 +264,33 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--hero-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many twelfths of the available width the heading takes beside the copy.",
+					"min": 6,
+					"max": 9,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Wide copy"
+						},
+						{
+							"value": 8,
+							"label": "Balanced"
+						},
+						{
+							"value": 9,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -280,7 +306,6 @@
 			"styleControls": [
 				"textStyle",
 				"color",
-				"maxWidth",
 				"textAlign"
 			]
 		},
@@ -288,7 +313,6 @@
 			"nodeId": "copy",
 			"label": "Copy column",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},
@@ -357,6 +381,40 @@
 			]
 		}
 	},
+	"examples": [
+		{
+			"description": "An accounting firm's service page opening",
+			"props": {
+				"eyebrow": "Clearbrook Accounting",
+				"heading": "Bookkeeping, year-end accounts and tax for owner-managed companies",
+				"lead": "One accountant who knows your business, a fixed monthly fee and a clear calendar of what is due and when.",
+				"note": "Fees are agreed in writing before we start."
+			}
+		},
+		{
+			"description": "An engineering firm's quality page opening",
+			"props": {
+				"eyebrow": "Quality",
+				"heading": "Every batch leaves with its inspection record",
+				"lead": "First-off and in-process measurements are logged against the drawing and supplied with the parts, so your goods-in team can check them without calling us.",
+				"note": ""
+			}
+		}
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and copy",
+			"part": "content",
+			"variable": "headingShare",
+			"between": [
+				"heading",
+				"copy"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -390,25 +448,5 @@
 				}
 			}
 		}
-	},
-	"examples": [
-		{
-			"description": "An accounting firm's service page opening",
-			"props": {
-				"eyebrow": "Clearbrook Accounting",
-				"heading": "Bookkeeping, year-end accounts and tax for owner-managed companies",
-				"lead": "One accountant who knows your business, a fixed monthly fee and a clear calendar of what is due and when.",
-				"note": "Fees are agreed in writing before we start."
-			}
-		},
-		{
-			"description": "An engineering firm's quality page opening",
-			"props": {
-				"eyebrow": "Quality",
-				"heading": "Every batch leaves with its inspection record",
-				"lead": "First-off and in-process measurements are logged against the drawing and supplied with the parts, so your goods-in team can check them without calling us.",
-				"note": ""
-			}
-		}
-	]
+	}
 }

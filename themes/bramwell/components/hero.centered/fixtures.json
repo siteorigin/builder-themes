@@ -188,5 +188,53 @@
 			"note": "المحادثة الأولى مجانية دون أي التزام."
 		},
 		"lang": "ar"
+	},
+	"narrow-heading": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See how we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		},
+		"variants": {
+			"layout": "start"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"wide-heading": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See how we work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/approach"
+			}
+		},
+		"variants": {
+			"layout": "start"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 9
+				}
+			}
+		}
 	}
 }

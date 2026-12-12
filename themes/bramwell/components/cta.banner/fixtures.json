@@ -216,5 +216,47 @@
 			"note": "نرد بنهاية يوم العمل التالي."
 		},
 		"lang": "ar"
+	},
+	"narrow-copy": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0113 496 0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441134960142"
+			}
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:copyShare": 5
+				}
+			}
+		}
+	},
+	"wide-copy": {
+		"props": {
+			"primaryLabel": "Discuss your needs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0113 496 0142",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441134960142"
+			}
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:copyShare": 9
+				}
+			}
+		}
 	}
 }

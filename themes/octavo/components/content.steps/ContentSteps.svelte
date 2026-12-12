@@ -53,7 +53,7 @@
 			</div>
 		{/if}
 		{#if has(steps) || has(actionLabel)}
-			<div class="steps__body">
+			<div class={['steps__body', so_o?.body]}>
 				{#if has(steps)}
 					<ol class="steps__list">
 						{#each steps as step (step.id)}
@@ -104,6 +104,7 @@
 		padding-block: var(--so-space-section);
 	}
 	.steps__inner {
+		--steps-split: 5;
 		display: grid;
 		row-gap: var(--so-space-2xl);
 		width: 100%;
@@ -238,15 +239,21 @@
 	}
 	@media (min-width: 1024px) {
 		:where(.steps--layout-split) .steps__inner {
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			--steps-columns: max(2, var(--so-grid-columns));
+			--steps-span: round(max(1, min(var(--steps-columns) - 1, var(--steps-columns) * var(--steps-split) / 12)), 1);
+			grid-template-columns: repeat(var(--steps-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		:where(.steps--layout-split) .steps__intro {
-			grid-column: 1 / span 4;
+			grid-column: 1 / span var(--steps-span);
+			/* Leave the last track clear inside the wider rail, keeping the divider on the gutter. */
+			--steps-inset: clamp(0, var(--steps-span) - 3, 1);
+			padding-inline-end: calc((100% + var(--so-grid-gutter)) * var(--steps-inset) / var(--steps-span));
+			max-width: none;
 		}
 		:where(.steps--layout-split) .steps__body {
-			grid-column: 6 / -1;
+			grid-column: calc(var(--steps-span) + 1) / -1;
 		}
 	}
 </style>

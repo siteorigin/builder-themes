@@ -273,8 +273,34 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
-			]
+				"rowGap"
+			],
+			"variables": {
+				"menuShare": {
+					"css": "--menu-split",
+					"kind": "number",
+					"label": "Menu width",
+					"description": "How many tenths of the available width the menu takes beside the picture.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Balanced"
+						},
+						{
+							"value": 7,
+							"label": "Wide menu"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -308,6 +334,10 @@
 			"styleControls": [
 				"marginBlockEnd"
 			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Menu"
 		},
 		"category": {
 			"nodeId": "category",
@@ -384,6 +414,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Menu and picture",
+			"part": "container",
+			"variable": "menuShare",
+			"between": [
+				"body",
+				"figure"
+			],
+			"of": 10,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

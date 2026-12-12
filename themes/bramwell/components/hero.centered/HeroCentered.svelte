@@ -104,6 +104,7 @@
 
 	/* The ruled dateline: the one strong rule of the opening, with the eyebrow set on it. */
 	.hero__content {
+		--hero-split: 8;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
@@ -215,12 +216,14 @@
 		}
 	}
 
-	/* Heading beside copy: from desktop the heading takes seven columns of the site's grid and the copy hangs in the
-	   last five columns, beside it. */
+	/* Heading beside copy: from desktop the heading and copy share the site grid, the heading taking
+	   eight of twelve columns to start, its last one clear. */
 	@media (min-width: 1024px) {
 		:where(.hero--layout-start) .hero__content {
 			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			--hero-columns: max(2, var(--so-grid-columns));
+			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
+			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
@@ -229,17 +232,22 @@
 			grid-row: 1;
 		}
 		:where(.hero--layout-start) .hero__heading {
-			grid-column: 1 / span 7;
+			grid-column: 1 / span var(--hero-span);
+			/* Leave the last track clear inside the wider rail, keeping the divider on the gutter. */
+			--hero-inset: clamp(0, var(--hero-span) - 3, 1);
+			padding-inline-end: calc((100% + var(--so-grid-gutter)) * var(--hero-inset) / var(--hero-span));
+			max-width: none;
+			min-width: 0;
 			grid-row: 2;
 		}
 		:where(.hero--layout-start) .hero__copy {
-			grid-column: 9 / -1;
+			grid-column: calc(var(--hero-span) + 1) / -1;
 			grid-row: 2;
 			margin-block-start: var(--so-space-xl);
 		}
 		/* With no heading the copy keeps its columns on the first row below the eyebrow. */
 		:where(.hero--layout-start) .hero__copy:where(:first-child) {
-			grid-column: 1 / span 7;
+			grid-column: 1 / span round(var(--hero-columns) * 7 / 12, 1);
 		}
 	}
 </style>

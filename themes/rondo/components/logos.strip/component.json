@@ -196,7 +196,33 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--logos-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many twelfths of the available width the heading takes beside the logo index.",
+					"min": 2,
+					"max": 5,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 2,
+							"label": "Wide logo index"
+						},
+						{
+							"value": 3,
+							"label": "Balanced"
+						},
+						{
+							"value": 5,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -204,9 +230,12 @@
 			"styleControls": [
 				"textStyle",
 				"color",
-				"textAlign",
-				"maxWidth"
+				"textAlign"
 			]
+		},
+		"viewport": {
+			"nodeId": "viewport",
+			"label": "Logo index"
 		},
 		"row": {
 			"nodeId": "row",
@@ -236,6 +265,20 @@
 			"list": "logos"
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and logo index",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"heading",
+				"viewport"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

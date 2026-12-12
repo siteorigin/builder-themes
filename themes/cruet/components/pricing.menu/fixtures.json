@@ -664,5 +664,41 @@
 			"layout": "excerpt",
 			"tone": "inverse"
 		}
+	},
+	"narrow-menu": {
+		"variants": {
+			"layout": "excerpt"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:dish-pasta",
+				"alt": "Ribbons of hand-rolled pasta in a tomato and fennel sauce"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:menuShare": 4
+				}
+			}
+		}
+	},
+	"wide-menu": {
+		"variants": {
+			"layout": "excerpt"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:dish-pasta",
+				"alt": "Ribbons of hand-rolled pasta in a tomato and fennel sauce"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:menuShare": 7
+				}
+			}
+		}
 	}
 }

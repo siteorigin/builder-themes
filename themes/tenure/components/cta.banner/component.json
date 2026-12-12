@@ -373,13 +373,38 @@
 				"paddingInline",
 				"minHeight",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--cta-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many twelfths of the available width the copy takes beside the contact ledger.",
+					"min": 5,
+					"max": 9,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide contact ledger"
+						},
+						{
+							"value": 8,
+							"label": "Balanced"
+						},
+						{
+							"value": 9,
+							"label": "Wide copy"
+						}
+					]
+				}
+			}
 		},
 		"content": {
 			"nodeId": "content",
 			"label": "Copy",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},
@@ -443,7 +468,6 @@
 			"nodeId": "ledger",
 			"label": "Contact ledger",
 			"styleControls": [
-				"maxWidth",
 				"rowGap"
 			]
 		},
@@ -466,6 +490,20 @@
 			"list": "contacts"
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Copy and contact ledger",
+			"part": "panel",
+			"variable": "copyShare",
+			"between": [
+				"content",
+				"ledger"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Ground",

@@ -79,5 +79,23 @@
 			},
 			"contacts": []
 		}
+	},
+	"narrow-copy": {
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:copyShare": 5
+				}
+			}
+		}
+	},
+	"wide-copy": {
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:copyShare": 9
+				}
+			}
+		}
 	}
 }

@@ -437,6 +437,39 @@
 				"maxWidth"
 			]
 		},
+		"layout": {
+			"nodeId": "layout",
+			"label": "Tab layout",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"listShare": {
+					"css": "--tabs-list-split",
+					"kind": "number",
+					"label": "Tab list width",
+					"description": "How many twelfths of the available width the tab list takes beside the panel.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide panel"
+						},
+						{
+							"value": 4,
+							"label": "Balanced"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
 		"list": {
 			"nodeId": "list",
 			"label": "Tab list",
@@ -501,6 +534,21 @@
 			]
 		}
 	},
+	"fullListingOnly": true,
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Tab list and panel",
+			"part": "layout",
+			"variable": "listShare",
+			"between": [
+				"list",
+				"panels"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -518,6 +566,5 @@
 				}
 			}
 		}
-	},
-	"fullListingOnly": true
+	}
 }

@@ -250,13 +250,38 @@
 				"paddingInline",
 				"minHeight",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--cta-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many twelfths of the available width the copy takes beside the actions.",
+					"min": 5,
+					"max": 9,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide actions"
+						},
+						{
+							"value": 8,
+							"label": "Balanced"
+						},
+						{
+							"value": 9,
+							"label": "Wide copy"
+						}
+					]
+				}
+			}
 		},
 		"content": {
 			"nodeId": "content",
 			"label": "Copy",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},
@@ -334,40 +359,6 @@
 			]
 		}
 	},
-	"variantAxes": {
-		"tone": {
-			"label": "Tone",
-			"prop": "variant_tone",
-			"default": "default",
-			"options": {
-				"default": {
-					"label": "Ruled panel"
-				},
-				"muted": {
-					"label": "Soft band"
-				},
-				"inverse": {
-					"label": "Navy band"
-				},
-				"brand": {
-					"label": "Green band"
-				}
-			}
-		},
-		"layout": {
-			"label": "Layout",
-			"prop": "variant_layout",
-			"default": "default",
-			"options": {
-				"default": {
-					"label": "Actions beside the copy"
-				},
-				"start": {
-					"label": "Actions under the copy"
-				}
-			}
-		}
-	},
 	"examples": [
 		{
 			"description": "A law firm's closing enquiry panel",
@@ -407,5 +398,53 @@
 				"note": "Drawings are kept confidential."
 			}
 		}
-	]
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Copy and actions",
+			"part": "panel",
+			"variable": "copyShare",
+			"between": [
+				"content",
+				"actions"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Ruled panel"
+				},
+				"muted": {
+					"label": "Soft band"
+				},
+				"inverse": {
+					"label": "Navy band"
+				},
+				"brand": {
+					"label": "Green band"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Actions beside the copy"
+				},
+				"start": {
+					"label": "Actions under the copy"
+				}
+			}
+		}
+	}
 }

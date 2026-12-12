@@ -115,6 +115,7 @@
 	}
 
 	.cta__panel {
+		--cta-split: 8;
 		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -241,16 +242,21 @@
 		}
 	}
 
-	/* The ledger beside the words: the words take seven of twelve columns, the ledger the rest. */
+	/* The ledger beside the words: the words start at eight of twelve columns, the ledger takes the rest. */
 	@media (min-width: 1024px) {
 		:where(.cta--layout-default) .cta__panel--ledger {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			--cta-columns: max(2, var(--so-grid-columns));
+			--cta-span: round(max(1, min(var(--cta-columns) - 1, var(--cta-columns) * var(--cta-split) / 12)), 1);
+			grid-template-columns: repeat(var(--cta-columns), minmax(0, 1fr));
 		}
 		:where(.cta--layout-default .cta__panel--ledger) .cta__copy {
-			grid-column: 1 / span 7;
+			grid-column: 1 / span var(--cta-span);
+			/* Leave the last track clear inside the wider rail, keeping the divider on the gutter. */
+			--cta-inset: clamp(0, var(--cta-span) - 3, 1);
+			padding-inline-end: calc((100% + var(--so-grid-gutter)) * var(--cta-inset) / var(--cta-span));
 		}
 		:where(.cta--layout-default .cta__panel--ledger) .cta__ledger {
-			grid-column: 9 / -1;
+			grid-column: calc(var(--cta-span) + 1) / -1;
 		}
 	}
 	/* Under the words: the ledger's rows side by side under one rule. */

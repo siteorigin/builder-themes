@@ -210,7 +210,7 @@
 				</nav>
 			{/if}
 			{#if pictured}
-				<div class="menu__body">{@render dishes()}</div>
+				<div class={['menu__body', so_o?.body]}>{@render dishes()}</div>
 			{:else}
 				{@render dishes()}
 			{/if}
@@ -268,6 +268,7 @@
 
 	/* The section keeps the page's start edge and its width, the same as the masthead rule over it. */
 	.menu__inner {
+		--menu-split: 6;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		inline-size: 100%;
@@ -754,9 +755,10 @@
 	/* From desktop up the plate sits beside the dishes, from the links down, level with the first course. */
 	@media (min-width: 1024px) {
 		:where(.menu--pictured) .menu__inner {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+			--menu-gutter: calc(var(--so-space-2xl) + var(--so-space-lg));
+			grid-template-columns: calc((100% - var(--menu-gutter)) * var(--menu-split) / 10) minmax(0, 1fr);
 			grid-template-areas: 'intro intro' 'routes routes' 'body figure';
-			column-gap: calc(var(--so-space-2xl) + var(--so-space-lg));
+			column-gap: var(--menu-gutter);
 			align-items: start;
 		}
 		:where(.menu--pictured) .menu__intro {
@@ -767,7 +769,7 @@
 		}
 		:where(.menu--pictured) .menu__body {
 			grid-area: body;
-			max-inline-size: var(--menu-measure);
+			min-inline-size: 0;
 		}
 		/* The plate keeps its own 4:3, level with the first course; on a long list it stays in view beside the dishes
 		   as they scroll past, below the site header. */
