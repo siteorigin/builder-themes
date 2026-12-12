@@ -4,7 +4,7 @@
  *
  * Route plan (a static page and a collection never claim the same path):
  *
- *   /                          Home                       hero.split, routes.audience (programmes, with their times),
+ *   /                          Home                       hero.bands, routes.audience (programmes, with their times),
  *                                                         blog.featured (inverse), routes.audience (rows: volunteer,
  *                                                         donate), info.panel, cta.banner (joined board)
  *   /mission/                  Mission                    hero.split (garden beside the statement), content.text,
@@ -407,24 +407,19 @@ export const CHARITY_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} runs community garden days, a shared table and a repair workshop, and welcomes volunteers and donations.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: community garden days, a shared table and a repair workshop, run by neighbours.' }, (b) => [
-        b.place('hero.split', {
+        b.place('hero.bands', {
           eyebrow: 'Community charity',
-          heading: 'Grow food, share meals, fix things',
-          lead: 'Join your neighbours in the garden, the kitchen or the workshop at Millbrook Community Hall.',
+          heading: 'Join your neighbours at Millbrook Community Hall',
           primaryLabel: 'See the programmes',
           primaryLink: collectionLink('programmes'),
-          secondaryLabel: 'This week’s times',
-          secondaryLink: { type: 'anchor', target: 'weekly-programme' },
-          dateLabel: 'Next garden day',
-          dateDay: 'Saturday',
-          dateTime: '10:00 to 13:00',
-          facts: [
-            { label: 'Where', value: 'Millbrook Community Hall' },
-            { label: 'Booking', value: 'Not needed: drop in' }
-          ],
-          note: '',
-          image: sampleImage('charity-hero')
-        }, { overrides: { container: { base: { 'var:copyShare': 5 } } } }),
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
+          bands: [
+            { title: 'Grow food', day: 'Saturday', time: '10:00 to 13:00', image: sampleImage('charity-garden'), link: entryLink(PROGRAMME.garden) },
+            { title: 'Share meals', day: 'Wednesday', time: '12:00 to 14:00', image: sampleImage('charity-meal'), link: entryLink(PROGRAMME.meal) },
+            { title: 'Fix things', day: 'Thursday', time: '18:00 to 20:30', image: sampleImage('charity-repair'), link: entryLink(PROGRAMME.repair) }
+          ]
+        }),
         b.place(
           'routes.audience',
           {

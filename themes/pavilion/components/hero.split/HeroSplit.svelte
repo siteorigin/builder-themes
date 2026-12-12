@@ -1331,12 +1331,14 @@
 			padding-block-start: var(--so-space-md);
 		}
 		.hero__figure:where(.hero--layout-arch *) {
-			min-height: clamp(16rem, 80vw, 28rem);
+			min-height: clamp(16rem, 86vw, 30rem);
 		}
 		.hero__details:where(.hero--layout-arch.hero--pictured *) {
 			display: flex;
+			flex-flow: row wrap;
 			order: 0;
-			margin-block-start: calc(-1 * var(--so-space-2xl) * var(--hero-arch-overlap) / 100);
+			/* Over the arch's foot alone, so the people in it keep their hands and what they hold. */
+			margin-block-start: calc(-1 * var(--so-space-lg) * var(--hero-arch-overlap) / 100);
 			margin-inline: var(--so-space-sm);
 		}
 		.hero__content:where(.hero--layout-arch.hero--pictured *) {
@@ -1348,6 +1350,15 @@
 		.hero__fact:where(.hero--layout-arch *) {
 			padding: var(--so-space-xs) var(--so-space-md);
 			border-block-start: 1px solid var(--hero-rule);
+		}
+		/* Over a picture the panel keeps low: the day across it, the details side by side beneath. */
+		.hero__date:where(.hero--layout-arch.hero--pictured *) {
+			flex: 1 0 100%;
+			padding-block: var(--so-space-sm);
+		}
+		.hero__fact:where(.hero--layout-arch.hero--pictured *) {
+			display: block;
+			flex: 1 1 7rem;
 		}
 	}
 	@media (min-width: 768px) {

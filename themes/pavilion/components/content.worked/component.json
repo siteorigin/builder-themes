@@ -81,7 +81,7 @@
 					"type": "string",
 					"label": "Working",
 					"default": "",
-					"description": "The line as it would be written down, shown large. A fraction typed 3/4 is set as one. Put a number in square brackets to draw it in a box, [ ] for an empty box, and stars round anything to highlight it, such as *15*."
+					"description": "The line as it would be written down, shown large. A fraction typed 3/4 is set as one. Put a number in square brackets to draw it in a box, [ ] for an empty box, and stars round anything to highlight it, such as *15*. Put ~ round a slip, such as ~8~, to ring it as a teacher would."
 				},
 				"title": {
 					"type": "string",

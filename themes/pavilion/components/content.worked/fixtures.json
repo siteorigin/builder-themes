@@ -155,5 +155,31 @@
 				}
 			}
 		}
+	},
+	"slip": {
+		"props": {
+			"heading": "What the marks on your work mean",
+			"numbered": false,
+			"steps": [
+				{
+					"id": "item-1",
+					"working": "36 ÷ 4 = ~8~ *?*",
+					"title": "A question, not a cross",
+					"description": "The learner checks."
+				},
+				{
+					"id": "item-2",
+					"working": "~recieve~ *receive*",
+					"title": "One word",
+					"description": "Chosen to work on."
+				},
+				{
+					"id": "item-3",
+					"working": "~12 + 30~ = 52",
+					"title": "A part of the line",
+					"description": "Ringed as one."
+				}
+			]
+		}
 	}
 }

@@ -11,7 +11,7 @@
  *   /speakers/                 the speakers collection's index (conference-speakers)
  *   /speakers/<slug>/          a speaker (conference-speaker)
  *   /venue/                    Venue (kit page): opens on the door time and the hall; practical facts, arriving, rooms
- *   /register/                 Register (kit page): opens on the dates panel; the steps once the registration provider is connected, what to know
+ *   /register/                 Register (kit page): opens on the two days as blank passes; the steps once the registration provider is connected, what to know
  *   /contact/                  Contact (kit page): opens on the contact details; a form that says it is not connected
  * Collections own /programme/ and /speakers/, so no kit page claims either.
  *
@@ -42,6 +42,12 @@ const SHORT_RANGE = (() => {
   const [d2, m2] = longDay(DAY2).split(' ').slice(1);
   return m1 === m2 ? `${d1}–${d2} ${m2} ${year}` : `${d1} ${m1} – ${d2} ${m2} ${year}`;
 })();
+
+/** One day as its pass on the Register page gives it. */
+const passDay = (offset: number) => {
+  const [day, date, month] = longDay(offset).split(' ');
+  return { day, date, month: `${month} ${year}` };
+};
 
 const NO_LINK = { type: 'none', target: '' };
 const EMAIL = 'hello@commonground.example';
@@ -377,30 +383,20 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
         )
       ]),
       kitPage({ key: 'register', title: 'Register', route: '/register/', description: 'How registration for {siteName} works and what to know before you book.' }, (b) => [
-        b.place(
-          'hero.split',
-          {
-            eyebrow: 'Register',
-            heading: 'Registration opens soon',
-            lead: 'Ticket options and prices will appear here when booking opens, through an external ticketing provider.',
-            primaryLabel: 'Contact the organisers',
-            primaryLink: pageLink('contact'),
-            secondaryLabel: 'View the programme',
-            secondaryLink: collectionLink('sessions'),
-            dateLabel: 'Thursday and Friday',
-            dateDay: SHORT_RANGE.split(' ')[0].replace('–', '\u2060–\u2060'),
-            dateTime: SHORT_RANGE.split(' ').slice(1).join(' '),
-            facts: [
-            { label: 'Thursday', value: '9:30 to 15:00' },
-            { label: 'Friday', value: '9:45 to 15:30' },
-            { label: 'Where', value: 'The Quay Hall, Alder Bridge', link: pageLink('venue') },
-            { label: 'Group bookings', value: 'Write to the organisers', link: pageLink('contact') }
-            ],
-            note: '',
-            image: null
-          },
-          { variant: { layout: 'stage', size: 'page' } }
-        ),
+        b.place('hero.passes', {
+          eyebrow: 'Register',
+          heading: 'Registration opens soon',
+          lead: 'Ticket options and prices will appear here when booking opens, through an external ticketing provider. Coming as a group? Write to the organisers.',
+          primaryLabel: 'Contact the organisers',
+          primaryLink: pageLink('contact'),
+          secondaryLabel: 'View the programme',
+          secondaryLink: collectionLink('sessions'),
+          passes: [
+            { ...passDay(DAY1), time: '9:30 to 15:00' },
+            { ...passDay(DAY2), time: '9:45 to 15:30' }
+          ],
+          nameLabel: 'Your name'
+        }),
         b.place('content.steps', {
           eyebrow: 'When registration opens',
           heading: 'How it will work',

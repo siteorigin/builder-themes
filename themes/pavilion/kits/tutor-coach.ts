@@ -51,10 +51,10 @@ const WORKED = [
 
 /** Four marks on a learner's page, and what each says about the teaching: shown on About. */
 const MARKS = [
-  { working: '36 ÷ 4 = 8', title: 'A question, not a cross', description: '“What is 4 times 8?” The learner checks, and finds the slip before anyone names it.' },
+  { working: '36 ÷ 4 = ~8~ *?*', title: 'A question, not a cross', description: '“What is 4 times 8?” The learner checks, and finds the slip before anyone names it.' },
   { working: '36 ÷ 4 = *9*', title: 'The answer in your own hand', description: 'Nadia does not write it in for you. The line you put right yourself is the one you remember.' },
   { working: '*because*', title: 'One word at a time', description: 'In English lessons one spelling or one sentence is chosen to work on. The rest of the page can wait.' },
-  { working: '*?*', title: 'Never rushed past a question', description: 'If it takes the whole lesson, it takes the whole lesson. Every session ends with one thing to try before the next.' }
+  { working: '45 ÷ 5 = [ ]', title: 'Never rushed past a question', description: 'If it takes the whole lesson, it takes the whole lesson. Every session ends with one thing to try before the next.' }
 ];
 
 /** The six questions of the `faqs` collection; the pages show them as a list of questions and answers. */

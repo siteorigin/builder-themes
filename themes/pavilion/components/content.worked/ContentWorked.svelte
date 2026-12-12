@@ -5,7 +5,8 @@
 	 * the section: a visitor sees how a lesson goes by following it.
 	 *
 	 * The working is words typed by the author. A fraction typed 3/4 is set as one, [5] is drawn as a box with 5 in it
-	 * ([ ] an empty one, for the learner to fill), and *15* is on a stroke of the highlighter, boxes included. Boxes next
+	 * ([ ] an empty one, for the learner to fill), and *15* is on a stroke of the highlighter, boxes included. ~8~ is a slip: the
+	 * teacher's pen has gone round it. Boxes next
 	 * to each other join into one bar. A star with a space inside it stays a star, so 3 * 4 is a sum. A phone stacks each line over its explanation.
 	 */
 	import { has } from '../runtime/util.js';
@@ -43,20 +44,21 @@
 			.split(/\*(\S(?:[^*]*\S)?)\*/)
 			.forEach((part, at) => {
 				const marked = at % 2 === 1;
-				for (const piece of part.split(/(\d+\/\d+|\[[^\]]*\])/)) {
+				for (const piece of part.split(/(~\S(?:[^~]*\S)?~|\d+\/\d+|\[[^\]]*\])/)) {
 					const words = piece.trim();
 					if (!words) continue;
 					if (/^\[.*\]$/.test(words)) {
 						const box = { text: words.slice(1, -1).trim(), marked };
 						if (run.at(-1)?.boxes) run.at(-1).boxes.push(box);
 						else run.push({ boxes: [box] });
-					} else run.push({ text: words, marked, fraction: /^\d+\/\d+$/.test(words) });
+					} else if (/^~.+~$/.test(words)) run.push({ text: words.slice(1, -1), slip: true });
+					else run.push({ text: words, marked, fraction: /^\d+\/\d+$/.test(words) });
 				}
 			});
 		return run;
 	};
 	/** A line of writing too long for the largest size is set a step smaller. */
-	const long = (text) => String(text ?? '').replace(/[[\]*]/g, '').length > 14;
+	const long = (text) => String(text ?? '').replace(/[[\]*~]/g, '').length > 14;
 	/** A sum reads left to right in every language; a line with words in it reads as its words do. */
 	const direction = (text) => (/\p{L}/u.test(String(text)) ? 'auto' : 'ltr');
 	const shown = $derived(hasIntro || has(lines) || !!so_editing);
@@ -92,7 +94,7 @@
 					{#if lines.includes(step)}
 					<li class={['worked__step', so_o?.step, so_oi?.[step.id]?.step]}>
 						{#if has(step.working)}
-							<p dir={direction(step.working)} class={['worked__working', long(step.working) && 'worked__working--long', so_o?.working, so_oi?.[step.id]?.working]} data-so-text={so_text?.('steps.working', step.id)}>{#if so_editing}{step.working}{:else}{#each pieces(step.working) as piece}{#if piece.boxes}<span class="worked__bar">{#each piece.boxes as box}<svelte:element this={box.marked ? 'mark' : 'span'} class={['worked__box', box.marked && 'worked__box--marked']}>{#if box.text}{box.text}{' '}{:else}<span class="so-visually-hidden">?</span>{/if}</svelte:element>{/each}</span>{:else}<svelte:element this={piece.marked ? 'mark' : 'span'} class={[piece.fraction && 'worked__fraction', piece.marked && 'worked__mark']}>{piece.text}</svelte:element>{/if}{' '}{/each}{/if}</p>
+							<p dir={direction(step.working)} class={['worked__working', long(step.working) && 'worked__working--long', so_o?.working, so_oi?.[step.id]?.working]} data-so-text={so_text?.('steps.working', step.id)}>{#if so_editing}{step.working}{:else}{#each pieces(step.working) as piece}{#if piece.boxes}<span class="worked__bar">{#each piece.boxes as box}<svelte:element this={box.marked ? 'mark' : 'span'} class={['worked__box', box.marked && 'worked__box--marked']}>{#if box.text}{box.text}{' '}{:else}<span class="so-visually-hidden">?</span>{/if}</svelte:element>{/each}</span>{:else if piece.slip}<span class="worked__slip">{piece.text}<svg class="worked__ring" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M66 7C34-3 4 18 4 50c0 30 20 47 48 46 29-1 45-22 44-49C95 20 73 3 44 6 34 7 25 11 18 17" /></svg><span class="so-visually-hidden">(not right)</span></span>{:else}<svelte:element this={piece.marked ? 'mark' : 'span'} class={[piece.fraction && 'worked__fraction', piece.marked && 'worked__mark']}>{piece.text}</svelte:element>{/if}{' '}{/each}{/if}</p>
 						{/if}
 						<div class={['worked__words', numbered && 'worked__words--numbered']}>
 							{#if numbered}<span class="worked__number" aria-hidden="true">{lines.indexOf(step) + 1}</span>{/if}
@@ -237,6 +239,28 @@
 		border-radius: 0.2em 0.12em 0.24em 0.14em / 0.14em 0.26em 0.12em 0.22em;
 		background: var(--so-color-accent);
 		color: var(--so-color-text);
+	}
+	/* A slip, with the teacher's pen round it: it reads as someone's working before a word beside it is read. */
+	.worked__slip {
+		position: relative;
+		display: inline-block;
+		margin-inline: 0.24em;
+	}
+	.worked__ring {
+		position: absolute;
+		inset: -0.06em -0.3em -0.04em;
+		width: calc(100% + 0.6em);
+		max-width: none;
+		height: calc(100% + 0.1em);
+		overflow: visible;
+		fill: none;
+		stroke: var(--so-color-brand);
+		stroke-width: 0.07em;
+		stroke-linecap: round;
+		rotate: -7deg;
+	}
+	.worked__ring path {
+		vector-effect: non-scaling-stroke;
 	}
 	.worked__bar {
 		display: inline-flex;

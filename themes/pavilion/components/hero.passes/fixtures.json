@@ -1,0 +1,308 @@
+{
+	"two-days": {
+		"props": {
+			"eyebrow": "Register",
+			"lead": "Ticket options and prices will appear here when booking opens, through an external ticketing provider.",
+			"primaryLabel": "Contact the organisers",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "View the programme",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"one-day": {
+		"props": {
+			"eyebrow": "Register",
+			"lead": "Ticket options and prices will appear here when booking opens, through an external ticketing provider.",
+			"primaryLabel": "Contact the organisers",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "View the programme",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"passes": [
+				{
+					"id": "item-1",
+					"day": "Saturday",
+					"date": "6",
+					"month": "March 2027",
+					"time": "10:00 to 16:00"
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Register",
+			"lead": "Ticket options and prices will appear here when booking opens, through an external ticketing provider.",
+			"primaryLabel": "Contact the organisers",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "View the programme",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"heading": "Registration for members and neighbourhood organisations",
+			"passes": [
+				{
+					"id": "item-1",
+					"day": "Wednesday",
+					"date": "28",
+					"month": "September 2027",
+					"time": "Registration from 8:30, sessions 9:30 to 15:00"
+				},
+				{
+					"id": "item-2",
+					"day": "Thursday",
+					"date": "29",
+					"month": "September 2027",
+					"time": "9:45 to 15:30"
+				},
+				{
+					"id": "item-3",
+					"day": "Workshops",
+					"date": "30",
+					"month": "March 2027",
+					"time": "By arrangement"
+				}
+			]
+		}
+	},
+	"passes-only": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"nameLabel": ""
+		}
+	},
+	"split-copy-narrow": {
+		"props": {
+			"eyebrow": "Register",
+			"lead": "Ticket options and prices will appear here when booking opens, through an external ticketing provider.",
+			"primaryLabel": "Contact the organisers",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "View the programme",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"heading": "Registration for members and neighbourhood organisations",
+			"passes": [
+				{
+					"id": "item-1",
+					"day": "Wednesday",
+					"date": "28",
+					"month": "September 2027",
+					"time": "Registration from 8:30, sessions 9:30 to 15:00"
+				},
+				{
+					"id": "item-2",
+					"day": "Thursday",
+					"date": "29",
+					"month": "September 2027",
+					"time": "9:45 to 15:30"
+				},
+				{
+					"id": "item-3",
+					"day": "Workshops",
+					"date": "30",
+					"month": "March 2027",
+					"time": "By arrangement"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 5
+				}
+			}
+		}
+	},
+	"split-copy-wide": {
+		"props": {
+			"eyebrow": "Register",
+			"lead": "Ticket options and prices will appear here when booking opens, through an external ticketing provider.",
+			"primaryLabel": "Contact the organisers",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "View the programme",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"heading": "Registration for members and neighbourhood organisations",
+			"passes": [
+				{
+					"id": "item-1",
+					"day": "Wednesday",
+					"date": "28",
+					"month": "September 2027",
+					"time": "Registration from 8:30, sessions 9:30 to 15:00"
+				},
+				{
+					"id": "item-2",
+					"day": "Thursday",
+					"date": "29",
+					"month": "September 2027",
+					"time": "9:45 to 15:30"
+				},
+				{
+					"id": "item-3",
+					"day": "Workshops",
+					"date": "30",
+					"month": "March 2027",
+					"time": "By arrangement"
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 7
+				}
+			}
+		}
+	},
+	"level": {
+		"props": {
+			"eyebrow": "Register",
+			"lead": "Ticket options and prices will appear here when booking opens, through an external ticketing provider.",
+			"primaryLabel": "Contact the organisers",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "View the programme",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:passDrop": 0
+				}
+			}
+		}
+	},
+	"deep": {
+		"props": {
+			"eyebrow": "Register",
+			"lead": "Ticket options and prices will appear here when booking opens, through an external ticketing provider.",
+			"primaryLabel": "Contact the organisers",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "View the programme",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:passDrop": 200
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"eyebrow": "Register",
+			"lead": "Ticket options and prices will appear here when booking opens, through an external ticketing provider.",
+			"primaryLabel": "Contact the organisers",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			},
+			"secondaryLabel": "View the programme",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "96px",
+					"minHeight": "1100px"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "1000px"
+				}
+			},
+			"copyColumn": {
+				"base": {
+					"rowGap": "40px",
+					"paddingBlock": "96px"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "360px"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "260px"
+				}
+			},
+			"actions": {
+				"base": {
+					"gap": "48px"
+				}
+			},
+			"primaryAction": {
+				"base": {
+					"paddingBlock": "24px",
+					"paddingInline": "48px"
+				}
+			},
+			"list": {
+				"base": {
+					"columnGap": "64px"
+				}
+			},
+			"pass": {
+				"base": {
+					"maxWidth": "180px"
+				}
+			},
+			"card": {
+				"base": {
+					"paddingBlock": "40px",
+					"paddingInline": "12px",
+					"minHeight": "420px"
+				}
+			},
+			"name": {
+				"base": {
+					"marginBlockStart": "96px"
+				}
+			}
+		}
+	}
+}
