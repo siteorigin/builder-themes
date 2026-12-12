@@ -129,5 +129,61 @@
 			"layout": "media-end",
 			"tone": "muted"
 		}
+	},
+	"narrow-panel": {
+		"props": {
+			"image": {
+				"assetId": "@media:meeting-table",
+				"alt": ""
+			},
+			"actionLabel": "See our fees",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"linkLabel": "What a plan includes",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/plan"
+			}
+		},
+		"variants": {
+			"layout": "plaque"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:panelShare": 4
+				}
+			}
+		}
+	},
+	"wide-panel-end": {
+		"props": {
+			"image": {
+				"assetId": "@media:meeting-table",
+				"alt": ""
+			},
+			"actionLabel": "See our fees",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			},
+			"linkLabel": "What a plan includes",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/plan"
+			}
+		},
+		"variants": {
+			"layout": "plaque-end"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:panelShare": 8
+				}
+			}
+		}
 	}
 }

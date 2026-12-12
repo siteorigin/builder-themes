@@ -451,7 +451,8 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns",
-				"columnGap"
+				"columnGap",
+				"rowGap"
 			]
 		},
 		"figure": {
@@ -479,6 +480,13 @@
 				"color"
 			],
 			"list": "items"
+		},
+		"context": {
+			"nodeId": "context",
+			"label": "Context",
+			"styleControls": [
+				"maxWidth"
+			]
 		},
 		"note": {
 			"nodeId": "note",

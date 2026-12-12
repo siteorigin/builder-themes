@@ -124,7 +124,7 @@
 </script>
 
 {#snippet faces(group)}
-	<ul class="dir__faces" role="list">
+	<ul class={['dir__faces', so_o?.faces]} role="list">
 		{#each group as person (person.id)}
 			<li class={['dir__face', so_o?.person]}>
 				<div class={['dir__portrait', so_o?.portrait]}>
@@ -187,7 +187,7 @@
 			<ul class={['dir__areas-list', so_o?.people]} role="list">
 				{#each areas as area (area.key)}
 					<li class="dir__area">
-						<svelte:element this={itemHeading} class="dir__area-name">{area.label}</svelte:element>
+						<svelte:element this={itemHeading} class={['dir__area-name', so_o?.areaTitle]}>{area.label}</svelte:element>
 						{@render faces(peopleIn(area.key))}
 					</li>
 				{/each}
@@ -204,7 +204,7 @@
 								<span class="dir__initials" aria-hidden="true">{initials(person.name)}</span>
 							{/if}
 						</div>
-						<div class="dir__words">
+						<div class={['dir__words', so_o?.words]}>
 							{#if has(person.name)}
 								<svelte:element this={itemHeading} class={['dir__name', so_o?.name]}>
 									{#if person.link?.href}

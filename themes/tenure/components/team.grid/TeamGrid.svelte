@@ -122,7 +122,7 @@
 							{:else}
 								<div class={['team__portrait', 'team__initials', so_o?.portrait, so_oi?.[person.id]?.portrait]} aria-hidden="true">{initials(person.name)}</div>
 							{/if}
-							<div class="team__head">
+							<div class={['team__head', so_o?.nameplate]}>
 								<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
 									{@render personName(person, 'team__link')}
 								</svelte:element>
@@ -157,7 +157,7 @@
 								{:else}
 									<div class={['team__face', 'team__face--initials', so_o?.portrait, so_oi?.[person.id]?.portrait]} aria-hidden="true">{initials(person.name)}</div>
 								{/if}
-								<div class="team__row-text">
+								<div class={['team__row-text', so_o?.rosterText]}>
 									<svelte:element this={itemHeading} class={['team__row-name', so_o?.name, so_oi?.[person.id]?.name]}>
 										{@render personName(person, 'team__link')}
 									</svelte:element>
@@ -256,6 +256,8 @@
 	/* The principals. Every principal is a ruled entry by default: an ink rule over the list, a hairline under each,
 	   and in each a small 4:5 plate beside the name and role, with what they work on and their own line beneath. */
 	.team__grid {
+		--team-voice-share: 5;
+		--team-principal-share: 5;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		column-gap: var(--so-grid-gutter);
@@ -383,7 +385,7 @@
 		display: grid;
 		place-items: center;
 		width: 3.5rem;
-		height: 3.5rem;
+		height: auto;
 		min-height: 0;
 		aspect-ratio: 1;
 		object-fit: cover;
@@ -605,7 +607,7 @@
 		:where(.team__grid--pictured.team__grid--one) .team__member {
 			grid-row: auto;
 			grid-template-rows: none;
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: calc((100% - 2 * var(--so-grid-gutter)) * var(--team-principal-share) / 12) minmax(0, 1fr);
 			grid-template-areas:
 				'plate more';
 			column-gap: calc(2 * var(--so-grid-gutter));
@@ -671,7 +673,7 @@
 		}
 		:where(.team__roster--one .team__row) :global(.team__face) {
 			width: 5.5rem;
-			height: 5.5rem;
+			height: auto;
 		}
 		.team__row-text:where(.team__roster--one .team__row-text:has(.team__row-bio):not(:has(.team__row-motto))) {
 			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -762,7 +764,7 @@
 			gap: var(--so-space-3xl);
 		}
 		.team__member:where(.team__grid--voices .team__member) {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: calc((100% - 1.5 * var(--so-grid-gutter)) * var(--team-voice-share) / 12) minmax(0, 1fr);
 			grid-template-rows: 1fr auto auto;
 			grid-template-areas:
 				'plate more'
@@ -772,7 +774,7 @@
 			row-gap: var(--so-space-sm);
 		}
 		.team__member:where(.team__grid--voices .team__member:nth-child(even)) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, 1fr) calc((100% - 1.5 * var(--so-grid-gutter)) * var(--team-voice-share) / 12);
 			grid-template-areas:
 				'more plate'
 				'head plate'

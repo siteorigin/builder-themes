@@ -60,7 +60,7 @@
 	const nameId = `so-crumbs:${uid}`;
 </script>
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${layout}`, pictured && 'intro--pictured', ways.length > 0 && 'intro--routed', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+{#snippet copy()}
 	<div class={['intro__inner', so_o?.container]}>
 		{#if hasContent}
 			<div class={['intro__content', so_o?.content]}>
@@ -81,7 +81,7 @@
 						</ol>
 					</nav>
 				{/if}
-				<div class={['intro__words', layout === 'plaque' && 'intro__words--tone-inverse']}>
+				<div class={['intro__words', layout === 'plaque' && 'intro__words--tone-inverse', so_o?.words]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -92,7 +92,7 @@
 				{#if ways.length}
 					<ul role="list" class={['intro__routes', so_o?.routes]}>
 						{#each ways as route (route.id)}
-							<li class="intro__route">
+							<li class={['intro__route', so_o?.route]}>
 								<SoLink link={route.link} appearance="plain" class="intro__route-link"><span data-so-text={so_text?.('routes.label', route.id)}>{route.label}</span></SoLink>
 								{#if has(route.text)}<p data-so-text={so_text?.('routes.text', route.id)} class="intro__route-text">{route.text}</p>{/if}
 							</li>
@@ -102,10 +102,23 @@
 			</div>
 		{/if}
 	</div>
-	{#if pictured}
-		<figure class={['intro__figure', so_o?.figure]}>
-			<SoImage {image} eager={so_eager} sizes={layout.startsWith('split') ? '(min-width: 1024px) 50vw, 100vw' : '100vw'} frame={so_px?.media} class={['intro__media', so_o?.media]} />
-		</figure>
+{/snippet}
+
+{#snippet picture()}
+	<figure class={['intro__figure', so_o?.figure]}>
+		<SoImage {image} eager={so_eager} sizes={layout.startsWith('split') ? '(min-width: 1024px) 50vw, 100vw' : '100vw'} frame={so_px?.media} class={['intro__media', so_o?.media]} />
+	</figure>
+{/snippet}
+
+<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${layout}`, pictured && 'intro--pictured', ways.length > 0 && 'intro--routed', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	{#if pictured && layout.startsWith('split')}
+		<div class={['intro__row', so_o?.splitRow]}>
+			<div class={['intro__side', so_o?.splitCopy]}>{@render copy()}</div>
+			<div class={['intro__side', 'intro__side--picture', so_o?.splitPicture]}>{@render picture()}</div>
+		</div>
+	{:else}
+		{@render copy()}
+		{#if pictured}{@render picture()}{/if}
 	{/if}
 </section>
 
@@ -353,6 +366,9 @@
 
 	/* Routes: a ruled list of the ways on from here, each a serif line whose whole row is the target. */
 	.intro__routes {
+		display: grid;
+		align-content: start;
+		grid-template-columns: minmax(0, 1fr);
 		align-self: stretch;
 		margin: var(--so-space-xl) 0 0;
 		padding: 0;
@@ -421,6 +437,7 @@
 
 	/* The photograph: a band above the words on phones, its place in each layout from there up. */
 	.intro__figure {
+		--intro-photo-inset: 34;
 		position: relative;
 		min-width: 0;
 		margin: 0;
@@ -440,6 +457,18 @@
 	}
 	:where(.intro--layout-photo-end .intro__figure) :global(.intro__media) {
 		object-position: 15% 50%;
+	}
+	.intro__row {
+		--intro-split: 6;
+		container-type: inline-size;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.intro__side {
+		min-width: 0;
+	}
+	.intro__side:where(.intro__side--picture) {
+		order: -1;
 	}
 	.intro:where(.intro--pictured) {
 		padding-block: 0;
@@ -556,7 +585,6 @@
 			border-block: 1px solid currentColor;
 			border-block-end: 0;
 		}
-
 		/* Photo: the picture is the whole section, and the panel stands on its foot. */
 		.intro:where(.intro--layout-photo, .intro--layout-photo-end) {
 			position: relative;
@@ -564,7 +592,7 @@
 			min-height: clamp(31rem, 66svh, 42rem);
 			padding-block-start: var(--so-space-3xl);
 		}
-		.intro__figure:where(.intro--layout-photo .intro__figure, .intro--layout-photo-end .intro__figure, .intro--layout-split .intro__figure, .intro--layout-split-start .intro__figure) {
+		.intro__figure:where(.intro--layout-photo .intro__figure, .intro--layout-photo-end .intro__figure) {
 			position: absolute;
 			inset: 0;
 			aspect-ratio: auto;
@@ -580,7 +608,6 @@
 		.intro__content:where(.intro--layout-photo-end .intro__content) {
 			margin-inline-start: auto;
 		}
-
 		/* Band: the words keep to the start half, on solid colour; the photograph has faded out before it reaches them. */
 		.intro:where(.intro--layout-band) {
 			--intro-fade: right;
@@ -593,7 +620,7 @@
 		.intro__figure:where(.intro--layout-band .intro__figure) {
 			position: absolute;
 			inset-block: 0;
-			inset-inline: 34% 0;
+			inset-inline: calc(var(--intro-photo-inset) * 1%) 0;
 			aspect-ratio: auto;
 			mask-image: linear-gradient(to var(--intro-fade), transparent 15%, black 48%);
 		}
@@ -608,29 +635,45 @@
 			max-width: none;
 			font-size: calc(var(--so-text-display-size) * 1.36);
 		}
-
 		/* Split: the words on the page, the picture to the page's edge. */
+		/* One row holds the words and the picture: the picture runs to the page's edge, the words start where every page's
+		   do and fill their side. */
+		.intro__row {
+			grid-template-columns: calc((100% - 2 * var(--so-grid-gutter)) * var(--intro-split) / 12) minmax(0, 1fr);
+			column-gap: calc(2 * var(--so-grid-gutter));
+		}
+		.intro__row:where(.intro--layout-split-start .intro__row) {
+			grid-template-columns: minmax(0, 1fr) calc((100% - 2 * var(--so-grid-gutter)) * var(--intro-split) / 12);
+		}
+		.intro__side {
+			align-self: center;
+		}
+		.intro__side:where(.intro--layout-split-start .intro__side:not(.intro__side--picture)) {
+			order: 1;
+		}
+		.intro__side:where(.intro__side--picture) {
+			position: relative;
+			order: 0;
+			align-self: stretch;
+		}
+		.intro__figure:where(.intro__side .intro__figure) {
+			position: absolute;
+			inset: 0;
+			aspect-ratio: auto;
+		}
+		.intro__inner:where(.intro__side .intro__inner) {
+			max-width: none;
+			padding-block: var(--so-space-2xl);
+			padding-inline: max(var(--so-container-gutter), calc((100cqi - var(--so-container-content)) / 2)) 0;
+		}
+		.intro__inner:where(.intro--layout-split-start .intro__side .intro__inner) {
+			padding-inline: 0 max(var(--so-container-gutter), calc((100cqi - var(--so-container-content)) / 2));
+		}
 		.intro:where(.intro--layout-split, .intro--layout-split-start) {
 			position: relative;
-			align-content: center;
+			align-content: stretch;
 			min-height: clamp(30rem, 64svh, 40rem);
 		}
-		.intro__figure:where(.intro--layout-split .intro__figure) {
-			inset-inline-start: calc(50% + var(--so-grid-gutter));
-		}
-		.intro__figure:where(.intro--layout-split-start .intro__figure) {
-			inset-inline-end: calc(50% + var(--so-grid-gutter));
-		}
-		.intro__content:where(.intro--layout-split .intro__content, .intro--layout-split-start .intro__content) {
-			width: calc(50% - var(--so-grid-gutter));
-		}
-		.intro__content:where(.intro--layout-split-start .intro__content) {
-			margin-inline-start: auto;
-		}
-		.intro__inner:where(.intro--layout-split .intro__inner, .intro--layout-split-start .intro__inner) {
-			padding-block: var(--so-space-2xl);
-		}
-
 		/* Panorama: the statement, then the widest cut of the picture. */
 		.intro__figure:where(.intro--layout-panorama .intro__figure) {
 			aspect-ratio: auto;

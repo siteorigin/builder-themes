@@ -101,7 +101,7 @@
 								<dd class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>
 									<span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span>
 								</dd>
-								{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class="stats__context">{item.context}</dd>{/if}
+								{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class={['stats__context', so_o?.context]}>{item.context}</dd>{/if}
 								{#if linked}
 									<dd class="stats__more">
 										<SoLink link={item.link} appearance="plain" class="stats__link"><span data-so-text={so_text?.('items.linkLabel', item.id)}>{item.linkLabel}</span></SoLink>

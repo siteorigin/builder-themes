@@ -61,7 +61,7 @@
 				<ol role="list" class={['cycle__stages', `cycle__stages--n${Math.min(list.length, 7)}`, timed && 'cycle__stages--timed', so_o?.stages]}>
 					{#each list as stage (stage.id)}
 						<li class={['cycle__stage', so_o?.stage]}>
-							<div class="cycle__words">
+							<div class={['cycle__words', so_o?.words]}>
 								{#if has(stage.title)}<svelte:element this={itemHeading} data-so-text={so_text?.('stages.title', stage.id)} class={['cycle__title', so_o?.stageTitle]}>{stage.title}</svelte:element>{/if}
 								{#if has(stage.timing)}<p data-so-text={so_text?.('stages.timing', stage.id)} class={['cycle__timing', so_o?.stageTiming]}>{stage.timing}</p>{/if}
 								{#if has(stage.description)}<p data-so-text={so_text?.('stages.description', stage.id)} class={['cycle__text', so_o?.stageText]}>{stage.description}</p>{/if}

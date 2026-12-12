@@ -369,6 +369,13 @@
 				"maxWidth"
 			]
 		},
+		"set": {
+			"nodeId": "set",
+			"label": "Quotes and disclosure",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"grid": {
 			"nodeId": "grid",
 			"label": "Grid",
@@ -435,6 +442,20 @@
 				"maxWidth"
 			],
 			"list": "items"
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Quote and name",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"attribution": {
+			"nodeId": "attribution",
+			"label": "Portrait and name",
+			"styleControls": [
+				"columnGap"
+			]
 		},
 		"portrait": {
 			"nodeId": "portrait",

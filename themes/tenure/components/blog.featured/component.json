@@ -386,7 +386,8 @@
 			"label": "Title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"cardMeta": {
@@ -402,7 +403,8 @@
 			"label": "Excerpt",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},

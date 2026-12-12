@@ -197,6 +197,60 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--menu-summary-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the introduction takes beside the prices in the Summary layout, from tablet up; the prices take the rest.",
+					"min": 4,
+					"max": 6,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide prices"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				},
+				"categoryShare": {
+					"css": "--menu-category-share",
+					"kind": "number",
+					"label": "Category width",
+					"description": "How many of twelve columns each category’s name takes beside its items in the Default layout, from tablet up; the items take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide prices"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"headingRail": {
+			"nodeId": "headingRail",
+			"label": "Introduction side",
+			"styleControls": []
+		},
+		"summaryPrices": {
+			"nodeId": "summaryPrices",
+			"label": "Prices side",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"intro": {
@@ -230,7 +284,10 @@
 			"label": "Details link",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"category": {
@@ -241,11 +298,20 @@
 				"color"
 			]
 		},
+		"itemsList": {
+			"nodeId": "itemsList",
+			"label": "Items",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"item": {
 			"nodeId": "item",
 			"label": "Items",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"paddingInline",
+				"columnGap"
 			]
 		},
 		"name": {
@@ -282,6 +348,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and prices",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"headingRail",
+				"summaryPrices"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

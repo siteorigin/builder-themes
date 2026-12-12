@@ -461,6 +461,46 @@
 							"label": "Wide copy"
 						}
 					]
+				},
+				"pictureShare": {
+					"css": "--cta-picture-share",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns the portrait takes beside the words, from tablet up; the words take the rest. The letter has its own.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow portrait"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				},
+				"letterPictureShare": {
+					"css": "--cta-letter-share",
+					"kind": "number",
+					"label": "Letter picture width",
+					"description": "How many of twelve columns the portrait’s margin takes beside the letter, from tablet up; the letter takes the rest.",
+					"min": 2,
+					"max": 5,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 2,
+							"label": "Narrow margin"
+						},
+						{
+							"value": 4,
+							"label": "Wide margin"
+						}
+					]
 				}
 			}
 		},
@@ -531,7 +571,8 @@
 			"nodeId": "ledger",
 			"label": "Contact ledger",
 			"styleControls": [
-				"rowGap"
+				"rowGap",
+				"paddingBlock"
 			]
 		},
 		"ledgerRow": {
@@ -556,6 +597,19 @@
 			"nodeId": "portrait",
 			"label": "Portrait",
 			"styleControls": []
+		},
+		"letterRail": {
+			"nodeId": "letterRail",
+			"label": "Letter margin",
+			"styleControls": []
+		},
+		"letterPortrait": {
+			"nodeId": "letterPortrait",
+			"label": "Letter portrait",
+			"styleControls": [
+				"width",
+				"aspectRatio"
+			]
 		},
 		"sign": {
 			"nodeId": "sign",
@@ -585,6 +639,18 @@
 			],
 			"of": 12,
 			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Portrait and letter",
+			"part": "panel",
+			"variable": "letterPictureShare",
+			"between": [
+				"letterRail",
+				"content"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	],
 	"variantAxes": {

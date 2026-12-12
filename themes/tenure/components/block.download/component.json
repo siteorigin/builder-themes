@@ -271,6 +271,14 @@
 			"label": "Files",
 			"styleControls": []
 		},
+		"fileRow": {
+			"nodeId": "fileRow",
+			"label": "File row",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
 		"tile": {
 			"nodeId": "tile",
 			"label": "File tile",
@@ -295,6 +303,13 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "File description",
+			"styleControls": [
+				"maxWidth"
 			]
 		}
 	},

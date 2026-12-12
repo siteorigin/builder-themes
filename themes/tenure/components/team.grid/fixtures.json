@@ -1117,5 +1117,135 @@
 		"variants": {
 			"layout": "names"
 		}
+	},
+	"voices-narrow-portraits": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Eleanor Harrow",
+					"role": "Founding principal",
+					"bio": "Retirement income",
+					"motto": "A plan you understand is a plan you will keep.",
+					"principal": true,
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Samuel Lane",
+					"role": "Principal",
+					"bio": "Business owners",
+					"motto": "Your business should fund your life, not the other way round.",
+					"principal": true,
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Mira Desai",
+					"role": "Senior planner",
+					"bio": "Families and protection",
+					"motto": "",
+					"principal": false,
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "voices",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:pictureShare": 4
+				}
+			}
+		}
+	},
+	"voices-wide-portraits": {
+		"props": {
+			"people": [
+				{
+					"id": "item-1",
+					"name": "Eleanor Harrow",
+					"role": "Founding principal",
+					"bio": "Retirement income",
+					"motto": "A plan you understand is a plan you will keep.",
+					"principal": true,
+					"portrait": {
+						"assetId": "@media:p-eleanor-harrow",
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Samuel Lane",
+					"role": "Principal",
+					"bio": "Business owners",
+					"motto": "Your business should fund your life, not the other way round.",
+					"principal": true,
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Mira Desai",
+					"role": "Senior planner",
+					"bio": "Families and protection",
+					"motto": "",
+					"principal": false,
+					"portrait": {
+						"assetId": "@media:p-mira-desai",
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "voices",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:pictureShare": 7
+				}
+			}
+		}
 	}
 }

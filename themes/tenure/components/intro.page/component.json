@@ -279,6 +279,47 @@
 				"minHeight"
 			]
 		},
+		"splitRow": {
+			"nodeId": "splitRow",
+			"label": "Words and picture",
+			"styleControls": [],
+			"variables": {
+				"copyShare": {
+					"css": "--intro-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the words take beside the picture in the two split layouts, from desktop up; the picture takes the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				}
+			}
+		},
+		"splitCopy": {
+			"nodeId": "splitCopy",
+			"label": "Words side",
+			"styleControls": []
+		},
+		"splitPicture": {
+			"nodeId": "splitPicture",
+			"label": "Picture side",
+			"styleControls": []
+		},
 		"container": {
 			"nodeId": "container",
 			"label": "Container",
@@ -291,7 +332,17 @@
 			"label": "Copy",
 			"styleControls": [
 				"maxWidth",
-				"rowGap"
+				"rowGap",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"words": {
+			"nodeId": "words",
+			"label": "Words",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"eyebrow": {
@@ -324,13 +375,38 @@
 			"nodeId": "action",
 			"label": "Action",
 			"styleControls": [
-				"margin"
+				"margin",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"figure": {
 			"nodeId": "figure",
 			"label": "Photograph frame",
-			"styleControls": []
+			"styleControls": [],
+			"variables": {
+				"photoInset": {
+					"css": "--intro-photo-inset",
+					"kind": "number",
+					"label": "Picture start (%)",
+					"description": "Where the picture begins in the Band layout, from desktop up, as a percentage of the page’s width from the side the words are on.",
+					"min": 24,
+					"max": 44,
+					"step": 2,
+					"default": 34,
+					"presets": [
+						{
+							"value": 26,
+							"label": "More picture"
+						},
+						{
+							"value": 42,
+							"label": "Less picture"
+						}
+					]
+				}
+			}
 		},
 		"media": {
 			"nodeId": "media",
@@ -344,10 +420,32 @@
 			"nodeId": "routes",
 			"label": "Routes",
 			"styleControls": [
-				"color"
+				"color",
+				"rowGap"
+			]
+		},
+		"route": {
+			"nodeId": "route",
+			"label": "Route",
+			"styleControls": [
+				"paddingBlock"
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Copy and picture",
+			"part": "splitRow",
+			"variable": "copyShare",
+			"between": [
+				"splitCopy",
+				"splitPicture"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

@@ -60,7 +60,7 @@
 			{#if has(points)}
 				<ul class={['media__points', so_o?.points]}>
 					{#each points as point (point.id)}
-						<li class="media__point">
+						<li class={['media__point', so_o?.point]}>
 							<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]} aria-hidden="true"><SoIcon name="check" /></span>
 							<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
 						</li>
@@ -132,6 +132,7 @@
 	}
 
 	.media__inner {
+		--media-panel-share: 6;
 		--media-split: 7;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -163,6 +164,7 @@
 	}
 
 	.media__content {
+		justify-content: center;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -246,6 +248,7 @@
 	/* Side by side from desktop up: the picture takes its share of twelve columns, the words the rest. */
 	@media (min-width: 1024px) {
 		.media__inner {
+			--media-panel: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-panel-share) / 12)), 1);
 			--media-columns: max(2, var(--so-grid-columns));
 			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-split) / 12)), 1);
 			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
@@ -369,11 +372,11 @@
 	}
 	@media (min-width: 1024px) {
 		.media__content:where(.media--layout-plaque:not(.media--bare) .media__content) {
-			grid-column: 1 / calc(var(--media-columns) / 2 + 1);
+			grid-column: 1 / calc(var(--media-panel) + 1);
 			width: auto;
 		}
 		.media__content:where(.media--layout-plaque-end:not(.media--bare) .media__content) {
-			grid-column: calc(var(--media-columns) / 2 + 1) / -1;
+			grid-column: calc(var(--media-columns) - var(--media-panel) + 1) / -1;
 			width: auto;
 		}
 	}

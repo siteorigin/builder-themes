@@ -270,7 +270,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"color"
+				"color",
+				"minHeight"
 			]
 		},
 		"container": {
@@ -280,11 +281,59 @@
 				"maxWidth"
 			]
 		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Brand and disclosure",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"brandShare": {
+					"css": "--footer-brand-share",
+					"kind": "number",
+					"label": "Brand width",
+					"description": "How many of twelve columns the brand takes beside the disclosure, on wide screens; the disclosure takes the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide disclosure"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"brandColumn": {
+			"nodeId": "brandColumn",
+			"label": "Brand side",
+			"styleControls": []
+		},
+		"disclosure": {
+			"nodeId": "disclosure",
+			"label": "Disclosure side",
+			"styleControls": []
+		},
 		"columns": {
 			"nodeId": "columns",
 			"label": "Columns",
 			"styleControls": [
-				"gap"
+				"gap",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"linkRow": {
+			"nodeId": "linkRow",
+			"label": "Links in one row",
+			"styleControls": [
+				"columnGap"
 			]
 		},
 		"logo": {
@@ -303,12 +352,34 @@
 				"color"
 			]
 		},
+		"tagline": {
+			"nodeId": "tagline",
+			"label": "Tagline",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
 		"copyright": {
 			"nodeId": "copyright",
 			"label": "Copyright",
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"smallPrint": {
+			"nodeId": "smallPrint",
+			"label": "Small print",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"legal": {
+			"nodeId": "legal",
+			"label": "Legal links",
+			"styleControls": [
+				"columnGap"
 			]
 		},
 		"link": {
@@ -333,6 +404,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Brand and disclosure",
+			"part": "lead",
+			"variable": "brandShare",
+			"between": [
+				"brandColumn",
+				"disclosure"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"slots": {
 		"newsletter": {
 			"label": "Newsletter sign-up",

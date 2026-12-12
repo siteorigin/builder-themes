@@ -166,6 +166,8 @@
 
 	/* The ledger of questions: an ink rule at its head, hairlines between. */
 	.faq__list {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		min-width: 0;
 		border-block-start: 1px solid currentColor;
 	}

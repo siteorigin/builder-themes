@@ -126,6 +126,8 @@
 	}
 
 	.text__content {
+		--text-lead-measure: 24;
+		--text-rest-measure: 38;
 		min-width: 0;
 	}
 	/* About 70 characters of 17px Inter a line, the measure docs/DESIGN.md allows. */
@@ -155,10 +157,10 @@
 			/* Below the sticky site header, which publishes its height, as the FAQ's and the steps' rails do. */
 			inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
 			align-self: flex-start;
-			flex: var(--text-split) 1 0;
+			flex: 0 0 calc((100% - var(--so-grid-gutter)) * var(--text-split) / 12);
 		}
 		:where(.text--layout-default) .text__content {
-			flex: calc(12 - var(--text-split)) 1 0;
+			flex: 1 1 0;
 			padding-block-start: var(--so-space-lg);
 			border-block-start: 1px solid currentColor;
 		}
@@ -181,7 +183,7 @@
 		letter-spacing: var(--so-text-h3-tracking);
 	}
 	:where(.text--layout-statement .text__content) :global(.text__body > p:where(:first-child)) {
-		max-width: 24em;
+		max-width: calc(var(--text-lead-measure) * 1em);
 		font-family: var(--so-text-display-family);
 		font-size: calc(var(--so-text-h2-size) * 1.06);
 		font-weight: var(--so-text-display-weight);
@@ -193,7 +195,7 @@
 		max-width: none;
 	}
 	:where(.text--layout-statement .text__content) :global(.text__body > p:where(:not(:first-child))) {
-		max-width: 38em;
+		max-width: calc(var(--text-rest-measure) * 1em);
 		margin-block-start: var(--so-space-lg);
 	}
 	:where(.text--layout-statement .text__content) :global(.text__body > p:where(:first-child) strong) {

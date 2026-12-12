@@ -38,13 +38,18 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
-
 	const tone = $derived(variant_tone === 'default' ? 'brand' : variant_tone === 'inverse' || variant_tone === 'sheet' ? variant_tone : 'muted');
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead));
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
 	const hasSign = $derived(has(signName) || has(signRole));
 	const rows = $derived((Array.isArray(contacts) ? contacts : []).filter((row) => has(row?.value)));
 </script>
+
+{#snippet face()}
+	<figure class={['cta__portrait', so_o?.portrait, variant_layout === 'letter' && so_o?.letterPortrait]}>
+		<SoImage image={portrait} sizes="(min-width: 768px) 33vw, 100vw" class="cta__portrait-image" />
+	</figure>
+{/snippet}
 
 <section
 	class={['cta', 'so-section', `cta--tone-${variant_tone}`, `cta--layout-${variant_layout}`, so_o?.root, className]}
@@ -54,9 +59,8 @@
 		<div class={['cta__panel', `cta__panel--tone-${tone}`, has(rows) && 'cta__panel--ledger', has(portrait) && 'cta__panel--portrait', so_px?.panel && 'so-px', so_o?.panel]}>
 			{#if so_px?.panel}<span class="so-px-layer" aria-hidden="true"></span>{/if}
 			{#if has(portrait)}
-				<figure class={['cta__portrait', so_o?.portrait]}>
-					<SoImage image={portrait} sizes="(min-width: 768px) 33vw, 100vw" class="cta__portrait-image" />
-				</figure>
+				{#if variant_layout === 'letter'}<div class={['cta__rail', so_o?.letterRail]}>{@render face()}</div>{:else}{@render face()}{/if}
+
 			{/if}
 			{#if hasCopy || hasSign || hasActions}
 				<div class={['cta__copy', so_o?.content]}>
@@ -155,6 +159,8 @@
 	}
 
 	.cta__panel {
+		--cta-picture-share: 4;
+		--cta-letter-share: 3;
 		--cta-split: 7;
 		position: relative;
 		display: grid;
@@ -379,8 +385,20 @@
 		}
 	}
 	@media (min-width: 1024px) {
-		.cta__panel:where(.cta--layout-compact .cta__panel--ledger) {
+		.cta__panel:where(.cta--layout-compact .cta__panel--ledger.cta__panel--portrait) {
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		}
+		.cta__panel:where(.cta--layout-compact .cta__panel--ledger:not(.cta__panel--portrait)) {
+			--cta-columns: max(3, var(--so-grid-columns));
+			--cta-span: round(max(1, min(var(--cta-columns) - 1, var(--cta-columns) * var(--cta-split) / 12)), 1);
+			--cta-track: (100% - (var(--cta-columns) - 1) * var(--so-grid-gutter)) / var(--cta-columns);
+			grid-template-columns: calc(var(--cta-track) - var(--so-grid-gutter) / 6) repeat(calc(var(--cta-columns) - 2), calc(var(--cta-track))) calc(var(--cta-track) + var(--so-grid-gutter) / 6);
+		}
+		.cta__copy:where(.cta--layout-compact .cta__panel--ledger:not(.cta__panel--portrait) .cta__copy) {
+			grid-column: 1 / span var(--cta-span);
+		}
+		.cta__ledger:where(.cta--layout-compact .cta__panel:not(.cta__panel--portrait) .cta__ledger) {
+			grid-column: calc(var(--cta-span) + 1) / -1;
 		}
 		.cta__ledger:where(.cta--layout-compact .cta__ledger) {
 			align-self: center;
@@ -408,7 +426,7 @@
 	}
 	@media (min-width: 768px) {
 		.cta__panel:where(.cta__panel--portrait) {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--cta-picture-share) / 12) minmax(0, 1fr);
 			align-items: center;
 		}
 		.cta__portrait {
@@ -489,7 +507,7 @@
 	}
 	@media (min-width: 768px) {
 		.cta__panel:where(.cta--layout-letter .cta__panel) {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--cta-letter-share) / 12) minmax(0, 1fr);
 			row-gap: var(--so-space-2xl);
 		}
 		.cta__panel:where(.cta--layout-letter .cta__panel--tone-sheet) {

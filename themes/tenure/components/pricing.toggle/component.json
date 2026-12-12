@@ -533,6 +533,20 @@
 			],
 			"list": "plans"
 		},
+		"description": {
+			"nodeId": "description",
+			"label": "Plan description",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Features and button",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"action": {
 			"nodeId": "action",
 			"label": "Row button",

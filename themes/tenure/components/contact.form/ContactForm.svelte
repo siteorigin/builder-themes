@@ -77,7 +77,6 @@
 	});
 	// What the form says of its own progress, in the language of the page.
 	const text = visitorText();
-
 	const HONEYPOT = { endpoint: '_gotcha', web3forms: 'botcheck', netlify: 'bot-field' };
 	// Names the services or the form itself use; a visible field never takes one of them.
 	const RESERVED = ['_gotcha', 'botcheck', 'bot-field', 'form-name', 'access_key', 'subject', 'from_name', 'redirect', 'cf-turnstile-response'];
@@ -469,7 +468,8 @@
 		<!-- The introduction is one block, so on a wide screen the notice and the form beside it start at its top however
 		     long the heading runs. -->
 		{#if has(eyebrow) || has(heading) || has(lead) || has(image) || has(contacts)}<div class={['so-form__intro', variant_layout.startsWith('plaque') && 'so-form__intro--tone-inverse', so_o?.intro]}>
-		{#if has(image)}<SoImage {image} sizes="(min-width: 1024px) 42vw, 100vw" class="so-form__picture" />{/if}
+		{#if has(image)}<SoImage {image} sizes="(min-width: 1024px) 42vw, 100vw" class={['so-form__picture', so_o?.picture]} />{/if}
+		<div class={['so-form__words', has(image) && 'so-form__words--pictured', so_o?.introText]}>
 		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 		<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
 		{#if has(heading)}
@@ -485,13 +485,13 @@
 		<!-- The other ways to get in touch, beside the form: a number is one tap away from someone who would rather call. -->
 		{#if has(listed)}<dl class="so-form__contacts">
 			{#each listed as way (way.id)}
-				<div class="so-form__contact">
+				<div class={['so-form__contact', so_o?.contactRow]}>
 					<dt data-so-text={so_text?.('contacts.label', way.id)} class="so-form__contact-label">{way.label}</dt>
 					<dd class="so-form__contact-value"><SoLink data-so-text={so_text?.('contacts.value', way.id)} link={way.link} appearance="plain" class="so-form__contact-link">{way.value}</SoLink></dd>
 				</div>
 			{/each}
 		</dl>{/if}
-		</div>{/if}
+		</div></div>{/if}
 		<!-- A form that cannot send yet says so before its fields, in the reading order too, not after they are filled in. -->
 		{#if !ready}{@render messages()}{/if}
 		<form
@@ -1052,16 +1052,20 @@
 		--form-mark: var(--so-color-accent);
 		--form-quiet: color-mix(in srgb, currentColor 82%, transparent);
 		margin-inline: calc(var(--so-space-sm) - var(--so-container-gutter));
-		padding: var(--so-space-plaque, var(--so-space-2xl));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 		outline: var(--so-border-plaque, 0 solid transparent);
 		outline-offset: calc(-1 * var(--so-space-xs));
 	}
+	/* The words hold the panel's padding, so a picture above them meets its edges whatever they are given. */
+	.so-form__words:where(.so-form--layout-plaque .so-form__words, .so-form--layout-plaque-end .so-form__words) {
+		padding: var(--so-space-plaque, var(--so-space-2xl));
+	}
+	.so-form__words:where(.so-form--layout-plaque .so-form__words--pictured, .so-form--layout-plaque-end .so-form__words--pictured) {
+		padding-block-start: var(--so-space-xl);
+	}
 	:where(.so-form--layout-plaque .so-form__intro, .so-form--layout-plaque-end .so-form__intro) :global(.so-form__picture) {
-		width: calc(100% + 2 * var(--so-space-plaque, var(--so-space-2xl)));
-		max-width: none;
-		margin: calc(-1 * var(--so-space-plaque, var(--so-space-2xl))) calc(-1 * var(--so-space-plaque, var(--so-space-2xl))) var(--so-space-xl);
+		margin: 0;
 	}
 	@media (min-width: 768px) {
 		.so-form__intro:where(.so-form--layout-plaque .so-form__intro, .so-form--layout-plaque-end .so-form__intro) {
@@ -1085,8 +1089,12 @@
 		}
 	}
 	@media (min-width: 1024px) {
-		.so-form__inner:where(.so-form--layout-plaque .so-form__inner, .so-form--layout-plaque-end .so-form__inner) {
-			column-gap: calc(2 * var(--so-grid-gutter));
+		/* The wider space beside the panel belongs to the form's side, so the divider sits on one true gutter. */
+		:is(.so-form__form, .so-form__messages, .so-form__foot):where(.so-form--layout-plaque *) {
+			padding-inline-start: var(--so-grid-gutter);
+		}
+		:is(.so-form__form, .so-form__messages, .so-form__foot):where(.so-form--layout-plaque-end *) {
+			padding-inline-end: var(--so-grid-gutter);
 		}
 		.so-form__inner:where(.so-form--layout-plaque-end .so-form__inner) {
 			grid-template-columns: minmax(0, 1fr) calc((100% - var(--so-grid-gutter)) * var(--form-split) / 12);
@@ -1141,11 +1149,13 @@
 	}
 	@media (min-width: 1024px) {
 		.so-form__intro:where(.so-form--layout-wide .so-form__intro:has(.so-form__contacts)) {
+			max-width: none;
+		}
+		.so-form__words:where(.so-form--layout-wide .so-form__words:has(.so-form__contacts)) {
 			display: grid;
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			column-gap: calc(2 * var(--so-grid-gutter));
 			align-content: start;
-			max-width: none;
 		}
 		.so-form__contacts:where(.so-form--layout-wide .so-form__contacts) {
 			grid-column: 2;

@@ -417,7 +417,9 @@
 				"radius",
 				"shadow",
 				"border",
-				"background"
+				"background",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"media": {
@@ -433,7 +435,8 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},

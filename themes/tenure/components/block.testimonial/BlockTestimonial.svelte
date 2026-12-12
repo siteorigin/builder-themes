@@ -52,7 +52,7 @@
 			{#if has(sourceLabel)}
 				<SoLink data-so-text={so_text?.('sourceLabel')} link={sourceLink} appearance="text" class={['testimonial__source', so_o?.source]}>{sourceLabel}</SoLink>
 			{/if}
-			{#if has(disclosure)}<p data-so-text={so_text?.('disclosure')} class="testimonial__disclosure">{disclosure}</p>{/if}
+			{#if has(disclosure)}<p data-so-text={so_text?.('disclosure')} class={['testimonial__disclosure', so_o?.disclosure]}>{disclosure}</p>{/if}
 		</figcaption>
 	{/if}
 </figure>
@@ -125,7 +125,7 @@
 		align-items: center;
 	}
 	.testimonial__attribution:where(:has(> .testimonial__initials, > :global(.testimonial__portrait))) {
-		grid-template-columns: 3rem minmax(0, 1fr);
+		grid-template-columns: auto minmax(0, 1fr);
 		column-gap: var(--so-space-sm);
 	}
 	:where(.testimonial__attribution) > :where(.testimonial__name, .testimonial__role) {
@@ -138,7 +138,8 @@
 		grid-row: span 2;
 		display: block;
 		width: 3rem;
-		height: 3rem;
+		height: auto;
+		aspect-ratio: 1;
 		border-radius: var(--so-radius-pill);
 		object-fit: cover;
 		object-position: 50% 20%;

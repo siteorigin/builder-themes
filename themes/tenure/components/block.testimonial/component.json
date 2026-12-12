@@ -202,6 +202,13 @@
 		"source": {
 			"nodeId": "source",
 			"label": "Source link"
+		},
+		"disclosure": {
+			"nodeId": "disclosure",
+			"label": "Disclosure",
+			"styleControls": [
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {

@@ -559,7 +559,49 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns"
-			]
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--team-voice-share",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns each portrait takes beside the person’s words in the In their words layout, from tablet up; the words take the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				},
+				"principalPictureShare": {
+					"css": "--team-principal-share",
+					"kind": "number",
+					"label": "Single portrait width",
+					"description": "How many of twelve columns the portrait takes when there is one principal, from tablet up; the words take the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"roster": {
 			"nodeId": "roster",
@@ -604,6 +646,15 @@
 			],
 			"list": "people"
 		},
+		"nameplate": {
+			"nodeId": "nameplate",
+			"label": "Name and role",
+			"styleControls": [
+				"width",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
 		"name": {
 			"nodeId": "name",
 			"label": "Name",
@@ -612,6 +663,13 @@
 				"color"
 			],
 			"list": "people"
+		},
+		"rosterText": {
+			"nodeId": "rosterText",
+			"label": "Roster words",
+			"styleControls": [
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {

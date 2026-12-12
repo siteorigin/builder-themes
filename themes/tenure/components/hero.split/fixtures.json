@@ -162,5 +162,85 @@
 				"target": "https://example.com/review"
 			}
 		}
+	},
+	"doors-narrow-picture": {
+		"props": {
+			"heading": "Where would you like to begin?",
+			"lead": "",
+			"image": {
+				"assetId": "@media:wisteria-door",
+				"alt": ""
+			},
+			"routes": [
+				{
+					"id": "r1",
+					"label": "I want to plan ahead",
+					"text": "Wills and powers of attorney",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "r2",
+					"label": "Someone has died",
+					"text": "What matters first",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"stance": "doors"
+		},
+		"overrides": {
+			"stage": {
+				"base": {
+					"var:pictureShare": 4
+				}
+			}
+		}
+	},
+	"doors-wide-picture": {
+		"props": {
+			"heading": "Where would you like to begin?",
+			"lead": "",
+			"image": {
+				"assetId": "@media:wisteria-door",
+				"alt": ""
+			},
+			"routes": [
+				{
+					"id": "r1",
+					"label": "I want to plan ahead",
+					"text": "Wills and powers of attorney",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "r2",
+					"label": "Someone has died",
+					"text": "What matters first",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"stance": "doors"
+		},
+		"overrides": {
+			"stage": {
+				"base": {
+					"var:pictureShare": 7
+				}
+			}
+		}
 	}
 }

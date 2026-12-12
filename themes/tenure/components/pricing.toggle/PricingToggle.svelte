@@ -98,14 +98,14 @@
 						<div class="billing__service">
 							<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="billing__name">{plan.name}</svelte:element>
 							{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="billing__badge">{plan.badge}</p>{/if}
-							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="billing__description">{@render prose(plan.description)}</p>{/if}
+							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class={['billing__description', so_o?.description]}>{@render prose(plan.description)}</p>{/if}
 						</div>
 						<div class="billing__cost">
 							{@render price('monthly', plan.monthlyPrice, plan.monthlyNote)}
 							{@render price('annual', plan.annualPrice, plan.annualNote)}
 						</div>
 						{#if has(plan.features) || has(plan.actionLabel)}
-							<div class="billing__detail">
+							<div class={['billing__detail', so_o?.detail]}>
 								{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="billing__features" />{/if}
 								{#if has(plan.actionLabel)}
 									<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['billing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>

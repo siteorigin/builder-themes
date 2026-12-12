@@ -315,13 +315,42 @@
 							"label": "Widest picture"
 						}
 					]
+				},
+				"panelShare": {
+					"css": "--media-panel-share",
+					"kind": "number",
+					"label": "Panel width",
+					"description": "How many of twelve columns the panel takes over the picture in the two panel layouts, from desktop up.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Narrow panel"
+						},
+						{
+							"value": 6,
+							"label": "Half"
+						},
+						{
+							"value": 8,
+							"label": "Wide panel"
+						}
+					]
 				}
 			}
 		},
 		"content": {
 			"nodeId": "content",
 			"label": "Copy column",
-			"styleControls": []
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"marginBlockStart"
+			]
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -348,6 +377,13 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"point": {
+			"nodeId": "point",
+			"label": "Point",
+			"styleControls": [
+				"paddingBlock"
 			]
 		},
 		"mark": {

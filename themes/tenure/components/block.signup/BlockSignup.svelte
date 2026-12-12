@@ -422,7 +422,7 @@
 			</div>
 		{/if}
 		<form
-			class="so-form__form"
+			class={['so-form__form', so_o?.form]}
 			method="POST"
 			action={nativeAction}
 			enctype={sendsFiles ? 'multipart/form-data' : undefined}
@@ -537,6 +537,7 @@
 		--form-error: var(--so-color-error);
 	}
 	.so-form {
+		align-content: center;
 		container-type: inline-size;
 		min-width: 0;
 		padding-block-start: var(--so-space-md);

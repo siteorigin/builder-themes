@@ -51,7 +51,7 @@
 				{#each slides as item (item.id)}
 					<li class="carousel__slide">
 						<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
-							<figure class="carousel__figure">
+							<figure class={['carousel__figure', so_o?.figure]}>
 								<SoImage image={item.image} fallbackAlt="Slide" sizes="auto, 100vw" class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
 								{#if has(item.caption)}<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
 							</figure>
@@ -94,6 +94,7 @@
 	}
 
 	.carousel__inner {
+		--carousel-gap-scale: 100;
 		display: flex;
 		flex-direction: column;
 		width: 100%;
@@ -141,13 +142,13 @@
 		gap: var(--so-space-lg);
 	}
 	:where(.carousel__inner) :global(.carousel__track) {
-		gap: var(--so-grid-gutter);
+		gap: calc(var(--so-grid-gutter) * var(--carousel-gap-scale) / 100);
 		margin: 0;
 		padding: 0;
 		list-style: none;
 	}
 	.carousel__slide {
-		flex: 0 0 calc((100% - (var(--carousel-show) - 1) * var(--so-grid-gutter)) / var(--carousel-show));
+		flex: 0 0 calc((100% - (var(--carousel-show) - 1) * var(--so-grid-gutter) * var(--carousel-gap-scale) / 100) / var(--carousel-show));
 		min-width: 0;
 	}
 	.carousel__figure {

@@ -11,11 +11,20 @@
 			"eyebrow": "Insights",
 			"heading": "Worth reading this month"
 		},
-		"variants": { "layout": "standard", "tone": "muted" }
+		"variants": {
+			"layout": "standard",
+			"tone": "muted"
+		}
 	},
 	"narrow-picture": {
 		"props": {},
-		"overrides": { "card": { "base": { "var:pictureShare": 4 } } }
+		"overrides": {
+			"card": {
+				"base": {
+					"var:pictureShare": 4
+				}
+			}
+		}
 	},
 	"long-copy": {
 		"props": {

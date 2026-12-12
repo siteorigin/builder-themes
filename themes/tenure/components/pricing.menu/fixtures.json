@@ -194,5 +194,61 @@
 			"tone": "muted",
 			"layout": "columns"
 		}
+	},
+	"summary-wide-prices": {
+		"variants": {
+			"layout": "summary",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Erbschaftsteuererklärung",
+			"lead": "",
+			"items": [
+				{
+					"id": "single",
+					"name": "Nachlassauseinandersetzung",
+					"price": "Kostenvoranschlag",
+					"category": "Testamentsvollstreckung",
+					"description": "",
+					"tags": ""
+				}
+			],
+			"note": ""
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
+	},
+	"summary-wide-heading": {
+		"variants": {
+			"layout": "summary",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "Erbschaftsteuererklärung",
+			"lead": "",
+			"items": [
+				{
+					"id": "single",
+					"name": "Nachlassauseinandersetzung",
+					"price": "Kostenvoranschlag",
+					"category": "Testamentsvollstreckung",
+					"description": "",
+					"tags": ""
+				}
+			],
+			"note": ""
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
 	}
 }

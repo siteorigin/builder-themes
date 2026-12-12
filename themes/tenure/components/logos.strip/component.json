@@ -192,7 +192,34 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--logos-heading-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the logos, from desktop up; the logos take the rest.",
+					"min": 2,
+					"max": 5,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 2,
+							"label": "Narrow rail"
+						},
+						{
+							"value": 4,
+							"label": "Wide rail"
+						}
+					]
+				}
+			}
+		},
+		"headingRail": {
+			"nodeId": "headingRail",
+			"label": "Heading rail",
+			"styleControls": []
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -210,6 +237,15 @@
 			"styleControls": [
 				"rowGap",
 				"justify"
+			]
+		},
+		"logoItem": {
+			"nodeId": "logoItem",
+			"label": "Logo cell",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"logo": {
@@ -232,6 +268,20 @@
 			"list": "logos"
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and logos",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"headingRail",
+				"row"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

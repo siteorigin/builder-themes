@@ -199,7 +199,7 @@
 			<!-- The portrait, and the credentials under it: one column at the start from a tablet up; on a phone each in its
 			     own place. Either way the page reads name, contact, credentials, background, in the source as on the screen;
 			     the picture sits beside the name, so it says nothing a reader would miss. -->
-			<div class="profile__side">
+			<div class={['profile__side', so_o?.portraitRail]}>
 				{#if pictured}
 					<SoImage image={decorative(portrait)} eager={so_eager} sizes="(min-width: 768px) 40vw, 96px" class={['profile__portrait', so_o?.portrait]} />
 					{@render credentials()}
@@ -307,6 +307,8 @@
 		display: contents;
 	}
 	.profile__grid {
+		--profile-rail-scale: 100;
+		--profile-contact-share: 4;
 		display: grid;
 		grid-template-columns: 6rem minmax(0, 1fr);
 		grid-template-areas:
@@ -564,7 +566,7 @@
 	   height, and the registration where the picture ends. */
 	@container (min-width: 40rem) {
 		:where(.profile--pictured) .profile__grid {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * 0.4 * var(--profile-rail-scale) / 100) minmax(0, 1fr);
 			grid-template-rows: auto auto auto 1fr;
 			grid-template-areas:
 				'side identity'
@@ -588,7 +590,7 @@
 		/* The plate hangs in the margin beside the name, every line of the person's words starts on the
 		   name's edge, and how to reach them and their credentials stack in the end column from the top. */
 		:where(.profile--plate) .profile__grid {
-			grid-template-columns: 7.5rem minmax(0, 3fr) minmax(0, 2fr);
+			grid-template-columns: 7.5rem minmax(0, 1fr) calc((100% - 7.5rem - 2 * var(--so-space-xl)) * var(--profile-contact-share) / (6 + var(--profile-contact-share)));
 			grid-template-rows: auto auto 1fr;
 			grid-template-areas:
 				'plate identity aside'
@@ -612,7 +614,7 @@
 	@container (min-width: 60rem) {
 		/* The portrait stops growing at 25rem, so the credentials under it stay in the first screen. */
 		:where(.profile--pictured) .profile__grid {
-			grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+			grid-template-columns: minmax(0, calc(25rem * var(--profile-rail-scale) / 100)) minmax(0, 1fr);
 			column-gap: calc(var(--so-grid-gutter) * 2);
 		}
 	}

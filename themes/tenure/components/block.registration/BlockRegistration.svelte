@@ -43,7 +43,7 @@
 	{#if rows.length}
 		<dl class={['registration__details', so_o?.details]}>
 			{#each rows as row (row.id)}
-				<div class="registration__row">
+				<div class={['registration__row', so_o?.detailRow]}>
 					<dt data-so-text={so_text?.('details.label', row.id)} class="registration__term">{row.label}</dt>
 					<dd data-so-text={so_text?.('details.value', row.id)} class={['registration__value', so_o?.value]}>{row.value}</dd>
 				</div>
@@ -51,7 +51,7 @@
 		</dl>
 	{/if}
 	{#if verify.length}
-		<ul class="registration__links">
+		<ul class={['registration__links', so_o?.links]}>
 			{#each verify as item (item.id)}
 				<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="text" class={['registration__link', so_o?.link]}>{item.label}</SoLink></li>
 			{/each}

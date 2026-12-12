@@ -257,12 +257,29 @@
 			"nodeId": "filter",
 			"label": "Filter",
 			"styleControls": [
-				"border"
+				"border",
+				"paddingBlock",
+				"paddingInline",
+				"gap"
 			]
 		},
 		"people": {
 			"nodeId": "people",
 			"label": "People",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"areaTitle": {
+			"nodeId": "areaTitle",
+			"label": "Area heading",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"faces": {
+			"nodeId": "faces",
+			"label": "People in an area",
 			"styleControls": [
 				"rowGap"
 			]
@@ -282,6 +299,14 @@
 				"radius",
 				"background",
 				"objectPosition"
+			]
+		},
+		"words": {
+			"nodeId": "words",
+			"label": "Name and details",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"name": {

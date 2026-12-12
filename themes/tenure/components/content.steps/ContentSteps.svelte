@@ -56,20 +56,21 @@
 >
 	<div class={['steps__inner', so_o?.container]}>
 		{#if hasIntro}
+			<div class={['steps__rail', so_o?.headingRail]}>
 			<div class={['steps__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
+			</div></div>
 		{/if}
 		{#if has(steps) || has(note) || has(actionLabel)}
-			<div class="steps__body">
+			<div class={['steps__body', so_o?.body]}>
 				{#if has(steps)}
-					<svelte:element this={numbered ? 'ol' : 'ul'} role="list" class={['steps__list', `steps__list--n${Math.min(count, 7)}`, timed && 'steps__list--timed']}>
+					<svelte:element this={numbered ? 'ol' : 'ul'} role="list" class={['steps__list', `steps__list--n${Math.min(count, 7)}`, timed && 'steps__list--timed', so_o?.list]}>
 						{#each steps as step, index (step.id)}
-							<li class="steps__step">
+							<li class={['steps__step', so_o?.step]}>
 								{#if numbered}<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true">{numeral(index)}</span>{/if}
 								<div class="steps__words">
 									<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
@@ -141,6 +142,7 @@
 	}
 
 	.steps__inner {
+		--steps-heading-share: 5;
 		display: grid;
 		gap: var(--so-space-xl);
 		width: 100%;
@@ -190,6 +192,7 @@
 
 	/* The ledger: an ink rule at its head, then ruled rows, each numeral in a column of its own. */
 	.steps__list {
+		--steps-first-share: 5;
 		justify-self: stretch;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -252,7 +255,6 @@
 		letter-spacing: var(--so-text-body-tracking);
 	}
 
-
 	/* In a row: the stages stand side by side, each hung from an ink rule of its own, the numeral above its title. */
 	@media (min-width: 768px) {
 		.steps__inner {
@@ -314,15 +316,15 @@
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
-		:where(.steps--layout-split) .steps__intro {
+		:where(.steps--layout-split) .steps__rail {
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
 			align-self: start;
-			grid-column: 1 / span 5;
+			grid-column: 1 / span var(--steps-heading-share);
 			min-width: 0;
 		}
 		:where(.steps--layout-split) .steps__body {
-			grid-column: 6 / -1;
+			grid-column: calc(var(--steps-heading-share) + 1) / -1;
 		}
 		:where(.steps--layout-split) .steps__step {
 			grid-template-columns: 3rem minmax(0, 1fr);
@@ -438,7 +440,7 @@
 	}
 	@media (min-width: 1024px) {
 		.steps__list:where(.steps--layout-first .steps__list:has(> :nth-child(2))) {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: calc((100% - 2 * var(--so-grid-gutter)) * var(--steps-first-share) / 12) minmax(0, 1fr);
 			column-gap: calc(2 * var(--so-grid-gutter));
 		}
 		.steps__step:where(.steps--layout-first .steps__list:has(> :nth-child(2)) .steps__step:first-child) {

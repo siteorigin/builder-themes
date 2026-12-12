@@ -188,5 +188,81 @@
 			"layout": "panorama",
 			"tone": "default"
 		}
+	},
+	"split-wide-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:records-room",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "default"
+		},
+		"overrides": {
+			"splitRow": {
+				"base": {
+					"var:copyShare": 5
+				}
+			}
+		}
+	},
+	"split-wide-copy": {
+		"props": {
+			"image": {
+				"assetId": "@media:records-room",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "split",
+			"tone": "default"
+		},
+		"overrides": {
+			"splitRow": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"split-start-wide-picture": {
+		"props": {
+			"image": {
+				"assetId": "@media:family-porch",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "split-start",
+			"tone": "muted"
+		},
+		"overrides": {
+			"splitRow": {
+				"base": {
+					"var:copyShare": 5
+				}
+			}
+		}
+	},
+	"split-start-wide-copy": {
+		"props": {
+			"image": {
+				"assetId": "@media:family-porch",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "split-start",
+			"tone": "muted"
+		},
+		"overrides": {
+			"splitRow": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
 	}
 }

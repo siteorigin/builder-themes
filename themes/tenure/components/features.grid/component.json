@@ -556,7 +556,8 @@
 			"label": "Service title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "items"
 		},
@@ -585,6 +586,14 @@
 				"background",
 				"width",
 				"height"
+			]
+		},
+		"adviserPortrait": {
+			"nodeId": "adviserPortrait",
+			"label": "Adviser portrait",
+			"styleControls": [
+				"aspectRatio",
+				"width"
 			]
 		}
 	},

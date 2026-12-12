@@ -87,7 +87,7 @@
 						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
 						{#if has(item.advisers)}
 							<p class={['features__advisers', variant_layout === 'ledger' && has(item.portrait) && 'features__advisers--portrait']}>
-								{#if variant_layout === 'ledger' && has(item.portrait)}<SoImage image={item.portrait} sizes="72px" class="features__portrait" />{/if}
+								{#if variant_layout === 'ledger' && has(item.portrait)}<SoImage image={item.portrait} sizes="72px" class={['features__portrait', so_o?.adviserPortrait]} />{/if}
 								{#if has(advisedByLabel)}<span data-so-text={so_text?.('advisedByLabel')} class="features__advisers-label">{advisedByLabel}</span>{/if}
 								{#if advisersTo(item)}
 									<SoLink data-so-text={so_text?.('items.advisers', item.id)} link={advisersTo(item)} appearance="plain" class="features__advisers-names features__advisers-link">{item.advisers}</SoLink>
@@ -511,14 +511,14 @@
 	/* With a portrait the adviser stands in the row as a person: a small plate beside the label and the name. */
 	.features__advisers:where(.features__advisers--portrait) {
 		display: grid;
-		grid-template-columns: 3.25rem minmax(0, 1fr);
+		grid-template-columns: auto minmax(0, 1fr);
 		grid-template-rows: 1fr auto auto 1fr;
 		column-gap: var(--so-space-md);
 		row-gap: 0;
 	}
 	:where(.features__advisers--portrait) :global(.features__portrait) {
 		grid-row: 1 / -1;
-		width: 100%;
+		width: 3.25rem;
 		height: auto;
 		aspect-ratio: 4 / 5;
 		object-fit: cover;
@@ -535,8 +535,11 @@
 	@media (min-width: 1024px) {
 		.features__advisers:where(.features--layout-ledger .features__advisers--portrait) {
 			display: grid;
-			grid-template-columns: 4.5rem minmax(0, 1fr);
+			grid-template-columns: auto minmax(0, 1fr);
 			align-self: center;
+		}
+		:where(.features--layout-ledger .features__advisers--portrait) :global(.features__portrait) {
+			width: 4.5rem;
 		}
 		.features__card:where(.features--layout-ledger .features__card:has(.features__advisers--portrait)) {
 			grid-template-columns: minmax(0, 4fr) minmax(0, 4fr) minmax(0, 4fr);

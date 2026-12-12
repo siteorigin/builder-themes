@@ -443,6 +443,21 @@
 			"nodeId": "intro",
 			"label": "Introduction"
 		},
+		"introText": {
+			"nodeId": "introText",
+			"label": "Introduction words",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
 			"label": "Eyebrow",
@@ -467,6 +482,13 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"contactRow": {
+			"nodeId": "contactRow",
+			"label": "Contact row",
+			"styleControls": [
+				"paddingBlock"
 			]
 		},
 		"form": {

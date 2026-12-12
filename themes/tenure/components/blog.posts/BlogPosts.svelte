@@ -80,7 +80,7 @@
 		{#if entries.length > 0}
 			<ul class={['posts__list', so_o?.list]}>
 				{#each entries as item, index (item.id)}
-					<li class={['posts__item', ruled(index) && 'posts__item--row']}>
+					<li class={['posts__item', ruled(index) && 'posts__item--row', so_o?.entryRow]}>
 						<article class={['posts__card', pictured(item, index) ? 'posts__card--pictured' : 'posts__card--bare', so_o?.card]}>
 							{#if pictured(item, index)}<SoImage image={item.image} sizes="auto, 100vw" class={['posts__image', so_o?.cardImage]} />{/if}
 							<div class={['posts__body', ruled(index) && aside(item) && 'posts__body--aside', so_o?.cardBody]}>
@@ -202,6 +202,8 @@
 		letter-spacing: var(--so-text-lead-tracking);
 	}
 	.posts__list {
+		--posts-picture-share: 4;
+		--posts-featured-share: 7;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		margin: 0;
@@ -412,12 +414,12 @@
 		/* A picture beside the words: a third of the row, at the start, the end, or by turns. */
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card:where(.posts__card--pictured) {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--posts-picture-share) / 12) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		:where(.posts--layout-image-right, .posts--layout-alternating .posts__item:nth-child(even)) .posts__card:where(.posts__card--pictured) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+			grid-template-columns: minmax(0, 1fr) calc((100% - var(--so-grid-gutter)) * var(--posts-picture-share) / 12);
 		}
 		:where(.posts--layout-image-right, .posts--layout-alternating .posts__item:nth-child(even)) .posts__body {
 			grid-row: 1;
@@ -427,7 +429,7 @@
 		/* The newest, large: its picture and a serif headline beside it. */
 		:where(.posts--layout-featured .posts__item:first-child) .posts__card:where(.posts__card--pictured) {
 			display: grid;
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--posts-featured-share) / 12) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}

@@ -138,7 +138,7 @@
 			{#each plans as plan (plan.key)}
 				{@const included = includedIn(plan)}
 				{@const excluded = excludedFrom(plan)}
-				<li class={['compare__level', lifted(plan)]}>
+				<li class={['compare__level', lifted(plan), so_o?.mobilePlan]}>
 					{#if plan.key === variant_highlight && has(highlightLabel)}<p class="compare__flag">{highlightLabel}</p>{/if}
 					{#if has(plan.name)}<svelte:element this={itemHeading} class="compare__plan-name">{plan.name}</svelte:element>{/if}
 					{#if has(plan.price) || has(plan.period)}
@@ -173,7 +173,7 @@
 						</div>
 					{/if}
 					{#if has(plan.actionLabel)}
-						<SoLink link={plan.actionLink} appearance={plan.key === variant_highlight ? 'primary' : 'secondary'} class="compare__level-action">{plan.actionLabel}</SoLink>
+						<SoLink link={plan.actionLink} appearance={plan.key === variant_highlight ? 'primary' : 'secondary'} class={['compare__level-action', so_o?.mobileAction]}>{plan.actionLabel}</SoLink>
 					{/if}
 				</li>
 			{/each}

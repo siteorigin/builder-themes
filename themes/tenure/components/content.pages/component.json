@@ -297,7 +297,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"width"
 			],
 			"list": "items"
 		},
@@ -314,7 +315,8 @@
 			"label": "Card description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},

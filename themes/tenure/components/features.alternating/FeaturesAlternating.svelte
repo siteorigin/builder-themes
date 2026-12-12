@@ -57,7 +57,7 @@
 					{@const pictureFirst = item.side === 'start'}
 					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, so_o?.row, so_oi?.[item.id]?.row]}>
 						{#if pictureFirst}
-							<div class="alternating__mount"><SoImage image={item.image} sizes="(min-width: 768px) 55vw, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} /></div>
+							<div class={['alternating__mount', so_o?.mount]}><SoImage image={item.image} sizes="(min-width: 768px) 55vw, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} /></div>
 						{/if}
 						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
 							<p class="alternating__row-eyebrow">
@@ -71,7 +71,7 @@
 							{/if}
 						</div>
 						{#if !pictureFirst}
-							<div class="alternating__mount"><SoImage image={item.image} sizes="(min-width: 768px) 55vw, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} /></div>
+							<div class={['alternating__mount', so_o?.mount]}><SoImage image={item.image} sizes="(min-width: 768px) 55vw, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} /></div>
 						{/if}
 					</li>
 				{/each}

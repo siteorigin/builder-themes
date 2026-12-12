@@ -135,6 +135,57 @@
 	{/if}
 {/snippet}
 
+{#snippet box()}
+	<div class={['hero__container', so_o?.container]}>
+	<div class={['hero__panel', `hero__panel--tone-${tone}`, so_o?.content]}>
+		{#if (!headed && has(eyebrow)) || gallery}
+			<div class={['hero__top', gallery && 'hero__top--gallery', rotates && 'hero__top--control']}>
+				{#if !headed}{@render words()}{/if}
+				{#if rotates}
+					<button
+						type="button"
+						class="hero__control"
+						data-hero-control
+						aria-label={playing ? pauseLabel : playLabel}
+						onclick={() => (playing = !playing)}
+					>
+						{#if playing}
+							<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" /></svg>
+						{:else}
+							<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 3.5l7 4.5-7 4.5z" /></svg>
+						{/if}
+					</button>
+				{/if}
+			</div>
+		{/if}
+		{#if !headed}{@render title()}{/if}
+		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+		{#if ways.length}
+			<ul role="list" class={['hero__routes', so_o?.routes]}>
+				{#each routes as route (route.id)}
+					{#if has(route.label)}
+						<li class={['hero__route', so_o?.route]}>
+							<SoLink link={route.link} appearance="plain" class="hero__route-link"><span data-so-text={so_text?.('routes.label', route.id)}>{route.label}</span></SoLink>
+							{#if has(route.text)}<p data-so-text={so_text?.('routes.text', route.id)} class="hero__route-text">{route.text}</p>{/if}
+						</li>
+					{/if}
+				{/each}
+			</ul>
+		{/if}
+		{#if has(primaryLabel) || has(secondaryLabel)}
+			<div class={['hero__actions', so_o?.actions]}>
+				{#if has(primaryLabel)}
+					<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+				{/if}
+				{#if has(secondaryLabel)}
+					<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+				{/if}
+			</div>
+		{/if}
+	</div>
+</div>
+{/snippet}
+
 <section
 	class={[
 		'hero',
@@ -152,12 +203,12 @@
 	onfocusin={onFocusIn}
 >
 	{#if headed && (has(eyebrow) || has(heading))}
-		<div class="hero__statement">
+		<div class={['hero__statement', so_o?.statement]}>
 			{@render words()}
 			{@render title()}
 		</div>
 	{/if}
-	<div class="hero__stage">
+	<div class={['hero__stage', so_o?.stage]}>
 		{#if hasPhoto}
 			<figure class={['hero__figure', so_o?.figure]} aria-hidden={slides.length > 1 ? 'true' : undefined}>
 				{#each slides as slide, index (index)}
@@ -178,54 +229,7 @@
 				{/each}
 			</figure>
 		{/if}
-		<div class={['hero__container', so_o?.container]}>
-			<div class={['hero__panel', `hero__panel--tone-${tone}`, so_o?.content]}>
-				{#if (!headed && has(eyebrow)) || gallery}
-					<div class={['hero__top', gallery && 'hero__top--gallery', rotates && 'hero__top--control']}>
-						{#if !headed}{@render words()}{/if}
-						{#if rotates}
-							<button
-								type="button"
-								class="hero__control"
-								data-hero-control
-								aria-label={playing ? pauseLabel : playLabel}
-								onclick={() => (playing = !playing)}
-							>
-								{#if playing}
-									<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" /></svg>
-								{:else}
-									<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 3.5l7 4.5-7 4.5z" /></svg>
-								{/if}
-							</button>
-						{/if}
-					</div>
-				{/if}
-				{#if !headed}{@render title()}{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if ways.length}
-					<ul role="list" class={['hero__routes', so_o?.routes]}>
-						{#each routes as route (route.id)}
-							{#if has(route.label)}
-								<li class="hero__route">
-									<SoLink link={route.link} appearance="plain" class="hero__route-link"><span data-so-text={so_text?.('routes.label', route.id)}>{route.label}</span></SoLink>
-									{#if has(route.text)}<p data-so-text={so_text?.('routes.text', route.id)} class="hero__route-text">{route.text}</p>{/if}
-								</li>
-							{/if}
-						{/each}
-					</ul>
-				{/if}
-				{#if has(primaryLabel) || has(secondaryLabel)}
-					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
-							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
-						{/if}
-						{#if has(secondaryLabel)}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-						{/if}
-					</div>
-				{/if}
-			</div>
-		</div>
+		{#if stance === 'doors' && hasPhoto}<div class={['hero__doors', so_o?.doorsColumn]}>{@render box()}</div>{:else}{@render box()}{/if}
 	</div>
 </section>
 
@@ -255,6 +259,7 @@
 		color: var(--so-color-text);
 	}
 	.hero__stage {
+		--hero-doors: 5;
 		position: relative;
 		display: grid;
 		min-width: 0;
@@ -424,6 +429,8 @@
 	}
 	/* The routes: a ledger inside the plaque, each a serif line that leads somewhere, the whole row its target. */
 	.hero__routes {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		align-self: stretch;
 		margin: var(--so-space-lg) 0 0;
 		padding: 0;
@@ -819,6 +826,9 @@
 	.hero__heading:where(.hero--stance-doors .hero__statement .hero__heading) {
 		color: inherit;
 	}
+	.hero__doors {
+		min-width: 0;
+	}
 	.hero__panel:where(.hero--stance-doors .hero__panel) {
 		margin-block-start: 0;
 		padding: 0;
@@ -915,7 +925,7 @@
 	}
 	@media (min-width: 1024px) {
 		.hero__stage:where(.hero--photo.hero--stance-doors .hero__stage) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, 1fr) calc((100% - var(--so-grid-gutter)) * var(--hero-doors) / 12);
 			column-gap: var(--so-grid-gutter);
 			width: 100%;
 			max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));

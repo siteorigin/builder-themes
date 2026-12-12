@@ -299,6 +299,51 @@
 				"minHeight"
 			]
 		},
+		"statement": {
+			"nodeId": "statement",
+			"label": "Heading above the picture",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"stage": {
+			"nodeId": "stage",
+			"label": "Picture and panel",
+			"styleControls": [
+				"minHeight"
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--hero-doors",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns the picture takes beside the routes in the layout with the routes as panels, from desktop up; the routes take the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide routes"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide picture"
+						}
+					]
+				}
+			}
+		},
+		"doorsColumn": {
+			"nodeId": "doorsColumn",
+			"label": "Routes side",
+			"styleControls": []
+		},
 		"container": {
 			"nodeId": "container",
 			"label": "Container",
@@ -342,7 +387,8 @@
 				"background",
 				"color",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"eyebrow": {
@@ -435,10 +481,34 @@
 			"nodeId": "routes",
 			"label": "Routes",
 			"styleControls": [
-				"color"
+				"color",
+				"rowGap"
+			]
+		},
+		"route": {
+			"nodeId": "route",
+			"label": "Route",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Picture and routes",
+			"part": "stage",
+			"variable": "pictureShare",
+			"between": [
+				"figure",
+				"doorsColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Plaque",

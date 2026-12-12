@@ -211,7 +211,15 @@
 			"nodeId": "stage",
 			"label": "Stage",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"words": {
+			"nodeId": "words",
+			"label": "Stage words",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"stageTiming": {
@@ -235,7 +243,8 @@
 			"label": "Stage description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"returnLabel": {
@@ -243,7 +252,8 @@
 			"label": "Return words",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock"
 			]
 		},
 		"action": {

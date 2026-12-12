@@ -76,13 +76,13 @@
 
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
-		<div class="footer__lead">
-			<div class="footer__brand">
+		<div class={['footer__lead', so_o?.lead]}>
+			<div class={['footer__brand', so_o?.brandColumn]}>
 				{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
 				<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
-				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
+				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
 			</div>
-			{#if has(disclosure)}<p data-so-text={so_text?.('disclosure')} class="footer__disclosure">{disclosure}</p>{/if}
+			{#if has(disclosure)}<div class={['footer__statement', so_o?.disclosure]}><p data-so-text={so_text?.('disclosure')} class="footer__disclosure">{disclosure}</p></div>{/if}
 		</div>
 		{#if columns.length || (has(contact) && !oneRow) || has(social)}
 			<div class={['footer__columns', so_o?.columns]}>
@@ -94,7 +94,7 @@
 							{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
 							{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
 						{/if}
-						<ul class="footer__list">
+						<ul class={['footer__list', oneRow && so_o?.linkRow]}>
 							{#each column.items as item (item.id)}
 								<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 							{/each}
@@ -130,12 +130,12 @@
 		{/if}
 		{@render slot_newsletter?.()}
 		<div class="footer__base">
-			<div class="footer__small">
+			<div class={['footer__small', so_o?.smallPrint]}>
 				<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
 				{#if has(registration)}<p data-so-text={so_text?.('registration')} class="footer__registration">{registration}</p>{/if}
 			</div>
 			{#if has(legal)}
-				<ul class="footer__legal">
+				<ul class={['footer__legal', so_o?.legal]}>
 					{#each legal as item (item.id)}
 						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 					{/each}
@@ -148,6 +148,7 @@
 <style>
 	/* Dark is the theme's deep ground; Light is linen. Each sets the colours its links and rules take. */
 	.footer {
+		align-content: center;
 		--footer-quiet: color-mix(in srgb, currentColor 76%, transparent);
 		--footer-rule: color-mix(in srgb, currentColor 20%, transparent);
 		padding-block: var(--so-space-2xl) var(--so-space-xl);
@@ -178,13 +179,14 @@
 
 	/* The wordmark and, beside it, the disclosure as a standfirst. */
 	.footer__lead {
+		--footer-brand-share: 5;
 		display: grid;
 		gap: var(--so-space-lg);
 		padding-block-end: var(--so-space-xl);
 	}
 	/* Stacked, the disclosure still opens the footer, as it does beside the wordmark on a wide screen. */
 	@media (max-width: 899.98px) {
-		.footer__disclosure {
+		.footer__statement {
 			order: -1;
 		}
 	}
@@ -347,7 +349,9 @@
 
 	/* One row: the brand and links share a line above the small print. */
 	:where(.footer--layout-minimal) .footer__columns {
-		display: block;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
 	}
 	:where(.footer--layout-minimal) .footer__list {
 		display: flex;
@@ -357,7 +361,7 @@
 
 	@media (min-width: 900px) {
 		.footer__lead {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--footer-brand-share) / 12) minmax(0, 1fr);
 			gap: var(--so-grid-gutter);
 		}
 		.footer__column {
