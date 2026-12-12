@@ -415,6 +415,16 @@
 		.posts__list:where(.posts--layout-masonry *) {
 			column-count: 2;
 		}
+		/* Two across by the owner's choice, the entries are stories, not an index: each headline stands between the
+		   section's heading and an index's titles. */
+		:where(.posts--layout-grid .posts__list--columns-2) :global(.posts__title) {
+			font-family: var(--so-text-story-family, var(--so-text-h3-family));
+			font-size: var(--so-text-story-size, var(--so-text-h3-size));
+			line-height: var(--so-text-story-line-height, var(--so-text-h3-line-height));
+			font-weight: var(--so-text-story-weight, var(--so-text-h3-weight));
+			letter-spacing: var(--so-text-story-tracking, var(--so-text-h3-tracking));
+			text-transform: var(--so-text-story-transform, var(--so-text-h3-transform, none));
+		}
 
 		/* Featured first: the newest entry across the measure, with its picture in a narrow end column; the columns
 		 * follow after a generous space. */

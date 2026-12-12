@@ -785,6 +785,22 @@
 		color: var(--so-form-ink);
 		text-wrap: pretty;
 	}
+	/* Leading its page on the page's axis it is a statement hero, so it takes the statement's size, and with room either
+	   side its lines run up to 1.2 times the standfirst's measure, as every stacked opening's may (REVIEW.md D5, D6). */
+	.so-form__heading:where(h1):where(.so-form--align-center *) {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		line-height: var(--so-text-display-line-height);
+		text-transform: var(--so-text-display-transform, none);
+	}
+	@container so-form (min-width: 52rem) {
+		.so-form__heading:where(h1):where(.so-form--align-center *) {
+			inline-size: calc(var(--so-container-reading) * 1.2);
+			margin-inline: calc(var(--so-container-reading) * -0.1);
+		}
+	}
 	/* Centred, from tablet width: a section's opening on the page's axis (REVIEW.md D11). The reading column stands in
 	   the middle of the block, the heading and standfirst centred in it, the standfirst balanced, and the form
 	   under them across the same column, its own lines on its start edge. On a phone, one start edge. */

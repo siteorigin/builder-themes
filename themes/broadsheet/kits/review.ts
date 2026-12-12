@@ -41,6 +41,16 @@ const backIssue = (handle: string, title: string, description: string, picture: 
 /** A line of an issue's contents: the piece's title, a comma, and its writer in italics. */
 const piece = (title: string, writer: string) => [{ text: `${title}, ` }, { text: writer, em: true }];
 
+/** The current issue's contents, the same on Home and on Issues. */
+const CONTENTS_14 = [
+  piece('What the river keeps, and the people who take it back by hand', 'Ruth Ainsley'),
+  piece('Nine Bridges', 'Tomas Lindqvist'),
+  piece('Reading Rooms', 'Priya Natarajan'),
+  piece('Eleven nights on the Orchard Street bridge', 'Daniel Reyes'),
+  piece('At the swing bridge, waiting for the tide', 'Joel Okafor'),
+  piece('A city you can walk across', 'Samuel Petrakis')
+];
+
 export const REVIEW_KIT: SiteKit = siteKit(
   {
     id: 'review',
@@ -58,7 +68,8 @@ export const REVIEW_KIT: SiteKit = siteKit(
           heading: 'Crossings',
           headingLevel: 'h2',
           titleLevel: 'h1',
-          lead: 'A year with the volunteers who mend a riverbank by hand, nine bridges walked in a single night, and the reading rooms that stay open until ten: essays on the places where a city meets itself.',
+          lead: 'Every city argues about its crossings. For this issue we sent our writers to stand on them: nine bridges walked in a single night, a swing bridge and the keeper who opens it, the reading rooms that stay lit until ten. We begin below the bridges, on the riverbank at low water, with the people who mend it every autumn and expect to mend it again.',
+          showCategory: false,
           collection: ESSAYS,
           category: 'lead',
           tag: CURRENT_ISSUE
@@ -82,12 +93,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             contents: [
               {
                 type: 'ul',
-                items: [
-                  piece('What the river keeps', 'Ruth Ainsley'),
-                  piece('Nine Bridges', 'Tomas Lindqvist'),
-                  piece('Reading Rooms', 'Priya Natarajan'),
-                  piece('Eleven nights on the Orchard Street bridge', 'Daniel Reyes')
-                ]
+                items: CONTENTS_14
               }
             ]
           })).slice(0, 1)
@@ -143,14 +149,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
                   contents: [
                     {
                       type: 'ul',
-                      items: [
-                        piece('What the river keeps', 'Ruth Ainsley'),
-                        piece('Nine Bridges', 'Tomas Lindqvist'),
-                        piece('Reading Rooms', 'Priya Natarajan'),
-                        piece('Eleven nights on the Orchard Street bridge', 'Daniel Reyes'),
-                        piece('At the swing bridge, waiting for the tide', 'Joel Okafor'),
-                        piece('A city you can walk across', 'Samuel Petrakis')
-                      ]
+                      items: CONTENTS_14
                     }
                   ]
                 }
@@ -265,12 +264,12 @@ export const REVIEW_KIT: SiteKit = siteKit(
         inMenu: true,
         entries: [
           {
-            title: 'What the river keeps',
+            title: 'What the river keeps, and the people who take it back by hand',
             terms: { categories: ['lead'], tags: ['issue-14', 'rivers'] },
             publishedAt: '2026-12-06',
             draft: false,
             authors: [{ credit: 'Ruth Ainsley' }],
-            excerpt: 'Ruth Ainsley spent four seasons with the volunteers who rebuild a riverbank by hand, and found a kind of civic life that keeps no minutes.',
+            excerpt: 'Ruth Ainsley spent four seasons with the volunteers who rebuild a riverbank in woven willow, and found a kind of civic life that keeps no minutes.',
             values: { pullQuote: 'The bank does not care who paid for it. It only knows whether somebody came back after the last flood.' },
             body: [
               'The river is lowest in October, and that is when the volunteers come down to the bank. They arrive in ones and twos from half past seven, park on the verge by the old pumping station, and carry the tools down the steps in the order they will need them: the stakes first, then the mallets, then the bundles of willow cut the afternoon before.',

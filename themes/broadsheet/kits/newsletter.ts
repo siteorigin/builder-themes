@@ -36,11 +36,11 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
           {
             heading: 'Weather, soil, and one job worth doing before Monday',
             headingLevel: 'h1',
-            lead: `Every Friday morning, a letter from a small garden on a windy hill: what the week’s weather did, what I planted and what I lost, and what to do this weekend. Free, about five minutes long, and written by ${WRITER}.`,
+            lead: `Every Friday, a letter from a small garden on a windy hill: what the week’s weather did, what I planted and lost, and what to do this weekend. Free, and five minutes long. By ${WRITER}.`,
             submitLabel: 'Sign up',
             align: 'center'
           },
-          { anchor: 'signup' }
+          { anchor: 'signup', width: 'default' }
         ),
         // The letters as a dated index, newest first: the collection keeps it current.
         b.place('blog.posts', { collection: ISSUES, heading: 'Recent letters', lead: '', count: 6, showCategories: false, showAuthor: false }, { variant: { layout: 'standard' } })

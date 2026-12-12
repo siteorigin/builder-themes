@@ -135,6 +135,13 @@
 			"description": "One published entry of the collection, by its ID, shown in place of the newest whatever the category and tag. Empty: automatic.",
 			"group": "Entries shown"
 		},
+		"showCategory": {
+			"type": "boolean",
+			"label": "Category",
+			"default": true,
+			"description": "Shows the story’s category over its headline.",
+			"group": "Entries shown"
+		},
 		"items": {
 			"type": "list",
 			"label": "Featured entry",
@@ -233,6 +240,9 @@
 									"tag": "p",
 									"text": {
 										"$item": "category"
+									},
+									"when": {
+										"$prop": "showCategory"
 									}
 								},
 								{

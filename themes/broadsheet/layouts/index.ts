@@ -30,11 +30,12 @@ const subscribe = { primaryLink: pageLink('subscribe') };
 
 /**
  * A signup form in a section of its own on the reading measure, not connected to any service until the author connects
- * it. It opens with one line, its heading (REVIEW.md D11).
+ * it. It opens with one line, its heading (REVIEW.md D11). One that leads its page takes the Content width, so its
+ * headline has room past the form's measure.
  */
-export const signupSection = (b: ContentBuilder, props: Record<string, unknown> = {}, opts: { anchor?: string; tone?: string } = {}) => {
+export const signupSection = (b: ContentBuilder, props: Record<string, unknown> = {}, opts: { anchor?: string; tone?: string; width?: string } = {}) => {
   const signup = b.place('block.signup', { endpoint: '', accessKey: '', ...props });
-  return b.place('layout.section', {}, { variant: { width: 'reading', ...(opts.tone ? { tone: opts.tone } : {}) }, slots: { content: [signup] }, ...(opts.anchor ? { anchor: opts.anchor } : {}) });
+  return b.place('layout.section', {}, { variant: { width: opts.width ?? 'reading', ...(opts.tone ? { tone: opts.tone } : {}) }, slots: { content: [signup] }, ...(opts.anchor ? { anchor: opts.anchor } : {}) });
 };
 
 export const BROADSHEET_LAYOUTS: PageLayout[] = [
@@ -74,7 +75,7 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
   // The sign-up is the lead (its title, standfirst and field one opening), then the issues as a dated index, which the
   // collection keeps current.
   pageLayout({ id: 'home-newsletter', name: 'Home: newsletter', description: 'The sign-up as the page’s lead, then the issues as a dated index.', category: 'home', tags: ['home', 'newsletter', 'email', 'weekly', 'letter'] }, (b) => [
-    signupSection(b, { headingLevel: 'h1', align: 'center' }, { anchor: 'signup' }),
+    signupSection(b, { headingLevel: 'h1', align: 'center' }, { anchor: 'signup', width: 'default' }),
     b.place('blog.posts', { heading: 'Recent issues', lead: '', count: 6 }, { variant: { layout: 'text' } })
   ]),
   // The lead story is the first section and carries its section label; more stories follow on the same ground.

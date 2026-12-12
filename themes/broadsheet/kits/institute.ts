@@ -50,15 +50,15 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
         b.place(
           'hero.centered',
           {
-            heading: 'Research on how a port city lives and works',
-            lead: 'A staff of five and one city. The tables behind our reports are published with their sources, free to read and free to reuse.',
+            heading: 'What it costs to live, work and get around in one port city',
+            lead: 'A staff of five studies housing, transport and work in Harbor City. We publish the tables behind every report with their sources, free to read and free to reuse.',
             note: 'Independent, and paid for by none of the industries we study',
             primaryLabel: 'Read the reports',
             primaryLink: collectionLink('reports'),
             secondaryLabel: 'See the data',
             secondaryLink: pageLink('data')
           },
-          { variant: { layout: 'default' } }
+          { variant: { layout: 'banner' } }
         ),
         // The index the hero promises: the newest reports with their datelines, none set larger than the heading.
         b.place('blog.posts', { collection: REPORTS, heading: 'Recently published', lead: '', count: 4 }, { variant: { layout: 'standard' } }),

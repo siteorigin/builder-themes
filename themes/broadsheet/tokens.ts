@@ -39,9 +39,14 @@ export const BROADSHEET_TOKENS: TokenDef[] = [
   },
 
   // Text styles
-  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.75rem, 1.2rem + 5.6vw, 4.5rem)', lineHeight: '1.02', weight: 600, tracking: '-0.018em' } },
-  { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.3rem, 1.4rem + 3.2vw, 3.75rem)', lineHeight: '1.06', weight: 600, tracking: '-0.014em' } },
-  { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(2.05rem, 1.3rem + 1.8vw, 2.6rem)', lineHeight: '1.12', weight: 600, tracking: '-0.01em' } },
+  { id: 'text.display', label: 'Display', group: 'text', value: { family: display, size: 'clamp(2.75rem, 1.2rem + 5.6vw, 4.5rem)', lineHeight: '1', weight: 620, tracking: '-0.022em' } },
+  // The front page's lead story (blog.featured set all in type): between Display and Heading 1, as large as it can stand
+  // over a 14 px label (REVIEW.md D7's check), in two or three lines beside the editor's note.
+  { id: 'text.headline', label: 'Lead headline', group: 'text', value: { family: display, size: 'clamp(2.6rem, 1.35rem + 4.6vw, 4.25rem)', lineHeight: '1.03', weight: 620, tracking: '-0.021em' } },
+  { id: 'text.h1', label: 'Heading 1', group: 'text', value: { family: display, size: 'clamp(2.3rem, 1.4rem + 3.2vw, 3.75rem)', lineHeight: '1.04', weight: 620, tracking: '-0.017em' } },
+  { id: 'text.h2', label: 'Heading 2', group: 'text', value: { family: display, size: 'clamp(2.05rem, 1.3rem + 1.8vw, 2.6rem)', lineHeight: '1.1', weight: 620, tracking: '-0.012em' } },
+  // The headline of a story set two across: between the section's heading and an index's titles.
+  { id: 'text.story', label: 'Story headline', group: 'text', value: { family: display, size: 'clamp(1.6rem, 1.3rem + 0.9vw, 2.05rem)', lineHeight: '1.14', weight: 620, tracking: '-0.01em' } },
   { id: 'text.h3', label: 'Heading 3', group: 'text', value: { family: display, size: 'clamp(1.25rem, 1.15rem + 0.4vw, 1.45rem)', lineHeight: '1.28', weight: 600, tracking: '-0.004em' } },
   { id: 'text.lead', label: 'Lead', group: 'text', value: { family: body, size: 'clamp(1.2rem, 1.08rem + 0.5vw, 1.45rem)', lineHeight: '1.45', weight: 400, tracking: '0em' } },
   { id: 'text.body', label: 'Body', group: 'text', value: { family: body, size: 'clamp(1.125rem, 1.07rem + 0.25vw, 1.25rem)', lineHeight: '1.6', weight: 400, tracking: '0em' } },

@@ -239,7 +239,7 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap",
+				"rowGap",
 				"align"
 			]
 		},
@@ -356,6 +356,9 @@
 				},
 				"start": {
 					"label": "Start-aligned"
+				},
+				"banner": {
+					"label": "Banner over columns"
 				}
 			}
 		}

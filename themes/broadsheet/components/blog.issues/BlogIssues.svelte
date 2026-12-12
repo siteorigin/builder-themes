@@ -39,13 +39,15 @@
 	// The issues a visitor sees: those with something to show. In Edit every issue stays, to be filled in.
 	const visible = (item) => has(item?.number) || has(item?.date) || has(item?.title) || has(item?.contents) || has(item?.cover);
 	const listed = $derived(so_editing ? (items ?? []) : (items ?? []).filter(visible));
+	/** One issue shown by its cover is the current number, not an archive: the cover and its contents take the page. */
+	const lone = $derived(variant_layout === 'rows' && listed.length === 1 && has(listed[0].cover));
 </script>
 
 <!-- An archive with no intro and no issue to show leaves no empty band in the page; in Edit it stays, to be filled. -->
 {#if so_editing || hasIntro || listed.length}
 
 <section
-	class={['issues', 'so-section', `issues--tone-${variant_tone}`, `issues--layout-${variant_layout}`, so_o?.root, className]}
+	class={['issues', 'so-section', `issues--tone-${variant_tone}`, `issues--layout-${variant_layout}`, lone && 'issues--lone', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -65,7 +67,7 @@
 				{#if so_editing || visible(item)}
 					<li class={['issues__issue', has(item.cover) && 'issues__issue--covered', so_o?.issue, so_oi?.[item.id]?.issue]}>
 						{#if has(item.cover)}
-							<SoImage image={item.cover} sizes="(min-width: 768px) 16rem, 14rem" class={['issues__cover', so_o?.issueCover, so_oi?.[item.id]?.issueCover]} />
+							<SoImage image={item.cover} sizes={lone ? '(min-width: 768px) 40vw, 100vw' : '(min-width: 768px) 16rem, 14rem'} class={['issues__cover', so_o?.issueCover, so_oi?.[item.id]?.issueCover]} />
 						{/if}
 						{#if has(item.number) || has(item.date)}
 							<p class="issues__rail">
@@ -448,6 +450,39 @@
 		:where(.issues--layout-rows .issues__issue--covered .issues__body) :global(.issues__contents) {
 			margin-block-start: var(--so-space-sm);
 			padding-block-start: 0;
+		}
+	}
+
+	/* The current number on its own: the cover in five of the row's twelve parts, its title at a page title's size, and
+	   the pieces as a compact index, one to a row between hairlines (REVIEW.md D9). */
+	:where(.issues--lone .issues__issue) :global(.issues__cover) {
+		max-inline-size: none;
+	}
+	.issues__title:where(.issues--lone *) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
+	:where(.issues--lone .issues__body) :global(.issues__contents) {
+		margin-block-start: var(--so-space-lg);
+	}
+	:where(.issues--lone .issues__body) :global(.issues__contents :is(ul, ol)) {
+		gap: 0;
+	}
+	:where(.issues--lone .issues__body) :global(.issues__contents li) {
+		padding-block: var(--so-space-sm);
+		border-block-start: var(--issues-rule);
+	}
+	@container issues (min-width: 680px) {
+		.issues__issue:where(.issues--lone *) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: var(--so-grid-gutter);
+		}
+		.issues__body:where(.issues--lone *) {
+			max-width: none;
 		}
 	}
 </style>

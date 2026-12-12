@@ -27,6 +27,7 @@
 		category = '',
 		tag = '',
 		entry = '',
+		showCategory = true,
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'image-left',
@@ -73,7 +74,7 @@
 					</div>
 				{/if}
 				<div class={['featured__body', so_o?.cardBody]}>
-					{#if has(item.category)}<p class={['featured__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+					{#if showCategory && has(item.category)}<p class={['featured__category', so_o?.cardCategory]}>{item.category}</p>{/if}
 					<!-- An entry with no title has no headline link: a link with no words would name nothing. -->
 					{#if has(item.title)}
 						<svelte:element this={titleLevel} class={['featured__title', so_o?.cardTitle]}><SoLink link={item.pageLink} appearance="plain" class="featured__title-link so-stretched-link">{item.title}</SoLink></svelte:element>
@@ -178,7 +179,18 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 	}
+	/* Beside a story set all in type the note is the second column of writing: the issue's subject at the size of a
+	   section's heading, then the editor's paragraphs, the first opening on a drop initial. */
+	.featured__heading:where(.featured--type *) {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
 	.featured__lead {
+		white-space: pre-line;
 		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -193,6 +205,18 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		font-style: italic;
+	}
+
+	/* The note's drop initial: two lines deep, three beside the story on a desktop (below). Languages with no first
+	   letter to drop (Japanese, Chinese and Korean) have none, and neither has a browser that cannot sink one. */
+	@supports (initial-letter: 2) {
+		.featured__lead:where(.featured--type *:not(:lang(ja), :lang(zh), :lang(ko)))::first-letter {
+			margin-inline-end: var(--so-space-xs);
+			font-family: var(--so-text-display-family);
+			font-weight: var(--so-text-display-weight);
+			letter-spacing: var(--so-text-display-tracking);
+			initial-letter: 2;
+		}
 	}
 
 	/* The lead story. Its split is how many of twelve columns the picture takes beside the type in Image left. */
@@ -247,6 +271,17 @@
 		text-wrap: balance;
 		overflow-wrap: break-word;
 	}
+	/* Set all in type beside its note, the story is the front page: its headline takes the lead headline's size, in lines
+	   up to 1.1 times the standfirst's measure, which is as wide as the story's column then grows (D61). */
+	.featured__title:where(.featured--type *) {
+		max-width: calc(var(--so-container-reading) * 1.1);
+		font-family: var(--so-text-headline-family, var(--so-text-h1-family));
+		font-size: var(--so-text-headline-size, var(--so-text-h1-size));
+		line-height: var(--so-text-headline-line-height, var(--so-text-h1-line-height));
+		font-weight: var(--so-text-headline-weight, var(--so-text-h1-weight));
+		letter-spacing: var(--so-text-headline-tracking, var(--so-text-h1-tracking));
+		text-transform: var(--so-text-headline-transform, var(--so-text-h1-transform, none));
+	}
 	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.featured__text {
 		order: 2;
@@ -258,6 +293,10 @@
 		font-weight: var(--so-text-lead-weight);
 		font-style: italic;
 		text-wrap: pretty;
+	}
+	/* In the front page's spread the standfirst is balanced, and the byline closes the column a step further down. */
+	.featured__text:where(.featured--type *) {
+		text-wrap: balance;
 	}
 	/* The byline in its headline's ink and the date a step quieter in the ground's muted ink, so the name reads first
 	   (REVIEW.md D7); both small capitals under the standfirst. */
@@ -274,6 +313,9 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		font-variant-numeric: tabular-nums;
+	}
+	.featured__meta:where(.featured--type *) {
+		margin-block-start: var(--so-space-xl);
 	}
 	.featured__byline {
 		order: 0;
@@ -347,6 +389,15 @@
 		}
 		.featured__note:where(.featured--noted *) {
 			margin-block-start: 0;
+		}
+		/* The rule runs the height of the spread, whichever column is the longer. */
+		.featured__note:where(.featured--type *) {
+			align-self: stretch;
+		}
+		@supports (initial-letter: 3) {
+			.featured__lead:where(.featured--type *:not(:lang(ja), :lang(zh), :lang(ko)))::first-letter {
+				initial-letter: 3;
+			}
 		}
 		.featured__note:where(.featured--noted *)::before {
 			content: '';
