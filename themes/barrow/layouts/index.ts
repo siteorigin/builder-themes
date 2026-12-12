@@ -56,7 +56,7 @@ export const BARROW_LAYOUTS: PageLayout[] = [
 
   // Shop pages.
   pageLayout({ id: 'shop-home', name: 'Home: shop', description: 'A campaign joined to a shelf of products, the departments, a short story and a newsletter.', category: 'home', tags: ['home', 'shop', 'store', 'retail', 'ecommerce'] }, (b) => [
-    b.place('hero.split', { primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', secondaryLink: { type: 'none', target: '' }, image: sampleImage('alder-hero') }, { variant: { tone: 'inverse', layout: 'stage' }, overrides: { media: { base: { objectPosition: '50% 24%' } } } }),
+    b.place('hero.split', { primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', secondaryLink: { type: 'none', target: '' }, image: sampleImage('alder-hero') }, { variant: { tone: 'inverse', layout: 'stage' }, overrides: { media: { base: { objectPosition: '50% 11%' } } } }),
     b.place('shop.product-grid', { heading: '', lead: '', linkLabel: '', source: 'manual', pageSize: 6, showBadge: true }, { variant: { layout: 'shelf' } }),
     b.place('shop.collection-grid', { heading: 'Departments', lead: '' }, { variant: { layout: 'board' } }),
     b.place('content.media', { image: sampleImage('alder-fabric'), actionLabel: 'Shop now', actionLink: pageLink('shop'), linkLabel: 'About us', link: pageLink('about') }),
@@ -145,7 +145,7 @@ export const BARROW_LAYOUTS: PageLayout[] = [
     }, { variant: { layout: 'stacked' } })
   ]),
   pageLayout({ id: 'landing', name: 'Landing page', description: 'A focused page for one product or offer: an opening, the steps, the products, questions and one call to action. No shared menu.', category: 'landing', tags: ['landing', 'campaign', 'offer', 'launch'], showHeader: false }, (b) => [
-    b.place('hero.split', { primaryLabel: 'See the products', primaryLink: { type: 'anchor', target: 'products' }, secondaryLabel: '', image: sampleImage('alder-hero') }, { variant: { tone: 'inverse', layout: 'stage' }, overrides: { media: { base: { objectPosition: '50% 24%' } } } }),
+    b.place('hero.split', { primaryLabel: 'See the products', primaryLink: { type: 'anchor', target: 'products' }, secondaryLabel: '', image: sampleImage('alder-hero') }, { variant: { tone: 'inverse', layout: 'stage' }, overrides: { media: { base: { objectPosition: '50% 11%' } } } }),
     b.place('content.steps'),
     b.place('shop.product-grid', { heading: 'The products', pageSize: 4 }, { anchor: 'products' }),
     b.place('faq.list', {}, muted),

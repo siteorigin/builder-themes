@@ -222,6 +222,13 @@
 			"group": "Messages",
 			"description": "Empty: the site’s own wording."
 		},
+		"unavailableMessage": {
+			"type": "string",
+			"label": "Shop unavailable message",
+			"default": "",
+			"group": "Messages",
+			"description": "Shown in place of the products while no store is connected to the site. Empty: the section is left out."
+		},
 		"loadingMessage": {
 			"type": "string",
 			"label": "Loading message",

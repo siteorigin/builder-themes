@@ -199,6 +199,9 @@
 	:where(.contact__text) :global(.contact__value) {
 		--so-btn-fg: var(--so-color-text);
 		width: 100%;
+		/* An address reads left to right wherever it is, and still stands at its label's side of a right-to-left page. */
+		text-align: -webkit-match-parent;
+		text-align: match-parent;
 		margin-block: calc(var(--so-space-lg) * -1) calc(var(--so-space-2xs) * -1);
 		padding-block: var(--so-space-lg) var(--so-space-2xs);
 		font-weight: var(--so-text-button-weight);

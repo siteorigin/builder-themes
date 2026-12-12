@@ -22,6 +22,7 @@ export const NO_LINK: LinkValue = { type: 'none', target: '' };
  * product pages stand in, at the storefront's own addresses, until the merchant connects a store.
  */
 export const SHOP_LINK: LinkValue = pageLink('shop');
+/** What the shop's own pages say on a site that is published before its store is connected. */
 const SHOP_UNAVAILABLE = 'The online shop is unavailable right now.';
 export const collectionRoute = (handle: string): LinkValue => pageLink(`collection-${handle}`);
 export const productRoute = (handle: string): LinkValue => pageLink(`product-${handle}`);
@@ -110,6 +111,8 @@ export interface Listing {
   position?: string;
   /** The whole shop rather than the collection in the page's address. */
   all?: boolean;
+  /** What the page ends on: the shop's own help with choosing, which is also what it offers before a store is connected. */
+  after?: (b: ContentBuilder) => string;
 }
 
 /** The shop's categories as links that belong to a page's title. */
@@ -117,7 +120,9 @@ const categories = (b: ContentBuilder, layout: 'links' | 'list') => b.place('sho
 
 /** A listing's products: the collection in the page's address, or with `all` everything the shop sells, with its filters. */
 const catalogue = (b: ContentBuilder, what: Listing, variant: Record<string, string>) =>
-  b.place('shop.product-grid', { heading: '', lead: '', pageSize: 12, showBadge: true, ...(what.all ? { source: 'manual' } : {}) }, { variant, slots: { filters: [b.place('shop.collection-filters')] } });
+  b.place('shop.product-grid', { heading: '', lead: '', pageSize: 12, showBadge: true, unavailableMessage: SHOP_UNAVAILABLE, ...(what.all ? { source: 'manual' } : {}) }, { variant, slots: { filters: [b.place('shop.collection-filters')] } });
+
+const ending = (b: ContentBuilder, what: Listing): string[] => (what.after ? [what.after(b)] : []);
 
 /**
  * The ways a shop's listing pages open, each one shop's own: the title on a campaign picture over a close grid; a
@@ -126,24 +131,36 @@ const catalogue = (b: ContentBuilder, what: Listing, variant: Record<string, str
  */
 export const coverListing = (b: ContentBuilder, what: Listing): string[] => [
   b.place('intro.page', { eyebrow: '', heading: what.title, lead: what.lead, showBreadcrumbs: !what.all, ...(what.image ? { image: what.image } : {}) }, { variant: { layout: 'cover' }, overrides: { media: { base: { objectPosition: what.position ?? '50% 40%' } } }, slots: { under: [categories(b, 'links')] } }),
-  catalogue(b, what, { layout: what.all ? 'three-columns' : 'default' })
+  catalogue(b, what, { layout: what.all ? 'three-columns' : 'default' }),
+  ...ending(b, what)
 ];
 export const railListing = (b: ContentBuilder, what: Listing): string[] => [
-  b.place('intro.page', { eyebrow: '', heading: what.title, lead: what.lead, showBreadcrumbs: !what.all }, { variant: { layout: 'rail', tone: 'default' }, overrides: { container: { base: { 'var:copyShare': 3 } }, lead: { base: { textStyle: { token: 'text.body' } } } }, slots: { under: [categories(b, 'list')], beside: [catalogue(b, what, { layout: 'two-columns', tone: 'plain' })] } })
+  b.place('intro.page', { eyebrow: '', heading: what.title, lead: what.lead, showBreadcrumbs: !what.all }, { variant: { layout: 'rail', tone: 'default' }, overrides: { container: { base: { 'var:copyShare': 3 } }, lead: { base: { textStyle: { token: 'text.body' } } } }, slots: { under: [categories(b, 'list')], beside: [catalogue(b, what, { layout: 'two-columns', tone: 'plain' })] } }),
+  ...ending(b, what)
 ];
 export const halfListing = (b: ContentBuilder, what: Listing): string[] => what.all ? [
   // The whole shop opens on its categories, each with its picture.
   b.place('intro.page', { eyebrow: '', heading: what.title, lead: what.lead }, { variant: { layout: 'panorama' } }),
   b.place('shop.collection-grid', { heading: '', lead: '', navLabel: 'Categories' }, { variant: { tone: 'campaign' } }),
-  catalogue(b, what, { layout: 'default' })
+  catalogue(b, what, { layout: 'default' }),
+  ...ending(b, what)
 ] : [
   b.place('intro.page', { eyebrow: '', heading: what.title, lead: what.lead, showBreadcrumbs: true, ...(what.image ? { image: what.image } : {}) }, { variant: { layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 5 } }, media: { base: { objectPosition: what.position ?? '50% 50%' } } }, slots: { under: [categories(b, 'list')] } }),
-  catalogue(b, what, { layout: 'default' })
+  catalogue(b, what, { layout: 'default' }),
+  ...ending(b, what)
 ];
 export const wallListing = (b: ContentBuilder, what: Listing): string[] => [
   b.place('intro.page', { eyebrow: '', heading: what.title, lead: what.lead, showBreadcrumbs: !what.all }, { variant: { layout: 'wide' }, slots: { under: [categories(b, 'links')] } }),
-  catalogue(b, what, { layout: 'wall' })
+  catalogue(b, what, { layout: 'wall' }),
+  ...ending(b, what)
 ];
+
+type NamedProduct = Pick<NonNullable<ShopSamples['products']>[number], 'title' | 'images'>;
+/** A product's name and first picture, as its page shows them while no store is connected. */
+const away = (product: NamedProduct) => {
+  const picture = product.images?.[0];
+  return { awayTitle: product.title, ...(picture && 'assetId' in picture ? { awayPicture: picture } : {}) };
+};
 
 /** How one shop sets its product pages: the room the gallery takes, and how its other categories are offered after it. */
 export interface ProductLook {
@@ -163,6 +180,8 @@ export interface ProductLook {
 export function productBody(
   b: ContentBuilder,
   what: {
+    /** The product's name and picture, for a site published before its store is connected; the store's own take their place. */
+    product: NamedProduct;
     /** The product's category, which the breadcrumb and the sold-out link lead back to. */
     category: { title: string; handle: string };
     /** The fact that decides between the options, right over them, and where it goes on. */
@@ -189,6 +208,7 @@ export function productBody(
       {
         showVendor: false,
         emptyMessage: SHOP_UNAVAILABLE,
+        ...away(what.product),
         trail: [
           // The same trail as the category page's own breadcrumb (Home, then the category), with the product last.
           { id: 'step-home', label: 'Home', link: homeLink },
@@ -264,17 +284,18 @@ export function sampleProductPages(samples: ShopSamples, featured: readonly stri
       },
       (b) =>
         more && category
-          ? productBody(b, { category: { title: category.title, handle: category.handle }, choice: { note: more.note }, facts: more.facts, care: more.care, careTitle: more.careTitle, moreHeading: 'Keep browsing', look })
-          : [b.place('shop.product-details', { trail, emptyMessage: SHOP_UNAVAILABLE }), b.place('shop.collection-grid', { heading: 'Keep browsing', lead: '' })]
+          ? productBody(b, { product, category: { title: category.title, handle: category.handle }, choice: { note: more.note }, facts: more.facts, care: more.care, careTitle: more.careTitle, moreHeading: 'Keep browsing', look })
+          : [b.place('shop.product-details', { trail, emptyMessage: SHOP_UNAVAILABLE, ...away(product) }), b.place('shop.collection-grid', { heading: 'Keep browsing', lead: '' })]
     );
   });
 }
 
 /** The product search page, at the storefront's own address for it. */
-export const searchKitPage = (description: string, look: { heading: string; lead: string; search?: Record<string, string>; browse: Record<string, string> }): KitPage =>
+export const searchKitPage = (description: string, look: { heading: string; lead: string; search?: Record<string, string>; browse: Record<string, string>; after: (b: ContentBuilder) => string }): KitPage =>
   kitPage({ key: 'search', title: 'Search', route: '/search/', description, inMenu: false }, (b) => [
     b.place('shop.search', { heading: look.heading, headingLevel: 'h1', lead: look.lead, unavailableMessage: SHOP_UNAVAILABLE, pageSize: 12, showBadge: true }, { variant: look.search ?? {} }),
-    b.place('shop.collection-grid', { heading: 'Or browse by category', lead: '' }, { variant: look.browse })
+    b.place('shop.collection-grid', { heading: 'Or browse by category', lead: '' }, { variant: look.browse }),
+    look.after(b)
   ]);
 
 /**

@@ -40,6 +40,7 @@
 		quickAdd = false,
 		quickAddLabel = '',
 		emptyMessage = '',
+		unavailableMessage = '',
 		loadingMessage = '',
 		errorMessage = '',
 		retryLabel = '',
@@ -104,7 +105,8 @@
 </script>
 
 <!-- With no store connected and no samples to show (a published site before its store is connected), the section
-     draws nothing: no heading, control or note over an empty space. -->
+     draws nothing: no heading, control or note over an empty space. A listing page, which is nothing without its
+     products, can say so instead. -->
 {#if shopOn}
 <section class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, `product-grid--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-shop-bays={variant_layout === 'bays' ? '' : undefined} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['product-grid__inner', so_o?.container]}>
@@ -132,7 +134,7 @@
 				{#if grid.products.length}
 					<ul class={['product-grid__grid', preview && !shelf && 'product-grid__grid--full-rows', few && 'product-grid__grid--few', !preview && whole === 2 && 'product-grid__grid--pair', !preview && whole === 4 && 'product-grid__grid--four', so_o?.grid]} aria-busy={grid.status === 'loading'}>
 						{#each grid.products as product, i (product.id)}
-							<li class={['product-grid__item', alone(i, 2) && 'product-grid__item--alone-2', alone(i, 3) && 'product-grid__item--alone-3', alone(i, 4) && 'product-grid__item--alone-4']}><ShopCard {product} heading={cardLevel} sample={grid.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} {quickAddLabel} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} />{#if staged(product, i)}<div class="product-grid__staged"><SoImage image={picture} sizes="(min-width: 768px) 50vw, 100vw" class={['product-grid__picture', so_o?.picture]} /></div>{/if}</li>
+							<li class={['product-grid__item', alone(i, 2) && 'product-grid__item--alone-2', alone(i, 3) && 'product-grid__item--alone-3', alone(i, 4) && 'product-grid__item--alone-4']}><ShopCard {product} heading={cardLevel} sample={grid.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} {quickAddLabel} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} />{#if staged(product, i)}<div class="product-grid__staged"><SoImage image={picture} sizes="(min-width: 768px) 60vw, 100vw" class={['product-grid__picture', so_o?.picture]} /></div>{/if}</li>
 						{/each}
 					</ul>
 				{/if}
@@ -142,6 +144,12 @@
 				{/if}
 			</div>
 		</div>
+	</div>
+</section>
+{:else if has(unavailableMessage)}
+<section class={['product-grid', 'so-section', `product-grid--tone-${variant_tone}`, 'product-grid--away', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<div class={['product-grid__inner', so_o?.container]}>
+		<p data-so-text={so_text?.('unavailableMessage')} class="product-grid__away">{unavailableMessage}</p>
 	</div>
 </section>
 {/if}
@@ -162,6 +170,17 @@
 	}
 	.product-grid:where(.product-grid--tone-muted) {
 		background: var(--so-color-surface-alt);
+	}
+	/* One line in place of the products: no more room than a line needs. */
+	.product-grid:where(.product-grid--away) {
+		padding-block: var(--so-space-xl);
+	}
+	.product-grid__away {
+		margin: 0;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
 	}
 	/* None of its own: it stands on what it is placed in, such as an opening's panel. */
 	.product-grid:where(.product-grid--tone-plain) {
@@ -369,7 +388,8 @@
 		align-content: stretch;
 	}
 
-	/* Tall bays: every third product takes half the width, and all stand at one height, as tall as the first screen allows,
+	/* Tall bays, no two alike: of every three products the first takes over half the width, the next a quarter and the third
+	   a sixth (the last two share alike on a tablet), and all stand at one height, as tall as the first screen allows,
 	   with their names and prices on one line under them. A campaign picture lies over its own product's, and its link
 	   works through it. */
 	.product-grid:where(.product-grid--layout-bays) {
@@ -419,17 +439,32 @@
 	}
 	@media (min-width: 768px) {
 		.product-grid__grid:where(.product-grid--layout-bays *) {
-			grid-template-columns: repeat(4, minmax(0, 1fr));
+			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
 		.product-grid__item:where(.product-grid--layout-bays *) {
+			grid-column: span 3;
 			--shelf-picture-height: var(--so-space-bay-height, clamp(18rem, 36vw, 42rem));
 		}
 		.product-grid__item:where(.product-grid--layout-bays *):where(:nth-child(3n + 1)) {
-			grid-column: span 2;
+			grid-column: span 6;
 			--shelf-picture-height: var(--so-space-bay-height, clamp(18rem, 36vw, 42rem));
 		}
 		.product-grid__item:where(.product-grid--layout-bays *):where(:last-child:nth-child(3n + 2)) {
+			grid-column: span 6;
+		}
+		.product-grid__item:where(.product-grid--layout-bays *):where(:only-child) {
+			grid-column: 1 / -1;
+		}
+	}
+	@media (min-width: 1100px) {
+		.product-grid__item:where(.product-grid--layout-bays *):where(:nth-child(3n + 1)) {
+			grid-column: span 7;
+		}
+		.product-grid__item:where(.product-grid--layout-bays *):where(:nth-child(3n)) {
 			grid-column: span 2;
+		}
+		.product-grid__item:where(.product-grid--layout-bays *):where(:last-child:nth-child(3n + 2)) {
+			grid-column: span 5;
 		}
 		.product-grid__item:where(.product-grid--layout-bays *):where(:only-child) {
 			grid-column: 1 / -1;

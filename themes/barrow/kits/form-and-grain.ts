@@ -17,6 +17,7 @@
  * The cart is a storefront page that needs a connected store, so the kit leaves it out.
  */
 import type { SiteKit } from '@catalogue/content';
+import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import {
   NO_LINK,
@@ -45,6 +46,20 @@ const img = (id: string, alt: string) => ({ assetId: sampleRef(id), alt });
 const GUIDES = '@collection:guides';
 const ROOM = sampleImage('form-room', 'The wide, low oak coffee table with a stoneware vase on it, and the oak floor lamp beside it');
 
+/** What every listing and Search end on: the pieces standing together in a room. */
+const HELP = (b: ContentBuilder) =>
+  b.place('content.media', {
+    eyebrow: '',
+    heading: 'See the pieces in a room',
+    body: ['Three rooms put together from the same ten pieces, with what to choose first in each.'],
+    points: [],
+    image: ROOM,
+    actionLabel: 'See the rooms',
+    actionLink: pageLink('rooms'),
+    linkLabel: 'Materials and care',
+    link: pageLink('materials-and-care')
+  }, { variant: { layout: 'media-end', tone: 'muted' } });
+
 /** Its product pages: how wide the gallery stands, and how the other categories are offered. */
 const LOOK: ProductLook = { gallery: 7, browse: { tone: 'muted' } };
 
@@ -68,7 +83,7 @@ export const FORM_AND_GRAIN_SHOP = {
   ]
 };
 
-const STOOL_ROOM = sampleImage('form-hero', 'A turned oak stool with a tall speckled stoneware vase on it, in front of a burnt-orange panel on a pale wall');
+const STOOL_ROOM = sampleImage('form-hero', 'A turned oak stool seen close, the foot of a speckled stoneware vase on its seat, against a burnt-orange wall with a shaft of late light across it');
 
 export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
   {
@@ -83,7 +98,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Furniture, ceramics and textiles for the home, from {siteName}.' }, (b) => [
         // The title across the page, then three pieces in bays as tall as the screen allows, each with its name and price. The wide
-        // bay shows the stool in a room.
+        // bay shows the stool up close, many times the size of the shelf and the lamp beside it.
         b.place('hero.split', {
           eyebrow: '',
           heading: 'Furniture with good posture',
@@ -93,7 +108,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           secondaryLabel: '',
           secondaryLink: NO_LINK,
           image: STOOL_ROOM
-        }, { variant: { tone: 'muted', layout: 'bays' }, slots: { products: [bays(b, { image: STOOL_ROOM, product: 'oak-stool', position: '92% 50%' })] } }),
+        }, { variant: { tone: 'muted', layout: 'bays' }, slots: { products: [bays(b, { image: STOOL_ROOM, product: 'oak-stool', position: '50% 100%' })] } }),
         // A reference to plan a room with: the sizes and materials a homeware shop is asked about, each row a route to
         // the piece or category it describes, first on a phone, with the materials photograph beside it.
         b.place('layout.split', {}, {
@@ -133,12 +148,13 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
         b.place('shop.product-grid', { heading: 'From the workshop', lead: '', linkLabel: 'All ten pieces', link: SHOP_LINK, source: 'manual', pageSize: 8, showBadge: true }, { variant: { layout: 'default', tone: 'muted' } }),
         signupBand(b, { heading: 'Notes from the workshop', lead: 'A short email when something new is made. Nothing else.' })
       ]),
-      kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every category at {siteName}.' }, (b) => railListing(b, { title: 'Everything', lead: 'Furniture, ceramics and textiles. Dimensions are on every page.', all: true })),
-      collectionKitPage('furniture', 'Furniture', 'Furniture from {siteName}.', (b) => railListing(b, { title: 'Furniture', lead: 'Tables, stools, shelving and lamps in solid oak, with the dimensions on every page.' })),
-      collectionKitPage('decor', 'Decor', 'Decor from {siteName}.', (b) => railListing(b, { title: 'Decor', lead: 'Stoneware, mirrors and trays: the pieces that finish a shelf or a table.' })),
-      collectionKitPage('textiles', 'Textiles', 'Textiles from {siteName}.', (b) => railListing(b, { title: 'Textiles', lead: 'Wool and linen for sofas and beds, in colours that sit quietly with oak.' })),
+      kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every category at {siteName}.' }, (b) => railListing(b, { title: 'Everything', lead: 'Furniture, ceramics and textiles. Dimensions are on every page.', all: true, after: HELP })),
+      collectionKitPage('furniture', 'Furniture', 'Furniture from {siteName}.', (b) => railListing(b, { title: 'Furniture', lead: 'Tables, stools, shelving and lamps in solid oak, with the dimensions on every page.', after: HELP })),
+      collectionKitPage('decor', 'Decor', 'Decor from {siteName}.', (b) => railListing(b, { title: 'Decor', lead: 'Stoneware, mirrors and trays: the pieces that finish a shelf or a table.', after: HELP })),
+      collectionKitPage('textiles', 'Textiles', 'Textiles from {siteName}.', (b) => railListing(b, { title: 'Textiles', lead: 'Wool and linen for sofas and beds, in colours that sit quietly with oak.', after: HELP })),
       kitPage({ key: 'product-oak-coffee-table', title: 'Oak coffee table', route: '/products/oak-coffee-table/', description: 'The oak coffee table from {siteName}.', inMenu: false }, (b) =>
         productBody(b, {
+          product: FORM_AND_GRAIN_SHOP.products.find((p) => p.handle === 'oak-coffee-table')!,
           category: { title: 'Furniture', handle: 'furniture' },
           choice: { note: '120 cm wide, 60 cm deep, 32 cm high. Natural oak shows the grain; smoked oak is deeper and hides marks better.', linkLabel: 'Oak and its care', link: pageLink('materials-and-care') },
           facts: [
@@ -155,6 +171,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
       ),
       kitPage({ key: 'product-tall-shelving', title: 'Tall shelving unit', route: '/products/tall-shelving/', description: 'The tall shelving unit from {siteName}.', inMenu: false }, (b) =>
         productBody(b, {
+          product: FORM_AND_GRAIN_SHOP.products.find((p) => p.handle === 'tall-shelving')!,
           category: { title: 'Furniture', handle: 'furniture' },
           choice: { note: '40 cm wide, 30 cm deep, 190 cm high, with a wall fixing for safety.' },
           facts: [
@@ -176,7 +193,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           lead: '',
           items: [
             { eyebrow: 'Bedroom', title: 'Something to sit on, something to fold', text: 'A bench or a stool at the foot of the bed, a heavy throw on it and one cushion in a colour. That is the whole room.', image: sampleImage('form-bedroom', 'An oat wool throw and a sage linen cushion on a low oak bench at the foot of a bed'), side: 'end', linkLabel: 'See the textiles', link: collectionRoute('textiles') },
-            { eyebrow: 'Hallway', title: 'Small pieces that earn their place', text: 'A stool, a vase and a round mirror give a hall somewhere to put things down and a place to look up.', image: sampleImage('form-hero', 'A turned oak stool with a tall speckled stoneware vase on it'), side: 'start', linkLabel: 'See the oak stool', link: productRoute('oak-stool') }
+            { eyebrow: 'Hallway', title: 'Small pieces that earn their place', text: 'A stool, a vase and a round mirror give a hall somewhere to put things down and a place to look up.', image: sampleImage('form-hero', 'A turned oak stool seen close, the foot of a speckled stoneware vase on its seat'), side: 'start', linkLabel: 'See the oak stool', link: productRoute('oak-stool') }
           ]
         }),
         b.place('shop.product-grid', { heading: 'The pieces in these rooms', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, source: 'manual', pageSize: 6, showBadge: true }, { variant: { layout: 'three-columns', tone: 'muted' } })
@@ -218,21 +235,52 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           primaryLink: productRoute('oak-stool'),
           secondaryLabel: '',
           secondaryLink: NO_LINK,
-          image: sampleImage('form-hero', 'A turned oak stool with a tall speckled stoneware vase on it, in front of a burnt-orange panel on a pale wall')
+          image: sampleImage('form-hero', 'A turned oak stool seen close, the foot of a speckled stoneware vase on its seat, against a burnt-orange wall with a shaft of late light across it')
         }, { variant: { tone: 'muted', layout: 'media-start', height: 'story' }, overrides: { media: { base: { objectPosition: '80% 50%' } }, container: { base: { 'var:copyShare': 4 } } } })
       ]),
       // Two kinds of parcel, so the page answers for each.
       kitPage({ key: 'delivery-and-returns', title: 'Delivery and returns', route: '/delivery-and-returns/', description: 'How delivery and returns work at {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Delivery and returns', lead: 'A bowl comes by parcel. A table needs two people and a clear hallway.' }, { variant: { layout: 'panorama' }, overrides: { root: { base: { paddingBlock: { token: 'space.3xl' } }, phone: { paddingBlock: { token: 'space.2xl' } } } } }),
-        b.place('features.grid', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
-          items: [
-            { icon: 'package', image: sampleImage('form-bowl', 'A wide shallow stoneware serving bowl'), title: 'Small pieces', description: 'Ceramics, trays, textiles and cushions travel by parcel. Choose an option at checkout and the store emails you the tracking link.', linkLabel: 'Shop decor', link: collectionRoute('decor') },
-            { icon: 'truck', image: sampleImage('form-table', 'A wide, low oak coffee table'), title: 'Furniture', description: 'Tables, shelving and lamps have their own delivery options, shown at checkout for your address. Measure the door and the stairs before you order.', linkLabel: 'Shop furniture', link: collectionRoute('furniture') }
-          ]
-        }, { variant: { layout: 'two-columns', cards: 'pictures' } }),
+        // The two ways an order travels, side by side: what the page is opened for. One picture beside it, for the one
+        // thing to do at home first.
+        b.place('layout.split', {}, {
+          variant: { divider: 'none', sticky: 'flow', side: 'start' },
+          overrides: { container: { base: { 'var:primaryShare': 8 } } },
+          slots: {
+            primary: [b.place('data.table', {
+              eyebrow: '',
+              heading: 'How your order travels',
+              lead: '',
+              caption: 'Delivery for small pieces and for furniture',
+              table: table(['Delivery', 'Small pieces', 'Furniture'], [
+                ['What', 'Ceramics, trays, textiles and cushions', 'Tables, stools, shelving and lamps'],
+                ['How', 'By parcel', 'Its own delivery options, for your address'],
+                ['Cost', 'Shown at checkout, before you pay', 'Shown at checkout, before you pay'],
+                ['Follow it', 'The store emails you the tracking link', 'The store emails you when it ships'],
+                ['At the door', 'Nothing to prepare', 'Two people and a clear way in']
+              ]),
+              rowHeaders: true
+            }, { overrides: { root: { base: { paddingInline: '0px', paddingBlock: '0px' } } } }), b.place('block.facts', {
+              heading: 'Sizes to get through the door',
+              headingLevel: 'h2',
+              items: [
+                { label: 'Oak coffee table', value: '120 cm wide, 60 cm deep, 32 cm high', link: productRoute('oak-coffee-table') },
+                { label: 'Tall shelving unit', value: '40 cm wide, 30 cm deep, 190 cm high', link: productRoute('tall-shelving') },
+                { label: 'Floor lamp', value: '155 cm high, with a 38 cm shade', link: productRoute('floor-lamp') }
+              ]
+            })],
+            secondary: [b.place('block.feature', {
+              icon: 'ruler',
+              image: sampleImage('form-table', 'A wide, low oak coffee table'),
+              title: 'Measure the way in',
+              headingLevel: 'h2',
+              badge: '',
+              description: 'The door, the hall and the turn of the stairs, then compare them with the sizes here.',
+              linkLabel: 'Ask about your doorway',
+              link: pageLink('contact')
+            }, { overrides: { image: { base: { aspectRatio: '16/9' } } } })]
+          }
+        }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Good to know',
@@ -318,7 +366,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           care: 'Wipe with a damp cloth and dry at once. Never soak it.'
         }
       }, LOOK),
-      searchKitPage('Search {siteName}.', { heading: 'Find a piece', lead: 'Search by its name, such as lamp or stool.', search: { arrangement: 'rail' }, browse: { tone: 'campaign' } }),
+      searchKitPage('Search {siteName}.', { heading: 'Find a piece', lead: 'Search by its name, such as lamp or stool.', search: { arrangement: 'rail' }, browse: { tone: 'campaign' }, after: HELP }),
       // Furniture is asked about before it is bought: the form asks about the room, beside the workshop's own lines.
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Ask the workshop', lead: 'Tell us the piece and the space it has to fit, and we will say whether it will.' }, {

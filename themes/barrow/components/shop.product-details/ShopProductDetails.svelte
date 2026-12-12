@@ -8,10 +8,12 @@
 	 * options with the fact that decides them beside them (a size guide, the dimensions, the ingredients, the grind), the
 	 * purchase with the one line on delivery and returns under it, then the description, the facts and the longer answers as
 	 * disclosures. Sold out, the purchase row gives way to a route back to the product’s category; with no picture, the
-	 * gallery steps aside and the details take one reading column.
+	 * gallery steps aside and the details take one reading column. With no store connected, a page that knows its product
+	 * keeps the name, the picture, the facts and the answers, and says the shop is unavailable where the purchase would be.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
+	import SoImage from '../runtime/Image.svelte';
 	import SoLink from '../runtime/Link.svelte';
 	import ShopDescription from '../runtime/ShopDescription.svelte';
 	import ShopGallery from '../runtime/ShopGallery.svelte';
@@ -47,6 +49,8 @@
 			{ id: 'note-returns', title: 'Returns', body: 'Email us with your order number to start a return. Our returns policy, shown at checkout, says how long you have.' }
 		],
 		emptyMessage = '',
+		awayTitle = '',
+		awayPicture = null,
 		loadingMessage = '',
 		errorMessage = '',
 		retryLabel = '',
@@ -73,6 +77,9 @@
 	const soldOut = $derived(shop.state === 'sold-out');
 	// Nothing of it can be bought: one line says so, with the way on, in place of choices that would each say it again.
 	const gone = $derived(shop.product?.availableForSale === false && !!way && has(soldOutLabel));
+	// No store to read: the page shows the product its author named.
+	const away = $derived(!shopOn && has(awayTitle));
+	const name = $derived(away ? awayTitle : shop.product?.title);
 	const built = $derived(variant_content !== 'blocks');
 </script>
 
@@ -85,20 +92,20 @@
 	{/if}
 {/snippet}
 
-{#if shopOn || has(emptyMessage)}
+{#if shopOn || has(emptyMessage) || has(awayTitle)}
 <section class={['product-details', 'so-section', `product-details--tone-${variant_tone}`, `product-details--content-${variant_content}`, `product-details--layout-${variant_layout}`, soldOut && 'product-details--sold-out', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['product-details__inner', so_o?.container]}>
 		{#if shopOn}
 			<ShopNote status={shop.status} sampled={shop.unreached} retry={shop.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-		{:else}
+		{:else if !away}
 			<div class="product-details__head">
 				<svelte:element this={headingLevel} class={['product-details__title', so_o?.title]}>{text().shopUnavailable}</svelte:element>
 				<p data-so-text={so_text?.('emptyMessage')}>{emptyMessage}</p>
 				{#if way}<SoLink link={way.link} appearance="text">{way.label}</SoLink>{/if}
 			</div>
 		{/if}
-		{#if shop.product}
-			<div class={['product-details__columns', so_o?.columns]}>
+		{#if shop.product || away}
+			<div class={['product-details__columns', away && !has(awayPicture) && 'product-details__columns--unpictured', so_o?.columns]}>
 				<!-- The product is named, and priced, before its pictures: first in reading order at every width. From tablet
 				     the name sits at the top of the details column, beside the gallery. -->
 				<div class="product-details__head">
@@ -110,19 +117,24 @@
 										{#if has(step.link)}<SoLink data-so-text={so_text?.('trail.label', step.id)} link={step.link} appearance="plain" class="product-details__step-link">{step.label}</SoLink>{:else}<span data-so-text={so_text?.('trail.label', step.id)}>{step.label}</span>{/if}
 									</li>
 								{/each}
-								<li class="product-details__step product-details__step--current" aria-current="page"><span class="product-details__step-name">{shop.product.title}</span></li>
+								<li class="product-details__step product-details__step--current" aria-current="page"><span class="product-details__step-name">{name}</span></li>
 							</ol>
 						</nav>
 					{/if}
-					{#if showVendor && has(shop.product.vendor)}<p class={['product-details__vendor', so_o?.vendor]}>{shop.product.vendor}</p>{/if}
-					<svelte:element this={headingLevel} class={['product-details__title', so_o?.title]}>{shop.product.title}</svelte:element>
-					{#if built}<ShopPrice money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} class={['product-details__price', so_o?.price]} />{/if}
+					{#if showVendor && has(shop.product?.vendor)}<p class={['product-details__vendor', so_o?.vendor]}>{shop.product.vendor}</p>{/if}
+					<svelte:element this={headingLevel} class={['product-details__title', so_o?.title]}>{name}</svelte:element>
+					{#if built && !away}<ShopPrice money={shop.variant?.price} compareAt={shop.variant?.compareAtPrice} class={['product-details__price', so_o?.price]} />{/if}
 				</div>
-				<div class={['product-details__column', 'product-details__column--gallery', so_o?.galleryColumn]}>
-					{#if variant_content === 'built-in'}<ShopGallery {showThumbnails} beside={thumbnails === 'beside'} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />{:else}{@render slot_gallery?.()}{/if}
-				</div>
+				{#if !away || has(awayPicture)}
+					<div class={['product-details__column', 'product-details__column--gallery', so_o?.galleryColumn]}>
+						{#if away}<SoImage image={awayPicture} sizes="(min-width: 768px) 50vw, 100vw" class={['product-details__away-picture', so_o?.image]} />
+						{:else if variant_content === 'built-in'}<ShopGallery {showThumbnails} beside={thumbnails === 'beside'} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />{:else}{@render slot_gallery?.()}{/if}
+					</div>
+				{/if}
 				<div class={['product-details__column', 'product-details__column--details', so_o?.details]}>
-					{#if built && gone}
+					{#if away}
+						{#if has(emptyMessage)}<p data-so-text={so_text?.('emptyMessage')} class="product-details__away">{emptyMessage}</p>{/if}
+					{:else if built && gone}
 						<div class="product-details__gone">
 							<p class="product-details__gone-note" role="status">{text().shopSoldOut}</p>
 							<SoLink data-so-text={so_text?.('soldOutLabel')} link={way.link} appearance="primary">{soldOutLabel}</SoLink>
@@ -144,7 +156,7 @@
 							</p>
 						{/if}
 					{/if}
-					{#if showDescription}<ShopDescription class={so_o?.description} />{/if}
+					{#if showDescription && !away}<ShopDescription class={so_o?.description} />{/if}
 					{@render slot_details?.()}
 					{#if has(notes)}
 						<div class={['product-details__notes', so_o?.notes]}>
@@ -541,6 +553,32 @@
 			max-width: 40rem;
 			padding-inline-start: 0;
 		}
+	}
+	@media (min-width: 768px) {
+		:where(.product-details--layout-split) :where(.product-details__columns--unpictured) > .product-details__head,
+		:where(.product-details--layout-split) :where(.product-details__columns--unpictured) > .product-details__column--details {
+			grid-column: 1 / -1;
+			max-width: 40rem;
+			padding-inline-start: 0;
+		}
+	}
+	/* With no store connected, the product's own picture stands where its gallery will. */
+	:where(.product-details__column--gallery) > :global(.product-details__away-picture) {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+		border-radius: var(--so-radius-picture, var(--so-radius-md));
+	}
+	.product-details__away {
+		margin: 0;
+		padding-block: var(--so-space-sm);
+		border-block: 1px solid var(--so-color-border);
+		font-weight: var(--so-text-h3-weight);
+	}
+	:where(.product-details--tone-inverse) .product-details__away {
+		border-color: color-mix(in srgb, currentColor 18%, transparent);
 	}
 	.product-details__gone {
 		display: flex;

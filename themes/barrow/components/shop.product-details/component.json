@@ -280,6 +280,23 @@
 			"group": "Messages",
 			"description": "Empty: the site’s own wording."
 		},
+		"awayTitle": {
+			"type": "string",
+			"label": "Name without a store",
+			"default": "",
+			"group": "Without a store",
+			"description": "The product's name while no store is connected to the site, over the message above, with the picture and the facts. Empty: only the message shows."
+		},
+		"awayPicture": {
+			"type": "image",
+			"label": "Picture without a store",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Without a store",
+			"description": "Shown while no store is connected to the site. The store's own pictures take its place."
+		},
 		"loadingMessage": {
 			"type": "string",
 			"label": "Loading message",

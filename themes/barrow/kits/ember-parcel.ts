@@ -17,6 +17,7 @@
  * The cart is a storefront page that needs a connected store, so the kit leaves it out.
  */
 import type { SiteKit } from '@catalogue/content';
+import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import {
   NO_LINK,
@@ -48,6 +49,9 @@ const SIZE = { name: 'Size', values: ['250 g', '1 kg'] };
 const GRIND = { name: 'Grind', values: GRINDS };
 
 const STORE = 'Store in the bag, sealed, away from light and heat, and grind just before brewing. The roast date is printed on the bag.';
+
+/** What every listing and Search end on: how to brew what is on the shelf. */
+const HELP = (b: ContentBuilder) => b.place('blog.posts', { collection: BREW_GUIDES, eyebrow: '', heading: 'Then brew it well', lead: '', count: 3, showDate: false, showAuthor: false });
 
 /** Its product pages: how wide the gallery stands, and how the other categories are offered. */
 const LOOK: ProductLook = { gallery: 6, browse: { tone: 'campaign' } };
@@ -119,12 +123,13 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'inverse', height: 'story' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),
         signupBand(b, { heading: 'New coffees, by email', lead: 'A short note when a new coffee is on the shelf.' })
       ]),
-      kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every coffee and tool at {siteName}.' }, (b) => wallListing(b, { title: 'The whole shelf', lead: 'Six coffees, and the three things to brew them with.', all: true })),
-      collectionKitPage('single-origin', 'Single origin', 'Single-origin coffee from {siteName}.', (b) => wallListing(b, { title: 'Single origin', lead: 'One farm or region, roasted to show it. Origin, process and notes are on every page.' })),
-      collectionKitPage('blends-and-decaf', 'Blends and decaf', 'Blends and decaf from {siteName}.', (b) => wallListing(b, { title: 'Blends and decaf', lead: 'Everyday coffees for the espresso machine and the filter, and one for the evening.' })),
-      collectionKitPage('brewing-gear', 'Brewing gear', 'Brewing gear from {siteName}.', (b) => wallListing(b, { title: 'Brewing gear', lead: 'A dripper, a grinder and a mug: the few things worth having.' })),
+      kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every coffee and tool at {siteName}.' }, (b) => wallListing(b, { title: 'The whole shelf', lead: 'Six coffees, and the three things to brew them with.', all: true, after: HELP })),
+      collectionKitPage('single-origin', 'Single origin', 'Single-origin coffee from {siteName}.', (b) => wallListing(b, { title: 'Single origin', lead: 'One farm or region, roasted to show it. Origin, process and notes are on every page.', after: HELP })),
+      collectionKitPage('blends-and-decaf', 'Blends and decaf', 'Blends and decaf from {siteName}.', (b) => wallListing(b, { title: 'Blends and decaf', lead: 'Everyday coffees for the espresso machine and the filter, and one for the evening.', after: HELP })),
+      collectionKitPage('brewing-gear', 'Brewing gear', 'Brewing gear from {siteName}.', (b) => wallListing(b, { title: 'Brewing gear', lead: 'A dripper, a grinder and a mug: the few things worth having.', after: HELP })),
       kitPage({ key: 'product-lantern-honey', title: 'Lantern, honey process', route: '/products/lantern-honey/', description: 'Lantern, a Colombian honey-process coffee from {siteName}.', inMenu: false }, (b) =>
         productBody(b, {
+          product: EMBER_PARCEL_SHOP.products.find((p) => p.handle === 'lantern-honey')!,
           category: { title: 'Single origin', handle: 'single-origin' },
           choice: { note: 'Red apple, caramel, almond. Colombia, Huila, roasted medium.', linkLabel: 'Brewing guide', link: pageLink('brewing') },
           facts: [
@@ -309,7 +314,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
           care: 'Brush the burrs out every few weeks. Keep the grinder dry.'
         }
       }, LOOK),
-      searchKitPage('Search {siteName}.', { heading: 'Search the shelf', lead: 'By coffee or by brewer.', search: { tone: 'campaign', arrangement: 'wide' }, browse: { tone: 'default' } }),
+      searchKitPage('Search {siteName}.', { heading: 'Search the shelf', lead: 'By coffee or by brewer.', search: { tone: 'campaign', arrangement: 'wide' }, browse: { tone: 'default' }, after: HELP }),
       // The address is the sign over the door; the form is for an order that went wrong.
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
         b.place('contact.details', {

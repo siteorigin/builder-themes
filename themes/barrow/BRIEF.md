@@ -48,7 +48,7 @@ Those belong to other themes. If a Barrow page has no product, price or way to b
 | Warm goods | sand `#E9D2B9`, brown `#55301D` | DM Sans 550, 8 px controls, wider gutters |
 | Fresh goods | mineral blue `#BCDBE4`, deep petrol | weight 400, pill actions |
 | Bright goods | roast orange `#F4692B`, espresso | weight 800, square |
-| Cool goods | midnight navy `#142944`, ice blue `#B2E5FF` | dark, Archivo 800 capitals, campaigns set in from the edge, products on solid tiles with icy prices, 2 px rules |
+| Cool goods | midnight navy `#142944`, ice blue `#B2E5FF` | dark, Archivo 800 capitals, bright denim campaigns (`#1F4F94`) set in from the edge, products on solid tiles with icy prices, 2 px rules |
 
 ## Kits
 
@@ -56,8 +56,8 @@ Each is a different shop front in a colour scheme of its own, so that side by si
 
 | Kit | Look | First screen | Pages |
 |---|---|---|---|
-| Alder Thread (clothing) | Neutral | An overshirt worn, on a charcoal stage, over six garments across the whole width | Home, Shop, 3 collections, 9 products, About, Size and care, Delivery and returns, Search, Contact |
-| Form & Grain (furniture) | Warm goods | The title across the page over three tall bays: the stool in its room, the shelving and the lamp, each priced | Home, Shop, 3 collections, 10 products, Rooms, Materials and care, About, Delivery and returns, Search, Contact; Guides |
+| Alder Thread (clothing) | Neutral | Someone fastening the cuff of an overshirt, on a charcoal stage, over six garments across the whole width | Home, Shop, 3 collections, 9 products, About, Size and care, Delivery and returns, Search, Contact |
+| Form & Grain (furniture) | Warm goods | The title across the page over three tall bays of seven, three and two twelfths: the stool close up against a rust wall, the shelving and the lamp, each priced | Home, Shop, 3 collections, 10 products, Rooms, Materials and care, About, Delivery and returns, Search, Contact; Guides |
 | Kindred Form (skin care) | Fresh goods | A close-up of three containers fills the near half; the copy stands over the same three, priced, in the far half | Home, Shop, 3 collections, 8 products, Routine, Ingredients, About, Delivery and returns, Search, Contact; Guides |
 | Ember Parcel (coffee) | Bright goods | Orange over a dark brewing picture, beside a wall of six bags | Home, Shop, 3 collections, 9 products, Brewing, About, Delivery and returns, Search, Contact; Brew guides and Producers |
 
@@ -73,6 +73,10 @@ Past Home each shop keeps a system of its own:
 The index of a collection opens on the campaign ground, and lists its entries in one of three ways: a lead story over
 cards (Form & Grain's and Ember Parcel's guides), large stories one to a row (Ember Parcel's producers), or a ruled list
 of titles (Kindred Form's guides).
+
+A site published before its store is connected still has whole pages: a listing says the shop is unavailable and goes on
+to the shop's help with choosing (which ends every listing and Search with a store too), and a product page keeps the
+product's name, picture, facts and answers, with that line where the purchase would be.
 
 A page whose pictures have been removed is laid out again from its words: an opening is the title's own height on its
 ground, the words start on the page's edge, and a shelf reads as a price list.
@@ -108,5 +112,5 @@ Ask Google research (generic queries only) and the supplied trends package (`.tm
 ## State
 
 - 62 components, five looks, four kits, the page layouts and patterns, and the assistant's examples.
-- 57 original, fictional CC0 pictures, declared in `media/index.ts`.
+- 59 original, fictional CC0 pictures, declared in `media/index.ts`.
 - Cool goods is no kit's default; all four kits have been drawn in it.

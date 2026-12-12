@@ -132,7 +132,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'cool-goods',
     name: 'Cool goods',
-    description: 'Dark: a midnight denim shop whose campaigns stand in from the edges and whose products are solid tiles with icy-blue prices, in Archivo with capital headings, square corners and heavy rules. For denim, audio, tools and equipment.',
+    description: 'Dark: a midnight shop whose bright denim campaigns stand in from the edges and whose products are solid tiles with icy-blue prices, in Archivo with capital headings, square corners and heavy rules. For denim, audio, tools and equipment.',
     tags: ['cool', 'dark', 'navy', 'blue', 'technical'],
     tokens: {
       'color.background': '#142944',
@@ -146,7 +146,7 @@ const VARIATIONS: StyleVariation[] = [
       'color.accent': '#b2e5ff',
       'color.inverse': '#0b1a2e',
       'color.border': '#375273',
-      'color.campaign': '#1d3d66',
+      'color.campaign': '#1f4f94',
       'color.picture-mat': '#e6eef5',
       'color.focus': '#9ad7ff',
       'color.error': '#ffb0b4',
