@@ -75,7 +75,7 @@ export const JOURNAL_KIT: SiteKit = siteKit(
           headingLevel: 'h2',
           lead: 'By the north window, the morning after a site visit, while the measurements are still in the notebook.',
           image: sampleImage('desk'),
-          caption: 'The pen is for drafts. Dates and corrections go in blue.'
+          caption: 'The pencil is for drafts. Dates and corrections go in blue.'
         }, { variant: { frame: 'plain' }, overrides: { root: { base: { paddingBlock: tok('space.2xl') } }, heading: { base: { textStyle: tok('text.h2') } }, container: { base: { rowGap: tok('space.xl') } } } }),
         b.place('blog.posts', { collection: JOURNAL, eyebrow: '', heading: 'Start with one of these', lead: '', count: 3 })
       ]),

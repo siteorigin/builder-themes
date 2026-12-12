@@ -49,7 +49,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
           images: [
             { image: sampleImage('bedroom'), caption: 'Seven in the morning. The bed faces east, and the wall lamp leaves the table clear for a book.', action: 'image' },
             { image: sampleImage('kitchen'), caption: 'Noon. The worktop sits where the daylight lands, so nobody chops in their own shadow.', action: 'image' },
-            { image: sampleImage('dining'), caption: 'Three o’clock. The long table stands by the garden door, so lunch can run outside.', action: 'image' }
+            { image: sampleImage('dining'), caption: 'Three o’clock. The long table stands by the tall window, so lunch can run on.', action: 'image' }
           ]
         }),
         b.place('tabs.showcase', {
@@ -72,7 +72,7 @@ export const STUDIO_KIT: SiteKit = siteKit(
           secondaryLabel: ''
         }, { variant: { layout: 'start' } })
       ]),
-      kitPage({ key: 'work', title: 'Work', route: '/work/', description: 'Selected projects by {siteName}.' }, (b) => [
+      kitPage({ key: 'work', title: 'Work', route: '/work/', description: 'One house by {siteName}, from first light to after dark.' }, (b) => [
         // One house told through a day: the stair at seven, then a room at noon and the front door at dusk.
         b.place('media.carousel', {
           eyebrow: '',

@@ -207,7 +207,7 @@ describe('the Business kit', () => {
     expect((model.props.image as ImageValue).assetId).toBe(picture('model'));
     expect(gallery.anchor).toBe('work');
     expect((gallery.props.images as Array<{ image: ImageValue; caption: string }>).map((i) => [i.image.assetId, i.caption])).toEqual([
-      [picture('hero'), 'Millbrook living room. The seating faces the window, so the view leads and the screen stays out of sight.'],
+      [picture('hero'), 'Millbrook living room. The seating gathers by the window, so the daylight leads and the screen stays out of sight.'],
       [picture('reading'), 'Old Mill reading room. A deep chair and a low lamp make a corner of the fitted shelves.']
     ]);
     expect(prices.variants).toEqual({ tone: 'muted' });

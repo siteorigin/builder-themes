@@ -300,7 +300,7 @@
 					"css": "--stats-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the heading takes beside the figures in the split layout, from desktop up; the figures take the rest.",
+					"description": "How many of twelve columns the heading takes beside the figures in the Heading beside figures layout, from desktop up; the figures take the rest.",
 					"min": 3,
 					"max": 6,
 					"step": 1,

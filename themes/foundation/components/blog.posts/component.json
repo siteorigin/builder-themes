@@ -130,7 +130,7 @@
 					"label": "Four"
 				}
 			],
-			"description": "How many columns on a wide screen, for Grid, Masonry and Featured first. Fewer where the section is narrow.",
+			"description": "How many columns on a wide screen, for Grid, Masonry and Featured first. Fewer where the section is narrow. With Featured first, they hold the entries after the first four.",
 			"group": "Layout options"
 		},
 		"imageShape": {
@@ -170,6 +170,7 @@
 			"type": "boolean",
 			"label": "Excerpt",
 			"default": true,
+			"description": "Featured first leaves it off the three entries listed beside the first.",
 			"group": "Each entry shows"
 		},
 		"showDate": {

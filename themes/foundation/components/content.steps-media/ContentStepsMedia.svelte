@@ -216,7 +216,7 @@
 		color: var(--so-color-text);
 	}
 	.tour__step:where(.tour__step--open) {
-		padding-block-end: var(--so-space-lg);
+		padding-block-end: var(--so-space-md);
 		/* Its edge is an outline, apart from the shadow: a theme whose shadow is "none" would void a list of both. */
 		outline: 1px solid color-mix(in srgb, var(--so-color-brand) 30%, transparent);
 		outline-offset: -1px;

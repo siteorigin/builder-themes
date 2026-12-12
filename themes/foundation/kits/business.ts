@@ -91,7 +91,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           heading: 'Then, at full size',
           lead: '',
           images: [
-            { image: sampleImage('hero'), caption: 'Millbrook living room. The seating faces the window, so the view leads and the screen stays out of sight.', action: 'image' },
+            { image: sampleImage('hero'), caption: 'Millbrook living room. The seating gathers by the window, so the daylight leads and the screen stays out of sight.', action: 'image' },
             { image: sampleImage('reading'), caption: 'Old Mill reading room. A deep chair and a low lamp make a corner of the fitted shelves.', action: 'image' }
           ]
         }, { anchor: 'work' }),

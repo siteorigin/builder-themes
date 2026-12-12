@@ -329,7 +329,7 @@
 					"css": "--features-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the pinned heading takes beside the cards in the sticky-split layout, from tablet up; the cards take the rest.",
+					"description": "How many of twelve columns the pinned heading takes beside the cards in the Heading pinned beside cards layout, from tablet up; the cards take the rest.",
 					"min": 3,
 					"max": 7,
 					"step": 1,
