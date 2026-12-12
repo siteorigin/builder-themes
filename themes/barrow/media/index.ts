@@ -119,4 +119,6 @@ export const BARROW_MEDIA: PackMediaSource[] = [
   photo("kindred-fingertips", "kindred-fingertips.jpg", "Serum on three fingertips", "A freckled hand with a clear drop of serum on each of three fingertips"),
   photo("kindred-palm", "kindred-palm.jpg", "Body oil in a palm", "Golden body oil poured in a thin stream into an open palm"),
   photo("ember-roast-line", "ember-roast-line.png", "Green to dark", "Fourteen coffee beans in a row, each roasted a little further than the one before, from raw green to very dark brown"),
+  photo("alder-wind", "alder-wind.jpg", "Scarf in the wind", "A person in an olive field overshirt and charcoal beanie walking into the wind, a rust lambswool scarf streaming straight out behind them across a charcoal ground"),
+  photo("ember-last-drop", "ember-last-drop.jpg", "The last of the cup", "A stoneware cup from above, one dark crescent of coffee left in it, beside the wet ring it made on orange paper"),
 ];

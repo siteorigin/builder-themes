@@ -202,9 +202,11 @@
 	}
 
 	/* The Image container part: its width, height and aspect ratio are the picture's, which fills it and runs to the
-	   screen's edge, square and flat. On stage, how far in it starts is the owner's to set, 100 being as drawn. */
+	   screen's edge, square and flat. On stage, how far in it starts and how much of the ground's fade
+	   lies over it are the owner's to set, 100 being as drawn. */
 	.hero__figure {
 		--hero-stage-inset: 100;
+		--hero-stage-fade: 100;
 		order: -1;
 		width: 100%;
 		max-width: 100%;
@@ -346,6 +348,7 @@
 				color-mix(in srgb, var(--hero-ground) 52%, transparent) 46%,
 				transparent 66%
 			);
+			opacity: calc(var(--hero-stage-fade) / 100);
 			pointer-events: none;
 		}
 		.hero__figure:where(.hero--layout-stage.hero--height-default:has(.hero__content) *)::after {

@@ -282,11 +282,15 @@
 					"kind": "number",
 					"label": "Picture inset",
 					"description": "Copy on the picture: how far in from the copy’s edge the picture starts, from tablet up. 100 is as drawn.",
-					"min": 75,
+					"min": 0,
 					"max": 140,
 					"step": 5,
 					"default": 100,
 					"presets": [
+						{
+							"value": 0,
+							"label": "At the edge"
+						},
 						{
 							"value": 75,
 							"label": "Closer to the edge"
@@ -298,6 +302,30 @@
 						{
 							"value": 125,
 							"label": "Further in"
+						}
+					]
+				},
+				"stageFade": {
+					"css": "--hero-stage-fade",
+					"kind": "number",
+					"label": "Fade behind the words",
+					"description": "Copy on the picture: how much of the dark or light fade lies over the picture behind the words, from tablet up. Turn it down only where the picture is already plain there.",
+					"min": 0,
+					"max": 100,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "None"
+						},
+						{
+							"value": 50,
+							"label": "Half"
+						},
+						{
+							"value": 100,
+							"label": "Full"
 						}
 					]
 				}

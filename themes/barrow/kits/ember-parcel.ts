@@ -18,6 +18,7 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
+import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import {
   NO_LINK,
@@ -304,22 +305,26 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
         }
       }, LOOK),
       searchKitPage('Search {siteName}.', { heading: 'Search the shelf', lead: 'By coffee or by brewer.', search: { tone: 'campaign', arrangement: 'wide' }, browse: { tone: 'default' }, across: 4, pageSize: 8 }),
-      // The address is the sign over the door; the form is for an order that went wrong.
+      // What a roaster asks first, over the end of a cup; the form is for an order that went wrong.
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
-        b.place('contact.details', {
+        b.place('intro.page', {
           eyebrow: '',
-          heading: 'Ask us anything about coffee',
+          heading: 'How did the last cup taste?',
           headingLevel: 'h1',
-          lead: '',
-          items: [
-            { icon: 'mail', label: 'Write to', value: 'hello@emberparcel.example', link: email('hello@emberparcel.example') },
-            { icon: 'clock', label: 'We reply', value: 'On working days', link: NO_LINK },
-            { icon: 'coffee', label: 'Grind and ratio questions', value: 'Start with the ratio', link: pageLink('brewing') },
-            { icon: 'package', label: 'Something wrong with a parcel', value: 'Delivery and returns', link: pageLink('delivery-and-returns') }
-          ],
-          actionLabel: '',
-          actionLink: NO_LINK
-        }, { variant: { tone: 'campaign', layout: 'sign' } }),
+          lead: 'Tell us the coffee, how you brewed it and what you noticed first. We reply on working days.',
+          image: sampleImage('ember-last-drop', 'A stoneware cup from above, one dark crescent of coffee left in it, beside the wet ring it made on orange paper')
+        }, {
+          variant: { tone: 'campaign', size: 'tall', layout: 'default' },
+          overrides: { heading: { base: { maxWidth: '7em' } }, lead: { base: { maxWidth: '26rem' } }, figure: { tablet: { aspectRatio: '4/3' }, phone: { aspectRatio: '1/1' } } },
+          slots: {
+            under: [
+              b.el('contact-ways', 'div', { name: 'Ways to ask', styles: { base: { layout: 'stack', gap: tok('space.lg'), align: 'start', paddingBlock: tok('space.sm') } } }, [
+                b.link('contact-email', email('hello@emberparcel.example') as never, 'hello@emberparcel.example', 'plain', { name: 'Email', styles: { textStyle: tok('text.h3'), color: 'inherit', customCss: 'text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.22em' } }),
+                b.link('contact-ratio', pageLink('brewing') as never, 'Not sure of the ratio? Start here', 'text', { name: 'Ratio link', icon: 'arrow-right', iconPosition: 'end', styles: { color: 'inherit' } })
+              ])
+            ]
+          }
+        }),
         messageForm(b, { direct: 'hello@emberparcel.example', heading: 'About an order', lead: 'Give us the order number and tell us what happened.' }, { tone: 'default' })
       ])
     ],

@@ -20,6 +20,7 @@
 import type { SiteKit } from '@catalogue/content';
 import type { LinkValue } from '@shared/types';
 import type { ContentBuilder } from '@catalogue/content-dsl';
+import { tok } from '@catalogue/dsl';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import {
   NO_LINK,
@@ -100,8 +101,18 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
           primaryLink: collectionRoute('workwear'),
           secondaryLabel: '',
           secondaryLink: NO_LINK,
-          image: sampleImage('alder-campaign', 'Two people seen from the shoulders down: one in an olive field overshirt over an oat sweater, the other in an oat sweater with a rust lambswool scarf')
-        }, { variant: { tone: 'inverse', layout: 'stage' }, overrides: { figure: { phone: { aspectRatio: '1/1' } }, media: { base: { objectPosition: '50% 30%' }, phone: { objectPosition: '88% 20%' } } } }),
+          image: sampleImage('alder-wind', 'A person in an olive field overshirt and charcoal beanie walking into the wind, a rust lambswool scarf streaming straight out behind them across a charcoal ground')
+        }, {
+          // The scarf crosses the whole band, so the picture starts at the edge with no fade, and the words stand under it.
+          variant: { tone: 'inverse', layout: 'stage' },
+          overrides: {
+            container: { base: { minHeight: '30rem' }, desktop: { align: 'end', minHeight: 'clamp(38rem, 50vw, 54rem)' }, phone: { minHeight: 'auto' } },
+            content: { base: { paddingBlock: tok('space.xl') }, tablet: { paddingBlock: '14.5rem 1.5rem' }, phone: { paddingBlock: tok('space.lg') } },
+            lead: { base: { maxWidth: 'none' } },
+            figure: { base: { 'var:stageInset': 0, 'var:stageFade': 0 }, phone: { aspectRatio: '1/1' } },
+            media: { base: { objectPosition: '100% 30%' } }
+          }
+        }),
         // Five pieces, the shirt worn and twice as wide on a green wall, so the row has one place to look first.
         shelf(b, 6, 5, { picture: { image: sampleImage('alder-shirt-worn', 'The pale blue linen shirt worn with its sleeves rolled, tucked into sand chinos, against an olive green wall'), product: 'linen-shirt', position: '70% 30%' } }),
         b.place('shop.collection-grid', { heading: 'Departments', lead: '' }, { variant: { layout: 'board' } }),
