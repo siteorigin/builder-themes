@@ -1,0 +1,647 @@
+{
+	"componentId": "hero.plans",
+	"contractVersion": 1,
+	"name": "Floor plan hero",
+	"description": "An opening led by a floor plan, cut out and large as an object, with the homes for sale named in a row beneath it. Choosing a name draws that home instead, every one at the same scale, so a larger home is seen to be larger. The title, the words and the action stand beside it and a picture of the building runs off the lower corner. For a development, a block of apartments or a house builder’s types.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"floorplan",
+		"plan",
+		"development",
+		"new homes",
+		"apartment",
+		"property",
+		"scale",
+		"tabs"
+	],
+	"icon": "ruler",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Homes by the water",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Apartments and a townhouse on the quay.",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"homes": {
+			"type": "list",
+			"label": "Homes",
+			"itemLabel": "Home",
+			"titleField": "name",
+			"max": 6,
+			"sampleDefault": true,
+			"description": "One name for each home that has a drawing. A home without one is left out.",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Home",
+					"sampleDefault": true
+				},
+				"size": {
+					"type": "string",
+					"label": "Size",
+					"default": "",
+					"description": "Under the name, such as the floor area."
+				},
+				"plan": {
+					"type": "image",
+					"label": "Drawing",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "The plan from above on a transparent ground, trimmed to its walls on all four sides."
+				},
+				"width": {
+					"type": "number",
+					"label": "Width of the drawing",
+					"default": 10,
+					"min": 1,
+					"max": 200,
+					"step": 0.1,
+					"description": "How wide the drawing is, in metres or any unit you keep to for every home. The drawings take their size from it, so all of them stand at one scale."
+				},
+				"text": {
+					"type": "string",
+					"label": "Words",
+					"default": "",
+					"multiline": true,
+					"description": "One short line about this home."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				"linkLabel": {
+					"type": "string",
+					"label": "Link label",
+					"default": ""
+				}
+			},
+			"default": [
+				{
+					"id": "h1",
+					"name": "One bedroom",
+					"size": "54 m²",
+					"width": 9.5,
+					"text": "The living room opens onto the balcony.",
+					"plan": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				},
+				{
+					"id": "h2",
+					"name": "Two bedrooms",
+					"size": "76 m²",
+					"width": 10.5,
+					"text": "The main bedroom has an en-suite.",
+					"plan": {
+						"assetId": null,
+						"alt": ""
+					},
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"linkLabel": ""
+				}
+			]
+		},
+		"firstHome": {
+			"type": "number",
+			"label": "Home shown first",
+			"default": 1,
+			"min": 1,
+			"max": 6,
+			"step": 1,
+			"description": "Its place in the list. The largest home makes the strongest opening."
+		},
+		"primaryLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": ""
+		},
+		"primaryLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"secondaryLabel": {
+			"type": "string",
+			"label": "Second link label",
+			"default": ""
+		},
+		"secondaryLink": {
+			"type": "link",
+			"label": "Second link",
+			"default": {
+				"type": "none",
+				"target": ""
+			}
+		},
+		"note": {
+			"type": "string",
+			"label": "Note",
+			"default": "",
+			"multiline": true
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture of the building",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"caption": {
+			"type": "string",
+			"label": "Picture caption",
+			"default": "",
+			"description": "Say so here when the picture is a rendering."
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"homes.name",
+		"homes.size",
+		"homes.plan",
+		"homes.text",
+		"homes.linkLabel",
+		"primaryLabel",
+		"secondaryLabel",
+		"note",
+		"image",
+		"caption"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "title",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							},
+							"when": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "stage",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-homes",
+							"list": "homes",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-home",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "name",
+											"tag": "span",
+											"text": {
+												"$item": "name"
+											},
+											"when": {
+												"$item": "name"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-size",
+											"tag": "span",
+											"text": {
+												"$item": "size"
+											},
+											"when": {
+												"$item": "size"
+											}
+										},
+										{
+											"kind": "element",
+											"id": "about",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "words",
+													"tag": "p",
+													"text": {
+														"$item": "text"
+													},
+													"when": {
+														"$item": "text"
+													}
+												},
+												{
+													"kind": "link",
+													"id": "link",
+													"link": {
+														"$item": "link"
+													},
+													"label": {
+														"$item": "linkLabel"
+													},
+													"appearance": "text",
+													"when": {
+														"$item": "linkLabel"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "text",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "actions",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "link",
+									"id": "primary",
+									"link": {
+										"$prop": "primaryLink"
+									},
+									"label": {
+										"$prop": "primaryLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "primaryLabel"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "secondary",
+									"link": {
+										"$prop": "secondaryLink"
+									},
+									"label": {
+										"$prop": "secondaryLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "secondaryLabel"
+									}
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							},
+							"when": {
+								"$prop": "note"
+							}
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "caption",
+					"tag": "p",
+					"text": {
+						"$prop": "caption"
+					},
+					"when": {
+						"$prop": "caption"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--plans-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the title and words take beside the plan, from tablet up.",
+					"min": 5,
+					"max": 7,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide plan"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide title"
+						}
+					]
+				}
+			}
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Title",
+			"styleControls": []
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"stage": {
+			"nodeId": "stage",
+			"label": "Plan and names",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"plan": {
+			"nodeId": "plan",
+			"label": "Drawing",
+			"styleControls": [
+				"opacity"
+			]
+		},
+		"about": {
+			"nodeId": "about",
+			"label": "About the home",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"words": {
+			"nodeId": "words",
+			"label": "Home’s words",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"link": {
+			"nodeId": "link",
+			"label": "Home’s link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"names": {
+			"nodeId": "names",
+			"label": "Names",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"name": {
+			"nodeId": "name",
+			"label": "Name",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"text": {
+			"nodeId": "text",
+			"label": "Words",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"actions": {
+			"nodeId": "actions",
+			"label": "Actions",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"primary": {
+			"nodeId": "primary",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"background",
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"radius"
+			]
+		},
+		"secondary": {
+			"nodeId": "secondary",
+			"label": "Second link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Picture caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background"
+			]
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Words and plan",
+			"part": "container",
+			"variable": "copyShare",
+			"between": [
+				"title",
+				"stage"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
+}

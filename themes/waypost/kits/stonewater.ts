@@ -1,6 +1,6 @@
 /**
- * The Stonewater Residences kit: a residential development on a waterfront (fictional). Home leads with an illustrative
- * rendering and the development's facts; Development explains the scheme, shows the masterplan and the amenities;
+ * The Stonewater Residences kit: a residential development on a waterfront (fictional). Home leads with the plan of one
+ * home, the other three a choice away, and an illustrative rendering of the buildings; Development explains the scheme, shows the masterplan and the amenities;
  * Homes lists the four home types with the same facts in the same order on every card; each home has a page with its
  * floorplan; Location gives concrete distances; Progress is a dated log (a collection, so every update has a page and
  * the index is generated); Enquire asks for details or the brochure.
@@ -13,16 +13,20 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { listFrom, listing, listingFields, pictureList, pictures, PLAN_CARD_FIELDS, contactFields } from './shared';
+import { entryLink, listFrom, listing, listingFields, pictureList, pictures, PLAN_CARD_FIELDS, contactFields } from './shared';
 
 const NONE = { type: 'none', target: '' };
 const RENDER = 'Illustrative rendering';
+
+/** The four homes' entry IDs, so the pages can link to each. */
+const ID = { quayOne: 'en_srquayone', quayTwo: 'en_srquaytwo', terraceThree: 'en_srterracethree', roofFour: 'en_srrooffour' };
 
 const HOMES = [
   listing(
     {
       title: 'Quay One',
       slug: 'quay-one',
+      entryId: ID.quayOne,
       kicker: 'One-bedroom apartment',
       excerpt: 'A one-bedroom apartment: the living room and its balcony on one side of the hall, the bedroom on the other.',
       image: 'sr-unit-a',
@@ -50,6 +54,7 @@ const HOMES = [
     {
       title: 'Quay Two',
       slug: 'quay-two',
+      entryId: ID.quayTwo,
       kicker: 'Two-bedroom apartment',
       excerpt: 'A two-bedroom apartment; the main bedroom has an en-suite and a walk-in wardrobe.',
       image: 'sr-unit-b',
@@ -77,6 +82,7 @@ const HOMES = [
     {
       title: 'Terrace Three',
       slug: 'terrace-three',
+      entryId: ID.terraceThree,
       kicker: 'Three-bedroom townhouse',
       excerpt: 'A townhouse on two floors: the kitchen, living room and garden terrace below, three bedrooms above.',
       image: 'sr-unit-c',
@@ -104,6 +110,7 @@ const HOMES = [
     {
       title: 'Roof Four',
       slug: 'roof-four',
+      entryId: ID.roofFour,
       kicker: 'Three-bedroom penthouse',
       excerpt: 'A top-floor penthouse; the living room opens onto the roof terrace, and the main bedroom has an en-suite.',
       image: 'sr-unit-d',
@@ -151,28 +158,28 @@ export const STONEWATER_KIT: SiteKit = siteKit(
     variation: 'slate',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        b.place('hero.panorama', {
-          eyebrow: 'A new waterfront development',
+        // The largest home leads, cut out and drawn from above: the page says it sells homes before it says where. Its three
+        // neighbours are a choice away, all at one scale, and the building itself stands at the foot.
+        b.place('hero.plans', {
+          eyebrow: '',
           heading: 'Limestone homes by the water',
           headingLevel: 'h1',
-          lead: 'Apartments, a townhouse and a penthouse above a waterfront promenade.',
-          image: sampleImage('sr-hero'),
-          caption: RENDER,
+          lead: 'Apartments, a townhouse and a penthouse on the promenade, under construction. Prices are on request.',
+          homes: [
+            { id: 'h1', name: 'Quay One', size: '54 m²', plan: sampleImage('sr-home-a'), width: 9.5, text: 'One bedroom and a balcony.', link: entryLink(ID.quayOne), linkLabel: 'See Quay One' },
+            { id: 'h2', name: 'Quay Two', size: '76 m²', plan: sampleImage('sr-home-b'), width: 10.5, text: 'Two bedrooms and a balcony.', link: entryLink(ID.quayTwo), linkLabel: 'See Quay Two' },
+            { id: 'h3', name: 'Terrace Three', size: '104 m²', plan: sampleImage('sr-home-c'), width: 15.3, text: 'Three bedrooms on two floors, and a garden terrace.', link: entryLink(ID.terraceThree), linkLabel: 'See Terrace Three' },
+            { id: 'h4', name: 'Roof Four', size: '117 m²', plan: sampleImage('sr-home-d'), width: 13, text: 'Three bedrooms and a roof terrace.', link: entryLink(ID.roofFour), linkLabel: 'See Roof Four' }
+          ],
+          firstHome: 4,
           primaryLabel: 'See the homes',
           primaryLink: pageLink('homes'),
           secondaryLabel: 'Request the brochure',
           secondaryLink: pageLink('book'),
-          note: 'Details may change as the scheme develops.',
-          factsLabel: 'The development',
-          facts: [
-            { id: 'a1', label: 'Stage', value: 'Under construction' },
-            { id: 'a2', label: 'Bedrooms', value: '1 to 3' },
-            { id: 'a3', label: 'Sizes', value: '54 to 117 m²' },
-            { id: 'a4', label: 'Prices', value: 'On request' }
-          ]
-        // The elevation leads: all four buildings and their reflection, the window's whole width, so the page still says what
-        // it sells as a small card. The title and the specification are ruled beneath it.
-        }, { variant: { layout: 'panel-flush' } }),
+          note: '',
+          image: sampleImage('sr-hero'),
+          caption: RENDER
+        }),
         listFrom(
           b,
           b.place('listing.cards', { eyebrow: 'Homes', heading: 'Four types of home', headingLevel: 'h2', lead: 'Apartments over the water, a townhouse with a garden terrace and a penthouse with a roof terrace. Pictures are illustrative renderings.', columns: '2', cardCue: 'See the home and plan', imageLabel: 'Illustrative rendering', factLabel1: 'Bedrooms', factLabel2: 'Size', factLabel3: 'Outside' }, { variant: { tone: 'muted', layout: 'rows' } }),
