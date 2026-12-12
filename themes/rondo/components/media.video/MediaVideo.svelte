@@ -153,10 +153,10 @@
 		}
 		.video__eyebrow,
 		.video__heading {
-			grid-column: 1 / span 9;
+			grid-column: 1 / span max(1, round(var(--so-grid-columns) * 9 / 12, 1));
 		}
 		.video__lead {
-			grid-column: 7 / -1;
+			grid-column: calc(round(down, var(--so-grid-columns) * 6 / 12, 1) + 1) / -1;
 		}
 	}
 

@@ -449,7 +449,7 @@
 			grid-column: 1 / span max(1, round(var(--so-grid-columns) * 8 / 12, 1));
 		}
 		.billing__lead {
-			grid-column: calc(round(var(--so-grid-columns) * 5 / 12, 1) + 1) / -1;
+			grid-column: calc(round(down, var(--so-grid-columns) * 5 / 12, 1) + 1) / -1;
 			margin-block-start: var(--so-space-xs);
 		}
 		.billing__grid {

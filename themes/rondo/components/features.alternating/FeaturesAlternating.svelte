@@ -176,13 +176,13 @@
 		}
 		.alternating__eyebrow,
 		.alternating__heading {
-			grid-column: 1 / 10;
+			grid-column: 1 / span max(1, round(var(--so-grid-columns) * 9 / 12, 1));
 		}
 		.alternating__heading {
 			max-width: none;
 		}
 		.alternating__lead {
-			grid-column: 6 / -1;
+			grid-column: calc(round(down, var(--so-grid-columns) * 5 / 12, 1) + 1) / -1;
 			margin-block-start: var(--so-space-sm);
 		}
 	}

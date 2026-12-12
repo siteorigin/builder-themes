@@ -150,10 +150,10 @@
 		}
 		.embed-section__eyebrow,
 		.embed-section__heading {
-			grid-column: 1 / span 9;
+			grid-column: 1 / span max(1, round(var(--so-grid-columns) * 9 / 12, 1));
 		}
 		.embed-section__lead {
-			grid-column: 7 / -1;
+			grid-column: calc(round(down, var(--so-grid-columns) * 6 / 12, 1) + 1) / -1;
 		}
 	}
 
@@ -212,7 +212,7 @@
 			grid-column: 1 / -1;
 		}
 		:where(.embed-section__inner) :global(.embed-section__frame) {
-			grid-column: 3 / -1;
+			grid-column: calc(round(var(--so-grid-columns) / 6, 1) + 1) / -1;
 		}
 		:where(.embed-section__inner) :global(.embed-section__frame):where(:only-child) {
 			grid-column: 1 / -1;

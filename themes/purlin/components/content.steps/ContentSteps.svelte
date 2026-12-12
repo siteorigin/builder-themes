@@ -209,7 +209,7 @@
 		:where(.steps--layout-split) :global(.steps__action) { grid-row: 2; grid-column: var(--steps-list) / -1; margin-block-start: calc(var(--so-space-lg) - var(--so-space-2xl)); }
 		/* With the introduction cleared there is no rail to keep: the list and its action start at the start edge. */
 		:where(.steps--layout-split) .steps__inner:where(:not(:has(> .steps__intro))) { --steps-list: 1; }
-		:where(.steps--layout-split .steps__inner:not(:has(> .steps__intro))) > .steps__list { grid-column: 1 / span 8; }
+		:where(.steps--layout-split .steps__inner:not(:has(> .steps__intro))) > .steps__list { grid-column: 1 / span round(var(--steps-columns) * 8 / 12, 1); }
 		/* The icon sits just before the title it belongs to, not out at the row's far edge. */
 		:where(.steps--layout-split) .steps__step { grid-template-columns: 5.5rem auto minmax(0, 1fr); column-gap: 0; padding-inline-end: 0; }
 		:where(.steps--layout-split) .steps__step::before { grid-column: 1; grid-row: 1 / span 2; margin-block-end: 0; }

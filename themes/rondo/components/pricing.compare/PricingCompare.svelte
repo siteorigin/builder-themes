@@ -622,10 +622,10 @@
 			justify-self: start;
 		}
 		.compare__heading {
-			grid-column: 1 / 9;
+			grid-column: 1 / span max(1, round(var(--so-grid-columns) * 8 / 12, 1));
 		}
 		.compare__lead {
-			grid-column: 6 / -1;
+			grid-column: calc(round(down, var(--so-grid-columns) * 5 / 12, 1) + 1) / -1;
 			margin-block-start: var(--so-space-md);
 		}
 	}

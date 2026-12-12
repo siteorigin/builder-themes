@@ -244,19 +244,22 @@
 	}
 	@media (min-width: 1024px) {
 		.gallery__grid {
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			--gallery-columns: max(2, var(--so-grid-columns));
+			--gallery-wide: round(var(--gallery-columns) * 7 / 12, 1);
+			--gallery-narrow: calc(var(--gallery-columns) - var(--gallery-wide));
+			grid-template-columns: repeat(var(--gallery-columns), minmax(0, 1fr));
 		}
 		.gallery__item:where(:nth-child(4n + 1)) {
-			grid-column: 1 / span 7;
+			grid-column: 1 / span var(--gallery-wide);
 		}
 		.gallery__item:where(:nth-child(4n + 2)) {
-			grid-column: 8 / -1;
+			grid-column: calc(var(--gallery-wide) + 1) / -1;
 		}
 		.gallery__item:where(:nth-child(4n + 3)) {
-			grid-column: 1 / span 5;
+			grid-column: 1 / span var(--gallery-narrow);
 		}
 		.gallery__item:where(:nth-child(4n + 4)) {
-			grid-column: 6 / -1;
+			grid-column: calc(var(--gallery-narrow) + 1) / -1;
 		}
 	}
 	/* The opening (BRIEF.md, stepping). From a tablet the eyebrow, heading and standfirst sit on the site's columns and
