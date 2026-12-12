@@ -47,6 +47,23 @@
 			"tone": "inverse"
 		}
 	},
+	"stage": {
+		"props": {
+			"actionLabel": "Start a plan",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/start"
+			},
+			"linkLabel": "See how plans work",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/plans"
+			}
+		},
+		"variants": {
+			"tone": "stage"
+		}
+	},
 	"soft": {
 		"props": {
 			"actionLabel": "Start a plan",

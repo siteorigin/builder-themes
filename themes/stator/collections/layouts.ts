@@ -48,8 +48,8 @@ function more(b: ContentBuilder): string {
 }
 
 /** The header band: eyebrow, title, lead and the line of facts under it. */
-function band(b: ContentBuilder, eyebrow: { $entry: string }, facts: string[]): string {
-  return b.el('header', 'header', { name: 'Header band', styles: { base: { paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.surface-alt'), color: tok('color.text'), borderBlockEnd: tok('border.default') } } }, [
+function band(b: ContentBuilder, eyebrow: { $entry: string }, facts: string[], room: 'space.3xl' | 'space.xl' = 'space.3xl'): string {
+  return b.el('header', 'header', { name: 'Header band', styles: { base: { paddingBlock: tok(room), paddingInline: tok('container.gutter'), background: tok('color.surface-alt'), color: tok('color.text'), borderBlockEnd: tok('border.default') } } }, [
     b.el('header-column', 'div', { name: 'Header column', styles: { base: column({ gap: tok('space.md') }) } }, [
       b.text('eyebrow', 'p', eyebrow, { name: 'Eyebrow', when: eyebrow, styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
       b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } }),
@@ -61,9 +61,9 @@ function band(b: ContentBuilder, eyebrow: { $entry: string }, facts: string[]): 
 
 const dateFact = (b: ContentBuilder) => b.text('date', 'span', { $entry: 'publishedAt' }, { name: 'Date', datetime: { $entry: 'publishedAt' }, when: { $entry: 'publishedAt' } });
 
-function content(b: ContentBuilder, parts: string[]): string {
-  return b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-    b.el('column', 'div', { name: 'Reading column', styles: { base: column({ gap: tok('space.xl') }) } }, parts)
+function content(b: ContentBuilder, parts: string[], id = '', room: 'space.2xl' | 'space.lg' = 'space.2xl'): string {
+  return b.el(`${id}content`, 'div', { name: 'Content', styles: { base: { paddingBlock: tok(room), paddingInline: tok('container.gutter') } } }, [
+    b.el(`${id}column`, 'div', { name: 'Reading column', styles: { base: column({ gap: tok('space.xl') }) } }, parts)
   ]);
 }
 
@@ -131,16 +131,17 @@ export const EXAMPLE_LAYOUT = collectionLayout(
   { id: 'example', name: 'Static example', description: 'A hand-written example: a muted header band, a visible note that it is a static example and where it comes from, then the example text in one reading column.', tags: ['example', 'sample', 'demo', 'output', 'walkthrough'], target: 'entry' },
   (b) => [
     b.el('example', 'article', { name: 'Static example' }, [
-      // No date: an example shows a format, and is not news.
-      band(b, { $entry: 'categories' }, []),
+      // No date: an example shows a format, and is not news. Its band and note are low, so the example itself shows at once.
+      band(b, { $entry: 'categories' }, [], 'space.xl'),
       content(b, [
         b.el('provenance', 'aside', { name: 'Provenance', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.xs'), paddingBlock: tok('space.md'), paddingInline: tok('space.lg'), radius: tok('radius.md'), background: tok('color.surface'), border: tok('border.default') } } }, [
           b.text('provenance-label', 'p', 'Static example', { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.text') } }),
           b.text('provenance-text', 'p', { $entry: 'field.provenance' }, { name: 'Where it comes from', when: { $entry: 'field.provenance' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
-        ]),
-        body(b)
-      ]),
+        ])
+      ], 'provenance-', 'space.lg'),
+      // The example as a picture first, then the same one as text to read and copy.
       figure(b, true, WIDE_ON_PHONE),
+      content(b, [body(b)]),
       more(b)
     ])
   ]

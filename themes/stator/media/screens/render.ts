@@ -175,6 +175,22 @@ body { font: 500 14px/1.4 Inter, sans-serif; color: var(--ink); background: var(
 
 /* The phone's board and timeline. */
 .top.hero.slim { height: 54px; padding: 0 16px; gap: 12px; }
+.box2.tight { padding-block: 8px; }
+.box2.tight .slip { padding-block: 6px; }
+.one.tall { gap: 12px; padding: 16px; }
+.one.tall .ttl { font-size: 21px; letter-spacing: -.02em; }
+.one.tall .reply { width: auto; }
+.one.tall .acts { display: flex; gap: 8px; margin-top: auto; }
+.one.tall .btn { padding: 0 11px; white-space: nowrap; }
+.imp { display: flex; flex-direction: column; height: 100%; padding: 18px; background: #fff; }
+.imp .csv { flex: none; border: 1px solid var(--line-2); border-radius: 10px; overflow: hidden; }
+.imp .r { display: grid; grid-template-columns: 1.9fr .7fr .8fr .95fr; align-items: center; height: 33px; padding: 0 12px; border-top: 1px solid var(--line); font-size: 14.5px; color: var(--muted); white-space: nowrap; }
+.imp .r.h { border: 0; font: 600 13px Mono, monospace; background: var(--ground); }
+.imp .r.on { background: #dce6ff; color: #12339a; font-weight: 650; }
+.imp .step { height: 38px; padding-inline-start: 12px; font-size: 14.5px; }
+.imp .bc.on { height: auto; flex: 1; padding: 12px 14px; }
+.imp .bc.on b { font-size: 21px; }
+.imp .bc.on .st { font-size: 15px; }
 .move { position: relative; display: flex; flex-direction: column; gap: 0; flex: 1; padding: 12px; }
 .move .lane { padding-bottom: 12px; }
 .was { display: flex; align-items: center; height: 50px; padding: 0 14px; border-radius: 10px; border: 1.5px dashed #7d95d8; color: #3c56a8; font-size: 16px; font-weight: 600; }
@@ -511,6 +527,24 @@ const timelineFocus = () => {
 };
 const reviewFocus = () => `<div class="main big" style="height:100%">${mini('Review', 'Website relaunch')}
   <div class="queue">${queueItem('lena', 'Homepage hero design', '<span class="pill review">Needs review</span>', 'Wed 11', `<div class="reply">Can the screenshot sit higher on mobile?</div><div class="acts"><span class="btn primary">${icon('check')}Approve</span><span class="btn">Request changes</span></div>`)}</div></div>`;
+/** A sprint's own summary, its first week of two: what finished, what is under way, and what runs into week two. */
+const sprintFocus = () => `<div class="main big" style="height:100%">${mini('Search and filters', 'Sprint / Week 1 of 2')}
+  <div class="wk one"><div class="colw"><div class="stats"><div class="stat"><small><span class="dot" style="background:var(--done)"></span>Finished</small><b>4</b></div><div class="stat"><small><span class="dot" style="background:var(--week)"></span>Under way</small><b>2</b></div><div class="stat"><small><span class="dot" style="background:var(--block)"></span>Blocked</small><b>1</b></div></div>
+    <div class="box2 tight"><div class="slip">${avatar('tom', 'sm')}Saved searches<small>into week 2</small></div><div class="slip">${avatar('jonah', 'sm')}Search in notes<small>waits on Priya</small></div></div></div></div></div>`;
+/** The review for phones: one request and its decision, drawn upright so both answers are whole. */
+const reviewPhone = () => `<div class="main" style="height:100%">
+  <header class="top hero slim"><span class="mark">${icon('check')}</span><div class="crumb"><b>Review</b></div></header>
+  <div class="one tall"><div class="by">${avatar('lena')}<b>Lena Ortiz</b><span class="when num">Wed 11</span></div>
+    <b class="ttl">Homepage hero design</b>${preview}
+    <div class="reply">Can the screenshot sit higher on mobile?</div>
+    <div class="acts"><span class="btn primary">${icon('check')}Approve</span><span class="btn">Request changes</span></div></div></div>`;
+/** A spreadsheet's row, and the card it becomes: the same title, owner and date, now on the board. */
+const importOne = () => `<div class="imp"><section class="csv">
+    <div class="r h"><span>tasks.csv</span><span>owner</span><span>due</span><span>status</span></div>
+    <div class="r on"><span>Draft homepage copy</span><span>Maya</span><span>12 Dec</span><span>This week</span></div>
+    <div class="r"><span>Homepage hero design</span><span>Lena</span><span>12 Dec</span><span>In review</span></div></section>
+  <span class="step"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v15M6.5 13.5 12 19l5.5-5.5"/></svg>Each row becomes a card</span>
+  <div class="bc on"><b>Draft homepage copy</b><span class="st">This week, due Thu 12</span><span class="who">${avatar('maya')}Maya Chen</span></div></div>`;
 const weeklyFocus = () => `<div class="main big" style="height:100%">${mini('Week of 9 December', 'Weekly summary')}
   <div class="wk one"><div class="colw">${totals}<div class="box2"><div class="proj">${projectRow(PROJECTS[0])}</div></div>
     <div class="box2"><div class="slip">${avatar('tom', 'sm')}Build pricing page<small>carried over to <span class="num">Mon 16</span></small></div></div></div></div></div>`;
@@ -540,7 +574,7 @@ const reviewTab = () => `<div class="main" style="height:100%">${mini('Review', 
     ${queueItem('priya', 'Pricing page copy', '<span class="pill review">Needs review</span>', 'Tue 10')}
   </div></div>`;
 const weeklyTab = () => `<div class="main" style="height:100%">${mini('Week of 9 December', 'Weekly summary')}
-  <div class="wk tab"><div class="colw">${totals}<div class="box2"><h4>By project</h4><div class="proj stacked">${PROJECTS.map(projectRow).join('')}</div></div></div>
+  <div class="wk tab"><div class="colw">${totals}<div class="box2"><h4>By project</h4><div class="proj">${PROJECTS.map(projectRow).join('')}</div></div></div>
   <div class="colw"><div class="box2 narrow"><h4>Carried over</h4>
     <div class="stack-slip"><b>Build pricing page</b><small>new date <span class="num">Mon 16</span></small></div>
     <div class="stack-slip"><b>Set up analytics</b><small>no new date, waits on Maya</small></div></div></div></div></div>`;
@@ -558,6 +592,9 @@ const SCREENS: Record<string, { width: number; height: number; out: [number, num
   'taskline-timeline-focus': { width: 420, height: 280, out: [1920, 1280], draw: timelineFocus },
   'taskline-review-focus': { width: 420, height: 280, out: [1920, 1280], draw: reviewFocus },
   'taskline-weekly-focus': { width: 420, height: 280, out: [1920, 1280], draw: weeklyFocus },
+  'taskline-sprint-focus': { width: 420, height: 280, out: [1920, 1280], draw: sprintFocus },
+  'taskline-review-phone': { width: 332, height: 400, out: [1328, 1600], draw: reviewPhone },
+  'taskline-import': { width: 480, height: 300, out: [2048, 1280], draw: importOne },
   'taskline-board-tab': { width: 600, height: 375, out: [2048, 1280], draw: boardTab },
   'taskline-timeline-tab': { width: 600, height: 375, out: [2048, 1280], draw: timelineTab },
   'taskline-review-tab': { width: 600, height: 375, out: [2048, 1280], draw: reviewTab },

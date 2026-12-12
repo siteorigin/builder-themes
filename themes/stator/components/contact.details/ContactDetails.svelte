@@ -279,6 +279,7 @@
 		padding-block: var(--so-space-xl);
 	}
 	:where(.contact--layout-directory .contact__method) :global(.contact__value) {
+		justify-self: start;
 		grid-column: 1 / -1;
 		grid-row: 2;
 		font-family: var(--so-text-h1-family);

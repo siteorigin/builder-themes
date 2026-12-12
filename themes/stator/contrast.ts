@@ -49,6 +49,7 @@ export const STATOR_CONTRAST_PAIRS: ContrastPair[] = [
   // The product stage: its text and labels, its button at rest and on hover, and the pending state in a command's output.
   { id: 'stage-text', use: 'Text on the product stage', fg: 'color.on-stage', bg: 'color.stage', state: 'rest', group: 'stage' },
   { id: 'stage-text-soft', use: 'Supporting text on the product stage', fg: 'color.stage', bg: { mix: ['color.on-stage', 84, 'color.stage'] }, state: 'rest', group: 'stage', fixable: false },
+  { id: 'highlight-text', use: 'Words marked by the highlighter', fg: 'color.text', bg: 'color.highlight', state: 'rest', group: 'highlight', fixable: false },
   { id: 'stage-button', use: 'Button text on the product stage', fg: 'color.on-stage-action', bg: 'color.stage-action', state: 'rest', group: 'stage-button', varyingGround: true },
   { id: 'stage-button-hover', use: 'Button text on the product stage on hover', fg: 'color.on-stage-action', bg: { mix: ['color.stage-action', 88, 'color.stage'] }, state: 'hover', group: 'stage-button', fixable: false, varyingGround: true },
   { id: 'dark-wait', use: 'Pending states in dark sections', fg: 'color.wait-on-inverse', bg: 'color.inverse', state: 'rest', group: 'dark-wait', fixable: false },

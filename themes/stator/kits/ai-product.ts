@@ -180,7 +180,7 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
         }, onStage),
         b.place('demo.example', {
           eyebrow: '',
-          heading: 'A long policy, two sentences',
+          heading: 'A long policy, in brief',
           lead: '',
           exampleLabel: 'Static example',
           provenance: 'Summarising a policy change',

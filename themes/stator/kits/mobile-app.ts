@@ -195,7 +195,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
           contacts: [['General', 'hello@trailnote.example'], ['Support', 'support@trailnote.example']],
           topics: [['Something is not working', 'bug'], ['An idea for the app', 'idea']],
           message: 'What happened, or what would you like it to do?'
-        }, { tone: 'muted', layout: 'centered', title: true })
+        }, { tone: 'stage', layout: 'centered', title: true })
       ])
     ],
     collections: [

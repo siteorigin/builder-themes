@@ -215,7 +215,7 @@
 		}
 	}
 
-	/* Marked: the title runs large across the page with the stage colour drawn behind each of its lines, as a
+	/* Marked: the title runs large across the page with the highlighter drawn behind each of its lines, as a
 	   highlighter would leave it. The title is inline, so the mark follows the words and not their box. */
 	.intro:where(.intro--layout-marked) {
 		border-block-end: 0;
@@ -233,7 +233,7 @@
 		display: inline;
 		padding-inline: 0.06em;
 		margin-inline-start: -0.06em;
-		background-image: linear-gradient(transparent 46%, var(--so-color-stage, var(--so-color-brand)) 46% 88%, transparent 88%);
+		background-image: linear-gradient(transparent 46%, var(--so-color-highlight, var(--so-color-surface-alt)) 46% 88%, transparent 88%);
 		-webkit-box-decoration-break: clone;
 		box-decoration-break: clone;
 		font-size: var(--so-text-display-size);

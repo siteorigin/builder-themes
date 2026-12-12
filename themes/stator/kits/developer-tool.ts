@@ -64,7 +64,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
         b.place('hero.install', {
           eyebrow: 'A command line tool for git',
           heading: 'Know which branches are safe to delete',
-          lead: 'See each branch’s distance from main and its checks, then delete the merged ones safely.',
+          lead: 'See each branch’s distance from main and its state, then delete the merged ones safely.',
           commands: COMMANDS,
           copyLabel: 'Copy',
           copiedLabel: 'Copied',
@@ -91,13 +91,13 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
           moreLabel: '',
           moreLink: NO_LINK,
           note: `Then run ${TIDY.command} to delete them.`
-        }, { variant: { format: 'code', layout: 'stacked' } }),
+        }, { variant: { format: 'code' } }),
         b.place('features.grid', {
           eyebrow: 'What it does',
           heading: 'Four commands, one settings file',
           lead: 'Read the output, pipe it or check it in a script.',
           items: [
-            { icon: 'list', image: { assetId: null, alt: '' }, title: 'status', description: 'Each branch other than main, with its distance from it and whether its checks pass.', linkLabel: '', link: NO_LINK },
+            { icon: 'list', image: { assetId: null, alt: '' }, title: 'status', description: 'Each branch other than main, with its distance from it and whether it is open, merged or protected.', linkLabel: '', link: NO_LINK },
             { icon: 'route', image: { assetId: null, alt: '' }, title: 'graph', description: 'Commits and where branches meet, drawn in characters.', linkLabel: '', link: NO_LINK },
             { icon: 'check', image: { assetId: null, alt: '' }, title: 'tidy', description: 'Deletes merged branches you have not protected. A dry run shows what it would remove first.', linkLabel: '', link: NO_LINK },
             { icon: 'settings', image: { assetId: null, alt: '' }, title: 'config', description: 'Shows the settings in .branchkit.toml: the main branch and the branches never to delete.', linkLabel: '', link: NO_LINK }
@@ -128,7 +128,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
           headingLevel: 'h1',
           lead: 'Read the output, pipe it or check it in a script. The output here is a sample.',
           items: [
-            { eyebrow: STATUS.command, title: 'Each branch at a glance', text: 'A verdict, then one row for each branch other than main: commits main lacks (ahead), commits it lacks (behind) and its checks. 0 ahead means merged.', code: session(STATUS.command, statusText(false)), image: { assetId: null, alt: '' }, side: 'end', linkLabel: 'Read the guides', link: pageLink('docs') },
+            { eyebrow: STATUS.command, title: 'Each branch at a glance', text: 'A verdict, then one row for each branch other than main: commits main lacks (ahead), commits it lacks (behind) and its state. 0 ahead means merged.', code: session(STATUS.command, statusText(false)), image: { assetId: null, alt: '' }, side: 'end', linkLabel: 'Read the guides', link: pageLink('docs') },
             { eyebrow: GRAPH.command, title: 'See how branches meet', text: 'Commits and branch names, readable in a terminal or a log file. A long run of commits folds into one line.', code: session(GRAPH.command, graphText()), image: { assetId: null, alt: '' }, side: 'start', linkLabel: '', link: NO_LINK },
             { eyebrow: TIDY.command, title: 'Delete what is merged, nothing else', text: 'A dry run names each branch tidy would delete, and each protected branch it keeps. Run it again without the flag to delete them. A branch with commits main lacks is never touched.', code: [session(DRY_RUN.command, dryRunText()), session(TIDY.command, tidyText())].join('\n\n'), image: { assetId: null, alt: '' }, side: 'end', linkLabel: '', link: NO_LINK },
             { eyebrow: 'branchkit config', title: 'One settings file', text: 'Name your main branch and the branches tidy must never delete in .branchkit.toml. Config prints the settings in effect and where they came from.', code: [`# .branchkit.toml\n${CONFIG}`, session('branchkit config', configText())].join('\n\n'), image: { assetId: null, alt: '' }, side: 'start', linkLabel: 'Read the guides', link: pageLink('docs') }
@@ -154,8 +154,8 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
             ],
             secondary: [
                 b.el('steps', 'ol', { name: 'Steps', styles: { base: { layout: 'stack', gap: tok('space.3xl') } } }, [
-                  gettingStartedStep(b, 1, 'Install it', 'Pick your package manager. These are example commands for a sample tool: on your own site, put your tool’s here.', ...COMMANDS.map((c) => b.place('code.block', { title: c.label, language: '', code: c.command, showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: true, caption: '' }))),
-                  gettingStartedStep(b, 2, 'See your branches', 'Run status in any repository. Each row is a branch, with how far it is ahead of and behind main, and its checks. A branch 0 ahead is merged.',
+                  gettingStartedStep(b, 1, 'Install it', 'Pick your package manager. Each installs the same command, branchkit.', ...COMMANDS.map((c) => b.place('code.block', { title: c.label, language: '', code: c.command, showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: true, caption: '' }))),
+                  gettingStartedStep(b, 2, 'See your branches', 'Run status in any repository. Each row is a branch, with how far it is ahead of and behind main, and its state. A branch 0 ahead is merged.',
                     b.place('code.block', { title: 'Terminal', language: 'bash', code: ['cd my-app', STATUS.command].join('\n'), output: statusText(false).join('\n'), showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: 'A sample. fix/login-typo and chore/bump-deps are merged; release/2.4 is merged but protected.' })),
                   gettingStartedStep(b, 3, 'Preview, then tidy', 'A dry run names what tidy would delete and changes nothing. Read it, then tidy for real. Protected branches are never touched.',
                     b.place('code.block', { title: 'Preview', language: 'bash', code: DRY_RUN.command, output: dryRunText().join('\n'), showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: '' }),
@@ -226,7 +226,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
         // Lists show the newest first, so the dates set the reading order: the two basics, then automation.
         entries: [
           { title: 'Protect branches from tidy', terms: { categories: ['basics'] }, publishedAt: '2026-03-13', draft: false, excerpt: 'Name the branches that must never be deleted, with patterns.', values: { requires: 'Version 0.3.0 or newer' }, body: ['Some branches should outlive every tidy: main, release branches, long-running work.', '## Name them', 'List them under `protect` in `.branchkit.toml`. Patterns with `*` match any ending.', '```toml\nprotect = ["main", "release/*"]\n```', '## Check it', 'Run `branchkit tidy --dry-run` (version 0.3.0 or newer). A protected branch is listed as kept, never as deleted:', '```text\n' + dryRunText().join('\n') + '\n```'].join('\n\n') },
-          { title: 'Read the status table', terms: { categories: ['basics'] }, publishedAt: '2026-03-12', draft: false, excerpt: 'What ahead, behind and checks mean, and what to do with each.', values: { requires: 'Version 0.3.0 or newer' }, body: ['`branchkit status` prints a one-line verdict, then one row for each branch other than main, newest first.', '```text\n' + statusText(false).join('\n') + '\n```', '## Ahead and behind', 'Ahead is how many commits the branch has that the main branch does not. Behind is the reverse.', 'A branch that is 0 ahead has nothing the main branch lacks: `fix/login-typo` and `chore/bump-deps` above are merged, and `tidy` will delete them. `release/2.4` is merged too, but `protect` names it, so `tidy` keeps it.', '## Checks', 'Passing, pending or failing, as reported for the branch’s latest commit.', 'A branch that is ahead with failing checks, like `feat/csv-export`, needs work before it is merged. Tidy leaves it alone.'].join('\n\n') },
+          { title: 'Read the status table', terms: { categories: ['basics'] }, publishedAt: '2026-03-12', draft: false, excerpt: 'What ahead, behind and state mean, and what to do with each.', values: { requires: 'Version 0.3.0 or newer' }, body: ['`branchkit status` prints a one-line verdict, then one row for each branch other than main, newest first.', '```text\n' + statusText(false).join('\n') + '\n```', '## Ahead and behind', 'Ahead is how many commits the branch has that the main branch does not. Behind is the reverse.', 'A branch that is 0 ahead has nothing the main branch lacks: `fix/login-typo` and `chore/bump-deps` above are merged, and `tidy` will delete them. `release/2.4` is merged too, but `protect` names it, so `tidy` keeps it.', '## State', 'Merged, protected, or while a branch is open, its checks: passing, pending or failing, as reported for its latest commit.', 'A branch that is ahead with failing checks, like `feat/csv-export`, needs work before it is merged. Tidy leaves it alone.'].join('\n\n') },
           { title: 'Run it in continuous integration', terms: { categories: ['automation'] }, publishedAt: '2026-03-11', draft: false, excerpt: 'Fail a build when branches go stale, using the exit code.', values: { requires: 'Version 0.3.0 or newer' }, body: ['In a pipeline, use the exit code rather than the table.', '## The command', '```bash\nbranchkit status --stale 30 --exit-code\n```', '## What it does', 'Exits with a non-zero code when a branch has had no commit for more than 30 days, so the build fails and names it. These flags are examples: use the options your own tool has.'].join('\n\n') }
         ]
       },

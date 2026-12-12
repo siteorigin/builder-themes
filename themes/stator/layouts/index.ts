@@ -6,9 +6,12 @@
  * The first six keep their IDs: the Builder's Add page, its assistant and the posts importer ask for them by name.
  */
 import type { PageLayout } from '@catalogue/content';
+import { tok } from '@catalogue/dsl';
 import { pageLayout, pageLink, sampleImage } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
+import { paragraphs } from '../rich';
+import { inSection } from '../kits/shared';
 
 /** A page's own title over its introduction, with nothing else said yet. */
 const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
@@ -20,7 +23,34 @@ const dark = { variant: { tone: 'inverse' } };
 const plans = (componentId: 'pricing.plans' | 'pricing.toggle') => ({ plans: defaultItems(componentId, 'plans', () => ({ actionLink: pageLink('contact') })) });
 
 /** What the install hero's own example command (`example-cli`, as its defaults and the code block's) prints. */
-const INSTALL_OUTPUT = ['$ example-cli list --assigned-to me', 'id  task                          due', '12  Review the launch checklist   Fri', '14  Update the pricing page       Mon', '15  Answer the support queue     Tue', '', '3 tasks assigned to you'].join('\n');
+const INSTALL_OUTPUT = ['$ example-cli list --assigned-to me', 'id  task                          due', '12  Review the launch checklist   Fri', '14  Update the pricing page       Mon', '15  Answer the support queue      Tue', '', '3 tasks assigned to you'].join('\n');
+
+/** The documentation page's example: three commands and what the last one prints, which its steps then explain. */
+const DOCS_CODE = ['example-cli init my-team', 'example-cli add "Fix nav" --due fri', 'example-cli list --assigned-to me'].join('\n');
+const DOCS_OUTPUT = ['id  task      due', '1   Fix nav   Fri', '', '1 task assigned to you'].join('\n');
+
+/** The sample product's screens for a layout's rows, tabs and steps, so a page made from it opens complete. */
+const ROW_SCREENS = [['taskline-task', 'taskline-board-focus'], ['taskline-review-focus', 'taskline-review-phone'], ['taskline-weekly-focus', 'taskline-weekly-focus']] as const;
+const rows = () => ({ items: defaultItems('features.alternating', 'items', (_item, i) => ({ image: sampleImage(ROW_SCREENS[i % 3][0]), ...(ROW_SCREENS[i % 3][1] ? { imagePhone: sampleImage(ROW_SCREENS[i % 3][1]) } : {}) })) });
+const PHONE_SCREENS = ['trailnote-walks', 'trailnote-offline', 'trailnote-share'];
+const phoneRows = () => ({
+  items: [
+    { eyebrow: 'Walks', title: 'Keep every walk and its notes together', text: 'Each walk holds its route, its photographs and what you wrote on the way.' },
+    { eyebrow: 'Offline', title: 'Open a saved area without a signal', text: 'Save the map before you leave, over Wi-Fi, and it opens anywhere.' },
+    { eyebrow: 'Sharing', title: 'Send a walk as a link or a file', text: 'Choose a link, a PDF or a route file for another map app.' }
+  ].map((item, i) => ({ ...item, image: sampleImage(PHONE_SCREENS[i]), imagePhone: { assetId: null, alt: '' }, code: '', side: 'end', phoneCrop: 'start', linkLabel: '', link: { type: 'none', target: '' } }))
+});
+const TAB_SCREENS = [['taskline-board-tab', 'taskline-board-focus'], ['taskline-review-tab', 'taskline-review-phone'], ['taskline-timeline-tab', 'taskline-timeline-phone'], ['taskline-weekly-tab', 'taskline-weekly-focus']] as const;
+const tabs = () => ({ tabs: defaultItems('tabs.showcase', 'tabs', (_item, i) => ({ ...(i === 3 ? { label: 'Summary', summary: 'How the week went', icon: 'chart-bar', heading: 'The week, counted for you', copy: paragraphs('Finished, under way and blocked, by project, and what carries over to next week.') } : {}), image: sampleImage(TAB_SCREENS[i % 4][0]), ...(TAB_SCREENS[i % 4][1] ? { imagePhone: sampleImage(TAB_SCREENS[i % 4][1]) } : {}) })) });
+const STEP_SCREENS = ['taskline-task', 'taskline-timeline', 'taskline-review', 'taskline-weekly'];
+const steps = () => ({ steps: defaultItems('content.steps-media', 'steps', (_item, i) => ({ ...(i === 3 ? { title: 'Read the week', description: 'The weekly summary counts what finished and names what carries over, so the next plan starts from it.' } : {}), image: sampleImage(STEP_SCREENS[i % 4]) })) });
+
+const NO_LINK = { type: 'none', target: '' };
+/** The app stores, at example addresses until the owner sets their own. */
+const STORES = [
+  { platform: 'ios', label: 'Download for iPhone', link: { type: 'url', target: 'https://example.com/trailnote/ios' } },
+  { platform: 'android', label: 'Download for Android', link: { type: 'url', target: 'https://example.com/trailnote/android' } }
+];
 
 const ctaLinks = { primaryLabel: 'Talk to us', primaryLink: pageLink('contact'), secondaryLabel: 'See pricing', secondaryLink: pageLink('pricing') };
 
@@ -52,53 +82,67 @@ export const STATOR_LAYOUTS: PageLayout[] = [
 
   // Home pages, one for each kind of product.
   pageLayout({ id: 'home-product', name: 'Home: software product', description: 'A hero over the product, features in alternating rows, a tour in tabs, how a week runs, plans with a monthly and yearly switch and a call to action.', category: 'home', tags: ['home', 'saas', 'software', 'app', 'product'] }, (b) => [
-    b.place('hero.screenshot', { primaryLabel: 'See pricing', primaryLink: pageLink('pricing'), secondaryLabel: 'See features', secondaryLink: pageLink('features'), image: sampleImage('taskline-hero'), frameTitle: '' }),
-    b.place('features.alternating'),
-    b.place('tabs.showcase', {}, muted),
+    b.place('hero.screenshot', { primaryLabel: 'See pricing', primaryLink: pageLink('pricing'), secondaryLabel: 'See features', secondaryLink: pageLink('features'), image: sampleImage('taskline-hero'), imagePhone: sampleImage('taskline-hero-phone'), frameTitle: '' }),
+    b.place('features.alternating', rows()),
+    b.place('tabs.showcase', tabs(), muted),
     b.place('pricing.toggle', plans('pricing.toggle')),
     b.place('cta.banner', ctaLinks, dark)
   ]),
   pageLayout({ id: 'home-install', name: 'Home: developer tool', description: 'An install command hero beside what the tool prints, what the tool does, a worked example, how to start and a call to action.', category: 'home', tags: ['home', 'developer', 'cli', 'open source', 'tool'] }, (b) => [
-    b.place('hero.install', { note: 'Example commands: replace them with your tool’s own, and say what it needs.', frameTitle: 'Sample output · ~/website', output: INSTALL_OUTPUT }),
+    b.place('hero.install', { note: 'Example commands, for macOS, Linux and Windows.', frameTitle: 'Sample output · ~/website', output: INSTALL_OUTPUT }),
     b.place('features.grid', {}, muted),
-    b.place('demo.example'),
+    b.place('demo.example', { heading: 'Add a task, get its number', lead: 'One worked example, so you can see what a command prints before you install anything.', provenance: 'Written by hand to show the format. Not a live run.', inputLabel: 'Command', input: 'example-cli add "Check links" --due fri', output: paragraphs('Added task 16: Check links', 'Due Fri, assigned to you') }, { variant: { format: 'code' } }),
     b.place('content.steps', {}, muted),
     b.place('cta.banner', ctaLinks, dark)
   ]),
   pageLayout({ id: 'home-app', name: 'Home: mobile app', description: 'A hero with two phone screens and the stores it is on, a walkthrough of what it does, the facts a buyer checks, questions and a call to action.', category: 'home', tags: ['home', 'mobile', 'app', 'ios', 'android'] }, (b) => [
-    b.place('hero.device', { image: sampleImage('trailnote-map'), imageSecondary: sampleImage('trailnote-note') }),
-    b.place('features.alternating', {}, muted),
-    b.place('block.facts', { heading: 'What you need' }, { variant: { layout: 'grid' } }),
-    b.place('faq.list'),
-    b.place('cta.banner', ctaLinks, dark)
+    b.place('hero.device', { eyebrow: 'A notes app for walks', heading: 'Pin a note where you found it', lead: 'Write a note, add a photo and drop it on the map. It keeps your walks, with their notes, on your phone.', stores: STORES, storesNote: 'Needs iOS 16 or Android 10.', image: sampleImage('trailnote-map'), imageSecondary: sampleImage('trailnote-note') }),
+    b.place('features.alternating', { eyebrow: 'What it does', heading: 'From the first step to the way home', lead: '', ...phoneRows() }, { variant: { tone: 'muted', shape: 'phone' } }),
+    inSection(b, [b.place('block.facts', { heading: 'What you need', items: [
+      { label: 'Works on', value: 'iPhone and Android phones', link: NO_LINK },
+      { label: 'Needs', value: 'iOS 16 or Android 10, or newer', link: NO_LINK },
+      { label: 'Offline', value: 'Saved map areas and all your notes', link: NO_LINK },
+      { label: 'Account', value: 'Not needed to write notes', link: NO_LINK }
+    ] }, { variant: { layout: 'grid' } })]),
+    b.place('faq.list', { eyebrow: '', heading: 'Before you download', lead: '', items: [
+      { question: 'Does it work without a signal?', answer: paragraphs('Yes. Save the area before you leave, and the map and your notes open anywhere.') },
+      { question: 'Where are my notes kept?', answer: paragraphs('On your phone, and in its own backup if you have backups on.') },
+      { question: 'Can I share a walk?', answer: paragraphs('Yes, as a link, a PDF or a route file for another map app.') }
+    ] }, muted),
+    b.place('layout.section', {}, { variant: { tone: 'stage' }, slots: { content: [
+      b.text('download-heading', 'h2', 'Take it on your next walk', { name: 'Heading', styles: { textStyle: tok('text.h1'), marginBlockEnd: tok('space.lg') } }),
+      b.place('block.stores', { stores: STORES, note: 'Needs iOS 16 or Android 10.' }, { variant: { tone: 'stage' } })
+    ] } })
   ]),
-  pageLayout({ id: 'features', name: 'Features', description: 'An introduction, the features in alternating rows with a picture each, a grid of the smaller ones and a call to action.', category: 'services', tags: ['features', 'capabilities', 'product tour', 'what it does'] }, (b) => [
-    intro(b),
-    b.place('features.alternating', { eyebrow: '' }),
+  pageLayout({ id: 'features', name: 'Features', description: 'The features in alternating rows with a picture each, under the page title, a grid of the smaller ones and a call to action.', category: 'services', tags: ['features', 'capabilities', 'product tour', 'what it does'] }, (b) => [
+    b.place('features.alternating', { eyebrow: '', heading: '{pageTitle}', headingLevel: 'h1', ...rows() }),
     b.place('features.grid', {}, muted),
     b.place('cta.banner', ctaLinks, dark)
   ]),
-  pageLayout({ id: 'how-it-works', name: 'How it works', description: 'An introduction, the steps with a screen for each, the questions people ask and a call to action.', category: 'services', tags: ['how it works', 'process', 'steps', 'getting started'] }, (b) => [
-    intro(b),
-    b.place('content.steps-media'),
+  pageLayout({ id: 'how-it-works', name: 'How it works', description: 'The page title and the steps, with a screen for each on the stage, the questions people ask and a call to action.', category: 'services', tags: ['how it works', 'process', 'steps', 'getting started'] }, (b) => [
+    b.place('content.steps-media', { eyebrow: '', heading: '{pageTitle}', headingLevel: 'h1', ...steps() }, { variant: { layout: 'stage' } }),
     b.place('faq.list', {}, muted),
     b.place('cta.banner', ctaLinks, dark)
   ]),
-  pageLayout({ id: 'changelog', name: 'Changelog', description: 'An introduction, the latest release in full, and every release after it in a dated list.', category: 'blog', tags: ['changelog', 'releases', 'release notes', 'updates', 'versions'] }, (b) => [
-    intro(b, { eyebrow: 'Changelog' }),
-    b.place('blog.featured', { heading: 'Latest release' }),
-    b.place('blog.posts', { heading: 'All releases', count: 12 }, { variant: { layout: 'text' } })
+  pageLayout({ id: 'changelog', name: 'Changelog', description: 'The latest release large on the stage, under the page title, and every release before it in a dated list.', category: 'blog', tags: ['changelog', 'releases', 'release notes', 'updates', 'versions'] }, (b) => [
+    b.place('blog.featured', { eyebrow: '', heading: '{pageTitle}', headingLevel: 'h1' }, { variant: { tone: 'stage' } }),
+    b.place('blog.posts', { heading: 'Earlier releases', count: 12, skipNewest: true }, { variant: { layout: 'text' } })
   ]),
-  pageLayout({ id: 'documentation', name: 'Documentation overview', description: 'An introduction, a command to start with, and the guides and references to choose from as a list of pages.', category: 'other', tags: ['documentation', 'docs', 'guides', 'api reference', 'developer'] }, (b) => [
+  pageLayout({ id: 'documentation', name: 'Documentation overview', description: 'An introduction, a command to start with, what each command does, and where to ask.', category: 'other', tags: ['documentation', 'docs', 'guides', 'api reference', 'developer'] }, (b) => [
     intro(b, { eyebrow: 'Documentation' }),
-    b.place('code.block'),
-    b.place('content.pages', {}, muted)
+    inSection(b, [b.place('code.block', { code: DOCS_CODE, output: DOCS_OUTPUT })]),
+    b.place('content.steps', { eyebrow: '', heading: 'What the three commands do', lead: '', steps: [
+      { icon: 'users', label: '', title: 'Create a team', description: 'Run init with a name. It needs no account and no settings to start.' },
+      { icon: 'plus', label: '', title: 'Add a task', description: 'Put its title in quotes and give it a due date. It gets a number of its own.' },
+      { icon: 'list', label: '', title: 'List your work', description: 'See what is assigned to you and when it is due, as in the output above.' }
+    ] }, muted),
+    b.place('cta.banner', { eyebrow: '', heading: 'Not covered here?', lead: 'Write to us and a person will answer.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' })
   ]),
   pageLayout({ id: 'landing', name: 'Waitlist page', description: 'A focused page for one offer: the product, how it works, a short list of questions and a waitlist signup. No shared menu.', category: 'landing', tags: ['landing', 'waitlist', 'launch', 'signup', 'early access'], showHeader: false }, (b) => [
-    b.place('hero.screenshot', { primaryLabel: 'Join the waitlist', primaryLink: { type: 'anchor', target: 'join' }, secondaryLabel: '' }),
+    b.place('hero.screenshot', { primaryLabel: 'Join the waitlist', primaryLink: { type: 'anchor', target: 'join' }, secondaryLabel: '', image: sampleImage('taskline-hero'), imagePhone: sampleImage('taskline-hero-phone'), frameTitle: '' }),
     b.place('content.steps', {}, muted),
     b.place('faq.list'),
-    b.place('block.signup', { endpoint: '', accessKey: '' }, { anchor: 'join', variant: { tone: 'inverse' } })
+    b.place('layout.section', {}, { anchor: 'join', variant: { tone: 'default', spacing: 'compact' }, slots: { content: [b.place('block.signup', { eyebrow: 'Waitlist', heading: 'Hear when it opens', lead: 'One email on the day you can start.', endpoint: '', accessKey: '' }, { variant: { tone: 'inverse' } })] } })
   ]),
   pageLayout({ id: 'legal', name: 'Policy', description: 'A plain page for a privacy policy, terms or another policy: the title and the text in one reading column.', category: 'legal', tags: ['privacy', 'terms', 'policy', 'legal', 'cookies'] }, (b) => [
     intro(b),
@@ -106,14 +150,14 @@ export const STATOR_LAYOUTS: PageLayout[] = [
       eyebrow: '',
       heading: '',
       body: [
-        '## Who we are',
-        'Say who runs this website and how to reach you about this policy.',
-        '## What we collect',
-        'List what the site collects (messages sent through its forms, for example) and why.',
-        '## How long we keep it',
-        'Say how long you keep each kind of information, and how someone can ask you to remove theirs.'
-      ].join('\n\n')
-    }, { variant: { layout: 'stacked' } })
+        { type: 'h3', spans: [{ text: 'Who we are' }] },
+        { type: 'p', spans: [{ text: 'We run this website and the product it describes. Write to the address on our contact page with any question about this policy.' }] },
+        { type: 'h3', spans: [{ text: 'What we collect' }] },
+        { type: 'p', spans: [{ text: 'The name, email address and message you send through a form, so that we can answer you. If you join a mailing list, the address you give us, until you leave it.' }] },
+        { type: 'h3', spans: [{ text: 'How long we keep it' }] },
+        { type: 'p', spans: [{ text: 'We keep messages for as long as it takes to deal with them. Ask us at any time for a copy of what we hold about you, or to remove it.' }] }
+      ]
+    }, { variant: { layout: 'stacked' }, overrides: { body: { base: { maxWidth: tok('container.reading') } } } })
   ]),
   pageLayout({ id: 'blog', name: 'Blog', description: "An introduction, then the latest posts in a grid: the site's news or journal page.", category: 'blog', tags: ['blog', 'news', 'journal', 'posts', 'articles'] }, (b) => [
     intro(b),

@@ -31,6 +31,7 @@ export const STATOR_TOKENS: TokenDef[] = [
   { id: 'color.stage-line', label: 'Rings on the product stage', group: 'color', value: '#3159d8', description: 'The fine rings drawn on the stage. Give it the stage’s own colour to leave them out.' },
   { id: 'color.stage-soft', label: 'Soft product stage', group: 'color', value: '#c7d7ff', description: 'The quieter field behind the product in feature rows.' },
   { id: 'color.stage-soft-line', label: 'Rings on the soft stage', group: 'color', value: '#b5c9fb' },
+  { id: 'color.highlight', label: 'Highlighter', group: 'color', value: '#b9ccff', description: 'Drawn behind words to mark them: a marked title, or a line to check in an example.' },
   { id: 'color.frame-edge', label: 'Product frame edge', group: 'color', value: '#b9c9ee' },
   { id: 'color.wait-on-inverse', label: 'Waiting on dark sections', group: 'color', value: '#ffcf7d', description: 'Pending states in a command’s output.' },
   // The secondary (outlined) button: its text follows the text around it, and its edge is a softer shade of that text,

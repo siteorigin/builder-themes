@@ -82,7 +82,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           items: [
             { eyebrow: 'Timeline', title: 'See the whole plan on one line', text: 'Tasks sit on a timeline with their dependencies. Move one, and everything that waits on it moves too.', image: sampleImage('taskline-timeline'), imagePhone: sampleImage('taskline-timeline-phone'), linkLabel: 'Explore all features', link: pageLink('features') },
             { eyebrow: 'Tasks', title: 'One place for every task', text: 'The owner, the date, the checklist, the files and the discussion live in one panel, not across five tools.', image: sampleImage('taskline-task'), linkLabel: '', link: NO_LINK, side: 'start' },
-            { eyebrow: 'Review', title: 'Ask for a review without a meeting', text: 'Send work to a person, get an approval or a short list of changes back, and see what is still waiting.', image: sampleImage('taskline-review'), linkLabel: '', link: NO_LINK }
+            { eyebrow: 'Review', title: 'Ask for a review without a meeting', text: 'Send work to a person, get an approval or a short list of changes back, and see what is still waiting.', image: sampleImage('taskline-review'), imagePhone: sampleImage('taskline-review-phone'), linkLabel: '', link: NO_LINK }
           ]
         }),
         b.place('content.steps', {
@@ -135,10 +135,10 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           headingLevel: 'h1',
           lead: 'Plan, track, review and report in one place. Choose a part to see its screen.',
           tabs: [
-            { label: 'Board', icon: 'layout-grid', heading: 'Where the week lives', copy: paragraphs('Columns for each stage, cards for each task with its owner and date. A blocked card says who it waits on.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-board-tab'), imagePhone: sampleImage('taskline-hero-phone') },
+            { label: 'Board', icon: 'layout-grid', heading: 'Where the week lives', copy: paragraphs('Columns for each stage, cards for each task with its owner and date. A blocked card says who it waits on.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-board-tab'), imagePhone: sampleImage('taskline-board-focus') },
             { label: 'Timeline', icon: 'calendar-days', heading: 'Where the plan lives', copy: paragraphs('Bars for each task across the weeks, with dependencies drawn between them.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-timeline-tab'), imagePhone: sampleImage('taskline-timeline-phone') },
-            { label: 'Review', icon: 'clipboard-check', heading: 'Where work gets approved', copy: paragraphs('Everything waiting on you in one queue, with the note and the decision side by side.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-review-tab') },
-            { label: 'Summary', icon: 'chart-bar', heading: 'Where the week ends', copy: paragraphs('Finished, in progress and blocked, by project, ready to read or email.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-weekly-tab') }
+            { label: 'Review', icon: 'clipboard-check', heading: 'Where work gets approved', copy: paragraphs('Everything waiting on you in one queue, with the note and the decision side by side.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-review-tab'), imagePhone: sampleImage('taskline-review-phone') },
+            { label: 'Summary', icon: 'chart-bar', heading: 'Where the week ends', copy: paragraphs('Finished, in progress and blocked, by project, ready to read or email.'), actionLabel: '', actionLink: NO_LINK, image: sampleImage('taskline-weekly-tab'), imagePhone: sampleImage('taskline-weekly-focus') }
           ]
         }, { variant: { tone: 'stage', layout: 'wide' } }),
         b.place('blog.posts', { collection: FEATURES, heading: 'Each part in detail', eyebrow: '', count: 8, columns: '2', showDate: false, showAuthor: false, showReadMore: true, readMoreLabel: 'Read more' }, { variant: { layout: 'grid' } }),
@@ -194,15 +194,26 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Try one on your own board', lead: 'Start on the free plan and set up a board the same way.', primaryLabel: 'See pricing', primaryLink: pageLink('pricing'), secondaryLabel: '' }, stage)
       ]),
       kitPage({ key: 'faq', title: 'FAQs', route: '/faq/', description: 'Answers about {siteName}: plans, data, imports and support.' }, (b) => [
-        b.place('faq.list', {
+        // The question a team asks before it moves, answered with the import itself; the rest follow.
+        b.place('content.media', {
           eyebrow: 'FAQs',
-          heading: 'Moving your team’s work across',
+          heading: 'Can we bring our spreadsheet?',
           headingLevel: 'h1',
-          lead: 'What it costs, what you can bring with you and where it is kept.',
+          body: ['Yes. Save it as a CSV file and import it: each row becomes a card, with its owner and date already set.'],
+          points: [{ text: 'A title, an owner, a due date and a status for each task' }, { text: 'Any project exports as a CSV file again, at any time' }],
+          image: sampleImage('taskline-import'),
+          actionLabel: '',
+          actionLink: NO_LINK,
+          linkLabel: '',
+          link: NO_LINK
+        }, { variant: { layout: 'media-end', tone: 'stage' } }),
+        b.place('faq.list', {
+          eyebrow: '',
+          heading: 'Before your team moves',
+          lead: 'What it costs, who can see it and where it is kept.',
           items: [
             { question: 'Is there a free plan?', answer: paragraphs('Yes. Starter is free for up to five members and has no time limit.') },
             { question: 'How does the 14-day trial work?', answer: paragraphs('You start on the Team plan with everything it includes. At the end you choose a plan or drop back to Starter. We ask for no payment details to start.') },
-            { question: 'Can I import from a spreadsheet?', answer: paragraphs('Yes. Import a CSV file with a title, an owner, a due date and a status for each task.') },
             { question: 'Can people outside the team see a project?', answer: paragraphs('On the Team and Business plans, you can invite guests to a project. They see only what you share with them.') },
             { question: 'Where is my data kept?', answer: paragraphs('In data centres in the EU. Export any project as a CSV file at any time; deleting your workspace deletes its data within 30 days. These are sample terms.') },
             { question: 'How do I reach support?', answer: linked('Starter has the help centre, Team has email support and Business has priority email. Write to us from the ', { text: 'contact page', link: pageLink('contact') }, '.') }
@@ -305,10 +316,9 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
             terms: { categories: ['product'] },
             publishedAt: '2026-01-13',
             draft: false,
-            excerpt: 'Plan on Monday, move cards each day, read the summary on Friday and carry over what slipped.',
-            // The Friday summary, with its carried-over tasks: every board picture shows the relaunch project.
-            featuredImage: sampleRef('taskline-weekly-focus'),
-            body: ['This is a written example of one way to set up the product, not a report on a real team.', '## Monday', 'Pull the sprint’s tasks onto the board with an owner and a date each.', '## Each day', 'Move cards as they change. When a task is blocked, name who it waits on, and it lands on their list.', '## Friday', 'Read the weekly summary together and move unfinished tasks to next week.'].join('\n\n')
+            excerpt: 'Plan on the first Monday, hand over what is open on Friday, then finish and review in week two.',
+            featuredImage: sampleRef('taskline-sprint-focus'),
+            body: ['This is a written example of one way to set up the product, not a report on a real team.', '## Week one: plan and build', 'Pull the sprint’s tasks onto the board with an owner and a date each. Move cards as they change. When a task is blocked, name who it waits on, and it lands on their list.', '## Friday: the handover', 'Read the weekly summary together. What is still open runs into week two with a new date, and a blocked task gets a day to be settled by.', '## Week two: finish and review', 'Start nothing new. Send each finished task for review, close the sprint on Friday and leave what did not make it in Backlog.'].join('\n\n')
           }
         ]
       }

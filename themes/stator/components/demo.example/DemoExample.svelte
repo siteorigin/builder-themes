@@ -442,7 +442,7 @@
 	.example__mark {
 		padding: 0.08em 0.2em;
 		margin-inline-start: -0.2em;
-		background-color: var(--so-color-stage-soft, var(--so-color-surface-alt));
+		background-color: var(--so-color-highlight, var(--so-color-surface-alt));
 		color: inherit;
 		-webkit-box-decoration-break: clone;
 		box-decoration-break: clone;
@@ -478,7 +478,7 @@
 	:where(.example__body--checked .example__output) :global(strong) {
 		padding: 0.05em 0.15em;
 		font-weight: inherit;
-		background-color: var(--so-color-stage-soft, var(--so-color-surface-alt));
+		background-color: var(--so-color-highlight, var(--so-color-surface-alt));
 		-webkit-box-decoration-break: clone;
 		box-decoration-break: clone;
 	}

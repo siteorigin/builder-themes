@@ -494,6 +494,8 @@ h1, h2 { font-feature-settings: normal; }
 .so-rich code { font-family: var(--so-font-mono); font-size: 0.9em; padding: 0.1em 0.35em; border-radius: var(--so-radius-sm); background: color-mix(in srgb, currentColor 8%, transparent); overflow-wrap: anywhere; font-variant-ligatures: none; }
 .so-rich pre { font-family: var(--so-font-mono); font-size: 0.875rem; line-height: 1.55; overflow-x: auto; padding: var(--so-space-md); border: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 16%, transparent); border-radius: var(--so-radius-lg); background: var(--so-color-inverse); color: var(--so-color-on-inverse); font-variant-ligatures: none; }
 .so-rich pre code { padding: 0; background: none; font-size: inherit; }
+/* A small phone: a terminal table's 36 columns fit inside the block. */
+@media (max-width: 479.98px) { .so-rich pre { padding-inline: var(--so-space-sm); font-size: 0.8125rem; letter-spacing: normal; } }
 /* Headings inside running text (a guide, a release note, a text section) are one step below the page's own h2. */
 .so-rich h2, html .so-rich.so-article-body h2 { font-family: var(--so-text-h2-family); font-weight: var(--so-text-h2-weight); font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem); line-height: 1.2; letter-spacing: -0.025em; }
 `;

@@ -138,7 +138,8 @@ body { font: 500 14px/1.45 Inter, sans-serif; color: var(--ink); background: var
 .sheet .why { display: flex; align-items: center; gap: 10px; margin-top: 22px; font-size: 24px; letter-spacing: -.01em; white-space: pre-wrap; }
 .sheet .why .i { width: 26px; height: 26px; }
 .sheet.small { padding: 22px 20px 0; }
-.sheet.small h1 { font-size: 21px; }
+.sheet.small ul { margin: 0; padding: 0; list-style: none; font-size: 16px; line-height: 1.45; }
+.sheet.small .out { margin-top: 14px; padding-top: 14px; border-top: 1px solid #d9d7cc; }
 .sheet.small section p { font-size: 16px; line-height: 1.45; }
 .sheet.small .ask { margin-top: 18px; font-size: 41px; line-height: 1.14; white-space: normal; }
 .sheet.small .hl { padding: 0 8px 2px; margin-inline-start: -8px; }
@@ -235,9 +236,10 @@ const sheet = () => {
 const sheetPhone = () => {
   const d = DOCS.followup;
   return `<div class="app sheet small">
-    <section><span class="label">The draft<i>Sample</i></span><h1>${d.title}</h1><p>${d.draft[0].p}</p></section>
+    <section><span class="label">The brief</span><ul>${d.points.map((p) => `<li>${p}</li>`).join('')}</ul></section>
+    <section class="out"><span class="label">The draft<i>Sample</i></span><p>${d.draft.filter((x) => x.p !== ADDED).map((x) => x.p).join(' ').replace('Thanks for Tuesday. ', '')}</p></section>
     <p class="ask"><span class="hl">${ADDED}</span></p>
-    <p class="why">${icon('flag')}<span><b>Not in the brief.</b> Keep it, or take it out.</span></p>
+    <p class="why">${icon('flag')}<span><b>Not in the brief.</b> Keep it or cut it.</span></p>
   </div>`;
 };
 
@@ -299,7 +301,7 @@ const single = (d: Doc) => () => {
 /** Each picture: its CSS canvas and the size it is saved at (16:10 for the workspace views, 3:2 for the documents). */
 const SCREENS: Record<string, { width: number; height: number; out: [number, number]; draw: () => string }> = {
   'draftwise-hero': { width: 1136, height: 504, out: [2272, 1008], draw: sheet },
-  'draftwise-hero-phone': { width: 332, height: 364, out: [1328, 1456], draw: sheetPhone },
+  'draftwise-hero-phone': { width: 332, height: 392, out: [1328, 1568], draw: sheetPhone },
   'draftwise-brief': { width: 640, height: 400, out: [2048, 1280], draw: brief },
   'draftwise-draft': { width: 640, height: 400, out: [2048, 1280], draw: draft },
   'draftwise-review': { width: 640, height: 400, out: [2048, 1280], draw: review },

@@ -40,14 +40,17 @@ export const CONFIG = ['main = "main"', 'protect = ["main", "release/*"]', '', '
 
 const NAME = 16;
 
-/** One line of the status table, 36 columns, so a phone shows it whole: the branch, then ahead, behind and checks right under their headings. */
-const row = (name: string, ahead: string, behind: string, checks: string) => `${name.padEnd(NAME)}${ahead.padStart(5)}${behind.padStart(7)} ${checks}`;
+/** One line of the status table, 38 columns at most, so a phone shows it whole: the branch, then ahead, behind and its state right under their headings. */
+const row = (name: string, ahead: string, behind: string, state: string) => `${name.padEnd(NAME)}${ahead.padStart(5)}${behind.padStart(7)} ${state}`;
+
+/** What the last column says: merged (tidy deletes it), protected (tidy keeps it), or its checks while it is open. */
+const stateOf = (b: Branch) => (b.protected ? 'protected' : b.ahead === 0 ? 'merged' : b.checks);
 
 /** `branchkit status`: the table, then one line on what tidy would do. */
 export const STATUS = {
   command: 'branchkit status',
-  header: row('branch', 'ahead', 'behind', 'checks'),
-  rows: BRANCHES.map((b) => ({ branch: b, line: row(b.name, String(b.ahead), String(b.behind), b.checks) })),
+  header: row('branch', 'ahead', 'behind', 'state'),
+  rows: BRANCHES.map((b) => ({ branch: b, line: row(b.name, String(b.ahead), String(b.behind), stateOf(b)) })),
   summary: `${MERGED.length} safe to tidy · ${PROTECTED.length} protected`
 };
 

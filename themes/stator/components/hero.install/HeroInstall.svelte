@@ -62,7 +62,7 @@
 
 	/** The output, each line cut at the words that say a state, so a passing, waiting or failing line can be told apart
 	 * at a glance. The words stay as they are written: the colour only repeats them. */
-	const STATES = { passing: 'good', passed: 'good', ok: 'good', safe: 'good', merged: 'good', done: 'good', pending: 'wait', waiting: 'wait', warning: 'wait', protected: 'wait', failing: 'bad', failed: 'bad', error: 'bad' };
+	const STATES = { passing: 'good', passed: 'good', ok: 'good', safe: 'good', merged: 'go', done: 'good', pending: 'wait', waiting: 'wait', warning: 'wait', protected: 'wait', failing: 'bad', failed: 'bad', error: 'bad' };
 	const lines = $derived(
 		String(output ?? '')
 			.split('\n')
@@ -672,6 +672,9 @@
 	.install__state--wait {
 		color: var(--so-color-wait-on-inverse, var(--so-color-on-inverse));
 	}
+	.install__state--go {
+		color: var(--so-color-accent);
+	}
 	.install__state--bad {
 		color: var(--so-color-error-on-inverse);
 	}
@@ -686,7 +689,7 @@
 	@media (min-width: 1024px) {
 		/* The opening fills a laptop's first screen under the header, the stage taking what the copy leaves. */
 		:where(.install--layout-stage.install--has-figure) .install__container {
-			min-height: calc(46rem - min(var(--so-space-section), var(--so-space-2xl)));
+			min-height: calc(46rem - var(--so-space-xl));
 		}
 		:where(.install--layout-stage) .install__content {
 			display: grid;
@@ -768,16 +771,13 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 		color: inherit;
 		font-weight: var(--so-text-h3-weight);
 	}
-	:where(.install--layout-stage) .install__state:where(.install__state--wait, .install__state--bad) {
+	:where(.install--layout-stage) .install__state:where(.install__state--go) {
 		box-shadow: -0.25em 0 0 var(--so-color-on-stage, var(--so-color-on-brand)), 0.25em 0 0 var(--so-color-on-stage, var(--so-color-on-brand));
 		background: var(--so-color-on-stage, var(--so-color-on-brand));
 		color: var(--so-color-stage, var(--so-color-brand));
 	}
-	/* A state still open is underlined: only a failure is a solid tag. */
-	:where(.install--layout-stage) .install__state:where(.install__state--wait) {
-		box-shadow: none;
-		background: none;
-		color: inherit;
+	/* A state that stops something is underlined: only what is ready to go is a solid tag. */
+	:where(.install--layout-stage) .install__state:where(.install__state--wait, .install__state--bad) {
 		text-decoration: underline;
 		text-decoration-thickness: 0.1em;
 		text-underline-offset: 0.2em;
@@ -813,12 +813,18 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 		/* Room at the end for a solid mark's edge, which the panel would cut. */
 		.install__evidence {
 			padding-inline-end: 0.3em;
-			line-height: 1.5;
+			line-height: 1.4;
 		}
 		.install__frame-title:where(.install--layout-stage .install__frame:has(.install__evidence) > *) {
 			position: static;
 			max-width: none;
 			padding-block-end: var(--so-space-md);
+		}
+	}
+	/* The stage gives its table room to finish above a laptop's fold. */
+	@media (min-width: 1024px) {
+		.install:where(.install--layout-stage.install--has-figure) {
+			padding-block-start: var(--so-space-xl);
 		}
 	}
 </style>

@@ -429,9 +429,9 @@
 		:where(.device--tone-stage:not(.device--layout-centered)) .device__phone {
 			flex-basis: min(21.25rem, 50%);
 		}
-		/* The second phone stands a long step lower, so the foot of the opening takes its tab bar. */
+		/* The second phone stands a long step lower, so the foot of the opening cuts it clear of its tab bar. */
 		:where(.device--tone-stage .device__phones) .device__phone--second {
-			margin-block-start: 9.5rem;
+			margin-block-start: 11.75rem;
 		}
 		:where(.device--tone-stage:not(.device--bare, .device--layout-centered)) .device__figure {
 			align-self: start;

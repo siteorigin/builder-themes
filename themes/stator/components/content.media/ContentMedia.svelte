@@ -114,6 +114,25 @@
 		--media-rule: var(--so-color-on-inverse);
 	}
 
+	:where(.media--tone-stage) {
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 88% 115%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: var(--so-color-on-stage, var(--so-color-on-brand));
+		--so-surface-ink-secondary-edge: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 55%, transparent);
+		--media-muted: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+		--media-line: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 28%, transparent);
+		--media-mark: var(--so-color-on-stage, var(--so-color-on-brand));
+		--media-rule: var(--so-color-on-stage, var(--so-color-on-brand));
+	}
+
 	.media {
 		align-content: center;
 		padding-block: var(--so-space-section);
@@ -255,6 +274,10 @@
 			width: 100%;
 			aspect-ratio: 4 / 5;
 			object-fit: cover;
+		}
+		/* On the stage the picture is the answer, so a phone shows the whole of it. */
+		:where(.media--tone-stage.media--shape-default .media__frame) :global(.media__image:where(:not(.so-img--placeholder))) {
+			aspect-ratio: 16 / 10;
 		}
 	}
 
