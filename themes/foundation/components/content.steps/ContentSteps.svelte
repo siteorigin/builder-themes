@@ -2,7 +2,7 @@
 	/**
 	 * Process steps: numbered steps, each a ringed icon over its title and description. From desktop they run in a row,
 	 * a hairline joining each marker to the next, with titles and descriptions lined up across the row; the split
-	 * layout keeps them in a column beside the heading.
+	 * layout keeps them in a column beside the heading, each a ruled row with its number set large and its icon at the end.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -199,6 +199,67 @@
 	:where(.steps--tone-inverse) .steps__text {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
+	}
+
+	/* Down a phone or a tablet the hairline runs from each marker to the next. */
+	@media (max-width: 1023.98px) {
+		:where(.steps--layout-default) .steps__step {
+			position: relative;
+		}
+		:where(.steps--layout-default) .steps__step:where(:not(:last-child))::before {
+			content: '';
+			position: absolute;
+			inset-block: calc(40px + var(--so-space-xs)) calc(var(--so-space-xs) - var(--so-space-xl));
+			inset-inline-start: 20px;
+			width: 1px;
+			background: color-mix(in srgb, currentColor 16%, transparent);
+		}
+	}
+
+	/* The split layout's ledger: a rule over each step, its number large in the display face, its icon at the line's end. */
+	:where(.steps--layout-split) .steps__list {
+		gap: 0;
+		counter-reset: step;
+	}
+	:where(.steps--layout-split) .steps__step {
+		display: grid;
+		grid-template-columns: minmax(1.75rem, auto) minmax(0, 1fr) auto;
+		padding-block: var(--so-space-md) var(--so-space-lg);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		counter-increment: step;
+	}
+	:where(.steps--layout-split) .steps__step::before {
+		content: counter(step);
+		content: counter(step) / '';
+		font-family: var(--so-text-h2-family);
+		font-size: calc(var(--so-text-h2-size) * 0.72);
+		line-height: 40px;
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		color: var(--so-color-brand);
+	}
+	:where(.steps--layout-split.steps--tone-inverse) .steps__step::before {
+		color: var(--so-color-accent);
+	}
+	:where(.steps--layout-split) .steps__track {
+		grid-column: 3;
+		grid-row: 1;
+	}
+	/* The number marks the step here, so its icon stands bare. */
+	:where(.steps--layout-split) .steps__marker {
+		width: 24px;
+		border-color: transparent;
+		border-radius: 0;
+	}
+	/* On a phone the description runs the row's whole width under the title and the icon. */
+	@media (max-width: 767.98px) {
+		:where(.steps--layout-split) .steps__body {
+			display: contents;
+		}
+		:where(.steps--layout-split) .steps__text {
+			grid-column: 2 / -1;
+			margin-block-start: calc(var(--so-space-sm) * -1);
+		}
 	}
 
 	/* The button sits a smaller step below the steps than the steps below the heading. */

@@ -1,7 +1,8 @@
 <script>
 	/**
 	 * Posts: the newest entries of a collection, in one of the layouts a collection's index offers (Full post aside: a
-	 * placed list carries each entry's excerpt, not its text). The Builder fills `items` from the collection, category,
+	 * placed list carries each entry's excerpt, not its text). Featured first holds the newest entry, picture and words
+	 * together, in the theme's wide coloured surround, over an open index of the rest. The Builder fills `items` from the collection, category,
 	 * tag and count chosen; the component only draws them.
 	 */
 	import { has, isDate } from '../runtime/util.js';
@@ -65,7 +66,7 @@
 </script>
 
 <section
-	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--layout-${variant_layout}`, shape && `posts--shape-${shape.replace('/', '-')}`, so_o?.root, className]}
+	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--layout-${variant_layout}`, shape && `posts--shape-${shape.replace('/', '-')}`, headingLevel === 'h1' && 'posts--opening', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -94,6 +95,7 @@
 								image && beside && 'posts__card--side',
 								image && variant_layout === 'alternating' && index % 2 === 1 && 'posts__card--flip',
 								more && 'posts__card--more',
+								first && 'so-surface',
 								so_o?.card
 							]}
 						>
@@ -132,6 +134,10 @@
 		color: var(--so-color-text);
 		/* With a minimum height taller than the content, the content sits in the middle. */
 		align-content: center;
+	}
+	/* Opening a page, the section takes a page introduction's room above rather than a section's. */
+	.posts:where(.posts--opening) {
+		padding-block-start: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
 	}
 	.posts:where(.posts--tone-muted) {
 		background: var(--so-color-surface-alt);
@@ -196,7 +202,7 @@
 		flex-direction: column;
 		gap: var(--so-space-xl);
 	}
-	:where(.posts--layout-standard, .posts--layout-text) .posts__list {
+	:where(.posts--layout-standard) .posts__list {
 		max-width: var(--so-container-reading);
 	}
 	:where(.posts--layout-standard, .posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating, .posts--layout-text) .posts__item:where(:not(:first-child)) {
@@ -225,7 +231,7 @@
 		height: auto;
 		aspect-ratio: 3/2;
 		object-fit: cover;
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 	:where(.posts--shape-16-9 .posts__card) :global(.posts__image) {
 		aspect-ratio: 16/9;
@@ -259,12 +265,10 @@
 		break-inside: avoid;
 		margin-block-end: var(--so-space-xl);
 	}
-	/* A card in columns is a bordered box with no fill, so an entry without a picture is plainly its own. */
-	:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__card:where(:not(.posts__card--lead)) {
-		height: 100%;
-		padding: var(--so-space-md);
-		border: var(--so-border-default);
-		border-radius: var(--so-radius-lg);
+	/* An entry in columns with no picture hangs from a hairline, so it is plainly its own; a picture is edge enough. */
+	:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__card:where(:not(.posts__card--lead, :has(.posts__media))) {
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 	}
 	/* Featured first: the newest entry large across every column, its picture beside its text where there is room. */
 	.posts__item--lead {
@@ -272,12 +276,15 @@
 	}
 	.posts__card--lead {
 		gap: var(--so-space-lg);
+		padding: var(--so-space-mat, var(--so-space-lg));
+		border: var(--so-border-mat, 0 solid transparent);
+		border-radius: var(--so-radius-frame, var(--so-radius-lg));
+		background: var(--so-color-mat, var(--so-color-surface-alt));
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
+		color: var(--so-color-text);
 	}
 	:where(.posts__card--lead) .posts__body {
 		gap: var(--so-space-md);
-	}
-	:where(.posts__card--lead) :global(.posts__image) {
-		border-radius: var(--so-radius-lg);
 	}
 
 	.posts__category {
@@ -299,12 +306,12 @@
 		overflow-wrap: break-word;
 	}
 	:where(.posts__card--lead) :global(.posts__title) {
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform, none);
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
 	}
 	.posts__meta {
 		display: flex;
@@ -321,6 +328,10 @@
 	.posts__text {
 		color: var(--so-color-muted);
 	}
+	:where(.posts__card--lead) .posts__meta,
+	:where(.posts__card--lead) .posts__text {
+		color: color-mix(in srgb, var(--so-color-text) 82%, var(--so-color-mat, var(--so-color-surface-alt)));
+	}
 	.posts__more {
 		font-weight: var(--so-text-button-weight);
 		color: var(--so-color-brand);
@@ -329,13 +340,13 @@
 	}
 
 	:where(.posts--tone-inverse) .posts__eyebrow,
-	:where(.posts--tone-inverse) .posts__category,
-	:where(.posts--tone-inverse) .posts__more {
+	:where(.posts--tone-inverse .posts__card:not(.posts__card--lead)) .posts__category,
+	:where(.posts--tone-inverse .posts__card:not(.posts__card--lead)) .posts__more {
 		color: var(--so-color-accent);
 	}
 	:where(.posts--tone-inverse) .posts__lead,
-	:where(.posts--tone-inverse) .posts__meta,
-	:where(.posts--tone-inverse) .posts__text {
+	:where(.posts--tone-inverse .posts__card:not(.posts__card--lead)) .posts__meta,
+	:where(.posts--tone-inverse .posts__card:not(.posts__card--lead)) .posts__text {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
 	}
@@ -343,6 +354,20 @@
 	@media (min-width: 1024px) {
 		.posts__lead {
 			margin-block-start: var(--so-space-md);
+		}
+		/* Over a frame as wide as the page, the title and its lead share one line. */
+		:where(.posts--layout-featured) .posts__intro {
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			align-items: end;
+			column-gap: var(--so-space-2xl);
+			max-width: none;
+		}
+		:where(.posts--layout-featured) .posts__eyebrow {
+			grid-column: 1 / -1;
+		}
+		:where(.posts--layout-featured) .posts__lead {
+			margin-block: 0 0.4em;
 		}
 	}
 
@@ -383,9 +408,23 @@
 		}
 		.posts__card--split {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-			align-items: center;
-			gap: var(--so-space-xl);
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			align-items: stretch;
+			gap: var(--so-space-mat, var(--so-space-xl));
+		}
+		/* The words start level with the picture's head and end at its foot: what it is above, what it says below. */
+		:where(.posts__card--split) .posts__body {
+			padding-block: var(--so-space-xs);
+		}
+		:where(.posts__card--split) .posts__text {
+			margin-block-start: auto;
+		}
+		/* However long the words run, the picture keeps the frame filled. */
+		:where(.posts__card--split) .posts__media {
+			display: grid;
+		}
+		:where(.posts__card--split) :global(.posts__image) {
+			height: 100%;
 		}
 	}
 	/* The heading only gives the title its place in the outline: the link inside carries the title's type. */

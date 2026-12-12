@@ -17,6 +17,9 @@ export const FOUNDATION_MEDIA: PackMediaSource[] = [
   photo('bedroom', 'bedroom.jpg', 'Bedroom', 'A quiet bedroom with soft morning light'),
   photo('reading', 'reading.jpg', 'Reading nook', 'A reading corner with an armchair and shelves of books'),
   photo('dining', 'dining.jpg', 'Dining room', 'A dining table set beside a tall window'),
+  photo('green-kitchen', 'green-kitchen.jpg', 'Green kitchen', 'A kitchen with a deep green fluted island, pale oak cupboards and three oak stools'),
+  photo('samples', 'samples.jpg', 'Samples', 'Hands laying green wool beside timber blocks and a floor plan on a walnut table'),
+  photo('cobalt-chair', 'cobalt-chair.jpg', 'Cobalt chair', 'A round cobalt blue armchair with an open book on its arm, in late sun'),
   photo('person-1', 'person-1.jpg', 'Portrait 1', 'Portrait of Hannah Wells'),
   photo('person-2', 'person-2.jpg', 'Portrait 2', 'Portrait of Marcus Lee'),
   photo('person-3', 'person-3.jpg', 'Portrait 3', 'Portrait of Sofia Alvarez')

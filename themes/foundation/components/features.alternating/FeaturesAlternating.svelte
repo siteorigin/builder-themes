@@ -206,18 +206,27 @@
 		text-align: start;
 	}
 
-	/* The picture sits in a faint frame of the text colour, which shows while it loads and round a transparent one. */
+	/* Plain pictures at the theme's picture corners, the first row's in its wide coloured surround: one framed picture
+	   to a section. A faint tint shows while a picture loads and round a transparent one. */
 	.alternating__frame {
 		min-width: 0;
 		overflow: clip;
-		border: 1px solid color-mix(in srgb, currentColor 10%, transparent);
-		border-radius: var(--so-radius-lg);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 		background: color-mix(in srgb, currentColor 4%, transparent);
+	}
+	.alternating__frame:where(.alternating__row:first-child > *) {
+		overflow: visible;
+		padding: var(--so-space-mat, var(--so-space-lg));
+		border: var(--so-border-mat, 0 solid transparent);
+		border-radius: var(--so-radius-frame, var(--so-radius-lg));
+		background: var(--so-color-mat, var(--so-color-surface-alt));
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
 	}
 	:where(.alternating__frame) :global(.alternating__picture) {
 		width: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 	:where(.alternating--shape-square .alternating__frame) :global(.alternating__picture) {
 		aspect-ratio: 1 / 1;

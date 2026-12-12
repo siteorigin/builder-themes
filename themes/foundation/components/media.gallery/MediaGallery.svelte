@@ -1,6 +1,7 @@
 <script>
 	/**
-	 * Gallery: pictures in a grid, each with an optional caption. A picture can open full size in the page's image
+	 * Gallery: pictures in a grid, each with an optional caption. Two, three or four pictures hang as a composed wall, the
+	 * first (and the last of four) in the theme's wide coloured surround; more than that are an even grid. A picture can open full size in the page's image
 	 * viewer (one viewer for the whole gallery, stepping from picture to picture), follow a link, or do nothing.
 	 * With the Settle in image entrance, each picture settles in the first time it scrolls into view, the ones that
 	 * come into view together one after another (the site's entrances: one still on screen as the page opens, a
@@ -29,12 +30,12 @@
 
 	const uid = $props.id();
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	/** Two or four pictures, which three columns would leave a row short of; from desktop they sit two to a row. */
+	/** Two or four pictures, which three columns would leave a row short of; they sit two to a row, one wide and one narrow. */
 	const paired = $derived(Array.isArray(images) && (images.length === 2 || images.length === 4));
-	/** Three pictures, which two columns would leave a row short of; from tablets they sit in one row of three. */
+	/** Three pictures, which two columns would leave a row short of: one large beside the other two, one over the other. */
 	const trio = $derived(Array.isArray(images) && images.length === 3);
 	const sizes = $derived(
-		paired ? '(min-width: 1024px) 600px, (min-width: 768px) 50vw, 100vw' : trio ? '(min-width: 1024px) 400px, (min-width: 768px) 33vw, 100vw' : '(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw'
+		paired || trio ? '(min-width: 1024px) 700px, (min-width: 768px) 60vw, 100vw' : '(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw'
 	);
 </script>
 
@@ -56,13 +57,15 @@
 						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
 							<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
 								<!-- A picture that opens full size shows a smaller copy here, so the full one loads only when opened. -->
-								<SoImage
-									image={item.action === 'image' ? thumbnail(item.image) : item.image}
-									{sizes}
-									class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
-									data-appear={imageEntrance === 'settle' ? 'settle' : undefined}
-									data-appear-stagger={imageEntrance === 'settle' ? `${uid} ${item.id}` : undefined}
-								/>
+								<div class="gallery__frame">
+									<SoImage
+										image={item.action === 'image' ? thumbnail(item.image) : item.image}
+										{sizes}
+										class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
+										data-appear={imageEntrance === 'settle' ? 'settle' : undefined}
+										data-appear-stagger={imageEntrance === 'settle' ? `${uid} ${item.id}` : undefined}
+									/>
+								</div>
 								{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
 							</figure>
 						</SoAction>
@@ -146,21 +149,35 @@
 	.gallery__figure {
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-sm);
+		gap: var(--so-space-md);
 	}
 	:where(.gallery__figure) :global(.gallery__image) {
 		aspect-ratio: 4/3;
 		object-fit: cover;
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
+	}
+	/* The wall's framed pictures: the first of a few, and the last of four. */
+	:where(.gallery__grid--trio .gallery__item:first-child, .gallery__grid--paired .gallery__item:is(:first-child, :nth-child(4))) .gallery__frame {
+		padding: var(--so-space-mat, var(--so-space-lg));
+		border: var(--so-border-mat, 0 solid transparent);
+		border-radius: var(--so-radius-frame, var(--so-radius-lg));
+		background: var(--so-color-mat, var(--so-color-surface-alt));
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
+	}
+	/* The full-size badge keeps to the picture's corner, not the surround's. */
+	:where(.gallery__grid--trio .gallery__item:first-child, .gallery__grid--paired .gallery__item:is(:first-child, :nth-child(4))) :global(.so-action--image)::after {
+		inset-block-start: calc(var(--so-space-mat, var(--so-space-lg)) + 0.875rem);
+		inset-inline-end: calc(var(--so-space-mat, var(--so-space-lg)) + 0.875rem);
 	}
 	.gallery__caption {
 		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
+		font-size: calc((var(--so-text-small-size) + var(--so-text-body-size)) / 2);
 		line-height: var(--so-text-small-line-height);
 		font-weight: var(--so-text-small-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		text-transform: var(--so-text-small-transform, none);
-		color: var(--so-color-muted);
+		max-width: 34em;
+		color: color-mix(in srgb, var(--so-color-text) 86%, transparent);
 	}
 
 	:where(.gallery--tone-inverse) .gallery__lead,
@@ -173,9 +190,31 @@
 		.gallery__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		/* Three pictures make one row of three rather than two and one alone. */
+	}
+	/* From tablets three pictures hang as one large and two small: the large one the height of the other two together. */
+	@media (min-width: 768px) {
 		.gallery__grid:where(.gallery__grid--trio) {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-rows: auto auto;
+		}
+		:where(.gallery__grid--trio) .gallery__item:where(:first-child) {
+			grid-row: 1 / span 2;
+			display: grid;
+		}
+		:where(.gallery__grid--trio .gallery__item:first-child) > :global(.so-action) {
+			display: grid;
+		}
+		:where(.gallery__grid--trio .gallery__item:first-child) .gallery__frame {
+			flex: 1 1 auto;
+			display: grid;
+			min-height: 0;
+		}
+		/* The large picture fills the height the small ones set, and sets none itself. */
+		:where(.gallery__grid--trio .gallery__item:first-child .gallery__frame) :global(.gallery__image) {
+			height: 100%;
+			min-height: 0;
+			aspect-ratio: auto;
+			contain: size;
 		}
 	}
 	@media (min-width: 1024px) {
@@ -185,9 +224,30 @@
 		.gallery__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
-		/* Two or four pictures stay in two columns, so no row ends on an empty space. */
+		.gallery__grid:where(.gallery__grid--trio, .gallery__grid--paired) {
+			gap: var(--so-space-xl);
+		}
+		.gallery__grid:where(.gallery__grid--trio) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		}
+		/* Two or four pictures: a wide and a narrow to a row, the rows turned about, every picture in a row one height. */
 		.gallery__grid:where(.gallery__grid--paired) {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+		}
+		:where(.gallery__grid--paired) .gallery__item {
+			grid-column: span 5;
+		}
+		:where(.gallery__grid--paired) .gallery__item:where(:first-child, :nth-child(4)) {
+			grid-column: span 7;
+		}
+		:where(.gallery__grid--paired) .gallery__frame {
+			display: grid;
+			height: clamp(22rem, 37vw, 30rem);
+		}
+		:where(.gallery__grid--paired .gallery__frame) :global(.gallery__image) {
+			height: 100%;
+			min-height: 0;
+			aspect-ratio: auto;
 		}
 	}
 </style>

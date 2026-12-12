@@ -74,10 +74,20 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and a list of questions with their answers.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' })]),
 
   // Home pages.
-  pageLayout({ id: 'home-studio', name: 'Home: studio', description: 'A split hero with a picture, services on a soft band, the approach beside a picture, what a client takes away and a call to action.', category: 'home', tags: ['home', 'studio', 'agency', 'business'] }, (b) => [
-    b.place('hero.split', { ...heroLinks, image: sampleImage('hero') }),
-    b.place('features.grid', {}, muted),
-    b.place('content.media', { image: sampleImage('studio'), ...mediaLinks }, { variant: { layout: 'media-end' } }),
+  pageLayout({ id: 'home-studio', name: 'Home: studio', description: 'A hero that opens on the work in its frame, services, the approach beside a picture, what a client takes away and a call to action.', category: 'home', tags: ['home', 'studio', 'agency', 'business'] }, (b) => [
+    // The work on the table leads: the picture first, its frame in the brand colour on the surround's own ground.
+    b.place('hero.split', {
+      eyebrow: 'On the table this week',
+      heading: 'Every room begins at this table',
+      lead: 'Walnut, oak and forest wool for a house in Millbrook: the plan, the timber and the cloth, settled side by side before anything is ordered.',
+      primaryLabel: 'See the work',
+      primaryLink: pageLink('work'),
+      secondaryLabel: 'Book a consultation',
+      secondaryLink: pageLink('contact'),
+      image: sampleImage('samples')
+    }, { variant: { tone: 'muted', layout: 'media-start' } }),
+    b.place('features.grid'),
+    b.place('content.media', { image: sampleImage('green-kitchen'), ...mediaLinks }, { variant: { layout: 'media-end' } }),
     // What the client is left holding, said plainly: a new site has no clients' words to quote yet.
     b.place('content.text', {
       eyebrow: 'What you get',
@@ -88,7 +98,7 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
         '**A note every Friday.** While the work is on: what was done, what comes next and anything that needs your say.'
       ]
     }, muted),
-    b.place('cta.banner', ctaLinks)
+    b.place('cta.banner', ctaLinks, { variant: { layout: 'start' } })
   ]),
   pageLayout({ id: 'home-centered', name: 'Home: centred', description: 'A centred hero on the brand colour, the names you work with, highlights in a bento grid, the numbers, questions and a call to action.', category: 'home', tags: ['home', 'landing', 'centred', 'bold'] }, (b) => [
     b.place('hero.centered', heroLinks, { variant: { tone: 'brand' } }),

@@ -197,11 +197,14 @@ ${SURFACES}
 /* A thumbnail that opens full size (a gallery photo): a badge in its corner says so, on touch screens too. */
 .so-action--image { position: relative; cursor: zoom-in; }
 .so-action--image::after {
-  content: ''; position: absolute; inset-block-start: 0.6rem; inset-inline-end: 0.6rem; width: 2.25rem; height: 2.25rem; border-radius: 50%;
-  background: rgb(15 15 18 / 0.6) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / 1.05rem no-repeat;
-  pointer-events: none; transition: background-color 160ms ease;
+  content: ''; position: absolute; inset-block-start: 0.875rem; inset-inline-end: 0.875rem; width: 2.125rem; height: 2.125rem; border-radius: 50%;
+  background: rgb(255 253 248 / 0.94) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317332c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / 0.95rem no-repeat;
+  pointer-events: none; transition: opacity 160ms ease;
 }
-.so-action--image:hover::after { background-color: rgb(15 15 18 / 0.82); }
+/* With a mouse the picture is left alone until it is pointed at or focused; on a touch screen the badge always shows. */
+@media (hover: hover) and (pointer: fine) {
+  .so-action--image:not(:hover, :focus-visible)::after { opacity: 0; }
+}
 
 /* A component's dialog or drawer (where each one sits is the generated components stylesheet's): the page's own
    colours and type on a raised surface over a dimmed page, whatever section it sits in (see SURFACES). A drawer runs to
@@ -279,7 +282,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   /* None of a secondary button's heavier edge to give, unless it is one: never inherited from a button around it. */
   --so-btn-edge-give: 0px;
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
-  min-height: 46px; padding: 0.7em 1.35em;
+  min-height: 50px; padding: 0.7em 1.35em;
   border: 1px solid transparent; border-radius: var(--so-radius-button);
   /* Site styles > Buttons: the label's type, and with its size the padding, which is in em. */
   font-family: var(--so-text-button-family); font-size: var(--so-text-button-size); font-weight: var(--so-text-button-weight);
@@ -301,7 +304,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { :is(a, button).so-btn:active { transform: none; } }
 .so-btn--primary {
   --so-btn-bg: var(--so-surface-ink, var(--so-color-brand)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
-  --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong)); box-shadow: var(--so-shadow-sm);
+  --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong));
 }
 :is(a, button).so-btn--primary:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); }
 /* Site styles > Buttons: the secondary button's text, edge and edge width. Untouched, its text is the text around it and

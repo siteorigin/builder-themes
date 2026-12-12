@@ -100,12 +100,12 @@
 		gap: var(--so-space-xl);
 		padding-block: var(--so-space-2xl);
 		padding-inline: var(--so-space-lg);
-		border-radius: var(--so-radius-lg);
+		/* The frame that holds the theme's pictures holds the invitation too: a band of the surround's colour, the
+		   panel's own corners nested inside it on the same centre. */
+		border: clamp(10px, 0.4rem + 1vw, 20px) solid var(--so-color-mat, var(--so-color-surface-alt));
+		border-radius: var(--so-radius-frame, var(--so-radius-lg));
 		background: var(--so-color-brand);
 		color: var(--so-color-on-brand);
-		box-shadow:
-			inset 0 0 0 1px color-mix(in srgb, currentColor 10%, transparent),
-			inset 0 1px 0 color-mix(in srgb, currentColor 8%, transparent);
 		text-align: start;
 	}
 	:where(.cta--tone-muted) .cta__panel {
@@ -131,7 +131,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: start;
-		gap: var(--so-space-xs);
+		gap: var(--so-space-sm);
 	}
 
 	.cta__eyebrow {
@@ -150,7 +150,7 @@
 	}
 
 	.cta__heading {
-		max-width: 15em;
+		max-width: 13em;
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
 		line-height: var(--so-text-h1-line-height);
@@ -161,7 +161,7 @@
 
 	.cta__lead {
 		margin-block-start: var(--so-space-xs);
-		max-width: 30em;
+		max-width: 28em;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -202,7 +202,7 @@
 	@media (min-width: 768px) {
 		.cta__panel {
 			align-items: center;
-			padding-block: var(--so-space-3xl);
+			padding-block: clamp(3.5rem, 2rem + 3.2vw, 4.5rem);
 			padding-inline: var(--so-space-2xl);
 			text-align: center;
 		}
@@ -233,7 +233,7 @@
 		}
 	}
 
-	/* From desktop the start-aligned panel sets its actions beside the copy, resting on the copy's last line. */
+	/* From desktop the start-aligned panel sets its actions beside the copy, level with its middle. */
 	@media (min-width: 1024px) {
 		.cta__panel {
 			padding-inline: var(--so-space-3xl);
@@ -242,14 +242,14 @@
 			flex-direction: row;
 			flex-wrap: wrap;
 			align-content: center;
-			align-items: end;
+			align-items: center;
 			justify-content: space-between;
-			padding-inline: var(--so-space-2xl);
+			padding-inline: var(--so-space-3xl);
 		}
 		:where(.cta--layout-start) .cta__copy {
 			flex-grow: 1;
 			width: 28rem;
-			max-width: 38rem;
+			max-width: 44rem;
 		}
 		:where(.cta--layout-start) .cta__actions {
 			flex-shrink: 0;

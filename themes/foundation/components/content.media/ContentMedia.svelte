@@ -198,19 +198,19 @@
 		text-align: start;
 	}
 
-	/* A faint frame of the text colour round the picture, its corners nested inside the frame's. */
+	/* The theme's coloured surround, the picture inset in it as a framer mats a print. */
 	.media__frame {
 		min-width: 0;
-		padding: var(--so-space-xs);
-		border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
-		border-radius: var(--so-radius-lg);
-		background: color-mix(in srgb, currentColor 4%, transparent);
-		box-shadow: var(--so-shadow-md);
+		padding: var(--so-space-mat, var(--so-space-lg));
+		border: var(--so-border-mat, 0 solid transparent);
+		border-radius: var(--so-radius-frame, var(--so-radius-lg));
+		background: var(--so-color-mat, var(--so-color-surface-alt));
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
 	}
 	:where(.media__frame) :global(.media__image) {
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
-		border-radius: calc(var(--so-radius-lg) - var(--so-space-xs));
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 
 	/* From tablet the copy and the picture sit on the site's grid, a grid gutter between its columns, each across all of
@@ -248,6 +248,15 @@
 	   layout puts it last, and the copy the rest, a grid gutter apart, so both edges fall on the page's grid lines. The
 	   picture's share is rounded once to whole columns, never all of them, and the copy starts on the line after it (or
 	   ends on the line before it), so on any column count the two fill one row (a one-column site splits in halves). */
+	/* Stacked, the side the picture takes is its place in the reading too: first, unless the layout puts it last. */
+	@media (max-width: 1023.98px) {
+		:where(.media:not(.media--layout-media-end)) .media__frame {
+			grid-row: 1;
+		}
+		:where(.media:not(.media--layout-media-end)) .media__content {
+			grid-row: 2;
+		}
+	}
 	@media (min-width: 1024px) {
 		.media__inner {
 			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-split) / 12)), 1);
@@ -269,6 +278,13 @@
 		}
 		:where(.media--layout-media-end) .media__content {
 			grid-column: 1 / var(--media-line);
+		}
+		/* The surround is heavy: the words stand a step further off it than a grid gutter. */
+		.media__content {
+			padding-inline-start: var(--so-space-xl);
+		}
+		:where(.media--layout-media-end) .media__content {
+			padding-inline: 0 var(--so-space-xl);
 		}
 	}
 </style>

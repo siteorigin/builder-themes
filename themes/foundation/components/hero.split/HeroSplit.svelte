@@ -1,6 +1,7 @@
 <script>
 	/**
-	 * Split hero: the heading, copy and buttons beside a large framed picture from desktop up, each across whole
+	 * Split hero: a framed editorial spread. A display heading, copy and buttons beside one picture held in a wide
+	 * coloured surround, as a framer mats a print, from desktop up, each across whole
 	 * columns of the site's grid (five and seven of twelve by default, or the split the owner drags), so its edges meet
 	 * the sections around it; stacked on smaller screens with the picture last. The media-start layout puts the picture
 	 * first.
@@ -80,22 +81,24 @@
 			     up (the default split), capped by the 1200px container, and the whole width below. Written out as it
 			     is, so the page's head can ask for the same picture first (the Builder preloads it only from plain sizes);
 			     another split and a picture with no copy beside it show within a column or two of it. -->
-			<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 690px, (min-width: 1024px) 58vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+			<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 640px, (min-width: 1024px) 58vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
 		</figure>
 	</div>
 </section>
 
 <style>
 	.hero {
-		padding-block: var(--so-space-section);
+		/* The spread is tall, so the page shows as an even margin round it rather than a section's whole interval. */
+		padding-block: clamp(2rem, 0.9rem + 4.7vw, 5.25rem);
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
+	/* The soft hero turns the frame round: the section takes the surround's colour and the surround the brand's. */
 	.hero:where(.hero--tone-muted) {
-		background: var(--so-color-surface-alt);
+		background: var(--so-color-mat, var(--so-color-surface-alt));
 	}
 	.hero:where(.hero--tone-inverse) {
 		background: var(--so-color-inverse);
@@ -109,7 +112,7 @@
 		--hero-split: 5;
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xl);
+		gap: var(--so-space-xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -120,7 +123,7 @@
 		display: flex;
 		flex-direction: column;
 		align-items: start;
-		gap: var(--so-space-xs);
+		gap: var(--so-space-sm);
 		width: 100%;
 	}
 
@@ -138,12 +141,12 @@
 	}
 
 	.hero__heading {
-		font-family: var(--so-text-h1-family);
-		font-size: var(--so-text-h1-size);
-		line-height: var(--so-text-h1-line-height);
-		font-weight: var(--so-text-h1-weight);
-		letter-spacing: var(--so-text-h1-tracking);
-		text-transform: var(--so-text-h1-transform, none);
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform, none);
 	}
 
 	.hero__lead {
@@ -157,46 +160,63 @@
 		text-transform: var(--so-text-lead-transform, none);
 		color: var(--so-color-muted);
 	}
+	:where(.hero--tone-muted) .hero__lead {
+		color: color-mix(in srgb, var(--so-color-text) 82%, var(--so-color-mat, var(--so-color-surface-alt)));
+	}
 	:where(.hero--tone-inverse) .hero__lead {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
 	}
 
-	/* Stacked full width on a phone; from tablet up, a row. */
+	/* Side by side wherever both labels fit, sharing a phone's width, else stacked across it; from tablet up, a row. */
 	.hero__actions {
 		display: flex;
-		flex-direction: column;
-		align-items: stretch;
+		flex-wrap: wrap;
 		gap: var(--so-space-sm);
 		width: 100%;
 		margin-block-start: var(--so-space-lg);
 	}
 	:where(.hero__actions) :global(.hero__primary),
 	:where(.hero__actions) :global(.hero__secondary) {
-		width: 100%;
+		flex: 1 1 auto;
+		padding-inline: max(0px, calc(1.1em - var(--so-btn-edge-give, 0px)));
 	}
 
-	/* The Image container part: its width, height and aspect ratio are the picture's, which fills it. */
+	/* On the surround's deeper colour the second button's edge is drawn a step stronger. */
+	:where(.hero--tone-muted .hero__actions) :global(.hero__secondary) {
+		border-color: color-mix(in srgb, currentColor 62%, transparent);
+	}
+
+	/* The Image container part is the coloured surround: its width, height and aspect ratio are the frame's, and the
+	   picture fills what the surround leaves. */
 	.hero__figure {
+		display: grid;
+		grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 		width: 100%;
 		max-width: 100%;
-		aspect-ratio: 4 / 3;
+		aspect-ratio: 8 / 7;
 		object-fit: cover;
+		padding: var(--so-space-mat, var(--so-space-lg));
+		border: var(--so-border-mat, 0 solid transparent);
+		border-radius: var(--so-radius-frame, var(--so-radius-lg));
+		background: var(--so-color-mat, var(--so-color-surface-alt));
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
+	}
+	:where(.hero--tone-muted) .hero__figure {
+		background: var(--so-color-mat-strong, var(--so-color-brand));
 	}
 
-	/* The picture sits in a soft frame, a faint tint showing until it loads. An unset one keeps its own ground and ink.
-	   It takes its container's ratio, fit and focus, so a container sized by height or ratio is filled, and one left
-	   at its picture's own ratio shows the picture whole. */
+	/* A faint tint shows until the picture loads. An unset one keeps its own ground and ink. It takes its container's
+	   fit and focus and fills it, so a container sized by height or ratio is filled, and one left at its picture's own
+	   ratio shows the picture whole. */
 	:where(.hero__figure) :global(.hero__media) {
 		width: 100%;
 		height: 100%;
 		min-height: 0;
-		aspect-ratio: inherit;
+		aspect-ratio: auto;
 		object-fit: inherit;
 		object-position: inherit;
-		border: 1px solid color-mix(in srgb, currentColor 9%, transparent);
-		border-radius: var(--so-radius-lg);
-		box-shadow: var(--so-shadow-md);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 	:where(.hero__figure) :global(.hero__media:where(:not(.so-img--placeholder))) {
 		background: color-mix(in srgb, currentColor 4%, transparent);
@@ -218,18 +238,18 @@
 		.hero__figure {
 			grid-row: 2;
 			grid-column: 1 / -1;
+			aspect-ratio: 4 / 3;
 		}
 		.hero__figure:where(:only-child) {
 			grid-row: 1;
 		}
 		.hero__actions {
-			flex-direction: row;
-			flex-wrap: wrap;
 			align-items: center;
 		}
 		:where(.hero__actions) :global(.hero__primary),
 		:where(.hero__actions) :global(.hero__secondary) {
-			width: fit-content;
+			flex: none;
+			padding-inline: max(0px, calc(1.35em - var(--so-btn-edge-give, 0px)));
 		}
 	}
 
@@ -259,6 +279,16 @@
 		}
 		:where(.hero--layout-media-start) .hero__figure {
 			grid-column: 1 / var(--hero-line);
+		}
+		.hero__figure {
+			aspect-ratio: 6 / 5;
+		}
+		/* The surround is heavy: the words stand a step further off it than a grid gutter. */
+		.hero__content {
+			padding-inline-end: var(--so-space-sm);
+		}
+		:where(.hero--layout-media-start) .hero__content {
+			padding-inline: var(--so-space-lg) 0;
 		}
 		/* With no copy, the picture alone spans the frame at a reading width rather than leaving a column empty. */
 		.hero__figure:where(:only-child) {

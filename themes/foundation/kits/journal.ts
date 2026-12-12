@@ -1,6 +1,6 @@
 /**
- * The Journal kit: a site built around a blog. Home leads with the latest posts, the journal itself is a collection
- * with three sample posts on Foundation's article layout, and About and Contact round it off.
+ * The Journal kit: a site built around a blog. Home opens on the newest post, the journal itself is a collection
+ * with four sample posts on Foundation's article layout, and About and Contact round it off.
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleRef, siteKit } from '@catalogue/content-dsl';
@@ -12,23 +12,19 @@ export const JOURNAL_KIT: SiteKit = siteKit(
     id: 'journal',
     name: 'Journal',
     description:
-      'A blog-led site for a writer, studio or small publication: Home leads with the latest posts and a newsletter signup, the journal is a collection of articles with categories and tags, and About and Contact round it off.',
+      'A blog-led site for a writer, studio or small publication: Home opens on the newest post in a frame, over an index of the rest and a newsletter signup, the journal is a collection of articles with categories and tags, and About and Contact round it off.',
     siteTypes: ['publication', 'personal'],
     tags: ['blog', 'journal', 'newsletter', 'articles', 'writer', 'personal blog', 'magazine', 'editorial', 'news'],
     siteDescription: '{siteName}: notes on making calm, practical homes, from the people who design them.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        b.place('hero.centered', {
-          eyebrow: 'The journal',
-          heading: 'Notes on making a home work',
-          lead: 'Room by room, material by material: what we learn on every project, written down.',
-          primaryLabel: 'Read the journal',
-          primaryLink: collectionLink('journal'),
-          secondaryLabel: 'About us',
-          secondaryLink: pageLink('about'),
-          note: ''
-        }),
-        b.place('blog.posts', { collection: JOURNAL, heading: 'Latest from the journal', eyebrow: '' }, { variant: { tone: 'muted' } }),
+        // The newest post opens the page, picture and words in one frame, with the rest as an index under it: one feed, so
+        // no post shows twice.
+        b.place(
+          'blog.posts',
+          { collection: JOURNAL, heading: 'Notes on making a home work', headingLevel: 'h1', eyebrow: '', lead: 'Room by room, material by material: what we learn on every project, written down.', count: 4 },
+          { variant: { layout: 'featured' } }
+        ),
         // A block, so it goes in a section of its own, which gives it the page's gutters and room like its neighbours.
         // Not connected to any form service until the author connects it.
         b.place('layout.section', {}, { slots: { content: [b.place('block.signup', { headingLevel: 'h2', endpoint: '', accessKey: '' })] } })
@@ -59,6 +55,24 @@ export const JOURNAL_KIT: SiteKit = siteKit(
         entryLayout: 'article',
         inMenu: true,
         entries: [
+          {
+            title: 'Start with the chair, not the sofa',
+            terms: { categories: ['planning'], tags: ['reading'] },
+            publishedAt: '2026-11-18',
+            draft: false,
+            authors: [{ credit: 'Sofia Alvarez' }],
+            excerpt: 'One chair you love tells you the size, the light and the color of everything around it. The sofa can wait.',
+            featuredImage: sampleRef('cobalt-chair'),
+            body: [
+              'Most living rooms are planned around the largest thing in them. We like to begin with the one that gets used alone, for an hour, by someone who chose to sit there.',
+              '## Find the hour first',
+              'Sit in the empty room at the time you would use it most. The place you drift to, usually near the window and out of the way of the door, is where the chair goes.',
+              '## Let it have the color',
+              'A chair is small enough to be brave with. Give it the strongest color in the room and keep the walls, the rug and the curtains within a few shades of each other.',
+              '## Then measure for the rest',
+              'Leave a hand’s width behind the chair and room to walk past its feet. What remains is the true size of the sofa, and it is often smaller than the one you had in mind.'
+            ].join('\n\n')
+          },
           {
             title: 'Three questions to ask before you plan a kitchen',
             terms: { categories: ['planning'], tags: ['kitchens', 'lighting'] },

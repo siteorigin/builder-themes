@@ -23,6 +23,7 @@ const VARIATIONS: StyleVariation[] = [
       'color.background': '#111614',
       'color.surface': '#1a201d',
       'color.surface-alt': '#161c19',
+      'color.mat': '#1d2a26',
       'color.text': '#ecebe5',
       'color.muted': '#a8aea6',
       'color.brand': '#86c9b3',
@@ -45,6 +46,7 @@ const VARIATIONS: StyleVariation[] = [
     tokens: {
       'color.background': '#fbf6ef',
       'color.surface-alt': '#f3e7d8',
+      'color.mat': '#f1d5c2',
       'color.brand': '#9a4521',
       'color.brand-strong': '#7a3518',
       'color.accent': '#c98a2e',
@@ -61,6 +63,7 @@ const VARIATIONS: StyleVariation[] = [
     tokens: {
       'color.background': '#ffffff',
       'color.surface-alt': '#f2f2f0',
+      'color.mat': '#e6e6e3',
       'color.text': '#161616',
       'color.muted': '#5d5d5b',
       'color.brand': '#1d1d1f',
@@ -81,6 +84,7 @@ const VARIATIONS: StyleVariation[] = [
     tokens: {
       'color.background': '#f7f9fb',
       'color.surface-alt': '#e9eff5',
+      'color.mat': '#c9dae8',
       'color.brand': '#1f4e79',
       'color.brand-strong': '#163a5c',
       'color.accent': '#e0a43a',

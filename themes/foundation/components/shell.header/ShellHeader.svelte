@@ -686,7 +686,7 @@
 		--so-surface-ink-secondary-edge: initial;
 		position: relative;
 		z-index: 50;
-		border-block-end: 1px solid color-mix(in srgb, var(--so-color-border) 70%, transparent);
+		/* The bar is the page's own paper: the first section's picture or ground is what marks its edge. */
 		background: var(--so-color-background);
 		/* Everything inside takes its colour from here, so one colour change reaches the whole header. */
 		color: var(--so-color-text);
@@ -821,7 +821,7 @@
 		justify-content: space-between;
 		gap: var(--so-space-lg);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
-		min-height: 72px;
+		min-height: 76px;
 		margin-inline: auto;
 		/* Air above and below a brand that wraps past the row's height; a one-line row is the 72 px it was. */
 		padding-block: var(--so-space-sm);
@@ -841,9 +841,9 @@
 		color: inherit;
 		font-family: var(--so-font-display);
 		/* design-lint-allow literal-font-size: the header's own scale (notice, brand, navigation), which no text style carries yet */
-		font-size: 1.35rem;
+		font-size: clamp(1.625rem, 1.5rem + 0.5vw, 1.875rem);
 		font-weight: var(--so-text-h2-weight);
-		line-height: 1.2;
+		line-height: 1.1;
 		/* A heading's tracking, which the theme resets for right-to-left and East Asian scripts. */
 		letter-spacing: var(--so-text-h2-tracking);
 		text-decoration: none;
@@ -870,7 +870,7 @@
 		flex-shrink: 1000;
 	}
 	:where(.so-header__brand--lockup) > .so-header__name {
-		padding-block: max(0px, calc((var(--so-header-mark) - 1.2em) / 2));
+		padding-block: max(0px, calc((var(--so-header-mark) - 1.1em) / 2));
 	}
 	/* A name in Chinese, Japanese or Korean breaks between phrases, never inside a word. */
 	.so-header__name:where(:lang(zh), :lang(ja), :lang(ko)) {
@@ -1172,10 +1172,10 @@
 
 	.so-header__cta {
 		align-self: center;
-		min-height: 40px;
+		min-height: 46px;
 		/* A secondary button's heavier edge comes out of the padding (--so-btn-edge-give, base stylesheet). */
-		padding-block: max(0px, calc(0.55em - var(--so-btn-edge-give, 0px)));
-		padding-inline: max(0px, calc(1.15em - var(--so-btn-edge-give, 0px)));
+		padding-block: max(0px, calc(0.7em - var(--so-btn-edge-give, 0px)));
+		padding-inline: max(0px, calc(1.5em - var(--so-btn-edge-give, 0px)));
 		font-size: var(--so-text-button-size);
 	}
 	/* Under a finger (a tablet, a touch laptop) every control in the bar clears 44 px. */
@@ -1512,16 +1512,31 @@
 			text-decoration: underline;
 		}
 	}
-	/* The current page is marked one way in every menu: the hover's fill a step deeper, kept under the pointer and over
-	   a submenu's muted links (so after both). In the row, where a submenu folds away, its section is filled too. */
+	/* The current page is marked one way in every menu: the ink, the button weight and a short rule under its first
+	   letters in the brand colour, as a page is marked in a printed contents list (after the pointer's rules, so it
+	   holds under them). In the row, where a submenu folds away, its section is marked too. */
 	.so-header__link:where([aria-current='page']) {
-		background: color-mix(in srgb, currentColor 8%, transparent);
 		color: inherit;
 		font-weight: var(--so-text-button-weight);
 	}
+	:where(.so-header__link[aria-current='page']) > .so-header__label::after {
+		content: '';
+		grid-area: 2 / 1;
+		width: 1.25em;
+		height: 2px;
+		margin-block: 3px -5px;
+		border-radius: 1px;
+		background: var(--so-surface-ink, var(--so-color-brand));
+	}
 	@media (min-width: 768px) {
-		:where(.so-header:not(.so-header--compact) .so-header__group--current) > .so-header__link {
-			background: color-mix(in srgb, currentColor 8%, transparent);
+		:where(.so-header:not(.so-header--compact) .so-header__group--current > .so-header__link) > .so-header__label::after {
+			content: '';
+			grid-area: 2 / 1;
+			width: 1.25em;
+			height: 2px;
+			margin-block: 3px -5px;
+			border-radius: 1px;
+			background: var(--so-surface-ink, var(--so-color-brand));
 		}
 	}
 	/* Forced colours drop the fill: a border over the current link's box marks it, taking no room. */
