@@ -584,6 +584,12 @@
 	.so-form {
 		align-content: center;
 		--so-form-edge: var(--so-color-muted);
+		/* A field's fill and words, and a ticked box with its tick, for the parts the browser would draw its own way. */
+		--so-form-field: var(--so-color-surface);
+		--so-form-ink: var(--so-color-text);
+		--so-form-tick: var(--so-color-brand);
+		--so-form-on-tick: var(--so-color-on-brand);
+		--so-form-error: var(--so-color-error);
 		container-type: inline-size;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -596,6 +602,11 @@
 	}
 	.so-form:where(.so-form--tone-inverse) {
 		--so-form-edge: color-mix(in srgb, var(--so-color-on-inverse) 64%, transparent);
+		--so-form-field: var(--so-color-inverse);
+		--so-form-ink: var(--so-color-on-inverse);
+		--so-form-tick: var(--so-color-on-inverse);
+		--so-form-on-tick: var(--so-color-inverse);
+		--so-form-error: var(--so-color-error-on-inverse);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -686,6 +697,8 @@
 		margin-inline-start: 0.2em;
 	}
 	.so-form__control {
+		/* Moved to from below, a field stops far enough under the site header to keep its label in view. */
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
 		box-sizing: border-box;
 		width: 100%;
 		min-height: 48px;
@@ -721,6 +734,22 @@
 	:where(.so-form--tone-inverse) .so-form__control:where([aria-invalid='true']) {
 		border-color: var(--so-color-error-on-inverse);
 		box-shadow: inset 0 0 0 1px var(--so-color-error-on-inverse);
+	}
+	/* Filled in by the browser, a field keeps its own fill and ink. */
+	.so-form__control:where(:autofill) {
+		-webkit-text-fill-color: var(--so-form-ink);
+		box-shadow: inset 0 0 0 100vmax var(--so-form-field);
+	}
+	/* The calendar and clock buttons in the field's own ink: the browser's follow the page's colour scheme, not the
+	   field's, so they all but vanish on a dark ground. */
+	.so-form__control::-webkit-calendar-picker-indicator {
+		background: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4M16 2v4M3 10h18'/%3E%3Cpath d='M3 4h18v18H3z'/%3E%3C/svg%3E") center / 1.125em no-repeat;
+		forced-color-adjust: none;
+		cursor: pointer;
+	}
+	.so-form__control:where([type='time'])::-webkit-calendar-picker-indicator {
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
 	}
 	.so-form__error {
 		margin: calc(var(--so-space-2xs) * -1) 0 0;
@@ -770,16 +799,49 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 	}
+	/* Drawn in the form's own colours, so an empty box is never a white hole in a dark section. */
 	.so-form__toggle {
 		flex: none;
+		box-sizing: border-box;
 		width: 20px;
 		height: 20px;
 		margin: 0;
 		margin-block-start: max(0px, (var(--so-text-small-size) * var(--so-text-small-line-height) - 20px) / 2);
-		accent-color: var(--so-color-brand);
+		appearance: none;
+		color: inherit;
+		border: 1px solid var(--so-form-edge);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-form-field);
+		cursor: inherit;
 	}
-	:where(.so-form--tone-inverse) .so-form__toggle {
-		accent-color: var(--so-color-on-inverse);
+	.so-form__toggle:where([type='radio']) {
+		border-radius: 50%;
+	}
+	.so-form__toggle:where([aria-invalid='true'], [aria-invalid='true'] *) {
+		border-color: var(--so-form-error);
+	}
+	.so-form__toggle:where(:checked) {
+		border-color: var(--so-form-tick);
+		background: var(--so-form-tick);
+	}
+	.so-form__toggle:where([type='checkbox']:checked)::before {
+		content: '';
+		display: block;
+		height: 100%;
+		background: var(--so-form-on-tick);
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.75 8.25 6.75 11.25 12.25 5'/%3E%3C/svg%3E") center / contain no-repeat;
+	}
+	/* The chosen radio button: a dot in the middle. */
+	.so-form__toggle:where([type='radio']:checked) {
+		background: radial-gradient(circle, var(--so-form-on-tick) 0 28%, var(--so-form-tick) 32%);
+	}
+	@media (forced-colors: active) {
+		.so-form__toggle {
+			appearance: auto;
+		}
+		.so-form__toggle:where([type='checkbox']:checked)::before {
+			content: none;
+		}
 	}
 
 	.so-form__actions {
@@ -839,6 +901,9 @@
 	:where(.so-form__main:has(.so-form__status--setup:not(:empty))) .so-form__control {
 		border-style: dashed;
 		background-color: transparent;
+	}
+	:where(.so-form__main:has(.so-form__status--setup:not(:empty))) .so-form__toggle {
+		border-style: dashed;
 	}
 	.so-form__messages {
 		display: flex;
