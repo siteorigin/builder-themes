@@ -176,6 +176,11 @@ ${SURFACES}
 /* A text link answers the pointer with a fuller, thicker underline, scaled with the text it sits in. */
 :is(a, button).so-link:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 
+/* In the Insights index the heading's own link takes the full touch target, centred on its type. */
+@media (max-width: 767.98px), (any-pointer: coarse) {
+  :where(article > h2) > a:not([class]):where(:only-child) { display: inline-block; min-height: 44px; min-width: 44px; align-content: center; margin-block: clamp(calc(-1 * var(--so-space-xs)), calc((1lh - 44px) / 2), 0px); }
+}
+
 .so-plain-link { background: var(--so-btn-bg, none); text-decoration: none; }
 .so-plain-link:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* A button that changes what a component shows (a tab, a disclosure) while looking like a link. */
