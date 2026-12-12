@@ -307,7 +307,7 @@
 			"plate": {
 				"base": {
 					"var:mainPictureShare": 4,
-					"var:detailInset": 0
+					"var:detailInset": 32
 				}
 			}
 		}
@@ -329,7 +329,7 @@
 			"plate": {
 				"base": {
 					"var:mainPictureShare": 7,
-					"var:detailInset": 35
+					"var:detailInset": 60
 				}
 			}
 		}

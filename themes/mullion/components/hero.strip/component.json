@@ -41,6 +41,15 @@
 			"step": 1,
 			"description": "Which step, counted from the start, shows the picture exactly as it is."
 		},
+		"exposure": {
+			"type": "number",
+			"label": "Seconds for each step",
+			"default": 3,
+			"min": 0,
+			"max": 10,
+			"step": 1,
+			"description": "The seconds written under the steps, adding up from the first. At 0 nothing is written."
+		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
@@ -146,6 +155,14 @@
 					]
 				}
 			}
+		},
+		"scale": {
+			"nodeId": "scale",
+			"label": "Seconds",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		},
 		"caption": {
 			"nodeId": "caption",

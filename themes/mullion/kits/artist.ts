@@ -171,6 +171,19 @@ export const ARTIST_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted', layout: 'labels' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About Rowan Vale and the studio.' }, (b) => [
+        // The subjects are near at hand: one print, held up to the shore it was made from.
+        b.place('hero.screenshot', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          primaryLabel: '',
+          secondaryLabel: '',
+          image: sampleImage('ac-held-up', 'An inky hand holding a long print up against the beach it shows, the printed hills and surf running on into the real ones'),
+          frameTitle: '',
+          captionTitle: 'Long Shore',
+          captionLink: NO_LINK,
+          caption: 'Held up to it'
+        }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlockStart: '0px', paddingBlockEnd: tok('space.xl') } }, frame: { base: { aspectRatio: '9/4' }, phone: { aspectRatio: '5/4' } }, media: { phone: { objectPosition: '36% 50%' } } } }),
         b.place('hero.split', {
           eyebrow: 'About',
           heading: 'Rowan Vale',
@@ -196,7 +209,20 @@ export const ARTIST_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted', layout: 'sequence' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask about a commission or a work.' }, (b) => [
-        // A sheet of paper hung where a print would be, its label the address.
+        // One print hung, and a place the same size kept beside it in masking tape: the commission not yet asked for.
+        b.place('hero.screenshot', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          primaryLabel: '',
+          secondaryLabel: '',
+          image: sampleImage('ac-kept-place', 'A framed print of a moonlit garden on an ochre wall, and beside it an empty outline of the same size in masking tape'),
+          frameTitle: '',
+          captionTitle: 'Night Garden I',
+          captionLink: NO_LINK,
+          caption: 'And a place kept beside it'
+        }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlockStart: '0px', paddingBlockEnd: '0px' } }, frame: { base: { aspectRatio: '9/4' }, phone: { aspectRatio: '3/2' } }, media: { phone: { objectPosition: '50% 50%' } } } }),
+        // The words straight on the wall's own ochre, so the print keeps the page.
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Ask about a commission',
@@ -205,9 +231,6 @@ export const ARTIST_KIT: SiteKit = siteKit(
           directNote: 'Or write to me directly',
           directLabel: 'studio@rowanvale.example',
           directLink: { type: 'email', target: 'studio@rowanvale.example' },
-          image: sampleImage('ac-garden-1', 'Large sage-green leaves and pale flowers under a full moon in a night-blue garden'),
-          captionTitle: '',
-          caption: 'Night Garden I, detail',
           endpoint: '',
           accessKey: '',
           fields: [
@@ -217,7 +240,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
             { id: 'f-message', label: 'Tell me what you have in mind', name: 'message', type: 'textarea', required: true, placeholder: '', hint: 'For a work, its title. For a commission, the subject, the size, where it will hang and any date it is needed by.' }
           ],
           submitLabel: 'Send message'
-        }, { variant: { layout: 'wall' } })
+        }, { variant: { layout: 'default' }, overrides: { heading: { base: { textStyle: tok('text.h1') } } } })
       ])
     ],
     collections: [

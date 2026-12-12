@@ -182,10 +182,11 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About Mira Field and how a session works.' }, (b) => [
         // She was a printmaker first, so her own portrait is a test strip: one picture in seven exposures, one of them right.
         b.place('hero.strip', {
-          image: sampleImage('ph-mira-strip', 'Mira Field looking straight into the lens, her studio wall of prints behind her'),
+          image: sampleImage('ph-mira-strip', 'Mira Field looking straight into the lens, a bare studio wall behind her'),
           steps: 7,
           rightStep: 4,
-          caption: 'Mira Field. A test strip: seven exposures of one picture, and the fourth is right.',
+          exposure: 3,
+          caption: 'Mira Field. A test strip: one picture at seven exposures, and twelve seconds is right.',
           heading: 'About Mira',
           headingLevel: 'h1',
           lead: 'Mira trained as a printmaker before turning to photography, and still thinks of every session as a small edition: a few pictures, made carefully, that hold up on a wall.'

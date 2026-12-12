@@ -148,7 +148,7 @@
 			{/if}
 			{#if paired}
 				<div class={['hero__figure', 'hero__figure--detail', so_o?.detailFigure]}>
-					<SoImage image={detail} eager={so_eager} sizes={`${cropped(detail, 5 / 6, '(min-width: 1024px) 440px, (min-width: 768px) 42vw')}, ${cropped(detail, 5 / 6, '78vw')}`} class={['hero__media', so_o?.detailMedia]} />
+					<SoImage image={detail} eager={so_eager} sizes={`${cropped(detail, 5 / 6, '(min-width: 1024px) 440px, (min-width: 768px) 42vw')}, ${cropped(detail, 5 / 6, '62vw')}`} class={['hero__media', so_o?.detailMedia]} />
 				</div>
 				{#if has(detailCaption)}<p data-so-text={so_text?.('detailCaption')} class={['hero__caption', 'hero__caption--detail', so_o?.detailCaption]}>{detailCaption}</p>{/if}
 			{/if}
@@ -242,7 +242,7 @@
 	   stands in by a share of the page. On the wall the picture takes ten of thirteen parts, its label the rest. */
 	.hero__plate {
 		--hero-pair-share: 5;
-		--hero-detail-inset: 22;
+		--hero-detail-inset: 42;
 		--hero-wall-share: 10;
 		order: 0;
 		min-width: 0;
@@ -409,28 +409,39 @@
 		:where(.hero__plate--upright) .hero__caption {
 			max-width: none;
 		}
-		/* A pair parts, so neither is a sliver: the room opens the page edge to edge, then the words, then the detail
-		   large against the end edge. */
+		/* A pair stays a pair: the room edge to edge, and its detail close under it against the end edge, both captions
+		   in the ground left beside the detail. */
 		.hero__plate:where(.hero__plate--pair) {
-			display: contents;
+			grid-template-columns: max(7.5rem, calc(var(--hero-detail-inset) * 1%)) minmax(0, 1fr);
+			column-gap: var(--so-space-sm);
+			align-items: start;
+			margin-inline-end: calc(-1 * var(--so-container-gutter));
 		}
 		:where(.hero__plate--pair) .hero__figure {
-			aspect-ratio: 1;
+			grid-column: 1 / -1;
+			aspect-ratio: 8 / 7;
+		}
+		.hero__figure:where(.hero__plate--pair > :not(.hero__figure--detail)) {
+			margin-inline-end: 0;
 		}
 		:where(.hero__plate--pair) .hero__caption {
-			margin-block-start: calc(var(--so-space-sm) - var(--so-space-lg));
+			grid-column: 1;
+			grid-row: 2;
+			flex-direction: column;
+			align-items: flex-start;
+			margin-block-start: var(--so-space-sm);
 		}
 		:where(.hero__plate--pair) .hero__figure--detail {
-			order: 2;
-			width: auto;
-			margin-block-start: var(--so-space-md);
-			margin-inline: calc(var(--hero-detail-inset) * 1%) calc(-1 * var(--so-container-gutter));
+			grid-column: 2;
+			grid-row: 2 / span 2;
+			margin-block-start: var(--hero-pair-gap);
 			border-radius: 0;
 			aspect-ratio: 5 / 6;
 		}
 		:where(.hero__plate--pair) .hero__caption--detail {
-			order: 2;
-			margin-inline-start: calc(var(--hero-detail-inset) * 1%);
+			grid-row: 3;
+			align-self: end;
+			margin-block-start: 0;
 		}
 	}
 	/* A tablet: the plate across the page, then the title and the statement side by side under it. */

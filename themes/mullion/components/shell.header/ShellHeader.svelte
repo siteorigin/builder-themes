@@ -780,7 +780,9 @@
 
 	/*
 	 * The menu, on a phone: a Menu button at the end of the row opens the navigation as a full-screen sheet hanging
-	 * from the masthead, on the header's own ground. Large ruled rows, submenus open in place, the action last.
+	 * from the masthead, on the header's own ground. The sheet is a window: the links divide the whole of it into equal
+	 * panes between thin bars, each pane one target with its name across the middle, and the action is the last pane, tinted.
+	 * More links than the screen has room for keep a pane's least height and scroll; submenus open in place.
 	 */
 	@media (max-width: 767.98px) {
 		.so-header__inner {
@@ -847,8 +849,7 @@
 			height: calc(100dvh - 100% + var(--so-header-notice, 0px));
 			margin: 0;
 			overflow-y: auto;
-			padding-block: var(--so-space-lg) var(--so-space-xl);
-			padding-inline: var(--so-container-gutter);
+			padding: 0;
 			border-block-start: 1px solid var(--header-rule);
 			background: var(--header-ground);
 		}
@@ -856,23 +857,30 @@
 			display: flex;
 		}
 		.so-header__list {
+			flex: 1 0 auto;
 			flex-direction: column;
+			flex-wrap: nowrap;
 			align-items: stretch;
+			gap: 0;
 		}
 		.so-header__item {
-			display: block;
+			display: flex;
+			flex: 1 0 auto;
+			min-height: 64px;
 			border-block-end: 1px solid var(--header-rule);
 		}
 		:where(.so-header__item) > :global(.so-header__link) {
 			display: flex;
-			min-height: 56px;
-			padding-inline: 0;
+			flex: 1 1 auto;
+			align-items: center;
+			padding-block: var(--so-space-sm);
+			padding-inline: var(--so-container-gutter);
 			color: inherit;
-			font-family: var(--so-text-h3-family);
-			font-size: var(--so-text-h3-size);
-			line-height: var(--so-text-h3-line-height);
-			font-weight: var(--so-text-h3-weight);
-			letter-spacing: var(--so-text-h3-tracking);
+			font-family: var(--so-text-h1-family);
+			font-size: var(--so-text-h1-size);
+			line-height: var(--so-text-h1-line-height);
+			font-weight: var(--so-text-h1-weight);
+			letter-spacing: var(--so-text-h1-tracking);
 		}
 		.so-header__group {
 			display: flex;
@@ -884,8 +892,7 @@
 			min-width: 0;
 		}
 		.so-header__sub-toggle {
-			margin-inline: 0;
-			margin-inline-end: calc(-1 * var(--so-space-sm));
+			margin-inline: 0 calc(var(--so-container-gutter) - var(--so-space-sm));
 		}
 		.so-header__sub {
 			position: static;
@@ -898,8 +905,14 @@
 			border-radius: 0;
 			background: transparent;
 		}
+		.so-header__item:where(.so-header__sub *) {
+			min-height: 48px;
+			border-block-end: 0;
+		}
 		:where(.so-header__sub) :global(.so-header__link) {
-			padding-inline: 0;
+			padding-block: var(--so-space-2xs);
+			font-size: var(--so-text-h3-size);
+			line-height: var(--so-text-h3-line-height);
 			color: var(--header-muted);
 		}
 		:where(.so-header--plain) .so-header__sub {
@@ -909,20 +922,20 @@
 			display: none;
 		}
 		:where(.so-header__nav) :global(.so-header__cta) {
-			align-self: start;
-			margin-block-start: var(--so-space-lg);
-			margin-inline: 0;
+			flex: none;
+			align-self: stretch;
+			align-items: center;
+			justify-content: space-between;
+			min-height: 88px;
+			margin: 0;
+			padding-block: var(--so-space-sm) calc(var(--so-space-sm) + env(safe-area-inset-bottom, 0px));
+			padding-inline: var(--so-container-gutter);
+			border-radius: 0;
 			font-size: var(--so-text-h3-size);
 		}
-		/* A text action sits flush with the menu's links; a filled or outlined one keeps its own padding. */
+		/* A text action's pane takes the faintest tint of its own ink; a filled or outlined one keeps its own ground. */
 		:where(.so-header__nav) :global(.so-header__cta:where(:not(.so-btn--primary, .so-btn--secondary))) {
-			padding-inline: 0;
-		}
-		:where(.so-header__nav) :global(.so-header__cta:where(.so-btn--primary, .so-btn--secondary)) {
-			align-self: stretch;
-			justify-content: center;
-			min-height: 48px;
-			font-size: var(--so-text-button-size);
+			background: color-mix(in srgb, currentColor 7%, transparent);
 		}
 	}
 </style>

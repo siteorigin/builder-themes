@@ -2,7 +2,8 @@
 	/**
 	 * A picture as a printmaker proves it: one photograph across the window in equal steps of exposure, too pale at the
 	 * start, too dark at the end, and one step in between left exactly as it is. The title and the words stand under it.
-	 * The steps are drawn over the picture in the page's own lightest and darkest colours, so any picture can be proved.
+	 * The steps are the picture itself, printed lighter and darker, cut apart by a line of paper, with the seconds each
+	 * one had written under it and the right one ringed. Any picture can be proved.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -11,6 +12,7 @@
 		image = undefined,
 		steps = 7,
 		rightStep = 4,
+		exposure = 3,
 		caption = '',
 		heading = 'Who you are',
 		headingLevel = 'h1',
@@ -29,6 +31,8 @@
 	const right = $derived(Math.min(count, Math.max(1, Math.round(Number(rightStep) || 1))));
 	// How many steps each one stands from the right one: below nothing is too pale, above it too dark.
 	const exposures = $derived(Array.from({ length: count }, (_, i) => i + 1 - right));
+	// The seconds written under each step, adding up as they do under the enlarger. None: no scale.
+	const seconds = $derived(Math.max(0, Math.round(Number(exposure) || 0)));
 	const pictured = $derived(has(image) || so_editing === true);
 </script>
 
@@ -45,6 +49,14 @@
 					</div>
 				{/if}
 			</div>
+			{#if has(image) && seconds > 0}
+				<!-- The caption says it in words. -->
+				<div class={['strip__scale', so_o?.scale]} aria-hidden="true">
+					{#each exposures as away, i (i)}
+						<span class={['strip__second', away === 0 && 'strip__second--right']}><span class="strip__figures">{(i + 1) * seconds} s</span></span>
+					{/each}
+				</div>
+			{/if}
 			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['strip__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 		</figure>
 	{/if}
@@ -95,13 +107,42 @@
 	}
 	.strip__step {
 		flex: 1 1 0;
-		opacity: min(0.92, calc(var(--strip-away) * var(--strip-step)));
+	}
+	.strip__step:where(:not(:first-child)) {
+		border-inline-start: 2px solid var(--so-color-background);
 	}
 	.strip__step:where(.strip__step--pale) {
-		background: var(--so-color-background);
+		backdrop-filter: brightness(calc(1 + var(--strip-away) * var(--strip-step) * 2.6));
 	}
 	.strip__step:where(.strip__step--dark) {
-		background: var(--so-color-inverse);
+		backdrop-filter: brightness(max(0.05, calc(1 - var(--strip-away) * var(--strip-step) * 1.25)));
+	}
+	/* The seconds, each under the middle of its own step, the right one ringed as it is in pencil on the print. */
+	.strip__scale {
+		display: flex;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+		font-variant-numeric: tabular-nums;
+		color: var(--so-color-muted);
+	}
+	.strip__second {
+		flex: 1 1 0;
+		display: flex;
+		justify-content: center;
+		min-width: 0;
+		white-space: nowrap;
+	}
+	.strip__figures {
+		padding: 0.2em 0.1em;
+	}
+	.strip__figures:where(.strip__second--right *) {
+		padding-inline: 0.7em;
+		border: 1.5px solid currentColor;
+		border-radius: 50%;
+		font-weight: var(--so-text-button-weight);
+		color: var(--so-color-text);
 	}
 	.strip__caption,
 	.strip__words {
