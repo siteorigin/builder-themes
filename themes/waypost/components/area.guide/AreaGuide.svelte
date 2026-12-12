@@ -63,7 +63,7 @@
 						<ul class={['guide__list', so_o?.list, variant_layout === 'columns' && so_o?.columns, variant_layout === 'distances' && so_o?.distances]}>
 							{#each items ?? [] as place (place.id)}
 								{#if places.includes(place)}
-									<li class={['guide__item', so_o?.item, so_oi?.[place.id]?.item]}>
+									<li class={['guide__item', so_o?.item, so_oi?.[place.id]?.item]} style:--guide-way={variant_layout === 'across' ? Math.min(100, Math.max(0, Number(place.across) || 0)) / 100 : undefined}>
 										{#if has(place.kind)}<p data-so-text={so_text?.('items.kind', place.id)} class={['guide__kind', so_o?.kind]}>{place.kind}</p>{/if}
 										<svelte:element this={placeHeading} class={['guide__name', so_o?.name, so_oi?.[place.id]?.name]}>
 											{#if has(place.link)}
@@ -367,6 +367,78 @@
 		}
 		.guide__name:where(.guide--layout-distances *) {
 			padding-block-start: 0.45em;
+		}
+	}
+
+	/*
+	 * Across: the start of the line is the door, and each place stands as far along it as it is from there. The rule that
+	 * leads to it is the way you go; it has no ends of its own, so nothing is claimed to scale.
+	 */
+	.guide__list:where(.guide--layout-across *) {
+		display: flex;
+		flex-direction: column;
+		row-gap: var(--so-space-xl);
+		border: 0;
+	}
+	.guide__heading:where(.guide--layout-across *) {
+		max-width: none;
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-display-size) * 1.25);
+		font-weight: var(--so-text-display-weight);
+		line-height: var(--so-text-display-line-height);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.guide__item:where(.guide--layout-across *):where(:nth-child(n)) {
+		--guide-run: calc(var(--guide-way, 0) * 34%);
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		padding: 0;
+		padding-inline-start: var(--guide-run);
+		border: 0;
+	}
+	.guide__item:where(.guide--layout-across *)::before {
+		content: '';
+		inline-size: calc(100% * var(--guide-way, 0) * 0.34 / (1 - var(--guide-way, 0) * 0.34));
+		margin-inline-start: calc(-100% * var(--guide-way, 0) * 0.34 / (1 - var(--guide-way, 0) * 0.34));
+		border-block-start: 2px solid var(--guide-accent);
+		order: -2;
+		transform: translateY(calc(var(--so-text-body-size) * var(--so-text-body-line-height) / 2));
+	}
+	.guide__distance:where(.guide--layout-across *):where(:nth-child(n)) {
+		order: -1;
+		padding-inline-start: 0;
+		text-align: start;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		color: var(--guide-accent);
+	}
+	.guide__distance:where(.guide--layout-across .guide__item:not([style*='way: 0;'], [style*='way:0;']) *) {
+		padding-inline-start: var(--so-space-xs);
+	}
+	.guide__kind:where(.guide--layout-across *) {
+		display: none;
+	}
+	.guide__name:where(.guide--layout-across *):where(:nth-child(n)) {
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-display-size) * 0.72);
+		font-weight: var(--so-text-display-weight);
+		line-height: var(--so-text-display-line-height);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+	}
+	.guide__text-cell:where(.guide--layout-across *):where(:nth-child(n)) {
+		max-inline-size: 30rem;
+		margin-block-start: var(--so-space-xs);
+	}
+	@media (min-width: 768px) {
+		.guide__item:where(.guide--layout-across *):where(:nth-child(n)) {
+			--guide-run: calc(var(--guide-way, 0) * 56%);
+		}
+		.guide__item:where(.guide--layout-across *)::before {
+			inline-size: calc(100% * var(--guide-way, 0) * 0.56 / (1 - var(--guide-way, 0) * 0.56));
+			margin-inline-start: calc(-100% * var(--guide-way, 0) * 0.56 / (1 - var(--guide-way, 0) * 0.56));
 		}
 	}
 </style>

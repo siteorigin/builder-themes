@@ -601,6 +601,9 @@
 				},
 				"text": {
 					"label": "Text only"
+				},
+				"storeys": {
+					"label": "Storeys: newest on top, the first at the foot"
 				}
 			}
 		}

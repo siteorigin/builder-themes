@@ -1057,5 +1057,125 @@
 				}
 			}
 		]
+	},
+	"places-across": {
+		"variants": {
+			"layout": "across"
+		},
+		"props": {
+			"heading": "Leave the car",
+			"headingLevel": "h1",
+			"lead": "Only the last of these needs it.",
+			"items": [
+				{
+					"id": "a",
+					"name": "The coast path",
+					"kind": "Walk",
+					"distance": "At the gate",
+					"text": "It runs along the headland in both directions.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"across": 0
+				},
+				{
+					"id": "b",
+					"name": "The pebble bay",
+					"kind": "Walk",
+					"distance": "3 minutes on foot",
+					"text": "A sheltered bay with a stream running onto the pebbles. Swimming is at your own risk.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"across": 20
+				},
+				{
+					"id": "c",
+					"name": "The harbour village",
+					"kind": "Walk",
+					"distance": "15 minutes on foot",
+					"text": "A pub, a bakery, a fish counter near the quay, and a shop with a post box.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"across": 60
+				},
+				{
+					"id": "d",
+					"name": "The market town",
+					"kind": "Walk",
+					"distance": "25 minutes by car",
+					"text": "A supermarket, a pharmacy and a station.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"across": 100
+				}
+			]
+		}
+	},
+	"places-across-long": {
+		"variants": {
+			"layout": "across"
+		},
+		"props": {
+			"heading": "Leave the car",
+			"headingLevel": "h1",
+			"lead": "Only the last of these needs it.",
+			"items": [
+				{
+					"id": "a",
+					"name": "The coast path",
+					"kind": "Walk",
+					"distance": "At the gate",
+					"text": "It runs along the headland in both directions.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"across": 0
+				},
+				{
+					"id": "b",
+					"name": "The pebble bay",
+					"kind": "Walk",
+					"distance": "3 minutes on foot",
+					"text": "A sheltered bay with a stream running onto the pebbles. Swimming is at your own risk.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com"
+					},
+					"across": 20
+				},
+				{
+					"id": "c",
+					"name": "The harbour village",
+					"kind": "Walk",
+					"distance": "15 minutes on foot",
+					"text": "A pub, a bakery, a fish counter near the quay, and a shop with a post box.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"across": 60
+				},
+				{
+					"id": "d",
+					"name": "Market Harborough-on-the-Wolds",
+					"kind": "Walk",
+					"distance": "25 minutes by car",
+					"text": "A supermarket, a pharmacy and a station.",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"across": 100
+				}
+			]
+		}
 	}
 }

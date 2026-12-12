@@ -247,6 +247,15 @@
 						"target": ""
 					},
 					"description": "Makes the whole row a link to the place's own page or website."
+				},
+				"across": {
+					"type": "number",
+					"label": "How far across",
+					"default": 0,
+					"min": 0,
+					"max": 100,
+					"step": 5,
+					"description": "Used by the layout that sets places across the page: 0 is at the door, 100 is the farthest place in the list."
 				}
 			},
 			"default": [
@@ -513,6 +522,9 @@
 				},
 				"distances": {
 					"label": "Distances large, the place beside each"
+				},
+				"across": {
+					"label": "Names set as far across as they are away"
 				}
 			}
 		},

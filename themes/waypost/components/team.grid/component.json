@@ -90,6 +90,12 @@
 					"label": "Role",
 					"default": ""
 				},
+				"line": {
+					"type": "string",
+					"label": "What to ask them",
+					"default": "",
+					"description": "One short line, set large in the Who to ask layout: “In the village, ask Callum.”"
+				},
 				"bio": {
 					"type": "string",
 					"label": "Bio",
@@ -162,7 +168,8 @@
 		"people.name",
 		"people.role",
 		"people.bio",
-		"people.portrait"
+		"people.portrait",
+		"people.line"
 	],
 	"outline": {
 		"root": {
@@ -214,6 +221,17 @@
 									"id": "card",
 									"tag": "li",
 									"children": [
+										{
+											"kind": "text",
+											"id": "line",
+											"tag": "p",
+											"text": {
+												"$item": "line"
+											},
+											"when": {
+												"$item": "line"
+											}
+										},
 										{
 											"kind": "element",
 											"id": "name",
@@ -436,9 +454,31 @@
 			"styleControls": [
 				"maxWidth"
 			]
+		},
+		"line": {
+			"nodeId": "line",
+			"label": "What to ask them",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "people"
 		}
 	},
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "roster",
+			"options": {
+				"roster": {
+					"label": "Roster of portraits"
+				},
+				"ask": {
+					"label": "Who to ask, portraits side by side"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",

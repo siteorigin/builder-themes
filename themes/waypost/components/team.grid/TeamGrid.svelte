@@ -6,6 +6,9 @@
 	 * roster is words alone, each hung from its rule. On a phone each
 	 * person is a row, the portrait beside their words. Few people (up to four) share two columns; more, three. Two fill
 	 * the width in two large portraits; one alone stands as a row, portrait beside words.
+	 *
+	 * `ask` is for choosing between people: the heading is the question, and each person is an answer to it in large
+	 * type. They stand in twos, portraits touching in the middle and the words outside them.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -18,6 +21,7 @@
 		lead = 'A few words about the people you will meet when you arrive.',
 		people,
 		variant_tone = 'default',
+		variant_layout = 'roster',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -53,10 +57,10 @@
 	</svg>
 {/snippet}
 
-<section class={['team', 'so-section', `team--tone-${variant_tone}`, `team--${crowd}`, hasIntro && 'team--rail', wordsOnly && 'team--words', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['team', 'so-section', `team--tone-${variant_tone}`, `team--${crowd}`, variant_layout === 'ask' && 'team--ask', hasIntro && variant_layout !== 'ask' && 'team--rail', wordsOnly && 'team--words', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['team__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class={['team__intro-column', so_o?.introColumn]}>
+			<div class={['team__intro-column', variant_layout !== 'ask' && so_o?.introColumn]}>
 				<div class={['team__intro', so_o?.intro]}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="team__eyebrow">{eyebrow}</p>{/if}
 					{#if has(heading)}
@@ -79,6 +83,7 @@
 								{/if}
 							</div>
 						{/if}
+						{#if variant_layout === 'ask' && has(person.line)}<p data-so-text={so_text?.('people.line', person.id)} class={['team__line', so_o?.line, so_oi?.[person.id]?.line]}>{person.line}</p>{/if}
 						<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
 							{#if has(person.link)}
 								<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link">{person.name}</SoLink>
@@ -329,6 +334,108 @@
 		}
 		.team__member:where(.team--rail .team__member:only-child) {
 			grid-column: 1 / -1;
+		}
+	}
+
+	/* Ask: people in twos, their portraits shoulder to shoulder in the middle and their words outside. */
+	.team:where(.team--ask) {
+		padding-inline: 0;
+		padding-block: var(--so-space-xl) 0;
+	}
+	.team__inner:where(.team--ask *) {
+		max-width: none;
+	}
+	.team__intro-column:where(.team--ask *) {
+		inline-size: calc(100% - 2 * var(--so-container-gutter));
+		max-inline-size: var(--so-container-content);
+		margin-inline: auto;
+	}
+	.team__intro:where(.team--ask *) {
+		max-width: none;
+	}
+	.team__heading:where(.team--ask *) {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		font-weight: var(--so-text-display-weight);
+		line-height: var(--so-text-display-line-height);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.team__grid:where(.team--ask *) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+		inline-size: 100%;
+		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+	}
+	.team__member:where(.team--ask *):where(:nth-child(n)) {
+		--team-face: minmax(0, calc(50% * var(--team-portrait-width) / 100));
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) var(--team-face);
+		grid-template-rows: 1fr auto auto auto;
+		column-gap: 0;
+		min-block-size: 24rem;
+	}
+	.team__portrait-cell:where(.team--ask *) {
+		grid-column: 2;
+		grid-row: 1 / -1;
+		align-self: stretch;
+	}
+	:where(.team--ask .team__member:nth-child(n)) :global(.team__portrait:where(:nth-child(n))) {
+		aspect-ratio: auto;
+		block-size: 100%;
+		border-radius: 0;
+		object-position: 50% 20%;
+	}
+	:is(.team__line, .team__name, .team__role, .team__bio-cell):where(.team--ask *) {
+		grid-column: 1;
+		margin-inline: var(--so-container-gutter) var(--so-space-md);
+	}
+	.team__member:where(.team--ask .team__member:nth-child(even)) {
+		grid-template-columns: var(--team-face) minmax(0, 1fr);
+	}
+	.team__portrait-cell:where(.team--ask .team__member:nth-child(even) *) {
+		grid-column: 1;
+	}
+	:is(.team__line, .team__name, .team__role, .team__bio-cell):where(.team--ask .team__member:nth-child(even) *) {
+		grid-column: 2;
+		margin-inline: var(--so-space-md) var(--so-container-gutter);
+	}
+	.team__line {
+		padding-block: var(--so-space-md);
+		font-family: var(--so-text-h2-family);
+		font-size: calc(var(--so-text-h2-size) * 0.84);
+		font-weight: var(--so-text-h2-weight);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+		hyphens: auto;
+		overflow-wrap: break-word;
+	}
+	.team__name:where(.team--ask *):where(:nth-child(n)) {
+		margin-block-start: 0;
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	.team__bio-cell:where(.team--ask *) {
+		padding-block-end: var(--so-space-lg);
+	}
+	.team__member:where(.team--ask.team--words *) {
+		grid-template-columns: minmax(0, 1fr);
+		min-block-size: 0;
+	}
+	:is(.team__line, .team__name, .team__role, .team__bio-cell):where(.team--ask.team--words .team__member:nth-child(n) *) {
+		grid-column: 1;
+		margin-inline: var(--so-container-gutter);
+	}
+	@media (min-width: 900px) {
+		.team__line {
+			font-size: var(--so-text-h2-size);
+		}
+		.team__grid:where(.team--ask *):where(:has(> :nth-child(2))) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		.team__member:where(.team--ask:not(.team--words) *) {
+			min-block-size: 33rem;
 		}
 	}
 </style>

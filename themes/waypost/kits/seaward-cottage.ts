@@ -188,28 +188,19 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
         b.place('booking.panel', { eyebrow: '', heading: 'Tell the owner your dates', lead: 'Write with the dates you have in mind, who is coming and any dogs. The owner replies with what is free and the price.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: '', details: [], phone: '', email: '', note: 'An enquiry is not a reservation.' })
       ]),
       kitPage({ key: 'area-guide', title: 'Area guide', route: '/area-guide/', description: 'What is near {siteName}, with the owner’s distances.' }, (b) => [
-        b.place('hero.panorama', {
-          eyebrow: 'Area guide', heading: 'Around the cottage', headingLevel: 'h1', lead: 'The owner’s favourite places, with distances from the front door.',
-          image: sampleImage('sw-view'), primaryLabel: '', secondaryLabel: '', note: '',
-          factsLabel: 'From the front door',
-          facts: [
-            { id: 'a1', label: 'Beach', value: '3 min walk' },
-            { id: 'a2', label: 'Village', value: '15 min walk' },
-            { id: 'a3', label: 'Town', value: '25 min by car' },
-            { id: 'a4', label: 'Coast path', value: 'At the gate' }
-          ]
-        }, { variant: { layout: 'panel-beside' } }),
+        // Each place stands as far across the page as it is from the cottage door.
         b.place('area.guide', {
-          eyebrow: '', heading: 'Five places the owner recommends', headingLevel: 'h2', lead: '',
+          eyebrow: '', heading: 'Leave the car', headingLevel: 'h1', lead: 'You only need it for the last of these.',
           items: [
-            { id: 'n1', name: 'The pebble bay', kind: 'Beach', distance: '3 min walk', text: 'A sheltered bay with a stream running onto the pebbles. Swimming is at your own risk.', link: NONE },
-            { id: 'n2', name: 'The harbour village', kind: 'Food', distance: '15 min walk', text: 'A pub, a bakery and a fish counter near the quay.', link: NONE },
-            { id: 'n3', name: 'The coast path', kind: 'Walk', distance: 'From the gate', text: 'The path runs along the headland in both directions.', link: NONE },
-            { id: 'n4', name: 'The village shop', kind: 'Essentials', distance: '15 min walk', text: 'Groceries, newspapers and a post box.', link: NONE },
-            { id: 'n5', name: 'The market town', kind: 'Town', distance: '25 min by car', text: 'A supermarket, a pharmacy and a station.', link: NONE }
+            { id: 'n3', name: 'The coast path', kind: 'Walk', distance: 'From the gate', text: 'The path runs along the headland in both directions.', link: NONE, across: 0 },
+            { id: 'n1', name: 'The pebble bay', kind: 'Beach', distance: '3 min walk', text: 'A sheltered bay with a stream running onto the pebbles. Swimming is at your own risk.', link: NONE, across: 15 },
+            { id: 'n2', name: 'The harbour village', kind: 'Food', distance: '15 min walk', text: 'A pub, a bakery and a fish counter near the quay.', link: NONE, across: 55 },
+            { id: 'n4', name: 'The village shop', kind: 'Essentials', distance: '15 min walk', text: 'Groceries, newspapers and a post box.', link: NONE, across: 55 },
+            { id: 'n5', name: 'The market town', kind: 'Town', distance: '25 min by car', text: 'A supermarket, a pharmacy and a station.', link: NONE, across: 100 }
           ],
           note: 'Times are approximate, from the front door.'
-        }),
+        }, { variant: { layout: 'across' } }),
+        b.place('media.gallery', { eyebrow: '', heading: '', lead: '', images: [g('sw-view', 'The coast path, and the way home')] }),
         b.place('booking.panel', { eyebrow: '', heading: 'Tell the owner your dates', lead: 'Write with the dates you have in mind, who is coming and any dogs. The owner replies with what is free and the price.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: '', details: [], phone: '', email: '', note: 'An enquiry is not a reservation.' })
       ]),
       kitPage({ key: 'faqs', title: 'FAQs', route: '/faqs/', description: 'Answers about arriving, dogs, bedding and what to bring at {siteName}.' }, (b) => [

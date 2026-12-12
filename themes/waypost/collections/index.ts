@@ -452,7 +452,7 @@ export const PROGRESS_LAYOUT = collectionLayout(
   {
     id: 'progress-log',
     name: 'Progress log',
-    description: 'A record kept over time: the newest update large beside its photograph, the earlier ones as dated rows with a small picture, then an enquiry.',
+    description: 'A record of something being built: the updates stand on one another with the first at the foot of the page, then an enquiry.',
     tags: ['progress', 'updates', 'log', 'construction'],
     target: 'archive',
     kind: 'editorial'
@@ -460,9 +460,9 @@ export const PROGRESS_LAYOUT = collectionLayout(
   (b) => {
     const log = b.place(
       'blog.posts',
-      { eyebrow: '', heading: '', headingLevel: 'h2', lead: '', collection: '@collection:progress', count: 12, columns: '3', imageShape: '3/2', showExcerpt: true, showDate: true, showAuthor: false, showCategories: false, showReadMore: false },
+      { eyebrow: '', heading: '', headingLevel: 'h2', lead: 'Start at the foot of the page. It goes up from there.', collection: '@collection:progress', count: 12, columns: '3', imageShape: '3/2', showExcerpt: true, showDate: true, showAuthor: false, showCategories: false, showReadMore: false },
       // The page's own heading ends with a section's room, so the log starts close under it.
-      { variant: { layout: 'log' }, overrides: { root: { base: { paddingBlockStart: 0 } } } }
+      { variant: { layout: 'storeys' }, overrides: { root: { base: { paddingBlockStart: 0 } } } }
     );
     return [
       log,

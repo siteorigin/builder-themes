@@ -313,17 +313,17 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
         )
       ]),
       kitPage({ key: 'team', title: 'Team', route: '/team/', description: 'The agents at {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Team', heading: 'Two agents, one office', headingLevel: 'h1', lead: 'You deal with the same person from the first viewing to completion.', showBreadcrumbs: false }),
+        // Who to ask depends on where the home is, so the page asks that and the two of them are the answers.
         b.place('team.grid', {
           eyebrow: '',
-          heading: '',
-          headingLevel: 'h2',
-          lead: '',
+          heading: 'Where is the home?',
+          headingLevel: 'h1',
+          lead: 'You deal with the same person from the first viewing to completion.',
           people: [
-            { id: 'p1', portrait: sampleImage('hh-agent-1'), name: 'Imogen Raine', role: 'Senior agent, harbour and hill', bio: 'Imogen looks after homes on the quay and the hill, and shows most of them herself. She handles the sales of flats in older buildings, where leases and shared repairs need explaining.', link: NONE },
-            { id: 'p2', portrait: sampleImage('hh-agent-2'), name: 'Callum Ashdown', role: 'Agent, village and valuations', bio: 'Callum looks after the village and visits new sellers to value their homes. He measures and draws the floorplans for the homes we sell.', link: NONE }
+            { id: 'p1', portrait: sampleImage('hh-agent-1'), name: 'Imogen Raine', role: 'Senior agent, harbour and hill', line: 'On the quay or up the hill, ask Imogen.', bio: 'Imogen shows most of these homes herself. She handles the sales of flats in older buildings, where leases and shared repairs need explaining.', link: NONE },
+            { id: 'p2', portrait: sampleImage('hh-agent-2'), name: 'Callum Ashdown', role: 'Agent, village and valuations', line: 'In the village, ask Callum.', bio: 'Callum also visits new sellers, wherever they are, to value their homes. He measures and draws the floorplans for the homes we sell.', link: NONE }
           ]
-        }),
+        }, { variant: { layout: 'ask' } }),
         b.place('booking.panel', { eyebrow: '', heading: 'Talk to Imogen or Callum', lead: 'Ring or write to the office and the agent for your part of town replies, usually the same working day.', primaryLabel: 'Request a viewing', primaryLink: pageLink('book'), secondaryLabel: 'How selling works', secondaryLink: pageLink('sell'), details: [{ id: 'd1', label: 'The office', value: '4 Quay Street, The Harbour' }, { id: 'd2', label: 'Office hours', value: 'Monday to Friday 9am\u00a0to\u00a05:30pm, Saturday 9am\u00a0to\u00a01pm' }], phone: '+44 1632 960482', email: 'office@harbourandhill.example', note: 'A request is not an offer or an instruction to sell.' }, { variant: { layout: 'line' } })
       ]),
       kitPage({ key: 'book', title: 'Contact', route: '/contact/', description: 'Request a viewing or talk to {siteName} about selling.' }, (b) => [
