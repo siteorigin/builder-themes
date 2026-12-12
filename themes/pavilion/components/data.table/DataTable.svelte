@@ -12,10 +12,10 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A table with named columns',
+		heading = 'Programmes and fees',
 		headingLevel = 'h2',
 		lead = '',
-		caption = 'What the table lists',
+		caption = '',
 		table,
 		rowHeaders = false,
 		variant_tone = 'default',

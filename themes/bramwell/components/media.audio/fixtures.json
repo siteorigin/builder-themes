@@ -3,14 +3,14 @@
 		"props": {
 			"lead": "Ten minutes on how we plan a year with an owner-managed business.",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			}
 		}
 	},
 	"transcript": {
 		"props": {
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{
@@ -35,7 +35,7 @@
 	"download": {
 		"props": {
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{
@@ -65,7 +65,7 @@
 		},
 		"props": {
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{
@@ -94,7 +94,7 @@
 		},
 		"props": {
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{
@@ -142,7 +142,7 @@
 			"title": "A recording with a rather long title that runs over two or three lines on a phone",
 			"artist": "A long subtitle that runs to a second line, with a name and a date",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{
@@ -169,7 +169,7 @@
 			"eyebrow": "",
 			"heading": "",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{
@@ -199,7 +199,7 @@
 			"title": "一年の計画を立てる：対談",
 			"artist": "ノースライン・アドバイザリー",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{
@@ -221,7 +221,7 @@
 			"title": "التخطيط للعام المقبل: محادثة",
 			"artist": "نورثلاين للاستشارات",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{

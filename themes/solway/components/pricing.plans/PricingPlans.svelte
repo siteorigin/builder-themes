@@ -15,9 +15,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'Passes and memberships',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Choose how you would like to come. Every option includes the same warm welcome.',
 		plans,
 		variant_tone = 'default',
 		so_text,
@@ -65,28 +65,30 @@
 		{/if}
 		{#if shown.length}
 			<ul class={['pricing__plans', so_o?.grid]} style:--pricing-count={Math.min(shown.length, 4)}>
-				{#each shown as plan (plan.id)}
-					{@const featured = has(plan.badge)}
-					<li class={['pricing__plan', variant_tone !== 'inverse' && 'so-surface', featured && 'pricing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
-						<div class="pricing__top">
-							<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
-							{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
-						</div>
-						{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="pricing__description">{@render prose(plan.description)}</p>{/if}
-						<div class="pricing__cost">
-							<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
-							<p class="pricing__price-row">
-								{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
-								<bdi data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.price}</bdi>
-								{#if has(plan.period)}<span data-so-text={so_text?.('plans.period', plan.id)} class="pricing__period">{plan.period}</span>{/if}
-							</p>
-							{#if has(plan.priceNote)}<p data-so-text={so_text?.('plans.priceNote', plan.id)} class="pricing__price-note">{plan.priceNote}</p>{/if}
-						</div>
-						{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="pricing__features" />{/if}
-						{#if has(plan.actionLabel)}
-							<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['pricing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
-						{/if}
-					</li>
+				{#each plans ?? [] as plan (plan.id)}
+					{#if shown.includes(plan)}
+						{@const featured = has(plan.badge)}
+						<li class={['pricing__plan', variant_tone !== 'inverse' && 'so-surface', featured && 'pricing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
+							<div class="pricing__top">
+								<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
+								{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
+							</div>
+							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="pricing__description">{@render prose(plan.description)}</p>{/if}
+							<div class="pricing__cost">
+								<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
+								<p class="pricing__price-row">
+									{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
+									<bdi data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.price}</bdi>
+									{#if has(plan.period)}<span data-so-text={so_text?.('plans.period', plan.id)} class="pricing__period">{plan.period}</span>{/if}
+								</p>
+								{#if has(plan.priceNote)}<p data-so-text={so_text?.('plans.priceNote', plan.id)} class="pricing__price-note">{plan.priceNote}</p>{/if}
+							</div>
+							{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="pricing__features" />{/if}
+							{#if has(plan.actionLabel)}
+								<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['pricing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}

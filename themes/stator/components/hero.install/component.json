@@ -613,7 +613,6 @@
 			"nodeId": "figure",
 			"label": "Picture and caption",
 			"styleControls": [
-				"maxWidth",
 				"rowGap"
 			]
 		},

@@ -26,9 +26,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Get our newsletter',
+		heading = 'New work, occasionally',
 		headingLevel = 'h3',
-		lead = 'A sentence on what people receive when they sign up, and how often.',
+		lead = 'One short note when a project is finished. A few a year, never more, and you can stop them at any time.',
 		provider = 'endpoint',
 		endpoint = '',
 		accessKey = '',

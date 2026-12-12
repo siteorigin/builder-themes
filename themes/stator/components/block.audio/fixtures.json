@@ -4,7 +4,7 @@
 			"title": "Planning a week in twenty minutes",
 			"artist": "The Taskline team",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{
@@ -32,7 +32,7 @@
 			"title": "Planning a week in twenty minutes",
 			"artist": "The Taskline team",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{
@@ -63,7 +63,7 @@
 			"title": "Planning a week in twenty minutes",
 			"artist": "The Taskline team",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{
@@ -92,7 +92,7 @@
 	"player-only": {
 		"props": {
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			}
 		}
 	},
@@ -101,7 +101,7 @@
 			"title": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
 			"artist": "A longer line about the recording, such as the name of the series it belongs to",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{

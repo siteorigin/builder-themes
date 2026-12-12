@@ -7,7 +7,7 @@
       "title": "Sample recording: how we brief a project",
       "artist": "Sample show, replace with your own",
       "audio": {
-        "url": "https://example.com/sample.mp3"
+        "url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
       },
       "transcript": "A sample transcript. Replace it with the words from your own recording."
     }
@@ -18,7 +18,7 @@
       "title": "Sample recording with a very long title that runs onto several lines and must never push the player out of its row",
       "artist": "Sample show with a long subtitle that also wraps, hosted by nobody in particular",
       "audio": {
-        "url": "https://example.com/sample.mp3"
+        "url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
       }
     }
   },
@@ -28,7 +28,7 @@
       "title": "Sample recording",
       "artist": "",
       "audio": {
-        "url": "https://example.com/sample.mp3"
+        "url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
       }
     }
   }

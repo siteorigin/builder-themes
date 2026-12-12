@@ -28,7 +28,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		facts = [],
+		facts,
 		image = { src: null, alt: '' },
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -98,11 +98,13 @@
 			<div class={['hero__card', carded && 'so-surface', so_o?.card]}>
 				{#if shownFacts.length}
 					<ul class={['hero__facts', so_o?.facts]}>
-						{#each shownFacts as fact (fact.id)}
-							<li class={['hero__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
-								{#if has(fact.icon)}<SoIcon name={fact.icon} class={['hero__fact-icon', so_o?.factIcon, so_oi?.[fact.id]?.factIcon]} />{/if}
-								<span data-so-text={so_text?.('facts.label', fact.id)} class="hero__fact-label">{fact.label}</span>
-							</li>
+						{#each facts ?? [] as fact (fact.id)}
+							{#if shownFacts.includes(fact)}
+								<li class={['hero__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
+									{#if has(fact.icon)}<SoIcon name={fact.icon} class={['hero__fact-icon', so_o?.factIcon]} />{/if}
+									<span data-so-text={so_text?.('facts.label', fact.id)} class="hero__fact-label">{fact.label}</span>
+								</li>
+							{/if}
 						{/each}
 					</ul>
 				{/if}

@@ -68,18 +68,20 @@
 			<div class={['areas__index', bare && 'areas__index--bare', so_o?.index]}>
 				{#if has(places)}
 					<ul role="list" class={['areas__list', so_o?.list]}>
-						{#each places as area (area.id)}
-							<li class={['areas__area', area.base && has(baseLabel) && 'areas__area--base', so_o?.area, so_oi?.[area.id]?.area]}>
-								{#if area.link?.href}
-									<svelte:element this={nameLevel} class="areas__name">
-										<SoLink data-so-text={so_text?.('areas.name', area.id)} link={area.link} appearance="plain" class="areas__name-link">{area.name}<span class="areas__go" aria-hidden="true"></span></SoLink>
-									</svelte:element>
-								{:else}
-									<svelte:element this={nameLevel} data-so-text={so_text?.('areas.name', area.id)} class="areas__name">{area.name}</svelte:element>
-								{/if}
-								{#if area.base && has(baseLabel)}<p data-so-text={so_text?.('baseLabel')} class="areas__base">{baseLabel}</p>{/if}
-								{#if has(area.note)}<p data-so-text={so_text?.('areas.note', area.id)} class="areas__note">{area.note}</p>{/if}
-							</li>
+						{#each areas ?? [] as area (area.id)}
+							{#if places.includes(area)}
+								<li class={['areas__area', area.base && has(baseLabel) && 'areas__area--base', so_o?.area, so_oi?.[area.id]?.area]}>
+									{#if area.link?.href}
+										<svelte:element this={nameLevel} class="areas__name">
+											<SoLink data-so-text={so_text?.('areas.name', area.id)} link={area.link} appearance="plain" class="areas__name-link">{area.name}<span class="areas__go" aria-hidden="true"></span></SoLink>
+										</svelte:element>
+									{:else}
+										<svelte:element this={nameLevel} data-so-text={so_text?.('areas.name', area.id)} class="areas__name">{area.name}</svelte:element>
+									{/if}
+									{#if area.base && has(baseLabel)}<p data-so-text={so_text?.('baseLabel')} class="areas__base">{baseLabel}</p>{/if}
+									{#if has(area.note)}<p data-so-text={so_text?.('areas.note', area.id)} class="areas__note">{area.note}</p>{/if}
+								</li>
+							{/if}
 						{/each}
 					</ul>
 				{/if}
@@ -100,12 +102,14 @@
 			<div class={['areas__contact', so_o?.contact]}>
 				{#if has(details)}
 					<ul role="list" class={['areas__facts', so_o?.facts]}>
-						{#each details as fact (fact.id)}
-							<li class={['areas__fact', fact.id === phone && 'areas__fact--phone', so_o?.fact, so_oi?.[fact.id]?.fact]}>
-								<span class="areas__fact-icon"><SoIcon name={fact.icon} /></span>
-								<span data-so-text={so_text?.('facts.label', fact.id)} class="areas__fact-label">{fact.label}</span>
-								<SoLink data-so-text={so_text?.('facts.value', fact.id)} link={fact.link} appearance="plain" class="areas__fact-value">{fact.value}</SoLink>
-							</li>
+						{#each facts ?? [] as fact (fact.id)}
+							{#if details.includes(fact)}
+								<li class={['areas__fact', fact.id === phone && 'areas__fact--phone', so_o?.fact, so_oi?.[fact.id]?.fact]}>
+									<span class="areas__fact-icon"><SoIcon name={fact.icon} /></span>
+									<span data-so-text={so_text?.('facts.label', fact.id)} class="areas__fact-label">{fact.label}</span>
+									<SoLink data-so-text={so_text?.('facts.value', fact.id)} link={fact.link} appearance="plain" class="areas__fact-value">{fact.value}</SoLink>
+								</li>
+							{/if}
 						{/each}
 					</ul>
 				{/if}

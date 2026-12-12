@@ -369,9 +369,7 @@
 		"columns": {
 			"nodeId": "columns",
 			"label": "Columns",
-			"styleControls": [
-				"rowGap"
-			]
+			"styleControls": []
 		},
 		"logo": {
 			"nodeId": "logo",

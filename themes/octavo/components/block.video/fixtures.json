@@ -38,7 +38,7 @@
 		"props": {
 			"title": "A short film",
 			"url": {
-				"url": "https://example.com/film.mp4"
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
 			},
 			"caption": "A file plays in the browser's own player."
 		}

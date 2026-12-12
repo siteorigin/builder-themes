@@ -37,7 +37,7 @@
 		headingLevel = 'h2',
 		lead = 'Cooked in small batches and changed with the market.',
 		items,
-		note = '',
+		note = 'Please tell your server about any allergy before you order. Prices include tax; we add no service charge.',
 		linkLabel = '',
 		link = { type: 'none', target: '' },
 		secondaryLinkLabel = '',

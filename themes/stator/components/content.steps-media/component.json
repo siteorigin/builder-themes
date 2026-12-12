@@ -247,7 +247,7 @@
 			"label": "Intro",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
 			]
 		},
 		"heading": {
@@ -308,9 +308,7 @@
 		"list": {
 			"nodeId": "list",
 			"label": "Steps",
-			"styleControls": [
-				"gap"
-			]
+			"styleControls": []
 		},
 		"step": {
 			"nodeId": "step",

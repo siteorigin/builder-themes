@@ -146,59 +146,62 @@
 			{/if}
 			{#if entries.length > 0}
 				<ul class={['listing__list', so_o?.list]} role="list">
-					{#each entries as item, i (item.id)}
-						{@const ref = `${uid}-${i}`}
-						{@const facts = factsOf(item)}
-						{@const kind = kindOf(item)}
-						{@const plan = showsPlan(item)}
-						{@const linked = has(item.link)}
-						{@const showCue = linked && has(cardCue)}
-						{@const labelled = !plan && has(item.image) && has(imageLabel)}
-						<li class={['listing__item', kind === 'closed' && 'listing__item--closed', plan && 'listing__item--plan', so_o?.item, so_oi?.[item.id]?.item]}>
-							<SoLink link={item.link} card="div" class="listing__card" aria-labelledby={linked ? (showCue ? `${ref}-title ${ref}-cue` : `${ref}-title`) : undefined}>
-								<div class={['listing__media', plan && 'listing__media--plan', labelled && 'listing__media--labelled', so_o?.media, so_oi?.[item.id]?.media]}>
-									{#if plan}
-										<SoImage image={item.plan} sizes="(min-width: 1024px) 320px, (min-width: 768px) 40vw, 100vw" class={['listing__plan', so_o?.plan, so_oi?.[item.id]?.plan]} />
-									{:else if has(item.image)}
-										<SoImage image={item.image} sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw" class={['listing__image', so_o?.image, so_oi?.[item.id]?.image]} />
-										{#if labelled}<span class="listing__image-label">{imageLabel}</span>{/if}
+					{#each items ?? [] as item (item.id)}
+						{#if entries.includes(item)}
+							{@const i = entries.indexOf(item)}
+							{@const ref = `${uid}-${i}`}
+							{@const facts = factsOf(item)}
+							{@const kind = kindOf(item)}
+							{@const plan = showsPlan(item)}
+							{@const linked = has(item.link)}
+							{@const showCue = linked && has(cardCue)}
+							{@const labelled = !plan && has(item.image) && has(imageLabel)}
+							<li class={['listing__item', kind === 'closed' && 'listing__item--closed', plan && 'listing__item--plan', so_o?.item, so_oi?.[item.id]?.item]}>
+								<SoLink link={item.link} card="div" class="listing__card" aria-labelledby={linked ? (showCue ? `${ref}-title ${ref}-cue` : `${ref}-title`) : undefined}>
+									<div class={['listing__media', plan && 'listing__media--plan', labelled && 'listing__media--labelled', so_o?.media, so_oi?.[item.id]?.media]}>
+										{#if plan}
+											<SoImage image={item.plan} sizes="(min-width: 1024px) 320px, (min-width: 768px) 40vw, 100vw" class={['listing__plan', so_o?.plan, so_oi?.[item.id]?.plan]} />
+										{:else if has(item.image)}
+											<SoImage image={item.image} sizes="(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw" class={['listing__image', so_o?.image, so_oi?.[item.id]?.image]} />
+											{#if labelled}<span class="listing__image-label">{imageLabel}</span>{/if}
+										{:else}
+											{@render contour()}
+										{/if}
+									</div>
+									<div class={['listing__body', so_o?.body]}>
+										{#if kind}
+											<p data-so-text={so_text?.('items.status', item.id)} class={['listing__status', `listing__status--${kind}`, so_o?.status, so_oi?.[item.id]?.status]}>{item.status}</p>
+										{/if}
+										{#if has(item.kicker)}<p data-so-text={so_text?.('items.kicker', item.id)} class={['listing__kicker', so_o?.kicker]}>{item.kicker}</p>{/if}
+										<svelte:element this={itemHeading} id={`${ref}-title`} data-so-text={so_text?.('items.title', item.id)} class={['listing__title', so_o?.title, so_oi?.[item.id]?.title]}>{item.title}</svelte:element>
+										{#if has(item.summary)}<p data-so-text={so_text?.('items.summary', item.id)} class={['listing__summary', so_o?.summary]}>{item.summary}</p>{/if}
+									</div>
+									{#if facts.length > 0}
+										<dl class={['listing__facts', so_o?.facts]}>
+											{#each facts as fact (fact.field)}
+												<div class={['listing__fact', `listing__fact--${fact.column}`, so_o?.fact]}>
+													<dt class="listing__fact-label">{fact.label}</dt>
+													<dd data-so-text={so_text?.(`items.${fact.field}`, item.id)} class="listing__fact-value">{fact.value}</dd>
+												</div>
+											{/each}
+										</dl>
 									{:else}
-										{@render contour()}
+										<div class="listing__facts listing__facts--empty"></div>
 									{/if}
-								</div>
-								<div class={['listing__body', so_o?.body]}>
-									{#if kind}
-										<p data-so-text={so_text?.('items.status', item.id)} class={['listing__status', `listing__status--${kind}`, so_o?.status, so_oi?.[item.id]?.status]}>{item.status}</p>
-									{/if}
-									{#if has(item.kicker)}<p data-so-text={so_text?.('items.kicker', item.id)} class={['listing__kicker', so_o?.kicker]}>{item.kicker}</p>{/if}
-									<svelte:element this={itemHeading} id={`${ref}-title`} data-so-text={so_text?.('items.title', item.id)} class={['listing__title', so_o?.title, so_oi?.[item.id]?.title]}>{item.title}</svelte:element>
-									{#if has(item.summary)}<p data-so-text={so_text?.('items.summary', item.id)} class={['listing__summary', so_o?.summary]}>{item.summary}</p>{/if}
-								</div>
-								{#if facts.length > 0}
-									<dl class={['listing__facts', so_o?.facts]}>
-										{#each facts as fact (fact.field)}
-											<div class={['listing__fact', `listing__fact--${fact.column}`, so_o?.fact]}>
-												<dt class="listing__fact-label">{fact.label}</dt>
-												<dd data-so-text={so_text?.(`items.${fact.field}`, item.id)} class="listing__fact-value">{fact.value}</dd>
+									<div class="listing__foot">
+										{#if has(item.price)}
+											<div class="listing__cost">
+												<p data-so-text={so_text?.('items.price', item.id)} class={['listing__price', so_o?.price, so_oi?.[item.id]?.price]}>{item.price}</p>
+												{#if has(item.priceNote)}<p data-so-text={so_text?.('items.priceNote', item.id)} class={['listing__price-note', so_o?.priceNote]}>{item.priceNote}</p>{/if}
 											</div>
-										{/each}
-									</dl>
-								{:else}
-									<div class="listing__facts listing__facts--empty"></div>
-								{/if}
-								<div class="listing__foot">
-									{#if has(item.price)}
-										<div class="listing__cost">
-											<p data-so-text={so_text?.('items.price', item.id)} class={['listing__price', so_o?.price, so_oi?.[item.id]?.price]}>{item.price}</p>
-											{#if has(item.priceNote)}<p data-so-text={so_text?.('items.priceNote', item.id)} class={['listing__price-note', so_o?.priceNote]}>{item.priceNote}</p>{/if}
-										</div>
-									{/if}
-									{#if showCue}
-										<span id={`${ref}-cue`} class={['listing__cue', so_o?.cue]}><span class="listing__cue-text">{cueWords[0]}<span class="listing__cue-end">{cueWords[1]}<SoIcon name="arrow-right" class="listing__cue-icon" /></span></span></span>
-									{/if}
-								</div>
-							</SoLink>
-						</li>
+										{/if}
+										{#if showCue}
+											<span id={`${ref}-cue`} class={['listing__cue', so_o?.cue]}><span class="listing__cue-text">{cueWords[0]}<span class="listing__cue-end">{cueWords[1]}<SoIcon name="arrow-right" class="listing__cue-icon" /></span></span></span>
+										{/if}
+									</div>
+								</SoLink>
+							</li>
+						{/if}
 					{/each}
 				</ul>
 			{:else if so_editing && !hasIntro}

@@ -270,7 +270,7 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns",
-				"gap"
+				"rowGap"
 			]
 		},
 		"item": {

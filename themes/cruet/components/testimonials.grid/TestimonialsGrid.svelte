@@ -46,34 +46,36 @@
 		{/if}
 		{#if shown.length}
 			<ul class={['testimonials__grid', so_o?.grid]}>
-				{#each shown as item (item.id)}
-					<li
-						class={[
-							'testimonials__card',
-							item.featured && 'testimonials__card--featured',
-							item.featured ? so_o?.featuredCard : so_o?.card,
-							item.featured ? so_oi?.[item.id]?.featuredCard : so_oi?.[item.id]?.card
-						]}
-					>
-						<blockquote class="testimonials__blockquote">
-							<p
-								data-so-text={so_text?.('items.quote', item.id)}
-								class={[
-									'testimonials__quote',
-									item.featured ? so_o?.featuredQuote : so_o?.quote,
-									item.featured ? so_oi?.[item.id]?.featuredQuote : so_oi?.[item.id]?.quote
-								]}
-							>{item.quote}</p>
-						</blockquote>
-						{#if has(item.portrait) || has(item.name) || has(item.role) || has(item.source)}
-							<div class={['testimonials__person', has(item.portrait) && 'testimonials__person--pictured']}>
-								{#if has(item.portrait)}<SoImage image={item.portrait} sizes="auto, 100vw" class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />{/if}
-								{#if has(item.name)}<cite data-so-text={so_text?.('items.name', item.id)} class="testimonials__name">{item.name}</cite>{/if}
-								{#if has(item.role)}<span data-so-text={so_text?.('items.role', item.id)} class="testimonials__role">{item.role}</span>{/if}
-								{#if has(item.source)}<span data-so-text={so_text?.('items.source', item.id)} class="testimonials__source">{item.source}</span>{/if}
-							</div>
-						{/if}
-					</li>
+				{#each items ?? [] as item (item.id)}
+					{#if shown.includes(item)}
+						<li
+							class={[
+								'testimonials__card',
+								item.featured && 'testimonials__card--featured',
+								item.featured ? so_o?.featuredCard : so_o?.card,
+								item.featured ? so_oi?.[item.id]?.featuredCard : so_oi?.[item.id]?.card
+							]}
+						>
+							<blockquote class="testimonials__blockquote">
+								<p
+									data-so-text={so_text?.('items.quote', item.id)}
+									class={[
+										'testimonials__quote',
+										item.featured ? so_o?.featuredQuote : so_o?.quote,
+										item.featured ? so_oi?.[item.id]?.featuredQuote : so_oi?.[item.id]?.quote
+									]}
+								>{item.quote}</p>
+							</blockquote>
+							{#if has(item.portrait) || has(item.name) || has(item.role) || has(item.source)}
+								<div class={['testimonials__person', has(item.portrait) && 'testimonials__person--pictured']}>
+									{#if has(item.portrait)}<SoImage image={item.portrait} sizes="auto, 100vw" class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />{/if}
+									{#if has(item.name)}<cite data-so-text={so_text?.('items.name', item.id)} class="testimonials__name">{item.name}</cite>{/if}
+									{#if has(item.role)}<span data-so-text={so_text?.('items.role', item.id)} class="testimonials__role">{item.role}</span>{/if}
+									{#if has(item.source)}<span data-so-text={so_text?.('items.source', item.id)} class="testimonials__source">{item.source}</span>{/if}
+								</div>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}

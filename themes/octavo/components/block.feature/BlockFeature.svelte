@@ -11,12 +11,12 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		icon = 'sparkles',
+		icon = '',
 		image = { src: null, alt: '' },
-		title = 'A short title',
+		title = 'Edited by hand, not by feed',
 		headingLevel = 'h3',
-		badge = 'Badge',
-		description = 'A sentence or two about this feature: what it is and who it is for.',
+		badge = 'Method',
+		description = 'Every piece is read twice and checked against its sources before it goes out. If we change it afterwards, the change is noted at the foot.',
 		linkLabel = '',
 		link = null,
 		variant_tone = 'default',

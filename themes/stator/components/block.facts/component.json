@@ -255,7 +255,6 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"gap",
 				"maxWidth"
 			]
 		},

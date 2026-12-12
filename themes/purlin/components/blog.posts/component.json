@@ -479,7 +479,7 @@
 			"nodeId": "cardBody",
 			"label": "Card text",
 			"styleControls": [
-				"gap",
+				"rowGap",
 				"paddingBlock",
 				"paddingInline"
 			]

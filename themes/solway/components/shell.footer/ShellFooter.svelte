@@ -36,7 +36,7 @@
 		contactHeading = 'Contact',
 		contact,
 		hoursHeading = 'Opening hours',
-		hours = [],
+		hours,
 		copyright = `© ${new Date().getFullYear()} Willow Counselling.`,
 		legal = [],
 		social = [],

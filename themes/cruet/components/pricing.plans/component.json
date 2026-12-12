@@ -442,8 +442,7 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
-				"gap"
+				"maxWidth"
 			]
 		},
 		"intro": {
@@ -480,8 +479,7 @@
 				"gridTemplateRows",
 				"gridAutoFlow",
 				"gridAutoRows",
-				"gridAutoColumns",
-				"columnGap"
+				"gridAutoColumns"
 			]
 		},
 		"plan": {

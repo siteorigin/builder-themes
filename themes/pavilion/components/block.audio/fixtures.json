@@ -4,7 +4,7 @@
 			"title": "Welcome to the autumn programme",
 			"artist": "Recorded in the hall, October",
 			"audio": {
-				"url": "https://media.example.com/welcome.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{
@@ -34,7 +34,7 @@
 			"title": "Welcome to the autumn programme",
 			"artist": "Recorded in the hall, October",
 			"audio": {
-				"url": "https://media.example.com/welcome.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{
@@ -67,7 +67,7 @@
 			"title": "Welcome to the autumn programme",
 			"artist": "Recorded in the hall, October",
 			"audio": {
-				"url": "https://media.example.com/welcome.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{
@@ -107,7 +107,7 @@
 			"title": "A much longer title that runs over two or three lines on a phone, to show how the frame holds it without cutting a word",
 			"artist": "A much longer title that runs over two or three lines on a phone, to show how the frame holds it without cutting a word",
 			"audio": {
-				"url": "https://media.example.com/welcome.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{

@@ -46,6 +46,7 @@
 <style>
 	.section {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);

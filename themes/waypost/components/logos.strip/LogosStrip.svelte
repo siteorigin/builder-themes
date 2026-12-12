@@ -35,14 +35,16 @@
 		{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
 		{#if names.length > 0}
 			<ul class={['logos__row', !has(heading) && 'logos__row--alone', so_o?.row]} tabindex={single ? 0 : undefined} aria-label={single && has(heading) ? heading : undefined}>
-				{#each names as logo (logo.id)}
-					<li class="logos__item">
-						{#if has(logo.logo)}
-							<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 160px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
-						{:else}
-							<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
-						{/if}
-					</li>
+				{#each logos ?? [] as logo (logo.id)}
+					{#if names.includes(logo)}
+						<li class="logos__item">
+							{#if has(logo.logo)}
+								<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 160px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
+							{:else}
+								<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}

@@ -17,7 +17,7 @@
 		lead = '',
 		caption = '',
 		table,
-		rowHeaders = false,
+		rowHeaders = true,
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,

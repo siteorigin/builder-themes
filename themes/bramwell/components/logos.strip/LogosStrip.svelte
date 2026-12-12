@@ -128,36 +128,40 @@
 			<div class="logos__viewport" bind:this={viewport}>
 				<div class="logos__track">
 					<ul class={['logos__row', so_o?.row]} bind:this={row} style:--logos-across={Math.min(Math.max(items.length, 1), items.length === 6 ? 3 : 4)}>
-						{#each items as logo (logo.id)}
-							<li class="logos__item">
-								<div class="logos__label">
-									{#if has(logo.logo)}
-										<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, (min-width: 1024px) 160px, 120px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
-									{:else}
-										<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
-									{/if}
-									{#if has(logo.detail)}
-										<span data-so-text={so_text?.('logos.detail', logo.id)} class={['logos__detail', so_o?.detail, so_oi?.[logo.id]?.detail]}>{logo.detail}</span>
-									{/if}
-								</div>
-							</li>
+						{#each logos ?? [] as logo (logo.id)}
+							{#if items.includes(logo)}
+								<li class="logos__item">
+									<div class="logos__label">
+										{#if has(logo.logo)}
+											<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, (min-width: 1024px) 160px, 120px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
+										{:else}
+											<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
+										{/if}
+										{#if has(logo.detail)}
+											<span data-so-text={so_text?.('logos.detail', logo.id)} class={['logos__detail', so_o?.detail, so_oi?.[logo.id]?.detail]}>{logo.detail}</span>
+										{/if}
+									</div>
+								</li>
+							{/if}
 						{/each}
 					</ul>
 					{#if moving}
 						<ul class={['logos__row', 'logos__copy', so_o?.row]} aria-hidden="true" inert>
-							{#each items as logo (logo.id)}
-								<li class="logos__item">
-								<div class="logos__label">
-									{#if has(logo.logo)}
-										<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, (min-width: 1024px) 160px, 120px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
-									{:else}
-										<span class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
-									{/if}
-									{#if has(logo.detail)}
-										<span class={['logos__detail', so_o?.detail, so_oi?.[logo.id]?.detail]}>{logo.detail}</span>
-									{/if}
-								</div>
-							</li>
+							{#each logos ?? [] as logo (logo.id)}
+								{#if items.includes(logo)}
+									<li class="logos__item">
+									<div class="logos__label">
+										{#if has(logo.logo)}
+											<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, (min-width: 1024px) 160px, 120px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
+										{:else}
+											<span class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
+										{/if}
+										{#if has(logo.detail)}
+											<span class={['logos__detail', so_o?.detail, so_oi?.[logo.id]?.detail]}>{logo.detail}</span>
+										{/if}
+									</div>
+								</li>
+								{/if}
 							{/each}
 						</ul>
 					{/if}

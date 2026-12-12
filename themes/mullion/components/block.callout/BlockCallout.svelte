@@ -9,11 +9,11 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		icon = 'info',
-		eyebrow = '',
-		heading = 'A short heading',
+		icon = 'calendar',
+		eyebrow = 'Availability',
+		heading = 'Taking commissions from spring',
 		headingLevel = 'h3',
-		text = 'A sentence or two about the note, offer or next step.',
+		text = 'Every project starts with a conversation. Tell us about the place and the timing, and we will reply within two working days.',
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',

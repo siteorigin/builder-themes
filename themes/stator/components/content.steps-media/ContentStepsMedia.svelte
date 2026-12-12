@@ -13,10 +13,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Product tour',
+		heading = 'Follow a task from idea to done',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Choose a step to see that part of Taskline.',
 		steps,
 		variant_tone = 'default',
 		variant_layout = 'default',

@@ -9,10 +9,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'How we work',
+		heading = 'Three ways we can help',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Whatever the size of the job, the same person designs it and sees it through.',
 		items,
 		variant_tone = 'default',
 		variant_shape = 'default',
@@ -142,6 +142,7 @@
 	}
 
 	.alternating__rows {
+		--alternating-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-3xl);
@@ -222,19 +223,18 @@
 		.alternating__copy {
 			grid-row: 1;
 		}
-		/* Picture first: seven columns of picture, a column of air, the words in the last four. */
+		/* Both arrangements leave one column of air between the copy and the picture. */
 		:where(.alternating__row--side-start) :global(.alternating__picture) {
-			grid-column: 1 / span 7;
+			grid-column: 1 / span calc(11 - var(--alternating-split));
 		}
 		:where(.alternating__row--side-start) .alternating__copy {
-			grid-column: 9 / span 4;
+			grid-column: calc(13 - var(--alternating-split)) / -1;
 		}
-		/* Picture last: the words in the first four, the picture in the last seven. */
 		:where(.alternating__row--side-end) .alternating__copy {
-			grid-column: 1 / span 4;
+			grid-column: 1 / span var(--alternating-split);
 		}
 		:where(.alternating__row--side-end) :global(.alternating__picture) {
-			grid-column: 6 / span 7;
+			grid-column: calc(var(--alternating-split) + 2) / -1;
 		}
 	}
 </style>

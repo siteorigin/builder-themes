@@ -11,7 +11,7 @@
 		heading = 'How an engagement runs',
 		headingLevel = 'h2',
 		lead = '',
-		items = [],
+		items,
 		note = 'Terms for new engagements. Each is confirmed in the written scope before work begins.',
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -26,7 +26,7 @@
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** Columns across the panel: as many as there are figures, up to the layout's most. A phone sets them as label and value rows. */
-	const across = $derived(Math.max(1, Math.min(items.length, variant_layout === 'three-columns' ? 3 : variant_layout === 'split' ? 2 : 4)));
+	const across = $derived(Math.max(1, Math.min(items?.length ?? 0, variant_layout === 'three-columns' ? 3 : variant_layout === 'split' ? 2 : 4)));
 	const acrossTablet = $derived(Math.min(across, variant_layout === 'three-columns' ? 3 : 2));
 </script>
 

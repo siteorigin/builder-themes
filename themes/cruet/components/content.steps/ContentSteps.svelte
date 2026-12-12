@@ -7,10 +7,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'From first message to the last plate',
+		heading = 'Four steps, and a real person at each one',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Tell us about the day and we handle the rest, from the first menu draft to the washing up.',
 		steps,
 		actionLabel = '',
 		actionLink = null,

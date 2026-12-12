@@ -324,9 +324,7 @@
 		"title": {
 			"nodeId": "title",
 			"label": "Heading group",
-			"styleControls": [
-				"gap"
-			]
+			"styleControls": []
 		},
 		"copy": {
 			"nodeId": "copy",

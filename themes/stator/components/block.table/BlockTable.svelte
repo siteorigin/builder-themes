@@ -11,9 +11,9 @@
 	import SoTable from '../runtime/Table.svelte';
 
 	let {
-		caption = '',
+		caption = 'Add-ons',
 		table,
-		rowHeaders = false,
+		rowHeaders = true,
 		variant_density = 'default',
 		so_o = undefined,
 		so_id = undefined,

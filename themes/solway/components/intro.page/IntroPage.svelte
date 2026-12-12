@@ -19,9 +19,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A title for this page',
+		heading = 'What to expect at your first appointment',
 		headingLevel = 'h1',
-		lead = 'A sentence that says what this page covers.',
+		lead = 'A short guide to the first visit: how long it lasts, what to bring with you and what happens at the end.',
 		facts = [],
 		actionLabel = '',
 		actionLink = null,
@@ -58,13 +58,6 @@
 	const uid = $props.id();
 	const nameId = `so-crumbs:${uid}`;
 </script>
-
-{#snippet fact(item)}
-	<li class={['intro__fact', so_o?.fact, so_oi?.[item.id]?.fact]}>
-		{#if has(item.icon)}<SoIcon name={item.icon} class={['intro__fact-icon', so_o?.factIcon, so_oi?.[item.id]?.factIcon]} />{/if}
-		<span data-so-text={so_text?.('facts.label', item.id)} class="intro__fact-label">{item.label}</span>
-	</li>
-{/snippet}
 
 <!-- An introduction with nothing to show is left out of the page; in Edit it stays to be filled. -->
 {#if hasContent || so_editing}
@@ -106,7 +99,14 @@
 						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 						{#if noted}
 							<ul role="list" class={['intro__facts', 'intro__facts--note', so_o?.facts]}>
-								{#each shownFacts as item (item.id)}{@render fact(item)}{/each}
+								{#each facts ?? [] as item (item.id)}
+									{#if shownFacts.includes(item)}
+										<li class={['intro__fact', so_o?.fact, so_oi?.[item.id]?.fact]}>
+											{#if has(item.icon)}<SoIcon name={item.icon} class={['intro__fact-icon', so_o?.factIcon]} />{/if}
+											<span data-so-text={so_text?.('facts.label', item.id)} class="intro__fact-label">{item.label}</span>
+										</li>
+									{/if}
+								{/each}
 							</ul>
 						{/if}
 						{#if !carded && acts}
@@ -118,7 +118,14 @@
 					<!-- The visit card: a light surface of its own (so-surface), whatever the panel's tone. -->
 					<div class={['intro__card', 'so-surface', acts && 'intro__card--acts', so_o?.card]}>
 						<ul role="list" class={['intro__facts', so_o?.facts]}>
-							{#each shownFacts as item (item.id)}{@render fact(item)}{/each}
+							{#each facts ?? [] as item (item.id)}
+								{#if shownFacts.includes(item)}
+									<li class={['intro__fact', so_o?.fact, so_oi?.[item.id]?.fact]}>
+										{#if has(item.icon)}<SoIcon name={item.icon} class={['intro__fact-icon', so_o?.factIcon]} />{/if}
+										<span data-so-text={so_text?.('facts.label', item.id)} class="intro__fact-label">{item.label}</span>
+									</li>
+								{/if}
+							{/each}
 						</ul>
 						{#if acts}
 							<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="text" class={['intro__action', 'intro__action--card', so_o?.action]}>{actionLabel}</SoLink>

@@ -333,9 +333,7 @@
 		"step": {
 			"nodeId": "step",
 			"label": "Step",
-			"styleControls": [
-				"gap"
-			],
+			"styleControls": [],
 			"list": "steps"
 		},
 		"stepTitle": {

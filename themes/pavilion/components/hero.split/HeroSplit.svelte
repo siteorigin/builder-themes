@@ -84,22 +84,26 @@
 				     when and where before the supporting sentence (from desktop they sit in their own rail either way). -->
 				{#if factRows.length && !pictured}
 					<dl class={['hero__facts', so_o?.facts]}>
-						{#each factRows as fact (fact.id)}
-							<div class={['hero__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
-								<dt data-so-text={so_text?.('facts.label', fact.id)} class={['hero__fact-label', so_o?.factLabel, so_oi?.[fact.id]?.factLabel]}>{fact.label}</dt>
-								<dd data-so-text={so_text?.('facts.value', fact.id)} class={['hero__fact-value', so_o?.factValue, so_oi?.[fact.id]?.factValue]}>{fact.value}</dd>
-							</div>
+						{#each facts ?? [] as fact (fact.id)}
+							{#if factRows.includes(fact)}
+								<div class={['hero__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
+									<dt data-so-text={so_text?.('facts.label', fact.id)} class={['hero__fact-label', so_o?.factLabel, so_oi?.[fact.id]?.factLabel]}>{fact.label}</dt>
+									<dd data-so-text={so_text?.('facts.value', fact.id)} class={['hero__fact-value', so_o?.factValue, so_oi?.[fact.id]?.factValue]}>{fact.value}</dd>
+								</div>
+							{/if}
 						{/each}
 					</dl>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if factRows.length && pictured}
 					<dl class={['hero__facts', so_o?.facts]}>
-						{#each factRows as fact (fact.id)}
-							<div class={['hero__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
-								<dt data-so-text={so_text?.('facts.label', fact.id)} class={['hero__fact-label', so_o?.factLabel, so_oi?.[fact.id]?.factLabel]}>{fact.label}</dt>
-								<dd data-so-text={so_text?.('facts.value', fact.id)} class={['hero__fact-value', so_o?.factValue, so_oi?.[fact.id]?.factValue]}>{fact.value}</dd>
-							</div>
+						{#each facts ?? [] as fact (fact.id)}
+							{#if factRows.includes(fact)}
+								<div class={['hero__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
+									<dt data-so-text={so_text?.('facts.label', fact.id)} class={['hero__fact-label', so_o?.factLabel, so_oi?.[fact.id]?.factLabel]}>{fact.label}</dt>
+									<dd data-so-text={so_text?.('facts.value', fact.id)} class={['hero__fact-value', so_o?.factValue, so_oi?.[fact.id]?.factValue]}>{fact.value}</dd>
+								</div>
+							{/if}
 						{/each}
 					</dl>
 				{/if}

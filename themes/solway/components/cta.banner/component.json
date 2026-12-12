@@ -338,7 +338,7 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight",
-				"gap"
+				"rowGap"
 			]
 		},
 		"content": {
@@ -437,8 +437,7 @@
 			"label": "Fact icon",
 			"styleControls": [
 				"color"
-			],
-			"list": "facts"
+			]
 		},
 		"alt": {
 			"nodeId": "alt",

@@ -9,10 +9,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'How we cook',
+		heading = 'From the market to the pass',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Three habits that shape every plate we send out.',
 		items,
 		variant_tone = 'default',
 		variant_shape = 'default',

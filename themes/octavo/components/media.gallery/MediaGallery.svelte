@@ -12,10 +12,10 @@
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
-		eyebrow = '',
-		heading = '',
+		eyebrow = 'Photo essay',
+		heading = 'Mill Road, one winter',
 		headingLevel = 'h2',
-		lead = '',
+		lead = 'Six photographs from the stop, taken on Friday mornings between December and February.',
 		images = [],
 		imageEntrance = 'none',
 		variant_tone = 'default',

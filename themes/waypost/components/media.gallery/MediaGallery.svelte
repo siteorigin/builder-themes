@@ -84,21 +84,24 @@
 			{/if}
 			{#if has(shown)}
 				<ul class={['gallery__grid', so_o?.grid]} style:--gallery-rows={shape === 'many' ? listRows : undefined}>
-					{#each shown as item, i (item.id)}
-						<li class={itemClass(i)}>
-							<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
-								<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
-									<SoImage
-										image={item.action === 'image' ? thumbnail(item.image) : item.image}
-										sizes="auto, 100vw"
-										class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
-										data-appear={settle ? 'settle' : undefined}
-										data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
-									/>
-									{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
-								</figure>
-							</SoAction>
-						</li>
+					{#each images ?? [] as item (item.id)}
+						{#if shown.includes(item)}
+							{@const i = shown.indexOf(item)}
+							<li class={itemClass(i)}>
+								<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
+									<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
+										<SoImage
+											image={item.action === 'image' ? thumbnail(item.image) : item.image}
+											sizes="auto, 100vw"
+											class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
+											data-appear={settle ? 'settle' : undefined}
+											data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
+										/>
+										{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+									</figure>
+								</SoAction>
+							</li>
+						{/if}
 					{/each}
 				</ul>
 			{:else if so_editing}

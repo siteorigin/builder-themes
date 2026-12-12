@@ -19,7 +19,7 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Latest articles',
+		heading = 'Latest updates',
 		headingLevel = 'h2',
 		lead = '',
 		collection = '',

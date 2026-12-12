@@ -17,10 +17,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Compare plans',
+		heading = 'Every plan, feature by feature',
 		headingLevel = 'h2',
-		lead = 'A sentence on what every plan has in common.',
+		lead = 'Projects, tasks and shared timelines are on every plan. Review steps, reporting and admin controls arrive as you move up.',
 		planOne = { name: 'Plan one', price: '$20', period: 'per month', actionLabel: '', actionLink: null },
 		planTwo = { name: 'Plan two', price: '$40', period: 'per month', actionLabel: '', actionLink: null },
 		planThree = { name: 'Plan three', price: 'Custom', period: 'per month', actionLabel: '', actionLink: null },
@@ -29,11 +29,11 @@
 		features,
 		includedLabel = 'Included',
 		excludedLabel = 'Not included',
-		note = 'A short note on what the prices leave out.',
+		note = 'Sample prices: replace them with your own. Taxes are added at checkout where they apply.',
 		variant_tone = 'default',
 		variant_highlight = 'two',
 		so_text,
-		so_oi,
+
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -126,7 +126,7 @@
 					{#each group.rows as row (row.id)}
 						<tr class="compare__row" role="row">
 							<th scope="row" role="rowheader" class="compare__feature">
-								<span data-so-text={so_text?.('features.feature', row.id)} class={['compare__feature-name', so_o?.feature, so_oi?.[row.id]?.feature]}>{row.feature}</span>
+								<span data-so-text={so_text?.('features.feature', row.id)} class={['compare__feature-name', so_o?.feature]}>{row.feature}</span>
 								{#if has(row.detail)}<span data-so-text={so_text?.('features.detail', row.id)} class="compare__detail">{row.detail}</span>{/if}
 							</th>
 							{#each plans as plan (plan.key)}

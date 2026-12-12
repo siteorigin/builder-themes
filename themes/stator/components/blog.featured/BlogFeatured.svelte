@@ -142,7 +142,7 @@
 	:where(.featured-post--tone-inverse) {
 		--featured-muted: color-mix(in srgb, var(--so-color-on-inverse) 74%, var(--so-color-inverse));
 	}
-	:where(.featured-post__card) {
+	.featured-post__card {
 		--featured-split: 7;
 	}
 	.featured-post__card {

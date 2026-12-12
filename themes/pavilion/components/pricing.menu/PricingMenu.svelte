@@ -13,9 +13,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Prices',
+		heading = 'Fee schedule',
 		headingLevel = 'h2',
-		lead = 'A sentence on how prices are set and what they include.',
+		lead = 'What each option costs and what it includes. Add your own amounts.',
 		items,
 		note = '',
 		variant_tone = 'default',

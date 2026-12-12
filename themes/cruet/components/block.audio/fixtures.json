@@ -29,8 +29,8 @@
 			"title": "Market day, the sounds of the stall",
 			"artist": "Recorded at the Saturday market",
 			"audio": {
-				"src": "https://media.example.com/market.mp3",
-				"url": "https://media.example.com/market.mp3"
+				"src": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3",
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{

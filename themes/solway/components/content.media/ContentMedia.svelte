@@ -12,7 +12,7 @@
 
 	let {
 		eyebrow = '',
-		heading = 'Meet your practitioner',
+		heading = 'A practice that takes its time',
 		headingLevel = 'h2',
 		body = [],
 		points,

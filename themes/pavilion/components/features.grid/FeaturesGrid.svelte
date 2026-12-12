@@ -14,9 +14,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'What we do',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Each one says what happens, who it is for and how to join.',
 		items,
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -105,8 +105,8 @@
 		--features-label: var(--so-color-accent);
 	}
 
+	/* The Container's split, in the sticky-split layout: how many of twelve columns the heading takes. */
 	.features__inner {
-		/* The Container's split, in the sticky-split layout: how many of twelve columns the heading takes. */
 		--features-split: 5;
 		display: flex;
 		flex-direction: column;

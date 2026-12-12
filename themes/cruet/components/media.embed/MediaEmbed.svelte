@@ -12,12 +12,12 @@
 	import EmbedFrame from '../runtime/EmbedFrame.svelte';
 
 	let {
-		eyebrow = '',
-		heading = '',
+		eyebrow = 'Reservations',
+		heading = 'Reserve a table',
 		headingLevel = 'h2',
-		lead = '',
+		lead = 'Pick a night and a party size. The booking calendar loads when you press Show.',
 		url = '',
-		title = '',
+		title = 'Reserve a table',
 		size = '16:9',
 		height = 480,
 		clickToLoad = true,

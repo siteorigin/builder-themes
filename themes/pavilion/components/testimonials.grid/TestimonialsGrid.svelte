@@ -14,7 +14,7 @@
 		eyebrow = '',
 		heading = 'A heading for this section',
 		headingLevel = 'h2',
-		lead = 'Sample quotes: replace them with your clients’ own words, used with their permission.',
+		lead = 'Sample quotes: replace them with words people have given you leave to use.',
 		items,
 		variant_tone = 'muted',
 		so_text,

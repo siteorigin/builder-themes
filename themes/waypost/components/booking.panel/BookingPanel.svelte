@@ -84,11 +84,13 @@
 				<div class="booking__aside">
 					{#if facts.length}
 						<dl class={['booking__details', so_o?.details]}>
-							{#each facts as item (item.id)}
-								<div class={['booking__detail', so_o?.detail, so_oi?.[item.id]?.detail]}>
-									<dt data-so-text={so_text?.('details.label', item.id)} class={['booking__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
-									<dd data-so-text={so_text?.('details.value', item.id)} class={['booking__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</dd>
-								</div>
+							{#each details ?? [] as item (item.id)}
+								{#if facts.includes(item)}
+									<div class={['booking__detail', so_o?.detail, so_oi?.[item.id]?.detail]}>
+										<dt data-so-text={so_text?.('details.label', item.id)} class={['booking__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
+										<dd data-so-text={so_text?.('details.value', item.id)} class={['booking__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</dd>
+									</div>
+								{/if}
 							{/each}
 						</dl>
 					{/if}

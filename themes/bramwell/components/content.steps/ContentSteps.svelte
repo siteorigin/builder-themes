@@ -13,7 +13,7 @@
 		heading = 'Four steps, each with something to show for it',
 		headingLevel = 'h2',
 		lead = 'Every engagement follows the same order, so you know what happens next and what you will have at each stage.',
-		steps = [],
+		steps,
 		durationLabel = 'Duration',
 		outcomeLabel = 'Outcome',
 		actionLabel = '',
@@ -63,34 +63,37 @@
 		{#if has(shown)}
 			<!-- The list keeps its role: the reset that takes its markers away would otherwise lose it in Safari. -->
 			<ol class={['steps__list', so_o?.list]} role="list">
-				{#each shown as step, i (step.id)}
-					<li class={['steps__step', has(step.outcome) && 'steps__step--meta', so_o?.step, so_oi?.[step.id]?.step]}>
-						<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true">{pad(i + 1)}</span>
-						{#if has(step.title)}
-							<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
-						{/if}
-						{#if has(step.description)}
-							<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
-						{/if}
-						{#if has(step.outcome)}
-							<!-- A definition list while every shown value has its label. If an owner clears a label, the panel is plain
-							     rows instead, and each label still set stays beside its value. -->
-							{@const showDuration = has(step.duration)}
-							{@const labelled = has(outcomeLabel) && (!showDuration || has(durationLabel))}
-							<svelte:element this={labelled ? 'dl' : 'div'} class={['steps__meta', so_o?.meta, so_oi?.[step.id]?.meta]}>
-								<div class="steps__meta-row">
-									{#if has(outcomeLabel)}<svelte:element this={labelled ? 'dt' : 'span'} data-so-text={so_text?.('outcomeLabel')} class="steps__meta-label">{outcomeLabel}</svelte:element>{/if}
-									<svelte:element this={labelled ? 'dd' : 'span'} data-so-text={so_text?.('steps.outcome', step.id)} class="steps__meta-value">{step.outcome}</svelte:element>
-								</div>
-								{#if showDuration}
+				{#each steps ?? [] as step (step.id)}
+					{#if shown.includes(step)}
+						{@const i = shown.indexOf(step)}
+						<li class={['steps__step', has(step.outcome) && 'steps__step--meta', so_o?.step, so_oi?.[step.id]?.step]}>
+							<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true">{pad(i + 1)}</span>
+							{#if has(step.title)}
+								<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
+							{/if}
+							{#if has(step.description)}
+								<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
+							{/if}
+							{#if has(step.outcome)}
+								<!-- A definition list while every shown value has its label. If an owner clears a label, the panel is plain
+								     rows instead, and each label still set stays beside its value. -->
+								{@const showDuration = has(step.duration)}
+								{@const labelled = has(outcomeLabel) && (!showDuration || has(durationLabel))}
+								<svelte:element this={labelled ? 'dl' : 'div'} class={['steps__meta', so_o?.meta, so_oi?.[step.id]?.meta]}>
 									<div class="steps__meta-row">
-										{#if has(durationLabel)}<svelte:element this={labelled ? 'dt' : 'span'} data-so-text={so_text?.('durationLabel')} class="steps__meta-label">{durationLabel}</svelte:element>{/if}
-										<svelte:element this={labelled ? 'dd' : 'span'} data-so-text={so_text?.('steps.duration', step.id)} class="steps__meta-value">{step.duration}</svelte:element>
+										{#if has(outcomeLabel)}<svelte:element this={labelled ? 'dt' : 'span'} data-so-text={so_text?.('outcomeLabel')} class="steps__meta-label">{outcomeLabel}</svelte:element>{/if}
+										<svelte:element this={labelled ? 'dd' : 'span'} data-so-text={so_text?.('steps.outcome', step.id)} class="steps__meta-value">{step.outcome}</svelte:element>
 									</div>
-								{/if}
-							</svelte:element>
-						{/if}
-					</li>
+									{#if showDuration}
+										<div class="steps__meta-row">
+											{#if has(durationLabel)}<svelte:element this={labelled ? 'dt' : 'span'} data-so-text={so_text?.('durationLabel')} class="steps__meta-label">{durationLabel}</svelte:element>{/if}
+											<svelte:element this={labelled ? 'dd' : 'span'} data-so-text={so_text?.('steps.duration', step.id)} class="steps__meta-value">{step.duration}</svelte:element>
+										</div>
+									{/if}
+								</svelte:element>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ol>
 		{/if}

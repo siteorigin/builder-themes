@@ -9,13 +9,13 @@
 	import SoTable from '../runtime/Table.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A table with named columns',
+		eyebrow = 'Specifications',
+		heading = 'Limits by plan',
 		headingLevel = 'h2',
-		lead = '',
-		caption = 'What the table lists',
+		lead = 'What each Taskline plan allows, in one table. Figures are illustrative.',
+		caption = 'Workspace limits by plan',
 		table,
-		rowHeaders = false,
+		rowHeaders = true,
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,

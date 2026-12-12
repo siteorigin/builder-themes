@@ -10,10 +10,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Studio',
+		heading = 'The people behind the work',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'A small studio: the people you meet at the first visit are the people who do the work.',
 		people,
 		variant_tone = 'default',
 		so_text,

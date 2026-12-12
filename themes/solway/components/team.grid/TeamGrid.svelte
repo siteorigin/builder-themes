@@ -56,28 +56,26 @@
 </script>
 
 {#snippet visit(person, facts, named)}
-	<div class={['team__visit', profile && facts && 'so-surface', so_o?.visit, so_oi?.[person.id]?.visit]}>
-		{#if facts}
-			<dl class="team__facts">
-				{#if has(person.focus)}
-					<div class="team__fact team__fact--focus">
-						<dt class="team__fact-label">{focusLabel}</dt>
-						<dd data-so-text={so_text?.('people.focus', person.id)} class="team__fact-value">{person.focus}</dd>
-					</div>
-				{/if}
-				{#if has(person.days)}
-					<div class="team__fact team__fact--days">
-						<dt class="team__fact-label">{daysLabel}</dt>
-						<dd data-so-text={so_text?.('people.days', person.id)} class="team__fact-value">{person.days}</dd>
-					</div>
-				{/if}
-			</dl>
-		{/if}
-		{#if named}
-			<!-- Named by its own words, then the person's name, so a list of links says where each one goes. -->
-			<SoLink data-so-text={so_text?.('people.linkLabel', person.id)} link={person.link} appearance="text" class="team__link team__link--way" id={`${uid}-${person.id}-link`} aria-labelledby={`${uid}-${person.id}-link ${uid}-${person.id}-name`}>{person.linkLabel}</SoLink>
-		{/if}
-	</div>
+	{#if facts}
+		<dl class="team__facts">
+			{#if has(person.focus)}
+				<div class="team__fact team__fact--focus">
+					<dt class="team__fact-label">{focusLabel}</dt>
+					<dd data-so-text={so_text?.('people.focus', person.id)} class="team__fact-value">{person.focus}</dd>
+				</div>
+			{/if}
+			{#if has(person.days)}
+				<div class="team__fact team__fact--days">
+					<dt class="team__fact-label">{daysLabel}</dt>
+					<dd data-so-text={so_text?.('people.days', person.id)} class="team__fact-value">{person.days}</dd>
+				</div>
+			{/if}
+		</dl>
+	{/if}
+	{#if named}
+		<!-- Named by its own words, then the person's name, so a list of links says where each one goes. -->
+		<SoLink data-so-text={so_text?.('people.linkLabel', person.id)} link={person.link} appearance="text" class="team__link team__link--way" id={`${uid}-${person.id}-link`} aria-labelledby={`${uid}-${person.id}-link ${uid}-${person.id}-name`}>{person.linkLabel}</SoLink>
+	{/if}
 {/snippet}
 
 <!-- A team with no one to show is left out of the page, introduction and all; in Edit it stays to be filled. -->
@@ -99,42 +97,52 @@
 		{#if shown.length}
 			<!-- role="list": the reset's list-style: none would otherwise cost the list its count in Safari. -->
 			<ul role="list" class={['team__grid', so_o?.grid]}>
-				{#each shown as person (person.id)}
-					{@const named = has(person.link) && has(person.linkLabel) && has(person.name)}
-					{@const nameLinked = has(person.link) && !has(person.linkLabel) && has(person.name)}
-					{@const facts = has(person.focus) || has(person.days)}
-					{@const footed = facts || named}
-					<li class={['team__member', !profile && 'so-surface', pictures(person) ? 'team__member--pictured' : 'team__member--unpictured', (named || nameLinked) && !profile && 'team__member--linked', so_o?.card, so_oi?.[person.id]?.card]}>
-						{#if pictures(person)}
-							<div class="team__figure">
-								<!-- A portrait with no description of its own is named by the person's name. -->
-								<SoImage image={has(person.portrait?.alt) || !has(person.name) ? person.portrait : { ...person.portrait, alt: person.name }} sizes={profile ? 'auto, (min-width: 768px) 24rem, 9rem' : 'auto, (min-width: 768px) 24rem, 100vw'} class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
-							</div>
-						{/if}
-						<!-- The name and the words, one block in a card so a short bio stays under its name. -->
-						<div class="team__copy">
-						<div class="team__head">
-							{#if has(person.name)}
-							<svelte:element this={itemHeading} id={`${uid}-${person.id}-name`} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
-								{#if nameLinked}
-									<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link team__link--name">{person.name}</SoLink>
-								{:else}
-									<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
-								{/if}
-							</svelte:element>
+				{#each people ?? [] as person (person.id)}
+					{#if shown.includes(person)}
+						{@const named = has(person.link) && has(person.linkLabel) && has(person.name)}
+						{@const nameLinked = has(person.link) && !has(person.linkLabel) && has(person.name)}
+						{@const facts = has(person.focus) || has(person.days)}
+						{@const footed = facts || named}
+						<li class={['team__member', !profile && 'so-surface', pictures(person) ? 'team__member--pictured' : 'team__member--unpictured', (named || nameLinked) && !profile && 'team__member--linked', so_o?.card, so_oi?.[person.id]?.card]}>
+							{#if pictures(person)}
+								<div class="team__figure">
+									<!-- A portrait with no description of its own is named by the person's name. -->
+									<SoImage image={has(person.portrait?.alt) || !has(person.name) ? person.portrait : { ...person.portrait, alt: person.name }} sizes={profile ? 'auto, (min-width: 768px) 24rem, 9rem' : 'auto, (min-width: 768px) 24rem, 100vw'} class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
+								</div>
 							{/if}
-							{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class={['team__role', so_o?.role, so_oi?.[person.id]?.role]}>{person.role}</p>{/if}
-						</div>
-						{#if profile && footed}{@render visit(person, facts, named)}{/if}
-						{#if has(person.bio) || has(person.credentials)}
-							<div class="team__body">
-								{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class={['team__bio', so_o?.bio, so_oi?.[person.id]?.bio]}>{person.bio}</p>{/if}
-								{#if has(person.credentials)}<p data-so-text={so_text?.('people.credentials', person.id)} class={['team__credentials', so_o?.credentials, so_oi?.[person.id]?.credentials]}>{person.credentials}</p>{/if}
+							<!-- The name and the words, one block in a card so a short bio stays under its name. -->
+							<div class="team__copy">
+							<div class="team__head">
+								{#if has(person.name)}
+								<svelte:element this={itemHeading} id={`${uid}-${person.id}-name`} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
+									{#if nameLinked}
+										<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link team__link--name">{person.name}</SoLink>
+									{:else}
+										<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
+									{/if}
+								</svelte:element>
+								{/if}
+								{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class={['team__role', so_o?.role, so_oi?.[person.id]?.role]}>{person.role}</p>{/if}
 							</div>
-						{/if}
-						</div>
-						{#if !profile && footed}{@render visit(person, facts, named)}{/if}
-					</li>
+							{#if profile && footed}
+								<div class={['team__visit', profile && facts && 'so-surface', so_o?.visit, so_oi?.[person.id]?.visit]}>
+									{@render visit(person, facts, named)}
+								</div>
+							{/if}
+							{#if has(person.bio) || has(person.credentials)}
+								<div class="team__body">
+									{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class={['team__bio', so_o?.bio, so_oi?.[person.id]?.bio]}>{person.bio}</p>{/if}
+									{#if has(person.credentials)}<p data-so-text={so_text?.('people.credentials', person.id)} class={['team__credentials', so_o?.credentials, so_oi?.[person.id]?.credentials]}>{person.credentials}</p>{/if}
+								</div>
+							{/if}
+							</div>
+							{#if !profile && footed}
+								<div class={['team__visit', profile && facts && 'so-surface', so_o?.visit, so_oi?.[person.id]?.visit]}>
+									{@render visit(person, facts, named)}
+								</div>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}

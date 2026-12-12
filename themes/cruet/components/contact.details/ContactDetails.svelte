@@ -15,7 +15,7 @@
 		headingLevel = 'h2',
 		lead = 'Call for a table, or send a note about a private dinner. We answer within a day.',
 		items,
-		actionLabel = '',
+		actionLabel = 'Email us',
 		actionLink = null,
 		variant_tone = 'default',
 		so_text,

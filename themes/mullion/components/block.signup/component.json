@@ -309,7 +309,7 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"gap"
+				"rowGap"
 			]
 		},
 		"intro": {

@@ -324,8 +324,7 @@
 			"label": "Fact icon",
 			"styleControls": [
 				"color"
-			],
-			"list": "facts"
+			]
 		}
 	},
 	"variantAxes": {

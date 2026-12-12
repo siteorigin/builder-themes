@@ -16,7 +16,7 @@
 
 	let {
 		stores = [],
-		note = '',
+		note = 'Requires iOS 16 or Android 10.',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -34,13 +34,15 @@
 <div class={['stores', `stores--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if shown.length}
 		<ul class={['stores__list', so_o?.list]}>
-			{#each shown as store (store.id)}
-				<li class="stores__item">
-					<SoLink link={store.link} appearance="secondary" class={['stores__store', so_o?.store, so_oi?.[store.id]?.store]} data-platform={store.platform}>
-						<SoIcon name="download" class="stores__icon" />
-						<span data-so-text={so_text?.('stores.label', store.id)} class={['stores__label', so_o?.label, so_oi?.[store.id]?.label]}>{store.label}</span>
-					</SoLink>
-				</li>
+			{#each stores ?? [] as store (store.id)}
+				{#if shown.includes(store)}
+					<li class="stores__item">
+						<SoLink link={store.link} appearance="secondary" class={['stores__store', so_o?.store, so_oi?.[store.id]?.store]} data-platform={store.platform}>
+							<SoIcon name="download" class="stores__icon" />
+							<span data-so-text={so_text?.('stores.label', store.id)} class={['stores__label', so_o?.label, so_oi?.[store.id]?.label]}>{store.label}</span>
+						</SoLink>
+					</li>
+				{/if}
 			{/each}
 		</ul>
 		{#if has(note)}<p data-so-text={so_text?.('note')} class={['stores__note', so_o?.note]}>{note}</p>{/if}

@@ -10,9 +10,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'What customers say about Taskline',
 		headingLevel = 'h2',
-		lead = 'Sample quotes: replace them with your clients’ own words, used with their permission.',
+		lead = 'Sample quotes: replace them with your customers’ own words, used with their permission.',
 		items,
 		variant_tone = 'muted',
 		so_text,

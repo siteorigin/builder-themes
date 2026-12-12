@@ -401,8 +401,7 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
-				"rowGap"
+				"maxWidth"
 			]
 		},
 		"intro": {

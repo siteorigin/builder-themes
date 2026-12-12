@@ -10,7 +10,7 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'Kind words',
 		headingLevel = 'h2',
 		lead = 'Sample quotes: replace them with your clients’ own words, used with their permission.',
 		items,

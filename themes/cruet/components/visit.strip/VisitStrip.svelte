@@ -22,7 +22,7 @@
 		addressLabel = '',
 		addressLink = { type: 'none', target: '' },
 		hoursHeading = 'Opening hours',
-		hours = [],
+		hours,
 		hoursNote = 'Times are local. Holiday hours are posted a week ahead.',
 		contactHeading = 'Reserve a table',
 		contactText = 'Walk-ins welcome; tables are held for 15 minutes.',
@@ -83,11 +83,13 @@
 				{#if has(hoursHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('hoursHeading')} class="visit__label">{hoursHeading}</svelte:element>{/if}
 				{#if rows.length}
 					<dl class="visit__hours">
-						{#each rows as item (item.id)}
-							<div class={['visit__hours-row', so_o?.['hours-row'], so_oi?.[item.id]?.['hours-row']]}>
-								<dt data-so-text={so_text?.('hours.days', item.id)}>{item.days}</dt>
-								<dd data-so-text={so_text?.('hours.time', item.id)}>{item.time}</dd>
-							</div>
+						{#each hours ?? [] as item (item.id)}
+							{#if rows.includes(item)}
+								<div class={['visit__hours-row', so_o?.['hours-row'], so_oi?.[item.id]?.['hours-row']]}>
+									<dt data-so-text={so_text?.('hours.days', item.id)}>{item.days}</dt>
+									<dd data-so-text={so_text?.('hours.time', item.id)}>{item.time}</dd>
+								</div>
+							{/if}
 						{/each}
 					</dl>
 				{/if}

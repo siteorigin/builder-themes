@@ -157,7 +157,6 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing",
-				"gap",
 				"maxWidth"
 			]
 		},

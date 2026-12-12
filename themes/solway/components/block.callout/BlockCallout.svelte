@@ -11,9 +11,9 @@
 	let {
 		icon = 'info',
 		eyebrow = '',
-		heading = 'A short heading',
+		heading = 'Before your first visit',
 		headingLevel = 'h3',
-		text = 'A sentence or two about the note, offer or next step.',
+		text = 'Arrive five minutes early and bring any letters or notes you would like us to see.',
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',

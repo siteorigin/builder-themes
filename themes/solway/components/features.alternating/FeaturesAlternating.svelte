@@ -47,10 +47,6 @@
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
-{#snippet picture(item)}
-	<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
-{/snippet}
-
 <!-- A section with no row to show is left out of the page, introduction and all; in Edit it stays to be filled. -->
 {#if shown.length || so_editing}
 <section
@@ -69,33 +65,35 @@
 		{/if}
 		{#if shown.length}
 			<ul class={['alternating__rows', so_o?.rows]}>
-				{#each shown as item (item.id)}
-					{@const pictureFirst = item.side === 'start' && has(item.image)}
-					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, !has(item.image) && 'alternating__row--text', so_o?.row, so_oi?.[item.id]?.row]}>
-						{#if pictureFirst}{@render picture(item)}{/if}
-						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
-							{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
-							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
-							{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
-							{#if has(item.suits) || has(item.duration) || has(item.format)}
-								<div class="alternating__details">
-									{#if has(item.suits)}
-										<p class="alternating__suits"><span class="alternating__suits-label">{suitsLabel}</span> <span data-so-text={so_text?.('items.suits', item.id)}>{@render prose(item.suits)}</span></p>
-									{/if}
-									{#if has(item.duration) || has(item.format)}
-										<ul class="alternating__facts">
-											{#if has(item.duration)}<li class="alternating__fact"><SoIcon name="clock" class="alternating__fact-icon" /><span data-so-text={so_text?.('items.duration', item.id)} class="alternating__fact-label">{@render prose(item.duration)}</span></li>{/if}
-											{#if has(item.format)}<li class="alternating__fact"><SoIcon name="layers" class="alternating__fact-icon" /><span data-so-text={so_text?.('items.format', item.id)} class="alternating__fact-label">{@render prose(item.format)}</span></li>{/if}
-										</ul>
-									{/if}
-								</div>
-							{/if}
-							{#if has(item.linkLabel)}
-								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
-							{/if}
-						</div>
-						{#if has(item.image) && !pictureFirst}{@render picture(item)}{/if}
-					</li>
+				{#each items ?? [] as item (item.id)}
+					{#if shown.includes(item)}
+						{@const pictureFirst = item.side === 'start' && has(item.image)}
+						<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, !has(item.image) && 'alternating__row--text', so_o?.row, so_oi?.[item.id]?.row]}>
+							{#if pictureFirst}<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />{/if}
+							<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
+								{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
+								<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
+								{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
+								{#if has(item.suits) || has(item.duration) || has(item.format)}
+									<div class="alternating__details">
+										{#if has(item.suits)}
+											<p class="alternating__suits"><span class="alternating__suits-label">{suitsLabel}</span> <span data-so-text={so_text?.('items.suits', item.id)}>{@render prose(item.suits)}</span></p>
+										{/if}
+										{#if has(item.duration) || has(item.format)}
+											<ul class="alternating__facts">
+												{#if has(item.duration)}<li class="alternating__fact"><SoIcon name="clock" class="alternating__fact-icon" /><span data-so-text={so_text?.('items.duration', item.id)} class="alternating__fact-label">{@render prose(item.duration)}</span></li>{/if}
+												{#if has(item.format)}<li class="alternating__fact"><SoIcon name="layers" class="alternating__fact-icon" /><span data-so-text={so_text?.('items.format', item.id)} class="alternating__fact-label">{@render prose(item.format)}</span></li>{/if}
+											</ul>
+										{/if}
+									</div>
+								{/if}
+								{#if has(item.linkLabel)}
+									<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
+								{/if}
+							</div>
+							{#if has(item.image) && !pictureFirst}<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}

@@ -11,11 +11,11 @@
 	import VideoPlayer from '../runtime/VideoPlayer.svelte';
 
 	let {
-		eyebrow = '',
-		heading = '',
+		eyebrow = 'Behind the counter',
+		heading = 'A morning in the kitchen',
 		headingLevel = 'h2',
-		lead = '',
-		title = '',
+		lead = 'Watch the first bake of the day, from the dough bench to the cooling rack. It takes about two minutes.',
+		title = 'The first bake of the day',
 		url = '',
 		poster = { src: null, alt: '' },
 		playback = 'controls',

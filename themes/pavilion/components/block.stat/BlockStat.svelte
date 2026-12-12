@@ -7,10 +7,10 @@
 	import { has } from '../runtime/util.js';
 
 	let {
-		value = '0',
-		unit = '',
-		label = 'What this figure measures',
-		footnote = 'Where the figure comes from, or when it was measured.',
+		value = '6',
+		unit = 'weeks',
+		label = 'Length of the course',
+		footnote = 'A sample figure: replace it with your own, and say where it comes from.',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,

@@ -10,10 +10,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Selected work',
+		heading = 'Recent projects',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'A few recent pieces, each with the place, the year and what we did.',
 		featured = {
 			title: 'The featured item',
 			description: 'A few sentences about the item that leads the grid.',

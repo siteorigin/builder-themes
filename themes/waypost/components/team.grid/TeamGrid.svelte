@@ -15,7 +15,7 @@
 		eyebrow = '',
 		heading = 'The people who look after the house',
 		headingLevel = 'h2',
-		lead = 'A few words about the people you will meet, in their own words.',
+		lead = 'A few words about the people you will meet when you arrive.',
 		people,
 		variant_tone = 'default',
 		so_text,

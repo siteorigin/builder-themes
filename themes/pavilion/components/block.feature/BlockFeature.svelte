@@ -12,10 +12,10 @@
 	let {
 		icon = 'clock',
 		image = { src: null, alt: '' },
-		title = 'A short title',
+		title = 'Saturday walking group',
 		headingLevel = 'h3',
-		badge = 'Badge',
-		description = 'A sentence or two about this feature: what it is and who it is for.',
+		badge = 'Weekly',
+		description = 'A relaxed two-hour walk with tea afterwards. Meet at the hall at ten; all paces are welcome.',
 		linkLabel = '',
 		link = null,
 		variant_tone = 'default',

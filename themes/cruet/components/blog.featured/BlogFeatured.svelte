@@ -118,10 +118,8 @@
 	}
 
 	/* The entry: the picture above the text, and beside it from tablet up in the image-left layout. */
-	:where(.featured-post__card) {
+	.featured-post__card {
 		--featured-split: 6;
-	}
-	:where(.featured-post__card) {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
@@ -143,7 +141,7 @@
 		border-color: color-mix(in srgb, currentColor 22%, transparent);
 	}
 	@media (min-width: 768px) {
-		:where(.featured-post--layout-image-left .featured-post__card) {
+		:where(.featured-post--layout-image-left) .featured-post__card {
 			flex-direction: row;
 			align-items: center;
 			gap: var(--so-space-2xl);

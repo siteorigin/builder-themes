@@ -15,9 +15,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'Fees and options',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'What each option costs and what it includes. Add your own amounts and a way to enquire.',
 		plans,
 		variant_tone = 'default',
 		so_text,

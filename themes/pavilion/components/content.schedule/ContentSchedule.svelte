@@ -17,10 +17,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
+		eyebrow = 'Programme',
 		heading = 'Schedule',
 		headingLevel = 'h2',
-		lead = 'A sentence on what the schedule covers and where it happens.',
+		lead = 'Doors open half an hour before the first session. Rooms are step-free and signed from the entrance.',
 		items,
 		actionLabel = '',
 		actionLink = null,

@@ -152,9 +152,7 @@
 		"columns": {
 			"nodeId": "columns",
 			"label": "Columns",
-			"styleControls": [
-				"rowGap"
-			],
+			"styleControls": [],
 			"variables": {
 				"galleryShare": {
 					"css": "--product-split",
@@ -211,9 +209,7 @@
 		"galleryColumn": {
 			"nodeId": "galleryColumn",
 			"label": "Gallery column",
-			"styleControls": [
-				"gap"
-			]
+			"styleControls": []
 		},
 		"details": {
 			"nodeId": "details",

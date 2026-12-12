@@ -39,7 +39,7 @@
 		"props": {
 			"title": "Site tour",
 			"url": {
-				"url": "https://example.com/tour.mp4"
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
 			},
 			"playback": "controls",
 			"caption": "A file played in the browser."

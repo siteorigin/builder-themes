@@ -14,18 +14,18 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'Compare fees',
 		headingLevel = 'h2',
-		lead = 'A sentence on what every plan has in common.',
+		lead = 'What each option includes. Add your own amounts and a way to enquire.',
 		planOne = { name: 'Plan one', price: '$20', period: 'per month', actionLabel: '', actionLink: null },
 		planTwo = { name: 'Plan two', price: '$40', period: 'per month', actionLabel: '', actionLink: null },
 		planThree = { name: 'Plan three', price: 'Custom', period: 'per month', actionLabel: '', actionLink: null },
 		planFour = { name: '', price: '', period: '', actionLabel: '', actionLink: null },
-		highlightLabel = 'Recommended',
+		highlightLabel = '',
 		features,
 		includedLabel = 'Included',
 		excludedLabel = 'Not included',
-		note = 'A short note on what the prices leave out.',
+		note = 'A short note on what the fees leave out.',
 		variant_tone = 'default',
 		variant_highlight = 'two',
 		so_text,
@@ -64,7 +64,7 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['compare__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class="compare__scroll" role={has(heading) ? 'region' : undefined} aria-label={has(heading) ? heading.trim() : undefined} tabindex="0">
+		<div class="compare__scroll" role="region" aria-label={has(heading) ? heading.trim() : 'Plan comparison'} tabindex="0">
 		<table class="compare__table">
 			<thead>
 				<tr class={['compare__plans', so_o?.plans]}>

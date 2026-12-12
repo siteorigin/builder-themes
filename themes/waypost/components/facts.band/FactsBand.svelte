@@ -38,12 +38,14 @@
 	>
 		<div class={['facts__inner', so_o?.inner]}>
 			<dl class={['facts__list', so_o?.list]}>
-				{#each shown as item (item.id)}
-					<div class={['facts__item', so_o?.item, so_oi?.[item.id]?.item]}>
-						{#if has(item.icon)}<SoIcon name={item.icon} class={['facts__icon', so_o?.icon, so_oi?.[item.id]?.icon]} />{/if}
-						<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
-						<dd data-so-text={so_text?.('items.value', item.id)} class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</dd>
-					</div>
+				{#each items ?? [] as item (item.id)}
+					{#if shown.includes(item)}
+						<div class={['facts__item', so_o?.item, so_oi?.[item.id]?.item]}>
+							{#if has(item.icon)}<SoIcon name={item.icon} class={['facts__icon', so_o?.icon]} />{/if}
+							<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
+							<dd data-so-text={so_text?.('items.value', item.id)} class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</dd>
+						</div>
+					{/if}
 				{/each}
 			</dl>
 			{#if has(note)}<p data-so-text={so_text?.('note')} class={['facts__note', so_o?.note]}>{note}</p>{/if}

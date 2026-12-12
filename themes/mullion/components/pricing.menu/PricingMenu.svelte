@@ -13,7 +13,7 @@
 		headingLevel = 'h2',
 		lead = 'Prices include editing, a private gallery and a licence for personal use. Commercial licensing is quoted with the commission.',
 		items,
-		note = '',
+		note = 'Prices are in US dollars and exclude travel beyond 40 km.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,

@@ -13,10 +13,10 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Pricing',
+		heading = 'Start free, add seats as the team grows',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Every plan includes projects, tasks and shared timelines. The higher plans add review steps, reporting and admin controls.',
 		plans,
 		linkLabel = '',
 		link = null,

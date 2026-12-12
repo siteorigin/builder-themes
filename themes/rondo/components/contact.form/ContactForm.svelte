@@ -438,36 +438,6 @@
 
 {#snippet mark(kind)}<svg class="so-form__mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{#if kind === 'sent'}<path d="M13.25 4.75 6.5 11.5 2.75 7.75" />{:else if kind === 'setup'}<circle cx="8" cy="8" r="6.25" /><path d="M8 7.5v3.75" /><circle cx="8" cy="4.9" r="0.9" fill="currentColor" stroke="none" />{:else}<circle cx="8" cy="8" r="6.25" /><path d="M8 4.75v3.75" /><circle cx="8" cy="11.1" r="0.9" fill="currentColor" stroke="none" />{/if}</svg>{/snippet}
 
-{#snippet directField()}
-				<!-- The solid field: how to reach the business without the form, and what happens after either. -->
-				<div class={['so-form__direct', so_o?.direct]}>
-					{#if setup}{@render setupNotice()}{/if}
-					{#if has(directHeading)}
-						{#if directLevel === 'h2'}<h2 data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</h2>
-						{:else if directLevel === 'h4'}<h4 data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</h4>
-						{:else if directLevel === 'h5'}<h5 data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</h5>
-						{:else if directLevel === 'h6'}<h6 data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</h6>
-						{:else}<h3 data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</h3>
-						{/if}
-					{/if}
-					{#if routes.length}
-						<ul class="so-form__routes">
-							{#each routes as item (item.id)}
-								<li class={['so-form__route', so_o?.route, so_oi?.[item.id]?.route]}>
-									{#if has(item.label)}<span data-so-text={so_text?.('details.label', item.id)} class="so-form__route-label">{item.label}</span>{/if}
-									{#if has(item.value)}
-										{#if linked(item)}<SoLink data-so-text={so_text?.('details.value', item.id)} link={item.link} appearance="plain" class="so-form__route-value so-form__route-value--link">{item.value}</SoLink>
-										{:else}<span data-so-text={so_text?.('details.value', item.id)} class="so-form__route-value">{item.value}</span>{/if}
-									{/if}
-								</li>
-							{/each}
-						</ul>
-					{/if}
-					<!-- While the form cannot send, the reply promise goes with the way that can. -->
-					{#if setup && has(actionNote)}<p data-so-text={so_text?.('actionNote')} class={['so-form__direct-note', so_o?.note]}>{actionNote}</p>{/if}
-				</div>
-{/snippet}
-
 <!-- Why the form cannot send yet, before its first field: at the top of the solid field beside the form, over the way
      round it, or above the fields when there is no field. Until then the fields are shown but take no answers. -->
 {#snippet setupNotice()}<p class="so-form__setup">{@render mark('setup')}<span>{setup}</span></p>{/snippet}
@@ -600,7 +570,37 @@
 			</div>
 			{/if}
 			<!-- The section's opening first, at every width and in every state: then the way that can send, then the form. -->
-			{#if direct}{@render directField()}{/if}
+			{#if direct}
+				<!-- The solid field: how to reach the business without the form, and what happens after either. -->
+				<div class={['so-form__direct', so_o?.direct]}>
+					{#if setup}{@render setupNotice()}{/if}
+					{#if has(directHeading)}
+						{#if directLevel === 'h2'}<h2 data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</h2>
+						{:else if directLevel === 'h4'}<h4 data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</h4>
+						{:else if directLevel === 'h5'}<h5 data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</h5>
+						{:else if directLevel === 'h6'}<h6 data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</h6>
+						{:else}<h3 data-so-text={so_text?.('directHeading')} class="so-form__direct-heading">{directHeading}</h3>
+						{/if}
+					{/if}
+					{#if routes.length}
+						<ul class="so-form__routes">
+							{#each details ?? [] as item (item.id)}
+								{#if routes.includes(item)}
+									<li class={['so-form__route', so_o?.route, so_oi?.[item.id]?.route]}>
+										{#if has(item.label)}<span data-so-text={so_text?.('details.label', item.id)} class="so-form__route-label">{item.label}</span>{/if}
+										{#if has(item.value)}
+											{#if linked(item)}<SoLink data-so-text={so_text?.('details.value', item.id)} link={item.link} appearance="plain" class="so-form__route-value so-form__route-value--link">{item.value}</SoLink>
+											{:else}<span data-so-text={so_text?.('details.value', item.id)} class="so-form__route-value">{item.value}</span>{/if}
+										{/if}
+									</li>
+								{/if}
+							{/each}
+						</ul>
+					{/if}
+					<!-- While the form cannot send, the reply promise goes with the way that can. -->
+					{#if setup && has(actionNote)}<p data-so-text={so_text?.('actionNote')} class={['so-form__direct-note', so_o?.note]}>{actionNote}</p>{/if}
+				</div>
+			{/if}
 			</div>
 		{/if}
 		<div class="so-form__body">

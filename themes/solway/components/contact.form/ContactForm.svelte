@@ -44,7 +44,7 @@
 		submitLabel = '',
 		successMessage = '',
 		errorMessage = '',
-		note = '',
+		note = 'Please do not include medical history or other sensitive details here. We will ask for what we need when we meet.',
 		privacyNotice = [],
 		offlineMessage = 'Online enquiries are not switched on yet, so this form cannot send. Please call or email instead.',
 		offlinePhone = '',

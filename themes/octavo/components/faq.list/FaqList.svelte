@@ -14,10 +14,10 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Good to know',
+		heading = 'Questions readers ask',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Short answers about how the quarterly works. If yours is missing, write to the editor.',
 		items,
 		structuredData = true,
 		variant_tone = 'default',

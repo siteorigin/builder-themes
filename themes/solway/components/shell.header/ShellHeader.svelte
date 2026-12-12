@@ -38,7 +38,7 @@
 	import { fillParts, visitorHome, visitorSearch, visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
 	let {
-		siteName = 'Site name',
+		siteName = 'Willow Counselling',
 		logo = { src: null, alt: '' },
 		showSiteName = true,
 		logoSize = 'medium',

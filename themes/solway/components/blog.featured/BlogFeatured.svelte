@@ -182,11 +182,11 @@
 	 * The Card's split, in the image-left layout: how many of twelve columns the picture takes beside the text.
 	 * Side by side from tablet up, each its share of what the gap leaves; stacked below.
 	 */
-	:where(.featured-post__card) {
+	.featured-post__card {
 		--featured-split: 6;
 	}
 	@media (min-width: 768px) {
-		:where(.featured-post--layout-image-left .featured-post__card) {
+		:where(.featured-post--layout-image-left) .featured-post__card {
 			display: flex;
 			gap: var(--so-space-lg);
 		}

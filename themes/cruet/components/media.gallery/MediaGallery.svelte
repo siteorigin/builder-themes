@@ -20,10 +20,10 @@
 	import SoImage from '../runtime/Image.svelte';
 
 	let {
-		eyebrow = '',
-		heading = '',
+		eyebrow = 'Around the kitchen',
+		heading = 'A look inside',
 		headingLevel = 'h2',
-		lead = '',
+		lead = 'The room, the bench and the first loaves of the morning, as we found them this week.',
 		images = [],
 		imageEntrance = 'none',
 		variant_tone = 'default',
@@ -62,29 +62,31 @@
 			{/if}
 			{#if shown.length > 0}
 				<ul class={['gallery__grid', so_o?.grid]} role="list">
-					{#each shown as item (item.id)}
-						{#if has(item.image)}
-							<li class={['gallery__item', item.action !== 'none' && 'gallery__item--live']}>
-								<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
-									<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
-										<SoImage
-											image={item.action === 'image' ? thumbnail(item.image) : item.image}
-											sizes="auto, 100vw"
-											class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
-											data-appear={settle ? 'settle' : undefined}
-											data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
-										/>
-										{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
-									</figure>
-								</SoAction>
-							</li>
-						{:else}
-							<li class="gallery__item">
-								<div class={['gallery__card', so_o?.item, so_oi?.[item.id]?.item]}>
-									<p data-so-text={so_text?.('images.caption', item.id)} class={['gallery__text', so_o?.caption]}>{item.caption}</p>
-									<span class="gallery__ornament" aria-hidden="true"></span>
-								</div>
-							</li>
+					{#each images ?? [] as item (item.id)}
+						{#if shown.includes(item)}
+							{#if has(item.image)}
+								<li class={['gallery__item', item.action !== 'none' && 'gallery__item--live']}>
+									<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
+										<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
+											<SoImage
+												image={item.action === 'image' ? thumbnail(item.image) : item.image}
+												sizes="auto, 100vw"
+												class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
+												data-appear={settle ? 'settle' : undefined}
+												data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
+											/>
+											{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+										</figure>
+									</SoAction>
+								</li>
+							{:else}
+								<li class="gallery__item">
+									<div class={['gallery__card', so_o?.item, so_oi?.[item.id]?.item]}>
+										<p data-so-text={so_text?.('images.caption', item.id)} class={['gallery__text', so_o?.caption]}>{item.caption}</p>
+										<span class="gallery__ornament" aria-hidden="true"></span>
+									</div>
+								</li>
+							{/if}
 						{/if}
 					{/each}
 				</ul>

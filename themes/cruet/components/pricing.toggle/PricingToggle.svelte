@@ -16,7 +16,7 @@
 		eyebrow = 'Catering',
 		heading = 'Set menus, priced two ways',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Choose how you would like to see the price: for each guest, or for a party of twenty. Larger parties are quoted by the guest.',
 		monthlyLabel = 'Per guest',
 		annualLabel = 'For 20 guests',
 		switchLabel = 'Show prices',
@@ -97,19 +97,21 @@
 		</div>
 		{#if shown.length}
 			<ul class={['billing__plans', so_o?.grid]}>
-				{#each shown as plan (plan.id)}
-					{@const featured = has(plan.badge)}
-					<li class={['billing__plan', featured && 'billing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
-						{#if has(plan.name) || so_editing}<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="billing__name">{plan.name}</svelte:element>{/if}
-						{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="billing__badge">{plan.badge}</p>{/if}
-						{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="billing__description">{@render prose(plan.description)}</p>{/if}
-						{@render price('monthly', plan.monthlyPrice, plan.monthlyNote)}
-						{@render price('annual', plan.annualPrice, plan.annualNote)}
-						{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="billing__features" />{/if}
-						{#if has(plan.actionLabel)}
-							<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['billing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
-						{/if}
-					</li>
+				{#each plans ?? [] as plan (plan.id)}
+					{#if shown.includes(plan)}
+						{@const featured = has(plan.badge)}
+						<li class={['billing__plan', featured && 'billing__plan--featured', so_o?.plan, so_oi?.[plan.id]?.plan]}>
+							{#if has(plan.name) || so_editing}<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="billing__name">{plan.name}</svelte:element>{/if}
+							{#if featured}<p data-so-text={so_text?.('plans.badge', plan.id)} class="billing__badge">{plan.badge}</p>{/if}
+							{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="billing__description">{@render prose(plan.description)}</p>{/if}
+							{@render price('monthly', plan.monthlyPrice, plan.monthlyNote)}
+							{@render price('annual', plan.annualPrice, plan.annualNote)}
+							{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="billing__features" />{/if}
+							{#if has(plan.actionLabel)}
+								<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['billing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}

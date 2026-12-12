@@ -25,7 +25,7 @@
 		lead = 'Classes repeat every week. Find a day and a time that suits you.',
 		items,
 		emptyLabel = 'No sessions',
-		note = '',
+		note = 'Timetable shown for information. Book through the studio; places are confirmed when you do.',
 		actionLabel = '',
 		actionLink = null,
 		actionStyle = 'secondary',

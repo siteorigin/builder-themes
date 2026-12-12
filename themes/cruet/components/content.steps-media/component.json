@@ -232,8 +232,7 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
-				"gap"
+				"maxWidth"
 			]
 		},
 		"intro": {
@@ -298,9 +297,7 @@
 		"list": {
 			"nodeId": "list",
 			"label": "Steps",
-			"styleControls": [
-				"gap"
-			]
+			"styleControls": []
 		},
 		"step": {
 			"nodeId": "step",

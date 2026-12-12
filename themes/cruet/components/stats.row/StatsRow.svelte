@@ -8,12 +8,12 @@
 	import { has } from '../runtime/util.js';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A few figures worth knowing',
+		eyebrow = 'The kitchen in figures',
+		heading = 'A few plain facts',
 		headingLevel = 'h2',
 		lead = '',
 		items,
-		note = 'A short note, such as where these figures come from or what they leave out.',
+		note = 'Figures describe the kitchen as it is today. Hours change on public holidays.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -49,15 +49,17 @@
 			<div class={['stats__body', so_o?.body]}>
 				{#if shown.length}
 					<dl class={['stats__grid', so_o?.grid]}>
-						{#each shown as item (item.id)}
-							<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
-								<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
-								<dd class="stats__amount">
-									<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
-									{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class="stats__unit">{item.unit}</span>{/if}
-								</dd>
-								{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class="stats__context">{item.context}</dd>{/if}
-							</div>
+						{#each items ?? [] as item (item.id)}
+							{#if shown.includes(item)}
+								<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
+									<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
+									<dd class="stats__amount">
+										<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
+										{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class="stats__unit">{item.unit}</span>{/if}
+									</dd>
+									{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class="stats__context">{item.context}</dd>{/if}
+								</div>
+							{/if}
 						{/each}
 					</dl>
 				{/if}

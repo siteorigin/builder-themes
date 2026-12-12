@@ -50,15 +50,17 @@
 		{/if}
 		{#if has(shown)}
 			<SoCarousel class="carousel__track" aria-label={has(heading) ? heading : undefined}>
-				{#each shown as item (item.id)}
-					<li class="carousel__slide">
-						<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
-							<figure class="carousel__figure">
-								<SoImage image={item.image} fallbackAlt="Slide" sizes="auto, 100vw" class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
-								{#if has(item.caption)}<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
-							</figure>
-						</SoLink>
-					</li>
+				{#each slides ?? [] as item (item.id)}
+					{#if shown.includes(item)}
+						<li class="carousel__slide">
+							<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
+								<figure class="carousel__figure">
+									<SoImage image={item.image} fallbackAlt="Slide" sizes="auto, 100vw" class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
+									{#if has(item.caption)}<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+								</figure>
+							</SoLink>
+						</li>
+					{/if}
 				{/each}
 			</SoCarousel>
 		{/if}

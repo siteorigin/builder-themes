@@ -477,8 +477,7 @@
 			"label": "Fact icon",
 			"styleControls": [
 				"color"
-			],
-			"list": "facts"
+			]
 		},
 		"figure": {
 			"nodeId": "figure",

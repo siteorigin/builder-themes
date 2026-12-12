@@ -467,8 +467,7 @@
 				"border",
 				"paddingBlock",
 				"paddingInline"
-			],
-			"list": "items"
+			]
 		},
 		"cardTitle": {
 			"nodeId": "cardTitle",
@@ -476,8 +475,7 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			],
-			"list": "items"
+			]
 		},
 		"cardText": {
 			"nodeId": "cardText",
@@ -485,16 +483,14 @@
 			"styleControls": [
 				"color",
 				"maxWidth"
-			],
-			"list": "items"
+			]
 		},
 		"cardImage": {
 			"nodeId": "cardImage",
 			"label": "Row picture",
 			"styleControls": [
 				"height"
-			],
-			"list": "items"
+			]
 		},
 		"cardIcon": {
 			"nodeId": "cardIcon",

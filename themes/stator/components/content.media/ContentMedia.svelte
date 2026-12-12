@@ -15,8 +15,8 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Plans',
+		heading = 'Keep the plan and the work in the same place',
 		headingLevel = 'h2',
 		body = [],
 		points,

@@ -186,7 +186,7 @@
 	 * The Columns' split, in the split layout: how many of twelve columns the gallery takes beside the details.
 	 * Plainly: side by side from tablet up, each its share of what the gap leaves; stacked below.
 	 */
-	:where(.product-details__columns) {
+	.product-details__columns {
 		--product-split: 6;
 	}
 	@media (min-width: 768px) {

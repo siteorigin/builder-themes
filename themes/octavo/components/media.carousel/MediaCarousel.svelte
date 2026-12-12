@@ -15,10 +15,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = '',
+		eyebrow = 'Photo essay',
+		heading = 'Mill Road, one winter',
 		headingLevel = 'h2',
-		lead = '',
+		lead = 'Six photographs from the stop, taken on Friday mornings between December and February.',
 		slides = [],
 		variant_tone = 'default',
 		variant_layout = 'default',

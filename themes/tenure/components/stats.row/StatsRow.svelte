@@ -21,7 +21,7 @@
 		headingLevel = 'h2',
 		lead = '',
 		items,
-		note = '',
+		note = 'How we work with every client. Your own plan and fee agreement set out the details.',
 		variant_tone = 'muted',
 		variant_layout = 'default',
 		so_text,
