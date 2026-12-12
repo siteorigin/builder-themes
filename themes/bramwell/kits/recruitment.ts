@@ -30,11 +30,11 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import { collectionLink, kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
+import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 
 const SPECIALISMS = '@collection:specialisms';
 
-const EMAIL = 'talent@example.com';
+const EMAIL = 'talent@bridgefield.example';
 const PHONE = '+44 20 7946 0100';
 /** The ways to write or call, beside each form on the contact page. */
 const DIRECT = [
@@ -599,6 +599,15 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
               ]
             },
             summary: { type: 'string', label: 'Role summary', default: '', multiline: true },
+            question: { type: 'string', label: 'A question the job will ask', default: '', description: 'Set large over the role’s picture: something they will be asked in the first week.' },
+            day: {
+              type: 'list',
+              label: 'The first day',
+              itemLabel: 'Hour',
+              titleField: 'what',
+              default: [],
+              fields: { time: { type: 'string', label: 'Time' }, what: { type: 'string', label: 'What happens', required: true } }
+            },
             status: {
               type: 'enum',
               label: 'Status',
@@ -625,7 +634,16 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             publishedAt: '2026-12-04',
             draft: false,
             excerpt: 'Leeds, hybrid, permanent. Own the month-end close for a group of three companies and report to the finance director.',
+            featuredImage: sampleRef('month-end'),
             values: {
+              question: 'Can we close by the fifth working day?',
+              day: [
+                { time: '09:00', what: 'Coffee with the finance director, and a key to the stationery cupboard.' },
+                { time: '09:30', what: 'Meet the three people who do the ledgers. Ask what slows them down.' },
+                { time: '11:00', what: 'Last month’s pack, page by page.' },
+                { time: '14:00', what: 'The intercompany balances. They will not agree. That is the job.' },
+                { time: '17:00', what: 'Go home. Month end is three weeks away.' }
+              ],
               location: 'Leeds',
               arrangement: 'hybrid',
               contract: 'permanent',
@@ -649,7 +667,16 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             publishedAt: '2026-12-02',
             draft: false,
             excerpt: 'Remote within the UK, contract. Build and look after the delivery platform for a team of product engineers.',
+            featuredImage: sampleRef('home-desk'),
             values: {
+              question: 'Why does a one-line change take an hour to ship?',
+              day: [
+                { time: '09:00', what: 'A laptop that arrived last week, and a login that works.' },
+                { time: '10:00', what: 'Call with the product team. They tell you what annoys them.' },
+                { time: '11:00', what: 'Make a one-line change and watch how long it takes.' },
+                { time: '14:00', what: 'Write down every step you did not understand.' },
+                { time: '16:30', what: 'Tell the team what you found. Nobody minds.' }
+              ],
               location: 'Remote within the UK',
               arrangement: 'remote',
               contract: 'contract',
@@ -673,7 +700,16 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             publishedAt: '2026-11-26',
             draft: false,
             excerpt: 'Bristol, on-site, permanent. Plan planned maintenance and shutdowns for a food manufacturing site.',
+            featuredImage: sampleRef('bakery-line'),
             values: {
+              question: 'When can we stop this line for two hours?',
+              day: [
+                { time: '07:15', what: 'Boots, blue coat, hair net. Someone meets you at the gatehouse.' },
+                { time: '07:30', what: 'Walk the lines with the engineering manager before they start.' },
+                { time: '10:00', what: 'The downtime meeting. Production wants none of it.' },
+                { time: '13:00', what: 'The parts store, and what is actually on the shelves.' },
+                { time: '15:30', what: 'Home. The early shift goes when it goes.' }
+              ],
               location: 'Bristol',
               arrangement: 'on-site',
               contract: 'permanent',
@@ -697,7 +733,16 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             publishedAt: '2026-11-20',
             draft: false,
             excerpt: 'Manchester, on-site, permanent. Run the front of house, rotas and records for a multi-room private clinic.',
+            featuredImage: sampleRef('clinic-opening'),
             values: {
+              question: 'Who is on the desk at eight tomorrow?',
+              day: [
+                { time: '07:45', what: 'Blinds up, phones on, with the person who does it now.' },
+                { time: '08:00', what: 'First appointments. Watch one go well and one go badly.' },
+                { time: '11:00', what: 'The rota, with the practice manager and a pencil.' },
+                { time: '14:00', what: 'The record system, and what must never be left open.' },
+                { time: '16:30', what: 'Close the book. Tomorrow is already in it.' }
+              ],
               location: 'Manchester',
               arrangement: 'on-site',
               contract: 'permanent',

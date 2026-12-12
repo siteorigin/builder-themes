@@ -47,7 +47,19 @@ const SERVICE_FIELDS = {
     itemLabel: 'Fact',
     titleField: 'label',
     fields: { label: { type: 'string', label: 'Label', required: true }, value: { type: 'string', label: 'Value' } }
-  }
+  },
+  exampleTitle: { type: 'string', label: 'What the worked example is' },
+  example: {
+    type: 'list',
+    label: 'Worked example',
+    itemLabel: 'Line',
+    titleField: 'label',
+    description: 'The sum the page opens with, one line at a time. Leave it empty and the page opens with the name alone.',
+    fields: { label: { type: 'string', label: 'What it is', required: true }, amount: { type: 'string', label: 'Amount' } }
+  },
+  resultLabel: { type: 'string', label: 'What the total is' },
+  result: { type: 'string', label: 'Total' },
+  exampleNote: { type: 'string', label: 'What you do with it', multiline: true }
 };
 
 const PEOPLE = [
@@ -361,10 +373,20 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
             excerpt: 'Regular, accurate records kept up to date, so you can see where the business stands without waiting for year end.',
             values: {
               rhythm: 'Monthly or quarterly',
+              exampleTitle: 'An example: one bank account, one month.',
+              example: [
+                { label: 'What your books say you have', amount: '7,068.20' },
+                { label: 'The van’s service, paid and never written down', amount: '−600.00' },
+                { label: 'A card payment with no receipt', amount: '−48.00' },
+                { label: 'Bank charges', amount: '−12.00' }
+              ],
+              resultLabel: 'What the bank says',
+              result: '6,408.20',
+              exampleNote: 'We find the difference, then ask you about the receipt.',
               facts: [
-                { label: 'Suited to', value: 'Businesses with regular transactions and nobody to keep the books' },
+                { label: 'Suited to', value: 'Anyone with regular transactions and nobody to write them down' },
                 { label: 'Recurring support', value: 'Available monthly or quarterly' },
-                { label: 'Useful for the first conversation', value: 'How you keep records now, the software you use, and a rough idea of monthly transactions' }
+                { label: 'Bring this to the first conversation', value: 'How you keep records now, the software you use, and a rough idea of monthly transactions' }
               ]
             },
             body: [
@@ -387,10 +409,20 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
             excerpt: 'Year-end accounts and tax returns prepared from your records and filed on time, with questions asked early rather than late.',
             values: {
               rhythm: 'Once a year',
+              exampleTitle: 'An example: a small company’s year.',
+              example: [
+                { label: 'Sales', amount: '148,200' },
+                { label: 'What it cost to make them', amount: '−61,350' },
+                { label: 'Wages', amount: '−38,400' },
+                { label: 'Rent, van and everything else', amount: '−21,050' }
+              ],
+              resultLabel: 'Profit, before tax',
+              result: '27,400',
+              exampleNote: 'You read every line of this before any of it is filed.',
               facts: [
                 { label: 'Suited to', value: 'Sole proprietors, partnerships and owner-managed companies' },
                 { label: 'Recurring support', value: 'Available as a yearly service, with or without bookkeeping' },
-                { label: 'Useful for the first conversation', value: 'Your year-end date, the type of business, and whether the last filing is complete' }
+                { label: 'Bring this to the first conversation', value: 'Your year-end date, the type of business, and whether the last filing is complete' }
               ]
             },
             body: [
@@ -412,10 +444,20 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
             excerpt: 'Running payroll for you: pay runs, payslips and the filings that go with them, on the schedule you pay your people.',
             values: {
               rhythm: 'Every pay run',
+              exampleTitle: 'An example: one person, one month.',
+              example: [
+                { label: 'Basic pay', amount: '2,400.00' },
+                { label: 'An extra shift', amount: '120.00' },
+                { label: 'A day’s unpaid leave', amount: '−100.00' },
+                { label: 'Tax and other deductions', amount: '−410.00' }
+              ],
+              resultLabel: 'In the bank on Friday',
+              result: '2,010.00',
+              exampleNote: 'You approve the run before anybody is paid.',
               facts: [
-                { label: 'Suited to', value: 'Businesses with employees, from the first hire' },
+                { label: 'Suited to', value: 'Anyone with staff, from the first hire' },
                 { label: 'Recurring support', value: 'Available weekly, every two weeks or monthly' },
-                { label: 'Useful for the first conversation', value: 'How many people you pay, how often, and what you use for payroll now' }
+                { label: 'Bring this to the first conversation', value: 'How many people you pay, how often, and what you use for payroll now' }
               ]
             },
             body: [
@@ -437,10 +479,20 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
             excerpt: 'A monthly report on the numbers, and a conversation about what they mean for the next few months.',
             values: {
               rhythm: 'Monthly',
+              exampleTitle: 'An example: one month at a small bakery.',
+              example: [
+                { label: 'What you planned to make', amount: '4,200' },
+                { label: 'Better sales than you planned', amount: '1,350' },
+                { label: 'Flour went up', amount: '−620' },
+                { label: 'Overtime', amount: '−480' }
+              ],
+              resultLabel: 'What you made',
+              result: '4,450',
+              exampleNote: 'Then we ring you, and talk about the flour.',
               facts: [
                 { label: 'Suited to', value: 'Owners who want to see the numbers regularly and talk them through' },
                 { label: 'Recurring support', value: 'Available monthly or quarterly, alongside bookkeeping' },
-                { label: 'Useful for the first conversation', value: 'The questions you would like the numbers to answer' }
+                { label: 'Bring this to the first conversation', value: 'The questions you would like the numbers to answer' }
               ]
             },
             body: [

@@ -1,21 +1,19 @@
 /**
  * Bramwell's record pages and indexes: every record of every kit (a service, a practice area, a capability, a case study,
- * a person, an article, a specialism, a role) is laid out by `entryLayout`, and every index by `archiveLayout`. The parts
- * are the same wherever they appear, so a visitor who has read one record page can read every other; how they are set is
- * the kit's choice, so a firm's record pages belong to that firm.
+ * a person, an article, a specialism, a role) is laid out by `entryLayout`, and every index by `archiveLayout`. How
+ * the parts are set is the kit's choice, so a firm's record pages belong to that firm; a kit whose records show something
+ * of their own (a service's arithmetic, a role's first day, a person at work) gives its own `head`, `main` and `others`.
  *
  * A record page, top to bottom, on the site's twelve columns (one column on phones and tablets):
  *
- * 1. **Opening** (`opening`). The way back to the index, the one h1, the summary and anything the record says before it is
- *    read (a closed role's notice): as a *band* on the introduction's ground; on the strong *field* (with the facts across
+ * 1. **Opening** (`opening`). The way back to the index, the one h1, and the summary: as a *band* on the introduction's ground; on the strong *field* (with the facts across
  *    it, one poster); as a plain *statement* set as large as a Home heading; as a *masthead*, the summary level with the
- *    title's foot; beside its *picture*, which fills the other half to the window's edge; or holding the facts itself: a
- *    *record* (the facts and the action on the strong field beside the title), a *ledger* (each fact a row of the page) or
- *    a *portrait* (a person beside their name, role and the way to reach them). `compare` adds what changed, in pairs.
+ *    title's foot; beside its *picture*, which fills the other half to the window's edge; or holding the facts itself, a
+ *    *ledger* (each fact a row of the page). `compare` adds what changed, in pairs.
  * 2. **Facts and text** (`facts`). Where the opening does not hold them, the facts stand in a rail at the *start* or the
  *    *end* of the text, or *across* the page on the strong field with a question beside the text (`ask`).
  * 3. **Extra sections** a record type carries (a service's deliverables).
- * 4. **Related records** (`relatedAs`): the collection's other entries, never the one shown, under the text or beside it.
+ * 4. **Related records** (`relatedAs`): the collection's other entries, never the one shown, under the text.
  * 5. **Closing band**: the site's one enquiry route, once.
  *
  * Every element bound to a field disappears while the entry leaves it empty, so no label or wrapper is left behind.
@@ -26,7 +24,7 @@ import { collectionLayout, collectionLink } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
 import type { LinkValue, ResponsiveStyles } from '@shared/types';
 
-type B = ContentBuilder;
+export type B = ContentBuilder;
 type Binding = Record<string, unknown>;
 
 /**
@@ -45,8 +43,21 @@ const arrow = (b: B, id: string, size: string, styles: ResponsiveStyles = {}): s
   });
 };
 
+/** The way back to the index, in the ground's own ink. */
+export const wayBack = (b: B, collection: string, label: string) =>
+  b.link('back', collectionLink(collection), label, 'text', { name: 'Back to the index', icon: 'arrow-left', styles: { customCss: `${TAP_TARGET}; color: inherit` } });
+
+/** A list in the tree: `row` once for each item of `list`. */
+export function each(b: B, id: string, name: string, list: unknown, row: string): string {
+  (b.nodes as Record<string, unknown>)[id] = { id, kind: 'repeat', name, list, children: [row] };
+  return id;
+}
+
+/** The collection's other entries, in the order the index lists them. */
+export const OTHERS = (limit: number, extra: Record<string, unknown> = {}) => ({ $query: { collectionId: '$current', sort: [{ field: 'publishedAt', direction: 'asc' }], limit, excludeCurrent: true, ...extra } });
+
 /** The page's content column, centred at the theme's content width. */
-const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...extra });
+export const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...extra });
 
 /**
  * The prose measures, narrower than the column a picture takes: the text at about 68 characters a line, the larger
@@ -117,16 +128,20 @@ export interface EntryOptions {
   kicker: string;
   /** The way back to the index; none where the layout does not know whose index it is. */
   back?: { label: string; collection: string };
-  /** Shown under the title in the header, before anything else: a closed role's notice. */
-  headerAfter?: (b: B) => string[];
   /** The field the header's summary reads (default the excerpt), or false for none. */
   excerpt?: string | false;
+  /** An opening of the kit's own in place of the theme's: it holds the one h1, the facts and the record's action. */
+  head?: (b: B) => string[];
+  /** The kit's own sections in place of the rail and text: the record's own words are among them. */
+  main?: (b: B) => string[];
+  /** The kit's own way on to the other entries, in place of the theme's. */
+  others?: (b: B) => string[];
   /** How the page opens (see the top of this file). Default `band`. */
-  opening?: 'band' | 'field' | 'statement' | 'picture' | 'record' | 'ledger' | 'masthead' | 'portrait';
+  opening?: 'band' | 'field' | 'statement' | 'picture' | 'ledger' | 'masthead';
   /** Where the record at a glance stands: a rail at the start or the end of the text, or a strip across the page. */
   facts?: 'start' | 'end' | 'across';
   /** How the other entries are listed under the record. Default a ruled index. */
-  relatedAs?: 'index' | 'columns' | 'beside';
+  relatedAs?: 'index' | 'columns';
   /** What changed, as ruled pairs on the strong field under the opening: a list field of `what`, `before` and `after`. */
   compare?: { field: string; heading: string; before: string; after: string };
   /** The record at a glance. */
@@ -136,8 +151,6 @@ export interface EntryOptions {
     facts?: EntryFact[];
     /** Or a list field of label and value rows (`field.facts`). */
     factList?: string;
-    /** A portrait (4:5) above the facts: a person's page. */
-    portrait?: boolean;
     /** The record's actions, under the facts: one primary at most. */
     actions?: (b: B) => string[];
   };
@@ -173,20 +186,18 @@ export interface EntryOptions {
 }
 
 /** Quiet words on a strong ground: the ground's own ink, softened, so they hold on any of the theme's looks. */
-const QUIET = 'color: color-mix(in srgb, currentColor 82%, transparent)';
+export const QUIET = 'color: color-mix(in srgb, currentColor 82%, transparent)';
 /** A fact of the strip hangs from a rule of the ground's own ink. */
 /** Facts in a strip share the width. Four stand two and two on a tablet, so none is left on a row of its own. */
 const ACROSS = 'display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--so-space-lg) var(--so-grid-gutter)';
 const STRIP_FACT = 'border-width: 1px 0 0; border-style: solid; border-color: currentColor; padding-block-start: var(--so-space-sm)';
 /** The grounds a layout's own bands take, with their ink. */
-const INTRO_GROUND = { background: tok('color.intro'), color: tok('color.on-intro') };
-const FIELD_GROUND = { background: tok('color.field'), color: tok('color.on-field') };
+export const INTRO_GROUND = { background: tok('color.intro'), color: tok('color.on-intro') };
+export const FIELD_GROUND = { background: tok('color.field'), color: tok('color.on-field') };
 /** From the content column out to the window's edge. */
-const BLEED = 'max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))';
-/** Five of the page's twelve columns, as a width of its own: a portrait that is missing then leaves no column behind it. */
-const FIVE = 'calc((min(100vw - 2 * var(--so-container-gutter), var(--so-container-content)) + var(--so-grid-gutter)) * 5 / 12 - var(--so-grid-gutter))';
+export const BLEED = 'max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))';
 /** The actions on a strong ground: the ground's own ink as the fill of the first, and as the words and edge of the rest. */
-function inFieldInk(b: B, ids: string[], ground: 'field' | 'intro' = 'field'): string[] {
+export function inFieldInk(b: B, ids: string[], ground: 'field' | 'intro' | 'inverse' = 'field'): string[] {
   for (const id of ids) {
     const node = b.nodes[id] as unknown as { kind?: string; variant?: string; appearance?: string; children?: string[]; styles?: ResponsiveStyles };
     if (node.children?.length) inFieldInk(b, node.children, ground);
@@ -262,18 +273,7 @@ function rail(b: B, o: EntryOptions['rail'], at: 'start' | 'end' | 'across' = 's
     ]
   );
   const actions = o.actions ? o.actions(b) : [];
-  // A person's portrait leads the rail on a desktop, beside the biography; on a phone or tablet the role, focus and
-  // action come first and the portrait follows them, at a width that keeps the biography close.
-  const portrait = o.portrait
-    ? [
-        b.image('portrait', { $entry: 'featuredImage' }, {
-          name: 'Portrait',
-          when: { $entry: 'featuredImage' },
-          styles: { base: { width: 'fill', maxWidth: '16rem', aspectRatio: '4/5', objectFit: 'cover', radius: tok('radius.md') }, desktop: { maxWidth: 'none', order: '-1' } }
-        })
-      ]
-    : [];
-  const kids = [facts, ...(actions.length ? [b.el('rail-actions', 'div', { name: 'Actions', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start' } } }, actions)] : []), ...portrait];
+  const kids = [facts, ...(actions.length ? [b.el('rail-actions', 'div', { name: 'Actions', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start' } } }, actions)] : [])];
   return b.el('rail', 'aside', { name: 'At a glance', ariaLabel: o.heading, collapseEmpty: true, styles: cell({ layout: 'stack', gap: tok('space.lg') }, RAIL_SPAN, at === 'end' ? { desktop: { order: '2' } } : {}) }, kids);
 }
 
@@ -357,11 +357,10 @@ function header(b: B, o: EntryOptions): string {
   const opening = o.opening ?? 'band';
   // The strong field with the facts across it is one poster: the title as large as a Home's, the facts along its foot.
   const poster = opening === 'field' && o.facts === 'across';
-  const large = opening === 'statement' || opening === 'ledger' || opening === 'portrait' || poster;
+  const large = opening === 'statement' || opening === 'ledger' || poster;
   const summary = o.excerpt === false ? undefined : (o.excerpt ?? 'excerpt');
   const back = o.back ? [b.link('back', collectionLink(o.back.collection), o.back.label, 'text', { name: 'Back to the index', icon: 'arrow-left', styles: { customCss: `${TAP_TARGET}; color: inherit` } })] : [];
-  // A person is named, not labelled.
-  const kicker = opening === 'portrait' ? '' : b.text('kicker', 'p', o.kicker, {
+  const kicker = b.text('kicker', 'p', o.kicker, {
     name: 'Kind of record',
     styles: { textStyle: tok('text.eyebrow'), ...(opening === 'statement' ? { color: tok('color.brand') } : {}) }
   });
@@ -372,8 +371,7 @@ function header(b: B, o: EntryOptions): string {
   const lead = summary
     ? [b.text('excerpt', 'p', { $entry: summary }, { name: 'Summary', when: { $entry: summary }, styles: { textStyle: tok('text.lead'), maxWidth: LEAD_MEASURE, customCss: `text-wrap: pretty; ${QUIET}` } })]
     : [];
-  const after = o.headerAfter ? o.headerAfter(b) : [];
-  const ground = opening === 'statement' || opening === 'portrait' ? { color: tok('color.text') } : opening === 'field' ? { ...FIELD_GROUND } : INTRO_GROUND;
+  const ground = opening === 'statement' ? { color: tok('color.text') } : opening === 'field' ? { ...FIELD_GROUND } : INTRO_GROUND;
   const pad = { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter'), ...ground } };
 
   // A statement: the way back over the title, the title across the page, the summary in the wide column under it.
@@ -381,19 +379,7 @@ function header(b: B, o: EntryOptions): string {
     return b.el('header', 'header', { name: 'Opening', styles: { ...pad, desktop: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.2xl') } } }, [
       b.el('header-grid', 'div', { name: 'Title and summary', styles: RAIL_GRID('space.xl') }, [
         b.el('header-name', 'div', { name: 'Kind and title', styles: cell({ layout: 'stack', gap: tok('space.sm'), align: 'start' }, { desktop: { columnSpan: '12' } }) }, [...back, kicker, title]),
-        b.el('header-title', 'div', { name: 'Summary', collapseEmpty: true, styles: cell({ layout: 'stack', gap: tok('space.md'), align: 'start' }, { desktop: { columnSpan: '8', columnStart: '5' } }) }, [...lead, ...after])
-      ])
-    ]);
-
-  // A record in two fields: what it is on the page, what you need to decide about it on the strong field beside it.
-  if (opening === 'record')
-    return b.el('header', 'header', { name: 'Opening', styles: { base: { color: tok('color.text'), customCss: 'overflow-x: clip' } } }, [
-      b.el('header-grid', 'div', { name: 'Words and facts', styles: { base: { layout: 'stack' }, desktop: { customCss: 'display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: min(30rem, calc(100vh - 12rem))' } } }, [
-        b.el('header-title', 'div', { name: 'Title and summary', styles: { base: { layout: 'stack', gap: tok('space.xl'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter'), justify: 'between' }, desktop: { paddingBlock: tok('space.2xl'), customCss: `padding-inline: ${BLEED} var(--so-space-2xl)` } } }, [
-          b.el('header-start', 'div', { name: 'Way back', styles: { base: { layout: 'stack', align: 'start' } } }, back),
-          b.el('header-words', 'div', { name: 'Kind, title and summary', styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [kicker, title, ...lead, ...after])
-        ]),
-        b.el('header-facts', 'aside', { name: 'At a glance', ariaLabel: o.rail.heading, collapseEmpty: true, styles: { base: { layout: 'stack', justify: 'between', gap: tok('space.xl'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter'), ...FIELD_GROUND }, desktop: { paddingBlock: tok('space.2xl'), customCss: `padding-inline: var(--so-space-xl) ${BLEED}` } } }, openFacts(b, o.rail, 'stack'))
+        b.el('header-title', 'div', { name: 'Summary', collapseEmpty: true, styles: cell({ layout: 'stack', gap: tok('space.md'), align: 'start' }, { desktop: { columnSpan: '8', columnStart: '5' } }) }, lead)
       ])
     ]);
 
@@ -401,7 +387,7 @@ function header(b: B, o: EntryOptions): string {
   if (opening === 'ledger')
     return b.el('header', 'header', { name: 'Opening', styles: { ...pad, desktop: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.2xl') } } }, [
       b.el('header-grid', 'div', { name: 'Title and facts', styles: { base: column({ gap: tok('space.xl') }) } }, [
-        b.el('header-title', 'div', { name: 'Title and summary', styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start' } } }, [...back, kicker, title, ...lead, ...after]),
+        b.el('header-title', 'div', { name: 'Title and summary', styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start' } } }, [...back, kicker, title, ...lead]),
         b.el('header-facts', 'aside', { name: 'At a glance', ariaLabel: o.rail.heading, collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.lg') } } }, openFacts(b, o.rail, 'rows'))
       ])
     ]);
@@ -411,34 +397,9 @@ function header(b: B, o: EntryOptions): string {
     return b.el('header', 'header', { name: 'Opening', styles: { ...pad, desktop: { paddingBlock: tok('space.xl') } } }, [
       b.el('header-grid', 'div', { name: 'Title and summary', styles: { ...RAIL_GRID('space.md'), desktop: { ...RAIL_GRID('space.md').desktop, align: 'end' } } }, [
         b.el('header-title', 'div', { name: 'Kind and title', styles: cell({ layout: 'stack', gap: tok('space.sm'), align: 'start' }, { desktop: { columnSpan: '7' } }) }, [...back, kicker, title]),
-        b.el('header-words', 'div', { name: 'Summary', collapseEmpty: true, styles: cell({ layout: 'stack', gap: tok('space.md'), align: 'start' }, { desktop: { columnSpan: '5' } }) }, [...lead, ...after])
+        b.el('header-words', 'div', { name: 'Summary', collapseEmpty: true, styles: cell({ layout: 'stack', gap: tok('space.md'), align: 'start' }, { desktop: { columnSpan: '5' } }) }, lead)
       ])
     ]);
-
-  // A person: the portrait beside the name, the role, a first line and the way to reach them. On a phone the portrait
-  // comes straight after the name.
-  if (opening === 'portrait') {
-    const [role, ...rest] = o.rail.facts ?? [];
-    return b.el('header', 'header', { name: 'Opening', styles: { ...pad, desktop: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl') } } }, [
-      b.el('header-grid', 'div', { name: 'Portrait and words', styles: { base: column({ layout: 'stack', gap: tok('space.lg') }), tablet: { customCss: 'display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); column-gap: 0' }, desktop: { customCss: 'display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); column-gap: 0' } } }, [
-        // With no portrait the way back keeps the portrait's columns, so the name still starts on the biography's line.
-        b.el('header-rail', 'div', { name: 'Way back, without a portrait', unless: { $entry: 'featuredImage' } as never, styles: { base: { layout: 'stack', align: 'start' }, tablet: { customCss: 'width: 17rem; margin-inline-end: var(--so-grid-gutter); grid-column: 1; grid-row: 1 / span 2' }, desktop: { customCss: `width: ${FIVE}; margin-inline-end: var(--so-grid-gutter); grid-column: 1; grid-row: 1 / span 2` } } }, [
-          ...(o.back ? [b.link('back-rail', collectionLink(o.back.collection), o.back.label, 'text', { name: 'Back to the index', icon: 'arrow-left', styles: { customCss: `${TAP_TARGET}; color: inherit` } })] : [])
-        ]),
-        b.el('header-title', 'div', { name: 'Name and role', styles: cell({ layout: 'stack', gap: tok('space.xs'), align: 'start' }, {}, { tablet: { customCss: 'grid-column: 2; grid-row: 1' }, desktop: { customCss: 'grid-column: 2; grid-row: 1' } }) }, [
-          b.el('header-back', 'div', { name: 'Way back', when: { $entry: 'featuredImage' } as never, styles: { base: { layout: 'stack', align: 'start' } } }, back),
-          title,
-          ...(role ? [b.text('role', 'p', { $entry: role.field }, { name: role.label, when: { $entry: role.field }, styles: { textStyle: tok('text.h3') } })] : [])
-        ]),
-        b.image('portrait', { $entry: 'featuredImage' }, {
-          name: 'Portrait',
-          when: { $entry: 'featuredImage' },
-          styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover', customCss: 'object-position: 50% 20%' }, tablet: { aspectRatio: '4/5', customCss: 'width: 17rem; margin-inline-end: var(--so-grid-gutter); object-position: 50% 20%; grid-column: 1; grid-row: 1 / span 2' }, desktop: { aspectRatio: '4/5', customCss: `width: ${FIVE}; margin-inline-end: var(--so-grid-gutter); object-position: 50% 20%; grid-column: 1; grid-row: 1 / span 2` } }
-        }),
-        b.el('header-words', 'div', { name: 'Introduction', collapseEmpty: true, styles: cell({ layout: 'stack', gap: tok('space.lg'), justify: 'end' }, {}, { tablet: { customCss: 'grid-column: 2; grid-row: 2' }, desktop: { customCss: 'grid-column: 2; grid-row: 2' } }) }, [...lead, ...after, ...openFacts(b, { ...o.rail, facts: rest }, 'stack', true)])
-      ])
-    ]);
-  }
 
   // Beside its picture: the words at the start, the picture from the middle of the page to the window's edge.
   if (opening === 'picture')
@@ -446,7 +407,7 @@ function header(b: B, o: EntryOptions): string {
       b.el('header-grid', 'div', { name: 'Words and picture', styles: { base: column({ layout: 'stack' }), desktop: { customCss: 'display: grid; grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr))' } } }, [
         b.el('header-title', 'div', { name: 'Title and summary', styles: { base: { layout: 'stack', gap: tok('space.xl'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingInline: '0', paddingBlock: tok('space.2xl'), justify: 'between', customCss: `padding-inline: calc(${BLEED} - max(0px, (100vw - var(--so-container-content)) / 2)) var(--so-space-xl)` } } }, [
           b.el('header-start', 'div', { name: 'Way back', styles: { base: { layout: 'stack', align: 'start' } } }, back),
-          b.el('header-words', 'div', { name: 'Kind, title and summary', styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [kicker, title, ...lead, ...after])
+          b.el('header-words', 'div', { name: 'Kind, title and summary', styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [kicker, title, ...lead])
         ]),
         b.image('opening-picture', { $entry: 'featuredImage' }, {
           name: 'Picture',
@@ -460,8 +421,7 @@ function header(b: B, o: EntryOptions): string {
   const words = b.el('header-title', 'div', { name: 'Title and summary', styles: cell({ layout: 'stack', gap: tok('space.md'), align: 'start' }, TEXT_SPAN) }, [
     // The kind sits tight over the title it names.
     b.el('header-name', 'div', { name: 'Kind and title', styles: { base: { layout: 'stack', gap: tok('space.xs') } } }, [kicker, title]),
-    ...lead,
-    ...after
+    ...lead
   ]);
   return b.el('header', 'header', { name: 'Opening', styles: { ...pad, desktop: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.3xl') } } }, [b.el('header-grid', 'div', { name: 'Opening grid', styles: RAIL_GRID('space.md') }, [start, words])]);
 }
@@ -476,14 +436,12 @@ function text(b: B, o: EntryOptions): string {
         : undefined;
   // The note keeps to the text's measure, so its small print never runs wider than the account it qualifies.
   const note = own ? b.el('note-measure', 'div', { name: 'Note', collapseEmpty: true, styles: { base: { layout: 'stack', maxWidth: MEASURE } } }, [own]) : undefined;
-  const after = o.opening === 'ledger' || o.opening === 'portrait';
+  const after = o.opening === 'ledger';
   // With the facts across the page and nothing beside it, the text keeps its line, the wide column's.
   const span: ResponsiveStyles = o.prose?.wide
     ? { desktop: { columnSpan: '12' } }
-    : o.relatedAs === 'beside'
-      ? { desktop: { columnSpan: '7' } }
-      : (o.facts === 'across' && !o.ask) || after
-        ? { desktop: { columnStart: o.opening === 'portrait' ? '6' : '5', columnSpan: o.opening === 'portrait' ? '7' : '8' } }
+    : (o.facts === 'across' && !o.ask) || after
+        ? { desktop: { columnStart: '5', columnSpan: '8' } }
         : TEXT_SPAN;
   return b.el('text', 'div', { name: 'Text', collapseEmpty: true, styles: cell({ layout: 'stack', gap: tok('space.xl'), minWidth: '0', ...(o.prose ? {} : { maxWidth: tok('container.reading') }) }, span) }, [
     ...(o.picture && o.opening !== 'picture' ? [b.image('picture', { $entry: 'featuredImage' }, { name: 'Lead picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', ...(o.opening === 'masthead' || o.prose ? {} : { maxWidth: MEASURE }), aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.md') } })] : []),
@@ -494,7 +452,7 @@ function text(b: B, o: EntryOptions): string {
 }
 
 /** The entry's text in one of the Text section's forms: the same single piece of writing, its sections laid out. */
-function prose(b: B, as: NonNullable<EntryOptions['prose']>['as']): string {
+export function prose(b: B, as: NonNullable<EntryOptions['prose']>['as']): string {
   const id = b.place(
     'content.text',
     { eyebrow: '', heading: '', body: { $entry: 'body' } },
@@ -525,26 +483,6 @@ function askBeside(b: B, o: EntryOptions): string {
       ...(o.rail.actions ? o.rail.actions(b) : [])
     ]
   );
-}
-
-/** Beside the text, in place of a section under it: the collection's other entries as a short ruled list of names. */
-function relatedBeside(b: B, r: EntryRelated): string {
-  const item = (field: string) => ({ $item: field });
-  const row = b.el('also-row', 'div', { name: 'Entry', link: item(r.fields.link), styles: { base: { layout: 'row', width: 'fill', justify: 'between', align: 'baseline', gap: tok('space.md'), paddingBlock: tok('space.md'), borderBlockEnd: tok('border.default'), color: 'inherit', textDecorationLine: 'none' }, 'base:hover': { color: tok('color.brand') } } }, [
-    b.text('also-title', 'span', item(r.fields.title), { name: 'Title', styles: { textStyle: tok('text.h3'), customCss: 'flex: 1 1 auto' } }),
-    arrow(b, 'also-arrow', '1.375rem')
-  ]);
-  (b.nodes as Record<string, unknown>)['also-each'] = {
-    id: 'also-each',
-    kind: 'repeat',
-    name: 'Entries',
-    list: { $query: { collectionId: '$current', ...(r.where ? { where: r.where } : {}), sort: [{ field: 'publishedAt', direction: r.direction ?? 'asc' }], limit: 4, excludeCurrent: true } },
-    children: [row]
-  };
-  return b.el('also', 'aside', { name: 'Other entries', ariaLabel: r.heading, styles: cell({ layout: 'stack', gap: tok('space.sm') }, { desktop: { columnSpan: '4', columnStart: '9' } }, { desktop: { position: 'sticky', top: '7rem' } }) }, [
-    b.text('also-heading', 'h2', r.heading, { name: 'Heading', styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
-    b.el('also-list', 'div', { name: 'Entries', styles: { base: { ...RULED, layout: 'stack' } } }, ['also-each'])
-  ]);
 }
 
 /** The collection's other entries as ruled index rows on the quiet ground. */
@@ -592,11 +530,10 @@ export function entryLayout(o: EntryOptions): CollectionLayout {
   return collectionLayout({ id: o.id, name: o.name, description: o.description, tags: o.tags, target: 'entry', kind: o.kind ?? 'structured' }, (b) => {
     const across = o.facts === 'across';
     // The opening already holds the facts, so nothing stands beside the text but what the layout asks for.
-    const held = o.opening === 'record' || o.opening === 'ledger' || o.opening === 'portrait';
-    const beside = o.relatedAs === 'beside' && o.related ? [relatedBeside(b, o.related)] : [];
-    const asked = (across || held) && o.ask ? [askBeside(b, o)] : [];
-    const columns = across || held ? (o.ask?.first ? [...asked, text(b, o), ...beside] : [text(b, o), ...asked, ...beside]) : [rail(b, o.rail, o.facts), text(b, o), ...beside];
-    const main = b.el(
+    const held = Boolean(o.head) || o.opening === 'ledger';
+    const asked = !o.main && (across || held) && o.ask ? [askBeside(b, o)] : [];
+    const columns = o.main ? [] : across || held ? (o.ask?.first ? [...asked, text(b, o)] : [text(b, o), ...asked]) : [rail(b, o.rail, o.facts), text(b, o)];
+    const main = o.main ? [] : [b.el(
       'main',
       'div',
       {
@@ -608,11 +545,11 @@ export function entryLayout(o: EntryOptions): CollectionLayout {
         }
       },
       [b.el('main-grid', 'div', { name: 'Rail and text grid', collapseEmpty: true, styles: RAIL_GRID('space.xl') }, columns)]
-    );
+    )];
     return [
-      b.el('record', 'article', { name: o.name }, [header(b, o), ...(o.compare ? [compare(b, o.compare)] : []), ...(across ? [rail(b, o.rail, 'across', Boolean(o.ask), o.shortFacts)] : []), main]),
+      b.el('record', 'article', { name: o.name }, [...(o.head ? o.head(b) : [header(b, o)]), ...(o.compare ? [compare(b, o.compare)] : []), ...(across && !o.head ? [rail(b, o.rail, 'across', Boolean(o.ask), o.shortFacts)] : []), ...(o.main ? o.main(b) : main)]),
       ...(o.sections ? o.sections(b) : []),
-      ...(o.related && o.relatedAs !== 'beside' ? [related(b, o.related, o.relatedAs)] : []),
+      ...(o.others ? o.others(b) : o.related ? [related(b, o.related, o.relatedAs)] : []),
       // Where the page has already put its action beside the text or in its opening, the close is one line.
       closingBand(b, o.close, false, Boolean(o.ask) || held)
     ];
@@ -627,10 +564,10 @@ export function entryLayout(o: EntryOptions): CollectionLayout {
  * or on the strong field. `cells`: two across, divided by hairlines, for a handful of subjects. `doors`: two across on the
  * strong field, each a block of its own. `chapters`: one after another with room around them, the title large and the facts
  * beside it. `table`: a row an entry with its facts in columns under their headings. `spreads`: a large picture and the
- * words beside it. `directory`: a person to a row, a portrait small enough for several to a screen. `pictures`: picture
+ * words beside it.  `pictures`: picture
  * cards, as many across as fit.
  */
-export type ArchiveForm = 'rows' | 'directory' | 'register' | 'columns' | 'cells' | 'doors' | 'chapters' | 'table' | 'spreads' | 'pictures';
+export type ArchiveForm = 'rows' | 'register' | 'columns' | 'cells' | 'doors' | 'chapters' | 'table' | 'spreads' | 'pictures';
 
 /** An index page. */
 export interface ArchiveOptions {
@@ -694,7 +631,7 @@ export function archiveLayout(o: ArchiveOptions): CollectionLayout {
     const form = o.form ?? 'rows';
     const strong = form === 'register' || form === 'doors' || (form === 'columns' && o.strong === true);
     const quiet: Record<string, unknown> = strong ? { customCss: QUIET } : { color: tok('color.muted') };
-    const titleStyle = form === 'register' ? 'text.h1' : form === 'chapters' || form === 'doors' || form === 'spreads' || form === 'directory' || (form === 'columns' && strong) || (form === 'rows' && o.leadAs === 'rail') ? 'text.h2' : 'text.h3';
+    const titleStyle = form === 'register' ? 'text.h1' : form === 'chapters' || form === 'doors' || form === 'spreads' || (form === 'columns' && strong) || (form === 'rows' && o.leadAs === 'rail') ? 'text.h2' : 'text.h3';
 
     const title = b.text('row-title', 'h2', { $item: 'title' }, { name: 'Title', styles: { textStyle: tok(titleStyle), customCss: 'text-wrap: balance' } });
     const small = [
@@ -818,18 +755,6 @@ export function archiveLayout(o: ArchiveOptions): CollectionLayout {
           base: { customCss: 'display: grid; grid-template-rows: subgrid; grid-row: span 4; align-items: start; row-gap: var(--so-space-sm)' }
         });
         list = { base: { customCss: gutterGrid('20rem', 'var(--so-space-2xl) var(--so-grid-gutter)') } };
-        break;
-      case 'directory':
-        // On a phone the picture is a small one beside the words, so several people are on the screen at once.
-        row = item([picture('4/5', { desktop: { columnSpan: '3' } }), stack('row-head', 'Title', [title, ...meta], 'space.2xs', { customCss: 'grid-column: 2' }, { desktop: { columnSpan: '4', customCss: 'grid-column: span 4' } }), stack('row-words', 'Words', [...summary, ...facts(), cue()], 'space.sm', {}, { desktop: { columnSpan: '5' } })], {
-          base: { paddingBlock: tok('space.lg'), borderBlockEnd: tok('border.default'), customCss: 'display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0; row-gap: var(--so-space-sm); align-items: center' },
-          desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start', customCss: '' }
-        });
-        // The small picture keeps its own width and gap, so a person without one starts at the page's edge.
-        (b.nodes['row-picture'] as unknown as { styles: ResponsiveStyles }).styles = { base: { aspectRatio: '4/5', objectFit: 'cover', customCss: 'width: 6rem; margin-inline-end: var(--so-space-md); object-position: 50% 25%' }, desktop: { columnSpan: '3', customCss: 'width: 100%; margin-inline-end: 0; object-position: 50% 25%' } };
-        (b.nodes['row-words'] as unknown as { styles: ResponsiveStyles }).styles.base = { ...(b.nodes['row-words'] as unknown as { styles: ResponsiveStyles }).styles.base, customCss: 'grid-column: 1 / -1' };
-        (b.nodes['row-words'] as unknown as { styles: ResponsiveStyles }).styles.desktop = { columnSpan: '5', customCss: 'grid-column: span 5' };
-        list = { base: { ...RULED, layout: 'stack' } };
         break;
       default:
         // With the lead in the page's rail, the rows have the wide column to themselves: the title over its words.

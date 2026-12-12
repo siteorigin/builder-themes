@@ -542,7 +542,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
               { title: 'A quotation in writing', text: 'For the part, the material, the quantity and the timescale you gave.' }
             ],
             contacts: [
-              { icon: 'mail', label: 'Quotations', value: 'quotes@example.com', link: { type: 'email', target: 'quotes@example.com' } },
+              { icon: 'mail', label: 'Quotations', value: 'quotes@stonebridge.example', link: { type: 'email', target: 'quotes@stonebridge.example' } },
               { icon: 'phone', label: 'Phone', value: '+1 555 0100', link: { type: 'tel', target: '+15550100' } },
               { icon: 'file-text', label: 'Documents', value: 'Request a technical document', link: { ...pageLink('quote'), anchor: 'documents' } }
             ],
@@ -601,7 +601,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             heading: 'Request a document',
             lead: 'Name the document and we send the current revision by email.',
             contactsHeading: 'Or ask by email',
-            contacts: [{ icon: 'mail', label: 'Documents', value: 'quotes@example.com', link: { type: 'email', target: 'quotes@example.com' } }],
+            contacts: [{ icon: 'mail', label: 'Documents', value: 'quotes@stonebridge.example', link: { type: 'email', target: 'quotes@stonebridge.example' } }],
             formName: 'document-request',
             endpoint: '',
             accessKey: '',
@@ -760,7 +760,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
         ],
         contactHeading: 'Quotations',
         contact: [
-          { term: 'Email', label: 'quotes@example.com', link: { type: 'email', target: 'quotes@example.com' } },
+          { term: 'Email', label: 'quotes@stonebridge.example', link: { type: 'email', target: 'quotes@stonebridge.example' } },
           { term: 'Phone', label: '+1 555 0100', link: { type: 'tel', target: '+15550100' } }
         ],
         copyright: '© {year} {siteName}.',

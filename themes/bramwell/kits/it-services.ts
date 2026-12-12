@@ -31,7 +31,7 @@ import { connect } from './law-firm';
 
 const PROJECTS = '@collection:projects';
 
-const EMAIL = 'hello@example.com';
+const EMAIL = 'hello@northpoint.example';
 const PHONE = '+1 555 010 0100';
 
 /** A form field's choices, each with the ID the form wants. */

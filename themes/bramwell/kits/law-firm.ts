@@ -411,7 +411,9 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           description: 'The people of {siteName}.',
           fields: {
             role: { type: 'string', label: 'Role' },
-            focus: { type: 'string', label: 'Works on' }
+            focus: { type: 'string', label: 'Works on' },
+            meets: { type: 'string', label: 'Where people meet them', description: 'The start of a sentence their name finishes: “At the front door with”.' },
+            says: { type: 'string', label: 'What they say first', multiline: true }
           },
           cardFields: ['role']
         },
@@ -425,8 +427,8 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: '2026-06-12',
             excerpt: 'Helen leads the firm’s property work and advises owners on the agreements between them.',
-            featuredImage: sampleRef('p-helen-marsh'),
-            values: { role: 'Founding partner', focus: 'Property and tenancy; business agreements' },
+            featuredImage: sampleRef('helen-survey'),
+            values: { role: 'Founding partner', focus: 'Property and tenancy; business agreements', meets: 'Under the floorboards with', says: 'I’d rather find it now than after you’ve signed.' },
             body: [
               'Helen founded {siteName} to give advice that people can follow without a glossary. She leads the firm’s property work, and advises the owners of small businesses on the agreements they make with each other and with their customers.',
               'She prefers a short call to a long letter, and a plain summary to a page of caveats. Clients usually hear from her first, and again at each point where a decision is theirs to make.'
@@ -438,8 +440,8 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: '2026-06-11',
             excerpt: 'Oluwaseun advises employees and employers on contracts, changes to terms and disagreements at work.',
-            featuredImage: sampleRef('p-oluwaseun-bello'),
-            values: { role: 'Partner', focus: 'Employment and workplace disputes; business agreements' },
+            featuredImage: sampleRef('bello-listening'),
+            values: { role: 'Partner', focus: 'Employment and workplace disputes; business agreements', meets: 'On your tea break with', says: 'Don’t sign it this afternoon. Ring me first.' },
             body: [
               'Oluwaseun works with employees who have been handed a contract, a change or a settlement offer and want to understand it before responding, and with owners of small businesses who want their employment arrangements in good order.',
               'He is known inside the firm for asking one question early: what would a good outcome look like for you? The advice that follows is built around the answer, including when the honest advice is that the best route is a conversation rather than a claim.'
@@ -451,8 +453,8 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: '2026-06-10',
             excerpt: 'Ingrid helps people plan ahead with wills and powers of attorney, and guides families through the administration of an estate.',
-            featuredImage: sampleRef('p-ingrid-solberg'),
-            values: { role: 'Associate', focus: 'Wills, powers of attorney and estates' },
+            featuredImage: sampleRef('solberg-papers'),
+            values: { role: 'Associate', focus: 'Wills, powers of attorney and estates', meets: 'Through the biscuit tin with', says: 'Nobody’s papers are in order. Bring them as they are.' },
             body: [
               'Ingrid works with individuals and families on the decisions people tend to put off: who should receive what, who should speak for you if you cannot, and what your family will need to know.',
               'She also helps people who are dealing with an estate for the first time. She explains the steps in order, handles the correspondence and makes it clear which decisions belong to the family and which are procedure.'

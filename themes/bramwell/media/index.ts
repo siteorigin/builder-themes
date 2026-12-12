@@ -12,11 +12,8 @@ const LICENSE = 'CC0-1.0';
 const photo = (id: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${id}.jpg`, import.meta.url)), name, alt, license: LICENSE });
 
 export const BRAMWELL_MEDIA: PackMediaSource[] = [
-  photo("red-canoe", "Red canoe", "A couple in their sixties carrying a red canoe on their shoulders down a grassy hillside towards a lake"),
-  photo("other-chair", "The other chair", "A planner leaning forward in her armchair to listen, with an empty green armchair facing her across a low table"),
   photo("meeting-room", "Meeting room", "A calm meeting room with a long oak table, notebooks, a teapot and a window onto city rooftops"),
   photo("production-table", "Production table", "Two planners in blue workwear reviewing trays of metal brackets laid out in stages along a factory table"),
-  photo("flanged-hub", "Flanged hub drawing", "A dimensioned drawing of a flanged hub in three views: a section, the face with its six bolt holes, and the side"),
   photo("silver-impeller", "Machined impeller", "A large milled aluminium impeller with curved blades around a bored hub, close up against plain graphite"),
   photo("rack-technician", "Rack technician", "A technician in a blue shirt fitting a patch cable into an orderly network rack"),
   photo("firm-doorway", "Firm doorway", "An open panelled door in the stone surround of a red-brick townhouse, with a hallway beyond"),
@@ -52,9 +49,6 @@ export const BRAMWELL_MEDIA: PackMediaSource[] = [
   photo("p-james-whitlow", "James Whitlow", "Portrait of James Whitlow"),
   photo("p-mei-tanaka", "Mei Tanaka", "Portrait of Mei Tanaka"),
   photo("p-daniel-reyes", "Daniel Reyes", "Portrait of Daniel Reyes"),
-  photo("helen-doorstep", "A solicitor on a doorstep", "Helen Marsh in a long coat on the front step of a brick house, holding a set of keys"),
-  photo("bello-canteen", "A solicitor in a staff canteen", "Oluwaseun Bello in shirt sleeves at a wooden table in an empty staff canteen, arms folded, a mug beside him"),
-  photo("solberg-kitchen", "A solicitor at a kitchen table", "Ingrid Solberg laughing at a family kitchen table, with a closed folder and a picture frame in front of her"),
   photo("p-helen-marsh", "Helen Marsh", "Portrait of Helen Marsh"),
   photo("p-oluwaseun-bello", "Oluwaseun Bello", "Portrait of Oluwaseun Bello"),
   photo("p-ingrid-solberg", "Ingrid Solberg", "Portrait of Ingrid Solberg"),
@@ -65,5 +59,19 @@ export const BRAMWELL_MEDIA: PackMediaSource[] = [
   photo("p-yusuf-kaya", "Yusuf Kaya", "Portrait of Yusuf Kaya"),
   photo("p-anita-sharma", "Anita Sharma", "Portrait of Anita Sharma"),
   photo("p-gareth-pryce", "Gareth Pryce", "Portrait of Gareth Pryce"),
-  photo("p-lena-fischer", "Lena Fischer", "Portrait of Lena Fischer")
+  photo("p-lena-fischer", "Lena Fischer", "Portrait of Lena Fischer"),
+  // Each made for one place in one kit, so they stand after the pictures a showcase fills its samples from.
+  photo("red-canoe", "Red canoe", "A couple in their sixties carrying a red canoe on their shoulders down a grassy hillside towards a lake"),
+  photo("other-chair", "The other chair", "A planner leaning forward in her armchair to listen, with an empty green armchair facing her across a low table"),
+  photo("flanged-hub", "Flanged hub drawing", "A dimensioned drawing of a flanged hub in three views: a section, the face with its six bolt holes, and the side"),
+  photo("bakery-line", "Before the shift", "An empty food factory line before the shift, with one worker crouched at an open guard in the distance"),
+  photo("month-end", "Month end", "A finance office early in the day, desks pushed together under a window and one person on the phone at the far end"),
+  photo("home-desk", "Home desk", "An engineer in a thick jumper leaning back at a long desk under a rainy window"),
+  photo("clinic-opening", "Opening the clinic", "A member of staff switching on a lamp behind the front desk of a small clinic in early light"),
+  photo("helen-doorstep", "A solicitor on a doorstep", "Helen Marsh in a long coat on the front step of a brick house, holding a set of keys"),
+  photo("bello-canteen", "A solicitor in a staff canteen", "Oluwaseun Bello in shirt sleeves at a wooden table in an empty staff canteen, arms folded, a mug beside him"),
+  photo("solberg-kitchen", "A solicitor at a kitchen table", "Ingrid Solberg laughing at a family kitchen table, with a closed folder and a picture frame in front of her"),
+  photo("helen-survey", "Under the floorboards", "Helen Marsh crouching in an empty front room, shining a torch under a lifted floorboard"),
+  photo("bello-listening", "On a tea break", "Oluwaseun Bello sitting on a low brick wall with a paper cup, listening to a worker in a navy jacket"),
+  photo("solberg-papers", "The biscuit tin", "Ingrid Solberg helping an older man sort a tin of old papers and photographs into piles at a dining table"),
 ];

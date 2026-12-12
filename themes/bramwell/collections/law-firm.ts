@@ -5,9 +5,10 @@
  * through `{ $entry: field }` (an index repeats over `{ $archive: true }`, reading `{ $item: field }`), and a field an
  * entry lacks makes its element disappear, so no empty wrapper or label is left behind.
  */
-import { archiveLayout, entryLayout, type ArchiveOptions, type EntryOptions } from './entry';
+import { archiveLayout, closingBand, column, each, entryLayout, OTHERS, wayBack, type ArchiveOptions, type B, type EntryOptions } from './entry';
 import type { CollectionLayout } from '@catalogue/content';
-import type { ContentBuilder } from '@catalogue/content-dsl';
+import { collectionLayout, type ContentBuilder } from '@catalogue/content-dsl';
+import { tok } from '@catalogue/dsl';
 
 /** One fact an entry shows in its "at a glance" panel, read from a custom field. */
 export interface EntryFact {
@@ -66,7 +67,11 @@ export function recordEntryLayout(o: {
   });
 }
 
-/** An entry of a people collection: the record grammar, opening on the portrait. */
+/**
+ * A person, met where they work: the picture from edge to edge, their name on the page's own ground over its foot, and
+ * what they would say to you first in words as large as a heading. A person without a picture is their name and those
+ * words.
+ */
 export function personEntryLayout(o: {
   id: string;
   name: string;
@@ -81,31 +86,70 @@ export function personEntryLayout(o: {
   related: { eyebrow: string; heading: string };
   close: Close;
 } & EntrySetting): CollectionLayout {
+  const head = (b: B): string[] => [
+    b.image('picture', { $entry: 'featuredImage' } as never, {
+      name: 'At work',
+      when: { $entry: 'featuredImage' } as never,
+      styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover', customCss: 'object-position: 72% 30%; margin-block-end: -3.75rem' }, tablet: { aspectRatio: '2/1', customCss: 'object-position: 50% 8%; margin-block-end: -3.75rem' }, desktop: { aspectRatio: '2/1', maxHeight: '44rem', customCss: 'object-position: 50% 8%; margin-block-end: -6.5rem' } }
+    }),
+    b.el('header', 'header', { name: 'Opening', styles: { base: { paddingInline: tok('container.gutter') } } }, [
+      b.el('header-column', 'div', { name: 'Name and first words', styles: { base: column({ align: 'start', gap: tok('space.xl') }) } }, [
+        // The name's own ground starts at the page's edge and stands over the picture's foot; the picture makes the overlap, so it goes with it.
+        b.el('nameplate', 'div', { name: 'Name', styles: { base: { layout: 'stack', gap: tok('space.2xs'), align: 'start', background: tok('color.background'), paddingBlockStart: tok('space.md'), maxWidth: '100%', customCss: 'margin-inline-start: calc(-1 * var(--so-container-gutter)); padding-inline: var(--so-container-gutter) var(--so-space-xl)' }, desktop: { paddingBlockStart: tok('space.lg'), customCss: 'margin-inline-start: calc(-1 * max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2)); padding-inline: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2)) var(--so-space-2xl)' } } }, [
+          wayBack(b, o.back.collection, o.back.label),
+          b.text('title', 'h1', { $entry: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' } }),
+          b.text('role', 'p', { $entry: `field.${o.roleField}` } as never, { name: 'Role', when: { $entry: `field.${o.roleField}` } as never, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } })
+        ]),
+        b.text('says', 'p', { $entry: 'field.says' } as never, { name: 'In their own words', when: { $entry: 'field.says' } as never, styles: { textStyle: tok('text.h1'), fontWeight: '400', maxWidth: '20em', customCss: 'text-wrap: balance' } })
+      ])
+    ])
+  ];
+  const main = (b: B): string[] => [
+    b.el('main', 'div', { name: 'About them', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockEnd: tok('space.3xl') } } }, [
+      b.el('main-grid', 'div', { name: 'About them', styles: { base: column({ gap: tok('space.xl') }), desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
+        b.el('text', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.lg'), minWidth: '0' }, desktop: { columnSpan: '7' } } }, [
+          b.text('excerpt', 'p', { $entry: 'excerpt' } as never, { name: 'Summary', when: { $entry: 'excerpt' } as never, styles: { textStyle: tok('text.h3'), maxWidth: '32em', customCss: 'text-wrap: pretty' } }),
+          b.rich('body', { $entry: 'body' } as never, { name: 'Text', when: { $entry: 'body' } as never, styles: { maxWidth: '46ch' } })
+        ]),
+        b.el('reach', 'aside', { name: 'To reach them', ariaLabel: 'To reach them', styles: { base: { layout: 'stack', gap: tok('space.md'), align: 'start' }, desktop: { columnSpan: '4', columnStart: '9' } } }, [
+          b.text('focus', 'p', { $entry: `field.${o.focusField}` } as never, { name: o.focusLabel, when: { $entry: `field.${o.focusField}` } as never, styles: { textStyle: tok('text.body'), fontWeight: '600', customCss: 'text-wrap: pretty' } }),
+          b.link('contact', CONTACT, o.contactLabel, 'primary', { name: 'Contact action' }),
+          ...(o.note ? [b.text('note', 'p', o.note, { name: 'Note', styles: { textStyle: tok('text.small'), color: tok('color.muted'), customCss: 'text-wrap: pretty' } })] : [])
+        ])
+      ])
+    ])
+  ];
   return entryLayout({
     id: o.id,
     name: o.name,
     description: o.description,
     tags: ['person', 'team', 'profile', 'professional services'],
     kicker: o.kicker,
-    opening: o.opening,
-    facts: o.facts,
-    ask: o.ask,
-    relatedAs: o.relatedAs,
-    prose: o.prose,
-    back: o.back,
-    rail: {
-      heading: 'Profile',
-      portrait: true,
-      facts: [
-        { label: 'Role', field: `field.${o.roleField}` },
-        { label: o.focusLabel, field: `field.${o.focusField}` }
-      ],
-      actions: (b) => [b.link('contact', CONTACT, o.contactLabel, 'primary', { name: 'Contact action' })]
-    },
-    note: o.note,
-    related: { eyebrow: o.related.eyebrow, heading: o.related.heading, fields: { title: 'title', tag: `field.${o.roleField}`, description: 'excerpt', link: 'entryLink' } },
+    head,
+    main,
+    others: (b) => [
+      b.el('others', 'section', { name: o.related.heading, ariaLabel: o.related.heading, styles: { base: { background: tok('color.surface-alt'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+        b.el('others-column', 'div', { name: 'Other people', styles: { base: column({ gap: tok('space.lg') }) } }, [each(b, 'others-each', 'People', OTHERS(3, { sort: [{ field: 'publishedAt', direction: 'desc' }] }), meeting(b, o.roleField, 'text.h2'))])
+      ])
+    ],
+    rail: { heading: 'Profile' },
     close: { heading: o.close.heading, lead: o.close.lead, primaryLabel: o.close.label, primaryLink: CONTACT }
   });
+}
+
+/** One person as a line you could say: where you would meet them, then their name, the whole of it a link. */
+function meeting(b: B, roleField: string, size: string, picture = false): string {
+  const words = b.el('meet-words', 'div', { name: 'Where and who', styles: { base: { layout: 'stack', gap: tok('space.2xs'), minWidth: '0' } } }, [
+    b.el('meet-line', 'div', { name: 'Where and who', styles: { base: { textStyle: tok(size), fontWeight: '400', customCss: 'text-wrap: balance' } } }, [
+      b.text('meet-where', 'span', { $item: 'field.meets' } as never, { name: 'Where', when: { $item: 'field.meets' } as never, }),
+      b.text('meet-name', 'h2', { $item: 'title' } as never, { name: 'Name', styles: { fontWeight: '600', customCss: 'display: inline; font-size: inherit; line-height: inherit; letter-spacing: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.16em' } })
+    ]),
+    b.text('meet-role', 'p', { $item: picture ? 'excerpt' : `field.${roleField}` } as never, { name: picture ? 'Summary' : 'Role', when: { $item: picture ? 'excerpt' : `field.${roleField}` } as never, styles: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: '34em', customCss: 'text-wrap: pretty' } })
+  ]);
+  return b.el('meet', 'div', { name: 'Person', link: { $item: 'entryLink' } as never, styles: { base: { color: 'inherit', textDecorationLine: 'none', ...(picture ? { customCss: 'display: flex; flex-wrap: wrap; align-items: center; gap: var(--so-space-md) var(--so-space-xl)' } : {}) }, 'base:hover': { color: tok('color.brand') } } }, [
+    ...(picture ? [b.image('meet-picture', { $item: 'cardImage' } as never, { name: 'Picture', when: { $item: 'cardImage' } as never, styles: { base: { aspectRatio: '3/2', objectFit: 'cover', customCss: 'flex: 0 1 19rem; width: 19rem; max-width: 100%; object-position: 60% 25%' }, phone: { customCss: 'flex: 0 1 11rem; width: 11rem; object-position: 60% 25%' } } })] : []),
+    ...(picture ? [b.el('meet-cell', 'div', { name: 'Words', styles: { base: { customCss: 'flex: 1 1 24rem; min-width: 0' }, phone: { customCss: 'flex: 1 1 100%; min-width: 0' } } }, [words])] : [words])
+  ]);
 }
 
 /** An article, in the record grammar: its date, author, reading time and topic in the rail, the text at reading measure. */
@@ -173,20 +217,14 @@ export function recordArchiveLayout(o: { id: string; name: string; description: 
   });
 }
 
-/** The index of a people collection: a person to a row, with a portrait, the role and a line about them. */
-export function peopleArchiveLayout(o: { id: string; name: string; description: string; roleField: string; lead: string; closing: Close } & ArchiveSetting): CollectionLayout {
-  return archiveLayout({
-    id: o.id,
-    name: o.name,
-    description: o.description,
-    lead: o.lead,
-    tags: ['index', 'people', 'team', 'list'],
-    form: o.form ?? 'directory',
-    ratio: o.ratio ?? '4/5',
-    tag: `field.${o.roleField}`,
-    cue: 'View profile',
-    close: { heading: o.closing.heading, lead: o.closing.lead, primaryLabel: o.closing.label, primaryLink: CONTACT, note: 'We reply by email.' }
-  });
+/** The index of a people collection: each person a sentence in large words, where you would meet them and who they are. */
+export function peopleArchiveLayout(o: { id: string; name: string; description: string; roleField: string; closing: Close }): CollectionLayout {
+  return collectionLayout({ id: o.id, name: o.name, description: o.description, tags: ['index', 'people', 'team', 'list'], target: 'archive', kind: 'structured' }, (b) => [
+    b.el('index', 'section', { name: o.name, styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockEnd: tok('space.3xl') } } }, [
+      b.el('index-column', 'div', { name: 'People', styles: { base: column({ gap: tok('space.2xl') }) } }, [each(b, 'each', 'People', { $archive: true }, meeting(b, o.roleField, 'text.display', true))])
+    ]),
+    closingBand(b, { heading: o.closing.heading, lead: o.closing.lead, primaryLabel: o.closing.label, primaryLink: CONTACT, note: 'We reply by email.' }, false, true)
+  ]);
 }
 
 /** The index of an editorial collection, in the theme's one index grammar: the title with its category and date, the lead beside it, then the closing band. */
@@ -259,10 +297,8 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
   }),
   personEntryLayout({
     id: 'law-firm-person-entry',
-    opening: 'portrait',
-    relatedAs: 'columns',
     name: 'Law firm: person',
-    description: 'A person in the theme\'s record grammar: the portrait beside the name, the role, a first line, what they work on and the contact action, then the biography, the other people and a closing band.',
+    description: 'A person met where they work: the picture from edge to edge with the name over its foot, what they would say to you first, then the biography beside the contact action, the other people and a closing band.',
     kicker: 'Person',
     roleField: 'role',
     focusField: 'focus',
@@ -276,9 +312,8 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
   peopleArchiveLayout({
     id: 'law-firm-people-archive',
     name: 'Law firm: people index',
-    description: 'A sentence on who you will deal with, each person a row with a portrait, the name, the role and a line about them, and a closing band to contact the firm.',
+    description: 'Each person a sentence in large words, where you would meet them and who they are, with a picture and a line about them, and a closing band to contact the firm.',
     roleField: 'role',
-    lead: 'The people who will handle your matter. Each profile says what they work on and how they usually start.',
     closing: { heading: 'Not sure who to ask for?', lead: 'Describe the matter in your message and the firm will pass it to the right person.', label: 'Contact the firm' }
   }),
   articleEntryLayout({
