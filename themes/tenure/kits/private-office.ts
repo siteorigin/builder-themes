@@ -45,6 +45,7 @@ import { personId, personLink, EXAMPLE_NOTICE,
   footer,
   header,
   insightsSettings,
+  LETTER_FIELDS,
   peopleSettings,
   PEOPLE_GRID_FIELDS,
   row,
@@ -699,9 +700,9 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
       },
       {
         key: 'insights',
-        settings: insightsSettings('Notes from {siteName}. General information, not personal advice.', { investing: 'Investing', family: 'Family', reporting: 'Reporting' }),
-        entryLayout: 'tenure-insight-letter',
-        archiveLayout: 'tenure-insights-dated',
+        settings: insightsSettings('Notes from {siteName}. General information, not personal advice.', { investing: 'Investing', family: 'Family', reporting: 'Reporting' }, LETTER_FIELDS),
+        entryLayout: 'tenure-insight-reading',
+        archiveLayout: 'tenure-insights-readings',
         inMenu: true,
         entries: [
           {
@@ -712,12 +713,19 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Hugo Ferreira' }],
             excerpt: 'You agree the rules; we make the day-to-day decisions within them, and tell you what we did and why.',
+            values: {
+              said: 'Do what you think best.',
+              meant: 'But keep two years of spending in cash, and ask us before selling the company shares.'
+            },
             body: [
-              'A discretionary mandate is a written agreement about how your portfolio will be run. You set the purpose and the limits; we make the decisions inside them without asking each time.',
-              '## What the mandate says',
-              'What the money is for, how much it may rise and fall, what it may hold, and anything you would rather it did not.',
-              '## What you can change',
-              'Anything, at any review. A mandate should change when your life does.'
+              'Most people who hand over a portfolio say the first sentence. A discretionary mandate is the second one, written down.',
+              'It is an agreement about how your portfolio will be run. You set the purpose and the limits; we make the decisions inside them without asking each time, and tell you what we did and why.',
+              '## What to put in it',
+              'What the money is for and when it will be needed. How far it may fall before you would want a conversation. Anything it must always hold, and anything you would rather it never did.',
+              '## What it saves you',
+              'You are not telephoned about every trade, and we are not left guessing. When we meet, we can both look at what was agreed.',
+              '## When to change it',
+              'At any review, and whenever your life does. A sale, a death in the family or a child’s first house is a reason to read it again.'
             ].join('\n\n')
           },
           {
@@ -727,15 +735,20 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             publishedAt: '2026-10-15',
             draft: false,
             authors: [{ credit: 'David Chen' }],
-            excerpt: 'Three pages worth reading closely, and why the costs page matters more than the performance page.',
+            excerpt: 'Three pages worth reading closely, and the question to ask before deciding whether it was a good quarter.',
+            values: {
+              said: 'The account ended the quarter £5,000 lower.',
+              meant: 'The family took out £8,000.'
+            },
             body: [
-              'A good report should take ten minutes to read. These are the pages we would read first.',
+              'Read the first sentence alone and it was a poor quarter. Add the second and the investments gained £3,000, after costs. The figures are an example; the habit of looking for the second sentence is the useful part.',
+              'A good report should take ten minutes to read. These are the pages I would read first.',
               '## The letter',
-              'What happened, what we did, and why, in a page.',
+              'What happened, what we did, and why, in a page. Money you paid in or took out should be named here, so it is never mistaken for a gain or a loss.',
               '## The costs',
-              'Every charge, as an amount. It is the one number you can control.',
+              'Every charge, as an amount and not only a percentage. Of everything in the report, it is what you can do most about.',
               '## The holdings',
-              'What you own and how much of each. Ask about anything you do not recognise.'
+              'What you own and how much of each. Ask about anything you do not recognise. There should be nothing in it that we cannot explain.'
             ].join('\n\n')
           },
           {
@@ -746,10 +759,21 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Inès Moreau' }],
             excerpt: 'When to start, what to say, and why a meeting with your adviser present can make it easier.',
+            values: {
+              said: 'We can help with the deposit.',
+              meant: 'We would like it back when the house is sold.'
+            },
             body: [
-              'Many parents put this conversation off. Yet children who understand how things are arranged usually make better decisions when it matters.',
-              '## Start with values, not numbers',
-              'What the money is for, and what you hope it will and will not do for them, matters more than how much there is.'
+              'A parent can make a generous offer in a few words. The difficulty is in what each person believes the words mean.',
+              'A child who heard a gift may already have made plans around it. A parent who meant a loan may be relying on the money in later life. Neither has been unreasonable, and nobody has said so yet.',
+              '## Start with what it is for',
+              'What the money is for, and what you hope it will and will not do for them, matters more than how much there is. The amount can wait.',
+              '## Ask them to say it back',
+              'Let each person describe the arrangement in their own words. Where the accounts differ, there is still something to settle.',
+              '## Write it down',
+              'A page is enough, signed by everyone it touches and kept where they can find it. If it is a loan, your solicitor should see it.',
+              '## Have somebody else in the room',
+              'It can be easier with a person there who is not family. We are often asked to be that person, and to say the dull parts.'
             ].join('\n\n')
           }
         ]

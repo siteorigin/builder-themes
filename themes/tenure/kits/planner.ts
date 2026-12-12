@@ -40,6 +40,7 @@ import { personId,
   contactItems,
   footer,
   header,
+  GUIDE_FIELDS,
   insightsSettings,
   peopleSettings,
   PEOPLE_DIRECTORY_FIELDS,
@@ -509,30 +510,43 @@ export const PLANNER_KIT: SiteKit = siteKit(
       },
       {
         key: 'insights',
-        settings: insightsSettings('Plain explanations from {siteName}. General information, not personal advice.', { retirement: 'Retirement', families: 'Families', business: 'Business owners', advice: 'Choosing advice' }),
-        entryLayout: 'tenure-insight-entry',
-        archiveLayout: 'tenure-insights-index',
+        settings: insightsSettings('Plain explanations from {siteName}. General information, not personal advice.', { retirement: 'Retirement', families: 'Families', business: 'Business owners', advice: 'Choosing advice' }, GUIDE_FIELDS),
+        entryLayout: 'tenure-insight-guide',
+        archiveLayout: 'tenure-insights-choices',
         inMenu: true,
         entries: [
           {
             title: 'Five questions to ask any financial planner, including us',
             slug: 'questions-to-ask-a-planner',
-            featuredImage: sampleRef('meeting-table'),
             terms: { categories: ['advice'] },
             publishedAt: '2026-11-18',
             draft: false,
             authors: [{ credit: 'Eleanor Harrow' }],
             excerpt: 'How they are paid, who you will see, and what they will put in writing: the answers tell you most of what you need to know.',
+            values: {
+              one: 'A fee',
+              other: 'a commission',
+              potsHeading: 'Who is paying the planner?',
+              potsFirst: 'You',
+              potsSecond: 'The company whose product you buy',
+              pots: [
+                { title: 'A fee', first: 100, firstText: 'All of it, agreed before work starts', second: 0, secondText: 'Nothing' },
+                { title: 'A commission', first: 0, firstText: 'Nothing you are billed for', second: 100, secondText: 'All of it, out of what you buy' },
+                { title: 'Some of each', first: 50, firstText: 'Part of it', second: 50, secondText: 'Part of it' }
+              ],
+              potsStart: false,
+              potsNote: 'Ask which of the three it is, and ask for the answer in writing.'
+            },
             body: [
               'Choosing a planner is a long-term decision. These are the questions we would ask, and the ones we are glad to be asked.',
               '## How are you paid?',
-              'Ask for it in writing before any work starts, and ask whether anything you might buy would change what they earn.',
+              'A fee comes from you, and you can see it. A commission comes out of the product, so it is easy to miss, and it is worth knowing whether anything you might buy would change what the planner earns.',
               '## Who will I see?',
               'Find out whether the person you meet is the person who will advise you, and who covers when they are away.',
               '## What will I receive in writing?',
-              'A plan should explain its reasoning, not just list products.',
+              'A plan should explain its reasoning, not just list products. Ask to see what one looks like, with the names taken out.',
               '## How often will we meet?',
-              'Ongoing advice should mean a review at least once a year, with a report you can keep.',
+              'Ongoing advice should mean a review at least once a year, with a report you can keep. If you only need help once, ask whether you can pay for that alone.',
               '## What do you not do?',
               'A good planner can say where their work stops, and who they would introduce you to.'
             ].join('\n\n')
@@ -540,36 +554,71 @@ export const PLANNER_KIT: SiteKit = siteKit(
           {
             title: 'Drawing a retirement income: the order matters',
             slug: 'order-of-drawing-income',
-            featuredImage: sampleRef('harbour-dawn'),
             terms: { categories: ['retirement'] },
             publishedAt: '2026-10-21',
             draft: false,
             authors: [{ credit: 'Owen Price' }],
             excerpt: 'Which pot you spend first can change how much tax you pay and how long the money lasts.',
+            values: {
+              one: 'Savings',
+              other: 'pension',
+              potsHeading: 'You need £10,000 this year. Which pot does it come from?',
+              potsFirst: 'Savings',
+              potsSecond: 'Pension',
+              pots: [
+                { title: 'Before', first: 50, firstText: '£20,000', second: 100, secondText: '£40,000' },
+                { title: 'Spend from savings', first: 25, firstText: '£10,000', second: 100, secondText: '£40,000' },
+                { title: 'Spend from the pension', first: 50, firstText: '£20,000', second: 75, secondText: '£30,000' }
+              ],
+              potsStart: true,
+              potsNote: 'An example, before tax, charges and any growth. Your own figures will differ.'
+            },
             body: [
-              'Most people retire with several sources of money: pensions, savings, perhaps a property or a business. The order in which you draw on them is a decision in its own right.',
+              'Either way the bills are paid, and either way £50,000 is left. What differs is which money it is, and that decides what you can do next.',
               'This is general information, not advice: the right order depends on your circumstances and on rules that change.',
-              '## Start with what you need',
-              'Work out the income you need each year, then which sources can meet it most efficiently, year by year.'
+              '## What savings are good for',
+              'Savings can usually be spent at short notice, often with little tax to pay. Use them all first and a new roof has to come out of the pension, perhaps in a year when that costs more.',
+              '## What a pension is good for',
+              'Money left in a pension usually stays invested for later. What you take out often counts as income, so a large sum in a single year can be taxed more heavily than the same sum spread over several.',
+              '## Why it is rarely all of either',
+              'Many people take some from each, in amounts that change as other income begins. The order becomes a plan for each year rather than a rule.',
+              '## What to have with you when you ask',
+              '- What an ordinary year costs you, and what an expensive one costs\n- Each pot you could draw on, and roughly what it holds\n- Any income that is already certain, and the date it starts'
             ].join('\n\n')
           },
           {
             title: 'Taking money out of your company: a plain guide',
             slug: 'taking-money-out-of-your-company',
-            featuredImage: sampleRef('records-room'),
             terms: { categories: ['business'] },
             publishedAt: '2026-09-30',
             draft: false,
             authors: [{ credit: 'Samuel Lane' }],
-            excerpt: 'Salary, dividends and pension contributions each work differently. A short guide to the choices, to read before speaking to your accountant.',
+            excerpt: 'Salary, dividends and pension contributions each work differently. A short guide to read before speaking to your accountant.',
+            values: {
+              one: 'Salary',
+              other: 'dividends',
+              potsHeading: 'Where does the money end up?',
+              potsFirst: 'To spend now',
+              potsSecond: 'For later',
+              pots: [
+                { title: 'Salary', first: 100, firstText: 'All of it, through the payroll', second: 0, secondText: 'Nothing' },
+                { title: 'Dividends', first: 100, firstText: 'All of it, when there are profits', second: 0, secondText: 'Nothing' },
+                { title: 'Pension contribution', first: 0, firstText: 'Nothing', second: 100, secondText: 'All of it, until you retire' }
+              ],
+              potsStart: false,
+              potsNote: 'Before tax, which each of the three is charged in its own way. Your accountant can put figures to yours.'
+            },
             body: [
-              'Owners can take money from a company in several ways, and each is treated differently. This guide is general information: speak to your accountant and planner before acting.',
+              'Start with what the money is for. A bill due next week and an income in retirement ask different things of the business.',
+              'This guide is general information: speak to your accountant and planner before acting.',
               '## Salary',
-              'Regular and simple, and it counts towards some state benefits.',
+              'Regular and simple, and it counts towards some state benefits. The company pays it whether or not the year has been a good one.',
               '## Dividends',
-              'Paid from profits after tax, and taxed again in your hands at their own rates.',
+              'Paid from profits after tax, and taxed again in your hands at their own rates. In a year without profits there is nothing to pay them from.',
               '## Pension contributions',
-              'Paid by the company, often a sensible way to move money out for the long term.'
+              'Paid by the company, often a sensible way to move money out for the long term. It cannot also pay this month’s bills.',
+              '## What the company has to keep',
+              'The balance at the bank tells only part of the story. Some of that money may already be promised: to the tax office, to suppliers, to the people you employ. Settle that figure first, then decide how to be paid.'
             ].join('\n\n')
           }
         ]

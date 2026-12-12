@@ -397,9 +397,10 @@ export const TENURE_PEOPLE_BROKERS = peoplePrincipals(
 
 /**
  * An article, on the page's own paper with its picture the width of the page, or as a letter: the whole of it on the
- * light sheet, who wrote it and when at its head, and no picture.
+ * light sheet, who wrote it and when at its head, and no picture. With `turns`, it opens on what it turns on, from fields
+ * of its own: a drawing of what each choice leaves, or a sentence and the words that were left out of it.
  */
-const insightEntry = (about: { id: string; name: string; description: string }, close: [heading: string, lead: string, ask: Ask], letter = false) => collectionLayout(
+const insightEntry = (about: { id: string; name: string; description: string }, close: [heading: string, lead: string, ask: Ask], letter = false, turns = false) => collectionLayout(
   {
     ...about,
     tags: ['article', 'insight', 'blog', 'guide', 'news'],
@@ -414,7 +415,7 @@ const insightEntry = (about: { id: string; name: string; description: string }, 
       b.link('all', collectionLink('insights'), 'All insights', 'link', { name: 'All insights', styles: { customCss: target } }),
       b.rich('category', { $entry: 'categories.links' }, { name: 'Topic', when: { $entry: 'categories' }, styles: { color: tok('color.brand'), customCss: target } })
     ]);
-    const title = b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } });
+    const title = b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok(letter && turns ? 'text.h2' : 'text.h1') } });
     const excerpt = b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Standfirst', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } });
     const date = b.text('date', 'span', { $entry: 'publishedAt' }, { name: 'Date', datetime: { $entry: 'publishedAt' }, when: { $entry: 'publishedAt' } });
     const author = b.text('author', 'span', { $entry: 'author' }, { name: 'Author', when: { $entry: 'author' }, styles: letter ? { textStyle: tok('text.h3'), color: tok('color.text') } : {} });
@@ -438,15 +439,26 @@ const insightEntry = (about: { id: string; name: string; description: string }, 
     const more = (styles: StyleProps) => b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: styles } }, [links]);
 
     if (letter) {
+      const signed = () => b.text('signed', 'p', { $entry: 'author' }, { name: 'Signed', when: { $entry: 'author' }, styles: { textStyle: tok('text.h3') } });
       const sheet = b.el('letter', 'article', { name: 'Letter', styles: { base: column({ gap: tok('space.xl') }) } }, [
-        trail,
-        meta,
-        b.el('opening', 'header', { name: 'Title and standfirst', styles: { base: { layout: 'stack', gap: tok('space.md') } } }, [title, excerpt]),
+        ...(turns ? [meta, excerpt] : [trail, meta, b.el('opening', 'header', { name: 'Title and standfirst', styles: { base: { layout: 'stack', gap: tok('space.md') } } }, [title, excerpt])]),
         body,
+        ...(turns ? [signed()] : []),
         notice,
         more({ width: 'fill' })
       ]);
-      return [b.place('layout.section', {}, { variant: { tone: 'sheet' }, slots: { content: [sheet] }, name: 'Letter' }), conversation(b, ...close)];
+      const sheetSection = b.place('layout.section', {}, { variant: { tone: 'sheet' }, slots: { content: [sheet] }, name: 'Letter' });
+      if (!turns) return [sheetSection, conversation(b, ...close)];
+      // The letter's subject, on the page's own ground: a sentence as people say it, then the words that change it.
+      const large = 'line-height: 1.12; text-wrap: balance';
+      const reading = b.el('reading', 'div', { name: 'What is said, and what was left out', when: { $entry: 'field.said' }, styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
+        b.text('said', 'p', { $entry: 'field.said' }, { name: 'What is said', when: { $entry: 'field.said' }, styles: { textStyle: tok('text.display'), color: tok('color.muted'), customCss: large } }),
+        b.text('meant', 'p', { $entry: 'field.meant' }, { name: 'What was left out', when: { $entry: 'field.meant' }, styles: { textStyle: tok('text.display'), color: tok('color.brand'), customCss: large } })
+      ]);
+      const opening = b.el('opening', 'header', { name: 'Title and subject', styles: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+        b.el('opening-column', 'div', { name: 'Title column', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [trail, reading, title])
+      ]);
+      return [opening, sheetSection, conversation(b, ...close)];
     }
 
     const head = b.el('header', 'header', { name: 'Header', styles: { base: { paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter') }, phone: { paddingBlock: tok('space.2xl') } } }, [
@@ -456,10 +468,22 @@ const insightEntry = (about: { id: string; name: string; description: string }, 
     const picture = b.el('picture', 'div', { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.3xl') }, phone: { paddingBlockEnd: tok('space.2xl') } } }, [
       b.image('image', { $entry: 'featuredImage' }, { name: 'Photograph', styles: { width: 'fill', aspectRatio: '21/9', objectFit: 'cover', customCss: 'display: block; max-width: var(--so-container-content); margin-inline: auto; min-height: 14rem' } })
     ]);
-    const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+    const content = b.el('content', 'div', { name: 'Content', styles: { base: { ...(turns ? { paddingBlockStart: tok('space.2xl') } : {}), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
       b.el('column', 'div', { name: 'Reading column', styles: { base: column({ gap: tok('space.xl') }) } }, [body, notice])
     ]);
-    return [head, picture, content, more({ paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') }), conversation(b, ...close)];
+    // The article's own drawing, where it has one: what each choice leaves.
+    const pots = () => put(
+      b,
+      'data.levels',
+      {
+        heading: { $entry: 'field.potsHeading' }, lead: '', firstLabel: { $entry: 'field.potsFirst' }, secondLabel: { $entry: 'field.potsSecond' },
+        items: { $entry: 'field.pots', fields: { title: 'title', first: 'first', firstText: 'firstText', second: 'second', secondText: 'secondText' } },
+        showStart: { $entry: 'field.potsStart' }, note: { $entry: 'field.potsNote' }
+      },
+      { variant: { tone: 'inverse' }, name: 'What each choice leaves' },
+      { when: { $entry: 'field.pots' } }
+    );
+    return [head, picture, ...(turns ? [pots()] : []), content, more({ paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') }), conversation(b, ...close)];
   }
 );
 
@@ -467,20 +491,32 @@ export const TENURE_INSIGHT_ENTRY = insightEntry(
   { id: 'tenure-insight-entry', name: 'Insight', description: 'An article: a way back to every article and its topic, a serif title, the standfirst and a line of date, author and reading time under a hairline; its picture the width of the page; the text in one reading column; a general-information notice that offers a conversation; the previous and next articles; then a way to begin.' },
   ['Is this your situation?', 'Tell us a little about it and we will talk it through with you, and say what advice would cost, before anything is agreed.', 'planner']
 );
+export const TENURE_INSIGHT_GUIDE = insightEntry(
+  { id: 'tenure-insight-guide', name: 'Insight, two pots', description: 'An article: a way back to every article and its topic, a serif title, the standfirst and a line of date, author and reading time under a hairline; its picture, or a drawing of what each choice leaves, the width of the page; the text in one reading column; a general-information notice that offers a conversation; the previous and next articles; then a way to begin.' },
+  ['Is this your situation?', 'Tell us a little about it and we will talk it through with you, and say what advice would cost, before anything is agreed.', 'planner'],
+  false,
+  true
+);
 export const TENURE_INSIGHT_LETTER = insightEntry(
   { id: 'tenure-insight-letter', name: 'Letter from the office', description: 'The article as a letter: the whole of it on the light sheet, who wrote it and when at its head, with no picture; then a request for an introduction to a principal.' },
   ['If this is your family', 'Write to the office and a principal will talk it over with you, with no charge for the introductory meetings.', 'office'],
   true
 );
+export const TENURE_INSIGHT_READING = insightEntry(
+  { id: 'tenure-insight-reading', name: 'Letter, what was left out', description: 'The article as a letter: a sentence as people say it and the words that change it, large over the title; then the letter on the light sheet, who wrote it and when at its head and their name at its foot; then a request for an introduction to a principal.' },
+  ['If this is your family', 'Write to the office and a principal will talk it over with you, with no charge for the introductory meetings.', 'office'],
+  true,
+  true
+);
 
-const insightsIndex = (about: { id: string; name: string; description: string }, dated = false, ask: Ask = 'planner') => collectionLayout(
+const insightsIndex = (about: { id: string; name: string; description: string }, dated = false, ask: Ask = 'planner', turns = false) => collectionLayout(
   { ...about, tags: ['articles', 'insights', 'blog', 'index'], target: 'archive', kind: 'editorial' },
   (b) => {
     // A loop over the archive page's own entries ({ $archive: true }), so a topic's archive lists that topic alone and
     // later pages follow the collection's page size; a component's connected list would read the whole collection.
     const muted = { textStyle: tok('text.small'), color: tok('color.muted') };
     const topic = b.rich('entry-topic', { $item: 'categories.links' }, { name: 'Topic', when: { $item: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand'), customCss: 'min-height: 44px; display: inline-flex; align-items: center' } });
-    const title = linkedText(b, 'entry-title', 'h2', { $item: 'title' }, { $item: 'entryLink' }, { name: 'Title', styles: { textStyle: tok(dated ? 'text.h2' : 'text.h3'), ...(dated ? {} : { customCss: 'font-size: calc(var(--so-text-h3-size) * 1.22); line-height: 1.15' }) } });
+    const title = linkedText(b, 'entry-title', 'h2', { $item: 'title' }, { $item: 'entryLink' }, { name: 'Title', styles: turns ? { textStyle: tok('text.h3') } : { textStyle: tok(dated ? 'text.h2' : 'text.h3'), ...(dated ? {} : { customCss: 'font-size: calc(var(--so-text-h3-size) * 1.22); line-height: 1.15' }) } });
     const excerpt = b.text('entry-excerpt', 'p', { $item: 'excerpt' }, { name: 'Standfirst', when: { $item: 'excerpt' }, styles: { color: tok('color.muted'), maxWidth: '40em' } });
     const meta = b.el('entry-meta', 'p', { name: 'Date and author', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), ...muted } } }, [
       b.text('entry-date', 'span', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' } }),
@@ -488,7 +524,7 @@ const insightsIndex = (about: { id: string; name: string; description: string },
     ]);
     const row = { paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.default') };
     // Dated: the topic and the date stand in a margin of their own, and the title is set larger beside them.
-    const entry = dated
+    const listed = () => dated
       ? b.el('entry', 'article', { name: 'Article', styles: { base: { layout: 'row', gap: tok('space.xl'), align: 'start', ...row }, phone: { layout: 'stack', gap: tok('space.sm') } } }, [
           b.el('entry-margin', 'div', { name: 'Topic and date', styles: { base: { layout: 'stack', gap: tok('space.xs'), customCss: 'flex: 0 0 25%' }, phone: { customCss: 'flex: none' } } }, [topic, meta]),
           b.el('entry-words', 'div', { name: 'Title and standfirst', styles: { base: { layout: 'stack', gap: tok('space.sm'), customCss: 'flex: 1; min-width: 0' } } }, [title, excerpt])
@@ -499,9 +535,32 @@ const insightsIndex = (about: { id: string; name: string; description: string },
           b.el('entry-words', 'div', { name: 'Topic, title and standfirst', styles: { base: { layout: 'stack', gap: tok('space.xs'), customCss: 'flex: 1 1 0; min-width: 0' }, phone: { customCss: 'flex: none' } } }, [topic, title, excerpt]),
           b.el('entry-margin', 'div', { name: 'Date and author', styles: { base: { customCss: 'flex: 0 0 18%' }, phone: { customCss: 'flex: none' } } }, [meta])
         ]);
+    // What each article turns on, set large over its title. Dated: a sentence as people say it, then the words that
+    // change it. Plain: the two choices it weighs, with a quiet "or" between them.
+    const large = (by: number, extra = '') => `font-size: calc(var(--so-text-display-size) * ${by}); line-height: 1.1; text-wrap: balance${extra}`;
+    const words = (id: string, field: string, name: string, color: string) => b.text(id, 'span', { $item: `field.${field}` }, { name, when: { $item: `field.${field}` }, styles: { color: tok(color), customCss: 'font: inherit' } });
+    const turn = () => dated
+      ? b.el('entry-turn', 'p', { name: 'What is said, and what was left out', when: { $item: 'field.said' }, styles: { textStyle: tok('text.display'), customCss: large(0.86) } }, [
+          words('entry-said', 'said', 'What is said', 'color.muted'),
+          words('entry-meant', 'meant', 'What was left out', 'color.brand')
+        ])
+      : b.el('entry-turn', 'p', { name: 'The two choices', when: { $item: 'field.one' }, styles: { base: { textStyle: tok('text.display'), customCss: large(1.75, '; display: flex; flex-wrap: wrap; column-gap: 0.24em') }, phone: { customCss: large(1.25, '; display: flex; flex-wrap: wrap; column-gap: 0.24em') } } }, [
+          words('entry-one', 'one', 'The first choice', 'color.brand'),
+          b.text('entry-or', 'span', 'or', { name: 'Or', when: { $item: 'field.other' }, styles: { color: tok('color.muted'), customCss: 'font: inherit; font-style: italic' } }),
+          words('entry-other', 'other', 'The other choice', 'color.brand')
+        ]);
+    const turned = () => b.el('entry', 'article', { name: 'Article', styles: { base: { layout: 'stack', gap: tok('space.md'), paddingBlock: tok('space.xl'), borderBlockStart: tok('border.default') } } }, [
+      turn(),
+      b.el('entry-row', 'div', { name: 'Picture and words', styles: { base: { layout: 'row', gap: tok('space.xl'), align: 'start' }, phone: { layout: 'stack', gap: tok('space.sm') } } }, [
+        b.image('entry-picture', { $item: 'featuredImage' }, { name: 'Picture', when: { $item: 'featuredImage' }, styles: { base: { width: '34%', aspectRatio: '3/2', objectFit: 'cover', customCss: 'flex: none' }, phone: { width: 'fill' } } }),
+        b.el('entry-words', 'div', { name: 'Title and standfirst', styles: { base: { layout: 'stack', gap: tok('space.xs'), customCss: 'flex: 1 1 0; min-width: 0' }, phone: { customCss: 'flex: none' } } }, [title, excerpt]),
+        b.el('entry-margin', 'div', { name: 'Topic, date and author', styles: { base: { layout: 'stack', customCss: 'flex: 0 0 25%' }, phone: { customCss: 'flex: none' } } }, [topic, meta])
+      ])
+    ]);
+    const entry = turns ? turned() : listed();
     const loop = b.repeat('entries', 'items', [entry], { name: 'Articles on this page' });
     Object.assign(b.nodes[loop], { list: { $archive: true } });
-    const list = b.el('list', 'div', { name: 'Articles list', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [loop]);
+    const list = b.el('list', 'div', { name: 'Articles list', styles: { base: { layout: 'stack', ...(turns ? {} : { gap: tok('space.xl') }), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [loop]);
     const section = b.el('articles', 'section', { name: 'Articles', styles: { base: { paddingBlockEnd: tok('space.3xl'), paddingInline: tok('container.gutter') }, phone: { paddingBlockEnd: tok('space.2xl') } } }, [list]);
     return [
       section,
@@ -511,7 +570,10 @@ const insightsIndex = (about: { id: string; name: string; description: string },
 );
 
 export const TENURE_INSIGHTS_INDEX = insightsIndex({ id: 'tenure-insights-index', name: 'Insights index', description: 'The articles of the page as a ruled list (each topic linked to its own archive, a serif title, the standfirst, the date and author), then a way to arrange a first conversation. A topic’s archive lists only that topic’s articles.' });
+export const TENURE_INSIGHTS_CHOICES = insightsIndex({ id: 'tenure-insights-choices', name: 'Insights by the choice', description: 'The articles of the page in order, each led by the two choices it weighs, very large, over its title, standfirst, topic, date and author, then a way to arrange a first conversation. A topic’s archive lists only that topic’s articles.' }, false, 'planner', true);
 export const TENURE_INSIGHTS_DATED = insightsIndex({ id: 'tenure-insights-dated', name: 'Insights by date', description: 'The articles one to a row, the topic and date in a margin beside a large title and its standfirst, then a way to ask for an introduction.' }, true, 'office');
+
+export const TENURE_INSIGHTS_READINGS = insightsIndex({ id: 'tenure-insights-readings', name: 'Letters, what was left out', description: 'The articles in order, each led by a sentence as people say it and the words that change it, over its title, topic and date, then a way to ask for an introduction.' }, true, 'office', true);
 
 export const TENURE_COLLECTION_LAYOUTS: CollectionLayout[] = [
   TENURE_PERSON_ENTRY,
@@ -533,7 +595,11 @@ export const TENURE_COLLECTION_LAYOUTS: CollectionLayout[] = [
   TENURE_SERVICE_SHEET_INDEX,
   TENURE_SERVICE_PICTURES,
   TENURE_INSIGHT_ENTRY,
+  TENURE_INSIGHT_GUIDE,
   TENURE_INSIGHT_LETTER,
+  TENURE_INSIGHT_READING,
   TENURE_INSIGHTS_INDEX,
-  TENURE_INSIGHTS_DATED
+  TENURE_INSIGHTS_CHOICES,
+  TENURE_INSIGHTS_DATED,
+  TENURE_INSIGHTS_READINGS
 ];

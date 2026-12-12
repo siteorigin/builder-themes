@@ -157,14 +157,41 @@ export function servicesSettings(description: string): CollectionSettings {
   };
 }
 
-/** An Insights collection's settings, with its topics. */
-export function insightsSettings(description: string, topics: Record<string, string>): CollectionSettings {
+/** A guide's two choices and the drawing of what each leaves, which its page opens on in place of a photograph. */
+export const GUIDE_FIELDS: CollectionSettings['fields'] = {
+  one: { type: 'string', label: 'The first choice', description: 'In a word or two, such as Savings. The list of articles sets the two large, with “or” between them.' },
+  other: { type: 'string', label: 'The other choice', description: 'In a word or two, such as pension.' },
+  potsHeading: { type: 'string', label: 'Drawing: heading', description: 'The question the two pots answer. Left empty, the article has no drawing.' },
+  potsFirst: { type: 'string', label: 'Drawing: first pot' },
+  potsSecond: { type: 'string', label: 'Drawing: second pot' },
+  pots: {
+    type: 'list', label: 'Drawing: choices', itemLabel: 'Choice', titleField: 'title',
+    fields: {
+      title: { type: 'string', label: 'Choice', required: true },
+      first: { type: 'number', label: 'First pot, percent full', min: 0, max: 100 },
+      firstText: { type: 'string', label: 'First pot, in words' },
+      second: { type: 'number', label: 'Second pot, percent full', min: 0, max: 100 },
+      secondText: { type: 'string', label: 'Second pot, in words' }
+    }
+  },
+  potsStart: { type: 'boolean', label: 'Drawing: mark the starting level', description: 'When the first choice is how things stand before.' },
+  potsNote: { type: 'string', label: 'Drawing: note', description: 'That it is an example, and what it leaves out.' }
+};
+/** A letter's subject as people say it, and the words that change what it means. */
+export const LETTER_FIELDS: CollectionSettings['fields'] = {
+  said: { type: 'string', label: 'What is said', description: 'A sentence as people say it, such as “We can help with the deposit.”' },
+  meant: { type: 'string', label: 'What was left out', description: 'The words that change it, set bright after it, such as “We would like it back when the house is sold.”' }
+};
+
+/** An Insights collection's settings, with its topics and the fields its articles open on. */
+export function insightsSettings(description: string, topics: Record<string, string>, fields: CollectionSettings['fields'] = {}): CollectionSettings {
   return {
     name: 'Insights',
     singularName: 'Insight',
     kind: 'editorial',
     route: '/insights/',
     description,
+    fields,
     taxonomies: { categories: { label: 'Topics', terms: Object.fromEntries(Object.entries(topics).map(([key, label]) => [key, { label }])) } }
   };
 }

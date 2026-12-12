@@ -1,0 +1,119 @@
+{
+	"before-and-after": {
+		"props": {
+			"showStart": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"all-or-nothing": {
+		"props": {
+			"heading": "Where does the money end up?",
+			"lead": "Three ways an owner can be paid by their own company.",
+			"firstLabel": "To spend now",
+			"secondLabel": "For later",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Salary",
+					"first": 100,
+					"firstText": "All of it, through the payroll",
+					"second": 0,
+					"secondText": "Nothing"
+				},
+				{
+					"id": "item-2",
+					"title": "Dividend",
+					"first": 100,
+					"firstText": "All of it, when there are profits",
+					"second": 0,
+					"secondText": "Nothing"
+				},
+				{
+					"id": "item-3",
+					"title": "Pension contribution",
+					"first": 0,
+					"firstText": "Nothing",
+					"second": 100,
+					"secondText": "All of it, until you retire"
+				}
+			],
+			"note": "Before tax, which each of the three is charged in its own way."
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"two-long-names": {
+		"props": {
+			"heading": "Who looks after the responsibilities of the trusteeship from the first meeting until the youngest grandchild is twenty-five?",
+			"firstLabel": "Professional trusteeship",
+			"secondLabel": "Grandparents and godparents",
+			"items": [
+				{
+					"id": "item-1",
+					"title": "A professional trustee throughout the whole of the arrangement",
+					"first": 80,
+					"firstText": "£1,250,000.00 administered",
+					"second": 20,
+					"secondText": "Occasional consultation"
+				},
+				{
+					"id": "item-2",
+					"title": "The family",
+					"first": 10,
+					"firstText": "Incorporation documents",
+					"second": 90,
+					"secondText": "Everything else"
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"four": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"title": "Before",
+					"first": 50,
+					"firstText": "£20,000",
+					"second": 100,
+					"secondText": "£40,000"
+				},
+				{
+					"id": "item-2",
+					"title": "Spend from savings",
+					"first": 25,
+					"firstText": "£10,000",
+					"second": 100,
+					"secondText": "£40,000"
+				},
+				{
+					"id": "item-3",
+					"title": "Spend from the pension",
+					"first": 50,
+					"firstText": "£20,000",
+					"second": 75,
+					"secondText": "£30,000"
+				},
+				{
+					"id": "item-4",
+					"title": "Half from each",
+					"first": 37.5,
+					"firstText": "£15,000",
+					"second": 87.5,
+					"secondText": "£35,000"
+				}
+			],
+			"showStart": true,
+			"note": ""
+		},
+		"variants": {
+			"tone": "default"
+		}
+	}
+}
