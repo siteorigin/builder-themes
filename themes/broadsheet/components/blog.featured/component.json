@@ -480,7 +480,7 @@
 			}
 		},
 		"initial": {
-			"label": "Editor’s note opening",
+			"label": "First letter of the supporting text (stories without a picture)",
 			"prop": "variant_initial",
 			"default": "default",
 			"options": {

@@ -18,7 +18,7 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
   pattern({ id: 'issue-front', name: 'Issue front', description: 'The issue line, then its lead story set large with the editor’s note beside it: a front page’s lead.', category: 'hero', tags: ['hero', 'issue', 'front page', 'magazine', 'cover', 'lead story'] }, (b) => [
     b.place('blog.featured')
   ]),
-  pattern({ id: 'lead-essay', name: 'Lead essay', description: 'A long headline across the full width with its standfirst and a captioned picture, then the essay’s opening with a drop cap.', category: 'hero', tags: ['hero', 'essay', 'feature', 'long read', 'opening'] }, (b) => [
+  pattern({ id: 'lead-essay', name: 'Lead essay', description: 'A headline and standfirst beside a large picture, then the essay’s opening with a drop cap.', category: 'hero', tags: ['hero', 'essay', 'feature', 'long read', 'opening'] }, (b) => [
     b.place('hero.split'),
     // The opening of the same piece: the byline over the text, a drop cap on the first paragraph.
     b.place('content.text', {
