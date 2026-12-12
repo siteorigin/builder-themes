@@ -177,19 +177,31 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'columns' } })
       ]),
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'The four stages of a Fieldline project.' }, (b) => [
-        // Each stage beside the thing it leaves on the table: the pegs, the model, the plan, the joint.
-        b.place('content.steps-media', {
+        // One house on the worktable: opened, at full size, then the four stages that led to it, each with what it leaves.
+        b.place('hero.split', {
           eyebrow: '',
           heading: 'A model before a plan',
-          headingLevel: 'h1',
-          lead: 'Four stages, each ending with something you can hold and decide on.',
-          steps: [
-            { id: 'st-1', title: 'Brief', description: 'We visit the site, listen, and write down what the building has to do. You receive a short brief and a range for cost and time.', image: sampleImage('ar-site', 'Survey pegs and string marking out a small house in a meadow') },
-            { id: 'st-2', title: 'Concept', description: 'A study model and sketches test two or three ideas. You choose one to develop.', image: sampleImage('ar-model', 'A wood and card study model of a house on a desk') },
-            { id: 'st-3', title: 'Design development', description: 'Plans, sections and a materials palette are resolved and agreed, and the application is prepared.', image: sampleImage('ar-plan', 'A line drawing of the floor plan of a small house') },
-            { id: 'st-4', title: 'Delivery', description: 'Drawings for the builder, then regular visits to see the work built as drawn.', image: sampleImage('ar-orchard-2', 'A close view of a timber joint and column') }
+          lead: 'Every stage ends with something you can hold and decide on.',
+          primaryLabel: '',
+          primaryLink: NO_LINK,
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
+          image: sampleImage('ar-moor-5', 'A card model of a long near-black house with its roof lifted off, the rooms inside made in pale wood'),
+          captionTitle: 'Moor House',
+          captionLink: NO_LINK,
+          caption: 'The resolved model, roof off'
+        }, { variant: { width: 'full' } }),
+        b.place('features.grid', {
+          eyebrow: '',
+          heading: 'One house, four stages',
+          lead: '',
+          items: [
+            { id: 'st-1', icon: 'compass', image: sampleImage('ar-moor-3', 'A grey card model of a bare moor, four pins and a white thread marking out one long rectangle'), title: 'Brief', description: 'We visit the site, listen, and write down what the building has to do. You receive a short brief, and a range for cost and time.', linkLabel: '', link: NO_LINK },
+            { id: 'st-2', icon: 'box', image: sampleImage('ar-moor-4', 'Three rough black card models: one long house on the site, two other shapes beside it'), title: 'Concept', description: 'Study models test two or three ideas, rough enough to cut up. You choose one to develop.', linkLabel: '', link: NO_LINK },
+            { id: 'st-3', icon: 'ruler', image: sampleImage('ar-moor-6', 'An ink drawing of the long house on a worktable, its front above and its plan below'), title: 'Design development', description: 'Plans, sections and a materials palette are resolved and agreed, and the application is prepared.', linkLabel: '', link: NO_LINK },
+            { id: 'st-4', icon: 'hammer', image: sampleImage('ar-moor-2', 'The doorway and slot window of the near-black brick house, its long wall running away across snow'), title: 'Delivery', description: 'Drawings for the builder, then regular visits to see the work built as drawn.', linkLabel: '', link: NO_LINK }
           ]
-        }, { overrides: { heading: { base: { textStyle: tok('text.display'), maxWidth: 'none' }, phone: { textStyle: tok('text.h1') } } } }),
+        }, { variant: { layout: 'two-columns' } }),
         b.place('content.text', {
           eyebrow: '',
           heading: 'What you keep',

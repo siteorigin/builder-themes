@@ -18,8 +18,8 @@
 	 * Cut into the picture, one photograph takes the whole window under the header, and the words stand in a small piece
 	 * of the page cut out of its bottom corner: the title and the action there, the caption and the statement under it.
 	 *
-	 * On a phone the picture opens the page edge to edge, its caption under it, and the copy follows. With no picture
-	 * chosen yet the frame holds its place as a quiet plate while the page is being edited, where the owner drops one
+	 * On a phone the picture opens the page edge to edge, its caption under it, and the copy follows, then the second
+	 * picture of a pair, large against the end edge. With no picture chosen yet the frame holds its place as a quiet plate while the page is being edited, where the owner drops one
 	 * in; everywhere else (the editor's Preview, the published site) the plate and its caption are left out and the
 	 * copy is a type-only opener across the grid, rather than an empty box.
 	 */
@@ -84,7 +84,7 @@
 		cover
 			? `(min-width: 768px) max(100vw, ${Math.round((own ?? 1.5) * 90)}vh), ${cropped(image, 4 / 5, '100vw')}`
 			: paired
-				? `${cropped(image, 4 / 5, '(min-width: 1024px) 560px, (min-width: 768px) 56vw')}, ${cropped(image, 3 / 4, '64vw')}`
+				? `${cropped(image, 4 / 5, '(min-width: 1024px) 560px, (min-width: 768px) 56vw')}, ${cropped(image, 1, '100vw')}`
 				: wall || matted || upright
 					? '(min-width: 1320px) 983px, (min-width: 1024px) 75vw, 100vw'
 					: panorama
@@ -148,7 +148,7 @@
 			{/if}
 			{#if paired}
 				<div class={['hero__figure', 'hero__figure--detail', so_o?.detailFigure]}>
-					<SoImage image={detail} eager={so_eager} sizes={`${cropped(detail, 5 / 6, '(min-width: 1024px) 440px, (min-width: 768px) 42vw')}, ${cropped(detail, 5 / 8, '36vw')}`} class={['hero__media', so_o?.detailMedia]} />
+					<SoImage image={detail} eager={so_eager} sizes={`${cropped(detail, 5 / 6, '(min-width: 1024px) 440px, (min-width: 768px) 42vw')}, ${cropped(detail, 5 / 6, '78vw')}`} class={['hero__media', so_o?.detailMedia]} />
 				</div>
 				{#if has(detailCaption)}<p data-so-text={so_text?.('detailCaption')} class={['hero__caption', 'hero__caption--detail', so_o?.detailCaption]}>{detailCaption}</p>{/if}
 			{/if}
@@ -401,31 +401,28 @@
 		:where(.hero__plate--upright) .hero__caption {
 			width: auto;
 		}
-		/* The pair stays a pair: both on one line from edge to edge, then both captions, then the copy. */
+		/* A pair parts, so neither is a sliver: the room opens the page edge to edge, then the words, then the detail
+		   large against the end edge. */
 		.hero__plate:where(.hero__plate--pair) {
-			grid-template-columns: minmax(0, 16fr) minmax(0, 9fr);
-			grid-template-rows: auto;
-			column-gap: 0.625rem;
-			margin-inline: calc(-1 * var(--so-container-gutter));
+			display: contents;
 		}
 		:where(.hero__plate--pair) .hero__figure {
-			grid-row: 1;
-			margin-inline: 0;
-			aspect-ratio: 3 / 4;
-		}
-		:where(.hero__plate--pair) .hero__figure--detail {
-			grid-row: 1;
-			grid-column: 2;
-			aspect-ratio: 5 / 8;
+			aspect-ratio: 1;
 		}
 		:where(.hero__plate--pair) .hero__caption {
-			grid-row: 2;
-			grid-column: 1 / -1;
-			margin-inline: var(--so-container-gutter);
+			margin-block-start: calc(var(--so-space-sm) - var(--so-space-lg));
+		}
+		:where(.hero__plate--pair) .hero__figure--detail {
+			order: 2;
+			width: auto;
+			margin-block-start: var(--so-space-md);
+			margin-inline: 22% calc(-1 * var(--so-container-gutter));
+			border-radius: 0;
+			aspect-ratio: 5 / 6;
 		}
 		:where(.hero__plate--pair) .hero__caption--detail {
-			grid-row: 3;
-			margin-block-start: 0;
+			order: 2;
+			margin-inline-start: 22%;
 		}
 	}
 	/* A tablet: the plate across the page, then the title and the statement side by side under it. */
@@ -654,6 +651,12 @@
 		.hero__caption:where(.hero--layout-cover *) {
 			grid-column: 1;
 			grid-row: 3;
+		}
+	}
+	/* On a wide window the picture is no taller than it can be and still end, with its title and action, on the first screen. */
+	@media (min-width: 1200px) {
+		.hero__figure:where(.hero--layout-cover *) {
+			height: clamp(30rem, min(100svh - 8.5rem, 54cqi), 56rem);
 		}
 	}
 	@media (max-width: 767.98px) {

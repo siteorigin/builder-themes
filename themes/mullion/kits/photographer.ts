@@ -40,8 +40,8 @@ export const PHOTOGRAPHER_KIT: SiteKit = siteKit(
           caption: 'The harbour swimmers, from the wall, 2025'
         }, {
           variant: { layout: 'cover' },
-          // A phone keeps two of the three faces whole, rather than the middle of the group.
-          overrides: { figure: { phone: { objectPosition: '24% 50%' } } }
+          // All three caps stay in the frame; a phone keeps two of the three faces whole, rather than the middle of the group.
+          overrides: { figure: { base: { objectPosition: '50% 12%' }, phone: { objectPosition: '24% 50%' } } }
         }),
         b.place('blog.posts', {
           eyebrow: '',
