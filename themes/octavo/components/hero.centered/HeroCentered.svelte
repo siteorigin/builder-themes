@@ -172,13 +172,13 @@
 
 	/*
 	 * Deck beside: the deck, actions and note take the second half of the site grid's columns, the headline the first
-	 * half but one empty column, so the deck stays close to the words it follows and a site of eight or sixteen columns
+	 * half less one empty column where there is room, so the deck stays close to the words it follows and a site of eight or sixteen columns
 	 * keeps the same proportions. The headline and the deck start on the same row, under the kicker when there is one.
 	 * Stacked below desktop.
 	 */
 	@media (min-width: 1024px) {
 		:where(.hero--layout-start) .hero__content {
-			--hero-columns: max(4, var(--so-grid-columns));
+			--hero-columns: max(2, var(--so-grid-columns));
 			--hero-deck: calc(round(var(--hero-columns) / 2, 1) + 1);
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
@@ -187,7 +187,7 @@
 			grid-column: 1 / -1;
 		}
 		:where(.hero--layout-start) .hero__heading {
-			grid-column: 1 / calc(var(--hero-deck) - 1);
+			grid-column: 1 / max(2, var(--hero-deck) - 1);
 			grid-row: span 3;
 		}
 		:where(.hero--layout-start) :is(.hero__lead, .hero__actions, .hero__note) {

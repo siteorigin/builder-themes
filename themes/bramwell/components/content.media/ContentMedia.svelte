@@ -289,7 +289,6 @@
 			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-split) / 12)), 1);
 			--media-line: calc(var(--media-span) + 1);
 			align-items: start;
-			column-gap: var(--so-space-2xl);
 		}
 		:where(.media--layout-media-end) .media__inner {
 			--media-line: calc(var(--media-columns) - var(--media-span) + 1);

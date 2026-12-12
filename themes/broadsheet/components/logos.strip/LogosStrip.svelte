@@ -323,8 +323,8 @@
 			gap: var(--so-space-lg) var(--so-space-2xl);
 		}
 		.logos__row:where(.logos--names *) {
-			row-gap: 0;
 			text-align: center;
+			row-gap: 0;
 		}
 		/* A longer list runs down one column and then the next, no wider than its names need, the site grid's gutter
 		 * between the columns. */

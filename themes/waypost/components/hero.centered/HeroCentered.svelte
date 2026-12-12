@@ -179,6 +179,7 @@
 	@media (min-width: 1024px) {
 		:where(.hero--layout-default) .hero__content {
 			--hero-columns: max(2, var(--so-grid-columns));
+			--hero-actions: max(1, round(down, var(--hero-columns) * 5 / 12, 1));
 			display: grid;
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
@@ -195,7 +196,7 @@
 			max-width: none;
 		}
 		:where(.hero--layout-default) .hero__actions {
-			grid-column: calc(var(--hero-columns) - round(down, var(--hero-columns) * 5 / 12, 1) + 1) / -1;
+			grid-column: calc(var(--hero-columns) - var(--hero-actions) + 1) / -1;
 			grid-row: 3;
 			margin-block-start: 0;
 			padding-block-start: var(--so-space-md);
@@ -203,7 +204,7 @@
 			align-self: stretch;
 		}
 		:where(.hero--layout-default) .hero__note {
-			grid-column: calc(var(--hero-columns) - round(down, var(--hero-columns) * 5 / 12, 1) + 1) / -1;
+			grid-column: calc(var(--hero-columns) - var(--hero-actions) + 1) / -1;
 			grid-row: 4;
 		}
 	}

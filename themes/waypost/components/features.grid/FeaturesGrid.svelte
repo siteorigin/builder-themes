@@ -289,7 +289,7 @@
 			--features-columns: max(2, var(--so-grid-columns));
 			--features-span: round(max(1, min(var(--features-columns) - 1, var(--features-columns) * var(--features-split) / 12)), 1);
 			grid-template-columns: repeat(var(--features-columns), minmax(0, 1fr));
-			column-gap: var(--so-space-xl);
+			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		:where(.features--layout-sticky-split) .features__intro {
