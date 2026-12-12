@@ -1,0 +1,706 @@
+{
+	"pegs": {
+		"props": {
+			"eyebrow": "The Acorn room",
+			"heading": "The first two weeks",
+			"lead": "Every child settles at their own pace. This is how it often goes.",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "",
+					"title": "You stay, they look round",
+					"description": "An hour on the rug together, with you beside them.",
+					"drawing": "two-coats"
+				},
+				{
+					"id": "item-2",
+					"time": "",
+					"title": "You pop out for a cup of tea",
+					"description": "Ten minutes in the hall, and your scarf stays behind.",
+					"drawing": "scarf"
+				},
+				{
+					"id": "item-3",
+					"time": "",
+					"title": "They stay for lunch and a sleep",
+					"description": "Their own routine, down to the blanket.",
+					"drawing": "blanket"
+				},
+				{
+					"id": "item-4",
+					"time": "",
+					"title": "A whole day",
+					"description": "You hear how it went at the door.",
+					"drawing": "bag"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"pegs-times": {
+		"props": {
+			"eyebrow": "The Acorn room",
+			"heading": "A Saplings morning",
+			"lead": "Every child settles at their own pace. This is how it often goes.",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "9:00",
+					"title": "Paint, dough or the train",
+					"description": "Three things set out to choose from.",
+					"drawing": "apron"
+				},
+				{
+					"id": "item-2",
+					"time": "10:00",
+					"title": "Boots on",
+					"description": "Out to the mud kitchen and the sandpit.",
+					"drawing": "raincoat"
+				},
+				{
+					"id": "item-3",
+					"time": "11:15",
+					"title": "Hands washed, songs",
+					"description": "The same five songs every week.",
+					"drawing": "towel"
+				},
+				{
+					"id": "item-4",
+					"time": "11:45",
+					"title": "Lunch together",
+					"description": "Low tables and plenty of wiping up.",
+					"drawing": "bib"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"pinned": {
+		"props": {
+			"eyebrow": "The Acorn room",
+			"heading": "A project, from a question to the wall",
+			"lead": "Every child settles at their own pace. This is how it often goes.",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "",
+					"title": "Somebody asks",
+					"description": "Why is the oak dropping its leaves?",
+					"drawing": "question"
+				},
+				{
+					"id": "item-2",
+					"time": "",
+					"title": "We go and look",
+					"description": "Out to the garden with a bag for collecting.",
+					"drawing": "leaves"
+				},
+				{
+					"id": "item-3",
+					"time": "",
+					"title": "We make something of it",
+					"description": "Leaf prints and a counting chart.",
+					"drawing": "prints"
+				},
+				{
+					"id": "item-4",
+					"time": "",
+					"title": "It goes on the wall",
+					"description": "Children explain it to their families themselves.",
+					"drawing": "painting"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"arrangement": "pinned",
+			"tone": "inverse"
+		}
+	},
+	"pinned-page": {
+		"props": {
+			"eyebrow": "The Acorn room",
+			"heading": "A project, from a question to the wall",
+			"lead": "Every child settles at their own pace. This is how it often goes.",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "",
+					"title": "Somebody asks",
+					"description": "Why is the oak dropping its leaves?",
+					"drawing": "question"
+				},
+				{
+					"id": "item-2",
+					"time": "",
+					"title": "We go and look",
+					"description": "Out to the garden with a bag for collecting.",
+					"drawing": "leaves"
+				},
+				{
+					"id": "item-3",
+					"time": "",
+					"title": "We make something of it",
+					"description": "Leaf prints and a counting chart.",
+					"drawing": "prints"
+				},
+				{
+					"id": "item-4",
+					"time": "",
+					"title": "It goes on the wall",
+					"description": "Children explain it to their families themselves.",
+					"drawing": "painting"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"arrangement": "pinned"
+		}
+	},
+	"pegs-dark": {
+		"props": {
+			"eyebrow": "The Acorn room",
+			"heading": "The first two weeks",
+			"lead": "Every child settles at their own pace. This is how it often goes.",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "",
+					"title": "You stay, they look round",
+					"description": "An hour on the rug together, with you beside them.",
+					"drawing": "two-coats"
+				},
+				{
+					"id": "item-2",
+					"time": "",
+					"title": "You pop out for a cup of tea",
+					"description": "Ten minutes in the hall, and your scarf stays behind.",
+					"drawing": "scarf"
+				},
+				{
+					"id": "item-3",
+					"time": "",
+					"title": "They stay for lunch and a sleep",
+					"description": "Their own routine, down to the blanket.",
+					"drawing": "blanket"
+				},
+				{
+					"id": "item-4",
+					"time": "",
+					"title": "A whole day",
+					"description": "You hear how it went at the door.",
+					"drawing": "bag"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"one": {
+		"props": {
+			"eyebrow": "The Acorn room",
+			"heading": "The first two weeks",
+			"lead": "Every child settles at their own pace. This is how it often goes.",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "",
+					"title": "You stay, they look round",
+					"description": "An hour on the rug together, with you beside them.",
+					"drawing": "two-coats"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"no-heading": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"lead": "Every child settles at their own pace. This is how it often goes.",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "",
+					"title": "You stay, they look round",
+					"description": "An hour on the rug together, with you beside them.",
+					"drawing": "two-coats"
+				},
+				{
+					"id": "item-2",
+					"time": "",
+					"title": "You pop out for a cup of tea",
+					"description": "Ten minutes in the hall, and your scarf stays behind.",
+					"drawing": "scarf"
+				},
+				{
+					"id": "item-3",
+					"time": "",
+					"title": "They stay for lunch and a sleep",
+					"description": "Their own routine, down to the blanket.",
+					"drawing": "blanket"
+				},
+				{
+					"id": "item-4",
+					"time": "",
+					"title": "A whole day",
+					"description": "You hear how it went at the door.",
+					"drawing": "bag"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"two": {
+		"props": {
+			"eyebrow": "The Acorn room",
+			"heading": "The first two weeks",
+			"lead": "Every child settles at their own pace. This is how it often goes.",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "",
+					"title": "You stay, they look round",
+					"description": "An hour on the rug together, with you beside them.",
+					"drawing": "two-coats"
+				},
+				{
+					"id": "item-2",
+					"time": "",
+					"title": "You pop out for a cup of tea",
+					"description": "Ten minutes in the hall, and your scarf stays behind.",
+					"drawing": "scarf"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"three-pinned": {
+		"props": {
+			"eyebrow": "The Acorn room",
+			"heading": "A project, from a question to the wall",
+			"lead": "Every child settles at their own pace. This is how it often goes.",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "",
+					"title": "Somebody asks",
+					"description": "Why is the oak dropping its leaves?",
+					"drawing": "question"
+				},
+				{
+					"id": "item-2",
+					"time": "",
+					"title": "We go and look",
+					"description": "Out to the garden with a bag for collecting.",
+					"drawing": "leaves"
+				},
+				{
+					"id": "item-3",
+					"time": "",
+					"title": "We make something of it",
+					"description": "Leaf prints and a counting chart.",
+					"drawing": "prints"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"arrangement": "pinned"
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "The Acorn room",
+			"heading": "From the neighbourhood nursery to the after-school club",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "",
+					"title": "You stay, they look round",
+					"description": "An hour on the rug together, with you beside them.",
+					"drawing": "two-coats"
+				},
+				{
+					"id": "item-2",
+					"time": "",
+					"title": "You pop out for a cup of tea",
+					"description": "Ten minutes in the hall, and your scarf stays behind.",
+					"drawing": "scarf"
+				},
+				{
+					"id": "item-3",
+					"time": "",
+					"title": "They stay for lunch and a sleep",
+					"description": "Their own routine, down to the blanket.",
+					"drawing": "blanket"
+				},
+				{
+					"id": "item-4",
+					"time": "",
+					"title": "A whole day",
+					"description": "You hear how it went at the door.",
+					"drawing": "bag"
+				},
+				{
+					"id": "item-5",
+					"time": "Every Wednesday afternoon",
+					"title": "Grandparents and neighbours come to read",
+					"description": "A much longer description that runs to several lines, to show how the row keeps its place when one part has a great deal more to say than the others.",
+					"drawing": "bib"
+				},
+				{
+					"id": "item-6",
+					"time": "",
+					"title": "Photographs",
+					"description": "",
+					"drawing": "towel"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"long-pinned": {
+		"props": {
+			"eyebrow": "The Acorn room",
+			"heading": "From the neighbourhood nursery to the after-school club",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "",
+					"title": "You stay, they look round",
+					"description": "An hour on the rug together, with you beside them.",
+					"drawing": "two-coats"
+				},
+				{
+					"id": "item-2",
+					"time": "",
+					"title": "You pop out for a cup of tea",
+					"description": "Ten minutes in the hall, and your scarf stays behind.",
+					"drawing": "scarf"
+				},
+				{
+					"id": "item-3",
+					"time": "",
+					"title": "They stay for lunch and a sleep",
+					"description": "Their own routine, down to the blanket.",
+					"drawing": "blanket"
+				},
+				{
+					"id": "item-4",
+					"time": "",
+					"title": "A whole day",
+					"description": "You hear how it went at the door.",
+					"drawing": "bag"
+				},
+				{
+					"id": "item-5",
+					"time": "Every Wednesday afternoon",
+					"title": "Grandparents and neighbours come to read",
+					"description": "A much longer description that runs to several lines, to show how the row keeps its place when one part has a great deal more to say than the others.",
+					"drawing": "bib"
+				},
+				{
+					"id": "item-6",
+					"time": "",
+					"title": "Photographs",
+					"description": "",
+					"drawing": "towel"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"variants": {
+			"arrangement": "pinned"
+		}
+	},
+	"split-heading-narrow": {
+		"props": {
+			"eyebrow": "The Acorn room",
+			"heading": "From the neighbourhood nursery to the after-school club",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "",
+					"title": "You stay, they look round",
+					"description": "An hour on the rug together, with you beside them.",
+					"drawing": "two-coats"
+				},
+				{
+					"id": "item-2",
+					"time": "",
+					"title": "You pop out for a cup of tea",
+					"description": "Ten minutes in the hall, and your scarf stays behind.",
+					"drawing": "scarf"
+				},
+				{
+					"id": "item-3",
+					"time": "",
+					"title": "They stay for lunch and a sleep",
+					"description": "Their own routine, down to the blanket.",
+					"drawing": "blanket"
+				},
+				{
+					"id": "item-4",
+					"time": "",
+					"title": "A whole day",
+					"description": "You hear how it went at the door.",
+					"drawing": "bag"
+				},
+				{
+					"id": "item-5",
+					"time": "Every Wednesday afternoon",
+					"title": "Grandparents and neighbours come to read",
+					"description": "A much longer description that runs to several lines, to show how the row keeps its place when one part has a great deal more to say than the others.",
+					"drawing": "bib"
+				},
+				{
+					"id": "item-6",
+					"time": "",
+					"title": "Photographs",
+					"description": "",
+					"drawing": "towel"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
+	},
+	"split-heading-wide": {
+		"props": {
+			"eyebrow": "The Acorn room",
+			"heading": "From the neighbourhood nursery to the after-school club",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "",
+					"title": "You stay, they look round",
+					"description": "An hour on the rug together, with you beside them.",
+					"drawing": "two-coats"
+				},
+				{
+					"id": "item-2",
+					"time": "",
+					"title": "You pop out for a cup of tea",
+					"description": "Ten minutes in the hall, and your scarf stays behind.",
+					"drawing": "scarf"
+				},
+				{
+					"id": "item-3",
+					"time": "",
+					"title": "They stay for lunch and a sleep",
+					"description": "Their own routine, down to the blanket.",
+					"drawing": "blanket"
+				},
+				{
+					"id": "item-4",
+					"time": "",
+					"title": "A whole day",
+					"description": "You hear how it went at the door.",
+					"drawing": "bag"
+				},
+				{
+					"id": "item-5",
+					"time": "Every Wednesday afternoon",
+					"title": "Grandparents and neighbours come to read",
+					"description": "A much longer description that runs to several lines, to show how the row keeps its place when one part has a great deal more to say than the others.",
+					"drawing": "bib"
+				},
+				{
+					"id": "item-6",
+					"time": "",
+					"title": "Photographs",
+					"description": "",
+					"drawing": "towel"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"eyebrow": "The Acorn room",
+			"heading": "A Saplings morning",
+			"lead": "Every child settles at their own pace. This is how it often goes.",
+			"items": [
+				{
+					"id": "item-1",
+					"time": "9:00",
+					"title": "Paint, dough or the train",
+					"description": "Three things set out to choose from.",
+					"drawing": "apron"
+				},
+				{
+					"id": "item-2",
+					"time": "10:00",
+					"title": "Boots on",
+					"description": "Out to the mud kitchen and the sandpit.",
+					"drawing": "raincoat"
+				},
+				{
+					"id": "item-3",
+					"time": "11:15",
+					"title": "Hands washed, songs",
+					"description": "The same five songs every week.",
+					"drawing": "towel"
+				},
+				{
+					"id": "item-4",
+					"time": "11:45",
+					"title": "Lunch together",
+					"description": "Low tables and plenty of wiping up.",
+					"drawing": "bib"
+				}
+			],
+			"actionLabel": "Arrange a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "120px",
+					"minHeight": "1300px"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "1000px",
+					"rowGap": "96px"
+				}
+			},
+			"intro": {
+				"base": {
+					"rowGap": "48px"
+				}
+			},
+			"headingColumn": {
+				"base": {
+					"rowGap": "32px"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "260px"
+				}
+			},
+			"asideColumn": {
+				"base": {
+					"paddingBlock": "40px"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "260px"
+				}
+			},
+			"action": {
+				"base": {
+					"paddingBlock": "24px",
+					"paddingInline": "48px",
+					"minHeight": "96px"
+				}
+			},
+			"list": {
+				"base": {
+					"columnGap": "64px"
+				}
+			},
+			"item": {
+				"base": {
+					"paddingBlock": "40px"
+				}
+			},
+			"text": {
+				"base": {
+					"maxWidth": "170px",
+					"rowGap": "24px"
+				}
+			},
+			"title": {
+				"base": {
+					"maxWidth": "120px"
+				}
+			},
+			"description": {
+				"base": {
+					"maxWidth": "140px"
+				}
+			}
+		}
+	}
+}

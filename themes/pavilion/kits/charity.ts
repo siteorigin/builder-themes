@@ -18,7 +18,7 @@
  *                                                         contact.form (volunteer enquiry), cta.banner
  *   /get-involved/roles/       Volunteer roles (archive)  collection `roles`, layout charity-roles-index
  *   /get-involved/roles/<slug>/ Volunteer role            layout charity-role (2 seeded)
- *   /donate/                   Donate                     hero.shelves (the supplies, by programme), content.media,
+ *   /donate/                   Donate                     hero.shelves (the supplies, by programme), content.text,
  *                                                         info.panel, faq.list, cta.banner
  *   /contact/                  Contact                    contact.form (a joined board with the contacts), info.panel
  *
@@ -686,24 +686,20 @@ export const CHARITY_KIT: SiteKit = siteKit(
             { title: 'In the workshop', description: 'Tools and spare parts', drawing: 'workshop' }
           ]
         }),
-        b.place('content.media', {
+        b.place('content.text', {
           eyebrow: '',
-          heading: 'It keeps the hall open and busy',
+          heading: 'It keeps the hall open too',
           body: [
-            'Giving does not buy a result for any one person. It keeps the three programmes running at the hall: the garden days, the shared table and the repair workshop.',
-            'It also pays to hire the hall itself, which is the cost we cannot do without.'
-          ],
-          points: [],
-          image: sampleImage('charity-supplies'),
-          actionLabel: '',
-          linkLabel: ''
-        }, { variant: { layout: 'media-end' } }),
+            'The cupboard is the part you can see. Gifts also pay to hire the hall, which is the cost we cannot do without.',
+            'Giving does not buy a result for any one person. It keeps the garden days, the shared table and the repair workshop going.'
+          ]
+        }),
         b.place(
           'info.panel',
           {
             eyebrow: 'Ways to give',
             heading: 'How giving works here',
-            lead: 'Gifts pay for tools, seeds, ingredients, repair parts and the hire of the hall.',
+            lead: '',
             items: [
               { label: 'How to give', value: 'Write or call, and we will tell you how to give and what your gift will pay for.', link: NO_LINK },
               { label: 'Other ways', value: NOT_SET, link: NO_LINK },

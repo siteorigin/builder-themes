@@ -454,8 +454,32 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
               type: 'list',
               label: 'Step by step',
               itemLabel: 'Step',
+              max: 6,
               titleField: 'title',
-              fields: { title: { type: 'string', label: 'Step', default: '' }, description: { type: 'string', label: 'Description', default: '', multiline: true } },
+              fields: {
+                time: { type: 'string', label: 'Time', default: '' },
+                title: { type: 'string', label: 'Step', default: '' },
+                description: { type: 'string', label: 'Description', default: '', multiline: true },
+                drawing: {
+                  type: 'enum',
+                  label: 'Drawing',
+                  default: 'two-coats',
+                  options: [
+                    { value: 'two-coats', label: 'Big coat and small coat' },
+                    { value: 'scarf', label: 'Small coat and a scarf' },
+                    { value: 'blanket', label: 'Small coat and a blanket' },
+                    { value: 'bag', label: 'Small coat, bag and boots' },
+                    { value: 'apron', label: 'Painting apron' },
+                    { value: 'raincoat', label: 'Raincoat and boots' },
+                    { value: 'towel', label: 'Hand towel' },
+                    { value: 'bib', label: 'Bib' },
+                    { value: 'question', label: 'Note with a question' },
+                    { value: 'leaves', label: 'Bag of leaves' },
+                    { value: 'prints', label: 'Leaf prints' },
+                    { value: 'painting', label: 'Painting' }
+                  ]
+                }
+              },
               default: []
             },
             practical: {
@@ -493,10 +517,10 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
               opening: 'start',
               storyHeading: 'The first two weeks',
               steps: [
-                { title: 'You stay, they look round', description: 'An hour on the rug together, with you beside them the whole time.' },
-                { title: 'You pop out for a cup of tea', description: 'Ten minutes in the entrance hall while their key adult reads to them.' },
-                { title: 'They stay for lunch and a sleep', description: 'We follow the routine you have at home, down to the blanket.' },
-                { title: 'A whole day', description: 'You hear how it went from their key adult at the door.' }
+                { title: 'You stay, they look round', description: 'An hour on the rug together, with you beside them the whole time.', drawing: 'two-coats' },
+                { title: 'You pop out for a cup of tea', description: 'Ten minutes in the entrance hall while their key adult reads to them. Your scarf stays on the peg.', drawing: 'scarf' },
+                { title: 'They stay for lunch and a sleep', description: 'We follow the routine you have at home, down to the blanket.', drawing: 'blanket' },
+                { title: 'A whole day', description: 'You hear how it went from their key adult at the door.', drawing: 'bag' }
               ],
               highlights: [{ text: 'Time on the floor to move and explore' }, { text: 'Songs, rhymes and picture books every day' }, { text: 'Sleep and feeding routines agreed with you' }],
               practical: practical('About 6 to 18 months', 'The Acorn room', 'Short visits first, built up at your child’s pace.')
@@ -520,11 +544,11 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
               order: 2,
               opening: 'wide',
               storyHeading: 'A Saplings morning',
-              moments: [
-                { time: '9:00', title: 'Paint, dough or the train', details: 'Three things set out. Children choose, and change their minds.' },
-                { time: '10:00', title: 'Boots on', details: 'Out to the mud kitchen, the sandpit and the water butt.' },
-                { time: '11:15', title: 'Hands washed, songs', details: 'The same five songs every week, until everyone knows them.' },
-                { time: '11:45', title: 'Lunch together', details: 'Low tables, small jugs and plenty of wiping up.' }
+              steps: [
+                { time: '9:00', title: 'Paint, dough or the train', description: 'Three things set out. Children choose, and change their minds.', drawing: 'apron' },
+                { time: '10:00', title: 'Boots on', description: 'Out to the mud kitchen, the sandpit and the water butt.', drawing: 'raincoat' },
+                { time: '11:15', title: 'Hands washed, songs', description: 'The same five songs every week, until everyone knows them.', drawing: 'towel' },
+                { time: '11:45', title: 'Lunch together', description: 'Low tables, small jugs and plenty of wiping up.', drawing: 'bib' }
               ],
               highlights: [{ text: 'Water, sand and mud play in the garden' }, { text: 'Painting and making at a low table' }, { text: 'Short stories and songs through the day' }],
               practical: practical('About 18 months to 3 years', 'The Sapling room', 'Short visits first, then half days, then full days if you want them.')
@@ -549,10 +573,10 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
               opening: 'edge',
               storyHeading: 'A project, from a question to the wall',
               steps: [
-                { title: 'Somebody asks', description: 'Why is the oak dropping its leaves? We write the question down where everyone can see it.' },
-                { title: 'We go and look', description: 'Out to the garden with paper, pencils and a bag for collecting.' },
-                { title: 'We make something of it', description: 'Leaf prints, a counting chart, a story told aloud and written up.' },
-                { title: 'It goes on the wall', description: 'Children show their families round at home time and explain it themselves.' }
+                { title: 'Somebody asks', description: 'Why is the oak dropping its leaves? We write the question down where everyone can see it.', drawing: 'question' },
+                { title: 'We go and look', description: 'Out to the garden with paper, pencils and a bag for collecting.', drawing: 'leaves' },
+                { title: 'We make something of it', description: 'Leaf prints, a counting chart, a story told aloud and written up.', drawing: 'prints' },
+                { title: 'It goes on the wall', description: 'Children show their families round at home time and explain it themselves.', drawing: 'painting' }
               ],
               highlights: [{ text: 'Longer projects that run over several days' }, { text: 'Early mark-making, drawing and writing names' }, { text: 'Small jobs and choices through the day' }],
               practical: practical('About 3 to 5 years', 'The Oak room', 'Visits first, and a talk with the school if your child is moving on soon.')

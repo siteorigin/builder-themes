@@ -1,9 +1,9 @@
 /**
  * Collection layouts for the Little Oaks Early Learning kit (docs/CONTENT.md).
  *
- * - `preschool-age-group` (entry): one age group's page. A title band with the age range and breadcrumbs, the picture
- *   and the group's own text, then the practical-information panel read from the entry's `practical` list and an
- *   Arrange a visit action, then the neighbouring groups (younger, then older) as ruled cards. Every part reads the entry (`{ $entry: field }`),
+ * - `preschool-age-group` (entry): one age group's page. Its room with the age range and an Arrange a visit action, then a few
+ *   steps along the wall (coats and things on pegs, or a project pinned up), the group's own text, the practical
+ *   information, the neighbouring groups (younger, then older) and the visit again. Every part reads the entry (`{ $entry: field }`),
  *   so an entry with no picture, no highlights or no practical rows still makes a clear page.
  * - `preschool-age-groups` (archive): the index at /age-groups/, each group under an acorn, a sapling or an oak,
  *   in its own order, with its room's picture, range, name, sentence and link, then a note and the visit action.
@@ -20,7 +20,7 @@ export const PRESCHOOL_AGE_GROUP_LAYOUT = collectionLayout(
   {
     id: 'preschool-age-group',
     name: 'Age group',
-    description: 'An age group page: its own room’s picture with its range and name, in the composition the group chooses, the text beside what every day has, a morning or a thing done step by step, the practical information, the other groups and a visit.',
+    description: 'An age group page: its own room’s picture with its range and name, in the composition the group chooses, a morning or a thing done step by step along the wall, the text beside what every day has, the practical information, the other groups and a visit.',
     tags: ['preschool', 'daycare', 'age group', 'nursery', 'room'],
     target: 'entry',
     kind: 'structured'
@@ -71,13 +71,13 @@ export const PRESCHOOL_AGE_GROUP_LAYOUT = collectionLayout(
     const morning = b.el('morning', 'div', { name: 'Morning', when: { $entry: 'field.moments' } as never }, [
       b.place('content.schedule', { eyebrow: { $entry: 'field.roomName' }, heading: { $entry: 'field.storyHeading' }, lead: '', items: { $entry: 'field.moments' }, actionLabel: 'See the whole day', actionLink: pageLink('typical-day') }, { variant: { tone: 'inverse' } })
     ]);
-    // Down the page beside their heading, or across it on the brand's ground where the room opens to the page's edge.
+    // What is on the child's peg at each point, or a project pinned up as it grows where the room opens to the page's edge.
     const stepsIn = (id: string, variant: Record<string, string>): string =>
-      b.place('content.steps', { eyebrow: { $entry: 'field.roomName' }, heading: { $entry: 'field.storyHeading' }, lead: '', steps: { $entry: 'field.steps' }, actionLabel: '', actionLink: NO_LINK }, { id, variant });
+      b.place('content.wall', { eyebrow: '', heading: { $entry: 'field.storyHeading' }, headingLevel: 'h2', lead: '', items: { $entry: 'field.steps' }, actionLabel: 'See the whole day', actionLink: pageLink('typical-day') }, { id, variant });
     const EDGE = { ref: { $entry: 'field.opening' }, eq: 'edge' } as never;
     const steps = b.el('steps', 'div', { name: 'Step by step', when: { $entry: 'field.steps' } as never }, [
-      b.el('steps-down', 'div', { name: 'Down the page', unless: EDGE }, [stepsIn('steps-beside', { layout: 'split' })]),
-      b.el('steps-across', 'div', { name: 'Across the page', when: EDGE }, [stepsIn('steps-row', { layout: 'default', tone: 'inverse' })])
+      b.el('steps-down', 'div', { name: 'On pegs', unless: EDGE }, [stepsIn('steps-beside', { arrangement: 'pegs' })]),
+      b.el('steps-across', 'div', { name: 'Pinned up', when: EDGE }, [stepsIn('steps-row', { arrangement: 'pinned', tone: 'inverse' })])
     ]);
     const visit = b.place(
       'cta.banner',
@@ -86,7 +86,7 @@ export const PRESCHOOL_AGE_GROUP_LAYOUT = collectionLayout(
     );
     // The neighbouring groups as two ruled cards, youngest to oldest (the kit dates the youngest group newest).
     const nav = entryNeighbours(b, { newer: 'Younger group', older: 'Older group' }, false, 'content', true);
-    return [backBar(b, 'All age groups', collectionLink('age-groups')), opening('start', 'media-start'), opening('wide', 'wide'), opening('edge', 'aside'), entryBody(b, undefined, highlights), morning, steps, practical, nav, visit];
+    return [backBar(b, 'All age groups', collectionLink('age-groups')), opening('start', 'media-start'), opening('wide', 'wide'), opening('edge', 'aside'), morning, steps, entryBody(b, undefined, highlights), practical, nav, visit];
   }
 );
 

@@ -490,6 +490,30 @@ section.so-archive:has(> .so-archive__inner > .so-archive__header:only-child) .s
 ${SAME_TONE} { padding-block-start: var(--so-space-join, 0rem); scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
 `;
 
+/** A drawing as a mask: its shape alone, coloured by the stylesheet, so it follows every look. */
+const shape = (width: number, height: number, path: string): string =>
+  `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}' viewBox='0 0 ${width} ${height}'>${path}</svg>`)}")`;
+const RAILING = shape(64, 208, "<path d='M25 208V38L32 18 39 38V208ZM0 56H64V66H0ZM0 176H64V186H0Z'/>");
+const MITTEN = shape(128, 168, "<path d='M34 168V122C20 112 4 100 6 84 8 72 22 70 32 80L36 84V50C36 18 54 4 76 4S114 20 114 50V120L106 130V168Z'/>");
+
+/**
+ * The page a wrong address shows: its words large on the opening ground, and under them the railings with one mitten
+ * left on a post, where whoever finds it puts it for its owner. The mitten always stands on a post, at any width.
+ */
+const NOT_FOUND = `.so-not-found.so-not-found { position: relative; overflow: clip; box-sizing: border-box; min-height: min(78svh, 46rem); padding-block: var(--so-space-2xl) 18rem; background: var(--so-color-opening, var(--so-color-background)); color: var(--so-color-on-opening, var(--so-color-text)); }
+.so-not-found .so-not-found__inner.so-not-found__inner { max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); }
+.so-not-found .so-not-found__heading.so-not-found__heading { font-size: clamp(3rem, 9vw, 8rem); line-height: 1; text-wrap: balance; color: inherit; }
+.so-not-found .so-btn--primary { --so-btn-bg: var(--so-color-board-action, var(--so-color-brand)); --so-btn-fg: var(--so-color-on-board-action, var(--so-color-on-brand)); --so-btn-bg-hover: var(--so-color-board-action-hover, var(--so-color-brand-strong)); }
+.so-not-found :is(a, input, button):focus-visible { outline-color: currentColor; }
+.so-not-found .so-btn--primary:focus-visible { outline-color: var(--so-color-on-opening, var(--so-color-text)); }
+.so-not-found .so-not-found__message.so-not-found__message { max-width: 32em; color: inherit; }
+.so-not-found::before { content: ''; position: absolute; inset-inline: 0; inset-block-end: 0; height: 13rem; background: var(--so-color-on-opening, var(--so-color-text)); mask: ${RAILING} 0 100% / 4rem 13rem repeat-x; }
+.so-not-found::after { content: ''; position: absolute; inset-block-end: 5.5rem; inset-inline-start: calc(round(down, 68%, 4rem) - 2.25rem); width: 8rem; height: 10.5rem; background: linear-gradient(color-mix(in srgb, color-mix(in srgb, var(--so-color-error) 78%, var(--so-color-accent)) 82%, var(--so-color-on-opening, var(--so-color-text))) 0 74%, var(--so-color-accent) 74% 100%); mask: ${MITTEN} 50% 50% / contain no-repeat; transform: rotate(7deg); transform-origin: 50% 90%; }
+[dir='rtl'] .so-not-found::before { mask-position: 100% 100%; }
+[dir='rtl'] .so-not-found::after { transform: scaleX(-1) rotate(7deg); }
+`;
+
 /** Foundation base stylesheet: reset, document defaults and shared primitive styles. */
 export const PAVILION_BASE_CSS = `/* Foundation theme base styles */
-${SHARED_BASE_CSS}`;
+${SHARED_BASE_CSS}
+${NOT_FOUND}`;
