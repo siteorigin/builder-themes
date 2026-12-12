@@ -96,8 +96,10 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # The hosted Ubuntu image has Chromium's system libraries. Installing just Playwright's pinned headless
+      # shell avoids updating unrelated APT sources (a Microsoft feed returning 403 stopped the entire build).
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --only-shell chromium
       - name: The theme, built twice and signed with the test key
         run: npm run sopack -- --only "${{ matrix.theme }}" --reproducible
       - uses: actions/upload-artifact@v7
@@ -139,7 +141,7 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: npx playwright install --only-shell chromium
       - name: The theme, built twice, unsigned
         run: npm run sopack -- --only "${{ matrix.theme }}" --reproducible --build-only --require-production
       - uses: actions/upload-artifact@v7
