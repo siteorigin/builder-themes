@@ -82,8 +82,10 @@ const ALL_PANELS = (root = '') => {
 export const SHARED_BASE_CSS = `*, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 /* A placement's styles for a code component are important; ":not(#so-motion)" (an id no element has) gives the
-   reduced-motion rule an id's weight, so it still wins over them. */
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+   reduced-motion rule an id's weight, so it still wins over them. A duration alone would set every property of every
+   element moving, its type size among them, and a page could be drawn for a moment at a size it was leaving: so only
+   an element that names what it moves has anything to move. */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition-property: none; } :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
 body {
   margin: 0;
   background: var(--so-color-background);
@@ -734,9 +736,18 @@ const ARCHIVE_SKIN = `.so-archive__grid.so-archive__grid .so-archive__card.so-ar
 }
 `;
 
+/** The page a wrong address shows: the same few words, as a poster on the shop's own ground. */
+const NOT_FOUND_SKIN = `.so-not-found.so-not-found { display: flex; align-items: flex-end; min-height: min(72svh, 48rem); background: var(--so-color-campaign, var(--so-color-surface-alt)); }
+.so-not-found .so-not-found__inner.so-not-found__inner { width: 100%; max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); }
+.so-not-found .so-not-found__heading.so-not-found__heading { font-size: clamp(3.25rem, 13vw, 13rem); line-height: 0.92; text-wrap: balance; }
+.so-not-found .so-not-found__message.so-not-found__message { max-width: 36ch; margin-block-start: var(--so-space-lg); }
+@media (max-width: 767px) { .so-not-found .so-not-found__heading.so-not-found__heading { font-size: clamp(3rem, 20vw, 8rem); overflow-wrap: anywhere; } }
+`;
+
 /** Barrow base stylesheet: reset, document defaults, shared primitive styles and the shop skin. */
 export const BARROW_BASE_CSS = `/* Barrow theme base styles */
 ${SHARED_BASE_CSS}
 ${SHOP_SKIN}
 ${CART_SKIN}
-${ARCHIVE_SKIN}`;
+${ARCHIVE_SKIN}
+${NOT_FOUND_SKIN}`;

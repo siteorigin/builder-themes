@@ -298,7 +298,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
           care: 'Wipe with a dry cloth. Feed the leather once or twice a year.'
         }
       }, LOOK),
-      searchKitPage('Search {siteName}.', { heading: 'Looking for something?', lead: 'Search by garment, such as shirt or scarf.', browse: { tone: 'inverse' }, after: HELP }),
+      searchKitPage('Search {siteName}.', { heading: 'Looking for something?', lead: 'Search by garment, such as shirt or scarf.', browse: { tone: 'inverse' }, across: 4, pageSize: 8 }),
       // A clothes shop is written to about a size, an order or a repair: the answers come first, then the form.
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
         // A repair at full width, then the three questions on the same dark ground, so they read as one opening.

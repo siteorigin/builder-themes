@@ -320,12 +320,16 @@ export function sampleProductPages(samples: ShopSamples, featured: readonly stri
   });
 }
 
-/** The product search page, at the storefront's own address for it. */
-export const searchKitPage = (description: string, look: { heading: string; lead: string; search?: Record<string, string>; browse: Record<string, string>; after: (b: ContentBuilder) => string }): KitPage =>
+/**
+ * The product search page, at the storefront's own address for it: the box, then the shop itself to look through, for a
+ * shopper who knows the thing and not its name, then the categories. `across` is how many products stand side by side;
+ * the first `pageSize` are shown.
+ */
+export const searchKitPage = (description: string, look: { heading: string; lead: string; search?: Record<string, string>; browse: Record<string, string>; across: number; pageSize: number }): KitPage =>
   kitPage({ key: 'search', title: 'Search', route: '/search/', description, inMenu: false }, (b) => [
     b.place('shop.search', { heading: look.heading, headingLevel: 'h1', lead: look.lead, unavailableMessage: SHOP_UNAVAILABLE, pageSize: 12, showBadge: true }, { variant: look.search ?? {} }),
-    b.place('shop.collection-grid', { heading: 'Or browse by category', lead: '' }, { variant: look.browse }),
-    look.after(b)
+    shelf(b, look.across, look.pageSize),
+    b.place('shop.collection-grid', { heading: 'Or browse by category', lead: '' }, { variant: look.browse })
   ]);
 
 /**

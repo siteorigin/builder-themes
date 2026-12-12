@@ -364,7 +364,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           care: 'Wipe with a damp cloth and dry at once. Never soak it.'
         }
       }, LOOK),
-      searchKitPage('Search {siteName}.', { heading: 'Find a piece', lead: 'Search by its name, such as lamp or stool.', search: { arrangement: 'rail' }, browse: { tone: 'campaign' }, after: HELP }),
+      searchKitPage('Search {siteName}.', { heading: 'Find a piece', lead: 'Search by its name, such as lamp or stool.', search: { arrangement: 'rail' }, browse: { tone: 'campaign' }, across: 5, pageSize: 10 }),
       // Furniture is asked about before it is bought: the form asks about the room, beside the workshop's own lines.
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'Ask the workshop', lead: 'Tell us the piece and the space it has to fit, and we will say whether it will.' }, {
@@ -392,6 +392,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
         key: 'guides',
         settings: { name: 'Guides', singularName: 'Guide', route: '/guides/', kind: 'editorial' },
         entryLayout: 'guide-room',
+        archiveLayout: 'windows',
         inMenu: true,
         entries: [
           {

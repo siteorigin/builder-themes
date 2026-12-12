@@ -7,6 +7,10 @@
  *   people a shop buys from.
  * - Titles: a ruled list, the title at heading size with its line of copy beside it and a small picture at the end. For
  *   practical notes a shopper looks up.
+ * - Windows: tall pictures side by side to the page's edges, each title over its own on the campaign ground. For guides
+ *   that start from a question about a room or a thing in it.
+ * - Column: the titles at display size on the campaign ground, their pictures touching in one tall column at the page's
+ *   edge. For a few guides a shopper picks between by name.
  *
  * Each ends on a link to the shop, and says so kindly when the collection has no entries yet.
  */
@@ -97,5 +101,72 @@ export const TITLES_LAYOUT = collectionLayout(
         b.el('words', 'div', { name: 'Copy', styles: { base: { minWidth: '0' }, phone: { customCss: 'grid-row: 2' } } }, [excerpt(b, 'text.body')]),
         b.image('picture', { $item: 'featuredImage' }, { name: 'Picture', when: { $item: 'featuredImage' }, styles: { width: 'fill', aspectRatio: '4/3', objectFit: 'cover', radius: tok('radius.sm') } })
       ])
+    )
+);
+
+/** On a screen wider than the site, copy that runs to the page's edge still starts where the title over it does. */
+const COLUMN_START = 'padding-inline-start: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))';
+/**
+ * The entries to the page's edges, nothing between them, and the way on under them at the page's gutter. They start
+ * where the title's ground ends, over the space the page keeps under a title.
+ */
+const bleed = (b: ContentBuilder, rows: string, ground?: ReturnType<typeof tok>) => [
+  b.el('entries', 'section', { name: 'Entries', styles: { base: { layout: 'stack', gap: '0px', paddingBlockEnd: tok('space.section'), customCss: 'margin-block-start: calc(-1px - var(--so-space-3xl))', ...(ground ? { background: ground } : {}) } } }, [
+    rows,
+    b.el('foot-column', 'div', { name: 'Under the entries', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.2xl'), ...(ground ? { customCss: COLUMN_START } : {}) } } }, [foot(b)])
+  ])
+];
+
+export const WINDOWS_LAYOUT = collectionLayout(
+  {
+    id: 'windows',
+    name: 'Windows',
+    description: 'Tall pictures side by side to the page edges, each title above its own and the excerpt below. For guides about rooms, furniture or anything seen at full height.',
+    tags: ['archive', 'index', 'pictures', 'guides', 'rooms'],
+    target: 'archive',
+    kind: 'editorial'
+  },
+  (b) =>
+    bleed(
+      b,
+      b.el('rows', 'div', { name: 'Windows', collapseEmpty: true, styles: { base: { layout: 'grid', gap: '0px', customCss: 'grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr))' } } }, [
+        loop(
+          b,
+          // Three shared rows, so that titles of one line and of three all stand on their pictures.
+          b.el('entry', 'article', { name: 'Entry', styles: { base: { layout: 'grid', gap: '0px', minWidth: '0', customCss: 'grid-row: span 3; grid-template-rows: subgrid' } } }, [
+            b.el('head', 'div', { name: 'Title ground', styles: { base: { layout: 'stack', justify: 'end', background: tok('color.campaign'), paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.lg') }, phone: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.md') } } }, [title(b, 'text.h1', 'text.h2')]),
+            b.image('picture', { $item: 'featuredImage' }, { name: 'Picture', when: { $item: 'featuredImage' }, styles: { base: { width: 'fill', aspectRatio: '3/4', objectFit: 'cover', customCss: 'max-height: 48rem' }, phone: { aspectRatio: '1/1' } } }),
+            b.el('words', 'div', { name: 'Copy', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.lg'), customCss: 'grid-row: 3' } } }, [excerpt(b, 'text.lead')])
+          ])
+        )
+      ])
+    )
+);
+
+export const COLUMN_LAYOUT = collectionLayout(
+  {
+    id: 'column',
+    name: 'Column',
+    description: 'Titles at display size on the strong ground, their pictures touching in one tall column at the edge of the page. For a few guides a visitor picks by name.',
+    tags: ['archive', 'index', 'list', 'guides', 'bold'],
+    target: 'archive',
+    kind: 'editorial'
+  },
+  (b) =>
+    bleed(
+      b,
+      b.el('rows', 'div', { name: 'Rows', collapseEmpty: true, styles: { base: { layout: 'stack', gap: '0px' } } }, [
+        loop(
+          b,
+          b.el('entry', 'article', { name: 'Entry', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 7fr) minmax(0, 5fr)', gap: '0px', align: 'stretch' }, phone: { gridTemplate: 'minmax(0, 2fr) minmax(0, 1fr)' } } }, [
+            b.el('words', 'div', { name: 'Copy', styles: { base: { layout: 'stack', justify: 'center', gap: tok('space.sm'), minWidth: '0', paddingInline: tok('container.gutter'), paddingBlock: tok('space.lg'), customCss: COLUMN_START }, phone: { paddingBlock: tok('space.md'), paddingInlineEnd: tok('space.sm') } } }, [
+              title(b, 'text.display', 'text.h2'),
+              b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { base: { textStyle: tok('text.lead'), maxWidth: '34ch' }, phone: { textStyle: tok('text.small') } } })
+            ]),
+            b.image('picture', { $item: 'featuredImage' }, { name: 'Picture', when: { $item: 'featuredImage' }, styles: { base: { width: 'fill', height: 'fill', aspectRatio: '4/3', objectFit: 'cover' }, phone: { aspectRatio: '2/3' } } })
+          ])
+        )
+      ]),
+      tok('color.campaign')
     )
 );

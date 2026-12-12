@@ -336,7 +336,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           careTitle: 'Storage and use'
         }
       }, LOOK),
-      searchKitPage('Search {siteName}.', { heading: 'Find a product', lead: 'Search by name, such as serum or balm.', search: { tone: 'campaign', arrangement: 'centred' }, browse: { tone: 'default' }, after: HELP }),
+      searchKitPage('Search {siteName}.', { heading: 'Find a product', lead: 'Search by name, such as serum or balm.', search: { tone: 'campaign', arrangement: 'centred' }, browse: { tone: 'default' }, across: 4, pageSize: 8 }),
       // Skin care is asked about by ingredient: the picture and the address in halves, then a form that names the product.
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
         // The label is the form's first question: its words, to be touched rather than spelled.

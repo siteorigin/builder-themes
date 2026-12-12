@@ -303,7 +303,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
           care: 'Brush the burrs out every few weeks. Keep the grinder dry.'
         }
       }, LOOK),
-      searchKitPage('Search {siteName}.', { heading: 'Search the shelf', lead: 'By coffee or by brewer.', search: { tone: 'campaign', arrangement: 'wide' }, browse: { tone: 'default' }, after: HELP }),
+      searchKitPage('Search {siteName}.', { heading: 'Search the shelf', lead: 'By coffee or by brewer.', search: { tone: 'campaign', arrangement: 'wide' }, browse: { tone: 'default' }, across: 4, pageSize: 8 }),
       // The address is the sign over the door; the form is for an order that went wrong.
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
         b.place('contact.details', {
@@ -328,6 +328,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
         key: 'brew-guides',
         settings: { name: 'Brew guides', singularName: 'Guide', route: '/brew-guides/', kind: 'editorial' },
         entryLayout: 'guide-counter',
+        archiveLayout: 'column',
         inMenu: true,
         entries: [
           {
