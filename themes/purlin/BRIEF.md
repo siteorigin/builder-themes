@@ -41,7 +41,7 @@ Corners 0 to 4px (6px in Neighbourhood, up to 14px in Daylight), 1px rules, no s
 
 ## Pictures
 
-The job being done: hands, tools, materials, a person at work, or the finished result. Original, fictional, CC0 (`media/NOTICE.md`). Every page works without them.
+The job being done: hands, tools, materials, a person at work, or the finished result. Original, fictional, CC0 (`media/NOTICE.md`). Every page works without them: an opening keeps its full padding when its picture is gone, a section's words take the half the picture left, and a list of jobs becomes ruled rows.
 
 ## Keeping clear of its neighbours
 

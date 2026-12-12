@@ -56,9 +56,10 @@ export function requestPage(b: ContentBuilder, page: RequestPage, arrangement: R
       return [
         b.place('contact.details', { ...page.intro, headingLevel: 'h1', items: page.call.items }, { variant: { tone: 'brand', layout: 'sign' }, anchor: CALL }),
         b.place('layout.split', {}, {
-          variant: { tone: 'muted', sticky: 'pin-primary' },
-          overrides: { container: { base: { 'var:primaryShare': 5 } } },
-          slots: { primary: [steps({ variant: { tone: 'muted', layout: 'list' } })], secondary: [form({ variant: { tone: 'muted', frame: 'sheet' } })] }
+          // The form is the primary column, set second, so on a phone or tablet it comes straight after the number.
+          variant: { tone: 'muted', sticky: 'pin-secondary', side: 'end' },
+          overrides: { container: { base: { 'var:primaryShare': 7 } } },
+          slots: { primary: [form({ variant: { tone: 'muted', frame: 'sheet' } })], secondary: [steps({ variant: { tone: 'muted', layout: 'list' } })] }
         })
       ];
     case 'desk':
@@ -72,8 +73,8 @@ export function requestPage(b: ContentBuilder, page: RequestPage, arrangement: R
     case 'visit':
       return [
         intro({ variant: { layout: 'default' }, anchor: CALL }, pictured),
-        steps({ variant: { tone: 'default' } }),
-        form({ variant: { tone: 'muted', frame: 'open' } })
+        form({ variant: { tone: 'muted', frame: 'open' } }),
+        steps({ variant: { tone: 'default' } })
       ];
     case 'brief':
       return [

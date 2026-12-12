@@ -225,12 +225,15 @@
 		:where(.intro__actions) :global(.so-btn) { width: 100%; }
 	}
 	@media (min-width: 600px) and (max-width: 1023.98px) {
-		.intro__figure { aspect-ratio: 5 / 2; }
+		.intro__figure { aspect-ratio: 2 / 1; }
 		.intro__choices { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
 		.intro__choice:where(:nth-child(2)) { border-block-start: 0; }
 		.intro__choices:where(:has(> :nth-child(3):last-child)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 		.intro__choice:where(:nth-child(3):last-child) { border-block-start: 0; }
 		:where(.intro__choices:has(> :nth-child(3):last-child)) :global(.intro__choice-arrow) { width: 1rem; height: 1rem; }
+		.intro__choice:where(.intro__choices:has(> :nth-child(3):last-child) *) { align-items: start; column-gap: var(--so-space-2xs); padding-block: var(--so-space-md); }
+		.intro__choice-copy:where(.intro__choices:has(> :nth-child(3):last-child) *) { align-items: start; column-gap: var(--so-space-xs); }
+		.intro__choice-copy:where(.intro__choices:has(> :nth-child(3):last-child) *)::before { margin-block-start: 0.3em; }
 		:where(.intro__choices:has(> :nth-child(3):last-child)) :global(.intro__choice-name) { font-size: calc(var(--so-text-body-size) * 1.1); }
 	}
 	@media (min-width: 1024px) {

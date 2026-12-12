@@ -413,6 +413,12 @@
 		:where(.routes--layout-rows) .routes__action { padding-block-start: 0; justify-items: end; text-align: end; }
 	}
 
+	/* On a tablet each row keeps its signs beside its title rather than under it. */
+	@media (min-width: 640px) and (max-width: 1023.98px) {
+		:where(.routes--layout-rows) .routes__body:where(:has(> .routes__signs)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--so-space-xl); grid-template-rows: auto auto auto 1fr; }
+		:where(.routes--layout-rows .routes__body:has(> .routes__signs)) > * { grid-column: 1; }
+		:where(.routes--layout-rows .routes__body) > .routes__signs { grid-column: 2; grid-row: 1 / span 4; margin-block-start: 0; }
+	}
 	@media (forced-colors: active) {
 		.routes__eyebrow::before { background: Highlight; }
 		:where(.routes--layout-rows) .routes__route::after { background: CanvasText; }

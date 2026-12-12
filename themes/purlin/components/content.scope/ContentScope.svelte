@@ -5,7 +5,7 @@
 	 * dash, each under its own heading, so the difference never rests on the marks alone; then a note (how the work is
 	 * priced, say) and, when there is one, a picture of the work.
 	 *
-	 * On a phone everything stacks in reading order, the picture last. From a tablet's width the two lists sit side by
+	 * On a phone everything stacks, the picture first. From a tablet's width the two lists sit side by
 	 * side; from a desktop's width the picture takes the end third of the row beside the heading and the lists.
 	 */
 	import { has } from '../runtime/util.js';
@@ -222,6 +222,8 @@
 		/* A list on its own keeps to the start half, so its rows stay a readable length. */
 		.scope__group:where(:only-child) { grid-column: 1 / span 2; max-width: 40rem; }
 	}
+	/* On a phone the picture comes first, so a visitor sees the thing before its lists. */
+	@media (max-width: 599.98px) { .scope__figure { order: -1; } }
 	/* From a desktop's width, with a picture: the heading, lists and note on eight columns, the picture on the end four. */
 	@container scope (min-width: 60rem) {
 		:where(.scope--pictured) .scope__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); align-items: start; }

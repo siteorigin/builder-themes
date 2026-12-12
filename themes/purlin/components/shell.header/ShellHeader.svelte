@@ -785,10 +785,16 @@
 	   bar that has to take two rows of links gets room above and below them. */
 	@media (min-width: 1024px) {
 		.so-header__inner { padding-block: var(--so-space-2xs); }
+		/* A long business name gives up its spare width first, on to a second line, before the links wrap. */
+		.so-header__brand { flex-shrink: 3; min-width: min-content; }
+		.so-header__name { text-wrap: balance; overflow-wrap: normal; }
 		.so-header__nav { flex-wrap: nowrap; }
 		.so-header__list { flex: 0 1 auto; justify-content: flex-end; min-width: 0; }
 		:global(.so-header__cta) { flex: none; }
 	}
+
+	/* With room for two lines of the name, the links never wrap on its account. */
+	@media (min-width: 1200px) { .so-header__brand { flex-shrink: 1000; } }
 
 	/* Below 1024 px the links fold into an opaque panel hanging from the bar. */
 	@media (max-width: 1023.98px) {

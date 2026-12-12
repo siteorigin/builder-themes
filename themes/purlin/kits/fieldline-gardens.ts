@@ -116,7 +116,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'design-and-installation', title: 'Design and installation', route: '/design-and-installation/', description: 'Garden design, paving, walls, lawns and planting built to a plan, in Meadowvale and nearby.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Design and installation', heading: 'A garden planned, then built', image: sampleImage('fieldline-survey'), lead: 'We draw up what the garden will be, then build it ourselves, in a sensible order.' }, { variant: { layout: 'default' }, overrides: { image: { tablet: { objectPosition: '50% 18%' }, phone: { objectPosition: '50% 30%' } } } }),
+        b.place('intro.page', { eyebrow: 'Design and installation', heading: 'A garden planned, then built', image: sampleImage('fieldline-survey'), lead: 'We draw up what the garden will be, then build it ourselves, in a sensible order.' }, { variant: { layout: 'default' }, overrides: { image: { tablet: { objectPosition: '50% 34%' }, phone: { objectPosition: '50% 30%' } } } }),
         FACTS(b, [
           { label: 'How it starts', value: 'A site visit to measure and look at the soil and light' },
           { label: 'The quote', value: 'Priced from the plan, area by area' },
@@ -191,7 +191,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
           lead: 'We quote each plan after we have seen the garden.',
           plans: [
             { name: 'Regular visits', pricePrefix: '', price: '', period: '', priceNote: '', description: 'Every two weeks through the growing season.', badge: '', features: 'Mowing and edging\nBeds and paths tidied', actionLabel: 'Ask about regular visits', actionLink: pageLink('contact') },
-            { name: 'Seasonal visits', pricePrefix: '', price: '', period: '', priceNote: '', description: 'Four a year, one for each season.', badge: '', features: 'Hedges and pruning\nBeds cleared\nLeaves cleared', actionLabel: 'Ask about seasonal visits', actionLink: pageLink('contact') },
+            { name: 'Seasonal visits', pricePrefix: '', price: '', period: '', priceNote: '', description: 'Four a year, one for each season.', badge: '', features: 'Hedges and pruning\nBeds cleared\nLeaves cleared', actionLabel: 'Ask for seasonal visits', actionLink: pageLink('contact') },
             { name: 'One-off tidy', pricePrefix: '', price: '', period: '', priceNote: '', description: 'A single visit for a garden that has got away.', badge: '', features: 'Brought back under control\nGreen waste taken away', actionLabel: 'Ask about a tidy', actionLink: pageLink('contact') }
           ]
         }, { variant: { tone: 'muted' } }),
@@ -297,7 +297,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
           singularName: 'Project',
           route: '/projects/',
           kind: 'editorial',
-          fields: workFields(PROJECT_WORDS),
+          fields: workFields({ ...PROJECT_WORDS, lead: 'Tell us the size of the garden and what you would change.', action: 'Request a site visit' }),
           taxonomies: {
             categories: { label: 'Work', terms: { patios: { label: 'Patios and paving' }, walls: { label: 'Walls and steps' }, planting: { label: 'Planting' }, lawns: { label: 'Lawns' } } }
           }
@@ -389,6 +389,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
           taxonomies: { categories: { label: 'Season', terms: { autumn: { label: 'Autumn' }, winter: { label: 'Winter' }, spring: { label: 'Spring' } } } }
         },
         entryLayout: 'note',
+        archiveLayout: 'notes',
         inMenu: false,
         entries: [
           {

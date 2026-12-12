@@ -26,7 +26,7 @@ const MORE = (b: any) =>
 
 /** The closing call on a job's page, in the kit's words: every Purlin kit's quote or booking page has the key `contact`. */
 const CALL = (b: any) =>
-  b.place('cta.banner', { eyebrow: 'Next step', heading: { $entry: 'field.askHeading' }, lead: 'Tell us what you need and where. We will come back to you with the next step.', primaryLabel: 'Get in touch', primaryLink: pageLink('contact') });
+  b.place('cta.banner', { eyebrow: 'Next step', heading: { $entry: 'field.askHeading' }, lead: { $entry: 'field.askText' }, primaryLabel: { $entry: 'field.askAction' }, primaryLink: pageLink('contact') });
 
 /** Places a component with a condition on the entry it is shown for, which a placement's options do not carry. */
 const placeWhen = (b: ContentBuilder, componentId: string, props: Record<string, unknown>, opts: Parameters<ContentBuilder['place']>[2], cond: { when?: unknown; unless?: unknown }) => {
@@ -162,7 +162,7 @@ function otherServices(b: ContentBuilder): string {
     b,
     'blog.posts',
     { eyebrow: '', heading: { $entry: 'field.othersHeading' }, headingLevel: 'h2', lead: '', collection: '', count: 8, showExcerpt: true, showDate: false, showAuthor: false, showCategories: true, showReadMore: true, readMoreLabel: 'See what is covered' },
-    { name: 'Other services', variant: { layout: 'text' }, overrides: { root: { base: { paddingBlockStart: '0px' } } } },
+    { name: 'Other services', variant: { layout: 'text' } },
     { when: { $entry: 'entryNavLabel' } }
   );
 }
@@ -260,8 +260,8 @@ function moreJobs(b: ContentBuilder): string {
     b,
     'blog.posts',
     { eyebrow: '', heading: { $entry: 'field.moreHeading' }, headingLevel: 'h2', lead: '', collection: '', count: 3, columns: '3', imageShape: '3/2', showExcerpt: false, showDate: false, showAuthor: false, showCategories: true, showReadMore: true, readMoreLabel: { $entry: 'field.cue' } },
-    // The call above ends on its own room, so the list starts straight under it.
-    { name: 'More jobs', variant: { layout: 'grid' }, overrides: { root: { base: { paddingBlockStart: '0px' } } } },
+    // On a phone a small picture beside each title, so the way on stays shorter than the job above it.
+    { name: 'More jobs', variant: { layout: 'grid' }, overrides: { card: { phone: { layout: 'row', align: 'start', gap: tok('space.md') } }, cardImage: { phone: { width: '6rem', minWidth: '6rem', aspectRatio: '1 / 1' } } } },
     { when: { $entry: 'entryNavLabel' } }
   );
 }
@@ -303,7 +303,7 @@ function workCard(b: ContentBuilder): string {
   ]);
   const title = b.text('title', 'h2', { $item: 'title' }, {
     name: 'Title',
-    styles: { base: { textStyle: tok('text.h3') }, 'base:groupHover': { textDecorationLine: 'underline', customCss: 'text-decoration-thickness: 1.5px; text-underline-offset: 4px' } }
+    styles: { base: { textStyle: tok('text.h3'), customCss: 'text-underline-offset: 4px' }, 'base:groupHover': { textDecorationLine: 'underline', textDecorationThickness: '1.5px' } }
   });
   const line = b.text('line', 'p', { $item: 'excerpt' }, { name: 'What was done', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted'), maxWidth: '40em' } } });
   // The card is one link; this cue says so at rest, in the words and arrow of the theme's text links.
@@ -379,7 +379,7 @@ function noteCall(b: ContentBuilder): string {
     lead: 'Tell us what needs doing and where. We will come back to you with the next step.',
     primaryLabel: 'Get in touch',
     primaryLink: pageLink('contact')
-  }, { name: 'Ask about the work' });
+  }, { name: 'Ask about the work', variant: { tone: 'muted' } });
 }
 
 export const NOTE_LAYOUT = collectionLayout(
@@ -398,7 +398,7 @@ export const NOTE_LAYOUT = collectionLayout(
         b.el('column', 'div', { name: 'Reading column', styles: { base: wide({ gap: tok('space.lg') }) } }, [
           // The picture across the container as a band, as on a job's page, so the reading column under it is not
           // stranded at the start edge of an empty row; the text keeps its reading measure.
-          b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { base: { width: 'fill', radius: tok('radius.sm'), aspectRatio: '16 / 9', objectFit: 'cover' }, phone: { aspectRatio: '4 / 3' } } }),
+          b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { base: { width: 'fill', radius: tok('radius.sm'), aspectRatio: '21 / 9', objectFit: 'cover' }, phone: { aspectRatio: '3 / 2' } } }),
           // The date is the text's first line, set close above it, not a stray line between the picture and the text.
           b.el('text', 'div', { name: 'Text', styles: { base: column({ gap: tok('space.xs') }) } }, [
             b.text('date', 'p', { $entry: 'publishedAt' }, { name: 'Date', datetime: { $entry: 'publishedAt' }, when: { $entry: 'publishedAt' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
@@ -410,4 +410,63 @@ export const NOTE_LAYOUT = collectionLayout(
       MORE(b)
     ])
   ]
+);
+
+/**
+ * Notes as ruled rows, newest first: the picture, then the season and date on one line over the title and summary, and
+ * "Read the note" at the end edge, so a visitor reads down the titles. The whole row is one link.
+ */
+function noteRow(b: ContentBuilder): string {
+  const picture = b.image('picture', { $item: 'featuredImage' }, {
+    name: 'Picture',
+    when: { $item: 'featuredImage' },
+    styles: { base: { width: '16rem', customCss: 'flex: none', aspectRatio: '3 / 2', objectFit: 'cover', radius: tok('radius.sm') }, tablet: { width: '11rem' }, phone: { width: '5rem', aspectRatio: '1 / 1' } }
+  });
+  const meta = b.el('meta', 'p', { name: 'Category and date', styles: { base: { layout: 'row', wrap: true, align: 'center', gap: tok('space.sm'), textStyle: tok('text.small'), color: tok('color.muted') } } }, [
+    b.text('kind', 'span', { $item: 'categories' }, { name: 'Category', when: { $item: 'categories' }, styles: { base: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } } }),
+    b.text('date', 'span', { $item: 'publishedAt' }, { name: 'Date', when: { $item: 'publishedAt' } })
+  ]);
+  const title = b.text('title', 'h2', { $item: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.h3'), customCss: 'text-underline-offset: 4px' }, 'base:groupHover': { textDecorationLine: 'underline', textDecorationThickness: '1.5px' } } });
+  const line = b.text('line', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { base: { color: tok('color.muted'), maxWidth: '34em' } } });
+  const cue = b.text('cue', 'span', 'Read the note →', { name: 'Cue', styles: { base: { textStyle: tok('text.small'), fontWeight: 600, color: tok('color.brand'), customCss: 'white-space: nowrap' }, 'base:groupHover': { textDecorationLine: 'underline' } } });
+  const words = b.el('words', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.xs'), customCss: 'flex: 1 1 0; min-width: 0' }, phone: { customCss: 'flex: none; min-width: 0' } } }, [meta, title, line]);
+  // The words and the link to read on share what the picture leaves, or the whole row when a note has no picture.
+  const copy = b.el('copy', 'div', { name: 'Words and link', styles: { base: { layout: 'row', align: 'center', gap: tok('space.xl'), customCss: 'flex: 1 1 0; min-width: 0' }, tablet: { gap: tok('space.lg') }, phone: { layout: 'stack', align: 'start', gap: tok('space.sm') } } }, [words, cue]);
+  const row = b.el(
+    'entry',
+    'article',
+    {
+      name: 'Note',
+      link: { $item: 'entryLink' },
+      ariaLabel: { $item: 'title' },
+      interactionGroup: true,
+      styles: {
+        base: { layout: 'row', align: 'center', gap: tok('space.xl'), paddingBlock: tok('space.lg'), borderBlockEnd: tok('border.default') },
+        tablet: { gap: tok('space.lg') },
+        phone: { align: 'start', gap: tok('space.md') }
+      }
+    },
+    [picture, copy]
+  );
+  return b.el('item', 'li', { name: 'Note in the list' }, [row]);
+}
+
+export const NOTES_ARCHIVE_LAYOUT = collectionLayout(
+  {
+    id: 'notes',
+    name: 'Notes, in rows',
+    description: 'Written notes as ruled rows: the picture, the category and date, the title and summary, and a link to read each, then a call to ask about the work.',
+    tags: ['notes', 'news', 'blog', 'seasonal', 'index', 'archive'],
+    target: 'archive',
+    kind: 'editorial'
+  },
+  (b) => {
+    const loop = b.repeat('entries', 'entries', [noteRow(b)], { name: 'Notes on this page' });
+    (b.nodes[loop] as { list: unknown }).list = { $archive: true };
+    const list = b.el('list', 'ol', { name: 'Notes', styles: { base: wide({ customCss: 'list-style: none; padding: 0' }) } }, [loop]);
+    return [
+      b.el('section', 'section', { name: 'Notes', styles: { base: { paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [list]),
+      noteCall(b)
+    ];
+  }
 );

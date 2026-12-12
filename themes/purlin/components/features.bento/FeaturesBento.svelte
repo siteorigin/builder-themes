@@ -202,7 +202,7 @@
 		   two-row featured panel the rows of three start at the fourth item, after a one-row panel at the third. */
 		:where(.bento__grid:has(> :nth-child(3) ~ *):has(:global(.bento__featured-image))) .bento__card:where(:last-child:nth-child(3n + 4)) { grid-column: 1 / -1; }
 		:where(.bento__grid:has(> :nth-child(3) ~ *):has(:global(.bento__featured-image))) .bento__card:where(:last-child:nth-child(3n + 5)) { grid-column: span 2; }
-		:where(.bento__grid:not(:has(:global(.bento__featured-image)))) .bento__card:where(:last-child:nth-child(3n + 6)) { grid-column: 1 / -1; }
+		:where(.bento__grid:not(:has(:global(.bento__featured-image)))) .bento__card:where(:last-child:nth-child(3n + 3)) { grid-column: 1 / -1; }
 		:where(.bento__grid:not(:has(:global(.bento__featured-image)))) .bento__card:where(:last-child:nth-child(3n + 4)) { grid-column: span 2; }
 		:where(.bento__featured) :global(.bento__featured-image) { aspect-ratio: auto; }
 	}

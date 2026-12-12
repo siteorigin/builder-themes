@@ -263,7 +263,7 @@
 	:where(.posts__body) .posts__more { min-height: 0; padding-block: 0; }
 	/* Picture at the end on a phone: a small thumbnail beside the words rather than a full-width picture above them. */
 	@media (max-width: 639.98px) {
-		:where(.posts--layout-image-right) .posts__card:where(.posts__card--pictured) { grid-template-columns: minmax(0, 1fr) 6rem; grid-template-rows: auto 1fr; gap: var(--so-space-xs) var(--so-space-md); padding-block: var(--so-space-md); }
+		:where(.posts--layout-image-right) .posts__card:where(.posts__card--pictured) { grid-template-columns: minmax(0, 1fr) 4.5rem; grid-template-rows: auto 1fr; gap: var(--so-space-xs) var(--so-space-md); padding-block: var(--so-space-md); }
 		/* The name sits beside the thumbnail; what follows it runs the row's whole width underneath. */
 		:where(.posts--layout-image-right .posts__card--pictured) .posts__body { display: contents; }
 		:where(.posts--layout-image-right .posts__card--pictured) :global(.posts__image) { grid-column: 2; grid-row: 1; }

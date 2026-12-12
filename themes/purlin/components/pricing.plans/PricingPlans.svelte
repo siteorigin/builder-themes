@@ -253,7 +253,7 @@
 			.pricing__description { grid-row: 2; }
 			.pricing__price-row { grid-row: 3; align-self: start; }
 			:where(.pricing__plan) :global(.pricing__features) { grid-row: 4; align-self: start; }
-			:where(.pricing__plan) :global(.pricing__action) { grid-row: 5; align-self: end; }
+			:where(.pricing__plan) :global(.pricing__action) { grid-row: 5; align-self: stretch; }
 			/* No package has a price yet: the price's row goes, and with it the gap it would leave. */
 			.pricing__plan:where(:not(:has(.pricing__price-row))):where(.pricing__plans:not(:has(.pricing__price-row)) *) { grid-row: span 4; }
 			:where(.pricing__plans:not(:has(.pricing__price-row)) .pricing__plan) :global(.pricing__features) { grid-row: 3; }

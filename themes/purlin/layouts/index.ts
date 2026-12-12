@@ -13,7 +13,7 @@ export const PURLIN_LAYOUTS: PageLayout[] = [
   ]),
 
   pageLayout({ id: 'services', name: 'Services', description: 'What the business does, as ruled rows a customer can scan, then how a job runs and a way to ask.', category: 'services', tags: ['services', 'trade', 'repair', 'installation', 'what we do'] }, (b) => [
-    b.place('intro.page', { eyebrow: 'What we do', heading: '{pageTitle}', lead: 'Plain descriptions of each job, so you can tell whether we can help before you call.' }),
+    b.place('intro.page', { eyebrow: 'What we do', heading: '{pageTitle}', lead: 'What each job involves, so you can tell whether we can help before you call.' }),
     b.place('features.grid', { eyebrow: '', heading: 'Our services', lead: '' }),
     b.place('content.steps', { eyebrow: 'How a job runs', heading: 'From first call to finished work', lead: '' }, { variant: { tone: 'muted' } }),
     b.place('cta.banner', { primaryLabel: 'Ask for a quote', primaryLink: pageLink('contact') })
@@ -21,8 +21,12 @@ export const PURLIN_LAYOUTS: PageLayout[] = [
 
   pageLayout({ id: 'about', name: 'About', description: 'Who is behind the business, how it works and where it works, with the people and a way to get in touch.', category: 'about', tags: ['about', 'team', 'company', 'who we are', 'local'] }, (b) => [
     b.place('intro.page', { eyebrow: 'About', heading: '{pageTitle}', lead: 'Who you will deal with, how we work and the area we cover.' }),
-    b.place('content.media', { eyebrow: 'How we work', heading: 'A local business, run plainly', body: ['A short paragraph about who runs the business, where it is based and the kind of work it takes on.'], points: [{ text: 'You deal with the people who do the work.' }, { text: 'We explain the job and the cost before we start.' }, { text: 'We tidy up when we are done.' }] }),
-    b.place('team.grid', { eyebrow: 'The people', heading: 'Who you will meet', lead: '' }, { variant: { tone: 'muted' } }),
+    b.place('content.media', { eyebrow: 'How we work', heading: 'The people who quote it do it', body: ['We are a small local team. One of us comes to see the job, prices it and stays with it until it is finished.'], points: [{ text: 'You have one person to call.' }, { text: 'We explain the job and the cost before we start.' }, { text: 'We tidy up when we are done.' }] }),
+    b.place('team.grid', { eyebrow: 'The people', heading: 'Who you will meet', lead: '', people: [
+      { name: 'Jo Marsh', role: 'Owner', bio: 'Visits the job, prices it and answers the phone.' },
+      { name: 'Lee Carter', role: 'Lead fitter', bio: 'Does the work and shows you how it went.' },
+      { name: 'Ash Bell', role: 'Office', bio: 'Arranges the day and keeps you posted.' }
+    ] }, { variant: { tone: 'muted' } }),
     b.place('cta.banner', { primaryLabel: 'Get in touch', primaryLink: pageLink('contact') })
   ]),
 
@@ -34,7 +38,7 @@ export const PURLIN_LAYOUTS: PageLayout[] = [
         items: [
           { icon: 'phone', label: 'Phone', value: '(555) 010-0100', link: { type: 'tel', target: '+15550100100' } },
           { icon: 'clock', label: 'Hours', value: 'Mon to Fri, 8:00 to 17:00', link: { type: 'none', target: '' } },
-          { icon: 'map-pin', label: 'Service area', value: 'The towns you cover', link: { type: 'none', target: '' } }
+          { icon: 'map-pin', label: 'Service area', value: 'Milltown, Ashby and Thornbury', link: { type: 'none', target: '' } }
         ]
       },
       form: { heading: 'Send the details', lead: 'A rough description is fine. Questions marked * need an answer.', submitLabel: 'Send request' },
@@ -54,15 +58,15 @@ export const PURLIN_LAYOUTS: PageLayout[] = [
     b.place('pricing.plans', {
       eyebrow: '',
       heading: 'Packages',
-      lead: 'Each package is quoted for the job. Add your own prices when you have set them.',
+      lead: 'Each package is quoted for the job, after we have seen it.',
       plans: [
-        { name: 'Standard visit', pricePrefix: '', price: 'Quoted', period: '', priceNote: 'After we have seen the job', description: 'One visit for one job.', badge: '', features: 'What the visit covers\nWhat it leaves out', actionLabel: 'Ask for a quote', actionLink: pageLink('contact') },
-        { name: 'Larger job', pricePrefix: '', price: 'Quoted', period: '', priceNote: 'After we have seen the job', description: 'Work that takes more than one visit.', badge: '', features: 'What the work covers\nHow it is staged', actionLabel: 'Ask for a quote', actionLink: pageLink('contact') }
+        { name: 'Standard visit', pricePrefix: '', price: 'Quoted', period: '', priceNote: 'After we have seen the job', description: 'One visit for one job.', badge: '', features: 'A look at the job first\nParts and labour in one price\nThe work area left clean', actionLabel: 'Ask for a quote', actionLink: pageLink('contact') },
+        { name: 'Larger job', pricePrefix: '', price: 'Quoted', period: '', priceNote: 'After we have seen the job', description: 'Work that takes more than one visit.', badge: '', features: 'A visit to measure and plan\nA quote in stages\nOne person to call throughout', actionLabel: 'Ask for a quote', actionLink: pageLink('contact') }
       ]
     }),
     b.place('faq.list', { eyebrow: 'Before you book', heading: 'About our prices', items: [
-      { question: 'How is a price worked out?', answer: 'Say how you price the work: by the job, by the hour or by size.' },
-      { question: 'What can change a price?', answer: 'Name the things that change it, such as access, materials or extra work found on the day.' }
+      { question: 'How is a price worked out?', answer: 'By the job. We look at it, work out the time and the parts, and give you one figure before we start.' },
+      { question: 'What can change a price?', answer: 'Difficult access, a change of materials, or something hidden that we find on the day. We stop and ask you first.' }
     ] }, { variant: { tone: 'muted' } })
   ]),
 
@@ -70,7 +74,7 @@ export const PURLIN_LAYOUTS: PageLayout[] = [
     b.place('intro.page', { eyebrow: 'Questions', heading: '{pageTitle}', lead: 'The things people ask before they book.' }),
     b.place('faq.list', { eyebrow: '', heading: 'Common questions', items: [
       { question: 'How do I book?', answer: 'Call or send a request with what you need and where. We confirm a time with you.' },
-      { question: 'Which areas do you cover?', answer: 'Name the towns and areas you work in.' },
+      { question: 'Which areas do you cover?', answer: 'Milltown, Ashby and Thornbury. A little further out, call and ask.' },
       { question: 'What should I have ready?', answer: 'Clear access to the job, and anything you have noticed about it.' }
     ] }),
     b.place('cta.banner', { heading: 'Another question?', primaryLabel: 'Contact us', primaryLink: pageLink('contact') })

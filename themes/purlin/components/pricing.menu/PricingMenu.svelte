@@ -214,12 +214,15 @@
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
-		:where(.menu:not(.menu--layout-columns)) .menu__category { grid-column: 1 / span 4; }
-		:where(.menu:not(.menu--layout-columns)) .menu__items { grid-column: 5 / -1; }
+		/* With no price the badges take its place at the end edge. */
+		.menu__badges:where(.menu:not(.menu--layout-columns) .menu__item:not(:has(.menu__price)) *) { grid-column: 2; grid-row: 1; justify-content: end; }
+		.menu__name:where(.menu:not(.menu--layout-columns) *) { font-size: calc(var(--so-text-body-size) * 1.2); }
+		:where(.menu:not(.menu--layout-columns)) .menu__category { grid-column: 1 / span 2; }
+		:where(.menu:not(.menu--layout-columns)) .menu__items { grid-column: 3 / -1; }
 		:where(.menu:not(.menu--layout-columns)) .menu__items:where(:only-child) { grid-column: 1 / span 9; }
 		/* Beside named groups, the items with no group of their own start on the same line as the others, so the list
 		   keeps one start edge. */
-		:where(.menu:not(.menu--layout-columns) .menu__inner:has(.menu__category)) .menu__items:where(:only-child) { grid-column: 5 / -1; }
+		:where(.menu:not(.menu--layout-columns) .menu__inner:has(.menu__category)) .menu__items:where(:only-child) { grid-column: 3 / -1; }
 	}
 	@media (forced-colors: active) { .menu__eyebrow::before, .menu__category::before { background: Highlight; } }
 </style>

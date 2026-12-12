@@ -313,6 +313,11 @@
 		text-decoration: none;
 	}
 
+	/* From a tablet's width the details under the number share one row. */
+	@media (min-width: 640px) and (max-width: 1023.98px) {
+		:where(.contact--layout-sign) .contact__list { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); column-gap: var(--so-grid-gutter); }
+		:where(.contact--layout-sign) .contact__method--primary { grid-column: 1 / -1; }
+	}
 	@container (min-width: 40rem) { :where(.contact--layout-sign .contact__method--primary) :global(.contact__value) { font-size: calc(var(--so-text-display-size) * 1.4); } }
 	@container (min-width: 60rem) {
 		:where(.contact--layout-sign .contact__method--primary) :global(.contact__value) { font-size: calc(var(--so-text-display-size) * 1.75); }

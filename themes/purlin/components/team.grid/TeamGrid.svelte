@@ -14,6 +14,7 @@
 		headingLevel = 'h2',
 		lead = 'A sentence or two that introduces this section and says who it is for.',
 		people,
+		variant_layout = 'default',
 		variant_tone = 'default',
 		so_text,
 		so_oi,
@@ -30,7 +31,7 @@
 
 <!-- With nothing to show, a published page leaves the section out rather than a heading over nothing; the editor keeps it. -->
 {#if has(people) || so_text}
-<section class={['team', 'so-section', `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['team', 'so-section', `team--layout-${variant_layout}`, `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['team__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['team__intro', so_o?.intro]}>
@@ -171,5 +172,10 @@
 	/* A one-person business is a person at a reading width, not a third of a row; two people share the row. */
 	@media (min-width: 640px) { .team__grid:where(:has(> :only-child)) { grid-template-columns: minmax(0, 36rem); } }
 	@media (min-width: 1024px) { .team__grid:where(:has(> :nth-child(2):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+	/* Small portraits: a name and a face on one line, for a page where the people are not the subject. */
+	:where(.team--layout-rows) .team__grid { row-gap: var(--so-space-md); }
+	:where(.team--layout-rows) .team__member:where(:has(:global(.team__portrait, .so-img--placeholder))) { grid-template-columns: 5.5rem minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: var(--so-space-md); }
+	:where(.team--layout-rows .team__member) :global(:is(.team__portrait, .so-img--placeholder)) { grid-row: 1 / span 3; align-self: start; }
+	:where(.team--layout-rows) .team__name { border-block-start: 0; padding-block-start: 0; }
 	@media (forced-colors: active) { .team__eyebrow::before { background: Highlight; } }
 </style>

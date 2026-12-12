@@ -248,11 +248,19 @@
 		:where(.hero--layout-selector) .hero__service:where(:nth-child(2)) { border-block-start: 0; }
 	}
 	@media (max-width: 599.98px) {
+		/* Services beside the copy come straight under the actions on a phone, the photograph closing the sign. */
+		:where(.hero--layout-selector) .hero__figure { order: 1; }
 		.hero__content { gap: var(--so-space-sm); padding-block: var(--so-space-lg); }
 		:where(.hero--layout-photo-first, .hero--layout-plate, .hero--layout-media-start, .hero--layout-framed) .hero__figure { aspect-ratio: 5 / 2; }
 		:where(.hero--layout-photo-first, .hero--layout-plate, .hero--layout-media-start, .hero--layout-framed) .hero__content { padding-block-start: var(--so-space-md); }
 		:where(.hero--layout-pictures, .hero--layout-selector) .hero__service-note { display: none; }
 		:where(.hero--layout-plate, .hero--layout-selector) .hero__figure { aspect-ratio: 2 / 1; }
+		/* Beside each other the names start on one line, each mark at its first line. */
+		.hero__service:where(.hero--layout-selector *), .hero__service-copy:where(.hero--layout-selector *) { align-items: start; }
+		.hero__service-copy:where(.hero--layout-selector *)::before { margin-block-start: 0.4em; }
+		/* Four short names with nothing under them stand two by two, so they come sooner. */
+		.hero__services:where(.hero--layout-stacked :has(> :nth-child(4):last-child):not(:has(.hero__service-note))) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-space-md); }
+		.hero__service:where(.hero--layout-stacked :has(> :nth-child(4):last-child):not(:has(.hero__service-note)) > :nth-child(2)) { border-block-start: 0; }
 		:where(.hero--layout-pictures, .hero--layout-selector) :global(.hero__service-name) { font-size: var(--so-text-body-size); }
 		.hero__actions { flex-direction: column; align-items: stretch; }
 		:where(.hero__actions) :global(.so-btn) { width: 100%; }
@@ -264,6 +272,10 @@
 		/* Three share one row rather than leave a hole in a second. */
 		.hero__services:where(:has(> :nth-child(3):last-child)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 		.hero__service:where(:nth-child(3):last-child) { border-block-start: 0; }
+		/* Names start on one line when one of them wraps, each mark beside its first line. */
+		:where(.hero__services:has(> :nth-child(3):last-child)) > .hero__service { align-items: start; padding-block: var(--so-space-md); }
+		:where(.hero__services:has(> :nth-child(3):last-child)) .hero__service-copy { align-items: start; }
+		:where(.hero__services:has(> :nth-child(3):last-child)) .hero__service-copy::before { margin-block-start: 0.3em; }
 		:where(.hero__services:has(> :nth-child(3):last-child)) :global(.hero__service-arrow) { width: 1rem; height: 1rem; }
 		:where(.hero__services:has(> :nth-child(3):last-child)) :global(.hero__service-name) { font-size: calc(var(--so-text-body-size) * 1.1); }
 	}
@@ -282,9 +294,13 @@
 		.hero__figure { grid-row: 1; grid-column: var(--hero-line) / -1; margin-inline: 0 calc(-1 * var(--hero-edge)); aspect-ratio: auto; }
 		:where(.hero--layout-default) .hero__content:where(:not(:only-child)) { padding-inline-end: var(--so-space-lg); }
 		.hero__figure:where(.hero__figure--sized) { align-self: center; }
+		/* Across the whole sign the headline keeps the lines it has on a laptop, however wide the screen. */
+		.hero__heading:where(.hero--layout-stacked *, .hero--layout-photo-first *) { font-size: min(var(--so-text-display-size), 7.6 / 100 * min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter))); }
+		/* Under a photograph the headline has the line beside it, so it stays a size that keeps the services in the first screen. */
+		.hero__heading:where(.hero--layout-photo-first *) { font-size: min(var(--so-text-display-size), 6 / 100 * min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter))); }
 		/* Beside a photograph the headline has part of the width: a look with very large type steps down to the copy's own
 		   columns, so no word breaks and the choices stay on the first screen. */
-		.hero__heading:where(:is(.hero--layout-default, .hero--layout-media-start, .hero--layout-framed, .hero--layout-selector, .hero--layout-plate) .hero__container:has(> .hero__figure) *) { font-size: min(var(--so-text-display-size), var(--hero-span) / var(--hero-columns) * 13cqi); }
+		.hero__heading:where(:is(.hero--layout-default, .hero--layout-media-start, .hero--layout-framed, .hero--layout-selector, .hero--layout-plate) .hero__container:has(> .hero__figure) *) { font-size: min(var(--so-text-display-size), var(--hero-span) / var(--hero-columns) * 12.25 / 100 * min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter))); }
 
 		/* The sheet's cells stand side by side, a hairline between them. */
 		.hero__services { grid-row: -2; grid-column: 1 / -1; grid-template-columns: repeat(var(--hero-count), minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
@@ -299,7 +315,7 @@
 
 		/* Photograph as a band, under the copy or over it: the heading takes the copy's share, the lead and actions the rest. */
 		:where(.hero--layout-stacked) .hero__container { grid-template-rows: auto minmax(16rem, 1fr) auto; }
-		:where(.hero--layout-photo-first) .hero__container { grid-template-rows: minmax(22rem, 1fr) auto auto; }
+		:where(.hero--layout-photo-first) .hero__container { grid-template-rows: minmax(18rem, 1fr) auto auto; }
 		:where(.hero--layout-stacked, .hero--layout-photo-first) .hero__content {
 			grid-column: 1 / -1;
 			grid-template-columns: subgrid;
@@ -382,8 +398,11 @@
 		:where(.hero--layout-pictures) .hero__figure { display: none; }
 
 		/* No picture: the copy takes the whole width, whichever layout. */
-		:where(.hero__container:not(:has(> .hero__figure)):not(:is(.hero--layout-selector, .hero--layout-pictures) *)) { min-height: 0; grid-template-rows: auto auto; }
-		.hero__content:where(:not(:has(~ .hero__figure)):not(:is(.hero--layout-selector, .hero--layout-pictures) *)) { grid-column: 1 / -1; max-width: 56rem; padding-block: var(--so-space-3xl); }
+		.hero__container:where(:not(:has(> .hero__figure)):not(:is(.hero--layout-selector, .hero--layout-pictures) *)) { min-height: 0; grid-template-rows: auto auto; }
+		.hero__content:where(:not(:has(~ .hero__figure)):not(:is(.hero--layout-selector, .hero--layout-pictures) *)) { grid-row: 1; grid-column: 1 / -1; max-width: 56rem; margin-inline: 0; padding: var(--so-space-3xl) 0; }
+		.hero__content:where(.hero--layout-centered :not(:has(~ .hero__figure))) { justify-self: center; }
+		/* Across the whole sign the line and the actions still stand beside each other, so the words keep its full width. */
+		.hero__content:where(:is(.hero--layout-stacked, .hero--layout-photo-first) :not(:has(~ .hero__figure))) { max-width: none; }
 	}
 	@media (forced-colors: active) { .hero__eyebrow::before, .hero__service-copy::before { background: Highlight; } }
 </style>

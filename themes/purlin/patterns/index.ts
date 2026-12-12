@@ -24,7 +24,7 @@ export const PURLIN_PATTERNS: Pattern[] = [
     b.place('layout.split', {}, {
       slots: {
         primary: [b.place('block.facts', { heading: 'Where we work', items: [
-          { label: 'Areas', value: 'The towns you cover' },
+          { label: 'Areas', value: 'Milltown, Ashby and Thornbury' },
           { label: 'Hours', value: 'Mon to Fri, 8:00 to 17:00' },
           { label: 'Phone', value: '(555) 010-0100', link: { type: 'tel', target: '+15550100100' } }
         ] })],

@@ -105,7 +105,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
             { label: 'Lighting', note: 'Downlights, pendants, outdoors', link: pageLink('contact') },
             { label: 'Sockets', note: 'And the circuits behind them', link: pageLink('contact') },
             { label: 'Faults', note: 'Tripping and dead circuits', link: pageLink('contact') }
-          ] }, { variant: { layout: 'board' }, overrides: { image: { base: { objectPosition: '50% 22%' }, tablet: { objectPosition: '50% 10%' }, phone: { objectPosition: '50% 10%' } } } }),
+          ] }, { variant: { layout: 'board' }, overrides: { image: { base: { objectPosition: '50% 4%' }, tablet: { objectPosition: '50% 10%' }, phone: { objectPosition: '50% 10%' } } } }),
         b.place('features.grid', {
           eyebrow: '',
           heading: 'What we do in homes',
@@ -141,18 +141,18 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'commercial', title: 'Commercial services', route: '/commercial/', description: 'Electrical work for shops and offices: fit-out wiring, lighting upgrades and distribution boards.' }, (b) => [
         b.place('intro.page', { eyebrow: 'For your business', heading: 'Commercial electrical services', lead: 'Work for shops, offices and small premises, planned around how you use them.', choices: [
-            { label: 'Office and shop wiring', note: 'Sockets, data points and cable tray', link: { type: 'none', target: '' } },
-            { label: 'Lighting upgrades', note: 'LED panels and downlights', link: { type: 'none', target: '' } },
-            { label: 'Distribution boards', note: 'Replaced, added to and labelled', link: { type: 'none', target: '' } }
+            { label: 'Shops and offices', note: 'And other small premises', link: { type: 'none', target: '' } },
+            { label: 'Around your hours', note: 'Work when the premises are quiet', link: { type: 'none', target: '' } },
+            { label: 'Power off by agreement', note: 'You hear early when it has to be', link: { type: 'none', target: '' } }
           ] }, { variant: { layout: 'board' } }),
-        b.place('features.grid', {
+        b.place('features.bento', {
           eyebrow: '',
           heading: 'What we do for businesses',
           lead: '',
+          featured: { title: 'Office and shop wiring', description: 'Sockets, data points and cable tray laid out around how the space is used.', image: sampleImage('circuit-office'), linkLabel: 'Ask about wiring', link: pageLink('contact') },
           items: [
-            { icon: 'building', image: sampleImage('circuit-office'), title: 'Office and shop wiring', description: 'Sockets, data points and cable tray laid out around how the space is used.', linkLabel: 'Ask about wiring', link: pageLink('contact') },
-            { icon: 'lightbulb', image: sampleImage('circuit-ceiling'), title: 'Lighting upgrades', description: 'Replace old fittings with LED panels and downlights, and the wiring behind them.', linkLabel: 'Ask about lighting', link: pageLink('contact') },
-            { icon: 'zap', image: sampleImage('circuit-panel'), title: 'Distribution board upgrades', description: 'Replace or add to the boards that feed your circuits, and label them clearly.', linkLabel: 'Ask about a board', link: pageLink('contact') }
+            { title: 'Lighting upgrades', description: 'Replace old fittings with LED panels and downlights, and the wiring behind them.', image: sampleImage('circuit-ceiling'), linkLabel: 'Ask about lighting', link: pageLink('contact') },
+            { title: 'Distribution board upgrades', description: 'Replace or add to the boards that feed your circuits, and label them clearly.', image: sampleImage('circuit-panel'), linkLabel: 'Ask about a board', link: pageLink('contact') }
           ]
         }),
         b.place('content.text', {
@@ -198,7 +198,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
             { eyebrow: '', title: 'Riverside', text: 'The flats and workshops along the river. Here: sockets and lighting for a kitchen.', image: sampleImage('circuit-kitchen'), side: 'end', linkLabel: 'See the job', link: entryLink('en_cekitchen') },
             { eyebrow: '', title: 'Marlow', text: 'The newer estates and the business park. Here: lights along a garden path.', image: sampleImage('circuit-garden'), side: 'start', linkLabel: 'See the job', link: entryLink('en_cegarden') }
           ]
-        }, { variant: { shape: 'wide' }, overrides: { rowTitle: { base: { textStyle: tok('text.h2'), color: tok('color.accent') } } } }),
+        }, { variant: { shape: 'wide' }, overrides: { row: { phone: { layout: 'row', align: 'start', justify: 'space-between', gap: tok('space.md') } }, rowImage: { phone: { width: '6rem', minWidth: '6rem', aspectRatio: '1 / 1', order: 1 } }, rowTitle: { base: { textStyle: tok('text.h2'), color: tok('color.accent') } } } }),
         b.place('cta.banner', {
           eyebrow: 'Between areas?',
           heading: 'Give us the suburb',
@@ -280,7 +280,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
           singularName: 'Project',
           route: '/project/',
           kind: 'editorial',
-          fields: workFields(PROJECT_WORDS),
+          fields: workFields({ ...PROJECT_WORDS, lead: 'Say whether it is a home or a business and what needs wiring.', action: 'Request a quote' }),
           // Each project has its own page, linked from the Projects list; the list itself is the Projects page.
           pages: { detail: true, archive: false },
           taxonomies: {

@@ -52,7 +52,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: home and workplace cleaning in Brightwater, Old Mill, Cranmore and Seaview.', inMenu: false }, (b) => [
         b.place('hero.split', {
-          eyebrow: 'Cleaning in Brightwater',
+          eyebrow: 'One-off and regular cleans',
           heading: 'Home and workplace cleaning in Brightwater',
           lead: 'One-off, regular or deep cleans, with a written list of what each one covers.',
           primaryLabel: 'Get a cleaning quote',
@@ -64,7 +64,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
             { label: 'Commercial cleaning', note: 'Offices, shops and studios', link: pageLink('commercial-cleaning') },
             { label: 'Cleaning options', note: 'One-off, regular or deep', link: pageLink('service-options') }
           ]
-        }, { variant: { layout: 'framed' }, overrides: { container: { base: { 'var:copyShare': 5 } }, media: { phone: { objectPosition: '50% 18%' } } } }),
+        }, { variant: { layout: 'framed' }, overrides: { container: { base: { 'var:copyShare': 5 } }, media: { tablet: { objectPosition: '50% 18%' }, phone: { objectPosition: '50% 18%' } } } }),
         b.place('content.media', {
           eyebrow: 'What is included',
           heading: 'A clean you can check',
@@ -81,9 +81,9 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
           heading: 'Once, every week or top to bottom',
           lead: 'The same written list each time. We quote for your property after you send the details.',
           items: [
-            { icon: 'sparkles', title: 'One-off clean', description: 'The standard list, for one visit.', linkLabel: 'See the options', link: pageLink('service-options') },
-            { icon: 'calendar', title: 'Regular clean', description: 'Weekly, every two weeks or monthly, on a set day.', linkLabel: 'See the options', link: pageLink('service-options') },
-            { icon: 'clipboard-list', title: 'Deep clean', description: 'The standard list plus oven, grout, skirting and window sills.', linkLabel: 'See the options', link: pageLink('service-options') }
+            { icon: 'sparkles', title: 'One-off clean', description: 'The standard list, for one visit.', linkLabel: '', link: { type: 'none', target: '' } },
+            { icon: 'calendar', title: 'Regular clean', description: 'Weekly, every two weeks or monthly, on a set day.', linkLabel: '', link: { type: 'none', target: '' } },
+            { icon: 'clipboard-list', title: 'Deep clean', description: 'The standard list plus oven, grout, skirting and window sills.', linkLabel: '', link: { type: 'none', target: '' } }
           ]
         }, { variant: { tone: 'muted' } }),
         b.place('faq.list', {
@@ -196,17 +196,24 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'service-options', title: 'Service options', route: '/service-options/', description: 'One-off, regular and deep cleaning options, how often each runs and what it includes.' }, (b) => [
-        b.place('pricing.plans', {
+        b.place('intro.page', {
           eyebrow: 'Service options',
           heading: 'Pick how often we clean',
-          headingLevel: 'h1',
-          lead: 'Three ways to book, and what each one includes. We quote each property after you send the details.',
-          plans: [
-            { name: 'One-off clean', pricePrefix: '', price: '', period: '', priceNote: '', description: 'Once, when it needs doing.', badge: '', features: 'The standard list\nOne visit', actionLabel: 'Ask for a one-off', actionLink: pageLink('contact') },
-            { name: 'Regular clean', pricePrefix: '', price: '', period: '', priceNote: '', description: 'Weekly, every two weeks or monthly.', badge: '', features: 'The standard list\nOn a set day', actionLabel: 'Ask for a regular clean', actionLink: pageLink('contact') },
-            { name: 'Deep clean', pricePrefix: '', price: '', period: '', priceNote: '', description: 'Once, or now and then.', badge: '', features: 'The standard list\nOven and grout\nSkirting and window sills', actionLabel: 'Ask for a deep clean', actionLink: pageLink('contact') }
+          lead: 'Three ways to book, and what each one includes. We quote each property after you send the details.'
+        }, { variant: { layout: 'stacked' } }),
+        b.place('content.routes', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          signsLabel: 'What you get',
+          startLabel: '',
+          jumpLinks: false,
+          routes: [
+            { tag: 'Once', icon: 'sparkles', title: 'One-off clean', summary: 'One visit, when it needs doing.', signs: [{ type: 'check', items: [[{ text: 'The standard list' }], [{ text: 'A date agreed with you' }]] }], start: '', linkLabel: 'Ask for a one-off', link: pageLink('contact'), note: '' },
+            { tag: 'On a set day', icon: 'calendar', title: 'Regular clean', summary: 'Weekly, every two weeks or monthly.', signs: [{ type: 'check', items: [[{ text: 'The standard list, every visit' }], [{ text: 'The same day each time' }]] }], start: '', linkLabel: 'Ask for regular visits', link: pageLink('contact'), note: '' },
+            { tag: 'Top to bottom', icon: 'clipboard-list', title: 'Deep clean', summary: 'Once, or now and then between regular visits.', signs: [{ type: 'check', items: [[{ text: 'The standard list' }], [{ text: 'Oven and grout' }], [{ text: 'Skirting and window sills' }]] }], start: '', linkLabel: 'Ask for a deep clean', link: pageLink('contact'), note: '' }
           ]
-        }, { variant: { tone: 'brand' } }),
+        }, { variant: { layout: 'rows', emphasis: 'equal' } }),
         b.place('content.media', {
           eyebrow: 'Every clean',
           heading: 'What is always included',
@@ -217,7 +224,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
           actionLink: NO_LINK,
           linkLabel: '',
           link: NO_LINK
-        }, { variant: { tone: 'muted', layout: 'media-end' } }),
+        }, { variant: { tone: 'muted', layout: 'default' } }),
         b.place('block.callout', {
           icon: 'info',
           heading: 'Prices come with the quote',

@@ -26,7 +26,7 @@ const JOBS = '@collection:jobs';
 const PHONE = '(555) 010-0142';
 const TEL = { type: 'tel', target: '+15550100142' } as const;
 const EMAIL = 'hello@harbourplumbing.example';
-const AREAS = 'Harbour Bay, Millbrook, Eastside and North Quay';
+const AREAS = 'Harbour Bay, Millbrook, Eastside and North\u00a0Quay';
 const HOURS = 'Mon to Fri, 7:30 to 17:00';
 const AREA_SHORT = 'Harbour Bay and nearby';
 
@@ -120,7 +120,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             }
           ]
         }, { variant: { tone: 'muted', layout: 'rows' } }),
-        b.place('blog.posts', { eyebrow: 'Example work', heading: 'Jobs like yours', lead: '', collection: JOBS, count: 3, columns: '3', showDate: false, showAuthor: false, showCategories: false, showExcerpt: true, showReadMore: true, readMoreLabel: 'Read about the job' }, { variant: { layout: 'grid' } }),
+        b.place('blog.posts', { eyebrow: 'Example work', heading: 'Jobs like yours', lead: '', collection: JOBS, count: 3, columns: '3', showDate: false, showAuthor: false, showCategories: false, showExcerpt: true, showReadMore: true, readMoreLabel: 'Read about the job' }, { variant: { layout: 'image-right' } }),
         areasStrip(b, {
           intro: { eyebrow: 'Where we work', heading: 'Local to Harbour Bay', lead: '' },
           areas: PLACES,
@@ -379,7 +379,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
           singularName: 'Job',
           route: '/jobs/',
           kind: 'editorial',
-          fields: workFields(JOB_WORDS),
+          fields: workFields({ ...JOB_WORDS, lead: 'Describe it in a line or two, or ring and tell us.', action: 'Request a quote' }),
           taxonomies: {
             categories: { label: 'Type of job', terms: { kitchen: { label: 'Kitchen' }, bathroom: { label: 'Bathroom' }, 'hot-water': { label: 'Hot water' } } }
           }

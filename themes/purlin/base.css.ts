@@ -507,6 +507,29 @@ const PURLIN_RULES = `
 /* The placeholder frame for a missing picture: squared, hatched very lightly, so an empty slot reads as a frame to fill. */
 .so-img--placeholder { border-radius: var(--so-radius-md); background-image: repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, currentColor 5%, transparent) 14px 15px); }
 
+/* A collection's index opens on the sign's ground, as the theme's other pages do: the Builder draws its title, so the
+   board behind it is drawn here, out to both edges of the screen. */
+.so-archive.so-archive:has(.so-archive__header) { padding-block-start: 0; }
+.so-archive .so-archive__inner > .so-archive__header {
+  gap: var(--so-space-xs); margin-block-end: var(--so-space-xl); padding-block: var(--so-space-xl);
+  background: var(--so-color-sign); color: var(--so-color-on-sign);
+  box-shadow: 0 0 0 100vmax var(--so-color-sign); clip-path: inset(0 -100vmax);
+  --so-surface-ink: currentColor;
+}
+.so-archive.so-archive:has(.so-archive__header:only-child) { padding-block-end: 0; }
+.so-archive .so-archive__inner > .so-archive__header:only-child { margin-block-end: 0; }
+@media (max-width: 767.98px) { .so-archive .so-archive__inner > .so-archive__header:not(:only-child) { margin-block-end: 0; } }
+.so-archive .so-archive__header :is(.so-archive__eyebrow, .so-archive__count) { color: inherit; }
+
+/* Three pictured jobs, two to a row: the first runs across both, its picture beside its words, so no place stands empty. */
+@media (min-width: 768px) {
+  .so-archive + section > ul:has(> li:nth-child(3):last-child) > li:first-child:has(> .so-card-link) { grid-column: 1 / -1; }
+  .so-archive + section > ul:has(> li:nth-child(3):last-child) > li:first-child > .so-card-link { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: center; }
+}
+
+/* Summaries and short paragraphs: no single word left on a last line. */
+p { text-wrap: pretty; }
+
 /* Details (FAQ, disclosures): the toggle glyph stays square-cornered and does not rotate more than a quarter turn. */
 details[open] > summary .so-icon { transform: rotate(45deg); }
 

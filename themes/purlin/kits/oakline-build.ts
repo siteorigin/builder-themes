@@ -87,7 +87,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
             { portrait: sampleImage('oakline-team-2'), name: 'Anna Brook', role: 'Site manager', bio: 'Your contact on site: schedules, deliveries and the daily plan.' },
             { portrait: sampleImage('oakline-team-3'), name: 'Sam Reid', role: 'Bricklayer', bio: 'Builds the walls, openings and brickwork for extensions.' }
           ]
-        }, { variant: { tone: 'inverse' } }),
+        }, { variant: { tone: 'inverse', layout: 'rows' } }),
         b.place('faq.list', {
           eyebrow: 'Questions',
           heading: 'Before you get in touch',
@@ -166,7 +166,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
         b.place('intro.page', {
           eyebrow: 'Example work',
           heading: 'Our projects',
-          lead: 'Illustrative examples of the work we take on, from a single room to a larger rebuild. Each one has its before and after pictures where we have them.'
+          lead: 'Illustrative examples of the work we take on, from a single room to a larger rebuild. Open one for the brief and what we did.'
         }, { variant: { layout: 'stacked' } }),
         b.place('blog.posts', {
           eyebrow: '',
@@ -379,7 +379,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           singularName: 'Project',
           route: '/project/',
           kind: 'editorial',
-          fields: workFields(PROJECT_WORDS),
+          fields: workFields({ ...PROJECT_WORDS, lead: 'Send a sketch, an idea or just the address.', action: 'Discuss a project' }),
           // Each project has its own page, linked from the Projects page, which is the one list of them.
           pages: { detail: true, archive: false },
           taxonomies: {

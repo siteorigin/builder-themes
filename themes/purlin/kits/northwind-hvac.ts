@@ -75,7 +75,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
             { label: 'Repair or service', note: 'No heat, a noise, a yearly check', link: page('repairs') },
             { label: 'Compare systems', note: 'What suits which home', link: page('systems') }
           ]
-        }, { variant: { layout: 'plate' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }),
+        }, { variant: { layout: 'plate' }, overrides: { container: { base: { 'var:copyShare': 6 } }, media: { phone: { objectPosition: '50% 8%' } } } }),
         b.place('content.media', {
           eyebrow: 'Repairs',
           heading: 'No heat, no cooling, or a new noise?',
@@ -135,7 +135,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           eyebrow: 'Installation',
           heading: 'New heating and cooling, installed', image: sampleImage('northwind-heatpump'),
           lead: 'We survey the property, recommend a system and fit it, then show you how to use it.'
-        }, { variant: { layout: 'plate' } }),
+        }, { variant: { layout: 'media-start' } }),
         b.place('content.media', {
           eyebrow: 'The survey',
           heading: 'We look before we quote',
@@ -376,7 +376,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           image: sampleImage('northwind-visit'),
           choices: [
             { label: PHONE, note: 'Talk to us first', link: PHONE_LINK },
-            { label: HOURS, note: 'When we answer', link: { type: 'none', target: '' } },
+            { label: 'Mon to Fri', note: '8:00 to 17:00', link: { type: 'none', target: '' } },
             { label: 'Email', note: EMAIL, link: { type: 'email', target: EMAIL } }
           ]
         }, 'visit'),
@@ -517,7 +517,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           { label: EMAIL, link: { type: 'email', target: EMAIL } },
           { label: HOURS, link: NO_LINK },
           { label: `Serving ${AREAS}`, link: NO_LINK },
-          { label: 'Request a quote', link: pageLink('contact') }
+          { label: 'Request an estimate', link: pageLink('contact') }
         ]
       })
     ]

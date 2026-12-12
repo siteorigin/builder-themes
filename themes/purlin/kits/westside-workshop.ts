@@ -253,20 +253,14 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
               heading: 'A look inside',
               images: [
                 {
-                  image: sampleImage('westside-bay'),
-                  caption: 'The lift bay',
-                  action: 'image',
-                  link: NO_LINK
-                },
-                {
                   image: sampleImage('westside-tech'),
                   caption: 'Checking an engine',
                   action: 'image',
                   link: NO_LINK
                 },
                 {
-                  image: sampleImage('westside-lift'),
-                  caption: 'Underneath a car on the lift',
+                  image: sampleImage('westside-bay'),
+                  caption: 'The lift bay',
                   action: 'image',
                   link: NO_LINK
                 },
@@ -500,7 +494,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             },
           image: sampleImage('westside-tech'),
           choices: [
-            { label: PHONE, note: 'Mon to Fri 7:30 to 17:30, Sat 8:00 to 12:00', link: PHONE_LINK },
+            { label: PHONE, note: 'Monday to Saturday', link: PHONE_LINK },
             { label: '14 Foundry Lane', note: 'Westside', link: pageLink('location') },
             { label: 'Key drop', note: 'Drop box at the front door when we are closed', link: { type: 'none', target: '' } },
             { label: 'Email', note: EMAIL, link: EMAIL_LINK }

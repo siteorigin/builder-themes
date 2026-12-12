@@ -129,11 +129,11 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
             heading: 'Choose the groom your dog needs',
             lead: 'Your dog’s size and coat set the time and the price. Not sure which groom? Choose “Not sure” on the form and describe the coat.',
             items: [
-              card('droplet', 'Bath and brush', 'A bath, blow-dry and brush-out for any coat.', 'About a bath and brush', pageLink('services')),
-              card('scissors', 'Full groom, long coat', 'Bath, dry, trim and finish for long, curly and double coats.', 'About long-coat grooms', pageLink('services')),
-              card('brush', 'Full groom, short coat', 'Bath, dry, a tidy trim and finish for short and smooth coats.', 'About short-coat grooms', pageLink('services')),
-              card('wind', 'De-shedding treatment', 'Extra brushing and a de-shedding bath for dogs that shed heavily.', 'About de-shedding', pageLink('services')),
-              card('paw-print', 'Nails and tidy-up', 'Nail trim, ear clean and a tidy around the eyes and paws, between full grooms.', 'About tidy-ups', pageLink('services'))
+              card('droplet', 'Bath and brush', 'Any coat.', 'About a bath and brush', pageLink('services')),
+              card('scissors', 'Full groom, long coat', 'Long, curly and double coats.', 'About long-coat grooms', pageLink('services')),
+              card('brush', 'Full groom, short coat', 'Short and smooth coats.', 'About short-coat grooms', pageLink('services')),
+              card('wind', 'De-shedding treatment', 'Dogs that shed heavily.', 'About de-shedding', pageLink('services')),
+              card('paw-print', 'Nails and tidy-up', 'Between full grooms.', 'About tidy-ups', pageLink('services'))
             ]
           }, { variant: { layout: 'sticky-split' } }),
           b.place('media.gallery', {
@@ -364,7 +364,7 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
           b.place('intro.page', {
             eyebrow: 'Gallery',
             heading: 'The salon and the dogs',
-            lead: 'A look at the salon and a few finished grooms.'
+            lead: 'One table, one bath and a window on the street, for long, curly, double and short coats.'
           }, { variant: { layout: 'centered' } }),
           b.place('media.gallery', {
             eyebrow: '',
@@ -418,8 +418,8 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
           }, { variant: { layout: 'centered' } }),
           b.place('faq.list', {
             eyebrow: '',
-            heading: 'Common questions',
-            lead: '',
+            heading: 'On the day',
+            lead: 'Come on a lead, after a short walk. Bring a favourite treat, and tell us about sore spots or worries when you arrive.',
             items: [
               question('How do I request an appointment?', 'Use the form on the Contact and booking page, or call us. We reply to agree a time, and the appointment is confirmed when we have agreed it.'),
               question('What should I do before the visit?', 'Take your dog for a short walk so it can use the toilet first, and tell us anything that matters for handling.'),
