@@ -71,7 +71,8 @@ grey column with nothing to look at; a news portal's clutter of boxes, tickers a
 - **Imagery:** covers, author portraits, charts and the odd photograph, at 3:2 for landscape and 4:5 for portraits and
   covers, never full-bleed behind text. The only sample pictures that ship are drawn ones: the sample shop's product pictures (typographic covers
   of a made-up quarterly, a gift card and a tote, in the theme's faces; REVIEW.md D59) and the current issue's cover
-  on the Review kit's Home (D60), and the three covers alone in the gallery's first review case, the one the showcase
+  on the Review kit's Home (D60), its Letters page (the stamp on the postcard readers write on) and, with the two before
+  it, its Subscribe page (the shelf the next issue joins), and the three covers alone in the gallery's first review case, the one the showcase
   shows (D62), and the Newsletter kit's four sun prints: plants, leaves and a trowel as ivory silhouettes on navy. Where
   a picture is "printed" (`block.signup`, `hero.split`) it takes the look's own dark ground and ink, so a print has no
   edge on a dark band and follows every look; in a list it stays a square of blue paper. Every other component reads complete with its picture empty. On the published site an optional picture left empty closes and its headline and standfirst reflow;

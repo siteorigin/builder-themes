@@ -293,6 +293,10 @@ describe("Broadsheet's content", () => {
     const shop = (review.shopSamples!.products ?? []).flatMap((p) => (p.images ?? []).map((i) => ('assetId' in i ? i.assetId : '')));
     const home = JSON.stringify(review.pages.find((p) => p.key === 'home')).match(/@media:[\w-]+/g) ?? [];
     expect(home).toEqual(['@media:issue-14-cover']);
+    // Its Letters page wears that cover as a stamp, and Subscribe stands it on a shelf with the two before it.
+    const covers = (key: string) => JSON.stringify(review.pages.find((p) => p.key === key)).match(/@media:[\w-]+/g) ?? [];
+    expect(covers('letters')).toEqual(['@media:issue-14-cover']);
+    expect(covers('subscribe')).toEqual(['@media:issue-12-cover', '@media:issue-13-cover', '@media:issue-14-cover']);
     // The Newsletter's five sun prints: the letterhead on its Home, the sea holly on About, and the letters the others were made for.
     const newsletter = BROADSHEET_PACK.siteKits!.find((k) => k.id === 'newsletter')!;
     const prints = (value: unknown) => JSON.stringify(value).match(/@media:[\w-]+/g) ?? [];
@@ -303,7 +307,7 @@ describe("Broadsheet's content", () => {
     const fixtures = readdirSync('themes/broadsheet/components').flatMap((id) => (existsSync(`themes/broadsheet/components/${id}/fixtures.json`) ? readFileSync(`themes/broadsheet/components/${id}/fixtures.json`, 'utf8').match(/@media:[\w-]+/g) ?? [] : []));
     expect((BROADSHEET_PACK.media ?? []).map((m) => `@media:${m.id}`).sort()).toEqual([...new Set([...shop, ...home, ...prints(newsletter), ...fixtures])].sort());
     const { shopSamples: _shop, pages, ...rest } = review;
-    const elsewhere = JSON.stringify([rest, pages.filter((p) => p.key !== 'home'), newsletterRest, BROADSHEET_PACK.siteKits!.filter((k) => k.id !== 'review' && k.id !== 'newsletter'), BROADSHEET_PACK.pageLayouts, BROADSHEET_PACK.patterns, BROADSHEET_PACK.collectionLayouts]);
+    const elsewhere = JSON.stringify([rest, pages.filter((p) => !['home', 'letters', 'subscribe'].includes(p.key)), newsletterRest, BROADSHEET_PACK.siteKits!.filter((k) => k.id !== 'review' && k.id !== 'newsletter'), BROADSHEET_PACK.pageLayouts, BROADSHEET_PACK.patterns, BROADSHEET_PACK.collectionLayouts]);
     expect(elsewhere).not.toContain('@media:');
     expect(startersFor(THEME)[0]).toMatchObject({ id: 'review', kit: true });
     expect(BROADSHEET_PACK.collectionLayouts!.map((l) => [l.id, l.target])).toEqual([['article', 'entry'], ['essay', 'entry'], ['print-letter', 'entry'], ['index', 'archive'], ['prints', 'archive']]);

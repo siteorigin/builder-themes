@@ -45,18 +45,23 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
           {
             heading: 'Dear gardener, here is your job for the weekend',
             headingLevel: 'h1',
-            lead: `Every Friday I send a free, five-minute letter from a third of an acre by the sea: what grew, what failed, and what to do about it before Monday.`,
+            lead: 'A five-minute letter from a garden by the sea: what grew, what failed, and what to do about it before Monday.',
             signature: WRITER,
             // A sun print needs the sun and this garden, so it is the letter's own letterhead.
             image: { assetId: sampleRef('print-fennel'), alt: 'A sun print of a tall fennel stem gone to seed, ivory on navy' },
             imageCaption: 'Sun print: fennel, gone to seed',
             promise: 'Free, every Friday at seven',
-            promiseNote: 'In the morning, Eastern time',
             submitLabel: 'Sign up',
             ...BY_EMAIL,
             align: 'spread'
           },
-          { anchor: 'signup', width: 'default', tone: 'inverse' }
+          {
+            anchor: 'signup',
+            width: 'default',
+            tone: 'inverse',
+            // The band ends where the print does, so the fennel grows out of its edge, and the field is in the first screen.
+            overrides: { root: { base: { paddingBlock: tok('space.xl') } } }
+          }
         ),
         // The letters as a dated index, newest first: the collection keeps it current.
         b.place('blog.posts', { collection: ISSUES, heading: 'Recent letters', lead: '', count: 4, imageShape: '1/1', showCategories: false, showAuthor: false }, { variant: { layout: 'standard' } })
@@ -113,12 +118,43 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
         signupSection(b, SIGNUP_COPY, { tone: 'muted', width: 'default' })
       ]),
       kitPage({ key: 'sponsor', title: 'Sponsor', route: '/sponsor/', description: 'Sponsor an issue of {siteName}.' }, (b) => [
-        // The page opens on its rates, one clear line each.
+        // The page opens on what a sponsor buys: last Friday's letter on its own paper, with the paragraph that is theirs
+        // the one dark block in it. The sheet runs off the band's edge, as a letter runs on.
+        b.place('layout.split', {}, {
+          variant: { tone: 'inverse' },
+          overrides: { root: { base: { paddingBlockEnd: '0' } }, container: { base: { 'var:primaryShare': 5, align: 'start', width: 'fill' } }, secondary: { base: { width: 'fill', maxWidth: 'none' } } },
+          slots: {
+            primary: [
+              b.text('sponsor-label', 'p', 'Sponsor', { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.accent') } }),
+              b.text('sponsor-heading', 'h1', 'One sponsor a letter, marked as theirs', { name: 'Heading', styles: { base: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' } } }),
+              b.text('sponsor-lead', 'p', 'The dark paragraph is yours: up to 80 words near the end, after the weekend’s job. Nothing else in the letter is for sale.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26rem', customCss: 'font-style: italic' } } }),
+              b.text('sponsor-example', 'p', 'An example, with a made-up sponsor.', { name: 'Note', styles: { base: { textStyle: tok('text.small'), paddingBlockEnd: tok('space.xl') } } })
+            ],
+            secondary: [
+              b.el('letter-sheet', 'div', { name: 'The letter', styles: { base: { layout: 'stack', width: 'fill', gap: tok('space.md'), paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.xl'), paddingInline: tok('space.xl'), background: tok('color.background'), color: tok('color.text') }, phone: { paddingInline: tok('space.lg'), paddingBlockStart: tok('space.lg') } } }, [
+                b.el('letter-head', 'div', { name: 'Letter head', styles: { base: { layout: 'row', justify: 'space-between', wrap: true, gap: tok('space.sm'), paddingBlockEnd: tok('space.sm'), borderBlockEnd: tok('border.default') } } }, [
+                  b.text('letter-number', 'p', 'No. 118', { name: 'Number', styles: { textStyle: tok('text.eyebrow') } }),
+                  b.text('letter-date', 'p', 'Friday, December 4', { name: 'Date', styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } })
+                ]),
+                b.text('letter-title', 'p', 'Where the cold goes at night', { name: 'Title', styles: { textStyle: tok('text.h2') } }),
+                b.text('letter-job', 'p', 'This weekend: if a frost pocket is where you have put the fuchsias, the lemon verbena or anything else that sulks below freezing, lift them into pots and move them up the slope before the next clear night.', { name: 'Text', styles: { textStyle: tok('text.body') } }),
+                b.place('block.callout', {
+                  heading: 'This week’s sponsor: Tern Hand Tools',
+                  headingLevel: 'h2',
+                  text: 'Tern makes three trowels and a hand fork in a workshop by the harbor, and sharpens them for nothing, for as long as you own them. Send yours in January, when the ground is frozen and you will not miss it, and it comes back before the first seed tray.'
+                }, { variant: { tone: 'inverse' } }),
+                b.text('letter-next', 'p', 'Next week: the seed catalogs are in, and the three pages of each I read before anything else.', { name: 'Text', styles: { textStyle: tok('text.body') } }),
+                b.text('letter-signature', 'p', WRITER, { name: 'Signature', styles: { textStyle: tok('text.story'), customCss: 'font-style: italic; font-weight: 400' } })
+              ])
+            ]
+          }
+        }),
+        // Then the rates, one clear line each.
         b.place('pricing.menu', {
-          eyebrow: 'Sponsor',
-          heading: 'One sponsor a letter, marked as theirs',
-          headingLevel: 'h1',
-          lead: 'Your name at the top of a Friday letter and a short paragraph near the end. Prices are in US dollars.',
+          eyebrow: '',
+          heading: 'What a Friday costs',
+          headingLevel: 'h2',
+          lead: 'Prices are in US dollars.',
           items: [
             { category: 'In the letter', name: 'One Friday', price: '$250', description: 'Your name at the top and a paragraph of up to 80 words near the end, with one link.', tags: '' },
             { category: 'In the letter', name: 'A month of Fridays', price: '$900', description: 'Four or five letters in a row, with a different paragraph each week if you like.', tags: 'Book at least four weeks ahead' },
@@ -126,24 +162,6 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
           ],
           note: 'I take sponsors whose work has to do with gardens, weather or the outdoors, and turn down the rest. A sponsor’s products are never reviewed in the letter.'
         }, { variant: { layout: 'sheet' } }),
-        // What a sponsor buys, shown as a reader sees it.
-        b.place('layout.split', {}, {
-          variant: { tone: 'muted' },
-          overrides: { container: { base: { 'var:primaryShare': 5 } } },
-          slots: {
-            primary: [
-              b.text('sample-heading', 'h2', 'How it reads in the letter', { name: 'Heading', styles: { textStyle: tok('text.h2') } }),
-              b.text('sample-note', 'p', 'An example, with a made-up sponsor. It stands near the end of the letter, after the weekend’s job, and nothing else in the letter is for sale.', { name: 'Text', styles: { textStyle: tok('text.body') } })
-            ],
-            secondary: [
-              b.place('block.callout', {
-                heading: 'This week’s sponsor: Tern Hand Tools',
-                headingLevel: 'h3',
-                text: 'Tern makes three trowels and a hand fork in a workshop by the harbor, and sharpens them for nothing, for as long as you own them. Send yours in January, when the ground is frozen and you will not miss it, and it comes back before the first seed tray.'
-              }, { variant: { tone: 'inverse' } })
-            ]
-          }
-        }),
         b.place('stats.row', {
           eyebrow: '',
           heading: 'The arrangement in figures',
@@ -155,7 +173,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             { value: '4', unit: 'weeks', label: 'The notice I need to book a date', context: '' }
           ],
           note: ''
-        }, { variant: { tone: 'default' } }),
+        }, { variant: { tone: 'muted' } }),
         b.place('cta.banner', {
           heading: 'Ask about a Friday',
           lead: 'Write with the Fridays or the month you have in mind and a line about what you do. I reply within a week.',

@@ -977,8 +977,21 @@
 		line-height: var(--so-text-small-line-height);
 		text-wrap: balance;
 	}
-	/* In a narrow column a pictured sign-up fits one screen of a phone: the greeting, the picture cropped to its upper
-	 * half, then what comes and the field. The invitation and the name follow, as a letter's own words do. */
+	/* In a narrow column a pictured sign-up fits one screen of a phone: the greeting, the picture whole and from edge to
+	 * edge of the screen, then what comes and the field. The invitation and the name follow, as a letter's own words do. */
+	.so-form__figure:where(.so-form--align-spread *) {
+		position: relative;
+		max-inline-size: none;
+		margin-block: 0;
+	}
+	.so-form__caption:where(.so-form--align-spread *) {
+		position: absolute;
+		inset-block-end: 0;
+		inset-inline-end: var(--so-container-gutter);
+		max-inline-size: 9rem;
+		margin: 0;
+		text-align: end;
+	}
 	@container so-form (max-width: 57.99rem) {
 		.so-form__inner:where(.so-form--align-spread.so-form--pictured *) {
 			display: flex;
@@ -993,15 +1006,8 @@
 		}
 		.so-form__figure:where(.so-form--align-spread *) {
 			order: -2;
-			margin-block: var(--so-space-md);
-		}
-		:where(.so-form--align-spread .so-form__print) :global(.so-form__image) {
-			aspect-ratio: 2;
-			object-position: 50% 0%;
-		}
-		/* Cropped, a print fades into the ground it is printed on, so no stem ends on a cut. */
-		.so-form__print--inked:where(.so-form--align-spread *) {
-			mask-image: linear-gradient(to bottom, currentColor 78%, transparent);
+			margin-block: var(--so-space-xs) var(--so-space-md);
+			margin-inline: calc(-1 * var(--so-container-gutter));
 		}
 		.so-form__body:where(.so-form--align-spread.so-form--pictured *) {
 			order: -1;
@@ -1009,13 +1015,18 @@
 		.so-form__lead:where(.so-form--align-spread.so-form--pictured *) {
 			margin-block-start: var(--so-space-xl);
 		}
+		/* The letter's last line, in a section that keeps less space under it for the picture's sake (below). */
+		.so-form__signature:where(.so-form--align-spread.so-form--pictured *) {
+			margin-block-end: var(--so-space-xl);
+		}
 	}
-	/* Beside the heading, with a picture: the letter, from its greeting to the field, runs down the start column, and the
-	 * picture stands the height of it at the end, reaching a step past it above and below. */
+	/* Beside the heading, with a picture: the letter runs down the start column, from its greeting to the field, and the
+	 * picture stands at the end as large as the letter is tall, its foot `space.xl` below the letter: on the
+	 * section's own edge where the section keeps that much space, so a plant grows out of it. The writer signs the picture, in its end corner, as a print is signed. */
 	@container so-form (min-width: 58rem) {
 		.so-form__inner:where(.so-form--align-spread.so-form--pictured *) {
-			grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
-			grid-template-rows: auto auto auto 1fr;
+			grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+			grid-template-rows: auto auto 1fr auto;
 			align-items: start;
 			row-gap: 0;
 		}
@@ -1028,21 +1039,42 @@
 		.so-form__lead:where(.so-form--align-spread.so-form--pictured *) {
 			grid-area: 2 / 1;
 			margin-block-start: var(--so-space-md);
-		}
-		.so-form__signature:where(.so-form--align-spread.so-form--pictured *) {
-			grid-area: 3 / 1;
-			margin-block-start: var(--so-space-lg);
-			font-size: min(calc(var(--so-text-display-size) * 1.3), max(calc(45cqi / (var(--so-form-letters, 12) * 0.46)), var(--so-text-h1-size)));
+			text-wrap: pretty;
 		}
 		.so-form__body:where(.so-form--align-spread.so-form--pictured *) {
-			grid-area: 4 / 1;
-			margin-block-start: var(--so-space-2xl);
+			grid-area: 3 / 1 / span 2;
+			margin-block-start: var(--so-space-lg);
 		}
 		.so-form__figure:where(.so-form--align-spread *) {
 			grid-area: 1 / 2 / span 4;
+			align-self: stretch;
+			margin-block-end: calc(-1 * var(--so-space-xl));
+			container-type: size;
+		}
+		/* Square, and as large as its column and the letter's height allow, a step past each into the gutter and the
+		 * section's own space. */
+		.so-form__print:where(.so-form--align-spread *) {
+			position: absolute;
+			inset-block-end: 0;
+			inset-inline-end: calc(-1 * var(--so-space-lg));
+			inline-size: min(100cqi + var(--so-space-2xl) + var(--so-space-lg), 100cqb + var(--so-space-md));
+		}
+		.so-form__caption:where(.so-form--align-spread *) {
+			inset-block-end: var(--so-space-xl);
+			inset-inline-end: 0;
 			max-inline-size: none;
-			align-self: center;
-			margin-block: calc(-1 * var(--so-space-2xl));
+		}
+		.so-form__signature:where(.so-form--align-spread.so-form--pictured *) {
+			grid-area: 4 / 2;
+			justify-self: end;
+			z-index: 1;
+			margin-block: 0 var(--so-space-lg);
+			font-size: min(var(--so-text-h2-size), calc(21cqi / (var(--so-form-letters, 12) * 0.4)));
+		}
+	}
+	@container so-form (min-width: 68rem) {
+		.so-form__inner:where(.so-form--align-spread.so-form--pictured *) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
 		}
 	}
 	/* Beside its picture the promise is one line over the field. */
@@ -1080,6 +1112,13 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
+	}
+	/* On one line over the field in a narrow column too, so the field keeps its place in a phone's first screen. */
+	@container so-form (max-width: 57.99rem) {
+		.so-form__promise:where(.so-form--align-spread.so-form--pictured *) {
+			font-size: var(--so-text-h3-size);
+			line-height: var(--so-text-h3-line-height);
+		}
 	}
 	.so-form__promise:where(:has(+ form)) {
 		margin-block-end: var(--so-space-lg);

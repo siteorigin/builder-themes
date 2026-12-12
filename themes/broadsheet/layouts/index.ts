@@ -14,6 +14,7 @@
  * soft ground marks one section of another kind, and the dark ground is the footer's.
  */
 import type { PageLayout } from '@catalogue/content';
+import type { ResponsiveStyles } from '@shared/types';
 import { pageLayout, pageLink } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 
@@ -36,9 +37,9 @@ const subscribe = { primaryLink: pageLink('subscribe') };
  * it. It opens with one line, its heading (REVIEW.md D11). One that leads its page takes the Content width, so its
  * headline has room past the form's measure.
  */
-export const signupSection = (b: ContentBuilder, props: Record<string, unknown> = {}, opts: { anchor?: string; tone?: string; width?: string; spacing?: string } = {}) => {
+export const signupSection = (b: ContentBuilder, props: Record<string, unknown> = {}, opts: { anchor?: string; tone?: string; width?: string; spacing?: string; overrides?: Record<string, ResponsiveStyles> } = {}) => {
   const signup = b.place('block.signup', { endpoint: '', accessKey: '', ...props });
-  return b.place('layout.section', {}, { variant: { width: opts.width ?? 'reading', ...(opts.tone ? { tone: opts.tone } : {}), ...(opts.spacing ? { spacing: opts.spacing } : {}) }, slots: { content: [signup] }, ...(opts.anchor ? { anchor: opts.anchor } : {}) });
+  return b.place('layout.section', {}, { variant: { width: opts.width ?? 'reading', ...(opts.tone ? { tone: opts.tone } : {}), ...(opts.spacing ? { spacing: opts.spacing } : {}) }, slots: { content: [signup] }, ...(opts.overrides ? { overrides: opts.overrides } : {}), ...(opts.anchor ? { anchor: opts.anchor } : {}) });
 };
 
 export const BROADSHEET_LAYOUTS: PageLayout[] = [

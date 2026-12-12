@@ -11,6 +11,7 @@
  */
 import type { LinkValue } from '@shared/types';
 import type { SiteKit } from '@catalogue/content';
+import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
 import { signupSection } from '../layouts';
@@ -170,18 +171,45 @@ export const REVIEW_KIT: SiteKit = siteKit(
         b.place('content.steps', { eyebrow: '', actionLabel: 'Write to the editors', actionLink: pageLink('letters') })
       ]),
       kitPage({ key: 'subscribe', title: 'Subscribe', route: '/subscribe/', description: 'Subscribe to {siteName}: online, in print or as a gift.' }, (b) => [
-        // The page opens on the rates themselves.
+        // The page opens on the year itself, as it stands on a shelf: the last three covers, then the empty place the
+        // next issue takes.
+        b.place('layout.section', {}, {
+          variant: { tone: 'default' },
+          overrides: { root: { base: { paddingBlock: tok('space.xl') } } },
+          slots: {
+            content: [
+              b.el('shelf-intro', 'div', { name: 'Introduction', styles: { base: { layout: 'stack', gap: tok('space.md'), paddingBlockEnd: tok('space.lg') } } }, [
+                b.text('shelf-label', 'p', 'Subscribe', { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+                b.text('shelf-heading', 'h1', 'Every issue, and the archive behind it', { name: 'Heading', styles: { base: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' } } })
+              ]),
+              b.el('shelf', 'div', { name: 'Shelf', styles: { base: { layout: 'grid', columns: 4, gap: tok('space.md') }, phone: { columns: 2, gap: tok('space.sm') } } }, [
+                ...([
+                  ['issue-12-cover', 'The cover of Issue 12, Common ground: a grid of garden plots on ochre'],
+                  ['issue-13-cover', 'The cover of Issue 13, Departures: railway sleepers drawn on dark green'],
+                  ['issue-14-cover', 'The cover of Issue 14, Crossings: a white bridge drawn on red']
+                ] as const).map(([id, alt]) => b.image(`shelf-${id}`, sampleImage(id, alt), { name: 'Cover', styles: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover' } })),
+                b.el('shelf-next', 'div', { name: 'The next issue', styles: { base: { layout: 'stack', justify: 'space-between', gap: tok('space.sm'), aspectRatio: '4/5', paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), border: '1px solid currentColor' }, tablet: { paddingBlock: tok('space.sm'), paddingInline: tok('space.sm') }, phone: { paddingBlock: tok('space.sm'), paddingInline: tok('space.sm') } } }, [
+                  b.text('shelf-next-label', 'p', 'No. 15, Spring', { name: 'Issue', styles: { textStyle: tok('text.eyebrow') } }),
+                  b.el('shelf-next-words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xs') } } }, [
+                    b.text('shelf-next-title', 'p', 'Yours in March', { name: 'Title', styles: { base: { textStyle: tok('text.h2') }, tablet: { textStyle: tok('text.h3') }, phone: { textStyle: tok('text.h3') } } }),
+                    b.text('shelf-next-note', 'p', 'In print by 20 February', { name: 'Note', styles: { textStyle: tok('text.small') } })
+                  ])
+                ])
+              ])
+            ]
+          }
+        }),
         b.place('pricing.plans', {
-          eyebrow: 'Subscribe',
-          heading: 'Every issue, and the archive behind it',
-          headingLevel: 'h1',
+          eyebrow: '',
+          heading: 'Online, in print, or as a gift',
+          headingLevel: 'h2',
           // Each rate is taken by email to the subscriptions desk until the author connects a shop, and says so.
           plans: defaultItems('pricing.plans', 'plans', (plan, i) => ({
             ...(i === 2 ? { description: 'A year of the quarterly for someone else, starting with the issue you choose.' } : {}),
             actionLabel: ['Subscribe online by email', 'Subscribe in print by email', 'Give a year by email'][i] ?? plan.actionLabel,
             actionLink: SUBSCRIPTIONS_DESK
           }))
-        }),
+        }, { overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } } } }),
         b.place('faq.list', {
           items: defaultItems('faq.list', 'items', (item) =>
             item.question === 'When will my first issue arrive?'
@@ -193,18 +221,25 @@ export const REVIEW_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted', layout: 'beside' } })
       ]),
       kitPage({ key: 'letters', title: 'Letters', route: '/letters/', description: 'Write to the editors of {siteName}.' }, (b) => [
-        // The page opens on the letter itself: what to say and where it goes at the start, the form beside it. Not connected
-        // to any form service until the author connects it.
+        // The page is a postcard to the editors: the letter on its ruled lines, and across the rule the current issue's
+        // cover as the stamp, over who it is from. Not connected to any form service until the author connects it.
         b.place('contact.form', {
           eyebrow: 'Letters',
           heading: 'Write back to any essay',
           headingLevel: 'h1',
           lead: 'Agree, disagree or tell us what we missed. Say which essay you are answering. Letters we print carry the writer’s name and town, and may be cut for length.',
+          stamp: sampleImage('issue-14-cover', 'The cover of Issue 14, Crossings: a white bridge drawn on red'),
+          fields: [
+            { label: 'Dear editors,', name: 'letter', type: 'textarea', required: true, placeholder: '', options: [] },
+            { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '', options: [] },
+            { label: 'Town', name: 'town', type: 'text', required: false, placeholder: '', options: [] },
+            { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', options: [] }
+          ],
           submitLabel: 'Send the letter',
           privacyNotice: [{ type: 'p', spans: [{ text: 'Or email your letter to ' }, { text: 'letters@example.com', link: { type: 'email', target: 'letters@example.com' } }, { text: '. We keep your name and town only to print what you allow.' }] }],
           endpoint: '',
           accessKey: ''
-        }),
+        }, { variant: { layout: 'postcard', tone: 'muted' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } } } }),
         b.place('contact.details', {
           eyebrow: '',
           heading: 'For anything else',
@@ -212,7 +247,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
           items: defaultItems('contact.details', 'items', (item) =>
             item.label === 'Subscriptions' ? { icon: 'mail', value: 'subscriptions@example.com', link: SUBSCRIPTIONS_DESK } : {}
           )
-        }, { variant: { tone: 'muted' } })
+        })
       ]),
       // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
       kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [

@@ -72,6 +72,15 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
+		"stamp": {
+			"type": "image",
+			"label": "Stamp",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "The picture on the stamp, in the Postcard layout. With none the stamp is plain, in the brand color."
+		},
 		"fields": {
 			"type": "list",
 			"label": "Fields",
@@ -492,6 +501,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "beside",
+			"options": {
+				"beside": {
+					"label": "Beside the introduction"
+				},
+				"postcard": {
+					"label": "Postcard"
 				}
 			}
 		}
