@@ -28,6 +28,7 @@
 	"blog.featured",
 	"blog.posts",
 	"media.gallery",
+	"media.sequence",
 	"media.carousel",
 	"media.video",
 	"media.audio",

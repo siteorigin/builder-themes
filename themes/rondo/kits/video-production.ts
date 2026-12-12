@@ -3,13 +3,13 @@
  * and film in it is fictional demonstration material.
  *
  * Route plan
- *   /                     Home (static)      a still edge to edge, selected projects, three kinds of film in tabs, brief action
+ *   /                     Home (static)      a still edge to edge, the four films cut together by runtime, three kinds of film in tabs, brief action
  *   /reel/                Film stills (static) frames from the films, what their pages hold, captions and transcripts
  *   /projects/            Projects (collection archive, in the menu)
  *   /projects/<slug>/     a film's page (collection entry layout `video-production-project`)
  *   /services/            Services (static)  three services in three proportions, five gates, delivery formats, the cost, questions
  *   /team/                Team (static)      the three roles, how a project is crewed
- *   /contact/             Contact (static)   production brief (no uploads) as a ruled sheet, the email above it
+ *   /contact/             Contact (static)   production brief opening on one moment, with a route for existing footage
  *
  * Header: Projects, Film stills, Services, Team, and the action "Send a production brief" (Contact). The header and footer
  * give their links explicitly so the archive sits first (the Builder otherwise lists pages, then collections).
@@ -19,12 +19,24 @@
  * when its `watch` field holds a link, which the seed leaves empty.
  */
 import type { SiteKit } from '@catalogue/content';
-import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { type ContentBuilder, collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
 
-const PROJECTS = '@collection:projects';
 const NO_LINK = { type: 'none', target: '' } as const;
 const EMAIL = { type: 'email', target: 'hello@example.com' } as const;
+
+/** Fills a Sequence with the collection's films, newest first: the runtime as its time, then the title, words, still and link. */
+const programme = (id: string, b: ContentBuilder) => {
+  Object.assign(b.nodes[id], {
+    listSources: {
+      frames: {
+        query: { collectionId: 'projects', limit: 4, sort: [{ field: 'publishedAt', direction: 'desc' }] },
+        fields: { time: 'field.runtime', title: 'title', caption: 'excerpt', image: 'featuredImage', link: 'entryLink' }
+      }
+    }
+  });
+  return id;
+};
 
 /** A table in the form the project stores it: columns by ID, each row's cells under them. */
 const table = (columns: string[], rows: string[][]) => {
@@ -94,21 +106,11 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             },
             { variant: { frame: 'full' }, overrides: { content: { base: { 'var:headingShare': 8 } } } }
           ),
-          b.place('blog.posts', {
-            eyebrow: 'Selected projects',
-            heading: 'Four films, four kinds of brief',
-            lead: 'A ferry documentary, a pottery’s brand film, a market-stall spot and a self-initiated night study. Each page gives the synopsis, our role and the credits.',
-            collection: PROJECTS,
-            count: 4,
-            columns: '2',
-            imageShape: '16/9',
-            showExcerpt: true,
-            showDate: false,
-            showAuthor: false,
-            showCategories: true,
-            showReadMore: true,
-            readMoreLabel: 'Project details'
-          }, { variant: { layout: 'grid' } }),
+          // The programme: the newest films cut edge to edge, each beside how long it runs. The rows are the collection's own.
+          programme(
+            b.place('media.sequence', { eyebrow: '', heading: 'Four films in 37 minutes', lead: '' }),
+            b
+          ),
           b.place('tabs.showcase', {
             eyebrow: 'What we make',
             heading: 'Three ways in',
@@ -140,7 +142,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
                 image: sampleImage('fc-tidewater-still')
               }
             ]
-          }, { variant: { tone: 'muted' } }),
+          }),
           b.place('cta.banner', {
             eyebrow: 'Production brief',
             heading: 'What is the film for?',
@@ -172,7 +174,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
               { image: sampleImage('fc-ferry'), caption: 'The Last Ferry: a deckhand at first light', action: 'image', link: NO_LINK },
               { image: sampleImage('fc-ferry-still'), caption: 'The Last Ferry: wet benches and one thermos', action: 'image', link: NO_LINK },
               { image: sampleImage('fc-kiln-still'), caption: 'Kiln Season: a shelf waiting for the glaze', action: 'image', link: NO_LINK },
-              { image: sampleImage('fc-kiln'), caption: 'Kiln Season: the last of the heat', action: 'image', link: NO_LINK },
+              { image: sampleImage('fc-braze'), caption: 'Kiln Season: the last of the heat', action: 'image', link: NO_LINK },
               { image: sampleImage('fc-tidewater'), caption: 'Tidewater Co-op: the scales, before the stall opens', action: 'image', link: NO_LINK },
               { image: sampleImage('fc-tidewater-still'), caption: 'Tidewater Co-op: the harbour wall', action: 'image', link: NO_LINK },
               { image: sampleImage('fc-nightshift-still'), caption: 'Night Shift: flour, and the second batch', action: 'image', link: NO_LINK }
@@ -224,7 +226,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
                 eyebrow: 'Commercial and brand films',
                 title: 'One idea, held for thirty seconds',
                 text: 'A treatment before anything is booked, a fixed quote for the shoot days, and a cut built for a venue screen, a landing page or the seconds before a feature.',
-                image: sampleImage('fc-kiln'),
+                image: sampleImage('fc-braze'),
                 side: 'start',
                 linkLabel: 'Brief a brand film',
                 link: pageLink('contact')
@@ -413,20 +415,24 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
         ]
       ),
       kitPage(
-        { key: 'contact', title: 'Contact', route: '/contact/', description: 'Send {siteName} a production brief: the kind of film, who it is for and what it should do. No uploads; we reply within three working days.' },
+        { key: 'contact', title: 'Contact', route: '/contact/', description: 'Tell {siteName} about one moment we could film, or send a link to existing footage. Kofi replies within three working days.' },
         (b) => [
-          // Not connected to a form service until the owner connects one. No uploads: references go in as links.
           b.place(
             'contact.form',
             {
               eyebrow: 'Production brief',
-              heading: 'What is the film for?',
+              heading: 'What could we film you doing?',
               headingLevel: 'h1',
-              lead: 'Fill this in like a call sheet. Where you do not know yet, write “not decided”: it helps more than a guess.',
+              lead: '',
+              image: sampleImage('fc-braze'),
               fields: [
-                { label: 'Your name', name: 'name', type: 'text', required: true },
-                { label: 'Email', name: 'email', type: 'email', required: true },
-                { label: 'Organisation (optional)', name: 'organisation', type: 'text' },
+                {
+                  label: 'Describe one moment',
+                  name: 'moment',
+                  type: 'textarea',
+                  required: true,
+                  placeholder: 'I braze the last joint on a frame.'
+                },
                 {
                   label: 'Kind of film',
                   name: 'film-type',
@@ -434,31 +440,33 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
                   required: true,
                   options: options('Commercial or brand film', 'Documentary or interview', 'Cut-downs or social edits', 'Not sure yet')
                 },
-                { label: 'Who is the film for?', name: 'audience', type: 'text', required: true, hint: 'Customers, staff, funders, a festival. One line is enough.' },
+                { label: 'Who is the film for?', name: 'audience', type: 'text', required: true },
+                { label: 'Where would we film? (optional)', name: 'location', type: 'text' },
+                { label: 'When must it be finished? (optional)', name: 'finish', type: 'text' },
                 {
-                  label: 'What should it do, and what exists already?',
+                  label: 'What should the film do, and what exists already?',
                   name: 'scope',
                   type: 'textarea',
                   required: true,
-                  hint: 'What the film should do, how long it might be, and any footage or references. Paste links; please do not attach files.'
+                  hint: 'Include a rough length if you know it. Send references as links, never attachments.'
                 },
-                { label: 'Where would it be shot? (optional)', name: 'location', type: 'text', hint: 'A town, a region or “we do not know yet”.' },
-                { label: 'When does it need to be finished? (optional)', name: 'finish', type: 'text', hint: 'A date, a month, or “not decided”.' }
+                { label: 'Organisation (optional)', name: 'organisation', type: 'text' },
+                { label: 'Your name', name: 'name', type: 'text', required: true },
+                { label: 'Email', name: 'email', type: 'email', required: true }
               ],
               endpoint: '',
               accessKey: '',
-              directHeading: 'Rather write?',
+              directHeading: 'Already have footage?',
               details: [
-                { label: 'Email', value: 'hello@example.com', link: EMAIL },
-                { label: 'References', value: 'Send links to footage or references, never attachments', link: { type: 'none', target: '' } },
-                { label: 'Shoots', value: 'On location, in the region and beyond; travel and permits are quoted per brief', link: { type: 'none', target: '' } }
+                { label: '', value: 'hello@example.com', link: EMAIL },
+                { label: '', value: 'Email a link and tell us where to start watching.', link: NO_LINK }
               ],
               actionNote: 'Kofi reads every brief and replies within three working days.',
               submitLabel: 'Send the brief',
               successMessage: 'Thank you. Your brief has reached the studio, and Kofi will reply within three working days.',
               errorMessage: 'We could not confirm that the brief arrived. Try again in a moment, or email the same details.'
             },
-            { variant: { layout: 'sheet' }, overrides: { heading: { base: { textStyle: tok('text.display') } } } }
+            { variant: { layout: 'brief' }, overrides: { heading: { base: { textStyle: tok('text.display') } } } }
           )
         ]
       )
@@ -499,8 +507,9 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
               titleField: 'caption',
               default: [],
               fields: {
-                image: { type: 'image', label: 'Image', default: { assetId: null, alt: '' } },
-                caption: { type: 'string', label: 'Caption', default: '' }
+                time: { type: 'string', label: 'Time in the film', default: '' },
+                caption: { type: 'string', label: 'What is heard', default: '' },
+                image: { type: 'image', label: 'Image', default: { assetId: null, alt: '' } }
               }
             }
           },
@@ -518,7 +527,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             publishedAt: '2026-09-18',
             draft: false,
             authors: [{ credit: 'Ines Duarte' }],
-            excerpt: 'A winter on an estuary’s last passenger crossing, told from the deck: one deckhand, one thermos, the regulars.',
+            excerpt: 'A winter on an estuary’s last passenger crossing, told from the deck.',
             featuredImage: sampleRef('fc-ferry'),
             values: {
               client: 'Harbourline Ferries (fictional)',
@@ -529,8 +538,10 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
               synopsis: 'The 06:40 crossing carries the same handful of passengers every weekday. Over one winter we rode it every morning and let the deck, not an interviewer, set the pace.',
               credits: credits('**Director:** Ines Duarte', '**Producer:** Kofi Mensah', '**Director of photography:** Lena Voss', '**Edit and sound mix:** Ines Duarte'),
               stills: [
-                { image: sampleImage('fc-ferry-still'), caption: 'Wet passenger benches and a thermos in the first light.' },
-                { image: sampleImage('fc-set'), caption: 'Ashore between crossings: the camera and reflector set up in a lane above the harbour.' }
+                { time: '0:20', caption: 'Boots on wet steel. No voices.', image: sampleImage('fc-ferry-ramp') },
+                { time: '6:05', caption: 'The rope creaks. The engine drops a note.', image: sampleImage('fc-ferry-rope') },
+                { time: '11:40', caption: 'A heater, ticking.', image: sampleImage('fc-ferry-still') },
+                { time: '22:10', caption: 'Water, and nothing else.', image: sampleImage('fc-ferry-wake') }
               ]
             },
             body: [
@@ -549,7 +560,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             publishedAt: '2026-08-05',
             draft: false,
             authors: [{ credit: 'Ines Duarte' }],
-            excerpt: 'A brand film for a family pottery, shot over a single firing: hands, heat and the pause before the lid comes off.',
+            excerpt: 'One firing at a family pottery, and the wait before the lid comes off.',
             featuredImage: sampleRef('fc-kiln'),
             values: {
               client: 'Cinderhill Pottery (fictional)',
@@ -559,7 +570,12 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
               deliverables: '16:9 master; 9:16 and 1:1 cut-downs; silent versions for the market-stall screen',
               synopsis: 'One firing, one day, no voice-over. The film follows a bowl from the shelf to the kiln and back out, and lets the glow and the waiting do the talking.',
               credits: credits('**Director and edit:** Ines Duarte', '**Producer:** Kofi Mensah', '**Director of photography:** Lena Voss'),
-              stills: [{ image: sampleImage('fc-kiln-still'), caption: 'Unglazed bowls on the workshop shelves, waiting for the firing.' }]
+              stills: [
+                { time: '0:08', caption: 'A radio, two rooms away.', image: sampleImage('fc-kiln-still') },
+                { time: '0:52', caption: 'Breathing. The kiln hums.', image: sampleImage('fc-kiln-wait') },
+                { time: '1:47', caption: 'The lid grates. One line of speech.', image: sampleImage('fc-kiln-lid') },
+                { time: '2:41', caption: 'The glaze pings as it cools.', image: sampleImage('fc-kiln-cool') }
+              ]
             },
             body: [
               'Kiln Season is a demonstration brand film. Cinderhill Pottery and its people are fictional.',
@@ -578,17 +594,21 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             publishedAt: '2026-06-24',
             draft: false,
             authors: [{ credit: 'Kofi Mensah' }],
-            excerpt: '30- and 15-second spots for a harbour co-operative’s market stall, shot at sunrise for a stall screen and a local cinema.',
+            excerpt: 'Two spots for a market stall and a local cinema, shot in one sunrise.',
             featuredImage: sampleRef('fc-tidewater'),
             values: {
               client: 'Tidewater Fish Co-op (fictional)',
               year: '2026',
-              runtime: '30 s and 15 s',
+              runtime: '30 s, 15 s',
               studioRole: 'Direction, production, camera and edit',
               deliverables: '16:9 spots with captions; 9:16 versions',
               synopsis: 'A harbour market at first light: ice, crates and the first customers of the day. Two spots, one shoot, built so the shorter one stands alone.',
               credits: credits('**Director:** Ines Duarte', '**Producer:** Kofi Mensah', '**Director of photography:** Lena Voss', '**Music:** library track, licensed for the stall and the cinema'),
-              stills: [{ image: sampleImage('fc-tidewater-still'), caption: 'Blue crates stacked on the harbour wall.' }]
+              stills: [
+                { time: '0:02', caption: 'Crates down, hard.', image: sampleImage('fc-tidewater-still') },
+                { time: '0:09', caption: 'Ice.', image: sampleImage('fc-tidewater-ice') },
+                { time: '0:24', caption: 'Paper, a fold, a nod.', image: sampleImage('fc-tidewater-wrap') }
+              ]
             },
             body: [
               'Tidewater Co-op is a demonstration commercial. The co-operative and everyone in it are fictional.',
@@ -606,7 +626,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
             publishedAt: '2026-04-10',
             draft: false,
             authors: [{ credit: 'Lena Voss' }],
-            excerpt: 'A bakery at three in the morning, one baker and no talking: a self-initiated observational study in flour dust and window light.',
+            excerpt: 'A bakery at three in the morning. One baker, no talking.',
             featuredImage: sampleRef('fc-nightshift'),
             values: {
               client: 'Self-initiated',
@@ -616,7 +636,12 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
               deliverables: '16:9 master with captions',
               synopsis: 'From the first light in the bakery window to the first bread on the shelf, with nobody speaking and every sound left in.',
               credits: credits('**Director:** Ines Duarte', '**Producer:** Kofi Mensah', '**Director of photography:** Lena Voss', '**Sound:** recorded on location by the crew'),
-              stills: [{ image: sampleImage('fc-nightshift-still'), caption: 'Flour dust in the light over a steel bench.' }]
+              stills: [
+                { time: '0:00', caption: 'Rain.', image: sampleImage('fc-nightshift-street') },
+                { time: '2:30', caption: 'The oven fan. It never stops.', image: sampleImage('fc-nightshift-still') },
+                { time: '4:15', caption: 'Dough on steel, four turns.', image: sampleImage('fc-nightshift-hands') },
+                { time: '8:20', caption: 'A bolt, a door, the first bus.', image: sampleImage('fc-nightshift-door') }
+              ]
             },
             body: [
               'Night Shift is a demonstration film made by the studio for itself. The bakery and the baker are fictional.',

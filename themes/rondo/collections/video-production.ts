@@ -3,8 +3,8 @@
  *
  * `video-production-project`: the page of one film. Every film has the same structure whether or not it can be played
  * here: a still from edge to edge, the title's ground climbing into it, the facts of the job in a ruled column beside
- * the synopsis on the solid field, the credits in a rail beside the write-up, the stills, an enquiry row, and the next film
- * as the closing link with the previous one after it.
+ * the synopsis on the solid field, the film in order as stills cut edge to edge, the credits in a rail beside the write-up,
+ * an enquiry row, and the next film as the closing link with the previous one after it.
  * The "Watch the film" action and the transcript link exist only when the entry's `watch` and `transcript` fields are
  * filled; with neither, the still and the written case carry the page.
  *
@@ -51,7 +51,7 @@ export const VIDEO_PRODUCTION_PROJECT_LAYOUT: CollectionLayout = collectionLayou
     id: 'video-production-project',
     name: 'Project: film',
     description:
-      'A film’s page: a still from edge to edge with the title climbing into it, the facts of the job beside the synopsis on a solid field, a watch action only when there is a link, the credits beside the write-up, the stills, an enquiry row and the next and previous film.',
+      'A film’s page: a still from edge to edge with the title climbing into it, the facts of the job beside the synopsis on a solid field, a watch action only when there is a link, the stills in order with their times, the credits beside the write-up, an enquiry row and the next and previous film.',
     tags: ['project', 'film', 'video', 'case study', 'credits', 'poster', 'production'],
     target: 'entry',
     kind: 'structured'
@@ -151,18 +151,15 @@ export const VIDEO_PRODUCTION_PROJECT_LAYOUT: CollectionLayout = collectionLayou
       ])
     ]);
 
-    // The stills: the entry's gallery, each still whole as it was framed, nothing at all for a film without any.
-    const stills = b.place(
-      'media.gallery',
-      { eyebrow: 'Stills', heading: 'From the film', images: { $entry: 'field.stills' } },
-      { id: 'stills', name: 'Stills', variant: { tone: 'muted', shape: 'natural' } }
-    );
+    // The film as it runs: its stills in order, each beside what is heard there and when, cut edge to edge. Nothing at
+    // all for a film without any.
+    const stills = b.place('media.sequence', { eyebrow: '', heading: '', frames: { $entry: 'field.stills' } }, { id: 'stills', name: 'The film in order', variant: { emphasis: 'text' } });
     (b.nodes[stills] as { when?: unknown }).when = present('field.stills');
 
     const enquire = enquiryRow(b, 'What is yours about?', 'Send a production brief', pageLink('contact'), 'line');
     const more = entryNav(b, 'Next film', 'Previous film', { label: 'All projects', link: collectionLink('projects') }, 'band');
 
-    return [b.el('article', 'article', { name: 'Film' }, [poster, opening, watch, story, stills, enquire, more])];
+    return [b.el('article', 'article', { name: 'Film' }, [poster, opening, watch, stills, story, enquire, more])];
   }
 );
 

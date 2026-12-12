@@ -10,7 +10,7 @@
  *   /work/<slug>/   Project detail: the collection's entry layout `freelance-designer-case`
  *   /services/      Services (static page: three services, what each delivers and what moves its fee, questions)
  *   /about/         About (static page: full biography, profile facts, working style)
- *   /contact/       Contact (static page: the designer's stationery, then the enquiry as a letter)
+ *   /contact/       Contact (static page: the designer's stationery, then the enquiry as a job ticket)
  *
  * Navigation (header and footer are filled by the Builder): the pages in order, Home, Services, About, Contact, then
  * the collections marked `inMenu`, so Selected work comes last. Home has the header's wordmark as well.
@@ -274,40 +274,40 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
         // The designer's own stationery, then the enquiry written on it.
         b.place('intro.page', {
           eyebrow: 'Contact',
-          heading: 'Write me a letter.',
-          lead: 'I read everything myself, usually over the first coffee, and I write back within three working days.',
+          heading: 'Open a job.',
+          lead: 'Every project here starts as a ticket in an envelope on my desk. Fill one in and it joins the pile.',
           image: sampleImage('ar-letter')
         }, { variant: { tone: 'brand', layout: 'side' }, overrides: { heading: { base: { textStyle: tok('text.display') } } } }),
-        // The fields are the letter's own lines, from the greeting to the signature. Not connected to any form service
-        // until the owner connects one.
+        // The enquiry is the ticket a designer pins to a job's envelope. Not connected to any form service until the owner
+        // connects one.
         b.place('contact.form', {
           eyebrow: '',
-          heading: 'Dear Alex,',
+          heading: 'Job ticket',
           lead: '',
           fields: [
-            { label: 'I am making', name: 'project', type: 'textarea', required: true, placeholder: '', hint: 'What it is, who will hold it, and what you need from a designer.' },
-            { label: 'It has to exist by (optional)', name: 'timeframe', type: 'text', required: false, placeholder: '', hint: 'A date, a season, or no fixed date.' },
-            { label: 'Write back to (your email)', name: 'email', type: 'email', required: true, placeholder: '' },
-            { label: 'Yours, (your name)', name: 'name', type: 'text', required: true, placeholder: '' }
+            { label: 'The job', name: 'project', type: 'textarea', required: true, placeholder: '', hint: 'What it is, who will hold it, and what you need from a designer.' },
+            { label: 'Kind of work', name: 'kind', type: 'checkboxes', required: false, options: ['Identity', 'Book or magazine', 'Packaging', 'Screens'].map((label, i) => ({ id: `kind-${i + 1}`, label, value: label })) },
+            { label: 'Wanted by (optional)', name: 'timeframe', type: 'text', required: false, placeholder: '' },
+            { label: 'Ticket opened by', name: 'name', type: 'text', required: true, placeholder: '' },
+            { label: 'Reply to (email)', name: 'email', type: 'email', required: true, placeholder: '' }
           ],
           endpoint: '',
           accessKey: '',
           directHeading: '',
           details: [],
-          actionNote: '',
-          submitLabel: 'Send my letter',
-          successMessage: 'Thank you. I read every letter myself and will reply within three working days.',
-          errorMessage: 'I could not confirm that your letter arrived. Please try again, or email me.'
-        }, { variant: { layout: 'sheet' }, overrides: {
+          actionNote: 'I read every ticket myself, and reply within three working days.',
+          submitLabel: 'Send the ticket',
+          successMessage: 'Thank you. Your ticket is on my desk, and I will reply within three working days.',
+          errorMessage: 'I could not confirm that your ticket arrived. Please try again, or email me.'
+        }, { variant: { layout: 'ticket' }, overrides: {
           heading: { base: { textStyle: tok('text.display') } },
-          label: { base: { textStyle: tok('text.h3') } },
           field: { base: { textStyle: tok('text.lead') } }
         } }),
         b.place(
           'cta.banner',
           {
             eyebrow: '',
-            heading: 'Or use your own paper',
+            heading: 'Or just write',
             lead: 'An email does just as well. I work remotely, and meet in person by arrangement.',
             primaryLabel: 'hello@example.com',
             primaryLink: EMAIL,

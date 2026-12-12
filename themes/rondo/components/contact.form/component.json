@@ -71,6 +71,16 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
+		"image": {
+			"type": "image",
+			"label": "Brief image",
+			"description": "Shown in the Brief layout. Start the form with a long text field to step the answer over the picture.",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media"
+		},
 		"fields": {
 			"type": "list",
 			"label": "Fields",
@@ -411,7 +421,8 @@
 		"directHeading",
 		"details.label",
 		"details.value",
-		"actionNote"
+		"actionNote",
+		"image"
 	],
 	"parts": {
 		"root": {
@@ -456,6 +467,14 @@
 					]
 				}
 			}
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Brief image",
+			"styleControls": [
+				"objectFit",
+				"objectPosition"
+			]
 		},
 		"body": {
 			"nodeId": "body",
@@ -617,6 +636,12 @@
 				},
 				"panel": {
 					"label": "Form on a panel"
+				},
+				"brief": {
+					"label": "Leading question beside a picture"
+				},
+				"ticket": {
+					"label": "Job ticket with a stub"
 				}
 			}
 		}
