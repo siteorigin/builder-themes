@@ -669,6 +669,12 @@
 		font-weight: var(--so-text-body-weight);
 	}
 
+	/* Moved to from below, a field or the first answer of a question stops far enough under the site header to keep its
+	   label in view. */
+	.so-form__control,
+	.so-form__toggle {
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
+	}
 	.so-form__control {
 		display: block;
 		width: 100%;
