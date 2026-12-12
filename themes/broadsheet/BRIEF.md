@@ -72,7 +72,9 @@ grey column with nothing to look at; a news portal's clutter of boxes, tickers a
   covers, never full-bleed behind text. The only sample pictures that ship are drawn ones: the sample shop's product pictures (typographic covers
   of a made-up quarterly, a gift card and a tote, in the theme's faces; REVIEW.md D59) and the current issue's cover
   on the Review kit's Home (D60), and the three covers alone in the gallery's first review case, the one the showcase
-  shows (D62). Every other component reads complete with its picture empty. On the published site an optional picture left empty closes and its headline and standfirst reflow;
+  shows (D62), and the Newsletter kit's four sun prints: plants, leaves and a trowel as ivory silhouettes on navy. Where
+  a picture is "printed" (`block.signup`, `hero.split`) it takes the look's own dark ground and ink, so a print has no
+  edge on a dark band and follows every look; in a list it stays a square of blue paper. Every other component reads complete with its picture empty. On the published site an optional picture left empty closes and its headline and standfirst reflow;
   in the editor it shows as a quiet grey-paper frame with a caption-style label, so the author has something to fill.
 - **Voice:** like a good editor: plain, specific, a little dry. Headline: "Long reads, short weeks". Button:
   "Subscribe for $6 a month" (the price in the label when there is one).
@@ -234,12 +236,12 @@ strength of its column rules (`border.column`); Ink only also rules between sect
 
 Each kit ships in a look of its own, shared with no other kit, and opens on a first screen of its own composition, its
 loudest mark made of type: the Review on the lead story beside the issue's title and a red initial up to six lines deep, the
-Newsletter on a navy letter ("Dear gardener") signed at its foot, the field on its own opposite, the Institute on a statement over one rent at
+Newsletter on a navy letter ("Dear gardener") signed at its foot, the field under it and a sun print of fennel opposite (the field takes that side with no picture), the Institute on a statement over one rent at
 poster size and its bar figure. Inside, a page opens on its own business instead of a title band:
 
 - Review: About is a spread (title beside the editor's letter), Issues the issue numbers as giant numerals, Subscribe the
   rates, Letters the form.
-- Newsletter: About a navy head over the letter and the garden's facts, Sponsor a ruled rate sheet with a sample of the
+- Newsletter: About a navy head with its own print over the letter and the garden's facts, Sponsor a ruled rate sheet with a sample of the
   paragraph sold, Questions the questions beside their title.
 - Institute: People a ruled directory, Data the tables with their sources in the margin and the newest year large,
   Contact its desks.

@@ -125,6 +125,12 @@
 				"alt": "Volunteers laying willow along a riverbank at low water"
 			},
 			"group": "Media"
+		},
+		"printed": {
+			"type": "boolean",
+			"label": "Print the picture in the site’s colors",
+			"default": false,
+			"description": "The picture’s darks take the site’s dark ground and its lights the ink on it, as a one-color print. On the dark tone a print on a dark ground has no edge."
 		}
 	},
 	"copyFields": [

@@ -22,6 +22,7 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: 'Volunteers laying willow along a riverbank at low water' },
+		printed = false,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -37,7 +38,11 @@
 </script>
 
 {#snippet picture()}
-	<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+	{#if printed && has(image)}
+		<div class="hero__print"><SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} /></div>
+	{:else}
+		<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+	{/if}
 {/snippet}
 
 <section
@@ -245,6 +250,42 @@
 			aspect-ratio: 1;
 		}
 		:where(.hero--layout-media-start .hero__container) :global(.hero__media) {
+			grid-column: 1 / var(--hero-line);
+		}
+	}
+
+	/* Printed: the picture takes the site's own two inks, its darks the dark ground and its lights the ink on it. The
+	 * print stands where the picture does, and the picture fills it. */
+	.hero__print {
+		grid-area: media;
+		position: relative;
+		isolation: isolate;
+		min-width: 0;
+		margin-block-start: var(--so-space-2xl);
+		background-color: var(--so-color-on-inverse);
+	}
+	.hero__print::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background-color: var(--so-color-inverse);
+		mix-blend-mode: screen;
+		pointer-events: none;
+	}
+	:where(.hero__print) :global(.hero__media) {
+		display: block;
+		margin-block-start: 0;
+		filter: grayscale(1) contrast(1.5);
+		mix-blend-mode: multiply;
+	}
+	@media (min-width: 1024px) {
+		.hero__print {
+			grid-row: 1;
+			grid-column: var(--hero-line) / -1;
+			align-self: center;
+			margin-block-start: 0;
+		}
+		:where(.hero--layout-media-start) .hero__print {
 			grid-column: 1 / var(--hero-line);
 		}
 	}

@@ -49,6 +49,7 @@
 	 * Once a service has taken a message, a siteorigin:form-submitted event on the document tells the site's analytics,
 	 * with the form's name (formName, which also names a Netlify form) and never an answer.
 	 */
+	import SoImage from '../runtime/Image.svelte';
 	import { tick } from 'svelte';
 	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
@@ -77,6 +78,9 @@
 		redirect = null,
 		align = 'start',
 		signature = '',
+		image = { src: null, alt: '' },
+		imageCaption = '',
+		printed = true,
 		promise = '',
 		promiseNote = '',
 		alternativeLabel = '',
@@ -86,6 +90,7 @@
 		so_editing,
 		so_o = undefined,
 		so_id = undefined,
+		so_eager = false,
 		so_appear = undefined,
 		so_stagger = undefined,
 		class: className = ''
@@ -135,7 +140,8 @@
 	const unchoosable = $derived((fields ?? []).some((field) => ['choice', 'select', 'checkboxes'].includes(field?.type) && !choicesOf(field).length));
 	const ready = $derived(connected && !ambiguous && !unchoosable);
 	const noChoices = (field) => ['choice', 'select', 'checkboxes'].includes(field?.type) && !choicesOf(field).length;
-	const intro = $derived(has(heading) || has(lead));
+	const pictured = $derived(has(image));
+	const intro = $derived(has(heading) || has(lead) || pictured);
 
 	// Short answers (a name, an email address, a phone number) pair up side by side on a wide form. In a run of an odd
 	// number of them the first takes the whole row, so no field is left alone in half of one.
@@ -518,7 +524,7 @@
 	</button>
 {/snippet}
 
-<div class={['so-form', `so-form--tone-${variant_tone}`, align === 'center' && 'so-form--align-center', align === 'spread' && 'so-form--align-spread', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div class={['so-form', `so-form--tone-${variant_tone}`, align === 'center' && 'so-form--align-center', align === 'spread' && 'so-form--align-spread', pictured && 'so-form--pictured', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', so_o?.inner]}>
 		{#if intro}
 			<div class={['so-form__intro', so_o?.intro]}>
@@ -531,6 +537,12 @@
 					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
 					{:else}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
 					{/if}
+				{/if}
+				{#if pictured}
+					<figure class="so-form__figure">
+						<div class={['so-form__print', printed && 'so-form__print--inked']}><SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" class={['so-form__image', so_o?.image]} /></div>
+						{#if has(imageCaption)}<figcaption data-so-text={so_text?.('imageCaption')} class={['so-form__caption', so_o?.imageCaption]}>{imageCaption}</figcaption>{/if}
+					</figure>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 				{#if has(signature)}<p data-so-text={so_text?.('signature')} class={['so-form__signature', so_o?.signature]} style:--so-form-letters={Math.max(6, String(signature).length)}>{signature}</p>{/if}
@@ -920,6 +932,93 @@
 		.so-form__body:where(.so-form--align-spread *) {
 			max-inline-size: var(--so-container-reading);
 		}
+	}
+	/* A picture that goes with the letter. Printed, it takes the site's own two inks: its darks the dark ground and its
+	 * lights the ink on it, so a sun print or any other picture belongs to the page it stands on, and on the dark ground
+	 * its own ground is the section's. */
+	.so-form__figure {
+		min-inline-size: 0;
+		/* Over the letter it stays small enough that the greeting and the invitation are seen together. */
+		max-inline-size: 26rem;
+		margin: 0;
+		margin-block: var(--so-space-lg);
+	}
+	.so-form__print {
+		position: relative;
+		overflow: hidden;
+	}
+	:where(.so-form__print) :global(.so-form__image) {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		aspect-ratio: 1;
+		object-fit: cover;
+	}
+	.so-form__print--inked {
+		isolation: isolate;
+		background-color: var(--so-color-on-inverse);
+	}
+	:where(.so-form__print--inked) :global(.so-form__image) {
+		filter: grayscale(1) contrast(1.5);
+		mix-blend-mode: multiply;
+	}
+	.so-form__print--inked::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background-color: var(--so-color-inverse);
+		mix-blend-mode: screen;
+		pointer-events: none;
+	}
+	.so-form__caption {
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		text-wrap: balance;
+	}
+	/* Beside the heading, with a picture: the letter, from its greeting to the field, runs down the start column, and the
+	 * picture stands the height of it at the end, reaching a step past it above and below. */
+	@container so-form (min-width: 58rem) {
+		.so-form__inner:where(.so-form--align-spread.so-form--pictured *) {
+			grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+			grid-template-rows: auto auto auto 1fr;
+			align-items: start;
+			row-gap: 0;
+		}
+		.so-form__intro:where(.so-form--align-spread.so-form--pictured *) {
+			display: contents;
+		}
+		.so-form__heading:where(.so-form--align-spread.so-form--pictured *) {
+			grid-area: 1 / 1;
+		}
+		.so-form__lead:where(.so-form--align-spread.so-form--pictured *) {
+			grid-area: 2 / 1;
+			margin-block-start: var(--so-space-md);
+		}
+		.so-form__signature:where(.so-form--align-spread.so-form--pictured *) {
+			grid-area: 3 / 1;
+			margin-block-start: var(--so-space-lg);
+			font-size: min(calc(var(--so-text-display-size) * 1.3), max(calc(45cqi / (var(--so-form-letters, 12) * 0.46)), var(--so-text-h1-size)));
+		}
+		.so-form__body:where(.so-form--align-spread.so-form--pictured *) {
+			grid-area: 4 / 1;
+			margin-block-start: var(--so-space-2xl);
+		}
+		.so-form__figure:where(.so-form--align-spread *) {
+			grid-area: 1 / 2 / span 4;
+			max-inline-size: none;
+			align-self: center;
+			margin-block: calc(-1 * var(--so-space-2xl));
+		}
+	}
+	/* Beside its picture the promise is one line over the field. */
+	.so-form__promise:where(.so-form--pictured *) {
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+	}
+	.so-form__promise-note:where(.so-form--pictured *) {
+		margin-block: var(--so-space-2xs) var(--so-space-md);
 	}
 	.so-form__body {
 		min-width: 0;

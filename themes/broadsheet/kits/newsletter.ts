@@ -1,19 +1,23 @@
 /**
  * The Newsletter kit: a weekly email letter by one writer about gardening and the weather (Fieldnotes in the theme's
- * brief). Home's lead is the sign-up (its title, standfirst and field one opening), then the letters as a dated index,
+ * brief). Home's lead is the sign-up (its title, standfirst and field one opening) beside a sun print from the writer's
+ * garden, the picture that can only be this letter's; a letter can have one of its own.
+ * Then come the letters as a dated index,
  * which the Archive collection keeps current, so nobody pastes a letter onto Home each week (REVIEW.md D11). About,
  * Sponsor and Questions round it off. Every sign-up form waits for the author to connect a mailing service.
  */
 import type { LinkValue } from '@shared/types';
 import type { SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
-import { collectionLink, kitPage, pageLink, siteKit } from '@catalogue/content-dsl';
+import { collectionLink, kitPage, pageLink, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { signupSection } from '../layouts';
 
 const ISSUES = '@collection:issues';
 /** The sign-up form at the top of Home, which the header's button and other pages' notices go to. */
 const SIGNUP: LinkValue = { ...pageLink('home'), anchor: 'signup' };
 const WRITER = 'Ada Whitlock';
+/** A sun print is square, on every screen. */
+const PRINT = { media: { base: { aspectRatio: '1/1' } } };
 const NO_LINK: LinkValue = { type: 'none', target: '' };
 /** What works until a mailing service is connected. */
 const BY_EMAIL = { alternativeLabel: 'Or write to letters@example.com', alternativeLink: { type: 'email', target: 'letters@example.com' } };
@@ -43,6 +47,9 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             headingLevel: 'h1',
             lead: `Every Friday I send a free, five-minute letter from a third of an acre by the sea: what grew, what failed, and what to do about it before Monday.`,
             signature: WRITER,
+            // A sun print needs the sun and this garden, so it is the letter's own letterhead.
+            image: { assetId: sampleRef('print-fennel'), alt: 'A sun print of a tall fennel stem gone to seed, ivory on navy' },
+            imageCaption: 'Sun print: fennel, gone to seed',
             promise: 'Every Friday at seven',
             promiseNote: 'In the morning, Eastern time',
             submitLabel: 'Sign up',
@@ -52,15 +59,17 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
           { anchor: 'signup', width: 'default', tone: 'inverse' }
         ),
         // The letters as a dated index, newest first: the collection keeps it current.
-        b.place('blog.posts', { collection: ISSUES, heading: 'Recent letters', lead: '', count: 4, showCategories: false, showAuthor: false }, { variant: { layout: 'standard' } })
+        b.place('blog.posts', { collection: ISSUES, heading: 'Recent letters', lead: '', count: 4, imageShape: '1/1', showCategories: false, showAuthor: false }, { variant: { layout: 'standard' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Who writes {siteName}, and from where.' }, (b) => [
         // Home's navy again, as the head of a letter: the title on it, then the letter itself beside the garden's facts.
-        b.place('intro.page', {
+        b.place('hero.split', {
           eyebrow: 'About',
           heading: 'One garden, one writer, every Friday',
-          lead: 'A letter about what grows, what does not and what the weather had to do with it.'
-        }, { variant: { tone: 'inverse' } }),
+          lead: 'A letter about what grows, what does not and what the weather had to do with it.',
+          image: { assetId: sampleRef('print-tools'), alt: 'A sun print of a worn trowel, string, a snapped plant label and a sprig of rosemary, ivory on navy' },
+          printed: true
+        }, { variant: { tone: 'inverse' }, overrides: PRINT }),
         b.place('layout.split', {}, {
           overrides: { container: { base: { 'var:primaryShare': 7 } } },
           slots: {
@@ -69,6 +78,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
                 'I garden a third of an acre on a hill that faces the sea wind, on clay that is wet for half the year and baked hard for the rest. I have kept a weather notebook here every morning for eleven years.',
                 'The letter began as notes to a neighbor who had just moved in and asked what would grow. It turned out that a lot of people wanted to know what would grow, and why it had not.',
                 'I write about my own garden and nobody else’s. When I am wrong about something, the next letter says so.',
+                'Most weeks I lay something from the garden on blue paper and leave it in the sun, and the print goes at the top of the letter. When there has been no sun, there is no print.',
                 'There is no shop and no course, and there never will be. The letter is free. Most weeks it carries a short paragraph from a sponsor, marked as theirs, and that pays for the mailing service.'
               ], { name: 'Letter', styles: { textStyle: tok('text.lead') } }),
               b.text('signature', 'p', WRITER, { name: 'Signature', styles: { textStyle: tok('text.story'), paddingBlockStart: tok('space.md') } })
@@ -173,7 +183,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
       // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
       kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [
         b.place('site.search', { eyebrow: '', heading: 'Search the letters', headingLevel: 'h1', lead: 'Every letter in the archive. Search by a plant, a month or a line you remember.', placeholder: 'A plant, a month or a line' }),
-        b.place('blog.posts', { collection: ISSUES, heading: 'The last three letters', lead: '', count: 3, showCategories: false, showAuthor: false }, { variant: { layout: 'standard', tone: 'muted' } })
+        b.place('blog.posts', { collection: ISSUES, heading: 'The last three letters', lead: '', count: 3, imageShape: '1/1', showCategories: false, showAuthor: false }, { variant: { layout: 'standard', tone: 'muted' } })
       ])
     ],
     collections: [
@@ -189,12 +199,14 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             tags: { label: 'Tags', terms: { frost: { label: 'Frost' }, rain: { label: 'Rain' }, soil: { label: 'Soil' }, bulbs: { label: 'Bulbs' }, leaves: { label: 'Leaves' } } }
           }
         },
-        entryLayout: 'article',
-        archiveLayout: 'index',
+        // Layouts of the letter's own: its print at the head of each letter, and beside its date in the archive.
+        entryLayout: 'print-letter',
+        archiveLayout: 'prints',
         inMenu: true,
         entries: [
           {
             title: 'No. 118: Where the cold goes at night',
+            featuredImage: sampleRef('print-tools'),
             terms: { categories: ['winter'], tags: ['frost'] },
             publishedAt: '2026-12-04',
             draft: false,
@@ -208,11 +220,13 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
               '## What to do this weekend',
               'If a frost pocket is where you have put the fuchsias, the lemon verbena or anything else that sulks below freezing, lift them into pots and move them up the slope, or under the eaves of the house, before the next clear night.',
               'And if you are planning a hedge, think about where it stops. A hedge across the bottom of a slope makes a dam for cold air. Leave a gap at the lowest point and the cold will drain through it and away.',
+              'This week’s print is what came out of my coat pocket on Tuesday, and it is all you need for this weekend’s job. The rosemary is for the kitchen.',
               'Next week: the seed catalogs are in, and the three pages of each I read before anything else.'
             ].join('\n\n')
           },
           {
             title: 'No. 117: Leave the leaves',
+            featuredImage: sampleRef('print-leaves'),
             terms: { categories: ['autumn'], tags: ['leaves', 'soil'] },
             publishedAt: '2026-11-27',
             draft: false,
@@ -222,6 +236,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
               'For years I raked every leaf off the borders by the middle of November and felt good about it. Then I stopped, one wet autumn when I had no time, and the borders did better the next spring than they ever had.',
               'Leaves left on the soil break down over the winter into exactly what the soil needs. The worms pull them under. The blackbirds turn them over looking for what lives beneath, and by March most of them have gone.',
               'The one place I still clear them is the lawn: left there, they smother the grass and leave yellow patches.',
+              'This week’s print is five of them, picked up on the way to the compost. The holes were there already.',
               'This weekend: rake the lawn, and tip the leaves onto the borders instead of into a bag.'
             ].join('\n\n')
           },
@@ -235,11 +250,13 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             body: [
               'The rain gauge has been emptied every morning for three weeks, and the notebook says this is the wettest November in the eleven years I have kept it.',
               'On clay, the worst thing you can do now is walk on the beds. Wet clay squashes flat and stays flat, and the air that roots need is squeezed out of it until spring.',
+              'There is no print this week. It takes twenty minutes of sun to make one, and there were not twenty minutes.',
               'This weekend: lay a plank across any bed you must work on, and spread your weight. Everything else can wait for a dry week.'
             ].join('\n\n')
           },
           {
             title: 'No. 115: Planting garlic by the soil, not the calendar',
+            featuredImage: sampleRef('print-garlic'),
             terms: { categories: ['autumn'], tags: ['bulbs', 'soil'] },
             publishedAt: '2026-11-13',
             draft: false,
@@ -247,7 +264,8 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             excerpt: 'The packet says October. The soil says when it is ready. How to tell, and why it matters more than the date.',
             body: [
               'Garlic wants a cold spell to split into cloves, and it wants to have rooted before the ground freezes. Between those two is a window that moves a little every year.',
-              'The test is simple: push a finger into the soil to the second knuckle. If it comes out cool and only damp, plant. If it comes out wet and sticky, wait a week.'
+              'The test is simple: push a finger into the soil to the second knuckle. If it comes out cool and only damp, plant. If it comes out wet and sticky, wait a week.',
+              'I made my first sun print for the letter this week, with last summer’s last bulb, roots and all, on blue paper on the kitchen step.'
             ].join('\n\n')
           },
           {

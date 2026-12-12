@@ -73,6 +73,26 @@
 			"description": "A name signed under the words, large and in italic: the writer of a personal newsletter. Beside the heading, it stands across the foot of the heading’s column.",
 			"group": "Text"
 		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"imageCaption": {
+			"type": "string",
+			"label": "Picture caption",
+			"default": "",
+			"group": "Text"
+		},
+		"printed": {
+			"type": "boolean",
+			"label": "Print the picture in the site’s colors",
+			"default": true,
+			"description": "The picture’s darks take the site’s dark ground and its lights the ink on it, as a one-color print. Off shows the picture in its own colors."
+		},
 		"promise": {
 			"type": "string",
 			"label": "Promise over the field",
@@ -392,6 +412,22 @@
 		"signature": {
 			"nodeId": "signature",
 			"label": "Signature",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition"
+			]
+		},
+		"imageCaption": {
+			"nodeId": "image-caption",
+			"label": "Picture caption",
 			"styleControls": [
 				"textStyle",
 				"color"

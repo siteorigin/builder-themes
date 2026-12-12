@@ -109,12 +109,30 @@ export const ESSAY_LAYOUT = collectionLayout(
   }
 );
 
-export const INDEX_LAYOUT = collectionLayout(
+export const PRINT_LETTER_LAYOUT = collectionLayout(
   {
-    id: 'index',
-    name: 'Index',
-    description: 'The entries as a newspaper index: a dateline column, then each entry’s department, headline, standfirst and byline on the reading measure, rows parted by space.',
-    tags: ['blog', 'archive', 'index', 'contents', 'list'],
+    id: 'print-letter',
+    name: 'Letter with a print',
+    description: 'The entry’s date, title and standfirst on the dark ground beside its picture, then the text on the reading measure with the byline over it. With no picture the title runs across the page.',
+    tags: ['newsletter', 'letter', 'post', 'picture', 'journal'],
+    target: 'entry',
+    kind: 'editorial'
+  },
+  (b) => {
+    const head = b.place(
+      'hero.split',
+      { eyebrow: { $entry: 'publishedAt' }, heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, image: { $entry: 'featuredImage' }, printed: true },
+      { variant: { tone: 'inverse' }, overrides: { media: { base: { aspectRatio: '1/1' } } } }
+    );
+    // On its own ground the head is a band, so the text under it keeps a section's room (D3).
+    const body = b.place('content.text', { eyebrow: { $entry: 'author' }, heading: '', body: { $entry: 'body' } }, { overrides: { root: { base: { paddingBlockStart: tok('space.section') } } } });
+    return [b.el('article', 'article', { name: 'Letter' }, [head, body, close(b)])];
+  }
+);
+
+const indexLayout = (card: { id: string; name: string; description: string; tags: string[] }, pictured: boolean) => collectionLayout(
+  {
+    ...card,
     target: 'archive',
     kind: 'editorial'
   },
@@ -129,19 +147,23 @@ export const INDEX_LAYOUT = collectionLayout(
     // label every row repeats (D32) and plain words as there, the standfirst in the reading face, and the writer's name under it in plain small
     // type in the headline's ink. Nothing in the row is red.
     const department = b.text('categories', 'p', { $item: 'categories' }, { name: 'Department', when: { $item: 'categories' }, styles: { ...label, color: tok('color.muted') } });
-    const byline = b.text('author', 'p', { $item: 'author' }, { name: 'Byline', when: { $item: 'author' }, styles: { textStyle: tok('text.small') } });
+    // The entry's own picture under its date, square, as wide as the date column; nothing for an entry without one.
+    const print = pictured
+      ? b.image('print', { $item: 'featuredImage' }, { name: 'Picture', when: { $item: 'featuredImage' }, styles: { width: 'fill', maxWidth: '12rem', aspectRatio: '1/1', objectFit: 'cover' } })
+      : undefined;
+    const byline = pictured ? '' : b.text('author', 'p', { $item: 'author' }, { name: 'Byline', when: { $item: 'author' }, styles: { textStyle: tok('text.small') } });
     const words = b.el('words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xs'), maxWidth: '40rem', minWidth: '0' } } }, [
       department,
       b.el('headline', 'div', { name: 'Headline', styles: { base: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } } }, [
         b.link('title', { $item: 'entryLink' }, { $item: 'title' }, 'plain', { name: 'Title', styles: { customCss: headlineTarget } })
       ]),
       b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Standfirst', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body') } }),
-      byline
+      ...(pictured ? [] : [byline])
     ]);
     // A dateline column at the start from tablet up, as wide as blog.posts gives its dates, so the longest month's date
     // keeps one line; on a phone the date sits over the headline.
     const row = b.el('entry', 'article', { name: 'Entry', styles: { base: { layout: 'grid', gridTemplate: '12rem minmax(0, 1fr)', columnGap: tok('space.xl'), rowGap: tok('space.xs'), align: 'start' }, phone: { layout: 'stack', gap: tok('space.xs') } } }, [
-      date,
+      pictured ? b.el('margin', 'div', { name: 'Picture and date', styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [date, print!]) : date,
       words
     ]);
     // The dateline column and the measure together stand in the middle of the page, as a Home's index does; the
@@ -152,4 +174,25 @@ export const INDEX_LAYOUT = collectionLayout(
     // The archive's heading over it already ends with a section's gap, so the rows start straight under that.
     return [b.el('index', 'section', { name: 'Index', styles: { base: { ...PAGE, paddingBlockEnd: tok('space.section') } } }, [column])];
   }
+);
+
+export const INDEX_LAYOUT = indexLayout(
+  {
+    id: 'index',
+    name: 'Index',
+    description: 'The entries as a newspaper index: a dateline column, then each entry’s department, headline, standfirst and byline on the reading measure, rows parted by space.',
+    tags: ['blog', 'archive', 'index', 'contents', 'list']
+  },
+  false
+);
+
+/** The Index with each entry's own picture under its date: a margin of prints beside the list. */
+export const PRINTS_LAYOUT = indexLayout(
+  {
+    id: 'prints',
+    name: 'Index with pictures',
+    description: 'The newspaper index with each entry’s picture, square, under its date in the start column, for a publication by one writer: no byline. An entry without a picture keeps its date there.',
+    tags: ['newsletter', 'archive', 'index', 'pictures', 'list']
+  },
+  true
 );

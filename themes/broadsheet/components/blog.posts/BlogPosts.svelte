@@ -257,6 +257,12 @@
 	:where(.posts--shape-1-1 .posts__card) :global(.posts__image) {
 		aspect-ratio: 1/1;
 	}
+	/* A square in the index stays a small plate on a phone, over its date. */
+	@media (max-width: 599.98px) {
+		.posts__media:where(.posts--layout-standard.posts--shape-1-1 *) {
+			max-width: 12rem;
+		}
+	}
 	:where(.posts--shape-3-4 .posts__card) :global(.posts__image) {
 		aspect-ratio: 3/4;
 	}
@@ -479,8 +485,18 @@
 			grid-template-columns: var(--posts-date-track) minmax(0, 1fr);
 			gap: 0 var(--so-space-lg);
 		}
-		.posts__card:where(.posts--layout-standard *):where(.posts__card--pictured) {
-			grid-template-columns: var(--posts-date-track) minmax(0, var(--so-container-reading)) minmax(0, 14rem);
+		/* One picture gives every row its track, so the entries without one keep the same measure; the words sit together
+		 * at the top of a taller picture. */
+		.posts__card:where(.posts--layout-standard .posts__list:has(.posts__card--pictured) *) {
+			grid-template-columns: var(--posts-date-track) minmax(0, var(--so-container-reading)) minmax(0, min(14rem, 18vw));
+			grid-template-rows: repeat(4, auto) 1fr;
+		}
+		/* A square is taller than a landscape for its width, so it takes less of the row. */
+		.posts__card:where(.posts--layout-standard.posts--shape-1-1 .posts__list:has(.posts__card--pictured) *) {
+			grid-template-columns: var(--posts-date-track) minmax(0, var(--so-container-reading)) minmax(0, min(11rem, 18vw));
+		}
+		.posts__list:where(.posts--layout-standard.posts--shape-1-1 *):where(:has(.posts__card--pictured)) {
+			max-width: calc(var(--posts-date-track) + 2 * var(--so-space-lg) + var(--so-container-reading) + 11rem);
 		}
 		:where(.posts--layout-standard, .posts--layout-text) .posts__body {
 			display: contents;

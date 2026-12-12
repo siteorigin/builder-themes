@@ -504,6 +504,11 @@ ${ALL_PANELS()}
 ${SAME_TONE} { padding-block-start: var(--so-space-join, 0); scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
 /* An archive's heading on its own, over the Index layout's rows, stands on their start edge. */
 .so-archive .so-archive__inner > .so-archive__header:only-child { inline-size: 100%; max-inline-size: calc(52rem + var(--so-space-xl)); margin-inline: auto; }
+/* Wherever a finger can tap, an index row follows its headline, as blog.posts' entries do: its picture and text too. */
+@media (any-pointer: coarse) {
+  .so-archive + section article { position: relative; }
+  .so-archive + section article .so-plain-link::after { content: ''; position: absolute; inset: 0; }
+}
 /* An article is one story, so no rule parts its headline from its own text. */
 article > .so-section + .so-section { border-block-start: 0; padding-block-start: 0; }
 `;
