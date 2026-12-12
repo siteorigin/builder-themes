@@ -100,9 +100,8 @@ each. A `note` doesn't stop it: pass it on to the user.
 
 ## 2. The full checks, on that commit
 
-A release is a stabilization point, so the whole suite runs, not a selection: what CI's `Check` runs, and what the
-Sopack workflow's test-key build runs, which catches a static-HTML baseline out of date or a release that does not build
-the same bytes twice before anything is signed. First, what the release will build:
+A release is a stabilization point, so the whole suite runs, not a selection: what CI's `Check` runs. First, what the
+release will build:
 
 ```bash
 ids=$(npx tsx --tsconfig tsconfig.json scripts/published-themes.ts --unreleased | tail -n 1)   # e.g. ["octavo","cruet"]
@@ -123,30 +122,14 @@ sx verify                   # npm run typecheck and npm run build:fast
 Keep `.tmp/release/` logs out of a shell glob: in zsh `rm -f dir/*` on an empty folder stops the whole command line.
 If `$HOME/.claude/skills/work/scripts/heavy.sh` exists, a local type check runs through it.
 
-**The test-key build** is the Sopack workflow's own run on the release commit, which builds every published theme
-twice, signed with the test key, one theme a job, all at once: never a local `npm run sopack`, which builds them one
-after another. Every push to `develop` starts one (`push` event); if the commit's run was cancelled or there is none,
-start one by hand (a dispatch without `production` runs the same test-key build):
+**No separate test-key build.** The release run builds each theme it releases twice from empty caches, in a job of
+its own, and signs nothing unless both builds are the same bytes and the static-HTML attestations are the reviewed
+baseline (step 4): that is the reproducibility check, at release time, and the Sopack workflow runs on nothing else
+(never on a pull request or a push). A failure there costs only the run's time: nothing is signed or published.
+`gh workflow run sopack.yml --ref develop`, without `production`, runs the same build with the test key by hand, for
+a theme that needs looking at before a release.
 
-```bash
-commit=$(cat .tmp/release/commit)
-run=$(gh run list -R siteorigin/builder-themes --workflow sopack.yml --commit "$commit" --limit 10 \
-  --json databaseId,event,conclusion --jq '[.[] | select(.event == "push" and .conclusion != "cancelled")][0].databaseId // empty')
-# None (or it was cancelled): start one, and take the dispatch it made on the commit, as step 3 finds its run.
-[ -n "$run" ] || gh workflow run sopack.yml -R siteorigin/builder-themes --ref develop
-bash .claude/skills/release/scripts/wait-run.sh "$run"      # in the background, with an exit file; 3 means wait again
-```
-
-Only a `push` run, or the dispatch started here, is this check: a dispatch with `production` ticked on the same
-commit is a release run. The jobs that must pass are
-the ones named `Sopack (test key, <id>)` for each ID in `$ids`; a failure in another theme's job is reported too (it
-would fail that theme's next release), but stops this release only if it is in `$ids`.
-
-Any failure stops the release. Report the failing tests or theme by name, with the lines that say why
-(`gh run view <run> --log-failed`). A static-HTML baseline change in particular is a reviewed change: the job's log
-prints the rows, and accepting them is a pull request of its own, never part of a release. A thumbnail that differs
-between the two builds ("two builds of the same commit are not the same archive") is a real fault in the theme or the
-preview drawer, never retried until it passes.
+Any failure stops the release. Report the failing tests or theme by name, with the lines that say why.
 
 `/release --check` stops here, with the preflight and the checks' results.
 
@@ -183,7 +166,10 @@ It polls until someone has to act, and its last line and exit code say which:
 - **3, still running.** Run the wait again. Each theme's `release-build` job takes about 5 to 15 minutes, and they run side by side, so
   the slowest theme sets the pace; signing takes a minute or two after the last one.
 - **1, failed.** Read why: `gh run view <run-id> -R siteorigin/builder-themes --log-failed | tail -120`. Report the job,
-  the step and the lines that say why. "trusts no key" means the pinned Builder does not trust the environment's key ID
+  the step and the lines that say why. A static-HTML baseline change is a reviewed change: the log prints the rows, and
+  accepting them is a pull request of its own, never part of a release. A thumbnail that differs between the two builds
+  ("two builds of the same commit are not the same archive") is a real fault in the theme or the preview drawer, never
+  retried until it passes. "trusts no key" means the pinned Builder does not trust the environment's key ID
   (preflight should have caught it: say what changed). "Only develop is signed" means the run was not on develop. A
   rejected deployment means a reviewer refused it: report that, and stop.
 - **0, success.** Go on.

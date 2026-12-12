@@ -5,8 +5,9 @@ name: Sopack
 # twice from empty caches, and failed unless the two archives are the same bytes, each installed back under its own ID
 # through the pinned Builder's installed-theme path, which takes a release with code of its own only when it is signed.
 #
-# Pull requests and pushes are signed with this repository's public test key, which no released Builder trusts: their
-# output says `"publishable": false` and is never published. The `release-key` job signs with SiteOrigin's release key,
+# It runs at release time only, never on a pull request or a push: pull request CI is ci.yml's `Check`. A manual
+# dispatch without `production` builds every published theme signed with this repository's public test key, which no
+# released Builder trusts: its output says `"publishable": false` and is never published. The `release-key` job signs with SiteOrigin's release key,
 # which lives only in the `theme-release` environment, under the ID its SOPACK_RELEASE_KEY_ID variable names. That
 # environment, not this file, is what guards the key: it allows `develop` alone (siteorigin/builder#4978), since any
 # branch's copy of this file could name it. It has no required reviewer, so a release signs as soon as its build passes:
@@ -20,9 +21,6 @@ name: Sopack
 # builds only the published themes whose version the live catalogue does not list yet: a version is published once, so
 # a theme the catalogue already has at its version is not built again (scripts/published-themes.ts --unreleased).
 on:
-  pull_request:
-  push:
-    branches: [develop]
   workflow_dispatch:
     inputs:
       production:
@@ -33,11 +31,10 @@ on:
 permissions:
   contents: read
 
-# A new push to a pull request cancels the run on its previous head; a run on develop always finishes, and a release-key
-# run is queued apart from them.
+# A test-key run and a release-key run are queued apart; neither cancels another.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}-${{ inputs.production && 'release-key' || 'test-key' }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  cancel-in-progress: false
 
 jobs:
   # The published themes' IDs, for the jobs that build each one's release apart: `ids` every one of them (the test
