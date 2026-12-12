@@ -146,7 +146,7 @@ export const ENGINEERING_COLLECTION_LAYOUTS: CollectionLayout[] = [
     strong: true,
     tag: 'field.format',
     summary: 'field.specSummary',
-    cue: 'Open the document →',
+    cue: 'View document details →',
     close: QUOTE_CLOSE
   })
 ];

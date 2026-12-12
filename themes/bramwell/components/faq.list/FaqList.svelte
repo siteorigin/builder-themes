@@ -181,9 +181,11 @@
 	/* A plus drawn from two bars; opened, the upright bar lies down and it reads as a minus. */
 	.faq__toggle-icon {
 		position: relative;
-		align-self: center;
+		/* Level with the question's first line, however many it runs to. */
+		align-self: start;
 		width: 0.875rem;
 		height: 0.875rem;
+		margin-block-start: calc((1lh - 0.875rem) / 2);
 		margin-inline-start: var(--so-space-md);
 	}
 	.faq__toggle-icon::before,

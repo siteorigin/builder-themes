@@ -287,6 +287,13 @@
 		margin: var(--so-space-xl) calc(-1 * var(--so-container-gutter)) calc(-1 * var(--so-space-xl));
 		object-fit: cover;
 	}
+	/* On a phone a picture beside the words is taller, held towards its top, where a person's face is. */
+	@media (max-width: 599.98px) {
+		.intro__figure:where(.intro--layout-split .intro__figure) {
+			aspect-ratio: 3 / 2;
+			object-position: 50% 15%;
+		}
+	}
 	:where(.intro__figure) :global(.intro__media) {
 		position: absolute;
 		inset: 0;

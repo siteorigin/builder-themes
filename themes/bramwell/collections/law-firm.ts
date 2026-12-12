@@ -141,6 +141,7 @@ export function articleEntryLayout(o: {
         { label: 'Reading time', field: 'readingTime' }
       ]
     },
+    shortFacts: true,
     picture: true,
     note: o.note,
     related: { eyebrow: o.related.eyebrow, heading: o.related.heading, fields: { title: 'title', tag: 'categories', description: 'excerpt', link: 'entryLink' }, direction: 'desc' },

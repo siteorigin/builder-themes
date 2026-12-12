@@ -1783,13 +1783,13 @@
 	.so-form__field:where(.so-form--layout-sheet .so-form__field:focus-within) {
 		background: color-mix(in srgb, currentColor 8%, transparent);
 	}
-	/* The cell is the control's edge, so inside it the control is only its words. */
+	/* Inside its cell the place to write is a tint on a solid line. */
 	.so-form__control:where(.so-form--layout-sheet .so-form__control:not([type='file'], [aria-invalid='true'])) {
-		padding-inline: 0;
+		padding-inline: var(--so-space-xs);
 		border-color: transparent;
-		border-block-end: 1px dashed color-mix(in srgb, var(--so-form-ink) 45%, transparent);
+		border-block-end: 1px solid color-mix(in srgb, var(--so-form-ink) 60%, transparent);
 		border-radius: 0;
-		background: transparent;
+		background: color-mix(in srgb, var(--so-form-ink) 8%, transparent);
 		font-size: var(--so-text-lead-size);
 	}
 	.so-form__control:where(.so-form--layout-sheet .so-form__control:focus-visible) {

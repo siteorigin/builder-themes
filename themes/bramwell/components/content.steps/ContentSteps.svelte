@@ -317,7 +317,14 @@
 		:where(.steps__inner) :global(.steps__action) {
 			margin-block-start: calc(var(--so-space-lg) - var(--so-space-2xl));
 		}
-	}	/* Where no step has an outcome or a time, the title and its description stand side by side on the index's columns. */
+	}
+	/* Across the whole page the outcome stands at the middle, next to the step it belongs to, rather than at the far edge. */
+	@media (min-width: 1024px) {
+		.steps__step:where(.steps--layout-stacked .steps__step--meta) {
+			grid-template-columns: 2.75rem minmax(0, 7fr) minmax(0, 5fr);
+		}
+	}
+	/* Where no step has an outcome or a time, the title and its description stand side by side on the index's columns. */
 	@media (min-width: 1024px) {
 		:where(.steps__list:not(:has(.steps__step--meta))) > .steps__step {
 			grid-template-columns: 2.75rem minmax(0, 1fr) minmax(0, 1.35fr);
@@ -397,6 +404,12 @@
 			grid-template-columns: repeat(auto-fit, minmax(min(100%, max(11rem, 18%)), 1fr));
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-xl);
+		}
+		/* Four on a tablet are two and two, never three and a last one alone. */
+		@media (max-width: 1023.98px) {
+			:where(.steps--layout-across) .steps__list:where(:has(> :nth-child(4):last-child)) {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
 		}
 		/* Along a row every title, text and outcome starts on one line. */
 		:where(.steps--layout-across) .steps__step,

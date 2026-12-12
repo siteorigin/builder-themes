@@ -64,7 +64,7 @@
 			</div>
 		{/if}
 		{#if has(people)}
-			<ul class={['team__grid', people.length <= 4 && 'team__grid--few', people.length <= 2 && 'team__grid--pair', plain && 'team__grid--plain', plain && people.length % 3 === 0 && 'team__grid--threes', so_o?.grid]} style:--team-cols={across} style:--team-cols-wide={acrossWide}>
+			<ul class={['team__grid', people.length <= 4 && 'team__grid--few', people.length <= 2 && (!plain || variant_layout === 'default') && 'team__grid--pair', plain && 'team__grid--plain', plain && people.length % 3 === 0 && 'team__grid--threes', so_o?.grid]} style:--team-cols={across} style:--team-cols-wide={acrossWide}>
 				{#each people as person (person.id)}
 					<li class={['team__member', has(person.link) && 'team__member--linked', so_o?.card, so_oi?.[person.id]?.card]}>
 						{#if has(person.portrait)}
@@ -495,6 +495,12 @@
 		.team__grid:where(.team--layout-wide .team__grid:not(.team__grid--plain)) {
 			grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15rem, 22%)), 1fr));
 		}
+		/* Three stand three across on a tablet too, never two and one. */
+		@media (min-width: 720px) {
+			.team__grid:where(.team--layout-wide .team__grid:not(.team__grid--plain):has(> :nth-child(3):last-child)) {
+				grid-template-columns: repeat(3, minmax(0, 1fr));
+			}
+		}
 		/* Two people share the page: each picture fills its half. */
 		.team__member:where(.team--layout-wide .team__grid--pair:not(.team__grid--plain) .team__member) {
 			display: flex;
@@ -509,7 +515,7 @@
 		}
 	}
 	/* ---- One person to a row: a large picture and the words beside it, from side to side ---- */
-	.team__grid:where(.team--layout-rows .team__grid) {
+	.team__grid:where(.team--layout-rows .team__grid:not(.team__grid--plain)) {
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-xl);
 	}
@@ -598,6 +604,7 @@
 	@media (min-width: 1024px) {
 		.team__inner:where(.team--layout-wide .team__inner, .team--layout-rows .team__inner) {
 			display: flex;
+			align-items: stretch;
 		}
 		.team__intro:where(:is(.team--layout-wide, .team--layout-rows) .team__intro:has(.team__lead)) {
 			display: grid;

@@ -214,6 +214,42 @@
 			min-width: min(8em, 34vw);
 		}
 	}
+	/* On a phone a table of exactly three columns is read whole rather than scrolled: each row's name across the page,
+	   with its two answers side by side under it, so nothing is pinned and nothing needs a scroll shadow. */
+	@media (max-width: 639.98px) {
+		/* design-lint-allow selector-weight: outweighs the runtime Table's own row */
+		.data-table__body:where(:has(:global(.data-table__row-head)):has(:global(.data-table__column-head:nth-child(3):last-child))) :global(.so-table__table tr) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-md);
+			padding-block: var(--so-space-sm);
+			border-block-end: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+		}
+		/* design-lint-allow selector-weight: the column names hang over the first row on the table's own rule */
+		.data-table__body:where(:has(:global(.data-table__row-head)):has(:global(.data-table__column-head:nth-child(3):last-child))) :global(.so-table__table thead tr) {
+			padding-block-start: 0;
+			border-block-end-color: currentColor;
+		}
+		/* design-lint-allow selector-weight: outweighs the runtime Table's cells: the pinned column, the least widths, the padding and the rules */
+		.data-table__body:where(:has(:global(.data-table__row-head)):has(:global(.data-table__column-head:nth-child(3):last-child))) :global(.so-table__table .so-table__cell) {
+			position: relative;
+			width: auto;
+			min-width: 0;
+			max-width: none;
+			padding: var(--so-space-2xs) 0;
+			border: 0;
+		}
+		/* design-lint-allow selector-weight: the row's name, across both answers */
+		.data-table__body:where(:has(:global(.data-table__row-head)):has(:global(.data-table__column-head:nth-child(3):last-child))) :global(.so-table__table .so-table__cell:first-child) {
+			grid-column: 1 / -1;
+		}
+		/* design-lint-allow selector-weight: the scroll shadows of a table that no longer scrolls */
+		.data-table__body:where(:has(:global(.data-table__row-head)):has(:global(.data-table__column-head:nth-child(3):last-child))) :global(.so-table__scroll::before),
+		.data-table__body:where(:has(:global(.data-table__row-head)):has(:global(.data-table__column-head:nth-child(3):last-child))) :global(.so-table__scroll::after),
+		.data-table__body:where(:has(:global(.data-table__row-head)):has(:global(.data-table__column-head:nth-child(3):last-child))) :global(.so-table__cell.so-table__cell::after) {
+			content: none;
+		}
+	}
 	/* design-lint-allow selector-weight: inside its scrolling region a word is never split across lines; a column too narrow for it grows and the table scrolls */
 	.data-table__body :global(:is(.data-table__cell, .data-table__column-head, .data-table__row-head)) {
 		overflow-wrap: normal;

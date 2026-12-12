@@ -309,7 +309,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             items: RESOURCES.map((r) => ({ pageLink: collectionLink('resources'), title: r.title, description: r.specSummary, group: '', meta: r.format }))
           }
         );
-        connect(b, resources, 'resources', 'items', { pageLink: 'entryLink', title: 'title', description: 'specSummary', meta: 'field.format' });
+        connect(b, resources, 'resources', 'items', { pageLink: 'entryLink', title: 'title', description: 'field.specSummary', meta: 'field.format' });
 
         return [
           b.place('hero.split', {

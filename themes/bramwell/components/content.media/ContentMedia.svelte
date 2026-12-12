@@ -267,12 +267,6 @@
 			grid-row: 2;
 		}
 	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		.media__frame {
-			max-width: 40rem;
-		}
-	}
-
 	/* From desktop the picture takes its share of twelve of the site's columns, rounded once to whole columns, first
 	   unless the layout puts it last; the copy starts on the line after it (or ends on the line before it). */
 	@media (min-width: 1024px) {
@@ -322,6 +316,10 @@
 		:where(.media__content:only-child) .media__heading {
 			grid-row: 2 / -1;
 			grid-column: 1 / var(--media-rail);
+		}
+		/* With no eyebrow over it the heading starts on the text's own first line. */
+		:where(.media__content:only-child) .media__heading:where(:first-child) {
+			grid-row: 1 / -1;
 		}
 		/* The text is the rich-text helper's own element, which the scoped rule above never reaches. */
 		:where(.media__content:only-child) :global(.media__body) {

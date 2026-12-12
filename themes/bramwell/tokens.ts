@@ -38,7 +38,7 @@ export const BRAMWELL_TOKENS: TokenDef[] = [
     id: 'color.button-secondary-edge',
     label: 'Secondary button edge',
     group: 'color',
-    value: 'color-mix(in srgb, currentColor 52%, transparent)',
+    value: 'color-mix(in srgb, currentColor 56%, transparent)',
     description: "The edge of every secondary button. A softer shade of the button's text until it is given a color."
   },
 

@@ -100,8 +100,8 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             afterLabel: 'How it runs now',
             facts: [
               { label: 'Prices', value: 'A sheet for every estimator', after: 'One shared price sheet' },
-              { label: 'Sign-off', value: 'Every quote waits for the owner', after: 'The owner sees the exceptions' },
-              { label: 'Follow-up', value: 'Whoever remembers', after: 'A name against every quote' }
+              { label: 'Sign-off', value: 'Most quotes wait for the owner', after: 'The owner sees the exceptions' },
+              { label: 'Enquiries', value: 'Retyped in three places', after: 'One place, a name on each' }
             ]
           },
           { variant: { tone: 'inverse', panel: 'compare', layout: 'foot' } }

@@ -416,7 +416,7 @@
 		}
 		:where(.posts--layout-standard, .posts--layout-text) :where(.posts__card--meta) .posts__body {
 			display: grid;
-			grid-template-columns: 8rem minmax(0, 1fr);
+			grid-template-columns: 10rem minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
 			row-gap: var(--so-space-xs);
 			align-items: start;

@@ -159,6 +159,8 @@ const INTRO_GROUND = { background: tok('color.intro'), color: tok('color.on-intr
 const FIELD_GROUND = { background: tok('color.field'), color: tok('color.on-field') };
 /** From the content column out to the window's edge. */
 const BLEED = 'max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2))';
+/** Five of the page's twelve columns, as a width of its own: a portrait that is missing then leaves no column behind it. */
+const FIVE = 'calc((min(100vw - 2 * var(--so-container-gutter), var(--so-container-content)) + var(--so-grid-gutter)) * 5 / 12 - var(--so-grid-gutter))';
 /** The actions on a strong ground: the ground's own ink as the fill of the first, and as the words and edge of the rest. */
 function inFieldInk(b: B, ids: string[], ground: 'field' | 'intro' = 'field'): string[] {
   for (const id of ids) {
@@ -390,18 +392,22 @@ function header(b: B, o: EntryOptions): string {
   if (opening === 'portrait') {
     const [role, ...rest] = o.rail.facts ?? [];
     return b.el('header', 'header', { name: 'Opening', styles: { ...pad, desktop: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl') } } }, [
-      b.el('header-grid', 'div', { name: 'Portrait and words', styles: { base: column({ layout: 'stack', gap: tok('space.lg') }), desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), rowGap: tok('space.lg'), customCss: 'grid-template-rows: auto minmax(0, 1fr)' } } }, [
-        b.el('header-title', 'div', { name: 'Name and role', styles: cell({ layout: 'stack', gap: tok('space.xs'), align: 'start' }, { desktop: { columnSpan: '7', columnStart: '6' } }) }, [
-          back,
+      b.el('header-grid', 'div', { name: 'Portrait and words', styles: { base: column({ layout: 'stack', gap: tok('space.lg') }), tablet: { customCss: 'display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); column-gap: 0' }, desktop: { customCss: 'display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); column-gap: 0' } } }, [
+        // With no portrait the way back keeps the portrait's columns, so the name still starts on the biography's line.
+        b.el('header-rail', 'div', { name: 'Way back, without a portrait', unless: { $entry: 'featuredImage' } as never, styles: { base: { layout: 'stack', align: 'start' }, tablet: { customCss: 'width: 17rem; margin-inline-end: var(--so-grid-gutter); grid-column: 1; grid-row: 1 / span 2' }, desktop: { customCss: `width: ${FIVE}; margin-inline-end: var(--so-grid-gutter); grid-column: 1; grid-row: 1 / span 2` } } }, [
+          b.link('back-rail', collectionLink(o.back.collection), o.back.label, 'text', { name: 'Back to the index', icon: 'arrow-left', styles: { customCss: `${TAP_TARGET}; color: inherit` } })
+        ]),
+        b.el('header-title', 'div', { name: 'Name and role', styles: cell({ layout: 'stack', gap: tok('space.xs'), align: 'start' }, {}, { tablet: { customCss: 'grid-column: 2; grid-row: 1' }, desktop: { customCss: 'grid-column: 2; grid-row: 1' } }) }, [
+          b.el('header-back', 'div', { name: 'Way back', when: { $entry: 'featuredImage' } as never, styles: { base: { layout: 'stack', align: 'start' } } }, [back]),
           title,
           ...(role ? [b.text('role', 'p', { $entry: role.field }, { name: role.label, when: { $entry: role.field }, styles: { textStyle: tok('text.h3') } })] : [])
         ]),
         b.image('portrait', { $entry: 'featuredImage' }, {
           name: 'Portrait',
           when: { $entry: 'featuredImage' },
-          styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover', customCss: 'object-position: 50% 20%' }, desktop: { columnSpan: '5', columnStart: '1', aspectRatio: '4/5', customCss: 'object-position: 50% 20%; grid-row: 1 / span 2' } }
+          styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover', customCss: 'object-position: 50% 20%' }, tablet: { aspectRatio: '4/5', customCss: 'width: 17rem; margin-inline-end: var(--so-grid-gutter); object-position: 50% 20%; grid-column: 1; grid-row: 1 / span 2' }, desktop: { aspectRatio: '4/5', customCss: `width: ${FIVE}; margin-inline-end: var(--so-grid-gutter); object-position: 50% 20%; grid-column: 1; grid-row: 1 / span 2` } }
         }),
-        b.el('header-words', 'div', { name: 'Introduction', collapseEmpty: true, styles: cell({ layout: 'stack', gap: tok('space.lg'), justify: 'end' }, { desktop: { columnSpan: '7', columnStart: '6' } }) }, [...lead, ...after, ...openFacts(b, { ...o.rail, facts: rest }, 'stack', true)])
+        b.el('header-words', 'div', { name: 'Introduction', collapseEmpty: true, styles: cell({ layout: 'stack', gap: tok('space.lg'), justify: 'end' }, {}, { tablet: { customCss: 'grid-column: 2; grid-row: 2' }, desktop: { customCss: 'grid-column: 2; grid-row: 2' } }) }, [...lead, ...after, ...openFacts(b, { ...o.rail, facts: rest }, 'stack', true)])
       ])
     ]);
   }
@@ -409,7 +415,7 @@ function header(b: B, o: EntryOptions): string {
   // Beside its picture: the words at the start, the picture from the middle of the page to the window's edge.
   if (opening === 'picture')
     return b.el('header', 'header', { name: 'Opening', styles: { base: { ...INTRO_GROUND, customCss: 'overflow-x: clip' } } }, [
-      b.el('header-grid', 'div', { name: 'Words and picture', styles: { base: column({ layout: 'stack' }), desktop: { customCss: 'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-height: min(32rem, calc(100vh - 12rem))' } } }, [
+      b.el('header-grid', 'div', { name: 'Words and picture', styles: { base: column({ layout: 'stack' }), desktop: { customCss: 'display: grid; grid-template-columns: repeat(auto-fit, minmax(26rem, 1fr))' } } }, [
         b.el('header-title', 'div', { name: 'Title and summary', styles: { base: { layout: 'stack', gap: tok('space.xl'), paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingInline: '0', paddingBlock: tok('space.2xl'), justify: 'between', customCss: `padding-inline: max(0px, calc(${BLEED} - (100vw - 100%) / 2)) var(--so-space-xl)` } } }, [
           b.el('header-start', 'div', { name: 'Way back', styles: { base: { layout: 'stack', align: 'start' } } }, [back]),
           b.el('header-words', 'div', { name: 'Kind, title and summary', styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [kicker, title, ...lead, ...after])
@@ -417,7 +423,7 @@ function header(b: B, o: EntryOptions): string {
         b.image('opening-picture', { $entry: 'featuredImage' }, {
           name: 'Picture',
           when: { $entry: 'featuredImage' },
-          styles: { base: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover' }, desktop: { aspectRatio: 'auto', customCss: `width: calc(100% + ${BLEED}); max-width: none; height: 100%; min-height: 0` } }
+          styles: { base: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover' }, desktop: { aspectRatio: 'auto', customCss: `width: calc(100% + ${BLEED}); max-width: none; height: 100%; min-height: min(32rem, calc(100vh - 12rem))` } }
         })
       ])
     ]);
@@ -446,7 +452,7 @@ function text(b: B, o: EntryOptions): string {
   return b.el('text', 'div', { name: 'Text', collapseEmpty: true, styles: cell({ layout: 'stack', gap: tok('space.xl'), minWidth: '0', maxWidth: tok('container.reading') }, o.relatedAs === 'beside' ? { desktop: { columnSpan: '7' } } : TEXT_SPAN, (o.facts === 'across' && !o.ask) || o.opening === 'ledger' || o.opening === 'portrait' ? { desktop: { columnStart: o.opening === 'portrait' ? '6' : '5', ...(o.opening === 'portrait' ? { columnSpan: '7' } : {}) } } : {}) }, [
     ...(o.picture && o.opening !== 'picture' ? [b.image('picture', { $entry: 'featuredImage' }, { name: 'Lead picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', ...(o.opening === 'masthead' ? {} : { maxWidth: MEASURE }), aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.md') } })] : []),
     ...(o.summary ? [b.text('summary', 'p', { $entry: o.summary }, { name: 'Summary', when: { $entry: o.summary }, styles: { textStyle: tok('text.lead'), maxWidth: MEASURE } })] : []),
-    b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' }, styles: { maxWidth: o.ask || o.relatedAs === 'beside' ? WIDE_MEASURE : MEASURE } }),
+    b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' }, styles: { maxWidth: o.ask || o.relatedAs === 'beside' || o.facts === 'across' || o.opening === 'ledger' || o.opening === 'record' ? WIDE_MEASURE : MEASURE } }),
     ...(note ? [note] : [])
   ]);
 }
@@ -680,7 +686,8 @@ export function archiveLayout(o: ArchiveOptions): CollectionLayout {
         list = { base: { customCss: gutterGrid('17rem', 'var(--so-space-2xl) var(--so-grid-gutter)') } };
         break;
       case 'cells':
-        row = item([title, ...meta, ...summary, ...facts(), cue()], {
+        // The way on stands at the foot of its cell, so two cells side by side end on one line.
+        row = item([title, ...meta, ...summary, ...facts(), b.el('row-foot', 'div', { name: 'Way on', styles: { base: { layout: 'stack', customCss: 'margin-block-start: auto' } } }, [cue()])], {
           base: { layout: 'stack', gap: tok('space.sm'), paddingBlock: tok('space.lg'), borderBlockEnd: tok('border.default') },
           tablet: { paddingBlock: tok('space.xl') },
           desktop: { paddingBlock: tok('space.2xl'), paddingInline: tok('space.xl'), border: tok('border.default'), customCss: 'margin: 0 -1px -1px 0' }
@@ -704,8 +711,7 @@ export function archiveLayout(o: ArchiveOptions): CollectionLayout {
       case 'table': {
         // Each entry keeps its own labels on a phone; from desktop the headings stand once over their columns.
         const n = o.facts?.length ?? 0;
-        const thumb = o.pictured ? '7.5rem ' : '';
-        const columns = `grid-template-columns: ${thumb}minmax(0, 1.6fr) repeat(${n}, minmax(0, 1fr)) 1.5rem`;
+        const columns = `grid-template-columns: minmax(0, ${o.pictured ? '2.4fr' : '1.6fr'}) repeat(${n}, minmax(0, 1fr)) 1.5rem`;
         const cells = (o.facts ?? []).map((f, i) =>
           b.el(`cell-${i}`, 'div', { name: f.label, styles: { base: { layout: 'row', gap: tok('space.sm'), textStyle: tok('text.body'), customCss: 'grid-column: 1 / -1' }, desktop: { customCss: 'grid-column: auto' } } }, [
             b.text(`cell-${i}-label`, 'span', f.label, { name: `${f.label} label`, when: { $item: f.field }, styles: { base: { textStyle: tok('text.small'), color: tok('color.muted'), customCss: 'flex: 0 0 6.5rem' }, desktop: { hidden: true } } }),
@@ -713,30 +719,38 @@ export function archiveLayout(o: ArchiveOptions): CollectionLayout {
           ])
         );
         const thumbnail = o.pictured
-          ? [b.image('row-picture', { $item: 'cardImage' }, { name: 'Picture', when: { $item: 'cardImage' }, styles: { base: { width: 'fill', aspectRatio: '16/9', objectFit: 'cover', customCss: 'grid-column: 1 / -1; margin-block-end: var(--so-space-sm)' }, desktop: { aspectRatio: '4/3', customCss: 'grid-column: 1; margin-block-end: 0; align-self: start' } } })]
+          ? [b.image('row-picture', { $item: 'cardImage' }, { name: 'Picture', when: { $item: 'cardImage' }, styles: { base: { width: 'fill', aspectRatio: '16/9', objectFit: 'cover', customCss: 'grid-column: 1 / -1; margin-block-end: var(--so-space-sm)' }, tablet: { aspectRatio: '3/1' }, desktop: { aspectRatio: '4/3', customCss: 'flex: 0 0 7.5rem; width: 7.5rem; margin-block-end: 0' } } })]
           : [];
-        const at = o.pictured ? '2' : '1';
-        row = item([...thumbnail, stack('row-head', 'Title', [title, ...meta, ...summary], 'space.2xs', {}, { desktop: { customCss: `grid-column: ${at}` } }), b.text('row-arrow', 'span', '→', { name: 'Arrow', styles: { base: { textStyle: tok('text.h3'), customCss: 'grid-column: 2; align-self: start' }, desktop: { customCss: 'grid-column: -2; order: 1' } } }), ...cells], {
+        // The small picture stands inside the title's own cell, so a list without pictures starts at the table's edge.
+        const words = stack('row-head', 'Title', [title, ...meta, ...summary], 'space.2xs');
+        const named = thumbnail.length ? b.el('row-name', 'div', { name: 'Picture and title', styles: { base: { minWidth: '0', customCss: 'display: contents' }, desktop: { layout: 'row', gap: tok('space.md'), align: 'start', customCss: 'display: flex; grid-column: 1' } } }, [...thumbnail, words]) : words;
+        row = item([named, b.text('row-arrow', 'span', '→', { name: 'Arrow', styles: { base: { textStyle: tok('text.h3'), customCss: 'grid-column: 2; align-self: start' }, desktop: { customCss: 'grid-column: -2; order: 1; align-self: start' } } }), ...cells], {
           base: { paddingBlock: tok('space.lg'), borderBlockEnd: tok('border.default'), customCss: 'display: grid; grid-template-columns: minmax(0, 1fr) 1.5rem; column-gap: var(--so-space-md); row-gap: var(--so-space-2xs)' },
-          desktop: { customCss: `display: grid; ${columns}; column-gap: var(--so-grid-gutter); align-items: baseline` }
+          desktop: { customCss: `display: grid; ${columns}; column-gap: var(--so-grid-gutter); align-items: ${o.pictured ? 'start' : 'baseline'}` }
         });
         list = { base: RULED };
         before.push(
           b.el('head', 'div', { name: 'Column headings', styles: { base: { hidden: true }, desktop: { hidden: false, textStyle: tok('text.small'), color: tok('color.muted'), paddingBlockEnd: tok('space.sm'), customCss: `display: grid; ${columns}; column-gap: var(--so-grid-gutter)` } } }, [
-            ...(o.pictured ? [b.text('head-picture', 'span', '', { name: 'Heading' })] : []),
             b.text('head-title', 'span', o.titleLabel ?? 'Name', { name: 'Heading' }),
             ...(o.facts ?? []).map((f, i) => b.text(`head-${i}`, 'span', f.label, { name: 'Heading' }))
           ])
         );
         break;
       }
-      case 'spreads':
-        row = item([picture('3/2', { desktop: { columnSpan: '7' } }), stack('row-words', 'Words', [...meta, title, ...summary, ...facts(), cue()], 'space.sm', {}, { desktop: { columnSpan: '5' } })], {
+      case 'spreads': {
+        // Shares of a row rather than columns. An entry without its picture is a ruled entry on the rail instead: a line
+        // over it, its kind in the first four columns and its words in the other eight.
+        const rule = b.el('row-rule', 'div', { name: 'Line, without a picture', unless: { $item: 'cardImage' } as never, styles: { base: { borderBlockStart: tok('border.default'), width: 'fill', customCss: 'flex: 0 0 100%' } } }, []);
+        const kind = b.el('row-rail', 'div', { name: 'Kind, without a picture', unless: { $item: 'cardImage' } as never, styles: { base: { layout: 'stack', textStyle: tok('text.small') }, desktop: { customCss: 'flex: 0 0 calc((100% + var(--so-grid-gutter)) / 3 - var(--so-grid-gutter)); align-self: start' } } }, o.tag ? [b.text('row-kind', 'span', { $item: o.tag }, { name: 'Kind', when: { $item: o.tag }, styles: { fontWeight: '600' } })] : []);
+        const kicker = meta.length ? [b.el('row-kicker', 'div', { name: 'Small print, over a picture\'s words', when: { $item: 'cardImage' } as never, styles: { base: { layout: 'stack' } } }, meta)] : [];
+        for (const id of ['row-excerpt']) if (b.nodes[id]) ((b.nodes[id] as unknown as { styles: ResponsiveStyles }).styles.base ??= {}).maxWidth = '36em';
+        row = item([rule, picture('3/2', { desktop: { customCss: 'object-position: 50% 25%; flex: 7 1 0; min-width: 0' } }), kind, stack('row-words', 'Words', [...kicker, title, ...summary, ...facts(), cue()], 'space.sm', {}, { desktop: { customCss: 'flex: 5 1 0' } })], {
           base: { layout: 'stack', gap: tok('space.md') },
-          desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'end' }
+          desktop: { layout: 'row', wrap: true, gap: tok('grid.gutter'), align: 'end' }
         });
         list = { base: { layout: 'stack', gap: tok('space.2xl') }, desktop: { gap: tok('space.3xl') } };
         break;
+      }
       case 'pictures':
         // Pictures, titles, words and the way on each keep a line of their own across the row.
         row = item([picture('4/3'), stack('row-head', 'Title', [...meta, title], 'space.xs'), stack('row-words', 'Words', [...summary, ...facts()], 'space.xs'), cue()], {
@@ -746,10 +760,12 @@ export function archiveLayout(o: ArchiveOptions): CollectionLayout {
         break;
       case 'directory':
         // On a phone the picture is a small one beside the words, so several people are on the screen at once.
-        row = item([picture('4/5', { desktop: { columnSpan: '3' } }), stack('row-head', 'Title', [title, ...meta], 'space.2xs', {}, { desktop: { columnSpan: '4' } }), stack('row-words', 'Words', [...summary, ...facts(), cue()], 'space.sm', {}, { desktop: { columnSpan: '5' } })], {
-          base: { paddingBlock: tok('space.lg'), borderBlockEnd: tok('border.default'), customCss: 'display: grid; grid-template-columns: 6rem minmax(0, 1fr); column-gap: var(--so-space-md); row-gap: var(--so-space-sm); align-items: center' },
+        row = item([picture('4/5', { desktop: { columnSpan: '3' } }), stack('row-head', 'Title', [title, ...meta], 'space.2xs', { customCss: 'grid-column: 2' }, { desktop: { columnSpan: '4', customCss: 'grid-column: span 4' } }), stack('row-words', 'Words', [...summary, ...facts(), cue()], 'space.sm', {}, { desktop: { columnSpan: '5' } })], {
+          base: { paddingBlock: tok('space.lg'), borderBlockEnd: tok('border.default'), customCss: 'display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0; row-gap: var(--so-space-sm); align-items: center' },
           desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start', customCss: '' }
         });
+        // The small picture keeps its own width and gap, so a person without one starts at the page's edge.
+        (b.nodes['row-picture'] as unknown as { styles: ResponsiveStyles }).styles = { base: { aspectRatio: '4/5', objectFit: 'cover', customCss: 'width: 6rem; margin-inline-end: var(--so-space-md); object-position: 50% 25%' }, desktop: { columnSpan: '3', customCss: 'width: 100%; margin-inline-end: 0; object-position: 50% 25%' } };
         (b.nodes['row-words'] as unknown as { styles: ResponsiveStyles }).styles.base = { ...(b.nodes['row-words'] as unknown as { styles: ResponsiveStyles }).styles.base, customCss: 'grid-column: 1 / -1' };
         (b.nodes['row-words'] as unknown as { styles: ResponsiveStyles }).styles.desktop = { columnSpan: '5', customCss: 'grid-column: span 5' };
         list = { base: { ...RULED, layout: 'stack' } };

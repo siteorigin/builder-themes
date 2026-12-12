@@ -58,17 +58,19 @@
 	// A row with neither a value nor somewhere to go is dead weight, so it never shows.
 	const goes = (link) => typeof link?.href === 'string' && /^(https?:|mailto:|tel:|#|\/)/i.test(link.href);
 	const rows = $derived((facts ?? []).filter((fact) => has(fact.value) || (has(fact.label) && goes(fact.link))));
+	// People without a single portrait are listed by name, as large as an index sets its subjects, rather than over empty frames.
+	const panel = $derived(variant_panel === 'portraits' && !rows.some((fact) => has(fact.image)) ? 'index' : variant_panel);
 	const hasPanel = $derived(rows.length > 0);
 	const hasPicture = $derived(has(image));
 	const aside = $derived(hasPanel && hasPicture ? 'both' : hasPanel ? 'panel' : hasPicture ? 'picture' : 'none');
 	// Five or six rows of an index with the field to itself run in two columns, so the field keeps its height.
-	const paired = $derived(variant_panel === 'index' && ((aside === 'panel' && (variant_layout === 'default' || variant_layout === 'media-start') && rows.length > 4) || (variant_layout === 'picture-rail' && rows.length > 3)));
+	const paired = $derived(panel === 'index' && ((aside === 'panel' && (variant_layout === 'default' || variant_layout === 'media-start') && rows.length > 4) || (variant_layout === 'picture-rail' && rows.length > 3)));
 	// A band across the page sets up to four rows side by side, five in one line and six in two.
 	const across = $derived(rows.length > 5 ? 3 : Math.max(rows.length, 1));
 	// A panorama, or a picture in the rail, is only that with its picture; without one the record keeps its usual place.
 	const layout = $derived((variant_layout === 'panorama' || variant_layout === 'picture-rail') && aside !== 'both' && aside !== 'picture' ? 'default' : variant_layout);
 	// The picture's width at each screen, for the browser to choose its file.
-	const strip = $derived(variant_panel === 'steps' || variant_panel === 'routes' || variant_layout === 'column' || variant_layout === 'column-end' || variant_layout === 'foot');
+	const strip = $derived(panel === 'steps' || panel === 'routes' || variant_layout === 'column' || variant_layout === 'column-end' || variant_layout === 'foot');
 	const pictureSizes = $derived(variant_layout === 'panorama' ? '100vw' : (aside === 'both' && !strip) || variant_layout === 'picture-rail' ? '(min-width: 1024px) 40vw, 100vw' : '(min-width: 1024px) 67vw, 100vw');
 </script>
 
@@ -80,7 +82,7 @@
 		`hero--layout-${layout}`,
 		// The mirrored form shares every rule of the full-height one and then changes sides.
 		layout === 'column-end' && 'hero--layout-column',
-		`hero--panel-${variant_panel}`,
+		`hero--panel-${panel}`,
 		`hero--aside-${aside}`,
 		`hero--size-${variant_size}`,
 		!hasContent && 'hero--no-content',
@@ -123,7 +125,7 @@
 				{#if hasPanel}
 					<div class={['hero__panel', !has(factsHeading) && 'hero__panel--untitled', so_o?.panel]}>
 						{#if has(factsHeading)}<p data-so-text={so_text?.('factsHeading')} class={['hero__panel-title', so_o?.panelTitle]}>{factsHeading}</p>{/if}
-						{#if variant_panel === 'compare' && (has(beforeLabel) || has(afterLabel))}
+						{#if panel === 'compare' && (has(beforeLabel) || has(afterLabel))}
 							<div class="hero__compare-head">
 								<p data-so-text={so_text?.('beforeLabel')} class="hero__compare-label">{beforeLabel}</p>
 								<p data-so-text={so_text?.('afterLabel')} class="hero__compare-label">{afterLabel}</p>
@@ -133,14 +135,14 @@
 						<div class={['hero__facts', `hero__facts--count-${rows.length}`, paired && 'hero__facts--paired']}>
 							{#each facts ?? [] as fact (fact.id)}
 								{#if rows.includes(fact)}
-									{@const labelled = has(fact.label) && has(fact.value) && variant_panel !== 'portraits' && variant_panel !== 'compare'}
-									<svelte:element this={labelled ? 'dl' : 'div'} class={['hero__fact', goes(fact.link) && 'hero__fact--linked', so_o?.fact, so_oi?.[fact.id]?.fact]} style:--hero-at={variant_panel === 'cascade' ? rows.indexOf(fact) + 1 : undefined}>
-										{#if variant_panel === 'portraits'}
+									{@const labelled = has(fact.label) && has(fact.value) && panel !== 'portraits' && panel !== 'compare'}
+									<svelte:element this={labelled ? 'dl' : 'div'} class={['hero__fact', goes(fact.link) && 'hero__fact--linked', so_o?.fact, so_oi?.[fact.id]?.fact]} style:--hero-at={panel === 'cascade' ? rows.indexOf(fact) + 1 : undefined}>
+										{#if panel === 'portraits'}
 											<div class="hero__portrait">{#if has(fact.image)}<SoImage image={fact.image} eager={so_eager} sizes="(min-width: 1024px) 30vw, 40vw" class="hero__portrait-image" />{/if}</div>
 										{/if}
 										{#if has(fact.label)}<svelte:element this={labelled ? 'dt' : 'p'} data-so-text={so_text?.('facts.label', fact.id)} class={['hero__fact-label', so_o?.factLabel, so_oi?.[fact.id]?.factLabel]}>{#if goes(fact.link)}<SoLink link={fact.link} appearance="plain" class="hero__fact-link">{fact.label}</SoLink>{:else}{fact.label}{/if}</svelte:element>{/if}
-										{#if has(fact.value)}<svelte:element this={labelled ? 'dd' : 'p'} data-so-text={so_text?.('facts.value', fact.id)} class={['hero__fact-value', so_o?.factValue, so_oi?.[fact.id]?.factValue]}>{#if variant_panel === 'compare' && has(beforeLabel)}<span class="hero__compare-label hero__compare-label--row">{beforeLabel}</span>{/if}{#if goes(fact.link) && !labelled}<SoLink link={fact.link} appearance="plain" class="hero__fact-link">{fact.value}</SoLink>{:else}{fact.value}{/if}</svelte:element>{/if}
-										{#if variant_panel === 'compare' && has(fact.after)}<p data-so-text={so_text?.('facts.after', fact.id)} class="hero__fact-after">{#if has(afterLabel)}<span class="hero__compare-label hero__compare-label--row">{afterLabel}</span>{/if}{fact.after}</p>{/if}
+										{#if has(fact.value)}<svelte:element this={labelled ? 'dd' : 'p'} data-so-text={so_text?.('facts.value', fact.id)} class={['hero__fact-value', so_o?.factValue, so_oi?.[fact.id]?.factValue]}>{#if panel === 'compare' && has(beforeLabel)}<span class="hero__compare-label hero__compare-label--row">{beforeLabel}</span>{/if}{#if goes(fact.link) && !labelled}<SoLink link={fact.link} appearance="plain" class="hero__fact-link">{fact.value}</SoLink>{:else}{fact.value}{/if}</svelte:element>{/if}
+										{#if panel === 'compare' && has(fact.after)}<p data-so-text={so_text?.('facts.after', fact.id)} class="hero__fact-after">{#if has(afterLabel)}<span class="hero__compare-label hero__compare-label--row">{afterLabel}</span>{/if}{fact.after}</p>{/if}
 									</svelte:element>
 								{/if}
 							{/each}
@@ -561,6 +563,11 @@
 	}
 	:where(.hero--panel-portraits .hero__fact--linked) .hero__fact-label::after {
 		content: '\00a0→';
+		content: '\00a0→' / '';
+	}
+	:where(.hero--panel-portraits .hero__fact--linked) .hero__fact-label:where(:dir(rtl))::after {
+		content: '\00a0←';
+		content: '\00a0←' / '';
 	}
 	.hero__portrait {
 		position: relative;
@@ -850,6 +857,22 @@
 			grid-row: 1 / -1;
 			margin-block-start: calc(-1 * (var(--so-space-2xl) + var(--so-space-2xs)));
 		}
+		/* With no picture over them the facts have the whole field: a row each, sharing its height, the answers large. */
+		:where(.hero--layout-column.hero--aside-panel.hero--panel-ledger:not(.hero--size-compact)) .hero__facts,
+		:where(.hero--layout-column-end.hero--aside-panel.hero--panel-ledger:not(.hero--size-compact)) .hero__facts {
+			grid-template-columns: minmax(0, 1fr);
+			grid-auto-rows: 1fr;
+		}
+		:where(.hero--layout-column.hero--aside-panel.hero--panel-ledger:not(.hero--size-compact), .hero--layout-column-end.hero--aside-panel.hero--panel-ledger:not(.hero--size-compact)) .hero__fact {
+			align-content: center;
+		}
+		:where(.hero--layout-column.hero--aside-panel.hero--panel-ledger:not(.hero--size-compact), .hero--layout-column-end.hero--aside-panel.hero--panel-ledger:not(.hero--size-compact)) .hero__fact-value {
+			font-family: var(--so-text-h2-family);
+			font-size: var(--so-text-h2-size);
+			line-height: var(--so-text-h2-line-height);
+			font-weight: var(--so-text-h2-weight);
+			letter-spacing: var(--so-text-h2-tracking);
+		}
 		/* The heading, the text and the actions stand together at the foot of the rail, one statement beside the field. */
 		:where(.hero--layout-column) .hero__content {
 			align-self: end;
@@ -1092,9 +1115,11 @@
 			grid-row: 3;
 		}
 		/* The field starts where the picture stops, and its words keep the heading's line. */
+		:where(.hero--layout-picture-rail.hero--aside-both.hero--panel-index) .hero__aside {
+			margin-inline-start: calc(-1 * var(--so-grid-gutter));
+		}
 		:where(.hero--layout-picture-rail.hero--panel-index) .hero__panel {
 			flex: 1 1 auto;
-			margin-inline-start: calc(-1 * var(--so-grid-gutter));
 			padding-inline: var(--so-grid-gutter) var(--hero-bleed);
 		}
 		:where(.hero--layout-picture-rail.hero--panel-index) .hero__fact {
@@ -1422,7 +1447,8 @@
 		}
 		:where(.hero--layout-doors) .hero__masthead {
 			grid-column: 1 / span 6;
-			color: var(--so-color-on-field, var(--so-color-on-inverse));
+			/* It stands on the first door, so it takes that door's ink, whichever ground the tone gives it. */
+			color: var(--hero-on-field);
 		}
 		:where(.hero--layout-doors) .hero__content {
 			grid-column: 7 / -1;
