@@ -191,7 +191,7 @@
 			display: grid;
 			grid-template-columns: 0 0;
 			column-gap: inherit;
-			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 			translate: 50% 0;
 		}
 		/* Pinned, the rail is what stays in view: it holds Secondary, hangs the rule off its start edge the height of
@@ -214,7 +214,7 @@
 			display: grid;
 			grid-template-columns: 0 0;
 			column-gap: inherit;
-			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 			translate: 50% 0;
 		}
 		.split__secondary:where(.split--divider-line.split--sticky-pin-secondary > .split__container:has(> .split__primary:not(:empty)) > .split__rail > *):where(:not(:empty)) {

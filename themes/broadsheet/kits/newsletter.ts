@@ -25,32 +25,34 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
     name: 'Newsletter',
     description: 'For one writer’s weekly email newsletter: Home leads with the sign-up form and the latest letters, then an archive of numbered issues, About, sponsorship rates, reader questions and search. The sample letters are about gardening and the weather.',
     tags: ['newsletter', 'email newsletter', 'weekly', 'writer', 'blog', 'personal blog', 'sponsorship', 'gardening'],
+    variation: 'newsprint',
     siteTypes: ['publication', 'personal'],
     siteDescription: '{siteName} is a weekly letter about gardening and the weather, written from one small garden and sent every Friday morning.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        // The sign-up is the page's lead: the title, the standfirst and the field, one opening centred on the page's axis,
-        // with the front page's major break after it. The header's button comes here.
+        // The sign-up is the page's lead: the title in one column and, across from it, the writer's own invitation
+        // with the field under it, one opening. The header's button comes here.
         signupSection(
           b,
           {
-            heading: 'Weather, soil, and one job worth doing before Monday',
+            heading: 'One good job worth doing in the garden this weekend',
             headingLevel: 'h1',
-            lead: `Every Friday, a letter from a small garden on a windy hill: what the week’s weather did, what I planted and lost, and what to do this weekend. Free, and five minutes long. By ${WRITER}.`,
+            lead: `Every Friday I send a free, five-minute letter from my garden: what grew, what failed, and one job for the weekend.\n\n${WRITER}`,
             submitLabel: 'Sign up',
-            align: 'center'
+            align: 'spread'
           },
           { anchor: 'signup', width: 'default' }
         ),
         // The letters as a dated index, newest first: the collection keeps it current.
         b.place('blog.posts', { collection: ISSUES, heading: 'Recent letters', lead: '', count: 6, showCategories: false, showAuthor: false }, { variant: { layout: 'standard' } })
       ]),
+      // The inner pages open on the letter's own paper: one sheet from the title into the writing, no band.
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Who writes {siteName}, and from where.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'About',
           heading: 'One garden, one writer, every Friday',
           lead: 'A letter about what grows, what does not and what the weather had to do with it.'
-        }),
+        }, { variant: { tone: 'default' } }),
         b.place('content.text', {
           eyebrow: WRITER,
           heading: '',
@@ -79,7 +81,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
           eyebrow: 'Sponsor',
           heading: 'One sponsor a letter, marked as theirs',
           lead: 'The sponsor’s name goes at the top of the letter and a short paragraph near the end, in their words and clearly labeled.'
-        }),
+        }, { variant: { tone: 'default' } }),
         b.place('pricing.menu', {
           eyebrow: '',
           heading: 'Rates',
@@ -111,7 +113,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'default' } })
       ]),
       kitPage({ key: 'faq', title: 'Questions', route: '/questions/', description: 'Questions readers ask about {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Questions', heading: 'What readers ask before signing up', lead: 'If yours is not here, reply to any letter, or write to letters@example.com if you have not signed up yet. I read every one.' }),
+        b.place('intro.page', { eyebrow: 'Questions', heading: 'What readers ask before signing up', lead: 'If yours is not here, reply to any letter, or write to letters@example.com if you have not signed up yet. I read every one.' }, { variant: { tone: 'default' } }),
         b.place('faq.list', {
           eyebrow: '',
           heading: '',

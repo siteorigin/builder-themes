@@ -231,7 +231,7 @@
 		--page-list-gap: var(--so-grid-gutter);
 		/* How far a column rule stands from the gutter's middle towards the text before it (REVIEW.md D44). */
 		--page-list-lean: calc(var(--so-grid-gutter) / 7);
-		--page-list-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		--page-list-rule: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);

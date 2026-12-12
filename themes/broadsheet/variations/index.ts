@@ -1,76 +1,107 @@
 /**
- * Broadsheet's style variations: other values for some of its tokens, the same design in another look, chosen in Site
- * styles. Each sets only Broadsheet's own colours, and every pair in contrast.ts still reads in each of them.
+ * Broadsheet's style variations: the same design as another publication, chosen in Site styles. Each has a ground, a
+ * headline weight (Newsprint a headline face too), tracking and column rule of its own, and every pair in contrast.ts
+ * still reads in each of them. The masthead's geometry, the spacing, the measures and the display size stay the theme's.
  *
  * Applying a variation sets its tokens over the site's current values, so one chosen after another would keep what the
- * first set and the second leaves out (Late edition's light text on Newsprint's light paper). Each variation is
+ * first set and the second leaves out (Late edition's light text on Newsprint's buff paper). Each variation is
  * therefore completed below with Broadsheet's own value for every token any of them sets. The keyboard focus color
  * follows the brand color in all of them, as it does in the theme.
  */
 import type { StyleVariation } from '@catalogue/content';
+import type { TextStyleValue } from '@shared/types';
 import { styleVariation } from '@catalogue/content-dsl';
+import { SOURCE_SERIF } from '../fonts';
 import { BROADSHEET_TOKENS } from '../tokens';
+
+const base = (id: string) => BROADSHEET_TOKENS.find((t) => t.id === id)!.value;
+
+/** Every headline size in another weight, its tracking opened or closed by the same amount. */
+const headlines = (weight: number, tracking: number) =>
+  Object.fromEntries(
+    ['text.display', 'text.headline', 'text.h1', 'text.h2', 'text.story', 'text.h3', 'text.stat'].map((id) => {
+      const style = base(id) as TextStyleValue;
+      return [id, { ...style, weight, tracking: `${(parseFloat(String(style.tracking)) + tracking).toFixed(3)}em` }];
+    })
+  );
+
+const rule = (strength: number) => `1px solid color-mix(in srgb, currentColor ${strength}%, transparent)`;
 
 const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'late-edition',
     name: 'Late edition',
-    description: 'Dark: paper-white type on a near-black page with a lighter coral red for kickers and links, in the same Newsreader serif and Libre Franklin labels, for reading after dark.',
-    tags: ['dark', 'night', 'black', 'red'],
+    description: 'Dark: warm white type on a near-black page, with lighter and more open headlines, fine pale column rules and a coral red for labels and links, for reading after dark.',
+    tags: ['dark', 'night', 'black', 'coral', 'red'],
     tokens: {
       'color.background': '#16171a',
-      'color.surface': '#1d1f23',
-      'color.surface-alt': '#222428',
-      'color.text': '#ecebe6',
-      'color.muted': '#a8a9a5',
-      'color.brand': '#ef7d72',
-      'color.brand-strong': '#f6aaa2',
+      'color.surface': '#1e2024',
+      'color.surface-alt': '#23252a',
+      'color.text': '#f3efe6',
+      'color.muted': '#b1aea6',
+      'color.brand': '#ff9487',
+      'color.brand-strong': '#ffbdb4',
       'color.on-brand': '#16171a',
-      'color.accent': '#ef8a80',
-      'color.inverse': '#0b0c0e',
-      'color.on-inverse': '#e9e8e3',
-      'color.border': '#3a3c41',
+      'color.accent': '#ff9487',
+      'color.inverse': '#0a0b0c',
+      'color.on-inverse': '#f3efe6',
+      'color.border': '#3f4147',
       'color.error': '#ff8f85',
-      'color.error-on-inverse': '#ff8f85'
+      'color.error-on-inverse': '#ff8f85',
+      'border.column': rule(34),
+      ...headlines(550, 0.008)
     }
   }),
   styleVariation({
     id: 'newsprint',
     name: 'Newsprint',
-    description: 'Light: warm cream paper and brown-black ink, with a deep navy blue in place of the red; the same serif headings and sans-serif labels.',
-    tags: ['warm', 'cream', 'blue', 'paper'],
+    description: 'Light: buff newsprint printed in one navy ink, text and all, with heavy Source Serif 4 headlines over Newsreader text and deeper paper bands between sections.',
+    tags: ['warm', 'buff', 'cream', 'navy', 'blue', 'paper'],
     tokens: {
-      'color.background': '#f3efe6',
-      'color.surface': '#faf8f3',
-      'color.surface-alt': '#e9e3d6',
-      'color.text': '#1c1a17',
-      'color.muted': '#59544b',
-      'color.brand': '#1f4f86',
-      'color.brand-strong': '#163a63',
-      'color.on-brand': '#fbfaf7',
-      'color.accent': '#9dbde6',
-      'color.inverse': '#1b1d22',
-      'color.on-inverse': '#eeece6',
-      'color.border': '#cfc8b8'
+      'color.background': '#eeddbb',
+      'color.surface': '#f6ead0',
+      'color.surface-alt': '#e2cb9d',
+      'color.text': '#14284b',
+      'color.muted': '#424d62',
+      'color.brand': '#163f74',
+      'color.brand-strong': '#0d2a50',
+      'color.on-brand': '#f9f1de',
+      'color.accent': '#f0cf8e',
+      'color.inverse': '#14284b',
+      'color.on-inverse': '#f3e6c8',
+      'color.border': '#c4ad80',
+      'color.error': '#8f1710',
+      'color.error-on-inverse': '#ffb0a6',
+      'border.column': rule(38),
+      'font.display': SOURCE_SERIF.stack,
+      ...headlines(680, -0.004)
     }
   }),
   styleVariation({
     id: 'ink',
     name: 'Ink only',
-    description: 'Light and monochrome black and white: no red at all, so kickers, links and the active section take the black of the text, on the same cool off-white paper and fonts.',
-    tags: ['black and white', 'monochrome', 'gray', 'grey', 'minimal'],
+    description: 'Light and monochrome: black on white with the heaviest, tightest headlines and firm black column rules, and no red at all, so labels, links and the active section take the black of the text.',
+    tags: ['black and white', 'monochrome', 'gray', 'grey', 'minimal', 'bold'],
     tokens: {
-      'color.brand': '#17181a',
+      'color.background': '#fafaf9',
+      'color.surface': '#ffffff',
+      'color.surface-alt': '#f0f0ee',
+      'color.text': '#111111',
+      'color.muted': '#555555',
+      'color.brand': '#111111',
       'color.brand-strong': '#000000',
-      'color.on-brand': '#f4f4f1',
-      'color.accent': '#b8b9b5'
+      'color.on-brand': '#fafaf9',
+      'color.accent': '#c9c9c6',
+      'color.inverse': '#111111',
+      'color.on-inverse': '#fafaf9',
+      'color.border': '#111111',
+      'border.column': rule(60),
+      ...headlines(700, -0.01)
     }
   })
 ];
 
 /** Every token any variation sets, at Broadsheet's own value: what a variation that leaves one out goes back to. */
-const RESET = Object.fromEntries(
-  [...new Set(VARIATIONS.flatMap((v) => Object.keys(v.tokens)))].map((id) => [id, BROADSHEET_TOKENS.find((t) => t.id === id)!.value])
-);
+const RESET = Object.fromEntries([...new Set(VARIATIONS.flatMap((v) => Object.keys(v.tokens)))].map((id) => [id, base(id)]));
 
 export const BROADSHEET_VARIATIONS: StyleVariation[] = VARIATIONS.map((v) => ({ ...v, tokens: { ...RESET, ...v.tokens } }));

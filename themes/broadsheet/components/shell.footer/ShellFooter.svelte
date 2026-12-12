@@ -356,6 +356,7 @@
 		margin: 0;
 		padding-block: calc((var(--footer-row) - 1cap) / 2);
 		text-box: trim-both cap alphabetic;
+		text-wrap: balance;
 	}
 	.footer__legal {
 		display: flex;

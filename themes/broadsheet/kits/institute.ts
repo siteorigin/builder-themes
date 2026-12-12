@@ -13,6 +13,8 @@ import { defaultItems } from '../defaults';
 import { signupSection } from '../layouts';
 
 const REPORTS = '@collection:reports';
+/** How the inner pages open: a plain brief on the page's own ground, then straight to the names and tables. */
+const BRIEF = { variant: { tone: 'default', layout: 'brief' } };
 const NO_LINK = { type: 'none', target: '' };
 /** The email sign-up on Home, where the masthead's action leads. */
 const SIGNUP: LinkValue = { ...pageLink('home'), anchor: 'signup' };
@@ -43,15 +45,16 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
     name: 'Institute',
     description: 'For a small research group, think tank or policy institute: Home leads with a statement and the newest reports, then reports with their tables, the staff, a data page with sources and method, contact and search, with an email sign-up for new reports.',
     tags: ['research', 'think tank', 'policy', 'institute', 'research lab', 'reports', 'data', 'nonprofit', 'academic'],
+    variation: 'late-edition',
     siteTypes: ['publication', 'other'],
-    siteDescription: '{siteName} is a five-person research group studying housing, transport and work in Harbor City, and publishing the data behind every report.',
+    siteDescription: '{siteName} is a five-person research group studying housing, transport and work in Harbor City, and publishing its data tables with their sources.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
         b.place(
           'hero.centered',
           {
-            heading: 'What it costs to live, work and get around in one port city',
-            lead: 'A staff of five studies housing, transport and work in Harbor City. We publish the tables behind every report with their sources, free to read and free to reuse.',
+            heading: 'What it costs to live in Harbor City',
+            lead: 'A staff of five studies housing, transport and work in Harbor City. We publish our data tables with their sources, free to read and free to reuse.',
             note: 'Independent, and paid for by none of the industries we study',
             primaryLabel: 'Read the reports',
             primaryLink: collectionLink('reports'),
@@ -61,14 +64,14 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           { variant: { layout: 'banner' } }
         ),
         // The index the hero promises: the newest reports with their datelines, none set larger than the heading.
-        b.place('blog.posts', { collection: REPORTS, heading: 'Recently published', lead: '', count: 4 }, { variant: { layout: 'standard' } }),
+        b.place('blog.posts', { collection: REPORTS, heading: 'Recently published', lead: '', count: 4, showExcerpt: false }, { variant: { layout: 'standard' } }),
         // How the work is done: a section of another kind, on the soft ground. Each item's number is its one mark
         // (REVIEW.md D16).
         b.place('features.grid', {
           heading: 'Every figure can be checked',
           lead: '',
           items: [
-            { title: 'The data comes with it', description: 'The tables our reports rest on are on the Data page, each with a note on where its figures came from and when they were collected.', linkLabel: 'See the data', link: pageLink('data') },
+            { title: 'The data comes with it', description: 'Tables from our reports are on the Data page, each with a note on where its figures came from and when they were collected.', linkLabel: 'See the data', link: pageLink('data') },
             { title: 'Read before it is published', description: 'A second member of staff checks each report’s method and figures before it goes out. How each table was counted is on the Data page.', linkLabel: 'How we count', link: { ...pageLink('data'), anchor: 'method' } },
             { title: 'Funded in the open', description: 'We take no money from the industries we study. Ask who paid for any report and we will tell you.', linkLabel: 'Ask us', link: pageLink('contact') }
           ]
@@ -92,12 +95,12 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
         b.place('intro.page', {
           eyebrow: 'People',
           heading: 'A staff of five, and who does what',
-          lead: 'Each report has a lead author, and a second reader on the staff who checks the method and the figures.'
-        }),
+          lead: 'Each report has a lead author, and a second reader on the staff who checks the method and the figures. Questions about a figure go to Sam Adeyemi, the data editor, at data@example.com.'
+        }, BRIEF),
         b.place('team.grid', {
           eyebrow: '',
-          heading: 'Staff',
-          lead: 'Questions about a figure go to Sam Adeyemi, the data editor, at data@example.com. Anything else reaches us through Contact.',
+          heading: 'Who to ask',
+          lead: '',
           people: [
             { portrait: { assetId: null, alt: '' }, name: 'Lena Ortiz', role: 'Director', bio: 'Leads the housing work and edits every report before its second reader sees it.', link: NO_LINK },
             { portrait: { assetId: null, alt: '' }, name: 'Sam Adeyemi', role: 'Data editor', bio: 'Builds the tables, keeps the Data page and answers questions about how a figure was counted.', link: NO_LINK },
@@ -121,7 +124,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           eyebrow: 'Data',
           heading: 'The tables behind the reports',
           lead: 'The rent and night-bus tables behind two of our reports, each with where its figures came from. Use them freely, and say where you found them.'
-        }),
+        }, BRIEF),
         b.place('data.table', {
           eyebrow: '',
           heading: 'Asking rents near the port',
@@ -156,7 +159,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'stacked', tone: 'muted' }, anchor: 'method' })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Questions about a report, the data or a deadline', lead: 'Each desk has its own address. For general questions, use the General address below.' }),
+        b.place('intro.page', { eyebrow: 'Contact', heading: 'Questions about a report, the data or a deadline', lead: 'Each desk has its own address. For general questions, use the General address below.' }, BRIEF),
         b.place('contact.details', {
           eyebrow: '',
           heading: 'Who to write to',

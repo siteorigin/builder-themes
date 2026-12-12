@@ -39,8 +39,9 @@ grey column with nothing to look at; a news portal's clutter of boxes, tickers a
   figures: the display optical size at large sizes gives the high stroke contrast of a headline face, the text size
   reads well at length. Libre Franklin (Fontsource, OFL, variable) for everything that labels: kickers, bylines,
   datelines, navigation, buttons, form labels, table heads, captions. Kickers and datelines are Libre Franklin
-  semibold in small caps (`font-variant-caps: all-small-caps`) with +0.06em tracking. Headlines Newsreader 600 at
-  display size with -0.015em tracking; standfirsts Newsreader 400 italic one step below the heading. Body 20 px at
+  semibold in small caps (`font-variant-caps: all-small-caps`) with +0.06em tracking. Headlines Newsreader 620 with
+  tight tracking, the lead story's at `text.headline` (68 px at most) and a pair of stories at `text.story`; each look
+  sets its own headline weight, and Newsprint its own headline face (Source Serif 4); standfirsts Newsreader 400 italic one step below the heading. Body 20 px at
   desktop on a 1.6 line height, about 76 characters a line (`REVIEW.md` D4, D8; decided at Gate A2 by the pool's median, was 18 px). Both are new to the Builder: they go into `fonts.ts` as pack
   font sources with their packages in `package.json`.
 - **Colour:** a cool off-white paper ground (`#f4f4f1`, never pure white, and cooler than Foundation's warm paper), ink
@@ -110,7 +111,8 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   rule; Broadsheet's header is a two-tier centred nameplate, and its footer is ruled only once.
 - `hero`: the front page. `hero.centered` is a centred lead headline (start-aligned in its `start` layout) at the largest display size, held to a
   balanced block over its standfirst rather than the full measure, an italic standfirst and a small-caps byline and
-  dateline close below, no picture; on a front page it carries no kicker (`REVIEW.md` D5, D12).
+  dateline close below, no picture; on a front page it carries no kicker (`REVIEW.md` D5, D12). Its `banner` layout runs
+  the headline across the page over two even columns parted by a column rule: the standfirst, then the actions and note.
   `hero.split` is a lead story beside its picture: the headline, standfirst and action as one group, centred on a large
   square picture in an equal column (`REVIEW.md` D27). With no picture the headline spans the page at display size.
   `hero.screenshot` centres the title, standfirst and actions over the product shot, a hairline plate as wide as the
@@ -118,7 +120,8 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   other layout. Foundation's heroes put a soft serif beside a large picture too, with rounded corners and an upright
   lead, or a framed shot under the copy, with no caption, byline or rail.
 - `intro`: a section front: the kicker (section name), the page title, an italic standfirst and the dateline, centred
-  at every width (`REVIEW.md` D29), closed by generous space, no rule. Foundation's is a compact title with a breadcrumb.
+  at every width (`REVIEW.md` D29), closed by generous space, no rule. It stands on the soft band or the page's own
+  ground, and its `brief` layout sets the description as upright reading text before tables or names. Foundation's is a compact title with a breadcrumb.
 - `logos`: a "Stocked at" list: a small-caps label centred over the marks, at one optical size in one centred row that
   wraps; names without logos are a list, one name a line, upright in the body face (`REVIEW.md` D14), centred in one
   column up to six names and in columns after that (`REVIEW.md` D39).
@@ -171,9 +174,9 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
 - `faq`: questions in Newsreader semibold with no mark before them, parted by hairlines (`REVIEW.md` D50), the answer in
   text size beneath. Foundation puts the heading in a rail beside a
   dense hairline list.
-- `blog`: the issue and the index. `blog.featured` opens with the issue number and date in small caps, then the
-  editor's lead (large headline, standfirst, byline) with two or three more pieces from the issue in the columns
-  beside it, parted by column rules. `blog.posts` is an index: a dateline column, then headline, standfirst and byline,
+- `blog`: the issue and the index. `blog.featured` is the front page's spread and the theme's signature: the issue
+  number in red, the lead story's headline, standfirst and byline in the wide column, a full-height column rule, and the
+  editor's note beside it opening on a large drop initial. `blog.posts` is an index: a dateline column, then headline, standfirst and byline,
   rows separated by space (hairlines only in its compact layout without standfirsts). Foundation shows the newest
   entry large over cards.
 - `media`: captioned figures. `media.gallery` shows every picture whole on a mat of one shape, its caption under it,
@@ -200,7 +203,8 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   section's title or metadata rail, and sets the wide column on the article measure; a column rule parts them only
   when both hold running text. Foundation's splits are set proportions with an optional hairline.
 - `block`: sidebars without boxes: a heading grouped with its content by space, with no kicker over it (`REVIEW.md` D25). `block.callout` is
-  an editor's note in italic; `block.signup` is the field and button as one object; `block.facts` is a
+  an editor's note in italic; `block.signup` is the field and button as one object, and as a page's lead it can stand beside its heading, the
+  writer's invitation over the field; `block.facts` is a
   two-column fact list; `block.stat` is the figure and its sentence on one line.
 
 ## Its own components
@@ -214,16 +218,30 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   and its contents as a short list of the pieces inside. `blog.posts` lists single entries and cannot group them by
   issue. Closest: Foundation's `blog.posts` and `content.pages`.
 
+## Looks
+
+The base and three style variations, each a publication of its own: its ground, headline weight and tracking, and the
+strength of its column rules (`border.column`). The masthead, spacing, measures and display size never change.
+
+- **Base:** cool off-white paper, ink, masthead red, Newsreader 620.
+- **Late edition:** charcoal, warm white type, coral labels, lighter and more open headlines, pale rules.
+- **Newsprint:** buff paper printed in one navy ink, text and all, with heavy Source Serif 4 headlines.
+- **Ink only:** black on white, the heaviest headlines, firm black rules, no red.
+
 ## Kits
 
-- `review`: The Lantern Review, a fictional quarterly of long essays about cities. Pages: home (the current issue's
+Each kit ships in a look of its own, shared with no other kit, and opens on a first screen of its own composition: the
+Review on the lead story's spread, the Newsletter on its invitation beside the heading, the Institute on a headline
+across the page. Their inner pages open differently too: on a soft band, on the letter's own paper, and on a plain brief.
+
+- `review` (base): The Lantern Review, a fictional quarterly of long essays about cities. Pages: home (the current issue's
   lead essay as the page's lead, then the rest of the issue's contents grouped by department, then a subscription
   notice), Essays (a collection, with an entry page using a drop cap and pull quotes), Issues, About (the staff box), Subscribe (rates box and FAQ), Letters
   (contact). Collection: essays.
-- `newsletter`: Fieldnotes, a fictional weekly email newsletter by one writer on gardening and weather. Pages: home (a
+- `newsletter` (Newsprint): Fieldnotes, a fictional weekly email newsletter by one writer on gardening and weather. Pages: home (a
   sign-up as its lead, then the issues as a dated index), Archive (numbered issues, a collection), About, Sponsor (rates and the
   audience in numbers), FAQ. Collection: issues.
-- `institute`: Harbour Policy Lab, a fictional five-person research group. Pages: home (a statement hero, then
+- `institute` (Late edition): Harbour Policy Lab, a fictional five-person research group. Pages: home (a statement hero, then
   recent reports as an index, how the work is done on the soft paper, and a sign-up), Reports (collection, an entry with tables and figures), People (staff box), Data (tables with sources),
   Contact. Collection: reports.
 

@@ -149,7 +149,7 @@
 	/* The columns: one on a phone, two from tablet, then the layout's count. Each item after the first in its row
 	 * carries the column rule at its start. */
 	.features__grid {
-		--features-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		--features-rule: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		/* How far the rule stands from the gutter's middle towards the text before it (REVIEW.md D44): the item's box
 		   starts that much earlier and its text stays where it is. */
 		--features-lean: calc(var(--so-grid-gutter) / 7);

@@ -512,7 +512,7 @@
 	</button>
 {/snippet}
 
-<div class={['so-form', `so-form--tone-${variant_tone}`, align === 'center' && 'so-form--align-center', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div class={['so-form', `so-form--tone-${variant_tone}`, align === 'center' && 'so-form--align-center', align === 'spread' && 'so-form--align-spread', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', so_o?.inner]}>
 		{#if intro}
 			<div class={['so-form__intro', so_o?.intro]}>
@@ -814,6 +814,52 @@
 		}
 		.so-form__lead:where(.so-form--align-center *) {
 			text-wrap: balance;
+		}
+	}
+	/* Spread, with room for two columns: a personal invitation. The heading stands in the start column at the statement's
+	   size, and across the gutter, level with it, the standfirst runs as the writer's own letter (its line breaks kept)
+	   with the form under it. Narrower, and on a phone, the three stack on the start edge. */
+	.so-form__heading:where(h1):where(.so-form--align-spread *) {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		line-height: var(--so-text-display-line-height);
+		text-transform: var(--so-text-display-transform, none);
+	}
+	.so-form__lead:where(.so-form--align-spread *) {
+		white-space: pre-line;
+		text-wrap: pretty;
+	}
+	@container so-form (min-width: 58rem) {
+		.so-form__inner:where(.so-form--align-spread *) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-rows: auto 1fr;
+			column-gap: var(--so-grid-gutter);
+			max-inline-size: none;
+		}
+		.so-form__intro:where(.so-form--align-spread *) {
+			display: contents;
+		}
+		.so-form__heading:where(.so-form--align-spread *) {
+			grid-area: 1 / 1 / span 2;
+		}
+		.so-form__lead:where(.so-form--align-spread *) {
+			grid-area: 1 / 2;
+			margin-block-start: var(--so-space-2xs);
+		}
+		.so-form__body:where(.so-form--align-spread *) {
+			grid-area: 2 / 2;
+		}
+	}
+	/* Wide, the letter and its field take the larger share, on the reading measure, so the heading stacks beside them. */
+	@container so-form (min-width: 68rem) {
+		.so-form__inner:where(.so-form--align-spread *) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		}
+		.so-form__lead:where(.so-form--align-spread *),
+		.so-form__body:where(.so-form--align-spread *) {
+			max-inline-size: var(--so-container-reading);
 		}
 	}
 	.so-form__body {

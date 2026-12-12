@@ -697,7 +697,7 @@
 	.so-header__inner::after {
 		content: '';
 		grid-column: 1 / -1;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		border-block-end: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 22%, transparent));
 	}
 
 	/* The nameplate: the site's name in the headline face, as large as a page title on a wide screen. */
@@ -876,7 +876,9 @@
 	:where(.so-header__nav) :global(.so-header__link:where([aria-current='page'], .so-header__item--current > *)) {
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
+	/* A utility link has no rule, so its weight marks it too, for a look whose brand colour is its ink. */
 	:where(.so-header__start, .so-header__end, .so-header__more) :global(.so-header__quiet:where([aria-current='page'])) {
+		font-weight: 600;
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	:where(.so-header__list) :global(a.so-header__link:where([aria-current='page'], .so-header__item--current > *)) {

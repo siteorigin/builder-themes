@@ -319,7 +319,7 @@
 		.menu__group:where(.menu--layout-columns *:nth-child(2n)) {
 			margin-inline-start: calc(var(--so-grid-gutter) / -7);
 			padding-inline-start: calc(var(--so-grid-gutter) / 2 + var(--so-grid-gutter) / 7);
-			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		}
 		.menu__group:where(.menu--layout-columns *:nth-child(2n + 1)) {
 			padding-inline-end: calc(var(--so-grid-gutter) / 2);

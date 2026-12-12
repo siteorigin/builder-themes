@@ -142,7 +142,7 @@
 
 	/* The steps, one under another on a phone, parted by space. */
 	.steps__list {
-		--steps-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		--steps-rule: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;

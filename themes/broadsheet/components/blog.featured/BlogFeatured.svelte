@@ -123,7 +123,7 @@
 
 	/* Phone first: the issue line, the story, then the editor's note under it. */
 	.featured__inner {
-		--featured-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		--featured-rule: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		/* A picture fills the story's column, so the rule beside one stands in the gutter's middle. */
 		--featured-lean: 0px;
 		display: grid;

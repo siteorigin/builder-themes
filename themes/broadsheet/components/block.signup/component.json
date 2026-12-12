@@ -78,9 +78,13 @@
 				{
 					"value": "center",
 					"label": "Centred"
+				},
+				{
+					"value": "spread",
+					"label": "Beside the heading"
 				}
 			],
-			"description": "Centred when the sign-up opens a section of its own (a newsletter’s lead, a closing sign-up): from tablet width its heading and standfirst are centred on the page’s axis, the form under them. Start edge beside other content, as in a column. On a phone it keeps the start edge either way.",
+			"description": "Centred when the sign-up opens a section of its own (a newsletter’s lead, a closing sign-up): from tablet width its heading and standfirst are centred on the page’s axis, the form under them. Start edge beside other content, as in a column. Beside the heading makes a wide opening of two columns, the heading at the start and the text and form across from it; give it a section at the Content width. On a phone it keeps the start edge every way.",
 			"group": "Text"
 		},
 		"fields": {

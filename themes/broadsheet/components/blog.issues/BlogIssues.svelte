@@ -160,7 +160,7 @@
 	}
 
 	.issues__list {
-		--issues-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		--issues-rule: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);

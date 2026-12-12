@@ -463,7 +463,7 @@
 			position: absolute;
 			inset-block: 0;
 			inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--billing-lean));
-			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		}
 		.billing__plan:where(.billing__plans--2 > :nth-child(2n), .billing__plans--4 > :nth-child(2n), .billing__plans--many > :nth-child(2n))::after,
 		.billing__plan:where(.billing__plans--3 > :not(:nth-child(3n + 1)))::after {

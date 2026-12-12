@@ -250,6 +250,13 @@
 		}
 	}
 
+	/* Centred, the deck is one group on the axis under the headline, so its lines are balanced: the standfirst on its
+	 * reading measure, the actions and the note under it. */
+	.hero__lead:where(.hero--centred *),
+	.hero__note:where(.hero--centred *) {
+		text-wrap: balance;
+	}
+
 	/* Banner: the headline centred across the page, and under it two columns of type parted by a column rule, the
 	 * standfirst before the rule, the actions and their note after it. The standfirst does not sit under the headline on
 	 * its axis, so the stacked opening's cap does not apply (REVIEW.md D5). Below desktop, or with nothing for the second
@@ -261,7 +268,7 @@
 		.hero__container:where(.hero--columned *) {
 			position: relative;
 			display: grid;
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 			grid-template-rows: repeat(3, auto) 1fr;
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
@@ -298,14 +305,7 @@
 			align-self: stretch;
 			justify-self: start;
 			margin-inline-start: calc(var(--so-grid-gutter) / -2 - var(--so-grid-gutter) / 7);
-			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		}
-	}
-
-	/* Centred, the deck is one group on the axis under the headline, so its lines are balanced: the standfirst on its
-	 * reading measure, the actions and the note under it. */
-	.hero__lead:where(.hero--centred *),
-	.hero__note:where(.hero--centred *) {
-		text-wrap: balance;
 	}
 </style>

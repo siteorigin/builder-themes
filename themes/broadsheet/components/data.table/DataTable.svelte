@@ -69,7 +69,7 @@
 <section
 	class={['data-table', 'so-section', `data-table--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
-	style:--data-table-columns={columns || undefined}
+	style:--data-table-columns={columns === 4 ? 5 : columns || undefined}
 >
 	<div class={['data-table__inner', so_o?.container]}>
 		{#if has(eyebrow) || headingText}
@@ -163,10 +163,11 @@
 	}
 
 	/* The table keeps a measure for its columns (room for the row names, then a figure's width and its gutters for each
-	 * column after), never wider than the page. */
+	 * column after), never wider than the page. Four columns take the measure of five, so two tables that follow one
+	 * another keep the same edges. */
 	.data-table__body {
 		min-width: 0;
-		max-width: min(100%, calc(18rem + (var(--data-table-columns, 4) - 1) * 9rem));
+		max-width: min(100%, calc(18rem + (var(--data-table-columns, 5) - 1) * 9rem));
 	}
 	/* From tablet width the opening centres on the masthead's axis and the table stands under it as one bounded block;
 	 * the figures and the source line keep the block's start edge. A phone keeps one start edge. */

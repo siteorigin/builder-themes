@@ -136,7 +136,7 @@
 
 	/* A front page: the lead story across the top, then the briefs in two columns parted by a rule. */
 	.bento__grid {
-		--bento-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		--bento-rule: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		/* How far the rule stands from the gutter's middle towards the text before it (REVIEW.md D44). */
 		--bento-lean: calc(var(--so-grid-gutter) / 7);
 		display: grid;

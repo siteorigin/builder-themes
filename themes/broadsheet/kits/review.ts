@@ -129,6 +129,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
           eyebrow: 'Issue 14, Winter 2026',
           heading: 'In this issue',
           headingLevel: 'h3',
+          showCategory: false,
           lead: 'Crossings is about the people who keep a city’s meeting places working. After the lead, the dispatches follow the night crew on the Orchard Street bridge and the keeper of the Mill Cut swing bridge.',
           collection: ESSAYS,
           category: 'lead',
