@@ -100,7 +100,8 @@ owner has not supplied.
   picture a hero keeps no empty side.
 - **visit** (new, `visit.strip`): address, hours and the next action in three columns divided by dotted rules, further down
   the page, where the full week belongs; a `stop` layout makes the date and place the headline for a truck, and a `bag` layout
-  prints a bakery's orders on a paper bag, a loaf in its window and the address on its fold.
+  prints a bakery's orders on a paper bag, a loaf in its window and the address on its fold, and a `counter` layout writes the
+  address and hours on the front of a bakery counter whose low end carries the way in.
 - **intro**: a page title in eight layouts: ruled (eyebrow, title, double rule), a centred title page, beside a picture
   at either side, a wide picture over a title band or with the title stepped into it, a poster with its facts in the
   strip, and a counter board with the facts ruled off at the end. Facts are set in menu type.
@@ -144,7 +145,7 @@ owner has not supplied.
   reservation slip, a bakery's order pad, an event brief in parts or a poster with answers to tick as tiles. A private room's enquiry is its long table, a chair for each
   guest, those nobody needs drawn empty once the number is written. The line that
   says a form is not connected yet is small print by its button. `media.map` is the address on a nameplate in the service
-  colour until a visitor asks for the map.
+  colour until a visitor asks for the map, or one line of text (`row`) where the page has already said the address.
 - **cta**: an invitation with one action: a panel with a keyline (Juniper Table, Morning Crumb), no panel under the
   masthead rule (Gather Catering), or a band across the window at display size (Rolling Ember).
 - **media**: galleries on one ratio with captions beneath; carousels without autoplay; players in a widescreen mat.
@@ -230,7 +231,8 @@ one-way overlap contract still win where they conflict.
 - New: `services.compare` (Comparison list): offers as rows, up to three facts as aligned columns under one set of
   column heads on a wide box, labelled lines on a phone; each name links to its own page when it has one, a link to the
   list of them all closes the head, and the small print and an outlined action close it. Gather Catering's home
-  qualifies an event with it (guests, service, notice), its rows and the event entries made from one list.
+  qualifies an event with it (guests, service, notice), its rows and the event entries made from one list: there each
+  row is a plate in a stack (`stack`), the number of guests its large line.
 - `pricing.menu`: a `showNav` property and `nav` part; layouts `default`, `columns`, `single`, `excerpt`; closing
   links `linkLabel`/`link` and `secondaryLinkLabel`/`secondaryLink` (under the head in the excerpt); an `image` shown
   in the excerpt.

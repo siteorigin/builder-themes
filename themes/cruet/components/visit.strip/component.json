@@ -506,7 +506,7 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "What shows through the window of the bread bag in the Bread bag layout. Left empty, the bag has no window."
+			"description": "What shows through the window of the bread bag in the Bread bag layout, or what stands on the counter in the Counter layout: there, a picture taken straight on of a counter that steps down at about five eighths of its width. Left empty, the bag has no window and the step is drawn."
 		}
 	},
 	"parts": {
@@ -706,6 +706,9 @@
 				},
 				"bag": {
 					"label": "Bread bag (the next step first)"
+				},
+				"counter": {
+					"label": "Counter with a low end (facts on its front)"
 				}
 			}
 		}

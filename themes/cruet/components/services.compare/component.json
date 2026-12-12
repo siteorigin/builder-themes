@@ -658,6 +658,19 @@
 					"label": "Soft background"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "List (a row each)"
+				},
+				"stack": {
+					"label": "Stack of plates (one on each)"
+				}
+			}
 		}
 	},
 	"examples": []

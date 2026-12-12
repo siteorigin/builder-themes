@@ -4,6 +4,9 @@
 	 * Google Maps map in the site's runtime map frame: the address large on a nameplate, with the map's button and a link to
 	 * directions under it. The address and the way there are always shown, before the map is asked for or without it.
 	 *
+	 * The `row` layout is for a page that has already said the address large: the heading, the button and the directions on
+	 * one line, and the map under them once it is asked for.
+	 *
 	 * The nameplate has a Show map button that names the place and the provider, and loads the
 	 * provider's map only when a visitor presses it; the directions link works without it. Settings that name no place
 	 * show no map.
@@ -22,6 +25,7 @@
 		longitude = '-0.12',
 		title = 'Map showing where to find us',
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -33,7 +37,7 @@
 </script>
 
 <section
-	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, so_o?.root, className]}
+	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, `map-section--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['map-section__inner', so_o?.container]}>
@@ -256,5 +260,50 @@
 		font-weight: var(--so-text-button-weight);
 		text-decoration: underline;
 		text-underline-offset: 0.22em;
+	}
+
+	/* The row: no nameplate, the address in the text's own size, and the map across the page once it is shown. */
+	.map-section:where(.map-section--layout-row) {
+		padding-block: var(--so-space-xl);
+	}
+	:where(.map-section--layout-row) .map-section__inner :global(.map-section__map) {
+		display: flex;
+		flex-flow: row wrap;
+		justify-content: flex-start;
+		gap: var(--so-space-sm) var(--so-space-lg);
+		padding: 0;
+		border-radius: 0;
+		background: none;
+		color: inherit;
+		text-align: start;
+	}
+	:where(.map-section--layout-row) .map-section__inner :global(.map-section__map)::before {
+		content: none;
+	}
+	:where(.map-section--layout-row) .map-section__inner :global(.so-map__address) {
+		max-inline-size: none;
+		padding-block-end: 0;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: 0;
+	}
+	:where(.map-section--layout-row) .map-section__inner :global(.so-map__frame) {
+		inline-size: auto;
+	}
+	:where(.map-section--layout-row) .map-section__inner :global(.so-map__frame:has(iframe)) {
+		inline-size: 100%;
+	}
+	@media (min-width: 1024px) {
+		:where(.map-section--layout-row) .map-section__inner {
+			align-items: center;
+		}
+		:where(.map-section--layout-row) .map-section__inner:where(:has(iframe)) {
+			align-items: start;
+		}
+		:where(.map-section--layout-row) .map-section__inner :global(.map-section__map) {
+			justify-content: flex-end;
+		}
 	}
 </style>

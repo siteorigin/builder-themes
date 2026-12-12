@@ -132,28 +132,29 @@ export const CAFE_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'overnight' } })
       ]),
       kitPage({ key: 'visit', title: 'Location and hours', route: '/visit/', description: 'Where {siteName} is and when it is open.' }, (b) => [
-        intro(b, {
-          lead: 'One counter, eight seats and a bench outside, next to the flower stall in the Old Market.',
-          image: sampleImage('bakery-counter', 'The bakery counter with bread and pastries')
-        }, { layout: 'split' }),
+        // The counter itself: the address and the week on its front, the way in and the low end where the counter steps down.
         b.place('visit.strip', {
           eyebrow: '',
-          heading: '',
+          heading: 'Beside the flower stall',
+          headingLevel: 'h1',
           labelLevel: 'h2',
-          addressHeading: 'Our location',
+          image: sampleImage('low-counter', 'The bakery counter seen straight on: loaves and croissants on the high part, then a step down to a low end with a cup of coffee and a bun'),
+          addressHeading: '',
           address: '9 Cooper Street\nOld Market',
-          addressNote: 'Next to the flower stall. Step-free entrance and a low counter at one end.',
+          addressNote: 'The door is level with the pavement, and this end of the counter is lower.',
+          addressLabel: '',
+          hoursHeading: '',
           hours: CAFE_WEEK,
           hoursNote: HOURS_NOTE,
-          contactHeading: 'Call or order ahead',
-          contactText: 'Ring during opening hours, or use the order page.',
+          contactHeading: '',
+          contactText: 'One counter, eight seats and a bench outside. Ring during opening hours, or order a loaf ahead.',
           ...PHONE,
           primaryLabel: 'Order ahead',
           primaryLink: pageLink('orders')
-        }),
+        }, { variant: { layout: 'counter' } }),
         // The map finds the place from its written address (Google Maps, loaded only when asked for), so the one
         // address an owner edits moves the map and the directions with it; no sample coordinates to forget.
-        b.place('media.map', { eyebrow: '', heading: 'On the map', lead: 'On Cooper Street in the Old Market, next to the flower stall.', provider: 'google', address: '9 Cooper Street, Old Market', latitude: '', longitude: '', title: 'Map showing 9 Cooper Street, Old Market' }, muted),
+        b.place('media.map', { eyebrow: '', heading: 'On the map', lead: '', provider: 'google', address: '9 Cooper Street, Old Market', latitude: '', longitude: '', title: 'Map showing 9 Cooper Street, Old Market' }, { variant: { tone: 'muted', layout: 'row' } }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Before you come',
@@ -162,7 +163,6 @@ export const CAFE_KIT: SiteKit = siteKit(
             ['Do you take reservations?', 'No. We are a counter with a few tables, so it is first come, first served. For a group, order food ahead and we will have it ready.'],
             ['Can I bring my dog?', 'Dogs are welcome at the bench on the pavement. Water bowls are by the door.'],
             ['Do you have oat or other plant milks?', 'We stock oat milk. Ask at the counter if you need something else.'],
-            ['Is there step-free access?', 'Yes. The door is level with the pavement, and one end of the counter is lower.'],
             ['Can I pay by card?', 'Yes, by card or cash.']
           )
         })

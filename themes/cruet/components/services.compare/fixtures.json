@@ -313,5 +313,80 @@
 				}
 			}
 		}
+	},
+	"stack-linked-long": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Every kind of event we are able to cook for this year",
+			"labelOne": "Guests",
+			"labelTwo": "Service",
+			"labelThree": "Notice",
+			"items": [
+				{
+					"id": "a",
+					"title": "Weddings and other very long family celebrations",
+					"summary": "Long tables and family-style food.",
+					"one": "40 to 200 guests",
+					"two": "Family-style, buffet or plated",
+					"three": "Ideally three months",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				},
+				{
+					"id": "b",
+					"title": "Lunch",
+					"summary": "",
+					"one": "15",
+					"two": "",
+					"three": "Two weeks, or one for repeat orders",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "stack",
+			"tone": "muted"
+		}
+	},
+	"stack-names-only": {
+		"props": {
+			"labelOne": "",
+			"labelTwo": "",
+			"labelThree": "",
+			"items": [
+				{
+					"id": "a",
+					"title": "Weddings",
+					"summary": "",
+					"one": "",
+					"two": "",
+					"three": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "b",
+					"title": "Lunches",
+					"summary": "",
+					"one": "",
+					"two": "",
+					"three": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "stack"
+		}
 	}
 }

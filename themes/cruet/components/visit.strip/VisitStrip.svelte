@@ -7,6 +7,9 @@
 	 * the heading as the place and time of a food truck's next stop. It never says whether the place is open now.
 	 * The `bag` layout is for a bakery: the next step is printed on one large paper bag with a saw-tooth mouth, its picture
 	 * showing through an oval window and the address on the fold at its foot, the hours and the way there under it.
+	 * The `counter` layout is a bakery's counter with a low end: the picture stands on it, its worktop steps down towards the
+	 * end of the page, and the address, the hours and the way in are written on its front, the way in at the low end. The
+	 * picture is one taken straight on of a counter that steps down at five eighths of its width; with none, the step is drawn.
 	 * Without a heading of its own (on a visit page, under the page's title and its double rule) the columns open on a
 	 * single hairline, so two masthead rules never stack, and their titles can step up a level (labelLevel).
 	 */
@@ -116,7 +119,69 @@
 		{/if}
 	</div>
 </section>
-{:else if variant_layout !== 'bag' && (count || so_editing)}
+{:else if variant_layout === 'counter' && (count || has(heading) || so_editing)}
+<section class={['visit', 'so-section', `visit--tone-${variant_tone}`, 'visit--layout-counter', so_o?.root, className]} id={so_id}>
+	{#if has(eyebrow) || has(heading)}
+		<div class={['visit__head', so_o?.head]}>
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['visit__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+			{#if has(heading)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['visit__heading', so_o?.heading]}>{heading}</svelte:element>
+			{/if}
+		</div>
+	{/if}
+	<div class={['visit__top', !has(image) && 'visit__top--bare']}>
+		{#if has(image)}<SoImage {image} eager sizes="100vw" class={['visit__picture', so_o?.picture]} />{/if}
+	</div>
+	<div class="visit__front">
+		<div class={['visit__container', so_o?.container]}>
+			<div class={['visit__grid', 'visit__panels', so_o?.grid]}>
+				{#if has(address) || so_editing}
+					<address data-so-text={so_text?.('address')} class={['visit__address', so_o?.address]}>{address}</address>
+				{/if}
+				{#if showWhen}
+					<div class={['visit__when', so_o?.when]}>
+						{#if has(hoursHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('hoursHeading')} class="visit__label">{hoursHeading}</svelte:element>{/if}
+						<dl class="visit__hours">
+							{#each hours ?? [] as item (item.id)}
+								{#if rows.includes(item)}
+									<div class={['visit__hours-row', so_o?.['hours-row'], so_oi?.[item.id]?.['hours-row']]}>
+										<dt data-so-text={so_text?.('hours.days', item.id)}>{item.days}</dt>
+										<dd data-so-text={so_text?.('hours.time', item.id)}>{item.time}</dd>
+									</div>
+								{/if}
+							{/each}
+						</dl>
+						{#if has(hoursNote)}<p data-so-text={so_text?.('hoursNote')} class="visit__note">{hoursNote}</p>{/if}
+					</div>
+				{/if}
+				{#if has(addressNote) || (has(addressLink) && has(addressLabel)) || showNext}
+					<div class="visit__low">
+						<div class={['visit__where', so_o?.where]}>
+							{#if has(addressHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('addressHeading')} class="visit__label">{addressHeading}</svelte:element>{/if}
+							{#if has(addressNote)}<p data-so-text={so_text?.('addressNote')} class="visit__said">{addressNote}</p>{/if}
+							{#if has(addressLink) && has(addressLabel)}
+								<SoLink data-so-text={so_text?.('addressLabel')} link={addressLink} appearance="link" class="visit__link">{addressLabel}</SoLink>
+							{/if}
+						</div>
+						{#if showNext}
+							<div class={['visit__next', so_o?.next]}>
+								{#if has(contactHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('contactHeading')} class="visit__label">{contactHeading}</svelte:element>{/if}
+								{#if has(contactText)}<p data-so-text={so_text?.('contactText')} class={['visit__text', so_o?.contactText]}>{contactText}</p>{/if}
+								{#if has(phoneLink) && has(phone)}
+									<SoLink data-so-text={so_text?.('phone')} link={phoneLink} appearance="link" class="visit__link visit__phone">{phone}</SoLink>
+								{/if}
+								{#if has(primaryLink) && has(primaryLabel)}
+									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="secondary" class={['visit__action', so_o?.action]}>{primaryLabel}</SoLink>
+								{/if}
+							</div>
+						{/if}
+					</div>
+				{/if}
+			</div>
+		</div>
+	</div>
+</section>
+{:else if variant_layout !== 'bag' && variant_layout !== 'counter' && (count || so_editing)}
 <section class={['visit', 'so-section', `visit--tone-${variant_tone}`, `visit--layout-${variant_layout}`, `visit--cols-${count}`, so_o?.root, className]} id={so_id}>
 	<div class={['visit__container', so_o?.container]}>
 		{#if has(eyebrow) || has(heading)}
@@ -549,6 +614,154 @@
 		max-inline-size: none;
 		text-align: center;
 		text-wrap: balance;
+	}
+
+	/*
+	 * The counter: the picture from edge to edge on the opening's colour, then the counter's own front in the service
+	 * colour. The front also rises over the foot of the picture as far as the step, so the drawn counter and the one in
+	 * the picture are the same counter.
+	 */
+	.visit:where(.visit--layout-counter) {
+		--counter-front: var(--so-color-service, var(--so-color-inverse));
+		--counter-ink: var(--so-color-on-service, var(--so-color-on-inverse));
+		--counter-step: 61.9%;
+		padding-block: var(--so-space-xl) 0;
+		padding-inline: 0;
+		background-color: var(--so-color-opening, var(--so-color-surface-alt));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	:where(.visit--layout-counter) .visit__head {
+		align-items: center;
+		max-inline-size: none;
+		padding-inline: var(--so-container-gutter);
+		text-align: center;
+	}
+	:where(.visit--layout-counter) .visit__eyebrow {
+		color: inherit;
+	}
+	:where(.visit--layout-counter) .visit__heading {
+		max-inline-size: 16em;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+	}
+	.visit__top {
+		position: relative;
+		margin-block-start: var(--so-space-lg);
+	}
+	:where(.visit__top) :global(.visit__picture) {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		aspect-ratio: 1672 / 735;
+		object-fit: cover;
+		object-position: 50% 100%;
+	}
+	.visit__top::after {
+		content: '';
+		position: absolute;
+		inset-block: 83.9% -1px;
+		inset-inline: 0 auto;
+		inline-size: var(--counter-step);
+		background-color: var(--counter-front);
+	}
+	/* With no picture the step is drawn: a worktop's edge along each height. */
+	.visit__top:where(.visit__top--bare) {
+		block-size: clamp(3.5rem, 8vw, 6.5rem);
+		border-block-end: 0.5rem solid var(--counter-front);
+		box-shadow: inset 0 -2px 0 currentColor;
+	}
+	.visit__top:where(.visit__top--bare)::after {
+		inset-block: 0 -0.5rem;
+		border-block-start: 2px solid currentColor;
+	}
+	.visit__front {
+		padding-block: var(--so-space-xl) var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+		background-color: var(--counter-front);
+		color: var(--counter-ink);
+		--so-surface-ink: currentColor;
+		--so-surface-ink-text: var(--counter-front);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
+	}
+	:where(.visit__front) .visit__panels {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xl) var(--so-space-2xl);
+		border: 0;
+	}
+	:where(.visit__front) .visit__address {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	:where(.visit__front) .visit__when,
+	:where(.visit__front) .visit__where,
+	:where(.visit__front) .visit__next {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--so-space-xs);
+		padding: 0;
+		border: 0;
+	}
+	:where(.visit__front) .visit__hours {
+		align-self: stretch;
+	}
+	:where(.visit__front) .visit__hours-row {
+		padding-block: 0.4rem;
+		border: 0;
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+	}
+	:where(.visit__front) :is(.visit__label, .visit__note, .visit__text) {
+		max-inline-size: 28em;
+		color: inherit;
+	}
+	.visit__low {
+		display: grid;
+		gap: var(--so-space-lg);
+		align-content: start;
+	}
+	.visit__said {
+		margin: 0;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		text-wrap: pretty;
+	}
+	:where(.visit__front) :global(.visit__link) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
+		font-weight: var(--so-text-button-weight);
+	}
+	@media (min-width: 900px) {
+		/* Cropped to what stands on the worktop, so the address is in the first window too. */
+		:where(.visit__top) :global(.visit__picture) {
+			aspect-ratio: 1672 / 545;
+		}
+		.visit__top:where(:not(.visit__top--bare))::after {
+			inset-block-start: 78.4%;
+		}
+		/* The low end's words keep to the low end. */
+		:where(.visit__front) .visit__panels {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 3fr);
+		}
+		:where(.visit__front) .visit__low {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+		}
+		:where(.visit__front) .visit__when {
+			max-inline-size: 32rem;
+		}
 	}
 
 	@media (prefers-reduced-motion: no-preference) {

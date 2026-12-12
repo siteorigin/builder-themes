@@ -325,5 +325,48 @@
 		"variants": {
 			"layout": "bag"
 		}
+	},
+	"counter-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Beside the flower stall",
+			"addressHeading": "",
+			"address": "9 Cooper Street\nOld Market",
+			"addressNote": "The door is level with the pavement, and this end of the counter is lower.",
+			"addressLabel": "Get directions",
+			"addressLink": {
+				"type": "url",
+				"target": "https://example.com/map"
+			},
+			"hoursHeading": "",
+			"contactHeading": "",
+			"contactText": "Ring during opening hours.",
+			"phone": "+1 555 0177",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550177"
+			},
+			"primaryLabel": "Order ahead",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/order"
+			},
+			"image": {
+				"assetId": "@media:low-counter",
+				"alt": "A bakery counter with a low end"
+			}
+		},
+		"variants": {
+			"layout": "counter"
+		}
+	},
+	"counter-no-picture-long": {
+		"props": {
+			"heading": "Through the old granary gate, beside the flower stall and the well",
+			"address": "The old granary behind the covered market, 114 Cooper Street, Old Market"
+		},
+		"variants": {
+			"layout": "counter"
+		}
 	}
 }
