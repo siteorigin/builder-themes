@@ -2,7 +2,7 @@
  * Foundation's layout for a collection's index and its category and tag pages: the entries as a ruled list, each a row
  * of date, words and picture across the page, as the front page's index is set. The archive's own heading, filters and
  * page links come before and after. Every part reads the entry through `{ $item: field }`, and one it leaves empty is
- * left out.
+ * left out. A collection with no entries yet says so, kindly, in place of the list.
  */
 import type { GraphNode } from '@shared/types';
 import { tok } from '@catalogue/dsl';
@@ -46,7 +46,18 @@ export const INDEX_LAYOUT = collectionLayout(
       [label, words, picture]
     );
     (b.nodes as Record<string, GraphNode>).loop = { id: 'loop', kind: 'repeat', name: 'Entries on this page', list: { $archive: true }, children: [row] } as GraphNode;
-    const column = b.el('rows', 'div', { name: 'Rows', styles: { base: { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, ['loop']);
+    // What the page says before the first entry is published. Only a query's list can carry a message, so this one looks
+    // for a single entry of the collection, on whichever page it is, and draws nothing when it finds it.
+    const found = b.el('found', 'div', { name: 'Nothing to draw', styles: { base: { customCss: 'display: none' } } }, []);
+    (b.nodes as Record<string, GraphNode>).none = {
+      id: 'none',
+      kind: 'repeat',
+      name: 'Message while there are no entries',
+      list: { $query: { collectionId: '$current', limit: 1 }, empty: 'There is nothing here just yet. Please come back soon.' },
+      children: [found]
+    } as GraphNode;
+    // The message takes the column's text; every part of a row sets its own.
+    const column = b.el('rows', 'div', { name: 'Rows', styles: { base: { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', textStyle: tok('text.lead'), color: tok('color.muted') } } }, ['loop', 'none']);
     return [b.el('index', 'section', { name: 'Index', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section') } } }, [column])];
   }
 );
