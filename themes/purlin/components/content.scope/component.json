@@ -559,6 +559,22 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Ruled lists"
+				},
+				"shutter": {
+					"label": "Under a roller door"
+				},
+				"union": {
+					"label": "Either side of a pipe joint"
+				}
+			}
 		}
 	}
 }

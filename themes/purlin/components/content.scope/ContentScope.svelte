@@ -24,6 +24,7 @@
 		note = '',
 		image = { src: null, alt: '' },
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -39,25 +40,55 @@
 	const ins = $derived((included ?? []).filter((row) => has(row.text)));
 	const outs = $derived((excluded ?? []).filter((row) => has(row.text)));
 	const pictured = $derived(Boolean(image?.src) || Boolean(so_text));
+	const shutter = $derived(variant_layout === 'shutter');
 </script>
 
+{#snippet leadLine()}{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['scope__lead', so_o?.lead]}>{lead}</p>{/if}{/snippet}
+
+{#snippet introduction()}
+	{#if has(eyebrow) || has(heading) || (has(lead) && !shutter)}
+		<div class={['scope__intro', so_o?.intro]}>
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="scope__eyebrow">{eyebrow}</p>{/if}
+			{#if has(heading)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['scope__heading', so_o?.heading]}>{heading}</svelte:element>
+			{/if}
+			{#if !shutter}{@render leadLine()}{/if}
+		</div>
+	{/if}
+{/snippet}
+
 <section
-	class={['scope', 'so-section', `scope--tone-${variant_tone}`, pictured && 'scope--pictured', has(note) && 'scope--noted', so_o?.root, className]}
+	class={['scope', 'so-section', `scope--tone-${variant_tone}`, `scope--layout-${variant_layout}`, pictured && 'scope--pictured', has(note) && 'scope--noted', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['scope__inner', so_o?.container]}>
+		<!-- The door hangs over the whole bay: the lists and the picture are what is seen under it. -->
+		{#if shutter}{@render introduction()}{/if}
 		<div class={['scope__column', so_o?.scopeColumn]}>
-			{#if has(eyebrow) || has(heading) || has(lead)}
-				<div class={['scope__intro', so_o?.intro]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="scope__eyebrow">{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['scope__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['scope__lead', so_o?.lead]}>{lead}</p>{/if}
-				</div>
-			{/if}
+			{#if shutter}{@render leadLine()}{:else}{@render introduction()}{/if}
 			{#if has(ins) || has(outs)}
 				<div class={['scope__lists', so_o?.lists]}>
+					{#if variant_layout === 'union'}
+						<!-- A pipe joint taken apart: our pipe and its fitting, the ring, the nut, and the pipe that is not ours. -->
+						<div class="scope__joint" aria-hidden="true">
+							<svg class="scope__fittings" viewBox="0 0 420 140">
+								<path class="scope__run" d="M0 34H44V14H98V34H150V106H98V126H44V106H0Z" />
+								<path class="scope__brass-light" d="M0 42H44V50H0ZM44 38H98V50H44ZM98 42H150V50H98Z" />
+								<path class="scope__line" d="M44 14V126M98 14V126M44 50H98M44 90H98M110 34V106M120 34V106M130 34V106M140 34V106" />
+								{#if has(ins) && has(outs)}
+									<path class="scope__ring" d="M186 36Q186 30 192 30H202Q208 30 208 36V104Q208 110 202 110H192Q186 110 186 104Z" />
+									<path class="scope__brass-light" d="M186 42H208V50H186Z" />
+									<path class="scope__brass" d="M246 14H314L322 24V116L314 126H246L238 116V24Z" />
+									<path class="scope__brass-light" d="M238 40H322V50H238Z" />
+									<path class="scope__line" d="M238 50H322M238 90H322" />
+									<path class="scope__other" d="M420 34H366Q358 70 366 106H420" />
+								{:else}
+									<path class="scope__brass" d="M176 14H206Q222 14 222 30V110Q222 126 206 126H176Z" />
+									<path class="scope__brass-light" d="M176 40H222V50H176Z" />
+								{/if}
+							</svg>
+						</div>
+					{/if}
 					{#if has(ins)}
 						<div class={['scope__group', 'scope__group--in', so_o?.includedGroup]}>
 							{#if has(includedHeading)}
@@ -238,6 +269,111 @@
 		:where(.scope--pictured) .scope__column { grid-column: 1 / calc(var(--scope-split) + 1); align-self: stretch; }
 		:where(.scope--pictured) .scope__picture { grid-column: calc(var(--scope-split) + 1) / -1; }
 	}
+
+	/*
+	 * The roller door: the heading is lettered across a door pulled half up, its slats running through the paint, with a
+	 * rubber rail and a handle along its foot. Under it is the bay: what the work includes, what it does not, and the
+	 * picture at the back. The door takes the sign's colours and the bay the dark sections'; the tone paints the wall.
+	 */
+	.scope:where(.scope--layout-shutter) { padding-block-start: 0; }
+	:where(.scope--layout-shutter) .scope__inner {
+		--scope-rule: color-mix(in srgb, currentColor 26%, transparent);
+		--scope-quiet: color-mix(in srgb, currentColor 82%, transparent);
+		--scope-key: var(--so-color-accent);
+		--scope-on-key: var(--so-color-inverse);
+		--scope-channel: clamp(0.5rem, 1.1cqi, 0.875rem);
+		--scope-pad: clamp(1rem, 3cqi, 2.5rem);
+		--scope-door: var(--so-color-sign, var(--so-color-brand));
+		--scope-slat: clamp(2rem, 4cqi, 3rem);
+		box-sizing: border-box;
+		align-items: stretch;
+		row-gap: 0;
+		max-width: none;
+		padding-inline: 0;
+		border: solid color-mix(in srgb, var(--so-color-inverse) 62%, var(--so-color-on-inverse));
+		border-width: 0 var(--scope-channel);
+		overflow: clip;
+		background: linear-gradient(color-mix(in srgb, var(--so-color-inverse) 55%, black), var(--so-color-inverse) 14rem);
+		color: var(--so-color-on-inverse);
+	}
+	:where(.scope--layout-shutter) .scope__intro {
+		position: relative;
+		grid-column: 1 / -1;
+		align-content: end;
+		max-width: none;
+		padding: calc(1.4 * var(--scope-slat)) var(--scope-pad) calc(1.25rem + 1.6 * var(--scope-slat));
+		/* Slats from the foot up, so the last one always meets the rail whole. */
+		background: repeating-linear-gradient(to top, color-mix(in srgb, var(--scope-door) 72%, black) 0 2px, color-mix(in srgb, var(--scope-door) 90%, black) 2px 25%, var(--scope-door) 60%, color-mix(in srgb, var(--scope-door) 88%, white) calc(100% - 2px) 100%) 0 100% / 100% var(--scope-slat);
+		color: var(--so-color-on-sign, var(--so-color-on-brand));
+		--scope-ink: currentColor;
+		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
+	}
+	/* The rail, and the handle on the last slat. */
+	:where(.scope--layout-shutter) .scope__intro::before { content: ''; position: absolute; inset-block-end: 0; inset-inline: 0; height: 1.25rem; background: linear-gradient(color-mix(in srgb, var(--so-color-inverse) 45%, var(--so-color-on-inverse)) 0 0.4rem, var(--so-color-inverse) 0.4rem); box-shadow: 0 0.75rem 1.5rem color-mix(in srgb, black 60%, transparent); }
+	:where(.scope--layout-shutter) .scope__intro::after { content: ''; position: absolute; inset-block-end: calc(1.25rem + 0.28 * var(--scope-slat)); inset-inline: 0; width: clamp(5rem, 12cqi, 8rem); height: calc(0.5 * var(--scope-slat)); margin-inline: auto; border: solid color-mix(in srgb, var(--scope-door) 45%, black); border-width: 0.3rem 0.3rem 0; border-radius: 0.375rem; background: linear-gradient(color-mix(in srgb, var(--scope-door) 35%, black) 55%, color-mix(in srgb, var(--so-color-inverse) 35%, var(--so-color-on-inverse)) 55%); }
+	:where(.scope--layout-shutter) .scope__heading { font-size: min(calc(1.35 * var(--so-text-display-size)), 10.5cqi); line-height: 0.96; }
+	:where(.scope--layout-shutter) .scope__column { align-content: start; row-gap: var(--so-space-lg); padding: var(--so-space-xl) var(--scope-pad); }
+	:where(.scope--layout-shutter) .scope__lead { color: inherit; }
+	:where(.scope--layout-shutter .scope__group--in) .scope__text { font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); }
+	:where(.scope--layout-shutter .scope__group--in) .scope__mark { margin-block-start: calc((var(--so-text-lead-line-height) * var(--so-text-lead-size) - 1.5rem) / 2); }
+	:where(.scope--layout-shutter .scope__figure) { height: 100%; }
+	:where(.scope--layout-shutter .scope__figure) :global(:is(picture, .scope__media)) { height: 100%; border-radius: 0; }
+	@container scope (max-width: 59.99rem) {
+		:where(.scope--layout-shutter) .scope__picture { order: 1; }
+		:where(.scope--layout-shutter .scope__figure) :global(.scope__media) { aspect-ratio: 3 / 2; }
+	}
+	@container scope (min-width: 60rem) {
+		:where(.scope--layout-shutter) .scope__inner { width: calc(100% - 2 * var(--so-container-gutter)); max-width: var(--so-container-content); min-height: var(--so-opening-height, 42.4375rem); grid-template-rows: auto 1fr; column-gap: 0; }
+		:where(.scope--layout-shutter .scope__figure) { position: relative; min-height: 20rem; }
+		:where(.scope--layout-shutter .scope__figure) :global(:is(picture, .scope__media)) { position: absolute; inset: 0; aspect-ratio: auto; }
+	}
+
+	/*
+	 * The joint: a pipe union taken apart across the page, where our work stops. Our pipe, with its fitting, the ring and
+	 * the nut, runs in from the start edge over what is included; the pipe that is somebody else's runs out at the end
+	 * edge, in outline, over what is not. Narrow, it stands upright down the start edge with the gap between the lists.
+	 */
+	:where(.scope--layout-union) { --scope-pipe: var(--so-color-accent); --scope-fitting: color-mix(in srgb, var(--so-color-accent) 78%, var(--so-color-inverse)); --scope-cut: currentColor; }
+	.scope:where(.scope--layout-union) { overflow: clip; }
+	.scope__brass { fill: var(--scope-fitting); }
+	.scope__run { fill: var(--scope-pipe); }
+	.scope__ring { fill: var(--scope-pipe); }
+	.scope__brass-light { fill: color-mix(in srgb, var(--scope-pipe) 55%, white); }
+	.scope__line { fill: none; stroke: color-mix(in srgb, var(--scope-fitting) 62%, var(--so-color-inverse)); stroke-width: 2; }
+	.scope__other { fill: none; stroke: var(--scope-cut); stroke-width: 3; }
+	.scope__fittings { display: block; overflow: visible; }
+	:where(.scope--layout-union) .scope__intro { max-width: none; }
+	:where(.scope--layout-union) .scope__row { grid-template-columns: minmax(0, 1fr); }
+	:where(.scope--layout-union) .scope__mark { display: none; }
+	:where(.scope--layout-union .scope__group--in) .scope__text { font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); }
+	@container scope (max-width: 39.99rem) {
+		:where(.scope--layout-union) .scope__lists { --joint: 0.4px; position: relative; gap: 0; padding-inline-start: 4.75rem; }
+		:where(.scope--layout-union) .scope__joint { order: 1; position: relative; height: calc(420 * var(--joint)); margin-inline-start: -4.75rem; }
+		:where(.scope--layout-union) .scope__fittings { position: absolute; inset-block-start: 0; inset-inline-start: calc(140 * var(--joint)); width: calc(420 * var(--joint)); height: calc(140 * var(--joint)); transform: rotate(90deg); transform-origin: 0 0; }
+		:where(.scope--layout-union) .scope__group--out { order: 2; }
+		:where(.scope--layout-union) .scope__group { position: relative; }
+		:where(.scope--layout-union) .scope__group::before { content: ''; position: absolute; inset-block: 0; inset-inline-start: calc(-4.75rem + 34 * var(--joint)); width: calc(72 * var(--joint)); background: linear-gradient(to left, var(--scope-pipe) calc(8 * var(--joint)), color-mix(in srgb, var(--scope-pipe) 55%, white) 0 calc(16 * var(--joint)), var(--scope-pipe) 0); }
+		/* A plate where the pipe leaves the wall. */
+		:where(.scope--layout-union) .scope__group--in::after { content: ''; position: absolute; inset-block-start: 0; inset-inline-start: calc(-4.75rem + 14 * var(--joint)); width: calc(112 * var(--joint)); height: 0.5rem; background: var(--scope-fitting); }
+		/* With one list the pipe ends in its cap. */
+		:where(.scope--layout-union .scope__lists:not(:has(.scope__group--in ~ .scope__group--out))) .scope__joint { height: calc(222 * var(--joint)); }
+		:where(.scope--layout-union) .scope__group--out::before { box-sizing: border-box; inset-inline-start: calc(-4.75rem + 32.5 * var(--joint)); width: calc(75 * var(--joint)); border: solid var(--scope-cut); border-width: 0 calc(3 * var(--joint)); background: none; }
+	}
+	@container scope (min-width: 40rem) {
+		:where(.scope--layout-union) .scope__lists { row-gap: var(--so-space-md); }
+		:where(.scope--layout-union) .scope__joint { --joint: clamp(0.62px, 0.085cqi, 1px); grid-column: 1 / -1; position: relative; height: calc(140 * var(--joint)); }
+		:where(.scope--layout-union) .scope__fittings { position: absolute; inset-block-start: 0; inset-inline-start: calc((100% - var(--so-grid-gutter)) * var(--scope-included-split) / 12 + var(--so-grid-gutter) - 366 * var(--joint)); width: calc(420 * var(--joint)); height: 100%; }
+		/* The two pipes run on to the edges of the screen. */
+		:where(.scope--layout-union) .scope__joint::before, :where(.scope--layout-union) .scope__joint::after { content: ''; position: absolute; inset-block: calc(34 * var(--joint)); }
+		:where(.scope--layout-union) .scope__joint::before { inset-inline: -50vw calc(100% - ((100% - var(--so-grid-gutter)) * var(--scope-included-split) / 12 + var(--so-grid-gutter) - 365 * var(--joint))); background: linear-gradient(var(--scope-pipe) calc(8 * var(--joint)), color-mix(in srgb, var(--scope-pipe) 55%, white) 0 calc(16 * var(--joint)), var(--scope-pipe) 0); }
+		:where(.scope--layout-union) .scope__joint::after { box-sizing: border-box; inset-inline: calc((100% - var(--so-grid-gutter)) * var(--scope-included-split) / 12 + var(--so-grid-gutter) + 53 * var(--joint)) -50vw; margin-block: calc(-1.5 * var(--joint)); border: solid var(--scope-cut); border-width: calc(3 * var(--joint)) 0; }
+		:where(.scope--layout-union .scope__lists:not(:has(.scope__group--in ~ .scope__group--out))) .scope__joint::after { display: none; }
+	}
+	@container scope (min-width: 60rem) {
+		:where(.scope--layout-union) .scope__intro:where(:has(> .scope__lead)) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; column-gap: var(--so-space-lg); }
+		:where(.scope--layout-union .scope__intro:has(> .scope__lead)) > .scope__eyebrow { grid-column: 1 / -1; }
+	}
+	:where(.scope--layout-union) .scope__heading:where(h1) { font-size: min(var(--so-text-display-size), 11cqi); line-height: var(--so-text-display-line-height); }
 
 	@media (forced-colors: active) {
 		.scope__eyebrow::before { background: Highlight; }

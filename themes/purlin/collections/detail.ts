@@ -134,6 +134,45 @@ function serviceScope(b: ContentBuilder): string[] {
   return [scoped, excludedOnly, picture];
 }
 
+/**
+ * A service whose name opens its scope: the title, the line, what is included and what is not in one section, so the
+ * first screen answers "is this the job I need?". The call card and the rest of the sheet follow.
+ */
+function scopeOpening(b: ContentBuilder, layout: 'shutter' | 'union'): string[] {
+  const opening = b.place(
+    'content.scope',
+    {
+      eyebrow: '',
+      heading: { $entry: 'title' },
+      headingLevel: 'h1',
+      lead: { $entry: 'excerpt' },
+      includedHeading: 'Included',
+      included: { $entry: 'field.included' },
+      excludedHeading: 'Not included',
+      excluded: { $entry: 'field.excluded' },
+      note: { $entry: 'field.note' },
+      image: layout === 'shutter' ? { $entry: 'featuredImage' } : { src: null, alt: '' }
+    },
+    { name: 'Title and scope', variant: { layout, tone: layout === 'shutter' ? 'muted' : 'default' }, overrides: { root: layout === 'shutter' ? { base: { paddingBlockEnd: '0px' } } : { base: { paddingBlock: tok('space.xl') } } } }
+  );
+  // What to do first when the problem is happening now, straight under the door, or over the plumber's title, where it is seen before the list.
+  const urgent = b.el('urgent', 'div', { name: 'If it is happening now', when: { $entry: 'field.urgent' }, collapseEmpty: true, styles: { base: { paddingBlockStart: layout === 'shutter' ? tok('space.lg') : tok('space.md') }, phone: { paddingBlockStart: tok('space.sm') } } }, [
+    b.place('block.callout', { icon: 'info', eyebrow: '', heading: { $entry: 'field.urgentHeading' }, headingLevel: 'h2', text: { $entry: 'field.urgent' }, actionLabel: '' }, { overrides: { root: { base: { paddingBlock: tok('space.sm') } } } })
+  ]);
+  return layout === 'shutter' ? [opening, urgent] : [urgent, opening];
+}
+
+/** The phone number, where, how it is priced and when, as a card to stand beside the account. */
+function callCard(b: ContentBuilder): string {
+  return placeWhen(
+    b,
+    'contact.details',
+    { eyebrow: '', heading: '', headingLevel: 'h2', lead: '', items: { $entry: 'field.card' }, actionLabel: { $entry: 'field.action' }, actionLink: pageLink('contact') },
+    { name: 'Call card', variant: { tone: 'inverse', layout: 'desk' } },
+    { when: { $entry: 'field.card' } }
+  );
+}
+
 /** How a job runs, from the collection's steps: numbered, in a row on a desktop, on a soft band. */
 function serviceSteps(b: ContentBuilder, variant: Record<string, string> = { tone: 'muted' }): string {
   return placeWhen(
@@ -171,56 +210,53 @@ function otherServices(b: ContentBuilder): string {
 const serviceAccount = (b: ContentBuilder, cond: { when?: unknown; unless?: unknown }) =>
   placeWhen(b, 'content.text', { eyebrow: '', heading: '', body: { $entry: 'body' } }, { name: 'About the service', variant: { layout: 'record' }, overrides: { root: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl') } } } }, cond);
 
-/** The same service sheet with the steps straight under the title, on the dark ground: for work booked in by the day. */
+/** A service sheet for work booked in by the day: the name on a roller door, and the work under it. */
 export const SERVICE_BOOKING_LAYOUT = collectionLayout(
   {
     id: 'service-booking',
     name: 'Service, booking first',
-    description: 'A service for work that is booked in: the title beside a call card, how a booking runs on a dark band straight under it, then what is included and left out, the account, a closing call and the other services.',
+    description: 'A service for work that is booked in: its name lettered on a roller door with what is included and left out seen under it, then the account and how a booking runs beside a call card, a closing call and the other services.',
     tags: ['service', 'booking', 'garage', 'appointment', 'detail', 'scope'],
     target: 'entry',
     kind: 'editorial'
   },
   (b) => [
     b.el('service', 'article', { name: 'Service' }, [
-      ...serviceOpening(b),
-      serviceSteps(b, { tone: 'inverse' }),
-      ...serviceScope(b),
-      serviceAccount(b, { when: { $entry: 'body' } }),
+      ...scopeOpening(b, 'shutter'),
+      b.place('layout.split', {}, {
+        name: 'Account and call card',
+        variant: { tone: 'default', side: 'start' },
+        overrides: { container: { base: { 'var:primaryShare': 7 } } },
+        slots: { primary: [serviceAccount(b, { when: { $entry: 'body' } }), serviceSteps(b, { tone: 'default', layout: 'list' })], secondary: [callCard(b)] }
+      }),
       serviceCall(b),
       otherServices(b)
     ])
   ]
 );
 
-/** The same service sheet with the steps down the side of the account, as a list: for a call-out and a quote. */
+/** A service sheet for a call-out and a quote: a pipe joint taken apart marks where the work stops. */
 export const SERVICE_CALLOUT_LAYOUT = collectionLayout(
   {
     id: 'service-callout',
     name: 'Service, steps beside',
-    description: 'A service for call-outs: the title beside a call card, what is included and left out with its picture, then the account with how a job runs as a list beside it, a closing call and the other services.',
+    description: 'A service for call-outs: its name over a pipe joint taken apart, what is included on one side and left out on the other, then the account and how a job runs beside its picture and a call card, a closing call and the other services.',
     tags: ['service', 'call-out', 'repair', 'trade', 'detail', 'scope'],
     target: 'entry',
     kind: 'editorial'
   },
   (b) => [
     b.el('service', 'article', { name: 'Service' }, [
-      ...serviceOpening(b),
-      ...serviceScope(b),
-      placeWhen(
-        b,
-        'layout.split',
-        {},
-        {
-          name: 'Account and steps',
-          variant: { tone: 'default', side: 'start' },
-          overrides: { root: { base: { paddingBlockStart: tok('space.xl') } }, container: { base: { 'var:primaryShare': 7 } } },
-          slots: { primary: [serviceAccount(b, { when: { $entry: 'body' } })], secondary: [serviceSteps(b, { tone: 'default', layout: 'list' })] }
-        },
-        { when: { $entry: 'field.steps' } }
-      ),
-      // With no steps the account stands alone, across the page.
-      b.el('account', 'div', { name: 'Account alone', unless: { $entry: 'field.steps' }, collapseEmpty: true }, [serviceAccount(b, { when: { $entry: 'body' } })]),
+      ...scopeOpening(b, 'union'),
+      b.place('layout.split', {}, {
+        name: 'Account and picture',
+        variant: { tone: 'default', side: 'start' },
+        overrides: { container: { base: { 'var:primaryShare': 7 } } },
+        slots: {
+          primary: [serviceAccount(b, { when: { $entry: 'body' } }), serviceSteps(b, { tone: 'default', layout: 'list' })],
+          secondary: [b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { base: { width: 'fill', aspectRatio: '4 / 3', objectFit: 'cover' } } }), callCard(b)]
+        }
+      }),
       serviceCall(b),
       otherServices(b)
     ])
