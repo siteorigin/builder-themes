@@ -649,6 +649,15 @@
 			grid-template-rows: subgrid;
 			gap: var(--so-space-sm) var(--so-grid-gutter);
 		}
+		/* Placed as a box of its own, with the picture filling it: Firefox sizes shared rows wrongly from a picture whose
+		   wrapper has no box, and opens a gap as tall as the picture. */
+		:where(.posts--layout-sequence) .posts__card > :global(picture) {
+			display: block;
+			min-width: 0;
+			grid-column: 1 / -1;
+			grid-row: 1;
+			align-self: end;
+		}
 		:where(.posts--layout-sequence .posts__card) :global(.posts__image) {
 			grid-column: 1 / -1;
 			grid-row: 1;
@@ -781,6 +790,10 @@
 		}
 
 		/* Sequence from desktop: a plate is nine columns, its label in the three beside it, standing on the picture's foot. */
+		:where(.posts--layout-sequence .posts__item--plate) .posts__card > :global(picture) {
+			grid-column: var(--posts-from) / var(--posts-to);
+			grid-row: 1 / -1;
+		}
 		:where(.posts--layout-sequence .posts__item--plate .posts__card) :global(.posts__image) {
 			grid-column: var(--posts-from) / var(--posts-to);
 			grid-row: 1 / -1;

@@ -292,6 +292,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 3):not(:last-of-type) { grid-column: span 7; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
   .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 4) { grid-column: span 5; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
   .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:is(:nth-of-type(7n + 3):not(:last-of-type), :nth-of-type(7n + 4)) > div { align-self: start; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:is(:nth-of-type(7n + 3):not(:last-of-type), :nth-of-type(7n + 4)) > picture { display: block; min-width: 0; align-self: end; }
   .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 5) { grid-column: 1 / span 10; }
 }
 @media (min-width: 1024px) {
@@ -302,6 +303,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
   .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 3):not(:last-of-type), .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 4) { grid-column: span 7; grid-row: span 2; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; row-gap: 0; }
   .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 4) { grid-column: span 5; }
   .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:is(:nth-of-type(7n + 3):not(:last-of-type), :nth-of-type(7n + 4)) > div { align-self: start; }
+  .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:is(:nth-of-type(7n + 3):not(:last-of-type), :nth-of-type(7n + 4)) > picture { display: block; min-width: 0; align-self: end; }
   .so-archive + section > section:has(> .so-card-link .so-img) > .so-card-link:nth-of-type(7n + 6) { grid-template-columns: minmax(0, 1fr); }
 }
 /* An index wears the narrower mount too. */

@@ -378,6 +378,12 @@
 			padding-block-end: 0;
 			border-block-end: 0;
 		}
+		/* Placed as a box of its own: Firefox sizes shared rows wrongly from a picture whose wrapper has no box. */
+		.pricing__plan:where(.pricing--layout-pictures *) > :global(picture) {
+			display: block;
+			min-width: 0;
+			grid-row: 1;
+		}
 		:where(.pricing--layout-pictures .pricing__plan) :global(.pricing__image) {
 			grid-row: 1;
 		}
