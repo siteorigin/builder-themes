@@ -138,7 +138,7 @@ function serviceScope(b: ContentBuilder): string[] {
  * A service whose name opens its scope: the title, the line, what is included and what is not in one section, so the
  * first screen answers "is this the job I need?". The call card and the rest of the sheet follow.
  */
-function scopeOpening(b: ContentBuilder, layout: 'shutter' | 'union'): string[] {
+function scopeOpening(b: ContentBuilder, layout: 'shutter' | 'union' | 'warmth'): string[] {
   const opening = b.place(
     'content.scope',
     {
@@ -151,15 +151,15 @@ function scopeOpening(b: ContentBuilder, layout: 'shutter' | 'union'): string[] 
       excludedHeading: 'Not included',
       excluded: { $entry: 'field.excluded' },
       note: { $entry: 'field.note' },
-      image: layout === 'shutter' ? { $entry: 'featuredImage' } : { src: null, alt: '' }
+      image: layout === 'union' ? { src: null, alt: '' } : { $entry: 'featuredImage' }
     },
-    { name: 'Title and scope', variant: { layout, tone: layout === 'shutter' ? 'muted' : 'default' }, overrides: { root: layout === 'shutter' ? { base: { paddingBlockEnd: '0px' } } : { base: { paddingBlock: tok('space.xl') } } } }
+    { name: 'Title and scope', variant: { layout, tone: layout === 'shutter' ? 'muted' : 'default' }, overrides: layout === 'warmth' ? { container: { base: { 'var:scopeShare': 7 } } } : { root: layout === 'shutter' ? { base: { paddingBlockEnd: '0px' } } : { base: { paddingBlock: tok('space.xl') } } } }
   );
   // What to do first when the problem is happening now, straight under the door, or over the plumber's title, where it is seen before the list.
-  const urgent = b.el('urgent', 'div', { name: 'If it is happening now', when: { $entry: 'field.urgent' }, collapseEmpty: true, styles: { base: { paddingBlockStart: layout === 'shutter' ? tok('space.lg') : tok('space.md') }, phone: { paddingBlockStart: tok('space.sm') } } }, [
+  const urgent = b.el('urgent', 'div', { name: 'If it is happening now', when: { $entry: 'field.urgent' }, collapseEmpty: true, styles: { base: { paddingBlockStart: layout === 'union' ? tok('space.md') : tok('space.lg') }, phone: { paddingBlockStart: tok('space.sm') } } }, [
     b.place('block.callout', { icon: 'info', eyebrow: '', heading: { $entry: 'field.urgentHeading' }, headingLevel: 'h2', text: { $entry: 'field.urgent' }, actionLabel: '' }, { overrides: { root: { base: { paddingBlock: tok('space.sm') } } } })
   ]);
-  return layout === 'shutter' ? [opening, urgent] : [urgent, opening];
+  return layout === 'union' ? [urgent, opening] : [opening, urgent];
 }
 
 /** The phone number, where, how it is priced and when, as a card to stand beside the account. */
@@ -256,6 +256,31 @@ export const SERVICE_CALLOUT_LAYOUT = collectionLayout(
           primary: [serviceAccount(b, { when: { $entry: 'body' } }), serviceSteps(b, { tone: 'default', layout: 'list' })],
           secondary: [b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { base: { width: 'fill', aspectRatio: '4 / 3', objectFit: 'cover' } } }), callCard(b)]
         }
+      }),
+      serviceCall(b),
+      otherServices(b)
+    ])
+  ]
+);
+
+/** A service sheet for equipment: its picture glows, and what is included stands on the cool side of the heat. */
+export const SERVICE_SYSTEM_LAYOUT = collectionLayout(
+  {
+    id: 'service-system',
+    name: 'Service, picture first',
+    description: 'A service built round a piece of equipment: its name, what is included and what is left out beside its picture, with heat spreading from it, then the account and how the work runs beside a call card, a closing call and the other services.',
+    tags: ['service', 'system', 'heating', 'installation', 'detail', 'scope'],
+    target: 'entry',
+    kind: 'editorial'
+  },
+  (b) => [
+    b.el('service', 'article', { name: 'Service' }, [
+      ...scopeOpening(b, 'warmth'),
+      b.place('layout.split', {}, {
+        name: 'Account and call card',
+        variant: { tone: 'default', side: 'start' },
+        overrides: { root: { base: { paddingBlockStart: tok('space.2xl') }, phone: { paddingBlockStart: tok('space.xl') } }, container: { base: { 'var:primaryShare': 7 } } },
+        slots: { primary: [serviceAccount(b, { when: { $entry: 'body' } }), serviceSteps(b, { tone: 'default', layout: 'list' })], secondary: [callCard(b)] }
       }),
       serviceCall(b),
       otherServices(b)

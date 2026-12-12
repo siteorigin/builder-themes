@@ -573,6 +573,9 @@
 				},
 				"union": {
 					"label": "Either side of a pipe joint"
+				},
+				"warmth": {
+					"label": "Heat spreading from the picture"
 				}
 			}
 		}

@@ -389,7 +389,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
             }
           }
         },
-        entryLayout: 'service',
+        entryLayout: 'service-system',
         inMenu: false,
         entries: [
           {

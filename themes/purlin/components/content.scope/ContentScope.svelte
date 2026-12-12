@@ -375,6 +375,47 @@
 	}
 	:where(.scope--layout-union) .scope__heading:where(h1) { font-size: min(var(--so-text-display-size), 11cqi); line-height: var(--so-text-display-line-height); }
 
+	/*
+	 * Warmth: the picture is the warm thing on the page, and bands of heat spread from it into the sign's colour, as in a
+	 * thermal picture. The words and the lists stand on the cool side. On a phone the picture comes first and glows at the
+	 * top of the page.
+	 */
+	:where(.scope--layout-warmth) {
+		--scope-cool: var(--so-color-sign, var(--so-color-brand));
+		--scope-warm: var(--so-color-accent);
+		--scope-band: clamp(0.75rem, 1.7cqi, 1.5rem);
+		--scope-ink: currentColor;
+		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
+		--scope-rule: color-mix(in srgb, currentColor 34%, transparent);
+		--scope-quiet: color-mix(in srgb, currentColor 90%, transparent);
+		--scope-key: currentColor;
+		--scope-on-key: var(--scope-cool);
+	}
+	.scope:where(.scope--layout-warmth) { overflow: clip; background-color: var(--so-color-sign, var(--so-color-brand)); color: var(--so-color-on-sign, var(--so-color-on-brand)); padding-block: var(--so-space-2xl); }
+	:where(.scope--layout-warmth) .scope__mark { background: none; color: inherit; box-shadow: inset 0 0 0 1px var(--scope-rule); }
+	:where(.scope--layout-warmth) .scope__heading:where(h1) { font-size: min(var(--so-text-display-size), 11cqi); line-height: var(--so-text-display-line-height); }
+	:where(.scope--layout-warmth) .scope__column { position: relative; z-index: 1; }
+	:where(.scope--layout-warmth) .scope__picture { padding: min(4 * var(--scope-band), 18%); }
+	:where(.scope--layout-warmth.scope--pictured) .scope__figure {
+		border-radius: 1.5rem 3.5rem 2rem 4.5rem;
+		box-shadow:
+			0 0 0 var(--scope-band) var(--scope-warm),
+			0 0 0 calc(2.2 * var(--scope-band)) color-mix(in oklch, var(--scope-warm) 72%, var(--scope-cool)),
+			0 0 0 calc(3.7 * var(--scope-band)) color-mix(in oklch, var(--scope-warm) 46%, var(--scope-cool)),
+			0 0 0 calc(6 * var(--scope-band)) color-mix(in oklch, var(--scope-warm) 24%, var(--scope-cool)),
+			0 0 0 calc(10 * var(--scope-band)) color-mix(in oklch, var(--scope-warm) 13%, var(--scope-cool)),
+			0 0 0 calc(17 * var(--scope-band)) color-mix(in oklch, var(--scope-warm) 6%, var(--scope-cool));
+	}
+	:where(.scope--layout-warmth .scope__figure) :global(.scope__media) { border-radius: 1.5rem 3.5rem 2rem 4.5rem; }
+	@container scope (max-width: 59.99rem) {
+		:where(.scope--layout-warmth) .scope__picture { order: -1; max-width: 34rem; padding: calc(2.5 * var(--scope-band)) calc(3.5 * var(--scope-band)) calc(4 * var(--scope-band)); }
+		.scope:where(.scope--layout-warmth.scope--pictured) { padding-block-start: var(--so-space-md); }
+	}
+	@container scope (min-width: 60rem) {
+		:where(.scope--layout-warmth.scope--pictured) .scope__inner { align-items: center; }
+		:where(.scope--layout-warmth .scope__figure) :global(.scope__media) { aspect-ratio: 1; }
+	}
+
 	@media (forced-colors: active) {
 		.scope__eyebrow::before { background: Highlight; }
 		.scope__mark { border: 1px solid CanvasText; }
