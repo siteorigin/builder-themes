@@ -1,3 +1,4 @@
+import { NOT_FOUND_CSS } from './not-found.css';
 /* Stator's base stylesheet: the shared primitives, then Stator's own rules (at the end). */
 /** Every text style the themes define, whose metrics the base stylesheet adjusts for other scripts. */
 const TEXT_STYLES = ['display', 'h1', 'h2', 'h3', 'h4', 'lead', 'body', 'small', 'eyebrow', 'stat'];
@@ -502,4 +503,4 @@ html .so-rich.so-article-body code { font-family: var(--so-font-mono); }
 @media (max-width: 479.98px) { .so-rich pre, html .so-rich.so-article-body pre { padding-inline: var(--so-space-sm); font-size: 0.71875rem; letter-spacing: -0.02em; } }
 /* Headings inside running text (a guide, a release note, a text section) are one step below the page's own h2. */
 .so-rich h2, html .so-rich.so-article-body h2 { font-family: var(--so-text-h2-family); font-weight: var(--so-text-h2-weight); font-size: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem); line-height: 1.2; letter-spacing: -0.025em; }
-`;
+${NOT_FOUND_CSS}`;

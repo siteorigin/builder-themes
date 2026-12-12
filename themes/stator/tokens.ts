@@ -103,6 +103,7 @@ export const STATOR_TOKENS: TokenDef[] = [
   // How brightly pictures are shown. A dark look turns them down a little, so a white product screen sits in the room
   // instead of glaring out of it.
   { id: 'picture.light', label: 'Picture brightness', group: 'container', value: '1', description: '1 shows pictures as they are; a dark look can lower it, such as 0.9.' },
+  { id: 'picture.lost', label: 'Wrong address drawing', group: 'container', value: '1', description: 'How the “Page not found” page is drawn: 1 a plan, 2 a marked draft, 3 a trail, 4 a branch, 0 words alone.' },
 
   // The site grid: the columns and the space between them that sections lay out on and the Builder's column grid
   // shows. The Builder has no group of its own for them yet, so the count sits with the page widths and the gutter

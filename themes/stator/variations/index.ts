@@ -170,6 +170,7 @@ const VARIATIONS: StyleVariation[] = [
     description: 'Light: white paper and black ink in tightly set Inter, square edges, and a highlighter yellow stage, for tools that work on words.',
     tags: ['white', 'black', 'yellow', 'highlighter', 'sharp', 'writing', 'ai'],
     tokens: {
+      'picture.lost': '2',
       'color.background': '#ffffff',
       'color.surface': '#ffffff',
       'color.surface-alt': '#f5f4ee',
@@ -212,6 +213,7 @@ const VARIATIONS: StyleVariation[] = [
     description: 'Light with a saturated forest green stage: friendly DM Sans headings, pill buttons in trail orange and generously rounded frames, for an app people take outdoors.',
     tags: ['green', 'forest', 'orange', 'rounded', 'friendly', 'app', 'mobile'],
     tokens: {
+      'picture.lost': '3',
       'color.background': '#f3f7ea',
       'color.surface': '#ffffff',
       'color.surface-alt': '#e3eed3',
@@ -254,6 +256,7 @@ const VARIATIONS: StyleVariation[] = [
     description: 'Dark: near-black and square, with headings in JetBrains Mono, hairline rules and one mint for actions, for tools that live in a terminal.',
     tags: ['dark', 'black', 'mint', 'monospace', 'terminal', 'developer', 'command line'],
     tokens: {
+      'picture.lost': '4',
       'color.background': '#0b0d0f',
       'color.surface': '#15191c',
       'color.surface-alt': '#111518',
