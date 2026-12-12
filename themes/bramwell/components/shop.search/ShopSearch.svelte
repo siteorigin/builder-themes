@@ -211,7 +211,7 @@
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		font-weight: 500;
+		font-weight: var(--so-text-button-weight);
 	}
 	/* A square field with an edge strong enough to see (3:1), on the white ground fields take. */
 	.shop-search__field {

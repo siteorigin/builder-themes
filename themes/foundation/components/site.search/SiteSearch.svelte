@@ -356,7 +356,7 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
-		font-weight: 550;
+		font-weight: var(--so-text-button-weight);
 	}
 	/*
 	 * One shape: the row carries the edge, the fill and the focus ring; the query inside it is clear; the submit is

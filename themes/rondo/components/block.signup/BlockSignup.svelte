@@ -758,7 +758,7 @@
 	}
 	.so-form__required {
 		margin-inline-start: 0.2em;
-		font-weight: 400;
+		font-weight: var(--so-text-body-weight);
 		color: var(--so-form-muted);
 	}
 
@@ -922,7 +922,7 @@
 		margin: calc(var(--so-space-2xs) - var(--so-space-xs)) 0 0;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		font-weight: 550;
+		font-weight: var(--so-text-button-weight);
 		color: var(--so-form-error);
 	}
 	/* A mark one line tall, level with the first line of a message that wraps. */
@@ -1191,7 +1191,7 @@
 		color: var(--so-form-muted);
 	}
 	.so-form__status:where(.so-form__status--sent, .so-form__status--error) {
-		font-weight: 550;
+		font-weight: var(--so-text-button-weight);
 	}
 	.so-form__status:where(.so-form__status--error) {
 		color: var(--so-form-error);

@@ -217,7 +217,7 @@
 	}
 	.shop-search__label {
 		font-size: var(--so-text-small-size);
-		font-weight: 600;
+		font-weight: var(--so-text-button-weight);
 	}
 	/* The box and its button on one row; the button keeps its label's width and the box takes the rest. */
 	.shop-search__row {
@@ -267,7 +267,7 @@
 	:where(.shop-search__outcome--none) .shop-search__count {
 		color: inherit;
 		font-size: var(--so-text-body-size);
-		font-weight: 500;
+		font-weight: var(--so-text-h3-weight);
 	}
 	:where(.shop-search--tone-inverse) .shop-search__count,
 	:where(.shop-search--tone-inverse) .shop-search__advice {

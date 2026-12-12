@@ -195,7 +195,7 @@
 		width: 100%;
 		margin-block: calc(var(--so-space-lg) * -1) calc(var(--so-space-2xs) * -1);
 		padding-block: var(--so-space-lg) var(--so-space-2xs);
-		font-weight: 550;
+		font-weight: var(--so-text-button-weight);
 		color: var(--so-color-text);
 	}
 

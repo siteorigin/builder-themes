@@ -659,7 +659,7 @@
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
-		font-weight: 500;
+		font-weight: var(--so-text-button-weight);
 	}
 	.so-form__required {
 		margin-inline-start: 0.2em;
@@ -798,7 +798,7 @@
 		color: var(--so-form-error);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		font-weight: 500;
+		font-weight: var(--so-text-button-weight);
 	}
 
 	/* A group of choices: each option is a row at least 44px tall, all of it the target; the native box takes the brand colour. */
@@ -867,7 +867,7 @@
 		color: var(--so-form-ink);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		font-weight: 500;
+		font-weight: var(--so-text-button-weight);
 	}
 	.so-form__status:where(:empty) {
 		display: none;

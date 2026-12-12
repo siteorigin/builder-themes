@@ -76,8 +76,8 @@
 	},
 	"contact.details": {
 		"check": "static",
-		"shipped": "db6008bc1462a3a4d4641052508b76cb4e455233613cf11a7f150e294a3a3e3e",
-		"unmarked": "fd57225cf2f1f1716b030228c8f58745096fccbbf05a5eed2abe37f8d8beb7b7"
+		"shipped": "f5e3e1aca5f16b661e802cce4b4f54aa3c135ff25d0d09c35892cf5056c283c6",
+		"unmarked": "862be8f285f4650b121f3e5babe08f1c2e350c4b6c261f8238983e29e89d0138"
 	},
 	"pricing.plans": {
 		"check": "static",
