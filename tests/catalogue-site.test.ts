@@ -175,13 +175,23 @@ describe('the catalogue home page', () => {
     const body = await response.text();
     const browser = await chromium.launch();
     try {
-      const page = await browser.newPage({ viewport: { width: 360, height: 800 }, hasTouch: true, colorScheme: 'dark' });
       const errors: string[] = [];
-      page.on('pageerror', (e) => errors.push(e.message));
-      await page.route('**/*', (route) => route.request().url() === origin + '/'
-        ? route.fulfill({ body, headers: Object.fromEntries(response.headers) })
-        : route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="64"/>' }));
-      await page.goto(origin);
+      const openPage = async (javaScriptEnabled: boolean) => {
+        const page = await browser.newPage({ viewport: { width: 360, height: 800 }, hasTouch: true, colorScheme: 'dark', javaScriptEnabled });
+        page.on('pageerror', (e) => errors.push(e.message));
+        await page.route('**/*', (route) => route.request().url() === origin + '/'
+          ? route.fulfill({ body, headers: Object.fromEntries(response.headers) })
+          : route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="64"/>' }));
+        await page.goto(origin);
+        return page;
+      };
+      const plain = await openPage(false);
+      expect(await plain.locator('search:visible, #toggle:visible, .devices:visible').count()).toBe(0);
+      expect(await plain.locator('.theme summary').isVisible()).toBe(true);
+      expect(await plain.getByRole('link', { name: 'Download Foundation' }).isVisible()).toBe(true);
+      await plain.close();
+
+      const page = await openPage(true);
       expect(await page.locator('html').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 255, 255)');
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
       await page.getByRole('button', { name: 'Filters' }).click();

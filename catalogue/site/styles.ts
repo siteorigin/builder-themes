@@ -156,7 +156,7 @@ dd { text-align: right; color: var(--ink); }
   .js .tools, .js .themes, .js #empty { grid-column: auto; }
   .tools { gap: 12px; }
   .tools h2 { margin-right: auto; }
-  #toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: .9375rem; }
+  .js #toggle { display: flex; align-items: center; gap: 8px; min-height: 44px; font-size: .9375rem; }
   #types { display: none; grid-row: auto; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
   .catalogue:has([aria-expanded=true]) #types { display: block; }
   fieldset { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 12px; }
