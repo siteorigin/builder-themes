@@ -258,6 +258,7 @@
 		}
 		.testimonials__intro {
 			grid-column: 1 / span var(--tm-rail);
+			padding-inline-end: var(--so-space-lg);
 		}
 		.testimonials__grid {
 			grid-column: calc(var(--tm-rail) + 1) / -1;

@@ -2,7 +2,7 @@
 	"componentId": "hero.panorama",
 	"contractVersion": 1,
 	"name": "Panorama hero",
-	"description": "A location-led opening: a wide picture of the place meeting a solid title panel that steps up over its edge, so the title never sits on the photograph. It can carry the facts that decide a visit and a few routes in (tours on offer, homes for sale), so the place, the facts and the next step share the first screen. Seven layouts: the panel stepped onto the picture's foot, standing on it, beside it, with the routes as a full-height column, with homes cut into the panorama, as a drawing sheet, or with a second picture. For hotels, rentals, tours, estate agents and developments. With no picture it shows quiet contour lines.",
+	"description": "A location-led opening: a wide picture of the place meeting a solid title panel that steps up over its edge, so the title never sits on the photograph. It can carry the facts that decide a visit and a few routes in (tours on offer, homes for sale), so the place, the facts and the next step share the first screen. Eight layouts: the panel stepped onto the picture's foot, under the whole picture, standing on it, beside it, with the routes as a full-height column, with one home pictured large beside an index of the others, as a drawing sheet, or with a second picture. For hotels, rentals, tours, estate agents and developments. With no picture it shows quiet contour lines.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -228,7 +228,7 @@
 			"max": 6,
 			"titleField": "label",
 			"group": "Routes",
-			"description": "A few ways in, each with a label, a line of detail and an optional link and picture: the tours on offer, or homes for sale. With none, nothing is drawn."
+			"description": "A few ways in, each with a label, a line of detail and an optional link and picture: the tours on offer, or homes for sale. With none, nothing is drawn. In the homes layout the first is the home in the picture, and the rest are the index beside it."
 		}
 	},
 	"copyFields": [
@@ -769,6 +769,9 @@
 				"panel-below": {
 					"label": "Title stepped onto the picture"
 				},
+				"panel-flush": {
+					"label": "Title under the whole picture"
+				},
 				"panel-beside": {
 					"label": "Title beside the picture"
 				},
@@ -776,7 +779,7 @@
 					"label": "Routes as a column beside the picture"
 				},
 				"homes": {
-					"label": "Title and picture over a row of homes"
+					"label": "One home large beside an index of the others"
 				},
 				"sheet": {
 					"label": "Facts beside the picture, title at its foot"

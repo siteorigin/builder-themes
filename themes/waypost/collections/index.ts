@@ -30,7 +30,6 @@ import { collectionLayout, collectionLink, pageLink, type ContentBuilder } from 
 
 const e = (field: string, fields?: Record<string, string>) => ({ $entry: field, ...(fields ? { fields } : {}) });
 const FACTS = e('field.facts', { label: 'label', value: 'value' });
-const STATUS = e('field.status');
 const PICTURES = e('field.gallery', { image: 'image', caption: 'caption' });
 const PLANS = e('field.plans', { image: 'image', label: 'caption', caption: 'description' });
 const PARTICULARS = e('field.particulars', { group: 'group', title: 'label', description: 'detail' });
@@ -101,7 +100,7 @@ const panorama = (b: ContentBuilder, layout: 'panel-overlap' | 'panel-below' | '
   );
 
 /** One neighbouring entry as a whole-row link: a small "Previous" or "Next" over the entry's name in the display face. */
-function neighbour(b: ContentBuilder, id: 'prev' | 'next', label: string): string {
+function neighbour(b: ContentBuilder, id: 'prev' | 'next', label: string, rows = false): string {
   const entry = id === 'prev' ? 'prevEntry' : 'nextEntry';
   const end = id === 'next';
   // The arrow points the way the entry lies (base.css.ts mirrors it on right-to-left pages); decorative, as the label says it.
@@ -118,8 +117,10 @@ function neighbour(b: ContentBuilder, id: 'prev' | 'next', label: string): strin
           layout: 'stack',
           gap: tok('space.2xs'),
           paddingBlock: tok('space.md'),
-          customCss: `min-height: 44px; min-width: 0; max-width: 100%; flex: 0 1 auto; text-align: ${end ? 'end' : 'start'}; align-items: ${end ? 'flex-end' : 'flex-start'}${end ? '; margin-inline-start: auto' : ''}`
-        }
+          customCss: `min-height: 44px; min-width: 0; grid-column: ${end ? '-2 / -1' : '1 / 2'}; grid-row: 1; text-align: ${end ? 'end' : 'start'}; align-items: ${end ? 'flex-end' : 'flex-start'}`
+        },
+        // Long names (an update's headline) take a row each on a phone.
+        ...(rows ? { phone: { customCss: `grid-column: 1 / -1; grid-row: ${end ? 2 : 1}` } } : {})
       }
     },
     [
@@ -136,7 +137,7 @@ function neighbour(b: ContentBuilder, id: 'prev' | 'next', label: string): strin
 /**
  * The previous and next entries in the collection's order, as one ruled row before the close, so a visitor comparing
  * rooms, tours or homes moves on without going back to the list: the previous at the start, the next at the end, each
- * a small label over the entry's name and as wide as its name needs (two long names take a line each). Each shows only
+ * a small label over the entry's name, each in half the row. Each shows only
  * while there is an entry that way. `tone` is the ground of the section before it, so the row reads as that section's
  * foot rather than a band of its own. `all` adds a way back to the collection's own page between the two.
  */
@@ -166,22 +167,22 @@ function entryNav(b: ContentBuilder, tone: 'default' | 'muted' = 'default', all?
           collapseEmpty: true,
           styles: {
             base: {
-              layout: 'row',
-              wrap: true,
-              justify: 'space-between',
-              gap: tok('space.lg'),
+              gap: tok('space.md'),
               width: 'fill',
               maxWidth: tok('container.content'),
               marginInline: 'auto',
               borderBlockStart: tok('border.default'),
-              borderBlockEnd: tok('border.default')
-            }
+              borderBlockEnd: tok('border.default'),
+              // Equal halves, with the way back to the whole list between them, at the page's middle; on a phone under both.
+              customCss: `display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) ${all ? 'auto ' : ''}minmax(0, 1fr)`
+            },
+            phone: { customCss: 'display: grid; align-items: start; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr)' }
           }
         },
         [
-          neighbour(b, 'prev', 'Previous'),
-          ...(all ? [b.link('more-all', collectionLink(all.collection), all.label, 'text', { name: 'All entries', styles: { base: { alignSelf: 'center' } } })] : []),
-          neighbour(b, 'next', 'Next')
+          neighbour(b, 'prev', 'Previous', Boolean(all)),
+          ...(all ? [b.link('more-all', collectionLink(all.collection), all.label, 'text', { name: 'All entries', styles: { base: { customCss: 'grid-column: 2 / 3; grid-row: 1; justify-self: center' }, phone: { customCss: 'grid-column: 1 / -1; grid-row: 3; justify-self: start' } } })] : []),
+          neighbour(b, 'next', 'Next', Boolean(all))
         ]
       )
     ]
@@ -192,7 +193,7 @@ function entryNav(b: ContentBuilder, tone: 'default' | 'muted' = 'default', all?
  * The close: the action again with what happens next, and the kit's telephone and email (the collection's `phone` and
  * `email` fields, which each kit defaults to its own), so a detail page offers the same direct route as the home page.
  */
-function closing(b: ContentBuilder, c: Cues, tone?: 'default' | 'sand'): string {
+function closing(b: ContentBuilder, c: Cues, tone?: 'default'): string {
   return b.place('booking.panel', {
     eyebrow: '',
     heading: c.bookHeading,
@@ -256,7 +257,7 @@ export const RENTAL_LAYOUT = layout(
       pictures(b, 'Room by room'),
       about(b, 'About the cottage', 'muted'),
       entryNav(b, 'muted'),
-      closing(b, c, 'sand')
+      closing(b, c)
     ];
   }
 );
@@ -269,7 +270,7 @@ export const TOUR_LAYOUT = layout(
   (b) => {
     const c: Cues = {
       action: 'Ask about this tour',
-      note: 'An enquiry is not a booking. We reply with dates and what happens next.',
+      note: 'An enquiry is not a booking.',
       bookHeading: 'Plan your day out',
       bookLead: 'Tell us who is coming and when. We will reply with the dates we run it and what happens next.',
       next: [['You send', 'The tour, your dates and who is coming'], ['We reply', 'With the dates we run it and the price'], ['Then', 'Your place is held once you confirm']]
@@ -306,7 +307,8 @@ export const PROPERTY_LAYOUT = layout(
       next: [['You send', 'The property and what you would like'], ['We reply', 'By phone or email, within a working day'], ['Then', 'Nothing is agreed until you decide']]
     };
     return [
-      panorama(b, 'panel-beside', STATUS, FACTS),
+      // The decision line says the status with its mark; the picture does not repeat it.
+      panorama(b, 'panel-beside', '', FACTS),
       decision(b, c),
       pictures(b, 'Inside and out'),
       particulars(b, 'Key features', 'two-columns', 'default'),
@@ -355,17 +357,17 @@ export const UNIT_LAYOUT = layout(
 export const UPDATE_LAYOUT = layout(
   'update',
   'Dated progress update',
-  'A dated update: its date, title and summary on a panel beside the photograph of the month the account, any further pictures, the previous and next updates and the whole log, then an enquiry.',
+  'A dated update: the photograph of the month whole, its date, title and summary under it, the account, any further pictures, the previous and next updates and the whole log, then an enquiry.',
   ['progress', 'update', 'news', 'construction'],
   (b) => [
     b.place(
       'hero.panorama',
       { eyebrow: e('publishedAt'), heading: e('title'), headingLevel: 'h1', lead: e('excerpt'), image: e('featuredImage'), primaryLabel: '', secondaryLabel: '', caption: '', note: '' },
-      { variant: { layout: 'panel-beside' } }
+      { variant: { layout: 'panel-flush' } }
     ),
-    about(b, 'On site'),
+    about(b, 'On site', 'muted'),
     only(b, b.place('media.gallery', { eyebrow: '', heading: 'More photographs', lead: '', images: PICTURES }, { variant: { tone: 'muted' } }), 'field.gallery'),
-    entryNav(b, 'default', { label: 'All updates', collection: 'progress' }),
+    entryNav(b, 'muted', { label: 'All updates', collection: 'progress' }),
     closing(b, {
       action: 'Enquire about a home',
       note: 'An enquiry is not a reservation.',
@@ -392,7 +394,7 @@ export const PROGRESS_LAYOUT = collectionLayout(
       'blog.posts',
       { eyebrow: '', heading: '', headingLevel: 'h2', lead: '', collection: '@collection:progress', count: 12, columns: '3', imageShape: '3/2', showExcerpt: true, showDate: true, showAuthor: false, showCategories: false, showReadMore: false },
       // The page's own heading ends with a section's room, so the log starts close under it.
-      { variant: { layout: 'log' }, overrides: { root: { base: { paddingBlockStart: tok('space.md') } } } }
+      { variant: { layout: 'log' }, overrides: { root: { base: { paddingBlockStart: 0 } } } }
     );
     return [
       log,

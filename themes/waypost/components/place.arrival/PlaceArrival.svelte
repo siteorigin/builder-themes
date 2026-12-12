@@ -15,7 +15,7 @@
 		heading = 'Finding Alder House',
 		headingLevel = 'h2',
 		lead = 'The house stands beside the river bridge, with parking in the walled courtyard.',
-		address = 'Alder House\nRiver Lane\nAldermoor\nAX1 4RV',
+		address = 'Alder House\nRiver Lane\nThe Valley',
 		items,
 		directionsLabel = '',
 		directionsLink = null,

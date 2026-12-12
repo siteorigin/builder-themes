@@ -31,7 +31,7 @@ const OUT = 'Not included';
 const BRING = 'Bring';
 const SUITS = 'Who it suits';
 type Row = [string, string] | [string, string, string];
-const BRING_WALK: Row[] = [[OUT, 'Lunch', 'Bring a packed lunch'], [BRING, 'Waterproof jacket'], [BRING, 'Walking boots or sturdy shoes'], [BRING, 'Water and a packed lunch'], [BRING, 'Sun cream and a hat']];
+const BRING_WALK: Row[] = [[OUT, 'Lunch'], [BRING, 'Waterproof jacket'], [BRING, 'Walking boots or sturdy shoes'], [BRING, 'Water and a packed lunch'], [BRING, 'Sun cream and a hat']];
 
 const TOURS = [
   listing(

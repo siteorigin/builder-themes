@@ -7,9 +7,11 @@
 	 * the first screen.
 	 *
 	 * Layouts, from a desktop up: panel-below runs the picture across the window with the surface stepped onto its foot
-	 * and the facts in a row under the title; panel-beside stands the picture and the surface side by side, the title
+	 * and the facts in a row under the title; panel-flush shows the whole picture with nothing over it and sets the title
+	 * under it; panel-beside stands the picture and the surface side by side, the title
 	 * stepping over the picture's edge; index runs the routes as a full-height column of the key colour; homes is an
-	 * agent's window, the title beside the picture and each route a large picture over its name and price under them; sheet is a drawing sheet,
+	 * agent's window: the picture is the first route's own home, large, with its name and price on a solid plate at its
+	 * foot, and the other homes are a narrow index under the title beside it; sheet is a drawing sheet,
 	 * the facts a ruled ledger beside the picture and the title a block across its foot; panel-overlap stands a panel of
 	 * the content's width on the picture's foot, for a facts.band to join; sequence adds a second picture beside the
 	 * first. On a phone every layout is the picture, then the stepped title and plain blocks under it, except homes, whose
@@ -638,27 +640,24 @@
 		padding-block-end: var(--so-space-xl);
 	}
 
-	/* Homes: the title stands first and the picture and the homes follow it, so there is nothing to step over. */
+	/* Flush: nothing steps over the picture, so the house and its grounds are seen whole. */
+	.hero__title:where(.hero--layout-panel-flush *) {
+		margin-block-start: 0;
+		padding-block-start: var(--so-space-lg);
+	}
+	.hero__title:where(.hero--layout-panel-flush *)::before {
+		content: none;
+	}
+	.hero__eyebrow:where(.hero--layout-panel-flush *) {
+		max-width: none;
+	}
+
+	/* Homes: the title stands first, so there is nothing for it to step over. */
 	:where(.hero--layout-homes) .hero__body {
 		display: contents;
 	}
-	:where(.hero--layout-homes) .hero__panel {
-		grid-row: 1;
-		padding-block: var(--so-space-xl) var(--so-space-lg);
-	}
 	:where(.hero--layout-homes) .hero__media {
-		grid-row: 2;
 		margin-block-start: 0;
-	}
-	:where(.hero--layout-homes) .hero__routes {
-		grid-row: 3;
-		background: transparent;
-		color: inherit;
-		--hero-key-ink: var(--hero-panel-ink);
-		padding-block-start: var(--so-space-sm);
-	}
-	:where(.hero--layout-homes) .hero__route:where(:first-child) {
-		border-block-start: 0;
 	}
 	:where(.hero--layout-homes) .hero__title {
 		margin: 0;
@@ -670,6 +669,11 @@
 	:where(.hero--layout-homes) .hero__eyebrow {
 		max-width: none;
 	}
+	:where(.hero--layout-homes) .hero__routes {
+		background: transparent;
+		color: inherit;
+		--hero-key-ink: var(--hero-panel-ink);
+	}
 	/* A home's price is read with its name, so it is the ink at the size of the page's text, never small print. */
 	:where(.hero--layout-homes) .hero__route-text {
 		font-family: var(--so-text-body-family);
@@ -677,6 +681,45 @@
 		line-height: var(--so-text-body-line-height);
 		font-weight: var(--so-text-button-weight);
 		font-variant-numeric: lining-nums tabular-nums;
+	}
+	/* The index: a home to a line, its price at the line's end, so prices read down the column. */
+	.hero__route:where(.hero--layout-homes *):where(:not(:first-child):not(:has(> .hero__route-media))) {
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: baseline;
+		column-gap: var(--so-space-sm);
+	}
+	.hero__route-text:where(.hero--layout-homes .hero__route:not(:first-child) *) {
+		font-size: var(--so-text-small-size);
+		text-align: end;
+	}
+	.hero__route-text:where(.hero--layout-homes .hero__route:has(> .hero__route-media) *) {
+		text-align: start;
+	}
+	/* The first home is the one pictured: its name and price stand large on a plate of the key colour, stepped onto the
+	   picture's foot. A small picture of its own would repeat the one above it. */
+	.hero__route:where(.hero--layout-homes *):where(:first-child) {
+		z-index: 1;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xs);
+		padding-block: var(--so-space-md);
+		padding-inline: var(--hero-edge) var(--so-space-lg);
+		border-block-start: 0;
+		background: var(--so-color-key, var(--so-color-inverse));
+		color: var(--so-color-key-text, var(--so-color-on-inverse));
+	}
+	.hero__route-media:where(.hero--layout-homes .hero__route:first-child *) {
+		display: none;
+	}
+	.hero__route-label:where(.hero--layout-homes .hero__route:first-child *) {
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.hero__route-text:where(.hero--layout-homes .hero__route:first-child *) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
 	}
 	/* With no homes the picture is often a person: a wide crop keeps the face rather than the middle. */
 	:where(.hero--layout-homes:not(.hero--has-routes) .hero__media) :global(.hero__image) {
@@ -696,23 +739,42 @@
 		.hero:where(.hero--layout-homes) {
 			--hero-ratio: 2 / 1;
 		}
+		.hero:where(.hero--layout-homes.hero--has-routes) {
+			--hero-ratio: 1 / 1;
+		}
 		.hero__panel:where(.hero--layout-homes *) {
 			display: contents;
 		}
 		.hero__title:where(.hero--layout-homes *) {
 			grid-row: 1;
-			padding-block: var(--so-space-xl) var(--so-space-lg);
+			padding-block: var(--so-space-lg);
 			padding-inline: var(--hero-edge);
+		}
+		.hero__media:where(.hero--layout-homes *) {
+			grid-row: 2;
+		}
+		.hero__routes:where(.hero--layout-homes *) {
+			grid-row: 3;
+			padding: 0;
 		}
 		.hero__details:where(.hero--layout-homes *) {
 			grid-row: 4;
-			padding-block: var(--so-space-lg) var(--so-space-md);
+			padding-block: var(--so-space-lg) var(--so-space-xl);
 			padding-inline: var(--hero-edge);
 			color: var(--hero-panel-ink);
 		}
-		.hero__routes:where(.hero--layout-homes *) {
-			padding-block-end: 0;
-			grid-row: 3;
+		.hero__routes-label:where(.hero--layout-homes *) {
+			padding-inline: var(--hero-edge);
+		}
+		.hero__route:where(.hero--layout-homes *) {
+			margin-inline: var(--hero-edge);
+		}
+		.hero__route:where(.hero--layout-homes *):where(:first-child) {
+			margin-block-start: calc(-1 * var(--so-space-2xl));
+			margin-inline: 0 var(--so-space-2xl);
+		}
+		.hero__route:where(.hero--layout-homes *):where(:nth-child(2)) {
+			border-block-start: 0;
 		}
 	}
 
@@ -849,7 +911,7 @@
 			padding-inline: var(--so-space-panel-inset, var(--so-space-xl));
 		}
 
-		/* Homes: the panorama, then a home to each column under it. */
+		/* With pictures, each route's stands over its name. */
 		.hero__route:where(:has(> .hero__route-media)) {
 			grid-template-columns: minmax(0, 1fr);
 		}
@@ -857,8 +919,13 @@
 			grid-row: auto;
 			margin-block-end: var(--so-space-xs);
 		}
-		:where(.hero--layout-homes) .hero__route {
-			border-block-start: 0;
+		/* Homes: a plain index of names and prices, one to a line, at every width. */
+		.hero:where(.hero--layout-homes.hero--has-routes) {
+			--hero-ratio: 16 / 9;
+		}
+		:where(.hero--layout-homes) .hero__route-list {
+			grid-auto-flow: row;
+			grid-auto-columns: auto;
 		}
 	}
 
@@ -926,6 +993,38 @@
 		}
 		.hero__panel:where(.hero--working *) {
 			padding-block-end: var(--so-space-lg);
+		}
+
+		/* Flush: the title runs along the picture's foot with the copy and the actions at its end. */
+		.hero:where(.hero--layout-panel-flush:not(.hero--shape-strip)) {
+			--hero-ratio: 13 / 5;
+		}
+		.hero__panel:where(.hero--layout-panel-flush *):where(:nth-child(n)) {
+			grid-template-columns: minmax(0, 1fr) auto;
+			grid-template-rows: none;
+			row-gap: 0;
+		}
+		.hero__title:where(.hero--layout-panel-flush .hero__panel:nth-child(n) > *) {
+			grid-column: 1 / -1;
+			grid-row: 1;
+			padding-block: var(--so-space-md) 0;
+		}
+		.hero__heading:where(.hero--layout-panel-flush *):where(:not(.hero__heading--long)) {
+			font-size: min(var(--hero-display), 6cqi);
+		}
+		.hero__lead:where(.hero--layout-panel-flush .hero__panel:nth-child(n) *) {
+			grid-column: 1;
+			grid-row: 2;
+			padding-block-start: var(--so-space-md);
+		}
+		.hero__actions:where(.hero--layout-panel-flush .hero__panel:nth-child(n) *) {
+			grid-column: 2;
+			grid-row: 2;
+			padding-block-start: var(--so-space-md);
+		}
+		.hero__note:where(.hero--layout-panel-flush .hero__panel:nth-child(n) *) {
+			grid-column: 2;
+			grid-row: 3;
 		}
 
 		/* Overlap: the panel's copy starts level with its title. */
@@ -1044,8 +1143,16 @@
 			padding-inline: var(--so-space-lg) 0;
 			border-inline-start: 1px solid var(--hero-line);
 		}
+		/* An odd last fact runs across the row, its value under the second column, so the ledger ends full. */
 		:where(.hero--layout-panel-beside) .hero__fact:where(:last-child:nth-child(odd)) {
 			grid-column: 1 / -1;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: 0;
+			align-items: baseline;
+			padding-inline-end: 0;
+		}
+		.hero__fact-value:where(.hero--layout-panel-beside .hero__fact:last-child:nth-child(odd) > *) {
+			padding-inline-start: var(--so-space-lg);
 		}
 
 		/* Index: the routes are a full-height column of the key colour down the end of the picture and the title. */
@@ -1112,16 +1219,23 @@
 			font-size: calc(var(--so-text-h3-size) * 1.2);
 		}
 
-		/* Homes: an agent's window. The title and its copy stand at the start with the picture beside them, run out to the
-		   window's edge; the homes take the whole width under both, each a large picture over its name and its price. */
+		/* Homes: an agent's window. The title, the copy and an index of the other homes stand in a narrow column; the home
+		   pictured takes the rest of the window, from the header to the fold, with its plate stepped out of the column. */
 		.hero__inner:where(.hero--layout-homes *) {
+			position: relative;
 			grid-template-columns: minmax(0, 14fr) minmax(0, 10fr);
-			grid-template-rows: auto auto;
+			grid-template-rows: minmax(28rem, auto);
+		}
+		.hero__body:where(.hero--layout-homes *) {
+			display: flex;
+			flex-direction: column;
+			grid-column: 1;
+			grid-row: 1;
 		}
 		:where(.hero--layout-homes) .hero__panel {
-			grid-column: 1;
+			flex: 1;
 			align-content: center;
-			padding-block: var(--so-space-lg);
+			padding-block: var(--so-space-xl);
 			padding-inline: var(--hero-edge) var(--so-space-xl);
 		}
 		.hero__panel:where(.hero--layout-homes *):where(:has(.hero__title):has(.hero__lead, .hero__actions, .hero__note)) {
@@ -1133,7 +1247,6 @@
 			grid-column: 1;
 			grid-row: auto;
 		}
-		/* A title of the page's own size, so the homes reach the first screen. */
 		:where(.hero--layout-homes) .hero__heading:where(:nth-child(n)) {
 			font-size: min(var(--hero-display), 5.3cqi);
 		}
@@ -1150,34 +1263,40 @@
 			max-height: none;
 			aspect-ratio: auto;
 		}
-		.hero__inner:where(.hero--layout-homes:not(.hero--has-routes) *) {
-			grid-template-rows: minmax(28rem, auto);
+		.hero:where(.hero--layout-homes.hero--has-routes) {
+			--hero-home-column: calc(var(--hero-edge) + 22rem);
 		}
-		/* With homes under it, the street takes the larger half, so one picture leads the four. */
 		.hero__inner:where(.hero--layout-homes.hero--has-routes *) {
-			grid-template-columns: minmax(0, 23fr) minmax(0, 25fr);
+			grid-template-columns: var(--hero-home-column) minmax(0, 1fr);
+			grid-template-rows: minmax(44.75rem, auto);
+		}
+		.hero__panel:where(.hero--layout-homes.hero--has-routes *):where(:nth-child(n)) {
+			align-content: start;
+			gap: 0;
+			padding-block: var(--so-space-xl) var(--so-space-lg);
+			padding-inline-end: var(--so-space-lg);
 		}
 		:where(.hero--layout-homes.hero--has-routes) .hero__heading:where(:nth-child(n)) {
-			font-size: min(var(--hero-display), 4.9cqi);
+			font-size: min(var(--hero-display), 4.5cqi);
 		}
 		:where(.hero--layout-homes) .hero__routes {
-			grid-column: 1 / -1;
-			grid-row: 2;
-			padding-block: var(--so-space-md) var(--so-space-xl);
+			padding-block: 0 var(--so-space-lg);
+			padding-inline: var(--hero-edge) var(--so-space-lg);
 		}
-		:where(.hero--layout-homes) .hero__route-list {
-			column-gap: var(--so-space-md);
+		.hero__route:where(.hero--layout-homes *):where(:first-child) {
+			position: absolute;
+			inset-block-end: 0;
+			inset-inline-start: calc(var(--hero-home-column) + var(--so-space-3xl));
+			min-width: 24rem;
+			max-width: 60%;
+			padding: var(--so-space-lg);
 		}
-		:where(.hero--layout-homes) .hero__route {
-			align-content: start;
-			padding-block: 0;
+		/* The index keeps each name on one line beside its price in the narrow column. */
+		.hero__route-label:where(.hero--layout-homes *) {
+			font-size: calc(var(--so-text-h3-size) * 0.84);
 		}
-		/* A home with no picture keeps its name on the line of the others. */
-		.hero__route:where(.hero--layout-homes *):where(:not(:has(.hero__route-media))) {
-			align-content: end;
-		}
-		:where(.hero--layout-homes .hero__route-media) :global(.hero__route-image) {
-			aspect-ratio: 16 / 9;
+		.hero__route-label:where(.hero--layout-homes .hero__route:first-child *) {
+			font-size: calc(var(--so-text-h2-size) * 1.1);
 		}
 
 		/* Sheet: a drawing sheet. The particulars are a ruled ledger down the start of the picture, and the title is the
@@ -1214,7 +1333,7 @@
 			grid-column: 1 / -1;
 			grid-row: 2;
 			margin: 0;
-			padding: var(--so-space-xl) var(--hero-edge) var(--so-space-2xl);
+			padding: var(--so-space-xl) var(--hero-edge);
 			border-block-start: 1px solid var(--hero-line);
 		}
 		:where(.hero--layout-sheet) .hero__title::before {

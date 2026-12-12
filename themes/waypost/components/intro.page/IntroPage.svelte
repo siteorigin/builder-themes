@@ -266,6 +266,10 @@
 		.intro:where(.intro--layout-key) {
 			padding: 0;
 		}
+		/* A drawing sheet's title block is tight to its rule, and what it heads starts close under it. */
+		.intro:where(.intro--layout-sheet) {
+			padding-block: var(--so-space-2xl) var(--so-space-md);
+		}
 		.intro__content--rail:where(:not(.intro--layout-key *)) {
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			column-gap: var(--so-space-3xl);

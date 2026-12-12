@@ -153,8 +153,8 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
             { id: 'a3', label: 'Check-out', value: 'By 11am' },
             { id: 'a4', label: 'Breakfast', value: 'Included' }
           ]
-        // The long low roofline of the house is the picture's proportion: a 3:1 strip, the panel and facts joined under it.
-        }, { variant: { layout: 'panel-below', shape: 'wide' } }),
+        // The whole front, from its chimneys to the door and the lawn, with nothing stepped over it.
+        }, { variant: { layout: 'panel-flush' } }),
         listFrom(
           b,
           b.place('listing.cards', { eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h2', lead: 'From a small double in the old gatehouse to a two-room suite under the beams. Rates shown are illustrative.', columns: '2', cardCue: 'View the room', factLabel1: 'Sleeps', factLabel2: 'Bed', factLabel3: 'Size' }, { variant: { tone: 'muted' } }),

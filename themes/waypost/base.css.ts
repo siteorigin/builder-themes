@@ -485,6 +485,22 @@ ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-o
 section.facts:not([class*='so-o-'], .facts--layout-overlap):has(+ section.notice--emphasis-decision) { padding-block-end: var(--so-space-md); }
 `;
 
+/**
+ * The index page of a collection with no layout of its own, which the Builder draws with its own scoped rules (two to
+ * four classes, so these name theirs more often): Waypost's ruled index. The entries after the lead stand under a
+ * hairline with no box round them, two to a row when there are two. A heading over a layout of
+ * its own keeps only a block's room under it, so the list reads as its own.
+ */
+const ARCHIVE_SKIN = `.so-archive__grid.so-archive__grid .so-archive__card.so-archive__card.so-archive__card { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.so-archive__grid.so-archive__grid > li > .so-archive__card.so-archive__card.so-archive__card { padding-block-start: var(--so-space-md); border-block-start: 1px solid var(--so-color-border); }
+.so-archive__card .so-archive__image.so-archive__image.so-archive__image { border-radius: 0; }
+.so-archive.so-archive.so-archive:has(.so-archive__header:only-child) { padding-block-end: var(--so-space-xl); }
+@media (min-width: 1024px) {
+  .so-archive__grid.so-archive__grid.so-archive__grid:has(> li:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+`;
+
 /** Waypost base stylesheet: reset, document defaults and shared primitive styles. */
 export const WAYPOST_BASE_CSS = `/* Waypost theme base styles */
-${SHARED_BASE_CSS}`;
+${SHARED_BASE_CSS}
+${ARCHIVE_SKIN}`;

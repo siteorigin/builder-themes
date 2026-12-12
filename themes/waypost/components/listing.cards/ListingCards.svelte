@@ -359,11 +359,11 @@
 		height: 100%;
 		object-fit: cover;
 	}
-	/* A plan is never cropped: it sits whole on a white sheet with a hairline edge, at its own ratio. */
+	/* A plan is never cropped: it sits whole on white paper with a hairline edge, in every look, at its own ratio. */
 	.listing__media:where(.listing__media--plan) {
 		aspect-ratio: 6 / 5;
-		background: var(--so-color-surface);
-		box-shadow: inset 0 0 0 1px var(--listing-rule);
+		background: white;
+		box-shadow: 0 0 0 1px var(--listing-rule);
 	}
 	:where(.listing__media) :global(.listing__plan) {
 		position: absolute;
@@ -372,6 +372,17 @@
 		width: calc(100% - 2 * var(--so-space-sm));
 		height: calc(100% - 2 * var(--so-space-sm));
 		object-fit: contain;
+	}
+	/* In a row the sheet takes the plan's own shape, so the drawing fills it. */
+	.listing__media:where(.listing--layout-rows .listing__media--plan) {
+		aspect-ratio: auto;
+	}
+	:where(.listing--layout-rows .listing__media--plan) :global(.listing__plan) {
+		position: static;
+		box-sizing: border-box;
+		width: 100%;
+		height: auto;
+		padding: var(--so-space-xs);
 	}
 	/* A label that travels with every picture, such as "Illustrative rendering": solid, in the end corner. */
 	.listing__image-label {
@@ -932,8 +943,12 @@
 		:where(.listing--layout-rows) .listing__body {
 			padding-block-start: var(--so-space-md);
 		}
-		/* A cue that doesn't fit beside its price starts the next line. */
+		/* The price and its cue stand level; a cue that doesn't fit beside its price starts the next line. */
+		:where(.listing--layout-rows) .listing__foot {
+			align-items: center;
+		}
 		:where(.listing--layout-rows) .listing__cue {
+			align-self: center;
 			margin-inline-start: 0;
 		}
 	}
@@ -990,11 +1005,10 @@
 		:where(.listing--layout-rows) .listing__item {
 			padding-block: var(--so-space-xl);
 		}
-		/* A plan is read, not glanced at: it takes more than half the row. */
+		/* A plan is read, not glanced at: it takes two thirds of the row, and everything else is one column beside it. */
 		.listing__item:where(.listing--layout-rows .listing__item--plan) {
-			--listing-lead: minmax(0, 14fr);
-			--listing-words: minmax(0, 7fr);
-			--listing-end: minmax(0, 5fr);
+			--listing-lead: minmax(0, 17fr);
+			--listing-words: minmax(0, 9fr);
 		}
 		:where(.listing--layout-rows) :where(.listing__item) :global(.listing__card) {
 			grid-template-columns: var(--listing-lead) var(--listing-words, minmax(0, 8fr)) var(--listing-end, minmax(0, 6fr));
@@ -1002,10 +1016,12 @@
 			grid-template-rows: 1fr auto;
 			column-gap: var(--so-space-2xl);
 		}
-		/* A drawing is tall, so the words and the particulars keep together at its middle rather than part to its ends. */
+		/* A drawing is tall, so the words, the particulars and the price run down beside it together. */
 		:where(.listing--layout-rows) :where(.listing__item--plan) :global(.listing__card:where(:nth-child(n))) {
-			grid-template-areas: 'media . .' 'media body foot' 'media facts facts' 'media end end';
-			grid-template-rows: 1fr auto auto 1fr;
+			grid-template-areas: 'media body' 'media facts' 'media foot';
+			grid-template-columns: var(--listing-lead) var(--listing-words);
+			grid-template-rows: auto auto 1fr;
+			column-gap: var(--so-space-xl);
 			row-gap: 0;
 		}
 		.listing__facts:where(.listing--layout-rows .listing__item--plan *):where(:nth-child(n)) {
@@ -1045,6 +1061,14 @@
 		:where(.listing--layout-rows) .listing__cue {
 			align-self: flex-end;
 			margin-inline-start: 0;
+		}
+		.listing__foot:where(.listing--layout-rows .listing__item--plan *):where(:nth-child(n)) {
+			align-items: flex-start;
+			padding-block-start: var(--so-space-lg);
+			text-align: start;
+		}
+		.listing__cue:where(.listing--layout-rows .listing__item--plan *):where(:nth-child(n)) {
+			align-self: flex-start;
 		}
 	}
 

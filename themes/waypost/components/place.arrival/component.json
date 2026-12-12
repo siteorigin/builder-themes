@@ -226,7 +226,7 @@
 		"address": {
 			"type": "string",
 			"label": "Address",
-			"default": "Alder House\nRiver Lane\nAldermoor\nAX1 4RV",
+			"default": "Alder House\nRiver Lane\nThe Valley",
 			"multiline": true,
 			"sampleDefault": true,
 			"description": "One line for each line of the address. Shown as typed."

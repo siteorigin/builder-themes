@@ -1,6 +1,6 @@
 /**
  * The Harbour & Hill Property kit: a small independent estate agent (fictional) in a harbour town and the hills above it.
- * Home leads with the places it covers and its properties; Properties lists all six with price, area, type, size and
+ * Home leads with one property and an index of others, then the areas it covers; Properties lists all six with price, area, type, size and
  * status on every card (a sold property stays, plainly marked); each property has a page with its facts, floorplan and
  * pictures and a request to view; Sell with us explains four steps; Team introduces the two agents; Contact is the
  * request to view or to talk about selling.
@@ -14,13 +14,15 @@ import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl'
 import { listFrom, listing, listingFields, pictureList, pictures, contactFields, entryLink } from './shared';
 
 const NONE = { type: 'none', target: '' };
-const NOTE = 'Illustrative guide price';
+const NO_PICTURE = { assetId: null, alt: '' };
+const NOTE = 'Illustrative price';
 
 /** The homes the opening shows, named so its links lead to their pages. */
 const ID = {
   quayCottage: 'en_hhquaycottage',
   hillsideVilla: 'en_hhhillsidevilla',
-  millHouse: 'en_hhmillhouse'
+  millHouse: 'en_hhmillhouse',
+  orchardHouse: 'en_hhorchardhouse'
 };
 
 const PROPERTIES = [
@@ -127,6 +129,7 @@ const PROPERTIES = [
     {
       title: 'Orchard House',
       slug: 'orchard-house',
+      entryId: ID.orchardHouse,
       particulars: [
         ['', 'All on one level'],
         ['', 'Open-plan kitchen and living space', 'Looking to the orchard'],
@@ -175,33 +178,34 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
   {
     id: 'harbour-hill',
     name: 'Harbour & Hill Property',
-    description: 'For an independent estate agent: it leads with the town and routes for buyers and sellers, then properties for sale with guide price, status (available, under offer, sold) and floorplans, a selling guide, the agents and a viewing request page.',
+    description: 'For an independent estate agent: it leads with one home for sale and an index of others, then the areas and properties with guide price, status (available, under offer, sold) and floorplans, a selling guide, the agents and a viewing request page.',
     siteTypes: ['business'],
     tags: ['estate agent', 'real estate', 'realtor', 'property for sale', 'homes for sale', 'property listings', 'valuation', 'floorplans'],
     siteDescription: '{siteName} is an independent estate agent for the harbour, the hill and the village. See the properties and book a viewing.',
     variation: 'city',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        // An agent's window: the title beside the street down to the harbour, and three homes for sale large under both.
+        // An agent's window: one remarkable house large, its price on a plate at its foot, and the other homes a narrow index.
         b.place(
           'hero.panorama',
           {
             eyebrow: 'Independent estate agents',
             heading: 'Homes by the harbour and hill',
             headingLevel: 'h1',
-            lead: 'We sell a few homes at a time, on streets we know.',
-            image: sampleImage('hh-hero'),
+            lead: 'A few at a time, on streets we know.',
+            image: sampleImage('hh-p4-1'),
             primaryLabel: 'See all six properties',
             primaryLink: pageLink('properties'),
             secondaryLabel: 'Ask for a valuation',
             secondaryLink: pageLink('book'),
-            note: 'Guide prices are illustrative. A viewing request is not an offer.',
-            // Three of the homes for sale, each a link to its page; the full list is one press away.
+            note: 'Guide prices are illustrative.',
+            // The home in the picture first, then three more, each a link to its page; the full list is one press away.
             routesLabel: '',
             routes: [
-              { id: 'r1', label: 'Quay Cottage', text: '£395,000 · 2 beds', image: sampleImage('hh-p1-1'), linkLabel: '', link: entryLink(ID.quayCottage) },
-              { id: 'r2', label: 'Hillside Villa', text: '£925,000 · 4 beds', image: sampleImage('hh-p2-1'), linkLabel: '', link: entryLink(ID.hillsideVilla) },
-              { id: 'r3', label: 'Mill House', text: '£1,150,000 · 5 beds', image: sampleImage('hh-p4-1'), linkLabel: '', link: entryLink(ID.millHouse) }
+              { id: 'r3', label: 'Mill House', text: '£1,150,000 · 5 beds', image: NO_PICTURE, linkLabel: '', link: entryLink(ID.millHouse) },
+              { id: 'r2', label: 'Hillside Villa', text: '£925,000 · 4 beds', image: NO_PICTURE, linkLabel: '', link: entryLink(ID.hillsideVilla) },
+              { id: 'r4', label: 'Orchard House', text: '£780,000 · 3 beds', image: NO_PICTURE, linkLabel: '', link: entryLink(ID.orchardHouse) },
+              { id: 'r1', label: 'Quay Cottage', text: '£395,000 · 2 beds', image: NO_PICTURE, linkLabel: '', link: entryLink(ID.quayCottage) }
             ]
           },
           { variant: { layout: 'homes' } }
@@ -215,7 +219,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
             { id: 'ar2', image: sampleImage('hh-area-hill'), title: 'Hill', summary: 'Tree-lined streets, larger gardens and views over the town.', link: NONE },
             { id: 'ar3', image: sampleImage('hh-area-village'), title: 'Village', summary: 'A green, a church and a stream, ten minutes inland.', link: NONE }
           ]
-        }, { variant: { tone: 'muted' } }),
+        }),
         b.place('team.grid', {
           eyebrow: 'The agents',
           heading: 'Two agents, one office on the quay',
@@ -225,7 +229,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
             { id: 'p1', portrait: sampleImage('hh-agent-1'), name: 'Imogen Raine', role: 'Senior agent, harbour and hill', bio: 'Imogen looks after homes on the quay and the hill, and shows most of them herself.', link: NONE },
             { id: 'p2', portrait: sampleImage('hh-agent-2'), name: 'Callum Ashdown', role: 'Agent, village and valuations', bio: 'Callum looks after the village and visits new sellers to value their homes.', link: NONE }
           ]
-        }),
+        }, { variant: { tone: 'muted' } }),
         b.place('content.steps', {
           eyebrow: 'Selling with us',
           heading: 'How a sale runs',
@@ -239,7 +243,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           ],
           actionLabel: 'How selling with us works',
           actionLink: pageLink('sell')
-        }, { variant: { tone: 'muted' } }),
+        }),
         b.place('booking.panel', {
           eyebrow: 'Viewings',
           heading: 'See a home in person',

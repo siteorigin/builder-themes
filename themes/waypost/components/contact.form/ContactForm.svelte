@@ -1570,7 +1570,7 @@
 		margin: 0;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		color: var(--so-form-ink);
+		color: var(--so-form-muted);
 	}
 	.so-form__ways {
 		display: flex;

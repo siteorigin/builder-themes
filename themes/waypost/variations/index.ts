@@ -171,7 +171,8 @@ const VARIATIONS: StyleVariation[] = [
       'text.eyebrow': { family: body, size: '0.75rem', lineHeight: '1.4', weight: 500, tracking: '0.16em', transform: 'uppercase' },
       'radius.sm': '0px',
       'radius.md': '0px',
-      'radius.lg': '0px'
+      'radius.lg': '0px',
+      'space.section': 'clamp(3rem, 2.2rem + 2.8vw, 4.5rem)'
     }
   })
 ];

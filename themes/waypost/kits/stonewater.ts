@@ -191,9 +191,9 @@ export const STONEWATER_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'sheet' } }),
         b.place('floorplan.sheet', {
           eyebrow: '',
-          heading: 'Masterplan',
+          heading: '',
           headingLevel: 'h2',
-          lead: 'How the building sits between the promenade and the street.',
+          lead: '',
           items: [{ id: 'm1', label: 'Masterplan', image: sampleImage('sr-masterplan'), caption: 'Blocks A and B face the water either side of the courtyard garden; Block C runs along the access road behind. Not to scale', downloadLabel: '', downloadLink: NONE }],
           note: 'The masterplan and the shared spaces are as planned, and may change as the building goes on.'
         }),
@@ -220,7 +220,6 @@ export const STONEWATER_KIT: SiteKit = siteKit(
       kitPage({ key: 'homes', title: 'Homes', route: '/homes/', description: 'The four types of home at {siteName}, with size, bedrooms and outdoor space.' }, (b) => [
         b.place('intro.page', { eyebrow: 'Homes', heading: 'Four types of home', headingLevel: 'h1', lead: 'Prices are available on request. Floorplans are illustrative and not to scale.', showBreadcrumbs: false }, { variant: { layout: 'sheet' } }),
         listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', columns: '2', cardCue: 'See the home and plan', imageLabel: 'Illustrative rendering', factLabel1: 'Bedrooms', factLabel2: 'Size', factLabel3: 'Outside', leadWith: 'plan' }, { variant: { layout: 'rows' } }), 'homes', { fields: PLAN_CARD_FIELDS }),
-        b.place('notice.status', { kind: 'illustrative', label: 'Plans', text: 'Plans are illustrative and not to scale. Each home’s page shows its renderings, labelled as such.', updated: '', linkLabel: '', link: NONE }),
         b.place('booking.panel', { eyebrow: '', heading: 'Ask about a home, or for the brochure', lead: 'Tell us which home interests you and we will send its current price and plans, or the brochure.', primaryLabel: 'Send an enquiry', primaryLink: pageLink('book'), secondaryLabel: '', details: [], phone: '', email: '', note: 'An enquiry is not a reservation.' }, { variant: { tone: 'default' } })
       ]),
       kitPage({ key: 'location', title: 'Location', route: '/location/', description: 'Where {siteName} is and how far everything else is.' }, (b) => [
@@ -345,8 +344,8 @@ export const STONEWATER_KIT: SiteKit = siteKit(
             'The site has been cleared and excavated, and the platform for the building has been levelled. The next step is the foundations.',
             'Dates in this log are illustrative.'
           ]),
-          update('The frame is rising', '2026-09-04', 'The concrete frame is going up, floor by floor.', 'sr-progress-2', [
-            'Each floor is cast, left to cure and then carries the next. The crane stays until the top floor is done.', 'The stairs and lift shafts follow the frame. After them come the windows, so the rooms can dry out before the plastering starts.',
+          update('The frame is rising', '2026-09-04', 'The concrete frames of the four buildings are up to their gables.', 'sr-progress-2', [
+            'Each floor was cast, left to cure and then carried the next. The crane stays until the roofs are on.', 'The stairs and lift shafts follow the frames. After them come the windows, so the rooms can dry out before the plastering starts.',
             'Dates in this log are illustrative.'
           ]),
           update('Cladding begins on the lower floors', '2026-11-20', 'Limestone cladding is going on to the lower floors, behind scaffolding.', 'sr-progress-3', [

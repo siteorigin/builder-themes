@@ -197,6 +197,10 @@
 		font-weight: var(--so-text-body-weight);
 	}
 	/* A figure (a price, a date) is the note's point, so it is set as a heading and given room from what is above. */
+	/* A statement often stands last before the close, so it keeps a band's room under its own foot. */
+	.notice:where(.notice--emphasis-statement) {
+		padding-block-end: var(--so-space-2xl);
+	}
 	.notice:where(.notice--emphasis-figure) {
 		padding-block-start: var(--so-space-lg);
 	}

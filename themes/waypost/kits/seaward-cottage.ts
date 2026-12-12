@@ -148,7 +148,7 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
           eyebrow: '', heading: 'Room by room', headingLevel: 'h2', lead: '', columns: '2', cardCue: '', factLabel1: '', factLabel2: '', factLabel3: '', factLabel4: '',
           items: [
             { id: 's5', image: sampleImage('sw-bedroom-twin'), title: 'Twin bedroom', summary: 'Two single beds with a shared bedside table.', link: NONE },
-            { id: 's6', image: sampleImage('sw-bedroom-attic'), title: 'Attic bedroom', summary: 'A single bed under the eaves, with a glazed door out to the garden path. The ceiling slopes low on one side.', link: NONE },
+            { id: 's6', image: sampleImage('sw-bedroom-attic'), title: 'Attic bedroom', summary: 'A single bed under the eaves, up a steep stair. The ground rises behind the cottage, so a door opens straight onto the garden path.', link: NONE },
             { id: 's1', image: sampleImage('sw-living'), title: 'Living room', summary: 'Wood stove, a linen sofa and a window seat looking at the sea.', link: NONE },
             { id: 's2', image: sampleImage('sw-kitchen'), title: 'Kitchen', summary: 'Oven, hob, dishwasher, fridge-freezer and a farmhouse sink.', link: NONE },
             { id: 's3', image: sampleImage('sw-bathroom'), title: 'Bathroom', summary: 'One bathroom, shared, with a roll-top bath.', link: NONE },
