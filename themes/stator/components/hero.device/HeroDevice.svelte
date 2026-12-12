@@ -225,6 +225,7 @@
 	}
 
 	.device__lead {
+		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -416,7 +417,7 @@
 		overflow: clip;
 	}
 	:where(.device--tone-stage) .device__figure {
-		max-height: 34rem;
+		max-height: 27rem;
 	}
 	@media (min-width: 1024px) {
 		.device:where(.device--tone-stage:not(.device--bare, .device--layout-centered)) {

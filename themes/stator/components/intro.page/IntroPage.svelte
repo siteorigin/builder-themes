@@ -85,6 +85,21 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	/* Product stage: an inner page opens on the colour its Home does, in the display size. */
+	:where(.intro--tone-stage) {
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 84% 135%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
 	.intro {
 		align-content: center;
 		--intro-muted: color-mix(in srgb, currentColor 68%, transparent);
@@ -102,6 +117,9 @@
 		align-items: flex-start;
 		gap: var(--so-space-sm);
 		max-width: var(--so-container-reading);
+	}
+	.intro__content:where(.intro--tone-stage *) {
+		max-width: 56rem;
 	}
 
 	/* The trail: mono, small, slash-separated, the page itself plain. */
@@ -171,6 +189,16 @@
 		line-height: var(--so-text-h1-line-height);
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
+	}
+	.intro:where(.intro--tone-stage) {
+		--intro-muted: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+		border-block-end: 0;
+	}
+	.intro__heading:where(.intro--tone-stage *) {
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
 	}
 	.intro__lead {
 		max-width: 36em;

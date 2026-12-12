@@ -336,6 +336,10 @@
 		overflow-wrap: normal;
 		font-variant-ligatures: none;
 	}
+	/* The theme wraps paragraphs prettily, which would let these break: a terminal's line stays one line. */
+	:where(.example--format-code .example__inner) :global(.example__output-text > *) {
+		text-wrap: nowrap;
+	}
 	:where(.example--format-code .example__inner) :global(.example__output-text > * + *) {
 		margin-block-start: 0;
 	}

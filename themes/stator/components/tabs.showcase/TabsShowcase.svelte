@@ -331,10 +331,10 @@
 	}
 	/* The stage is a tint, not a second frame: the picture's own hairline and shadow are the one boundary. */
 	:where(.tabs--tone-default) .tabs__frame {
-		background: color-mix(in srgb, var(--so-color-surface-alt) 55%, var(--so-color-background));
+		background: var(--so-color-stage-soft, var(--so-color-surface-alt));
 	}
 	:where(.tabs--tone-muted) .tabs__frame {
-		background: color-mix(in srgb, var(--so-color-surface) 80%, var(--so-color-surface-alt));
+		background: var(--so-color-stage-soft, var(--so-color-surface));
 	}
 	:where(.tabs--tone-inverse) .tabs__frame {
 		background: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));

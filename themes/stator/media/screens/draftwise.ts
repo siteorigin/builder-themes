@@ -9,7 +9,7 @@
  *   ... --out <dir>                                                                     somewhere else, to compare
  *
  * Each is drawn to be read where the kit shows it. The hero's brief and draft stand on the split hero's stage at nearly
- * its own size (640 × 580 CSS pixels); the three How it works steps
+ * its own size (544 × 520 CSS pixels); the three How it works steps
  * (640 × 400) and the template picker (720 × 450) fill a step or a feature row at 16:10; the four
  * documents, one each, fill a use-case or example card and its entry page (420 × 280, 3:2). Phones crop a picture from
  * its top start, so the start of each wide view holds what its copy talks about. There is no window chrome: the theme's
@@ -126,18 +126,18 @@ body { font: 500 14px/1.45 Inter, sans-serif; color: var(--ink); background: var
 
 /* Hero: what went in, on ink; what came back, on paper. */
 .duo { background: #fff; }
-.in { padding: 22px 30px 24px; background: #141414; color: #fff; }
+.in { padding: 18px 26px 20px; background: #141414; color: #fff; }
 .in .label, .out .label { display: block; font-size: 13px; }
 .in .label { color: #c9c7bd; }
-.in p { margin-top: 10px; font-size: 22px; line-height: 1.4; font-weight: 500; letter-spacing: -.012em; }
-.out { flex: 1; display: flex; flex-direction: column; padding: 24px 30px 24px; }
-.out h1 { margin: 10px 0 14px; font-size: 31.5px; line-height: 1.14; font-weight: 680; letter-spacing: -.032em; }
-.out p { font-size: 21.5px; line-height: 1.44; margin-bottom: 12px; letter-spacing: -.008em; }
+.in p { margin-top: 10px; font-size: 20px; line-height: 1.36; font-weight: 500; letter-spacing: -.012em; }
+.out { flex: 1; display: flex; flex-direction: column; padding: 20px 26px 22px; }
+.out h1 { margin: 10px 0 14px; font-size: 27px; line-height: 1.14; font-weight: 680; letter-spacing: -.032em; }
+.out p { font-size: 20.5px; line-height: 1.42; margin-bottom: 14px; letter-spacing: -.008em; }
 .out .hl { background: #ffd836; box-shadow: 0 0 0 4px #ffd836; -webkit-box-decoration-break: clone; }
-.out .ask { margin-top: 4px; font-weight: 600; }
-.decide { display: flex; align-items: center; gap: 10px; margin-top: auto; padding: 12px 12px 12px 16px; border: 1.5px solid #141414; background: #fff; color: #141414; font-size: 17px; }
+.out .ask { margin-top: 10px; font-size: 27px; line-height: 1.3; font-weight: 650; letter-spacing: -.025em; }
+.decide { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 12px 12px 12px 16px; border: 1.5px solid #141414; background: #fff; color: #141414; font-size: 19px; }
 .decide .i { width: 22px; height: 22px; }
-.decide .btn { height: 40px; padding: 0 18px; border-radius: 4px; font-size: 16px; }
+.decide .btn { height: 44px; padding: 0 18px; border-radius: 4px; font-size: 16px; }
 .kv { display: grid; grid-template-columns: 76px 1fr; gap: 8px; font-size: 14.5px; line-height: 1.4; }
 .kv b { font-weight: 600; color: var(--muted); }
 .kv ul { list-style: none; display: flex; flex-direction: column; gap: 2px; }
@@ -281,7 +281,7 @@ const single = (d: Doc) => () => {
 
 /** Each picture: its CSS canvas and the size it is saved at (16:10 for the workspace views, 3:2 for the documents). */
 const SCREENS: Record<string, { width: number; height: number; out: [number, number]; draw: () => string }> = {
-  'draftwise-hero': { width: 640, height: 580, out: [1920, 1740], draw: workspace },
+  'draftwise-hero': { width: 544, height: 520, out: [1904, 1820], draw: workspace },
   'draftwise-brief': { width: 640, height: 400, out: [2048, 1280], draw: brief },
   'draftwise-draft': { width: 640, height: 400, out: [2048, 1280], draw: draft },
   'draftwise-review': { width: 640, height: 400, out: [2048, 1280], draw: review },

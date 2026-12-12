@@ -406,4 +406,18 @@
 			grid-column: 1 / span 5;
 		}
 	}
+	/* From four cards, two stand beside the panel and the rest run in rows under both, so the panel is never stretched
+	   past its picture. */
+	@media (min-width: 1024px) {
+		.bento__featured:where(.bento__grid:has(> :nth-child(5)) > *) {
+			grid-row: 1 / span 2;
+		}
+		.bento__card:where(.bento__grid:has(> :nth-child(5)) > :nth-child(n + 4)) {
+			grid-column: span 6;
+			margin-block-start: var(--so-space-xl);
+		}
+		.bento__card:where(.bento__grid:has(> :nth-child(6):last-child) > :nth-child(n + 4)) {
+			grid-column: span 4;
+		}
+	}
 </style>

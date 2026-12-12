@@ -332,4 +332,14 @@
 			width: min(18rem, 100%);
 		}
 	}
+	/* A landscape interface beside its copy would be too small to read on a tablet: it takes the full measure. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.media__inner:where(:not(.media--shape-phone *)) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		:is(.media__frame, .media__content):where(:not(.media--shape-phone *)) {
+			grid-row: auto;
+			grid-column: 1;
+		}
+	}
 </style>

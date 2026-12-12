@@ -196,6 +196,11 @@
 		:where(.cta__actions) :global(.cta__link) {
 			align-self: center;
 		}
+	}
+	@media (min-width: 1024px) {
+		.cta__panel {
+			padding: calc(var(--so-space-3xl) * 1.1) var(--so-space-3xl);
+		}
 		:where(.cta--layout-start) .cta__panel {
 			grid-template-columns: minmax(0, 1fr) auto;
 			align-items: center;
@@ -203,11 +208,6 @@
 		}
 		:where(.cta--layout-start) .cta__actions {
 			justify-content: flex-end;
-		}
-	}
-	@media (min-width: 1024px) {
-		.cta__panel {
-			padding: calc(var(--so-space-3xl) * 1.1) var(--so-space-3xl);
 		}
 	}
 

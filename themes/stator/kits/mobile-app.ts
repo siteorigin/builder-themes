@@ -19,6 +19,7 @@ import { linked, paragraphs } from '../rich';
 const RELEASES = '@collection:releases';
 const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} is a notes app for walks: pin a note to the map, keep it on your phone and share the route.';
+const onStage = { variant: { tone: 'stage' } };
 const muted = { variant: { tone: 'muted' } };
 
 const STORES = [
@@ -43,7 +44,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
   {
     id: 'mobile-app',
     name: 'Mobile app',
-    description: 'For an iPhone and Android app: leads with the app on a phone beside download buttons for each store, then features beside phone screens, a screenshot gallery, support answers, FAQs, release notes and a contact form.',
+    description: 'For an iPhone and Android app: a deep green, rounded site that opens on two large phones beside the download buttons, then features beside phone screens, a screenshot gallery, support answers, FAQs, release notes and a contact form.',
     siteTypes: ['product', 'other'],
     tags: ['mobile app', 'app landing page', 'ios', 'android', 'iphone', 'app store', 'google play', 'screenshots', 'release notes'],
     siteDescription: DESCRIPTION,
@@ -103,7 +104,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
         downloadBand(b, 'download')
       ]),
       kitPage({ key: 'features', title: 'Features', route: '/features/', description: 'What {siteName} does: notes on the map, offline use and sharing.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Features', heading: 'Made for the time between the trailhead and the car', lead: 'Three groups of features, each built around being outdoors.' }),
+        b.place('intro.page', { eyebrow: 'Features', heading: 'Made for the time between the trailhead and the car', lead: 'Three groups of features, each built around being outdoors.' }, onStage),
         b.place('features.alternating', {
           eyebrow: '',
           heading: '',
@@ -113,11 +114,11 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
             { eyebrow: 'Offline', title: 'A map that comes with you', text: 'Save areas to your phone over Wi-Fi. When you have no signal, the map and your notes still open.', image: sampleImage('trailnote-offline'), side: 'start', linkLabel: '', link: NO_LINK },
             { eyebrow: 'Share', title: 'Send a walk, not a screenshot', text: 'Anyone with the link can view the walk while sharing is on. Or export it as a PDF, or as a GPX route file for other apps.', image: sampleImage('trailnote-share'), linkLabel: 'See the screenshots', link: pageLink('screenshots') }
           ]
-        }, { variant: { shape: 'phone' } }),
+        }, { variant: { shape: 'phone' }, overrides: { rows: { base: { 'var:copyShare': 6 } } } }),
         downloadBand(b, 'features-download')
       ]),
       kitPage({ key: 'screenshots', title: 'Screenshots', route: '/screenshots/', description: 'Screenshots of {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Screenshots', heading: 'The app, screen by screen', lead: 'One walk, from the map to sharing it. The walks and notes in them are samples.' }),
+        b.place('intro.page', { eyebrow: 'Screenshots', heading: 'The app, screen by screen', lead: 'One walk, from the map to sharing it. The walks and notes in them are samples.' }, onStage),
         b.place('layout.section', {}, {
           variant: { tone: 'default', width: 'default', spacing: 'compact' },
           overrides: { root: { base: { paddingBlockEnd: tok('space.md') } } },
@@ -137,7 +138,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
         }, { variant: { shape: 'screen' }, overrides: { root: { base: { paddingBlockStart: tok('space.xl') } } } })
       ]),
       kitPage({ key: 'support', title: 'Support', route: '/support/', description: 'Help with {siteName}: common problems and how to reach us.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Support', heading: 'Help with the app', lead: 'The answers people look for most. If yours is not here, write to us.' }),
+        b.place('intro.page', { eyebrow: 'Support', heading: 'Help with the app', lead: 'The answers people look for most. If yours is not here, write to us.' }, onStage),
         b.place('faq.list', { lead: '',
           eyebrow: '',
           heading: '',
@@ -153,30 +154,30 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
         b.place('contact.details', { eyebrow: '', heading: 'Still stuck?', lead: 'Write to support with your phone, its software version and what you did, and a person will reply.', items: [{ icon: 'life-buoy', label: 'Support', value: 'support@trailnote.example', link: { type: 'email', target: 'support@trailnote.example' } }], actionLabel: '', actionLink: NO_LINK }, muted)
       ]),
       kitPage({ key: 'faq', title: 'FAQs', route: '/faq/', description: 'Questions about {siteName}: platforms, privacy and what is included.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'FAQs', heading: 'Questions, answered plainly', lead: 'About what it runs on, what it keeps and what it costs.' }),
+        b.place('intro.page', { eyebrow: 'FAQs', heading: 'Your walks, your maps, your privacy', lead: 'About what it runs on, what it keeps and what it costs.' }, onStage),
         b.place('faq.list', { lead: '',
           eyebrow: '',
           heading: '',
           items: [
             { question: 'Which phones does it run on?', answer: paragraphs('iPhones with iOS 16 or newer and Android phones with Android 10 or newer.') },
             { question: 'Is there a version for my computer?', answer: paragraphs('No. It is a phone app. You can export a walk as a PDF to read on a computer.') },
-            { question: 'What does it cost?', answer: paragraphs('It is free to download and use, with no purchases inside the app and no adverts. These are sample terms: replace them with your own.') },
-            { question: 'What does it do with my location?', answer: paragraphs('Only while the map is open or a walk is recording, and only if you allow it. Your walks are kept on your phone, and in its backup if you have backups on; they go nowhere else unless you share one. These are sample terms: replace them with your own.') },
+            { question: 'What does it cost?', answer: paragraphs('It is free to download and use, with no purchases inside the app and no adverts. These are sample terms.') },
+            { question: 'What does it do with my location?', answer: paragraphs('Only while the map is open or a walk is recording, and only if you allow it. Your walks are kept on your phone, and in its backup if you have backups on; they go nowhere else unless you share one. These are sample terms.') },
             { question: 'Can I export my notes?', answer: paragraphs('Yes. Export a walk with its notes as a PDF or a route file.') }
           ],
           structuredData: true
         }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Still have a question?', lead: 'Write to us and a person will reply.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, muted)
+        b.place('cta.banner', { eyebrow: '', heading: 'Get help with the app', lead: 'Start with the support page, or write to us.', primaryLabel: 'Open support', primaryLink: pageLink('support'), secondaryLabel: 'Contact us', secondaryLink: pageLink('contact') })
       ]),
       kitPage({ key: 'whats-new', title: 'What’s new', route: '/whats-new/', description: 'Release notes for {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'What’s new', heading: 'Release notes', lead: 'What changed in each version of the app.' }),
+        b.place('intro.page', { eyebrow: 'What’s new', heading: 'Release notes', lead: 'What changed in each version of the app.' }, onStage),
         // A release's picture is a phone screen: shown whole at its own proportions, beside the text, not cropped to 3:2,
         // and at three columns so it stays a phone's size beside one release's notes.
         b.place('blog.featured', { collection: RELEASES, heading: 'Latest release' }, { overrides: { card: { base: { 'var:pictureShare': 3 } }, cardImage: { base: { aspectRatio: '9/16' } } } }),
         b.place('blog.posts', { collection: RELEASES, heading: 'All releases', count: 12, showAuthor: false, readMoreLabel: 'Read the notes' }, { variant: { layout: 'text' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact the makers of {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Write to us', lead: 'Questions, bug reports and ideas are all welcome.' }),
+        b.place('intro.page', { eyebrow: 'Contact', heading: 'Write to us', lead: 'Questions, bug reports and ideas are all welcome.' }, onStage),
         b.place('contact.details', { eyebrow: '', heading: 'Ways to reach us', items: [
           { icon: 'mail', label: 'General', value: 'hello@trailnote.example', link: { type: 'email', target: 'hello@trailnote.example' } },
           { icon: 'life-buoy', label: 'Support', value: 'support@trailnote.example', link: { type: 'email', target: 'support@trailnote.example' } }

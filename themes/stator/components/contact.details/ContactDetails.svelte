@@ -226,4 +226,11 @@
 			grid-column: 1 / -1;
 		}
 	}
+	/* A small phone: an address takes the row's whole width, under its label, so it keeps to one line. */
+	@media (max-width: 479.98px) {
+		:where(.contact__method) :global(.contact__value) {
+			grid-column: 1 / -1;
+			font-size: var(--so-text-body-size);
+		}
+	}
 </style>

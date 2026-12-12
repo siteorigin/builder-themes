@@ -39,5 +39,10 @@
 		"variants": {
 			"tone": "inverse"
 		}
+	},
+	"stage": {
+		"variants": {
+			"tone": "stage"
+		}
 	}
 }

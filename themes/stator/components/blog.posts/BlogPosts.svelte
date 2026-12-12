@@ -267,7 +267,7 @@
 		color: inherit;
 	}
 	:where(.posts--layout-standard .posts__card, .posts--layout-image-left .posts__card, .posts--layout-image-right .posts__card, .posts--layout-alternating .posts__card, .posts--layout-featured .posts__item:first-child) :global(.posts__title) {
-		font-size: max(var(--so-text-h3-size) * 1.3, var(--so-text-h2-size) * 0.55);
+		font-size: max(var(--so-text-h3-size) * 1.3, var(--so-text-h2-size) * 0.72);
 		letter-spacing: var(--so-text-h2-tracking);
 	}
 	.posts__text:where(:is(.posts--layout-standard, .posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) *, .posts--layout-featured .posts__item:first-child *) {
@@ -417,12 +417,12 @@
 			column-count: 2;
 		}
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card:where(:not(.posts__card--bare)) {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-			column-gap: var(--so-space-xl);
-			align-items: start;
+			grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+			column-gap: var(--so-space-2xl);
+			align-items: center;
 		}
 		.posts__card:where(:not(.posts__card--bare)):where(.posts--layout-image-right *, .posts--layout-alternating .posts__item:nth-child(even) *) {
-			grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+			grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
 		}
 		:where(.posts--layout-image-right .posts__card:not(.posts__card--bare), .posts--layout-alternating .posts__item:nth-child(even) .posts__card:not(.posts__card--bare)) :global(.posts__image) {
 			order: 2;

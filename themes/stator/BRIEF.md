@@ -22,45 +22,43 @@ below as approved by that specification, and nothing was put to the author.
 
 ## Mood
 
-Precise, current, quiet, confident, technical. Restrained and structured: on §2's axes it sits towards restrained and
-flat-with-hairlines, taking the Precision mood. One saturated blue for actions on a cool light ground, one dark band
-per page. The measured scale never shouts; the product does the work.
+Confident, current, exact. The product is the picture, and it stands on a stage: one saturated field of colour that a
+visitor remembers. Everything else is quiet so the stage and the interface carry the page.
 
-Admired: the clarity of the best current product sites (clear hierarchy, real product UI above the fold, honest
-pricing tables, documentation that looks like documentation). Avoided: purple and indigo gradients, glow, glass,
-sparkle icons, blurred blobs, three pastel icon cards in a row, accent side-strips on cards, floating "Introducing"
-pills, fake traffic-light window dots, giant decorative type, abstract shapes and collage.
+Avoided: gradients, glow, glass, sparkle icons, blurred blobs, icon cards in threes, accent side-strips on cards,
+floating "Introducing" pills, fake window dots and decorative abstract shapes.
+
+## The signature: the product stage
+
+A field of the kit's own colour with fine concentric rings, and the working product raised on it at a size a visitor can
+read before scrolling. It opens every page (the hero on Home, `intro.page` elsewhere, with the header on the same
+colour where the kit asks for it), fills the recommended plan, and closes the page in `cta.banner`. Feature pictures
+stand on its soft version, with no rings. Never two stages in a row.
 
 ## Materials
 
-- **Faces:** Inter for everything (600 for headings at -0.03 to -0.04em, sentence case, a 19 to 22px lead, 17px body);
-  JetBrains Mono (declared by the theme, the Builder's list lacks it) for eyebrows, commands, versions, dates, index
-  numbers and frame titles. Figures in columns use tabular numerals. No serif: that is Foundation's identity.
-- **Colour:** cool ground `#f6f8fc`, white frames and forms, alternate grouping `#eaf0fa`, ink `#122033`, muted
-  `#52647b`, a single brand blue `#2454d6` for actions and selected state only, hairline `#d5ddea`, one near-black
-  `#111827` band (and code). A mint accent appears only as a small marker on dark. A page carries one colour. A
-  feature's or a step's icon is a mark, not an action: ink on a light ground, the accent on dark.
-- **Surfaces:** a boundary is a hairline first and a tint second. The product frame (1px border, 12px radius, white,
-  a low two-layer shadow, an optional slim mono title bar with no dots) is the one elevated surface, with the
-  recommended plan as the only other.
-- **Shape:** 12px frames and panels, 10px cards and fields, 6px chips, 8px square-shouldered buttons. Pictures are
-  interface frames cropped to the top left so UI crops sensibly.
-- **Motion:** sections settle in at a short, standard pace; the logo ticker, tabs and the copy confirmation respect
-  reduced motion and pause in the editor.
-- **Imagery:** original, fictional interface screens (a board, a drafting tool, a phone app, a terminal), each marked as
-  sample. No people, no stock, no real products or brands.
-- **Voice:** plain and specific. "Plan the work. See where it stands." and "Start free trial". The defaults say what
-  a product does, never that it is loved.
+- **Faces:** Sora 600 for display and headings (to 72px, about -0.04em), Inter for body and interface, JetBrains Mono
+  for commands, versions, dates and eyebrows. Looks change the display face: Inter, DM Sans, IBM Plex Sans or JetBrains
+  Mono. Figures in columns are tabular.
+- **Colour (the base):** periwinkle `#eaf1ff`, electric blue `#1944c7` as the stage and the action, navy ink
+  `#0b1738`, a dark navy footer and a restrained mint. `color.stage*` tokens hold the stage, its ink, its action, its
+  rings and its soft version; every look sets them.
+- **Surfaces:** a 1px hairline first. The product frame (12px corners, one layered shadow) is the raised surface.
+- **Shape:** 12px frames, 8px actions. Looks run from square (Marker, Console) to pills (Field).
+- **Motion:** sections settle in at a short, standard pace; reduced motion is respected.
+- **Imagery:** original, fictional interface screens drawn from HTML (`media/screens/`), few elements and large type, so
+  one selected task or one highlighted line still reads in a small card. No stock people, real products or brands.
+- **Voice:** plain and specific. The defaults say what a product does, never that it is loved.
 
 ## Moves by family
 
-- `shell`: an opaque 64px bar with the product at the start, four or five links and one action; the footer hangs its
-  columns from a strong rule with a mono small-print row. Not Foundation's pill CTA and hairline-only bar.
-- `hero`: the interface frame is the hero. `hero.screenshot` puts a seven-column heading and its actions on a shared
-  baseline over a full-width frame on a quiet stage; `hero.split` bleeds the frame off the page edge; `hero.centered`
-  is a short statement with a mono requirements note. New: `hero.install` (a copyable command beside the copy) and
-  `hero.device` (the app on a phone with store buttons only for platforms that have a link).
-- `intro`: a mono eyebrow, a tight heading and a lead on one start edge.
+- `shell`: a 64px bar with a filled mark, four or five links and one action, on the page's ground or on the stage; the
+  footer is a technical directory, dark in the SaaS and app kits. Not Foundation's pill CTA and hairline-only bar.
+- `hero`: the product is the hero. `hero.screenshot` carries the headline on the stage and lets the frame step down onto
+  the page; `hero.split` gives the stage one side of the page, off its edge; `hero.device` stands two large phones on a
+  full stage, cut by its foot; `hero.install` prints the tool’s output large on the stage, its verdict largest, a failure as a solid
+  tag; `hero.centered` is a short statement with a mono requirements note.
+- `intro`: an eyebrow, a display-size heading and a lead on the stage, or compact on a quiet ground.
 - `logos`: a hairline-bounded strip of one-ink wordmarks under a mono rail heading.
 - `features`: hairline-celled grids joined by shared rules (no cards), a bento with one large frame cell, and rows that
   alternate frame and copy with a mono index; text comes first on a phone.
@@ -68,8 +66,8 @@ pills, fake traffic-light window dots, giant decorative type, abstract shapes an
   list with the frame at the end.
 - `stats`: tabular numerals on a ruled row with mono labels, defined as product facts, never customer counts.
 - `testimonials`, `team`: ruled quote and people lists with named provenance; none is claimed by default.
-- `pricing`: plans as one joined panel on shared rows, the recommended plan lifted with an ink text label (brand
-  colour only on its action); a segmented billing switch on the panel's start edge that really changes the amounts,
+- `pricing`: plans as one joined panel on shared rows, the recommended plan filled with the stage and named by a text
+  label; a segmented billing switch on the panel's start edge that really changes the amounts,
   with the saving beside it; the plan cards are the one price display, so a comparison under them names its plans and
   leaves the amounts to them; one comparison table at every width, its plan names pinned, feature-first on a phone
   (each feature's values side by side under its name, the recommended column tinted); tabular prices with the
@@ -79,7 +77,7 @@ pills, fake traffic-light window dots, giant decorative type, abstract shapes an
 - `blog`: the `text` layout is the changelog (a mono version and date column, a title and a summary, ruled rows);
   featured shows the latest release large.
 - `media`: frames and a gallery that opens the picture, with a caption row.
-- `cta`: one inverse band, start-aligned, actions at the end, a line that says what happens next.
+- `cta`: one wide stage panel, start-aligned, the actions at its end, a line that says what happens next.
 - `contact`: labels above, 10px fields with a strong edge, one primary action and honest pending, error and success
   states; signup is one control row.
 - `site`: a single search field in the frame language.
@@ -102,33 +100,35 @@ pills, fake traffic-light window dots, giant decorative type, abstract shapes an
 
 ## Kits
 
-All four share one set of components and differ in structure, not in colour.
+Four products by four companies. Each has its own look, its own dominant colour and its own first screen.
 
-- `saas-product` (Taskline, an invented project board): Home, Features (listing the Features collection, whose entries
-  are pages), Pricing (a toggle and a three-plan comparison), Workflows (written examples), FAQs, Contact. Four feature
-  entries, three plans, two written example workflows, six questions.
-- `ai-product` (Draftwise, an invented drafting tool): Home with a labelled static example, Use cases (a collection),
-  How it works, Examples (a collection of four hand-written examples), Pricing with a free trial, FAQs, Contact. Honest
-  about review: drafts are drafts, examples are static.
-- `mobile-app` (Trailnote, an invented notes app for walks): Home with a phone hero and store buttons, Features,
-  Screenshots (a gallery), Support, FAQs, What's new (a Releases collection), Contact. Five screens, three feature
-  groups, two releases, six support questions.
-- `developer-tool` (Branchkit, an invented git tool): Home with an install command, Features, Getting started,
-  Documentation (a Guides collection), Changelog (a Releases collection), Community, Contact. The default style is the
-  Neutral variation. Every command is a fictional example.
+| Kit | Look | Dominant colour | First screen | Type and edges |
+|---|---|---|---|---|
+| `saas-product` (Taskline, a project board) | base | electric blue | blue opening, a three-lane board the width of the page | Sora, 12px |
+| `ai-product` (Draftwise, a drafting tool) | `marker` | highlighter yellow on white | split: the claim on white, a brief and its draft on yellow | Inter 700, square |
+| `mobile-app` (Trailnote, notes for walks) | `field` | forest green, orange actions | all green, two phones cut by the fold | DM Sans 700, pills |
+| `developer-tool` (Branchkit, a git tool) | `console` | near-black and mint | black copy over a mint band of printed output, no picture | JetBrains Mono, square |
 
-Style variations: Clear (the default), Midnight (a fully mapped dark treatment) and Neutral (monochrome with one deep
-teal for actions). Each is completed with a reset of every token any of them sets.
+- `saas-product`: Home, Features (a collection), Pricing (a switch and a comparison), Workflows (a collection), FAQs,
+  Contact.
+- `ai-product`: Home with a labelled static example, Use cases, How it works, Examples, Pricing, FAQs, Contact. Drafts are
+  called drafts and examples are static.
+- `mobile-app`: Home, Features, Screenshots, Support, FAQs, What's new (a collection), Contact.
+- `developer-tool`: Home, Features, Getting started, Documentation, Changelog, Community, Contact. Every command is a
+  fictional example.
+
+Three more looks suit any of them: Clear (white and sharp, Inter), Midnight (spacious navy, Sora) and Neutral (a dense
+fog-grey manual in IBM Plex Sans with petrol actions). Each look resets every token any of them sets.
 
 ## How it differs
 
-- **Foundation:** warm paper and a serif display, a green brand, pill buttons and an editorial split; Stator is cool,
-  all sans, blue, 8px buttons with mono technical labels. Foundation's hero is a picture beside text; Stator's is the
+- **Foundation:** warm paper and a serif display, a green brand, pill buttons and an editorial split; Stator is all
+  sans or mono, on a saturated stage. Foundation's hero is a picture beside text; Stator's is the
   product in a frame.
 - **Planned and in-progress themes** (see `docs/THEMES.md`): the professional-services themes lean on people, credentials
   and ruled evidence, so a portrait must be able to replace a picture without changing the page's meaning; in Stator
   the picture is always an interface, a device, a command or a labelled example. The expressive themes use oversized
-  type, asymmetry and graphic shapes; Stator keeps a stable start edge and a measured scale (display tops out at 72px).
+  type, asymmetry and graphic shapes; Stator keeps a stable start edge and a measured scale.
   The overlap contract that the components were designed to is in `.tmp/spec/stator-direction.md`; a Codex overlap call
   was not made in this unattended run.
 

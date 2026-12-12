@@ -69,6 +69,23 @@
 			.map((line) => (/^[$>] /.test(line) ? [{ text: line, state: 'command' }] : line.split(/(\b[a-z]+\b)/).map((text) => ({ text, state: STATES[text] }))))
 	);
 
+	/** On the stage, a line the tool prints alone under its command (a blank line after it) is its verdict, set large;
+	 * what follows a middle dot qualifies it and stays small under it. The lines after are its evidence, beside it where
+	 * there is room. */
+	const verdict = $derived.by(() => {
+		const text = String(output ?? '').split('\n');
+		const i = /^[$>] /.test(text[0]) ? 1 : 0;
+		return variant_layout === 'stage' && text[i]?.trim() && text[i + 1]?.trim() === '' ? i : -1;
+	});
+	/** The verdict's two halves, cut at its first middle dot. */
+	const halves = $derived.by(() => {
+		const line = lines[verdict] ?? [];
+		const at = line.findIndex((part) => part.text.includes(' · '));
+		if (at < 0) return [line];
+		const [before, ...after] = line[at].text.split(' · ');
+		return [[...line.slice(0, at), { text: before }], [{ text: after.join(' · ') }, ...line.slice(at + 1)]];
+	});
+
 	/** The tab the visitor chose; until then (or once it is removed) the first is open. */
 	let chosen = $state(null);
 	const open = $derived(activeItem(shown, chosen, 0));
@@ -142,6 +159,9 @@
 		}
 	}
 </script>
+
+{#snippet parts(line)}{#each line as part}{#if part.state}<span class={`install__state install__state--${part.state}`}>{part.text}</span>{:else}{part.text}{/if}{/each}{/snippet}
+{#snippet rows(some)}{#each some as line, i}{#if i}{'\n'}{/if}{@render parts(line)}{/each}{/snippet}
 
 <section
 	class={[
@@ -243,7 +263,7 @@
 						<!-- Output reads left to right whatever the page's direction. A line wider than the panel scrolls inside
 						     it, so the panel is focusable and named for the keyboard. -->
 						<div class="install__screen" dir="ltr" role="region" aria-label={has(frameTitle) ? frameTitle : 'Terminal output'} tabindex="0">
-							<pre class="install__pre"><code data-so-text={so_text?.('output')} class={['install__output', so_o?.output]}>{#if so_editing}{output}{:else}{#each lines as line, i}{#if i}{'\n'}{/if}{#each line as part}{#if part.state}<span class={`install__state install__state--${part.state}`}>{part.text}</span>{:else}{part.text}{/if}{/each}{/each}{/if}</code></pre>
+							<pre class="install__pre"><code data-so-text={so_text?.('output')} class={['install__output', so_o?.output]}>{#if so_editing}{output}{:else}{#if verdict < 0}{@render rows(lines)}{:else}<span class="install__result">{@render rows(lines.slice(0, verdict))}{#if verdict}{'\n'}{/if}<span class="install__verdict">{@render parts(halves[0])}</span>{#if halves[1]}<span class="install__aside"><span class="install__dot">{' · '}</span>{@render parts(halves[1])}</span>{/if}{'\n\n'}</span><span class="install__evidence">{@render rows(lines.slice(verdict + 2))}</span>{/if}{/if}</code></pre>
 						</div>
 					{:else}
 						<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" class={['install__media', so_o?.media]} />
@@ -357,6 +377,7 @@
 	}
 
 	.install__lead {
+		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
@@ -736,13 +757,13 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 	}
 	:where(.install--layout-stage) .install__pre {
 		padding: 0;
-		font-size: clamp(calc(var(--so-text-small-size) * 0.93), 100cqi / 25, calc(var(--so-text-lead-size) * 1.4));
-		line-height: 1.32;
+		font-size: clamp(calc(var(--so-text-small-size) * 0.93), 100cqi / 25, calc(var(--so-text-lead-size) * 1.3));
+		line-height: 1.3;
 	}
 	:where(.install--layout-stage) .install__caption {
 		color: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
 	}
-	/* On the stage a state is told by weight and a solid tag in the stage's own ink, which holds on any colour it takes. */
+	/* On the stage a state is told by weight and a mark in the stage's own ink, which holds on any colour it takes. */
 	:where(.install--layout-stage) .install__state {
 		color: inherit;
 		font-weight: var(--so-text-h3-weight);
@@ -751,5 +772,53 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 		box-shadow: -0.25em 0 0 var(--so-color-on-stage, var(--so-color-on-brand)), 0.25em 0 0 var(--so-color-on-stage, var(--so-color-on-brand));
 		background: var(--so-color-on-stage, var(--so-color-on-brand));
 		color: var(--so-color-stage, var(--so-color-brand));
+	}
+	/* A state still open is underlined: only a failure is a solid tag. */
+	:where(.install--layout-stage) .install__state:where(.install__state--wait) {
+		box-shadow: none;
+		background: none;
+		color: inherit;
+		text-decoration: underline;
+		text-decoration-thickness: 0.1em;
+		text-underline-offset: 0.2em;
+	}
+	/* The verdict: what the command found, the largest thing on the stage. */
+	.install__verdict {
+		font-size: 1.9em;
+		line-height: 1.25;
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.install__aside {
+		display: block;
+		margin-block-end: -1.3em;
+	}
+	/* On a line of its own it needs no dot before it. */
+	.install__dot {
+		display: none;
+	}
+	/* Desktop: the verdict on one side of the stage, the table it is drawn from on the other, both large. */
+	@media (min-width: 1024px) {
+		.install__output:where(:has(> .install__evidence)) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
+			column-gap: var(--so-space-xl);
+		}
+		.install__verdict:where(:has(~ *), .install__result > *) {
+			display: block;
+			margin-block: 0.15em 0.1em;
+			font-size: 2.2em;
+			line-height: 1.1;
+		}
+		/* Room at the end for a solid mark's edge, which the panel would cut. */
+		.install__evidence {
+			padding-inline-end: 0.3em;
+			line-height: 1.5;
+		}
+		.install__frame-title:where(.install--layout-stage .install__frame:has(.install__evidence) > *) {
+			position: static;
+			max-width: none;
+			padding-block-end: var(--so-space-md);
+		}
 	}
 </style>

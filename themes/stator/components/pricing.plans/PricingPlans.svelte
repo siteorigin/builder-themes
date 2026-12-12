@@ -363,8 +363,8 @@
 		:where(.pricing__plan) :global(.pricing__features) { grid-row: 5; margin-block-start: var(--so-space-lg); }
 		:where(.pricing__plan) :global(.pricing__action) { grid-row: 6; align-self: end; justify-self: stretch; margin-block-start: var(--so-space-xl); }
 		.pricing__price-row:where(.pricing__plan--lean *) { grid-row: 4; justify-content: start; text-align: start; margin-block-start: var(--so-space-lg); }
-		/* One or two plans: two thirds of the width on the start edge, the buttons as wide as their words. */
-		.pricing__plans:where(.pricing__plans--count-1, .pricing__plans--count-2) { max-width: calc(var(--so-container-content) * 2 / 3); }
+		/* Two plans: two thirds of the width on the start edge, the buttons as wide as their words. */
+		.pricing__plans:where(.pricing__plans--count-2) { max-width: calc(var(--so-container-content) * 2 / 3); }
 		/* One plan is one column of copy: the reading width, not a two-thirds panel half empty. */
 		.pricing__plans:where(.pricing__plans--count-1) { max-width: var(--so-container-reading); }
 		:where(.pricing__plans--count-1, .pricing__plans--count-2) :global(.pricing__action) { justify-self: start; }
@@ -372,5 +372,16 @@
 		   whatever their digits. */
 		.pricing__period { flex-basis: 100%; }
 		.pricing__plan:where(.pricing__plan--featured, .pricing__plan--featured + *) { border-inline-start-color: transparent; }
+	}
+	/* Two plans under an introduction: the words keep the start, the plans the rest, level with each other. */
+	@media (min-width: 1024px) {
+		.pricing__inner:where(:has(> .pricing__plans--count-2):has(> .pricing__intro)) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: var(--so-space-2xl);
+			align-items: start;
+		}
+		:where(.pricing__inner:has(> .pricing__plans--count-2):has(> .pricing__intro)) :global(.pricing__link) {
+			grid-column: 2;
+		}
 	}
 </style>

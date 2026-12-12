@@ -169,7 +169,7 @@ body { font: 500 14px/1.4 Inter, sans-serif; color: var(--ink); background: var(
 .st.rev { color: var(--review); } .st.wait { color: var(--block); } .st.ok { color: var(--done); }
 .bc.on { background: var(--accent); color: #fff; box-shadow: 0 10px 24px -8px rgb(18 51 154 / .6); }
 .bc.on .st { color: #dfe8ff; }
-.bc.on { height: 126px; }
+.bc.on, .lane .bc:first-of-type { height: 118px; }
 .who { display: flex; align-items: center; gap: 9px; height: 40px; padding: 0 10px 0 7px; border-radius: 8px; background: #fff; color: var(--ink); font-size: 15.5px; font-weight: 600; }
 .who .i { margin-inline-start: auto; }
 
@@ -180,6 +180,7 @@ body { font: 500 14px/1.4 Inter, sans-serif; color: var(--ink); background: var(
 .split.tight .panel { gap: 15px; padding: 20px 24px; }
 .split.tight .fields, .split.tight .checks, .split.tight .comment { font-size: 16px; }
 .split.tight .sec { font-size: 13px; }
+.split.tight .comment p { max-width: 250px; }
 .one { display: flex; flex-direction: column; gap: 12px; flex: 1; padding: 14px 20px; background: var(--panel); }
 .one .by { display: flex; align-items: center; gap: 10px; font-size: 16px; }
 .one .by .when { margin-inline-start: auto; font-size: 14px; color: var(--muted); }
@@ -188,7 +189,7 @@ body { font: 500 14px/1.4 Inter, sans-serif; color: var(--ink); background: var(
 .one .preview i { height: 9px; }
 .one .preview .blk { width: 62px; height: 20px; border-radius: 5px; }
 .one .preview small { font-size: 13px; right: 14px; top: 12px; }
-.one .reply { width: 296px; font-size: 16px; padding: 10px 13px; }
+.one .reply { width: 248px; font-size: 16px; padding: 10px 13px; }
 .one .btn { height: 40px; padding: 0 12px; font-size: 14.5px; }
 
 /* Timeline */
@@ -409,8 +410,8 @@ const taskTab = () => `<div class="main" style="height:100%">${mini('Draft homep
     <dl class="fields"><dt>Owner</dt><dd>${avatar('maya', 'sm')}Maya Chen</dd><dt>Due</dt><dd class="num">${icon('calendar')}Thu 12 Dec</dd></dl>
     <div class="sec">Checklist <span class="n">2/3</span></div>
     <div class="checks"><div><span class="box on">${icon('check')}</span><span>Headline and lead</span></div><div><span class="box on">${icon('check')}</span><span>Three feature rows</span></div><div><span class="box"></span><span>Pricing teaser</span></div></div>
-    <div class="comment">${avatar('jonah', 'sm')}<div><b>Jonah Reed</b><small>10:24</small><p>Rows read well. Can the lead be one line?</p></div></div>
-    <div class="comment">${avatar('maya', 'sm')}<div><b>Maya Chen</b><small>11:02</small><p>Done. Sending it for review now.</p></div></div>
+    <div class="comment">${avatar('jonah', 'sm')}<div><b>Jonah Reed</b><small>10:24</small><p>Can the lead fit on one line?</p></div></div>
+    <div class="comment">${avatar('maya', 'sm')}<div><b>Maya Chen</b><small>11:02</small><p>Done. Sending it now.</p></div></div>
   </aside>
   <div class="list"><div class="head">This week</div>${TASKS.filter((t) => t.stage === 'week').map((t) => `<div class="row ${t.title === 'Draft homepage copy' ? 'on' : ''}">${avatar(t.owner!, 'sm')}<span class="t">${t.title}</span></div>`).join('')}</div></div></div>`;
 
@@ -420,7 +421,7 @@ const preview = `<div class="preview"><i style="width:44%;height:9px;background:
 const reviewOne = () => `<div class="main" style="height:100%">${mini('Homepage hero design', 'Review / Website relaunch')}
   <div class="one"><div class="by">${avatar('lena')}<b>Lena Ortiz</b><span class="pill review">Needs review</span><span class="when num">Wed 11</span></div>
     ${preview}
-    <div class="reply">Headline works. Can the screenshot sit higher on a phone?</div>
+    <div class="reply">Can the screenshot sit higher on mobile?</div>
     <div class="acts"><span class="btn primary">${icon('check')}Approve</span><span class="btn">Request changes</span></div></div></div>`;
 
 /** Each project's tasks past Backlog this week: finished, under way, blocked. The totals above are their sums. */
@@ -472,7 +473,7 @@ const timelineFocus = () => {
   </div></div>`;
 };
 const reviewFocus = () => `<div class="main big" style="height:100%">${mini('Review', 'Website relaunch')}
-  <div class="queue">${queueItem('lena', 'Homepage hero design', '<span class="pill review">Needs review</span>', 'Wed 11', `<div class="reply">Headline works. Can the screenshot sit higher on a phone?</div><div class="acts"><span class="btn primary">${icon('check')}Approve</span><span class="btn">Request changes</span></div>`)}</div></div>`;
+  <div class="queue">${queueItem('lena', 'Homepage hero design', '<span class="pill review">Needs review</span>', 'Wed 11', `<div class="reply">Can the screenshot sit higher on mobile?</div><div class="acts"><span class="btn primary">${icon('check')}Approve</span><span class="btn">Request changes</span></div>`)}</div></div>`;
 const weeklyFocus = () => `<div class="main big" style="height:100%">${mini('Week of 9 December', 'Weekly summary')}
   <div class="wk one"><div class="colw">${totals}<div class="box2"><div class="proj">${projectRow(PROJECTS[0])}</div></div>
     <div class="box2"><div class="slip">${avatar('tom', 'sm')}Build pricing page<small>carried over to <span class="num">Mon 16</span></small></div></div></div></div></div>`;
@@ -498,7 +499,7 @@ const timelineTab = () => {
 };
 const reviewTab = () => `<div class="main" style="height:100%">${mini('Review', 'Website relaunch')}
   <div class="queue">
-    ${queueItem('lena', 'Homepage hero design', '<span class="pill review">Needs review</span>', 'Wed 11', `<div class="reply">Headline works. Can the screenshot sit higher on a phone?</div><div class="acts"><span class="btn primary">${icon('check')}Approve</span><span class="btn">Request changes</span></div>`)}
+    ${queueItem('lena', 'Homepage hero design', '<span class="pill review">Needs review</span>', 'Wed 11', `<div class="reply">Can the screenshot sit higher on mobile?</div><div class="acts"><span class="btn primary">${icon('check')}Approve</span><span class="btn">Request changes</span></div>`)}
     ${queueItem('priya', 'Pricing page copy', '<span class="pill review">Needs review</span>', 'Tue 10')}
   </div></div>`;
 const weeklyTab = () => `<div class="main" style="height:100%">${mini('Week of 9 December', 'Weekly summary')}

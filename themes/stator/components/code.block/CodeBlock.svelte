@@ -282,4 +282,11 @@
 			padding-inline: var(--so-space-lg);
 		}
 	}
+	/* A small phone: a 36-column line, a terminal table's width, fits with its inset. */
+	@media (max-width: 479.98px) {
+		.codeblock__pre {
+			padding-inline: var(--so-space-sm);
+			font-size: calc(var(--so-text-small-size) * 0.93);
+		}
+	}
 </style>

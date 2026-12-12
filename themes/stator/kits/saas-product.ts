@@ -17,6 +17,7 @@ const FEATURES = '@collection:features';
 const WORKFLOWS = '@collection:workflows';
 const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} keeps a small team’s tasks, owners and dates on one board, with a timeline, reviews and a weekly summary.';
+const onStage = { variant: { tone: 'stage' } };
 const muted = { variant: { tone: 'muted' } };
 const stage = { variant: { tone: 'default' } };
 
@@ -55,7 +56,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
   {
     id: 'saas-product',
     name: 'SaaS product',
-    description: 'For a SaaS or web app sold by subscription: leads with a product screenshot hero and a feature walkthrough, then plans with a monthly and yearly switch and a feature comparison, feature pages, written example workflows, FAQs and a contact form.',
+    description: 'For a SaaS or web app sold by subscription: an electric blue opening with the working board across the page, then a feature walkthrough, plans with a monthly and yearly switch, a feature comparison, feature pages, written example workflows, FAQs and a contact form.',
     siteTypes: ['product', 'business'],
     tags: ['saas', 'web app', 'software', 'startup', 'subscription', 'pricing', 'project management', 'b2b', 'free trial'],
     siteDescription: DESCRIPTION,
@@ -127,7 +128,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Plan your next project in {siteName}', lead: 'Free for up to five members. Try Team for 14 days.', primaryLabel: 'Start free', primaryLink: SIGNUP, secondaryLabel: 'Contact us', secondaryLink: pageLink('contact') }, stage)
       ]),
       kitPage({ key: 'features', title: 'Features', route: '/features/', description: 'What {siteName} does: boards, timelines, reviews and a weekly summary.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Features', heading: 'Four parts, one workspace', lead: 'Plan, track, review and report in one place. Open any part for the detail; the screens show an invented sample project.' }),
+        b.place('intro.page', { eyebrow: 'Features', heading: 'Four parts, one workspace', lead: 'Plan, track, review and report in one place. Open any part for the detail.' }, onStage),
         b.place('blog.posts', { collection: FEATURES, heading: '', eyebrow: '', count: 8, columns: '2', showDate: false, showAuthor: false, showReadMore: true, readMoreLabel: 'Read more' }, { variant: { layout: 'grid' } }),
         b.place('tabs.showcase', {
           eyebrow: 'In the app',
@@ -147,7 +148,7 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           eyebrow: 'Pricing',
           heading: 'Plans that grow with the team',
           headingLevel: 'h1',
-          lead: 'Start free with up to five members; pay per member for reviews, guests and admin. Sample prices: replace them with your own.',
+          lead: 'Start free with up to five members; pay per member for reviews, guests and admin. Prices are samples.',
           monthlyLabel: 'Monthly',
           annualLabel: 'Yearly',
           switchNote: `Billed yearly, the paid plans cost ${SAVING}.`,
@@ -187,12 +188,12 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
         }, muted)
       ]),
       kitPage({ key: 'workflows', title: 'Workflows', route: '/workflows/', description: 'Written examples of how a small team could run its week in {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Workflows', heading: 'Two ways to run a week', lead: 'These are written examples, not customer stories: a way a team could set the product up, step by step.' }),
+        b.place('intro.page', { eyebrow: 'Workflows', heading: 'Two ways to run a week', lead: 'Written examples of how a team could set the product up, step by step.' }, onStage),
         b.place('blog.posts', { collection: WORKFLOWS, heading: '', eyebrow: '', count: 6, showDate: false, showAuthor: false, readMoreLabel: 'Read the example' }, { variant: { layout: 'image-left' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Try one on your own board', lead: 'Start on the free plan and set up a board the same way.', primaryLabel: 'See pricing', primaryLink: pageLink('pricing'), secondaryLabel: '' }, stage)
       ]),
       kitPage({ key: 'faq', title: 'FAQs', route: '/faq/', description: 'Answers about {siteName}: plans, data, imports and support.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'FAQs', heading: 'Questions, answered plainly', lead: 'If something is missing, ask us.' }),
+        b.place('intro.page', { eyebrow: 'FAQs', heading: 'Moving your team’s work across', lead: 'What it costs, what you can bring with you and where it is kept.' }, onStage),
         b.place('faq.list', { lead: '',
           eyebrow: '',
           heading: '',
@@ -201,15 +202,15 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
             { question: 'How does the 14-day trial work?', answer: paragraphs('You start on the Team plan with everything it includes. At the end you choose a plan or drop back to Starter. We ask for no payment details to start.') },
             { question: 'Can I import from a spreadsheet?', answer: paragraphs('Yes. Import a CSV file with a title, an owner, a due date and a status for each task.') },
             { question: 'Can people outside the team see a project?', answer: paragraphs('On the Team and Business plans, you can invite guests to a project. They see only what you share with them.') },
-            { question: 'Where is my data kept?', answer: paragraphs('In data centres in the EU. Export any project as a CSV file at any time; deleting your workspace deletes its data within 30 days. These are sample terms: replace them with your own.') },
+            { question: 'Where is my data kept?', answer: paragraphs('In data centres in the EU. Export any project as a CSV file at any time; deleting your workspace deletes its data within 30 days. These are sample terms.') },
             { question: 'How do I reach support?', answer: linked('Starter has the help centre, Team has email support and Business has priority email. Write to us from the ', { text: 'contact page', link: pageLink('contact') }, '.') }
           ],
           structuredData: true
         }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Still have a question?', lead: 'Write to us and a person will reply.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, muted)
+        b.place('cta.banner', { eyebrow: '', heading: 'Ask about your setup', lead: 'Tell us how your team works now and a person will reply.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, muted)
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}: sales, support and general questions.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Talk to a person', lead: 'Questions about plans, imports or anything else. Tell us what you are trying to do.' }),
+        b.place('intro.page', { eyebrow: 'Contact', heading: 'Talk to a person', lead: 'Questions about plans, imports or anything else. Tell us what you are trying to do.' }, onStage),
         b.place('contact.details', {
           eyebrow: '',
           heading: 'Ways to reach us',

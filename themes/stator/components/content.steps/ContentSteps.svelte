@@ -302,4 +302,14 @@
 			grid-column: 2;
 		}
 	}
+	/* Exactly three steps are one row on a tablet too, never two and a lonely third. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.steps__list:where(:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			column-gap: var(--so-space-lg);
+		}
+		.steps__step:where(.steps__list:has(> :nth-child(3):last-child) > :not(:last-child))::after {
+			width: calc(100% + var(--so-space-lg));
+		}
+	}
 </style>

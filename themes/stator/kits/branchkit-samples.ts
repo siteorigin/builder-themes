@@ -38,20 +38,19 @@ export const REPOSITORY = 'my-app';
 /** `.branchkit.toml`, the whole configuration file. */
 export const CONFIG = ['main = "main"', 'protect = ["main", "release/*"]', '', '[tidy]', 'merged_only = true'].join('\n');
 
-const NAME = 17;
+const NAME = 16;
 
-/** One line of the status table: the branch, then ahead, behind and checks right under their headings. */
-const row = (name: string, ahead: string, behind: string, checks: string) => `${name.padEnd(NAME)}${ahead.padStart(5)}${behind.padStart(8)} ${checks}`;
+/** One line of the status table, 36 columns, so a phone shows it whole: the branch, then ahead, behind and checks right under their headings. */
+const row = (name: string, ahead: string, behind: string, checks: string) => `${name.padEnd(NAME)}${ahead.padStart(5)}${behind.padStart(7)} ${checks}`;
 
 /** `branchkit status`: the table, then one line on what tidy would do. */
 export const STATUS = {
   command: 'branchkit status',
   header: row('branch', 'ahead', 'behind', 'checks'),
   rows: BRANCHES.map((b) => ({ branch: b, line: row(b.name, String(b.ahead), String(b.behind), b.checks) })),
-  summary: `${MERGED.length} safe to tidy · ${PROTECTED.map((b) => b.name).join(', ')} protected`
+  summary: `${MERGED.length} safe to tidy · ${PROTECTED.length} protected`
 };
 
-/** The status output as plain lines, with its command. */
 /** `branchkit status` as the terminal prints it: the verdict first, then the table it is drawn from. */
 export const statusText = (prompt = true): string[] => [...(prompt ? [`$ ${STATUS.command}`] : []), STATUS.summary, '', STATUS.header, ...STATUS.rows.map((r) => r.line)];
 
@@ -59,12 +58,12 @@ export const statusText = (prompt = true): string[] => [...(prompt ? [`$ ${STATU
 export const DRY_RUN = {
   command: 'branchkit tidy --dry-run',
   lines: [
-    ...MERGED.map((b) => ({ verb: 'would delete', name: b.name, why: 'merged' })),
-    ...PROTECTED.map((b) => ({ verb: 'would keep', name: b.name, why: 'protected' }))
+    ...MERGED.map((b) => ({ verb: 'delete', name: b.name, why: 'merged' })),
+    ...PROTECTED.map((b) => ({ verb: 'keep', name: b.name, why: 'protected' }))
   ],
   summary: 'dry run: nothing was deleted'
 };
-export const dryRunText = (): string[] => [...DRY_RUN.lines.map((l) => `${l.verb.padEnd(13)}${l.name.padEnd(NAME)}${l.why}`), DRY_RUN.summary];
+export const dryRunText = (): string[] => [...DRY_RUN.lines.map((l) => `${l.verb.padEnd(8)}${l.name.padEnd(NAME)}${l.why}`), DRY_RUN.summary];
 
 /** `branchkit tidy`: the same branches, deleted this time. */
 export const TIDY = {
@@ -76,7 +75,7 @@ export const TIDY = {
   summary: `${MERGED.length} branches deleted`
 };
 
-export const tidyText = (): string[] => [...TIDY.lines.map((l) => `${l.verb.padEnd(13)}${l.why ? l.name.padEnd(NAME) + l.why : l.name}`), TIDY.summary];
+export const tidyText = (): string[] => [...TIDY.lines.map((l) => `${l.verb.padEnd(9)}${l.why ? l.name.padEnd(NAME) + l.why : l.name}`), TIDY.summary];
 
 /** A command and what it prints, as one block of terminal text. */
 export const session = (command: string, lines: string[]): string => [`$ ${command}`, ...lines].join('\n');
@@ -88,10 +87,10 @@ export type GraphLine = { lane: 0 | 1; hash?: string; message: string; label?: s
 export const GRAPH: { command: string; lines: GraphLine[] } = {
   command: 'branchkit graph',
   lines: [
-    { lane: 0, hash: 'a41c9e2', message: 'darken charts', label: 'feat/dark-mode' },
+    { lane: 0, hash: 'a41c9e2', message: 'fix charts', label: 'feat/dark-mode' },
     { lane: 0, hash: '6d0b3f1', message: 'store theme choice' },
     { lane: 0, hash: '19e7c55', message: 'add theme toggle' },
-    { lane: 1, hash: '4f2a91c', message: 'export CSV', label: 'feat/csv-export' },
+    { lane: 1, hash: '4f2a91c', message: 'add CSV', label: 'feat/csv-export' },
     { lane: 1, message: '4 more commits', more: true },
     { lane: 1, hash: '8c3e0d9', message: 'add export button' },
     { lane: 0, hash: '2b6f8a4', message: 'update README', label: 'main' },

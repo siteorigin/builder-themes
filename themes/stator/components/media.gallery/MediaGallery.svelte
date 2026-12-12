@@ -228,14 +228,31 @@
 	}
 
 	/* Phone screens: each shown whole at its own proportions (9:16 until it has them), never cropped to a landscape box, at a size whose
-	   interface text reads (18rem at most): one to a row on a phone, two from tablet up, three on a wide screen; the
-	   rows centre, so an odd count leaves no hole at the end. The frames stand flat: hairlines, no shadow. */
+	   interface text reads (16rem at most): one to a row on a phone, two from tablet up, three on a wide screen; the
+	   rows centre, so an odd count leaves no hole at the end.  */
 	:where(.gallery--shape-screen .gallery__figure) :global(.gallery__image) {
 		aspect-ratio: auto 9 / 16;
 		object-position: top center;
 	}
+	/* A screen stands on a soft stage of its own, so a wall of them fills the row and each keeps its size. */
 	:where(.gallery--shape-screen) .gallery__figure {
+		justify-items: center;
+		padding-block-start: var(--so-space-xl);
+		border-color: transparent;
+		background-color: var(--so-color-stage-soft, var(--so-color-surface-alt));
 		box-shadow: none;
+	}
+	:where(.gallery--shape-screen .gallery__figure) :global(.gallery__image) {
+		width: min(16rem, calc(100% - 2 * var(--so-space-lg)));
+		border: 1px solid var(--so-color-frame-edge, var(--so-color-border));
+		border-radius: var(--so-radius-lg);
+		box-shadow: var(--so-shadow-md);
+	}
+	.gallery__caption:where(.gallery--shape-screen *) {
+		justify-self: stretch;
+		border-block-start: 0;
+		padding-block: var(--so-space-lg);
+		color: var(--so-color-text);
 	}
 	.gallery__grid:where(.gallery--shape-screen *) {
 		display: flex;
@@ -244,7 +261,7 @@
 		justify-content: center;
 	}
 	.gallery__item:where(.gallery--shape-screen *) {
-		flex: 0 1 18rem;
+		flex: 1 1 100%;
 	}
 	@media (min-width: 640px) {
 		/* Screens line up with the page's start edge, as the intro and any store buttons above them do. */
@@ -252,7 +269,7 @@
 			justify-content: start;
 		}
 		.gallery__item:where(.gallery--shape-screen *) {
-			flex-basis: min(18rem, calc((100% - var(--so-space-lg)) / 2));
+			flex: 0 1 calc((100% - var(--so-space-lg)) / 2);
 		}
 	}
 	@media (min-width: 1024px) {
@@ -261,7 +278,7 @@
 			row-gap: var(--so-space-2xl);
 		}
 		.gallery__item:where(.gallery--shape-screen *) {
-			flex-basis: min(19rem, calc((100% - 2 * var(--so-grid-gutter)) / 3));
+			flex-basis: calc((100% - 2 * var(--so-grid-gutter)) / 3);
 		}
 	}
 </style>

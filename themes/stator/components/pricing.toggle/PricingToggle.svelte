@@ -140,18 +140,16 @@
 	/* The tone sets the ground and the colours the rest reads: muted text, the panel's ground, its hairlines. */
 	:where(.billing--tone-default) {
 		--billing-muted: var(--so-color-muted);
-		--billing-panel: color-mix(in srgb, var(--so-color-surface-alt) 62%, var(--so-color-background));
+		--billing-panel: var(--so-color-surface);
 		--billing-line: var(--so-color-border);
-		--billing-lift: var(--so-color-surface);
 		--billing-track: var(--so-color-surface);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	:where(.billing--tone-muted) {
 		--billing-muted: var(--so-color-muted);
-		--billing-panel: color-mix(in srgb, var(--so-color-background) 70%, var(--so-color-surface-alt));
+		--billing-panel: var(--so-color-surface);
 		--billing-line: color-mix(in srgb, var(--so-color-border) 100%, var(--so-color-text) 8%);
-		--billing-lift: var(--so-color-surface);
 		--billing-track: var(--so-color-surface);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
@@ -160,7 +158,6 @@
 		--billing-muted: color-mix(in srgb, var(--so-color-on-inverse) 70%, var(--so-color-inverse));
 		--billing-panel: color-mix(in srgb, var(--so-color-on-inverse) 4%, var(--so-color-inverse));
 		--billing-line: color-mix(in srgb, var(--so-color-on-inverse) 16%, var(--so-color-inverse));
-		--billing-lift: color-mix(in srgb, var(--so-color-on-inverse) 10%, var(--so-color-inverse));
 		--billing-track: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
@@ -371,11 +368,17 @@
 		margin: -1px;
 		border-block-start-color: transparent;
 		border-radius: var(--so-radius-lg);
-		background: var(--billing-lift);
-		/* A hairline as well as the shadow, so the lift still reads on a dark variation, where shadows do not. */
-		box-shadow: var(--so-shadow-md), inset 0 0 0 1px var(--billing-line);
+		/* The product stage in small, as the plan cards have it. */
+		--billing-muted: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		background: var(--so-color-stage, var(--so-color-brand));
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+		box-shadow: var(--so-shadow-sm);
 	}
-	:where(.billing--tone-inverse) .billing__plan--featured { box-shadow: inset 0 0 0 1px var(--billing-line); }
 	/* The hairline after it would show at its rounded corners: the card's own edge stands in for it. */
 	.billing__plan:where(.billing__plan--featured + *) { border-block-start-color: transparent; }
 

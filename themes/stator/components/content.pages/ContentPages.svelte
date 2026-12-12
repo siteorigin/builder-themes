@@ -284,4 +284,9 @@
 			grid-template-columns: repeat(var(--pages-cols), minmax(0, 1fr));
 		}
 	}
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.page-list__cards:where(:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
 </style>

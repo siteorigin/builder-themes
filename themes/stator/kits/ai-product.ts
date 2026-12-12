@@ -19,6 +19,7 @@ const USE_CASES = '@collection:use-cases';
 const EXAMPLES = '@collection:examples';
 const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} turns a short brief into a structured first draft that you review, edit and make your own.';
+const onStage = { variant: { tone: 'stage' } };
 const muted = { variant: { tone: 'muted' } };
 const stage = { variant: { tone: 'default' } };
 
@@ -66,7 +67,7 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
   {
     id: 'ai-product',
     name: 'AI product',
-    description: 'For an AI tool or assistant: leads with a product screenshot and a free trial, then use cases, how it works step by step, hand-written examples labelled as static, its limits, two-plan pricing, FAQs and a contact form.',
+    description: 'For an AI tool or assistant: a bold white and highlighter yellow site that opens on a brief and the draft it became, then use cases, how it works step by step, hand-written examples labelled as static, its limits, two-plan pricing, FAQs and a contact form.',
     siteTypes: ['product', 'business'],
     tags: ['ai', 'ai tool', 'assistant', 'writing', 'drafting', 'saas', 'free trial', 'startup', 'pricing'],
     siteDescription: DESCRIPTION,
@@ -76,10 +77,10 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
         b.place('hero.split', {
           eyebrow: 'Drafting for work documents',
           heading: 'From a short brief to a first draft',
-          lead: 'Write a short brief. Get a structured draft and a checklist of what to confirm before you send it.',
+          lead: 'See what the draft added. Keep it or take it out before you send.',
           primaryLabel: 'Start free trial',
           primaryLink: TRIAL,
-          secondaryLabel: 'Read the example',
+          secondaryLabel: 'Review the example',
           secondaryLink: { ...pageLink('home'), anchor: 'example' },
           image: sampleImage('draftwise-hero')
         }),
@@ -108,28 +109,28 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
           output: paragraphs(...draftParagraphs(DOCS.followup)),
           moreLabel: 'See more examples',
           moreLink: pageLink('examples'),
-          note: 'The review checklist flags one line the brief did not ask for: “reply to this email by Wednesday”. You keep it or take it out.'
+          note: 'The review checklist flags one line the brief did not ask for: “Please reply by Wednesday.” You keep it or take it out.'
         }, { anchor: 'example' }),
         // The limits, then the note that closes them, a block's gap apart (not the section's 16px between lines of text).
         inSection(b, [
           b.place('block.facts', { heading: 'Limits to know about', items: LIMITS }, { variant: { layout: 'grid' } }),
           b.place('block.callout', { icon: 'shield-check', heading: 'A draft can be wrong', text: 'Check every fact, name and date, and make sure it says what you mean, before you send it.', actionLabel: '', actionLink: NO_LINK }, { overrides: { root: { base: { marginBlockStart: tok('space.xl') }, phone: { marginBlockEnd: tok('space.lg') } } } })
         ], 'default', 'default', { join: true }),
-        b.place('pricing.plans', { eyebrow: 'Pricing', heading: 'Try every feature free for 7 days', lead: 'Both plans start with the same trial; you choose one when it ends. Sample prices: replace them with your own.', plans: PLANS, linkLabel: 'Pricing and plan questions', link: pageLink('pricing') }, muted),
+        b.place('pricing.plans', { eyebrow: 'Pricing', heading: 'Try every feature free for 7 days', lead: 'Both plans start with the same trial; you choose one when it ends. Prices are samples.', plans: PLANS, linkLabel: 'Pricing and plan questions', link: pageLink('pricing') }, muted),
         b.place('faq.list', {
           eyebrow: 'Questions',
           heading: 'Before you try it',
           lead: 'Short answers. The FAQs page has the rest.',
           items: [
             { question: 'Can a draft contain mistakes?', answer: paragraphs('Yes. Check every fact, name and date before you use a draft. The review checklist lists what to confirm.') },
-            { question: 'What happens to my brief?', answer: paragraphs('Briefs are kept for 30 days, then deleted. Drafts stay in your account until you delete them, and only people you share them with can see them. These are sample terms: replace them with your own.') },
+            { question: 'What happens to my brief?', answer: paragraphs('Briefs are kept for 30 days, then deleted. Drafts stay in your account until you delete them, and only people you share them with can see them. These are sample terms.') },
             { question: 'Can I use my own templates?', answer: paragraphs('Yes. Add a template with the sections and tone you use, and drafts will follow it.') }
           ]
         }),
         b.place('cta.banner', { eyebrow: '', heading: 'Try it on a document you need this week', lead: 'The free trial includes every feature. You choose a plan when it ends.', primaryLabel: 'Start free trial', primaryLink: TRIAL, secondaryLabel: 'Read the examples', secondaryLink: pageLink('examples') }, stage)
       ]),
       kitPage({ key: 'use-cases', title: 'Use cases', route: '/use-cases/', description: 'The documents {siteName} helps with, and what each draft includes.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Use cases', heading: 'The documents it helps with', lead: 'Each use case has a template, and a short page on what a draft includes and what you still check.' }),
+        b.place('intro.page', { eyebrow: 'Use cases', heading: 'The documents it helps with', lead: 'Each use case has a template, and a short page on what a draft includes and what you still check.' }, onStage),
         b.place('blog.posts', { collection: USE_CASES, heading: '', eyebrow: '', count: 8, columns: '3', showDate: false, showAuthor: false, showReadMore: true, readMoreLabel: 'What the draft includes' }, { variant: { layout: 'grid' } }),
         b.place('content.media', {
           eyebrow: 'Templates',
@@ -145,7 +146,7 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Do you write something else?', lead: 'Tell us what you write and we will say honestly whether it fits.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, stage)
       ]),
       kitPage({ key: 'how-it-works', title: 'How it works', route: '/how-it-works/', description: 'How a draft is made in {siteName}, and what stays with you.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'How it works', heading: 'Brief, draft, review', lead: 'Three steps. The last one is yours.' }),
+        b.place('intro.page', { eyebrow: 'How it works', heading: 'Brief, draft, review', lead: 'Three steps. The last one is yours.' }, onStage),
         b.place('content.steps-media', {
           eyebrow: '',
           heading: 'What each step looks like',
@@ -172,7 +173,7 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'See it on your own brief', lead: 'Or read the whole example first: the brief, the draft and what the checklist said.', primaryLabel: 'Start free trial', primaryLink: TRIAL, secondaryLabel: 'Read the examples', secondaryLink: pageLink('examples') }, stage)
       ]),
       kitPage({ key: 'examples', title: 'Examples', route: '/examples/', description: 'Static examples of briefs and the drafts written from them, written by hand.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Examples', heading: 'Briefs and the drafts they led to', lead: 'Every example here is written by hand to show a format. They are not live results.' }),
+        b.place('intro.page', { eyebrow: 'Examples', heading: 'Briefs and the drafts they led to', lead: 'Every example here is written by hand to show a format. They are not live results.' }, onStage),
         b.place('blog.posts', { collection: EXAMPLES, heading: '', eyebrow: '', count: 8, showDate: false, showAuthor: false, showReadMore: true, readMoreLabel: 'Read the example' }, { variant: { layout: 'image-left' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Write your own brief', lead: 'Your trial starts with your own documents, not ours.', primaryLabel: 'Start free trial', primaryLink: TRIAL, secondaryLabel: '' }, stage)
       ]),
@@ -182,7 +183,7 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
           eyebrow: 'Pricing',
           heading: 'Try it free, then choose a plan',
           headingLevel: 'h1',
-          lead: 'Both plans start with the same 7-day trial, with every feature. You choose a plan when it ends. Sample prices: replace them with your own.',
+          lead: 'Both plans start with the same 7-day trial, with every feature. You choose a plan when it ends. Prices are samples.',
           plans: PLANS
         }),
         b.place('faq.list', { lead: '', eyebrow: '', heading: 'Questions about pricing', items: [
@@ -191,24 +192,24 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
         ] }, muted)
       ]),
       kitPage({ key: 'faq', title: 'FAQs', route: '/faq/', description: 'Answers about {siteName}: accuracy, privacy, plans and support.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'FAQs', heading: 'Questions, answered plainly', lead: 'About what a draft is, what happens to your brief and how the trial works.' }),
+        b.place('intro.page', { eyebrow: 'FAQs', heading: 'What happens to your brief, and other questions', lead: 'About what a draft is, what happens to your brief and how the trial works.' }, onStage),
         b.place('faq.list', { lead: '',
           eyebrow: '',
           heading: '',
           items: [
             { question: 'What is a draft?', answer: paragraphs('A first version of a document, written from your brief. It is meant to be reviewed and edited by you.') },
             { question: 'Can a draft contain mistakes?', answer: paragraphs('Yes. Check every fact, name and date before you use a draft. The review checklist reminds you what to confirm.') },
-            { question: 'What happens to my brief?', answer: paragraphs('Briefs are kept for 30 days, then deleted. Drafts stay in your account until you delete them, and only people you share them with can see them. These are sample terms: replace them with your own.') },
+            { question: 'What happens to my brief?', answer: paragraphs('Briefs are kept for 30 days, then deleted. Drafts stay in your account until you delete them, and only people you share them with can see them. These are sample terms.') },
             { question: 'How does the free trial work?', answer: paragraphs('You get every feature for 7 days, and we ask for no payment details to start. At the end you choose a plan; your documents stay available to export either way.') },
             { question: 'Can I use my own templates?', answer: paragraphs('Yes. Add a template with the headings and tone you use, and drafts will follow it.') },
             { question: 'How do I reach a person?', answer: linked('Write to us from the ', { text: 'contact page', link: pageLink('contact') }, ' and tell us what you are trying to write.') }
           ],
           structuredData: true
         }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Still have a question?', lead: 'Write to us and a person will reply.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, muted)
+        b.place('cta.banner', { eyebrow: '', heading: 'Ask about a document', lead: 'Tell us what you write, and we will say whether it suits.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, muted)
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Talk to a person', lead: 'Questions about plans, privacy or whether it suits what you write.' }),
+        b.place('intro.page', { eyebrow: 'Contact', heading: 'Ask before you start', lead: 'Questions about plans, privacy or whether it suits what you write.' }, onStage),
         b.place('contact.details', { eyebrow: '', heading: 'Ways to reach us', items: [
           { icon: 'mail', label: 'General questions', value: 'hello@draftwise.example', link: { type: 'email', target: 'hello@draftwise.example' } },
           { icon: 'life-buoy', label: 'Support', value: 'support@draftwise.example', link: { type: 'email', target: 'support@draftwise.example' } }

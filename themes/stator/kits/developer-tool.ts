@@ -24,6 +24,7 @@ const GUIDES = '@collection:guides';
 const RELEASES = '@collection:releases';
 const NO_LINK = { type: 'none', target: '' };
 const DESCRIPTION = '{siteName} is a command line tool that shows which git branches are ahead, behind or safe to delete, and deletes the merged ones you have not protected.';
+const onStage = { variant: { tone: 'stage' } };
 const muted = { variant: { tone: 'muted' } };
 const stage = { variant: { tone: 'default' } };
 
@@ -53,7 +54,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
   {
     id: 'developer-tool',
     name: 'Developer tool',
-    description: 'For a command line tool, library or open-source project: leads with a copyable install command beside its terminal output, then features with their output as selectable text, a getting started guide, documentation guides, a changelog, a community page and contact.',
+    description: 'For a command line tool, library or open-source project: a near-black and mint site in a monospaced face that opens on a copyable install command and its output set large, then features with selectable output, a getting started guide, documentation, a changelog, a community page and contact.',
     siteTypes: ['product', 'community', 'other'],
     tags: ['developer tool', 'cli', 'open source', 'library', 'documentation', 'changelog', 'terminal', 'npm', 'git'],
     siteDescription: DESCRIPTION,
@@ -67,7 +68,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
           commands: COMMANDS,
           copyLabel: 'Copy',
           copiedLabel: 'Copied',
-          note: `Example commands for a sample tool: replace them with your own. Needs git ${REQUIRES.git} on ${REQUIRES.systems}.`,
+          note: `Sample commands. Needs git ${REQUIRES.git} on ${REQUIRES.systems}.`,
           primaryLabel: 'Get started',
           primaryLink: pageLink('getting-started'),
           secondaryLabel: 'Read the docs',
@@ -132,7 +133,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
         }, muted)
       ]),
       kitPage({ key: 'features', title: 'Features', route: '/features/', description: 'What {siteName} does: status, graph, tidy and config.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Features', heading: 'Four commands', lead: 'Each prints plain text you can read, pipe or check in a script. The output here is a sample.' }),
+        b.place('intro.page', { eyebrow: 'Features', heading: 'Four commands', lead: 'Each prints plain text you can read, pipe or check in a script. The output here is a sample.' }, onStage),
         b.place('features.alternating', {
           eyebrow: '',
           heading: '',
@@ -147,7 +148,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Try it on a repository', lead: 'Install it and run status. Nothing changes until you tidy.', primaryLabel: 'Get started', primaryLink: pageLink('getting-started'), secondaryLabel: '' }, { ...stage, overrides: { root: { base: { paddingBlockStart: tok('space.2xs') } } } })
       ]),
       kitPage({ key: 'getting-started', title: 'Getting started', route: '/getting-started/', description: 'Install {siteName} and run your first command.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Getting started', heading: 'From install to your first tidy', lead: 'Three steps. You need git and a repository. The commands and output on this page are examples.' }),
+        b.place('intro.page', { eyebrow: 'Getting started', heading: 'From install to your first tidy', lead: 'Three steps. You need git and a repository. The commands and output on this page are examples.' }, onStage),
         b.place('layout.section', {}, { variant: { tone: 'default', width: 'reading', spacing: 'compact' }, slots: { content: [
           b.place('block.facts', { heading: 'Before you start', headingLevel: 'h2', items: [
             { label: 'git', value: REQUIRES.git, link: NO_LINK },
@@ -169,16 +170,16 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Next: the guides', lead: 'Protect branches, read the status table and run it in CI.', primaryLabel: 'Documentation', primaryLink: pageLink('docs'), secondaryLabel: '' }, stage)
       ]),
       kitPage({ key: 'docs', title: 'Documentation', route: '/docs/', description: 'Guides for {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Documentation', heading: 'Guides', lead: 'Protect branches, read the status table, and run it in continuous integration.' }),
+        b.place('intro.page', { eyebrow: 'Documentation', heading: 'Guides', lead: 'Protect branches, read the status table, and run it in continuous integration.' }, onStage),
         b.place('blog.posts', { collection: GUIDES, heading: '', eyebrow: '', count: 12, showDate: false, showAuthor: false, readMoreLabel: 'Read the guide' }, { variant: { layout: 'text' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } } } }),
         inSection(b, [b.place('code.block', { title: 'Example: every command’s options', language: 'bash', code: 'branchkit --help', showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: 'Each command lists its own, as in branchkit tidy --help. These are example commands for a sample tool.' })], 'muted', 'reading')
       ]),
       kitPage({ key: 'changelog', title: 'Changelog', route: '/changelog/', description: 'Release notes for {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Changelog', heading: 'What changed, and when', lead: 'Every release, newest first.' }),
+        b.place('intro.page', { eyebrow: 'Changelog', heading: 'What changed, and when', lead: 'Every release, newest first.' }, onStage),
         b.place('blog.posts', { collection: RELEASES, heading: '', count: 20, showAuthor: false, readMoreLabel: 'Read the notes' }, { variant: { layout: 'text' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } } } })
       ]),
       kitPage({ key: 'community', title: 'Community', route: '/community/', description: 'Where to ask questions and contribute to {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Community', heading: 'Ask, report, contribute', lead: 'Where to go depends on what you need.' }),
+        b.place('intro.page', { eyebrow: 'Community', heading: 'Ask, report, contribute', lead: 'Where to go depends on what you need.' }, onStage),
         b.place('content.pages', {
           eyebrow: '',
           heading: '',
@@ -192,7 +193,7 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
         inSection(b, [b.place('block.callout', { icon: 'users', heading: 'Be kind', headingLevel: 'h2', text: 'Assume good intent, stay on the subject and be patient with people who are new to git. The code of conduct applies everywhere the project talks.', actionLabel: 'Read the code of conduct', actionLink: { type: 'url', target: 'https://example.com/branchkit/code-of-conduct' } }, muted)], 'default')
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact the makers of {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Write to the maintainers', lead: 'For anything that does not belong in public.' }),
+        b.place('intro.page', { eyebrow: 'Contact', heading: 'Write to the maintainers', lead: 'For anything that does not belong in public.' }, onStage),
         b.place('contact.details', { eyebrow: '', heading: 'Ways to reach us', items: [
           { icon: 'mail', label: 'Maintainers', value: 'maintainers@branchkit.example', link: { type: 'email', target: 'maintainers@branchkit.example' } },
           { icon: 'shield-check', label: 'Security reports', value: 'security@branchkit.example', link: { type: 'email', target: 'security@branchkit.example' } }

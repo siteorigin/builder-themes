@@ -182,7 +182,7 @@ const VARIATIONS: StyleVariation[] = [
       'color.on-stage': '#141414',
       'color.stage-action': '#141414',
       'color.on-stage-action': '#ffffff',
-      'color.stage-line': '#f3c714',
+      'color.stage-line': '#ffd836',
       'color.stage-soft': '#fff0ab',
       'color.stage-soft-line': '#fbe48a',
       'color.frame-edge': '#141414',

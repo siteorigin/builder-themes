@@ -35,12 +35,12 @@ export const DRAFTWISE_DOCS = {
     draft: [
       { part: 'What was decided', p: 'Thanks for Tuesday. The launch moves to 14 March, and the copy review is now on Thursday.' },
       { part: 'Who owns what', p: 'Sam owns the pricing page from here.' },
-      { part: 'What to do next', p: 'If a date does not work for you, reply to this email by Wednesday.' }
+      { part: 'What to do next', p: 'Please reply by Wednesday.' }
     ],
     checks: [
       { state: 'ok', label: 'Dates', detail: '14 March and Thursday match the brief' },
       { state: 'ok', label: 'Names', detail: 'Sam, as in the brief' },
-      { state: 'added', label: 'Not in your brief', detail: '“reply to this email by Wednesday”' }
+      { state: 'added', label: 'Not in your brief', detail: '“Please reply by Wednesday.”' }
     ]
   },
   update: {

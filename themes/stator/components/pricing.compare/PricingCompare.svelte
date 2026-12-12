@@ -169,7 +169,7 @@
 		--compare-frame: var(--so-color-surface);
 		--compare-line: var(--so-color-border);
 		--compare-soft: color-mix(in srgb, var(--so-color-surface-alt) 55%, var(--so-color-surface));
-		--compare-on: color-mix(in srgb, var(--so-color-text) 4%, var(--so-color-surface));
+		--compare-on: color-mix(in srgb, var(--so-color-stage-soft, var(--so-color-surface-alt)) 60%, var(--so-color-surface));
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
@@ -178,7 +178,7 @@
 		--compare-frame: var(--so-color-surface);
 		--compare-line: color-mix(in srgb, var(--so-color-border) 100%, var(--so-color-text) 8%);
 		--compare-soft: color-mix(in srgb, var(--so-color-surface-alt) 55%, var(--so-color-surface));
-		--compare-on: color-mix(in srgb, var(--so-color-text) 4%, var(--so-color-surface));
+		--compare-on: color-mix(in srgb, var(--so-color-stage-soft, var(--so-color-surface-alt)) 60%, var(--so-color-surface));
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
@@ -493,5 +493,21 @@
 	}
 	@media print {
 		.compare__head { position: static; }
+	}
+	/* Nor do three on a small phone: the same treatment. */
+	@media (max-width: 479.98px) {
+		.compare__flag {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+		:where(.compare__plan--on) .compare__plan-name {
+			text-decoration: underline;
+			text-decoration-thickness: 2px;
+			text-underline-offset: 0.3em;
+		}
 	}
 </style>

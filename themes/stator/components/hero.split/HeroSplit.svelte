@@ -187,6 +187,11 @@
 		);
 		color: var(--so-color-on-stage, var(--so-color-on-brand));
 	}
+	@media (max-width: 479.98px) {
+		.hero__figure {
+			padding-block: var(--so-space-lg);
+		}
+	}
 	/* The product: ruled, lifted and whole, at its own proportions until it outgrows the stage, then cropped from its
 	   top-left corner. */
 	:where(.hero__figure) :global(.hero__media) {
@@ -279,16 +284,28 @@
 
 	/* Phone: stacked, the frame held to the gutters, the actions at the full width. */
 	@media (max-width: 767px) {
-		.hero__actions {
-			flex-direction: column;
-			align-items: stretch;
-		}
-		/* The theme sizes a button to its label; here a button is the row's width. */
+		/* Two buttons share a row where their words fit, else each takes one. */
 		:where(.hero__actions) :global(.hero__action) {
-			width: 100%;
+			flex: 1 0 auto;
+			padding-inline: var(--so-space-sm);
 		}
 		.hero__content {
 			align-items: stretch;
+		}
+	}
+	/* Phones: the copy sits close, so the product is on the first screen. */
+	@media (max-width: 479.98px) {
+		.hero {
+			padding-block-start: var(--so-space-xl);
+		}
+		.hero__container {
+			gap: var(--so-space-lg);
+		}
+		.hero__heading {
+			margin-block-end: var(--so-space-2xs);
+		}
+		.hero__lead {
+			margin-block-end: var(--so-space-sm);
 		}
 	}
 </style>
