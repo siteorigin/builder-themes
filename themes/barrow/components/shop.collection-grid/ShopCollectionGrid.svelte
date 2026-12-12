@@ -2,6 +2,8 @@
 	/**
 	 * Collection grid: Barrow's category directory. The collections chosen, or the store’s own list, as a ruled index of
 	 * routes into the shop: a small picture, the collection’s name and what the merchant says is in it, each one link.
+	 * As a Store board, the categories are the shop's own signs: each name at headline size across the page, what is in
+	 * it beside it and its picture at the line's end.
 	 * As Category links, it is the row of categories under a collection's title: each name a link, the collection the
 	 * page shows marked as the current page, so a shopper moves to the next category without the menu.
 	 */
@@ -39,7 +41,8 @@
 	// When any route says what is in it, every name starts level with the top of its picture, so names in a row line up.
 	const described = $derived(collections_.some((item) => typeof item.description === 'string' && item.description.trim()));
 	// When some routes have a picture, one without keeps their measure with a quiet square holding its initial.
-	const pictured = $derived(collections_.some((item) => picture(item.image, '64px')));
+	const pictureSizes = $derived(variant_layout === 'board' ? '(min-width: 1024px) 104px, 80px' : '64px');
+	const pictured = $derived(collections_.some((item) => picture(item.image, pictureSizes)));
 	// The collection this page shows: the storefront's /collections/[handle] template names it in its parameters, a
 	// collection's own page in its address. A product's handle (/products/[handle]) names no collection.
 	const here = $derived(/\/collections\/\[handle\]/.test(page.route?.id ?? '') ? page.params?.handle : /\/collections\/([^/[\]]+)\/?$/.exec(page.route?.id ?? '')?.[1]);
@@ -71,7 +74,7 @@
 			<nav aria-labelledby={has(heading) ? `${uid}-heading` : undefined} aria-label={has(heading) ? undefined : has(navLabel) ? navLabel : 'Shop categories'}>
 				<ul role="list" class={['collection-grid__grid', `collection-grid__grid--columns-${columns}`, described && 'collection-grid__grid--described', so_o?.grid]}>
 					{#each collections_ as item, i (item.id)}
-						{@const image = picture(item.image, '64px')}
+						{@const image = picture(item.image, pictureSizes)}
 						{@const about = typeof item.description === 'string' ? item.description.trim() : ''}
 						<li class={['collection-grid__card', !image && !pictured && 'collection-grid__card--plain', so_o?.card]}>
 							{#if image}<img class={['collection-grid__image', so_o?.cardImage]} {...image} alt="" loading="lazy" decoding="async" />{:else if pictured}<span class={['collection-grid__image', 'collection-grid__initial', so_o?.cardImage]} aria-hidden="true">{Array.from(item.title.trim())[0]?.toUpperCase()}</span>{/if}
@@ -395,6 +398,77 @@
 		:where(.collection-grid__grid--columns-3) .collection-grid__card:where(:nth-child(n + 4)),
 		:where(.collection-grid__grid--columns-4) .collection-grid__card:where(:nth-child(n + 5)) {
 			border-block-start: 1px solid var(--collection-grid-rule);
+		}
+	}
+
+	/* The store board: one category to a line, its name at headline size, what is in it in a column of its own and its
+	   picture, a product's 4:5, at the end. The only rules on the page's width, so it reads as the shop's directory. */
+	.collection-grid:where(.collection-grid--layout-board) {
+		padding-block: var(--so-space-2xl) var(--so-space-section);
+	}
+	.collection-grid__grid:where(.collection-grid--layout-board *) {
+		grid-template-columns: minmax(0, 1fr);
+		--collection-grid-rule: currentColor;
+		border-block-end: 0;
+	}
+	.collection-grid__card:where(.collection-grid--layout-board *) {
+		flex-direction: row-reverse;
+		align-items: center;
+		gap: var(--so-space-lg);
+		padding-block: var(--so-space-md);
+		border-block-start: 0;
+		border-block-end: 1px solid var(--so-color-border);
+	}
+	.collection-grid__image:where(.collection-grid--layout-board *) {
+		width: 80px;
+		height: auto;
+		aspect-ratio: 4 / 5;
+		border-radius: var(--so-radius-picture, 0px);
+		background: var(--so-color-picture-mat, var(--so-color-surface-alt));
+	}
+	.collection-grid__text:where(.collection-grid--layout-board *) {
+		min-height: 0;
+		justify-content: center;
+		gap: var(--so-space-xs);
+	}
+	.collection-grid__title:where(.collection-grid--layout-board *) {
+		display: block;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
+	.collection-grid__arrow:where(.collection-grid--layout-board *) {
+		display: none;
+	}
+	.collection-grid__about:where(.collection-grid--layout-board *) {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	@media (min-width: 1024px) {
+		.collection-grid__text:where(.collection-grid--layout-board *) {
+			display: grid;
+			grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+			align-items: center;
+			gap: var(--so-space-2xl);
+		}
+		.collection-grid__image:where(.collection-grid--layout-board *) {
+			width: 104px;
+		}
+	}
+	@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+		.collection-grid__name:where(.collection-grid--layout-board *) {
+			display: inline-block;
+			transition: translate 220ms cubic-bezier(0.16, 1, 0.3, 1);
+		}
+		.collection-grid__name:where(.collection-grid--layout-board .collection-grid__card:hover *) {
+			translate: 12px 0;
+			text-decoration: none;
+		}
+		.collection-grid__name:where(.collection-grid--layout-board .collection-grid__card:hover *):where(:dir(rtl)) {
+			translate: -12px 0;
 		}
 	}
 

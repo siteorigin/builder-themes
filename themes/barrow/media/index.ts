@@ -14,7 +14,7 @@ const LICENSE = 'CC0-1.0';
 const photo = (id: string, file: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${file}`, import.meta.url)), name, alt, license: LICENSE });
 
 export const BARROW_MEDIA: PackMediaSource[] = [
-  photo("alder-hero", "alder-hero.jpg", "Alder hero", "A folded olive field overshirt on oat and olive knitwear, stacked on a pale oak bench by a window"),
+  photo("alder-hero", "alder-hero.jpg", "Overshirt on figure", "An olive cotton-twill field overshirt worn open over an oat merino crew neck, against a charcoal wall"),
   photo("alder-story", "alder-story.jpg", "Alder studio table", "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"),
   photo("alder-fabric", "alder-fabric.jpg", "Alder fabrics", "Close view of olive herringbone cotton twill beside oat merino knit"),
   photo("alder-overshirt", "alder-overshirt.jpg", "Field overshirt", "An olive cotton-twill field overshirt with four flap pockets, laid flat"),
@@ -26,7 +26,8 @@ export const BARROW_MEDIA: PackMediaSource[] = [
   photo("alder-belt", "alder-belt.jpg", "Leather belt", "A brown leather belt coiled beside its plain brushed-metal buckle"),
   photo("alder-chino", "alder-chino.jpg", "Straight chino", "Sand cotton straight-leg chino trousers, neatly folded on a neutral ground"),
   photo("alder-shirt", "alder-shirt.jpg", "Linen shirt", "A pale blue-grey linen button-up shirt, laid flat on a neutral ground"),
-  photo("form-hero", "form-hero.jpg", "Living room corner", "A living room corner with the wide, low oak coffee table, a linen sofa, a stoneware vase and the oak floor lamp with a linen shade"),
+  photo("form-hero", "form-hero.jpg", "Oak stool and vase", "A turned oak stool with a tall speckled stoneware vase on it, in front of a burnt-orange panel on a pale wall"),
+  photo("form-room", "form-room.jpg", "Living room corner", "A living room corner with the wide, low oak coffee table, a linen sofa, a stoneware vase and the oak floor lamp with a linen shade"),
   photo("form-story", "form-story.jpg", "Workbench", "A woodworking bench with oak boards, a hand plane and curled wood shavings in soft light"),
   photo("form-material", "form-material.jpg", "Materials", "Oak grain, a speckled stoneware tile and a linen weave swatch arranged together on a pale surface"),
   photo("form-lamp", "form-lamp.jpg", "Oak floor lamp", "A tall slim oak floor lamp with a natural linen shade on a neutral backdrop"),
@@ -39,7 +40,7 @@ export const BARROW_MEDIA: PackMediaSource[] = [
   photo("form-cushion", "form-cushion.jpg", "Linen cushion", "A square sage green linen cushion showing its woven texture"),
   photo("form-mirror", "form-mirror.jpg", "Round oak mirror", "A round mirror with a slim oak frame leaning against a white wall"),
   photo("form-tray", "form-tray.jpg", "Oak tray", "A rectangular oak serving tray with two brass bar handles on a grey stone surface"),
-  photo("kindred-hero", "kindred-hero.jpg", "Shelf of skincare containers", "An amber dropper bottle, a cream jar and a pale green pump bottle on a travertine shelf beside a dried sage stem"),
+  photo("kindred-hero", "kindred-hero.jpg", "Three containers on glass", "An amber serum bottle, a cream jar and a clear toner bottle on a wet glass shelf against a pale blue wall"),
   photo("kindred-story", "kindred-story.jpg", "Workroom bench", "A bench by a window with glass jars of dried herbs, a steel scale and wooden spoons"),
   photo("kindred-texture", "kindred-texture.jpg", "Cream and gel swatches", "A cream swatch and a clear gel swatch smeared side by side on a clay tile"),
   photo("kindred-cleanser", "kindred-cleanser.jpg", "Gel cleanser", "A pale green frosted glass pump bottle with a blank label on a warm backdrop"),
@@ -50,7 +51,7 @@ export const BARROW_MEDIA: PackMediaSource[] = [
   photo("kindred-balm", "kindred-balm.jpg", "Hand balm", "A squat brushed aluminium tin of hand balm with a plain lid"),
   photo("kindred-mask", "kindred-mask.jpg", "Clay mask", "An open terracotta-toned jar of clay mask with a blank paper label"),
   photo("kindred-lip", "kindred-lip.jpg", "Lip balm", "A plain matte cream lip balm tube lying on its side"),
-  photo("ember-hero", "ember-hero.jpg", "Pour-over brew", "A ceramic dripper brewing coffee into a glass server beside a kraft coffee bag"),
+  photo("ember-hero", "ember-hero.jpg", "Pour-over in the dark", "Coffee dripping from a fluted ceramic dripper into a glass server, with an orange coffee bag behind it in the dark"),
   photo("ember-story", "ember-story.jpg", "Roastery bench", "Jute sacks of green coffee, a steel scoop and a small roaster on a wooden bench"),
   photo("ember-farm", "ember-farm.jpg", "Coffee terraces", "Terraced coffee plants on misty green hills around a small farm building"),
   photo("ember-ridge", "ember-ridge.jpg", "Kraft coffee bag", "An upright kraft paper coffee bag with a blank label and spilled roasted beans"),

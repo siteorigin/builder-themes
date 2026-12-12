@@ -31,6 +31,7 @@ import {
   productRoute,
   searchKitPage,
   signupBand,
+  shelf,
   shopFooter,
   shopHeader,
   table
@@ -47,9 +48,9 @@ export const KINDRED_FORM_SHOP = {
   ],
   products: [
     { handle: 'gel-cleanser', title: 'Gel cleanser', vendor: 'Kindred Form', price: '24.00', description: 'A light gel cleanser that rinses clean and leaves skin comfortable.\n\nUse morning and evening on damp skin, then rinse with water.', images: [img('kindred-cleanser', 'A pump bottle of gel cleanser in pale green frosted glass')], options: [{ name: 'Size', values: ['100 ml', '200 ml'] }] },
-    { handle: 'balancing-toner', title: 'Balancing toner', vendor: 'Kindred Form', price: '22.00', description: 'A water-based toner to use after cleansing, applied with clean hands or a cotton pad.', images: [img('kindred-toner', 'A clear glass bottle with a simple cap')], options: [{ name: 'Size', values: ['100 ml', '200 ml'] }] },
     { handle: 'daily-serum', title: 'Daily serum', vendor: 'Kindred Form', price: '38.00', description: 'A light daily serum in an amber glass dropper bottle.\n\nApply a few drops to clean skin before moisturiser.', images: [img('kindred-serum', 'An amber glass dropper bottle with a blank label')], options: [{ name: 'Size', values: ['15 ml', '30 ml'] }] },
     { handle: 'daily-moisturiser', title: 'Daily moisturiser', vendor: 'Kindred Form', price: '34.00', description: 'A soft, unscented cream in a ceramic-look jar, for morning and night.', images: [img('kindred-moisturiser', 'A wide cream jar with a matte off-white finish')], options: [{ name: 'Size', values: ['50 ml', '100 ml'] }] },
+    { handle: 'balancing-toner', title: 'Balancing toner', vendor: 'Kindred Form', price: '22.00', description: 'A water-based toner to use after cleansing, applied with clean hands or a cotton pad.', images: [img('kindred-toner', 'A clear glass bottle with a simple cap')], options: [{ name: 'Size', values: ['100 ml', '200 ml'] }] },
     { handle: 'clay-mask', title: 'Clay mask', vendor: 'Kindred Form', price: '28.00', description: 'A clay mask for once a week. Leave on for ten minutes and rinse.', images: [img('kindred-mask', 'A short terracotta-toned jar of clay mask')], options: [{ name: 'Size', values: ['75 ml'] }] },
     { handle: 'body-oil', title: 'Body oil', vendor: 'Kindred Form', price: '32.00', description: 'A light body oil in an amber glass bottle with a pump.', images: [img('kindred-oil', 'A body oil in an amber glass bottle with a pump')], options: [{ name: 'Size', values: ['100 ml'] }] },
     { handle: 'hand-balm', title: 'Hand balm', vendor: 'Kindred Form', price: '18.00', description: 'A rich balm in a pocket-size aluminium tin.', images: [img('kindred-balm', 'A squat aluminium tin of hand balm')], options: [{ name: 'Size', values: ['50 ml'] }] },
@@ -65,22 +66,21 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
     siteTypes: ['shop', 'business'],
     tags: ['skincare', 'beauty', 'cosmetics', 'body care', 'ingredients', 'routine', 'online store', 'ecommerce', 'shopify'],
     siteDescription: '{siteName}: simple skin and body care, with every ingredient listed.',
-    variation: 'neutral',
+    variation: 'fresh-goods',
     shopSamples: KINDRED_FORM_SHOP,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Simple skin and body care, from {siteName}.' }, (b) => [
+        // The containers close up, and the three-step routine itself on a counter under the copy.
         b.place('hero.split', {
-          eyebrow: 'Skin and body care',
-          heading: 'A short routine, with every ingredient listed',
-          lead: 'A gel cleanser, a daily serum and a moisturiser, made simply and described plainly.',
+          eyebrow: '',
+          heading: 'Skin care in three plain steps',
+          lead: 'A gel cleanser, a daily serum and a moisturiser, with every ingredient listed and what each one is for.',
           primaryLabel: 'Shop skin care',
           primaryLink: SHOP_LINK,
           secondaryLabel: '',
           secondaryLink: NO_LINK,
-          image: sampleImage('kindred-hero', 'The gel cleanser in a pale green pump bottle, the serum in an amber dropper bottle and the moisturiser in a cream jar, on a travertine shelf')
-        }, { variant: { tone: 'muted' }, overrides: { container: { base: { 'var:copyShare': 6 } }, figure: { phone: { aspectRatio: '4/3' } }, media: { base: { objectPosition: '62% 55%' }, tablet: { objectPosition: '62% 22%' } } } }),
-        b.place('shop.collection-grid', { heading: 'Shop by step', lead: '' }),
-        b.place('shop.product-grid', { heading: 'In the shop now', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, pageSize: 4, fullRows: true, showBadge: true }),
+          image: sampleImage('kindred-hero', 'An amber serum bottle, a cream jar and a clear toner bottle on a wet glass shelf against a pale blue wall')
+        }, { variant: { tone: 'muted', height: 'screen' }, overrides: { container: { base: { 'var:copyShare': 6 } }, media: { base: { objectPosition: '50% 70%' } } }, slots: { products: [shelf(b, 3, 3, { tone: 'plain' })] } }),
         // The routine is the way through the shop: each step leads to what it uses, and the serum's page shows the full
         // ingredient list and both sizes beside the price.
         b.place('content.steps', {
@@ -94,7 +94,8 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           ],
           actionLabel: 'The full routine guide',
           actionLink: pageLink('routine')
-        }, { variant: { tone: 'muted' } }),
+        }),
+        b.place('shop.product-grid', { heading: 'Everything we make', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, source: 'manual', pageSize: 8, showBadge: true }, { variant: { tone: 'muted' } }),
         b.place('blog.posts', { collection: GUIDES, eyebrow: 'Guides', heading: 'Notes on using it well', lead: 'Reading a label, building a routine and trying something new.', count: 3, showDate: false, showAuthor: false }, { variant: { layout: 'grid' } }),
         signupBand(b, { heading: 'New products, by email', lead: 'A short email when something new is made.' })
       ]),
@@ -244,16 +245,16 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
     header: (b) =>
       shopHeader(b, [
         { label: 'Shop', link: SHOP_LINK },
-        { label: 'Cleanse and tone', link: collectionRoute('cleanse-and-tone') },
-        { label: 'Treat and moisturise', link: collectionRoute('treat-and-moisturise') },
+        { label: 'Cleanse', link: collectionRoute('cleanse-and-tone') },
+        { label: 'Treat', link: collectionRoute('treat-and-moisturise') },
         { label: 'Body', link: collectionRoute('body-and-lips') },
         { label: 'Ingredients', link: pageLink('ingredients') }
-      ]),
+      ], { navPosition: 'centred' }),
     footer: (b) =>
       shopFooter(b, {
         tagline: 'Simple skin and body care, with every ingredient listed.',
         shop: [
-          { label: 'Shop', link: SHOP_LINK },
+          { label: 'All products', link: SHOP_LINK },
           { label: 'Cleanse and tone', link: collectionRoute('cleanse-and-tone') },
           { label: 'Treat and moisturise', link: collectionRoute('treat-and-moisturise') },
           { label: 'Body and lips', link: collectionRoute('body-and-lips') }

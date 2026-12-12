@@ -1,8 +1,18 @@
 /**
- * The web fonts Barrow ships (see ../builtin-fonts): Inter for everything, and the sans and serif faces Site styles
- * offers a merchant beside it.
+ * The web fonts Barrow ships: Manrope for everything it sets, DM Sans for Warm goods, and the built-in faces Site styles
+ * offers a merchant beside them (../../builder/src/catalogue/builtin-fonts.ts).
  */
 import type { PackFontSource } from '@catalogue/pack';
 import { builtinFont } from '@catalogue/builtin-fonts';
 
-export const BARROW_FONTS: PackFontSource[] = ['Inter', 'DM Sans', 'Plus Jakarta Sans', 'Space Grotesk', 'Fraunces', 'Lora'].map(builtinFont);
+export const MANROPE: PackFontSource = {
+  family: 'Manrope Variable',
+  name: 'Manrope',
+  category: 'sans-serif',
+  stack: "'Manrope Variable', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif",
+  css: '@fontsource-variable/manrope/index.css',
+  noticeFile: '@fontsource-variable/manrope/LICENSE',
+  license: 'OFL-1.1'
+};
+
+export const BARROW_FONTS: PackFontSource[] = [MANROPE, ...['DM Sans', 'Inter', 'Plus Jakarta Sans', 'Space Grotesk', 'Fraunces', 'Lora'].map(builtinFont)];

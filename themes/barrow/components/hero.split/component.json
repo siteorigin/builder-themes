@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "A short campaign band: a heading, supporting copy and one way into the shop beside a picture that runs to the screen's edge, short enough that what follows shares the first screen. The picture side can be swapped.",
+	"description": "The shop front: a heading, supporting copy and one way into the shop with a picture that runs to the screen's edge. The picture sits last or first, carries the copy on its calm side, or sits under the copy beside a wall of products. Add a product grid (Shelf or Price tags) to its Products area to sell from the first screen.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -135,93 +135,6 @@
 		"secondaryLabel",
 		"image"
 	],
-	"outline": {
-		"root": {
-			"kind": "element",
-			"id": "root",
-			"tag": "section",
-			"children": [
-				{
-					"kind": "element",
-					"id": "container",
-					"tag": "div",
-					"children": [
-						{
-							"kind": "element",
-							"id": "content",
-							"tag": "div",
-							"children": [
-								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									}
-								},
-								{
-									"kind": "element",
-									"id": "actions",
-									"tag": "div",
-									"children": [
-										{
-											"kind": "link",
-											"id": "action",
-											"link": {
-												"$prop": "primaryLink"
-											},
-											"label": {
-												"$prop": "primaryLabel"
-											},
-											"appearance": "primary",
-											"when": {
-												"$prop": "primaryLabel"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "secondaryAction",
-											"link": {
-												"$prop": "secondaryLink"
-											},
-											"label": {
-												"$prop": "secondaryLabel"
-											},
-											"appearance": "secondary",
-											"when": {
-												"$prop": "secondaryLabel"
-											}
-										}
-									]
-								}
-							]
-						}
-					]
-				}
-			]
-		}
-	},
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -372,6 +285,15 @@
 			]
 		}
 	},
+	"slots": {
+		"products": {
+			"label": "Products",
+			"description": "Products in the opening itself: a Product grid as a Shelf under the copy or as the wall, or as Price tags on the picture.",
+			"componentIds": [
+				"shop.product-grid"
+			]
+		}
+	},
 	"handles": [
 		{
 			"kind": "split",
@@ -396,7 +318,7 @@
 					"label": "Default"
 				},
 				"muted": {
-					"label": "Soft background"
+					"label": "Campaign panel"
 				},
 				"inverse": {
 					"label": "Dark"
@@ -413,6 +335,28 @@
 				},
 				"media-start": {
 					"label": "Image first on wide screens"
+				},
+				"stage": {
+					"label": "Copy on the picture"
+				},
+				"wall": {
+					"label": "Product wall"
+				}
+			}
+		},
+		"height": {
+			"label": "Height",
+			"prop": "variant_height",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Campaign band"
+				},
+				"screen": {
+					"label": "Fills the first screen"
+				},
+				"story": {
+					"label": "Story, with a smaller heading"
 				}
 			}
 		}
@@ -492,7 +436,7 @@
 								"part": "heading",
 								"rules": {
 									"base": {
-										"textStyle": "text.h1"
+										"textStyle": "text.display"
 									}
 								},
 								"text": {
@@ -517,7 +461,7 @@
 										"color": {
 											"token": "color.on-inverse"
 										},
-										"opacity": 0.78
+										"opacity": 0.84
 									}
 								},
 								"text": {
@@ -526,6 +470,13 @@
 							}
 						],
 						"part": "content"
+					},
+					{
+						"tag": "div",
+						"classes": [
+							"hero__products"
+						],
+						"slot": "products"
 					}
 				]
 			}

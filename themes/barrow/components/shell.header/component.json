@@ -114,6 +114,10 @@
 				{
 					"value": "secondary",
 					"label": "Outlined button"
+				},
+				{
+					"value": "search",
+					"label": "Search box"
 				}
 			],
 			"group": "Action"
@@ -176,6 +180,29 @@
 				{
 					"value": "inverse",
 					"label": "Dark"
+				},
+				{
+					"value": "campaign",
+					"label": "Campaign panel"
+				}
+			]
+		},
+		"navPosition": {
+			"type": "enum",
+			"label": "Arrangement",
+			"default": "start",
+			"options": [
+				{
+					"value": "start",
+					"label": "Links beside the name"
+				},
+				{
+					"value": "end",
+					"label": "Links at the end"
+				},
+				{
+					"value": "centred",
+					"label": "Name in the middle"
 				}
 			]
 		},

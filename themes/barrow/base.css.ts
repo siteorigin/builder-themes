@@ -57,7 +57,7 @@ const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
  */
 const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-default')}), [class*='--height-']:not(${ends('--height-default')}))`;
 const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
-  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
+  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}, [class*='hero--layout-']) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
 
 /**
@@ -487,7 +487,9 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
    neighbour's needs, so a name that wraps never pushes its price below the others. */
 .shop-card.shop-card.shop-card:where(li > .shop-card) { height: 100%; }
 .shop-card__title.shop-card__title.shop-card__title { margin-block-end: auto; }
-.shop-card__image.shop-card__image.shop-card__image { border-radius: var(--so-radius-sm); background: var(--so-color-surface-alt); }
+/* On a shelf that scrolls sideways a price keeps to its own name: the neighbour that wraps may be out of sight. */
+@media (max-width: 1023.98px) { .shop-card__title.shop-card__title.shop-card__title:where(.product-grid--layout-shelf *) { margin-block-end: 0; } }
+.shop-card__image.shop-card__image.shop-card__image { border-radius: var(--so-radius-picture, 0px); background: var(--so-color-picture-mat, var(--so-color-surface-alt)); }
 .shop-card__link.shop-card__link.shop-card__link::after { content: ''; position: absolute; inset: 0; }
 .shop-card__link.shop-card__link.shop-card__link { display: inline-block; margin-block: -0.65em; padding-block: 0.65em; text-decoration: none; }
 @media (hover: hover) { .shop-card__link.shop-card__link.shop-card__link:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; } }
@@ -509,8 +511,8 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
    and the card follows them (column-gap normal takes the grid's gap), its picture one column wide and its name and
    price across the rest, so it reads as found rather than as the start of an empty grid. Without a picture the card
    spans the row as a ruled row. */
-.shop-card.shop-card.shop-card:where(:is(li.product-grid__item, .shop-search__grid > li):only-child > *) { grid-column: 1 / -1; }
-.shop-card.shop-card.shop-card:where(:is(li.product-grid__item, .shop-search__grid > li):only-child > *):has(img.shop-card__image) { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: normal; align-items: center; }
+.shop-card.shop-card.shop-card:where(:is(li.product-grid__item:not(.product-grid--layout-shelf *, .product-grid--layout-tag *), .shop-search__grid > li):only-child > *) { grid-column: 1 / -1; }
+.shop-card.shop-card.shop-card:where(:is(li.product-grid__item:not(.product-grid--layout-shelf *, .product-grid--layout-tag *), .shop-search__grid > li):only-child > *):has(img.shop-card__image) { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: normal; align-items: center; }
 @media (max-width: 767.98px) {
   .shop-card.shop-card.shop-card:where(.product-grid__item--alone-2 > *) { grid-column: 1 / -1; }
   .shop-card.shop-card.shop-card:where(.product-grid__item--alone-2 > *):has(img.shop-card__image) { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; column-gap: normal; align-items: center; }
@@ -534,6 +536,21 @@ const SHOP_SKIN = `:root { --so-shop-gallery-ratio: 4 / 5; }
 .shop-price__was.shop-price__was.shop-price__was { color: var(--so-surface-ink-secondary, var(--so-color-muted)); font-weight: 400; text-decoration: line-through; text-decoration-thickness: 1px; }
 /* On a dark or brand ground the secondary ink is the ground's own, so the former price steps down from the current one. */
 :where(${ends('--tone-inverse')}, ${ends('--tone-brand')}) .shop-price__was.shop-price__was.shop-price__was { color: color-mix(in srgb, currentColor 70%, transparent); }
+/* On a shelf the cards touch: the words are inset from each picture's edge, and the picture keeps square corners. */
+.shop-card.shop-card.shop-card:where(.product-grid--layout-shelf *) { gap: 0; }
+.shop-card__body.shop-card__body.shop-card__body:where(.product-grid--layout-shelf *) { gap: 1px; padding-block: var(--so-space-sm); padding-inline: var(--shop-card-inset, var(--so-space-md)) var(--so-space-xs); }
+.shop-card__image.shop-card__image.shop-card__image:where(.product-grid--layout-shelf *) { border-radius: 0; aspect-ratio: var(--shelf-picture, 4 / 5); }
+.shop-card:has(.shop-card__link:focus-visible):where(.product-grid--layout-shelf *) .shop-card__image { outline-offset: -4px; }
+/* A price tag: the picture small at the start, the name and price beside it; two on a phone stand picture over name. */
+.shop-card.shop-card.shop-card:where(.product-grid--layout-tag *) {
+  flex-direction: row; align-items: center; gap: var(--so-space-md); padding: var(--so-space-xs); padding-inline-end: var(--so-space-xl);
+}
+@media (max-width: 767.98px) {
+  .shop-card.shop-card.shop-card:where(.product-grid--layout-tag li:not(:only-child) > *) { flex-direction: column; align-items: start; padding-inline-end: var(--so-space-xs); }
+}
+.shop-card__frame.shop-card__frame.shop-card__frame:where(.product-grid--layout-tag *) { flex: none; width: 84px; }
+.shop-card__image.shop-card__image.shop-card__image:where(.product-grid--layout-tag *) { border-radius: max(0px, calc(var(--so-radius-md) - 2px)); }
+.shop-price.shop-price.shop-price:where(.product-grid--layout-tag *) { font-size: var(--so-text-h3-size); }
 .shop-card__badge.shop-card__badge.shop-card__badge {
   inset-block-start: var(--so-space-xs); inset-inline-start: var(--so-space-xs); padding: 0.2em 0.55em; border: 1px solid var(--so-color-border);
   border-radius: var(--so-radius-sm); background: var(--so-color-text); color: var(--so-color-background); border-color: var(--so-color-text);

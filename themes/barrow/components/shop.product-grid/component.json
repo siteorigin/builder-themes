@@ -2,7 +2,7 @@
 	"componentId": "shop.product-grid",
 	"contractVersion": 1,
 	"name": "Product grid",
-	"description": "Products from your Shopify store as cards: a collection, or ones you choose. Visitors can show more, and sort and filter a collection with the Collection filters block. On a collection’s own page it shows that collection. A link beside the heading can lead to the rest of the shop, and as a preview it shows one page in whole rows.",
+	"description": "Products from your Shopify store as cards: a collection, or ones you choose. Visitors can show more, and sort and filter a collection with the Collection filters block. On a collection’s own page it shows that collection. A link beside the heading can lead to the rest of the shop, and as a preview it shows one page in whole rows. As a Shelf it runs one continuous row of products edge to edge, for right under an opening or inside one; as Price tags, small cards that name a product shown in a picture.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -278,7 +278,33 @@
 				"gridAutoRows",
 				"gridAutoColumns",
 				"gap"
-			]
+			],
+			"variables": {
+				"shelfColumns": {
+					"css": "--product-shelf",
+					"kind": "number",
+					"label": "Shelf: products across",
+					"description": "How many products a Shelf sets side by side from desktop up. On a phone and a tablet it scrolls sideways.",
+					"min": 2,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Three"
+						},
+						{
+							"value": 4,
+							"label": "Four"
+						},
+						{
+							"value": 6,
+							"label": "Six"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -402,11 +428,14 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"plain": {
+					"label": "No background"
 				}
 			}
 		},
 		"layout": {
-			"label": "Columns",
+			"label": "Layout",
 			"prop": "variant_layout",
 			"default": "default",
 			"options": {
@@ -418,6 +447,12 @@
 				},
 				"two-columns": {
 					"label": "Two columns"
+				},
+				"shelf": {
+					"label": "Shelf"
+				},
+				"tag": {
+					"label": "Price tags"
 				}
 			}
 		}

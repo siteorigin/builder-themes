@@ -32,6 +32,7 @@ import {
   productRoute,
   searchKitPage,
   signupBand,
+  priceTag,
   shopFooter,
   shopHeader,
   table
@@ -47,16 +48,16 @@ export const FORM_AND_GRAIN_SHOP = {
     { handle: 'textiles', title: 'Textiles', description: 'Wool and linen for sofas and beds.', image: img('form-throw', 'An oat wool throw, folded'), products: ['wool-throw', 'linen-cushion'] }
   ],
   products: [
-    { handle: 'oak-coffee-table', title: 'Oak coffee table', vendor: 'Form & Grain', price: '640.00', description: 'A low, wide coffee table in solid oak with deep square legs and a hand-finished top.\n\nSolid oak, oiled by hand. Expect the grain and small knots to vary from table to table.', images: [img('form-table', 'A wide low oak coffee table, seen at an angle'), img('form-material', 'Oak grain beside a stoneware glaze and linen weave')], options: [{ name: 'Finish', values: ['Natural oak', 'Smoked oak'] }] },
     { handle: 'oak-stool', title: 'Oak stool', vendor: 'Form & Grain', price: '180.00', description: 'A round stool with turned legs, for a hallway, a bathroom or a spare seat at the table.', images: [img('form-stool', 'A round oak stool with turned legs')], options: [{ name: 'Finish', values: ['Natural oak', 'Smoked oak'] }] },
-    { handle: 'tall-shelving', title: 'Tall shelving unit', vendor: 'Form & Grain', price: '520.00', description: 'A narrow, tall oak shelving unit for books and ceramics. It takes up very little floor.', available: false, images: [img('form-shelf', 'A tall narrow oak shelving unit holding a few ceramics')] },
-    { handle: 'floor-lamp', title: 'Floor lamp', vendor: 'Form & Grain', price: '260.00', description: 'A slim oak stem with a linen shade that gives a soft, even light.', images: [img('form-lamp', 'A tall slim oak and linen floor lamp')], options: [{ name: 'Shade', values: ['Oat linen', 'Chalk linen'] }] },
     { handle: 'stoneware-vase', title: 'Stoneware vase', vendor: 'Form & Grain', price: '72.00', description: 'A tall, hand-thrown vase with a matt speckled glaze. Watertight, but made for stems and branches.', images: [img('form-vase', 'A tall matt stoneware vase with a speckled pale glaze')] },
-    { handle: 'serving-bowl', title: 'Serving bowl', vendor: 'Form & Grain', price: '58.00', description: 'A wide, shallow stoneware bowl for salads, fruit or a table centre.', images: [img('form-bowl', 'A wide shallow stoneware serving bowl')] },
-    { handle: 'oak-tray', title: 'Oak tray', vendor: 'Form & Grain', price: '64.00', description: 'A rectangular oak tray with a brass handle detail, for breakfast or for tidying a table.', images: [img('form-tray', 'A rectangular oak serving tray with a brass handle detail')] },
+    { handle: 'oak-coffee-table', title: 'Oak coffee table', vendor: 'Form & Grain', price: '640.00', description: 'A low, wide coffee table in solid oak with deep square legs and a hand-finished top.\n\nSolid oak, oiled by hand. Expect the grain and small knots to vary from table to table.', images: [img('form-table', 'A wide low oak coffee table, seen at an angle'), img('form-material', 'Oak grain beside a stoneware glaze and linen weave')], options: [{ name: 'Finish', values: ['Natural oak', 'Smoked oak'] }] },
+    { handle: 'floor-lamp', title: 'Floor lamp', vendor: 'Form & Grain', price: '260.00', description: 'A slim oak stem with a linen shade that gives a soft, even light.', images: [img('form-lamp', 'A tall slim oak and linen floor lamp')], options: [{ name: 'Shade', values: ['Oat linen', 'Chalk linen'] }] },
+    { handle: 'linen-cushion', title: 'Linen cushion', vendor: 'Form & Grain', price: '48.00', description: 'A square washed-linen cushion cover with a feather insert.', images: [img('form-cushion', 'A square linen cushion in sage green')], options: [{ name: 'Colour', values: ['Sage', 'Chalk', 'Clay'] }] },
     { handle: 'round-mirror', title: 'Round mirror', vendor: 'Form & Grain', price: '190.00', description: 'A round mirror in a slim oak frame, made to lean or to hang.', images: [img('form-mirror', 'A round mirror with a slim oak frame leaning on a wall')], options: [{ name: 'Diameter', values: ['60 cm', '80 cm'] }] },
+    { handle: 'serving-bowl', title: 'Serving bowl', vendor: 'Form & Grain', price: '58.00', description: 'A wide, shallow stoneware bowl for salads, fruit or a table centre.', images: [img('form-bowl', 'A wide shallow stoneware serving bowl')] },
     { handle: 'wool-throw', title: 'Wool throw', vendor: 'Form & Grain', price: '110.00', description: 'A heavy woven wool throw for the sofa or the foot of a bed.', images: [img('form-throw', 'An oat wool throw folded in a stack')], options: [{ name: 'Colour', values: ['Oat', 'Stone', 'Moss'] }] },
-    { handle: 'linen-cushion', title: 'Linen cushion', vendor: 'Form & Grain', price: '48.00', description: 'A square washed-linen cushion cover with a feather insert.', images: [img('form-cushion', 'A square linen cushion in sage green')], options: [{ name: 'Colour', values: ['Sage', 'Chalk', 'Clay'] }] }
+    { handle: 'oak-tray', title: 'Oak tray', vendor: 'Form & Grain', price: '64.00', description: 'A rectangular oak tray with a brass handle detail, for breakfast or for tidying a table.', images: [img('form-tray', 'A rectangular oak serving tray with a brass handle detail')] },
+    { handle: 'tall-shelving', title: 'Tall shelving unit', vendor: 'Form & Grain', price: '520.00', description: 'A narrow, tall oak shelving unit for books and ceramics. It takes up very little floor.', available: false, images: [img('form-shelf', 'A tall narrow oak shelving unit holding a few ceramics')] }
   ]
 };
 
@@ -72,18 +73,18 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
     shopSamples: FORM_AND_GRAIN_SHOP,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Furniture, ceramics and textiles for the home, from {siteName}.' }, (b) => [
+        // One piece, in a composed room, filling the first screen, with its own price on a tag.
         b.place('hero.split', {
-          eyebrow: 'For the home',
-          heading: 'Furniture and ceramics, made to live with',
-          lead: 'Solid oak, hand-thrown stoneware and washed linen, made to wear well in a room.',
+          eyebrow: '',
+          heading: 'One good stool changes a room',
+          lead: 'Solid oak with turned legs, for a hallway, a bathroom or a spare seat at the table.',
           primaryLabel: 'Shop furniture',
           primaryLink: collectionRoute('furniture'),
           secondaryLabel: '',
           secondaryLink: NO_LINK,
-          image: sampleImage('form-hero', 'The wide, low oak coffee table and the oak floor lamp with a linen shade, in a living room beside a linen sofa')
-        }, { variant: { tone: 'muted', layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 5 }, phone: { rowGap: { token: 'space.md' } }, desktop: { align: 'start' } }, figure: { phone: { aspectRatio: '5/4' } }, media: { base: { objectPosition: '50% 62%' }, phone: { objectPosition: '42% 70%' } } } }),
-        b.place('shop.collection-grid', { heading: 'Shop by category', lead: '' }),
-        b.place('shop.product-grid', { heading: 'Selected pieces', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, pageSize: 4, fullRows: true, showBadge: true }),
+          image: sampleImage('form-hero', 'A turned oak stool with a tall speckled stoneware vase on it, in front of a burnt-orange panel on a pale wall')
+        }, { variant: { tone: 'muted', layout: 'stage', height: 'screen' }, overrides: { figure: { phone: { aspectRatio: '5/4' } }, media: { base: { objectPosition: '50% 100%' }, phone: { objectPosition: '86% 50%' } } }, slots: { products: [priceTag(b, 2)] } }),
+        b.place('shop.product-grid', { heading: 'Pieces for every room', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, source: 'manual', pageSize: 6, showBadge: true }, { variant: { layout: 'three-columns' } }),
         // A reference to plan a room with: the sizes and materials a homeware shop is asked about, each row a route to
         // the piece or category it describes, first on a phone, with the materials photograph beside it.
         b.place('layout.split', {}, {
@@ -164,7 +165,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           heading: '',
           lead: '',
           items: [
-            { eyebrow: 'Living room', title: 'Start with a low table', text: 'A coffee table sets the proportions of the room. Choose it first, then add a lamp for the evenings and a throw for the sofa.', image: sampleImage('form-hero', 'The wide, low oak coffee table with a stoneware vase on it, and the oak floor lamp beside it'), side: 'end', linkLabel: 'Shop furniture', link: collectionRoute('furniture') },
+            { eyebrow: 'Living room', title: 'Start with a low table', text: 'A coffee table sets the proportions of the room. Choose it first, then add a lamp for the evenings and a throw for the sofa.', image: sampleImage('form-room', 'The wide, low oak coffee table with a stoneware vase on it, and the oak floor lamp beside it'), side: 'end', linkLabel: 'Shop furniture', link: collectionRoute('furniture') },
             { eyebrow: 'Hallway and bedroom', title: 'Small pieces that earn their place', text: 'A stool, a tray and a round mirror give a hall or a bedroom somewhere to put things down and a place to look up.', image: sampleImage('form-mirror', 'A round oak-framed mirror leaning on a wall'), side: 'start', linkLabel: 'Shop decor', link: collectionRoute('decor') }
           ]
           // Each picture whole in its frame: the room fills it, and the portrait mirror stands in it uncropped.
@@ -252,7 +253,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Form & Grain' }],
             excerpt: 'Two or three low lights beat one bright one.',
-            featuredImage: sampleRef('form-hero'),
+            featuredImage: sampleRef('form-room'),
             body: ['A single ceiling light flattens a room. Layer your light instead.', '## Low and warm', 'A floor lamp beside the sofa and a small lamp on a shelf give an even, warm evening light.', '## Keep one task light', 'A reading corner needs a lamp that reaches the page without glare: shade it, and put it behind your shoulder.', 'The floor lamp has an oak stem and a linen shade; it is in [Furniture](/collections/furniture/).'].join('\n\n')
           }
         ]
@@ -268,12 +269,12 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
         { label: 'Textiles', link: collectionRoute('textiles') },
         { label: 'Rooms', link: pageLink('rooms') },
         { label: 'Guides', link: collectionLink('guides') }
-      ]),
+      ], { surface: 'campaign', navPosition: 'end' }),
     footer: (b) =>
       shopFooter(b, {
         tagline: 'Furniture, ceramics and textiles for the home.',
         shop: [
-          { label: 'Shop', link: SHOP_LINK },
+          { label: 'All products', link: SHOP_LINK },
           { label: 'Furniture', link: collectionRoute('furniture') },
           { label: 'Decor', link: collectionRoute('decor') },
           { label: 'Textiles', link: collectionRoute('textiles') }

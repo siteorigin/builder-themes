@@ -32,6 +32,7 @@ import {
   productRoute,
   searchKitPage,
   signupBand,
+  shelf,
   shopFooter,
   shopHeader,
   table
@@ -50,7 +51,7 @@ export const EMBER_PARCEL_SHOP = {
     { handle: 'brewing-gear', title: 'Brewing gear', description: 'A pour-over dripper, a hand grinder and a stoneware mug.', image: img('ember-dripper', 'A white ceramic pour-over dripper on a glass server'), products: ['ceramic-dripper', 'stoneware-mug', 'hand-grinder'] }
   ],
   products: [
-    { handle: 'ridge-washed', title: 'Ridge, washed', vendor: 'Ember Parcel', price: '16.00', description: 'A light-roasted washed coffee from Ethiopia, bright and tea-like.\n\nRoast date is printed on every bag. Best brewed as a filter coffee.', images: [img('ember-ridge', 'A kraft coffee bag with a plain label, standing upright'), img('ember-hero', 'A ceramic dripper brewing into a glass server beside a kraft coffee bag')], options: [SIZE, GRIND] },
+    { handle: 'ridge-washed', title: 'Ridge, washed', vendor: 'Ember Parcel', price: '16.00', description: 'A light-roasted washed coffee from Ethiopia, bright and tea-like.\n\nRoast date is printed on every bag. Best brewed as a filter coffee.', images: [img('ember-ridge', 'A kraft coffee bag with a plain label, standing upright'), img('ember-hero', 'Coffee dripping from a ceramic dripper into a glass server')], options: [SIZE, GRIND] },
     { handle: 'lantern-honey', title: 'Lantern, honey process', vendor: 'Ember Parcel', price: '15.00', description: 'A medium-roasted honey-processed coffee from Colombia. Sweet, round and easy to like.\n\nRoast date is printed on every bag.', images: [img('ember-lantern', 'A matte terracotta coffee bag with a blank label, standing upright'), img('ember-farm', 'Sloping shaded coffee terraces with green hills and low cloud')], options: [SIZE, GRIND] },
     { handle: 'harbour-natural', title: 'Harbour, natural', vendor: 'Ember Parcel', price: '14.00', description: 'A medium-dark natural-process coffee from Brazil. Chocolatey and low in acidity, good for espresso and for milk.', images: [img('ember-harbour', 'A sage-green coffee bag with a blank label, standing upright')], options: [SIZE, GRIND] },
     { handle: 'house-espresso', title: 'House espresso', vendor: 'Ember Parcel', price: '14.00', description: 'Our everyday espresso blend, roasted medium-dark. Balanced, sweet and forgiving.', images: [img('ember-espresso', 'A cream coffee bag with a thin caramel band')], options: [SIZE, GRIND] },
@@ -70,22 +71,21 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
     siteTypes: ['shop', 'business'],
     tags: ['coffee', 'coffee roaster', 'specialty coffee', 'food and drink', 'packaged goods', 'brewing', 'online store', 'ecommerce', 'shopify'],
     siteDescription: '{siteName}: small-batch coffee, roasted to order and described plainly.',
-    variation: 'warm-goods',
+    variation: 'bright-goods',
     shopSamples: EMBER_PARCEL_SHOP,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Small-batch coffee from {siteName}.' }, (b) => [
+        // The shelf itself is the picture: six coffees with their prices, beside the shop's one promise.
         b.place('hero.split', {
-          eyebrow: 'Small-batch roaster',
-          heading: 'Coffee for how you brew, ground to match',
-          lead: 'Where it grew, how it was processed, how dark we roasted it and what it tastes like, on every bag.',
+          eyebrow: '',
+          heading: 'Coffee for how you brew',
+          lead: 'Where it grew, how it was processed and what it tastes like, on every bag. Whole, or ground to match.',
           primaryLabel: 'Shop single origins',
           primaryLink: collectionRoute('single-origin'),
           secondaryLabel: '',
           secondaryLink: NO_LINK,
-          image: sampleImage('ember-hero', 'A ceramic dripper brewing into a glass server on a wooden counter beside a kraft coffee bag')
-        }, { variant: { tone: 'muted', layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 6 } }, figure: { phone: { aspectRatio: '16/9' } }, media: { base: { objectPosition: '68% 50%' }, phone: { objectPosition: '55% 50%' } } } }),
-        b.place('shop.collection-grid', { heading: 'Shop by kind', lead: '' }),
-        b.place('shop.product-grid', { heading: 'On the shelf now', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, pageSize: 4, fullRows: true, showBadge: true }),
+          image: sampleImage('ember-hero', 'Coffee dripping from a fluted ceramic dripper into a glass server, with an orange coffee bag behind it in the dark')
+        }, { variant: { tone: 'muted', layout: 'wall', height: 'screen' }, overrides: { container: { base: { 'var:copyShare': 5 } }, media: { base: { objectPosition: '50% 60%' } } }, slots: { products: [shelf(b, 3, 6, { showBadge: true })] } }),
         // Shopping starts from how you brew: each method is a route to the coffee and kit for it, and the grind is
         // chosen on each coffee's own page, beside its price.
         b.place('features.grid', {
@@ -97,20 +97,20 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
             { icon: 'flame', image: { assetId: null, alt: '' }, title: 'Espresso and moka pot', description: 'The house espresso and the darker blends, roasted for the machine and for milk.', linkLabel: 'Blends and decaf', link: collectionRoute('blends-and-decaf') },
             { icon: 'timer', image: { assetId: null, alt: '' }, title: 'Grind and ratio', description: 'Every coffee comes whole or ground for your method, chosen on its page. Start at 1 part coffee to 16 parts water for filter.', linkLabel: 'Ratios by method', link: pageLink('brewing') }
           ]
-        }, { variant: { tone: 'muted', layout: 'routes' } }),
+        }, { variant: { layout: 'routes' } }),
         b.place('blog.posts', { collection: BREW_GUIDES, eyebrow: 'Guides', heading: 'Brew guides', lead: 'Pour-over, espresso and grind, step by step.', count: 3, imageShape: '4/3', showDate: false, showAuthor: false }, { variant: { layout: 'grid' } }),
         // Provenance last, tied to a coffee on the shelf: the farm photograph is Lantern's own second picture.
-        b.place('content.media', {
-          eyebrow: 'Producers',
+        b.place('hero.split', {
+          eyebrow: '',
           heading: 'Where Lantern grows',
-          body: ['Lantern comes from Huila in Colombia. It is honey processed: the beans dry with some of the fruit still on them, for a rounder, sweeter cup than a washed coffee.'],
-          points: [{ text: 'Origin and process on every bag' }, { text: 'Roast date printed on the bag' }, { text: 'Tasting notes we taste ourselves' }],
-          image: sampleImage('ember-farm', 'Sloping shaded coffee terraces with green hills and low cloud'),
-          actionLabel: 'Shop Lantern, honey process',
-          actionLink: productRoute('lantern-honey'),
-          linkLabel: 'Browse producer stories',
-          link: collectionLink('producers')
-        }, { overrides: { container: { base: { 'var:pictureShare': 6 } } } }),
+          headingLevel: 'h2',
+          lead: 'Huila, in Colombia. It is honey processed: the beans dry with some of the fruit still on them, for a rounder, sweeter cup than a washed coffee.',
+          primaryLabel: 'Shop Lantern',
+          primaryLink: productRoute('lantern-honey'),
+          secondaryLabel: 'Producer stories',
+          secondaryLink: collectionLink('producers'),
+          image: sampleImage('ember-farm', 'Sloping shaded coffee terraces with green hills and low cloud')
+        }, { variant: { tone: 'inverse', height: 'story' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),
         signupBand(b, { heading: 'New coffees, by email', lead: 'A short note when a new coffee is on the shelf.' })
       ]),
       kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every coffee and tool at {siteName}.' }, (b) => [
@@ -266,12 +266,12 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
         { label: 'Brewing gear', link: collectionRoute('brewing-gear') },
         { label: 'Brewing', link: pageLink('brewing') },
         { label: 'Producers', link: collectionLink('producers') }
-      ]),
+      ], { surface: 'campaign' }),
     footer: (b) =>
       shopFooter(b, {
         tagline: 'Small-batch coffee, roasted to order and described plainly.',
         shop: [
-          { label: 'Shop', link: SHOP_LINK },
+          { label: 'All products', link: SHOP_LINK },
           { label: 'Single origin', link: collectionRoute('single-origin') },
           { label: 'Blends and decaf', link: collectionRoute('blends-and-decaf') },
           { label: 'Brewing gear', link: collectionRoute('brewing-gear') }

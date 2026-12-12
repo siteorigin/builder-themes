@@ -38,9 +38,9 @@ export interface Nav {
   link: LinkValue;
 }
 
-/** The shopping header: the shop's name, category links and a button to the search page. The header's own search link only recognises a Site search page, not the shop's product search, and the cart is a storefront link that needs a connected store (both in the builder-gaps handoff). */
-export function shopHeader(b: ContentBuilder, links: Nav[]): string[] {
-  return [b.place('shell.header', { siteName: '{siteName}', links, ctaLabel: 'Search', ctaLink: pageLink('search'), ctaStyle: 'secondary', showSearch: true })];
+/** The shopping header: the shop's name, category links and a search box that leads to the search page. The header's own search link only recognises a Site search page, not the shop's product search, and the cart is a storefront link that needs a connected store (both in the builder-gaps handoff). */
+export function shopHeader(b: ContentBuilder, links: Nav[], look: { surface?: string; navPosition?: string } = {}): string[] {
+  return [b.place('shell.header', { siteName: '{siteName}', links, ctaLabel: 'Search', ctaLink: pageLink('search'), ctaStyle: 'search', showSearch: true, ...look })];
 }
 
 export interface FooterSpec {
@@ -51,7 +51,7 @@ export interface FooterSpec {
   contactEmail: string;
 }
 
-/** The footer: shop, help and the shop itself in columns, one contact line, the policies, no social icons. */
+/** The footer: help with an order first, then the shop and the company in columns, one contact line, the policies, no social icons. */
 export function shopFooter(b: ContentBuilder, spec: FooterSpec): string[] {
   const column = (items: Nav[], n: '1' | '2' | '3') => items.map((i) => ({ ...i, column: n }));
   return [
@@ -59,11 +59,11 @@ export function shopFooter(b: ContentBuilder, spec: FooterSpec): string[] {
       siteName: '{siteName}',
       showSiteName: true,
       tagline: spec.tagline,
-      linksHeading: 'Shop',
-      links2Heading: 'Help',
+      linksHeading: 'Orders and help',
+      links2Heading: 'Shop',
       links3Heading: 'Company',
       // The email closes the company column instead of standing alone in a column of its own.
-      links: [...column(spec.shop, '1'), ...column(spec.help, '2'), ...column([...spec.about, { label: spec.contactEmail, link: email(spec.contactEmail) }], '3')],
+      links: [...column(spec.help, '1'), ...column(spec.shop, '2'), ...column([...spec.about, { label: spec.contactEmail, link: email(spec.contactEmail) }], '3')],
       contactHeading: '',
       contact: [],
       copyright: '© {year} {siteName}.',
@@ -233,3 +233,21 @@ export const searchKitPage = (description: string): KitPage =>
     b.place('shop.search', { heading: 'Search the shop', headingLevel: 'h1', lead: 'Search the catalogue by a product’s name.', unavailableMessage: SHOP_UNAVAILABLE, pageSize: 12, showBadge: true }),
     b.place('shop.collection-grid', { heading: 'Or browse by category', lead: '' }, { variant: { tone: 'muted' } })
   ]);
+
+/**
+ * A shelf of products, in the store's own order: edge to edge under an opening, or inside one. `across` is how many stand
+ * side by side from desktop up.
+ */
+export function shelf(b: ContentBuilder, across: number, pageSize = across, { tone = 'default', showBadge = false } = {}): string {
+  return b.place(
+    'shop.product-grid',
+    { heading: '', lead: '', linkLabel: '', link: NO_LINK, source: 'manual', pageSize, showBadge },
+    { variant: { layout: 'shelf', tone }, ...(across === 6 ? {} : { overrides: { grid: { base: { 'var:shelfColumns': across } } } }) }
+  );
+}
+
+/** One small card naming the products a campaign picture shows, with their prices, for the opening's Products area: the
+ *  store's first ones until the owner chooses. */
+export function priceTag(b: ContentBuilder, count: number): string {
+  return b.place('shop.product-grid', { heading: '', lead: '', linkLabel: '', link: NO_LINK, source: 'manual', pageSize: count, showBadge: false }, { variant: { layout: 'tag' } });
+}

@@ -20,6 +20,7 @@
 		ctaStyle = 'primary',
 		sticky = true,
 		surface = 'background',
+		navPosition = 'start',
 		showSiteName = true,
 		logoSize = 'medium',
 		notice = '',
@@ -541,7 +542,7 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} onfocusout={onFocusout} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', compact && 'so-header--compact', !live && 'so-header--plain', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, `so-header--nav-${navPosition}`, sticky && 'so-header--sticky', compact && 'so-header--compact', !live && 'so-header--plain', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<div class="so-header__notice">
 			<div class="so-header__notice-inner">
@@ -587,6 +588,14 @@
 					<path d="M15 15l5 5" />
 				</svg>
 				<span class="so-visually-hidden" lang={textLang('searchLink')}>{text().searchLink}</span>
+			</a>
+		{:else if ctaStyle === 'search' && ctaLabel && ctaLink?.href}
+			<!-- The search action as an icon while the links fold into the menu, so a shopper never opens it to search. -->
+			<a class="so-header__search so-header__search--folded" href={href(ctaLink)} aria-label={ctaLabel}>
+				<svg class="so-header__search-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+					<circle cx="10.5" cy="10.5" r="6" />
+					<path d="M15 15l5 5" />
+				</svg>
 			</a>
 		{/if}
 
@@ -640,13 +649,14 @@
 			</ul>
 			{#if ctaLabel && ctaLink?.href}
 				<a data-so-text={so_text?.('ctaLabel')}
-					class={['so-btn', ctaStyle === 'secondary' ? 'so-btn--secondary' : 'so-btn--primary', 'so-header__cta', so_o?.action]}
+					class={['so-btn', ctaStyle === 'primary' ? 'so-btn--primary' : 'so-btn--secondary', 'so-header__cta', ctaStyle === 'search' && 'so-header__cta--search', so_o?.action]}
 					href={href(ctaLink)}
 					download={download(ctaLink)}
 					target={ctaLink.newTab ? '_blank' : undefined}
 					rel={relOf(ctaLink)}
 					data-siteorigin-event={ctaLink.event}
-					onclick={chose}>{ctaLabel}</a
+					onclick={chose}
+					>{#if ctaStyle === 'search'}<svg class="so-header__cta-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6" /><path d="M15 15l5 5" /></svg>{/if}{ctaLabel}</a
 				>
 			{/if}
 		</nav>
@@ -712,6 +722,10 @@
 	}
 	.so-header:where(.so-header--surface-subtle) {
 		background: var(--so-color-surface-alt);
+	}
+	.so-header:where(.so-header--surface-campaign) {
+		border-color: transparent;
+		background: var(--so-color-campaign, var(--so-color-surface-alt));
 	}
 	/* Dark: what is drawn straight on it (focus rings, the action) takes its light ink. */
 	.so-header:where(.so-header--surface-inverse) {
@@ -823,8 +837,8 @@
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		min-height: 64px;
 		margin-inline: auto;
-		/* Air above and below a brand that wraps past the row's height; a one-line row is the 72 px it was. */
-		padding-block: var(--so-space-sm);
+		/* Air above and below a brand that wraps past the row's height; a one-line row stays 64 px. */
+		padding-block: 10px;
 		padding-inline: var(--so-container-gutter);
 	}
 
@@ -841,8 +855,8 @@
 		color: inherit;
 		font-family: var(--so-font-display);
 		/* design-lint-allow literal-font-size: the header's own scale (notice, brand, navigation), which no text style carries yet */
-		font-size: 1.25rem;
-		font-weight: var(--so-text-h2-weight);
+		font-size: 1.625rem;
+		font-weight: var(--so-text-display-weight);
 		line-height: 1.2;
 		/* A heading's tracking, which the theme resets for right-to-left and East Asian scripts. */
 		letter-spacing: var(--so-text-h2-tracking);
@@ -945,6 +959,9 @@
 		:where(.so-header__search) ~ .so-header__nav {
 			margin-inline-start: 0;
 		}
+		.so-header__search:where(.so-header__search--folded:not(.so-header--compact *)) {
+			display: none;
+		}
 		:where(.so-header:not(.so-header--compact) .so-header__inner) > :global(.so-cart-button),
 		:where(.so-header:not(.so-header--compact) .so-header__inner) > :global(.so-theme-toggle) {
 			margin-inline-start: 0;
@@ -1034,9 +1051,9 @@
 		padding-block: var(--so-space-xs);
 		padding-inline: var(--so-header-link-x);
 		border-radius: var(--so-radius-sm);
-		color: color-mix(in srgb, currentColor 72%, transparent);
+		color: color-mix(in srgb, currentColor 86%, transparent);
 		/* design-lint-allow literal-font-size: the header's own scale (notice, brand, navigation), which no text style carries yet */
-		font-size: 0.95rem;
+		font-size: 0.9375rem;
 		font-weight: var(--so-text-eyebrow-weight);
 		line-height: 1.35;
 		text-decoration: none;
@@ -1064,6 +1081,33 @@
 		overflow: hidden;
 		visibility: hidden;
 		font-weight: var(--so-text-button-weight);
+	}
+
+	/* The search action: a field's outline with its glass, wide enough to read as somewhere to type. */
+	.so-header__cta-icon {
+		flex: none;
+		width: 18px;
+		height: 18px;
+	}
+	.so-header__cta:where(.so-header__cta--search) {
+		justify-content: flex-start;
+		gap: var(--so-space-xs);
+		min-width: 11rem;
+		border-color: color-mix(in srgb, currentColor 66%, transparent);
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	:where(.so-header--compact) .so-header__cta:where(.so-header__cta--search) {
+		display: none;
+	}
+	@media (max-width: 1023.98px) {
+		.so-header__cta:where(.so-header__cta--search) {
+			min-width: 0;
+		}
+	}
+	@media (max-width: 767.98px) {
+		.so-header__cta:where(.so-header__cta--search) {
+			display: none;
+		}
 	}
 
 	/* A link with others under it: the link, then a button that shows them in a panel hanging below it. */
@@ -1575,6 +1619,47 @@
 	.so-header__toggle:where(:active) {
 		background: color-mix(in srgb, currentColor 11%, transparent);
 		transition-duration: 80ms;
+	}
+
+	/* The row's arrangement, wherever it shows as a row. */
+	@media (min-width: 768px) {
+		/* The categories start beside the shop's name, as a department's signs do, and the action closes the row. */
+		/* The name never gives up its letters to the links: they wrap first, until the script folds them. */
+		:where(.so-header:not(.so-header--compact)) .so-header__brand {
+			min-width: min-content;
+			overflow-wrap: break-word;
+		}
+		:where(.so-header--nav-start:not(.so-header--compact)) .so-header__nav {
+			flex: 1 1 auto;
+			justify-content: space-between;
+			margin-inline-start: var(--so-space-md);
+		}
+		/* The shop's name in the middle, the categories before it and the action after it, each side sharing what is left. */
+		:where(.so-header--nav-centred:not(.so-header--compact)) .so-header__inner {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+			grid-auto-columns: auto;
+		}
+		:where(.so-header--nav-centred:not(.so-header--compact)) .so-header__brand {
+			z-index: 1;
+			grid-area: 1 / 2;
+			text-align: center;
+		}
+		:where(.so-header--nav-centred:not(.so-header--compact)) .so-header__nav {
+			display: grid;
+			grid-area: 1 / 1 / 2 / 4;
+			grid-template-columns: subgrid;
+			margin-inline: 0;
+		}
+		:where(.so-header--nav-centred:not(.so-header--compact)) .so-header__cta {
+			grid-column: 3;
+			justify-self: end;
+		}
+		:where(.so-header--nav-centred:not(.so-header--compact) .so-header__inner) > :global(.so-cart-button),
+		:where(.so-header--nav-centred:not(.so-header--compact) .so-header__inner) > :global(.so-theme-toggle),
+		:where(.so-header--nav-centred:not(.so-header--compact) .so-header__inner) > .so-header__search {
+			grid-row: 1;
+		}
 	}
 
 	/* Barrow marks the current category in the row the way a shop's tabs do: a short rule under the label, in the ink,

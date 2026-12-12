@@ -190,8 +190,6 @@
 		gap: var(--so-space-sm);
 		grid-column: 1 / -1;
 		min-width: 0;
-		padding-block-start: var(--so-space-md);
-		border-block-start: 1px solid currentColor;
 	}
 	:where(.footer--layout-minimal) .footer__brand {
 		max-width: 28em;
@@ -199,12 +197,16 @@
 		border-block-start: none;
 	}
 	.footer__name {
-		font-family: var(--so-font-display);
-		font-size: var(--so-text-h3-size);
-		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
-		letter-spacing: var(--so-text-h3-tracking);
-		text-transform: var(--so-text-h3-transform, none);
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform, none);
+		overflow-wrap: anywhere;
+	}
+	:where(.footer--layout-minimal) .footer__name {
+		font-size: var(--so-text-h2-size);
 	}
 	/* The logo stands level with the name, at about the height of its first line; shown alone it is a little taller.
 	   In a brand column too narrow for both, the name moves under the logo rather than squeezing beside it. */
@@ -290,23 +292,23 @@
 		display: none;
 	}
 	.footer__heading {
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-button-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
 	}
 	.footer__list {
 		display: flex;
 		flex-direction: column;
 		overflow-wrap: anywhere;
-		font-family: var(--so-text-small-family);
-		font-size: var(--so-text-small-size);
-		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-small-weight);
-		letter-spacing: var(--so-text-small-tracking);
-		text-transform: var(--so-text-small-transform, none);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		text-transform: var(--so-text-body-transform, none);
 	}
 	:where(.footer--layout-minimal) .footer__list {
 		flex-direction: row;
@@ -456,10 +458,24 @@
 		}
 		/* The brand, four columns of links and the contact details fit one row from the narrowest desktop up. */
 		:where(.footer--columns) .footer__top {
-			grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
-		.footer__brand {
-			grid-column: auto;
+		:where(.footer--groups-2) .footer__top {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		:where(.footer--groups-3) .footer__top {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		:where(.footer--groups-5) .footer__top {
+			grid-template-columns: repeat(5, minmax(0, 1fr));
+		}
+		/* The shop's name is the footer's sign, across its width, with what the shop is at the far end of its line. */
+		.footer__brand:where(.footer--layout-default *) {
+			flex-flow: row wrap;
+			align-items: end;
+			justify-content: space-between;
+			column-gap: var(--so-space-2xl);
+			padding-block-end: var(--so-space-md);
 		}
 		.footer__group {
 			gap: var(--so-space-md);
@@ -522,15 +538,6 @@
 	.footer__group {
 		padding-block-start: 0;
 		border-block-start: none;
-	}
-	.footer__heading {
-		font-family: var(--so-text-eyebrow-family);
-		font-size: var(--so-text-eyebrow-size);
-		line-height: var(--so-text-eyebrow-line-height);
-		font-weight: var(--so-text-eyebrow-weight);
-		letter-spacing: var(--so-text-eyebrow-tracking);
-		text-transform: var(--so-text-eyebrow-transform, none);
-		opacity: 0.72;
 	}
 	/* A link is a name or an address, never hyphenated: an email split as "ex-ample" reads as a different address. */
 	:where(.footer__list) :global(.footer__link) {

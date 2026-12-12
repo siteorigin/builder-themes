@@ -266,6 +266,9 @@
 				"directory": {
 					"label": "Directory"
 				},
+				"board": {
+					"label": "Store board"
+				},
 				"links": {
 					"label": "Category links"
 				}
