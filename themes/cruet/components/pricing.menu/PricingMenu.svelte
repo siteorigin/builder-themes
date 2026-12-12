@@ -957,4 +957,9 @@
 			aspect-ratio: auto;
 		}
 	}
+
+	/* With no heading of its own the menu belongs to the opening above it, so it starts closer to it. */
+	.menu:where(:not(:has(.menu__intro)):not(.menu--layout-spread)) {
+		padding-block-start: var(--so-space-2xl);
+	}
 </style>

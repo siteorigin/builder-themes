@@ -84,13 +84,16 @@ owner has not supplied.
 ## Moves by family
 
 - **shell**: a culinary masthead header: the business name in the display face, menu and visit links, one rust action,
-  the masthead rule beneath; a dark footer whose columns hang from the same double rule over small print. Below desktop
+  the masthead rule beneath; a footer that signs off in each kit's way (Juniper Table's columns hang from the double rule,
+  Morning Crumb's is centred like its sign, Gather Catering's is headed paper with large contact details, Rolling Ember's
+  sets its name across the page on mustard). Below desktop
   the menu button is three rules (named Menu for screen readers only): on a food site a worded "Menu" button reads as
   the way to the dishes. The action is outlined and marked current on its own page, and its page stays out of the
   menus, so the header never offers the same page twice.
 - **hero**: `hero.split` sets the copy beside a picture; its `masthead` layout is a restaurant's front page, the display
   heading stacked against a tall dish with the dish's name and price under it, and its `serving` layout runs a tall
-  picture to the window's edge with the links as large menu lines beside the words. `hero.screenshot` is a wide picture under
+  picture to the window's edge with the links as large menu lines beside the words. Its `tablecloth` layout sets the words on
+  the bare part of one wide picture that fades into the page's ground (Gather Catering's lunch on linen). `hero.screenshot` is a wide picture under
   a centred masthead, or above its words with the `picture-first` layout; `hero.centered` is the name and the day's offer
   between rules. The first two take `facts`, which draw the service strip and move the actions into it. Without a
   picture a hero keeps no empty side.
@@ -123,7 +126,10 @@ owner has not supplied.
   component's own width.
 - **faq**: question list on dotted hairlines in a heading rail, under one ink hairline (the double rule is for key
   heads only).
-- **contact**: a plain list of ways to reach us (address, phone, hours) and a one-column grouped form.
+- **contact**: a plain list of ways to reach us (address, phone, hours) and a grouped form that asks in each business's way: a ruled
+  reservation slip, a bakery's order pad, an event brief in parts or a poster with answers to tick as tiles. The line that
+  says a form is not connected yet is small print by its button. `media.map` is the address on a nameplate in the service
+  colour until a visitor asks for the map.
 - **cta**: an invitation with one action: a panel with a keyline (Juniper Table, Morning Crumb), no panel under the
   masthead rule (Gather Catering), or a band across the window at display size (Rolling Ember).
 - **media**: galleries on one ratio with captions beneath; carousels without autoplay; players in a widescreen mat.
@@ -213,12 +219,13 @@ one-way overlap contract still win where they conflict.
 - `pricing.menu`: a `showNav` property and `nav` part; layouts `default`, `columns`, `single`, `excerpt`; closing
   links `linkLabel`/`link` and `secondaryLinkLabel`/`secondaryLink` (under the head in the excerpt); an `image` shown
   in the excerpt.
-- `hero.split`: a `links` list (practical links under the service note) and `masthead` and `serving` layouts.
+- `hero.split`: a `links` list (practical links under the service note) and `masthead`, `serving` and `tablecloth` layouts.
 - `intro.page`: `facts` (label, value, link) and an `image`; eight layouts and a `page` tone.
 - `content.media`: a `rail` layout. `cta.banner`: `ruled` and `band` layouts.
 - `content.schedule`: per-stop `actionLabel` and `actionLink`; `emptyText` with its own `emptyActionLabel` and
   `emptyActionLink`; layouts `default`, `masthead` (the week as a page's opening) and `poster`, and a `brand` tone.
-- `contact.form`: a per-field `group` heading.
+- `contact.form`: a per-field `group` heading; layouts `reservation`, `order`, `brief` and `poster`.
+- `shell.footer`: layouts `centered`, `letter` and `poster`, and a `brand` tone.
 - `content.media`: a `note` property. `content.steps`: no icon. `logos.strip`: no ticker.
 - `hero.screenshot`: layouts `centered` and `split`. `layout.section`: a `menu` width.
 - Re-voiced as catering: `pricing.plans`, `pricing.compare`, `pricing.toggle`.
@@ -253,3 +260,7 @@ one-way overlap contract still win where they conflict.
   act of serving, the truck's stops become a street poster, six new pictures.
 - Round 4: every page at four widths, right to left, with a long name and without its pictures; archives open on the
   look's own ground; Gather's gallery is a lunch in order; page layouts carry their own business's words and pictures.
+- Round 5, 2026-12-12: Gather Catering opens on a shared lunch on linen, with three new pictures and almost none repeated;
+  a form and a footer for each kit; more of the truck's week on a phone's first screen; the map as a nameplate; event
+  entries with their facts beside the words; page layouts rebuilt on the same parts; the header keeps one layout on every
+  page with reduced motion on.

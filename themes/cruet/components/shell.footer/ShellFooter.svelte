@@ -4,7 +4,9 @@
 	 * under its heading (a link shows in the column its Column names), and the contact details (address, phone, hours) under
 	 * theirs, then the copyright and the policy links. The columns hang from the same double rule as the header's masthead
 	 * (a heavy line over a hairline), and the small print sits under a dotted one. With One row, every page link is in one
-	 * list, in list order, with no column headings or contact details. A Signup form in the Newsletter sign-up slot comes
+	 * list, in list order, with no column headings or contact details. Centered sets everything on the page's middle line,
+	 * the contact details as one line of type; Letterhead gives the contact details the size of a heading beside the name,
+	 * with the links in a line under them; Poster sets the name as wide as the page. A Signup form in the Newsletter sign-up slot comes
 	 * before the small print. A link to the page being shown is marked as the current page.
 	 *
 	 * With Show logo, the logo (the footer's own, or else the shared header's, which the editor hands it) stands before
@@ -72,11 +74,13 @@
 	const contactShown = $derived(has(contact) && !oneRow);
 	// The letters of the name's longest word: a long one is set smaller, so no word of it breaks.
 	const word = $derived(Math.max(1, ...String(siteName ?? '').split(/\s+/).map((part) => part.length)));
+	// The letters of the whole name, which a poster sets across the page on one line where it can.
+	const letters = $derived(Math.max(word, String(siteName ?? '').trim().length));
 	// How many columns hang beside the name on a wide screen: the link columns and the contact column.
 	const count = $derived(Math.max(1, columns.length + (contactShown ? 1 : 0)));
 </script>
 
-<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore style:--footer-word={word} style:--footer-count={count} style:--footer-tablet-count={Math.min(count, 3)}>
+<footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore style:--footer-word={word} style:--footer-letters={letters} style:--footer-count={count} style:--footer-tablet-count={Math.min(count, 3)}>
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__columns', so_o?.columns]}>
 			<div class="footer__about">
@@ -163,6 +167,21 @@
 		--footer-quiet: var(--so-color-muted);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
+	}
+
+	/* The brand tone is the ground of the look's service bands (the brand colour on a theme without one). */
+	:where(.footer--tone-brand) {
+		--footer-ink: var(--so-color-on-service, var(--so-color-on-brand));
+		--footer-edge: color-mix(in srgb, var(--footer-ink) 45%, transparent);
+		--footer-label: var(--footer-ink);
+		--footer-quiet: var(--footer-ink);
+		--so-surface-ink: var(--so-color-service-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-service-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 88%, var(--so-color-service, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
+		background-color: var(--so-color-service, var(--so-color-brand));
+		color: var(--footer-ink);
 	}
 
 	.footer {
@@ -382,6 +401,11 @@
 		:where(.footer--tone-light .footer__column, .footer--tone-light .footer__legal) :global(a.footer__link:where(:hover)) {
 			color: var(--so-color-brand);
 		}
+		:where(.footer--tone-brand .footer__column, .footer--tone-brand .footer__legal) :global(a.footer__link:where(:hover)) {
+			color: inherit;
+			text-decoration: underline;
+			text-underline-offset: 0.22em;
+		}
 		:where(.footer__social) :global(.footer__social-link:where(:hover)) {
 			border-color: currentColor;
 		}
@@ -414,5 +438,152 @@
 		:where(.footer--layout-minimal) .footer__columns {
 			display: flex;
 		}
+	}
+
+	/* Centered: the sign over the door. The name, then where and when as one line of type, then the links in a line. */
+	:where(.footer--layout-centered) .footer__columns {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--so-space-lg);
+		text-align: center;
+	}
+	:where(.footer--layout-centered) .footer__about {
+		align-self: stretch;
+		align-items: center;
+	}
+	:where(.footer--layout-centered) .footer__tagline {
+		text-wrap: balance;
+	}
+	:where(.footer--layout-centered) .footer__column--contact {
+		order: 1;
+	}
+	:where(.footer--layout-centered) nav.footer__column {
+		order: 2;
+	}
+	:where(.footer--layout-centered) .footer__heading {
+		border-block-end: 0;
+		margin-block-end: 0;
+	}
+	:where(.footer--layout-centered) :is(.footer__list, .footer__contact) {
+		display: flex;
+		flex-flow: row wrap;
+		justify-content: center;
+		gap: 0 var(--so-space-xl);
+	}
+	:where(.footer--layout-centered) .footer__contact > :where(li) {
+		display: flex;
+		align-items: center;
+	}
+	:where(.footer--layout-centered) .footer__print {
+		justify-content: center;
+		text-align: center;
+	}
+
+	/* Letterhead: who we are at the start and how to reach us beside it at a heading's size, as on headed paper; the links
+	   run in a line under both. */
+	:where(.footer--layout-letter) .footer__inner::before {
+		content: none;
+	}
+	:where(.footer--layout-letter) .footer__columns {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xl) var(--so-space-2xl);
+	}
+	:where(.footer--layout-letter) .footer__name {
+		font-size: min(var(--so-text-h1-size), 100cqi / (var(--footer-word) * 0.62));
+		line-height: var(--so-text-h1-line-height);
+	}
+	:where(.footer--layout-letter) :is(.footer__column, .footer__about) {
+		grid-column: 1 / -1;
+	}
+	:where(.footer--layout-letter) .footer__column--contact {
+		order: 1;
+	}
+	:where(.footer--layout-letter) nav.footer__column {
+		order: 2;
+	}
+	:where(.footer--layout-letter .footer__contact) :global(.footer__link) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		overflow-wrap: anywhere;
+	}
+	:where(.footer--layout-letter .footer__contact) > li {
+		border-block-end: 1px solid var(--footer-edge);
+		padding-block: var(--so-space-2xs);
+	}
+	.footer__heading:where(.footer--layout-letter .footer__column--contact *) {
+		border-block-end: 1px solid var(--footer-edge);
+		margin-block-end: 0;
+	}
+	:where(.footer--layout-letter nav.footer__column) .footer__list {
+		display: flex;
+		flex-flow: row wrap;
+		gap: 0 var(--so-space-xl);
+	}
+	:where(.footer--layout-letter nav.footer__column) .footer__heading {
+		border-block-end: 0;
+		margin-block-end: 0;
+		padding-block-end: 0;
+	}
+	@media (min-width: 1024px) {
+		:where(.footer--layout-letter) .footer__columns {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+			justify-content: space-between;
+		}
+		:where(.footer--layout-letter) :is(.footer__about, .footer__column--contact) {
+			grid-column: auto;
+		}
+	}
+
+	/* Poster: the name as wide as the page lets it be, and everything else in a line under a heavy rule. */
+	.footer:where(.footer--layout-poster) {
+		padding-block: var(--so-space-xl) var(--so-space-lg);
+	}
+	:where(.footer--layout-poster) .footer__inner::before {
+		content: none;
+	}
+	:where(.footer--layout-poster) .footer__columns {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-lg) var(--so-space-2xl);
+	}
+	:where(.footer--layout-poster) :is(.footer__about, .footer__column) {
+		grid-column: 1 / -1;
+	}
+	:where(.footer--layout-poster) .footer__about {
+		padding-block-end: var(--so-space-lg);
+		border-block-end: 4px solid currentColor;
+	}
+	:where(.footer--layout-poster) .footer__name {
+		font-size: min(calc(var(--so-text-display-size) * 2.75), 100cqi / (var(--footer-word) * 0.62), max(var(--so-text-display-size), 100cqi / (var(--footer-letters) * 0.53)));
+		line-height: 0.9;
+	}
+	:where(.footer--layout-poster) .footer__tagline {
+		max-width: none;
+		font-size: var(--so-text-lead-size);
+	}
+	:where(.footer--layout-poster) .footer__heading {
+		border-block-end: 0;
+		margin-block-end: 0;
+	}
+	@media (min-width: 768px) {
+		:where(.footer--layout-poster) .footer__columns {
+			grid-template-columns: repeat(var(--footer-tablet-count), minmax(0, 1fr));
+		}
+		:where(.footer--layout-poster) .footer__column {
+			grid-column: auto;
+		}
+		:where(.footer--layout-poster nav.footer__column:only-of-type) .footer__list {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-space-lg);
+		}
+	}
+	:where(.footer--layout-poster) .footer__print {
+		margin-block-start: var(--so-space-lg);
 	}
 </style>

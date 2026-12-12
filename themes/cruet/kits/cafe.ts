@@ -221,7 +221,8 @@ export const CAFE_KIT: SiteKit = siteKit(
             field('Day you need it', 'date', 'date', { required: true, minDate: 'today', group: 'Your order' }),
             field('What you need', 'order', 'textarea', { required: true, placeholder: 'For example: one carrot cake for 10, and four sourdough loaves' }),
             field('Number of people', 'people', 'number', { minNumber: '1' }),
-            field('Collection or delivery', 'fulfilment', 'select', { options: choices('Collect from the bakery', 'Ask about delivery') }),
+            field('Collection or delivery', 'fulfilment', 'select', { options: choices('Collect from the bakery', 'Ask about delivery'), placeholder: 'Choose one' }),
+            field('Where to, if we deliver', 'delivery-area', 'text', { placeholder: 'A street or an area' }),
             field('Your name', 'name', 'text', { required: true, group: 'About you' }),
             field('Email', 'email', 'email', { required: true }),
             field('Phone', 'phone', 'tel'),
@@ -230,7 +231,7 @@ export const CAFE_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: '',
           submitLabel: 'Send enquiry'
-        }, { anchor: 'order' })
+        }, { variant: { tone: 'muted', layout: 'order' }, anchor: 'order' })
       ])
     ],
     collections: [
@@ -282,7 +283,7 @@ export const CAFE_KIT: SiteKit = siteKit(
           { label: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } }
         ],
         copyright: '© {year} {siteName}.'
-      })
+      }, { variant: { layout: 'centered' } })
     ]
   }
 );

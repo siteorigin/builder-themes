@@ -171,7 +171,7 @@
 				},
 				{
 					"id": "item-4",
-					"label": "Tuesday to Sunday, 5 to 10",
+					"label": "Dinner, Tuesday to Sunday",
 					"link": {
 						"type": "none",
 						"target": ""
@@ -347,6 +347,9 @@
 				},
 				"light": {
 					"label": "Light (tan paper)"
+				},
+				"brand": {
+					"label": "Brand color"
 				}
 			}
 		},
@@ -360,6 +363,15 @@
 				},
 				"minimal": {
 					"label": "One row"
+				},
+				"centered": {
+					"label": "Centered"
+				},
+				"letter": {
+					"label": "Letterhead (contact details large)"
+				},
+				"poster": {
+					"label": "Poster (the name across the page)"
 				}
 			}
 		}

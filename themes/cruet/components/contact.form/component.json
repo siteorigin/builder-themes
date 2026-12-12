@@ -2,7 +2,7 @@
 	"componentId": "contact.form",
 	"contractVersion": 1,
 	"name": "Contact form",
-	"description": "A real contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and clear sent and error messages. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
+	"description": "A real contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and clear sent and error messages. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page. Its layouts ask in the way of one kind of business: beside its introduction, as a reservation slip, an order pad, an event brief in parts or a bold poster.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -554,6 +554,28 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Beside its introduction"
+				},
+				"reservation": {
+					"label": "Reservation slip"
+				},
+				"order": {
+					"label": "Order pad"
+				},
+				"brief": {
+					"label": "Event brief"
+				},
+				"poster": {
+					"label": "Poster"
 				}
 			}
 		}

@@ -223,7 +223,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           fields: [
             field('Date you have in mind', 'date', 'date', { required: true, minDate: 'today', group: 'Your table' }),
             field('Number of guests', 'guests', 'number', { required: true, minNumber: '2', maxNumber: '12' }),
-            field('Meal', 'meal', 'select', { options: choices('Lunch', 'Dinner', 'Not sure yet') }),
+            field('Meal', 'meal', 'select', { options: choices('Lunch', 'Dinner', 'Not sure yet'), placeholder: 'Choose a meal' }),
             field('Allergies or dietary needs', 'dietary', 'textarea'),
             field('Your name', 'name', 'text', { required: true, group: 'About you' }),
             field('Email', 'email', 'email', { required: true }),
@@ -233,7 +233,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: '',
           submitLabel: 'Send enquiry'
-        }, muted)
+        }, { variant: { tone: 'muted', layout: 'reservation' } })
       ]),
       kitPage({ key: 'visit', title: 'Location and hours', route: '/visit/', description: 'Where {siteName} is, when it is open and how to get there.' }, (b) => [
         // The week itself is the opening: the title, and every day's hours ruled off beside it on the service red.
@@ -281,7 +281,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           lead: 'We are closed on Mondays. If the time you want is full, we will offer the nearest one we have. For tonight, ring +1 555 0142.',
           fields: [
             field('Day', 'date', 'date', { required: true, minDate: 'today', group: 'Your table' }),
-            field('Time', 'time', 'select', { required: true, options: choices('12 noon (weekends)', '1 pm (weekends)', '5 pm', '6 pm', '7 pm', '8 pm (Tuesday to Saturday)', '9 pm (Tuesday to Saturday)') }),
+            field('Time', 'time', 'select', { required: true, options: choices('12 noon (weekends)', '1 pm (weekends)', '5 pm', '6 pm', '7 pm', '8 pm (Tuesday to Saturday)', '9 pm (Tuesday to Saturday)'), placeholder: 'Choose a time' }),
             field('Number of guests', 'guests', 'number', { required: true, minNumber: '1', maxNumber: '6' }),
             field('Your name', 'name', 'text', { required: true, group: 'About you' }),
             field('Email', 'email', 'email', { required: true }),
@@ -291,7 +291,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: '',
           submitLabel: 'Send request'
-        }, { anchor: 'request' }),
+        }, { variant: { layout: 'reservation' }, anchor: 'request' }),
         b.place('contact.details', {
           eyebrow: '',
           heading: 'Prefer to call?',

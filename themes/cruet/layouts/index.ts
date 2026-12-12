@@ -15,8 +15,8 @@ import { TRUCK_FLATBREADS, TRUCK_STOPS } from '../kits/foodtruck';
 import { choices, faqs, field } from '../kits/shared';
 
 /** A page's own title over its introduction, on the opening ground the header stands on, in the layout that suits it. */
-const intro = (b: ContentBuilder, props: Record<string, unknown> = {}, layout = 'default') =>
-  b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props }, { variant: { tone: 'default', layout } });
+const intro = (b: ContentBuilder, props: Record<string, unknown> = {}, layout = 'default', tone = 'default') =>
+  b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props }, { variant: { tone, layout } });
 
 const muted = { variant: { tone: 'muted' } };
 const dark = { variant: { tone: 'inverse' } };
@@ -73,6 +73,17 @@ const eventQuestions = () => ({
     ['When is the date confirmed?', 'When we have agreed the menu and the price with you. Until then nothing is booked.']
   )
 });
+const priceQuestions = () => ({
+  eyebrow: '',
+  heading: 'Questions about pricing',
+  lead: 'If yours is not here, ask and we will answer it with your quote.',
+  items: faqs(
+    ['What does the price per guest include?', 'The food, its preparation and everything listed under the package. Anything else is written in your quote before you agree to it.'],
+    ['Is delivery included?', 'Within 15 miles, yes. Further away there is a delivery fee, which your quote will show.'],
+    ['Do you bring staff, plates and glasses?', 'With a seated dinner or a large event, yes. With lunch boxes we can add them.'],
+    ['What if someone cannot eat a dish?', 'Tell us when you write and we will plan their plate with the rest of the menu.']
+  )
+});
 const truckQuestions = () => ({
   eyebrow: '',
   heading: 'Before you set out',
@@ -87,7 +98,7 @@ const truckQuestions = () => ({
 /** A table request: the day, time and party first, then who is asking. */
 const tableFields = [
   field('Day', 'date', 'date', { required: true, group: 'Your table' }),
-  field('Time', 'time', 'select', { required: true, options: choices('12 noon', '1 pm', '6 pm', '7 pm', '8 pm') }),
+  field('Time', 'time', 'select', { required: true, options: choices('12 noon', '1 pm', '6 pm', '7 pm', '8 pm'), placeholder: 'Choose a time' }),
   field('Number of guests', 'guests', 'number', { required: true, minNumber: '1' }),
   field('Your name', 'name', 'text', { required: true, group: 'About you' }),
   field('Email', 'email', 'email', { required: true }),
@@ -158,21 +169,32 @@ export const CRUET_LAYOUTS: PageLayout[] = [
   ]),
   pageLayout({ id: 'about', name: 'About', description: 'An introduction, the story beside a picture and the values behind the food.', category: 'about', tags: ['about', 'story', 'who we are', 'kitchen'] }, (b) => [
     intro(b, { image: sampleImage('dining-room', 'Wooden tables laid with linen beside a tall window') }, 'step'),
-    b.place('content.media', { image: breadPicture(), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
+    b.place('content.media', { note: 'Baked on the day, in small batches.', image: breadPicture(), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
     b.place('content.text', { eyebrow: '', heading: 'How we cook' }, muted)
   ]),
   pageLayout({ id: 'contact', name: 'Contact', description: 'An introduction, the ways to reach you and a contact form.', category: 'contact', tags: ['contact', 'get in touch', 'form', 'enquiry'] }, (b) => [
-    intro(b),
+    intro(b, { lead: 'Ring, write or use the form. We answer every message ourselves.', image: sampleImage('table-bread', 'Torn bread, olive oil and a glass of red wine') }, 'split'),
     b.place('contact.details', { eyebrow: '' }),
     // Not connected to any form service until the author connects it.
-    b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' }, muted)
+    b.place('contact.form', {
+      eyebrow: '',
+      heading: 'Send us a message',
+      lead: 'For a question, a compliment or something we should put right.',
+      fields: [field('Your name', 'name', 'text', { required: true }), field('Email', 'email', 'email', { required: true }), field('Message', 'message', 'textarea', { required: true })],
+      endpoint: '',
+      accessKey: ''
+    }, muted)
   ]),
   pageLayout({ id: 'pricing', name: 'Packages and prices', description: 'An introduction, set menus or packages side by side and the questions people ask about them.', category: 'pricing', tags: ['pricing', 'packages', 'set menu', 'prices'] }, (b) => [
-    intro(b),
+    intro(b, { lead: 'What is included, and what it costs per guest.', image: sampleImage('garden-platters', 'Hands passing a platter of roasted vegetables across a garden table') }, 'split-start'),
     b.place('pricing.plans', { eyebrow: '', ...plans() }),
-    b.place('faq.list', { eyebrow: '', heading: 'Questions about pricing' }, muted)
+    b.place('faq.list', priceQuestions(), muted)
   ]),
-  pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and a list of questions with their answers.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' })]),
+  pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction, a list of questions with their answers and how to ask one that is missing.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [
+    intro(b, {}, 'centered', 'brand'),
+    b.place('faq.list', { eyebrow: '' }),
+    b.place('contact.details', { eyebrow: '', heading: 'Ask us yourself' }, muted)
+  ]),
 
   // Menus and visiting.
   pageLayout({ id: 'menu', name: 'Menu', description: 'An introduction, the menu in categories with links to each, and a closing call to book.', category: 'services', tags: ['menu', 'food', 'dishes', 'drinks', 'prices'] }, (b) => [
@@ -182,14 +204,14 @@ export const CRUET_LAYOUTS: PageLayout[] = [
     b.place('cta.banner', { ...ctaLinks, secondaryLabel: 'Contact us', secondaryLink: pageLink('contact') }, muted)
   ]),
   pageLayout({ id: 'visit', name: 'Visit: hours and location', description: 'Where you are, when you are open and how to get there, with a map and the questions guests ask before they come.', category: 'contact', tags: ['visit', 'hours', 'location', 'opening hours', 'find us', 'directions'] }, (b) => [
-    intro(b, { lead: 'Where we are, when we are open and how to reach us.' }),
+    intro(b, { lead: 'Where we are, when we are open and how to reach us.', image: sampleImage('dining-room', 'Wooden tables laid with linen beside a tall window') }, 'step'),
     b.place('visit.strip', { ...bareVisit, ...visitLinks, phone: '+1 555 0134', phoneLink: { type: 'tel', target: '+15550134' } }),
     b.place('media.map', { eyebrow: '', heading: 'On the map' }, muted),
     b.place('faq.list', { eyebrow: '', heading: 'Before you come' })
   ]),
   pageLayout({ id: 'reservations', name: 'Reservations', description: 'An introduction, how a table is held, and a request form. A request is an enquiry until you reply.', category: 'contact', tags: ['reservations', 'book a table', 'booking', 'table', 'enquiry'] }, (b) => [
-    intro(b, { lead: 'Tell us when and how many. We confirm every request by email or phone.' }),
-    b.place('contact.form', { eyebrow: '', heading: 'Request a table', lead: 'Tell us the day, the time and how many. We reply to confirm.', fields: tableFields, submitLabel: 'Send request', endpoint: '', accessKey: '' }),
+    intro(b, { lead: 'Tell us when and how many. We confirm every request by email or phone.', image: sampleImage('table-evening', 'A table for two laid with linen, wine glasses, bread and a candle beside a dark window') }, 'split'),
+    b.place('contact.form', { eyebrow: '', heading: 'Request a table', lead: 'Tell us the day, the time and how many. We reply to confirm.', fields: tableFields, submitLabel: 'Send request', endpoint: '', accessKey: '' }, { variant: { layout: 'reservation' } }),
     b.place('contact.details', { eyebrow: '', heading: 'Prefer to call?' }, muted)
   ]),
   pageLayout({ id: 'process', name: 'How we work', description: 'An introduction, the steps from first message to the last plate and the questions people ask.', category: 'services', tags: ['process', 'how it works', 'steps', 'catering'] }, (b) => [
@@ -198,23 +220,22 @@ export const CRUET_LAYOUTS: PageLayout[] = [
     b.place('faq.list', eventQuestions(), muted)
   ]),
   pageLayout({ id: 'quote', name: 'Request a quote', description: 'An introduction and a grouped brief for an event: what, when, how many, where and how it is served.', category: 'contact', tags: ['quote', 'catering', 'event', 'enquiry', 'brief'] }, (b) => [
-    intro(b, { lead: 'The more you tell us, the closer our first quote will be.' }),
-    b.place('contact.form', { eyebrow: '', heading: 'Your event', endpoint: '', accessKey: '' })
+    intro(b, { lead: 'The more you tell us, the closer our first quote will be.', image: sampleImage('table-setting', 'Hands setting a plate and a folded napkin at the head of a long linen-covered table in a garden') }, 'split'),
+    b.place('contact.form', { eyebrow: '', heading: 'The brief', endpoint: '', accessKey: '' }, { variant: { layout: 'brief' } })
   ]),
   pageLayout({ id: 'gallery', name: 'Gallery', description: 'An introduction, a gallery of the food, the room and the work, and a call to book.', category: 'portfolio', tags: ['gallery', 'photos', 'food', 'events'] }, (b) => [
     intro(b, {}, 'centered'),
     b.place('media.gallery', { eyebrow: '', ...roomPictures() }),
     b.place('cta.banner', ctaLinks, muted)
   ]),
-  pageLayout({ id: 'schedule', name: 'Where we are this week', description: 'An introduction, the stops of the week as a schedule and what to know before you come.', category: 'contact', tags: ['schedule', 'food truck', 'find us', 'stops', 'locations'] }, (b) => [
-    intro(b, { lead: 'Stops can change with the weather. When one does, we post the change here first.' }),
-    b.place('content.schedule', { eyebrow: '', heading: '', lead: '', items: TRUCK_STOPS }),
+  pageLayout({ id: 'schedule', name: 'Where we are this week', description: 'The stops of the week as the page’s opening, beside a picture, and what to know before you come.', category: 'contact', tags: ['schedule', 'food truck', 'find us', 'stops', 'locations'] }, (b) => [
+    b.place('content.schedule', { eyebrow: '', heading: '{pageTitle}', headingLevel: 'h1', lead: 'Stops can change with the weather. When one does, we post the change here first.', items: TRUCK_STOPS, image: sampleImage('hatch-flatbread', 'A charred flatbread filled with chicken, herbs and pickled onion held out from the truck’s hatch') }, { variant: { layout: 'masthead' } }),
     b.place('faq.list', truckQuestions(), muted)
   ]),
 
   // Home pages.
   pageLayout({ id: 'home-restaurant', name: 'Home: restaurant', description: 'A masthead hero, the visit strip, signature plates, the story beside a picture, questions and a call to book.', category: 'home', tags: ['home', 'restaurant', 'dinner', 'bistro'] }, (b) => [
-    b.place('hero.split', { ...heroLinks, image: sampleImage('dining-room', 'Wooden tables laid with linen beside a tall window') }),
+    b.place('hero.split', { ...heroLinks, image: sampleImage('dining-room', 'Wooden tables laid with linen beside a tall window') }, { variant: { layout: 'masthead' } }),
     b.place('visit.strip', { ...visitLinks, ...bareVisit }),
     b.place('features.grid', plates(), { variant: { layout: 'four-columns', tone: 'muted' } }),
     b.place('content.media', { eyebrow: 'Our kitchen', heading: 'The pass is open, so you can watch', note: '', points: [], body: ['We cook what the market has and change the menu when it changes. When something is not good that week, it comes off the list.'], image: sampleImage('kitchen-pass', 'Plated dishes on the pass under a warm lamp'), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
@@ -226,7 +247,7 @@ export const CRUET_LAYOUTS: PageLayout[] = [
     b.place('visit.strip', { ...bareVisit, address: '9 Cooper Street\nOld Market', addressNote: 'A counter and eight seats.', hours: CAFE_WEEK, hoursNote: 'Times are local.', contactHeading: 'Order ahead', contactText: 'Cakes and loaves by the day before.' }),
     b.place('features.grid', { eyebrow: '', heading: 'From the counter', lead: 'What is in the cabinet changes by the day. These are there most mornings.', showIcons: false, items: COUNTER }, { variant: { layout: 'four-columns' } }),
     b.place('pricing.menu', { eyebrow: '', heading: 'The short menu', lead: 'A few things from each part of the menu.', note: 'Please tell us about any allergy before you order.', items: CAFE_SHORT_MENU }, { variant: { layout: 'excerpt', tone: 'muted' } }),
-    b.place('content.media', { image: breadPicture(), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
+    b.place('content.media', { note: 'Baked on the day, in small batches.', image: breadPicture(), actionLabel: '', linkLabel: '' }, { variant: { layout: 'media-end' } }),
     b.place('cta.banner', { eyebrow: '', heading: 'Come while the trays are full', lead: 'The counter is fullest in the first hour. For a cake or a few loaves, ask us the day before.', primaryLabel: 'Visit us', primaryLink: pageLink('visit'), secondaryLabel: '' }, dark)
   ]),
   pageLayout({ id: 'home-caterer', name: 'Home: caterer', description: 'An event-table hero, the kinds of event you cater, sample menus, a gallery, the process and a call to ask for a quote.', category: 'home', tags: ['home', 'caterer', 'catering', 'events'] }, (b) => [
@@ -238,8 +259,8 @@ export const CRUET_LAYOUTS: PageLayout[] = [
       primaryLink: pageLink('quote'),
       secondaryLabel: 'See sample menus',
       secondaryLink: pageLink('menus'),
-      image: sampleImage('garden-table', 'A long banquet table laid under trees')
-    }),
+      image: sampleImage('linen-table', 'Hands passing a platter of roasted vegetables across a linen-covered table, with salad, bread and white flowers')
+    }, { variant: { layout: 'tablecloth' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }),
     b.place('services.compare', { eyebrow: 'Events we cater', heading: 'Whatever the occasion', ...occasions() }),
     b.place('pricing.plans', { eyebrow: '', ...plans() }, muted),
     b.place('media.gallery', { eyebrow: '', heading: 'On the table', lead: 'Platters, trays and lunch boxes, as they reach your guests.', ...eventPictures() }),

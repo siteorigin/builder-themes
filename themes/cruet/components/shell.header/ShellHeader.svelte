@@ -1138,6 +1138,14 @@
 		}
 	}
 
+	/* The row is measured by laying it out (measureFit), so its layout never moves by a transition: with reduced motion
+	   on, the base stylesheet gives every property a moment's one, the row would be read as it was before, and each frame
+	   of it would start another measurement. */
+	.so-header__inner,
+	:where(.so-header__inner) > :global(*),
+	:where(.so-header--measure) :global(*) {
+		transition-property: none !important;
+	}
 	/* Measuring the row (measureFit): as wide as its contents on one line, nothing wrapping. */
 	:where(.so-header--measure) > .so-header__inner {
 		width: max-content;

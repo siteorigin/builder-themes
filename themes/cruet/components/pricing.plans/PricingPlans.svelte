@@ -163,7 +163,8 @@
 	.pricing__plans {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		column-gap: var(--so-grid-gutter, var(--so-space-lg));
+		/* Room for the recommended plan's panel, which reaches into the gutters, to stand clear of its neighbours. */
+		column-gap: calc(var(--so-grid-gutter, var(--so-space-lg)) + var(--so-space-md));
 		row-gap: 0;
 		list-style: none;
 		margin: 0;

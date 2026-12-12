@@ -173,7 +173,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           heading: 'Ask about an event',
           lead: 'Start with the kind of event, the date and the place. This is an enquiry; nothing is booked until we have confirmed it with you.',
           fields: [
-            field('Kind of event', 'event-type', 'select', { required: true, options: choices('Private party', 'Wedding or reception', 'Works lunch or launch', 'Something else'), group: 'The event' }),
+            field('Kind of event', 'event-type', 'choice', { required: true, options: choices('Private party', 'Wedding or reception', 'Works lunch or launch', 'Something else'), group: 'The event' }),
             field('Date', 'date', 'date', { required: true, minDate: 'today' }),
             field('Where is it?', 'location', 'text', { required: true, placeholder: 'A venue name or a town' }),
             field('Number of guests', 'guests', 'number', { required: true, minNumber: '10' }),
@@ -185,7 +185,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: '',
           submitLabel: 'Send enquiry'
-        }, muted),
+        }, { variant: { tone: 'muted', layout: 'poster' } }),
         // A way to ask that does not depend on the form.
         b.place('contact.details', {
           eyebrow: '',
@@ -240,7 +240,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: '',
           submitLabel: 'Send message'
-        }, muted)
+        }, { variant: { tone: 'muted', layout: 'poster' } })
       ])
     ]
   },
@@ -256,7 +256,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           { label: '+1 555 0188', link: { type: 'tel', target: '+15550188' } }
         ],
         copyright: '© {year} {siteName}.'
-      })
+      }, { variant: { tone: 'brand', layout: 'poster' } })
     ]
   }
 );

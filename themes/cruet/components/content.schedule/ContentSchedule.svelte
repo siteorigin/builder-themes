@@ -714,9 +714,9 @@
 			font-size: var(--so-text-menu-category-size, var(--so-text-h3-size));
 			color: inherit;
 		}
-		/* The street's column is a third of the row at most, so the stop keeps room at a tablet's width. */
+		/* The stop and its street share the row, so the street is read beside the stop and not at the page's far edge. */
 		:where(.schedule--layout-masthead) .schedule__item {
-			grid-template-columns: 10rem minmax(0, 1fr) minmax(0, min(17rem, 32%));
+			grid-template-columns: 10rem minmax(0, 1fr) minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
 		}
 		:where(.schedule--layout-masthead) .schedule__time {
@@ -789,22 +789,45 @@
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
 	}
-	/* Below desktop the picture opens the page as a band across it, deep enough to keep the hand and what it holds, with the week starting under it. */
+	/* Below desktop the heading stands beside a tall slice of the picture that runs to the page's corner, and the week
+	   starts right under them, so several days of it are on a phone's first screen. */
 	@media (max-width: 1023.98px) {
 		.schedule:where(.schedule--pictured) {
 			padding-block-start: 0;
 		}
 		:where(.schedule--pictured) .schedule__inner {
-			display: flex;
-			flex-direction: column;
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+			column-gap: var(--so-space-md);
+		}
+		:where(.schedule--pictured) .schedule__intro {
+			align-self: end;
+			margin-block: var(--so-space-lg) var(--so-space-md);
+		}
+		:where(.schedule--pictured) .schedule__heading {
+			font-size: min(var(--so-text-display-size), 29cqi);
+		}
+		:where(.schedule--pictured.schedule--long-heading) .schedule__heading {
+			font-size: min(var(--so-text-h2-size), 15cqi);
+		}
+		:where(.schedule--pictured) .schedule__body {
+			grid-column: 1 / -1;
 		}
 		.schedule__figure {
-			order: -1;
-			margin: 0 calc(var(--so-container-gutter) * -1) var(--so-space-lg);
+			position: relative;
+			grid-row: 1;
+			grid-column: 2;
+			min-block-size: 11rem;
+			margin-inline-end: calc(var(--so-container-gutter) * -1);
 		}
 		:where(.schedule__figure) :global(.schedule__image) {
-			aspect-ratio: 3 / 2;
+			position: absolute;
+			inset: 0;
+			aspect-ratio: auto;
 			object-position: 50% 45%;
+		}
+		.schedule__body:where(.schedule--pictured *):where(:first-child) {
+			grid-row: 2;
 		}
 	}
 	.schedule__strip {

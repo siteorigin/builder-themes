@@ -466,5 +466,93 @@
 		"variants": {
 			"layout": "serving"
 		}
+	},
+	"tablecloth": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Catering for weddings and working lunches",
+			"lead": "From 8 guests to 300.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"note": "Three menus to start from",
+			"links": [
+				{
+					"id": "l1",
+					"label": "A summer garden table",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "A working lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "l3",
+					"label": "A standing reception",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:linen-table",
+				"alt": "A sample picture"
+			}
+		},
+		"variants": {
+			"layout": "tablecloth"
+		}
+	},
+	"tablecloth-no-picture": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Catering for weddings and working lunches",
+			"lead": "From 8 guests to 300.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/quote"
+			},
+			"note": "Three menus to start from",
+			"links": [
+				{
+					"id": "l1",
+					"label": "A summer garden table",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "l2",
+					"label": "A working lunch",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				},
+				{
+					"id": "l3",
+					"label": "A standing reception",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/menus"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "tablecloth"
+		}
 	}
 }

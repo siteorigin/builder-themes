@@ -644,6 +644,9 @@
 				},
 				"serving": {
 					"label": "Picture to the edge, links as a menu"
+				},
+				"tablecloth": {
+					"label": "Words on the picture’s own cloth"
 				}
 			}
 		}
