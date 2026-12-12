@@ -74,7 +74,7 @@
 		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
 	{#if shown.length}
-		<dl class="facts__list">
+		<dl class={['facts__list', variant_layout === 'grid' && so_o?.list]}>
 			{#each items ?? [] as item (item.id)}
 				{#if shown.includes(item)}
 					<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>

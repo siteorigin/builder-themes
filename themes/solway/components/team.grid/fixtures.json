@@ -1208,5 +1208,182 @@
 			"lead": "",
 			"people": []
 		}
+	},
+	"solo-portrait-least": {
+		"variants": {
+			"layout": "profile"
+		},
+		"props": {
+			"heading": "Meet your practitioner",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex Morgan in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "Alex has worked with people of all ages for many years, and is happiest when a plan is simple enough to fit into a normal week.\nAppointments are unhurried: the first is an hour, and there is always time to ask questions.",
+					"credentials": "Credentials the owner supplies, such as a degree or a professional membership.",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday, in the clinic; follow-ups online",
+					"linkLabel": "Ask for an appointment with Alex",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/alex"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:soloPortraitShare": 4
+				}
+			}
+		}
+	},
+	"solo-portrait-most": {
+		"variants": {
+			"layout": "profile"
+		},
+		"props": {
+			"heading": "Meet your practitioner",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex Morgan in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "Alex has worked with people of all ages for many years, and is happiest when a plan is simple enough to fit into a normal week.\nAppointments are unhurried: the first is an hour, and there is always time to ask questions.",
+					"credentials": "Credentials the owner supplies, such as a degree or a professional membership.",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday, in the clinic; follow-ups online",
+					"linkLabel": "Ask for an appointment with Alex",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/alex"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:soloPortraitShare": 7
+				}
+			}
+		}
+	},
+	"visit-overlap-least": {
+		"variants": {
+			"layout": "profile"
+		},
+		"props": {
+			"heading": "Meet your practitioner",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex Morgan in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "Alex has worked with people of all ages for many years, and is happiest when a plan is simple enough to fit into a normal week.\nAppointments are unhurried: the first is an hour, and there is always time to ask questions.",
+					"credentials": "Credentials the owner supplies, such as a degree or a professional membership.",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday, in the clinic; follow-ups online",
+					"linkLabel": "Ask for an appointment with Alex",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/alex"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:visitOverlapScale": 0
+				}
+			}
+		}
+	},
+	"visit-overlap-most": {
+		"variants": {
+			"layout": "profile"
+		},
+		"props": {
+			"heading": "Meet your practitioner",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex Morgan in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "Alex has worked with people of all ages for many years, and is happiest when a plan is simple enough to fit into a normal week.\nAppointments are unhurried: the first is an hour, and there is always time to ask questions.",
+					"credentials": "Credentials the owner supplies, such as a degree or a professional membership.",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday, in the clinic; follow-ups online",
+					"linkLabel": "Ask for an appointment with Alex",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/alex"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:visitOverlapScale": 1.5
+				}
+			}
+		}
+	},
+	"every-spacing": {
+		"variants": {
+			"layout": "profile"
+		},
+		"props": {
+			"heading": "Meet your practitioner",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:physio-1",
+						"alt": "Alex Morgan in a bright treatment room"
+					},
+					"name": "Alex Morgan",
+					"role": "Physiotherapist",
+					"bio": "Alex has worked with people of all ages for many years, and is happiest when a plan is simple enough to fit into a normal week.\nAppointments are unhurried: the first is an hour, and there is always time to ask questions.",
+					"credentials": "Credentials the owner supplies, such as a degree or a professional membership.",
+					"focus": "Back and neck pain, and stiffness from sitting",
+					"days": "Monday to Thursday, in the clinic; follow-ups online",
+					"linkLabel": "Ask for an appointment with Alex",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/team/alex"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"visit": {
+				"base": {
+					"paddingBlock": "40px",
+					"paddingInline": "48px",
+					"minHeight": "14rem"
+				}
+			}
+		}
 	}
 }

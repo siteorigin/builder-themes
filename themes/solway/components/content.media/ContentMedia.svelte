@@ -62,7 +62,7 @@
 		{#if withPicture}{@render picture()}{/if}
 		{#if has(points) || has(actionLabel) || has(linkLabel)}
 			<!-- The visit card when it stands by a picture with points to hold; else the same things, plain, under the words. -->
-			<div class={['media__extras', carded && 'media__card', carded && 'so-surface']}>
+			<div class={['media__extras', carded && 'media__card', carded && 'so-surface', so_o?.extras]}>
 				{#if has(points)}
 					<ul class={['media__points', so_o?.points]}>
 						{#each points as point (point.id)}
@@ -129,6 +129,7 @@
 	   grid. The text keeps its columns on either side, the picture first or last. Stacked below: picture, then text. */
 	.media__inner {
 		--media-split: 6;
+		--media-text-split: 7;
 		gap: var(--so-space-xl);
 	}
 	@media (min-width: 1024px) {
@@ -214,12 +215,12 @@
 	@media (min-width: 1024px) {
 		.media__content:where(.media--text-only.media--carded .media__content) {
 			grid-row: 1;
-			grid-column: 1 / span round(max(1, var(--media-columns) * 7 / 12), 1);
+			grid-column: 1 / span round(max(1, var(--media-columns) * var(--media-text-split) / 12), 1);
 			align-self: center;
 		}
 		.media__card:where(.media--text-only .media__card) {
 			grid-row: 1;
-			grid-column: span round(max(1, var(--media-columns) * 5 / 12), 1) / -1;
+			grid-column: span round(max(1, var(--media-columns) * (12 - var(--media-text-split)) / 12), 1) / -1;
 			align-self: center;
 			margin: 0;
 		}

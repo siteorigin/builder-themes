@@ -378,7 +378,33 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--places-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the question takes beside the spine, from desktop up.",
+					"min": 3,
+					"max": 5,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide spine"
+						},
+						{
+							"value": 4,
+							"label": "Original"
+						},
+						{
+							"value": 5,
+							"label": "Wide question"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -405,6 +431,45 @@
 				"maxWidth"
 			]
 		},
+		"spine": {
+			"nodeId": "spine",
+			"label": "Spine",
+			"styleControls": [],
+			"variables": {
+				"swayScale": {
+					"css": "--places-sway-scale",
+					"kind": "number",
+					"label": "Spine sway",
+					"description": "How far the spine curves from side to side, against the original.",
+					"min": 0,
+					"max": 1.5,
+					"step": 0.1,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Straight"
+						},
+						{
+							"value": 0.5,
+							"label": "Subtle"
+						},
+						{
+							"value": 1,
+							"label": "Original"
+						}
+					]
+				}
+			}
+		},
+		"placeRow": {
+			"nodeId": "placeRow",
+			"label": "Place row",
+			"styleControls": [
+				"minHeight"
+			],
+			"list": "places"
+		},
 		"placeName": {
 			"nodeId": "placeName",
 			"label": "Place",
@@ -422,6 +487,14 @@
 				"color"
 			]
 		},
+		"otherRow": {
+			"nodeId": "otherRow",
+			"label": "Other reason row",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"list": "others"
+		},
 		"otherName": {
 			"nodeId": "otherName",
 			"label": "Other reason",
@@ -432,6 +505,20 @@
 			"list": "others"
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and spine",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"spine"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

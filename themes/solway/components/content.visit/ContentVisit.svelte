@@ -83,11 +83,11 @@
 			</div>
 		{/if}
 		<!-- role="list": the reset's list-style: none would otherwise cost the list its count in Safari. -->
-		<ol role="list" class={['visit__list', mirror >= 0 && 'visit__list--mirrored']}>
+		<ol role="list" class={['visit__list', mirror >= 0 && 'visit__list--mirrored', variant_layout !== 'sheet' && so_o?.telling, variant_layout === 'mat' && so_o?.mat]}>
 			{#each steps ?? [] as step (step.id)}
 				{#if shown.includes(step)}
 					{@const i = shown.indexOf(step)}
-					<li class={['visit__stage', i === mirror && 'visit__stage--mirror', mirror >= 0 && i > mirror && 'visit__stage--after']} style:--stage-row={row(i)}>
+					<li class={['visit__stage', i === mirror && 'visit__stage--mirror', mirror >= 0 && i > mirror && 'visit__stage--after', so_o?.stage, so_oi?.[step.id]?.stage, i === mirror && so_o?.mirrorPanel]} style:--stage-row={row(i)}>
 						{#if has(step.when) && opens(step)}
 							<p data-so-text={so_text?.('steps.when', step.id)} class={['visit__when', so_o?.stepWhen, so_oi?.[step.id]?.stepWhen]}>{step.when}</p>
 						{/if}
@@ -151,6 +151,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.visit__inner {
+		--visit-split: 5;
 		container: visit / inline-size;
 		display: grid;
 		gap: var(--so-space-2xl);
@@ -191,6 +192,7 @@
 		letter-spacing: var(--so-text-lead-tracking);
 	}
 	.visit__list {
+		--visit-roll-scale: 1;
 		display: grid;
 		gap: var(--so-space-xl);
 		min-width: 0;
@@ -262,7 +264,7 @@
 	}
 	@container visit-section (min-width: 60rem) {
 		.visit__inner:where(.visit--layout-phrase > *) {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--visit-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 		}
 		.visit__intro:where(.visit--layout-phrase *) {
@@ -494,7 +496,7 @@
 	/* Mat: unrolled across the floor. The list is the unrolled sheet. Its two ends share the same grain and the roll
 	   takes half its diameter beyond the sheet, with the other half reserved inside the padding. */
 	:where(.visit--layout-mat) .visit__list {
-		--roll: clamp(4rem, 20cqi, 5rem);
+		--roll: calc(clamp(4rem, 20cqi, 5rem) * var(--visit-roll-scale));
 		--radius: calc(var(--roll) / 2);
 		--rim: calc(var(--roll) * .22);
 		--grain: 180deg;
@@ -574,7 +576,7 @@
 	}
 	@container visit (min-width: 54rem) {
 		:where(.visit--layout-mat) .visit__list {
-			--roll: 10cqi;
+			--roll: calc(10cqi * var(--visit-roll-scale));
 			--grain: 90deg;
 			flex-flow: row wrap;
 			align-content: center;

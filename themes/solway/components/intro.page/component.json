@@ -230,7 +230,33 @@
 				"paddingBlock",
 				"background",
 				"minHeight"
-			]
+			],
+			"variables": {
+				"hangScale": {
+					"css": "--intro-hang-scale",
+					"kind": "number",
+					"label": "Card hang",
+					"description": "How far the visit card or the picture hangs below the opening’s ground, against the original.",
+					"min": 0,
+					"max": 1.5,
+					"step": 0.1,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 0.5,
+							"label": "Shallow"
+						},
+						{
+							"value": 1,
+							"label": "Original"
+						}
+					]
+				}
+			}
 		},
 		"container": {
 			"nodeId": "container",
@@ -246,7 +272,91 @@
 			"label": "Copy",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--intro-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the copy takes beside the picture, from desktop up.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				},
+				"mirroredCopyShare": {
+					"css": "--intro-mirrored-split",
+					"kind": "number",
+					"label": "Copy width, picture first",
+					"description": "How many of twelve columns the copy takes in the Picture first layout, from desktop up.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide picture"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				},
+				"panelCopyShare": {
+					"css": "--intro-panel-split",
+					"kind": "number",
+					"label": "Copy width beside panel",
+					"description": "How many of twelve columns the copy takes beside the pictured panel of the Split layout, from desktop up.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide panel"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				}
+			}
+		},
+		"words": {
+			"nodeId": "words",
+			"label": "Copy column",
+			"styleControls": []
+		},
+		"mirroredWords": {
+			"nodeId": "mirroredWords",
+			"label": "Copy column (Picture first)",
+			"styleControls": []
 		},
 		"title": {
 			"nodeId": "title",
@@ -294,7 +404,9 @@
 			"label": "Next action",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock",
+				"minHeight"
 			]
 		},
 		"card": {
@@ -307,7 +419,8 @@
 				"background",
 				"border",
 				"radius",
-				"shadow"
+				"shadow",
+				"minHeight"
 			]
 		},
 		"facts": {
@@ -342,7 +455,8 @@
 			"label": "Picture frame",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"radius",
+				"minHeight"
 			]
 		},
 		"media": {
@@ -357,6 +471,32 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Copy and picture",
+			"part": "content",
+			"variable": "copyShare",
+			"between": [
+				"words",
+				"figure"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Copy and picture, picture first",
+			"part": "content",
+			"variable": "mirroredCopyShare",
+			"between": [
+				"mirroredWords",
+				"figure"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

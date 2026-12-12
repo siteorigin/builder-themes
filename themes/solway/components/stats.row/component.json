@@ -331,14 +331,16 @@
 			"nodeId": "grid",
 			"label": "Figures",
 			"styleControls": [
-				"columnGap"
+				"columnGap",
+				"rowGap"
 			]
 		},
 		"figure": {
 			"nodeId": "figure",
 			"label": "Figure",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"rowGap"
 			],
 			"list": "items"
 		},

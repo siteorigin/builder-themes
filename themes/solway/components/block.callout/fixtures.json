@@ -70,5 +70,28 @@
 			"heading": "",
 			"text": ""
 		}
+	},
+	"every-spacing": {
+		"props": {
+			"icon": "calendar-check",
+			"eyebrow": "New clients",
+			"actionLabel": "Request an appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		},
+		"overrides": {
+			"icon": {
+				"base": {
+					"width": "48px"
+				}
+			},
+			"root": {
+				"base": {
+					"minHeight": "320px"
+				}
+			}
+		}
 	}
 }

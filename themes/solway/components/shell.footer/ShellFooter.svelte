@@ -98,9 +98,9 @@
 					<div class="footer__identity">
 						{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
 						{#if named}<p data-so-text={so_text?.('siteName')} class={['footer__name', nameLong && 'footer__name--long', logoShown && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>{/if}
-						{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
+						{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
 						{#if has(social)}
-							<ul class="footer__social">
+							<ul class={['footer__social', so_o?.social]}>
 								{#each social as item (item.id)}
 									{#if has(item.link)}
 										<li>
@@ -156,7 +156,7 @@
 		{/if}
 		{@render slot_newsletter?.()}
 		{#if has(copyright) || policies.length}
-			<div class="footer__base">
+			<div class={['footer__base', so_o?.base]}>
 				{#if has(copyright)}<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>{/if}
 				{#if policies.length}
 					<ul class="footer__legal">
@@ -198,6 +198,7 @@
 	/* The columns. A phone is one column; a tablet puts the identity across the top and the groups in two columns
 	   beneath it; a desktop sets the identity beside every group, each group an equal share. */
 	.footer__columns {
+		--footer-brand-share: 1.3;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl) var(--so-space-lg);
@@ -411,7 +412,7 @@
 	}
 	@media (min-width: 1280px) {
 		:where(.footer:not(.footer--layout-minimal)) .footer__columns {
-			grid-template-columns: minmax(0, 1.3fr) repeat(var(--footer-groups, 1), minmax(0, 1fr));
+			grid-template-columns: calc((100% - var(--footer-groups, 1) * var(--so-space-xl)) * var(--footer-brand-share) / (var(--footer-brand-share) + var(--footer-groups, 1))) repeat(var(--footer-groups, 1), minmax(0, 1fr));
 		}
 	}
 	/* Beside the lists, or in a one-row footer beside its links, the identity takes one column. */

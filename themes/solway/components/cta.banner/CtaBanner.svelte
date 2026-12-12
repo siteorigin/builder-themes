@@ -84,7 +84,7 @@
 		<div class={['cta__panel', so_px?.panel && 'so-px', so_o?.panel]}>
 			{#if so_px?.panel}<span class="so-px-layer" aria-hidden="true"></span>{/if}
 			{#if hasMain}
-				<div class={['cta__main', so_o?.content]}>
+				<div class={['cta__main', so_o?.content, variant_layout === 'phone' && so_o?.phoneCopy]}>
 					{#if hasCopy}
 						<div class="cta__copy">
 							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['cta__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -98,7 +98,7 @@
 				</div>
 			{/if}
 			{#if hasDetails}
-				<div class={['cta__details', carded && 'so-surface', so_o?.details]}>
+				<div class={['cta__details', carded && 'so-surface', so_o?.details, variant_layout === 'phone' && so_o?.phoneDetails]}>
 					{#if shownFacts.length}
 						<ul class={['cta__facts', so_o?.facts]}>
 							{#each facts ?? [] as fact (fact.id)}
@@ -145,6 +145,9 @@
 
 	/* The panel: the page's opening ground, flat. The other tones repaint it. */
 	.cta__panel {
+		--cta-phone-split: 7;
+		--cta-card-drop-scale: 1;
+		--cta-copy-track-shift: 0;
 		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -596,7 +599,7 @@
 	@media (min-width: 1024px) {
 		.cta__panel:where(.cta--layout-phone .cta__panel) {
 			display: grid;
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--cta-phone-split) / 12) minmax(0, 1fr);
 			align-items: end;
 		}
 		.cta__details:where(.cta--layout-phone .cta__details) {
@@ -660,7 +663,7 @@
 	/* The visit card, as the page's opening has it: paper, a fine edge and the theme's one resting shadow, hanging below
 	   the panel's foot. Its inks are the light ground's whatever the panel's tone. */
 	.cta__panel:where(.cta--carded .cta__panel) {
-		--cta-hang: var(--so-space-2xl);
+		--cta-hang: calc(var(--so-space-2xl) * var(--cta-card-drop-scale));
 		margin-block-end: var(--cta-hang);
 	}
 	.cta__details:where(.cta--carded .cta__details) {
@@ -696,7 +699,7 @@
 	/* Centred, the card lies across the panel's foot, its facts, action and alternative in one row. */
 	@media (min-width: 1024px) {
 		.cta__panel:where(.cta--layout-centered.cta--carded .cta__panel) {
-			--cta-hang: var(--so-space-xl);
+			--cta-hang: calc(var(--so-space-xl) * var(--cta-card-drop-scale));
 			gap: var(--so-space-2xl);
 			padding-block: var(--so-space-3xl) var(--so-space-xl);
 		}
@@ -719,18 +722,18 @@
 		}
 
 		.cta__panel:where(.cta--layout-default.cta--carded .cta__panel) {
-			--cta-hang: var(--so-space-3xl);
+			--cta-hang: calc(var(--so-space-3xl) * var(--cta-card-drop-scale));
 			align-items: end;
 		}
 		.cta__main:where(.cta--layout-default.cta--carded .cta__main) {
 			align-self: center;
 		}
 		.cta__details:where(.cta--layout-default.cta--carded .cta__details) {
-			grid-column: span round(max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * 5 / 12)), 1) / -1;
+			grid-column: span round(max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * (5 - var(--cta-copy-track-shift)) / 12)), 1) / -1;
 			margin-block-end: calc(-1 * var(--cta-hang) - var(--so-space-2xl));
 		}
 		.cta__main:where(.cta--layout-default.cta--carded .cta__main) {
-			grid-column: 1 / span round(max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * 6 / 12)), 1);
+			grid-column: 1 / span round(max(1, min(var(--so-grid-columns) - 1, var(--so-grid-columns) * (6 + var(--cta-copy-track-shift)) / 12)), 1);
 		}
 	}
 </style>

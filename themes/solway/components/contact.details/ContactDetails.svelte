@@ -61,6 +61,20 @@
 	const emailish = (value, link) => String(link?.href ?? '').startsWith('mailto:') || /^[^\s@]+@[^\s@]+$/.test(words(value));
 </script>
 
+{#snippet hoursBox()}
+	<div class={['contact__hours', variant_layout === 'panel' && 'so-surface', so_o?.hours]}>
+		{#if has(hoursLabel)}<p data-so-text={so_text?.('hoursLabel')} class="contact__hours-label" id={uid + '-hours'}>{hoursLabel}</p>{/if}
+		<dl class="contact__rows" aria-labelledby={has(hoursLabel) ? uid + '-hours' : undefined}>
+			{#each rows as row (row.id)}
+				<div class={['contact__row', so_o?.hoursRow]}>
+					<dt data-so-text={so_text?.('hours.day', row.id)} class="contact__day">{row.day}</dt>
+					<dd data-so-text={so_text?.('hours.time', row.id)} class="contact__time"><bdi>{#each ranges(row.time) as part, i (i)}{#if i % 2}<span class="contact__range">{part}</span>{:else}{part}{/if}{/each}</bdi></dd>
+				</div>
+			{/each}
+		</dl>
+	</div>
+{/snippet}
+
 <!-- An email address may break after its @ and nowhere else; the text stays the same to copy or hear. -->
 {#snippet address(value, link)}{#if emailish(value, link)}{#each String(value).split(/(?<=@)/) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else}{value}{/if}{/snippet}
 
@@ -106,17 +120,7 @@
 					</figure>
 				{/if}
 				{#if rows.length}
-					<div class={['contact__hours', variant_layout === 'panel' && 'so-surface', so_o?.hours]}>
-						{#if has(hoursLabel)}<p data-so-text={so_text?.('hoursLabel')} class="contact__hours-label" id={uid + '-hours'}>{hoursLabel}</p>{/if}
-						<dl class="contact__rows" aria-labelledby={has(hoursLabel) ? uid + '-hours' : undefined}>
-							{#each rows as row (row.id)}
-								<div class="contact__row">
-									<dt data-so-text={so_text?.('hours.day', row.id)} class="contact__day">{row.day}</dt>
-									<dd data-so-text={so_text?.('hours.time', row.id)} class="contact__time"><bdi>{#each ranges(row.time) as part, i (i)}{#if i % 2}<span class="contact__range">{part}</span>{:else}{part}{/if}{/each}</bdi></dd>
-								</div>
-							{/each}
-						</dl>
-					</div>
+					{#if variant_layout === 'columns'}<div class={['contact__hours-column', so_o?.hoursColumn]}>{@render hoursBox()}</div>{:else}{@render hoursBox()}{/if}
 				{/if}
 				{#if directions}
 					<SoLink data-so-text={so_text?.('directionsLabel')} link={directionsLink} appearance="link" class={['contact__directions', so_o?.directions]}>{directionsLabel}</SoLink>
@@ -205,6 +209,7 @@
 	}
 	.contact__inner {
 		--contact-split: 5;
+		--contact-panel-shift: 0;
 		display: grid;
 		gap: var(--so-space-xl);
 	}
@@ -219,6 +224,7 @@
 		margin-block-end: 0;
 	}
 	.contact__details {
+		--contact-methods-split: 6;
 		display: grid;
 		align-content: start;
 		justify-items: start;
@@ -298,6 +304,10 @@
 	/* Day and times keep their sides on every row: a long day wraps within its own column, so the times stay one
 	   right-aligned column down the list. The day always keeps a fair share of the row; hours with more to say wrap
 	   between their words, and each range of times ("10 am–2 pm") stays on one line. */
+	.contact__hours-column {
+		width: 100%;
+		min-width: 0;
+	}
 	.contact__row {
 		display: grid;
 		grid-template-columns: minmax(min(9rem, 40%), 1fr) minmax(min-content, max-content);
@@ -399,7 +409,7 @@
 	@media (min-width: 1024px) {
 		/* Columns: the intro on its own row, the methods and the hours beneath it side by side. */
 		.contact__details:where(:is(.contact--layout-columns, .contact--layout-large) .contact__details) {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: calc((100% - var(--so-space-3xl)) * var(--contact-methods-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-3xl);
 			align-items: start;
 		}
@@ -446,7 +456,7 @@
 		.contact__inner:where(.contact--layout-panel .contact__inner)::before {
 			content: '';
 			grid-row: 1 / -1;
-			grid-column: 8 / -1;
+			grid-column: calc(8 + var(--contact-panel-shift)) / -1;
 			margin-block-start: calc(-1 * var(--so-space-3xl));
 			margin-inline-end: calc(-1 * (var(--so-container-gutter) + max(0px, (100cqw - var(--so-container-content)) / 2)));
 			background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
@@ -456,16 +466,16 @@
 		}
 		.contact__content:where(.contact--layout-panel .contact__content) {
 			grid-row: 1;
-			grid-column: 1 / span 6;
+			grid-column: 1 / span calc(6 + var(--contact-panel-shift));
 		}
 		.contact__list:where(.contact--layout-panel .contact__list) {
 			grid-row: 2;
-			grid-column: 1 / span 6;
+			grid-column: 1 / span calc(6 + var(--contact-panel-shift));
 			align-self: start;
 		}
 		.contact__hours:where(.contact--layout-panel .contact__hours) {
 			grid-row: 1 / span 2;
-			grid-column: 7 / -1;
+			grid-column: calc(7 + var(--contact-panel-shift)) / -1;
 			align-self: center;
 			position: relative;
 			margin-block-end: calc(-1 * var(--so-space-xl));
@@ -476,7 +486,7 @@
 		}
 		.contact__figure:where(.contact--layout-panel .contact__figure) {
 			grid-row: 1 / span 2;
-			grid-column: 8 / -1;
+			grid-column: calc(8 + var(--contact-panel-shift)) / -1;
 			aspect-ratio: auto;
 			height: 0;
 			min-height: calc(100% + var(--so-space-3xl));
@@ -493,7 +503,7 @@
 		}
 		:where(.contact--layout-panel) :global(.contact__directions) {
 			grid-row: 3;
-			grid-column: 1 / span 6;
+			grid-column: 1 / span calc(6 + var(--contact-panel-shift));
 		}
 
 		.contact__inner:where(.contact--layout-default .contact__inner:has(> .contact__content + .contact__details)) {

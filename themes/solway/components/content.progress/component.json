@@ -330,7 +330,33 @@
 				"background",
 				"color",
 				"minHeight"
-			]
+			],
+			"variables": {
+				"chartHeight": {
+					"css": "--progress-chart-height",
+					"kind": "number",
+					"label": "Chart height",
+					"description": "How tall the columns stand from desktop up, in rem.",
+					"min": 20,
+					"max": 44,
+					"step": 2,
+					"default": 34,
+					"presets": [
+						{
+							"value": 24,
+							"label": "Low"
+						},
+						{
+							"value": 34,
+							"label": "Original"
+						},
+						{
+							"value": 42,
+							"label": "Tall"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -361,7 +387,9 @@
 		"stage": {
 			"nodeId": "stage",
 			"label": "Stage",
-			"styleControls": [],
+			"styleControls": [
+				"rowGap"
+			],
 			"list": "stages"
 		},
 		"stageTitle": {
@@ -378,6 +406,21 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"foot": {
+			"nodeId": "foot",
+			"label": "Foot",
+			"styleControls": [
+				"paddingInline",
+				"marginBlockStart"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Note",
+			"styleControls": [
+				"maxWidth"
 			]
 		},
 		"action": {

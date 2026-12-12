@@ -133,7 +133,7 @@
 		{#if hasContent}
 			<div class={['intro__content', so_o?.content]}>
 				{#if !plated}
-					<div class="intro__words">
+					<div class={['intro__words', pictured && variant_layout === 'default' && so_o?.words, pictured && variant_layout === 'media-start' && so_o?.mirroredWords]}>
 						{@render title()}
 						{#if hasCopy}
 							<div class={['intro__copy', so_o?.copy]}>
@@ -202,6 +202,7 @@
 	.intro {
 		--intro-ground: var(--so-color-background);
 		--intro-hang: 0px;
+		--intro-hang-scale: 1;
 		--intro-pad: var(--so-space-2xl);
 		container: intro / inline-size;
 		overflow-x: clip;
@@ -222,11 +223,11 @@
 		color: var(--so-color-on-inverse);
 	}
 	.intro:where(.intro--carded) {
-		--intro-hang: var(--so-space-2xl);
+		--intro-hang: calc(var(--so-space-2xl) * var(--intro-hang-scale));
 	}
 
 	.intro:where(.intro--pictured) {
-		--intro-hang: var(--so-space-3xl);
+		--intro-hang: calc(var(--so-space-3xl) * var(--intro-hang-scale));
 	}
 
 	/* Picture first with no card, on a phone and a tablet: the words come last, so the ground runs on to hold them all. */
@@ -258,6 +259,9 @@
 	}
 	/* The Copy part: the words, the picture and the card, a column on a phone and a tablet. */
 	.intro__content {
+		--intro-split: 6;
+		--intro-mirrored-split: 5;
+		--intro-panel-split: 6;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-md);
@@ -597,6 +601,12 @@
 			--c6: round(max(1, var(--c) / 2), 1);
 			--c7: round(max(1, var(--c) * 7 / 12), 1);
 			--c8: round(max(1, var(--c) * 8 / 12), 1);
+			/* The three pictured layouts that share a line: the copy’s columns, and one more for the card over it. */
+			--copy: round(max(1, var(--c) * var(--intro-split) / 12), 1);
+			--copy-card: round(max(1, var(--c) * (var(--intro-split) + 1) / 12), 1);
+			--mirrored: round(max(1, var(--c) * var(--intro-mirrored-split) / 12), 1);
+			--mirrored-card: round(max(1, var(--c) * (var(--intro-mirrored-split) + 1) / 12), 1);
+			--beside: round(max(1, var(--c) * var(--intro-panel-split) / 12), 1);
 			display: grid;
 			grid-template-columns: repeat(var(--c), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
@@ -639,7 +649,7 @@
 			grid-template-rows: minmax(0, 1fr) auto;
 		}
 		.intro__words:where(.intro--pictured .intro__words) {
-			grid-column: 1 / span var(--c6);
+			grid-column: 1 / span var(--copy);
 			align-self: center;
 			padding-block: var(--so-space-2xl) var(--so-space-xl);
 		}
@@ -649,7 +659,7 @@
 		}
 		.intro__figure {
 			grid-row: 1 / -1;
-			grid-column: span var(--c6) / -1;
+			grid-column: calc(var(--copy) + 1) / -1;
 			align-self: start;
 			width: 100%;
 			aspect-ratio: auto;
@@ -662,20 +672,20 @@
 		}
 		.intro__card:where(.intro__figure + .intro__card) {
 			grid-row: 2;
-			grid-column: 1 / span var(--c7);
+			grid-column: 1 / span var(--copy-card);
 			margin-block-start: 0;
 			margin-inline-start: calc(-1 * var(--so-space-card-inset, var(--so-space-lg)));
 			container: intro-card / inline-size;
 		}
 		.intro__words:where(.intro--layout-media-start.intro--pictured .intro__words) {
-			grid-column: span var(--c5) / -1;
+			grid-column: span var(--mirrored) / -1;
 		}
 		.intro__card:where(.intro--layout-media-start .intro__figure + .intro__card) {
-			grid-column: span var(--c6) / -1;
+			grid-column: span var(--mirrored-card) / -1;
 			margin-inline-start: 0;
 		}
 		.intro__figure:where(.intro--layout-media-start .intro__figure) {
-			grid-column: 1 / span var(--c7);
+			grid-column: 1 / span calc(var(--c) - var(--mirrored));
 			width: calc(100% + var(--intro-edge) - var(--so-space-lg));
 			margin-inline: calc(-1 * var(--intro-edge)) 0;
 			border-end-start-radius: 0;
@@ -693,20 +703,20 @@
 			background: var(--intro-panel);
 		}
 		.intro:where(.intro--layout-split.intro--pictured) {
-			--intro-hang: var(--so-space-2xl);
+			--intro-hang: calc(var(--so-space-2xl) * var(--intro-hang-scale));
 		}
 		:where(.intro--layout-split.intro--pictured .intro__content)::before {
-			--intro-panel-span: var(--c6);
+			--intro-panel-span: calc(var(--c) - var(--beside));
 			margin-block-start: 0;
 		}
 		.intro__words:where(.intro--layout-split .intro__words) {
-			grid-column: 1 / span var(--c6);
+			grid-column: 1 / span var(--beside);
 			align-self: center;
 			padding-inline-end: var(--so-space-lg);
 		}
 		.intro__figure:where(.intro--layout-split .intro__figure) {
 			position: relative;
-			grid-column: span calc(var(--c6) - 1) / -2;
+			grid-column: calc(var(--beside) + 1) / -2;
 			width: auto;
 			min-height: 26rem;
 			margin-block: var(--so-space-xl) var(--so-space-lg);
@@ -775,7 +785,7 @@
 			border-radius: 0;
 		}
 		.intro:where(.intro--layout-centered.intro--pictured) {
-			--intro-hang: 12rem;
+			--intro-hang: calc(12rem * var(--intro-hang-scale));
 		}
 
 		/* Headline: the title across the page; its sentence at the start beneath it, the facts or the picture beside. */

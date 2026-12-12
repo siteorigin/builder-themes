@@ -53,6 +53,7 @@
 	.callout {
 		display: flex;
 		flex-direction: column;
+		justify-content: center;
 		align-items: start;
 		gap: var(--so-space-sm);
 		padding: var(--so-space-lg);
@@ -76,7 +77,8 @@
 	/* A line icon in the brand colour, the same mark wherever practical facts are listed. */
 	:where(.callout) > :global(.callout__icon) {
 		width: 1.75rem;
-		height: 1.75rem;
+		height: auto;
+		aspect-ratio: 1;
 		color: var(--so-color-brand);
 	}
 	:where(.callout--tone-inverse) > :global(.callout__icon) {

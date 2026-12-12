@@ -423,7 +423,8 @@
 			"nodeId": "days",
 			"label": "Days",
 			"styleControls": [
-				"rowGap"
+				"rowGap",
+				"columnGap"
 			]
 		},
 		"day": {
@@ -434,6 +435,13 @@
 				"color"
 			]
 		},
+		"boardSessions": {
+			"nodeId": "boardSessions",
+			"label": "Sessions (Board)",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"item": {
 			"nodeId": "item",
 			"label": "Sessions",
@@ -441,7 +449,9 @@
 				"paddingBlock",
 				"paddingInline",
 				"radius",
-				"background"
+				"background",
+				"rowGap",
+				"columnGap"
 			]
 		},
 		"time": {

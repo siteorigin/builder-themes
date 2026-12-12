@@ -98,7 +98,7 @@
 		{#if groups.length}
 			<div class={['menu__groups', so_o?.groups]}>
 				{#each groups as group (group.key)}
-					<div class="menu__group" style:--menu-count={group.items.length}>
+					<div class={['menu__group', so_o?.group]} style:--menu-count={group.items.length}>
 						{#if has(group.label)}
 							<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
 						{/if}
@@ -128,7 +128,7 @@
 									</div>
 									{#if has(words(item.description))}<p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p>{/if}
 									{#if has(badges(item.tags)) || books(item)}
-										<div class="menu__extras">
+										<div class={['menu__extras', so_o?.itemExtras]}>
 											{#if has(badges(item.tags))}
 												<ul class="menu__badges">
 													{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
@@ -227,6 +227,7 @@
 
 	/* The groups: stacked, each category's heading in a start rail beside its list from desktop. */
 	.menu__groups {
+		--menu-category-share: 3;
 		display: grid;
 		min-width: 0;
 		gap: var(--so-space-2xl);
@@ -246,7 +247,7 @@
 	}
 	@media (min-width: 1024px) {
 		:where(.menu--layout-default) .menu__group:where(:has(.menu__category)) {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+			grid-template-columns: calc((100% - var(--so-space-xl)) * var(--menu-category-share) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 		}
 		:where(.menu--layout-default) .menu__category {

@@ -370,7 +370,33 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--visit-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the start of the sentence takes beside its endings, from desktop up.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide stages"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -397,6 +423,68 @@
 				"maxWidth"
 			]
 		},
+		"telling": {
+			"nodeId": "telling",
+			"label": "Stages",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"mirrorPanel": {
+			"nodeId": "mirrorPanel",
+			"label": "Mirror",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"mat": {
+			"nodeId": "mat",
+			"label": "Mat",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			],
+			"variables": {
+				"rollScale": {
+					"css": "--visit-roll-scale",
+					"kind": "number",
+					"label": "Roll diameter",
+					"description": "How thick the rolled end of the mat is, against the original.",
+					"min": 0.75,
+					"max": 1.25,
+					"step": 0.05,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0.8,
+							"label": "Slim"
+						},
+						{
+							"value": 1,
+							"label": "Original"
+						},
+						{
+							"value": 1.2,
+							"label": "Full"
+						}
+					]
+				}
+			}
+		},
+		"stage": {
+			"nodeId": "stage",
+			"label": "Stage",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"rowGap"
+			],
+			"list": "steps"
+		},
 		"stepWhen": {
 			"nodeId": "stepWhen",
 			"label": "When",
@@ -420,7 +508,8 @@
 			"label": "Stage words",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "steps"
 		},
@@ -429,7 +518,8 @@
 			"label": "Note",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "steps"
 		},
@@ -453,6 +543,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and visit stages",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"telling"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

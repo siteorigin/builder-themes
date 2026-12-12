@@ -116,11 +116,11 @@
 			gap: var(--so-space-2xl);
 		}
 		:where(.text--layout-default) .text__intro {
-			flex: var(--text-split) 1 0;
+			flex: 0 0 calc((100% - var(--so-space-2xl)) * var(--text-split) / 12);
 			min-width: 0;
 		}
 		:where(.text--layout-default) .text__content {
-			flex: calc(12 - var(--text-split)) 1 0;
+			flex: 1 1 0;
 		}
 	}
 

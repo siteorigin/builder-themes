@@ -317,7 +317,33 @@
 				"background",
 				"color",
 				"minHeight"
-			]
+			],
+			"variables": {
+				"overlapScale": {
+					"css": "--hero-overlap-scale",
+					"kind": "number",
+					"label": "Visit card overlap",
+					"description": "How far the visit card hangs over the picture and below it, against the original.",
+					"min": 0,
+					"max": 1.5,
+					"step": 0.1,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 0.5,
+							"label": "Shallow"
+						},
+						{
+							"value": 1,
+							"label": "Original"
+						}
+					]
+				}
+			}
 		},
 		"container": {
 			"nodeId": "container",
@@ -353,6 +379,54 @@
 						{
 							"value": 7,
 							"label": "Wide copy"
+						}
+					]
+				},
+				"sceneFade": {
+					"css": "--hero-scene-fade",
+					"kind": "number",
+					"label": "Scene fade width",
+					"description": "How wide the picture’s fade into the ground is in the Scene layout from desktop up, in hundredths of the opening’s width.",
+					"min": 12,
+					"max": 30,
+					"step": 1,
+					"default": 22,
+					"presets": [
+						{
+							"value": 16,
+							"label": "Narrow"
+						},
+						{
+							"value": 22,
+							"label": "Original"
+						},
+						{
+							"value": 28,
+							"label": "Wide"
+						}
+					]
+				},
+				"headlineCopyShare": {
+					"css": "--hero-headline-split",
+					"kind": "number",
+					"label": "Headline copy width",
+					"description": "How many of twelve columns the sentence and details take under the Headline layout’s heading, beside the picture.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide picture"
+						},
+						{
+							"value": 4,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
 						}
 					]
 				}
@@ -403,7 +477,8 @@
 				"background",
 				"border",
 				"radius",
-				"shadow"
+				"shadow",
+				"minHeight"
 			]
 		},
 		"actions": {
@@ -484,7 +559,8 @@
 			"label": "Picture frame",
 			"styleControls": [
 				"aspectRatio",
-				"radius"
+				"radius",
+				"minHeight"
 			]
 		},
 		"media": {

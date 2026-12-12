@@ -740,5 +740,249 @@
 				}
 			]
 		}
+	},
+	"heading-least": {
+		"variants": {
+			"layout": "phrase"
+		},
+		"props": {
+			"heading": "You do not have to",
+			"lead": "",
+			"actionLabel": "Arrange a short call",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"actionStyle": "text",
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "",
+					"title": "know where to begin.",
+					"description": "We start with a 15-minute call, and I will ask the first question.",
+					"note": ""
+				},
+				{
+					"id": "item-2",
+					"when": "",
+					"title": "tell me everything.",
+					"description": "You choose how much to say, in the first session and in every one after it.",
+					"note": ""
+				},
+				{
+					"id": "item-3",
+					"when": "",
+					"title": "decide today.",
+					"description": "Book another session, take time to think, or leave it there.",
+					"note": ""
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"heading-most": {
+		"variants": {
+			"layout": "phrase"
+		},
+		"props": {
+			"heading": "You do not have to",
+			"lead": "",
+			"actionLabel": "Arrange a short call",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"actionStyle": "text",
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "",
+					"title": "know where to begin.",
+					"description": "We start with a 15-minute call, and I will ask the first question.",
+					"note": ""
+				},
+				{
+					"id": "item-2",
+					"when": "",
+					"title": "tell me everything.",
+					"description": "You choose how much to say, in the first session and in every one after it.",
+					"note": ""
+				},
+				{
+					"id": "item-3",
+					"when": "",
+					"title": "decide today.",
+					"description": "Book another session, take time to think, or leave it there.",
+					"note": ""
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 7
+				}
+			}
+		}
+	},
+	"roll-least": {
+		"variants": {
+			"layout": "mat",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "An hour on the mat",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "Ten minutes before",
+					"title": "Come in",
+					"description": "Shoes off. Mats are ready.",
+					"note": ""
+				},
+				{
+					"id": "item-2",
+					"when": "To begin",
+					"title": "Breathe",
+					"description": "We start slowly.",
+					"note": "Tell me about any injuries."
+				},
+				{
+					"id": "item-3",
+					"when": "The middle",
+					"title": "Move",
+					"description": "Every pose has an easier version.",
+					"note": ""
+				},
+				{
+					"id": "item-4",
+					"when": "The end",
+					"title": "Lie down",
+					"description": "Nothing to do for a few minutes.",
+					"note": ""
+				}
+			]
+		},
+		"overrides": {
+			"mat": {
+				"base": {
+					"var:rollScale": 0.75
+				}
+			}
+		}
+	},
+	"roll-most": {
+		"variants": {
+			"layout": "mat",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "An hour on the mat",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "Ten minutes before",
+					"title": "Come in",
+					"description": "Shoes off. Mats are ready.",
+					"note": ""
+				},
+				{
+					"id": "item-2",
+					"when": "To begin",
+					"title": "Breathe",
+					"description": "We start slowly.",
+					"note": "Tell me about any injuries."
+				},
+				{
+					"id": "item-3",
+					"when": "The middle",
+					"title": "Move",
+					"description": "Every pose has an easier version.",
+					"note": ""
+				},
+				{
+					"id": "item-4",
+					"when": "The end",
+					"title": "Lie down",
+					"description": "Nothing to do for a few minutes.",
+					"note": ""
+				}
+			]
+		},
+		"overrides": {
+			"mat": {
+				"base": {
+					"var:rollScale": 1.25
+				}
+			}
+		}
+	},
+	"every-spacing": {
+		"variants": {
+			"layout": "phrase"
+		},
+		"props": {
+			"heading": "You do not have to",
+			"lead": "",
+			"actionLabel": "Arrange a short call",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"actionStyle": "text",
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "",
+					"title": "know where to begin.",
+					"description": "We start with a 15-minute call, and I will ask the first question.",
+					"note": ""
+				},
+				{
+					"id": "item-2",
+					"when": "",
+					"title": "tell me everything.",
+					"description": "You choose how much to say, in the first session and in every one after it.",
+					"note": ""
+				},
+				{
+					"id": "item-3",
+					"when": "",
+					"title": "decide today.",
+					"description": "Book another session, take time to think, or leave it there.",
+					"note": ""
+				}
+			]
+		},
+		"overrides": {
+			"telling": {
+				"base": {
+					"gap": "96px"
+				}
+			},
+			"intro": {
+				"base": {
+					"gap": "32px"
+				}
+			},
+			"stage": {
+				"base": {
+					"rowGap": "24px"
+				}
+			},
+			"stepText": {
+				"base": {
+					"maxWidth": "22rem"
+				}
+			}
+		}
 	}
 }

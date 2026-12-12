@@ -114,7 +114,7 @@
 						{@const footed = facts || named}
 						<li class={['team__member', framed && 'so-surface', pictures(person) ? 'team__member--pictured' : 'team__member--unpictured', (named || nameLinked) && !profile && 'team__member--linked', so_o?.card, so_oi?.[person.id]?.card]}>
 							{#if pictures(person)}
-								<div class="team__figure">
+								<div class={['team__figure', variant_layout === 'centered' && so_o?.portraitFrame, so_oi?.[person.id]?.portraitFrame]}>
 									<!-- A portrait with no description of its own is named by the person's name. -->
 									<SoImage image={has(person.portrait?.alt) || !has(person.name) ? person.portrait : { ...person.portrait, alt: person.name }} sizes={profile ? 'auto, (min-width: 768px) 24rem, 9rem' : 'auto, (min-width: 768px) 24rem, 100vw'} class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
 								</div>
@@ -298,6 +298,8 @@
 	   words, the foot's details, its link), so in a row each of them starts on one line. The cards' own
 	   end margin is the gap between rows; the grid gives the last one back, so the section ends on its own rhythm. */
 	.team__grid {
+		--team-solo-split: 5;
+		--team-visit-overlap-scale: 1;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		column-gap: var(--so-space-lg);
@@ -770,7 +772,7 @@
 		position: relative;
 		grid-row: 3;
 		max-inline-size: none;
-		margin-block-start: calc(-1 * var(--so-space-md) - var(--so-space-2xl));
+		margin-block-start: calc(-1 * var(--so-space-md) - var(--so-space-2xl) * var(--team-visit-overlap-scale));
 		margin-inline: var(--so-space-md);
 		padding: var(--so-space-card-inset, var(--so-space-lg));
 		border: var(--so-border-card, var(--so-border-default));
@@ -788,7 +790,7 @@
 	}
 	@container team (min-width: 44rem) {
 		.team__member:where(.team--solo *) {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--team-solo-split) / 12) minmax(0, 1fr);
 			grid-template-rows: auto 1fr auto;
 		}
 		.team__head:where(.team--solo *) {
@@ -814,7 +816,7 @@
 			grid-column: 2;
 			grid-row: 3;
 			margin-block-start: var(--so-space-sm);
-			margin-inline: calc(-1 * var(--so-space-2xl) - var(--so-space-3xl)) 0;
+			margin-inline: calc(-1 * var(--so-space-2xl) - var(--so-space-3xl) * var(--team-visit-overlap-scale)) 0;
 		}
 	}
 
@@ -951,7 +953,8 @@
 		text-align: center;
 	}
 	.team__figure:where(.team--layout-centered *) {
-		inline-size: min(100%, 16rem);
+		inline-size: 100%;
+		max-width: 16rem;
 	}
 	:where(.team--layout-centered .team__figure) :global(.team__portrait) {
 		aspect-ratio: 1;

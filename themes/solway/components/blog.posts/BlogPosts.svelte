@@ -62,7 +62,7 @@
 >
 	<div class={['posts__inner', 'so-container', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class="posts__intro">
+			<div class={['posts__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -161,6 +161,7 @@
 		letter-spacing: var(--so-text-lead-tracking);
 	}
 	.posts__list {
+		--posts-split: 5;
 		display: grid;
 		gap: var(--so-space-xl) var(--so-space-lg);
 	}
@@ -271,7 +272,7 @@
 			columns: 2;
 		}
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: calc((100% - var(--so-space-lg)) * var(--posts-split) / 12) minmax(0, 1fr);
 			gap: var(--so-space-lg);
 			align-items: center;
 		}
@@ -279,10 +280,10 @@
 			order: 1;
 		}
 		:where(.posts--layout-image-right) .posts__card {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc((100% - var(--so-space-lg)) * (12 - var(--posts-split)) / 12) minmax(0, 1fr);
 		}
 		:where(.posts--layout-alternating .posts__item:nth-child(even)) .posts__card {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc((100% - var(--so-space-lg)) * (12 - var(--posts-split)) / 12) minmax(0, 1fr);
 		}
 		:where(.posts--layout-alternating .posts__item:nth-child(even) .posts__card) :global(.posts__image) {
 			order: 1;
@@ -292,7 +293,7 @@
 			grid-column: 1 / -1;
 		}
 		:where(.posts--layout-featured .posts__item:first-child) .posts__card {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc((100% - var(--so-space-lg)) * min(9, var(--posts-split) + 2) / 12) minmax(0, 1fr);
 			gap: var(--so-space-lg);
 			align-items: center;
 		}

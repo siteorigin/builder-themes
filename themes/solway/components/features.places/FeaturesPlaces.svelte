@@ -50,12 +50,12 @@
 		{/if}
 		{#if shown.length}
 			<!-- role="list": the reset's list-style: none would otherwise cost the list its count in Safari. -->
-			<ul role="list" class={['places__spine', shown.some((place) => String(place.name ?? '').length > 13) && 'places__spine--long']}>
+			<ul role="list" class={['places__spine', shown.some((place) => String(place.name ?? '').length > 13) && 'places__spine--long', so_o?.spine]}>
 				{#each places ?? [] as place (place.id)}
 					{#if shown.includes(place)}
 						{@const i = shown.indexOf(place)}
 						<li class="places__place" style:--sway={sway(i)} style:--bone={width(i)}>
-							<SoLink link={place.link} appearance="plain" class="places__link">
+							<SoLink link={place.link} appearance="plain" class={['places__link', so_o?.placeRow, so_oi?.[place.id]?.placeRow]}>
 								<svg class="places__bone" viewBox="0 0 100 64" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M44 5Q42 1 48 2Q72 8 94 2Q100 1 99 6Q93 32 99 58Q100 63 94 62Q72 56 48 62Q42 63 44 58Q48 48 46 41Q30 42 13 60Q5 66 4 57Q8 34 32 24Q42 20 46 22Q48 14 44 5Z" /></svg>
 								<span data-so-text={so_text?.('places.name', place.id)} class={['places__name', so_o?.placeName, so_oi?.[place.id]?.placeName]}>{place.name}</span>
 								{#if has(place.detail)}<span data-so-text={so_text?.('places.detail', place.id)} class={['places__detail', so_o?.placeDetail, so_oi?.[place.id]?.placeDetail]}>{place.detail}</span>{/if}
@@ -72,7 +72,7 @@
 					{#each others ?? [] as other (other.id)}
 						{#if rest.includes(other)}
 							<li class="places__other">
-								<SoLink link={other.link} appearance="plain" class="places__other-link">
+								<SoLink link={other.link} appearance="plain" class={['places__other-link', so_o?.otherRow, so_oi?.[other.id]?.otherRow]}>
 									<span data-so-text={so_text?.('others.name', other.id)} class={['places__other-name', so_o?.otherName, so_oi?.[other.id]?.otherName]}>{other.name}</span>
 									{#if has(other.detail)}<span data-so-text={so_text?.('others.detail', other.id)} class={['places__detail', so_o?.placeDetail, so_oi?.[other.id]?.placeDetail]}>{other.detail}</span>{/if}
 								</SoLink>
@@ -105,6 +105,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.places__inner {
+		--places-split: 4;
 		container: places / inline-size;
 		display: grid;
 		gap: var(--so-space-xl);
@@ -134,17 +135,19 @@
 
 	/* The spine: each place carries its own vertebra, so the column is as long as the list and never drawn apart from it. */
 	.places__spine {
+		--places-sway-scale: 1;
+		container-type: inline-size;
 		--spine-step: var(--so-space-sm);
 		--spine-bone: 4.5rem;
 		--spine-close: 0.375rem;
 		display: grid;
-		padding-inline-start: var(--spine-step);
+		padding-inline-start: calc(var(--spine-step) * var(--places-sway-scale));
 	}
 	.places__place {
-		transform: translateX(calc(var(--sway) * var(--spine-step)));
+		transform: translateX(calc(var(--sway) * var(--places-sway-scale) * var(--spine-step)));
 	}
 	.places__place:where(:dir(rtl)) {
-		transform: translateX(calc(var(--sway) * var(--spine-step) * -1));
+		transform: translateX(calc(var(--sway) * var(--places-sway-scale) * var(--spine-step) * -1));
 	}
 	:where(.places__place) :global(.places__link) {
 		display: grid;
@@ -165,7 +168,7 @@
 		min-height: 2.75rem;
 		margin-block: calc(-1 * var(--spine-close));
 		fill: var(--places-bone);
-		rotate: calc(var(--sway) * -7deg);
+		rotate: calc(var(--sway) * var(--places-sway-scale) * -7deg);
 		transition: scale 200ms ease;
 	}
 	.places__bone:where(:dir(rtl)) {
@@ -254,7 +257,7 @@
 			--spine-step: var(--so-space-2xl);
 			--spine-bone: 10.5rem;
 			--spine-close: 0rem;
-			padding-inline: var(--spine-step);
+			padding-inline: calc(var(--spine-step) * var(--places-sway-scale));
 		}
 		:where(.places__place) :global(.places__link) {
 			column-gap: var(--so-space-2xl);
@@ -262,7 +265,8 @@
 		}
 		.places__name {
 			align-self: end;
-				font-size: calc(var(--so-text-display-size) * 1.2);
+				/* As large as the spine leaves room for: a one-word place such as Shoulder stays whole in a narrow spine. */
+			font-size: min(var(--so-text-display-size) * 1.2, (100cqi - var(--spine-bone) - var(--so-space-2xl)) / 4.4);
 			line-height: 1.04;
 		}
 		.places__name:where(.places__spine--long *) {
@@ -274,7 +278,7 @@
 	}
 	@media (min-width: 1024px) {
 		.places__inner {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--places-split) / 12) minmax(0, 1fr);
 			grid-template-rows: auto 1fr;
 			column-gap: var(--so-grid-gutter);
 		}

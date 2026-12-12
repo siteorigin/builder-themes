@@ -462,7 +462,16 @@
 			"nodeId": "body",
 			"label": "Form fields",
 			"styleControls": [
-				"rowGap"
+				"rowGap",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"centeredForm": {
+			"nodeId": "centeredForm",
+			"label": "Form card (Centred)",
+			"styleControls": [
+				"maxWidth"
 			]
 		},
 		"eyebrow": {
@@ -495,7 +504,17 @@
 			"nodeId": "form",
 			"label": "Form",
 			"styleControls": [
-				"columnGap"
+				"columnGap",
+				"rowGap"
+			]
+		},
+		"offline": {
+			"nodeId": "offline",
+			"label": "Ways to get in touch (form not connected)",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"rowGap"
 			]
 		},
 		"label": {
@@ -516,7 +535,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"submit": {

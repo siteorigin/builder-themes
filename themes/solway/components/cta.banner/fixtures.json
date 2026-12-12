@@ -297,8 +297,8 @@
 			"altNote": "Reception answers from 8:00",
 			"altLabel": "Call 01632 960 412",
 			"altLink": {
-				"type": "phone",
-				"target": "01632960412"
+				"type": "tel",
+				"target": "+441632960412"
 			},
 			"facts": [
 				{
@@ -370,8 +370,8 @@
 			"altNote": "Reception answers from 8:00",
 			"altLabel": "Call 01632 960 412",
 			"altLink": {
-				"type": "phone",
-				"target": "01632960412"
+				"type": "tel",
+				"target": "+441632960412"
 			},
 			"facts": [
 				{
@@ -443,8 +443,8 @@
 			"altNote": "Reception answers from 8:00",
 			"altLabel": "Call 01632 960 412",
 			"altLink": {
-				"type": "phone",
-				"target": "01632960412"
+				"type": "tel",
+				"target": "+441632960412"
 			},
 			"facts": [
 				{
@@ -516,8 +516,8 @@
 			"altNote": "Reception answers from 8:00",
 			"altLabel": "Call 01632 960 412",
 			"altLink": {
-				"type": "phone",
-				"target": "01632960412"
+				"type": "tel",
+				"target": "+441632960412"
 			},
 			"facts": [
 				{
@@ -569,6 +569,218 @@
 			"secondaryLink": {
 				"type": "url",
 				"target": "https://example.com/fees"
+			}
+		}
+	},
+	"phone-column-least": {
+		"variants": {
+			"layout": "phone",
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "What would you like to get stronger for?",
+			"lead": "Send a short message or arrange a call.",
+			"primaryLabel": "Ask for an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"altNote": "Reception answers from 8:00",
+			"altLabel": "Call 01632 960 412",
+			"altLink": {
+				"type": "tel",
+				"target": "+441632960412"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "",
+					"label": "£65, paid on the day"
+				}
+			]
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:phoneShare": 5
+				}
+			}
+		}
+	},
+	"phone-column-most": {
+		"variants": {
+			"layout": "phone",
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "What would you like to get stronger for?",
+			"lead": "Send a short message or arrange a call.",
+			"primaryLabel": "Ask for an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"altNote": "Reception answers from 8:00",
+			"altLabel": "Call 01632 960 412",
+			"altLink": {
+				"type": "tel",
+				"target": "+441632960412"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "",
+					"label": "£65, paid on the day"
+				}
+			]
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:phoneShare": 8
+				}
+			}
+		}
+	},
+	"card-drop-least": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"altLabel": "0117 496 0123",
+			"altLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			}
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:cardDropScale": 0
+				}
+			}
+		}
+	},
+	"card-drop-most": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"altLabel": "0117 496 0123",
+			"altLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			}
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:cardDropScale": 1.5
+				}
+			}
+		}
+	},
+	"copy-shift-least": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"altLabel": "0117 496 0123",
+			"altLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			}
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:copyTrackShift": -2
+				}
+			}
+		}
+	},
+	"copy-shift-most": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"altLabel": "0117 496 0123",
+			"altLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			}
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:copyTrackShift": 1
+				}
+			}
+		}
+	},
+	"every-spacing": {
+		"props": {
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"altLabel": "0117 496 0123",
+			"altLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			}
+		},
+		"overrides": {
+			"details": {
+				"base": {
+					"minHeight": "28rem"
+				}
 			}
 		}
 	}

@@ -52,7 +52,7 @@
 
 {#snippet visit(item)}
 	{#if has(item.suits) || has(item.duration) || has(item.format)}
-		<div class="alternating__details">
+		<div class={['alternating__details', so_o?.rowDetails]}>
 			{#if has(item.suits)}
 				<p class="alternating__suits"><span class="alternating__suits-label">{suitsLabel}</span> <span data-so-text={so_text?.('items.suits', item.id)}>{@render prose(item.suits)}</span></p>
 			{/if}
@@ -101,7 +101,7 @@
 								{#if !carded(item)}{@render visit(item)}{/if}
 							</div>
 							{#if has(item.image) && !pictureFirst}<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />{/if}
-							{#if carded(item)}<div class="alternating__card so-surface">{@render visit(item)}</div>{/if}
+							{#if carded(item)}<div class={['alternating__card', 'so-surface', so_o?.rowCard, so_oi?.[item.id]?.rowCard]}>{@render visit(item)}</div>{/if}
 						</li>
 					{/if}
 				{/each}
@@ -181,6 +181,7 @@
 	   keeps its share whichever side the picture takes, so the rows' text lines up down the page by turns. */
 	.alternating__rows {
 		--alternating-split: 5;
+		--alternating-overlap-scale: 1;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -243,7 +244,7 @@
 		flex-direction: column;
 		align-items: flex-start;
 		gap: var(--so-space-sm);
-		margin-block-start: calc(-1 * var(--so-space-lg) - var(--so-space-2xl));
+		margin-block-start: calc(-1 * var(--so-space-lg) - var(--so-space-2xl) * var(--alternating-overlap-scale));
 		margin-inline: var(--so-space-md);
 		padding: var(--so-space-card-inset, var(--so-space-lg));
 		border: var(--so-border-card, var(--so-border-default));
@@ -279,7 +280,7 @@
 		}
 		.alternating__card {
 			grid-row: 2;
-			grid-column: 1 / span calc(var(--alternating-span) + 1);
+			grid-column: 1 / span calc(var(--alternating-span) + round(var(--alternating-overlap-scale), 1));
 			margin-block: 0;
 			margin-inline: calc(-1 * var(--so-space-card-inset, var(--so-space-lg))) 0;
 		}
@@ -291,7 +292,7 @@
 			grid-column: 1 / calc(var(--alternating-columns) - var(--alternating-span) + 1);
 		}
 		.alternating__card:where(.alternating__row--side-start .alternating__card) {
-			grid-column: calc(var(--alternating-columns) - var(--alternating-span)) / -1;
+			grid-column: calc(var(--alternating-columns) - var(--alternating-span) + 1 - round(var(--alternating-overlap-scale), 1)) / -1;
 			margin: 0;
 		}
 	}
@@ -303,7 +304,7 @@
 	@media (min-width: 768px) {
 		.alternating__row:where(.alternating__row--text.alternating__row--carded) {
 			display: grid;
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * (var(--alternating-split) + 2) / 12) minmax(0, 1fr);
 			grid-template-rows: auto;
 			column-gap: var(--so-space-2xl);
 			align-items: center;

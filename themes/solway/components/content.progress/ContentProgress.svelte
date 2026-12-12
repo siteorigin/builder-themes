@@ -84,8 +84,8 @@
 		</ol>
 	{/if}
 	{#if has(note) || acts}
-		<div class="progress__foot">
-			{#if has(note)}<p data-so-text={so_text?.('note')} class="progress__note">{note}</p>{/if}
+		<div class={['progress__foot', so_o?.foot]}>
+			{#if has(note)}<p data-so-text={so_text?.('note')} class={['progress__note', so_o?.note]}>{note}</p>{/if}
 			{#if acts}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="secondary" class={so_o?.action}>{actionLabel}</SoLink>{/if}
 		</div>
 	{/if}
@@ -93,6 +93,8 @@
 
 <style>
 	.progress {
+		--progress-chart-height: 34;
+		align-content: center;
 		--progress-bar: var(--so-color-brand);
 		--progress-ink: var(--so-color-on-brand);
 		--progress-quiet: var(--so-color-muted);
@@ -247,7 +249,7 @@
 			grid-auto-flow: column;
 			grid-auto-columns: minmax(0, 1fr);
 			align-items: end;
-			height: 34rem;
+			height: calc(var(--progress-chart-height) * 1rem);
 		}
 		.progress__week {
 			align-items: start;
@@ -262,7 +264,7 @@
 		/* The heading over the low weeks: the plan comes up behind it, and never as far as its last line. */
 		.progress__intro:where(.progress--over > .progress__intro) {
 			max-width: calc(50% - var(--so-space-lg));
-			margin-block-end: calc(var(--so-space-xl) - 13rem);
+			margin-block-end: calc(var(--so-space-xl) - var(--progress-chart-height) * 13rem / 34);
 			position: relative;
 		}
 	}

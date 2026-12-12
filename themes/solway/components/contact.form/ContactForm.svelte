@@ -491,11 +491,11 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class={['so-form__body', variant_layout !== 'default' && 'so-surface', so_o?.body]}>
+		<div class={['so-form__body', variant_layout !== 'default' && 'so-surface', so_o?.body, variant_layout === 'centered' && so_o?.centeredForm]}>
 		{#if !connected || fallback}
 			<!-- Said before the fields, so nobody writes out a message first; on the published site, in their place. The ways
 			     that do work come first and large, then why. -->
-			<div class="so-form__offline" id={uid + '-offline'}>
+			<div class={['so-form__offline', so_o?.offline]} id={uid + '-offline'}>
 				{#if phoneLink || emailLink}
 					<ul class="so-form__ways">
 						{#if phoneLink}<li class="so-form__way"><SoIcon name="phone" class="so-form__way-icon" /><SoLink link={phoneLink} appearance="link" class="so-form__way-link"><bdi>{phone}</bdi></SoLink></li>{/if}

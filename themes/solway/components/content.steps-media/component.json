@@ -333,7 +333,9 @@
 		"step": {
 			"nodeId": "step",
 			"label": "Step",
-			"styleControls": [],
+			"styleControls": [
+				"paddingBlockEnd"
+			],
 			"list": "steps"
 		},
 		"stepTitle": {
@@ -349,7 +351,18 @@
 			"label": "Step description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
+			],
+			"list": "steps"
+		},
+		"stepNote": {
+			"nodeId": "stepNote",
+			"label": "Note",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"maxWidth"
 			],
 			"list": "steps"
 		},

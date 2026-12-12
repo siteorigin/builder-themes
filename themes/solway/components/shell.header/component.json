@@ -260,7 +260,17 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"minHeight"
+				"minHeight",
+				"maxWidth",
+				"columnGap"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
 			]
 		},
 		"notice": {
@@ -283,6 +293,13 @@
 				"textTransform",
 				"letterSpacing",
 				"color"
+			]
+		},
+		"navigation": {
+			"nodeId": "navigation",
+			"label": "Navigation",
+			"styleControls": [
+				"columnGap"
 			]
 		},
 		"link": {

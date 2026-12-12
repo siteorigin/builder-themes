@@ -148,8 +148,9 @@
 	/* The ground stops short of the section's foot by the tail, so the card and the picture hang over the page below it. */
 	.hero {
 		--hero-ground: var(--so-color-background);
+		--hero-overlap-scale: 1;
 		--hero-tail: 0px;
-		--hero-step: var(--so-space-xl);
+		--hero-step: calc(var(--so-space-xl) * var(--hero-overlap-scale));
 		container: hero / inline-size;
 		padding-block: 0 var(--so-space-xl);
 		padding-inline: var(--so-container-gutter);
@@ -175,6 +176,8 @@
 	   how many of twelve columns the copy takes beside the picture; the owner drags it between the two. */
 	.hero__container {
 		--hero-split: 7;
+		--hero-scene-fade: 22;
+		--hero-headline-split: 4;
 		/* What lies between the content's edge and the screen's, for a picture that runs off the page. */
 		--hero-edge: calc(var(--so-container-gutter) + max(0px, (100cqw - var(--so-container-content)) / 2));
 		display: flex;
@@ -438,10 +441,10 @@
 			margin-block-start: calc(var(--so-space-md) - var(--so-space-xl));
 		}
 		.hero:where(.hero--carded:not(.hero--bare)) {
-			--hero-tail: var(--so-space-3xl);
+			--hero-tail: calc(var(--so-space-3xl) * var(--hero-overlap-scale));
 		}
 		.hero__card:where(.hero--carded .hero__figure + .hero__card) {
-			margin-block-start: calc(-1 * var(--so-space-xl) - var(--so-space-2xl));
+			margin-block-start: calc(-1 * var(--so-space-xl) - var(--so-space-2xl) * var(--hero-overlap-scale));
 		}
 		/* Where the picture leads, it opens the page and the words follow it on the ground. */
 		:where(.hero--layout-media-start:not(.hero--bare)) .hero__figure {
@@ -500,7 +503,7 @@
 			margin-block-start: var(--so-space-lg);
 		}
 		.hero__card:where(.hero--layout-default.hero--frame-portrait.hero--carded .hero__figure + .hero__card) {
-			margin-block-start: calc(-1 * var(--so-space-3xl));
+			margin-block-start: calc(-1 * var(--so-space-3xl) * var(--hero-overlap-scale));
 		}
 		.hero__lead:where(.hero--layout-default.hero--frame-portrait.hero--carded:not(.hero--bare) .hero__lead) {
 			order: 3;
@@ -510,7 +513,7 @@
 
 	/* With no picture the card hangs from the foot of the ground. */
 	.hero:where(.hero--bare.hero--carded) {
-		--hero-tail: var(--so-space-3xl);
+		--hero-tail: calc(var(--so-space-3xl) * var(--hero-overlap-scale));
 	}
 	.hero:where(.hero--bare:not(.hero--carded)) {
 		padding-block-end: var(--so-space-2xl);
@@ -545,7 +548,7 @@
 		}
 		/* The room under the card belongs to the next section's rhythm. */
 		.hero:where(.hero--carded:not(.hero--bare)) {
-			--hero-tail: 6.5rem;
+			--hero-tail: calc(6.5rem * var(--hero-overlap-scale));
 			padding-block-end: var(--so-space-lg);
 		}
 		.hero__container {
@@ -633,7 +636,7 @@
 		/* Upright: the picture fills its half of the opening, from the header to the foot and out to the page's edge, and
 		   the appointment card lies across its lower third, a step out over the words' ground and below it. */
 		.hero:where(.hero--layout-upright.hero--carded:not(.hero--bare)) {
-			--hero-tail: var(--so-space-2xl);
+			--hero-tail: calc(var(--so-space-2xl) * var(--hero-overlap-scale));
 		}
 		.hero__content:where(.hero--layout-upright.hero--carded:not(.hero--bare) .hero__content) {
 			grid-row: 1 / -1;
@@ -662,7 +665,7 @@
 
 		/* Panorama: centred words, the picture from edge to edge beneath them, the card across its foot. */
 		.hero:where(.hero--layout-panorama:not(.hero--bare)) {
-			--hero-tail: 16rem;
+			--hero-tail: calc(16rem * var(--hero-overlap-scale));
 		}
 		:where(.hero--layout-panorama:not(.hero--bare)) .hero__container {
 			grid-template-rows: auto auto auto;
@@ -706,7 +709,7 @@
 		}
 		:where(.hero--layout-headline:not(.hero--bare) .hero__container) > .hero__lead {
 			grid-row: 2;
-			grid-column: 1 / span round(max(1, var(--hero-columns) / 3), 1);
+			grid-column: 1 / span round(max(1, var(--hero-columns) * var(--hero-headline-split) / 12), 1);
 			margin-block: 0 var(--so-space-lg);
 		}
 		.hero__heading:where(.hero--layout-headline:not(.hero--bare) .hero__heading) {
@@ -714,13 +717,13 @@
 		}
 		.hero__card:where(.hero--layout-headline.hero--carded:not(.hero--bare) .hero__card) {
 			grid-row: 3;
-			grid-column: 1 / span round(max(1, var(--hero-columns) * 5 / 12), 1);
+			grid-column: 1 / span round(max(1, var(--hero-columns) * (var(--hero-headline-split) + 1) / 12), 1);
 			align-self: end;
 			margin: 0;
 		}
 		.hero__figure:where(.hero--layout-headline .hero__figure) {
 			grid-row: 2 / -1;
-			grid-column: span round(max(1, var(--hero-columns) * 9 / 12), 1) / -1;
+			grid-column: span round(max(1, var(--hero-columns) * (13 - var(--hero-headline-split)) / 12), 1) / -1;
 			width: calc(100% + var(--hero-edge) - var(--so-space-xl));
 			aspect-ratio: auto;
 			/* Its rows' height less the step, never the photograph's own: the same in every browser. */
@@ -928,12 +931,12 @@
 		}
 		.hero__card:where(.hero--layout-headline:not(.hero--bare, .hero--carded) .hero__card) {
 			grid-row: 3;
-			grid-column: 1 / span round(max(1, var(--hero-columns) / 3), 1);
+			grid-column: 1 / span round(max(1, var(--hero-columns) * var(--hero-headline-split) / 12), 1);
 			align-self: end;
 			padding-block-end: var(--so-space-xl);
 		}
 		.hero__figure:where(.hero--layout-headline:not(.hero--carded) .hero__figure) {
-			grid-column: span round(max(1, var(--hero-columns) * 8 / 12), 1) / -1;
+			grid-column: span round(max(1, var(--hero-columns) * (12 - var(--hero-headline-split)) / 12), 1) / -1;
 			width: calc(100% + var(--hero-edge));
 			min-height: max(clamp(30rem, 41cqw, 46rem), 100%);
 			margin-inline-start: 0;
@@ -1069,7 +1072,7 @@
 		.hero__container:where(.hero--layout-scene:not(.hero--bare) *) {
 			/* Where the words end, from the page's edge, and how far before it the picture starts to come through. */
 			--hero-words: calc(var(--hero-edge) + (100cqw - 2 * var(--hero-edge)) * var(--hero-span) / var(--hero-columns));
-			--hero-fade: 22cqw;
+			--hero-fade: calc(var(--hero-scene-fade) * 1cqw);
 			grid-template-rows: 1fr auto auto 1fr;
 			min-height: clamp(36rem, 50cqw, 52rem);
 		}

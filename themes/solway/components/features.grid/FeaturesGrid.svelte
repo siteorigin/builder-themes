@@ -86,7 +86,7 @@
 								</span>
 							{/if}
 							{#if has(item.title) || has(item.description) || has(item.suits) || (!pictured && showIcons && panels && has(item.icon))}
-							<div class="features__body">
+							<div class={['features__body', so_o?.cardBody]}>
 								{#if !pictured && showIcons && panels && has(item.icon)}
 									<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 								{/if}
@@ -228,6 +228,7 @@
 	   (picture, words, foot) and takes them as a subgrid, so the feet in a row of panels start on one line whatever
 	   each one holds. */
 	.features__grid {
+		--features-lone-picture-share: 6;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		column-gap: var(--so-space-lg);
@@ -584,7 +585,7 @@
 			display: grid;
 			grid-row: span 1;
 			grid-template-rows: 1fr auto;
-			grid-template-columns: calc(50% - var(--so-space-lg) / 2) minmax(0, 1fr);
+			grid-template-columns: calc((100% - var(--so-space-lg)) * var(--features-lone-picture-share) / 12) minmax(0, 1fr);
 		}
 		:where(:is(.features:not(.features--layout-list) .features__card:only-child, :is(.features--layout-two-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd)).features__card--pictured) .features__frame {
 			display: contents;
@@ -661,7 +662,7 @@
 			display: grid;
 			grid-row: span 1;
 			grid-template-rows: 1fr auto;
-			grid-template-columns: calc(50% - var(--so-space-lg) / 2) minmax(0, 1fr);
+			grid-template-columns: calc((100% - var(--so-space-lg)) * var(--features-lone-picture-share) / 12) minmax(0, 1fr);
 		}
 		:where(:is(.features--layout-default .features__card:last-child:nth-child(odd)).features__card--pictured) .features__frame {
 			display: contents;

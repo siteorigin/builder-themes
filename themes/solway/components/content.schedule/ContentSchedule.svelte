@@ -125,7 +125,7 @@
 							<svelte:element this={dayHeading} class={['schedule__day-heading', so_o?.day]}>{day.label}</svelte:element>
 						{/if}
 						{#if day.items.length}
-							<ol class="schedule__items" role="list">
+							<ol class={['schedule__items', variant_layout === 'board' && so_o?.boardSessions]} role="list">
 								{#each day.items as item (item.id)}
 									<li class={['schedule__item', marked(item) && 'schedule__item--marked', so_o?.item, so_oi?.[item.id]?.item]}>
 										<!-- A time reads in its own direction, so "10:30–11:15" never runs backwards in right-to-left text. -->

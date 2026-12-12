@@ -79,7 +79,7 @@
 						{#each steps ?? [] as step (step.id)}
 							{#if shown.includes(step)}
 								{@const i = shown.indexOf(step)}
-								<li class={['steps__step', has(step.note) && 'steps__step--noted']}>
+								<li class={['steps__step', has(step.note) && 'steps__step--noted', so_o?.step, so_oi?.[step.id]?.step]}>
 									<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}>
 										{#if showIcons && has(step.icon)}<SoIcon name={step.icon} />{:else}<span class="steps__number" aria-hidden="true">{i + 1}</span>{/if}
 									</span>

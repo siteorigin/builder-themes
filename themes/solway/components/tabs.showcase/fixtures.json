@@ -981,5 +981,127 @@
 			"lead": "",
 			"tabs": []
 		}
+	},
+	"every-spacing": {
+		"props": {
+			"tabs": [
+				{
+					"id": "item-1",
+					"label": "In person",
+					"icon": "",
+					"heading": "What tab 1 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "Book in person",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/book"
+					},
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "By video",
+					"icon": "",
+					"heading": "What tab 2 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "Book by video",
+					"actionLink": {
+						"type": "url",
+						"target": "https://example.com/book"
+					},
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "In a group",
+					"icon": "",
+					"heading": "What tab 3 covers",
+					"copy": [
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "Say what this involves and who it is for, in a sentence or two."
+								}
+							]
+						},
+						{
+							"type": "p",
+							"spans": [
+								{
+									"text": "A second paragraph can say what happens next."
+								}
+							]
+						}
+					],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"widget": {
+				"base": {
+					"rowGap": "72px"
+				}
+			},
+			"panelCopy": {
+				"base": {
+					"rowGap": "32px"
+				}
+			},
+			"panelText": {
+				"base": {
+					"maxWidth": "18rem"
+				}
+			}
+		}
 	}
 }

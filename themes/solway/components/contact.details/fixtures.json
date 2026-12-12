@@ -443,5 +443,100 @@
 			"layout": "default",
 			"tone": "default"
 		}
+	},
+	"methods-least": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "default"
+		},
+		"overrides": {
+			"details": {
+				"base": {
+					"var:methodsShare": 4
+				}
+			}
+		}
+	},
+	"methods-most": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "columns",
+			"tone": "default"
+		},
+		"overrides": {
+			"details": {
+				"base": {
+					"var:methodsShare": 8
+				}
+			}
+		}
+	},
+	"panel-shift-least": {
+		"props": {
+			"image": {
+				"assetId": "@media:therapist-room",
+				"alt": "Two armchairs in a daylit counselling room"
+			}
+		},
+		"variants": {
+			"layout": "panel",
+			"tone": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:panelShift": -2
+				}
+			}
+		}
+	},
+	"panel-shift-most": {
+		"props": {
+			"image": {
+				"assetId": "@media:therapist-room",
+				"alt": "Two armchairs in a daylit counselling room"
+			}
+		},
+		"variants": {
+			"layout": "panel",
+			"tone": "default"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:panelShift": 2
+				}
+			}
+		}
+	},
+	"every-spacing": {
+		"props": {
+			"image": {
+				"assetId": "@media:therapist-room",
+				"alt": "Two armchairs in a daylit counselling room"
+			}
+		},
+		"variants": {
+			"layout": "panel",
+			"tone": "default"
+		},
+		"overrides": {
+			"hours": {
+				"base": {
+					"paddingBlock": "56px",
+					"paddingInline": "56px"
+				}
+			},
+			"hoursRow": {
+				"base": {
+					"paddingBlock": "28px"
+				}
+			}
+		}
 	}
 }

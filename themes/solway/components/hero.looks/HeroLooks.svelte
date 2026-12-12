@@ -51,41 +51,48 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	style:--looks-count={shown.length || 1} style:--looks-short={short || 1}
 >
-	<div class={['looks__content', so_o?.content]}>
-		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="looks__eyebrow">{eyebrow}</p>{/if}
-		{#if has(heading)}
-			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['looks__heading', so_o?.heading]}>{heading}</svelte:element>
-		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['looks__lead', so_o?.lead]}>{lead}</p>{/if}
-		{#if primary || secondary}
-			<div class={['looks__actions', so_o?.actions]}>
-				{#if primary}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={so_o?.action}>{primaryLabel}</SoLink>{/if}
-				{#if secondary}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={so_o?.secondaryAction}>{secondaryLabel}</SoLink>{/if}
-			</div>
+	<div class="looks__inner">
+		<div class={['looks__content', so_o?.content]}>
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="looks__eyebrow">{eyebrow}</p>{/if}
+			{#if has(heading)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['looks__heading', so_o?.heading]}>{heading}</svelte:element>
+			{/if}
+			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['looks__lead', so_o?.lead]}>{lead}</p>{/if}
+			{#if primary || secondary}
+				<div class={['looks__actions', so_o?.actions]}>
+					{#if primary}<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={so_o?.action}>{primaryLabel}</SoLink>{/if}
+					{#if secondary}<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={so_o?.secondaryAction}>{secondaryLabel}</SoLink>{/if}
+				</div>
+			{/if}
+		</div>
+		{#if shown.length}
+			<!-- list-style: none drops the list in Safari; the role keeps it. -->
+			<ul class="looks__list" role="list">
+				{#each looks as look (look.id)}
+					{@const i = shown.indexOf(look)}
+					{#if i >= 0}
+						<li class={['looks__look', i >= short && 'looks__look--long', so_o?.look, so_oi?.[look.id]?.look]} style:--looks-at={i + 1} style:--looks-drop={drop(i)}>
+							<SoImage image={look.image} eager={so_eager} sizes={wide(i)} class={['looks__picture', so_o?.picture, so_oi?.[look.id]?.picture]} />
+							<!-- The link is the words; its area is the picture's too. -->
+							{#if has(look.link)}<SoLink link={look.link} appearance="plain" class="looks__link">{@render words(look)}</SoLink>{:else}{@render words(look)}{/if}
+						</li>
+					{/if}
+				{/each}
+			</ul>
 		{/if}
 	</div>
-	{#if shown.length}
-		<!-- list-style: none drops the list in Safari; the role keeps it. -->
-		<ul class="looks__list" role="list">
-			{#each looks as look (look.id)}
-				{@const i = shown.indexOf(look)}
-				{#if i >= 0}
-					<li class={['looks__look', i >= short && 'looks__look--long', so_o?.look, so_oi?.[look.id]?.look]} style:--looks-at={i + 1} style:--looks-drop={drop(i)}>
-						<SoImage image={look.image} eager={so_eager} sizes={wide(i)} class={['looks__picture', so_o?.picture, so_oi?.[look.id]?.picture]} />
-						<!-- The link is the words; its area is the picture's too. -->
-						{#if has(look.link)}<SoLink link={look.link} appearance="plain" class="looks__link">{@render words(look)}</SoLink>{:else}{@render words(look)}{/if}
-					</li>
-				{/if}
-			{/each}
-		</ul>
-	{/if}
 </section>
 
 <style>
 	.looks {
-		display: grid;
+		--looks-length-step: 1;
+		align-content: center;
 		background: var(--so-color-opening, var(--so-color-surface-alt));
 		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	/* The whole composition, which stands in the middle of a band made taller. */
+	.looks__inner {
+		display: grid;
 	}
 	.looks:where(.looks--tone-default) {
 		background: var(--so-color-background);
@@ -123,7 +130,7 @@
 	:where(.looks__look) :global(.looks__picture) {
 		display: block;
 		width: 100%;
-		height: calc(7rem + var(--looks-drop) * 12rem);
+		height: calc(7rem + var(--looks-drop) * 12rem * var(--looks-length-step));
 		margin-block-end: var(--so-space-xs);
 		object-fit: cover;
 		object-position: 50% 25%;
@@ -162,7 +169,7 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
-	.looks__eyebrow:where(:not(.looks--tone-opening) > .looks__content > .looks__eyebrow) {
+	.looks__eyebrow:where(.looks:not(.looks--tone-opening) .looks__content > .looks__eyebrow) {
 		color: inherit;
 	}
 	.looks__heading {
@@ -185,7 +192,7 @@
 		gap: var(--so-space-sm);
 		margin-block-start: var(--so-space-xs);
 	}
-	.looks__content:where(.looks--plain > .looks__content) {
+	.looks__content:where(.looks--plain .looks__content) {
 		width: 100%;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
@@ -194,7 +201,7 @@
 
 	/* From a tablet up the long ones pass beside the words, which stand under the short ones. */
 	@media (min-width: 768px) {
-		.looks:where(:not(.looks--plain)) {
+		.looks__inner:where(.looks:not(.looks--plain) > .looks__inner) {
 			grid-template-columns: repeat(var(--looks-count), minmax(0, 1fr));
 			grid-template-rows: auto 1fr;
 		}
@@ -211,7 +218,7 @@
 			padding-block-end: var(--so-space-lg);
 		}
 		:where(.looks__look) :global(.looks__picture) {
-			height: calc((13rem + var(--looks-drop) * 24rem) * clamp(0.9, 100vw / 80rem, 1.35));
+			height: calc((13rem + var(--looks-drop) * 24rem * var(--looks-length-step)) * clamp(0.9, 100vw / 80rem, 1.35));
 		}
 		.looks__title,
 		.looks__detail {
@@ -227,7 +234,7 @@
 			line-height: var(--so-text-h3-line-height);
 			font-weight: var(--so-text-h3-weight);
 		}
-		.looks__content:where(.looks:not(.looks--plain) > .looks__content) {
+		.looks__content:where(.looks:not(.looks--plain) .looks__content) {
 			grid-row: 2;
 			grid-column: 1 / span var(--looks-short);
 			padding-block: var(--so-space-lg) var(--so-space-xl);

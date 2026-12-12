@@ -473,6 +473,30 @@
 							"label": "Wide introduction"
 						}
 					]
+				},
+				"panelShift": {
+					"css": "--contact-panel-shift",
+					"kind": "number",
+					"label": "Contact panel position",
+					"description": "Moves the coloured panel and the opening hours by columns, in the Panel layout from desktop up: negative gives them more room, positive gives the contact details more.",
+					"min": -2,
+					"max": 2,
+					"step": 1,
+					"default": 0,
+					"presets": [
+						{
+							"value": -1,
+							"label": "Wider panel"
+						},
+						{
+							"value": 0,
+							"label": "Original"
+						},
+						{
+							"value": 1,
+							"label": "Wider contact column"
+						}
+					]
 				}
 			}
 		},
@@ -543,6 +567,11 @@
 			],
 			"list": "items"
 		},
+		"hoursColumn": {
+			"nodeId": "hoursColumn",
+			"label": "Opening hours column",
+			"styleControls": []
+		},
 		"icon": {
 			"nodeId": "icon",
 			"label": "Icon",
@@ -559,7 +588,16 @@
 			"label": "Opening hours",
 			"styleControls": [
 				"maxWidth",
-				"marginBlockStart"
+				"marginBlockStart",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"hoursRow": {
+			"nodeId": "hoursRow",
+			"label": "Opening hours row",
+			"styleControls": [
+				"paddingBlock"
 			]
 		},
 		"directions": {
@@ -575,7 +613,33 @@
 			"label": "Contact details",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"variables": {
+				"methodsShare": {
+					"css": "--contact-methods-split",
+					"kind": "number",
+					"label": "Contact methods width",
+					"description": "How many of twelve columns the ways to get in touch take beside the opening hours, in Columns and Large number from desktop up.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide hours"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide methods"
+						}
+					]
+				}
+			}
 		},
 		"figure": {
 			"nodeId": "figure",
@@ -654,6 +718,18 @@
 			"between": [
 				"content",
 				"details"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Contact methods and hours",
+			"part": "details",
+			"variable": "methodsShare",
+			"between": [
+				"list",
+				"hoursColumn"
 			],
 			"of": 12,
 			"sizing": "space"

@@ -61,40 +61,42 @@
 		{/if}
 		{#if hasFeatured || has(items)}
 			<div class={['bento__grid', !hasFeatured && 'bento__grid--rows', so_o?.grid]}>
-				{#if hasFeatured}
-					<div class={['bento__featured', !has(featured?.image) && 'bento__featured--plain', 'so-surface', so_o?.featured]}>
-						{#if has(featured?.image)}
-							<SoImage image={featured.image} eager={so_eager} sizes="auto, 100vw" class={['bento__featured-image', so_o?.featuredImage]} />
-						{/if}
-						{#if has(featured?.title) || has(featured?.description) || has(featured?.linkLabel)}
-							<div class={['bento__featured-body', so_o?.featuredBody]}>
-								{#if has(featured?.title)}<svelte:element this={itemHeading} class="bento__featured-title">{featured.title}</svelte:element>{/if}
-								{#if has(featured?.description)}<p class="bento__featured-text">{@render prose(featured.description)}</p>{/if}
-								{#if has(featured?.linkLabel)}
-									<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
-								{/if}
-							</div>
-						{/if}
-					</div>
-				{/if}
-				{#if has(items)}
-					<ul class="bento__rows">
-						{#each items as item (item.id)}
-							<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
-								<div class={['bento__body', so_o?.cardBody, so_oi?.[item.id]?.cardBody]}>
-									<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-									{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="bento__text">{@render prose(item.description)}</p>{/if}
-									{#if has(item.linkLabel)}
-										<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="bento__link">{item.linkLabel}</SoLink>
+				<div class={['bento__pair', so_o?.pair]}>
+					{#if hasFeatured}
+						<div class={['bento__featured', !has(featured?.image) && 'bento__featured--plain', 'so-surface', so_o?.featured]}>
+							{#if has(featured?.image)}
+								<SoImage image={featured.image} eager={so_eager} sizes="auto, 100vw" class={['bento__featured-image', so_o?.featuredImage]} />
+							{/if}
+							{#if has(featured?.title) || has(featured?.description) || has(featured?.linkLabel)}
+								<div class={['bento__featured-body', so_o?.featuredBody]}>
+									{#if has(featured?.title)}<svelte:element this={itemHeading} class="bento__featured-title">{featured.title}</svelte:element>{/if}
+									{#if has(featured?.description)}<p class={['bento__featured-text', so_o?.featuredText]}>{@render prose(featured.description)}</p>{/if}
+									{#if has(featured?.linkLabel)}
+										<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
 									{/if}
 								</div>
-								{#if has(item.image)}
-									<SoImage image={item.image} sizes="auto, 100vw" class={['bento__card-image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
-								{/if}
-							</li>
-						{/each}
-					</ul>
-				{/if}
+							{/if}
+						</div>
+					{/if}
+					{#if has(items)}
+						<ul class={['bento__rows', so_o?.rows]}>
+							{#each items as item (item.id)}
+								<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
+									<div class={['bento__body', so_o?.cardBody, so_oi?.[item.id]?.cardBody]}>
+										<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
+										{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['bento__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
+										{#if has(item.linkLabel)}
+											<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="bento__link">{item.linkLabel}</SoLink>
+										{/if}
+									</div>
+									{#if has(item.image)}
+										<SoImage image={item.image} sizes="auto, 100vw" class={['bento__card-image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+									{/if}
+								</li>
+							{/each}
+						</ul>
+					{/if}
+				</div>
 			</div>
 		{/if}
 	</div>
@@ -176,19 +178,33 @@
 	}
 	@media (min-width: 1024px) {
 		.bento__grid {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			gap: var(--so-space-2xl);
 			align-items: stretch;
 		}
 		:where(.bento--layout-featured-end) .bento__featured {
 			order: 1;
 		}
-		:where(.bento--layout-featured-end) .bento__grid {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-		}
 	}
 	:where(.bento__grid--rows) .bento__rows {
 		grid-column: 1 / -1;
+	}
+
+	/* The pair takes the space between its two sides from the Grid part, so a gap set there reaches it. */
+	.bento__pair {
+		--bento-split: 7;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: inherit;
+		align-items: stretch;
+		min-width: 0;
+	}
+	@media (min-width: 1024px) {
+		.bento__pair {
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--bento-split) / 12) minmax(0, 1fr);
+		}
+		:where(.bento--layout-featured-end) .bento__pair {
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * (12 - var(--bento-split)) / 12) minmax(0, 1fr);
+		}
 	}
 
 	.bento__featured {

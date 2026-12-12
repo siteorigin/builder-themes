@@ -339,7 +339,81 @@
 				"paddingInline",
 				"minHeight",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"phoneShare": {
+					"css": "--cta-phone-split",
+					"kind": "number",
+					"label": "Phone column width",
+					"description": "How many of twelve columns the phone number takes beside the invitation, in the phone layout from desktop up.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide invitation"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide number"
+						}
+					]
+				},
+				"cardDropScale": {
+					"css": "--cta-card-drop-scale",
+					"kind": "number",
+					"label": "Card drop",
+					"description": "How far the visit card hangs below the panel, against the original.",
+					"min": 0,
+					"max": 1.5,
+					"step": 0.1,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 0.5,
+							"label": "Shallow"
+						},
+						{
+							"value": 1,
+							"label": "Original"
+						}
+					]
+				},
+				"copyTrackShift": {
+					"css": "--cta-copy-track-shift",
+					"kind": "number",
+					"label": "Copy width adjustment",
+					"description": "Gives the words more or fewer columns beside the visit card, from desktop up.",
+					"min": -2,
+					"max": 1,
+					"step": 1,
+					"default": 0,
+					"presets": [
+						{
+							"value": -1,
+							"label": "Wider details"
+						},
+						{
+							"value": 0,
+							"label": "Original"
+						},
+						{
+							"value": 1,
+							"label": "Wider copy"
+						}
+					]
+				}
+			}
 		},
 		"content": {
 			"nodeId": "content",
@@ -411,8 +485,19 @@
 			"styleControls": [
 				"gap",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
+		},
+		"phoneDetails": {
+			"nodeId": "phoneDetails",
+			"label": "Phone number column",
+			"styleControls": []
+		},
+		"phoneCopy": {
+			"nodeId": "phoneCopy",
+			"label": "Invitation column",
+			"styleControls": []
 		},
 		"facts": {
 			"nodeId": "facts",
@@ -448,6 +533,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Phone number and invitation",
+			"part": "panel",
+			"variable": "phoneShare",
+			"between": [
+				"phoneDetails",
+				"phoneCopy"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

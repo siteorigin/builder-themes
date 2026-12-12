@@ -314,5 +314,70 @@
 			"lead": "",
 			"steps": []
 		}
+	},
+	"every-spacing": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "Stage 1",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Stage 2",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Stage 3",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Stage 4",
+					"description": "Say what happens at this step, in a sentence or two.",
+					"note": "Allow about an hour.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"step": {
+				"base": {
+					"paddingBlockEnd": "48px"
+				}
+			},
+			"stepText": {
+				"base": {
+					"maxWidth": "20rem"
+				}
+			},
+			"stepNote": {
+				"base": {
+					"paddingBlock": "20px",
+					"paddingInline": "24px",
+					"maxWidth": "18rem"
+				}
+			}
+		}
 	}
 }
