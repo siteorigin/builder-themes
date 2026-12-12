@@ -15,9 +15,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A title for this page',
+		heading = 'What the bus shelter taught the town',
 		headingLevel = 'h1',
-		lead = 'A sentence that says what this page covers.',
+		lead = 'A deck says in a sentence or two what the page covers and why it is worth the time.',
 		showBreadcrumbs = false,
 		variant_tone = 'default',
 		so_text,

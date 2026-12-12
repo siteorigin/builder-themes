@@ -9,11 +9,11 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A headline that says what you offer',
+		eyebrow = 'Plumbers in Harbour Bay',
+		heading = 'Plumbing repairs and installs in Harbour Bay',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
-		lead = 'A sentence or two on who it is for and what happens next.',
+		lead = 'Leaks, blocked drains, hot water and bathroom pipework for homes in Harbour Bay and Millbrook. Tell us what is wrong and we will tell you what happens next.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',

@@ -9,10 +9,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Team',
+		heading = 'The people building Taskline',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Sample team: replace these entries with the people on your own team, their roles and what they work on.',
 		people,
 		variant_tone = 'default',
 		so_text,

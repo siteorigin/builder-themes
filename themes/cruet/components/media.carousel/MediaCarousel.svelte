@@ -12,10 +12,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = '',
+		eyebrow = 'A week in the kitchen',
+		heading = 'What came out of the oven',
 		headingLevel = 'h2',
-		lead = '',
+		lead = 'Slide along for the loaves, the room and the long table. Swipe, or use the arrows.',
 		slides = [],
 		variant_tone = 'default',
 		variant_layout = 'default',

@@ -2,7 +2,7 @@
 	"player": {
 		"props": {
 			"audio": {
-				"url": "https://example.com/briefing.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{
@@ -38,7 +38,7 @@
 	"long-copy": {
 		"props": {
 			"audio": {
-				"url": "https://example.com/briefing.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"title": "A much longer title that runs over two or three lines on a phone, to show how the block holds it",
 			"artist": "A much longer byline that runs over two or three lines on a phone, to show how the block holds it",
@@ -58,7 +58,7 @@
 	"title-only": {
 		"props": {
 			"audio": {
-				"url": "https://example.com/briefing.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"artist": ""
 		}
@@ -81,7 +81,7 @@
 		"lang": "ja",
 		"props": {
 			"audio": {
-				"url": "https://example.com/briefing.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"title": "第3回 月次の決算書を読む",
 			"artist": "ノースライン・アドバイザリー、14分",
@@ -101,7 +101,7 @@
 		"lang": "ar",
 		"props": {
 			"audio": {
-				"url": "https://example.com/briefing.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"title": "الحلقة 3: قراءة حساباتك الإدارية",
 			"artist": "نورثلاين، 14 دقيقة",

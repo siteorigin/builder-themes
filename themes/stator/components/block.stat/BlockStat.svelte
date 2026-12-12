@@ -8,10 +8,10 @@
 	import { has } from '../runtime/util.js';
 
 	let {
-		value = '0',
+		value = '4',
 		unit = '',
-		label = 'What this figure measures',
-		footnote = 'Where the figure comes from, or when it was measured.',
+		label = 'Views of one plan',
+		footnote = 'Board, list, timeline and inbox read the same tasks.',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,

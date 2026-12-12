@@ -364,8 +364,7 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
-				"gap"
+				"maxWidth"
 			]
 		},
 		"intro": {
@@ -399,8 +398,7 @@
 			"label": "Grid",
 			"styleControls": [
 				"gridTemplate",
-				"gridAutoFlow",
-				"columnGap"
+				"gridAutoFlow"
 			]
 		},
 		"card": {

@@ -71,29 +71,31 @@
 		{/if}
 		{#if shown.length}
 			<ul class={['features__grid', so_o?.grid]}>
-				{#each shown as item (item.id)}
-					<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
-						{#if has(item.image)}
-							<div class="features__figure">
-								<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
-							</div>
-						{:else if pictured}
-							<div class="features__figure features__figure--empty" aria-hidden="true">
-								<span class="features__panel"><span class="features__panel-name">{item.title}</span><span class="features__ornament"></span></span>
-							</div>
-						{:else if showIcons !== false}
-							<div class="features__mark" aria-hidden="true">
-								<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
-							</div>
-						{/if}
-						{#if has(item.title) || so_editing}
-							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-						{/if}
-						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
-						{#if has(item.linkLabel)}
-							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
-						{/if}
-					</li>
+				{#each items ?? [] as item (item.id)}
+					{#if shown.includes(item)}
+						<li class={['features__card', so_o?.card, so_oi?.[item.id]?.card]}>
+							{#if has(item.image)}
+								<div class="features__figure">
+									<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+								</div>
+							{:else if pictured}
+								<div class="features__figure features__figure--empty" aria-hidden="true">
+									<span class="features__panel"><span class="features__panel-name">{item.title}</span><span class="features__ornament"></span></span>
+								</div>
+							{:else if showIcons !== false}
+								<div class="features__mark" aria-hidden="true">
+									<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
+								</div>
+							{/if}
+							{#if has(item.title) || so_editing}
+								<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
+							{/if}
+							{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
+							{#if has(item.linkLabel)}
+								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link">{item.linkLabel}</SoLink>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}

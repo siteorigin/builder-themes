@@ -211,9 +211,7 @@
 		"galleryColumn": {
 			"nodeId": "galleryColumn",
 			"label": "Gallery column",
-			"styleControls": [
-				"gap"
-			]
+			"styleControls": []
 		},
 		"details": {
 			"nodeId": "details",

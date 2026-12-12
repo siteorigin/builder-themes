@@ -10,10 +10,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'How it works',
+		heading = 'Start with a plan, then let the team take it from there',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Here is how a team gets going with Taskline, from a first plan to a closed task.',
 		steps,
 		actionLabel = '',
 		actionLink = null,

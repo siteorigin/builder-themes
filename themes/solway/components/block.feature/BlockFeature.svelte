@@ -10,12 +10,12 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		icon = 'sparkles',
+		icon = 'accessibility',
 		image = { src: null, alt: '' },
-		title = 'A short title',
+		title = 'Step-free access',
 		headingLevel = 'h3',
-		badge = 'Badge',
-		description = 'A sentence or two about this feature: what it is and who it is for.',
+		badge = '',
+		description = 'The entrance and treatment rooms are on the ground floor, with a ramp from the street.',
 		linkLabel = '',
 		link = null,
 		variant_tone = 'default',

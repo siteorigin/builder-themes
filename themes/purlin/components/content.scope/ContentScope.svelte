@@ -63,11 +63,13 @@
 							<svelte:element this={listLevel} data-so-text={so_text?.('includedHeading')} class={['scope__group-heading', so_o?.groupHeading]}>{includedHeading}</svelte:element>
 						{/if}
 						<ul role="list" class="scope__list">
-							{#each ins as row (row.id)}
-								<li class={['scope__row', so_o?.row, so_oi?.[row.id]?.row]}>
-									<span class="scope__mark" aria-hidden="true"><SoIcon name="check" /></span>
-									<span data-so-text={so_text?.('included.text', row.id)} class="scope__text">{row.text}</span>
-								</li>
+							{#each included ?? [] as row (row.id)}
+								{#if ins.includes(row)}
+									<li class={['scope__row', so_o?.row, so_oi?.[row.id]?.row]}>
+										<span class="scope__mark" aria-hidden="true"><SoIcon name="check" /></span>
+										<span data-so-text={so_text?.('included.text', row.id)} class="scope__text">{row.text}</span>
+									</li>
+								{/if}
 							{/each}
 						</ul>
 					</div>
@@ -78,11 +80,13 @@
 							<svelte:element this={listLevel} data-so-text={so_text?.('excludedHeading')} class={['scope__group-heading', so_o?.groupHeading]}>{excludedHeading}</svelte:element>
 						{/if}
 						<ul role="list" class="scope__list">
-							{#each outs as row (row.id)}
-								<li class={['scope__row', so_o?.outRow, so_oi?.[row.id]?.outRow]}>
-									<span class="scope__mark" aria-hidden="true"><SoIcon name="minus" /></span>
-									<span data-so-text={so_text?.('excluded.text', row.id)} class="scope__text">{row.text}</span>
-								</li>
+							{#each excluded ?? [] as row (row.id)}
+								{#if outs.includes(row)}
+									<li class={['scope__row', so_o?.outRow, so_oi?.[row.id]?.outRow]}>
+										<span class="scope__mark" aria-hidden="true"><SoIcon name="minus" /></span>
+										<span data-so-text={so_text?.('excluded.text', row.id)} class="scope__text">{row.text}</span>
+									</li>
+								{/if}
 							{/each}
 						</ul>
 					</div>

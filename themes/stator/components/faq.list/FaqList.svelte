@@ -11,10 +11,10 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Questions',
+		heading = 'Before you start',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'How Taskline plans, billing and moving over from another tool work. Not here? Write to us and we will answer.',
 		items,
 		structuredData = true,
 		variant_tone = 'default',

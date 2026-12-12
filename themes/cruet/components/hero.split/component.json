@@ -361,7 +361,7 @@
 			"nodeId": "content",
 			"label": "Masthead card",
 			"styleControls": [
-				"gap",
+				"rowGap",
 				"align",
 				"background",
 				"border",

@@ -123,7 +123,7 @@
 
 	/* The introduction. Split from tablet up: the title across its share of the twelve, the lead and actions across the
 	   rest, level with the title's last line; a phone stacks them. */
-	:where(.hero__intro) {
+	.hero__intro {
 		--hero-split: 7;
 	}
 	.hero__intro {

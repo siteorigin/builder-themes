@@ -12,10 +12,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'Schedule',
+		eyebrow = 'Live sessions',
+		heading = 'Learn Taskline with the team that builds it',
 		headingLevel = 'h2',
-		lead = 'A sentence on what the schedule covers and where it happens.',
+		lead = 'Short walkthroughs for teams who are new to Taskline. Each one covers a single part of the product.',
 		items,
 		actionLabel = '',
 		actionLink = null,

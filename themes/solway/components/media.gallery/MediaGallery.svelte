@@ -59,21 +59,23 @@
 		{/if}
 		{#if shown.length}
 			<ul class={['gallery__grid', so_o?.grid]}>
-				{#each shown as item (item.id)}
-					<li class="gallery__item">
-						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
-							<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
-								<SoImage
-									image={item.action === 'image' ? thumbnail(item.image) : item.image}
-									sizes="auto, 100vw"
-									class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
-									data-appear={settle ? 'settle' : undefined}
-									data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
-								/>
-								{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
-							</figure>
-						</SoAction>
-					</li>
+				{#each images ?? [] as item (item.id)}
+					{#if shown.includes(item)}
+						<li class="gallery__item">
+							<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
+								<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
+									<SoImage
+										image={item.action === 'image' ? thumbnail(item.image) : item.image}
+										sizes="auto, 100vw"
+										class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
+										data-appear={settle ? 'settle' : undefined}
+										data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
+									/>
+									{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+								</figure>
+							</SoAction>
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}

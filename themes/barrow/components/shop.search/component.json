@@ -111,6 +111,13 @@
 			"group": "Messages",
 			"description": "Empty: the site’s own wording."
 		},
+		"unavailableMessage": {
+			"type": "string",
+			"label": "Shop unavailable message",
+			"default": "",
+			"group": "Messages",
+			"description": "Shown with the heading when the store is disconnected. Leave empty to hide the section."
+		},
 		"narrowMessage": {
 			"type": "string",
 			"label": "More found than shown",

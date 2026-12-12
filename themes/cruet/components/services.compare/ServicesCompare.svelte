@@ -88,33 +88,35 @@
 						{/each}
 					</div>
 					<ul class="compare__rows" role="list">
-						{#each shown as item (item.id)}
-							<li class={['compare__row', so_o?.row, so_oi?.[item.id]?.row]}>
-								<div class="compare__name">
-									{#if has(item.title) || so_editing}
-									<svelte:element this={itemLevel} class={['compare__title', so_o?.title, so_oi?.[item.id]?.title]}>
-										{#if has(item.link) && has(item.title)}
-											<SoLink link={item.link} appearance="plain" class="compare__link"><span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span></SoLink>
-										{:else}
-											<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>
+						{#each items ?? [] as item (item.id)}
+							{#if shown.includes(item)}
+								<li class={['compare__row', so_o?.row, so_oi?.[item.id]?.row]}>
+									<div class="compare__name">
+										{#if has(item.title) || so_editing}
+										<svelte:element this={itemLevel} class={['compare__title', so_o?.title, so_oi?.[item.id]?.title]}>
+											{#if has(item.link) && has(item.title)}
+												<SoLink link={item.link} appearance="plain" class="compare__link"><span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span></SoLink>
+											{:else}
+												<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>
+											{/if}
+										</svelte:element>
 										{/if}
-									</svelte:element>
+										{#if has(item.summary)}<p data-so-text={so_text?.('items.summary', item.id)} class="compare__summary">{item.summary}</p>{/if}
+									</div>
+									{#if facts.length}
+										<dl class="compare__facts">
+											{#each facts as fact (fact.key)}
+												<div class="compare__fact">
+													<dt class="compare__label">{fact.label}</dt>
+													<dd class="compare__value">
+														{#if has(item[fact.key])}<span data-so-text={so_text?.(`items.${fact.key}`, item.id)} dir="auto">{item[fact.key]}</span>{:else}—{/if}
+													</dd>
+												</div>
+											{/each}
+										</dl>
 									{/if}
-									{#if has(item.summary)}<p data-so-text={so_text?.('items.summary', item.id)} class="compare__summary">{item.summary}</p>{/if}
-								</div>
-								{#if facts.length}
-									<dl class="compare__facts">
-										{#each facts as fact (fact.key)}
-											<div class="compare__fact">
-												<dt class="compare__label">{fact.label}</dt>
-												<dd class="compare__value">
-													{#if has(item[fact.key])}<span data-so-text={so_text?.(`items.${fact.key}`, item.id)} dir="auto">{item[fact.key]}</span>{:else}—{/if}
-												</dd>
-											</div>
-										{/each}
-									</dl>
-								{/if}
-							</li>
+								</li>
+							{/if}
 						{/each}
 					</ul>
 				</div>

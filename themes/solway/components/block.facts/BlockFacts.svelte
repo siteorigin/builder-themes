@@ -13,7 +13,7 @@
 
 	let {
 		heading = 'The practical details',
-		headingLevel = 'h3',
+		headingLevel = 'h2',
 		items,
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -75,22 +75,24 @@
 	{/if}
 	{#if shown.length}
 		<dl class="facts__list">
-			{#each shown as item (item.id)}
-				<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
-					{#if has(item.icon)}<span class={['facts__icon', so_o?.icon, so_oi?.[item.id]?.icon]} aria-hidden="true"><SoIcon name={item.icon} class="facts__glyph" /></span>{/if}
-					<div class="facts__text">
-						{#if has(item.label)}<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>{/if}
-						<!-- A value runs the way its own words do (dir="auto"): on a right-to-left page "09:00–17:00" or a phone number
-						     reads as written, while an Arabic date still reads right to left. -->
-						<dd class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>
-							{#if has(item.link)}
-								<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir="auto" class="facts__link">{@render address(item.value, item.link)}</SoLink>
-							{:else}
-								<span data-so-text={so_text?.('items.value', item.id)} dir="auto">{@render address(item.value, item.link)}</span>
-							{/if}
-						</dd>
+			{#each items ?? [] as item (item.id)}
+				{#if shown.includes(item)}
+					<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
+						{#if has(item.icon)}<span class={['facts__icon', so_o?.icon, so_oi?.[item.id]?.icon]} aria-hidden="true"><SoIcon name={item.icon} class="facts__glyph" /></span>{/if}
+						<div class="facts__text">
+							{#if has(item.label)}<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>{/if}
+							<!-- A value runs the way its own words do (dir="auto"): on a right-to-left page "09:00–17:00" or a phone number
+							     reads as written, while an Arabic date still reads right to left. -->
+							<dd class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>
+								{#if has(item.link)}
+									<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir="auto" class="facts__link">{@render address(item.value, item.link)}</SoLink>
+								{:else}
+									<span data-so-text={so_text?.('items.value', item.id)} dir="auto">{@render address(item.value, item.link)}</span>
+								{/if}
+							</dd>
+						</div>
 					</div>
-				</div>
+				{/if}
 			{/each}
 		</dl>
 	{/if}

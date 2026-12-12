@@ -59,16 +59,18 @@
 		{/if}
 		{#if shown.length}
 			<div class={['faq__list', so_o?.list]}>
-				{#each shown as item (item.id)}
-					<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
-						<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
-							<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
-							<span class="faq__chevron" aria-hidden="true"></span>
-						</summary>
-						<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
-							<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
-						</div>
-					</details>
+				{#each items ?? [] as item (item.id)}
+					{#if shown.includes(item)}
+						<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
+							<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
+								<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
+								<span class="faq__chevron" aria-hidden="true"></span>
+							</summary>
+							<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+								<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+							</div>
+						</details>
+					{/if}
 				{/each}
 			</div>
 		{/if}

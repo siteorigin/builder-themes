@@ -342,7 +342,6 @@
 			"nodeId": "points",
 			"label": "Points",
 			"styleControls": [
-				"gap",
 				"textStyle",
 				"color",
 				"maxWidth"
@@ -359,9 +358,7 @@
 		"actions": {
 			"nodeId": "actions",
 			"label": "Buttons",
-			"styleControls": [
-				"gap"
-			]
+			"styleControls": []
 		},
 		"frame": {
 			"nodeId": "frame",

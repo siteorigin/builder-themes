@@ -7,8 +7,8 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A heading for this section',
+		eyebrow = 'About us',
+		heading = 'Who we are and what we do',
 		headingLevel = 'h2',
 		body = [],
 		variant_tone = 'default',

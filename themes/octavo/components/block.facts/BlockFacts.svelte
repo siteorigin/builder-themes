@@ -10,7 +10,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		heading = 'The book at a glance',
+		heading = 'Edition details',
 		headingLevel = 'h3',
 		items,
 		variant_tone = 'default',

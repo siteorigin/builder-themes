@@ -52,15 +52,17 @@
 		{/if}
 		{#if shown.length}
 			<div class={['faq__list', so_o?.list]}>
-				{#each shown as item (item.id)}
-					<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
-						<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
-							<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
-						</summary>
-						<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
-							<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
-						</div>
-					</details>
+				{#each items ?? [] as item (item.id)}
+					{#if shown.includes(item)}
+						<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
+							<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
+								<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
+							</summary>
+							<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+								<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+							</div>
+						</details>
+					{/if}
 				{/each}
 			</div>
 		{/if}
@@ -211,7 +213,7 @@
 	 * tablet up, the heading exactly that many columns of the site grid (and the gutters between them), so the
 	 * questions start on the same line as a form's or a contact list's beside it; stacked below.
 	 */
-	:where(.faq__inner) {
+	.faq__inner {
 		--faq-split: 4;
 		--faq-gutter: var(--so-grid-gutter, var(--so-space-lg));
 	}

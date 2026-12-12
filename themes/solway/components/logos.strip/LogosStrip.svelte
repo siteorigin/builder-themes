@@ -32,14 +32,16 @@
 		<div class={['logos__inner', so_o?.container]}>
 			{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
 			<ul class={['logos__row', so_o?.row]}>
-				{#each marks as logo (logo.id)}
-					<li class="logos__item">
-						{#if has(logo.logo)}
-							<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 100vw" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
-						{:else}
-							<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
-						{/if}
-					</li>
+				{#each logos ?? [] as logo (logo.id)}
+					{#if marks.includes(logo)}
+						<li class="logos__item">
+							{#if has(logo.logo)}
+								<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 100vw" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
+							{:else}
+								<span data-so-text={so_text?.('logos.name', logo.id)} class={['logos__wordmark', so_o?.wordmark, so_oi?.[logo.id]?.wordmark]}>{logo.name}</span>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		</div>

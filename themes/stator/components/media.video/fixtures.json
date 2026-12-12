@@ -71,7 +71,7 @@
 			"heading": "A short clip",
 			"title": "A short video",
 			"url": {
-				"url": "https://example.com/video.mp4"
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
 			}
 		}
 	},
@@ -80,7 +80,7 @@
 			"heading": "A looping clip",
 			"title": "A short video",
 			"url": {
-				"url": "https://example.com/video.mp4"
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
 			},
 			"playback": "loop"
 		}

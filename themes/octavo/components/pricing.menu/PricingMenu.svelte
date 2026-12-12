@@ -17,7 +17,7 @@
 		headingLevel = 'h2',
 		lead = 'Every price includes postage. These are sample prices to replace with your own.',
 		items,
-		note = '',
+		note = 'Sample prices only.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,

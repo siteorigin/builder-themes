@@ -46,7 +46,7 @@
 	"recording": {
 		"props": {
 			"audio": {
-				"url": "https://example.com/what-the-river-keeps.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{

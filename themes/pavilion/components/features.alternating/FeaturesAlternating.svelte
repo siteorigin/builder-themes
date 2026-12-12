@@ -13,9 +13,9 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'A week at the hall',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Three regular things, what each is like and how to join in.',
 		items,
 		variant_tone = 'default',
 		variant_shape = 'default',
@@ -152,8 +152,8 @@
 	}
 
 	/* The rows: one hairline above each, so they read as a ruled list rather than a stack of cards. */
+	/* The Rows' split: how many of twelve columns each row's copy takes beside its picture. */
 	.alternating__rows {
-		/* The Rows' split: how many of twelve columns each row's copy takes beside its picture. */
 		--alternating-split: 5;
 		display: flex;
 		flex-direction: column;

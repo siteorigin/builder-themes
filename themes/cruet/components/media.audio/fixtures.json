@@ -7,7 +7,7 @@
 			"title": "A much longer title for the recording, with the name of the show, the guest and the season all in it",
 			"artist": "A longer line about the recording, such as the name of the series it belongs to and the week",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{
@@ -64,7 +64,7 @@
 			"title": "The loaf of the week",
 			"artist": "A note from the baker, read aloud",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{
@@ -85,7 +85,7 @@
 			"heading": "Listen",
 			"title": "The loaf of the week",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [],
 			"eyebrow": "",
@@ -155,7 +155,7 @@
 			"title": "The loaf of the week",
 			"artist": "A note from the baker",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{

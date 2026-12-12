@@ -145,11 +145,13 @@
 									{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
 									{#if factList.length}
 										<dl class={['hero__facts', so_o?.facts]} aria-label={has(factsLabel) ? factsLabel : undefined}>
-											{#each factList as fact (fact.id)}
-												<div class={['hero__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
-													<dt data-so-text={so_text?.('facts.label', fact.id)} class={['hero__fact-label', so_o?.factLabel, so_oi?.[fact.id]?.factLabel]}>{fact.label}</dt>
-													<dd data-so-text={so_text?.('facts.value', fact.id)} class={['hero__fact-value', so_o?.factValue, so_oi?.[fact.id]?.factValue]}>{fact.value}</dd>
-												</div>
+											{#each facts ?? [] as fact (fact.id)}
+												{#if factList.includes(fact)}
+													<div class={['hero__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
+														<dt data-so-text={so_text?.('facts.label', fact.id)} class={['hero__fact-label', so_o?.factLabel, so_oi?.[fact.id]?.factLabel]}>{fact.label}</dt>
+														<dd data-so-text={so_text?.('facts.value', fact.id)} class={['hero__fact-value', so_o?.factValue, so_oi?.[fact.id]?.factValue]}>{fact.value}</dd>
+													</div>
+												{/if}
 											{/each}
 										</dl>
 									{/if}
@@ -174,14 +176,16 @@
 							{#if has(routesLabel)}<p data-so-text={so_text?.('routesLabel')} class={['hero__routes-label', so_o?.routesLabel]}>{routesLabel}</p>{/if}
 							<!-- role="list": Safari drops list semantics from a list with no markers. -->
 							<ul class="hero__route-list" role="list">
-								{#each routeList as route (route.id)}
-									<li class={['hero__route', so_o?.route, so_oi?.[route.id]?.route]}>
-										<p data-so-text={so_text?.('routes.label', route.id)} class={['hero__route-label', so_o?.routeLabel, so_oi?.[route.id]?.routeLabel]}>{route.label}</p>
-										{#if has(route.text)}<p data-so-text={so_text?.('routes.text', route.id)} class={['hero__route-text', so_o?.routeText, so_oi?.[route.id]?.routeText]}>{route.text}</p>{/if}
-										{#if has(route.linkLabel) && has(route.link)}
-											<SoLink data-so-text={so_text?.('routes.linkLabel', route.id)} link={route.link} appearance="text" class={['hero__route-link', so_o?.routeLink]}>{route.linkLabel}</SoLink>
-										{/if}
-									</li>
+								{#each routes ?? [] as route (route.id)}
+									{#if routeList.includes(route)}
+										<li class={['hero__route', so_o?.route, so_oi?.[route.id]?.route]}>
+											<p data-so-text={so_text?.('routes.label', route.id)} class={['hero__route-label', so_o?.routeLabel, so_oi?.[route.id]?.routeLabel]}>{route.label}</p>
+											{#if has(route.text)}<p data-so-text={so_text?.('routes.text', route.id)} class={['hero__route-text', so_o?.routeText, so_oi?.[route.id]?.routeText]}>{route.text}</p>{/if}
+											{#if has(route.linkLabel) && has(route.link)}
+												<SoLink data-so-text={so_text?.('routes.linkLabel', route.id)} link={route.link} appearance="text" class={['hero__route-link', so_o?.routeLink]}>{route.linkLabel}</SoLink>
+											{/if}
+										</li>
+									{/if}
 								{/each}
 							</ul>
 						</div>

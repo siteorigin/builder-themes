@@ -6,7 +6,7 @@
 			"lead": "Eleanor Harrow explains what we ask, what we do not, and what happens afterwards. About four minutes.",
 			"title": "What a first conversation is like",
 			"url": {
-				"url": "https://example.com/first-conversation.mp4"
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
 			},
 			"poster": {
 				"assetId": "@media:meeting-table",
@@ -28,7 +28,7 @@
 			"lead": "A sentence or two that introduces this section.",
 			"title": "A short video",
 			"url": {
-				"url": "https://example.com/video.mp4"
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
 			}
 		}
 	},
@@ -38,7 +38,7 @@
 			"lead": "A sentence or two that introduces this section.",
 			"title": "A short video",
 			"url": {
-				"url": "https://example.com/video.mp4"
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
 			},
 			"playback": "loop"
 		}

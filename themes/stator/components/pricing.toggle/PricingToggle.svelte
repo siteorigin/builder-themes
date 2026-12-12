@@ -15,10 +15,10 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Pricing',
+		heading = 'Pay monthly, or once a year for less',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Every plan includes projects, tasks and shared timelines. The switch changes the amounts below to the billing period you choose.',
 		monthlyLabel = 'Monthly',
 		annualLabel = 'Annual',
 		switchLabel = 'Billing period',

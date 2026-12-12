@@ -10,6 +10,7 @@
  * Nothing here states a price, a stock level or a delivery promise: those belong to the store.
  */
 import type { LinkValue } from '@shared/types';
+import type { ShopSamples } from '@shared/shop-samples';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import type { KitPage } from '@catalogue/content';
 import { kitPage, pageLink } from '@catalogue/content-dsl';
@@ -21,6 +22,7 @@ export const NO_LINK: LinkValue = { type: 'none', target: '' };
  * product pages stand in, at the storefront's own addresses, until the merchant connects a store.
  */
 export const SHOP_LINK: LinkValue = pageLink('shop');
+const SHOP_UNAVAILABLE = 'The online shop is unavailable right now.';
 export const collectionRoute = (handle: string): LinkValue => pageLink(`collection-${handle}`);
 export const productRoute = (handle: string): LinkValue => pageLink(`product-${handle}`);
 export const email = (address: string): LinkValue => ({ type: 'email', target: address });
@@ -155,6 +157,7 @@ export function productBody(
       'shop.product-details',
       {
         showVendor: false,
+        emptyMessage: SHOP_UNAVAILABLE,
         trail: [
           // The same trail as the category page's own breadcrumb (Home, then the category), with the product last.
           { id: 'step-home', label: 'Home', link: homeLink },
@@ -205,9 +208,28 @@ export function collectionKitPage(handle: string, title: string, lead: string, d
   return kitPage({ key: `collection-${handle}`, title, route: `/collections/${handle}/`, description, inMenu: false }, (b) => collectionBody(b, { eyebrow: '', title, lead }));
 }
 
+/** Pages for the rest of a kit's sample catalogue, reached from its grids and search. */
+export function sampleProductPages(samples: ShopSamples, featured: readonly string[]): KitPage[] {
+  return (samples.products ?? []).filter((product) => !featured.includes(product.handle)).map((product) => {
+    const category = samples.collections?.find((collection) => collection.products?.includes(product.handle));
+    const trail: Nav[] = [{ label: 'Shop', link: SHOP_LINK }];
+    if (category) trail.push({ label: category.title, link: collectionRoute(category.handle) });
+    return kitPage(
+      {
+        key: `product-${product.handle}`,
+        title: product.title,
+        route: `/products/${product.handle}/`,
+        description: product.description?.split('\n', 1)[0],
+        inMenu: false
+      },
+      (b) => [b.place('shop.product-details', { trail, emptyMessage: SHOP_UNAVAILABLE })]
+    );
+  });
+}
+
 /** The product search page, at the storefront's own address for it. */
 export const searchKitPage = (description: string): KitPage =>
   kitPage({ key: 'search', title: 'Search', route: '/search/', description, inMenu: false }, (b) => [
-    b.place('shop.search', { heading: 'Search the shop', headingLevel: 'h1', lead: 'Search the catalogue by a product’s name.', pageSize: 12, showBadge: true }),
+    b.place('shop.search', { heading: 'Search the shop', headingLevel: 'h1', lead: 'Search the catalogue by a product’s name.', unavailableMessage: SHOP_UNAVAILABLE, pageSize: 12, showBadge: true }),
     b.place('shop.collection-grid', { heading: 'Or browse by category', lead: '' }, { variant: { tone: 'muted' } })
   ]);

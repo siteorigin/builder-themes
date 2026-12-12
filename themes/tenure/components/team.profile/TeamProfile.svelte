@@ -165,17 +165,19 @@
 								<svelte:element this={groupHeading} data-so-text={so_text?.('contactLabel')} class="profile__label">{contactLabel}</svelte:element>
 							{/if}
 							<dl class={['profile__ledger', so_o?.ledger]}>
-								{#each rows as row (row.id)}
-									<div class={['profile__row', so_o?.ledgerRow, so_oi?.[row.id]?.ledgerRow]}>
-										{#if has(row.label)}<dt data-so-text={so_text?.('contacts.label', row.id)} class="profile__term">{row.label}</dt>{/if}
-										<dd class={['profile__value', has(row.link) && direct(row.link) && 'profile__value--direct', so_o?.ledgerValue, so_oi?.[row.id]?.ledgerValue]}>
-											{#if has(row.link)}
-												<SoLink data-so-text={so_text?.('contacts.value', row.id)} link={row.link} appearance="plain" class="profile__value-link" dir="auto">{row.value}</SoLink>
-											{:else}
-												<span data-so-text={so_text?.('contacts.value', row.id)} dir="auto">{row.value}</span>
-											{/if}
-										</dd>
-									</div>
+								{#each contacts ?? [] as row (row.id)}
+									{#if rows.includes(row)}
+										<div class={['profile__row', so_o?.ledgerRow, so_oi?.[row.id]?.ledgerRow]}>
+											{#if has(row.label)}<dt data-so-text={so_text?.('contacts.label', row.id)} class="profile__term">{row.label}</dt>{/if}
+											<dd class={['profile__value', has(row.link) && direct(row.link) && 'profile__value--direct', so_o?.ledgerValue, so_oi?.[row.id]?.ledgerValue]}>
+												{#if has(row.link)}
+													<SoLink data-so-text={so_text?.('contacts.value', row.id)} link={row.link} appearance="plain" class="profile__value-link" dir="auto">{row.value}</SoLink>
+												{:else}
+													<span data-so-text={so_text?.('contacts.value', row.id)} dir="auto">{row.value}</span>
+												{/if}
+											</dd>
+										</div>
+									{/if}
 								{/each}
 							</dl>
 						{/if}

@@ -69,15 +69,17 @@
 			<div class={['stats__body', so_o?.body]}>
 				{#if figures.length > 0}
 					<dl class={['stats__grid', `stats__grid--${across}`, so_o?.grid]}>
-						{#each figures as item (item.id)}
-							<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
-								<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
-								<dd>
-									<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
-									{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class="stats__unit">{item.unit}</span>{/if}
-								</dd>
-								{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class="stats__context">{item.context}</dd>{/if}
-							</div>
+						{#each items ?? [] as item (item.id)}
+							{#if figures.includes(item)}
+								<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
+									<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
+									<dd>
+										<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
+										{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class="stats__unit">{item.unit}</span>{/if}
+									</dd>
+									{#if has(item.context)}<dd data-so-text={so_text?.('items.context', item.id)} class="stats__context">{item.context}</dd>{/if}
+								</div>
+							{/if}
 						{/each}
 					</dl>
 				{/if}

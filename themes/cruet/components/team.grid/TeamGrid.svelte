@@ -57,23 +57,25 @@
 		{/if}
 		{#if shown.length}
 			<ul class={['team__grid', so_o?.grid]}>
-				{#each shown as person (person.id)}
-					<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
-						{#if has(person.portrait)}
-							<SoImage image={person.portrait} sizes="auto, 6rem" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
-						{:else}
-							<span class={['team__portrait', 'team__monogram', so_o?.portrait, so_oi?.[person.id]?.portrait]} aria-hidden="true">{initialsOf(person.name)}</span>
-						{/if}
-						<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
-							{#if has(person.link)}
-								<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link">{person.name}</SoLink>
+				{#each people ?? [] as person (person.id)}
+					{#if shown.includes(person)}
+						<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
+							{#if has(person.portrait)}
+								<SoImage image={person.portrait} sizes="auto, 6rem" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
 							{:else}
-								<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
+								<span class={['team__portrait', 'team__monogram', so_o?.portrait, so_oi?.[person.id]?.portrait]} aria-hidden="true">{initialsOf(person.name)}</span>
 							{/if}
-						</svelte:element>
-						{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
-						{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
-					</li>
+							<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
+								{#if has(person.link)}
+									<SoLink data-so-text={so_text?.('people.name', person.id)} link={person.link} appearance="plain" class="team__link">{person.name}</SoLink>
+								{:else}
+									<span data-so-text={so_text?.('people.name', person.id)}>{person.name}</span>
+								{/if}
+							</svelte:element>
+							{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
+							{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}

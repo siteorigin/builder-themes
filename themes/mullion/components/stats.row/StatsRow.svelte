@@ -8,12 +8,12 @@
 	import { has } from '../runtime/util.js';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A few figures worth knowing',
+		eyebrow = 'Terms',
+		heading = 'What to expect',
 		headingLevel = 'h2',
 		lead = '',
 		items,
-		note = 'A short note, such as where these figures come from or what they leave out.',
+		note = 'Terms for a single project; larger commissions are quoted individually.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,

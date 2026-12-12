@@ -77,6 +77,7 @@
 								class="tour__trigger"
 								onclick={() => (chosen = step.id)}
 								aria-expanded={open === step.id}
+								aria-disabled={open === step.id ? 'true' : undefined}
 								aria-controls={controls(step)}
 							>
 								<span class="tour__marker" aria-hidden="true">{i + 1}</span>

@@ -11,14 +11,14 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		quote = 'A short quote from a client, in their own words.',
-		name = 'Client name',
-		role = 'What they had done',
+		quote = 'Sample quote: we stopped asking who owns what in the weekly meeting. It is on the board, with a name and a date.',
+		name = 'Sample customer',
+		role = 'Operations lead, Company name',
 		portrait = { src: null, alt: '' },
-		initials = 'CN',
+		initials = 'SC',
 		sourceLabel = '',
 		sourceLink = null,
-		disclosure = 'A sample quote: replace it with a client’s own words, used with their permission.',
+		disclosure = 'A sample quote: replace it with a customer’s own words, used with their permission.',
 		variant_size = 'default',
 		variant_tone = 'default',
 		so_text,

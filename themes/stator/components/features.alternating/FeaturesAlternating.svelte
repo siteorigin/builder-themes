@@ -11,10 +11,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'How it works',
+		heading = 'From the first task to the final review',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Three views of the same plan, each doing one job. Follow a project from kickoff to sign-off.',
 		items,
 		variant_tone = 'default',
 		variant_shape = 'default',

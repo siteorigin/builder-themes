@@ -34,7 +34,7 @@
 		links3Heading = '',
 		links4Heading = '',
 		links = [],
-		contactHeading = 'Contact',
+		contactHeading = 'Find us',
 		contact,
 		copyright = `© ${new Date().getFullYear()} Open Hands Initiative.`,
 		legal = [],

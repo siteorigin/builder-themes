@@ -119,28 +119,30 @@
 		{/if}
 		{#if has(shown)}
 			<ul class={['gallery__grid', so_o?.grid]}>
-				{#each shown as item (item.id)}
-					{@const row = sequence ? rows.get(item.id) : undefined}
-					<!-- In a sequence each picture is a plate or one of a pair; a pair's share of the row and shown ratio ride along. -->
-					<li
-						class={['gallery__item', tall(item.image) && 'gallery__item--tall', row && (row.pair ? 'gallery__item--pair' : 'gallery__item--plate'), row?.opens && 'gallery__item--opens']}
-						style:--gallery-own={ratio(item.image)}
-						style:--gallery-share={row?.pair ? row.share : undefined}
-					>
-						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
-							<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
-								<!-- A picture that opens full size shows a smaller copy here, so the full one loads only when opened. -->
-								<SoImage
-									image={item.action === 'image' ? thumbnail(item.image) : item.image}
-									{sizes}
-									class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
-									data-appear={settle ? 'settle' : undefined}
-									data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
-								/>
-								{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
-							</figure>
-						</SoAction>
-					</li>
+				{#each images ?? [] as item (item.id)}
+					{#if shown.includes(item)}
+						{@const row = sequence ? rows.get(item.id) : undefined}
+						<!-- In a sequence each picture is a plate or one of a pair; a pair's share of the row and shown ratio ride along. -->
+						<li
+							class={['gallery__item', tall(item.image) && 'gallery__item--tall', row && (row.pair ? 'gallery__item--pair' : 'gallery__item--plate'), row?.opens && 'gallery__item--opens']}
+							style:--gallery-own={ratio(item.image)}
+							style:--gallery-share={row?.pair ? row.share : undefined}
+						>
+							<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
+								<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
+									<!-- A picture that opens full size shows a smaller copy here, so the full one loads only when opened. -->
+									<SoImage
+										image={item.action === 'image' ? thumbnail(item.image) : item.image}
+										{sizes}
+										class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
+										data-appear={settle ? 'settle' : undefined}
+										data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
+									/>
+									{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+								</figure>
+							</SoAction>
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}

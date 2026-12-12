@@ -38,11 +38,7 @@
 	// picture as the placeholder to fill.
 	// A picture whose description was left empty is described by its caption ("Before: …"), so a screen reader still
 	// hears which state it shows.
-	const shown = $derived(
-		(so_editing ? images : images.filter((item) => has(item.image))).map((item) =>
-			item.image && !has(item.image.alt) && has(item.caption) ? { ...item, image: { ...item.image, alt: item.caption } } : item
-		)
-	);
+	const shown = $derived(so_editing ? images : images.filter((item) => has(item.image)));
 </script>
 
 <!-- With no picture to show, a published page leaves the section out rather than show a heading over nothing; the
@@ -64,21 +60,24 @@
 		{/if}
 		{#if has(shown)}
 			<ul class={['gallery__grid', so_o?.grid]}>
-				{#each shown as item (item.id)}
-					<li class="gallery__item">
-						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
-							<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
-								<SoImage
-									image={item.action === 'image' ? thumbnail(item.image) : item.image}
-									sizes="auto, 100vw"
-									class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
-									data-appear={settle ? 'settle' : undefined}
-									data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
-								/>
-								{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
-							</figure>
-						</SoAction>
-					</li>
+				{#each images as item (item.id)}
+					{#if shown.includes(item)}
+						{@const photo = item.image && !has(item.image.alt) && has(item.caption) ? { ...item.image, alt: item.caption } : item.image}
+						<li class="gallery__item">
+							<SoAction mode={item.action} link={item.link} image={photo} group={[uid, 'photos']}>
+								<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
+									<SoImage
+										image={item.action === 'image' ? thumbnail(photo) : photo}
+										sizes="auto, 100vw"
+										class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
+										data-appear={settle ? 'settle' : undefined}
+										data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
+									/>
+									{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+								</figure>
+							</SoAction>
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}

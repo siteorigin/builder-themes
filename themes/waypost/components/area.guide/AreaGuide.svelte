@@ -59,19 +59,21 @@
 				<div class="guide__main">
 					{#if places.length > 0}
 						<ul class={['guide__list', so_o?.list]}>
-							{#each places as place (place.id)}
-								<li class={['guide__item', so_o?.item, so_oi?.[place.id]?.item]}>
-									{#if has(place.kind)}<p data-so-text={so_text?.('items.kind', place.id)} class={['guide__kind', so_o?.kind]}>{place.kind}</p>{/if}
-									<svelte:element this={placeHeading} class={['guide__name', so_o?.name, so_oi?.[place.id]?.name]}>
-										{#if has(place.link)}
-											<SoLink link={place.link} appearance="plain" class="guide__link"><span data-so-text={so_text?.('items.name', place.id)}>{place.name}</span><span class="guide__arrow">&#8288;<SoIcon name="arrow-right" class="guide__arrow-icon" /></span></SoLink>
-										{:else}
-											<span data-so-text={so_text?.('items.name', place.id)}>{place.name}</span>
-										{/if}
-									</svelte:element>
-									{#if has(place.distance)}<p data-so-text={so_text?.('items.distance', place.id)} class={['guide__distance', so_o?.distance, so_oi?.[place.id]?.distance]}>{place.distance}</p>{/if}
-									{#if has(place.text)}<p data-so-text={so_text?.('items.text', place.id)} class={['guide__text', so_o?.text]}>{place.text}</p>{/if}
-								</li>
+							{#each items ?? [] as place (place.id)}
+								{#if places.includes(place)}
+									<li class={['guide__item', so_o?.item, so_oi?.[place.id]?.item]}>
+										{#if has(place.kind)}<p data-so-text={so_text?.('items.kind', place.id)} class={['guide__kind', so_o?.kind]}>{place.kind}</p>{/if}
+										<svelte:element this={placeHeading} class={['guide__name', so_o?.name, so_oi?.[place.id]?.name]}>
+											{#if has(place.link)}
+												<SoLink link={place.link} appearance="plain" class="guide__link"><span data-so-text={so_text?.('items.name', place.id)}>{place.name}</span><span class="guide__arrow">&#8288;<SoIcon name="arrow-right" class="guide__arrow-icon" /></span></SoLink>
+											{:else}
+												<span data-so-text={so_text?.('items.name', place.id)}>{place.name}</span>
+											{/if}
+										</svelte:element>
+										{#if has(place.distance)}<p data-so-text={so_text?.('items.distance', place.id)} class={['guide__distance', so_o?.distance, so_oi?.[place.id]?.distance]}>{place.distance}</p>{/if}
+										{#if has(place.text)}<p data-so-text={so_text?.('items.text', place.id)} class={['guide__text', so_o?.text]}>{place.text}</p>{/if}
+									</li>
+								{/if}
 							{/each}
 						</ul>
 					{/if}

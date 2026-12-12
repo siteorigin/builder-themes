@@ -414,8 +414,7 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
-				"gap"
+				"maxWidth"
 			]
 		},
 		"heading": {
@@ -440,7 +439,6 @@
 			"nodeId": "list",
 			"label": "Entries",
 			"styleControls": [
-				"gap",
 				"maxWidth"
 			]
 		},
@@ -454,7 +452,6 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"gap",
 				"translateX",
 				"translateY",
 				"scale",

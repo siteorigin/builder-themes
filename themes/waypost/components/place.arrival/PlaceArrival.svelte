@@ -68,11 +68,13 @@
 							{#if has(address)}<address data-so-text={so_text?.('address')} class={['arrival__address', so_o?.address]}>{address}</address>{/if}
 							{#if ways.length > 0}
 								<dl class={['arrival__list', so_o?.list]}>
-									{#each ways as way (way.id)}
-										<div class={['arrival__item', longLabel(way.label) && 'arrival__item--label-above', so_o?.item, so_oi?.[way.id]?.item]}>
-											{#if has(way.label)}<dt data-so-text={so_text?.('items.label', way.id)} class={['arrival__label', so_o?.label]}>{way.label}</dt>{/if}
-											<dd data-so-text={so_text?.('items.text', way.id)} class={['arrival__text', so_o?.text]}>{way.text}</dd>
-										</div>
+									{#each items ?? [] as way (way.id)}
+										{#if ways.includes(way)}
+											<div class={['arrival__item', longLabel(way.label) && 'arrival__item--label-above', so_o?.item, so_oi?.[way.id]?.item]}>
+												{#if has(way.label)}<dt data-so-text={so_text?.('items.label', way.id)} class={['arrival__label', so_o?.label]}>{way.label}</dt>{/if}
+												<dd data-so-text={so_text?.('items.text', way.id)} class={['arrival__text', so_o?.text]}>{way.text}</dd>
+											</div>
+										{/if}
 									{/each}
 								</dl>
 							{/if}

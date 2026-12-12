@@ -11,9 +11,9 @@
 	let {
 		icon = 'info',
 		eyebrow = '',
-		heading = 'A short heading',
+		heading = 'Good to know',
 		headingLevel = 'h3',
-		text = 'A sentence or two about the note, offer or next step.',
+		text = 'Put the practical detail here: what to bring, where to go, who to ask.',
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',

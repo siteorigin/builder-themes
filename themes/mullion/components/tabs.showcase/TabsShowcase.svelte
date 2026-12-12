@@ -12,10 +12,10 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Services',
+		heading = 'Three ways to work with us',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Choose the one that fits where you are; they can lead into each other.',
 		tabIcons = false,
 		tabs,
 		variant_tone = 'default',
@@ -194,6 +194,7 @@
 		inset-inline: 0;
 	}
 	.tabs__panels {
+		--tabs-split: 4;
 		min-width: 0;
 	}
 	/* A panel: a large picture and, beside it, the words in a rail. The picture leads on narrow screens. */
@@ -253,12 +254,12 @@
 			align-items: end;
 		}
 		.tabs__content {
-			grid-column: 1 / span 4;
+			grid-column: 1 / span var(--tabs-split);
 			grid-row: 1;
 		}
 		.tabs__frame {
 			order: 0;
-			grid-column: 5 / -1;
+			grid-column: calc(var(--tabs-split) + 1) / -1;
 			grid-row: 1;
 		}
 		/* A panel with no picture keeps its words in the same rail. */

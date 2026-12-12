@@ -342,9 +342,7 @@
 		"list": {
 			"nodeId": "list",
 			"label": "List",
-			"styleControls": [
-				"gap"
-			]
+			"styleControls": []
 		},
 		"item": {
 			"nodeId": "item",

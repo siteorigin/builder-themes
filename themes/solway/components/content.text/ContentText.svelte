@@ -7,8 +7,8 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'What we mean by a settled first visit',
+		eyebrow = 'Short label',
+		heading = 'How we handle your information',
 		headingLevel = 'h2',
 		body = [],
 		variant_tone = 'default',

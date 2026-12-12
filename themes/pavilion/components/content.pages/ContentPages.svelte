@@ -17,9 +17,9 @@
 
 	let {
 		eyebrow = '',
-		heading = '',
+		heading = 'Find what you need',
 		headingLevel = 'h2',
-		lead = '',
+		lead = 'Each link goes to a page on this site, with a short summary of what is there.',
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'default',

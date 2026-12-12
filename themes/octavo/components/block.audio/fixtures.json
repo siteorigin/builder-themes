@@ -4,7 +4,7 @@
 			"title": "Episode 12: The notebook that outlived its owner",
 			"artist": "The Open Notebook",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{
@@ -65,7 +65,7 @@
 			"title": "",
 			"artist": "",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": []
 		}
@@ -76,7 +76,7 @@
 		},
 		"props": {
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{
@@ -121,7 +121,7 @@
 			"title": "A much longer title that runs over two or three lines on a phone, to show how the block holds it above the player",
 			"artist": "A longer line about the recording, such as the name of the series it belongs to and the season",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{
@@ -168,7 +168,7 @@
 			"title": "الحلقة 12: الدفتر الذي عاش أطول من صاحبه",
 			"artist": "الدفتر المفتوح",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{

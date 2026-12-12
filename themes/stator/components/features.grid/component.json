@@ -355,7 +355,7 @@
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"gap"
+				"rowGap"
 			]
 		},
 		"heading": {

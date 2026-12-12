@@ -375,8 +375,7 @@
 			"label": "Grid",
 			"styleControls": [
 				"gridTemplate",
-				"gridAutoFlow",
-				"columnGap"
+				"gridAutoFlow"
 			]
 		},
 		"card": {

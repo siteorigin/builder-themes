@@ -501,7 +501,7 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns",
-				"gap"
+				"columnGap"
 			]
 		},
 		"card": {

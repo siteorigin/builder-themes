@@ -11,12 +11,12 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		icon = 'sparkles',
+		icon = 'list-checks',
 		image = { src: null, alt: '' },
-		title = 'A short title',
+		title = 'Assign every task',
 		headingLevel = 'h3',
-		badge = 'Badge',
-		description = 'A sentence or two about this feature: what it is and who it is for.',
+		badge = 'New',
+		description = 'Give each task one owner and a date, so everyone can see who has it and when it is due.',
 		linkLabel = '',
 		link = null,
 		variant_tone = 'default',

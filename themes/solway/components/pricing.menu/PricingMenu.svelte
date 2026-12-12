@@ -20,7 +20,7 @@
 		headingLevel = 'h2',
 		lead = 'What each appointment costs, how long it lasts and how to book it.',
 		items,
-		note = '',
+		note = 'Fees are per session and due on the day. Please give 24 hours’ notice to change or cancel an appointment.',
 		linkLabel = '',
 		link = null,
 		variant_tone = 'default',

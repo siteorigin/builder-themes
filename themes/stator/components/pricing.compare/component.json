@@ -717,8 +717,7 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
-				"gap"
+				"maxWidth"
 			]
 		},
 		"intro": {
@@ -768,8 +767,7 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			],
-			"list": "features"
+			]
 		},
 		"cell": {
 			"nodeId": "cell",

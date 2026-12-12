@@ -13,7 +13,7 @@
 
 	let {
 		eyebrow = '',
-		heading = 'A heading for this section',
+		heading = 'Come and see the hall',
 		headingLevel = 'h2',
 		body = [],
 		points,

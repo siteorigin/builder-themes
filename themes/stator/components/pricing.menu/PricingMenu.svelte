@@ -10,12 +10,12 @@
 	import { has } from '../runtime/util.js';
 
 	let {
-		eyebrow = '',
-		heading = 'Prices',
+		eyebrow = 'Add-ons and services',
+		heading = 'Extras, priced separately',
 		headingLevel = 'h2',
-		lead = 'A sentence on how prices are set and what they include.',
+		lead = 'Optional extras and one-off services you can add to any Taskline plan. Amounts are per month unless a row says otherwise.',
 		items,
-		note = '',
+		note = 'Amounts exclude tax and are in US dollars.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,

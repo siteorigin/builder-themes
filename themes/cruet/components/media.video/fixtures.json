@@ -27,7 +27,7 @@
 			"lead": "A short film from the dough bench.",
 			"title": "The first bake of the day",
 			"url": {
-				"url": "https://example.com/video.mp4"
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
 			},
 			"eyebrow": ""
 		}
@@ -38,7 +38,7 @@
 			"lead": "A short clip that plays silently on repeat.",
 			"title": "Loaves leaving the oven",
 			"url": {
-				"url": "https://example.com/video.mp4"
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
 			},
 			"playback": "loop",
 			"eyebrow": ""

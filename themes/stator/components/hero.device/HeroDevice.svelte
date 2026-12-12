@@ -70,13 +70,15 @@
 			{#if shown.length}
 				<div class={['device__get', so_o?.get]}>
 					<ul class={['device__stores', so_o?.stores]}>
-						{#each shown as store (store.id)}
-							<li class="device__item">
-								<SoLink link={store.link} appearance="secondary" class={['device__store', so_o?.store, so_oi?.[store.id]?.store]} data-platform={store.platform}>
-									<SoIcon name="download" class="device__icon" />
-									<span data-so-text={so_text?.('stores.label', store.id)} class="device__store-label">{store.label}</span>
-								</SoLink>
-							</li>
+						{#each stores ?? [] as store (store.id)}
+							{#if shown.includes(store)}
+								<li class="device__item">
+									<SoLink link={store.link} appearance="secondary" class={['device__store', so_o?.store, so_oi?.[store.id]?.store]} data-platform={store.platform}>
+										<SoIcon name="download" class="device__icon" />
+										<span data-so-text={so_text?.('stores.label', store.id)} class="device__store-label">{store.label}</span>
+									</SoLink>
+								</li>
+							{/if}
 						{/each}
 					</ul>
 					{#if has(storesNote)}<p data-so-text={so_text?.('storesNote')} class={['device__note', so_o?.storesNote]}>{storesNote}</p>{/if}

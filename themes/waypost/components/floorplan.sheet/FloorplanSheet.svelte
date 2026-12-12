@@ -101,50 +101,53 @@
 						{/each}
 					</div>
 				{/if}
-				{#each plans as plan, i (plan.id)}
-					{@const download = downloadOf(plan)}
-					<!-- data-tab-label names the panel where every panel shows at once (in print). -->
-					<div
-						class={['floorplan__panel', plans.length > 1 && open !== plan.id && 'so-state-off', so_o?.panel]}
-						id={panelId(plan)}
-						role={plans.length > 1 ? 'tabpanel' : undefined}
-						aria-labelledby={plans.length > 1 ? tabId(plan) : undefined}
-						data-tab-label={plans.length > 1 ? label(plan, i) : undefined}
-					>
-						<figure class={['floorplan__figure', so_o?.figure]}>
-							{#if has(plan.image)}
-								<SoAction mode="image" image={plan.image} group={[uid, 'plans']}>
-									<div class="floorplan__plate">
-										<SoImage
-											image={plan.image}
-											fallbackAlt={`Floorplan: ${label(plan, i)}`}
-											sizes="(min-width: 1344px) 1280px, 100vw"
-											class={['floorplan__image', so_o?.image, so_oi?.[plan.id]?.image]}
-										/>
-									</div>
-								</SoAction>
-							{/if}
-							<!-- With no drawing, the title block is the whole sheet: no rule above it. -->
-							<figcaption class={['floorplan__plaque', !has(plan.image) && 'floorplan__plaque--alone']}>
-								<div class="floorplan__cell floorplan__cell--name">
-									{#if plans.length > 1}<span class="floorplan__count" aria-hidden="true">{i + 1} / {plans.length}</span>{/if}
-									<span class="floorplan__name">{label(plan, i)}</span>
-								</div>
-								{#if has(plan.caption)}
-									<p data-so-text={so_text?.('items.caption', plan.id)} class={['floorplan__cell', 'floorplan__caption', so_o?.caption]}>{plan.caption}</p>
+				{#each items ?? [] as plan (plan.id)}
+					{#if plans.includes(plan)}
+						{@const i = plans.indexOf(plan)}
+						{@const download = downloadOf(plan)}
+						<!-- data-tab-label names the panel where every panel shows at once (in print). -->
+						<div
+							class={['floorplan__panel', plans.length > 1 && open !== plan.id && 'so-state-off', so_o?.panel]}
+							id={panelId(plan)}
+							role={plans.length > 1 ? 'tabpanel' : undefined}
+							aria-labelledby={plans.length > 1 ? tabId(plan) : undefined}
+							data-tab-label={plans.length > 1 ? label(plan, i) : undefined}
+						>
+							<figure class={['floorplan__figure', so_o?.figure, so_oi?.[plan.id]?.figure]}>
+								{#if has(plan.image)}
+									<SoAction mode="image" image={plan.image} group={[uid, 'plans']}>
+										<div class="floorplan__plate">
+											<SoImage
+												image={plan.image}
+												fallbackAlt={`Floorplan: ${label(plan, i)}`}
+												sizes="(min-width: 1344px) 1280px, 100vw"
+												class={['floorplan__image', so_o?.image, so_oi?.[plan.id]?.image]}
+											/>
+										</div>
+									</SoAction>
 								{/if}
-								{#if download}
-									<div class="floorplan__cell floorplan__cell--download">
-										{#if download.own}
-											<SoLink data-so-text={so_text?.('items.downloadLabel', plan.id)} link={download.link} appearance="text" class={['floorplan__download', so_o?.download]}>{plan.downloadLabel}</SoLink>
-										{:else}
-											<SoLink link={download.link} appearance="text" class={['floorplan__download', so_o?.download]}><span data-so-text={so_text?.('downloadLabel')}>{downloadLabel}</span><span class="so-visually-hidden">: {label(plan, i)}</span></SoLink>
-										{/if}
+								<!-- With no drawing, the title block is the whole sheet: no rule above it. -->
+								<figcaption class={['floorplan__plaque', !has(plan.image) && 'floorplan__plaque--alone']}>
+									<div class="floorplan__cell floorplan__cell--name">
+										{#if plans.length > 1}<span class="floorplan__count" aria-hidden="true">{i + 1} / {plans.length}</span>{/if}
+										<span class="floorplan__name">{label(plan, i)}</span>
 									</div>
-								{/if}
-							</figcaption>
-						</figure>
-					</div>
+									{#if has(plan.caption)}
+										<p data-so-text={so_text?.('items.caption', plan.id)} class={['floorplan__cell', 'floorplan__caption', so_o?.caption]}>{plan.caption}</p>
+									{/if}
+									{#if download}
+										<div class="floorplan__cell floorplan__cell--download">
+											{#if download.own}
+												<SoLink data-so-text={so_text?.('items.downloadLabel', plan.id)} link={download.link} appearance="text" class={['floorplan__download', so_o?.download]}>{plan.downloadLabel}</SoLink>
+											{:else}
+												<SoLink link={download.link} appearance="text" class={['floorplan__download', so_o?.download]}><span data-so-text={so_text?.('downloadLabel')}>{downloadLabel}</span><span class="so-visually-hidden">: {label(plan, i)}</span></SoLink>
+											{/if}
+										</div>
+									{/if}
+								</figcaption>
+							</figure>
+						</div>
+					{/if}
 				{/each}
 			</div>
 			{:else}

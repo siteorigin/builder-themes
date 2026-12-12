@@ -8,10 +8,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Process',
+		heading = 'How a project runs',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Four stages, each with something you can see and approve before the next begins.',
 		steps,
 		actionLabel = '',
 		actionLink = null,

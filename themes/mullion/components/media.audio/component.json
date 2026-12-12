@@ -152,7 +152,7 @@
 			"label": "Intro",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
 			]
 		},
 		"heading": {
@@ -179,7 +179,7 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"gap"
+				"rowGap"
 			]
 		},
 		"player": {

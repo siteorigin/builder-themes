@@ -10,12 +10,12 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		icon = 'sparkles',
+		icon = 'file-text',
 		image = { src: null, alt: '' },
-		title = 'A short title',
+		title = 'A fixed fee, agreed first',
 		headingLevel = 'h3',
-		badge = 'Badge',
-		description = 'A sentence or two about this feature: what it is and who it is for.',
+		badge = '',
+		description = 'You see the scope, the timing and the price in writing before any work begins, so there are no surprises later.',
 		linkLabel = '',
 		link = null,
 		variant_tone = 'default',

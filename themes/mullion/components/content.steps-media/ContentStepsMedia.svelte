@@ -10,10 +10,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Process',
+		heading = 'From the first visit to the finished work',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Each stage ends with something to look at, so you always know where the project stands.',
 		steps,
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -81,6 +81,7 @@
 								class={['tour__trigger', so_o?.stepTitle]}
 								onclick={() => (chosen = step.id)}
 								aria-expanded={open === step.id}
+								aria-disabled={open === step.id ? 'true' : undefined}
 								aria-controls={controls(step)}
 							>{step.title}</SoLink>
 							{#if has(step.description)}

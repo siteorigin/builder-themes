@@ -11,10 +11,10 @@
 
 	let {
 		icon = 'info',
-		eyebrow = '',
-		heading = 'A short heading',
+		eyebrow = 'Note',
+		heading = 'Reviews stay with the task',
 		headingLevel = 'h3',
-		text = 'A sentence or two about the note, offer or next step.',
+		text = 'Comments and approvals are kept on the task itself, so the history is still there when someone new picks it up.',
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',

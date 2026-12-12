@@ -252,7 +252,7 @@
 			"label": "Copy",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
 			]
 		},
 		"eyebrow": {

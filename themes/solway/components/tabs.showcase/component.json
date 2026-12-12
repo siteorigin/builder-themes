@@ -393,7 +393,6 @@
 			"nodeId": "list",
 			"label": "Tabs",
 			"styleControls": [
-				"gap",
 				"justify"
 			]
 		},

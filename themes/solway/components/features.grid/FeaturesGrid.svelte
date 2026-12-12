@@ -73,54 +73,56 @@
 		{#if shown.length}
 			<!-- role="list": the reset's list-style: none would otherwise cost the list its count in Safari. -->
 			<ul role="list" class={['features__grid', so_o?.grid]}>
-				{#each shown as item (item.id)}
-					{@const pictured = panels && has(item.image)}
-					{@const linked = has(item.linkLabel) && has(item.link)}
-					{@const facts = has(item.duration) || has(item.format)}
-					{@const footed = facts || has(item.person) || linked}
-					<li class={['features__card', panels && 'so-surface', pictured && 'features__card--pictured', linked && 'features__card--linked', !footed && 'features__card--footless', so_o?.card, so_oi?.[item.id]?.card]}>
-						{#if pictured}
-							<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
-						{/if}
-						{#if has(item.title) || has(item.description) || has(item.suits) || (!pictured && showIcons && panels && has(item.icon))}
-						<div class="features__body">
-							{#if !pictured && showIcons && panels && has(item.icon)}
-								<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
+				{#each items ?? [] as item (item.id)}
+					{#if shown.includes(item)}
+						{@const pictured = panels && has(item.image)}
+						{@const linked = has(item.linkLabel) && has(item.link)}
+						{@const facts = has(item.duration) || has(item.format)}
+						{@const footed = facts || has(item.person) || linked}
+						<li class={['features__card', panels && 'so-surface', pictured && 'features__card--pictured', linked && 'features__card--linked', !footed && 'features__card--footless', so_o?.card, so_oi?.[item.id]?.card]}>
+							{#if pictured}
+								<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 							{/if}
-							{#if has(item.title)}
-								<svelte:element this={itemHeading} id={`${uid}-${item.id}-title`} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-							{/if}
-							{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
-							{#if has(item.suits)}
-								<p class="features__suits"><span class="features__suits-label">{suitsLabel}</span> <span data-so-text={so_text?.('items.suits', item.id)}>{@render prose(item.suits)}</span></p>
-							{/if}
-						</div>
-						{/if}
-						{#if footed}
-							<div class={['features__details', so_o?.cardDetails]}>
-								{#if facts}
-									<ul role="list" class="features__facts">
-										{#if has(item.duration)}<li class="features__fact"><SoIcon name="clock" class="features__fact-icon" /><span data-so-text={so_text?.('items.duration', item.id)} class="features__fact-label">{@render prose(item.duration)}</span></li>{/if}
-										{#if has(item.format)}<li class="features__fact"><SoIcon name="layers" class="features__fact-icon" /><span data-so-text={so_text?.('items.format', item.id)} class="features__fact-label">{@render prose(item.format)}</span></li>{/if}
-									</ul>
+							{#if has(item.title) || has(item.description) || has(item.suits) || (!pictured && showIcons && panels && has(item.icon))}
+							<div class="features__body">
+								{#if !pictured && showIcons && panels && has(item.icon)}
+									<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 								{/if}
-								{#if has(item.person) || linked}
-									<div class="features__way">
-										{#if has(item.person)}
-											<p class="features__person">
-												{#if has(item.personImage)}<SoImage image={item.personImage} sizes="96px" class="features__portrait" />{/if}
-												<span class="features__person-text"><span class="features__person-label">{personLabel}</span> <span data-so-text={so_text?.('items.person', item.id)} class="features__person-name">{item.person}</span></span>
-											</p>
-										{/if}
-										{#if linked}
-											<!-- Named by its own words, then the service's name, so a list of links says where each one goes. -->
-											<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link" id={`${uid}-${item.id}-link`} aria-labelledby={has(item.title) ? `${uid}-${item.id}-link ${uid}-${item.id}-title` : undefined}>{item.linkLabel}</SoLink>
-										{/if}
-									</div>
+								{#if has(item.title)}
+									<svelte:element this={itemHeading} id={`${uid}-${item.id}-title`} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
+								{/if}
+								{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
+								{#if has(item.suits)}
+									<p class="features__suits"><span class="features__suits-label">{suitsLabel}</span> <span data-so-text={so_text?.('items.suits', item.id)}>{@render prose(item.suits)}</span></p>
 								{/if}
 							</div>
-						{/if}
-					</li>
+							{/if}
+							{#if footed}
+								<div class={['features__details', so_o?.cardDetails]}>
+									{#if facts}
+										<ul role="list" class="features__facts">
+											{#if has(item.duration)}<li class="features__fact"><SoIcon name="clock" class="features__fact-icon" /><span data-so-text={so_text?.('items.duration', item.id)} class="features__fact-label">{@render prose(item.duration)}</span></li>{/if}
+											{#if has(item.format)}<li class="features__fact"><SoIcon name="layers" class="features__fact-icon" /><span data-so-text={so_text?.('items.format', item.id)} class="features__fact-label">{@render prose(item.format)}</span></li>{/if}
+										</ul>
+									{/if}
+									{#if has(item.person) || linked}
+										<div class="features__way">
+											{#if has(item.person)}
+												<p class="features__person">
+													{#if has(item.personImage)}<SoImage image={item.personImage} sizes="96px" class="features__portrait" />{/if}
+													<span class="features__person-text"><span class="features__person-label">{personLabel}</span> <span data-so-text={so_text?.('items.person', item.id)} class="features__person-name">{item.person}</span></span>
+												</p>
+											{/if}
+											{#if linked}
+												<!-- Named by its own words, then the service's name, so a list of links says where each one goes. -->
+												<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="features__link" id={`${uid}-${item.id}-link`} aria-labelledby={has(item.title) ? `${uid}-${item.id}-link ${uid}-${item.id}-title` : undefined}>{item.linkLabel}</SoLink>
+											{/if}
+										</div>
+									{/if}
+								</div>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}

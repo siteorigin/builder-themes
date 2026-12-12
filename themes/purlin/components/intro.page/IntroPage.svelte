@@ -13,7 +13,7 @@
 		eyebrow = '',
 		heading = 'A title for this page',
 		headingLevel = 'h1',
-		lead = 'A sentence that says what this page covers.',
+		lead = 'A sentence on what this page covers and who it is for.',
 		showBreadcrumbs = false,
 		variant_tone = 'muted',
 		so_text,

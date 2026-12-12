@@ -435,7 +435,7 @@
 			"styleControls": [
 				"columns",
 				"gridAutoFlow",
-				"gap"
+				"rowGap"
 			]
 		},
 		"featured": {

@@ -13,7 +13,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Operations and strategy advisory',
+		eyebrow = 'Northline Advisory',
 		heading = 'Practical advice for growing independent businesses',
 		headingLevel = 'h1',
 		headingEntrance = 'none',
@@ -59,9 +59,7 @@
 	const goes = (link) => typeof link?.href === 'string' && /^(https?:|mailto:|tel:|#|\/)/i.test(link.href);
 </script>
 
-{#snippet factValue(fact, tag)}
-	<svelte:element this={tag} data-so-text={so_text?.('facts.value', fact.id)} class={['hero__fact-value', so_o?.factValue, so_oi?.[fact.id]?.factValue]}>{#if goes(fact.link)}<SoLink link={fact.link} appearance="plain" class="hero__fact-link" aria-label={has(fact.label) ? `${fact.label}: ${fact.value}` : undefined}>{fact.value}</SoLink>{:else}{fact.value}{/if}</svelte:element>
-{/snippet}
+{#snippet factValue(fact)}{#if goes(fact.link)}<SoLink link={fact.link} appearance="plain" class="hero__fact-link" aria-label={has(fact.label) ? `${fact.label}: ${fact.value}` : undefined}>{fact.value}</SoLink>{:else}{fact.value}{/if}{/snippet}
 
 <section
 	class={[
@@ -112,15 +110,13 @@
 						{#if has(factsHeading)}<p data-so-text={so_text?.('factsHeading')} class={['hero__panel-title', so_o?.panelTitle]}>{factsHeading}</p>{/if}
 						<!-- Each cell is a term and its description; a value with no label is a plain line of its own. -->
 						<div class={['hero__facts', `hero__facts--across-${across}`]}>
-							{#each rows as fact (fact.id)}
-								{@const cell = ['hero__fact', goes(fact.link) && 'hero__fact--linked', !has(fact.label) && 'hero__fact--bare', so_o?.fact, so_oi?.[fact.id]?.fact]}
-								{#if has(fact.label)}
-									<dl class={cell}>
-										<dt data-so-text={so_text?.('facts.label', fact.id)} class={['hero__fact-label', so_o?.factLabel, so_oi?.[fact.id]?.factLabel]}>{fact.label}</dt>
-										{@render factValue(fact, 'dd')}
-									</dl>
-								{:else}
-									<div class={cell}>{@render factValue(fact, 'p')}</div>
+							{#each facts ?? [] as fact (fact.id)}
+								{#if rows.includes(fact)}
+									{@const labelled = has(fact.label)}
+									<svelte:element this={labelled ? 'dl' : 'div'} class={['hero__fact', goes(fact.link) && 'hero__fact--linked', !labelled && 'hero__fact--bare', so_o?.fact, so_oi?.[fact.id]?.fact]}>
+										{#if labelled}<dt data-so-text={so_text?.('facts.label', fact.id)} class={['hero__fact-label', so_o?.factLabel, so_oi?.[fact.id]?.factLabel]}>{fact.label}</dt>{/if}
+										<svelte:element this={labelled ? 'dd' : 'p'} data-so-text={so_text?.('facts.value', fact.id)} class={['hero__fact-value', so_o?.factValue, so_oi?.[fact.id]?.factValue]}>{@render factValue(fact)}</svelte:element>
+									</svelte:element>
 								{/if}
 							{/each}
 						</div>

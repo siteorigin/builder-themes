@@ -86,36 +86,39 @@
 			<div class={['tour__layout', staged && 'tour__layout--staged', so_o?.layout]}>
 				<!-- The list keeps its role: the reset that takes its markers away would otherwise lose it in Safari. -->
 				<ol class={['tour__steps', so_o?.list]} role="list">
-					{#each shown as step, i (step.id)}
-						<li class={['tour__step', open === step.id && 'tour__step--open', so_o?.step, so_oi?.[step.id]?.step]}>
-							<svelte:element this={itemHeading} class="tour__title">{#if opens(step)}<SoLink
-								appearance="plain"
-								so_control
-								class={['tour__trigger', so_o?.stepTitle]}
-								onclick={(event) => choose(step.id, event.currentTarget)}
-								aria-expanded={open === step.id}
-								aria-disabled={open === step.id ? 'true' : undefined}
-								aria-controls={detailsId(step)}
-								><span class="tour__row"><span class="tour__num" aria-hidden="true">{pad(i + 1)}</span><span data-so-text={so_text?.('steps.title', step.id)} class="tour__label">{#if has(step.title)}{step.title}{:else}Step {i + 1}{/if}</span><span
-									class="tour__mark"
-									aria-hidden="true"></span
-								></span></SoLink
-							>{:else}<span class={['tour__trigger', 'tour__trigger--static', so_o?.stepTitle]}><span class="tour__row tour__row--static"><span class="tour__num" aria-hidden="true">{pad(i + 1)}</span><span data-so-text={so_text?.('steps.title', step.id)} class="tour__label">{#if has(step.title)}{step.title}{:else}Step {i + 1}{/if}</span></span></span>{/if}</svelte:element>
-							{#if opens(step)}
-							<div class={['tour__details', open !== step.id && 'so-state-off']} id={detailsId(step)}>
-								{#if has(step.description)}
-									<p data-so-text={so_text?.('steps.description', step.id)} class={['tour__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
+					{#each steps ?? [] as step (step.id)}
+						{#if shown.includes(step)}
+							{@const i = shown.indexOf(step)}
+							<li class={['tour__step', open === step.id && 'tour__step--open', so_o?.step, so_oi?.[step.id]?.step]}>
+								<svelte:element this={itemHeading} class="tour__title">{#if opens(step)}<SoLink
+									appearance="plain"
+									so_control
+									class={['tour__trigger', so_o?.stepTitle]}
+									onclick={(event) => choose(step.id, event.currentTarget)}
+									aria-expanded={open === step.id}
+									aria-disabled={open === step.id ? 'true' : undefined}
+									aria-controls={detailsId(step)}
+									><span class="tour__row"><span class="tour__num" aria-hidden="true">{pad(i + 1)}</span><span data-so-text={so_text?.('steps.title', step.id)} class="tour__label">{#if has(step.title)}{step.title}{:else}Step {i + 1}{/if}</span><span
+										class="tour__mark"
+										aria-hidden="true"></span
+									></span></SoLink
+								>{:else}<span class={['tour__trigger', 'tour__trigger--static', so_o?.stepTitle]}><span class="tour__row tour__row--static"><span class="tour__num" aria-hidden="true">{pad(i + 1)}</span><span data-so-text={so_text?.('steps.title', step.id)} class="tour__label">{#if has(step.title)}{step.title}{:else}Step {i + 1}{/if}</span></span></span>{/if}</svelte:element>
+								{#if opens(step)}
+								<div class={['tour__details', open !== step.id && 'so-state-off']} id={detailsId(step)}>
+									{#if has(step.description)}
+										<p data-so-text={so_text?.('steps.description', step.id)} class={['tour__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
+									{/if}
+									<!-- The step's own picture, in the panel its button opens. On a phone and in print it shows after the words;
+									     from tablet up the stage beside the list shows it, and this copy stays for screen readers only. -->
+									{#if has(step.image)}
+										<figure class="tour__inline">
+											<SoImage image={step.image} sizes="100vw" class={['tour__picture', so_o?.picture]} />
+										</figure>
+									{/if}
+								</div>
 								{/if}
-								<!-- The step's own picture, in the panel its button opens. On a phone and in print it shows after the words;
-								     from tablet up the stage beside the list shows it, and this copy stays for screen readers only. -->
-								{#if has(step.image)}
-									<figure class="tour__inline">
-										<SoImage image={step.image} sizes="100vw" class={['tour__picture', so_o?.picture]} />
-									</figure>
-								{/if}
-							</div>
-							{/if}
-						</li>
+							</li>
+						{/if}
 					{/each}
 				</ol>
 				{#if staged}

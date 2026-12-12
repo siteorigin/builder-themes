@@ -44,10 +44,10 @@
 	{#if has(title) || has(artist) || src}
 		<div class="audio-block__main">
 			{#if has(title) || has(artist)}
-				<figcaption class="audio-block__caption">
+				<div class="audio-block__caption">
 					{#if has(title)}<p data-so-text={so_text?.('title')} class={['audio-block__title', so_o?.title]}>{title}</p>{/if}
 					{#if has(artist)}<p data-so-text={so_text?.('artist')} class="audio-block__artist">{artist}</p>{/if}
-				</figcaption>
+				</div>
 			{/if}
 			{#if src}
 				<audio class={['audio-block__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>

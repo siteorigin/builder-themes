@@ -12,11 +12,11 @@
 	import SoTable from '../runtime/Table.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A table with named columns',
+		eyebrow = 'Field counts',
+		heading = 'How long people looked at the panel',
 		headingLevel = 'h2',
-		lead = '',
-		caption = 'What the table lists',
+		lead = 'Sample figures for a fictional field note: weekday afternoons over one winter, at one shelter. Not a study.',
+		caption = 'Readers of the Mill Road panel, by time spent looking',
 		table,
 		rowHeaders = false,
 		variant_tone = 'default',

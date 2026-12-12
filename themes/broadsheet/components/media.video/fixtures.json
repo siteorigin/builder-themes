@@ -15,7 +15,7 @@
 			"lead": "Twelve hours at the press in two minutes, from the first plate to the last sewn copy.",
 			"title": "The winter issue on press, two minutes",
 			"url": {
-				"url": "https://example.com/press.mp4"
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
 			}
 		}
 	},
@@ -25,7 +25,7 @@
 			"lead": "Each copy is sewn by hand at a bindery two streets from the office.",
 			"title": "A copy of the winter issue being sewn, a short loop without sound",
 			"url": {
-				"url": "https://example.com/sewing.mp4"
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
 			},
 			"playback": "loop"
 		}

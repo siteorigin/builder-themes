@@ -3,10 +3,10 @@
     "props": {
       "items": [
         {
-          "quote": "We had three builders price the drawings, and their figures came back within two per cent of each other. On our last renovation they were thousands apart. That is what the design fee paid for.",
+          "quote": "Place a customer's own words here. A longer quotation can describe the problem they brought to the studio, what happened during the project, and what changed when the work was finished.",
           "name": "Amelia Hart",
           "role": "Homeowner, Ashford",
-          "source": "Client survey, March 2026",
+          "source": "Illustrative placement only",
           "portrait": {
             "assetId": "@media:person-1",
             "alt": ""
@@ -14,40 +14,40 @@
           "featured": true
         },
         {
-          "quote": "The fee we agreed at the first meeting was the fee on the final invoice.",
+          "quote": "Place a short quotation here about agreeing the scope and fee before a project begins.",
           "name": "Daniel Okafor",
           "role": "Owner, Copperline Café",
-          "source": "Client survey, January 2026",
+          "source": "Illustrative placement only",
           "portrait": {
             "assetId": "@media:person-2",
             "alt": ""
           }
         },
         {
-          "quote": "Eight weeks from the first site visit to final drawings, which is what they told us at the start.",
+          "quote": "Use this space for a customer's words about the process and the timing of their project.",
           "name": "Priya Raman",
           "role": "Founder, Fernhill Yoga",
-          "source": "Email to the studio, May 2026",
+          "source": "Illustrative placement only",
           "portrait": {
             "assetId": "@media:person-3",
             "alt": ""
           }
         },
         {
-          "quote": "They asked how we actually cook before drawing a single cupboard. The kitchen works because of it.",
+          "quote": "Add a quotation here that describes how the finished room works for the people who use it.",
           "name": "Ruth Avery",
           "role": "Homeowner, Millbrook",
-          "source": "Client survey, April 2026",
+          "source": "Illustrative placement only",
           "portrait": {
             "assetId": null,
             "alt": ""
           }
         },
         {
-          "quote": "Calm, organised and honest about what our budget could and could not do.",
+          "quote": "Use a brief customer quotation here.",
           "name": "Sofia Brennan",
           "role": "Practice manager, Old Mill Physio",
-          "source": "Client survey, February 2026",
+          "source": "Illustrative placement only",
           "portrait": {
             "assetId": null,
             "alt": ""
@@ -145,10 +145,10 @@
     "props": {
       "items": [
         {
-          "quote": "We had three builders price the drawings, and their figures came back within two per cent of each other. On our last renovation they were thousands apart. That is what the design fee paid for.",
+          "quote": "Place a customer's own words here. A longer quotation can describe the problem they brought to the studio, what happened during the project, and what changed when the work was finished.",
           "name": "Amelia Hart",
           "role": "Homeowner, Ashford",
-          "source": "Client survey, March 2026",
+          "source": "Illustrative placement only",
           "portrait": {
             "assetId": "@media:person-1",
             "alt": ""
@@ -156,10 +156,10 @@
           "featured": true
         },
         {
-          "quote": "The fee we agreed at the first meeting was the fee on the final invoice.",
+          "quote": "Place a short quotation here about agreeing the scope and fee before a project begins.",
           "name": "Daniel Okafor",
           "role": "Owner, Copperline Café",
-          "source": "Client survey, January 2026",
+          "source": "Illustrative placement only",
           "portrait": {
             "assetId": "@media:person-2",
             "alt": ""
@@ -247,12 +247,12 @@
     "props": {
       "items": [
         {
-          "quote": "The fee we agreed at the first meeting was the fee on the final invoice.",
+          "quote": "Place a short quotation here about agreeing the scope and fee before a project begins.",
           "name": "Daniel Okafor",
           "role": "Owner, Copperline Café"
         },
         {
-          "quote": "Eight weeks from the first site visit to final drawings, which is what they told us at the start.",
+          "quote": "Use this space for a customer's words about the process and the timing of their project.",
           "name": "Priya Raman",
           "role": "Founder, Fernhill Yoga"
         },

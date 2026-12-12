@@ -17,7 +17,7 @@
 		lead = 'Call, email or call in. We usually reply within one working day.',
 		items,
 		hoursLabel = 'Opening hours',
-		hours = [],
+		hours,
 		directionsLabel = '',
 		directionsLink = null,
 		actionLabel = '',
@@ -78,12 +78,14 @@
 			<div class="contact__details">
 				{#if methods.length}
 					<ul class={['contact__list', so_o?.list]}>
-						{#each methods as item (item.id)}
-							<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
-								<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} class="contact__glyph" /></div>
-								{#if has(words(item.label))}<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>{/if}
-								<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{@render address(item.value, item.link)}</SoLink>
-							</li>
+						{#each items ?? [] as item (item.id)}
+							{#if methods.includes(item)}
+								<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
+									<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} class="contact__glyph" /></div>
+									{#if has(words(item.label))}<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>{/if}
+									<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{@render address(item.value, item.link)}</SoLink>
+								</li>
+							{/if}
 						{/each}
 					</ul>
 				{/if}

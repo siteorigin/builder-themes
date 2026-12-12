@@ -15,7 +15,7 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = '',
+		eyebrow = 'Product',
 		heading = 'See Taskline at work',
 		headingLevel = 'h2',
 		lead = 'Choose a part of the product to see what it looks like.',

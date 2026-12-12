@@ -63,17 +63,19 @@
 				<div class="trip__main">
 					{#if steps.length > 0}
 						<ol class={['trip__list', so_o?.list]} role="list">
-							{#each steps as step (step.id)}
-								<li class={['trip__step', has(step.time) && !fitsRail(step.time) && 'trip__step--time-above', so_o?.step, so_oi?.[step.id]?.step]}>
-									{#if has(step.time)}<p data-so-text={so_text?.('items.time', step.id)} class={['trip__time', so_o?.time, so_oi?.[step.id]?.time]}>{#if CLOCK.test(step.time)}<bdo dir="ltr">{step.time}</bdo>{:else}{step.time}{/if}</p>{/if}
-									<span class={['trip__node', so_o?.node]} aria-hidden="true"></span>
-									<div class="trip__content">
-										<svelte:element this={stepHeading} data-so-text={so_text?.('items.title', step.id)} class={['trip__title', so_o?.title, so_oi?.[step.id]?.title]}>{step.title}</svelte:element>
-										{#if has(step.place)}<p data-so-text={so_text?.('items.place', step.id)} class={['trip__place', so_o?.place]}>{step.place}</p>{/if}
-										{#if has(step.text)}<SoRichText data-so-text={so_text?.('items.text', step.id)} value={step.text} class={['trip__text', so_o?.text]} />{/if}
-										{#if has(step.included)}<p data-so-text={so_text?.('items.included', step.id)} class={['trip__included', so_o?.included]}>{step.included}</p>{/if}
-									</div>
-								</li>
+							{#each items ?? [] as step (step.id)}
+								{#if steps.includes(step)}
+									<li class={['trip__step', has(step.time) && !fitsRail(step.time) && 'trip__step--time-above', so_o?.step, so_oi?.[step.id]?.step]}>
+										{#if has(step.time)}<p data-so-text={so_text?.('items.time', step.id)} class={['trip__time', so_o?.time, so_oi?.[step.id]?.time]}>{#if CLOCK.test(step.time)}<bdo dir="ltr">{step.time}</bdo>{:else}{step.time}{/if}</p>{/if}
+										<span class={['trip__node', so_o?.node]} aria-hidden="true"></span>
+										<div class="trip__content">
+											<svelte:element this={stepHeading} data-so-text={so_text?.('items.title', step.id)} class={['trip__title', so_o?.title, so_oi?.[step.id]?.title]}>{step.title}</svelte:element>
+											{#if has(step.place)}<p data-so-text={so_text?.('items.place', step.id)} class={['trip__place', so_o?.place]}>{step.place}</p>{/if}
+											{#if has(step.text)}<SoRichText data-so-text={so_text?.('items.text', step.id)} value={step.text} class={['trip__text', so_o?.text]} />{/if}
+											{#if has(step.included)}<p data-so-text={so_text?.('items.included', step.id)} class={['trip__included', so_o?.included]}>{step.included}</p>{/if}
+										</div>
+									</li>
+								{/if}
 							{/each}
 						</ol>
 					{/if}

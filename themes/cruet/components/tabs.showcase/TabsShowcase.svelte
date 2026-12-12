@@ -15,10 +15,10 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'How to eat with us',
+		heading = 'Three ways to share a table',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Sitting down tonight, taking something home or planning for a crowd: choose the one that fits.',
 		tabIcons = true,
 		tabs,
 		variant_tone = 'default',

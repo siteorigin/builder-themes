@@ -1,9 +1,8 @@
 # Component design language
 
-This is the standard every component in this repository is built to and scored against, in
-every theme. It is adapted from PageSugar's `catalogue/DESIGN.md`
-(`reference/pagesugar/catalogue/DESIGN.md`), whose craft we are porting, translated from Svelte and Tailwind into Builder's world: Svelte 5 components with
-scoped styles on a theme's `--so-*` tokens and a manifest of properties, parts and variant axes
+This is the standard every theme uses to build and score components. PageSugar's recursively reviewed catalogue was
+an early reference for component structure. The Builder themes express that design practice in Svelte 5 components
+with scoped styles on a theme's `--so-*` tokens and a manifest of properties, parts and variant axes
 (`docs/SVELTE.md`).
 
 It is read in three places:
@@ -139,9 +138,8 @@ familiar; depth and translucency are allowed where a surface genuinely floats.
 
 ### Moods
 
-PageSugar lets a component choose a mood. Here the **theme** chooses it [Theme]: one of these,
-a blend, or a direction of its own, carried through its tokens, its base stylesheet and the way
-its components are composed. A component expresses its theme's mood in its structure and takes
+The **theme** chooses its mood [Theme] and carries it through its tokens, base stylesheet and component composition.
+A theme may work in one of these moods, blend them, or choose a direction of its own. A component expresses its theme's mood in its structure and takes
 its materials (faces, colours, radii, shadows) from tokens, so that on another theme's site it
 still reads. The table is a vocabulary, not a menu every theme picks from.
 
@@ -573,9 +571,8 @@ labels above, one column unless fields are genuinely paired, one primary action.
 
 ## 5. Judged inside each theme
 
-PageSugar's components are brand-neutral so that a consumer can make one theirs. Ours are
-portable for a like reason: a site can place a component from any installed theme, so each one
-has to sit well among another theme's sections.
+A site can place a component from any installed theme. Each component has to sit well among another theme's
+sections.
 
 **Shared by every theme.** The theme contract (core tokens and core classes), and the craft in
 §3 and §4: hierarchy, one strong move, proximity, bounded measure, one elevation, hover only

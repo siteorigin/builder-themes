@@ -14,14 +14,14 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = '',
+		eyebrow = 'Field report',
 		heading = 'Why the 14 is always late on Fridays',
 		headingLevel = 'h2',
 		body = [],
 		points,
 		image = { src: null, alt: '' },
-		caption = '',
-		credit = '',
+		caption = 'The stop on Mill Road, a little before eight on a Friday morning.',
+		credit = 'Photograph: Field Notes Quarterly',
 		actionLabel = '',
 		actionLink = null,
 		linkLabel = '',

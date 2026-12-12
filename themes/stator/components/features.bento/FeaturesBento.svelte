@@ -11,10 +11,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Product',
+		heading = 'Every plan in view, from the first task to the review',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Open a plan and see its board, list and timeline together, with owners and review status beside every task.',
 		featured = {
 			title: 'The featured item',
 			description: 'A few sentences about the item that leads the grid.',

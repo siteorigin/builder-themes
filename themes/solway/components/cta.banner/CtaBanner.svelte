@@ -22,7 +22,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		facts = [],
+		facts,
 		altNote = 'Prefer to talk?',
 		altLabel = '',
 		altLink = null,
@@ -94,11 +94,13 @@
 				<div class={['cta__details', so_o?.details]}>
 					{#if shownFacts.length}
 						<ul class={['cta__facts', so_o?.facts]}>
-							{#each shownFacts as fact (fact.id)}
-								<li class={['cta__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
-									{#if has(fact.icon)}<SoIcon name={fact.icon} class={['cta__fact-icon', so_o?.factIcon, so_oi?.[fact.id]?.factIcon]} />{/if}
-									<span data-so-text={so_text?.('facts.label', fact.id)}>{fact.label}</span>
-								</li>
+							{#each facts ?? [] as fact (fact.id)}
+								{#if shownFacts.includes(fact)}
+									<li class={['cta__fact', so_o?.fact, so_oi?.[fact.id]?.fact]}>
+										{#if has(fact.icon)}<SoIcon name={fact.icon} class={['cta__fact-icon', so_o?.factIcon]} />{/if}
+										<span data-so-text={so_text?.('facts.label', fact.id)}>{fact.label}</span>
+									</li>
+								{/if}
 							{/each}
 						</ul>
 					{/if}

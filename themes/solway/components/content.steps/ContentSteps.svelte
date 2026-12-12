@@ -76,31 +76,34 @@
 				{#if shown.length}
 					<!-- role="list": the reset's list-style: none would otherwise cost the list its count in Safari. -->
 					<ol role="list" class={['steps__list', shown.some((step) => has(step.note)) && 'steps__list--noted', shown.some((step) => has(step.when)) && 'steps__list--timed']}>
-						{#each shown as step, i (step.id)}
-							<li class={['steps__step', has(step.note) && 'steps__step--noted']}>
-								<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}>
-									{#if showIcons && has(step.icon)}<SoIcon name={step.icon} />{:else}<span class="steps__number" aria-hidden="true">{i + 1}</span>{/if}
-								</span>
-								<div class="steps__copy">
-									{#if has(step.when)}
-										<p data-so-text={so_text?.('steps.when', step.id)} class={['steps__when', so_o?.stepWhen, so_oi?.[step.id]?.stepWhen]}>{@render prose(step.when)}</p>
+						{#each steps ?? [] as step (step.id)}
+							{#if shown.includes(step)}
+								{@const i = shown.indexOf(step)}
+								<li class={['steps__step', has(step.note) && 'steps__step--noted']}>
+									<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}>
+										{#if showIcons && has(step.icon)}<SoIcon name={step.icon} />{:else}<span class="steps__number" aria-hidden="true">{i + 1}</span>{/if}
+									</span>
+									<div class="steps__copy">
+										{#if has(step.when)}
+											<p data-so-text={so_text?.('steps.when', step.id)} class={['steps__when', so_o?.stepWhen, so_oi?.[step.id]?.stepWhen]}>{@render prose(step.when)}</p>
+										{/if}
+										<!-- A stage kept for its when, words or note but with no title has no empty heading in the outline;
+										     in Edit the heading stays, to be filled. -->
+										{#if has(step.title) || so_editing}
+											<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
+										{/if}
+										{#if has(step.description)}
+											<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
+										{/if}
+									</div>
+									{#if has(step.note)}
+										<p class={['steps__note', so_o?.stepNote, so_oi?.[step.id]?.stepNote]}>
+											{#if has(noteLabel)}<span data-so-text={so_text?.('noteLabel')} class="steps__note-label">{noteLabel}</span>{/if}
+											<span data-so-text={so_text?.('steps.note', step.id)} class="steps__note-text">{@render prose(step.note)}</span>
+										</p>
 									{/if}
-									<!-- A stage kept for its when, words or note but with no title has no empty heading in the outline;
-									     in Edit the heading stays, to be filled. -->
-									{#if has(step.title) || so_editing}
-										<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
-									{/if}
-									{#if has(step.description)}
-										<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
-									{/if}
-								</div>
-								{#if has(step.note)}
-									<p class={['steps__note', so_o?.stepNote, so_oi?.[step.id]?.stepNote]}>
-										{#if has(noteLabel)}<span data-so-text={so_text?.('noteLabel')} class="steps__note-label">{noteLabel}</span>{/if}
-										<span data-so-text={so_text?.('steps.note', step.id)} class="steps__note-text">{@render prose(step.note)}</span>
-									</p>
-								{/if}
-							</li>
+								</li>
+							{/if}
 						{/each}
 					</ol>
 				{/if}

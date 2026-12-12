@@ -144,7 +144,7 @@
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 	}
-	:where(.product-details__columns) {
+	.product-details__columns {
 		display: grid;
 		gap: var(--so-space-xl);
 		--product-split: 6;
@@ -167,7 +167,7 @@
 		letter-spacing: var(--so-text-h2-tracking);
 	}
 	@media (min-width: 768px) {
-		:where(.product-details--layout-split .product-details__columns) {
+		:where(.product-details--layout-split) .product-details__columns {
 			display: flex;
 			gap: var(--so-space-xl);
 		}

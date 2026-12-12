@@ -62,17 +62,19 @@
 		{/if}
 		{#if rows.length}
 			<dl class={['info__list', so_o?.list]}>
-				{#each rows as item (item.id)}
-					<div class={['info__row', so_o?.row, so_oi?.[item.id]?.row]}>
-						<dt data-so-text={so_text?.('items.label', item.id)} class={['info__label', so_o?.rowLabel, so_oi?.[item.id]?.rowLabel]}>{item.label}</dt>
-						<dd class={['info__value', so_o?.rowValue, so_oi?.[item.id]?.rowValue]}>
-							{#if has(item.link)}
-								<SoLink link={item.link} appearance="link" class="info__link"><span data-so-text={so_text?.('items.value', item.id)}>{@render value(item.value)}</span></SoLink>
-							{:else}
-								<span data-so-text={so_text?.('items.value', item.id)}>{@render value(item.value)}</span>
-							{/if}
-						</dd>
-					</div>
+				{#each items ?? [] as item (item.id)}
+					{#if rows.includes(item)}
+						<div class={['info__row', so_o?.row, so_oi?.[item.id]?.row]}>
+							<dt data-so-text={so_text?.('items.label', item.id)} class={['info__label', so_o?.rowLabel, so_oi?.[item.id]?.rowLabel]}>{item.label}</dt>
+							<dd class={['info__value', so_o?.rowValue, so_oi?.[item.id]?.rowValue]}>
+								{#if has(item.link)}
+									<SoLink link={item.link} appearance="link" class="info__link"><span data-so-text={so_text?.('items.value', item.id)}>{@render value(item.value)}</span></SoLink>
+								{:else}
+									<span data-so-text={so_text?.('items.value', item.id)}>{@render value(item.value)}</span>
+								{/if}
+							</dd>
+						</div>
+					{/if}
 				{/each}
 			</dl>
 		{/if}

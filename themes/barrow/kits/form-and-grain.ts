@@ -28,6 +28,7 @@ import {
   muted,
   para,
   productBody,
+  sampleProductPages,
   productRoute,
   searchKitPage,
   signupBand,
@@ -214,6 +215,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           ]
         })
       ),
+      ...sampleProductPages(FORM_AND_GRAIN_SHOP, ['oak-coffee-table', 'tall-shelving']),
       searchKitPage('Search {siteName}.'),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) =>
         contactPage(b, { lead: 'Questions about sizes, finishes or an order? Write to us and we will reply by email.', email: 'hello@formandgrain.example', extra: [{ icon: 'map-pin', label: 'Workshop', value: 'Visits by appointment' }] })

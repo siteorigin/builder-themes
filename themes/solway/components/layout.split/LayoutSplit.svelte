@@ -60,7 +60,7 @@
 	}
 
 	/* The Columns' split: how many of twelve columns Primary takes beside Secondary. */
-	:where(.split__container) {
+	.split__container {
 		--split-share: 6;
 	}
 	.split__container {

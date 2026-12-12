@@ -454,14 +454,14 @@
 			"nodeId": "grid",
 			"label": "People",
 			"styleControls": [
-				"gap"
+				"columnGap"
 			]
 		},
 		"card": {
 			"nodeId": "card",
 			"label": "Person",
 			"styleControls": [
-				"gap"
+				"columnGap"
 			],
 			"list": "people"
 		},

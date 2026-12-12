@@ -7,10 +7,10 @@
 	import { has } from '../runtime/util.js';
 
 	let {
-		value = '0',
-		unit = '',
-		label = 'What this figure measures',
-		footnote = 'Where the figure comes from, or when it was measured.',
+		value = '50',
+		unit = 'minutes',
+		label = 'A typical session',
+		footnote = 'Follow-up sessions can be shorter.',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,

@@ -27,6 +27,7 @@ import {
   muted,
   para,
   productBody,
+  sampleProductPages,
   productRoute,
   searchKitPage,
   signupBand,
@@ -195,6 +196,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           ]
         })
       ),
+      ...sampleProductPages(KINDRED_FORM_SHOP, ['daily-serum']),
       searchKitPage('Search {siteName}.'),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) =>
         contactPage(b, { lead: 'Questions about an ingredient, a size or an order? Write to us and we will reply by email.', email: 'hello@kindredform.example', extra: [{ icon: 'clock', label: 'Replies', value: 'By email, on working days' }] })

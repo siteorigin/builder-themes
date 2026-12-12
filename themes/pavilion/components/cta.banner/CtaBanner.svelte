@@ -13,10 +13,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A closing line that asks for the next step',
+		eyebrow = 'Get involved',
+		heading = 'Come to a welcome session',
 		headingLevel = 'h2',
-		lead = 'A sentence on what happens when someone gets in touch.',
+		lead = 'No booking and nothing to bring. Someone will meet you at the door and show you round.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',

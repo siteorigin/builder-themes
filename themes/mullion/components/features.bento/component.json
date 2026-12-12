@@ -421,7 +421,7 @@
 			"label": "Card grid",
 			"styleControls": [
 				"gridAutoFlow",
-				"gap"
+				"rowGap"
 			]
 		},
 		"featured": {

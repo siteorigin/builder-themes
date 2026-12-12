@@ -13,7 +13,7 @@
 			"lead": "A sentence or two that introduces this section.",
 			"title": "A short video",
 			"url": {
-				"url": "https://example.com/video.mp4"
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
 			}
 		}
 	},
@@ -23,7 +23,7 @@
 			"lead": "A sentence or two that introduces this section.",
 			"title": "A short video",
 			"url": {
-				"url": "https://example.com/video.mp4"
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
 			},
 			"playback": "loop"
 		}

@@ -87,39 +87,42 @@
 		{/if}
 		{#if has(shown)}
 			<ul role="list" class={['routes__list', shown.length > 2 && 'routes__list--three', so_o?.list]}>
-				{#each shown as route, index (route.id)}
-					<li id={`${uid}-${route.id}`} class={['routes__route', isLeadPanel(index) && 'routes__route--lead', isLeadPanel(index) && (variant_tone === 'inverse' ? 'so-surface' : 'routes__route--tone-inverse'), so_o?.route, so_oi?.[route.id]?.route]}>
-						<div class="routes__body">
-						{#if has(route.tag)}
-							<p class="routes__tag">
-								<span class="routes__key" aria-hidden="true"><SoIcon name={route.icon || 'arrow-right'} /></span>
-								<span data-so-text={so_text?.('routes.tag', route.id)}>{route.tag}</span>
-							</p>
-						{/if}
-						<svelte:element this={routeLevel} data-so-text={so_text?.('routes.title', route.id)} class={['routes__title', so_o?.title, so_oi?.[route.id]?.title]}>{route.title}</svelte:element>
-						{#if has(route.summary)}<p data-so-text={so_text?.('routes.summary', route.id)} class={['routes__summary', so_o?.summary]}>{route.summary}</p>{/if}
-						{#if has(route.signs)}
-							<div class="routes__signs">
-								{#if has(signsLabel)}<p data-so-text={so_text?.('signsLabel')} class="routes__label">{signsLabel}</p>{/if}
-								<SoRichText data-so-text={so_text?.('routes.signs', route.id)} value={route.signs} list="check" class="routes__checks" />
+				{#each routes ?? [] as route (route.id)}
+					{#if shown.includes(route)}
+						{@const index = shown.indexOf(route)}
+						<li id={`${uid}-${route.id}`} class={['routes__route', isLeadPanel(index) && 'routes__route--lead', isLeadPanel(index) && (variant_tone === 'inverse' ? 'so-surface' : 'routes__route--tone-inverse'), so_o?.route, so_oi?.[route.id]?.route]}>
+							<div class="routes__body">
+							{#if has(route.tag)}
+								<p class="routes__tag">
+									<span class="routes__key" aria-hidden="true"><SoIcon name={route.icon || 'arrow-right'} /></span>
+									<span data-so-text={so_text?.('routes.tag', route.id)}>{route.tag}</span>
+								</p>
+							{/if}
+							<svelte:element this={routeLevel} data-so-text={so_text?.('routes.title', route.id)} class={['routes__title', so_o?.title, so_oi?.[route.id]?.title]}>{route.title}</svelte:element>
+							{#if has(route.summary)}<p data-so-text={so_text?.('routes.summary', route.id)} class={['routes__summary', so_o?.summary]}>{route.summary}</p>{/if}
+							{#if has(route.signs)}
+								<div class="routes__signs">
+									{#if has(signsLabel)}<p data-so-text={so_text?.('signsLabel')} class="routes__label">{signsLabel}</p>{/if}
+									<SoRichText data-so-text={so_text?.('routes.signs', route.id)} value={route.signs} list="check" class="routes__checks" />
+								</div>
+							{/if}
+							{#if has(route.start)}
+								<div class="routes__start">
+									{#if has(startLabel)}<p data-so-text={so_text?.('startLabel')} class="routes__label">{startLabel}</p>{/if}
+									<p data-so-text={so_text?.('routes.start', route.id)} class="routes__start-text">{route.start}</p>
+								</div>
+							{/if}
 							</div>
-						{/if}
-						{#if has(route.start)}
-							<div class="routes__start">
-								{#if has(startLabel)}<p data-so-text={so_text?.('startLabel')} class="routes__label">{startLabel}</p>{/if}
-								<p data-so-text={so_text?.('routes.start', route.id)} class="routes__start-text">{route.start}</p>
-							</div>
-						{/if}
-						</div>
-						{#if has(route.linkLabel) || has(route.note)}
-							<div class={['routes__action', so_o?.action]}>
-								{#if has(route.linkLabel)}
-									<SoLink data-so-text={so_text?.('routes.linkLabel', route.id)} link={route.link} appearance={isLead(index) || shown.length < 2 ? 'primary' : 'secondary'} class="routes__button">{route.linkLabel}</SoLink>
-								{/if}
-								{#if has(route.note)}<p data-so-text={so_text?.('routes.note', route.id)} class="routes__note">{route.note}</p>{/if}
-							</div>
-						{/if}
-					</li>
+							{#if has(route.linkLabel) || has(route.note)}
+								<div class={['routes__action', so_o?.action]}>
+									{#if has(route.linkLabel)}
+										<SoLink data-so-text={so_text?.('routes.linkLabel', route.id)} link={route.link} appearance={isLead(index) || shown.length < 2 ? 'primary' : 'secondary'} class="routes__button">{route.linkLabel}</SoLink>
+									{/if}
+									{#if has(route.note)}<p data-so-text={so_text?.('routes.note', route.id)} class="routes__note">{route.note}</p>{/if}
+								</div>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}

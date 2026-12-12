@@ -9,10 +9,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = 'Short label',
-		heading = 'A closing line that asks for the next step',
+		eyebrow = 'Get a quote',
+		heading = 'Tell us what needs fixing',
 		headingLevel = 'h2',
-		lead = 'A sentence on what happens when someone gets in touch.',
+		lead = 'Send the job and where it is. We will look at it and quote it.',
 		primaryLabel = '',
 		primaryLink = null,
 		secondaryLabel = '',

@@ -228,8 +228,7 @@
 			"styleControls": [
 				"color",
 				"width"
-			],
-			"list": "items"
+			]
 		},
 		"note": {
 			"nodeId": "note",

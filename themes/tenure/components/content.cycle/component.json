@@ -204,9 +204,7 @@
 		"stages": {
 			"nodeId": "stages",
 			"label": "Stages",
-			"styleControls": [
-				"rowGap"
-			]
+			"styleControls": []
 		},
 		"stage": {
 			"nodeId": "stage",

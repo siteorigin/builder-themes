@@ -60,7 +60,7 @@
 			"title": "A title for the recording",
 			"artist": "Who made it",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{
@@ -94,7 +94,7 @@
 			"title": "In the studio",
 			"artist": "Recorded in spring",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			}
 		}
 	},
@@ -107,7 +107,7 @@
 			"title": "في الاستوديو",
 			"artist": "سُجّل في الربيع",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			}
 		}
 	},
@@ -120,7 +120,7 @@
 			"title": "スタジオにて",
 			"artist": "春に録音",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			}
 		}
 	}

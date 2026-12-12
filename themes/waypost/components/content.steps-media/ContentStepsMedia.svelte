@@ -104,6 +104,7 @@
 								class={['tour__trigger', so_o?.stepTitle]}
 								onclick={() => (chosen = step.id)}
 								aria-expanded={open === step.id}
+								aria-disabled={open === step.id ? 'true' : undefined}
 								aria-controls={controls(step)}
 							>{step.title}</SoLink>
 							{#if has(step.description)}

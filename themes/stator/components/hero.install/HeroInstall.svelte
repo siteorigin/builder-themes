@@ -28,7 +28,7 @@
 		primaryLink = null,
 		secondaryLabel = '',
 		secondaryLink = null,
-		commands = [],
+		commands,
 		copyLabel = 'Copy',
 		copiedLabel = 'Copied',
 		copyFailedLabel = 'Not copied: the command is selected, copy it by hand',

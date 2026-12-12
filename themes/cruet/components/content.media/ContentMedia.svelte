@@ -20,11 +20,11 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Our bread',
+		heading = 'Baked every morning before we open',
 		headingLevel = 'h2',
 		body = [],
-		note = '',
+		note = 'Cooked on the day, in small batches.',
 		points,
 		image = { src: null, alt: '' },
 		actionLabel = '',

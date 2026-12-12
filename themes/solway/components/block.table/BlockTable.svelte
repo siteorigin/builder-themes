@@ -12,7 +12,7 @@
 	let {
 		caption = '',
 		table,
-		rowHeaders = false,
+		rowHeaders = true,
 		variant_density = 'default',
 		so_o = undefined,
 		so_id = undefined,

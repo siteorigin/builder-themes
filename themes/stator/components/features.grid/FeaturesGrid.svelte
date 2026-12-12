@@ -11,10 +11,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'A heading for this section',
+		eyebrow = 'Features',
+		heading = 'Plan the work, assign it, see where it stands',
 		headingLevel = 'h2',
-		lead = 'A sentence or two that introduces this section and says who it is for.',
+		lead = 'Taskline keeps a team’s plans, owners and reviews in one place, so nobody has to ask where something is.',
 		items,
 		variant_tone = 'default',
 		variant_layout = 'default',

@@ -7,7 +7,7 @@
 			"title": "Talking to your parents about care costs",
 			"artist": "Samuel Lane and Mira Desai, 18 minutes",
 			"audio": {
-				"url": "https://example.com/episode-04.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{
@@ -82,7 +82,7 @@
 			"title": "A title for the recording",
 			"artist": "Who made it",
 			"audio": {
-				"url": "https://example.com/recording.mp3"
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
 			},
 			"transcript": [
 				{

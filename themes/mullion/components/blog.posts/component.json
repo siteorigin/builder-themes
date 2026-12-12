@@ -472,7 +472,7 @@
 			"nodeId": "list",
 			"label": "Entries",
 			"styleControls": [
-				"gap",
+				"rowGap",
 				"maxWidth"
 			]
 		},
@@ -486,7 +486,7 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"gap",
+				"rowGap",
 				"translateX",
 				"translateY",
 				"scale",
@@ -511,7 +511,7 @@
 			"nodeId": "cardBody",
 			"label": "Card text",
 			"styleControls": [
-				"gap",
+				"rowGap",
 				"paddingBlock",
 				"paddingInline"
 			]

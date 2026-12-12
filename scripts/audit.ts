@@ -11,6 +11,7 @@
  *   npm run audit -- --starter business --all-variations audit a kit in default + every style variation
  *   npm run audit -- --widths 360,1280                  viewport widths (default: 360,1280)
  *   npm run audit -- --no-screenshots                   skip saving PNGs (faster functional check)
+ *   npm run audit -- --theme barrow --shop-samples     also enable the storefront’s sample catalogue
  *   npm run audit -- --json                             also print the full JSON report to stdout
  */
 import { execFileSync } from 'node:child_process';
@@ -62,6 +63,7 @@ if (!widths.length || widths.some((w) => !Number.isInteger(w) || w < 240 || w > 
 }
 const saveScreenshots = !args.includes('--no-screenshots');
 const printJson = args.includes('--json');
+const shopSamples = args.includes('--shop-samples');
 
 const templateDir = join(root, 'builder', 'templates', 'sveltekit-brochure', 'files');
 
@@ -129,7 +131,7 @@ async function buildSite(
   for (const f of readdirSync(outDir)) if (f !== 'node_modules') rmSync(join(outDir, f), { recursive: true, force: true });
   if (!existsSync(join(outDir, 'node_modules'))) symlinkSync(sharedModulesDir, join(outDir, 'node_modules'), 'dir');
   for (const f of readdirSync(templateDir)) put(join(outDir, f), readFileSync(join(templateDir, f)));
-  for (const [rel, content] of generateProject(state)) put(join(outDir, rel), content);
+  for (const [rel, content] of generateProject(state, { shopSamples })) put(join(outDir, rel), content);
   for (const copy of packFileCopies(state)) {
     const from = files.get(copy.file);
     if (from) put(join(outDir, copy.path), readFileSync(from));
@@ -192,7 +194,7 @@ if (starterArg) {
   targets.push({ name: 'showcase', starter: 'showcase' });
 }
 
-const auditRoot = join(root, '.tmp', 'audit', themeId);
+const auditRoot = join(root, '.tmp', 'audit', shopSamples ? `${themeId}-shop-samples` : themeId);
 mkdirSync(auditRoot, { recursive: true });
 mkdirSync(join(root, '.tmp'), { recursive: true });
 
@@ -292,5 +294,5 @@ const totalErrors = reports.reduce((n, r) => n + r.summary.errors, 0);
 const totalWarnings = reports.reduce((n, r) => n + r.summary.warnings, 0);
 const totalInteractions = reports.reduce((n, r) => n + r.summary.interactionsPassed + r.summary.interactionsFailed, 0);
 console.log(`\nAudit complete for ${themeId}: ${reports.length} targets, ${totalInteractions} interactions, ${totalErrors} errors, ${totalWarnings} warnings.`);
-console.log(`Reports and screenshots saved to .tmp/audit/${themeId}/`);
+console.log(`Reports and screenshots saved to ${auditRoot}/`);
 if (totalErrors > 0) process.exitCode = 1;

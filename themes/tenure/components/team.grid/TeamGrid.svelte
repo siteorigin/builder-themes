@@ -104,30 +104,32 @@
 					so_o?.grid
 				]}
 			>
-				{#each principals as person (person.id)}
-					<li class={['team__member', has(person.link) && 'team__member--linked', so_o?.card, so_oi?.[person.id]?.card]}>
-						{#if has(person.portrait)}
-							<SoImage
-								image={decorative(person.portrait)}
-								sizes={pictured ? '(min-width: 1024px) 400px, (min-width: 768px) 120px, 88px' : '(min-width: 768px) 120px, 88px'}
-								class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]}
-							/>
-						{:else}
-							<div class={['team__portrait', 'team__initials', so_o?.portrait, so_oi?.[person.id]?.portrait]} aria-hidden="true">{initials(person.name)}</div>
-						{/if}
-						<div class="team__head">
-							<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
-								{@render personName(person, 'team__link')}
-							</svelte:element>
-							{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
-						</div>
-						{#if has(person.bio) || has(person.motto)}
-							<div class="team__more">
-								{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
-								{#if has(person.motto)}<p data-so-text={so_text?.('people.motto', person.id)} class="team__motto">{person.motto}</p>{/if}
+				{#each people ?? [] as person (person.id)}
+					{#if principals.includes(person)}
+						<li class={['team__member', has(person.link) && 'team__member--linked', so_o?.card, so_oi?.[person.id]?.card]}>
+							{#if has(person.portrait)}
+								<SoImage
+									image={decorative(person.portrait)}
+									sizes={pictured ? '(min-width: 1024px) 400px, (min-width: 768px) 120px, 88px' : '(min-width: 768px) 120px, 88px'}
+									class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]}
+								/>
+							{:else}
+								<div class={['team__portrait', 'team__initials', so_o?.portrait, so_oi?.[person.id]?.portrait]} aria-hidden="true">{initials(person.name)}</div>
+							{/if}
+							<div class="team__head">
+								<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
+									{@render personName(person, 'team__link')}
+								</svelte:element>
+								{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
 							</div>
-						{/if}
-					</li>
+							{#if has(person.bio) || has(person.motto)}
+								<div class="team__more">
+									{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
+									{#if has(person.motto)}<p data-so-text={so_text?.('people.motto', person.id)} class="team__motto">{person.motto}</p>{/if}
+								</div>
+							{/if}
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}
@@ -141,7 +143,7 @@
 					class={['team__roster', rosterCount === 1 && 'team__roster--one', so_o?.roster]}
 					aria-labelledby={hasLarge && has(rosterLabel) ? rosterLabelId : undefined}
 				>
-					{#each list as person (person.id)}
+					{#each people ?? [] as person (person.id)}
 						{#if !large(person)}
 							<li class={['team__row', has(person.link) && 'team__row--linked', so_o?.card, so_oi?.[person.id]?.card]}>
 								{#if has(person.portrait)}

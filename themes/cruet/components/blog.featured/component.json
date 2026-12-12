@@ -287,8 +287,7 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth",
-				"gap"
+				"maxWidth"
 			]
 		},
 		"heading": {
@@ -319,7 +318,6 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"rowGap",
 				"translateX",
 				"translateY",
 				"scale",

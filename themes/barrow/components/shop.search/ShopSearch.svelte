@@ -25,6 +25,7 @@
 		quickAdd = false,
 		quickAddLabel = '',
 		emptyMessage = '',
+		unavailableMessage = '',
 		narrowMessage = 'Add a word to narrow the search.',
 		loadingMessage = '',
 		errorMessage = '',
@@ -41,7 +42,7 @@
 
 	const uid = $props.id();
 	const text = visitorText();
-	let input;
+	let input = $state();
 	const search = productSearch(() => ({ suggest: variant_layout === 'suggestions', count: pageSize }));
 	const found = $derived(variant_layout === 'suggestions' ? search.suggestions : search.results);
 	const products = $derived(found.value?.products ?? found.value?.nodes ?? []);
@@ -73,44 +74,48 @@
 	}
 </script>
 
-<!-- With no store connected and no samples to show (a published site before its store is connected), the section
-     draws nothing: no heading, control or note over an empty space. -->
-{#if shopOn}
+{#if shopOn || has(unavailableMessage)}
 <section class={['shop-search', 'so-section', `shop-search--tone-${variant_tone}`, `shop-search--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['shop-search__inner', so_o?.container]}>
-		{#if has(heading) || has(lead)}
+		{#if has(heading) || has(shopOn ? lead : unavailableMessage)}
 			<div class="shop-search__intro">
 				{#if has(heading)}<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['shop-search__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if shopOn && has(lead)}
+					<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>
+				{:else if !shopOn && has(unavailableMessage)}
+					<p data-so-text={so_text?.('unavailableMessage')} class={['shop-search__lead', so_o?.lead]}>{unavailableMessage}</p>
+				{/if}
 			</div>
 		{/if}
-		<form class="shop-search__form" role="search" onsubmit={submit}>
-			<label class="shop-search__label" for="{uid}-q">{label || text().searchLabel}</label>
-			<div class="shop-search__row">
-				<input class={['shop-search__field', so_o?.field]} id="{uid}-q" type="search" autocomplete="off" {placeholder} bind:this={input} bind:value={search.typed} oninput={() => (short = false)} onkeydown={keydown} aria-controls="{uid}-found" />
-				<button type="submit" class="so-btn so-btn--primary shop-search__submit">{text().searchButton}</button>
-			</div>
-		</form>
-		<div class="shop-search__found" id="{uid}-found">
-			<div class={['shop-search__outcome', settled && total === 0 && 'shop-search__outcome--none']}>
-				<p class="shop-search__count" role="status">{outcome}</p>
-				{#if settled && total === 0}<p class="shop-search__advice">{text().searchAdvice}</p>
-				{:else if settled && total > shown && narrowMessage}<p class="shop-search__advice">{narrowMessage}</p>{/if}
-			</div>
-			{#if searched}
-				<ShopNote status={found.status} empty={false} sampled={found.unreached} retry={found.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
-				{#if variant_layout === 'suggestions' && (products.length || links.length)}
-					<ul class={['shop-search__suggestions', so_o?.suggestions]}>
-						{#each products as item (item.id)}<li><a class="shop-search__link" href={productHref(item.handle)}>{item.title}</a></li>{/each}
-						{#each links as item (item.id)}<li><a class="shop-search__link" href={collectionHref(item.handle)}>{item.title}</a></li>{/each}
-					</ul>
-				{:else if products.length}
-					<ul class={['shop-search__grid', so_o?.grid]}>
-						{#each products as product (product.id)}<li><ShopCard {product} sample={found.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} {quickAddLabel} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} /></li>{/each}
-					</ul>
+		{#if shopOn}
+			<form class="shop-search__form" role="search" onsubmit={submit}>
+				<label class="shop-search__label" for="{uid}-q">{label || text().searchLabel}</label>
+				<div class="shop-search__row">
+					<input class={['shop-search__field', so_o?.field]} id="{uid}-q" type="search" autocomplete="off" {placeholder} bind:this={input} bind:value={search.typed} oninput={() => (short = false)} onkeydown={keydown} aria-controls="{uid}-found" />
+					<button type="submit" class="so-btn so-btn--primary shop-search__submit">{text().searchButton}</button>
+				</div>
+			</form>
+			<div class="shop-search__found" id="{uid}-found">
+				<div class={['shop-search__outcome', settled && total === 0 && 'shop-search__outcome--none']}>
+					<p class="shop-search__count" role="status">{outcome}</p>
+					{#if settled && total === 0}<p class="shop-search__advice">{text().searchAdvice}</p>
+					{:else if settled && total > shown && narrowMessage}<p class="shop-search__advice">{narrowMessage}</p>{/if}
+				</div>
+				{#if searched}
+					<ShopNote status={found.status} empty={false} sampled={found.unreached} retry={found.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
+					{#if variant_layout === 'suggestions' && (products.length || links.length)}
+						<ul class={['shop-search__suggestions', so_o?.suggestions]}>
+							{#each products as item (item.id)}<li><a class="shop-search__link" href={productHref(item.handle)}>{item.title}</a></li>{/each}
+							{#each links as item (item.id)}<li><a class="shop-search__link" href={collectionHref(item.handle)}>{item.title}</a></li>{/each}
+						</ul>
+					{:else if products.length}
+						<ul class={['shop-search__grid', so_o?.grid]}>
+							{#each products as product (product.id)}<li><ShopCard {product} sample={found.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} {quickAddLabel} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} /></li>{/each}
+						</ul>
+					{/if}
 				{/if}
-			{/if}
-		</div>
+			</div>
+		{/if}
 	</div>
 </section>
 {/if}

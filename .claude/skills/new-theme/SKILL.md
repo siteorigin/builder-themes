@@ -299,5 +299,5 @@ into `createPack` the way Foundation's is:
 - **One theme, one branch.** Never commit theme work to `develop` directly. Stage files by name; never `git add -A`.
   Captures and sheets stay in `.tmp/`.
 - **No fabricated proof** and **no AI attribution** anywhere (`AGENTS.md`).
-- **Never edit `builder/` or `reference/`.** A Builder gap goes in `docs/builder-gaps.md` with an issue on
+- **Never edit `builder/`.** A Builder gap goes in `docs/builder-gaps.md` with an issue on
   `siteorigin/builder`.

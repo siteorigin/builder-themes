@@ -14,12 +14,12 @@
 	import SoRichText from '../runtime/RichText.svelte';
 
 	let {
-		eyebrow = '',
+		eyebrow = 'From the bakery',
 		heading = 'Listen',
 		headingLevel = 'h2',
-		lead = '',
-		title = '',
-		artist = '',
+		lead = 'A short note from the baker about the loaf of the week. Press play, or read it below.',
+		title = 'The loaf of the week',
+		artist = 'A note from the baker, read aloud',
 		audio = null,
 		transcript = [],
 		transcriptLabel = 'Transcript',

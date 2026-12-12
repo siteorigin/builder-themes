@@ -470,8 +470,7 @@
 				"gridTemplateRows",
 				"gridAutoFlow",
 				"gridAutoRows",
-				"gridAutoColumns",
-				"rowGap"
+				"gridAutoColumns"
 			]
 		},
 		"plan": {

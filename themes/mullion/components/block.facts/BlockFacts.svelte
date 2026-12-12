@@ -37,21 +37,23 @@
 	{/if}
 	{#if has(rows)}
 		<dl class="facts__list">
-			{#each rows as item (item.id)}
-				<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
-					<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
-					<!-- A value runs the way its own words do (dir="auto"): on a right-to-left page "09:00–17:00" or a phone number
-					     reads as written, while an Arabic date still reads right to left. -->
-					<dd class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>
-						{#if !has(item.value)}
-							—
-						{:else if has(item.link)}
-							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir="auto">{item.value}</SoLink>
-						{:else}
-							<span data-so-text={so_text?.('items.value', item.id)} dir="auto">{item.value}</span>
-						{/if}
-					</dd>
-				</div>
+			{#each items ?? [] as item (item.id)}
+				{#if rows.includes(item)}
+					<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
+						<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
+						<!-- A value runs the way its own words do (dir="auto"): on a right-to-left page "09:00–17:00" or a phone number
+						     reads as written, while an Arabic date still reads right to left. -->
+						<dd class={['facts__value', so_o?.value, so_oi?.[item.id]?.value]}>
+							{#if !has(item.value)}
+								—
+							{:else if has(item.link)}
+								<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" dir="auto">{item.value}</SoLink>
+							{:else}
+								<span data-so-text={so_text?.('items.value', item.id)} dir="auto">{item.value}</span>
+							{/if}
+						</dd>
+					</div>
+				{/if}
 			{/each}
 		</dl>
 	{/if}

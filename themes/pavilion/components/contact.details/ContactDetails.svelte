@@ -9,10 +9,10 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		eyebrow = '',
-		heading = 'Contact details',
+		eyebrow = 'Contact',
+		heading = 'How to reach us',
 		headingLevel = 'h2',
-		lead = 'A sentence on the best way to reach you and how soon you reply.',
+		lead = 'Email is the quickest way to reach us. We usually reply within two working days.',
 		items,
 		actionLabel = '',
 		actionLink = null,
@@ -60,12 +60,14 @@
 		{/if}
 		{#if methods.length > 0}
 			<ul class={['contact__list', so_o?.list]}>
-				{#each methods as item (item.id)}
-					<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
-						<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]} aria-hidden="true"><SoIcon name={item.icon} /></div>
-						<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
-						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" class="contact__value">{item.value}</SoLink>
-					</li>
+				{#each items ?? [] as item (item.id)}
+					{#if methods.includes(item)}
+						<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
+							<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]} aria-hidden="true"><SoIcon name={item.icon} /></div>
+							<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
+							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" class="contact__value">{item.value}</SoLink>
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}

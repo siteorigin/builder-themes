@@ -55,7 +55,7 @@
 	.section:where(.section--spacing-compact) { padding-block: var(--so-space-2xl); }
 	.section:where(.section--spacing-spacious) { padding-block: calc(var(--so-space-section) * 1.4); }
 	.section:where(.section--spacing-none) { padding-block: 0; }
-	.section { display: grid; }
+	.section { display: grid; grid-template-columns: minmax(0, 1fr); }
 	:where(.section--height-medium) { min-height: 28rem; }
 	:where(.section--height-tall) { min-height: 40rem; }
 	:where(.section--height-screen) { min-height: 100svh; }
