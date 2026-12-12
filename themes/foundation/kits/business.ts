@@ -45,7 +45,7 @@ const SHOPFRONT = {
   content: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.lg') } },
   heading: { base: { maxWidth: 'none', customCss: 'font-size: min(10vw, 14rem); line-height: 1' }, phone: { customCss: 'font-size: 17vw; line-height: 0.95' } },
   frame: { base: { border: '0px solid transparent', radius: '0px', shadow: 'none', background: 'transparent' } },
-  media: { base: { aspectRatio: '5/2' }, tablet: { aspectRatio: '2/1' }, phone: { aspectRatio: '4/5' } }
+  media: { base: { aspectRatio: '5/2' }, tablet: { aspectRatio: '2/1' }, phone: { aspectRatio: '1/1' } }
 };
 
 /** The table as wide as the window, close under its words. */

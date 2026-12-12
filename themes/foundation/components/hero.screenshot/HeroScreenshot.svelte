@@ -39,6 +39,8 @@
 	const hasCopy = $derived(has(lead) || hasActions);
 	// On the site, a picture not chosen yet is left out and the words take its place; the editor keeps its empty frame to fill.
 	const pictured = $derived(Boolean(image?.src || so_text));
+	// A phone's frame is 4:3, so a picture wider than that is cropped to its height and needs a wider copy to stay sharp.
+	const phoneWidth = $derived(Math.round(Math.max(1, (image?.width / image?.height) * 0.75 || 1) * 100));
 </script>
 
 <section
@@ -100,7 +102,7 @@
 							{#if has(frameTitle)}<span data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</span>{/if}
 						</div>
 					{/if}
-					<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 1200px, 100vw" class={['hero__media', so_o?.media]} />
+					<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 1200px, (min-width: 768px) 100vw, {phoneWidth}vw" class={['hero__media', so_o?.media]} />
 				</div>
 				{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 			</figure>
