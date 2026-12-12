@@ -40,24 +40,25 @@
 	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, so_editing && 'map-section--editing', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class="map-section__inner">
+	<div class={['map-section__inner', so_o?.container]}>
 		{#if hasHead}
-			<div class="map-section__head">
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="map-section__eyebrow">{eyebrow}</p>{/if}
+			<div class={['map-section__head', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['map-section__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class="map-section__heading">{heading}</svelte:element>
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['map-section__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="map-section__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['map-section__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<figure class="map-section__figure">
-			<MapFrame {provider} {address} {latitude} {longitude} {title} class="map-section__map" />
+		<figure class={['map-section__figure', so_o?.figure]}>
+			<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
 		</figure>
 	</div>
 </section>
 
 <style>
 	.map-section {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
@@ -74,6 +75,7 @@
 	/* One column on a phone and tablet: the heading group, then the figure,
 	   `space.xl` apart: under the item tier (`space.2xl`), so the heading reads as its figure's own (REVIEW.md D1). */
 	.map-section__inner {
+		--map-section-split: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
@@ -313,10 +315,10 @@
 		}
 	}
 
-	/* From desktop, the spread: the heading group in a start rail of one part, the figure across two, tops level. */
+	/* From desktop, align the introduction with the top of the figure. */
 	@media (min-width: 1024px) {
 		.map-section__inner:where(:has(> .map-section__head)) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--map-section-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 		}
 	}

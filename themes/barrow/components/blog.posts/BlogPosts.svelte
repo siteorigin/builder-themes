@@ -329,7 +329,7 @@
 		color: var(--so-color-muted);
 	}
 	.posts__more {
-		font-weight: 600;
+		font-weight: var(--so-text-button-weight);
 		color: var(--so-color-brand);
 		text-decoration: underline;
 		text-underline-offset: 0.2em;

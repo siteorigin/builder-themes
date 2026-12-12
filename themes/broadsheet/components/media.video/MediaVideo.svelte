@@ -40,25 +40,26 @@
 	class={['video', 'so-section', `video--tone-${variant_tone}`, so_editing && 'video--editing', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class="video__inner">
+	<div class={['video__inner', so_o?.container]}>
 		{#if hasHead}
-			<div class="video__head">
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="video__eyebrow">{eyebrow}</p>{/if}
+			<div class={['video__head', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['video__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class="video__heading">{heading}</svelte:element>
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['video__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="video__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['video__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<figure class="video__figure">
-			<VideoPlayer {url} {title} {poster} {playback} class="video__player" />
-			{#if has(title)}<figcaption data-so-text={so_text?.('title')} class="video__caption">{title}</figcaption>{/if}
+		<figure class={['video__figure', so_o?.figure]}>
+			<VideoPlayer {url} {title} {poster} {playback} class={['video__player', so_o?.player]} />
+			{#if has(title)}<figcaption data-so-text={so_text?.('title')} class={['video__caption', so_o?.caption]}>{title}</figcaption>{/if}
 		</figure>
 	</div>
 </section>
 
 <style>
 	.video {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
@@ -75,6 +76,7 @@
 	/* One column on a phone and tablet: the heading group, then the figure,
 	   `space.xl` apart: under the item tier (`space.2xl`), so the heading reads as its figure's own (REVIEW.md D1). */
 	.video__inner {
+		--video-split: 5;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
@@ -258,11 +260,11 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
-	/* From desktop, the spread: the heading group in a start rail of two parts, the figure across three, tops level, so a
+	/* From desktop, align the introduction with the top of the figure, so a
 	   long headline keeps a few lines. */
 	@media (min-width: 1024px) {
 		.video__inner:where(:has(> .video__head)) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--video-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 		}
 	}

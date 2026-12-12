@@ -300,19 +300,19 @@
           "presets": [
             {
               "value": 3,
-              "label": "On the shared seam"
+              "label": "One quarter"
             },
             {
               "value": 4,
-              "label": "A wider heading"
+              "label": "One third"
             },
             {
               "value": 5,
-              "label": "Wider still"
+              "label": "Wide heading"
             },
             {
               "value": 6,
-              "label": "The widest heading"
+              "label": "Equal"
             }
           ]
         }

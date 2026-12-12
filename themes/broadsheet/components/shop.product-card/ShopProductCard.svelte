@@ -69,6 +69,7 @@
 
 <style>
 	.product-feature {
+		justify-content: center;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);

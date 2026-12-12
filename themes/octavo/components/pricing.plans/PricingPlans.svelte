@@ -100,6 +100,7 @@
 	}
 
 	.pricing {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.pricing__inner {

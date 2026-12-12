@@ -438,7 +438,13 @@ export const CHARITY_KIT: SiteKit = siteKit(
         b.place(
           'blog.featured',
           { eyebrow: 'From the programmes', heading: 'How the work gets done', collection: '@collection:stories', entry: STORY.crates, moreLabel: 'Read the story' },
-          { variant: { layout: 'compact' } }
+          {
+            variant: { layout: 'compact' },
+            overrides: {
+              card: { base: { 'var:pictureShare': 4 } },
+              cardImage: { tablet: { aspectRatio: '4/3' }, desktop: { aspectRatio: '4/3' } }
+            }
+          }
         ),
         b.place(
           'routes.audience',

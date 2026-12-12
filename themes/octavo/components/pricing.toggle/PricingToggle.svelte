@@ -135,6 +135,7 @@
 		--billing-kicker: var(--so-color-accent);
 	}
 	.billing {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.billing__inner {

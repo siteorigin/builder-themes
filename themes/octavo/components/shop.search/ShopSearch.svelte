@@ -134,6 +134,7 @@
 		--shop-search-muted: var(--so-color-muted);
 	}
 	.shop-search {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	/* Each tone paints its ground at no specificity (the base stylesheet reads the tone class to colour links and buttons for it). */

@@ -174,7 +174,7 @@
 <section class={['so-search', 'so-section', `so-search--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-search__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class="so-search__intro">
+			<div class={['so-search__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-search__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 				{#if has(heading)}
@@ -192,7 +192,7 @@
 		<!-- Where the page's scripts never run, the search cannot either: this says so in place of a form that finds
 		     nothing, so a visitor who followed a link to search is not left on an empty page. -->
 		<p class="so-search__unavailable" data-search-ignore lang={textLang('searchUnavailable')}>{text().searchUnavailable}</p>
-		<div class="so-search__body" data-search-ignore>
+		<div class={['so-search__body', so_o?.body]} data-search-ignore>
 			<form class="so-search__form" role="search" aria-labelledby={has(heading) ? uid + '-heading' : undefined} aria-label={has(heading) ? undefined : text().searchLandmark} onsubmit={submit}>
 				<label class={['so-search__label', so_o?.label]} for={uid + '-q'}>{label || text().searchLabel}</label>
 				<!-- The magnifier, the query, the clear button and the submit are one shape, as PageSugar's search-query-field. -->
@@ -302,6 +302,7 @@
 	/* The Container part: hung from a heavy rule, the intro over the search on a phone and a tablet, the heading in a start
 	   rail beside it from desktop (see below). */
 	.so-search__inner {
+		--search-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -364,21 +365,23 @@
 		}
 		.so-search__inner {
 			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			--search-columns: max(2, var(--so-grid-columns));
+			--search-rail: round(max(1, min(var(--search-columns) - 1, var(--search-columns) * var(--search-split) / 12)), 1);
+			grid-template-columns: repeat(var(--search-columns), minmax(0, 1fr));
 			align-items: start;
 			column-gap: var(--so-grid-gutter);
 		}
 		.so-search__intro {
-			grid-column: 1 / 5;
+			min-width: 0;
+			grid-column: 1 / span var(--search-rail);
 		}
 		.so-search__unavailable,
 		.so-search__body {
-			grid-column: 5 / -1;
+			min-width: 0;
+			grid-column: calc(var(--search-rail) + 1) / -1;
 		}
-		.so-search__intro:where(:not(:first-child)) {
-			grid-column: auto;
-		}
-		.so-search__body:where(:first-child) {
+		:where(.so-search__inner:not(:has(> .so-search__intro))) .so-search__unavailable,
+		:where(.so-search__inner:not(:has(> .so-search__intro))) .so-search__body {
 			grid-column: 1 / -1;
 		}
 	}

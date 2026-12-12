@@ -85,6 +85,7 @@
 		color: var(--so-color-on-brand);
 	}
 	.hero {
+		align-content: center;
 		position: relative;
 		padding-block: var(--so-space-section);
 		overflow-x: clip;

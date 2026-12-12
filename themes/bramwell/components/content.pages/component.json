@@ -388,7 +388,7 @@
 				"grid"
 			],
 			"of": 12,
-			"sizing": "space"
+			"sizing": "tracks"
 		}
 	],
 	"examples": [

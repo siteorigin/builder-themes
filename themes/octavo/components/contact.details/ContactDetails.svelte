@@ -65,6 +65,7 @@
 
 <style>
 	.contact {
+		align-content: center;
 		container-type: inline-size;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -80,6 +81,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.contact__inner {
+		--contact-split: 3;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -223,7 +225,7 @@
 	@container (min-width: 56rem) {
 		.contact__inner:where(.contact__inner--rail) {
 			--contact-columns: max(2, var(--so-grid-columns));
-			--contact-rail: round(max(1, var(--contact-columns) / 4), 1);
+			--contact-rail: round(max(1, min(var(--contact-columns) - 1, var(--contact-columns) * var(--contact-split) / 12)), 1);
 			display: grid;
 			grid-template-columns: repeat(var(--contact-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);

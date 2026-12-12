@@ -44,6 +44,9 @@
 		const at = address.indexOf('@') + 1;
 		return [address.slice(0, at), ...address.slice(at).split(/(?=\.)/)];
 	}
+
+	// The canvas also supplies a class for picking an unstyled part.
+	const styled = (classes) => typeof classes === 'string' && classes.split(/\s+/).some((c) => c && !c.startsWith('so-part--'));
 </script>
 
 <!-- An email address too long for its line breaks after its "@" or before a dot, never inside a part. The breaks add
@@ -56,44 +59,52 @@
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
 >
-	{#if hasIntro}
-		<div class="contact__intro">
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="contact__eyebrow">{eyebrow}</p>{/if}
-			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['contact__heading', so_o?.heading]}>{heading}</svelte:element>
-			{/if}
-			{#if has(lead)}<p data-so-text={so_text?.('lead')} class="contact__lead">{lead}</p>{/if}
-			{#if has(actionLabel)}
-				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class="contact__action">{actionLabel}</SoLink>
-			{/if}
-		</div>
-	{/if}
-	{#if listed.length}
-		<ul class={['contact__list', so_o?.list && 'contact__list--styled', so_o?.list]}>
-			{#each items ?? [] as item (item.id)}
-				{#if so_editing || shownOf(item)}
-					{@const shown = shownOf(item)}
-					<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
-						<span class="contact__label">
-							<SoIcon name={item.icon} class="contact__icon" />
-							<span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span>
-						</span>
-						{#if shown || so_editing}
-							<SoLink link={item.link} appearance="plain" class={['contact__value', emailParts(so_editing ? item.value : shown) && 'contact__value--email']}><span data-so-text={so_text?.('items.value', item.id)}>{@render value(so_editing ? item.value : shown)}</span>{#if goes(item.link)}<span class="contact__arrow" aria-hidden="true">&#8288;<svg viewBox="0 0 16 16" focusable="false"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg></span>{/if}</SoLink>
-						{/if}
-					</li>
+	<div class={['contact__inner', so_o?.container]}>
+		{#if hasIntro}
+			<div class={['contact__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['contact__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['contact__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-			{/each}
-		</ul>
-	{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['contact__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(actionLabel)}
+					<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['contact__action', so_o?.action]}>{actionLabel}</SoLink>
+				{/if}
+			</div>
+		{/if}
+		{#if listed.length}
+			<ul class={['contact__list', styled(so_o?.list) && 'contact__list--styled', so_o?.list]}>
+				{#each items ?? [] as item (item.id)}
+					{#if so_editing || shownOf(item)}
+						{@const shown = shownOf(item)}
+						<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
+							<span class="contact__label">
+								<SoIcon name={item.icon} class="contact__icon" />
+								<span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span>
+							</span>
+							{#if shown || so_editing}
+								<SoLink link={item.link} appearance="plain" class={['contact__value', emailParts(so_editing ? item.value : shown) && 'contact__value--email']}><span data-so-text={so_text?.('items.value', item.id)}>{@render value(so_editing ? item.value : shown)}</span>{#if goes(item.link)}<span class="contact__arrow" aria-hidden="true">&#8288;<svg viewBox="0 0 16 16" focusable="false"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg></span>{/if}</SoLink>
+							{/if}
+						</li>
+					{/if}
+				{/each}
+			</ul>
+		{/if}
+	</div>
 </section>
 
 <style>
 	.contact {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+	}
+	.contact__inner {
+		--contact-split: 5;
+		width: 100%;
+		margin-inline: auto;
 	}
 	.contact:where(.contact--tone-muted) {
 		background-color: var(--so-color-surface-alt);
@@ -303,13 +314,18 @@
 	/* From desktop, with a rail to stand beside: the rail at the start, the colophon in the wider column beside it. A
 	   colophon on its own keeps the section's width. */
 	@media (min-width: 1024px) {
-		.contact:where(.contact--paired) {
+		.contact__inner:where(.contact--paired *) {
 			display: grid;
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			grid-template-columns: calc((100% - var(--so-space-3xl)) * var(--contact-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-3xl);
 			align-items: start;
 		}
+		.contact__intro:where(.contact--paired *) {
+			min-width: 0;
+			max-width: none;
+		}
 		.contact__list:where(.contact--paired *) {
+			min-width: 0;
 			padding-block-start: var(--so-space-xs);
 		}
 	}

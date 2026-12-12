@@ -644,7 +644,7 @@
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-h2-weight);
+		font-weight: var(--so-text-button-weight);
 		overflow-wrap: anywhere;
 	}
 	.so-form__required {
@@ -787,7 +787,7 @@
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		font-weight: var(--so-text-h2-weight);
+		font-weight: var(--so-text-button-weight);
 	}
 	:where(.so-form__form) :global(.so-form__privacy) {
 		color: var(--signup-quiet);
@@ -832,10 +832,10 @@
 	.so-form__status--sent {
 		padding-block-start: var(--so-space-xs);
 		border-block-start: 1px dotted var(--signup-rule);
-		font-weight: var(--so-text-h2-weight);
+		font-weight: var(--so-text-button-weight);
 	}
 	.so-form__status--error {
 		color: var(--signup-error);
-		font-weight: var(--so-text-h2-weight);
+		font-weight: var(--so-text-button-weight);
 	}
 </style>

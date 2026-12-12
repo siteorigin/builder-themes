@@ -116,6 +116,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.page-list {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.page-list__inner {

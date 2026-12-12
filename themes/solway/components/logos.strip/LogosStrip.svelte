@@ -51,6 +51,7 @@
 <style>
 	/* A slimmer section than most: a label and a row, with less air above and below. */
 	.logos {
+		align-content: center;
 		padding-block: calc(var(--so-space-section) * 0.5);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);

@@ -91,7 +91,58 @@
 				"background",
 				"color",
 				"radius",
-				"hidden"
+				"hidden",
+				"rowGap",
+				"maxWidth"
+			]
+		},
+		"player": {
+			"nodeId": "player",
+			"label": "Player",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"artist": {
+			"nodeId": "artist",
+			"label": "Artist",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"transcriptLabel": {
+			"nodeId": "transcriptLabel",
+			"label": "Transcript label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"transcript": {
+			"nodeId": "transcript",
+			"label": "Transcript",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"download": {
+			"nodeId": "download",
+			"label": "Download link",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},

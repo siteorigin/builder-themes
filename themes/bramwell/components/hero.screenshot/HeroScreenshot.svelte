@@ -327,7 +327,7 @@
 		}
 		/* A copy with no heading beside it keeps its own columns. */
 		:where(.hero--layout-default) .hero__copy:where(:first-child) {
-			grid-column: 1 / span 7;
+			grid-column: 1 / span round(var(--hero-columns) * 7 / 12, 1);
 		}
 	}
 </style>

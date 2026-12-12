@@ -116,6 +116,7 @@
 
 <style>
 	.visit {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
@@ -264,7 +265,7 @@
 		border-color: color-mix(in srgb, var(--so-color-on-inverse) 28%, transparent);
 	}
 	.visit__hours dt {
-		font-weight: 600;
+		font-weight: var(--so-text-h3-weight);
 	}
 	/* A time keeps to the end edge, on its days' line or, under a long label, on the line below. */
 	.visit__hours dd {
@@ -278,7 +279,7 @@
 		display: inline-flex;
 		align-items: center;
 		min-block-size: 44px;
-		font-weight: 600;
+		font-weight: var(--so-text-button-weight);
 	}
 	:where(.visit__col) :global(.visit__action) {
 		margin-block-start: var(--so-space-xs);

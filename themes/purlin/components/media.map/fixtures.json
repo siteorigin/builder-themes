@@ -27,5 +27,35 @@
 			"latitude": "",
 			"longitude": ""
 		}
+	},
+	"narrow-intro": {
+		"props": {
+			"heading": "Find us",
+			"title": "Where to find us",
+			"address": "1 Example Street, Example Town",
+			"provider": "google"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"wide-intro": {
+		"props": {
+			"heading": "Find us",
+			"title": "Where to find us",
+			"address": "1 Example Street, Example Town",
+			"provider": "google"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
 	}
 }

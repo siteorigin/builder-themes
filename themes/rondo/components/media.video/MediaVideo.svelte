@@ -36,7 +36,7 @@
 	<div class={['video__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['video__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="video__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['video__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 				{#if has(heading)}
 					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['video__heading', so_o?.heading]}>{heading}</h1>
@@ -153,10 +153,10 @@
 		}
 		.video__eyebrow,
 		.video__heading {
-			grid-column: 1 / span 9;
+			grid-column: 1 / span max(1, round(var(--so-grid-columns) * 9 / 12, 1));
 		}
 		.video__lead {
-			grid-column: 7 / -1;
+			grid-column: calc(round(down, var(--so-grid-columns) * 6 / 12, 1) + 1) / -1;
 		}
 	}
 

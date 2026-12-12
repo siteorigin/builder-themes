@@ -313,7 +313,8 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"rows": {
@@ -354,7 +355,8 @@
 			"label": "Row title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "items"
 		},
@@ -363,7 +365,8 @@
 			"label": "Row text",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "items"
 		},
@@ -371,9 +374,36 @@
 			"nodeId": "rowImage",
 			"label": "Row image",
 			"styleControls": [
-				"objectPosition"
+				"objectPosition",
+				"aspectRatio",
+				"radius"
 			],
 			"list": "items"
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Introduction text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"copy": {
+			"nodeId": "copy",
+			"label": "Row content",
+			"list": "items",
+			"styleControls": [
+				"rowGap"
+			]
 		}
 	},
 	"variantAxes": {

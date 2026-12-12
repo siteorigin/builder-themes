@@ -585,7 +585,8 @@
 		}
 		:where(.hero--bare.hero--carded) .hero__card {
 			grid-row: 1 / -1;
-			grid-column: calc(var(--hero-line) + 1) / -1;
+			/* The empty track between them gives way before the card's last track does. */
+			grid-column: min(var(--hero-columns), calc(var(--hero-line) + 1)) / -1;
 			margin-inline: 0;
 		}
 	}

@@ -109,6 +109,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.bento {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.bento__inner {

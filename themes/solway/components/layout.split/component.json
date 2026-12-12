@@ -47,7 +47,7 @@
 					"presets": [
 						{
 							"value": 4,
-							"label": "Widest Secondary"
+							"label": "Wider Secondary"
 						},
 						{
 							"value": 5,
@@ -63,7 +63,7 @@
 						},
 						{
 							"value": 8,
-							"label": "Widest Primary"
+							"label": "Wider Primary"
 						}
 					]
 				}

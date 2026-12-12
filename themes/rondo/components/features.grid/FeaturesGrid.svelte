@@ -382,10 +382,14 @@
 			column-gap: var(--so-grid-gutter);
 		}
 		:where(.features--layout-sticky-split) .features__intro {
+			max-width: none;
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + 1.5rem);
 			align-self: start;
 			grid-column: 1 / var(--features-line);
+		}
+		:where(.features--layout-sticky-split) .features__heading {
+			max-width: 52rem;
 		}
 		:where(.features--layout-sticky-split) .features__grid {
 			grid-column: var(--features-line) / -1;

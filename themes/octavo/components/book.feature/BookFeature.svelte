@@ -105,6 +105,7 @@
 
 <style>
 	.book {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
@@ -359,12 +360,7 @@
 			grid-column: 1 / var(--book-line);
 		}
 	}
-	/* On a tablet the cover takes at least four of twelve columns, so it reads as the book and not a thumbnail of it. */
-	@media (min-width: 768px) and (max-width: 55.99rem) {
-		:where(.book--covered) .book__inner {
-			--book-span: round(max(1, min(var(--book-columns) - 1, var(--book-columns) * max(var(--book-split), 4) / 12)), 1);
-		}
-	}
+
 	/*
 	 * Wide, with the cover first: the facts take the last columns (one more than the cover's share), level with the
 	 * kicker, and the title, deck, description and buying links keep the columns between, so the opener uses the

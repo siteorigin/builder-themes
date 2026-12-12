@@ -48,7 +48,7 @@
 	// half on a tablet.
 	function sizesFor(index) {
 		// A grid whose columns the author set: its pictures' widths are the author's, so the browser is told the most.
-		if (so_o?.grid) return '100vw';
+		if (styled(so_o?.grid)) return '100vw';
 		if (index === 0) return '(min-width: 1280px) 1120px, (min-width: 600px) 90vw, 85vw';
 		return '(min-width: 1280px) 340px, (min-width: 1024px) 28vw, (min-width: 600px) 42vw, 85vw';
 	}
@@ -69,30 +69,33 @@
 		return /^\/(?!\/)/.test(String(item.link.href).trim()) ? 'gallery__figure--link' : 'gallery__figure--outbound';
 	}
 	const hasHead = $derived(has(eyebrow) || has(heading) || has(lead));
+
+	// The canvas also supplies a class for picking an unstyled part.
+	const styled = (classes) => typeof classes === 'string' && classes.split(/\s+/).some((c) => c && !c.startsWith('so-part--'));
 </script>
 
 <section
 	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class="gallery__inner">
+	<div class={['gallery__inner', so_o?.container]}>
 		{#if hasHead}
 			<div class="gallery__head">
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="gallery__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['gallery__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class="gallery__heading">{heading}</svelte:element>
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['gallery__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="gallery__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['gallery__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if has(images)}
-			<ul class={['gallery__grid', !so_o?.grid && 'gallery__grid--auto', so_o?.grid]}>
+			<ul class={['gallery__grid', !styled(so_o?.grid) && 'gallery__grid--auto', so_o?.grid]}>
 				{#each images as item, index (item.id)}
 					<li class="gallery__item">
 						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
 							<figure class={['gallery__figure', linkMark(item), so_o?.item, so_oi?.[item.id]?.item]}>
 								<!-- A picture that opens full size shows a smaller copy here, so the full one loads only when opened. -->
-								<div class="gallery__mat">
+								<div class={['gallery__mat', so_o?.mat, so_oi?.[item.id]?.mat]}>
 									<SoImage
 										image={item.action === 'image' ? thumbnail(item.image) : item.image}
 										sizes={sizesFor(index)}
@@ -114,6 +117,7 @@
 
 <style>
 	.gallery {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);

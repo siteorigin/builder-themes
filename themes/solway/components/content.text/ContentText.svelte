@@ -91,9 +91,9 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
-		max-width: var(--so-container-reading);
 	}
 	.text__heading {
+		max-width: var(--so-container-reading);
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);

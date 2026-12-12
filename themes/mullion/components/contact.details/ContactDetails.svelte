@@ -103,6 +103,7 @@
 
 	/* Stacked, the heading sits close over its rows (a column of a split, a phone); the rail beside them is wider. */
 	.contact__inner {
+		--contact-split: 5;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
@@ -247,15 +248,20 @@
 		}
 		.contact__inner {
 			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			--contact-columns: max(2, var(--so-grid-columns));
+			--contact-span: round(max(1, min(var(--contact-columns) - 1, var(--contact-columns) * var(--contact-split) / 12)), 1);
+			grid-template-columns: repeat(var(--contact-columns), minmax(0, 1fr));
 			align-items: start;
 			column-gap: var(--so-grid-gutter);
 		}
 		.contact__content {
-			grid-column: 1 / 5;
+			grid-column: 1 / span var(--contact-span);
+			/* Keep the last track clear inside the rail while it has at least four. The divider stays on the gutter. */
+			--contact-inset: clamp(0, var(--contact-span) - 3, 1);
+			padding-inline-end: calc((100% + var(--so-grid-gutter)) * var(--contact-inset) / var(--contact-span));
 		}
 		.contact__list {
-			grid-column: 6 / -1;
+			grid-column: calc(var(--contact-span) + 1) / -1;
 		}
 	}
 </style>

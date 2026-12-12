@@ -146,6 +146,7 @@
 		--compare-kicker: var(--so-color-accent);
 	}
 	.compare {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.compare__inner {

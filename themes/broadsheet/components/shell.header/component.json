@@ -280,7 +280,13 @@
 				"textTransform",
 				"letterSpacing",
 				"color",
-				"background"
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	}

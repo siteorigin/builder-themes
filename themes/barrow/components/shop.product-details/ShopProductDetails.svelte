@@ -239,7 +239,9 @@
 	   own, so the owner spaces the stacked columns only. */
 	@media (min-width: 768px) {
 		:where(.product-details--layout-split) .product-details__columns {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			--product-columns: max(2, var(--so-grid-columns));
+			--product-span: round(max(1, min(var(--product-columns) - 1, var(--product-columns) * var(--product-split) / 12)), 1);
+			grid-template-columns: repeat(var(--product-columns), minmax(0, 1fr));
 			grid-template-rows: auto 1fr;
 			align-items: start;
 			column-gap: 0;
@@ -248,7 +250,7 @@
 		/* The name and the controls take the columns after the gallery's, set off from it by the layout's gap. */
 		:where(.product-details--layout-split .product-details__columns) > .product-details__head,
 		:where(.product-details--layout-split .product-details__columns) > .product-details__column--details {
-			grid-column: calc(var(--product-split) + 1) / -1;
+			grid-column: calc(var(--product-span) + 1) / -1;
 			padding-inline-start: var(--so-space-lg);
 		}
 		:where(.product-details--layout-split .product-details__columns) > .product-details__head {
@@ -257,7 +259,7 @@
 		/* The gallery stays in view while the long details scroll, so the picture and the buy button are never far apart. */
 		:where(.product-details--layout-split .product-details__columns) > .product-details__column--gallery {
 			grid-row: 1 / span 2;
-			grid-column: 1 / span var(--product-split);
+			grid-column: 1 / span var(--product-span);
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-md));
 		}
@@ -384,7 +386,7 @@
 		padding-block: 4px;
 		margin-block: -4px;
 		color: var(--so-color-text);
-		font-weight: 500;
+		font-weight: var(--so-text-h3-weight);
 	}
 	:where(.product-details--tone-inverse) :global(.product-details__help-link),
 	:where(.product-details--tone-inverse) :global(.product-details__assure-link) {
@@ -423,7 +425,7 @@
 		gap: var(--so-space-xs);
 		min-height: 44px;
 		color: inherit;
-		font-weight: 600;
+		font-weight: var(--so-text-button-weight);
 		text-decoration: none;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.2em;
@@ -480,7 +482,7 @@
 		padding-block: var(--so-space-xs);
 		cursor: pointer;
 		list-style: none;
-		font-weight: 500;
+		font-weight: var(--so-text-h3-weight);
 	}
 	.product-details__note-summary::-webkit-details-marker {
 		display: none;
@@ -511,7 +513,7 @@
 		padding-block: 12px;
 		margin-block: -12px;
 		color: var(--so-surface-ink, var(--so-color-text));
-		font-weight: 500;
+		font-weight: var(--so-text-h3-weight);
 	}
 	:where(.product-details--tone-inverse) .product-details__note-body {
 		color: inherit;

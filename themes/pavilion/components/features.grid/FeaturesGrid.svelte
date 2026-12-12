@@ -86,6 +86,7 @@
 <style>
 	/* The band: its own ground, from the core tokens. The panel's lines are the 1px gaps between its cells. */
 	.features {
+		align-content: center;
 		--features-cell: var(--so-color-surface);
 		--features-rule: var(--so-color-border);
 		--features-label: var(--so-surface-ink, var(--so-color-brand));
@@ -305,18 +306,21 @@
 	@media (min-width: 1024px) {
 		:where(.features--layout-sticky-split) .features__inner {
 			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			--features-columns: max(2, var(--so-grid-columns));
+			--features-span: round(max(1, min(var(--features-columns) - 1, var(--features-columns) * var(--features-split) / 12)), 1);
+			grid-template-columns: repeat(var(--features-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		:where(.features--layout-sticky-split .features__inner) > .features__intro {
-			grid-column: span var(--features-split);
+			grid-column: span var(--features-span);
+			max-width: none;
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 			min-width: 0;
 		}
 		:where(.features--layout-sticky-split .features__inner) > .features__grid {
-			grid-column: span calc(12 - var(--features-split));
+			grid-column: span calc(var(--features-columns) - var(--features-span));
 		}
 	}
 

@@ -63,6 +63,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	:where(.split) {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 	}

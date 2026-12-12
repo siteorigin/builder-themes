@@ -123,6 +123,7 @@
 		--sx-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
 	}
 	.posts {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 
@@ -208,6 +209,8 @@
 	}
 	:global(.posts__title) {
 		display: block;
+		min-height: 44px;
+		align-content: center;
 		padding-block: var(--so-space-xs);
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);

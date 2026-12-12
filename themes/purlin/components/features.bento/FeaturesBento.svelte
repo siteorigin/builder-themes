@@ -102,7 +102,7 @@
 	:where(.bento--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.bento--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); --bento-rule: color-mix(in srgb, currentColor 24%, transparent); --bento-quiet: color-mix(in srgb, currentColor 80%, transparent); }
 
-	.bento { padding-block: var(--so-space-section); }
+	.bento { align-content: center; padding-block: var(--so-space-section); }
 	.bento__inner {
 		display: grid;
 		gap: var(--so-space-xl);

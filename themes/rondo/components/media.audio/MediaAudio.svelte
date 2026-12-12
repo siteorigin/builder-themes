@@ -46,7 +46,7 @@
 	<div class={['audio__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['audio__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="audio__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['audio__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['audio__heading', so_o?.heading]}>{heading}</h1>
@@ -63,8 +63,8 @@
 		<figure class={['audio__card', so_o?.card]}>
 			{#if has(title) || has(artist)}
 				<figcaption class="audio__caption">
-					{#if has(title)}<p data-so-text={so_text?.('title')} class="audio__title">{title}</p>{/if}
-					{#if has(artist)}<p data-so-text={so_text?.('artist')} class="audio__artist">{artist}</p>{/if}
+					{#if has(title)}<p data-so-text={so_text?.('title')} class={['audio__title', so_o?.title]}>{title}</p>{/if}
+					{#if has(artist)}<p data-so-text={so_text?.('artist')} class={['audio__artist', so_o?.artist]}>{artist}</p>{/if}
 				</figcaption>
 			{/if}
 			{#if src}
@@ -74,12 +74,12 @@
 				<div class="audio__extras">
 					{#if has(transcript)}
 						<details class="audio__transcript">
-							<summary class="audio__summary"><SoIcon name="plus" class="audio__toggle-icon" /><span data-so-text={so_text?.('transcriptLabel')}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</span></summary>
-							<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class="audio__transcript-text" />
+							<summary class={['audio__summary', so_o?.transcriptLabel]}><SoIcon name="plus" class="audio__toggle-icon" /><span data-so-text={so_text?.('transcriptLabel')}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</span></summary>
+							<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio__transcript-text', so_o?.transcript]} />
 						</details>
 					{/if}
 					{#if download}
-						<SoLink link={download} class="audio__download"><span data-so-text={so_text?.('downloadLabel')}>{has(downloadLabel) ? downloadLabel : 'Download'}</span></SoLink>
+						<SoLink link={download} class={['audio__download', so_o?.download]}><span data-so-text={so_text?.('downloadLabel')}>{has(downloadLabel) ? downloadLabel : 'Download'}</span></SoLink>
 					{/if}
 				</div>
 			{/if}
@@ -107,6 +107,7 @@
 	}
 
 	.audio__inner {
+		--audio-split: 6;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -258,18 +259,23 @@
 	@media (min-width: 1024px) {
 		.audio__inner {
 			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			--audio-columns: max(2, var(--so-grid-columns));
+			--audio-rail: round(max(1, min(var(--audio-columns) - 1, var(--audio-columns) * var(--audio-split) / 12)), 1);
+			grid-template-columns: repeat(var(--audio-columns), minmax(0, 1fr));
 			align-items: start;
 			column-gap: var(--so-grid-gutter);
 		}
 		.audio__intro {
-			grid-column: 1 / span 5;
+			grid-column: 1 / span var(--audio-rail);
+			/* Keep a clear track before the recording where the introduction has room. */
+			--audio-inset: clamp(0, var(--audio-rail) - 3, 1);
+			padding-inline-end: calc((100% + var(--so-grid-gutter)) * var(--audio-inset) / var(--audio-rail));
 		}
 		.audio__card {
-			grid-column: 7 / -1;
+			grid-column: calc(var(--audio-rail) + 1) / -1;
 		}
 		.audio__card:where(:only-child) {
-			grid-column: 4 / -1;
+			grid-column: calc(round(var(--audio-columns) / 4, 1) + 1) / -1;
 		}
 	}
 </style>

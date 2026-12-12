@@ -304,12 +304,12 @@
 			padding: var(--so-space-xl);
 			align-content: end;
 		}
-		/* The field runs over the picture's edge by one large step. */
-		:where(.featured-post--layout-image-left) .featured-post__body::before {
+		/* In Image left the picture stays on the left in both reading directions. */
+		:where(.featured-post--layout-image-left) .featured-post__body:where(:not(:only-child):dir(ltr))::before {
 			inset-inline-start: calc(var(--so-space-2xl) * -1);
 		}
-		.featured-post__body:where(.featured-post--layout-image-left .featured-post__card:not(:has(.featured-post__image)) > *)::before {
-			inset-inline-start: 0;
+		:where(.featured-post--layout-image-left) .featured-post__body:where(:not(:only-child):dir(rtl))::before {
+			inset-inline-end: calc(var(--so-space-2xl) * -1);
 		}
 	}
 	@media (min-width: 1024px) {

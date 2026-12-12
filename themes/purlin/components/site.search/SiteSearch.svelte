@@ -259,6 +259,7 @@
 		--site-search-field: var(--so-color-surface);
 	}
 	.site-search {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.site-search--tone-inverse) {

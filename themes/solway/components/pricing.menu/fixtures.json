@@ -687,5 +687,29 @@
 				}
 			]
 		}
+	},
+	"narrow-intro": {
+		"variants": {
+			"layout": "tight"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"wide-intro": {
+		"variants": {
+			"layout": "tight"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
 	}
 }

@@ -133,6 +133,7 @@
 		className
 	]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
+	style:--logos-count={columns ? logos.length : undefined}
 	style:--logos-duration={moving ? duration : undefined}
 	style:--logos-seam={moving ? `${seam}px` : undefined}
 >
@@ -187,6 +188,7 @@
 <style>
 	/* A short section, with a section's whole room above and below it (REVIEW.md D1). */
 	.logos {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
@@ -297,7 +299,9 @@
 
 	/* Names alone are a list, one name a line. */
 	.logos__row:where(.logos--names *) {
-		display: block;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: 0;
 	}
 	.logos__item:where(.logos--names *) {
 		display: block;
@@ -320,11 +324,15 @@
 		}
 		.logos__row:where(.logos--names *) {
 			text-align: center;
+			row-gap: 0;
 		}
 		/* A longer list runs down one column and then the next, no wider than its names need, the site grid's gutter
 		 * between the columns. */
 		.logos__row:where(.logos--columns *) {
-			column-count: 2;
+			--logos-columns: 2;
+			grid-auto-flow: column;
+			grid-template-columns: repeat(var(--logos-columns), minmax(0, 1fr));
+			grid-template-rows: repeat(round(up, var(--logos-count) / var(--logos-columns), 1), auto);
 			column-gap: var(--so-grid-gutter);
 			width: fit-content;
 			margin-inline: auto;
@@ -333,7 +341,7 @@
 	}
 	@media (min-width: 1024px) {
 		.logos__row:where(.logos--columns *) {
-			column-count: 3;
+			--logos-columns: 3;
 		}
 	}
 

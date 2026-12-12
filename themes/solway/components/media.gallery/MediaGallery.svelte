@@ -106,6 +106,7 @@
 		--sx-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
 	}
 	.gallery {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 

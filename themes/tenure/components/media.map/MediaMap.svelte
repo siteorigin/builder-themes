@@ -38,14 +38,16 @@
 	<div class={['map-section__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['map-section__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="map-section__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['map-section__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['map-section__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['map-section__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
+		<div class={['map-section__main', so_o?.media]}>
+			<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
+		</div>
 	</div>
 </section>
 
@@ -58,6 +60,7 @@
 		--map-section-soft: var(--so-color-muted);
 	}
 	.map-section {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.map-section--tone-default) {
@@ -77,7 +80,14 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	.map-section__main {
+		min-width: 0;
+	}
+	.map-section__main:where(:empty) {
+		display: none;
+	}
 	.map-section__inner {
+		--map-section-split: 4;
 		display: flex;
 		flex-direction: column;
 		width: 100%;
@@ -128,19 +138,21 @@
 	@media (min-width: 1024px) {
 		.map-section__inner {
 			display: grid;
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--map-section-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		.map-section__intro {
+			min-width: 0;
+			max-width: none;
 			margin-block-end: 0;
 			padding-block-start: var(--so-space-md);
 			border-block-start: 1px solid var(--map-section-edge);
 		}
-		:where(.map-section__inner) :global(.map-section__map) {
+		.map-section__main {
 			grid-column: 2;
 		}
-		:where(.map-section__inner:not(:has(.map-section__intro))) :global(.map-section__map) {
+		.map-section__main:where(:only-child) {
 			grid-column: 1 / -1;
 		}
 	}

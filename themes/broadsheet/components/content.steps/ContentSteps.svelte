@@ -44,46 +44,54 @@
 	class={['steps', 'so-section', `steps--tone-${variant_tone}`, `steps--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(eyebrow) || has(heading) || has(lead)}
-		<div class="steps__intro">
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
-			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
-			{/if}
-			{#if has(lead)}<p data-so-text={so_text?.('lead')} class="steps__lead">{lead}</p>{/if}
-		</div>
-	{/if}
-	{#if has(steps)}
-		<ol class="steps__list">
-			{#each steps as step, index (step.id)}
-				<li class="steps__step">
-					<p class="steps__label">
-						{#if has(step.icon)}<SoIcon name={step.icon} class="steps__icon" />{/if}
-						<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}>{has(stepLabel) ? `${stepLabel} ${index + 1}` : index + 1}</span>
-					</p>
-					{#if has(step.title)}
-						<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
-					{/if}
-					{#if has(step.description)}
-						<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
-					{/if}
-				</li>
-			{/each}
-		</ol>
-	{/if}
-	{#if has(actionLabel)}
-		<div class="steps__actions">
-			<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
-		</div>
-	{/if}
+	<div class={['steps__inner', so_o?.container]}>
+		{#if has(eyebrow) || has(heading) || has(lead)}
+			<div class={['steps__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['steps__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
+		{/if}
+		{#if has(steps)}
+			<ol class={['steps__list', so_o?.list]}>
+				{#each steps as step, index (step.id)}
+					<li class="steps__step">
+						<p class="steps__label">
+							{#if has(step.icon)}<SoIcon name={step.icon} class="steps__icon" />{/if}
+							<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}>{has(stepLabel) ? `${stepLabel} ${index + 1}` : index + 1}</span>
+						</p>
+						{#if has(step.title)}
+							<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
+						{/if}
+						{#if has(step.description)}
+							<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
+						{/if}
+					</li>
+				{/each}
+			</ol>
+		{/if}
+		{#if has(actionLabel)}
+			<div class="steps__actions">
+				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+			</div>
+		{/if}
+	</div>
 </section>
 
 <style>
 	.steps {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
+	}
+	.steps__inner {
+		--steps-split: 4;
+		width: 100%;
+		margin-inline: auto;
 	}
 	.steps:where(.steps--tone-muted) {
 		background-color: var(--so-color-surface-alt);
@@ -273,9 +281,9 @@
 			content: none;
 		}
 
-		.steps:where(.steps--layout-split) {
+		.steps__inner:where(.steps--layout-split *) {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--steps-split) / 12) minmax(0, 1fr);
 			grid-template-rows: auto 1fr;
 			column-gap: var(--so-space-2xl);
 			align-items: start;

@@ -68,6 +68,7 @@
 		--collection-grid-hover: var(--so-color-brand);
 	}
 	.collection-grid {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.collection-grid--tone-default) {

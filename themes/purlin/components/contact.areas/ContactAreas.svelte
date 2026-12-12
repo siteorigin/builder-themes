@@ -145,6 +145,7 @@
 		--areas-focus: currentColor;
 	}
 	.areas {
+		align-content: center;
 		container: areas / inline-size;
 		padding-block: var(--so-space-section);
 	}

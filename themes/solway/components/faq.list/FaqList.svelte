@@ -107,7 +107,6 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
-		max-width: 40rem;
 	}
 	.faq__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -122,6 +121,7 @@
 		color: var(--so-color-accent);
 	}
 	.faq__heading {
+		max-width: 40rem;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);

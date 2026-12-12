@@ -94,6 +94,7 @@
 		--product-details-soft: var(--so-color-muted);
 	}
 	.product-details {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.product-details--tone-default) {

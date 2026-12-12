@@ -76,14 +76,14 @@
 	class={['billing', 'so-section', `billing--tone-${variant_tone}`, `billing--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class="billing__inner">
+	<div class={['billing__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class="billing__intro">
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="billing__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['billing__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['billing__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="billing__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['billing__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		<div class={['billing__switch', so_o?.switch]} hidden={!has(plans)} role="group" aria-label={has(switchLabel) ? switchLabel : 'Billing period'}>
@@ -122,7 +122,7 @@
 						</div>
 						{#if has(plan.actionLabel)}
 							<div class="billing__actions">
-								<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={plan.id === primaryId ? 'primary' : 'secondary'} class="billing__action">{plan.actionLabel}</SoLink>
+								<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={plan.id === primaryId ? 'primary' : 'secondary'} class={['billing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
 							</div>
 						{/if}
 					</li>
@@ -134,6 +134,7 @@
 
 <style>
 	.billing {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);

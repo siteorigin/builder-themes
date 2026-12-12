@@ -428,7 +428,7 @@
 {#snippet control(field, i)}
 	{#if field.type === 'textarea'}
 		<textarea
-			class="so-form__control"
+			class={['so-form__control', so_o?.field]}
 			id={uid + '-' + i}
 			name={names[i]}
 			data-field={i}
@@ -444,7 +444,7 @@
 	{:else if field.type === 'select'}
 		<!-- A dropdown cannot be read-only, so it is disabled while a message sends: its answer was already taken. -->
 		<select
-			class="so-form__control"
+			class={['so-form__control', so_o?.field]}
 			id={uid + '-' + i}
 			name={names[i]}
 			data-field={i}
@@ -466,7 +466,7 @@
 		     chosen file cannot be given back to a page, so it is no part of a kept draft. -->
 		<div class="so-form__upload">
 			<input
-				class="so-form__control"
+				class={['so-form__control', so_o?.field]}
 				id={uid + '-' + i}
 				type="file"
 				name={names[i]}
@@ -482,7 +482,7 @@
 		</div>
 	{:else}
 		<input
-			class="so-form__control"
+			class={['so-form__control', so_o?.field]}
 			id={uid + '-' + i}
 			type={INPUT_TYPES.includes(field.type) ? field.type : 'text'}
 			name={names[i]}
@@ -506,32 +506,32 @@
 
 <!-- While a message sends the button keeps its place and its focus; both labels share one cell, so it keeps its width. -->
 {#snippet send()}
-	<button class="so-btn so-btn--primary so-form__send" type="submit" disabled={!ready || unchecked} aria-disabled={status === 'sending' ? 'true' : undefined}>
+	<button class={['so-btn', 'so-btn--primary', 'so-form__send', so_o?.submit]} type="submit" disabled={!ready || unchecked} aria-disabled={status === 'sending' ? 'true' : undefined}>
 		<span class={['so-form__send-label', status === 'sending' && 'so-form__send-label--off']} aria-hidden={status === 'sending' ? 'true' : undefined}>{String(submitLabel ?? '').trim() || text().formSubmit}</span>
 		<span class={['so-form__send-label', status !== 'sending' && 'so-form__send-label--off']} aria-hidden={status !== 'sending' ? 'true' : undefined}>{text().formSending}</span>
 	</button>
 {/snippet}
 
 <div class={['so-form', `so-form--tone-${variant_tone}`, align === 'center' && 'so-form--align-center', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="so-form__inner">
+	<div class={['so-form__inner', so_o?.inner]}>
 		{#if intro}
-			<div class="so-form__intro">
+			<div class={['so-form__intro', so_o?.intro]}>
 				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 				{#if has(heading)}
-					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h1>
-					{:else if headingLevel === 'h2'}<h2 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h2>
-					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h4>
-					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h5>
-					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h6>
-					{:else}<h3 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h3>
+					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
+					{:else if headingLevel === 'h2'}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
+					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
+					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
+					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
+					{:else}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
 					{/if}
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="so-form__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		<div class="so-form__body">
 			<form
-				class="so-form__form"
+				class={['so-form__form', so_o?.form]}
 				method="POST"
 				action={nativeAction}
 				enctype={sendsFiles ? 'multipart/form-data' : undefined}
@@ -557,7 +557,7 @@
 						<!-- Radio buttons are a radio group, so it can say its answer is missing; each button is read with the group's
 						     problem. A group of checkboxes is a group by its legend. -->
 						<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} aria-describedby={noChoices(field) ? uid + '-' + i + '-setup' : undefined} disabled={status === 'sending'}>
-							<legend class="so-form__label">{labelOf(field, i)}{@render required(field)}</legend>
+							<legend class={['so-form__label', so_o?.label]}>{labelOf(field, i)}{@render required(field)}</legend>
 							{@render setupFlag(field)}
 							<div class="so-form__options">
 								{#if noChoices(field)}{@render setupNote(uid + '-' + i + '-setup', text().formNoChoices)}{/if}
@@ -584,7 +584,7 @@
 												><svg class="so-form__tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 8.25 6.75 11.25 12.25 5" /></svg></span
 											>
 										{/if}
-										<span class="so-form__option-text">{choice.label}</span>
+										<span class={['so-form__option-text', so_o?.label]}>{choice.label}</span>
 									</label>
 								{/each}
 							</div>
@@ -613,14 +613,14 @@
 								<span class="so-form__box" aria-hidden="true"
 									><svg class="so-form__tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 8.25 6.75 11.25 12.25 5" /></svg></span
 								>
-								<span class="so-form__option-text">{labelOf(field, i)}{@render required(field)}</span>
+								<span class={['so-form__option-text', so_o?.label]}>{labelOf(field, i)}{@render required(field)}</span>
 							</label>
 							{@render setupFlag(field)}
 							{@render fieldError(i)}
 						</div>
 					{:else}
 						<div class={['so-form__field', paired[i] && 'so-form__field--paired']}>
-							<label class="so-form__label" for={uid + '-' + i}>{labelOf(field, i)}{@render required(field)}{#if so_editing && unlabelled(field)}<span class="so-form__flag">Give this field a label: it is what the visitor is asked for.</span>{/if}</label>
+							<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{labelOf(field, i)}{@render required(field)}{#if so_editing && unlabelled(field)}<span class="so-form__flag">Give this field a label: it is what the visitor is asked for.</span>{/if}</label>
 							{#if oneRow}
 								<!-- The problem sits right under the field, before the button when they stack and under both when they join. -->
 								<div class={['so-form__row', `so-form__row--send-${sendSize}`, field.type === 'email' && String(field.placeholder ?? '').trim() && !longExample(field) && 'so-form__row--example']}>

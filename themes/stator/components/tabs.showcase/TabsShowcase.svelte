@@ -71,7 +71,7 @@
 		{/if}
 		<!-- With no tabs there is no tab list to name, only the section's own words. -->
 		{#if has(tabs)}
-			<div class="tabs__layout">
+			<div class={['tabs__layout', so_o?.layout]}>
 				<div class={['tabs__list', 'so-tablist', so_o?.list]} role="tablist" aria-orientation="vertical" aria-label={has(heading) ? heading : 'Tabs'}>
 					{#each tabs as tab, i (tab.id)}
 						<button
@@ -158,6 +158,7 @@
 	}
 
 	.tabs {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.tabs__inner {
@@ -227,6 +228,7 @@
 		--tabs-ink: var(--so-color-on-inverse);
 	}
 	.tabs__layout {
+		--tabs-list-split: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-lg);
@@ -430,17 +432,19 @@
 	/* Desktop: the list at the start, the panel at the end, on the site grid. */
 	@media (min-width: 1024px) {
 		.tabs__layout {
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			--tabs-list-columns: max(2, var(--so-grid-columns));
+			--tabs-list-span: round(max(1, min(var(--tabs-list-columns) - 1, var(--tabs-list-columns) * var(--tabs-list-split) / 12)), 1);
+			grid-template-columns: repeat(var(--tabs-list-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		.tabs__list {
-			grid-column: 1 / span 4;
+			grid-column: 1 / span var(--tabs-list-span);
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 		}
 		.tabs__panels {
-			grid-column: 5 / -1;
+			grid-column: calc(var(--tabs-list-span) + 1) / -1;
 		}
 		.tabs__content {
 			max-width: calc(100% * var(--tabs-split) / 12);

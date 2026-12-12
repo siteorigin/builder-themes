@@ -114,6 +114,7 @@
 <style>
 	/* The tone is the ground behind the note; the hairlines above and below are the text colour at a low strength. */
 	.notice {
+		align-content: center;
 		--notice-ground: var(--so-color-background);
 		--notice-line: var(--so-color-border);
 		--notice-muted: var(--so-color-muted);

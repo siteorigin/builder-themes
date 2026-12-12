@@ -361,7 +361,7 @@
 	   and the contact details in the rest. One row keeps the studio and every link on one line. */
 	@media (min-width: 1024px) {
 		.footer__columns {
-			--footer-grid: max(2, var(--so-grid-columns));
+			--footer-grid: max(3, var(--so-grid-columns));
 			--footer-studio: round(max(1, min(var(--footer-grid) - 2, var(--footer-grid) * 4 / 12)), 1);
 			--footer-nav: round(max(1, min(var(--footer-grid) - var(--footer-studio) - 1, var(--footer-grid) * 5 / 12)), 1);
 			display: grid;

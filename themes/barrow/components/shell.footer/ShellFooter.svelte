@@ -293,7 +293,7 @@
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		font-weight: 600;
+		font-weight: var(--so-text-button-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		text-transform: var(--so-text-small-transform, none);
 	}

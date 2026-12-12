@@ -85,6 +85,7 @@
 	}
 
 	.stats {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 
@@ -93,7 +94,6 @@
 		display: grid;
 		gap: var(--so-space-xs);
 		align-content: start;
-		margin-block-end: var(--so-space-2xl);
 	}
 	.stats__eyebrow {
 		margin: 0;
@@ -133,6 +133,9 @@
 	 * note. Stacked on a phone; side by side from tablet up, each its share of what the gap leaves.
 	 */
 	.stats__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-2xl);
 		--stats-split: 4;
 	}
 	.stats__body {
@@ -250,7 +253,6 @@
 		:where(.stats--layout-split) .stats__inner > :where(.stats__intro) {
 			flex: var(--stats-split) 1 0;
 			min-width: 0;
-			margin-block-end: 0;
 		}
 		:where(.stats--layout-split) .stats__inner > :where(.stats__body) {
 			flex: calc(12 - var(--stats-split)) 1 0;

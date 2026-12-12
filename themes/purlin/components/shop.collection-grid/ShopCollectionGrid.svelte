@@ -77,7 +77,7 @@
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 	}
 
-	.collection-grid { padding-block: var(--so-space-section); }
+	.collection-grid { align-content: center; padding-block: var(--so-space-section); }
 	.collection-grid__inner {
 		display: grid;
 		gap: var(--so-space-sm);

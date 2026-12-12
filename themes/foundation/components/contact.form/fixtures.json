@@ -160,5 +160,23 @@
       ],
       "submitLabel": "送信する"
     }
+  },
+  "narrow-intro": {
+    "overrides": {
+      "container": {
+        "base": {
+          "var:introShare": 4
+        }
+      }
+    }
+  },
+  "wide-intro": {
+    "overrides": {
+      "container": {
+        "base": {
+          "var:introShare": 7
+        }
+      }
+    }
   }
 }

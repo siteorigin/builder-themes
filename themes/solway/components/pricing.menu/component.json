@@ -298,14 +298,39 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
-			]
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--menu-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many twelfths of the available width the introduction takes beside the services.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide services"
+						},
+						{
+							"value": 5,
+							"label": "Balanced"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},
@@ -325,6 +350,13 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"groups": {
+			"nodeId": "groups",
+			"label": "Services",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"category": {
@@ -400,40 +432,6 @@
 			]
 		}
 	},
-	"variantAxes": {
-		"tone": {
-			"label": "Tone",
-			"prop": "variant_tone",
-			"default": "default",
-			"options": {
-				"default": {
-					"label": "Default"
-				},
-				"muted": {
-					"label": "Soft background"
-				},
-				"inverse": {
-					"label": "Dark"
-				}
-			}
-		},
-		"layout": {
-			"label": "Layout",
-			"prop": "variant_layout",
-			"default": "default",
-			"options": {
-				"default": {
-					"label": "Categories beside the lists"
-				},
-				"columns": {
-					"label": "Two columns"
-				},
-				"tight": {
-					"label": "Compact list"
-				}
-			}
-		}
-	},
 	"examples": [
 		{
 			"description": "A hair salon’s price list, grouped by service type, with “from” prices and a booking link on one row.",
@@ -493,5 +491,53 @@
 				"note": "A patch test is needed 48 hours before a first colour appointment."
 			}
 		}
-	]
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and services",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"groups"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Categories beside the lists"
+				},
+				"columns": {
+					"label": "Two columns"
+				},
+				"tight": {
+					"label": "Compact list"
+				}
+			}
+		}
+	}
 }

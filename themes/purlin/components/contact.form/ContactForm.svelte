@@ -468,7 +468,7 @@
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--frame-${variant_frame}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
-		<div class="so-form__intro">
+		<div class={['so-form__intro', so_o?.intro]}>
 		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 		<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
 		{#if has(heading)}
@@ -485,7 +485,7 @@
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 		</div>
 		{/if}
-		<div class="so-form__body">
+		<div class={['so-form__body', so_o?.body]}>
 		{#if !ready && !sheetIntro}{@render messages()}{/if}
 		<form
 			class={['so-form__form', so_o?.form]}
@@ -621,6 +621,7 @@
 		--so-form-rule: var(--so-color-border);
 	}
 	.so-form {
+		align-content: center;
 		container-type: inline-size; padding-block: var(--so-space-section); }
 	:where(.so-form--tone-inverse) {
 		--so-form-ink: var(--so-color-on-inverse);
@@ -637,6 +638,7 @@
 	}
 
 	.so-form__inner {
+		--form-split: 5;
 		display: grid;
 		gap: var(--so-space-xl);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
@@ -870,11 +872,17 @@
 	@media (forced-colors: active) { :where(.so-form--frame-sheet) .so-form__inner { border-block-start-color: CanvasText; } }
 
 	@container (min-width: 60rem) {
-		.so-form__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); align-items: start; }
-		.so-form__intro { grid-column: 1 / span 5; }
-		.so-form__body { grid-column: 6 / -1; max-width: 44rem; }
+		.so-form__inner {
+			--form-columns: max(2, var(--so-grid-columns));
+			--form-line: calc(round(max(1, min(var(--form-columns) - 1, var(--form-columns) * var(--form-split) / 12)), 1) + 1);
+			grid-template-columns: repeat(var(--form-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		.so-form__intro { grid-column: 1 / var(--form-line); max-width: none; }
+		.so-form__body { grid-column: var(--form-line) / -1; max-width: none; }
 		.so-form__intro:where(:only-child) { grid-column: 1 / -1; }
-		.so-form__body:where(:only-child) { grid-column: 1 / span 8; }
+		.so-form__body:where(:only-child) { grid-column: 1 / span round(var(--form-columns) * 2 / 3, 1); }
 		:where(.so-form--frame-sheet) .so-form__inner { grid-template-columns: minmax(0, 1fr); }
 		:where(.so-form--frame-sheet) .so-form__intro, :where(.so-form--frame-sheet) .so-form__body { grid-column: 1 / -1; max-width: none; }
 	}

@@ -36,7 +36,7 @@
 	<div class={['embed-section__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['embed-section__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="embed-section__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['embed-section__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 				{#if has(heading)}
 					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['embed-section__heading', so_o?.heading]}>{heading}</h1>

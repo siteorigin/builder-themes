@@ -365,13 +365,38 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"introShare": {
+					"css": "--schedule-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many twelfths of the available width the introduction takes beside the schedule.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 3,
+							"label": "One quarter"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},
@@ -392,6 +417,10 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Schedule"
 		},
 		"day": {
 			"nodeId": "day",
@@ -467,6 +496,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and schedule",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"body"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

@@ -454,7 +454,7 @@
 {#snippet control(field, i)}
 	{#if field.type === 'textarea'}
 		<textarea
-			class="so-form__control"
+			class={['so-form__control', so_o?.field]}
 			id={uid + '-' + i}
 			name={names[i]}
 			data-field={i}
@@ -469,7 +469,7 @@
 		></textarea>
 	{:else if field.type === 'select'}
 		<select
-			class="so-form__control"
+			class={['so-form__control', so_o?.field]}
 			id={uid + '-' + i}
 			name={names[i]}
 			data-field={i}
@@ -488,7 +488,7 @@
 		</select>
 	{:else if field.type === 'file'}
 		<input
-			class="so-form__control"
+			class={['so-form__control', so_o?.field]}
 			id={uid + '-' + i}
 			type="file"
 			name={names[i]}
@@ -502,7 +502,7 @@
 		/>
 	{:else}
 		<input
-			class="so-form__control"
+			class={['so-form__control', so_o?.field]}
 			id={uid + '-' + i}
 			type={INPUT_TYPES.includes(field.type) ? field.type : 'text'}
 			name={names[i]}
@@ -528,21 +528,25 @@
 {/snippet}
 
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="so-form__inner">
-		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="so-form__eyebrow">{eyebrow}</p>{/if}
-		<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
-		{#if has(heading)}
-			{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h1>
-			{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h3>
-			{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h4>
-			{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h5>
-			{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h6>
-			{:else}<h2 data-so-text={so_text?.('heading')} class="so-form__heading" id={uid + '-heading'}>{heading}</h2>
-			{/if}
+	<div class={['so-form__inner', so_o?.container]}>
+		{#if has(eyebrow) || has(heading) || has(lead)}
+			<div class={['so-form__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
+				{#if has(heading)}
+					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
+					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
+					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
+					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
+					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
+					{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
+					{/if}
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
 		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class="so-form__lead">{lead}</p>{/if}
 		<form
-			class="so-form__form"
+			class={['so-form__form', so_o?.form]}
 			method="POST"
 			action={nativeAction}
 			enctype={sendsFiles ? 'multipart/form-data' : undefined}
@@ -572,7 +576,7 @@
 					     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
 					     group is required: a required checkbox would have to be ticked itself. -->
 					<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
-						<legend class="so-form__label">{labelOf(field, i)}{@render required(field)}</legend>
+						<legend class={['so-form__label', so_o?.label]}>{labelOf(field, i)}{@render required(field)}</legend>
 						{#if asksSome(field)}<p class={['so-form__hint', problems[i] && 'so-form__hint--error']} id={uid + '-' + i + '-some'}>{problems[i] || text().formChooseSome}</p>{/if}
 						{@render setupFlag(field)}
 						{#each choicesOf(field) as choice, j (choice.key)}
@@ -589,7 +593,7 @@
 									aria-describedby={describedBy(field, i)}
 									oninput={(event) => edited(i, event)}
 								/>
-								{@render box(field.type === 'choice')}<span class="so-form__option-text">{choice.label}</span>
+								{@render box(field.type === 'choice')}<span class={['so-form__option-text', so_o?.label]}>{choice.label}</span>
 							</label>
 						{/each}
 						{@render hint(field, i)}
@@ -616,7 +620,7 @@
 								aria-describedby={describedBy(field, i)}
 								oninput={(event) => edited(i, event)}
 							/>
-							{@render box(false)}<span class="so-form__option-text">{labelOf(field, i)}{@render required(field)}</span>
+							{@render box(false)}<span class={['so-form__option-text', so_o?.label]}>{labelOf(field, i)}{@render required(field)}</span>
 						</label>
 						{@render setupFlag(field)}
 						{@render hint(field, i)}
@@ -625,7 +629,7 @@
 					{/if}
 				{:else}
 					<div class="so-form__field">
-						<label class="so-form__label" for={uid + '-' + i}>{labelOf(field, i)}{@render required(field)}</label>
+						<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{labelOf(field, i)}{@render required(field)}</label>
 						{@render control(field, i)}
 						{@render hint(field, i)}
 						{@render fieldError(i)}
@@ -647,7 +651,7 @@
 			<div class="so-form__actions">
 				<!-- Both words share one cell, so the button keeps the wider one's size while it sends; only the one in force
 				     is read out. -->
-				<button class="so-btn so-btn--primary so-form__send" type="submit" disabled={!ready || unchecked || waiting} aria-disabled={status === 'sending' ? 'true' : undefined}>
+				<button class={['so-btn', 'so-btn--primary', 'so-form__send', so_o?.submit]} type="submit" disabled={!ready || unchecked || waiting} aria-disabled={status === 'sending' ? 'true' : undefined}>
 					<span class={['so-form__send-label', status === 'sending' && 'so-form__send-label--off']} aria-hidden={status === 'sending' ? 'true' : undefined}>{String(submitLabel ?? '').trim() || text().formSubmit}</span>
 					<span class={['so-form__send-label', status !== 'sending' && 'so-form__send-label--off']} aria-hidden={status !== 'sending' ? 'true' : undefined}>{text().formSending}</span>
 				</button>
@@ -670,6 +674,7 @@
 	 * colours a field is drawn in are set here once for every ground.
 	 */
 	.so-form {
+		align-content: center;
 		--so-form-ink: var(--so-color-text);
 		--so-form-quiet: var(--so-color-muted);
 		--so-form-field: var(--so-color-background);
@@ -699,9 +704,16 @@
 
 	/* Phone first: the kicker, heading and standfirst, then the form on a measure of its own. */
 	.so-form__inner {
+		--form-split: 5;
 		display: grid;
+		width: 100%;
+		margin-inline: auto;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
+	}
+	.so-form__intro {
+		display: grid;
+		min-width: 0;
 	}
 	/* The opening's parts open up going down (REVIEW.md D19): the kicker `space.lg` over the heading, the heading
 	   `space.md` over the standfirst, the form `space.xl` under the standfirst while it stands below it. */
@@ -1139,20 +1151,15 @@
 
 	/* From desktop, with words to stand over it: the kicker, heading and standfirst in a start rail, the form beside it. */
 	@media (min-width: 1024px) {
-		.so-form__inner:where(:has(> .so-form__eyebrow, > .so-form__heading, > .so-form__lead)) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-			grid-template-rows: auto auto auto 1fr;
+		.so-form__inner:where(:has(> .so-form__intro)) {
+			grid-template-columns: calc((100% - var(--so-space-3xl)) * var(--form-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-3xl);
 		}
-		:where(.so-form__inner) > :where(.so-form__eyebrow, .so-form__heading, .so-form__lead) {
-			grid-column: 1;
-		}
-		.so-form__form:where(.so-form__inner > *:not(:first-child)) {
-			grid-column: 2;
-			grid-row: 1 / span 4;
+		.so-form__form:where(:not(:first-child)) {
+			max-width: none;
 			margin-block-start: 0;
 		}
-		.so-form__messages:where(.so-form__inner:has(> .so-form__eyebrow, > .so-form__heading, > .so-form__lead) > *) {
+		.so-form__messages:where(.so-form__inner:has(> .so-form__intro) > *) {
 			grid-column: 2;
 		}
 	}

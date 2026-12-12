@@ -30,5 +30,26 @@
 			"title": "The Review’s office on Wren Street",
 			"caption": "Two rooms above a hardware store. Letters and visitors are welcome on Thursday afternoons."
 		}
+	},
+	"narrow-frame": {
+		"props": {
+			"address": "14 Wren Street, Harbor City",
+			"latitude": "39.2904",
+			"longitude": "-76.6122"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"maxWidth": "26rem"
+				}
+			},
+			"root": {
+				"base": {
+					"rowGap": {
+						"token": "space.md"
+					}
+				}
+			}
+		}
 	}
 }

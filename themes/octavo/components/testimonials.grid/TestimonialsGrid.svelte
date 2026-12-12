@@ -95,6 +95,7 @@
 	}
 
 	.testimonials {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.testimonials__inner {
@@ -189,7 +190,7 @@
 	:where(.testimonials__card) :global(.testimonials__portrait) {
 		grid-row: 2 / span 3;
 		width: 3.5rem;
-		height: 3.5rem;
+		height: auto;
 		min-height: 0;
 		aspect-ratio: 1 / 1;
 		object-fit: cover;

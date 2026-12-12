@@ -173,21 +173,23 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['site-search__inner', so_o?.container]}>
-		<div class="site-search__intro">
-		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['site-search__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-		<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
-		{#if has(heading)}
-			{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h1>
-			{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h3>
-			{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h4>
-			{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h5>
-			{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h6>
-			{:else}<h2 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h2>
-			{/if}
+		{#if has(eyebrow) || has(heading) || has(lead)}
+			<div class={['site-search__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['site-search__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
+				{#if has(heading)}
+					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h1>
+					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h3>
+					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h4>
+					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h5>
+					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h6>
+					{:else}<h2 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h2>
+					{/if}
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['site-search__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
 		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['site-search__lead', so_o?.lead]}>{lead}</p>{/if}
-		</div>
-		<div class="site-search__body">
+		<div class={['site-search__body', so_o?.body]}>
 		<!-- Shown where the page's scripts never run, and gone once they start, so it never prints from a working page. -->
 		{#if !live}
 			<p class={['site-search__unavailable', 'so-state-off']} data-search-ignore lang={textLang('searchUnavailable')}>{text().searchUnavailable}</p>
@@ -299,6 +301,7 @@
 	/* The Container part, hung from a hairline: the heading group above the search on a phone, in a rail beside it from
 	   desktop up. */
 	.site-search__inner {
+		--search-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -525,7 +528,7 @@
 	@media (min-width: 1024px) {
 		.site-search__inner {
 			--search-columns: max(2, var(--so-grid-columns));
-			--search-rail: round(max(1, min(var(--search-columns) - 1, var(--search-columns) * 4 / 12)), 1);
+			--search-rail: round(max(1, min(var(--search-columns) - 1, var(--search-columns) * var(--search-split) / 12)), 1);
 			display: grid;
 			grid-template-columns: repeat(var(--search-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
@@ -538,7 +541,7 @@
 			grid-column: calc(var(--search-rail) + 1) / -1;
 		}
 		/* A search with no heading group beside it takes the whole width. */
-		:where(.site-search__inner:not(:has(.site-search__intro > *))) .site-search__body {
+		.site-search__body:where(:only-child) {
 			grid-column: 1 / -1;
 		}
 	}

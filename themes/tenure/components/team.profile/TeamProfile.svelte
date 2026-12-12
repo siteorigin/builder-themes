@@ -243,6 +243,7 @@
 
 	/* A page's opening: less air above than a section takes, so the person is the first thing read. */
 	.profile {
+		align-content: center;
 		padding-block: clamp(var(--so-space-2xl), 1.5rem + 3vw, var(--so-space-3xl)) var(--so-space-section);
 	}
 	.profile__inner {

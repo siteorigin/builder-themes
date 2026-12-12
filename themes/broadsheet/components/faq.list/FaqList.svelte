@@ -40,19 +40,19 @@
 	<div class={['faq__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class="faq__intro">
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="faq__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['faq__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['faq__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="faq__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['faq__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if has(items)}
-			<div class="faq__list">
+			<div class={['faq__list', so_o?.list]}>
 				{#each items as item (item.id)}
 					{#if has(item.question)}
 						<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
-							<summary class="faq__summary">
+							<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
 								<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
 								<span class="faq__mark" aria-hidden="true"><SoIcon name="plus" class="faq__toggle-icon" /></span>
 							</summary>

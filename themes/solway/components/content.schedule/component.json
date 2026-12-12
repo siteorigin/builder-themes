@@ -454,13 +454,19 @@
 				"color"
 			]
 		},
+		"meta": {
+			"nodeId": "meta",
+			"label": "Details and place",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
 		"details": {
 			"nodeId": "details",
 			"label": "Session details",
 			"styleControls": [
 				"textStyle",
-				"color",
-				"maxWidth"
+				"color"
 			]
 		},
 		"tag": {

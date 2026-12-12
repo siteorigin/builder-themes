@@ -214,7 +214,7 @@
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		font-weight: 600;
+		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		font-style: normal;
 	}

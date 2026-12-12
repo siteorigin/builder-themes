@@ -29,6 +29,7 @@
 		so_text,
 		so_editing,
 		so_o = undefined,
+		so_oi,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
@@ -57,25 +58,25 @@
 	class={['tabs', 'so-section', `tabs--tone-${variant_tone}`, so_editing && 'tabs--editing', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class="tabs__inner">
+	<div class={['tabs__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class="tabs__intro">
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="tabs__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['tabs__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['tabs__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="tabs__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['tabs__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		<!-- With no tabs there is no tab list to name, only the section's own words. -->
 		{#if has(tabs)}
-			<div class="tabs__showcase">
+			<div class={['tabs__showcase', so_o?.showcase]}>
 				<div class={['tabs__list', 'so-tablist', so_o?.list]} role="tablist" aria-label={has(heading) ? heading : 'Tabs'}>
 					{#each tabs as tab, i (tab.id)}
 						<SoLink
 							appearance="plain"
 							so_control
-							class="tabs__tab"
+							class={['tabs__tab', so_o?.tab, so_oi?.[tab.id]?.tab]}
 							role="tab"
 							id={tabId(tab)}
 							aria-selected={open === tab.id}
@@ -100,14 +101,14 @@
 							data-tab-label={label(tab, i)}
 						>
 							<div class="tabs__content">
-								{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
-								{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class="tabs__copy" />{/if}
+								{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class={['tabs__title', so_o?.title, so_oi?.[tab.id]?.title]}>{tab.heading}</svelte:element>{/if}
+								{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class={['tabs__copy', so_o?.copy]} />{/if}
 								{#if has(tab.actionLabel)}
-									<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
+									<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class={['tabs__action', so_o?.action, so_oi?.[tab.id]?.action]}>{tab.actionLabel}</SoLink>
 								{/if}
 							</div>
 							<div class="tabs__figure">
-								<SoImage image={tab.image} eager={so_eager} sizes="auto, (min-width: 1280px) 720px, (min-width: 768px) 58vw, 100vw" class="tabs__image" />
+								<SoImage image={tab.image} eager={so_eager} sizes="auto, (min-width: 1280px) 720px, (min-width: 768px) 58vw, 100vw" class={['tabs__image', so_o?.image, so_oi?.[tab.id]?.image]} />
 							</div>
 						</div>
 					{/each}

@@ -433,7 +433,8 @@
 		.billing__intro {
 			grid-column: 1 / -1;
 			display: grid;
-			grid-template-columns: subgrid;
+			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
 		}
 		.billing__switch {
 			grid-column: 1 / -1;
@@ -445,10 +446,10 @@
 			justify-self: start;
 		}
 		.billing__heading {
-			grid-column: 1 / 9;
+			grid-column: 1 / span max(1, round(var(--so-grid-columns) * 8 / 12, 1));
 		}
 		.billing__lead {
-			grid-column: 6 / -1;
+			grid-column: calc(round(down, var(--so-grid-columns) * 5 / 12, 1) + 1) / -1;
 			margin-block-start: var(--so-space-xs);
 		}
 		.billing__grid {

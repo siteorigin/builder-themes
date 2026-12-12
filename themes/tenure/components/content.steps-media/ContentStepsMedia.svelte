@@ -262,12 +262,12 @@
 			gap: var(--so-grid-gutter);
 		}
 		.tour__steps {
-			flex: var(--tour-split) 1 0;
+			flex: 0 0 calc((100% - var(--so-grid-gutter)) * var(--tour-split) / 12);
 		}
 		.tour__stage {
 			position: sticky;
 			inset-block-start: var(--so-space-lg);
-			flex: calc(12 - var(--tour-split)) 1 0;
+			flex: 1 1 0;
 		}
 	}
 	@media (min-width: 1024px) {

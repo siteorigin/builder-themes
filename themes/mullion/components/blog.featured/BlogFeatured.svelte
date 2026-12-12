@@ -267,6 +267,13 @@
 			padding-block-start: var(--so-space-xs);
 			border-block-start: 1px solid var(--so-color-border);
 		}
+		/* Carry the rule to the edge of the column, keeping the excerpt to its reading width. */
+		:where(.featured-post--layout-image-left) .featured-post__body:where(:not(:only-child)) {
+			max-width: none;
+		}
+		:where(.featured-post--layout-image-left) .featured-post__text {
+			max-width: 52ch;
+		}
 		:where(.featured-post--layout-image-left.featured-post--tone-inverse) .featured-post__body {
 			border-color: color-mix(in srgb, currentColor 24%, transparent);
 		}

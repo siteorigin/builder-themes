@@ -292,13 +292,38 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"introShare": {
+					"css": "--team-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many twelfths of the available width the introduction takes beside the team.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 3,
+							"label": "One quarter"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},
@@ -373,6 +398,20 @@
 			"list": "people"
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and team",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"grid"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

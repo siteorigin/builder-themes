@@ -281,6 +281,7 @@
 		:where(.alternating__row) :global(.alternating__picture) {
 			order: 3;
 			flex: calc(12 - var(--alternating-split)) 1 0;
+			align-self: start;
 			width: auto;
 		}
 		/* A picture before the copy takes the start side. */

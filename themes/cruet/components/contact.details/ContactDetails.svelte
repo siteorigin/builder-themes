@@ -66,6 +66,7 @@
 
 <style>
 	.contact {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	/* The colours the parts read, set at no weight so each tone below can restate them. */
@@ -94,6 +95,7 @@
 	}
 
 	.contact__inner {
+		--contact-split: 4;
 		display: grid;
 		gap: var(--so-space-2xl);
 		inline-size: 100%;
@@ -104,16 +106,18 @@
 	/* From desktop the words and the action sit in a rail beside the list. */
 	@media (min-width: 1024px) {
 		.contact__inner {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			--contact-columns: max(2, var(--so-grid-columns));
+			--contact-line: calc(round(max(1, min(var(--contact-columns) - 1, var(--contact-columns) * var(--contact-split) / 12)), 1) + 1);
+			grid-template-columns: repeat(var(--contact-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter, var(--so-space-lg));
 			align-items: start;
 		}
-		/* The rail every Cruet section shares beside a list: a third for the words, the rest for the list. */
+		/* The rail every Cruet section shares beside a list: a third for the words to start, the rest for the list. */
 		.contact__content {
-			grid-column: 1 / span 4;
+			grid-column: 1 / var(--contact-line);
 		}
 		.contact__list {
-			grid-column: 5 / -1;
+			grid-column: var(--contact-line) / -1;
 		}
 	}
 	.contact__content {

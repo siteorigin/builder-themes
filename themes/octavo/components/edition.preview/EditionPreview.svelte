@@ -78,6 +78,7 @@
 	 * edition takes the ground's ink, a sheet is always paper white with the page's ink, whatever the ground.
 	 */
 	.edition {
+		align-content: center;
 		container: edition / inline-size;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);

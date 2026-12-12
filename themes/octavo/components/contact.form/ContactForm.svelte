@@ -450,7 +450,7 @@
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', (has(eyebrow) || has(heading) || has(lead)) && 'so-form__inner--rail', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
-		<div class="so-form__intro">
+		<div class={['so-form__intro', so_o?.intro]}>
 		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 		<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
 		{#if has(heading)}
@@ -465,7 +465,7 @@
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 		</div>
 		{/if}
-		<div class="so-form__main">
+		<div class={['so-form__main', so_o?.body]}>
 		<!-- Live regions stay in the page, outside the busy form, so their changes are announced; empty, they take no room.
 		     Why the form cannot send yet comes before it, so it is said before anything is asked, and the form names it as
 		     its description. How sending went comes after the button, where the reader finishes. -->
@@ -582,6 +582,7 @@
 <style>
 	/* The section's ground: the page's, the soft one, or the dark one. --so-form-edge is a field's edge, at least 3:1 on it. */
 	.so-form {
+		align-content: center;
 		--so-form-edge: var(--so-color-muted);
 		container-type: inline-size;
 		padding-block: var(--so-space-section);
@@ -599,6 +600,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.so-form__inner {
+		--form-split: 3;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -888,13 +890,14 @@
 	@container (min-width: 56rem) {
 		.so-form__inner:where(.so-form__inner--rail) {
 			--form-columns: max(2, var(--so-grid-columns));
-			--form-rail: round(max(1, var(--form-columns) / 4), 1);
+			--form-rail: round(max(1, min(var(--form-columns) - 1, var(--form-columns) * var(--form-split) / 12)), 1);
 			display: grid;
 			grid-template-columns: repeat(var(--form-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		.so-form__intro {
+			max-width: none;
 			grid-column: 1 / span var(--form-rail);
 		}
 		.so-form__main {

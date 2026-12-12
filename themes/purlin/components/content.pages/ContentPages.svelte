@@ -112,7 +112,7 @@
 	:where(.page-list--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.page-list--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); --page-list-rule: color-mix(in srgb, currentColor 24%, transparent); --page-list-quiet: color-mix(in srgb, currentColor 80%, transparent); }
 
-	.page-list { padding-block: var(--so-space-section); }
+	.page-list { align-content: center; padding-block: var(--so-space-section); }
 	.page-list__inner {
 		display: grid;
 		gap: var(--so-space-xl);

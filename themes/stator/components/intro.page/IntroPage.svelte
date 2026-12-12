@@ -86,6 +86,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.intro {
+		align-content: center;
 		--intro-muted: color-mix(in srgb, currentColor 68%, transparent);
 		padding-block: var(--so-space-2xl);
 		border-block-end: 1px solid color-mix(in srgb, currentColor 14%, transparent);

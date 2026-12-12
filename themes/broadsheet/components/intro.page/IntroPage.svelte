@@ -68,6 +68,7 @@
 	 * with the same section room inside each edge (D3). The trail, kicker, title and standfirst are centred as one stack
 	 * at every width (D29). */
 	.intro {
+		justify-content: center;
 		display: flex;
 		flex-direction: column;
 		align-items: center;

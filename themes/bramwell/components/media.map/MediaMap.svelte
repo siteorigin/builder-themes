@@ -37,14 +37,14 @@
 	<div class={['map-section__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['map-section__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="map-section__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['map-section__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['map-section__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['map-section__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class="map-section__main">
+		<div class={['map-section__main', so_o?.media]}>
 			<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
 		</div>
 	</div>
@@ -71,6 +71,7 @@
 		align-content: center;
 	}
 	.map-section__inner {
+		--map-section-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -148,7 +149,7 @@
 	@media (min-width: 1024px) {
 		.map-section__inner {
 			display: grid;
-			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * 4 / 12)) minmax(0, 1fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--map-section-split) / 12)) minmax(0, 1fr);
 			align-items: start;
 			column-gap: var(--so-space-2xl);
 		}

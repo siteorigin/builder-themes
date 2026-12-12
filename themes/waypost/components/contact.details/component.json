@@ -290,14 +290,39 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
-			]
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--contact-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many twelfths of the available width the introduction takes beside the contact details.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide contact details"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide introduction"
+						}
+					]
+				}
+			}
 		},
 		"content": {
 			"nodeId": "content",
 			"label": "Introduction",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},
@@ -367,24 +392,6 @@
 			"list": "items"
 		}
 	},
-	"variantAxes": {
-		"tone": {
-			"label": "Tone",
-			"prop": "variant_tone",
-			"default": "default",
-			"options": {
-				"default": {
-					"label": "Default"
-				},
-				"muted": {
-					"label": "Soft background"
-				},
-				"inverse": {
-					"label": "Dark"
-				}
-			}
-		}
-	},
 	"examples": [
 		{
 			"description": "A holiday cottage's owner contact",
@@ -440,5 +447,37 @@
 				]
 			}
 		}
-	]
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and contact details",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"content",
+				"list"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
 }

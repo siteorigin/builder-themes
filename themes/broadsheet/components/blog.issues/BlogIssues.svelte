@@ -52,11 +52,11 @@
 >
 	{#if hasIntro}
 		<div class="issues__intro">
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="issues__eyebrow">{eyebrow}</p>{/if}
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['issues__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 			{#if has(heading)}
 				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['issues__heading', so_o?.heading]}>{heading}</svelte:element>
 			{/if}
-			{#if has(lead)}<p data-so-text={so_text?.('lead')} class="issues__lead">{lead}</p>{/if}
+			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['issues__lead', so_o?.lead]}>{lead}</p>{/if}
 		</div>
 	{/if}
 	{#if listed.length}
@@ -99,6 +99,7 @@
 
 <style>
 	.issues {
+		align-content: center;
 		container: issues / inline-size;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));

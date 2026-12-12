@@ -748,7 +748,7 @@
 		overflow-wrap: anywhere;
 		/* design-lint-allow literal-font-size: the header's own scale (notice, brand, navigation), which no text style carries yet */
 		font-size: 0.9rem;
-		font-weight: 500;
+		font-weight: var(--so-text-body-weight);
 		line-height: 1.4;
 		text-align: center;
 		text-wrap: balance;
@@ -768,15 +768,15 @@
 	.so-header__notice-dot {
 		margin-inline: 0.5em calc(0.5em - 12px);
 	}
-	/* The link, in the band's ink at the title weight with an arrow that leans forward under the pointer, needs no
+	/* The link, in the band's ink at the button weight with an arrow that leans forward under the pointer, needs no
 	   resting underline: the underline comes with the hover. It keeps its line's height, and the band's padding
 	   holds a 44 px target. The arrow is joined to the last word, so it never starts a line alone. */
 	.so-header__notice-action {
 		margin-inline-end: -12px;
-		padding-block: 14px;
+		padding-block: max(0px, calc((44px - 1em) / 2));
 		padding-inline: 12px;
 		color: inherit;
-		font-weight: 600;
+		font-weight: var(--so-text-button-weight);
 		text-decoration: none;
 		text-underline-offset: 0.22em;
 	}
@@ -842,7 +842,7 @@
 		font-family: var(--so-font-display);
 		/* design-lint-allow literal-font-size: the header's own scale (notice, brand, navigation), which no text style carries yet */
 		font-size: 1.35rem;
-		font-weight: 520;
+		font-weight: var(--so-text-h2-weight);
 		line-height: 1.2;
 		/* A heading's tracking, which the theme resets for right-to-left and East Asian scripts. */
 		letter-spacing: var(--so-text-h2-tracking);
@@ -1014,17 +1014,17 @@
 		color: color-mix(in srgb, currentColor 72%, transparent);
 		/* design-lint-allow literal-font-size: the header's own scale (notice, brand, navigation), which no text style carries yet */
 		font-size: 0.95rem;
-		font-weight: 500;
+		font-weight: var(--so-text-body-weight);
 		line-height: 1.35;
 		text-decoration: none;
 	}
-	/* The current page, or the section holding it, is set in the ink at the title weight (filled: see the end).
+	/* The current page, or the section holding it, is set in the ink at the button weight (filled: see the end).
 	   Every label reserves its heavier width (an invisible copy at that weight sharing its cell), so marking another
 	   page never moves the links after it. */
 	.so-header__link:where([aria-current='page']),
 	:where(.so-header__group--current) > .so-header__link {
 		color: inherit;
-		font-weight: 600;
+		font-weight: var(--so-text-button-weight);
 	}
 	.so-header__label {
 		display: grid;
@@ -1040,7 +1040,7 @@
 		height: 0;
 		overflow: hidden;
 		visibility: hidden;
-		font-weight: 600;
+		font-weight: var(--so-text-button-weight);
 	}
 
 	/* A link with others under it: the link, then a button that shows them in a panel hanging below it. */
@@ -1330,7 +1330,7 @@
 			border-radius: var(--so-radius-sm);
 			color: color-mix(in srgb, currentColor 72%, transparent);
 			font-size: var(--so-text-body-size);
-			font-weight: 400;
+			font-weight: var(--so-text-body-weight);
 		}
 		.so-header__cta {
 			align-self: stretch;
@@ -1435,7 +1435,7 @@
 		border-radius: var(--so-radius-sm);
 		color: color-mix(in srgb, currentColor 72%, transparent);
 		font-size: var(--so-text-body-size);
-		font-weight: 400;
+		font-weight: var(--so-text-body-weight);
 	}
 	:where(.so-header--compact) .so-header__cta {
 		align-self: stretch;
@@ -1517,7 +1517,7 @@
 	.so-header__link:where([aria-current='page']) {
 		background: color-mix(in srgb, currentColor 8%, transparent);
 		color: inherit;
-		font-weight: 600;
+		font-weight: var(--so-text-button-weight);
 	}
 	@media (min-width: 768px) {
 		:where(.so-header:not(.so-header--compact) .so-header__group--current) > .so-header__link {

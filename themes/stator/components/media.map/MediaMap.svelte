@@ -38,14 +38,16 @@
 	<div class={['map-section__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['map-section__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="map-section__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['map-section__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['map-section__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['map-section__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
+		<div class={['map-section__main', so_o?.media]}>
+			<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
+		</div>
 	</div>
 </section>
 
@@ -63,9 +65,17 @@
 		color: var(--so-color-on-inverse);
 	}
 	.map-section {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
+	.map-section__main {
+		min-width: 0;
+	}
+	.map-section__main:where(:empty) {
+		display: none;
+	}
 	.map-section__inner {
+		--map-section-split: 4;
 		display: grid;
 		gap: var(--so-space-2xl);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
@@ -142,15 +152,15 @@
 	@media (min-width: 1024px) {
 		.map-section__inner:where(:has(> .map-section__intro)) {
 			--map-section-columns: max(2, var(--so-grid-columns));
-			--map-section-rail: round(max(1, min(var(--map-section-columns) - 1, var(--map-section-columns) * 4 / 12)), 1);
+			--map-section-rail: round(max(1, min(var(--map-section-columns) - 1, var(--map-section-columns) * var(--map-section-split) / 12)), 1);
 			grid-template-columns: repeat(var(--map-section-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		.map-section__intro {
-			grid-column: 1 / span var(--map-section-rail, 4);
+			grid-column: 1 / span var(--map-section-rail);
 		}
-		:where(.map-section__inner:has(> .map-section__intro)) :global(.map-section__map) {
+		:where(.map-section__inner:has(> .map-section__intro)) .map-section__main {
 			grid-column: calc(var(--map-section-rail) + 1) / -1;
 		}
 	}

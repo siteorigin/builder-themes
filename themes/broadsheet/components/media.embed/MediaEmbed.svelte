@@ -40,24 +40,25 @@
 	class={['embed-section', 'so-section', `embed-section--tone-${variant_tone}`, so_editing && 'embed-section--editing', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class="embed-section__inner">
+	<div class={['embed-section__inner', so_o?.container]}>
 		{#if hasHead}
-			<div class="embed-section__head">
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="embed-section__eyebrow">{eyebrow}</p>{/if}
+			<div class={['embed-section__head', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['embed-section__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class="embed-section__heading">{heading}</svelte:element>
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['embed-section__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="embed-section__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['embed-section__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<figure class="embed-section__figure">
-			<EmbedFrame {url} {title} {size} {height} {clickToLoad} class="embed-section__frame" />
+		<figure class={['embed-section__figure', so_o?.figure]}>
+			<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={['embed-section__frame', so_o?.frame]} />
 		</figure>
 	</div>
 </section>
 
 <style>
 	.embed-section {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
@@ -74,6 +75,7 @@
 	/* One column on a phone and tablet: the heading group, then the figure,
 	   `space.xl` apart: under the item tier (`space.2xl`), so the heading reads as its figure's own (REVIEW.md D1). */
 	.embed-section__inner {
+		--embed-section-split: 5;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
@@ -345,10 +347,10 @@
 		}
 	}
 
-	/* From desktop, the spread: the heading group in a start rail of two parts, the figure across three, tops level. */
+	/* From desktop, align the introduction with the top of the figure. */
 	@media (min-width: 1024px) {
 		.embed-section__inner:where(:has(> .embed-section__head)) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--embed-section-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 		}
 	}

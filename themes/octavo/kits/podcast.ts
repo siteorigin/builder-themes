@@ -43,7 +43,7 @@ export const PODCAST_KIT: SiteKit = siteKit(
           headingLevel: 'h1',
           lead: '',
           readMoreLabel: 'Read the episode notes'
-        }, { variant: { layout: 'image-left', picture: 'square' } }),
+        }, { variant: { layout: 'image-left', picture: 'square' }, overrides: { card: { base: { 'var:pictureShare': 3 } } } }),
         b.place('blog.posts', { collection: '@collection:episodes', heading: 'Earlier episodes', eyebrow: '', count: 6, skip: 1, hideWhenEmpty: true, showAuthor: false, actionLabel: 'All episodes', actionLink: collectionLink('episodes') }, { variant: { layout: 'rows', tone: 'muted', thumbnail: 'square' } }),
         b.place('content.media', {
           eyebrow: 'Your host',

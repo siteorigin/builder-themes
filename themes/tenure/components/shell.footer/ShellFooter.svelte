@@ -203,7 +203,7 @@
 	.footer__name {
 		font-family: var(--so-font-display);
 		font-size: calc(var(--so-text-h3-size) * 1.15);
-		font-weight: 400;
+		font-weight: var(--so-text-h3-weight);
 		line-height: 1.1;
 	}
 	.footer__tagline {
@@ -215,7 +215,7 @@
 		max-width: 32em;
 		font-family: var(--so-font-display);
 		font-size: var(--so-text-lead-size);
-		font-weight: 400;
+		font-weight: var(--so-text-lead-weight);
 		line-height: 1.45;
 	}
 

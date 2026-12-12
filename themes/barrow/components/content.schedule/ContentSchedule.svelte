@@ -202,7 +202,7 @@
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
-		font-weight: 600;
+		font-weight: var(--so-text-button-weight);
 		letter-spacing: var(--so-text-body-tracking);
 		font-variant-numeric: tabular-nums;
 		overflow-wrap: anywhere;
@@ -258,7 +258,7 @@
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
-		font-weight: 600;
+		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-body-tracking);
 		overflow-wrap: anywhere;
 	}
@@ -275,7 +275,7 @@
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-		font-weight: 500;
+		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--so-color-muted);
 		overflow-wrap: anywhere;

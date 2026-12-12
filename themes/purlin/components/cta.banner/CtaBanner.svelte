@@ -71,7 +71,7 @@
 	:where(.cta--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.cta--tone-inverse) { background-color: var(--so-color-background); color: var(--so-color-text); }
 
-	.cta { padding-block: var(--so-space-xl) var(--so-space-section); }
+	.cta { align-content: center; padding-block: var(--so-space-xl) var(--so-space-section); }
 	.cta__inner { max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); margin-inline: auto; padding-inline: var(--so-container-gutter); }
 	.cta__panel {
 		position: relative;

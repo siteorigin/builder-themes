@@ -95,6 +95,7 @@
 
 <style>
 	.cycle {
+		align-content: center;
 		--cycle-ground: var(--so-color-background);
 		--cycle-mark: var(--so-color-brand);
 		--cycle-quiet: var(--so-color-muted);
@@ -195,7 +196,7 @@
 		color: var(--cycle-quiet);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
-		font-weight: 600;
+		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
 	}

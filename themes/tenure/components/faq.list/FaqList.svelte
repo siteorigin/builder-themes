@@ -112,9 +112,6 @@
 		padding-inline: var(--so-container-gutter);
 	}
 
-	.faq__intro {
-		max-width: 40rem;
-	}
 	.faq__eyebrow {
 		color: var(--faq-mark);
 		font-family: var(--so-text-eyebrow-family);
@@ -128,6 +125,7 @@
 		margin-block-start: var(--so-space-xs);
 	}
 	.faq__heading {
+		max-width: 40rem;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		font-weight: var(--so-text-h2-weight);

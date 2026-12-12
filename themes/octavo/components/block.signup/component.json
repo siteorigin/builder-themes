@@ -320,14 +320,39 @@
 				"paddingBlock",
 				"paddingInline",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"introShare": {
+					"css": "--signup-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many twelfths of the available width the introduction takes beside the form.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 3,
+							"label": "One quarter"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"gap",
-				"maxWidth"
+				"gap"
 			]
 		},
 		"eyebrow": {
@@ -355,6 +380,10 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Form"
 		},
 		"label": {
 			"nodeId": "label",
@@ -394,6 +423,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and form",
+			"part": "inner",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"body"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

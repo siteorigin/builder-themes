@@ -151,5 +151,41 @@
 			},
 			"transcript": []
 		}
+	},
+	"narrow-intro": {
+		"props": {
+			"heading": "Listen to the team",
+			"lead": "Short talks on how teams plan their weeks.",
+			"title": "Planning a week in twenty minutes",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artist": "The Taskline team"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"wide-intro": {
+		"props": {
+			"heading": "Listen to the team",
+			"lead": "Short talks on how teams plan their weeks.",
+			"title": "Planning a week in twenty minutes",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"artist": "The Taskline team"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
 	}
 }

@@ -37,14 +37,14 @@
 	<div class={['video__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['video__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="video__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['video__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['video__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['video__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class="video__main">
+		<div class={['video__main', so_o?.media]}>
 			<VideoPlayer {url} {title} {poster} {playback} class={['video__player', so_o?.player]} />
 			{#if has(caption)}<p data-so-text={so_text?.('caption')} class={['video__caption', so_o?.caption]}>{caption}</p>{/if}
 		</div>
@@ -72,6 +72,7 @@
 		align-content: center;
 	}
 	.video__inner {
+		--video-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -161,7 +162,7 @@
 	@media (min-width: 1024px) {
 		.video__inner {
 			display: grid;
-			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * 4 / 12)) minmax(0, 1fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--video-split) / 12)) minmax(0, 1fr);
 			align-items: start;
 			column-gap: var(--so-space-2xl);
 		}

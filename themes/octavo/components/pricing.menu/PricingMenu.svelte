@@ -118,6 +118,7 @@
 		--menu-kicker: var(--so-color-accent);
 	}
 	.menu {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.menu__inner {
@@ -257,14 +258,16 @@
 	@media (min-width: 768px) {
 		/* One column: each category's name beside its rows. */
 		:where(.menu--layout-default) .menu__group {
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			--menu-columns: max(2, var(--so-grid-columns));
+			--menu-line: calc(max(1, round(var(--menu-columns) / 3, 1)) + 1);
+			grid-template-columns: repeat(var(--menu-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 		:where(.menu--layout-default) .menu__category {
-			grid-column: 1 / span 4;
+			grid-column: 1 / var(--menu-line);
 		}
 		:where(.menu--layout-default) .menu__items {
-			grid-column: 5 / -1;
+			grid-column: var(--menu-line) / -1;
 		}
 		:where(.menu--layout-default .menu__group--plain) .menu__items {
 			grid-column: 1 / -1;

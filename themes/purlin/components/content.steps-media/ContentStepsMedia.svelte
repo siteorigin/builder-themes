@@ -119,7 +119,7 @@
 	:where(.tour--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.tour--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); --tour-rule: color-mix(in srgb, currentColor 24%, transparent); --tour-quiet: color-mix(in srgb, currentColor 80%, transparent); }
 
-	.tour { padding-block: var(--so-space-section); }
+	.tour { align-content: center; padding-block: var(--so-space-section); }
 	.tour__inner {
 		display: grid;
 		gap: var(--so-space-xl);

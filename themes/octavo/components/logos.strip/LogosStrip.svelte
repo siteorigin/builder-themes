@@ -86,6 +86,7 @@
 
 	/* Compact on purpose: a strip, not a section. */
 	.logos {
+		align-content: center;
 		padding-block: var(--so-space-xl);
 	}
 	.logos__inner {

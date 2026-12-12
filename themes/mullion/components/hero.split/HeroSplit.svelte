@@ -3,7 +3,7 @@
 	 * Split hero, Mullion's featured-project opener: one large 3:2 picture (an upright one or a panorama keeps its own
 	 * shape, an upright one held to the screen's height) takes about two thirds of the site grid, with its caption under it, and the title and a one-line statement hang in the margin beside it from a hairline, the way
 	 * a wall label hangs beside a hung work. The copy takes the share of twelve columns its split sets (four by
-	 * default), at the start or, with Picture first, at the end. Below desktop the picture comes first and the copy
+	 * default), at the start or, with Picture first, at the end. On phones the picture comes first and the copy
 	 * follows it, stacked. With no picture chosen yet the frame holds its place as a quiet plate while the page is being
 	 * edited, where the owner drops one in; everywhere else (the editor's Preview, the published site) the plate and its
 	 * caption are left out and the copy is a type-only opener across the grid, rather than an empty box.
@@ -85,9 +85,9 @@
 			</div>
 		{/if}
 		{#if hasPlate}
-		<figure class={['hero__plate', upright && 'hero__plate--upright', panorama && 'hero__plate--panorama']} style:--hero-own={upright || panorama ? own : undefined}>
+		<figure class={['hero__plate', upright && 'hero__plate--upright', panorama && 'hero__plate--panorama', so_o?.plate]} style:--hero-own={upright || panorama ? own : undefined}>
 			<div class={['hero__figure', so_o?.figure]}>
-				<!-- Eight of twelve columns from desktop up (the default split), capped by the container; the whole width below. -->
+				<!-- Eight of twelve columns from tablet up at the default split. On phones it takes the whole width. -->
 				<SoImage {image} eager={so_eager} sizes="(min-width: 1320px) 880px, (min-width: 768px) 66vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
 			</div>
 			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
@@ -208,7 +208,8 @@
 	   column's start edge with its caption under it: a portrait or a tall work is shown whole and large rather than
 	   cut to the landscape slot or shrunk inside it. A panorama keeps its shape too, across the column, its caption
 	   straight under it. */
-	.hero__plate:where(.hero__plate--upright) {
+	:where(.hero__plate--upright) .hero__figure,
+	:where(.hero__plate--upright) .hero__caption {
 		width: min(100%, calc(min(80vh, 52rem) * var(--hero-own, 1)));
 	}
 	:where(.hero__plate--upright, .hero__plate--panorama) .hero__figure {
@@ -230,8 +231,7 @@
 		color: var(--hero-muted);
 	}
 
-	/* From a tablet up the picture and the copy share the first screen. On a tablet the copy takes at least five of the
-	   twelve columns, so a long heading still has room; from desktop it takes the split the author set. */
+	/* From tablet up the copy takes its share on either side of the picture. */
 	@media (min-width: 768px) {
 		.hero__container {
 			--hero-columns: max(2, var(--so-grid-columns));
@@ -267,11 +267,6 @@
 		}
 		:where(.hero__container:not(:has(.hero__plate))) .hero__content {
 			grid-column: 1 / -1;
-		}
-	}
-	@media (min-width: 768px) and (max-width: 1023.98px) {
-		.hero__container {
-			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * max(5, var(--hero-split)) / 12)), 1);
 		}
 	}
 </style>

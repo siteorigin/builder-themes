@@ -91,7 +91,7 @@
 			</div>
 		{/if}
 		{#if groups.length}
-			<div class="menu__groups">
+			<div class={['menu__groups', so_o?.groups]}>
 				{#each groups as group (group.key)}
 					<div class="menu__group">
 						{#if has(group.label)}
@@ -149,6 +149,7 @@
 
 <style>
 	.menu {
+		align-content: center;
 		--menu-quiet: var(--so-color-muted);
 		--menu-rule: var(--so-color-border);
 		padding-block: var(--so-space-section);
@@ -170,12 +171,16 @@
 		--menu-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
 	}
 
+	.menu__inner {
+		--menu-split: 5;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
 
 	/* The intro: a sentence-case eyebrow, a modest heading, one orienting sentence. */
 	.menu__intro {
 		display: grid;
 		gap: var(--so-space-xs);
-		max-width: 40rem;
 		margin-block-end: var(--so-space-2xl);
 	}
 	.menu__eyebrow {
@@ -188,6 +193,7 @@
 		text-transform: var(--so-text-eyebrow-transform);
 	}
 	.menu__heading {
+		max-width: 40rem;
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);
 		line-height: var(--so-text-h2-line-height);
@@ -208,6 +214,7 @@
 	/* The groups: stacked, each category's heading in a start rail beside its list from desktop. */
 	.menu__groups {
 		display: grid;
+		min-width: 0;
 		gap: var(--so-space-2xl);
 	}
 	.menu__group {
@@ -234,13 +241,13 @@
 		/* The short list: the intro beside it rather than above, so the list keeps a hand's width of leader and the
 		   section is one balanced band, not a heading over a line running the whole screen. */
 		:where(.menu--layout-tight) .menu__inner:where(:has(> .menu__intro)) {
-			display: grid;
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--menu-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}
 		:where(.menu--layout-tight .menu__inner:has(> .menu__intro)) > .menu__intro {
 			grid-row: 1 / span 2;
+			min-width: 0;
 			margin-block-end: 0;
 		}
 		:where(.menu--layout-tight .menu__inner:has(> .menu__intro)) > :is(.menu__groups, .menu__note) {

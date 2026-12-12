@@ -92,6 +92,7 @@
 	 * reads: the rule, the muted text and the kicker.
 	 */
 	.featured-post {
+		align-content: center;
 		container: featured / inline-size;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -165,7 +166,7 @@
 
 	/*
 	 * The story. The card's own variable, --featured-split, is the share of twelve the picture takes beside the text from
-	 * tablet up: half for a cover, and three (the start rail) for square art, until the author drags the split. A story with no
+	 * tablet up. The podcast kit puts its square art on the three-column start rail. A story with no
 	 * picture is a column of type under a rule (strong when nothing else above it is, a hairline when the head is).
 	 */
 	.featured-post__card {
@@ -186,7 +187,6 @@
 		flex-direction: column;
 		gap: var(--so-space-sm);
 		min-width: 0;
-		max-width: 46rem;
 	}
 	:where(.featured-post__card) :global(.featured-post__image) {
 		width: 100%;
@@ -195,10 +195,6 @@
 		object-fit: cover;
 		border-radius: var(--so-radius-sm);
 	}
-	/* Square art's own default share: three of twelve columns, the start rail. */
-	.featured-post__card:where(.featured-post--picture-square .featured-post__card) {
-		--featured-split: 3;
-	}
 	/* Square art keeps its own shape, and on a narrow screen a size that leaves the story in view. */
 	:where(.featured-post--picture-square .featured-post__card) :global(.featured-post__image) {
 		aspect-ratio: 1;
@@ -206,6 +202,7 @@
 	}
 
 	.featured-post__headline {
+		max-width: 46rem;
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
 		line-height: var(--so-text-display-line-height);
@@ -363,10 +360,7 @@
 		}
 	}
 
-	/*
-	 * Square art from 42 rem: the art on the card's own share of the site's columns (the split handle's; three of twelve,
-	 * the start rail, unless set), the story from the column line beside it, by default the seam.
-	 */
+	/* From 42 rem the square cover and story share the site grid. */
 	@container featured (min-width: 42rem) {
 		.featured-post__card:where(.featured-post--layout-image-left.featured-post--picture-square .featured-post__card--pictured) {
 			--featured-columns: max(2, var(--so-grid-columns));

@@ -175,7 +175,18 @@
 		},
 		"action": {
 			"nodeId": "action",
-			"label": "Button"
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
 		}
 	},
 	"variantAxes": {

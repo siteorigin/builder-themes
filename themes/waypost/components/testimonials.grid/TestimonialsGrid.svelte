@@ -114,6 +114,7 @@
 	}
 
 	.testimonials__inner {
+		--tm-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -249,16 +250,17 @@
 	@media (min-width: 1024px) {
 		.testimonials__inner {
 			--tm-columns: max(2, var(--so-grid-columns));
+			--tm-rail: round(max(1, min(var(--tm-columns) - 1, var(--tm-columns) * var(--tm-split) / 12)), 1);
 			display: grid;
 			grid-template-columns: repeat(var(--tm-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		.testimonials__intro {
-			grid-column: 1 / span round(down, var(--tm-columns) * 4 / 12, 1);
+			grid-column: 1 / span var(--tm-rail);
 		}
 		.testimonials__grid {
-			grid-column: calc(round(down, var(--tm-columns) * 4 / 12, 1) + 1) / -1;
+			grid-column: calc(var(--tm-rail) + 1) / -1;
 		}
 		/* No heading: the quotes take the whole width. */
 		.testimonials__grid--alone {

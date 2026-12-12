@@ -338,12 +338,45 @@
 				"minHeight"
 			]
 		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--trip-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many twelfths of the available width the introduction takes beside the itinerary.",
+					"min": 3,
+					"max": 5,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "One quarter"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 5,
+							"label": "Wide introduction"
+						}
+					]
+				}
+			}
+		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"gap",
-				"maxWidth"
+				"gap"
 			]
 		},
 		"eyebrow": {
@@ -370,6 +403,13 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Itinerary",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"list": {
@@ -449,37 +489,6 @@
 				"color",
 				"maxWidth"
 			]
-		}
-	},
-	"variantAxes": {
-		"layout": {
-			"label": "Layout",
-			"prop": "variant_layout",
-			"default": "rail",
-			"options": {
-				"rail": {
-					"label": "Heading beside the rail"
-				},
-				"compact": {
-					"label": "Compact"
-				}
-			}
-		},
-		"tone": {
-			"label": "Tone",
-			"prop": "variant_tone",
-			"default": "default",
-			"options": {
-				"default": {
-					"label": "Default"
-				},
-				"muted": {
-					"label": "Soft background"
-				},
-				"inverse": {
-					"label": "Dark"
-				}
-			}
 		}
 	},
 	"examples": [
@@ -594,5 +603,50 @@
 				"note": ""
 			}
 		}
-	]
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and itinerary",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"body"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Heading beside the rail"
+				},
+				"compact": {
+					"label": "Compact"
+				}
+			}
+		},
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
 }

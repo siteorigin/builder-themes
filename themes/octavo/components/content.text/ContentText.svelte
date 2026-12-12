@@ -64,6 +64,7 @@
 
 	/* The section is the container its split answers to, measured inside the page's gutters, as every headed band's is. */
 	.text {
+		align-content: center;
 		container-type: inline-size;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);

@@ -204,6 +204,7 @@
 
 <style>
 	.shop-search {
+		align-content: center;
 		container: shop-search / inline-size;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));

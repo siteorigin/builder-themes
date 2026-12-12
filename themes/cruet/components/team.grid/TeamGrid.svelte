@@ -99,6 +99,7 @@
 	}
 
 	.team {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.team__inner {

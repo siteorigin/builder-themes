@@ -78,14 +78,14 @@
 	class={['compare', 'so-section', `compare--tone-${variant_tone}`, `compare--highlight-${variant_highlight}`, plans.length > 3 && 'compare--four-plans', plans.length < 4 && 'compare--side-by-side', plans.length === 3 && 'compare--three-plans', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class="compare__inner">
+	<div class={['compare__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class="compare__intro">
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="compare__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['compare__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['compare__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="compare__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['compare__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		<div class="compare__body">
@@ -154,7 +154,7 @@
 							{#each plans as plan (plan.key)}
 								<td class={['compare__action-cell', plan.key === variant_highlight && 'compare__action-cell--highlight']} role="cell" headers={planId(plan)}>
 									{#if has(plan.actionLabel)}
-										<SoLink link={plan.actionLink} appearance={plan.key === variant_highlight ? 'primary' : 'secondary'} class="compare__action">{plan.actionLabel}</SoLink>
+										<SoLink link={plan.actionLink} appearance={plan.key === variant_highlight ? 'primary' : 'secondary'} class={['compare__action', so_o?.action]}>{plan.actionLabel}</SoLink>
 									{/if}
 								</td>
 							{/each}
@@ -169,6 +169,7 @@
 
 <style>
 	.compare {
+		align-content: center;
 		--compare-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);

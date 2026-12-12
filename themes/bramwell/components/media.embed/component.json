@@ -155,14 +155,47 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"introShare": {
+					"css": "--embed-section-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many twelfths of the available width the introduction takes beside the embed.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide embed"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -183,6 +216,10 @@
 				"maxWidth"
 			]
 		},
+		"media": {
+			"nodeId": "media",
+			"label": "Embed column"
+		},
 		"frame": {
 			"nodeId": "frame",
 			"label": "Frame",
@@ -191,6 +228,34 @@
 			]
 		}
 	},
+	"fullListingOnly": true,
+	"examples": [
+		{
+			"description": "A consultant's booking calendar",
+			"props": {
+				"eyebrow": "Book a call",
+				"heading": "Choose a time for a first conversation",
+				"lead": "Thirty minutes, no preparation needed.",
+				"title": "Booking calendar",
+				"size": "fixed",
+				"height": 640
+			}
+		}
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and embed",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"media"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -208,19 +273,5 @@
 				}
 			}
 		}
-	},
-	"fullListingOnly": true,
-	"examples": [
-		{
-			"description": "A consultant's booking calendar",
-			"props": {
-				"eyebrow": "Book a call",
-				"heading": "Choose a time for a first conversation",
-				"lead": "Thirty minutes, no preparation needed.",
-				"title": "Booking calendar",
-				"size": "fixed",
-				"height": 640
-			}
-		}
-	]
+	}
 }

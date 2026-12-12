@@ -532,6 +532,24 @@
 		margin-inline-start: var(--so-space-xs);
 		color: inherit;
 	}
+	/* A linked notice wraps the action as a unit. Its full touch target stays inside the strip. */
+	@media (max-width: 767.98px), (any-pointer: coarse) {
+		.so-header__notice-text:where(:has(:global(.so-header__notice-link))) {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: var(--so-space-xs);
+			padding-block: var(--so-space-xs);
+		}
+		:where(.so-header__notice-text) :global(.so-header__notice-link) {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+			min-width: 44px;
+			margin-inline-start: 0;
+			margin-block: calc(-1 * var(--so-space-xs));
+		}
+	}
 
 	/* The Header row part: one line, the brand at the start and the navigation at the end. */
 	.so-header__inner {

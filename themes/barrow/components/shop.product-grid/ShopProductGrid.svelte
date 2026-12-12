@@ -345,7 +345,7 @@
 	:where(.product-grid__summary--none) .product-grid__count {
 		color: inherit;
 		font-size: var(--so-text-body-size);
-		font-weight: 500;
+		font-weight: var(--so-text-eyebrow-weight);
 	}
 	:where(.product-grid__summary) :global(.product-grid__reset) {
 		min-height: 44px;

@@ -76,6 +76,7 @@
 	   the page has one section gap (REVIEW.md D1, D11). */
 	/* A taller minimum height (the Section's handle) centres the opening in it. */
 	.hero {
+		container-type: inline-size;
 		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -222,7 +223,8 @@
 			--hero-line: calc(var(--hero-span) + 1);
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 			grid-template-areas: none;
-			column-gap: var(--so-grid-gutter);
+			/* On a dense grid the gutters alone can be wider than the row. */
+			column-gap: min(var(--so-grid-gutter), min(100cqi, var(--so-container-content)) / var(--hero-columns));
 		}
 		:where(.hero--layout-media-start) .hero__container {
 			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);

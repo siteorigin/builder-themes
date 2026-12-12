@@ -267,6 +267,7 @@
 		--sx-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
 	}
 	.site-search {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 

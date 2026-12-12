@@ -98,10 +98,12 @@
 		--contact-panel: color-mix(in srgb, currentColor 6%, transparent);
 	}
 	.contact {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 	}
 	.contact__inner {
+		--contact-split: 5;
 		display: grid;
 		gap: var(--so-space-xl);
 		max-width: var(--so-container-content);
@@ -225,8 +227,8 @@
 	}
 	/* From desktop the heading, lead and action are a rail beside the list. */
 	@media (min-width: 1024px) {
-		.contact__inner {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		.contact__inner:where(:has(> .contact__content + .contact__list)) {
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--contact-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}

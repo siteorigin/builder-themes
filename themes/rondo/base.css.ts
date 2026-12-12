@@ -348,16 +348,13 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* Laid out inline rather than as a flex row, so a label that wraps keeps its arrow on its last word instead of
    leaving it at the far edge; the arrow's nudge is a relative offset, which moves it without moving anything else. */
 .so-btn--text:not(:has(.so-link__icon)) { display: inline-block; text-align: start; align-content: center; }
-/* On a touch screen the hit area grows to a fingertip (44 px) around the label without moving anything around it. */
-@media (any-pointer: coarse) {
-  .so-btn--text { position: relative; }
-  .so-btn--text::before { content: ''; position: absolute; inset-inline: min(0px, calc(50% - 22px)); inset-block: min(0px, calc(50% - 22px)); }
-}
+@media (any-pointer: coarse), (max-width: 767.98px) { .so-btn--text { min-height: 44px; min-width: 44px; } }
 .so-btn--text::after { content: '→'; content: '→' / ''; position: relative; inset-inline-start: 0; margin-inline-start: 0.4em; transition: inset-inline-start 150ms cubic-bezier(0.2, 0, 0, 1); }
 /* The nudge is movement, so it stays still for a visitor who asks for reduced motion; the colour change still shows. */
-@media (prefers-reduced-motion: no-preference) { :is(a, button).so-btn--text:hover::after { inset-inline-start: 3px; } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { :is(a, button).so-btn--text:hover::after { inset-inline-start: 3px; } }
 /* Right to left, the arrow points the way the text runs and moves that way. */
 .so-btn--text:dir(rtl)::after { content: '←'; content: '←' / ''; }
+.so-btn--text:has(.so-link__icon)::after { content: none; }
 .so-btn--light { --so-btn-bg: var(--so-color-on-brand); --so-btn-fg: var(--so-color-brand-strong); --so-btn-bg-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand)); }
 :is(a, button).so-btn--light:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 88%, var(--so-btn-fg))); }
 /* The tab chosen, or a choice that is on, is marked by more than its state: its border, an inner ring on a filled

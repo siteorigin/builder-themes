@@ -222,7 +222,7 @@
 		color: inherit;
 		font: inherit;
 		font-size: var(--so-text-small-size);
-		font-weight: 600;
+		font-weight: var(--so-text-button-weight);
 		cursor: pointer;
 	}
 	.collection-filters__toggle:where([aria-expanded='true']) {
@@ -274,7 +274,7 @@
 		color: var(--so-surface-ink-text, var(--so-color-background));
 		font: inherit;
 		font-size: var(--so-text-small-size);
-		font-weight: 500;
+		font-weight: var(--so-text-button-weight);
 		cursor: pointer;
 		transition: background-color 150ms ease, color 150ms ease;
 	}
@@ -303,7 +303,7 @@
 		color: inherit;
 		font: inherit;
 		font-size: var(--so-text-small-size);
-		font-weight: 500;
+		font-weight: var(--so-text-button-weight);
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.25em;

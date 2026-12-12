@@ -37,7 +37,7 @@
 	<div class={['map-section__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['map-section__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="map-section__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['map-section__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 				{#if has(heading)}
 					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['map-section__heading', so_o?.heading]}>{heading}</h1>
@@ -51,7 +51,9 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['map-section__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__frame', so_o?.frame]} />
+		<div class={['map-section__main', so_o?.media]}>
+			<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__frame', so_o?.frame]} />
+		</div>
 	</div>
 </section>
 
@@ -74,7 +76,14 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	.map-section__main {
+		min-width: 0;
+	}
+	.map-section__main:where(:empty) {
+		display: none;
+	}
 	.map-section__inner {
+		--map-section-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -201,18 +210,20 @@
 	@media (min-width: 1024px) {
 		.map-section__inner {
 			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			--map-section-columns: max(2, var(--so-grid-columns));
+			--map-section-rail: round(max(1, min(var(--map-section-columns) - 1, var(--map-section-columns) * var(--map-section-split) / 12)), 1);
+			grid-template-columns: repeat(var(--map-section-columns), minmax(0, 1fr));
 			align-items: start;
 			column-gap: var(--so-grid-gutter);
 		}
 		.map-section__intro {
-			grid-column: 1 / span 4;
+			grid-column: 1 / span var(--map-section-rail);
 		}
-		:where(.map-section__inner) :global(.map-section__frame) {
-			grid-column: 5 / -1;
+		.map-section__main {
+			grid-column: calc(var(--map-section-rail) + 1) / -1;
 		}
-		:where(.map-section__inner) :global(.map-section__frame):where(:only-child) {
-			grid-column: 3 / -1;
+		.map-section__main:where(:only-child) {
+			grid-column: calc(round(var(--map-section-columns) / 6, 1) + 1) / -1;
 		}
 	}
 </style>

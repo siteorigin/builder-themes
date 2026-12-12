@@ -174,21 +174,23 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['site-search__inner', so_o?.container]}>
-		<div class="site-search__intro">
-		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['site-search__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-		<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
-		{#if has(heading)}
-			{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h1>
-			{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h3>
-			{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h4>
-			{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h5>
-			{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h6>
-			{:else}<h2 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h2>
-			{/if}
+		{#if has(eyebrow) || has(heading) || has(lead)}
+			<div class={['site-search__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['site-search__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
+				{#if has(heading)}
+					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h1>
+					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h3>
+					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h4>
+					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h5>
+					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h6>
+					{:else}<h2 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h2>
+					{/if}
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['site-search__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
 		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['site-search__lead', so_o?.lead]}>{lead}</p>{/if}
-		</div>
-		<div class="site-search__main">
+		<div class={['site-search__main', so_o?.body]}>
 		<!-- Shown where the page's scripts never run, and gone once they start, so it never prints from a working page. -->
 		{#if !live}
 			<p class={['site-search__unavailable', 'so-state-off']} data-search-ignore lang={textLang('searchUnavailable')}>{text().searchUnavailable}</p>
@@ -267,9 +269,11 @@
 		color: var(--so-color-on-inverse);
 	}
 	.site-search {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.site-search__inner {
+		--search-split: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl) var(--so-space-3xl);
@@ -279,6 +283,7 @@
 	}
 	.site-search__intro {
 		display: flex;
+		min-width: 0;
 		flex-direction: column;
 		gap: var(--so-space-sm);
 		align-self: start;
@@ -466,8 +471,8 @@
 	}
 
 	@media (min-width: 1024px) {
-		.site-search__inner {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+		.site-search__inner:where(:has(> .site-search__intro)) {
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-3xl)) * var(--search-split) / 12)) minmax(0, 1fr);
 		}
 		.site-search__heading {
 			font-size: calc(var(--so-text-h2-size) * 0.8);

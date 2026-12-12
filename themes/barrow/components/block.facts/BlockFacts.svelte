@@ -229,7 +229,7 @@
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-body-line-height);
-		font-weight: 500;
+		font-weight: var(--so-text-eyebrow-weight);
 	}
 	@container (min-width: 320px) {
 		:where(.facts--layout-default) .facts__row {
@@ -266,7 +266,7 @@
 	}
 	:where(.facts--tone-default .facts__value-cell) :global(.facts__value-link) {
 		color: inherit;
-		font-weight: 500;
+		font-weight: var(--so-text-h3-weight);
 	}
 	/* A linked value keeps its underline (a link among plain values needs a cue besides weight), drawn faint at rest
 	   and full on hover and focus, so a sheet of links reads as a sheet of values. */

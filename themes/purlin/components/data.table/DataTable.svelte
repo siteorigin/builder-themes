@@ -58,7 +58,7 @@
 	:where(.data-table--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); --so-table-pin-fill: var(--so-color-surface-alt); --so-table-pin-text: var(--so-color-text); }
 	:where(.data-table--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); --so-table-pin-fill: var(--so-color-inverse); --so-table-pin-text: var(--so-color-on-inverse); --data-table-quiet: color-mix(in srgb, currentColor 80%, transparent); }
 
-	.data-table { padding-block: var(--so-space-section); }
+	.data-table { align-content: center; padding-block: var(--so-space-section); }
 	.data-table__inner {
 		--so-table-cell-padding-block: var(--so-space-md);
 		--so-table-cell-padding-inline: var(--so-space-md);

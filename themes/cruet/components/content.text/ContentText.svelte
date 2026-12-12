@@ -59,6 +59,7 @@
 	}
 
 	.text {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 
@@ -100,19 +101,16 @@
 		min-width: 0;
 	}
 	@media (min-width: 768px) {
-		.text__inner {
-			display: block;
-		}
 		:where(.text:not(.text--layout-stacked)) .text__inner {
 			display: flex;
 			gap: var(--so-space-2xl);
 		}
 		:where(.text:not(.text--layout-stacked)) .text__inner > :where(.text__intro) {
-			flex: var(--text-split) 1 0;
+			flex: 0 0 calc((100% - var(--so-space-2xl)) * var(--text-split) / 12);
 			min-width: 0;
 		}
 		:where(.text:not(.text--layout-stacked)) .text__inner > :where(.text__content) {
-			flex: calc(12 - var(--text-split)) 1 0;
+			flex: 1 1 0;
 			min-width: 0;
 		}
 		/* The text's own column hangs from a dotted rule, like a column in a printed menu. */
@@ -123,11 +121,6 @@
 	}
 	:where(.text--layout-stacked) .text__intro {
 		max-inline-size: var(--so-container-reading);
-	}
-	@media (min-width: 768px) {
-		:where(.text--layout-stacked) .text__intro {
-			margin-block-end: var(--so-space-xl);
-		}
 	}
 
 	/* The reading column: 700px of DM Sans with Fraunces subheadings and a standfirst opening the text. */

@@ -100,6 +100,7 @@
 
 <style>
 	.hero {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-background);
@@ -200,15 +201,17 @@
 	@media (min-width: 768px) {
 		.hero__intro:where(.hero:not(.hero--layout-centered) .hero__intro) {
 			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			--hero-columns: max(2, var(--so-grid-columns));
+			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
+			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: end;
 		}
 		.hero__title:where(.hero:not(.hero--layout-centered) .hero__intro > .hero__title) {
-			grid-column: span var(--hero-split);
+			grid-column: span var(--hero-span);
 		}
 		.hero__copy:where(.hero:not(.hero--layout-centered) .hero__intro > .hero__copy) {
-			grid-column: span calc(12 - var(--hero-split));
+			grid-column: span calc(var(--hero-columns) - var(--hero-span));
 		}
 	}
 	/* Centred: one narrow column, its lines centred. */

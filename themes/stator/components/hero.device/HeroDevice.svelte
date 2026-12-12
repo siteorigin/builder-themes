@@ -124,6 +124,7 @@
 
 	/* The top inset is the screenshot hero's, so every hero's eyebrow starts at the same height. */
 	.device {
+		align-content: center;
 		padding-block-start: min(var(--so-space-section), var(--so-space-3xl));
 		padding-block-end: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);

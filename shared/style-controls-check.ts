@@ -2,6 +2,7 @@
  * Whether the style controls a component's parts declare can work as the canvas drags them (docs/SVELTE.md, "What the
  * canvas lets an owner drag"), read from its Svelte source:
  *
+ * - a section offers the same handles for its band’s padding and minimum height on every site;
  * - a gap control (`gap`, `rowGap`, `columnGap`) is on an element the stylesheet lays out as flex or grid, whose items
  *   are not hairline-collapsed with negative margins, only `columnGap` where its items lay their rows on it (subgrid),
  *   and never `gap` or `columnGap` on a container whose column gap is the site grid's gutter (`--so-grid-gutter`);
@@ -205,6 +206,11 @@ export function styleControlProblems(def: StyleControlsSubject): string[] {
   const sheet = readStylesheet(def.source);
   const own = (part: string) => places.filter((p) => p.part === part && !p.helper && p.classes.length);
 
+  if (own('root').some((place) => place.classes.includes('so-section'))) {
+    for (const control of ['paddingBlock', 'minHeight'])
+      if (!def.parts.root?.styleControls?.includes(control)) problems.push(`The section’s root is missing ${control}.`);
+  }
+
   for (const [partId, part] of Object.entries(def.parts)) {
     const controls = part.styleControls ?? [];
     const gaps = controls.filter((c) => GAPS.includes(c));
@@ -245,6 +251,9 @@ export function styleControlProblems(def: StyleControlsSubject): string[] {
         const set = baseDeclarationsOn(sheet, place.classes).findLast((d) => d.property === name);
         if (!set) problems.push(`${partId} declares ${id}, and .${place.classes[0]} does not set ${name} to its default.`);
         else if (!/^-?(\d+\.?\d*|\.\d+)$/.test(set.value.trim()) || Number(set.value) !== variable.default) problems.push(`${partId} declares ${id} with the default ${variable.default}, and .${place.classes[0]} sets ${name} to ${set.value}.`);
+        // The Inspector and keyboard nudges start at the manifest default, even in a variant or at a breakpoint.
+        else if (declarationsOn(sheet, place.classes).some((d) => d.property === name && Number(d.value) !== variable.default))
+          problems.push(`${partId} declares ${id} with the default ${variable.default}, but a second rule changes ${name}. Set the other value on the placement.`);
       }
       if (!sheet.declarations.some((d) => new RegExp(`var\\(\\s*${name}\\s*[,)]`).test(d.value))) problems.push(`${partId} declares ${id}, and the stylesheet never reads ${name}.`);
     }
@@ -275,13 +284,20 @@ export function styleControlProblems(def: StyleControlsSubject): string[] {
     const across = (def.parts[handle.part]?.styleControls ?? []).filter((c) => c === 'gap' || c === 'columnGap');
     if (across.length) problems.push(`The split "${handle.label}" is on ${handle.part}, which declares ${across.join(' and ')}: the split owns the gap across it, so offer rowGap.`);
     // How it sizes its parts, which the part's own layout must be able to do.
-    const laidOut = own(handle.part).map((place) => declarationsOn(sheet, place.classes).filter((d) => d.property === 'display').map((d) => d.value));
+    const layouts = own(handle.part).map((place) => declarationsOn(sheet, place.classes));
+    const laidOut = layouts.map((rules) => rules.filter((d) => d.property === 'display').map((d) => d.value));
     if (handle.sizing === 'tracks') {
       if (!laidOut.length || !laidOut.every((ds) => ds.some((d) => /^(inline-)?grid$/.test(d))))
         problems.push(`The split "${handle.label}" sizes its parts on tracks, and ${handle.part} is never laid out as a grid.`);
     } else if (handle.sizing === 'space') {
       if (!laidOut.length || !laidOut.every((ds) => ds.some((d) => /^(inline-)?(flex|grid)$/.test(d))))
         problems.push(`The split "${handle.label}" shares out the space, and ${handle.part} is never laid out as flex or grid.`);
+      // A share rounded to a whole number of repeated tracks cannot follow a free-space divider.
+      const css = def.parts[handle.part]?.variables?.[handle.variable]?.css;
+      if (css && layouts.some((rules) =>
+        rules.some((d) => d.property === 'grid-template-columns' && d.value.startsWith('repeat(')) &&
+        rules.some((d) => d.value.includes('round(') && d.value.includes(`var(${css})`))
+      )) problems.push(`The split "${handle.label}" rounds ${handle.variable} to grid columns: use tracks sizing.`);
     } else problems.push(`The split "${handle.label}" says nothing of how it sizes its parts: sizing is "tracks" or "space".`);
   }
   // A part drawn in several places (one per heading level, a form per state) says each thing once.

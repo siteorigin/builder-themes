@@ -49,7 +49,7 @@
 		class={['trip', 'so-section', `trip--tone-${variant_tone}`, `trip--layout-${variant_layout}`, !hasIntro && 'trip--bare', so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	>
-		<div class="trip__inner">
+		<div class={['trip__inner', so_o?.container]}>
 			{#if hasIntro}
 				<div class={['trip__intro', so_o?.intro]}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['trip__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -60,7 +60,7 @@
 				</div>
 			{/if}
 			{#if hasMain}
-				<div class="trip__main">
+				<div class={['trip__main', so_o?.body]}>
 					{#if steps.length > 0}
 						<ol class={['trip__list', so_o?.list]} role="list">
 							{#each items ?? [] as step (step.id)}
@@ -130,6 +130,7 @@
 	}
 
 	.trip__inner {
+		--trip-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -139,6 +140,7 @@
 	}
 	.trip__intro {
 		display: flex;
+		min-width: 0;
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
@@ -317,7 +319,7 @@
 	@media (min-width: 1024px) {
 		:where(.trip--layout-rail) .trip__inner {
 			display: grid;
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--trip-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}

@@ -289,7 +289,6 @@
 			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-split) / 12)), 1);
 			--media-line: calc(var(--media-span) + 1);
 			align-items: start;
-			column-gap: var(--so-space-2xl);
 		}
 		:where(.media--layout-media-end) .media__inner {
 			--media-line: calc(var(--media-columns) - var(--media-span) + 1);
@@ -315,6 +314,7 @@
 		/* With no picture the copy takes the theme's rail: its eyebrow and heading in the first four of twelve columns,
 		   its words, points and actions in the wide column beside them, as every other ruled section sets them. */
 		.media__content:where(:only-child) {
+			--media-rail: calc(max(1, round(var(--media-columns) / 3, 1)) + 1);
 			display: grid;
 			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
 			grid-template-rows: auto auto auto auto 1fr;
@@ -322,19 +322,19 @@
 			align-items: start;
 		}
 		:where(.media__content:only-child) > * {
-			grid-column: 5 / -1;
+			grid-column: var(--media-rail) / -1;
 		}
 		:where(.media__content:only-child) .media__eyebrow {
 			grid-row: 1;
-			grid-column: 1 / 5;
+			grid-column: 1 / var(--media-rail);
 		}
 		:where(.media__content:only-child) .media__heading {
 			grid-row: 2 / -1;
-			grid-column: 1 / 5;
+			grid-column: 1 / var(--media-rail);
 		}
 		/* The text is the rich-text helper's own element, which the scoped rule above never reaches. */
 		:where(.media__content:only-child) :global(.media__body) {
-			grid-column: 5 / -1;
+			grid-column: var(--media-rail) / -1;
 			grid-row: 1 / span 2;
 			margin-block-start: 0;
 		}

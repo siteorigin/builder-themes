@@ -65,5 +65,24 @@
 			"eyebrow": "The archive",
 			"heading": ""
 		}
+	},
+	"roomy-fields": {
+		"overrides": {
+			"field": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.md"
+					}
+				}
+			},
+			"submit": {
+				"base": {
+					"paddingInline": {
+						"token": "space.xl"
+					},
+					"minHeight": "56px"
+				}
+			}
+		}
 	}
 }

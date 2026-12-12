@@ -431,7 +431,7 @@
 			</div>
 		{/if}
 		<!-- The well: the promise, the notices and the form, one column beside the rail. -->
-		<div class="so-form__well">
+		<div class={['so-form__well', so_o?.body]}>
 			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced; empty, they take no room.
 			     Why the form cannot send yet comes before it, so it is said before anything is asked, and the form names it as
@@ -594,6 +594,7 @@
 		color: inherit;
 	}
 	.so-form__inner {
+		--signup-split: 3;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-md);
@@ -973,14 +974,14 @@
 
 	/*
 	 * The section grid every headed band shares, from a signup 56 rem wide: the site's columns and gutter, the kicker and
-	 * heading in the rail (a quarter of the columns) and the promise, the notice and the form from the next column line,
+	 * heading in the rail (a quarter of the columns by default) and the promise, the notice and the form from the next column line,
 	 * the seam the story lists, text, questions and schedules start on too. The first line of the column sits level with
 	 * the kicker under the rail's rule.
 	 */
 	@container so-signup (min-width: 56rem) {
 		.so-form__inner:where(:has(> .so-form__intro)) {
 			--signup-columns: max(2, var(--so-grid-columns));
-			--signup-rail: round(max(1, var(--signup-columns) / 4), 1);
+			--signup-rail: round(max(1, min(var(--signup-columns) - 1, var(--signup-columns) * var(--signup-split) / 12)), 1);
 			display: grid;
 			grid-template-columns: repeat(var(--signup-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);

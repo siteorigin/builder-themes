@@ -75,6 +75,7 @@
 		--featured-hover: var(--so-color-brand);
 	}
 	.featured-post {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.featured-post--tone-default) {

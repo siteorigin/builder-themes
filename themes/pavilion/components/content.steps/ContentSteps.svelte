@@ -114,6 +114,7 @@
 		--steps-rule: color-mix(in srgb, var(--so-color-text) 22%, transparent);
 	}
 	.steps {
+		align-content: center;
 		--steps-marker: 2.5rem;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);

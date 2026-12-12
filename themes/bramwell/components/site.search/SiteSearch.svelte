@@ -177,7 +177,7 @@
 >
 	<div class={['site-search__inner', intro && 'site-search__inner--rail', so_o?.container]}>
 		{#if intro}
-			<div class="site-search__intro">
+			<div class={['site-search__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['site-search__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 				{#if has(heading)}
@@ -192,7 +192,7 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['site-search__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class="site-search__body">
+		<div class={['site-search__body', so_o?.body]}>
 			<!-- Shown where the page's scripts never run, and gone once they start, so it never prints from a working page. -->
 			{#if !live}
 				<p class={['site-search__unavailable', 'so-state-off']} data-search-ignore lang={textLang('searchUnavailable')}>{text().searchUnavailable}</p>
@@ -279,6 +279,7 @@
 	/* Stacked, the copy then the search; from desktop up the copy stands in the start rail and the search hangs from
 	   one hairline beside it. */
 	.site-search__inner {
+		--search-split: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-lg);
@@ -502,17 +503,20 @@
 
 	@media (min-width: 1024px) {
 		.site-search__inner {
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			--search-columns: max(2, var(--so-grid-columns));
+			--search-rail: round(max(1, min(var(--search-columns) - 1, var(--search-columns) * var(--search-split) / 12)), 1);
+			grid-template-columns: repeat(var(--search-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 		:where(.site-search__inner--rail) > .site-search__intro {
-			grid-column: 1 / span 4;
+			grid-column: 1 / span var(--search-rail);
 		}
 		:where(.site-search__inner) > .site-search__body {
-			grid-column: 1 / span 8;
+			grid-column: 1 / span round(var(--search-columns) * 2 / 3, 1);
 		}
 		:where(.site-search__inner--rail) > .site-search__body {
-			grid-column: 5 / -1;
+			grid-column: calc(var(--search-rail) + 1) / -1;
+			max-width: none;
 		}
 	}
 	@media (max-width: 479.98px) {

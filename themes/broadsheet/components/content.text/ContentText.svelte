@@ -32,7 +32,7 @@
 >
 	{#if has(eyebrow) || has(heading)}
 		<div class="text__head">
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="text__eyebrow">{eyebrow}</p>{/if}
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['text__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 			{#if has(heading)}
 				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['text__heading', so_o?.heading]}>{heading}</svelte:element>
 			{/if}
@@ -47,6 +47,7 @@
 	 * content.pullquote sets its columns from the same three values, so a quote lines up with the article around it.
 	 */
 	.text {
+		align-content: center;
 		--text-measure: var(--so-container-reading);
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));

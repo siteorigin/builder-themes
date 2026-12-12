@@ -346,7 +346,7 @@
           "css": "--media-split",
           "kind": "number",
           "label": "Picture width",
-          "description": "How many of twelve columns the picture takes beside the copy, from a section about 900 px wide up. With the picture last, the heading keeps the start rail and the copy the columns between, at least a third of them.",
+          "description": "How many of twelve columns the picture takes beside the copy when the section has at least 40rem of room. On wider pages with the picture last, the heading sits in the start rail.",
           "min": 3,
           "max": 6,
           "step": 1,
@@ -354,7 +354,7 @@
           "presets": [
             {
               "value": 3,
-              "label": "A narrow picture"
+              "label": "Narrow picture"
             },
             {
               "value": 4,
@@ -362,11 +362,11 @@
             },
             {
               "value": 5,
-              "label": "A wider picture"
+              "label": "Wide picture"
             },
             {
               "value": 6,
-              "label": "Half the width, with the picture first"
+              "label": "Equal"
             }
           ]
         }

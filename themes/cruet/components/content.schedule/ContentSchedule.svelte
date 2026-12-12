@@ -148,6 +148,7 @@
 
 <style>
 	.schedule {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	/* The colours the parts read, set at no weight so each tone below can restate them. */
@@ -306,7 +307,7 @@
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: 1.35;
-		font-weight: 600;
+		font-weight: var(--so-text-button-weight);
 		font-variant-numeric: tabular-nums;
 		color: var(--schedule-label);
 	}

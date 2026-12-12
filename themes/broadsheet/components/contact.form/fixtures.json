@@ -575,5 +575,42 @@
 			"eyebrow": "Letters",
 			"heading": ""
 		}
+	},
+	"roomy-fields": {
+		"overrides": {
+			"field": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.md"
+					}
+				}
+			},
+			"submit": {
+				"base": {
+					"paddingInline": {
+						"token": "space.xl"
+					},
+					"minHeight": "56px"
+				}
+			}
+		}
+	},
+	"narrow-intro": {
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 4
+				}
+			}
+		}
+	},
+	"wide-intro": {
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 7
+				}
+			}
+		}
 	}
 }

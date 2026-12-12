@@ -18,6 +18,9 @@
 		so_stagger = undefined,
 		class: className = ''
 	} = $props();
+
+	// The canvas also supplies a class for picking an unstyled part.
+	const styled = (classes) => typeof classes === 'string' && classes.split(/\s+/).some((c) => c && !c.startsWith('so-part--'));
 </script>
 
 <section
@@ -36,7 +39,7 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
-	<div class={['section__container', so_o?.container && 'section__container--styled', so_o?.container]}>
+	<div class={['section__container', styled(so_o?.container) && 'section__container--styled', so_o?.container]}>
 		{@render slot_content?.()}
 	</div>
 </section>

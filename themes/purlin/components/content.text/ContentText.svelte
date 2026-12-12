@@ -54,7 +54,7 @@
 	:where(.text--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.text--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
 
-	.text { padding-block: var(--so-space-section); }
+	.text { align-content: center; padding-block: var(--so-space-section); }
 	.text__inner {
 		--text-split: 4;
 		display: grid;
@@ -84,18 +84,20 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-wrap: balance;
 	}
+	:where(.text:not(.text--layout-record) .text__content) > :global(.text__body) { max-width: var(--so-container-reading); }
 	.text__content { min-width: 0; max-width: var(--so-container-reading); }
 	@media (min-width: 1024px) {
 		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__inner {
-			--text-columns: 12;
+			--text-columns: max(2, var(--so-grid-columns));
+			--text-span: round(max(1, min(var(--text-columns) - 1, var(--text-columns) * var(--text-split) / 12)), 1);
 			grid-template-columns: repeat(var(--text-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__intro { grid-column: 1 / span var(--text-split); }
-		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__content { grid-column: calc(var(--text-split) + 1) / -1; max-width: var(--so-container-reading); }
+		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__intro { grid-column: 1 / span var(--text-span); }
+		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__content { grid-column: calc(var(--text-span) + 1) / -1; max-width: none; }
 		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__intro:where(:only-child) { grid-column: 1 / -1; }
-		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__content:where(:only-child) { grid-column: 1 / span 9; }
+		:where(.text:not(.text--layout-stacked, .text--layout-record)) .text__content:where(:only-child) { grid-column: 1 / span min(9, var(--text-columns)); }
 	}
 
 	/*

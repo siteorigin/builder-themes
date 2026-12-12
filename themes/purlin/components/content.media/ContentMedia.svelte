@@ -91,7 +91,7 @@
 	:where(.media--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.media--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); --media-rule: color-mix(in srgb, currentColor 24%, transparent); --media-quiet: color-mix(in srgb, currentColor 80%, transparent); }
 
-	.media { padding-block: var(--so-space-section); }
+	.media { align-content: center; padding-block: var(--so-space-section); }
 	.media__inner {
 		display: grid;
 		gap: var(--so-space-xl);

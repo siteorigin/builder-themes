@@ -55,6 +55,15 @@ describe('the check', () => {
     expect(places.find((p) => p.part === 'table')).toMatchObject({ classes: ['demo__table'], helper: true });
   });
 
+  it('offers both vertical handles on section roots, leaving blocks and inner parts free to choose', () => {
+    const section = markup.replace("['demo', so_o?.root]", "['demo', 'so-section', so_o?.root]");
+    const check = (source: string, styleControls: string[]) => styleControlProblems(subject('demo', source, { root: { styleControls }, container: {} }));
+    expect(check(section, ['paddingBlock'])).toEqual(['The section’s root is missing minHeight.']);
+    expect(check(section, ['minHeight'])).toEqual(['The section’s root is missing paddingBlock.']);
+    expect(check(section, ['paddingBlock', 'minHeight'])).toEqual([]);
+    expect(check(markup, [])).toEqual([]);
+  });
+
   it('wants a gap on flex or grid, never on the site grid’s gutter or hairlines, and only a column gap over subgrid items', () => {
     const css = (rules: string) => `${markup}\n<style>${rules}</style>`;
     const parts = { root: {}, container: { styleControls: ['gap'] }, grid: { styleControls: ['gap'] } };
@@ -119,6 +128,14 @@ describe('the check', () => {
     expect(styleControlProblems(subject('demo', css('@media (min-width: 1024px) { .demo__inner { --demo-split: 5; } } .demo__copy { order: var(--demo-split); }'), parts))).toEqual([
       'container declares copyShare, and .demo__inner does not set --demo-split to its default.'
     ]);
+    // The handle and the Inspector share a single starting value, including when a variant is selected.
+    for (const rule of [
+      '.demo__inner:where(.demo--compact *) { --demo-split: 3; }',
+      '@media (min-width: 1024px) { .demo__inner { --demo-split: 7; } }'
+    ])
+      expect(styleControlProblems(subject('demo', css(`.demo__inner { --demo-split: 5; } ${rule} .demo__copy { order: var(--demo-split); }`), parts))).toEqual([
+        'container declares copyShare with the default 5, but a second rule changes --demo-split. Set the other value on the placement.'
+      ]);
     // A default CSS can use as a number, never one JavaScript alone reads as one.
     expect(styleControlProblems(subject('demo', css('.demo__inner { --demo-split: 0x5; } .demo__copy { order: var(--demo-split); }'), parts))).toEqual([
       'container declares copyShare with the default 5, and .demo__inner sets --demo-split to 0x5.'
@@ -186,6 +203,11 @@ describe('the check', () => {
     expect(styleControlProblems(subject('demo', css.replace('display: grid', 'display: block'), parts, split(['content', 'figure'], 'container', 'space')))).toEqual([
       'The split "Copy and picture" shares out the space, and container is never laid out as flex or grid.'
     ]);
+    const tracks = css.replace('display: grid;', 'display: grid; grid-template-columns: repeat(12, 1fr); --span: round(var(--demo-split), 1);');
+    expect(styleControlProblems(subject('demo', tracks, parts, split(['content', 'figure'], 'container', 'space')))).toEqual([
+      'The split "Copy and picture" rounds copyShare to grid columns: use tracks sizing.'
+    ]);
+    expect(styleControlProblems(subject('demo', tracks, parts, split(['content', 'figure'])))).toEqual([]);
     // The split owns the gap across it.
     for (const gap of ['gap', 'columnGap'])
       expect(styleControlProblems(subject('demo', css, { ...parts, container: { ...parts.container, styleControls: [gap] } }, split(['content', 'figure']))), gap).toEqual([

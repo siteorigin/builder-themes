@@ -83,7 +83,7 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['page-list__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class="page-list__body">
+		<div class={['page-list__body', so_o?.body]}>
 			{#if filtering}
 				<div class="page-list__filter so-filter" role="group" aria-label={text().filterLabel} {@attach remember}>
 					<button type="button" class="so-filter__pill" aria-pressed={active === null} disabled={!ready} onclick={() => (chosen = null)}>{text().filterAll}</button>
@@ -124,6 +124,7 @@
 	 * reads: the rule, the muted text and the arrow.
 	 */
 	.page-list {
+		align-content: center;
 		container: pages / inline-size;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -149,6 +150,7 @@
 	}
 
 	.page-list__inner {
+		--pages-split: 3;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-lg);
@@ -308,7 +310,7 @@
 	@container pages (min-width: 56rem) {
 		.page-list__inner:where(.page-list--headed.page-list--layout-default .page-list__inner) {
 			--pages-columns: max(2, var(--so-grid-columns));
-			--pages-rail: round(max(1, var(--pages-columns) / 4), 1);
+			--pages-rail: round(max(1, min(var(--pages-columns) - 1, var(--pages-columns) * var(--pages-split) / 12)), 1);
 			grid-template-columns: repeat(var(--pages-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;

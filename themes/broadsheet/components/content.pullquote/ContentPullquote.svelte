@@ -41,6 +41,7 @@
 <style>
 	/* The article's measure, as Text section sets it, so the quote lines up with the text around it. */
 	.pullquote {
+		align-content: center;
 		--pullquote-measure: var(--so-container-reading);
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));

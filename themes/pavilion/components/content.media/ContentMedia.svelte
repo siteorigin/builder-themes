@@ -103,6 +103,7 @@
 
 <style>
 	.media {
+		align-content: center;
 		--media-rule: var(--so-color-border);
 		--media-frame: var(--so-color-surface);
 		--media-label: var(--so-surface-ink, var(--so-color-brand));

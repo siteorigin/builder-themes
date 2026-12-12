@@ -455,7 +455,7 @@
 	<div class={['so-form__inner', so_o?.container]}>
 		<!-- The introduction is one block, so on a wide screen the notice and the form beside it start at its top however
 		     long the heading runs. -->
-		{#if has(eyebrow) || has(heading) || has(lead)}<div class="so-form__intro">
+		{#if has(eyebrow) || has(heading) || has(lead)}<div class={['so-form__intro', so_o?.intro]}>
 		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 		<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
 		{#if has(heading)}
@@ -615,6 +615,7 @@
 	}
 
 	.so-form__inner {
+		--form-split: 5;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
@@ -864,7 +865,7 @@
 	/* Desktop: the heading and its sentence in a start rail, the form beside them. */
 	@media (min-width: 1024px) {
 		.so-form__inner {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--form-split) / 12) minmax(0, 1fr);
 			grid-template-rows: auto auto 1fr;
 			column-gap: var(--so-grid-gutter);
 		}
@@ -873,6 +874,7 @@
 			grid-row: 1 / -1;
 		}
 		.so-form__form {
+			max-width: none;
 			grid-column: 2;
 			grid-row: 1 / 3;
 			margin-block-start: 0;

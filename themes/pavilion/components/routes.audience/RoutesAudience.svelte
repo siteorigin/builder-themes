@@ -101,6 +101,7 @@
 <style>
 	/* The band: its own ground, from the core tokens. */
 	.routes {
+		align-content: center;
 		/* The panel's lines and cells: opaque on every tone, since the lines are the gaps between the cells. */
 		--routes-cell: var(--so-color-surface);
 		--routes-rule: var(--so-color-border);

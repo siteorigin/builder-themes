@@ -246,6 +246,7 @@
 	@media (min-width: 768px) {
 		.contact__inner {
 			display: grid;
+			--contact-line: calc(round(var(--so-grid-columns) * 5 / 12, 1) + 1);
 			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-3xl);
@@ -253,7 +254,8 @@
 		.contact__content {
 			grid-column: 1 / -1;
 			display: grid;
-			grid-template-columns: subgrid;
+			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
 			align-items: start;
 			row-gap: var(--so-space-xl);
 		}
@@ -261,7 +263,8 @@
 		.contact__intro {
 			grid-column: 1 / -1;
 			display: grid;
-			grid-template-columns: subgrid;
+			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-sm);
 		}
 		.contact__eyebrow,
@@ -269,10 +272,10 @@
 			grid-column: 1 / -1;
 		}
 		.contact__lead {
-			grid-column: 6 / -1;
+			grid-column: var(--contact-line) / -1;
 		}
 		:where(.contact__content) > :global(.so-btn) {
-			grid-column: 6 / -1;
+			grid-column: var(--contact-line) / -1;
 			justify-self: start;
 		}
 		.contact__list {

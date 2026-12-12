@@ -154,5 +154,23 @@
 				{ "id": "field-3", "label": "الرسالة", "name": "message", "type": "textarea", "required": true, "placeholder": "" }
 			]
 		}
+	},
+	"narrow-intro": {
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 4
+				}
+			}
+		}
+	},
+	"wide-intro": {
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 7
+				}
+			}
+		}
 	}
 }

@@ -142,6 +142,7 @@
 	/* The section is the page's own ground; its tone paints the panel inside it (the Container part), as the closing
 	   appointment panel's does, so the opening sits a short step under the header rather than as a band across it. */
 	.intro {
+		align-content: center;
 		--intro-panel: transparent;
 		--intro-pad: var(--so-space-lg) var(--so-space-md);
 		--intro-pad-end: var(--so-space-lg);

@@ -109,6 +109,7 @@
 <style>
 	/* Each tone paints its ground from the core tokens; the default is the page itself, so the strip is only ruled. */
 	.topics {
+		align-content: center;
 		container-type: inline-size;
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);

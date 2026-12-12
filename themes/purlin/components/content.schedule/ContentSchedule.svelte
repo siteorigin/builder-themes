@@ -103,7 +103,7 @@
 	:where(.schedule--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.schedule--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); --schedule-rule: color-mix(in srgb, currentColor 24%, transparent); --schedule-quiet: color-mix(in srgb, currentColor 80%, transparent); }
 
-	.schedule { padding-block: var(--so-space-section); }
+	.schedule { align-content: center; padding-block: var(--so-space-section); }
 	.schedule__inner {
 		display: grid;
 		gap: var(--so-space-xl);

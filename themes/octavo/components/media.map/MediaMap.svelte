@@ -36,17 +36,19 @@
 	class={['map-section', 'so-section', `map-section--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['map-section__inner', !hasIntro && 'map-section__inner--bare', so_o?.container]}>
+	<div class={['map-section__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['map-section__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="map-section__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['map-section__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['map-section__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['map-section__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
+		<div class={['map-section__main', so_o?.media]}>
+			<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
+		</div>
 	</div>
 </section>
 
@@ -56,6 +58,7 @@
 	}
 	/* The section is the container its rail answers to, measured inside the page's gutters, as every headed band's is. */
 	.map-section {
+		align-content: center;
 		container-type: inline-size;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
@@ -74,7 +77,14 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	.map-section__main {
+		min-width: 0;
+	}
+	.map-section__main:where(:empty) {
+		display: none;
+	}
 	.map-section__inner {
+		--map-section-split: 3;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-lg);
@@ -169,25 +179,27 @@
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	/*
-	 * The magazine layout: the introduction in the rail every headed band shares (a quarter of the columns), the frame
+	 * The magazine layout: the introduction in the rail every headed band shares (a quarter of the columns by default), the frame
 	 * from the next column line, the seam every band's content starts on.
 	 */
 	@container (min-width: 56rem) {
 		.map-section__inner {
-			--media-columns: max(2, var(--so-grid-columns));
-			--media-rail: round(max(1, var(--media-columns) / 4), 1);
-			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
+			--map-section-columns: max(2, var(--so-grid-columns));
+			--map-section-rail: round(max(1, min(var(--map-section-columns) - 1, var(--map-section-columns) * var(--map-section-split) / 12)), 1);
+			grid-template-columns: repeat(var(--map-section-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 		.map-section__intro {
-			grid-column: 1 / span var(--media-rail);
+			grid-column: 1 / span var(--map-section-rail);
+			min-width: 0;
+			max-width: none;
 			align-self: start;
 		}
-		:where(.map-section__inner) > :global(.map-section__map) {
-			grid-column: calc(var(--media-rail) + 1) / -1;
+		.map-section__main {
+			grid-column: calc(var(--map-section-rail) + 1) / -1;
 		}
-		:where(.map-section__inner--bare) > :global(.map-section__map) {
-			grid-column: 1 / span 9;
+		.map-section__main:where(:only-child) {
+			grid-column: 1 / span round(var(--map-section-columns) * 3 / 4, 1);
 		}
 	}
 </style>

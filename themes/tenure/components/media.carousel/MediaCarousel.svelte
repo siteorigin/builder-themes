@@ -73,6 +73,7 @@
 		--carousel-show: 1.15;
 	}
 	.carousel {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.carousel--tone-default) {

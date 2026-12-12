@@ -56,6 +56,7 @@
 <style>
 	/* The tone paints the band's ground; the hairlines are the text colour at a low strength, so they suit every ground. */
 	.facts {
+		align-content: center;
 		--facts-ground: var(--so-color-background);
 		--facts-ink: var(--so-color-text);
 		--facts-muted: var(--so-color-muted);

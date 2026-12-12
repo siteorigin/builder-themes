@@ -99,6 +99,7 @@
 
 	/* The panel part: a flat white box in a hairline, copy then actions, a column until desktop. */
 	.cta__panel {
+		--cta-split: 8;
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
@@ -257,20 +258,25 @@
 		}
 	}
 
-	/* From desktop the Beside layout puts the copy in the first seven columns of the site's grid and hangs the actions
-	   from a hairline in the last five, resting on the copy's last line. */
+	/* From desktop the Beside layout hangs the actions from a hairline beside the copy, level with its last line.
+	   The copy starts with eight of twelve columns, its last one clear. */
 	@media (min-width: 1024px) {
 		:where(.cta--layout-default) .cta__panel {
 			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			--cta-columns: max(2, var(--so-grid-columns));
+			--cta-span: round(max(1, min(var(--cta-columns) - 1, var(--cta-columns) * var(--cta-split) / 12)), 1);
+			grid-template-columns: repeat(var(--cta-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: end;
 		}
 		:where(.cta--layout-default) .cta__copy {
-			grid-column: 1 / span 7;
+			grid-column: 1 / span var(--cta-span);
+			/* Leave the last track clear inside the wider rail, keeping the divider on the gutter. */
+			--cta-inset: clamp(0, var(--cta-span) - 3, 1);
+			padding-inline-end: calc((100% + var(--so-grid-gutter)) * var(--cta-inset) / var(--cta-span));
 		}
 		:where(.cta--layout-default) .cta__actions {
-			grid-column: 9 / -1;
+			grid-column: calc(var(--cta-span) + 1) / -1;
 			padding-inline-start: var(--so-space-lg);
 			border-inline-start: 1px solid var(--so-color-border);
 		}
@@ -279,16 +285,17 @@
 		}
 		/* With no copy beside it, the actions keep the first columns. */
 		:where(.cta--layout-default) .cta__actions:where(:first-child) {
-			grid-column: 1 / span 7;
+			grid-column: 1 / span round(var(--cta-columns) * 7 / 12, 1);
 			padding-inline-start: 0;
 			border-inline-start: 0;
 		}
 		:where(.cta--layout-default) .cta__copy:where(:only-child) {
-			grid-column: 1 / span 9;
+			grid-column: 1 / span round(var(--cta-columns) * 9 / 12, 1);
+			padding-inline-end: 0;
 		}
 		/* A note with no button beside it is a line of the copy, not an action: no hairline, on the copy's edge. */
 		:where(.cta--layout-default) .cta__actions:where(:not(:has(:global(.cta__action), :global(.cta__link)))) {
-			grid-column: 1 / span 7;
+			grid-column: 1 / span round(var(--cta-columns) * 7 / 12, 1);
 			padding-inline-start: 0;
 			border-inline-start: 0;
 		}

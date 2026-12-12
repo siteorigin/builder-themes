@@ -92,6 +92,7 @@
 		--sx-panel: color-mix(in srgb, var(--so-color-on-inverse) 7%, transparent);
 	}
 	.featured-post {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 
@@ -145,7 +146,7 @@
 		gap: var(--so-space-sm);
 		align-content: start;
 		min-width: 0;
-		max-width: 36rem;
+		grid-template-columns: minmax(0, 36rem);
 	}
 	.featured-post__category {
 		color: var(--so-surface-ink, var(--so-color-brand));

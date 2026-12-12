@@ -51,11 +51,11 @@
 	class={['bento', 'so-section', `bento--tone-${variant_tone}`, `bento--layout-${variant_layout}`, so_editing && 'bento--editing', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="bento__eyebrow">{eyebrow}</p>{/if}
+	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['bento__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 	{#if has(heading)}
 		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['bento__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
-	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="bento__lead">{lead}</p>{/if}
+	{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['bento__lead', so_o?.lead]}>{lead}</p>{/if}
 	<ul class={['bento__grid', so_o?.grid]}>
 		{#if so_editing || has(featured?.title) || has(featured?.description) || has(featured?.linkLabel) || has(featured?.image)}
 		<li class={['bento__featured', so_o?.featured]}>
@@ -84,6 +84,7 @@
 
 <style>
 	.bento {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);

@@ -36,14 +36,14 @@
 	<div class={['embed-section__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['embed-section__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="embed-section__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['embed-section__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['embed-section__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['embed-section__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class="embed-section__main">
+		<div class={['embed-section__main', so_o?.media]}>
 			<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={['embed-section__frame', so_o?.frame]} />
 		</div>
 	</div>
@@ -70,6 +70,7 @@
 		align-content: center;
 	}
 	.embed-section__inner {
+		--embed-section-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -147,7 +148,7 @@
 	@media (min-width: 1024px) {
 		.embed-section__inner {
 			display: grid;
-			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * 4 / 12)) minmax(0, 1fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--embed-section-split) / 12)) minmax(0, 1fr);
 			align-items: start;
 			column-gap: var(--so-space-2xl);
 		}

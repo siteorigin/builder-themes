@@ -305,8 +305,7 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap",
-				"align",
-				"columnSpan"
+				"align"
 			],
 			"variables": {
 				"headingShare": {
@@ -439,9 +438,7 @@
 			"label": "Picture",
 			"styleControls": [
 				"width",
-				"maxWidth",
-				"aspectRatio",
-				"columnSpan"
+				"maxWidth"
 			]
 		},
 		"frame": {

@@ -31,6 +31,11 @@ afterAll(() => {
 const tokensCss = (state: ReturnType<typeof createStarterState>) => generateProject(state).get(`${STYLES_DIR}/tokens.css`);
 
 describe('a component on another theme’s site', () => {
+  it.each(THEMES.map((theme) => theme.id))('%s: every component’s fixtures can be captured alongside its default and variants', (id) => {
+    const pack = packs.get(id)!;
+    for (const component of pack.components) componentProject(root, pack, id, component.componentId!);
+  });
+
   it('places the source theme’s component, fixtures and pictures on the site theme’s tokens', () => {
     const source = packs.get('foundation-alt')!;
     const { state, cases } = componentProject(root, source, 'foundation', 'hero.split');
@@ -45,6 +50,18 @@ describe('a component on another theme’s site', () => {
     expect(tokensCss(state)).toBe(tokensCss(createStarterState('blank', 'Studio', false, 'foundation')));
     expect(tokensCss(state)).not.toBe(tokensCss(createStarterState('blank', 'Studio', false, 'foundation-alt')));
     expect(cases.map((c) => c.name)).toContain('default');
+  });
+
+  it('includes a dragged split in its own capture and keeps it out of the default', async () => {
+    const project = componentProject(root, packs.get('foundation')!, 'foundation', 'hero.split');
+    const wide = project.cases.findIndex((c) => c.name === 'photo-media-start-wide-image');
+    const rendered = await renderCases(project);
+    try {
+      expect(rendered.html(wide)).toMatch(/--hero-split:\s*4\b/);
+      expect(rendered.html(0)).not.toMatch(/--hero-split:\s*4\b/);
+    } finally {
+      rendered.dispose();
+    }
   });
 
   it('captures a theme’s own component as before when no other site is named', () => {

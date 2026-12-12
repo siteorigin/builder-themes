@@ -1,7 +1,7 @@
 {
 	"address": {
 		"props": {
-			"provider": "openstreetmap",
+			"provider": "google",
 			"address": "10 Market Place, Oxford",
 			"title": "Our office",
 			"caption": "Ten minutes’ walk from the station; the entrance is on Market Place."
@@ -28,7 +28,8 @@
 		"props": {
 			"address": "東京都千代田区丸の内1-1",
 			"title": "オフィスの所在地",
-			"caption": "駅から徒歩5分、入口は北側です。"
+			"caption": "駅から徒歩5分、入口は北側です。",
+			"provider": "google"
 		}
 	},
 	"rtl": {
@@ -36,7 +37,8 @@
 		"props": {
 			"address": "10 Market Place, Oxford",
 			"title": "مكتبنا",
-			"caption": "على بعد عشر دقائق سيراً من المحطة."
+			"caption": "على بعد عشر دقائق سيراً من المحطة.",
+			"provider": "google"
 		}
 	},
 	"empty": {

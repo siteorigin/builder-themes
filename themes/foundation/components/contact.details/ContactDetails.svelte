@@ -90,6 +90,7 @@
 	}
 
 	.contact__inner {
+		--contact-split: 6;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xl);
@@ -99,6 +100,7 @@
 	}
 
 	.contact__content {
+		min-width: 0;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
@@ -147,6 +149,7 @@
 	}
 
 	.contact__list {
+		min-width: 0;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-md);
@@ -192,7 +195,7 @@
 		width: 100%;
 		margin-block: calc(var(--so-space-lg) * -1) calc(var(--so-space-2xs) * -1);
 		padding-block: var(--so-space-lg) var(--so-space-2xs);
-		font-weight: 550;
+		font-weight: var(--so-text-button-weight);
 		color: var(--so-color-text);
 	}
 
@@ -201,10 +204,10 @@
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
-	/* From desktop the heading and its action take one half, the methods the other. */
+	/* From desktop the introduction and the methods share the row, equally to start. */
 	@media (min-width: 1024px) {
-		.contact__inner {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+		.contact__inner:where(:has(> .contact__content + .contact__list)) {
+			grid-template-columns: calc((100% - var(--so-space-3xl)) * var(--contact-split) / 12) minmax(0, 1fr);
 			gap: var(--so-space-3xl);
 		}
 		.contact__lead {

@@ -104,6 +104,7 @@
 		--product-grid-soft: var(--so-color-muted);
 	}
 	.product-grid {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.product-grid--tone-default) {

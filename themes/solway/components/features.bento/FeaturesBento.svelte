@@ -201,7 +201,7 @@
 		border-radius: var(--so-radius-lg);
 	}
 	:where(.bento__featured) :global(.bento__featured-image) {
-		flex: 1 1 auto;
+		flex: none;
 		width: 100%;
 		min-height: 0;
 		aspect-ratio: 3 / 2;

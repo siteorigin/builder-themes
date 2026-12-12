@@ -72,6 +72,7 @@
 
 <style>
 	.faq {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	/* The colours the parts read, set at no weight so each tone below can restate them. */
@@ -215,20 +216,24 @@
 	 */
 	.faq__inner {
 		--faq-split: 4;
-		--faq-gutter: var(--so-grid-gutter, var(--so-space-lg));
 	}
 	@media (min-width: 768px) {
 		.faq__inner {
-			display: flex;
-			column-gap: var(--faq-gutter);
+			--faq-columns: max(2, var(--so-grid-columns));
+			--faq-span: round(max(1, min(var(--faq-columns) - 1, var(--faq-columns) * var(--faq-split) / 12)), 1);
+			grid-template-columns: repeat(var(--faq-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
 		}
 		:where(.faq__inner > .faq__intro) {
-			flex: 0 0 calc((100% - 11 * var(--faq-gutter)) * var(--faq-split) / 12 + (var(--faq-split) - 1) * var(--faq-gutter));
+			grid-column: 1 / span var(--faq-span);
 			min-width: 0;
 		}
 		:where(.faq__inner > .faq__list) {
-			flex: 1 1 0;
+			grid-column: calc(var(--faq-span) + 1) / -1;
 			min-width: 0;
+		}
+		.faq__list:where(:only-child) {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

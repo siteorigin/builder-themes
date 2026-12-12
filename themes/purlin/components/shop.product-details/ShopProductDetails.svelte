@@ -105,6 +105,7 @@
 	}
 
 	.product-details {
+		align-content: center;
 		--so-shop-gallery-ratio: 4 / 3;
 		padding-block: var(--so-space-section);
 	}

@@ -98,6 +98,7 @@
 		--contact-field: var(--so-color-surface);
 	}
 	.contact {
+		align-content: center;
 		container-type: inline-size;
 		padding-block: var(--so-space-section);
 	}
@@ -107,6 +108,7 @@
 		--contact-field: color-mix(in srgb, currentColor 8%, transparent);
 	}
 	.contact__inner {
+		--contact-split: 5;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
@@ -253,13 +255,19 @@
 	@media (forced-colors: active) { :where(.contact--layout-desk) { border: 1px solid CanvasText; } }
 
 	@container (min-width: 60rem) {
-		.contact__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); align-items: start; }
-		.contact__content { grid-column: 1 / span 5; }
-		.contact__list { grid-column: 6 / -1; }
+		.contact__inner {
+			--contact-columns: max(2, var(--so-grid-columns));
+			--contact-line: calc(round(max(1, min(var(--contact-columns) - 1, var(--contact-columns) * var(--contact-split) / 12)), 1) + 1);
+			grid-template-columns: repeat(var(--contact-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		.contact__content { grid-column: 1 / var(--contact-line); }
+		.contact__list { grid-column: var(--contact-line) / -1; }
+		.contact__list:where(:only-child) { grid-column: 1 / span round(var(--contact-columns) * 2 / 3, 1); }
 		:where(.contact--layout-desk) .contact__inner { grid-template-columns: minmax(0, 1fr); }
 		:where(.contact--layout-desk) .contact__content, :where(.contact--layout-desk) .contact__list { grid-column: 1 / -1; }
 		.contact__content:where(:only-child) { grid-column: 1 / -1; }
-		.contact__list:where(:only-child) { grid-column: 1 / span 8; }
 	}
 	@media (forced-colors: active) { .contact__eyebrow::before { background: Highlight; } }
 </style>

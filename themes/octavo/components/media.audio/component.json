@@ -165,14 +165,47 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"introShare": {
+					"css": "--audio-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many twelfths of the available width the introduction takes beside the recording.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 3,
+							"label": "One quarter"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"maxWidth",
 				"gap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"heading": {
@@ -202,14 +235,71 @@
 				"gap"
 			]
 		},
+		"title": {
+			"nodeId": "title",
+			"label": "Title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"artist": {
+			"nodeId": "artist",
+			"label": "Artist",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"player": {
 			"nodeId": "player",
 			"label": "Player",
 			"styleControls": [
 				"maxWidth"
 			]
+		},
+		"transcriptLabel": {
+			"nodeId": "transcriptLabel",
+			"label": "Transcript label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"transcript": {
+			"nodeId": "transcript",
+			"label": "Transcript",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"download": {
+			"nodeId": "download",
+			"label": "Download link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
+	"fullListingOnly": true,
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and recording",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"card"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -227,6 +317,5 @@
 				}
 			}
 		}
-	},
-	"fullListingOnly": true
+	}
 }

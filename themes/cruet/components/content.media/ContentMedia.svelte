@@ -135,6 +135,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.media {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	/* The Container's split: how many of twelve columns the picture takes beside the copy, on the site grid from desktop up. */

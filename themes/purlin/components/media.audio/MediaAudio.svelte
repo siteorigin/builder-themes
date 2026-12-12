@@ -48,7 +48,7 @@
 	<div class={['audio__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['audio__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="audio__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['audio__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['audio__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
@@ -59,8 +59,8 @@
 			<figure class={['audio__recording', so_o?.card]}>
 				{#if has(title) || has(artist)}
 					<figcaption class="audio__caption">
-						{#if has(title)}<p data-so-text={so_text?.('title')} class="audio__title">{title}</p>{/if}
-						{#if has(artist)}<p data-so-text={so_text?.('artist')} class="audio__artist">{artist}</p>{/if}
+						{#if has(title)}<p data-so-text={so_text?.('title')} class={['audio__title', so_o?.title]}>{title}</p>{/if}
+						{#if has(artist)}<p data-so-text={so_text?.('artist')} class={['audio__artist', so_o?.artist]}>{artist}</p>{/if}
 					</figcaption>
 				{/if}
 				{#if src}
@@ -68,12 +68,12 @@
 				{/if}
 				{#if has(transcript)}
 					<details class="audio__transcript">
-						<summary data-so-text={so_text?.('transcriptLabel')} class="audio__summary">{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
-						<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class="audio__transcript-text" />
+						<summary data-so-text={so_text?.('transcriptLabel')} class={['audio__summary', so_o?.transcriptLabel]}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
+						<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio__transcript-text', so_o?.transcript]} />
 					</details>
 				{/if}
 				{#if download}
-					<SoLink link={download} class="audio__download"><span data-so-text={so_text?.('downloadLabel')}>{has(downloadLabel) ? downloadLabel : 'Download'}</span></SoLink>
+					<SoLink link={download} class={['audio__download', so_o?.download]}><span data-so-text={so_text?.('downloadLabel')}>{has(downloadLabel) ? downloadLabel : 'Download'}</span></SoLink>
 				{/if}
 			</figure>
 		{/if}
@@ -94,6 +94,7 @@
 		--audio-field: var(--so-color-surface);
 	}
 	.audio {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.audio--tone-inverse) {
@@ -102,6 +103,7 @@
 		--audio-field: color-mix(in srgb, currentColor 8%, transparent);
 	}
 	.audio__inner {
+		--audio-split: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
@@ -160,11 +162,17 @@
 	:where(.audio__recording) :global(.audio__download) { display: inline-flex; align-items: center; min-height: 2.75rem; justify-self: start; font-weight: var(--so-text-h3-weight); text-decoration: underline; text-underline-offset: 0.25em; text-decoration-thickness: 1.5px; }
 	@media (hover: hover) { .audio__summary:where(:hover) { text-decoration: underline; text-underline-offset: 4px; } }
 	@media (min-width: 1024px) {
-		.audio__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); align-items: start; }
-		.audio__intro { grid-column: 1 / span 4; }
-		.audio__recording { grid-column: 5 / -1; max-width: none; }
+		.audio__inner {
+			--audio-columns: max(2, var(--so-grid-columns));
+			--audio-rail: round(max(1, min(var(--audio-columns) - 1, var(--audio-columns) * var(--audio-split) / 12)), 1);
+			grid-template-columns: repeat(var(--audio-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		.audio__intro { grid-column: 1 / span var(--audio-rail); max-width: none; }
+		.audio__recording { grid-column: calc(var(--audio-rail) + 1) / -1; max-width: none; }
 		.audio__intro:where(:only-child) { grid-column: 1 / -1; }
-		.audio__recording:where(:only-child) { grid-column: 1 / span 8; }
+		.audio__recording:where(:only-child) { grid-column: 1 / span round(var(--audio-columns) * 2 / 3, 1); }
 	}
 	@media (forced-colors: active) { .audio__eyebrow::before { background: Highlight; } }
 </style>

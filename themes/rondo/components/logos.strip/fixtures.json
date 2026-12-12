@@ -309,5 +309,23 @@
       "layout": "ticker",
       "tone": "inverse"
     }
+  },
+  "narrow-heading": {
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 2
+        }
+      }
+    }
+  },
+  "wide-heading": {
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 5
+        }
+      }
+    }
   }
 }

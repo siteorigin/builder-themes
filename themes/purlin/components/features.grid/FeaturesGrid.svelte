@@ -86,7 +86,7 @@
 	:where(.features--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.features--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); --features-rule: color-mix(in srgb, currentColor 24%, transparent); --features-quiet: color-mix(in srgb, currentColor 80%, transparent); }
 
-	.features { padding-block: var(--so-space-section); }
+	.features { align-content: center; padding-block: var(--so-space-section); }
 	.features__inner {
 		display: grid;
 		row-gap: var(--so-space-xl);
@@ -187,10 +187,10 @@
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		:where(.features--layout-sticky-split) .features__intro { grid-row: 1; grid-column: 1 / var(--features-line); position: sticky; inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg)); }
+		:where(.features--layout-sticky-split) .features__intro { grid-row: 1; grid-column: 1 / var(--features-line); max-width: none; position: sticky; inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg)); }
 		:where(.features--layout-sticky-split) .features__grid { grid-row: 1; grid-column: var(--features-line) / -1; grid-template-columns: minmax(0, 1fr); }
 		/* With the introduction cleared there is no rail to keep: the rows start at the start edge, at a reading width. */
-		:where(.features--layout-sticky-split .features__inner:not(:has(> .features__intro))) > .features__grid { grid-column: 1 / span 8; }
+		:where(.features--layout-sticky-split .features__inner:not(:has(> .features__intro))) > .features__grid { grid-column: 1 / span round(var(--features-columns) * 8 / 12, 1); }
 		:where(.features--layout-sticky-split) .features__card {
 			padding-block: var(--so-space-md) var(--so-space-lg);
 			display: grid;

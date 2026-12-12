@@ -187,5 +187,24 @@
 			"lead": "Every Friday morning, a letter from a small garden on a windy hill: what the week’s weather did, what I planted and what I lost, and what to do this weekend.",
 			"align": "center"
 		}
+	},
+	"roomy-fields": {
+		"overrides": {
+			"field": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.md"
+					}
+				}
+			},
+			"submit": {
+				"base": {
+					"paddingInline": {
+						"token": "space.xl"
+					},
+					"minHeight": "56px"
+				}
+			}
+		}
 	}
 }

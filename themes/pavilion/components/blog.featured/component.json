@@ -373,7 +373,7 @@
 					"css": "--featured-split",
 					"kind": "number",
 					"label": "Picture width",
-					"description": "How many of twelve columns the picture takes beside the text in the image-left layout, from tablet up; the text takes the rest.",
+					"description": "How many of twelve columns the picture takes beside the text in Image left and Compact from tablet up. The text takes the rest.",
 					"min": 4,
 					"max": 8,
 					"step": 1,

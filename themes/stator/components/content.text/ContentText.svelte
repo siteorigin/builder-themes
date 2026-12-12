@@ -62,6 +62,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.text {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.text__inner {

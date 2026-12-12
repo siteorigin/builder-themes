@@ -26,5 +26,25 @@
 			"title": "Reading list for Issue 14",
 			"caption": "The books and reports behind this issue’s essays, kept in a shared document and added to as readers write in."
 		}
+	},
+	"narrow-frame": {
+		"props": {
+			"url": "https://example.com/embed",
+			"title": "Reading list for Issue 14"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"maxWidth": "26rem"
+				}
+			},
+			"root": {
+				"base": {
+					"rowGap": {
+						"token": "space.md"
+					}
+				}
+			}
+		}
 	}
 }

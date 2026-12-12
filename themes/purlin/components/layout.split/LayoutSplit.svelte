@@ -53,7 +53,7 @@
 	:where(.split--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.split--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
 
-	.split { padding-block: var(--so-space-section); }
+	.split { align-content: center; padding-block: var(--so-space-section); }
 	.split__container {
 		--split-share: 6;
 		display: grid;

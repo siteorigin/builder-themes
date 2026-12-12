@@ -77,5 +77,29 @@
 			"eyebrow": "Readings",
 			"heading": ""
 		}
+	},
+	"narrow-intro": {
+		"props": {
+			"url": "https://cal.com/lantern-review/winter-reading"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 4
+				}
+			}
+		}
+	},
+	"wide-intro": {
+		"props": {
+			"url": "https://cal.com/lantern-review/winter-reading"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 7
+				}
+			}
+		}
 	}
 }

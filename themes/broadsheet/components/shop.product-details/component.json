@@ -153,7 +153,7 @@
 					"css": "--product-details-split",
 					"kind": "number",
 					"label": "Cover width",
-					"description": "How many of twelve columns the cover takes beside the details in the side-by-side layout, once the section is wide enough, never under 17rem; the details take the rest.",
+					"description": "How many of twelve columns the cover takes beside the details when the section is at least 42rem wide. The details take the rest.",
 					"min": 3,
 					"max": 7,
 					"step": 1,
@@ -252,7 +252,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"purchase": {
@@ -272,7 +273,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"description": {

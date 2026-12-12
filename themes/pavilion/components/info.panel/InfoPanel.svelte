@@ -89,6 +89,7 @@
 
 <style>
 	.info {
+		align-content: center;
 		--info-cell: var(--so-color-surface);
 		--info-rule: var(--so-color-border);
 		--info-label: var(--so-surface-ink, var(--so-color-brand));

@@ -118,6 +118,7 @@
 	}
 
 	.alternating {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.alternating__inner {

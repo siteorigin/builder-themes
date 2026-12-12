@@ -125,6 +125,7 @@
 		--page-list-panel: color-mix(in srgb, currentColor 6%, transparent);
 	}
 	.page-list {
+		align-content: center;
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 	}

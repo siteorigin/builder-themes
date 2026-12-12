@@ -151,6 +151,7 @@
 	}
 	/* The band: the tone's ground, the section's room, and an inner column kept to the page's width. */
 	.shop-search {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.shop-search--tone-default) {

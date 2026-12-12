@@ -39,7 +39,7 @@
 	<div class={['embed-section__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['embed-section__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="embed-section__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['embed-section__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['embed-section__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
@@ -63,6 +63,7 @@
 		--embed-section-field: var(--so-color-surface);
 	}
 	.embed-section {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.embed-section--tone-inverse) {

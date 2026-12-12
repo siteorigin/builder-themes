@@ -108,6 +108,7 @@
 
 	/* A compact band: a page introduction is the one section that sets less room than the standard (DESIGN 3.3). */
 	.intro {
+		align-content: center;
 		padding-block: var(--so-space-2xl);
 	}
 	.intro__inner {
@@ -149,6 +150,7 @@
 	.intro__crumb-link {
 		display: inline-flex;
 		align-items: center;
+		min-width: 44px;
 		min-height: 44px;
 		color: inherit;
 		text-decoration: none;

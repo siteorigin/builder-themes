@@ -212,7 +212,7 @@
 		color: var(--steps-quiet);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
-		font-weight: 600;
+		font-weight: var(--so-text-eyebrow-weight);
 		line-height: var(--so-text-small-line-height);
 		letter-spacing: var(--so-text-small-tracking);
 	}

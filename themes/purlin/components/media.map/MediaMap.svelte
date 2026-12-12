@@ -41,14 +41,16 @@
 	<div class={['map-section__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['map-section__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="map-section__eyebrow">{eyebrow}</p>{/if}
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['map-section__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['map-section__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['map-section__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
+		<div class={['map-section__main', so_o?.media]}>
+			<MapFrame {provider} {address} {latitude} {longitude} {title} class={['map-section__map', so_o?.frame]} />
+		</div>
 	</div>
 </section>
 {/if}
@@ -67,6 +69,7 @@
 		--map-section-field: var(--so-color-surface);
 	}
 	.map-section {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.map-section--tone-inverse) {
@@ -74,7 +77,14 @@
 		--map-section-quiet: color-mix(in srgb, currentColor 80%, transparent);
 		--map-section-field: color-mix(in srgb, currentColor 8%, transparent);
 	}
+	.map-section__main {
+		min-width: 0;
+	}
+	.map-section__main:where(:empty) {
+		display: none;
+	}
 	.map-section__inner {
+		--map-section-split: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
@@ -107,13 +117,18 @@
 	.map-section__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--map-section-quiet); text-wrap: pretty; }
 
 	/* Where we are: the words at the start edge and the map beside them from 1024 px, on the site grid. */
-	:where(.map-section__inner) > :global(.map-section__map) { min-width: 0; }
 	@media (min-width: 1024px) {
-		.map-section__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); align-items: start; }
-		.map-section__intro { grid-column: 1 / span 4; }
-		:where(.map-section__inner) > :global(.map-section__map) { grid-column: 5 / -1; }
-		.map-section__intro:where(:only-child) { grid-column: 1 / -1; }
-		:where(.map-section__inner) > :global(.map-section__map:where(:only-child)) { grid-column: 1 / -1; }
+		.map-section__inner {
+			--map-section-columns: max(2, var(--so-grid-columns));
+			--map-section-rail: round(max(1, min(var(--map-section-columns) - 1, var(--map-section-columns) * var(--map-section-split) / 12)), 1);
+			grid-template-columns: repeat(var(--map-section-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		.map-section__intro { grid-column: 1 / span var(--map-section-rail); max-width: none; }
+		.map-section__main { grid-column: calc(var(--map-section-rail) + 1) / -1; }
+		.map-section__intro:where(:has(+ .map-section__main:empty)) { grid-column: 1 / -1; }
+		.map-section__main:where(:only-child) { grid-column: 1 / -1; }
 	}
 	@media (forced-colors: active) { .map-section__eyebrow::before { background: Highlight; } }
 </style>

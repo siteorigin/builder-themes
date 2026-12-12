@@ -87,6 +87,7 @@
 		--testimonials-field: var(--so-color-surface);
 	}
 	.testimonials {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.testimonials--tone-inverse) {

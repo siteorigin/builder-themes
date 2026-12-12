@@ -502,7 +502,7 @@
 		color: var(--so-color-on-inverse);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-small-size);
-		font-weight: 500;
+		font-weight: var(--so-text-small-weight);
 		line-height: 1.35;
 		letter-spacing: var(--so-text-small-tracking);
 		text-wrap: pretty;
@@ -512,7 +512,7 @@
 		display: inline-flex;
 		align-items: center;
 		color: var(--so-color-accent);
-		font-weight: 600;
+		font-weight: var(--so-text-button-weight);
 		text-decoration: none;
 	}
 	@media (hover: hover) {
@@ -576,7 +576,7 @@
 		padding: var(--so-space-xs) var(--so-space-sm);
 		color: inherit;
 		font-size: var(--so-text-small-size);
-		font-weight: 600;
+		font-weight: var(--so-text-button-weight);
 		text-decoration: none;
 	}
 	@media (hover: hover) {
@@ -742,12 +742,12 @@
 		:where(.so-header__group:has(> .so-header__sub-toggle[hidden]):hover) > .so-header__sub { display: flex; }
 	}
 	:where(.so-header__sub) .so-header__item { display: block; }
-	:where(.so-header__sub) :global(.so-header__link) { display: flex; width: 100%; min-height: 44px; padding-block: var(--so-space-xs); padding-inline: var(--so-space-sm); border-radius: var(--so-radius-sm); font-weight: 500; }
+	:where(.so-header__sub) :global(.so-header__link) { display: flex; width: 100%; min-height: 44px; padding-block: var(--so-space-xs); padding-inline: var(--so-space-sm); border-radius: var(--so-radius-sm); font-weight: var(--so-text-small-weight); }
 	:where(.so-header__sub) :global(.so-header__link)::after { display: none; }
 	@media (hover: hover) {
 		:where(.so-header__sub) :global(.so-header__link):where(:hover) { background: var(--so-color-surface-alt); }
 	}
-	:where(.so-header__sub .so-header__item--current) > :global(.so-header__link) { background: var(--so-color-surface-alt); font-weight: 600; }
+	:where(.so-header__sub .so-header__item--current) > :global(.so-header__link) { background: var(--so-color-surface-alt); font-weight: var(--so-text-button-weight); }
 
 	:global(.so-header__cta) { min-height: 46px; padding-inline: 1.25em; }
 	/* A long menu wraps its own links, never the action: the action keeps its place at the end of the brand's row, and a

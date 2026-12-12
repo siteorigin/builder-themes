@@ -89,6 +89,7 @@
 
 <style>
 	.alternating {
+		align-content: center;
 		--alternating-rule: var(--so-color-border);
 		--alternating-label: var(--so-surface-ink, var(--so-color-brand));
 		padding-block: var(--so-space-section);

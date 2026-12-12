@@ -20,5 +20,37 @@
       "longitude": "-0.1246",
       "title": "The old print works, our studio"
     }
+  },
+  "narrow-intro": {
+    "props": {
+      "lead": "Ground floor, round the back. Ring the bell and we will let you in.",
+      "title": "The studio",
+      "address": "12 Example Street, Sampletown",
+      "latitude": "51.5007",
+      "longitude": "-0.1246"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:introShare": 3
+        }
+      }
+    }
+  },
+  "wide-intro": {
+    "props": {
+      "lead": "Ground floor, round the back. Ring the bell and we will let you in.",
+      "title": "The studio",
+      "address": "12 Example Street, Sampletown",
+      "latitude": "51.5007",
+      "longitude": "-0.1246"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:introShare": 6
+        }
+      }
+    }
   }
 }

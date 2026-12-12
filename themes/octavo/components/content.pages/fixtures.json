@@ -919,5 +919,93 @@
 			"heading": "Start here",
 			"items": []
 		}
+	},
+	"narrow-intro": {
+		"props": {
+			"eyebrow": "Field Notes Quarterly",
+			"heading": "Start here",
+			"lead": "A short guide to what is on this site.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					},
+					"title": "Contributors",
+					"description": "The writers, photographers and illustrators behind each issue.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"wide-intro": {
+		"props": {
+			"eyebrow": "Field Notes Quarterly",
+			"heading": "Start here",
+			"lead": "A short guide to what is on this site.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"title": "About Field Notes Quarterly",
+					"description": "What the magazine is, who writes it and how often it comes out.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					},
+					"title": "Contributors",
+					"description": "The writers, photographers and illustrators behind each issue.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"group": ""
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 6
+				}
+			}
+		}
 	}
 }

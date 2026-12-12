@@ -249,7 +249,7 @@
 		font-family: var(--so-font-display);
 		font-size: calc(var(--so-text-h3-size) * 1.1);
 		line-height: 1.2;
-		font-weight: 500;
+		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 		text-transform: var(--so-text-h3-transform, none);
 		text-align: center;
@@ -363,7 +363,7 @@
 			padding-block: 0;
 			padding-inline: var(--so-space-sm) var(--so-space-md);
 			border: 1px solid currentColor;
-			border-radius: 999px;
+			border-radius: var(--so-radius-pill);
 			background: transparent;
 			font-family: var(--so-text-small-family);
 			font-size: var(--so-text-small-size);

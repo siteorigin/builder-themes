@@ -35,8 +35,8 @@
 </script>
 
 <figure class={['embed-block', `embed-block--tone-${variant_tone}`, empty && `embed-block--empty`, so_editing && 'embed-block--editing', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<EmbedFrame {url} {title} {size} {height} {clickToLoad} />
-	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class="embed-block__caption">{caption}</figcaption>{/if}
+	<EmbedFrame {url} {title} {size} {height} {clickToLoad} class={so_o?.frame} />
+	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['embed-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 </figure>
 
 <style>
@@ -103,11 +103,11 @@
 	   is only as tall as its words: Show and the content's name as a subheading, then the link to it, a small step
 	   apart, on the column's edge on the page's own ground (a painted tone holds them a step inside its ground). The
 	   shape the placement chose applies once the content loads. */
-	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
+	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); the placement sets width on the outer frame */
 	:where(.embed-block) :global(.so-embed.so-embed.so-embed) {
 		gap: var(--so-space-xs);
 	}
-	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed; important, since the placement's shape is the frame's inline style */
+	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); the placement sets width on the outer frame; important, since the placement's shape is the frame's inline style */
 	:where(.embed-block) :global(.so-embed__frame.so-embed__frame.so-embed__frame:has(> .so-embed__show)) {
 		aspect-ratio: auto !important;
 		height: auto !important;
@@ -118,7 +118,7 @@
 		   it measures its width only, so the panel is as tall as what it says (REVIEW.md D55). */
 		container-type: inline-size !important;
 	}
-	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
+	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); the placement sets width on the outer frame */
 	:where(.embed-block) :global(.so-embed__show.so-embed__show.so-embed__show) {
 		position: static;
 		height: auto;
@@ -131,11 +131,11 @@
 		padding: 0;
 		text-align: start;
 	}
-	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
+	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); the placement sets width on the outer frame */
 	:where(.embed-block) :global(.so-embed__icon.so-embed__icon.so-embed__icon) {
 		display: none;
 	}
-	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
+	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); the placement sets width on the outer frame */
 	:where(.embed-block) :global(.so-embed__label.so-embed__label.so-embed__label) {
 		font-family: var(--so-text-button-family);
 		font-size: var(--so-text-button-size);
@@ -163,7 +163,7 @@
 			border: 1px solid ButtonText;
 		}
 	}
-	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
+	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); the placement sets width on the outer frame */
 	:where(.embed-block) :global(.so-embed__title.so-embed__title.so-embed__title) {
 		flex: 1 0 100%;
 		order: -1;
@@ -178,7 +178,7 @@
 		text-transform: var(--so-text-h3-transform, none);
 		text-wrap: balance;
 	}
-	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
+	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); the placement sets width on the outer frame */
 	:where(.embed-block) :global(.so-embed__note.so-embed__note.so-embed__note) {
 		max-width: 40em;
 		font-family: var(--so-text-small-family);
@@ -191,11 +191,11 @@
 		color: var(--embed-note);
 	}
 	/* The link to the content as the theme's text action, with a mark that it leaves the site. */
-	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
+	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); the placement sets width on the outer frame */
 	:where(.embed-block) :global(.so-embed__links.so-embed__links.so-embed__links) {
 		font-size: inherit;
 	}
-	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
+	/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); the placement sets width on the outer frame */
 	:where(.embed-block) :global(.so-embed__open.so-embed__open.so-embed__open) {
 		min-height: 24px;
 		font-family: var(--so-text-button-family);
@@ -227,7 +227,7 @@
 		content: '↗' / '';
 	}
 	@media (hover: hover) {
-		/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
+		/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); the placement sets width on the outer frame */
 		:where(.embed-block) :global(.so-embed__open.so-embed__open.so-embed__open:hover) {
 			color: var(--so-surface-ink, var(--so-color-brand-strong));
 			text-decoration: underline;
@@ -236,7 +236,7 @@
 		}
 	}
 	@media (any-pointer: coarse) {
-		/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); Embed's one part is its root, so nothing a placement styles is outweighed */
+		/* design-lint-allow selector-weight: the runtime EmbedFrame sets this at its own class and scope (two classes, and it loads after the block's styles); the placement sets width on the outer frame */
 		:where(.embed-block) :global(.so-embed__open.so-embed__open.so-embed__open) {
 			min-height: 44px;
 		}

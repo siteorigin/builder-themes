@@ -327,7 +327,7 @@
 						},
 						{
 							"value": 6,
-							"label": "Half way"
+							"label": "Halfway"
 						},
 						{
 							"value": 7,
@@ -347,6 +347,10 @@
 			"styleControls": [
 				"gap"
 			]
+		},
+		"inset": {
+			"nodeId": "inset",
+			"label": "Inset"
 		},
 		"copy": {
 			"nodeId": "copy",
@@ -471,7 +475,7 @@
 			"part": "content",
 			"variable": "headingShare",
 			"between": [
-				"title",
+				"inset",
 				"copy"
 			],
 			"of": 12,

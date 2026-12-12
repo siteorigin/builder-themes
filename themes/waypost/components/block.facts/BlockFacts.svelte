@@ -127,6 +127,15 @@
 		font-variant-numeric: tabular-nums;
 		overflow-wrap: anywhere;
 	}
+	@media (max-width: 767.98px), (any-pointer: coarse) {
+		:where(.facts__value) :global(.so-link) {
+			display: inline-block;
+			min-width: 44px;
+			min-height: 44px;
+			align-content: center;
+			margin-block: min(0px, calc((1lh - 44px) / 2));
+		}
+	}
 	@media (min-width: 480px) {
 		/* Labels beside values: the label in a start column, the value after it. */
 		:where(.facts--layout-default) .facts__row {

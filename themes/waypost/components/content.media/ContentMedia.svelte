@@ -267,7 +267,7 @@
 			--media-line: calc(var(--media-span) + 1);
 			display: grid;
 			grid-template-columns: repeat(var(--media-columns), minmax(0, 1fr));
-			column-gap: var(--so-space-2xl);
+			column-gap: var(--so-grid-gutter);
 			align-items: end;
 		}
 		.media__frame {

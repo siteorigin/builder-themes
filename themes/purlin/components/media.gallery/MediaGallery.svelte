@@ -99,6 +99,7 @@
 		--gallery-field: var(--so-color-surface);
 	}
 	.gallery {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	:where(.gallery--tone-inverse) {

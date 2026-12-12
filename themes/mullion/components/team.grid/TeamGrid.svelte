@@ -86,6 +86,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.team__inner {
+		--team-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -208,15 +209,17 @@
 		   people the columns beside it, so the row is full and each portrait is larger. */
 		.team__inner:where(:has(.team__intro):has(.team__member:last-child:nth-child(-n + 3))) {
 			display: grid;
-			grid-template-columns: repeat(12, minmax(0, 1fr));
+			--team-columns: max(2, var(--so-grid-columns));
+			--team-rail: round(max(1, min(var(--team-columns) - 1, var(--team-columns) * var(--team-split) / 12)), 1);
+			grid-template-columns: repeat(var(--team-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		:where(.team__inner:has(.team__member:last-child:nth-child(-n + 3))) .team__intro {
-			grid-column: 1 / span 4;
+			grid-column: 1 / span var(--team-rail);
 		}
 		:where(.team__inner:has(.team__intro):has(.team__member:last-child:nth-child(-n + 3))) .team__grid {
-			grid-column: 5 / -1;
+			grid-column: calc(var(--team-rail) + 1) / -1;
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 		:where(.team__inner:has(.team__intro):has(.team__member:last-child:nth-child(2))) .team__grid {

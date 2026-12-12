@@ -387,7 +387,8 @@
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"list": {
@@ -437,6 +438,86 @@
 					]
 				}
 			}
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Introduction text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"tab": {
+			"nodeId": "tab",
+			"label": "Tab",
+			"list": "tabs",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Panel title",
+			"list": "tabs",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"copy": {
+			"nodeId": "copy",
+			"label": "Panel text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Panel image",
+			"list": "tabs",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition",
+				"radius"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Panel link",
+			"list": "tabs",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"showcase": {
+			"nodeId": "showcase",
+			"label": "Tabs and panels",
+			"styleControls": [
+				"rowGap"
+			]
 		}
 	},
 	"variantAxes": {

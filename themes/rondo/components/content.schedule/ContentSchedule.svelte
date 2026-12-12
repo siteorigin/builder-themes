@@ -190,13 +190,13 @@
 		}
 		.schedule__eyebrow,
 		.schedule__heading {
-			grid-column: 1 / 10;
+			grid-column: 1 / span max(1, round(var(--so-grid-columns) * 9 / 12, 1));
 		}
 		.schedule__heading {
 			max-width: none;
 		}
 		.schedule__lead {
-			grid-column: 6 / -1;
+			grid-column: calc(round(down, var(--so-grid-columns) * 5 / 12, 1) + 1) / -1;
 			margin-block-start: var(--so-space-sm);
 		}
 	}
@@ -305,16 +305,18 @@
 	/* From desktop a day's heading hangs at the start and its rows step in to the fifth column. */
 	@media screen and (min-width: 1024px) {
 		.schedule__day {
+			--schedule-columns: max(2, var(--so-grid-columns));
+			--schedule-line: calc(max(1, round(var(--schedule-columns) / 3, 1)) + 1);
 			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			grid-template-columns: repeat(var(--schedule-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		.schedule__day-heading {
-			grid-column: 1 / 5;
+			grid-column: 1 / var(--schedule-line);
 		}
 		.schedule__items {
-			grid-column: 5 / -1;
+			grid-column: var(--schedule-line) / -1;
 		}
 		.schedule__items:where(:only-child) {
 			grid-column: 1 / -1;

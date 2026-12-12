@@ -130,7 +130,7 @@
 	<div class={['logos__inner', so_o?.container]}>
 		{#if has(heading)}<p data-so-text={so_text?.('heading')} class={['logos__heading', so_o?.heading]}>{heading}</p>{/if}
 		{#if has(logos)}
-			<div class="logos__viewport" bind:this={viewport}>
+			<div class={['logos__viewport', so_o?.viewport]} bind:this={viewport}>
 				<div class="logos__track">
 					<ul class={['logos__row', so_o?.row]} bind:this={row}>
 						{#each logos as logo (logo.id)}
@@ -191,6 +191,7 @@
 	}
 
 	.logos__inner {
+		--logos-split: 3;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
@@ -300,17 +301,22 @@
 		}
 		.logos__inner {
 			display: grid;
-			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			--logos-columns: max(2, var(--so-grid-columns));
+			--logos-span: round(max(1, min(var(--logos-columns) - 1, var(--logos-columns) * var(--logos-split) / 12)), 1);
+			grid-template-columns: repeat(var(--logos-columns), minmax(0, 1fr));
 			align-items: start;
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-lg);
 		}
 		.logos__heading {
-			grid-column: 1 / 4;
+			grid-column: 1 / span var(--logos-span);
+			max-width: none;
+			min-width: 0;
 			padding-block-start: var(--so-space-md);
 		}
 		.logos__viewport {
-			grid-column: 4 / -1;
+			min-width: 0;
+			grid-column: calc(var(--logos-span) + 1) / -1;
 		}
 		.logos__heading:where(:only-child) {
 			grid-column: 1 / -1;

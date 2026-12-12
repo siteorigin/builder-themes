@@ -77,6 +77,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.carousel {
+		align-content: center;
 		padding-block: var(--so-space-section);
 	}
 	.carousel__inner {

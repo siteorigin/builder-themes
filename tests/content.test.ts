@@ -605,7 +605,12 @@ describe("Broadsheet's picture beside its words", () => {
   it('sets its points as part of the text, never as a caption (REVIEW.md D36)', () => {
     const [markup, styles] = readFileSync('themes/broadsheet/components/content.media/ContentMedia.svelte', 'utf8').split('<style>');
     expect(markup).not.toContain('aria-describedby');
-    const copy = markup!.slice(markup!.indexOf('<div class="media__copy">'));
+    const start = markup!.indexOf('media__copy');
+    const end = markup!.indexOf('media__actions', start);
+    expect(start).toBeGreaterThan(-1);
+    expect(end).toBeGreaterThan(start);
+    const copy = markup!.slice(start, end);
+    expect(copy).toContain('media__body');
     expect(copy.indexOf('media__body')).toBeLessThan(copy.indexOf('media__points'));
     const rule = styles!.slice(styles!.indexOf('\t.media__points {')).split('}')[0];
     expect(rule).toContain('font-size: var(--so-text-body-size);');

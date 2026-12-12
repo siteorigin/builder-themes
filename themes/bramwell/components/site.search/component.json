@@ -172,6 +172,39 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--search-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many twelfths of the available width the introduction takes beside the search.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide search"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"eyebrow": {
@@ -199,6 +232,10 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Search and results"
 		},
 		"label": {
 			"nodeId": "label",
@@ -245,24 +282,6 @@
 			]
 		}
 	},
-	"variantAxes": {
-		"tone": {
-			"label": "Tone",
-			"prop": "variant_tone",
-			"default": "default",
-			"options": {
-				"default": {
-					"label": "Default"
-				},
-				"muted": {
-					"label": "Soft background"
-				},
-				"inverse": {
-					"label": "Dark"
-				}
-			}
-		}
-	},
 	"examples": [
 		{
 			"description": "A search page for an advisory firm’s insights and service pages",
@@ -296,5 +315,37 @@
 				"buttonLabel": "Look up"
 			}
 		}
-	]
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and search",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"body"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
 }

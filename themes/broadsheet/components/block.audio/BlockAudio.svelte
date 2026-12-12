@@ -118,7 +118,7 @@
 </script>
 
 <div class={['audio-block', `audio-block--tone-${variant_tone}`, !playable && pending && 'audio-block--pending', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class="audio-block__listen">
+	<div class={['audio-block__listen', so_o?.player]}>
 		{#if playable}
 			<audio class="audio-block__player" controls={!ready} preload="metadata" {src} aria-label={name} onerror={(event) => fail(event.currentTarget)} {@attach checkPlayer} bind:paused bind:currentTime={time} bind:duration={length}></audio>
 			{#if ready}
@@ -137,8 +137,8 @@
 	</div>
 	{#if has(title) || has(artist)}
 		<div class="audio-block__caption">
-			{#if has(title)}<p data-so-text={so_text?.('title')} class="audio-block__title">{title}</p>{/if}
-			{#if has(artist)}<p data-so-text={so_text?.('artist')} class="audio-block__artist">{artist}</p>{/if}
+			{#if has(title)}<p data-so-text={so_text?.('title')} class={['audio-block__title', so_o?.title]}>{title}</p>{/if}
+			{#if has(artist)}<p data-so-text={so_text?.('artist')} class={['audio-block__artist', so_o?.artist]}>{artist}</p>{/if}
 		</div>
 	{/if}
 	<!-- With nothing to play, the recording is named first and the line that says so follows it. -->
@@ -147,13 +147,13 @@
 	{/if}
 	{#if has(transcript)}
 		<details class="audio-block__transcript">
-			<summary data-so-text={so_text?.('transcriptLabel')} class="audio-block__summary" bind:this={summary}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
-			<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class="audio-block__transcript-text" />
+			<summary data-so-text={so_text?.('transcriptLabel')} class={['audio-block__summary', so_o?.transcriptLabel]} bind:this={summary}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
+			<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio-block__transcript-text', so_o?.transcript]} />
 		</details>
 	{/if}
 	<p class="so-visually-hidden" role="status">{announced}</p>
 	{#if download}
-		<SoLink data-so-text={so_text?.('downloadLabel')} link={download} class="audio-block__download">{has(downloadLabel) ? downloadLabel : 'Download'}</SoLink>
+		<SoLink data-so-text={so_text?.('downloadLabel')} link={download} class={['audio-block__download', so_o?.download]}>{has(downloadLabel) ? downloadLabel : 'Download'}</SoLink>
 	{/if}
 </div>
 
