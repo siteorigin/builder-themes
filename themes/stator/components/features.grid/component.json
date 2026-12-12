@@ -358,10 +358,10 @@
 				"rowGap"
 			],
 			"variables": {
-				"titleShare": {
+				"introHeadingShare": {
 					"css": "--features-title-split",
 					"kind": "number",
-					"label": "Title width",
+					"label": "Heading width",
 					"description": "How many twelfths of the available width the heading takes beside the lead.",
 					"min": 5,
 					"max": 8,
@@ -497,7 +497,7 @@
 			"kind": "split",
 			"label": "Heading and lead",
 			"part": "intro",
-			"variable": "titleShare",
+			"variable": "introHeadingShare",
 			"between": [
 				"titleColumn",
 				"leadColumn"

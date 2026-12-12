@@ -9,7 +9,9 @@
  * Nothing here is proof: no customers, ratings or counts. Prices are placeholders to be replaced with the owner's own.
  */
 import type { SiteKit } from '@catalogue/content';
-import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
+import { tok } from '@catalogue/dsl';
+import type { StyleProps } from '@shared/types';
 import { linked, paragraphs } from '../rich';
 import { contactForm } from './shared';
 
@@ -56,6 +58,55 @@ const memberPlan = (p: Plan) => ({
 });
 /** The comparison only needs the names. The actions stay with the totals and their eligibility. */
 const comparePlan = (p: Plan) => ({ name: p.name, price: '', period: '', actionLabel: '', actionLink: NO_LINK });
+
+/** The spreadsheet a team arrives with: its columns, and three rows of it, the middle one already lifted into a task. */
+const SHEET = ['Title', 'Owner', 'Due', 'Status'];
+const ROWS = [
+  ['Build pricing page', 'Tom Becker', 'Mon 16', 'This week'],
+  ['Draft homepage copy', 'Maya Chen', 'Thu 12', 'This week'],
+  ['Homepage hero design', 'Lena Ortiz', 'Thu 12', 'In review']
+];
+/** The sheet's columns, which the task keeps: what stood in a cell stands in the same place, larger. */
+const CELLS = 'minmax(0, 12fr) minmax(0, 6fr) minmax(0, 4fr) minmax(0, 5fr)';
+
+/**
+ * The question a team asks before it moves, answered by the sheet itself: one row of tasks.csv, grown into a task where
+ * it stood, every value still under its own column. On a phone the sheet keeps its titles and owners, and the task
+ * shows the rest.
+ */
+function spreadsheetRow(b: ContentBuilder): string {
+  const mono = (color = 'color.muted') => ({ textStyle: tok('text.small'), fontFamily: tok('font.mono'), color: tok(color) });
+  const gutter = { paddingInline: tok('space.xl') };
+  const line = (id: string, name: string, cells: string[], styles: Record<string, unknown>, text: StyleProps) =>
+    b.el(id, 'div', { name, styles: { base: { layout: 'grid', gridTemplate: CELLS, columnGap: tok('space.lg'), align: 'center', ...gutter, paddingBlock: tok('space.md'), ...styles }, phone: { gridTemplate: 'minmax(0, 3fr) minmax(0, 2fr)', columnGap: tok('space.sm'), paddingInline: tok('space.md'), paddingBlock: tok('space.sm') } } },
+      cells.map((cell, i) => b.text(`${id}-${i + 1}`, 'p', cell, { name: SHEET[i], styles: { base: text, ...(i > 1 ? { phone: { hidden: true } } : {}) } })));
+  const [title, ...values] = ROWS[1];
+  return b.el('import', 'section', { name: 'From a spreadsheet', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.lg') }, phone: { paddingBlockStart: tok('space.xl') } } }, [
+    b.el('import-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.2xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, phone: { gap: tok('space.xl') } } }, [
+      b.el('import-words', 'div', { name: 'Question and answer', styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
+        b.text('import-title', 'h1', 'Can we bring our spreadsheet?', { name: 'Title', styles: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' } }),
+        b.text('import-answer', 'p', 'Yes. Save it as a CSV file and import it: every row becomes a task, with its owner and date already set. Any project exports as a CSV file again, at any time.', { name: 'Answer', styles: { textStyle: tok('text.lead'), maxWidth: '40em', color: tok('color.muted') } })
+      ]),
+      b.el('sheet', 'div', { name: 'Sample spreadsheet', styles: { base: { layout: 'stack', background: tok('color.surface'), border: tok('border.default') } } }, [
+        line('sheet-head', 'Column names', SHEET, { borderBlockEnd: tok('border.default'), background: tok('color.surface-alt') }, mono()),
+        line('sheet-row-1', 'A row', ROWS[0], {}, mono('color.text')),
+        // The row a visitor follows, out past the sheet's edges as a card is when it is lifted.
+        b.el('sheet-task', 'div', { name: 'The row, now a task', styles: {
+          base: { layout: 'grid', gridTemplate: CELLS, columnGap: tok('space.lg'), rowGap: tok('space.md'), align: 'end', background: tok('color.stage'), color: tok('color.on-stage'), radius: tok('radius.md'), boxShadow: tok('shadow.lg'), marginInline: 'calc(-1 * var(--so-space-sm))', paddingInline: 'calc(var(--so-space-xl) + var(--so-space-sm))', paddingBlock: tok('space.xl'), position: 'relative' },
+          tablet: { gridTemplate: 'repeat(3, minmax(0, 1fr))' },
+          phone: { gridTemplate: '1fr 1fr', columnGap: tok('space.sm'), paddingInline: 'calc(var(--so-space-md) + var(--so-space-sm))', paddingBlock: tok('space.lg') }
+        } }, [
+          b.text('sheet-task-title', 'p', title, { name: 'Title', styles: { base: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' }, tablet: { customCss: 'grid-column: 1 / -1' }, phone: { textStyle: tok('text.h2'), customCss: 'grid-column: 1 / -1' } } }),
+          ...values.map((value, i) => b.el(`sheet-task-${i + 1}`, 'div', { name: SHEET[i + 1], styles: { base: { layout: 'stack', gap: tok('space.2xs') }, ...(i === 0 ? { phone: { customCss: 'grid-column: 1 / -1' } } : {}) } }, [
+            b.text(`sheet-task-${i + 1}-label`, 'p', SHEET[i + 1], { name: 'Label', styles: { textStyle: tok('text.small'), fontFamily: tok('font.mono') } }),
+            b.text(`sheet-task-${i + 1}-value`, 'p', value, { name: 'Value', styles: { textStyle: tok('text.h3') } })
+          ]))
+        ]),
+        line('sheet-row-3', 'A row', ROWS[2], {}, mono('color.text'))
+      ])
+    ])
+  ]);
+}
 
 export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
   {
@@ -208,23 +259,11 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Try one on your own board', lead: 'Start on the free plan and set up a board the same way.', primaryLabel: 'See pricing', primaryLink: pageLink('pricing'), secondaryLabel: '' }, stage)
       ]),
       kitPage({ key: 'faq', title: 'FAQs', route: '/faq/', description: 'Answers about {siteName}: plans, data, imports and support.' }, (b) => [
-        // The question a team asks before it moves, answered with the import itself; the rest follow.
-        b.place('content.media', {
-          eyebrow: 'FAQs',
-          heading: 'Can we bring our spreadsheet?',
-          headingLevel: 'h1',
-          body: ['Yes. Save it as a CSV file and import it: each row becomes a card, with its owner and date already set.'],
-          points: [{ text: 'A title, an owner, a due date and a status for each task' }, { text: 'Any project exports as a CSV file again, at any time' }],
-          image: sampleImage('taskline-import'),
-          actionLabel: '',
-          actionLink: NO_LINK,
-          linkLabel: '',
-          link: NO_LINK
-        }, { variant: { layout: 'media-end', tone: 'stage' } }),
+        spreadsheetRow(b),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Before your team moves',
-          lead: 'What it costs, who can see it and where it is kept.',
+          lead: '',
           items: [
             { question: 'Is there a free plan?', answer: paragraphs('Yes. Starter is free for up to five members and has no time limit.') },
             { question: 'How does the 14-day trial work?', answer: paragraphs('You start on the Team plan with everything it includes. At the end you choose a plan or drop back to Starter. We ask for no payment details to start.') },
@@ -234,7 +273,6 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
           ],
           structuredData: true
         }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Ask about your setup', lead: 'Tell us how your team works now and a person will reply.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, muted)
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}: sales, support and general questions.' }, (b) => [
         contactForm(b, {

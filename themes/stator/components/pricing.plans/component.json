@@ -610,10 +610,10 @@
 			"label": "Introduction and plans",
 			"styleControls": [],
 			"variables": {
-				"introShare": {
+				"headingShare": {
 					"css": "--pricing-intro-split",
 					"kind": "number",
-					"label": "Introduction width",
+					"label": "Heading width",
 					"description": "How many twelfths of the available width the introduction takes beside two plans on desktop.",
 					"min": 4,
 					"max": 6,
@@ -702,7 +702,7 @@
 			"kind": "split",
 			"label": "Introduction and plans",
 			"part": "planLayout",
-			"variable": "introShare",
+			"variable": "headingShare",
 			"between": [
 				"introColumn",
 				"plansColumn"

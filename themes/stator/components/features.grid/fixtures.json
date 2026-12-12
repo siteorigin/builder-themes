@@ -1000,7 +1000,7 @@
 			]
 		}
 	},
-	"titleShare-min": {
+	"introHeadingShare-min": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it before the first card",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability and a figure such as 1,250 wrap as they should, and nothing here is about any one team.",
@@ -1100,12 +1100,12 @@
 		"overrides": {
 			"intro": {
 				"base": {
-					"var:titleShare": 5
+					"var:introHeadingShare": 5
 				}
 			}
 		}
 	},
-	"titleShare-max": {
+	"introHeadingShare-max": {
 		"props": {
 			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it before the first card",
 			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability and a figure such as 1,250 wrap as they should, and nothing here is about any one team.",
@@ -1205,7 +1205,7 @@
 		"overrides": {
 			"intro": {
 				"base": {
-					"var:titleShare": 8
+					"var:introHeadingShare": 8
 				}
 			}
 		}

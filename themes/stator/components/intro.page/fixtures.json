@@ -51,6 +51,16 @@
 			"layout": "marked"
 		}
 	},
+	"marked-phrase": {
+		"props": {
+			"heading": "Plans, tasks and reviews in one place",
+			"markedWords": "one place"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "marked"
+		}
+	},
 	"marked-long": {
 		"props": {
 			"heading": "A much longer title that runs over two or three lines, to show the marker following every one of them"

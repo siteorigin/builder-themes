@@ -1292,7 +1292,7 @@
 			}
 		}
 	},
-	"introShare-min": {
+	"headingShare-min": {
 		"props": {
 			"plans": [
 				{
@@ -1389,12 +1389,12 @@
 		"overrides": {
 			"planLayout": {
 				"base": {
-					"var:introShare": 4
+					"var:headingShare": 4
 				}
 			}
 		}
 	},
-	"introShare-max": {
+	"headingShare-max": {
 		"props": {
 			"plans": [
 				{
@@ -1491,7 +1491,7 @@
 		"overrides": {
 			"planLayout": {
 				"base": {
-					"var:introShare": 6
+					"var:headingShare": 6
 				}
 			}
 		}

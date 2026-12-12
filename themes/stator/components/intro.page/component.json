@@ -27,6 +27,12 @@
 			"default": "Plans, tasks and reviews in one place",
 			"sampleDefault": true
 		},
+		"markedWords": {
+			"type": "string",
+			"label": "Words to highlight",
+			"default": "",
+			"description": "In a marked title, highlight the first exact match. Leave blank to highlight the whole title."
+		},
 		"headingLevel": {
 			"type": "enum",
 			"label": "Heading level",

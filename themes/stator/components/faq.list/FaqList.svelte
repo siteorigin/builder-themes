@@ -6,6 +6,8 @@
 	 * Each row is a native disclosure (`details` and `summary`), so it opens with the keyboard and reads correctly
 	 * without any script. Whether the rows are offered to search engines as questions and answers (`structuredData`) is
 	 * the placement's choice, which the Builder reads from it: the markup is the same either way.
+	 *
+	 * Answers open is for a page that is read: nothing to press, each question over its whole answer in the page's own ink.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoRichText from '../runtime/RichText.svelte';
@@ -46,19 +48,28 @@
 			</div>
 		{/if}
 		{#if has(items)}
-			<div class={['faq__list', so_o?.list]}>
+			<svelte:element this={variant_layout === 'open' ? 'dl' : 'div'} class={['faq__list', so_o?.list]}>
 				{#each items as item (item.id)}
-					<details open={variant_layout === 'cards'} class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
-						<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
-							<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
-							<span class="faq__glyph" aria-hidden="true"></span>
-						</summary>
-						<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
-							<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+					{#if variant_layout === 'open'}
+						<div class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
+							<dt data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</dt>
+							<dd class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+								<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+							</dd>
 						</div>
-					</details>
+					{:else}
+						<details open={variant_layout === 'cards'} class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
+							<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
+								<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
+								<span class="faq__glyph" aria-hidden="true"></span>
+							</summary>
+							<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+								<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+							</div>
+						</details>
+					{/if}
 				{/each}
-			</div>
+			</svelte:element>
 		{/if}
 	</div>
 </section>
@@ -323,5 +334,36 @@
 		.faq__list:where(.faq--layout-cards *) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+	}
+
+	/* Answers open: each question over its whole answer, as many columns as hold a comfortable line, with space between
+	   them and no rules or boxes. */
+	.faq__inner:where(.faq--layout-open *) {
+		display: grid;
+		row-gap: var(--so-space-xl);
+	}
+	.faq__intro:where(.faq--layout-open *) {
+		position: static;
+		max-width: var(--so-container-reading);
+	}
+	.faq__list:where(.faq--layout-open *) {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+		gap: var(--so-space-2xl);
+		max-width: none;
+		margin: 0;
+		border: 0;
+	}
+	.faq__item:where(.faq--layout-open *) {
+		min-width: 0;
+		border: 0;
+	}
+	.faq__question:where(.faq--layout-open *) {
+		text-wrap: balance;
+	}
+	.faq__answer:where(.faq--layout-open *) {
+		max-width: 34em;
+		margin: var(--so-space-sm) 0 0;
+		padding: 0;
+		color: inherit;
 	}
 </style>

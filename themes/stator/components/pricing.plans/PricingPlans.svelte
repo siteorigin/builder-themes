@@ -8,8 +8,8 @@
 	 * of the width on the section's start edge rather than stretching across it. An optional text link under the panel
 	 * leads on, for example to the full pricing page from a Home overview.
 	 *
-	 * As a statement, the plans are one written offer instead: a sheet where each plan is a sentence in the largest type
-	 * (its name marked, its price and period, then any condition under the highlighter), with who it is for, what it
+	 * As a statement, the plans are one written offer instead: a sheet where each plan is set in the largest type
+	 * (its name, its price with what that is for, then any condition under the highlighter), with who it is for, what it
 	 * includes and its action in the margin beside it.
 	 */
 	import { has } from '../runtime/util.js';
@@ -527,7 +527,7 @@
 		overflow-wrap: anywhere;
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-h1-size);
-		line-height: 1.2;
+		line-height: 1.1;
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
 		font-variant-numeric: tabular-nums;
@@ -543,27 +543,30 @@
 		letter-spacing: inherit;
 		color: inherit;
 	}
+	/* The name has a line of its own, and the price the next one, with what it is charged for beside it. The unit stays
+	   whole: where it does not fit beside the price it goes under it, and is never split. */
 	.pricing__name:where(.pricing__statement *),
-	.pricing__price-note:where(.pricing__statement *) {
-		padding: 0.02em 0.16em 0.06em;
-		-webkit-box-decoration-break: clone;
-		box-decoration-break: clone;
+	.pricing__price-row:where(.pricing__statement *) {
+		display: block;
 	}
-	.pricing__name:where(.pricing__statement *) {
-		margin-inline-end: 0.12em;
-		background: var(--so-color-text);
-		color: var(--so-color-surface);
+	.pricing__period:where(.pricing__statement *) {
+		display: inline-block;
+		font-size: var(--so-text-h3-size);
+		letter-spacing: normal;
 	}
-	/* The condition someone should check is under the highlighter, on lines of its own. */
+	/* The condition someone should check is the one thing under the highlighter, on lines of its own. */
 	.pricing__condition {
 		display: block;
 		margin-block-start: var(--so-space-sm);
-		font-size: var(--so-text-h2-size);
-		line-height: 1.36;
+		font-size: var(--so-text-h3-size);
+		line-height: 1.5;
 	}
 	.pricing__price-note:where(.pricing__statement *) {
+		padding: 0.1em 0.3em 0.14em;
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
 		font: inherit;
-		letter-spacing: inherit;
+		letter-spacing: normal;
 		background: var(--so-color-stage, var(--so-color-brand));
 		color: var(--so-color-on-stage, var(--so-color-on-brand));
 	}
@@ -602,6 +605,10 @@
 		}
 		.pricing__statement {
 			font-size: var(--so-text-display-size);
+		}
+		.pricing__period:where(.pricing__statement *) {
+			font-size: var(--so-text-h2-size);
+			letter-spacing: var(--so-text-h2-tracking);
 		}
 	}
 </style>

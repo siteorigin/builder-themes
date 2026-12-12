@@ -9,7 +9,7 @@
  * whose entries are pages at `/example/<slug>/`), Pricing `/pricing/`, FAQs `/faq/` and Contact `/contact/`.
  */
 import type { SiteKit } from '@catalogue/content';
-import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import { kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
 import { contactForm, inSection } from './shared';
 import { checks, linked, paragraphs } from '../rich';
@@ -25,7 +25,7 @@ const stage = { variant: { tone: 'default' } };
 
 /** Where every Start free trial action goes: the product's own sign-up. A placeholder on a reserved example domain until
  * the owner sets theirs. Actions that open the plans say so ("See plans"). */
-const TRIAL = { type: 'url', target: 'https://example.com/draftwise/trial' };
+const TRIAL = { type: 'url' as const, target: 'https://example.com/draftwise/trial' };
 
 /** The Team plan's rate and smallest team: its note states the least a month costs, from both. */
 const TEAM_RATE = 10;
@@ -67,6 +67,85 @@ const exampleBody = (d: DraftDoc) => [
   '## Draft', `**${d.title}**`, ...d.draft.map((x) => (x.h ? `**${x.h}.** ${x.p}` : x.p)),
   '## What the review checklist says', d.checks.map((c) => `- **${c.label}:** ${c.detail}`).join('\n')
 ].join('\n\n');
+
+/** Keep the sentence in normal inline flow. Only the two words under the marker travel together. */
+function markedSentence(b: ContentBuilder, id: string, name: string, sentence: string, style: 'text.lead' | 'text.h2') {
+  const options = { name, styles: { textStyle: tok(style), customCss: 'text-wrap: balance' } };
+  const match = /\bup to\b/.exec(sentence);
+  if (!match) return b.text(id, 'p', sentence, options);
+  return b.el(id, 'p', options, [
+    b.text(`${id}-before`, 'span', sentence.slice(0, match.index), { name: 'Before the mark' }),
+    b.text(`${id}-mark`, 'span', match[0].replace(' ', '\u00a0'), { name: 'Marked words', styles: {
+      customCss: 'background-image: linear-gradient(transparent 46%, var(--so-color-highlight) 46% 88%, transparent 88%); padding-inline: 0.06em; margin-inline: -0.06em'
+    } }),
+    b.text(`${id}-after`, 'span', sentence.slice(match.index + match[0].length), { name: 'After the mark' })
+  ]);
+}
+
+/** The policy, its summary and the reader's check share one column. On a phone each margin note comes first. */
+function policyReview(b: ContentBuilder) {
+  const { source, draft } = DOCS.policy;
+  const row = (id: string, heading: string, note: string, content: string[]) =>
+    b.el(id, 'div', { name: heading, styles: {
+      base: { layout: 'grid', gridTemplate: 'minmax(0, 1fr) minmax(0, 2fr)', columnGap: tok('space.2xl'), align: 'start' },
+      phone: { layout: 'stack', align: 'stretch', gap: tok('space.md') }
+    } }, [
+      b.el(`${id}-note`, 'div', { name: 'Instructions', styles: { layout: 'stack', gap: tok('space.xs'), maxWidth: '22em' } }, [
+        b.text(`${id}-heading`, 'h2', heading, { name: 'Heading', styles: { textStyle: tok('text.h3') } }),
+        b.text(`${id}-text`, 'p', note, { name: 'Instructions', styles: { color: tok('color.muted') } })
+      ]),
+      b.el(`${id}-example`, 'div', { name: 'Example', styles: { layout: 'stack', gap: tok('space.sm') } }, content)
+    ]);
+
+  return b.el('policy-review', 'section', { name: 'How it works', styles: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.section') } }, [
+    b.el('policy-column', 'div', { name: 'Policy summary', styles: {
+      base: { layout: 'stack', gap: tok('space.3xl'), maxWidth: tok('container.content'), marginInline: 'auto' },
+      phone: { gap: tok('space.2xl') }
+    } }, [
+      row('policy', 'Your brief', 'Choose the Policy summary template. Write a brief asking for a summary of this policy for all staff, in under 100 words.', [
+        markedSentence(b, 'clause', 'Remote work policy', source[0], 'text.lead'),
+        b.text('agreement', 'p', source[1], { name: 'Manager agreement', styles: { textStyle: tok('text.lead') } })
+      ]),
+      row('draft', 'The first draft', 'Your draft comes back section by section. Here’s the opening sentence.', [
+        markedSentence(b, 'summary', 'Opening sentence', draft[0].p, 'text.h2'),
+        b.text('provenance', 'p', 'We write our examples by hand.', { name: 'About the examples', styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
+      ]),
+      row('review', 'Your review', 'Compare the draft with the policy. Is the weekly limit still clear?', [
+        b.text('check', 'p', 'Both say “up\u00a0to”. Three days is the most you can work remotely each week. You and your manager can agree on fewer.', { name: 'What to check', styles: { textStyle: tok('text.lead'), maxWidth: '30em' } }),
+        b.text('export', 'p', 'Make any edits, then mark the draft as reviewed. You can now copy or export it.', { name: 'Finishing the draft', styles: { maxWidth: '32em' } }),
+        b.el('actions', 'div', { name: 'Next steps', styles: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.lg'), rowGap: tok('space.xs'), marginBlockStart: tok('space.sm') } }, [
+          b.link('trial', TRIAL, 'Start free trial', 'primary', { name: 'Trial' }),
+          b.link('examples', pageLink('examples'), 'Read the examples', 'text', { name: 'Examples' })
+        ])
+      ])
+    ])
+  ]);
+}
+
+/**
+ * What happens to a visitor's writing, as two lengths: the brief, which stops short, and the draft, which runs off the
+ * page. No scale and no dates, since only the brief has an end.
+ */
+function briefAndDraft(b: ContentBuilder): string {
+  const FROM_EDGE = 'max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2)';
+  const band = (id: 'brief' | 'draft', word: string, fate: string, ground: string, ink: string, width: string, phone: string) =>
+    b.el(`life-${id}`, 'div', { name: word, styles: {
+      base: { layout: 'grid', gridTemplate: 'minmax(0, 1fr) auto', columnGap: tok('space.lg'), align: 'baseline', width, background: tok(ground), color: tok(ink), paddingInlineStart: FROM_EDGE, paddingInlineEnd: id === 'draft' ? FROM_EDGE : tok('space.xl'), paddingBlock: tok('space.lg') },
+      phone: { layout: 'stack', gap: tok('space.2xs'), width: phone, paddingInlineStart: tok('container.gutter'), paddingInlineEnd: tok('space.md'), paddingBlock: tok('space.md') }
+    } }, [
+      b.text(`life-${id}-word`, 'dt', word, { name: 'What', styles: { base: { textStyle: tok('text.display'), customCss: 'font-size: max(1em, min(9vw, 8.5rem)); line-height: 1' }, phone: { customCss: 'font-size: 17vw; line-height: 1' } } }),
+      b.text(`life-${id}-fate`, 'dd', fate, { name: 'What happens to it', styles: { base: { textStyle: tok('text.h3'), customCss: 'margin: 0' } } })
+    ]);
+  return b.el('life', 'section', { name: 'What happens to your writing', styles: { base: { layout: 'stack', gap: tok('space.xl'), paddingBlockStart: tok('space.2xl'), customCss: 'overflow: clip' }, phone: { gap: tok('space.lg'), paddingBlockStart: tok('space.xl') } } }, [
+    b.el('life-title-row', 'div', { name: 'Title row', styles: { base: { paddingInline: tok('container.gutter') } } }, [
+      b.text('life-title', 'h1', 'What happens to your writing?', { name: 'Title', styles: { base: { textStyle: tok('text.h2'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } })
+    ]),
+    b.el('life-list', 'dl', { name: 'Brief and draft', styles: { base: { layout: 'stack', customCss: 'margin: 0' } } }, [
+      band('brief', 'Brief', 'Deleted after 30\u00a0days', 'color.stage', 'color.on-stage', '66%', '74%'),
+      band('draft', 'Draft', 'Yours until you delete\u00a0it', 'color.text', 'color.background', '100%', '100%')
+    ])
+  ]);
+}
 
 export const AI_PRODUCT_KIT: SiteKit = siteKit(
   {
@@ -133,22 +212,17 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Do you write something else?', lead: 'Tell us what you write and we will say honestly whether it fits.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, stage)
       ]),
       kitPage({ key: 'how-it-works', title: 'How it works', route: '/how-it-works/', description: 'How a draft is made in {siteName}, and what stays with you.' }, (b) => [
-        b.place('content.steps-media', {
-          eyebrow: 'How it works',
-          heading: 'Brief, draft, review',
-          headingLevel: 'h1',
-          lead: 'One meeting follow-up in three steps. The last one is yours.',
-          steps: [
-            { title: 'Pick a template, write a brief', description: 'Choose the kind of document, then say who it is for, what it needs to achieve and the points it must include. A meeting follow-up has three sections: what was decided, who owns what and the next step.', image: sampleImage('draftwise-brief') },
-            { title: 'Get a first draft', description: 'The draft comes back beside your brief, each paragraph under the section it fills, in the tone you chose.', image: sampleImage('draftwise-draft') },
-            { title: 'Review and edit', description: 'The checklist marks what matches your brief and flags a line it did not ask for. Keep it or take it out; once nothing is waiting, mark the draft reviewed, then copy or export it.', image: sampleImage('draftwise-review') }
-          ]
-        }, { variant: { layout: 'stage' }, overrides: { picture: { base: { aspectRatio: '5/4' }, phone: { aspectRatio: '4/5' } } } }),
-        // The limits and the note that qualifies them, one group, as on Home.
+        b.place('intro.page', {
+          eyebrow: '',
+          heading: 'You can work remotely up to three days a week.',
+          markedWords: 'up to',
+          lead: 'Does that mean you get three days every week?'
+        }, { variant: { tone: 'default', layout: 'marked' }, overrides: { lead: { base: { color: tok('color.muted') } } } }),
+        policyReview(b),
         inSection(b, [
-          b.place('block.facts', { heading: 'Limits to know about', items: LIMITS }, { variant: { layout: 'grid' } }),
-          b.place('block.callout', { icon: 'shield-check', heading: 'What stays with you', text: 'You decide what is true, what is sent and who sees it. Do not put information in a brief that you would not be allowed to share.', actionLabel: '', actionLink: NO_LINK }, { ...muted, overrides: { root: { base: { marginBlockStart: tok('space.xl') } } } })
-        ], 'default'),
+          b.place('block.facts', { heading: 'Limits to know about', headingLevel: 'h2', items: LIMITS }, { overrides: { heading: { base: { textStyle: tok('text.h3') } } } }),
+          b.text('privacy', 'p', 'If you don’t have permission to share it, leave it out of your brief.', { name: 'What to leave out', styles: { textStyle: tok('text.h3') } })
+        ], 'default', 'default', { join: true }),
         b.place('faq.list', { lead: '',
           eyebrow: '',
           heading: 'Questions about drafts',
@@ -156,8 +230,7 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
             { question: 'Are the drafts always right?', answer: paragraphs('No. A draft is a starting point. It can contain mistakes, so check it before you use it.') },
             { question: 'Can I see what a draft is based on?', answer: paragraphs('A draft is based on your brief. The review checklist lists what to confirm against your own sources.') }
           ]
-        }, muted),
-        b.place('cta.banner', { eyebrow: '', heading: 'See it on your own brief', lead: 'Or read the whole example first: the brief, the draft and what the checklist said.', primaryLabel: 'Start free trial', primaryLink: TRIAL, secondaryLabel: 'Read the examples', secondaryLink: pageLink('examples') }, stage)
+        }, muted)
       ]),
       kitPage({ key: 'examples', title: 'Examples', route: '/examples/', description: 'Static examples of briefs and the drafts written from them, written by hand.' }, (b) => [
         b.place('demo.example', {
@@ -213,22 +286,21 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
         ] }, muted)
       ]),
       kitPage({ key: 'faq', title: 'FAQs', route: '/faq/', description: 'Answers about {siteName}: accuracy, privacy, plans and support.' }, (b) => [
+        briefAndDraft(b),
         b.place('faq.list', {
-          eyebrow: 'FAQs',
-          heading: 'What happens to your brief',
-          headingLevel: 'h1',
-          lead: 'And what a draft is, how the trial works and what stays with you.',
+          eyebrow: '',
+          heading: '',
+          lead: '',
           items: [
+            { question: 'What happens to my brief?', answer: paragraphs('Briefs are kept for 30 days, then deleted. Drafts stay in your account until you delete them, and only people you share them with can see them. These are sample terms.') },
             { question: 'What is a draft?', answer: paragraphs('A first version of a document, written from your brief. It is meant to be reviewed and edited by you.') },
             { question: 'Can a draft contain mistakes?', answer: paragraphs('Yes. Check every fact, name and date before you use a draft. The review checklist reminds you what to confirm.') },
-            { question: 'What happens to my brief?', answer: paragraphs('Briefs are kept for 30 days, then deleted. Drafts stay in your account until you delete them, and only people you share them with can see them. These are sample terms.') },
             { question: 'How does the free trial work?', answer: paragraphs('You get every feature for 7 days, and we ask for no payment details to start. At the end you choose a plan; your documents stay available to export either way.') },
             { question: 'Can I use my own templates?', answer: paragraphs('Yes. Add a template with the headings and tone you use, and drafts will follow it.') },
             { question: 'How do I reach a person?', answer: linked('Write to us from the ', { text: 'contact page', link: pageLink('contact') }, ' and tell us what you are trying to write.') }
           ],
           structuredData: true
-        }, { variant: { layout: 'split' }, overrides: { container: { base: { 'var:headingShare': 5 } } } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Ask about a document', lead: 'Tell us what you write, and we will say whether it suits.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, muted)
+        }, { variant: { layout: 'open' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
         contactForm(b, {

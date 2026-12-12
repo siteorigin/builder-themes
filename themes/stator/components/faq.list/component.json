@@ -291,7 +291,7 @@
 					"css": "--faq-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the heading takes beside the questions, from desktop up; the questions take the rest. Not used by Open cards.",
+					"description": "How many of twelve columns the heading takes beside the questions, from desktop up; the questions take the rest. Not used by Open cards or by Answers open.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
@@ -434,6 +434,9 @@
 				},
 				"cards": {
 					"label": "Open cards, two to a row"
+				},
+				"open": {
+					"label": "Answers open, in the page"
 				}
 			}
 		}

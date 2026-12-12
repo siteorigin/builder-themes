@@ -11,6 +11,7 @@
 	let {
 		eyebrow = 'Product',
 		heading = 'Plans, tasks and reviews in one place',
+		markedWords = '',
 		headingLevel = 'h1',
 		lead = 'Taskline keeps a small team on the same page: plan the week, assign the work, review what ships.',
 		showBreadcrumbs = false,
@@ -29,6 +30,7 @@
 	const trail = getContext('siteorigin:breadcrumb');
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
 	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead));
+	const markAt = $derived(has(heading) && has(markedWords) ? heading.indexOf(markedWords) : -1);
 	// The breadcrumb's name and Home's, in the language of the page.
 	const text = visitorText();
 	const textLang = visitorTextLang();
@@ -59,7 +61,11 @@
 				{/if}
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
-					{#if variant_layout === 'marked'}
+					{#if variant_layout === 'marked' && markAt >= 0}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>
+							{heading.slice(0, markAt)}<span class="intro__phrase"><span class="intro__mark">{markedWords}</span></span>{heading.slice(markAt + markedWords.length)}
+						</svelte:element>
+					{:else if variant_layout === 'marked' && !has(markedWords)}
 						<svelte:element this={headingLevel} class={['intro__heading', so_o?.heading]}><span data-so-text={so_text?.('heading')} class="intro__mark">{heading}</span></svelte:element>
 					{:else}
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -244,6 +250,12 @@
 		font-size: var(--so-text-display-size);
 		line-height: 1.12;
 		letter-spacing: var(--so-text-display-tracking);
+	}
+	/* Keep a short phrase together. A selection longer than the line can still wrap inside it. */
+	.intro__phrase {
+		display: inline-block;
+		max-inline-size: 100%;
+		vertical-align: top;
 	}
 	.intro__mark {
 		padding-inline: 0.06em;
