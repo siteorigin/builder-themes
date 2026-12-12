@@ -64,7 +64,7 @@
 <style>
 	/*
 	 * Purlin's product feature: one product as the runtime's card in the house frame, a hairline above it, the picture
-	 * squared and the price in Space Grotesk. The featured layout sets the picture and the copy side by side from
+	 * squared and the price in Archivo. The featured layout sets the picture and the copy side by side from
 	 * tablet (the runtime's), with the title at heading size. The tokens the card reads are set here so its title takes
 	 * the heading face and a badge is square, not a pill.
 	 */

@@ -30,7 +30,7 @@ export const PURLIN = createPack({
       'Pictures are real work, never decoration: a hero or a project shows the actual job, in 3:2 or 4:3. Leave a picture out rather than use a vague one. Every page works without pictures.',
       'Never invent proof or facts the owner has not given: no reviews, ratings, review counts, awards, licences, insurance, guarantees, years in business, customer counts, response times, prices or urgent-service claims. Leave the field out or ask the owner. Use testimonials, stats and badges only with the owner\'s own words and numbers.',
       'A quote or booking form is a request, not a confirmation: say "we will reply" and never promise a slot. Put the phone number, hours and service area beside the form.',
-      'Amber is a small highlight (a marker, a tag), never a large fill or text colour on a light ground. Keep headings left-aligned and avoid centred multi-line copy.'
+      'Every kit has a look of its own, and the opening sign carries its colour. Leave the sign to the opening and the page title, and the highlight to markers, the phone tab and one action. Headings start at the start edge; only the Services in pictures opening is centred.'
     ]
   }
 });

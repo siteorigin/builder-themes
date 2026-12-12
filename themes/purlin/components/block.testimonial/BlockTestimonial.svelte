@@ -63,7 +63,7 @@
 
 <style>
 	/*
-	 * Purlin's quote: a squared panel with a 4px edge bar at the start, the words in Space Grotesk, a hairline, then who
+	 * Purlin's quote: a squared panel with a 4px edge bar at the start, the words in Archivo, a hairline, then who
 	 * said it. The portrait is squared too; with none, the initials sit in a plain brand square. The featured size sets
 	 * the quote at heading scale and gives it room.
 	 */

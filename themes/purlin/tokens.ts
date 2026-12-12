@@ -23,8 +23,8 @@ export const PURLIN_TOKENS: TokenDef[] = [
   // paint the sign without moving the brand colour. Components read each with a core token as its fallback.
   { id: 'color.sign', label: 'Sign', group: 'color', value: '#174e40', description: 'The ground of the opening sign at the top of a page.' },
   { id: 'color.on-sign', label: 'Text on the sign', group: 'color', value: '#f6f8f1' },
-  { id: 'color.sign-action', label: 'Sign button', group: 'color', value: '#f6f8f1', description: 'The filled button on the sign, and its small label.' },
-  { id: 'color.on-sign-action', label: 'Sign button text', group: 'color', value: '#0f382d' },
+  { id: 'color.sign-action', label: 'Sign button', group: 'color', value: '#f7b52c', description: 'The filled button on the sign, and its small label.' },
+  { id: 'color.on-sign-action', label: 'Sign button text', group: 'color', value: '#13211d' },
   { id: 'color.call', label: 'Phone tab', group: 'color', value: '#f7b52c', description: 'The tab at the top of every page that holds the phone number.' },
   { id: 'color.on-call', label: 'Text on the phone tab', group: 'color', value: '#13211d' },
   { id: 'color.brand-mark', label: 'Mark on brand sections', group: 'color', value: '#f7b52c', description: 'The small square that starts a label on the brand color.' },

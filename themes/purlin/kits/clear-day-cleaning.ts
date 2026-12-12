@@ -60,30 +60,12 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
           secondaryLabel: 'Compare cleaning options',
           secondaryLink: pageLink('service-options'),
           image: sampleImage('clearday-hero'),
-          services: []
-        }, { variant: { layout: 'framed' }, overrides: { container: { base: { 'var:copyShare': 6 } }, media: { phone: { objectPosition: '50% 18%' } } } }),
-        b.place('content.routes', {
-          eyebrow: 'Who we clean for',
-          heading: 'Home or workplace?',
-          lead: '',
-          jumpLinks: true,
-          routes: [
-            {
-              tag: 'Homes', icon: 'house', title: 'Home cleaning',
-              summary: 'Houses and flats, cleaned room by room against a list you can read first.',
-              signs: signs('A house or a flat', 'Weekly, fortnightly or a one-off'),
-              start: 'Tell us the rooms and how often, and we send a quote.',
-              linkLabel: 'See home cleaning', link: pageLink('home-cleaning'), note: ''
-            },
-            {
-              tag: 'Workplaces', icon: 'building', title: 'Commercial cleaning',
-              summary: 'Offices, shops and studios, cleaned outside your opening hours where you like.',
-              signs: signs('An office, shop or studio', 'Cleaning before you open or after you close'),
-              start: 'Send the size of the space and how often; for a bigger workplace we look round before we quote.',
-              linkLabel: 'See commercial cleaning', link: pageLink('commercial-cleaning'), note: ''
-            }
+          services: [
+            { label: 'Home cleaning', note: 'Houses and flats', link: pageLink('home-cleaning') },
+            { label: 'Commercial cleaning', note: 'Offices, shops and studios', link: pageLink('commercial-cleaning') },
+            { label: 'Cleaning options', note: 'One-off, regular or deep', link: pageLink('service-options') }
           ]
-        }, { variant: { tone: 'muted', emphasis: 'equal', layout: 'rows' } }),
+        }, { variant: { layout: 'framed' }, overrides: { container: { base: { 'var:copyShare': 6 } }, media: { phone: { objectPosition: '50% 18%' } } } }),
         b.place('content.media', {
           eyebrow: 'What is included',
           heading: 'A clean you can check',
@@ -104,11 +86,12 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
             { icon: 'calendar', title: 'We agree a day', description: 'You choose the day and time that suits you, and we confirm it.' },
             { icon: 'sparkles', title: 'We clean to the list', description: 'We work through the written list and tell you if anything needs more.' }
           ]
-        }, { variant: { tone: 'inverse' } }),
+        }, { variant: { tone: 'muted' } }),
         areasStrip(b, {
           intro: { eyebrow: 'Where we clean', heading: 'Four areas around Brightwater', lead: 'Homes and small workplaces in each of them.' },
           areas: PLACES,
-          edge: { heading: 'Not on the list?', text: 'Tell us your suburb and we will confirm whether we can come.', linkLabel: 'See the service areas', link: pageLink('service-areas') }
+          edge: { heading: 'Not on the list?', text: 'Tell us your suburb and we will confirm whether we can come.', linkLabel: 'See the service areas', link: pageLink('service-areas') },
+          tone: 'default'
         }),
         b.place('faq.list', {
           eyebrow: 'Questions',
@@ -121,7 +104,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
             { question: 'What if something is missed?', answer: 'Tell us what was missed and where, and we will talk it through with you.' },
             { question: 'Can I change or stop a regular clean?', answer: 'Yes. Tell us before the next visit and we will adjust it.' }
           ]
-        }),
+        }, { variant: { tone: 'muted' } }),
         b.place('cta.banner', {
           eyebrow: 'Next step',
           heading: 'Tell us about the property',
@@ -134,7 +117,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'home-cleaning', title: 'Home cleaning', route: '/home-cleaning/', description: 'Regular, deep and move-out cleaning for houses and flats in Brightwater and nearby.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Home cleaning', heading: 'Cleaning for houses and flats', lead: 'Regular cleans, deep cleans and cleans for moving in or out.' }),
+        b.place('intro.page', { eyebrow: 'Home cleaning', heading: 'Cleaning for houses and flats', image: sampleImage('clearday-kitchen'), lead: 'Regular cleans, deep cleans and cleans for moving in or out.' }),
         FACTS(b, [
           { label: 'Homes', value: 'Houses and flats, lived in or empty' },
           { label: 'How often', value: 'Weekly, fortnightly, monthly or once' },
@@ -184,7 +167,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'commercial-cleaning', title: 'Commercial cleaning', route: '/commercial-cleaning/', description: 'Office, shop and studio cleaning in Brightwater and nearby, on a schedule that suits the workplace.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Commercial cleaning', heading: 'Cleaning for small workplaces', lead: 'Offices, shops and studios, cleaned on a schedule that fits how you work.' }),
+        b.place('intro.page', { eyebrow: 'Commercial cleaning', heading: 'Cleaning for small workplaces', image: sampleImage('clearday-hero'), lead: 'Offices, shops and studios, cleaned on a schedule that fits how you work.' }, { overrides: { image: { tablet: { objectPosition: '50% 20%' }, phone: { objectPosition: '50% 20%' } } } }),
         FACTS(b, [
           { label: 'Workplaces', value: 'Offices, shops, studios and shared areas' },
           { label: 'When', value: 'Before or after your opening hours' },
@@ -287,6 +270,7 @@ export const CLEAR_DAY_CLEANING_KIT: SiteKit = siteKit(
           ],
           action: { label: 'Get a cleaning quote', link: pageLink('contact') },
           areas: PLACES,
+          close: { heading: 'What needs cleaning?', lead: 'Tell us the rooms, how often and which area you are in.' },
           edge: {
             heading: 'Not on the list?',
             text: 'If you are close to one of these areas, ask. We will say plainly whether we can come, and what it would change.'

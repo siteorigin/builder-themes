@@ -131,7 +131,7 @@
 <style>
 	/*
 	 * Purlin's product search: a heading and a line of copy, one squared search field at least 48px tall, then the
-	 * results as the product grid draws them (a hairline above each card, prices in Space Grotesk) or, as suggestions,
+	 * results as the product grid draws them (a hairline above each card, prices in Archivo) or, as suggestions,
 	 * plain hairline-ruled links. The runtime draws the cards on the theme's tokens; the ones it reads are set here so a
 	 * card title takes the heading face and a badge is square, not a pill.
 	 */

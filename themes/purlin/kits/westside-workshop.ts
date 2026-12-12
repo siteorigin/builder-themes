@@ -6,10 +6,15 @@
  * the owner to replace. A booking is only ever a request: the form is unconnected until the owner connects one, and
  * nothing here says a time is confirmed, a price is fixed or a result is guaranteed.
  */
-import type { SiteKit } from '@catalogue/content';
+import type { KitCollection, SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { requestPage } from './request-page';
 import { scope, serviceFields, serviceSheet } from './services';
+
+/** An entry as a kit writes it: with the fixed ID (`entryId`) other content links to, which the entry type omits. */
+type KitEntry = KitCollection['entries'][number];
+/** A link to one of this kit's own entries, by the entry's ID. */
+const entryLink = (id: string) => ({ type: 'entry', target: id }) as const;
 
 const NO_LINK = { type: 'none', target: '' };
 const NO_IMAGE = { assetId: null, alt: '' };
@@ -83,10 +88,10 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             secondaryLink: pageLink('location'),
             image: sampleImage('westside-hero'),
             services: [
-              { label: 'Servicing', note: 'Oil, filters and checks', link: pageLink('services') },
-              { label: 'Brakes', note: 'Pads, discs and fluid', link: pageLink('services') },
-              { label: 'Tyres', note: 'Fitting and punctures', link: pageLink('services') },
-              { label: 'Warning lights', note: 'Read, then checked by hand', link: pageLink('services') }
+              { label: 'Servicing', note: 'Oil, filters and checks', link: entryLink('en_wwservice') },
+              { label: 'Brakes', note: 'Pads, discs and fluid', link: entryLink('en_wwbrakes') },
+              { label: 'Tyres', note: 'Fitting and punctures', link: entryLink('en_wwtyres') },
+              { label: 'Warning lights', note: 'Read, then checked by hand', link: entryLink('en_wwwarning') }
             ]
           }, { variant: { layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),
           b.place(
@@ -125,12 +130,12 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             heading: 'What we work on',
             lead: 'The jobs most cars need, described plainly. We quote each one after we have seen the car. Services has more on each.',
             items: [
-              card('wrench', 'Car servicing', 'Oil, filters and the checks a service covers, written up so you know what was done.', 'More on servicing', pageLink('services')),
-              card('car', 'Brake repairs', 'Pads, discs and fluid, looked at first and replaced only if they need it.', 'More on brakes', pageLink('services')),
-              card('settings', 'Suspension and steering', 'Knocks, pulling and uneven tyre wear, traced to the part that is causing them.', 'More on suspension', pageLink('services')),
-              card('search', 'Warning lights and faults', 'We read what the car reports, then check it by hand before we suggest a repair.', 'More on warning lights', pageLink('services')),
-              card('life-buoy', 'Tyres and wheels', 'Fitting, balancing and puncture repairs, and a look at wear while the wheel is off.', 'More on tyres', pageLink('services')),
-              card('battery-charging', 'Batteries and electrics', 'Battery tests and replacements, bulbs, and faults that come and go.', 'More on electrics', pageLink('services'))
+              card('wrench', 'Car servicing', 'Oil, filters and the checks a service covers, written up so you know what was done.', 'More on servicing', entryLink('en_wwservice')),
+              card('car', 'Brake repairs', 'Pads, discs and fluid, looked at first and replaced only if they need it.', 'More on brakes', entryLink('en_wwbrakes')),
+              card('settings', 'Suspension and steering', 'Knocks, pulling and uneven tyre wear, traced to the part that is causing them.', 'More on suspension', entryLink('en_wwsuspension')),
+              card('search', 'Warning lights and faults', 'We read what the car reports, then check it by hand before we suggest a repair.', 'More on warning lights', entryLink('en_wwwarning')),
+              card('life-buoy', 'Tyres and wheels', 'Fitting, balancing and puncture repairs, and a look at wear while the wheel is off.', 'More on tyres', entryLink('en_wwtyres')),
+              card('battery-charging', 'Batteries and electrics', 'Battery tests and replacements, bulbs, and faults that come and go.', 'More on electrics', entryLink('en_wwbattery'))
             ]
           }),
           b.place(
@@ -187,7 +192,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
         (b) => [
           b.place('intro.page', {
             eyebrow: 'Services',
-            heading: 'Servicing and repairs',
+            heading: 'Servicing and repairs', image: sampleImage('westside-engine'),
             lead: 'Plain descriptions of each job, so you can tell whether we can help before you ask.'
           }),
           // The services themselves, so each row opens that service's own page and a new service joins the list.
@@ -240,7 +245,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
         (b) => [
           b.place('intro.page', {
             eyebrow: 'Workshop',
-            heading: 'The workshop and the people in it',
+            heading: 'The workshop and the people in it', image: sampleImage('westside-hero'),
             lead: 'A small independent garage in Westside, where you can see the work being done.'
           }),
           b.place(
@@ -531,6 +536,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
         entryLayout: 'service',
         entries: [
           {
+            entryId: 'en_wwservice',
             title: 'Car servicing',
             terms: { categories: ['servicing'] },
             publishedAt: '2026-01-06',
@@ -545,6 +551,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             )
           },
           {
+            entryId: 'en_wwbrakes',
             title: 'Brake repairs',
             terms: { categories: ['repairs'] },
             publishedAt: '2026-01-07',
@@ -559,6 +566,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             )
           },
           {
+            entryId: 'en_wwsuspension',
             title: 'Suspension and steering',
             terms: { categories: ['repairs'] },
             publishedAt: '2026-01-08',
@@ -573,6 +581,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             )
           },
           {
+            entryId: 'en_wwwarning',
             title: 'Warning lights and faults',
             terms: { categories: ['faults-and-electrics'] },
             publishedAt: '2026-01-09',
@@ -587,6 +596,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             )
           },
           {
+            entryId: 'en_wwtyres',
             title: 'Tyres and wheels',
             terms: { categories: ['repairs'] },
             publishedAt: '2026-01-10',
@@ -601,6 +611,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             )
           },
           {
+            entryId: 'en_wwbattery',
             title: 'Batteries and electrics',
             terms: { categories: ['faults-and-electrics'] },
             publishedAt: '2026-01-11',
@@ -614,7 +625,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
               'How the car behaves when it is cold, whether it has stood unused for a while, and any dashboard lights.'
             )
           }
-        ]
+        ] as unknown as KitEntry[]
       }
     ]
   },

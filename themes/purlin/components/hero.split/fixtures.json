@@ -20,5 +20,576 @@
 			"eyebrow": "",
 			"lead": ""
 		}
+	},
+	"media-start-with-services": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening a copper joint"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Blocked drains",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "media-start"
+		}
+	},
+	"stacked-with-services": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening a copper joint"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Blocked drains",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "stacked"
+		}
+	},
+	"photo-first-with-services": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening a copper joint"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Blocked drains",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "photo-first"
+		}
+	},
+	"plate-with-services": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening a copper joint"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Blocked drains",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "plate"
+		}
+	},
+	"selector-with-services": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening a copper joint"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Blocked drains",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "selector"
+		}
+	},
+	"framed-with-services": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening a copper joint"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Blocked drains",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "framed"
+		}
+	},
+	"pictures-with-services": {
+		"props": {
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Pipework",
+					"note": "Copper and plastic",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": "@media:harbour-pipework",
+						"alt": "A finished job"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": "@media:harbour-bathroom",
+						"alt": "A finished job"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": "@media:harbour-heater",
+						"alt": "A finished job"
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Kitchens",
+					"note": "Sinks and taps",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": "@media:harbour-kitchen",
+						"alt": "A finished job"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "pictures"
+		}
+	},
+	"one-service": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening a copper joint"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Open Monday to Friday",
+					"note": "7:30 to 17:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"six-services": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening a copper joint"
+			},
+			"services": [
+				{
+					"id": "item-1",
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Blocked drains",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Kitchen and laundry appliances",
+					"note": "Sinks, dishwashers and washing machines connected",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Checks",
+					"note": "A look over the pipework",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		}
+	},
+	"no-services": {
+		"props": {
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening a copper joint"
+			},
+			"services": []
+		}
 	}
 }

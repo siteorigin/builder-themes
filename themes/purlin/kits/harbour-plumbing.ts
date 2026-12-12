@@ -7,13 +7,18 @@
  * `services` holds one entry per job type on the `service` layout, and `jobs` holds three finished jobs on the
  * `project` layout. Nothing here claims a licence, a price, a response time or round-the-clock work.
  */
-import type { SiteKit } from '@catalogue/content';
+import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { areasPage, areasStrip } from './areas-page';
 import { requestPage } from './request-page';
 import { signs } from './routes';
 import { JOB_WORDS, workFields, jobFacts } from './work';
 import { scope, serviceFields, serviceSheet } from './services';
+
+/** An entry as a kit writes it: with the fixed ID (`entryId`) other content links to, which the entry type omits. */
+type KitEntry = KitCollection['entries'][number];
+/** A link to one of this kit's own entries, by the entry's ID. */
+const entryLink = (id: string) => ({ type: 'entry', target: id }) as const;
 
 const SERVICES = '@collection:services';
 const JOBS = '@collection:jobs';
@@ -78,30 +83,30 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Plumbing repairs and installations in Harbour Bay, Millbrook, Eastside and North Quay.' }, (b) => [
         b.place('hero.split', {
-          eyebrow: 'Plumbers in Harbour Bay',
-          heading: 'Plumbing repairs and installs in Harbour Bay',
-          lead: 'Leaks, blocked drains, hot water and bathroom or kitchen pipework for homes in Harbour Bay, Millbrook, Eastside and North Quay.',
-          primaryLabel: 'Request a quote',
-          primaryLink: pageLink('contact'),
-          secondaryLabel: `Call ${PHONE}`,
-          secondaryLink: TEL,
+          eyebrow: 'Repairs and new pipework',
+          heading: 'Plumbing repairs in Harbour Bay',
+          lead: 'Leaks, blocked drains, hot water and new pipework for homes around Harbour Bay.',
+          primaryLabel: `Call ${PHONE}`,
+          primaryLink: TEL,
+          secondaryLabel: 'Request a quote',
+          secondaryLink: pageLink('contact'),
           image: sampleImage('harbour-hero'),
           services: [
-            { label: 'Leaks and taps', note: 'Traced, repaired, tested', link: pageLink('services') },
-            { label: 'Blocked drains', note: 'Cleared, and the cause explained', link: pageLink('services') },
-            { label: 'Hot water', note: 'Repaired or replaced', link: pageLink('services') },
-            { label: 'Bathrooms', note: 'Pipework and fitting', link: pageLink('services') }
+            { label: 'Leaks and taps', note: 'Traced, repaired, tested', link: entryLink('en_hpleaks') },
+            { label: 'Blocked drains', note: 'Cleared, and the cause explained', link: entryLink('en_hpdrains') },
+            { label: 'Hot water', note: 'Repaired or replaced', link: entryLink('en_hphotwater') },
+            { label: 'Bathrooms', note: 'Pipework and fitting', link: entryLink('en_hpbathrooms') }
           ]
-        }, { variant: { layout: 'default' } }),
+        }, { variant: { layout: 'default' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }),
         b.place('content.routes', {
           eyebrow: 'Get started',
-          heading: 'Broken, or planned?',
+          heading: 'Repair or installation?',
           lead: '',
-          jumpLinks: true,
+          jumpLinks: false,
           routes: [
             {
               tag: 'Can\u2019t wait', icon: 'phone', title: 'Something has stopped working',
-              summary: 'A leak, a blocked drain or no hot water.',
+              summary: '',
               signs: signs('Water where it should not be', 'A drain or toilet that will not clear', 'No hot water, or a tap that will not turn off'),
               start: 'You call, tell us what you can see and where, and we say when we can come.',
               linkLabel: `Call ${PHONE}`, link: TEL, note: `Lines open ${HOURS}`
@@ -114,37 +119,13 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
               linkLabel: 'Request a quote', link: pageLink('contact'), note: ''
             }
           ]
-        }, { variant: { tone: 'muted' } }),
-        b.place('features.grid', {
-          eyebrow: 'What we do',
-          heading: 'Common plumbing jobs',
-          lead: 'Repairs, replacements and new work around the house. Not sure which one yours is? Describe it and we will tell you. Each one has its own page under Services.',
-          items: [
-            { icon: 'droplet', title: 'Blocked drains and toilets', description: 'We clear the blockage, find out why it happened and tell you what to do next.', linkLabel: 'More on drains', link: pageLink('services') },
-            { icon: 'wrench', title: 'Leaking taps and pipes', description: 'Dripping taps, damp patches and joints that weep: repaired or replaced.', linkLabel: 'More on leaks', link: pageLink('services') },
-            { icon: 'flame', title: 'Hot water systems', description: 'Cylinders, tanks and heaters: repairs, replacement and the pipework around them.', linkLabel: 'More on hot water', link: pageLink('services') },
-            { icon: 'bath', title: 'Bathroom plumbing', description: 'Basins, baths, showers and toilets fitted, moved or reconnected.', linkLabel: 'More on bathrooms', link: pageLink('services') },
-            { icon: 'house', title: 'Kitchen and laundry', description: 'Sinks, taps, dishwasher and washing machine connections.', linkLabel: 'More on kitchens', link: pageLink('services') },
-            { icon: 'clipboard-check', title: 'Maintenance checks', description: 'A look over taps, valves, pipework and drains before something fails.', linkLabel: 'More on checks', link: pageLink('services') }
-          ]
-        }, { variant: { layout: 'sticky-split' } }),
+        }, { variant: { tone: 'muted', layout: 'rows' } }),
         b.place('blog.posts', { eyebrow: 'Example work', heading: 'Jobs like yours', lead: '', collection: JOBS, count: 3, columns: '3', showDate: false, showAuthor: false, showCategories: false, showExcerpt: true, showReadMore: true, readMoreLabel: 'Read about the job' }, { variant: { layout: 'grid' } }),
         areasStrip(b, {
           intro: { eyebrow: 'Where we work', heading: 'Local to Harbour Bay', lead: '' },
           areas: PLACES,
           edge: { heading: 'Just outside?', text: 'Tell us your suburb and we will confirm whether we can come.', linkLabel: 'See the service areas', link: pageLink('areas') }
         }),
-        b.place('content.steps', {
-          eyebrow: 'How a job runs',
-          heading: 'From first call to finished work',
-          lead: '',
-          steps: [
-            { icon: 'phone', title: 'Tell us the problem', description: 'Call or send the form with what you can see, hear or smell, and where.' },
-            { icon: 'clipboard-list', title: 'We look and quote', description: 'We see the job, explain the options and quote the work before we start.' },
-            { icon: 'wrench', title: 'We do the work', description: 'We keep the work tidy and tell you what we find as we go.' },
-            { icon: 'circle-check', title: 'We check and tidy up', description: 'We test what we have fitted, clean up and show you before we leave.' }
-          ]
-        }, { variant: { tone: 'inverse' } }),
         b.place(
           'faq.list',
           {
@@ -155,12 +136,10 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
               { question: 'How do you price a job?', answer: 'We quote repairs and fitting after we have seen the job, and explain what is included before any work starts. A maintenance check is priced when you book it.' },
               { question: 'Which areas do you cover?', answer: `${AREAS}. Ask us if you are close to those.` },
               { question: 'What should I tell you?', answer: 'What is wrong, where in the house, when it started and whether the water is still running. Photos help, and you can describe them in the form.' },
-              { question: 'Do you repair as well as install?', answer: 'Yes. We fix what is there where it makes sense, and we say so when replacing it is the better choice.' },
-              { question: 'Do I need to be home?', answer: 'Someone needs to let us in and agree the work. Tell us if access is awkward.' },
-              { question: 'Can you work around my day?', answer: 'Tell us the days and times that suit you in the form. We will confirm a time with you once we have talked.' }
+              { question: 'Do I need to be home?', answer: 'Someone needs to let us in and agree the work. Tell us if access is awkward.' }
             ]
           },
-          { variant: { tone: 'muted' } }
+          { variant: { tone: 'default' } }
         ),
         b.place('cta.banner', {
           eyebrow: 'Get a quote',
@@ -176,7 +155,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'The plumbing jobs {siteName} takes on, from blocked drains to bathroom pipework.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'What we do',
-          heading: 'Plumbing services',
+          heading: 'Plumbing services', image: sampleImage('harbour-pipework'),
           lead: 'Repairs, replacements and new pipework for homes in Harbour Bay and around. Open a service to see what it covers.'
         }),
         b.place('blog.posts', { eyebrow: '', heading: 'All services', lead: '', collection: SERVICES, count: 12, showDate: false, showAuthor: false, showCategories: true, showExcerpt: true, showReadMore: true, readMoreLabel: 'See what is covered' }, { variant: { layout: 'text' } }),
@@ -207,6 +186,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
           ],
           action: { label: 'Request a quote', link: pageLink('contact') },
           areas: PLACES,
+          close: { heading: 'Where is the leak?', lead: 'Or the blocked drain, or the cold shower. Tell us what is wrong and which suburb you are in.' },
           edge: {
             heading: 'Between areas?',
             text: 'Call or put your suburb in the form and we will confirm whether we can come. A short way past the four above is usually fine.'
@@ -227,7 +207,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
               'We tell you what is wrong, what the options are and what each costs before we start. If we find something else on the way, we stop and tell you first.'
             ],
             points: [{ text: 'We look at the job before we quote it.' }, { text: 'We explain the work in plain words.' }, { text: 'We tidy up when we are done.' }],
-            image: sampleImage('harbour-team'),
+            image: sampleImage('harbour-visit'),
             actionLabel: '',
             linkLabel: ''
           },
@@ -303,6 +283,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
         entryLayout: 'service',
         entries: [
           {
+            entryId: 'en_hpdrains',
             title: 'Blocked drains and toilets',
             terms: { categories: ['repairs'] },
             publishedAt: '2026-01-12',
@@ -316,6 +297,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
+            entryId: 'en_hpleaks',
             title: 'Leaking taps and pipes',
             terms: { categories: ['repairs'] },
             publishedAt: '2026-01-12',
@@ -330,6 +312,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
+            entryId: 'en_hphotwater',
             title: 'Hot water systems',
             terms: { categories: ['repairs', 'installations'] },
             publishedAt: '2026-01-12',
@@ -344,6 +327,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
+            entryId: 'en_hpbathrooms',
             title: 'Bathroom plumbing',
             terms: { categories: ['installations'] },
             publishedAt: '2026-01-12',
@@ -358,6 +342,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
+            entryId: 'en_hpkitchens',
             title: 'Kitchen and laundry plumbing',
             terms: { categories: ['installations'] },
             publishedAt: '2026-01-12',
@@ -372,6 +357,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
+            entryId: 'en_hpchecks',
             title: 'Maintenance checks',
             terms: { categories: ['maintenance'] },
             publishedAt: '2026-01-12',
@@ -384,7 +370,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
               'Tell us about any problems you have already noticed.'
             ].join('\n\n')
           }
-        ]
+        ] as unknown as KitEntry[]
       },
       {
         key: 'jobs',

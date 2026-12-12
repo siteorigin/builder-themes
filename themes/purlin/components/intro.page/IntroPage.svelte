@@ -1,11 +1,11 @@
 <script>
 	/**
-	 * Page introduction, plain: an inner page's title with an eyebrow and a line of copy, and with Breadcrumbs on, the
-	 * trail from Home to the page above them. It keeps the contract and carries no design: redesign it in the theme's
-	 * own language.
+	 * Page introduction: an inner page's title with an eyebrow, a line of copy and, when one is chosen, a photograph at the
+	 * end; with Breadcrumbs on, the trail from Home to the page sits above them.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
+	import SoImage from '../runtime/Image.svelte';
 	import { has } from '../runtime/util.js';
 	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
@@ -14,9 +14,11 @@
 		heading = 'A title for this page',
 		headingLevel = 'h1',
 		lead = 'A sentence on what this page covers and who it is for.',
+		image,
 		showBreadcrumbs = false,
-		variant_tone = 'muted',
+		variant_tone = 'brand',
 		so_text,
+		so_eager = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -37,7 +39,7 @@
 </script>
 
 <section class={['intro', 'so-section', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['intro__inner', so_o?.container]}>
+	<div class={['intro__inner', has(image) && 'intro__inner--pictured', so_o?.container]}>
 		{#if hasContent}
 			<div class={['intro__content', so_o?.content]}>
 				{#if steps.length}
@@ -64,6 +66,9 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
+		{#if has(image)}
+			<figure class="intro__figure"><SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 45vw, 100vw" class={['intro__image', so_o?.image]} /></figure>
+		{/if}
 	</div>
 </section>
 
@@ -86,10 +91,15 @@
 		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
 	}
 
-	.intro { align-content: center; padding-block: var(--so-space-2xl) var(--so-space-xl); }
+	.intro { container-type: inline-size; align-content: center; padding-block: var(--so-space-2xl) var(--so-space-xl); }
 	:where(.intro--tone-muted, .intro--tone-inverse, .intro--tone-brand) { padding-block-end: var(--so-space-2xl); }
 	.intro__inner { max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); margin-inline: auto; padding-inline: var(--so-container-gutter); }
 	.intro__content { display: grid; gap: var(--so-space-sm); max-width: 60rem; }
+	/* The photograph is part of the board: under the words from edge to edge on a phone, and at the end edge beside them. */
+	.intro__figure { position: relative; margin: var(--so-space-xl) calc(-1 * var(--so-container-gutter)) calc(-1 * var(--so-space-2xl)); aspect-ratio: 16 / 9; overflow: hidden; background: var(--so-color-surface-alt); }
+	:where(.intro__figure) :global(:is(picture, img, .so-img--placeholder)) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; border: 0; border-radius: 0; aspect-ratio: auto; }
+	:where(.intro__figure) :global(picture) > :global(img) { position: static; }
+	@media (min-width: 600px) { .intro__figure { aspect-ratio: 2 / 1; } }
 	.intro__breadcrumb { font-size: var(--so-text-small-size); color: var(--so-color-muted); }
 	:where(.intro--tone-inverse, .intro--tone-brand) .intro__breadcrumb { color: color-mix(in srgb, currentColor 88%, transparent); }
 	.intro__crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--so-space-xs); margin-block: calc((1lh - 2.75rem) / 2); }
@@ -132,5 +142,7 @@
 		.intro { padding-block: var(--so-space-2xl); }
 		/* The title runs the width of the sign and what the page is about sits beside its foot. */
 		.intro__content { row-gap: var(--so-space-md); }
+		.intro__inner--pictured { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--so-space-xl); align-items: center; min-height: 20rem; }
+		.intro__figure { align-self: stretch; margin-block: calc(-1 * var(--so-space-2xl)); margin-inline: 0 calc(-1 * max(var(--so-container-gutter), (100cqi - var(--so-container-content)) / 2)); aspect-ratio: auto; }
 	}
 </style>

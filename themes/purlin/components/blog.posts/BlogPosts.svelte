@@ -226,6 +226,9 @@
 	/* Focus rings the whole card, the link's real target, rather than the title's words alone. */
 	:where(.posts__card) :global(.posts__title:where(:focus-visible)) { outline: none; }
 	:where(.posts__card) :global(.posts__title:where(:focus-visible))::after { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 4px; border-radius: var(--so-radius-sm); }
+	/* The job sheet's marker starts a title that has no category over it to carry one. */
+	.posts__name:where(.posts__body > :first-child) { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: var(--so-space-sm); }
+	.posts__name:where(.posts__body > :first-child)::before { content: ''; width: 0.5em; height: 0.5em; margin-block-start: calc((1lh - 0.5em) / 2); background: var(--so-eyebrow-mark, var(--so-color-accent)); }
 	.posts__meta { display: flex; flex-wrap: wrap; align-items: center; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--posts-quiet); }
 	.posts__meta > * + *::before { content: ''; display: inline-block; width: 0.3em; height: 0.3em; margin-inline: 0.7em; background: currentColor; vertical-align: middle; }
 
@@ -239,7 +242,13 @@
 	:where(.posts__body) .posts__more { min-height: 0; padding-block: 0; }
 	/* Picture at the end on a phone: a small thumbnail beside the words rather than a full-width picture above them. */
 	@media (max-width: 639.98px) {
-		:where(.posts--layout-image-right) .posts__card:where(.posts__card--pictured) { grid-template-columns: minmax(0, 1fr) 6.5rem; column-gap: var(--so-space-md); padding-block: var(--so-space-md); }
+		:where(.posts--layout-image-right) .posts__card:where(.posts__card--pictured) { grid-template-columns: minmax(0, 1fr) 6rem; grid-template-rows: auto 1fr; gap: var(--so-space-xs) var(--so-space-md); padding-block: var(--so-space-md); }
+		/* The name sits beside the thumbnail; what follows it runs the row's whole width underneath. */
+		:where(.posts--layout-image-right .posts__card--pictured) .posts__body { display: contents; }
+		:where(.posts--layout-image-right .posts__card--pictured) :global(.posts__image) { grid-column: 2; grid-row: 1; }
+		:where(.posts--layout-image-right .posts__card--pictured:has(.posts__category)) :global(.posts__image) { grid-row: 1 / span 2; }
+		:where(.posts--layout-image-right .posts__card--pictured) :is(.posts__category, .posts__name) { grid-column: 1; }
+		:where(.posts--layout-image-right .posts__card--pictured) :is(.posts__meta, .posts__text, .posts__more) { grid-column: 1 / -1; }
 		:where(.posts--layout-image-right .posts__card--pictured) :global(.posts__image) { aspect-ratio: 1 / 1; }
 	}
 	@media (min-width: 640px) {
@@ -277,11 +286,19 @@
 		:where(.posts--layout-grid, .posts--layout-masonry) .posts__list:where(:has(> .posts__item:nth-child(2):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 		/* Featured: the newest entry runs across the whole width, its picture beside it, the rest below in columns; its
 		   text sits level with the middle of its picture, not stranded at the top of a tall row (set from 640px above). */
-		/* A row with its picture at the end edge uses the middle too: title and details at the start, the excerpt beside them. */
-		:where(.posts--layout-image-right) .posts__card { padding-block: var(--so-space-md); }
-		:where(.posts--layout-image-right) .posts__body { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: repeat(3, auto) 1fr; column-gap: var(--so-space-xl); }
+		/* A row with its picture at the end edge: the name, what it is, and the cue, each on one line down the list. */
+		:where(.posts--layout-image-right) { --posts-cols: minmax(0, 1fr) minmax(0, 9rem); }
+		:where(.posts--layout-image-right) .posts__card { align-items: center; padding-block: var(--so-space-md); }
+		:where(.posts--layout-image-right) .posts__body { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(8rem, auto); column-gap: var(--so-space-lg); }
 		:where(.posts--layout-image-right .posts__body) > :global(*) { grid-column: 1; }
-		:where(.posts--layout-image-right .posts__body) > .posts__text { grid-column: 2; grid-row: 1 / -1; align-self: center; }
+		:where(.posts--layout-image-right .posts__body) > .posts__text { grid-column: 2; grid-row: 1 / span 4; align-self: center; }
+		:where(.posts--layout-image-right .posts__body) > .posts__more { grid-column: 3; grid-row: 1 / span 4; align-self: center; justify-self: end; margin: 0; white-space: nowrap; }
+		/* Picture rows are lines of a job sheet: the words beside the picture, level with its middle, and the cue at the end edge. */
+		:where(.posts--layout-standard, .posts--layout-image-left) .posts__card { align-items: center; padding-block: var(--so-space-md); }
+		:where(.posts--layout-standard, .posts--layout-image-left) .posts__body:where(:has(> .posts__more)) { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--so-space-xl); }
+		:where(.posts--layout-standard .posts__body, .posts--layout-image-left .posts__body) > :global(*) { grid-column: 1; }
+		:where(.posts--layout-standard .posts__body, .posts--layout-image-left .posts__body) > .posts__more { grid-column: 2; grid-row: 1 / span 4; align-self: center; justify-self: end; margin: 0; white-space: nowrap; }
+		:where(.posts--layout-standard .posts__body, .posts--layout-image-left .posts__body) :global(.posts__title) { font-size: calc(var(--so-text-h3-size) * 1.2); }
 		/* Text rows use the width: the title and its details at the start, the excerpt beside them, the cue at the end edge. */
 		/* On the site's twelve columns, so the excerpts start on the line the theme's split sections use (column six). */
 		:where(.posts--layout-text) .posts__body { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: repeat(3, auto) 1fr; column-gap: var(--so-grid-gutter); align-items: baseline; }
@@ -289,5 +306,5 @@
 		:where(.posts--layout-text .posts__body) > .posts__text { grid-column: 6 / span 4; grid-row: 1 / -1; align-self: center; }
 		:where(.posts--layout-text .posts__body) > .posts__more { grid-column: 10 / -1; grid-row: 1 / -1; align-self: center; justify-self: end; margin: 0; text-align: end; white-space: nowrap; }
 	}
-	@media (forced-colors: active) { .posts__eyebrow::before { background: Highlight; } }
+	@media (forced-colors: active) { .posts__eyebrow::before, .posts__name::before { background: Highlight; } }
 </style>

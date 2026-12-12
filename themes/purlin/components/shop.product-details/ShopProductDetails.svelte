@@ -89,7 +89,7 @@
 	/*
 	 * Purlin's product page: the gallery (a squared 4:3 frame) beside the details from tablet, stacked below it, the
 	 * gallery's share of twelve set by the Columns part (--product-split, six by default). The vendor is a small
-	 * uppercase line, the title a heading, then the price in Space Grotesk, the options, the purchase row and the
+	 * uppercase line, the title a heading, then the price in Archivo, the options, the purchase row and the
 	 * description under a hairline. The runtime draws the controls on the theme's tokens: 3px corners, 44px targets.
 	 */
 	:where(.product-details--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }

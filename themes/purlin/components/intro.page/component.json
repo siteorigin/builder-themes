@@ -65,6 +65,15 @@
 			"multiline": true,
 			"sampleDefault": true
 		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "A photograph at the end of the title, from edge to edge under it on a phone. Leave it out on a form, questions or a plain list."
+		},
 		"showBreadcrumbs": {
 			"type": "boolean",
 			"label": "Show breadcrumb",
@@ -75,7 +84,8 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"image"
 	],
 	"outline": {
 		"root": {
@@ -164,6 +174,13 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Image",
+			"styleControls": [
+				"objectPosition"
 			]
 		}
 	},

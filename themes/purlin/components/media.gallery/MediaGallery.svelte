@@ -150,9 +150,16 @@
 	:where(.gallery__figure) :global(.gallery__image) { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--so-radius-sm); }
 	:where(.gallery__figure) :global(.so-img--placeholder) { min-height: 0; align-content: center; border-radius: var(--so-radius-sm); }
 	.gallery__caption { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--gallery-quiet); text-wrap: pretty; }
+	/* A pair's captions say which picture is which, so they read as labels. */
+	.gallery__caption:where(.gallery__item:first-child:nth-last-child(2) *, .gallery__item:nth-child(2):last-child *) { font-size: var(--so-text-body-size); font-weight: var(--so-text-h3-weight); color: inherit; }
 	/* A pair (a before and an after) is two pictures to compare, not a wall: on a narrow phone each takes the width. */
 	@media (max-width: 479.98px) {
 		.gallery__grid:where(:has(> :last-child:nth-child(2))) { grid-template-columns: minmax(0, 1fr); gap: var(--so-space-md); }
+	}
+	/* Three pictures two across: the first takes the row, so none is left beside a gap. */
+	@media (max-width: 767.98px) {
+		.gallery__item:where(:first-child:nth-last-child(3)) { grid-column: 1 / -1; }
+		:where(.gallery__item:first-child:nth-last-child(3)) :global(.gallery__image) { aspect-ratio: 2 / 1; }
 	}
 	@media (min-width: 768px) {
 		.gallery__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

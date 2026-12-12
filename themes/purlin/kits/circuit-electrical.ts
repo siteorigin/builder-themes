@@ -7,13 +7,18 @@
  * collection `projects` holds three home jobs and one business job on the `project` layout. There is no qualifications
  * section: the owner adds their own licence details only if they have them, and nothing here claims any.
  */
-import type { SiteKit } from '@catalogue/content';
+import type { KitCollection, SiteKit } from '@catalogue/content';
 import { tok } from '@catalogue/dsl';
 import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { areasPage, areasStrip } from './areas-page';
 import { PROJECT_WORDS, workFields, jobFacts } from './work';
 import { requestPage } from './request-page';
 import { signs } from './routes';
+
+/** An entry as a kit writes it: with the fixed ID (`entryId`) other content links to, which the entry type omits. */
+type KitEntry = KitCollection['entries'][number];
+/** A link to one of this kit's own entries, by the entry's ID. */
+const entryLink = (id: string) => ({ type: 'entry', target: id }) as const;
 
 const PROJECTS = '@collection:projects';
 
@@ -54,34 +59,13 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
           secondaryLink: TEL,
           image: sampleImage('circuit-hero'),
           services: [
-            { label: 'Fault finding', note: 'Tripping circuits, dead sockets', link: pageLink('residential') },
-            { label: 'Consumer units', note: 'Replaced, tested, labelled', link: pageLink('residential') },
-            { label: 'Lighting', note: 'Indoors and in the garden', link: pageLink('residential') },
+            { label: 'Fault finding', note: 'Tripping circuits, dead sockets', link: pageLink('contact') },
+            { label: 'Consumer units', note: 'Replaced, tested, labelled', link: entryLink('en_ceunit') },
+            { label: 'Garden lighting', note: 'Paths, walls and patios', link: entryLink('en_cegarden') },
             { label: 'Shops and offices', note: 'Fit-out wiring and data', link: pageLink('commercial') }
           ]
         }, { variant: { layout: 'selector' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }),
-        b.place('content.routes', {
-          eyebrow: 'Who we work for',
-          heading: 'Homes and businesses',
-          lead: 'Both start with a look at the job.',
-          jumpLinks: true,
-          routes: [
-            {
-              tag: 'Homes', icon: 'house', title: 'For your home',
-              summary: 'Consumer units, lighting, sockets, garden lighting and fault finding.',
-              signs: signs('A house or a flat', 'One room, or the whole place', 'A fault you want found'),
-              start: 'We come and look at the job, then quote it.',
-              linkLabel: 'Residential services', link: pageLink('residential'), note: ''
-            },
-            {
-              tag: 'Businesses', icon: 'building-2', title: 'For your business',
-              summary: 'Fit-out wiring, lighting upgrades and distribution boards for shops and offices.',
-              signs: signs('A shop, office or studio', 'Work that has to fit around trading'),
-              start: 'We walk the space with you before we price it.',
-              linkLabel: 'Commercial services', link: pageLink('commercial'), note: ''
-            }
-          ]
-        }, { variant: { emphasis: 'equal' } }),
+        b.place('blog.posts', { eyebrow: 'Example work', heading: 'Projects like yours', lead: '', collection: PROJECTS, count: 3, showDate: false, showAuthor: false, showCategories: true, showExcerpt: true, showReadMore: true, readMoreLabel: 'Read about the project' }),
         b.place(
           'features.grid',
           {
@@ -99,7 +83,6 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'inverse' } }
         ),
-        b.place('blog.posts', { eyebrow: 'Example work', heading: 'Projects like yours', lead: '', collection: PROJECTS, count: 3, showDate: false, showAuthor: false, showCategories: true, showExcerpt: true, showReadMore: true, readMoreLabel: 'Read about the project' }),
         areasStrip(b, {
           intro: { eyebrow: 'Where we work', heading: 'Four areas around Fernhill', lead: 'Homes and businesses in each of them.' },
           areas: PLACES,
@@ -144,7 +127,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'residential', title: 'Residential services', route: '/residential/', description: 'Electrical work for homes: consumer units, lighting, sockets, garden lighting and fault finding.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'For your home', heading: 'Residential electrical services', lead: 'Work around the house, from a single socket to a new consumer unit.' }),
+        b.place('intro.page', { eyebrow: 'For your home', heading: 'Residential electrical services', image: sampleImage('circuit-downlight'), lead: 'Work around the house, from a single socket to a new consumer unit.' }, { overrides: { image: { tablet: { objectPosition: '50% 10%' }, phone: { objectPosition: '50% 10%' } } } }),
         b.place('features.grid', {
           eyebrow: '',
           heading: 'What we do in homes',
@@ -224,6 +207,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
           ],
           action: { label: 'Request a quote', link: pageLink('contact') },
           areas: PLACES,
+          close: { heading: 'What needs wiring?', lead: 'Tell us the job and the suburb, for a home or a business.' },
           edge: {
             heading: 'Between areas?',
             text: 'Call or put your suburb in the form and we will confirm whether we can come. A short way past the four above is usually fine.'
@@ -293,6 +277,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
         entryLayout: 'project',
         entries: [
           {
+            entryId: 'en_ceunit',
             title: 'Consumer unit upgrade, Ashgrove',
             terms: { categories: ['residential'] },
             publishedAt: '2026-02-20',
@@ -323,6 +308,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
+            entryId: 'en_cegarden',
             title: 'Garden path lighting, Marlow',
             terms: { categories: ['residential'] },
             publishedAt: '2026-05-27',
@@ -352,7 +338,7 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
               'We fitted a cable tray, replaced the old fittings with LED panels and rewired the circuits behind them, working in the evenings so the office stayed open.'
             ].join('\n\n')
           }
-        ]
+        ] as unknown as KitEntry[]
       }
     ]
   },

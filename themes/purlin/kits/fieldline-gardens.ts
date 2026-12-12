@@ -4,12 +4,17 @@
  * explains how a site visit works and names the four areas it covers in words. Projects and seasonal notes are
  * collections: the notes can be deleted and the rest of the site stands without them.
  */
-import type { SiteKit } from '@catalogue/content';
+import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { areasPage } from './areas-page';
+import { areasPage, areasStrip } from './areas-page';
 import { requestPage } from './request-page';
 import { signs } from './routes';
 import { PROJECT_WORDS, workFields, jobFacts } from './work';
+
+/** An entry as a kit writes it: with the fixed ID (`entryId`) other content links to, which the entry type omits. */
+type KitEntry = KitCollection['entries'][number];
+/** A link to one of this kit's own entries, by the entry's ID. */
+const entryLink = (id: string) => ({ type: 'entry', target: id }) as const;
 
 const PROJECTS = '@collection:projects';
 const NOTES = '@collection:seasonal-notes';
@@ -64,9 +69,9 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
           secondaryLink: pageLink('maintenance'),
           image: sampleImage('fieldline-hero'),
           services: [
-            { label: 'Patios and walls', note: '', link: pageLink('design-and-installation') },
-            { label: 'Lawns', note: '', link: pageLink('design-and-installation') },
-            { label: 'Planting', note: '', link: pageLink('design-and-installation') },
+            { label: 'Patios and walls', note: '', link: entryLink('en_fgpatio') },
+            { label: 'Lawns', note: '', link: entryLink('en_fglawn') },
+            { label: 'Planting', note: '', link: entryLink('en_fgborder') },
             { label: 'Upkeep', note: '', link: pageLink('maintenance') }
           ]
         }, { variant: { layout: 'photo-first' } }),
@@ -105,18 +110,13 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
           actionLabel: 'Request a site visit',
           actionLink: pageLink('contact')
         }, { variant: { layout: 'split' } }),
-        b.place('blog.posts', { collection: NOTES, eyebrow: 'Through the year', heading: 'Seasonal notes', lead: 'What the garden needs next, in a few plain lines.', count: 3, showAuthor: false, showCategories: false, showReadMore: true, readMoreLabel: 'Read the note' }, { variant: { tone: 'muted', layout: 'text' } }),
-        b.place('content.media', {
-          eyebrow: 'Where we work',
-          heading: 'Four areas, one team',
-          body: ['We keep to these four areas, so we can get to a garden quickly and know the soil.', 'Just outside them? Tell us where the garden is and we will confirm whether we can come.'],
-          points: AREAS.map((text) => ({ text })),
-          image: sampleImage('fieldline-seasonal'),
-          actionLabel: 'See the service areas',
-          actionLink: pageLink('service-areas'),
-          linkLabel: '',
-          link: NO_LINK
-        }, { variant: { layout: 'media-end' } }),
+        b.place('blog.posts', { collection: NOTES, eyebrow: 'Through the year', heading: 'What the garden needs next', lead: '', count: 1, showAuthor: false, showCategories: false, showReadMore: true, readMoreLabel: 'Read the note' }, { variant: { tone: 'muted', layout: 'text' } }),
+        areasStrip(b, {
+          intro: { eyebrow: 'Where we work', heading: 'Four areas, one team', lead: '' },
+          areas: PLACES,
+          edge: { heading: 'Just outside?', text: 'Tell us where the garden is and we will confirm whether we can come.', linkLabel: 'See the service areas', link: pageLink('service-areas') },
+          tone: 'default'
+        }),
         b.place('cta.banner', {
           eyebrow: 'Next step',
           heading: 'Tell us about your garden',
@@ -129,7 +129,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'design-and-installation', title: 'Design and installation', route: '/design-and-installation/', description: 'Garden design, paving, walls, lawns and planting built to a plan, in Meadowvale and nearby.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Design and installation', heading: 'A garden planned, then built', lead: 'We draw up what the garden will be, then build it ourselves, in a sensible order.' }),
+        b.place('intro.page', { eyebrow: 'Design and installation', heading: 'A garden planned, then built', image: sampleImage('fieldline-hero'), lead: 'We draw up what the garden will be, then build it ourselves, in a sensible order.' }),
         FACTS(b, [
           { label: 'How it starts', value: 'A site visit to measure and look at the soil and light' },
           { label: 'The quote', value: 'Written, from the plan, before any work starts' },
@@ -177,7 +177,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'maintenance', title: 'Maintenance', route: '/maintenance/', description: 'Regular lawn, hedge and border care, and seasonal clear-ups, in Meadowvale and nearby.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Maintenance', heading: 'A garden looked after all year', lead: 'We keep gardens in shape, on a rhythm that suits the garden and the season.' }),
+        b.place('intro.page', { eyebrow: 'Maintenance', heading: 'A garden looked after all year', image: sampleImage('fieldline-lawn'), lead: 'We keep gardens in shape, on a rhythm that suits the garden and the season.' }),
         FACTS(b, [
           { label: 'Visits', value: 'Every two weeks, four a year, or a one-off tidy' },
           { label: 'The quote', value: 'After we have seen the garden' },
@@ -241,6 +241,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
           ],
           action: { label: 'Request a site visit', link: pageLink('contact') },
           areas: PLACES,
+          close: { heading: 'Tell us about the garden', lead: 'Where it is and what you want done. We will arrange a visit.' },
           edge: {
             heading: 'Not on the list?',
             text: 'If your garden is close to one of these areas, ask. We will say plainly whether we can come, and what it would change.'
@@ -319,6 +320,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
         inMenu: true,
         entries: [
           {
+            entryId: 'en_fgpatio',
             title: 'Sandstone patio, Meadowvale',
             terms: { categories: ['patios'] },
             publishedAt: '2026-09-18',
@@ -353,6 +355,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
+            entryId: 'en_fglawn',
             title: 'Lawn and border renovation, Alder Bank',
             terms: { categories: ['lawns', 'planting'] },
             publishedAt: '2026-05-12',
@@ -370,6 +373,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
             ].join('\n\n')
           },
           {
+            entryId: 'en_fgborder',
             title: 'Mixed border along a hedge, Southfield',
             terms: { categories: ['planting'] },
             publishedAt: '2026-03-27',
@@ -386,7 +390,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
               'The strip is filled from early summer, with seed heads left for the winter.'
             ].join('\n\n')
           }
-        ]
+        ] as unknown as KitEntry[]
       },
       {
         key: 'seasonal-notes',

@@ -223,6 +223,10 @@
 		:where(.hero__service:has(a:hover)) :global(.hero__service-arrow:where(:dir(rtl))) { translate: -4px 0; }
 	}
 
+	/* Under a picture the marker and the arrow keep to the name's first line, however many lines it takes. */
+	.hero__service:where(.hero__service--pictured) { align-items: start; }
+	:where(.hero__service--pictured) .hero__service-copy { align-items: start; }
+	:where(.hero__service--pictured) .hero__service-copy::before { margin-block-start: 0.3em; }
 	.hero__service-picture { position: relative; grid-column: 1 / -1; aspect-ratio: 4 / 3; margin-block-end: var(--so-space-sm); overflow: hidden; border-radius: var(--so-radius-lg); background: var(--so-color-surface-alt); }
 	:where(.hero__service-picture) :global(:is(picture, img)) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 	:where(.hero__service-picture) :global(picture) > :global(img) { position: static; }
@@ -235,12 +239,20 @@
 		:where(.hero--layout-pictures) .hero__services { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--so-space-md) var(--so-space-sm); padding-block-end: var(--so-space-lg); background: none; color: inherit; }
 		:where(.hero--layout-pictures) .hero__service { align-content: start; min-height: 0; padding: 0; border: 0; }
 		:where(.hero--layout-pictures) .hero__service-picture { margin-block-end: var(--so-space-xs); }
+		/* The sign on the photograph keeps clear wall beside the work for the sign; with the sign under it, the picture
+		   closes in on its end side, where the work is. */
+		:where(.hero--layout-plate .hero__figure) :global(:is(picture, img):where(:not(picture > img))) { inset-inline-start: auto; width: 140%; }
+		/* Services beside the copy stay a board of two by two. */
+		:where(.hero--layout-selector) .hero__services { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-space-lg); }
+		:where(.hero--layout-selector) .hero__service:where(:nth-child(2)) { border-block-start: 0; }
 	}
 	@media (max-width: 599.98px) {
 		.hero__content { gap: var(--so-space-sm); padding-block: var(--so-space-lg); }
 		:where(.hero--layout-photo-first, .hero--layout-plate, .hero--layout-media-start, .hero--layout-framed) .hero__figure { aspect-ratio: 5 / 2; }
 		:where(.hero--layout-photo-first, .hero--layout-plate, .hero--layout-media-start, .hero--layout-framed) .hero__content { padding-block-start: var(--so-space-md); }
-		:where(.hero--layout-pictures) .hero__service-note { display: none; }
+		:where(.hero--layout-pictures, .hero--layout-selector) .hero__service-note { display: none; }
+		:where(.hero--layout-plate, .hero--layout-selector) .hero__figure { aspect-ratio: 2 / 1; }
+		:where(.hero--layout-pictures, .hero--layout-selector) :global(.hero__service-name) { font-size: var(--so-text-body-size); }
 		.hero__actions { flex-direction: column; align-items: stretch; }
 		:where(.hero__actions) :global(.so-btn) { width: 100%; }
 	}
@@ -248,6 +260,9 @@
 		.hero__figure { aspect-ratio: 2 / 1; }
 		.hero__services { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
 		.hero__service:where(:nth-child(2)) { border-block-start: 0; }
+		/* Three share one row rather than leave a hole in a second. */
+		.hero__services:where(:has(> :nth-child(3):last-child)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		.hero__service:where(:nth-child(3):last-child) { border-block-start: 0; }
 	}
 	@media (min-width: 1024px) {
 		.hero__container {
@@ -346,6 +361,11 @@
 		:where(.hero--layout-pictures) .hero__actions { justify-content: center; }
 		:where(.hero--layout-pictures) .hero__services { background: none; color: inherit; padding-block-end: var(--so-space-xl); }
 		:where(.hero--layout-pictures) .hero__service { align-content: start; min-height: 0; margin: 0; padding: 0; border: 0; }
+		/* Four choices lead with the first: its picture runs twice as wide, all four on one line. */
+		:where(.hero--layout-pictures) .hero__services:where(:has(> :nth-child(4):last-child)) { grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); column-gap: var(--so-space-sm); }
+		.hero__service-picture:where(.hero__services:has(> :nth-child(4):last-child) *) { aspect-ratio: auto; height: 15rem; }
+		/* The wide crop keeps to the top of the picture, where a face is. */
+		:where(.hero__services:has(> :nth-child(4):last-child) > :first-child .hero__service-picture) :global(img) { object-position: 50% 12%; }
 		:where(.hero--layout-pictures) .hero__figure { display: none; }
 
 		/* No picture: the copy takes the whole width, whichever layout. */

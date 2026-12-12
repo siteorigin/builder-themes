@@ -835,7 +835,7 @@
 	.so-form__status:where(.so-form__status--sent) { font-weight: var(--so-text-h3-weight); }
 	.so-form__status:where(.so-form__status--error) { border-inline-start-color: var(--so-form-error); font-weight: var(--so-text-h3-weight); }
 
-	/* The request sheet: one column at any width, on a panel of its own with a brand tab along its top edge. */
+	/* The request sheet: on a panel of its own with a brand tab along its top edge. */
 	:where(.so-form--frame-sheet) {
 		--so-form-panel: var(--so-color-surface);
 		--so-form-panel-edge: var(--so-color-border);
@@ -864,16 +864,24 @@
 	:where(.so-form--frame-sheet) .so-form__body { max-width: none; }
 	:where(.so-form--frame-sheet) .so-form__form { gap: var(--so-space-md); }
 	/* Who to reach comes first, then the job: the first question after the phone and email fields (and a choice right
-	   after them, such as how to reach you) starts under a hairline. */
-	:where(.so-form--frame-sheet) .so-form__field:where(:has(:is(input[type='tel'], input[type='email'])) + .so-form__field:not(.so-form__choices, :has(:is(input[type='tel'], input[type='email'])))),
-	:where(.so-form--frame-sheet) .so-form__field:where(:has(:is(input[type='tel'], input[type='email'])) + .so-form__choices + .so-form__field) {
-		margin-block-start: var(--so-space-xs);
-		padding-block-start: var(--so-space-lg);
-		border-block-start: 1px solid var(--so-form-rule);
+	   after them, such as how to reach you) starts under a hairline, while the fields stand in one column. */
+	@container (max-width: 33.99rem) {
+		:where(.so-form--frame-sheet) .so-form__field:where(:has(:is(input[type='tel'], input[type='email'])) + .so-form__field:not(.so-form__choices, :has(:is(input[type='tel'], input[type='email'])))),
+		:where(.so-form--frame-sheet) .so-form__field:where(:has(:is(input[type='tel'], input[type='email'])) + .so-form__choices + .so-form__field) {
+			margin-block-start: var(--so-space-xs);
+			padding-block-start: var(--so-space-lg);
+			border-block-start: 1px solid var(--so-form-rule);
+		}
 	}
 	:where(.so-form--frame-sheet) .so-form__actions { margin-block-start: var(--so-space-sm); padding-block-start: var(--so-space-md); border-block-start: 1px solid var(--so-form-rule); }
 	@media (forced-colors: active) { :where(.so-form--frame-sheet) .so-form__inner { border-block-start-color: CanvasText; } }
 
+	@container (min-width: 34rem) {
+		/* On the sheet short answers pair up two to a row; choices, long answers and the button keep the width. */
+		:where(.so-form--frame-sheet) .so-form__form { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-space-md); }
+		:where(.so-form--frame-sheet .so-form__form) > :global(*) { grid-column: 1 / -1; }
+		:where(.so-form--frame-sheet .so-form__form) > .so-form__field:where(:not(fieldset):not(:has(textarea))) { grid-column: auto; }
+	}
 	@container (min-width: 60rem) {
 		.so-form__inner {
 			--form-columns: max(2, var(--so-grid-columns));

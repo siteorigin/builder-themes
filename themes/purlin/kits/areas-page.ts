@@ -22,6 +22,8 @@ export interface AreasPage {
   areas: Array<{ name: string; note: string; base?: boolean }>;
   /** What happens if a visitor's place is not on the list. The phone number beside it is the way to ask, so it needs no link of its own. */
   edge: { heading: string; text: string };
+  /** The closing band's heading and lead, in the trade's own words. */
+  close: { heading: string; lead: string };
   /** Finished work from a collection, captioned by place, when the kit has it. */
   work?: { eyebrow: string; heading: string; collection: string; readMoreLabel: string };
 }
@@ -66,8 +68,7 @@ function closing(b: ContentBuilder, page: AreasPage): string {
   const phone = page.facts.find((fact) => fact.icon === 'phone') as { value?: string; link?: unknown } | undefined;
   return b.place('cta.banner', {
     eyebrow: 'Next step',
-    heading: 'In one of these areas?',
-    lead: 'Tell us what you need and where, and we will come back to you with the next step.',
+    ...page.close,
     primaryLabel: page.action.label,
     primaryLink: page.action.link,
     secondaryLabel: phone?.value ? `Call ${phone.value}` : '',

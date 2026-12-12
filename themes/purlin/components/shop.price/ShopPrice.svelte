@@ -29,7 +29,7 @@
 
 <style>
 	/*
-	 * Purlin's price: Space Grotesk at the size of a card heading, figures on tabular digits (the runtime's), the
+	 * Purlin's price: Archivo at the size of a card heading, figures on tabular digits (the runtime's), the
 	 * regular price struck through beside it in the body size and the muted colour.
 	 */
 	.product-price {

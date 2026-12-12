@@ -99,7 +99,7 @@
 <style>
 	/*
 	 * Purlin's product grid: a catalogue, not a storefront. A heading and a line of copy at the start, then the cards
-	 * in a grid with a hairline above each, squared pictures and prices in Space Grotesk. Two columns on a phone, three
+	 * in a grid with a hairline above each, squared pictures and prices in Archivo. Two columns on a phone, three
 	 * from tablet (two or four by option). The runtime draws the cards on the theme's tokens; the tokens it reads are set
 	 * here so a card title takes the heading face and a badge is square, not a pill.
 	 */

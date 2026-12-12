@@ -68,7 +68,7 @@
 
 <style>
 	/*
-	 * Purlin's text-only hero: the same language as the split hero (marked eyebrow, Space Grotesk display, start-aligned)
+	 * Purlin's text-only hero: the same language as the split hero (marked eyebrow, Archivo display, start-aligned)
 	 * for a page that opens on words alone. It sits at the start edge in a reading-friendly measure and only centres
 	 * when its Layout option says so. The brand and dark tones paint the section; the base stylesheet sets the ink for
 	 * buttons and links on them.
@@ -76,7 +76,15 @@
 	:where(.hero--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
 	:where(.hero--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.hero--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
-	:where(.hero--tone-brand) { background-color: var(--so-color-brand); color: var(--so-color-on-brand); }
+	:where(.hero--tone-brand) {
+		background-color: var(--so-color-sign, var(--so-color-brand));
+		color: var(--so-color-on-sign, var(--so-color-on-brand));
+		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
+		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
+	}
 
 	.hero { position: relative; padding-block: var(--so-space-2xl) var(--so-space-section); align-content: center; }
 	.hero__container {
