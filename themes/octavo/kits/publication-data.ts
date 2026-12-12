@@ -4,14 +4,21 @@
  */
 import type { KitCollection } from '@catalogue/content';
 import { sampleRef } from '@catalogue/content-dsl';
+import { entry } from './entry';
 
 const md = (...blocks: string[]) => blocks.join('\n\n');
 
-type KitEntry = KitCollection['entries'][number];
-
-/** The lead story's own ID, so the About page can open it. The kit type leaves an entry's ID out. */
+/** The lead story's own ID, so the About page can open it. */
 export const SHELTER_STORY = 'en_octavoshelterstory';
-const entry = (entryId: string, e: KitEntry): KitEntry => ({ ...e, entryId }) as KitEntry;
+/** The stories the Search page names in a reader's words, each with an ID of its own. */
+export const STORIES = {
+  handles: 'en_octavohandles',
+  drawer: 'en_octavodrawer',
+  keys: 'en_octavokeys',
+  evening: 'en_octavoevening',
+  pencil: 'en_octavopencil',
+  market: 'en_octavomarket'
+} as const;
 
 export const PUBLICATION_COLLECTIONS: KitCollection[] = [
   {
@@ -58,7 +65,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
           'This is not an argument for more furniture. It is an argument for noticing which small additions carry the most weight, and for asking the people who stand there before taking them away.'
         )
       }),
-      {
+      entry(STORIES.handles, {
         title: 'Door handles, ranked by how they feel at the end of a long day',
         terms: { categories: ['objects'], tags: ['tomas-reyes'] },
         publishedAt: '2026-11-06',
@@ -80,7 +87,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
           'The long pull, for doors that open often and for people who are carrying something. The lever is a close second and cheaper to fit. The round knob is lovely to look at and the hardest to use with a full hand, and we would keep it for cupboards.',
           'None of this is a rule. It is a reminder that a handle is judged by the forty-first opening, not the first.'
         )
-      },
+      }),
       {
         title: 'A map you are allowed to write on',
         terms: { categories: ['objects'], tags: ['dara-quill'] },
@@ -110,7 +117,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
           'The best benches I know share three things: a back to lean on, a view of something that changes, and a neighbour within speaking distance. Take away any of them and the seat is for waiting, not for being.'
         )
       },
-      {
+      entry(STORIES.drawer, {
         title: 'Why every kitchen has a drawer nobody planned',
         terms: { categories: ['rooms'], tags: ['dara-quill'] },
         publishedAt: '2026-09-04',
@@ -123,8 +130,8 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
           'Architects tend to treat this drawer as a failure of storage planning. I think it is the opposite: the one place in the room that belongs to the household rather than the plan.',
           'If you are designing a kitchen for someone else, leave them one drawer with no divider. They will thank you in the way people thank you for a good chair, which is by not mentioning it.'
         )
-      },
-      {
+      }),
+      entry(STORIES.keys, {
         title: 'Where the keys go when you come home',
         terms: { categories: ['rooms'], tags: ['dara-quill'] },
         publishedAt: '2026-10-02',
@@ -139,8 +146,8 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
           'I tried them in turn. The hook lost two mornings, because a hook only works if you are not carrying anything. The bowl lost none, but it took a minute each time to find the keys in it. The coat pocket was perfect until it rained and I wore the other coat.',
           'The bowl won, once it was made too small to hold a letter. A place for keys has to be a place for nothing else.'
         )
-      },
-      {
+      }),
+      entry(STORIES.evening, {
         title: 'How a street decides it is evening',
         terms: { categories: ['streets'], tags: ['nell-okafor'] },
         publishedAt: '2026-09-18',
@@ -158,8 +165,8 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
           '- People walk home on the side with the trees.',
           'By the time the lamps catch up, the street has already made up its mind.'
         )
-      },
-      {
+      }),
+      entry(STORIES.pencil, {
         title: 'The pencil on the desk',
         terms: { categories: ['objects'], tags: ['dara-quill'] },
         publishedAt: '2026-09-25',
@@ -171,8 +178,8 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
           'Look under the sofa cushions of almost any house and you will find a pencil. It is the most frequently lost and most reliably replaced object in domestic life.',
           'What it offers is permission to be wrong. A pen commits; a pencil says you may change your mind.'
         )
-      },
-      {
+      }),
+      entry(STORIES.market, {
         title: 'Notes on a market before it opens',
         terms: { categories: ['streets'], tags: ['nell-okafor'] },
         publishedAt: '2026-08-28',
@@ -184,7 +191,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
           'At six the square belongs to the pigeons and the people who set up. They move in a pattern that looks accidental and is not: crates first, then poles, then the striped cloth that makes the place look like itself.',
           'It is worth getting up for. A market is a building made of people and canvas, and you can only see how it is put together before it is finished.'
         )
-      },
+      }),
       {
         title: 'Twenty-two window frames, four colours and one street meeting that nearly came to a vote',
         terms: { categories: ['streets'], tags: ['nell-okafor'] },

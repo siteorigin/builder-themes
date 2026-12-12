@@ -1,7 +1,7 @@
 /**
  * Useful on Fridays: an independent weekly newsletter. Home states the promise and cadence, shows a real sample
- * edition before it asks for an address, lists the recent editions and the writer, and ends in the signup. The
- * archive needs no address. The route plan is:
+ * edition and the recent ones before it asks for an address, and ends by asking the writer's own question of the
+ * signup: how do I stop it? The archive needs no address. The route plan is:
  *   /                    Home (page)
  *   /editions/           Archive (collection index), with /editions/category/<topic>/
  *   /editions/<slug>/    Edition detail (entry)
@@ -11,7 +11,8 @@
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 import type { LinkValue } from '@shared/types';
-import { NEWSLETTER_COLLECTIONS } from './newsletter-data';
+import { NEWSLETTER_COLLECTIONS, RENEWAL_EDITION } from './newsletter-data';
+import { entryLink } from './entry';
 import { colophon, masthead, navLink, termLink, underAbove } from './helpers';
 import { signupSection } from '../sections';
 
@@ -39,7 +40,7 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
   {
     id: 'newsletter-creator',
     name: 'Useful on Fridays',
-    description: 'For an independent email newsletter writer: Home states the weekly promise and shows a page of a recent edition before the signup. Includes an archive of editions by topic, a page for every edition, About with how to leave and write back, and a Subscribe page with questions answered.',
+    description: 'For an independent email newsletter writer: Home states the weekly promise and shows a recent edition and the ones before it, then a piece of the writer’s own advice that leads into the signup. Includes an archive of editions by topic, a page for every edition, About with how to leave and write back, and a Subscribe page with questions answered.',
     siteTypes: ['publication', 'personal'],
     tags: ['newsletter', 'email newsletter', 'writer', 'weekly', 'archive', 'creator', 'subscribe'],
     // The newsletter's own look: cream letter paper, one cobalt ink and Sora.
@@ -61,23 +62,25 @@ export const NEWSLETTER_CREATOR_KIT: SiteKit = siteKit(
           date: 'December 4, 2026',
           heading: 'How to read a lease in ten minutes',
           lead: 'Six clauses matter. Find them first.',
-          // One passage of the edition, set as it arrives; the whole of it is in the archive.
-          body: [
-            { type: 'p', spans: [{ text: 'How much, and when. How the rent can change. What counts as wear. And three more.' }] }
-          ],
+          body: [],
           actionLabel: 'Browse every edition',
           actionLink: collectionLink('editions')
         }, { anchor: 'sample', variant: { layout: 'opening', ink: 'third' }, overrides: { container: { base: { 'var:pictureShare': 9 } }, promiseImage: { base: { aspectRatio: '4 / 3' } } } }),
-        signupSection(b, { eyebrow: 'Fridays', heading: 'Get the next edition', lead: 'One email a week: one piece, and nothing you have to click. Each edition is also kept in the archive.', ...signup }, 'cover', 'signup'),
         // The editions before the one above, each with the object it is about.
         b.place('blog.posts', { collection: EDITIONS, skip: 1, heading: 'Earlier Fridays', eyebrow: '', columns: '3', count: 4, hideWhenEmpty: true, showExcerpt: true, showAuthor: false, showCategories: false, actionLabel: 'Every edition', actionLink: collectionLink('editions') }, { variant: { layout: 'grid', tone: 'muted', thumbnail: 'square' }, overrides: { cardImage: { base: { aspectRatio: '4 / 3' } } } }),
-        b.place('content.text', {
-          eyebrow: 'Who writes it',
-          heading: 'Iris Vane',
-          body: [
-            `Useful on Fridays is written by Iris Vane, from a spare room, between other work. Each edition is one page of things she has tried and would try again. She answers every question: write to [${EMAIL}](mailto:${EMAIL}).`
-          ]
-        }, { variant: { layout: 'passage' } })
+        // Iris's own advice, from the edition on renewals (newsletter-data.ts), and then the same question asked of her.
+        b.place('hero.split', {
+          eyebrow: '',
+          heading: 'How do I stop it?',
+          headingLevel: 'h2',
+          lead: 'Ask that before you sign. If the answer is a phone call during office hours, treat that as part of the price.',
+          image: sampleImage('telephone', 'A red telephone with its receiver off the hook, waiting, and its cord looped across the page'),
+          caption: '',
+          primaryLabel: '',
+          secondaryLabel: 'Read the edition',
+          secondaryLink: entryLink(RENEWAL_EDITION)
+        }, { variant: { layout: 'scene', tone: 'cover-3' }, overrides: { content: { base: { 'var:skyShare': 36 } }, figure: { base: { 'var:pictureFocus': 100 } } } }),
+        signupSection(b, { eyebrow: '', heading: 'And this one?', lead: 'One useful email every Friday. The link at its foot stops it, or reply and Iris takes you off by hand.', ...signup }, 'cover', 'signup', 'poster')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'What {siteName} is, and who writes it.' }, (b) => [
         // Her standard, as six objects: the list is the one in "A short list of tools I would buy again" (newsletter-data.ts).

@@ -12,9 +12,10 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, siteKit } from '@catalogue/content-dsl';
-import { PUBLICATION_COLLECTIONS, SHELTER_STORY } from './publication-data';
+import { PUBLICATION_COLLECTIONS, SHELTER_STORY, STORIES } from './publication-data';
 import { colophon, homeSection, masthead, navLink, termLink, underAbove } from './helpers';
 import { signupSection } from '../sections';
+import { entryLink } from './entry';
 import { sampleImage } from '@catalogue/content-dsl';
 
 const ARTICLES = '@collection:articles';
@@ -80,7 +81,7 @@ export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
           image: sampleImage('shelter-life', 'The same bus shelter at dusk: two neighbours talking on the bench, a boy doing his homework on its arm and a dog waiting for a bus'),
           caption: '',
           primaryLabel: 'Read the story',
-          primaryLink: { type: 'entry', target: SHELTER_STORY },
+          primaryLink: entryLink(SHELTER_STORY),
           secondaryLabel: ''
         }, { variant: { tone: 'cover-3', layout: 'scene' }, overrides: SHELTER_FOCUS }),
         b.place('content.text', {
@@ -132,7 +133,21 @@ export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
       ]),
       // A reader remembers a story as "something about a bench", so the search is that line, with the rest left to write.
       kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Find a story in {siteName}.' }, (b) => [
-        b.place('site.search', { eyebrow: '', heading: 'Something about', headingLevel: 'h1', lead: '', label: 'What the story is about', placeholder: 'a bench', buttonLabel: 'Find it', noResultsMessage: 'Try the thing itself: a bench, a drawer, a key.' }, { variant: { layout: 'sentence', ink: 'second' } })
+        b.place('site.search', { eyebrow: '', heading: 'Something about', headingLevel: 'h1', lead: '', label: 'What the story is about', placeholder: 'a bench', buttonLabel: 'Find it', noResultsMessage: 'Try the thing itself: a bench, a drawer, a key.' }, { variant: { layout: 'sentence', ink: 'second' } }),
+        // The same line, answered: six stories as a reader would remember them.
+        b.place('media.gallery', {
+          eyebrow: '',
+          heading: 'Or one of these',
+          lead: '',
+          images: [
+            { id: 'drawer', caption: 'a drawer', image: sampleImage('kitchen-drawer', 'An open kitchen drawer full of odds and ends'), action: 'link', link: entryLink(STORIES.drawer) },
+            { id: 'keys', caption: 'some keys', image: sampleImage('door-keys', 'Keys by a front door'), action: 'link', link: entryLink(STORIES.keys) },
+            { id: 'evening', caption: 'a street at dusk', image: sampleImage('evening-street', 'A street in the evening'), action: 'link', link: entryLink(STORIES.evening) },
+            { id: 'pencil', caption: 'a pencil', image: sampleImage('pencil', 'A pencil on a desk'), action: 'link', link: entryLink(STORIES.pencil) },
+            { id: 'handles', caption: 'door handles', image: sampleImage('door-handles', 'Door handles of different kinds'), action: 'link', link: entryLink(STORIES.handles) },
+            { id: 'market', caption: 'a market at six', image: sampleImage('market-morning', 'A market square early in the morning'), action: 'link', link: entryLink(STORIES.market) }
+          ]
+        }, { variant: { layout: 'words' } })
       ])
     ],
     collections: PUBLICATION_COLLECTIONS

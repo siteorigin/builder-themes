@@ -56,6 +56,7 @@
 		`hero--layout-${variant_layout}`,
 		!hasPicture && 'hero--bare',
 		variant_layout === 'scene' && String(heading ?? '').length <= 14 && 'hero--brief',
+		variant_layout === 'scene' && String(heading ?? '').length > 30 && 'hero--told',
 		so_o?.root,
 		className
 	]}
@@ -426,6 +427,32 @@
 		}
 		.hero__actions:where(.hero--brief .hero__actions) {
 			margin-block-start: var(--so-space-sm);
+		}
+	}
+	/* A whole sentence needs the sky to itself: it stands over the scene at every width, and the scene under it. */
+	.hero__heading:where(.hero--told .hero__heading) {
+		font-size: min(calc(var(--so-text-display-size) * 1.6), 10.5cqi);
+		line-height: 1;
+		text-wrap: balance;
+	}
+	@container (min-width: 56rem) {
+		.hero__heading:where(.hero--told .hero__heading) {
+			font-size: min(calc(var(--so-text-display-size) * 1.6), 6.4cqi);
+		}
+		.hero__content:where(.hero--told .hero__content) {
+			grid-area: auto;
+			padding-block: var(--so-space-xl) var(--so-space-lg);
+		}
+		.hero__lead:where(.hero--told .hero__lead) {
+			max-width: 34em;
+			margin-block-start: var(--so-space-md);
+		}
+		.hero__actions:where(.hero--told .hero__actions) {
+			margin-block-start: var(--so-space-sm);
+		}
+		.hero__figure:where(.hero--told .hero__figure) {
+			grid-area: auto;
+			padding-block-start: 0;
 		}
 	}
 </style>

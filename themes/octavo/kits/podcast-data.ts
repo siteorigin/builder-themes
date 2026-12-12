@@ -4,8 +4,12 @@
  */
 import type { KitCollection } from '@catalogue/content';
 import { sampleRef } from '@catalogue/content-dsl';
+import { entry } from './entry';
 
 const md = (...blocks: string[]) => blocks.join('\n\n');
+
+/** The newest episode's own ID, so Home can open it. */
+export const GREEN_COVER_EPISODE = 'en_octavogreencover';
 
 export const PODCAST_COLLECTIONS: KitCollection[] = [
   {
@@ -27,7 +31,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
     entryLayout: 'episode',
     inMenu: true,
     entries: [
-      {
+      entry(GREEN_COVER_EPISODE, {
         title: '6. The notebook that outlived three apps',
         terms: { categories: ['tools'], tags: ['ada-renner'] },
         publishedAt: '2026-12-03',
@@ -51,7 +55,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
           '**Ellis**\\\nDo you ever take one down again?',
           '**Ada**\\\nMore than I open anything on my phone. I know roughly where things are. It was the year of the green cover, near the back, on the left.'
         )
-      },
+      }),
       {
         title: '5. Labels, lists and the case for boring systems',
         terms: { categories: ['habits'], tags: ['joaquim-bell'] },

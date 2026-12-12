@@ -551,5 +551,95 @@
       "lead": "A sentence or two that introduces this section.",
       "images": []
     }
+  },
+  "words": {
+    "props": {
+      "eyebrow": "",
+      "heading": "Or one of these",
+      "lead": "",
+      "images": [
+        {
+          "id": "item-1",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "a bus shelter",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-2",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "door handles",
+          "action": "link",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/1"
+          }
+        },
+        {
+          "id": "item-3",
+          "image": {
+            "assetId": "@media:map-desk",
+            "alt": "A paper map on a desk"
+          },
+          "caption": "a map",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-4",
+          "image": {
+            "assetId": "@media:market-morning",
+            "alt": "An empty market square at dawn"
+          },
+          "caption": "a market at six",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "item-5",
+          "image": {
+            "assetId": "@media:bus-shelter",
+            "alt": "A red-framed bus shelter at dusk"
+          },
+          "caption": "an evening",
+          "action": "link",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/4"
+          }
+        },
+        {
+          "id": "item-6",
+          "image": {
+            "assetId": "@media:door-handles",
+            "alt": "Brass door handles and keys"
+          },
+          "caption": "a window",
+          "action": "image",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "variants": {
+      "layout": "words"
+    }
   }
 }

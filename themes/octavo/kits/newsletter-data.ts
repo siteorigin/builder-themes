@@ -4,8 +4,12 @@
  */
 import type { KitCollection } from '@catalogue/content';
 import { sampleRef } from '@catalogue/content-dsl';
+import { entry } from './entry';
 
 const md = (...blocks: string[]) => blocks.join('\n\n');
+
+/** The renewals edition's own ID, so Home can open it. */
+export const RENEWAL_EDITION = 'en_octavorenewals';
 
 export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
   {
@@ -83,7 +87,7 @@ export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
           'The one I would not buy again is the multi-tool. It is fine at everything, which turns out to be the problem.'
         )
       },
-      {
+      entry(RENEWAL_EDITION, {
         title: 'What to ask before you sign anything with a renewal date',
         terms: { categories: ['small-money'] },
         publishedAt: '2026-11-13',
@@ -96,7 +100,7 @@ export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
           'Anything that renews quietly is designed to be forgotten. The defence is boring and works: ask when it renews and ask how you stop it.',
           'If the answer to the second question is a phone call during office hours, treat that as part of the price.'
         )
-      },
+      }),
       {
         title: 'Labelling things for a future you who has forgotten',
         terms: { categories: ['everyday-tools'] },

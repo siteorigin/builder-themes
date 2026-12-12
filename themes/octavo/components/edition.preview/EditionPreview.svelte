@@ -417,7 +417,7 @@
 			inline-size: calc(100% - var(--so-space-lg));
 			max-block-size: none;
 			margin-inline: calc(-1 * var(--so-space-lg)) 0;
-			margin-block-start: calc(-1 * var(--so-space-xs));
+			margin-block-start: var(--so-space-md);
 			object-fit: contain;
 		}
 		/* A short promise fills its columns, three or four lines of it; a longer one keeps the display size. */

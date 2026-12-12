@@ -1,6 +1,7 @@
 /**
- * The Open Notebook: an interview podcast about how people keep their notes. Home states the premise, features the
- * latest episode and lists selected ones, then the topics, the host, how to listen and a newsletter. The route plan is:
+ * The Open Notebook: an interview podcast about how people keep their notes. Home features the
+ * latest episode and lists earlier ones with the topics, then one answer from it over a shelf of notebooks, the guests
+ * and a newsletter. The route plan is:
  *   /                    Home (page)
  *   /episodes/           Episodes (collection index), with /episodes/category/<topic>/ and /episodes/tag/<guest>/
  *   /episodes/<slug>/    Episode detail (entry)
@@ -11,7 +12,8 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
-import { PODCAST_COLLECTIONS } from './podcast-data';
+import { GREEN_COVER_EPISODE, PODCAST_COLLECTIONS } from './podcast-data';
+import { entryLink } from './entry';
 import { colophon, masthead, navLink, termLink, underAbove } from './helpers';
 import { signupSection } from '../sections';
 
@@ -33,7 +35,7 @@ export const PODCAST_KIT: SiteKit = siteKit(
   {
     id: 'podcast',
     name: 'The Open Notebook',
-    description: 'For an interview podcast: Home leads with the show’s premise and newest episode, then earlier episodes, the guests, the host and a newsletter. Includes episode pages with show notes and selected transcripts, guest profiles, a Listen page, About and Contact. It hosts no audio.',
+    description: 'For an interview podcast: Home leads with the newest episode and the earlier ones, then one line from a conversation over a shelf of notebooks, the guests and a newsletter. Includes episode pages with show notes and selected transcripts, guest profiles, a Listen page, About and Contact. It hosts no audio.',
     siteTypes: ['publication', 'personal'],
     tags: ['podcast', 'interview podcast', 'show notes', 'transcripts', 'episodes', 'guests', 'host'],
     // The show's own look: aubergine-black, apricot and the episode's art at poster size.
@@ -45,20 +47,21 @@ export const PODCAST_KIT: SiteKit = siteKit(
         // title, and the earlier episodes follow by number.
         b.place('blog.posts', { collection: '@collection:episodes', heading: '', eyebrow: '', headingLevel: 'h1', railLabel: 'Earlier episodes', leadLabel: 'New episode', count: 4, showAuthor: false, showReadMore: true, readMoreLabel: 'Read the notes' }, { variant: { layout: 'feature', side: 'end', rail: 'under', numbers: 'title' } }),
         b.place('nav.topics', { label: 'Browse by topic', links: topics, allLabel: 'All episodes', allLink: collectionLink('episodes') }),
+        // Ada's answer in the newest episode's transcript (podcast-data.ts), over the shelf she is talking about.
+        b.place('hero.split', {
+          eyebrow: '',
+          heading: 'It was the year of the green cover, near the back, on the left.',
+          headingLevel: 'h2',
+          lead: 'Ada Renner, on finding one note among every notebook she has filled.',
+          image: sampleImage('notebook-shelf', 'A long shelf of old notebooks in plum, coral and ochre, with a single green one pulled a little way out'),
+          caption: '',
+          primaryLabel: '',
+          secondaryLabel: 'Read the conversation',
+          secondaryLink: entryLink(GREEN_COVER_EPISODE)
+        }, { variant: { layout: 'scene' }, overrides: { figure: { base: { 'var:pictureFocus': 6 } }, media: { base: { aspectRatio: '1536 / 518' }, phone: { aspectRatio: '3 / 2' } } } }),
         // The people on the show, as large as the stories they brought.
         b.place('blog.posts', { collection: '@collection:guests', heading: 'Whose notebook was it?', eyebrow: '', columns: '3', count: 3, hideWhenEmpty: true, showAuthor: false, showDate: false, showCategories: false, actionLabel: 'All guests', actionLink: collectionLink('guests') }, { variant: { layout: 'grid', thumbnail: 'portrait', tone: 'muted' } }),
-        b.place('content.media', {
-          eyebrow: 'Your host',
-          heading: 'Ellis Marlow',
-          image: sampleImage('portrait-host', 'Portrait of Ellis Marlow'),
-          caption: '',
-          credit: '',
-          body: ['Ellis Marlow hosts The Open Notebook from the corner of a spare room. He asks every guest the same first question: what is the first thing you write in a new notebook?'],
-          points: [],
-          linkLabel: 'About the show',
-          link: pageLink('about')
-        }, { variant: { layout: 'default' } }),
-        signupSection(b, { eyebrow: 'Newsletter', heading: 'A note when an episode is out', lead: 'An email per episode, with its notes and the guest’s reading list.', ...signup }, 'cover')
+        signupSection(b, { eyebrow: '', heading: 'A note when an episode is out', lead: 'An email per episode, with its notes and the guest’s reading list.', ...signup }, 'cover', undefined, 'poster')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}.' }, (b) => [
         // The show is one question and the different ways people answer it, so About asks it. Each answer is the one on that
