@@ -9,6 +9,9 @@
 	 * Full height layout the heading joins the rail and the field runs the whole height of the opening; Along the foot
 	 * makes the field a band across the window under a full-width heading; Panorama opens on the picture, edge to edge;
 	 * and Picture in the rail gives the picture the rail, top to bottom, with everything else beside it.
+	 * Before and after sets each fact as a line of a comparison, what was beside what is; A plan in stages sets them as
+	 * bars that each begin further along the field. Portraits set each fact as a person or a thing with a picture of its own over its name. Compact is the same opening
+	 * at the size of an inner page: the heading steps down and the field is as tall as what it holds.
 	 * Every part is optional, and with no facts and no picture the text keeps the start of the grid on its own. On
 	 * phones it is one column: heading, text, actions, then the field from edge to edge. A fact with a link is a route:
 	 * the whole row or door goes there.
@@ -29,10 +32,13 @@
 		secondaryLink = null,
 		image = { src: null, alt: '' },
 		factsHeading = 'At a glance',
+		beforeLabel = 'Before',
+		afterLabel = 'After',
 		facts = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_panel = 'ledger',
+		variant_size = 'default',
 		so_text,
 		so_o = undefined,
 		so_oi = undefined,
@@ -62,7 +68,7 @@
 	// A panorama, or a picture in the rail, is only that with its picture; without one the record keeps its usual place.
 	const layout = $derived((variant_layout === 'panorama' || variant_layout === 'picture-rail') && aside !== 'both' && aside !== 'picture' ? 'default' : variant_layout);
 	// The picture's width at each screen, for the browser to choose its file.
-	const strip = $derived(variant_panel === 'steps' || variant_panel === 'routes' || variant_layout === 'column' || variant_layout === 'foot');
+	const strip = $derived(variant_panel === 'steps' || variant_panel === 'routes' || variant_layout === 'column' || variant_layout === 'column-end' || variant_layout === 'foot');
 	const pictureSizes = $derived(variant_layout === 'panorama' ? '100vw' : (aside === 'both' && !strip) || variant_layout === 'picture-rail' ? '(min-width: 1024px) 40vw, 100vw' : '(min-width: 1024px) 67vw, 100vw');
 </script>
 
@@ -72,8 +78,11 @@
 		'so-section',
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${layout}`,
+		// The mirrored form shares every rule of the full-height one and then changes sides.
+		layout === 'column-end' && 'hero--layout-column',
 		`hero--panel-${variant_panel}`,
 		`hero--aside-${aside}`,
+		`hero--size-${variant_size}`,
 		!hasContent && 'hero--no-content',
 		so_o?.root,
 		className
@@ -114,14 +123,24 @@
 				{#if hasPanel}
 					<div class={['hero__panel', !has(factsHeading) && 'hero__panel--untitled', so_o?.panel]}>
 						{#if has(factsHeading)}<p data-so-text={so_text?.('factsHeading')} class={['hero__panel-title', so_o?.panelTitle]}>{factsHeading}</p>{/if}
+						{#if variant_panel === 'compare' && (has(beforeLabel) || has(afterLabel))}
+							<div class="hero__compare-head">
+								<p data-so-text={so_text?.('beforeLabel')} class="hero__compare-label">{beforeLabel}</p>
+								<p data-so-text={so_text?.('afterLabel')} class="hero__compare-label">{afterLabel}</p>
+							</div>
+						{/if}
 						<!-- Each fact is a term and its description; one with a single line of words is a plain line. -->
 						<div class={['hero__facts', `hero__facts--count-${rows.length}`, paired && 'hero__facts--paired']}>
 							{#each facts ?? [] as fact (fact.id)}
 								{#if rows.includes(fact)}
-									{@const labelled = has(fact.label) && has(fact.value)}
-									<svelte:element this={labelled ? 'dl' : 'div'} class={['hero__fact', goes(fact.link) && 'hero__fact--linked', so_o?.fact, so_oi?.[fact.id]?.fact]}>
+									{@const labelled = has(fact.label) && has(fact.value) && variant_panel !== 'portraits' && variant_panel !== 'compare'}
+									<svelte:element this={labelled ? 'dl' : 'div'} class={['hero__fact', goes(fact.link) && 'hero__fact--linked', so_o?.fact, so_oi?.[fact.id]?.fact]} style:--hero-at={variant_panel === 'cascade' ? rows.indexOf(fact) + 1 : undefined}>
+										{#if variant_panel === 'portraits'}
+											<div class="hero__portrait">{#if has(fact.image)}<SoImage image={fact.image} eager={so_eager} sizes="(min-width: 1024px) 30vw, 40vw" class="hero__portrait-image" />{/if}</div>
+										{/if}
 										{#if has(fact.label)}<svelte:element this={labelled ? 'dt' : 'p'} data-so-text={so_text?.('facts.label', fact.id)} class={['hero__fact-label', so_o?.factLabel, so_oi?.[fact.id]?.factLabel]}>{#if goes(fact.link)}<SoLink link={fact.link} appearance="plain" class="hero__fact-link">{fact.label}</SoLink>{:else}{fact.label}{/if}</svelte:element>{/if}
-										{#if has(fact.value)}<svelte:element this={labelled ? 'dd' : 'p'} data-so-text={so_text?.('facts.value', fact.id)} class={['hero__fact-value', so_o?.factValue, so_oi?.[fact.id]?.factValue]}>{#if goes(fact.link) && !labelled}<SoLink link={fact.link} appearance="plain" class="hero__fact-link">{fact.value}</SoLink>{:else}{fact.value}{/if}</svelte:element>{/if}
+										{#if has(fact.value)}<svelte:element this={labelled ? 'dd' : 'p'} data-so-text={so_text?.('facts.value', fact.id)} class={['hero__fact-value', so_o?.factValue, so_oi?.[fact.id]?.factValue]}>{#if variant_panel === 'compare' && has(beforeLabel)}<span class="hero__compare-label hero__compare-label--row">{beforeLabel}</span>{/if}{#if goes(fact.link) && !labelled}<SoLink link={fact.link} appearance="plain" class="hero__fact-link">{fact.value}</SoLink>{:else}{fact.value}{/if}</svelte:element>{/if}
+										{#if variant_panel === 'compare' && has(fact.after)}<p data-so-text={so_text?.('facts.after', fact.id)} class="hero__fact-after">{#if has(afterLabel)}<span class="hero__compare-label hero__compare-label--row">{afterLabel}</span>{/if}{fact.after}</p>{/if}
 									</svelte:element>
 								{/if}
 							{/each}
@@ -192,7 +211,6 @@
 		align-items: start;
 		min-width: 0;
 	}
-	/* A small ochre square marks the start of the eyebrow: decoration, never the only signal. */
 	.hero__eyebrow {
 		display: flex;
 		align-items: start;
@@ -204,15 +222,6 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
-	}
-	/* The square centres on the first line, so a label that wraps keeps it beside its first word. */
-	.hero__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 8px;
-		height: 8px;
-		margin-block: calc((1lh - 8px) / 2);
-		background: var(--so-color-accent);
 	}
 	:where(.hero--tone-inverse) .hero__eyebrow {
 		color: inherit;
@@ -534,6 +543,43 @@
 		line-height: var(--so-text-h1-line-height);
 	}
 
+	/* The portraits: each fact a picture with its name and a line under it, two across on a phone. */
+	:where(.hero--panel-portraits) .hero__facts {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: var(--so-space-sm);
+		row-gap: var(--so-space-lg);
+	}
+	:where(.hero--panel-portraits) .hero__fact {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-2xs);
+		padding: 0;
+		border-block-start: 0;
+	}
+	:where(.hero--panel-portraits) .hero__fact:where(.hero__fact--linked)::after {
+		content: none;
+	}
+	:where(.hero--panel-portraits .hero__fact--linked) .hero__fact-label::after {
+		content: '\00a0→';
+	}
+	.hero__portrait {
+		position: relative;
+		flex: 1 1 auto;
+		aspect-ratio: 4 / 5;
+		margin-block-end: var(--so-space-xs);
+		background: color-mix(in srgb, currentColor 10%, transparent);
+	}
+	:where(.hero__portrait) :global(.hero__portrait-image) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		min-height: 0;
+		aspect-ratio: auto;
+		object-fit: cover;
+		object-position: 50% 12%;
+	}
+
 	/* The picture, flush to the field's edges. Its ratio is the Image container part's, and it grows to fill the field. */
 	.hero__figure {
 		position: relative;
@@ -790,21 +836,38 @@
 		   whole height of the opening, from the header down. */
 		:where(.hero--layout-column) .hero__inner {
 			--hero-line: calc(min(var(--hero-columns), var(--hero-span) + 1) + 1);
+			grid-template-rows: minmax(0, 1fr) auto;
 		}
 		:where(.hero--layout-column) .hero__masthead {
 			grid-column: 1 / var(--hero-line);
-			padding-block-end: var(--so-space-xl);
+			align-self: end;
+			padding-block-end: var(--so-space-lg);
 		}
 		:where(.hero--layout-column) .hero__heading {
-			font-size: calc(var(--so-text-display-size) * 0.82);
+			font-size: calc(var(--so-text-display-size) * 1.02);
 		}
 		:where(.hero--layout-column) .hero__aside {
 			grid-row: 1 / -1;
 			margin-block-start: calc(-1 * (var(--so-space-2xl) + var(--so-space-2xs)));
 		}
-		/* The heading holds the head of the rail, and the text and actions its foot. */
+		/* The heading, the text and the actions stand together at the foot of the rail, one statement beside the field. */
 		:where(.hero--layout-column) .hero__content {
 			align-self: end;
+		}
+		/* The same opening with its field at the start of the page and the words at its end. */
+		:where(.hero--layout-column-end) .hero__inner {
+			--hero-turn: calc(var(--hero-columns) + 2 - var(--hero-line));
+		}
+		:where(.hero--layout-column-end) .hero__masthead,
+		:where(.hero--layout-column-end) .hero__content {
+			grid-column: var(--hero-turn) / -1;
+		}
+		:where(.hero--layout-column-end) .hero__aside {
+			grid-column: 1 / var(--hero-turn);
+			margin-inline: calc(-1 * var(--hero-bleed)) 0;
+		}
+		:where(.hero--layout-column-end) .hero__panel {
+			padding-inline: var(--hero-bleed) var(--so-space-xl);
 		}
 		:where(.hero--layout-column.hero--aside-both.hero--panel-ledger) .hero__facts {
 			grid-template-columns: repeat(var(--hero-across), minmax(0, 1fr));
@@ -1028,9 +1091,11 @@
 			position: static;
 			grid-row: 3;
 		}
+		/* The field starts where the picture stops, and its words keep the heading's line. */
 		:where(.hero--layout-picture-rail.hero--panel-index) .hero__panel {
 			flex: 1 1 auto;
-			padding-inline-end: var(--hero-bleed);
+			margin-inline-start: calc(-1 * var(--so-grid-gutter));
+			padding-inline: var(--so-grid-gutter) var(--hero-bleed);
 		}
 		:where(.hero--layout-picture-rail.hero--panel-index) .hero__fact {
 			align-items: center;
@@ -1048,11 +1113,462 @@
 		}
 	}
 
+	/* Portraits side by side: the row of people is the field, and each picture gives up height before a name does. */
+	@media (min-width: 768px) {
+		:where(.hero--panel-portraits) .hero__facts {
+			grid-template-columns: repeat(var(--hero-across), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.hero--panel-portraits) .hero__panel {
+			padding-block: var(--so-space-lg);
+		}
+		:where(.hero--panel-portraits) .hero__facts {
+			grid-template-rows: minmax(0, 1fr) auto auto;
+			row-gap: var(--so-space-2xs);
+		}
+		/* Picture, name and work keep a line each across the row, so a name of two lines never shortens its picture. */
+		:where(.hero--panel-portraits) .hero__fact {
+			display: grid;
+			grid-row: span 3;
+			grid-template-rows: subgrid;
+			row-gap: var(--so-space-2xs);
+		}
+		:where(.hero--panel-portraits) .hero__portrait {
+			flex: 1 1 14rem;
+			aspect-ratio: auto;
+			min-height: 14rem;
+		}
+		:where(.hero--layout-foot.hero--panel-portraits) .hero__inner {
+			grid-template-rows: auto auto minmax(0, 1fr);
+		}
+		:where(.hero--layout-foot.hero--panel-portraits) .hero__facts {
+			grid-template-columns: repeat(var(--hero-across), minmax(0, 1fr));
+		}
+		:where(.hero--layout-foot.hero--panel-portraits) .hero__panel {
+			padding-block: 0 var(--so-space-md);
+		}
+	}
+
+	/* On a phone each person is a row: the portrait beside the name and the work, so none is left alone on a line. */
+	@media (max-width: 599.98px) {
+		:where(.hero--panel-portraits) .hero__facts {
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: var(--so-space-sm);
+		}
+		:where(.hero--panel-portraits) .hero__fact {
+			display: grid;
+			grid-template-columns: 6rem minmax(0, 1fr);
+			grid-template-rows: 1fr auto;
+			column-gap: var(--so-space-md);
+		}
+		:where(.hero--panel-portraits) .hero__portrait {
+			grid-row: 1 / span 2;
+			margin-block-end: 0;
+			aspect-ratio: 1;
+		}
+		:where(.hero--panel-portraits) .hero__fact-label {
+			align-self: end;
+		}
+		:where(.hero--panel-portraits) .hero__fact-value {
+			grid-column: 2;
+			align-self: start;
+		}
+	}
+	/* Doors lead with their own words, so the heading over them is a line, not a poster. */
+	@media (max-width: 1023.98px) {
+		:where(.hero--layout-doors) .hero__heading {
+			font-size: var(--so-text-h2-size);
+			line-height: var(--so-text-h2-line-height);
+		}
+		:where(.hero--layout-doors) .hero__masthead:where(:last-child, :has(+ .hero__aside)) {
+			padding-block-end: var(--so-space-lg);
+		}
+	}
+
+	/* ---- Before and after: what was on the field, what is on a plate that takes the end half from top to foot ---- */
+	.hero__compare-head {
+		display: none;
+	}
+	.hero__compare-label {
+		margin: 0;
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-button-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.hero__compare-label:where(.hero__compare-label--row) {
+		display: block;
+		margin-block-end: var(--so-space-2xs);
+	}
+	@media (max-width: 1023.98px) {
+		/* The last answer closes the field, with none of the field's own ground left under it. */
+		:where(.hero--panel-compare) .hero__panel {
+			padding-block-end: 0;
+		}
+	}
+	:where(.hero--panel-compare) .hero__fact {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-sm);
+		padding-block: var(--so-space-md) 0;
+		border-block-start: 0;
+	}
+	:where(.hero--panel-compare) .hero__fact-label {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-button-weight);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	:where(.hero--panel-compare) .hero__fact-value,
+	.hero__fact-after {
+		margin: 0;
+		font-family: var(--so-text-h2-family);
+		font-size: calc(var(--so-text-h2-size) * 0.8);
+		line-height: 1.16;
+		font-weight: var(--so-text-h2-weight);
+		font-stretch: var(--so-space-heading-width, 100%);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	:where(.hero--panel-compare) .hero__fact-value {
+		order: 1;
+		font-weight: var(--so-text-body-weight);
+	}
+	.hero__fact-after {
+		order: 2;
+		margin-inline: calc(-1 * var(--so-container-gutter));
+		padding-block: var(--so-space-md);
+		padding-inline: var(--so-container-gutter);
+		background: var(--hero-after, var(--so-color-plate, var(--so-color-surface)));
+		color: var(--hero-on-after, var(--so-color-on-plate, var(--so-color-text)));
+	}
+	.hero:where(.hero--panel-compare.hero--tone-inverse) {
+		--hero-field: color-mix(in srgb, var(--so-color-on-inverse) 9%, var(--so-color-inverse));
+		--hero-on-field: var(--so-color-on-inverse);
+	}
+
+	/* ---- A plan in stages: each stage a bar that begins a step further along and runs to the field's end ---- */
+	:where(.hero--panel-cascade) .hero__facts {
+		counter-reset: hero-bar;
+	}
+	:where(.hero--panel-cascade) .hero__fact {
+		--hero-bar: var(--so-color-field, var(--so-color-inverse));
+		margin-inline-start: calc((var(--hero-at) - 1) * 7%);
+		padding: var(--so-space-sm) var(--so-space-md);
+		border-block-start: 0;
+		background: color-mix(in srgb, var(--so-color-field, var(--so-color-inverse)) calc(100% - (var(--hero-at) - 1) * 9%), var(--so-color-plate, var(--so-color-surface)));
+		color: var(--so-color-on-field, var(--so-color-on-inverse));
+	}
+	:where(.hero--panel-cascade) .hero__fact:where(:last-child) {
+		background: var(--so-color-plate, var(--so-color-surface));
+		color: var(--so-color-on-plate, var(--so-color-text));
+	}
+	:where(.hero--panel-cascade) .hero__fact-value {
+		color: inherit;
+	}
+	.hero:where(.hero--panel-cascade) {
+		--hero-field: transparent;
+		--hero-on-field: currentColor;
+	}
+
+	@media (min-width: 1024px) {
+		:where(.hero--panel-compare) .hero__panel {
+			position: relative;
+			padding-block: var(--so-space-md);
+		}
+		/* The plate: the end half of the field, from its top edge to its foot and out to the window. */
+		:where(.hero--panel-compare) .hero__panel::after {
+			content: '';
+			position: absolute;
+			inset-block: 0;
+			inset-inline: 50% 0;
+			background: var(--so-color-plate, var(--so-color-surface));
+		}
+		:where(.hero--panel-compare) .hero__panel {
+			padding-inline: var(--hero-bleed);
+		}
+		:where(.hero--panel-compare) .hero__panel-title {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+		.hero__compare-head {
+			position: relative;
+			z-index: 1;
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: calc(2 * var(--so-space-xl));
+			padding-block-end: var(--so-space-sm);
+		}
+		:where(.hero__compare-head) > .hero__compare-label:where(:last-child) {
+			color: var(--so-color-on-plate, var(--so-color-text));
+		}
+		.hero__compare-label:where(.hero__compare-label--row) {
+			display: none;
+		}
+		:where(.hero--panel-compare) .hero__facts,
+		:where(.hero--layout-foot.hero--panel-compare) .hero__facts {
+			position: relative;
+			z-index: 1;
+			grid-template-columns: minmax(0, 1fr);
+			grid-auto-rows: 1fr;
+		}
+		:where(.hero--panel-compare) .hero__fact {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-rows: auto minmax(0, 1fr);
+			align-items: start;
+			column-gap: calc(2 * var(--so-space-xl));
+			row-gap: var(--so-space-2xs);
+			padding-block: var(--so-space-sm);
+		}
+		/* The rule of each line crosses both halves in the ink of the half it is on. */
+		:where(.hero--panel-compare) .hero__fact::before {
+			content: '';
+			position: absolute;
+			inset-block-start: 0;
+			inset-inline: 0 calc(50% + var(--so-space-xl));
+			border-block-start: 1px solid color-mix(in srgb, var(--hero-on-field) 40%, transparent);
+		}
+		.hero__fact-after {
+			position: relative;
+			order: 0;
+			grid-row: 1 / span 2;
+			grid-column: 2;
+			align-self: stretch;
+			margin-inline: 0;
+			/* Level with the first line of what it is compared with, which stands under its label. */
+			padding: calc(var(--so-text-small-size) * var(--so-text-small-line-height) + var(--so-space-2xs)) 0 0;
+			background: none;
+		}
+		.hero__fact-after::before {
+			content: '';
+			position: absolute;
+			inset-block-start: calc(-1 * var(--so-space-sm));
+			inset-inline: 0;
+			border-block-start: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+		}
+		:where(.hero--panel-compare) .hero__fact-label {
+			grid-row: 1;
+			grid-column: 1;
+		}
+		:where(.hero--panel-compare) .hero__fact-value {
+			order: 0;
+			grid-row: 2;
+			grid-column: 1;
+		}
+		:where(.hero--panel-compare) .hero__fact-value,
+		.hero__fact-after {
+			font-size: calc(var(--so-text-h2-size) * 0.94);
+			line-height: 1.1;
+		}
+
+		:where(.hero--panel-cascade) .hero__panel {
+			padding-block: 0;
+			padding-inline: 0;
+		}
+		:where(.hero--layout-foot.hero--panel-cascade) .hero__panel {
+			padding-inline: var(--hero-bleed) 0;
+		}
+		:where(.hero--panel-cascade) .hero__facts,
+		:where(.hero--layout-foot.hero--panel-cascade) .hero__facts {
+			grid-template-columns: minmax(0, 1fr);
+			grid-auto-rows: 1fr;
+		}
+		:where(.hero--panel-cascade) .hero__fact {
+			display: grid;
+			grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+			align-items: center;
+			column-gap: var(--so-space-lg);
+			margin-inline-start: calc((var(--hero-at) - 1) * 11%);
+			padding-block: var(--so-space-sm);
+			padding-inline: var(--so-space-lg) var(--hero-bleed);
+		}
+		:where(.hero--panel-cascade) .hero__fact-label {
+			font-family: var(--so-text-h2-family);
+			font-size: calc(var(--so-text-h2-size) * 0.8);
+			line-height: var(--so-text-h2-line-height);
+			font-weight: var(--so-text-h2-weight);
+			letter-spacing: var(--so-text-h2-tracking);
+		}
+		:where(.hero--layout-foot:is(.hero--panel-compare, .hero--panel-cascade)) .hero__inner {
+			grid-template-rows: auto auto minmax(0, 1fr);
+		}
+		:where(.hero--layout-foot:is(.hero--panel-compare, .hero--panel-cascade)) .hero__content {
+			padding-block-end: var(--so-space-xl);
+		}
+
+		/* ---- Doors that are the whole opening: two halves from the header to the fold, the heading a line at their head ---- */
+		.hero:where(.hero--layout-doors) {
+			padding-block-start: 0;
+		}
+		:where(.hero--layout-doors) .hero__inner {
+			position: relative;
+			grid-template-rows: auto minmax(0, 1fr);
+		}
+		:where(.hero--layout-doors) .hero__masthead,
+		:where(.hero--layout-doors) .hero__content {
+			position: relative;
+			z-index: 1;
+			grid-row: 1;
+			padding-block: var(--so-space-lg) 0;
+			border-block-start: 0;
+		}
+		:where(.hero--layout-doors) .hero__masthead {
+			grid-column: 1 / span 6;
+			color: var(--so-color-on-field, var(--so-color-on-inverse));
+		}
+		:where(.hero--layout-doors) .hero__content {
+			grid-column: 7 / -1;
+			padding-inline-start: var(--so-space-lg);
+			color: var(--so-color-on-door, var(--so-color-text));
+		}
+		:where(.hero--layout-doors) .hero__eyebrow {
+			color: inherit;
+		}
+		:where(.hero--layout-doors) .hero__heading {
+			max-width: 22em;
+			font-size: var(--so-text-lead-size);
+			line-height: var(--so-text-lead-line-height);
+			letter-spacing: normal;
+		}
+		:where(.hero--layout-doors) .hero__lead {
+			font-size: var(--so-text-lead-size);
+			line-height: var(--so-text-lead-line-height);
+			color: inherit;
+		}
+		:where(.hero--layout-doors) .hero__aside {
+			grid-row: 1 / -1;
+			grid-column: 1 / -1;
+			margin-inline: calc(-1 * var(--hero-bleed));
+		}
+		:where(.hero--layout-doors) .hero__facts {
+			flex: 1 1 auto;
+		}
+		:where(.hero--layout-doors.hero--panel-routes) .hero__fact {
+			justify-content: end;
+			gap: var(--so-space-md);
+			padding-block: calc(var(--so-space-3xl) + var(--so-space-2xl)) var(--so-space-2xl);
+		}
+		:where(.hero--layout-doors.hero--panel-routes) .hero__fact-label {
+			padding-inline-end: 0;
+			font-family: var(--so-text-display-family);
+			font-size: calc(var(--so-text-display-size) * 1.3);
+			line-height: 0.92;
+			white-space: nowrap;
+			font-weight: var(--so-text-display-weight);
+			letter-spacing: var(--so-text-display-tracking);
+		}
+		:where(.hero--layout-doors.hero--panel-routes) .hero__fact:where(.hero__fact--linked)::after {
+			inset-block-start: var(--so-space-lg);
+			font-size: calc(var(--so-text-display-size) * 1.3);
+			line-height: 1;
+		}
+		:where(.hero--layout-doors.hero--panel-routes) .hero__fact-value {
+			max-width: 20em;
+			font-size: var(--so-text-lead-size);
+			line-height: var(--so-text-lead-line-height);
+		}
+		:where(.hero--layout-doors) .hero__fact:where(:first-child) {
+			padding-inline-start: var(--hero-bleed);
+		}
+		:where(.hero--layout-doors) .hero__fact:where(:last-child) {
+			padding-inline-end: var(--hero-bleed);
+		}
+		:where(.hero--layout-doors) .hero__fact:where(.hero__fact--linked:last-child)::after {
+			inset-inline-end: var(--hero-bleed);
+		}
+		:where(.hero--layout-doors:not(.hero--panel-routes)) .hero__panel {
+			padding-block-start: calc(var(--so-space-3xl) + var(--so-space-2xl));
+			padding-inline: var(--hero-bleed);
+		}
+	}
+
+	/* Compact: an inner page's opening. The heading is a page heading, and nothing stretches to the fold. */
+	.hero__heading:where(.hero--size-compact .hero__heading) {
+		font-size: calc(var(--so-text-h1-size) * 1.08);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	@media (min-width: 768px) {
+		:where(.hero--size-compact.hero--panel-routes) .hero__fact {
+			min-height: 12rem;
+		}
+	}
+	@media (min-width: 1024px) {
+		.hero:where(.hero--size-compact) {
+			min-height: 0;
+			padding-block-start: var(--so-space-2xl);
+		}
+		.hero__masthead:where(.hero--size-compact:not(.hero--layout-column, .hero--layout-panorama) .hero__masthead) {
+			padding-block-end: var(--so-space-xl);
+		}
+		:where(.hero--size-compact:is(.hero--layout-column, .hero--layout-panorama)) .hero__aside {
+			margin-block-start: calc(-1 * var(--so-space-2xl));
+		}
+		:where(.hero--size-compact.hero--layout-picture-rail) .hero__figure {
+			inset-block-start: calc(-1 * var(--so-space-2xl));
+		}
+		:where(.hero--size-compact.hero--panel-index) .hero__fact:where(.hero--aside-panel:not(.hero--layout-foot) .hero__fact) {
+			padding-block: var(--so-space-md);
+		}
+		:where(.hero--size-compact.hero--layout-foot) .hero__content {
+			padding-block-end: var(--so-space-xl);
+		}
+		:where(.hero--size-compact.hero--layout-foot) .hero__heading:where(:not(.hero__heading--long)) {
+			font-size: calc(var(--so-text-display-size) * 0.94);
+			line-height: var(--so-text-display-line-height);
+		}
+		:where(.hero--size-compact.hero--layout-foot.hero--panel-routes) .hero__fact-label,
+		:where(.hero--size-compact.hero--layout-foot.hero--panel-routes) .hero__fact:where(.hero__fact--linked)::after {
+			font-size: calc(var(--so-text-h1-size) * 1.08);
+		}
+	}
+
 	@media print and (not (min-width: 1024px)) {
 		.hero__inner {
 			display: flex;
 			flex-direction: column;
 			align-items: stretch;
+		}
+	}
+	@media (min-width: 1024px) {
+		/* Compact doors keep a line for the heading over them, and their words at a page heading's size. */
+		.hero__heading:where(.hero--size-compact.hero--layout-doors .hero__heading) {
+			font-size: var(--so-text-lead-size);
+			line-height: var(--so-text-lead-line-height);
+		}
+		:where(.hero--size-compact.hero--layout-doors) .hero__fact {
+			padding-block: calc(var(--so-space-3xl) + var(--so-space-lg)) var(--so-space-xl);
+		}
+		:where(.hero--size-compact.hero--layout-doors) .hero__fact-label {
+			font-size: var(--so-text-display-size);
+		}
+	}
+	@media (min-width: 1024px) {
+		.hero:where(.hero--size-compact.hero--layout-doors) {
+			padding-block-start: 0;
+		}
+		/* Three faces need room: the field takes a column more than an index does, and the pictures stand closer together. */
+		:where(.hero--layout-column-end.hero--panel-portraits) .hero__inner {
+			--hero-line: min(var(--hero-columns), var(--hero-span) + 1);
+		}
+		:where(.hero--layout-column-end.hero--panel-portraits) .hero__facts {
+			grid-template-rows: auto auto minmax(0, 1fr);
+			column-gap: var(--so-space-sm);
+		}
+		:where(.hero--layout-column-end.hero--panel-portraits) .hero__portrait {
+			aspect-ratio: 10 / 22;
+			margin-block-end: var(--so-space-md);
+		}
+		:where(.hero--layout-column-end.hero--panel-portraits) .hero__panel {
+			padding-inline-end: var(--so-space-lg);
 		}
 	}
 </style>

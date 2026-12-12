@@ -15,6 +15,7 @@
 		lead = 'Each engagement is led by a named adviser, from the first conversation to the final review.',
 		people = [],
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -51,7 +52,7 @@
 
 <!-- With nothing to list the section leaves the published page, heading and all; the editor keeps it to fill in. -->
 {#if has(people) || so_editing}
-<section class={['team', 'so-section', `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['team', 'so-section', `team--tone-${variant_tone}`, `team--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['team__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['team__intro', so_o?.intro]}>
@@ -69,7 +70,7 @@
 						{#if has(person.portrait)}
 							<SoImage
 								image={person.portrait}
-								sizes={people.length <= 2 ? "(min-width: 1024px) 160px, (min-width: 600px) 136px, 96px" : "(min-width: 1024px) 272px, (min-width: 600px) 33vw, 96px"}
+								sizes={variant_layout === 'rows' ? "(min-width: 1024px) 42vw, (min-width: 600px) 50vw, 100vw" : variant_layout === 'wide' ? "(min-width: 1024px) 33vw, (min-width: 600px) 50vw, 100vw" : people.length <= 2 ? "(min-width: 1024px) 160px, (min-width: 600px) 136px, 96px" : "(min-width: 1024px) 272px, (min-width: 600px) 33vw, 96px"}
 								class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]}
 							/>
 						{:else}
@@ -161,18 +162,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	/* The gold mark: a small square before the eyebrow, decoration only. */
-	.team__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 7px;
-		height: 7px;
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - 7px) / 2);
-		background: var(--so-color-accent);
-	}
 	:where(.team--tone-inverse) .team__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 	.team__heading {
@@ -386,6 +377,13 @@
 			grid-row: 4;
 			margin-block-start: var(--so-space-xs);
 		}
+		/* Where nobody has a specialism there is no line kept for one. */
+		:where(.team__grid:not(.team__grid--pair, .team__grid--plain, :has(.team__specialism))) .team__member {
+			grid-row: span 4;
+		}
+		:where(.team__grid:not(.team__grid--pair, .team__grid--plain, :has(.team__specialism))) .team__bio {
+			grid-row: 3;
+		}
 		/* One or two people are entries in a directory rather than a gallery: each a ruled row across the wide column,
 		   the portrait at its start and the words beside it. */
 		.team__grid:where(.team__grid--pair) {
@@ -485,6 +483,136 @@
 		   so their fixed-width portraits end near the page's edge rather than leaving it empty. */
 		.team__grid:where(:only-child:not(.team__grid--few)) {
 			grid-column: 1 / -1;
+		}
+	}
+
+	/* ---- Large portraits across the page: the heading over them, the pictures as wide as their share ---- */
+	.team__grid:where(.team--layout-wide .team__grid:not(.team__grid--plain)) {
+		column-gap: var(--so-space-lg);
+		row-gap: var(--so-space-xl);
+	}
+	@media (min-width: 600px) {
+		.team__grid:where(.team--layout-wide .team__grid:not(.team__grid--plain)) {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, max(15rem, 22%)), 1fr));
+		}
+		/* Two people share the page: each picture fills its half. */
+		.team__member:where(.team--layout-wide .team__grid--pair:not(.team__grid--plain) .team__member) {
+			display: flex;
+			flex-direction: column;
+			gap: var(--so-space-md);
+		}
+		:where(.team--layout-wide .team__grid--pair:not(.team__grid--plain)) :global(.team__portrait:where(:nth-child(1))) {
+			width: 100%;
+			max-width: none;
+			aspect-ratio: 5 / 4;
+			object-position: 50% 22%;
+		}
+	}
+	/* ---- One person to a row: a large picture and the words beside it, from side to side ---- */
+	.team__grid:where(.team--layout-rows .team__grid) {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-xl);
+	}
+	@media (max-width: 599.98px) {
+		.team__member:where(.team--layout-wide .team__grid:not(.team__grid--plain) .team__member, .team--layout-rows .team__grid:not(.team__grid--plain) .team__member) {
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: var(--so-space-xs);
+			padding-block-start: 0;
+			border-block-start: 0;
+		}
+		.team__name:where(:is(.team--layout-wide, .team--layout-rows) .team__grid:not(.team__grid--plain) .team__name) {
+			grid-row: auto;
+			grid-column: 1;
+			margin-block-start: 0;
+		}
+		.team__role:where(:is(.team--layout-wide, .team--layout-rows) .team__grid:not(.team__grid--plain) .team__role) {
+			grid-row: auto;
+			grid-column: 1;
+			margin-block-start: 0;
+		}
+		.team__specialism:where(:is(.team--layout-wide, .team--layout-rows) .team__grid:not(.team__grid--plain) .team__specialism) {
+			grid-row: auto;
+			grid-column: 1;
+			margin-block-start: 0;
+		}
+		.team__bio:where(:is(.team--layout-wide, .team--layout-rows) .team__grid:not(.team__grid--plain) .team__bio) {
+			grid-row: auto;
+			grid-column: 1;
+			margin-block-start: 0;
+		}
+		:where(.team--layout-wide .team__grid:not(.team__grid--plain), .team--layout-rows .team__grid:not(.team__grid--plain)) :global(.team__portrait:where(:nth-child(1))) {
+			grid-row: auto;
+			grid-column: 1;
+			aspect-ratio: 1 / 1;
+			object-position: 50% 20%;
+		}
+	}
+	@media (min-width: 600px) {
+		.team__member:where(.team--layout-rows .team__grid:not(.team__grid--plain) .team__member) {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			grid-template-rows: auto;
+			grid-row: auto;
+			align-items: end;
+			gap: 0;
+			column-gap: var(--so-grid-gutter);
+			padding-block-start: 0;
+			border-block-start: 0;
+		}
+		:where(.team--layout-rows .team__grid:not(.team__grid--plain)) :global(.team__portrait:where(:nth-child(1))) {
+			grid-row: 1;
+			grid-column: 1 / span 5;
+			aspect-ratio: 5 / 4;
+			object-position: 50% 22%;
+		}
+		.team__text:where(.team--layout-rows .team__grid:not(.team__grid--plain) .team__text) {
+			display: flex;
+			flex-direction: column;
+			grid-row: 1;
+			grid-column: 6 / -1;
+			gap: var(--so-space-xs);
+			max-width: none;
+			margin-block-start: 0;
+			padding-block: var(--so-space-md) 0;
+			border-block-start: 1px solid currentColor;
+		}
+		:where(.team--layout-rows .team__grid:not(.team__grid--plain) .team__member:nth-child(2n)) :global(.team__portrait:where(:nth-child(1))) {
+			grid-column: 8 / -1;
+		}
+		.team__text:where(.team--layout-rows .team__grid:not(.team__grid--plain) .team__member:nth-child(2n) .team__text) {
+			grid-column: 1 / span 7;
+		}
+	}
+	.team__name:where(.team--layout-rows .team__grid:not(.team__grid--plain) .team__name) {
+		font-family: var(--so-text-h1-family);
+		font-size: calc(var(--so-text-h1-size) * 0.86);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	.team__bio:where(.team--layout-rows .team__grid:not(.team__grid--plain) .team__bio) {
+		max-width: 36em;
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+	}
+	@media (min-width: 1024px) {
+		.team__inner:where(.team--layout-wide .team__inner, .team--layout-rows .team__inner) {
+			display: flex;
+		}
+		.team__intro:where(:is(.team--layout-wide, .team--layout-rows) .team__intro:has(.team__lead)) {
+			display: grid;
+			grid-template-columns: repeat(12, minmax(0, 1fr));
+			align-items: end;
+			column-gap: var(--so-grid-gutter);
+		}
+		:where(:is(.team--layout-wide, .team--layout-rows) .team__intro) .team__eyebrow {
+			grid-column: 1 / -1;
+		}
+		:where(:is(.team--layout-wide, .team--layout-rows) .team__intro) .team__heading {
+			grid-column: 1 / span 7;
+		}
+		:where(:is(.team--layout-wide, .team--layout-rows) .team__intro) .team__lead {
+			grid-column: 8 / -1;
 		}
 	}
 </style>

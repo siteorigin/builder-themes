@@ -622,7 +622,7 @@
 		color: var(--so-color-brand);
 	}
 	:where(.so-form--tone-inverse) .so-form__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 	.so-form__heading {

@@ -83,22 +83,27 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} recruits for finance and operations, technology, engineering and healthcare administration. Employers register a vacancy; candidates send their details.' }, (b) => [
         b.place('hero.split', {
-          eyebrow: 'Specialist recruitment',
-          heading: 'Recruiters who know the work in your sector',
-          lead: 'Permanent, contract and interim roles in finance, technology, engineering and healthcare.',
+          eyebrow: '',
+          heading: 'Recruiters for finance, technology, engineering and healthcare offices',
+          lead: '',
           primaryLabel: '',
           secondaryLabel: '',
           factsHeading: '',
-          // Two doors instead of two buttons: everyone who arrives is on one side of the hire or the other.
+          // The opening is its two doors and nothing else: everyone who arrives is on one side of the hire or the other.
           facts: [
             { label: 'I’m hiring', value: 'Brief us on the role, and we send a shortlist with our notes.', link: pageLink('employers') },
             { label: 'I’m looking', value: 'Send your details. We introduce you only with your agreement.', link: pageLink('candidates') }
           ]
-        }, { variant: { tone: 'inverse', panel: 'routes', layout: 'foot' } }),
+        }, { variant: { tone: 'inverse', panel: 'routes', layout: 'doors' } }),
+        openRoles(b, {
+          eyebrow: '',
+          heading: 'Roles we are recruiting for now',
+          lead: 'A few of the roles on our desks. Each says where it is, how it is worked and how to apply.'
+        }, 4),
         b.place(
           'blog.posts',
           {
-            eyebrow: 'Specialisms',
+            eyebrow: '',
             heading: 'Four sectors, recruited by people who work in them',
             lead: 'Each consultant keeps to one or two sectors, so the first conversation starts from the work, not from a job title.',
             collection: SPECIALISMS,
@@ -111,7 +116,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             readMoreLabel: 'See the specialism',
             columns: '2'
           },
-          { variant: { layout: 'grid' } }
+          { variant: { layout: 'grid', tone: 'muted' } }
         ),
         b.place(
           'content.steps',
@@ -128,17 +133,12 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             actionLabel: 'Register a vacancy',
             actionLink: EMPLOYERS_ROUTE
           },
-          { variant: { tone: 'inverse' } }
+          { variant: { tone: 'inverse', layout: 'across' } }
         ),
-        openRoles(b, {
-          eyebrow: 'Opportunities',
-          heading: 'Roles we are recruiting for now',
-          lead: 'A few of the roles on our desks. Each says where it is, how it is worked and how to apply.'
-        }, 4),
         b.place(
           'team.grid',
           {
-            eyebrow: 'People',
+            eyebrow: '',
             heading: 'The consultants you will talk to',
             lead: 'You deal with the same named consultant from the first call to the offer.',
             people: [
@@ -158,7 +158,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
               }
             ]
           },
-          { variant: { tone: 'muted' } }
+          { variant: { tone: 'default', layout: 'wide' } }
         ),
         b.place(
           'cta.banner',
@@ -177,15 +177,26 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'employers', title: 'For employers', route: '/employers/', description: 'How {siteName} works with hiring teams: the briefing, the search, the shortlist and the offer.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'For employers',
-          heading: 'Recruitment for teams that would rather hire well than hire fast',
-          lead: 'We take a vacancy from the first briefing to an accepted offer, in finance and operations, technology, engineering and healthcare administration.'
-        }),
+        b.place('hero.split', {
+          eyebrow: '',
+          heading: 'Hire well, not just fast',
+          lead: 'It starts with the brief. This is what one of ours looks like before we approach anyone.',
+          primaryLabel: 'Register a vacancy',
+          primaryLink: EMPLOYERS_ROUTE,
+          secondaryLabel: '',
+          factsHeading: 'An example brief: finance manager, growing distributor',
+          facts: [
+            { label: 'Why the role exists', value: 'The finance director is doing two jobs' },
+            { label: 'A good first year', value: 'Month end closes without the director' },
+            { label: 'Must have', value: 'Has run a month end alone; can explain it to a warehouse manager' },
+            { label: 'Can be taught', value: 'The sector, the software, our way of reporting' },
+            { label: 'Who decides', value: 'The finance director and the managing director, in two conversations' }
+          ]
+        }, { variant: { tone: 'inverse', panel: 'ledger', layout: 'column', size: 'compact' } }),
         b.place(
           'content.media',
           {
-            eyebrow: 'How we work',
+            eyebrow: '',
             heading: 'We start with the role, not the CV database',
             body: [
               'A good brief decides most of a search. Before we approach anyone we want to understand what the role does, who it works with, what is hard about it and what you would be happy to teach.',
@@ -196,7 +207,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
               { text: 'One named consultant who knows your team' },
               { text: 'The terms of our work are agreed and written down before any search begins' }
             ],
-            image: sampleImage('meeting-room'),
+            image: sampleImage('interview-room'),
             actionLabel: 'Register a vacancy',
             actionLink: EMPLOYERS_ROUTE
           },
@@ -245,10 +256,15 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'candidates', title: 'For candidates', route: '/candidates/', description: 'How {siteName} works with candidates, the roles open now and how to send your details.' }, (b) => [
         b.place('intro.page', {
-          eyebrow: 'For candidates',
+          eyebrow: '',
           heading: 'You decide who sees your CV',
           lead: 'We hear what you are looking for first. Your details go to an employer only when you have agreed to the role and the introduction.'
-        }),
+        }, { variant: { tone: 'default', layout: 'statement' } }),
+        openRoles(b, {
+          eyebrow: '',
+          heading: 'Roles open now',
+          lead: 'Each role names where it is, how it is worked and how to apply. A role leaves this list when it closes.'
+        }, 6),
         b.place(
           'content.steps',
           {
@@ -257,19 +273,14 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             lead: 'Three stages, and you decide at each one whether to go on.',
             steps: [
               { title: 'Send your details', description: 'Tell us about your last role and what you want next. A link to an online profile helps; so does an email with your CV.', outcome: 'Your details with a consultant, and nowhere else' },
-              { title: 'We talk it through', description: 'A consultant calls or writes to hear what you want, tell you honestly what the market looks like and agree what happens next.', outcome: 'An honest view of the market and an agreed next step' },
+              { title: 'We talk it through', description: 'A consultant calls or writes to hear what you want, tell you what the market is paying and agree which roles to chase.', outcome: 'A realistic range, and a list of roles to chase' },
               { title: 'Introductions, with your agreement', description: 'When a role fits, we tell you about it first. Nothing goes to an employer until you say so.', outcome: 'An introduction only when you say so' }
             ],
             actionLabel: 'Send your details',
             actionLink: CANDIDATES_ROUTE
           },
-          { variant: { tone: 'muted' } }
+          { variant: { tone: 'inverse', layout: 'across' } }
         ),
-        openRoles(b, {
-          eyebrow: 'Opportunities',
-          heading: 'Roles open now',
-          lead: 'Each role names where it is, how it is worked and how to apply. A role leaves this list when it closes.'
-        }, 6),
         b.place('faq.list', {
           eyebrow: 'Questions',
           heading: 'What candidates ask before they get in touch',
@@ -298,27 +309,15 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}: a small specialist recruitment firm, and the two consultants you will talk to.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'About',
-          heading: 'A small recruitment firm that keeps to a few sectors',
-          lead: '{siteName} is built around two consultants who each know their sectors well enough to tell a good brief from a vague one.'
+        b.place('intro.page', { eyebrow: '', heading: 'We know what the first day looks like', lead: '{siteName} is two consultants who each know their sectors well enough to tell a good brief from a vague one.', image: sampleImage('first-day') }, { variant: { tone: 'field', layout: 'split' } }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'A conversation before it is a search',
+          body: [
+            'Most hiring goes wrong at the start: a role described in a hurry, or a candidate pushed into one they did not want. We spend the time at the beginning, on both sides, so that the shortlist is short because it is right.',
+            'We stay in a few sectors on purpose. A consultant who has recruited for the same kinds of team for a long time knows what the work is, who does it well and what a believable pay range looks like.'
+          ]
         }),
-        b.place(
-          'content.media',
-          {
-            eyebrow: 'How we think about the work',
-            heading: 'Recruitment is a conversation before it is a search',
-            body: [
-              'Most hiring goes wrong at the start: a role described in a hurry, or a candidate pushed into one they did not want. We spend the time at the beginning, on both sides, so that the shortlist is short because it is right.',
-              'We stay in a few sectors on purpose. A consultant who has recruited for the same kinds of team for a long time knows what the work is, who does it well and what a believable pay range looks like.'
-            ],
-            points: [{ text: 'A named consultant for every employer and every candidate' }, { text: 'No introductions without the candidate’s agreement' }, { text: 'Plain talk about what the market will bear' }],
-            image: sampleImage('interview-room'),
-            actionLabel: 'Get in touch',
-            actionLink: pageLink('contact')
-          },
-          { variant: { layout: 'media-end' } }
-        ),
         b.place(
           'team.grid',
           {
@@ -342,7 +341,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
               }
             ]
           },
-          { variant: { tone: 'muted' } }
+          { variant: { tone: 'muted', layout: 'rows' } }
         ),
         b.place(
           'cta.banner',
@@ -361,27 +360,25 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Register a vacancy or send your details to {siteName}. Two forms, one for employers and one for candidates.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Contact',
-          heading: 'Hiring, or looking for work?',
-          lead: 'Employers register a vacancy; candidates send their details. A consultant reads every one and replies by email.'
-        }),
-        b.place(
-          'content.pages',
-          {
-            items: [
-              { pageLink: EMPLOYERS_ROUTE, title: 'Employers: register a vacancy', description: 'The form just below.' },
-              { pageLink: CANDIDATES_ROUTE, title: 'Candidates: send your details', description: 'The second form on this page.' }
-            ]
-          },
-          { variant: { layout: 'two-columns' } }
-        ),
+        b.place('hero.split', {
+          eyebrow: '',
+          heading: 'Two forms. Choose your side.',
+          lead: '',
+          primaryLabel: '',
+          secondaryLabel: '',
+          factsHeading: '',
+          facts: [
+            { label: 'Employers', value: 'Register a vacancy', link: EMPLOYERS_ROUTE },
+            { label: 'Candidates', value: 'Send your details', link: CANDIDATES_ROUTE }
+          ]
+        }, { variant: { tone: 'inverse', panel: 'routes', layout: 'doors', size: 'compact' } }),
         b.place(
           'contact.form',
           {
             eyebrow: 'For employers',
             heading: 'Register a vacancy',
             lead: 'Have the role’s title, its sector and the hiring type to hand. A few lines about the rest is enough.',
+            stepsHeading: 'After you register',
             steps: [
               { title: 'A consultant reads it', text: 'And replies by email, usually to arrange the briefing.' },
               { title: 'Briefing', text: 'By phone or in person: the role, the team it sits in, the pay range and what a good first year looks like.' },
@@ -414,9 +411,10 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             eyebrow: 'For candidates',
             heading: 'Send your details',
             lead: 'Tell us about your last role and what you want next. There is no file upload here: give us a link to your CV, or email it to us.',
+            stepsHeading: 'After you send your details',
             steps: [
               { title: 'A consultant reads it', text: 'And replies by email.' },
-              { title: 'We talk it through', text: 'What you want, and an honest view of what the market looks like.' },
+              { title: 'We talk it through', text: 'What you want, and what the market is paying for it.' },
               { title: 'Introductions, with your agreement', text: 'Nothing goes to an employer until you say so.' }
             ],
             contacts: DIRECT,
@@ -439,7 +437,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
               { label: 'Enquiry', name: 'enquiry', type: 'hidden', value: 'Candidate: send your details' }
             ]
           },
-          { anchor: 'candidates', variant: { tone: 'muted' } }
+          { anchor: 'candidates', variant: { tone: 'muted', layout: 'letter' } }
         )
       ]),
 
@@ -744,6 +742,7 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
   {
     header: (b) => [
       b.place('shell.header', {
+        arrangement: 'block',
         siteName: '{siteName}',
         surface: 'inverse',
         ctaStyle: 'secondary',

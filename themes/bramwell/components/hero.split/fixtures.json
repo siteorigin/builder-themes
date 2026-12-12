@@ -800,7 +800,7 @@
 			},
 			"factsHeading": "How it begins",
 			"image": {
-				"assetId": "@media:hill-walk",
+				"assetId": "@media:consultation-room",
 				"alt": "Two people walking a track across open hills"
 			},
 			"facts": [
@@ -824,6 +824,238 @@
 		"variants": {
 			"panel": "steps",
 			"layout": "panorama"
+		}
+	},
+	"portraits-along-the-foot": {
+		"variants": {
+			"layout": "foot",
+			"panel": "portraits"
+		},
+		"props": {
+			"heading": "Plain legal advice from a small firm",
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "a",
+					"image": {
+						"assetId": "@media:p-helen-marsh",
+						"alt": "Portrait of Helen Marsh"
+					},
+					"label": "Helen Marsh",
+					"value": "Property and tenancy"
+				},
+				{
+					"id": "b",
+					"image": {
+						"assetId": "@media:p-oluwaseun-bello",
+						"alt": "Portrait of Oluwaseun Bello"
+					},
+					"label": "Oluwaseun Bello",
+					"value": "Employment"
+				},
+				{
+					"id": "c",
+					"image": {
+						"assetId": "@media:p-ingrid-solberg",
+						"alt": "Portrait of Ingrid Solberg"
+					},
+					"label": "Ingrid Solberg",
+					"value": "Wills and estates"
+				}
+			]
+		}
+	},
+	"compact-index": {
+		"variants": {
+			"panel": "index",
+			"size": "compact"
+		},
+		"props": {
+			"heading": "Three kinds of business we work with",
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "a",
+					"label": "Freelancers",
+					"value": "Records and one return a year"
+				},
+				{
+					"id": "b",
+					"label": "Owners with staff",
+					"value": "Books, payroll and accounts"
+				},
+				{
+					"id": "c",
+					"label": "New businesses",
+					"value": "Set up from the first week"
+				}
+			]
+		}
+	},
+	"compact-steps-along-the-foot": {
+		"variants": {
+			"panel": "steps",
+			"layout": "foot",
+			"size": "compact"
+		},
+		"props": {
+			"heading": "How an engagement runs",
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "a",
+					"label": "Introduction",
+					"value": "A short call"
+				},
+				{
+					"id": "b",
+					"label": "Scope",
+					"value": "A written brief"
+				},
+				{
+					"id": "c",
+					"label": "Work",
+					"value": "Alongside your team"
+				},
+				{
+					"id": "d",
+					"label": "Handover",
+					"value": "A plan you can run"
+				}
+			]
+		}
+	},
+	"before-and-after": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "foot",
+			"panel": "compare"
+		},
+		"props": {
+			"heading": "From five ways of pricing a job to one",
+			"factsHeading": "An example engagement",
+			"facts": [
+				{
+					"id": "a",
+					"label": "Prices",
+					"value": "Kept by each estimator",
+					"after": "One shared sheet"
+				},
+				{
+					"id": "b",
+					"label": "Sign-off",
+					"value": "Every quote",
+					"after": "Exceptions only"
+				},
+				{
+					"id": "c",
+					"label": "The owner",
+					"value": "In every decision",
+					"after": "Free to sell"
+				}
+			]
+		}
+	},
+	"plan-in-stages": {
+		"variants": {
+			"layout": "foot",
+			"panel": "cascade"
+		},
+		"props": {
+			"heading": "A plan for the years ahead",
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "a",
+					"label": "This year",
+					"value": "Know where you stand"
+				},
+				{
+					"id": "b",
+					"label": "Next",
+					"value": "Cut back to three days"
+				},
+				{
+					"id": "c",
+					"label": "Retirement",
+					"value": "Draw on the right pot first"
+				},
+				{
+					"id": "d",
+					"label": "Later on",
+					"value": "Keep the house, plan for care"
+				}
+			]
+		}
+	},
+	"doors-fill-the-opening": {
+		"variants": {
+			"layout": "doors",
+			"panel": "routes"
+		},
+		"props": {
+			"heading": "Recruitment for finance, technology and engineering",
+			"lead": "",
+			"factsHeading": "",
+			"primaryLabel": "",
+			"secondaryLabel": "",
+			"facts": [
+				{
+					"id": "a",
+					"label": "I’m hiring",
+					"value": "Brief us on the role.",
+					"link": {
+						"href": "/#a"
+					}
+				},
+				{
+					"id": "b",
+					"label": "I’m looking",
+					"value": "Send us your details.",
+					"link": {
+						"href": "/#b"
+					}
+				}
+			]
+		}
+	},
+	"portraits-at-the-start": {
+		"variants": {
+			"layout": "column-end",
+			"panel": "portraits"
+		},
+		"props": {
+			"heading": "Plain legal advice from a small firm",
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "a",
+					"image": {
+						"assetId": "@media:p-helen-marsh",
+						"alt": "Portrait of Helen Marsh"
+					},
+					"label": "Helen Marsh",
+					"value": "Property and tenancy"
+				},
+				{
+					"id": "b",
+					"image": {
+						"assetId": "@media:p-oluwaseun-bello",
+						"alt": "Portrait of Oluwaseun Bello"
+					},
+					"label": "Oluwaseun Bello",
+					"value": "Employment"
+				},
+				{
+					"id": "c",
+					"image": {
+						"assetId": "@media:p-ingrid-solberg",
+						"alt": "Portrait of Ingrid Solberg"
+					},
+					"label": "Ingrid Solberg",
+					"value": "Wills and estates"
+				}
+			]
 		}
 	}
 }

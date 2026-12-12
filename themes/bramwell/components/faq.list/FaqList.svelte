@@ -18,6 +18,7 @@
 		items = [],
 		structuredData = true,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -34,7 +35,7 @@
 <!-- With nothing to list the section leaves the published page, heading and all; the editor keeps it to fill in. -->
 {#if has(items) || so_editing}
 <section
-	class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]}
+	class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['faq__inner', so_o?.container]}>
@@ -128,18 +129,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	/* The gold mark: a small square before the eyebrow, decoration only. */
-	.faq__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 7px;
-		height: 7px;
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - 7px) / 2);
-		background: var(--so-color-accent);
-	}
 	:where(.faq--tone-inverse) .faq__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 	.faq__heading {
@@ -239,6 +230,39 @@
 	}
 	.faq__summary:where(:focus-visible) {
 		outline-offset: -2px;
+	}
+
+	/* The register: the questions as large as a service's name on the theme's strong field, with room for a page that is
+	   nothing but its questions. */
+	.faq:where(.faq--layout-register) {
+		--so-surface-ink: var(--so-color-on-field, var(--so-color-on-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--faq-quiet: var(--so-color-on-field, var(--so-color-on-inverse));
+		--faq-hairline: currentColor;
+		background-color: var(--so-color-field, var(--so-color-inverse));
+		color: var(--so-color-on-field, var(--so-color-on-inverse));
+	}
+	:where(.faq--layout-register) .faq__eyebrow {
+		color: inherit;
+	}
+	.faq__heading:where(.faq--layout-register .faq__heading) {
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		text-wrap: balance;
+	}
+	.faq__question:where(.faq--layout-register .faq__question) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+	}
+	.faq__summary:where(.faq--layout-register .faq__summary) {
+		padding-block: var(--so-space-lg);
+	}
+	@media (hover: hover) {
+		:where(.faq--layout-register .faq__summary:hover) .faq__question {
+			text-decoration-thickness: 2px;
+		}
 	}
 
 	/* From desktop the heading is a rail on the site's grid, so the questions hang from the same line as every other

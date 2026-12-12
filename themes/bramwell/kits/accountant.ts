@@ -111,34 +111,27 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
             { icon: 'sprout', title: 'New and first-year businesses', tag: 'Set-up, bookkeeping, first accounts', description: 'Setting up your records properly from the start, and knowing what the first year asks of you.', linkLabel: 'How we help', link: clientLink('new-businesses') }
           ]
         }, { variant: { layout: 'default', tone: 'muted' } }),
-        connected(
-          b,
-          'features.grid',
-          { eyebrow: 'Services', heading: 'What we do for you', lead: 'Take one, or take them together. Each is agreed in writing before work starts.' },
-          { variant: { layout: 'index' } },
-          'services'
-        ),
+        b.place('team.grid', {
+          eyebrow: '',
+          heading: 'The people who will look after your books',
+          lead: 'You will know who to ask, and they will know your business.',
+          people: PEOPLE
+        }, { variant: { layout: 'wide' } }),
         b.place('content.steps', {
-          eyebrow: 'Getting started',
+          eyebrow: '',
           heading: 'Three stages from first call to a regular routine',
           lead: '',
           steps: [
             { title: 'A first conversation', description: 'About half an hour. We ask how the business runs and what you need, and you ask us anything.', outcome: 'Whether we can help, and how' },
-            { title: 'An agreement in writing', description: 'What we will do, how often, who does what, and what it will cost. You read it and decide.', outcome: 'A written agreement to read and decide on' },
+            { title: 'The engagement letter', description: 'What we will do, how often, who does what, and what it will cost. You read it and decide.', outcome: 'A letter to read and sign, or not' },
             { title: 'Setting up and settling in', description: 'We set up software and routines, take on the first month’s records, and check that everything works for you.', outcome: 'Software and a routine set up with you' }
           ],
           actionLabel: 'How getting started works',
           actionStyle: 'secondary',
           actionLink: pageLink('getting-started')
-        }, { variant: { tone: 'inverse' } }),
-        b.place('team.grid', {
-          eyebrow: 'The team',
-          heading: 'The people who will look after your books',
-          lead: 'You will know who to ask, and they will know your business.',
-          people: PEOPLE
-        }),
+        }, { variant: { tone: 'inverse', layout: 'across' } }),
         b.place('faq.list', {
-          eyebrow: 'Practical questions',
+          eyebrow: '',
           heading: 'Before you get in touch',
           lead: '',
           items: QUESTIONS.slice(0, 4)
@@ -155,13 +148,13 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'who-we-help', title: 'Who we help', route: '/who-we-help/', description: 'The kinds of business {siteName} works with: freelancers, owner-managed businesses with staff, and new businesses.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Who we help', heading: 'Three kinds of business we work with', lead: 'Most of our clients fit one of these. If yours does not, ask: we will say whether we are the right firm.' }),
+        b.place('intro.page', { eyebrow: 'Who we help', heading: 'Three kinds of business we work with', lead: 'Most of our clients fit one of these. If yours does not, ask: we will say whether we are the right firm.' }, { variant: { tone: 'field' } }),
         b.place('content.media', {
           eyebrow: 'Freelancers and sole proprietors',
           heading: 'You are the business, and the paperwork is yours too',
           body: [
             'You do the work, send the invoices and, at some point in the year, deal with the tax return. What you want is for the records to be straightforward and the deadlines not to surprise you.',
-            'We keep your records tidy, prepare your tax return from them, and explain in plain words where the figures come from.'
+            'We keep your records tidy, prepare your tax return from them, and show you where each figure came from.'
           ],
           points: [{ text: 'Regular bookkeeping, monthly or quarterly' }, { text: 'Tax return prepared and filed on your behalf' }, { text: 'A clear picture of what the business has earned' }],
           image: sampleImage('home-study'),
@@ -176,8 +169,8 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
             'Once you have people on the payroll, the routine matters. Someone has to run the pay, keep the books and prepare the accounts, and you need to see the numbers without chasing them.',
             'We agree a calendar with you, run it, and send a short report each month so that you know where things stand.'
           ],
-          points: [{ text: 'Monthly bookkeeping and payroll' }, { text: 'Year-end accounts and tax returns' }, { text: 'A regular, plain-language report on the numbers' }],
-          image: sampleImage('working-hands'),
+          points: [{ text: 'Monthly bookkeeping and payroll' }, { text: 'Year-end accounts and tax returns' }, { text: 'A monthly report you can read over coffee' }],
+          image: sampleImage('cafe-owner'),
           actionLabel: '',
           linkLabel: 'What each service covers',
           link: collectionLink('services')
@@ -190,7 +183,7 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
             'We help you set up a simple routine, keep the first year’s books, and prepare your first accounts, explaining each step as we go.'
           ],
           points: [{ text: 'Choosing and setting up accounting software' }, { text: 'A routine you can keep to' }, { text: 'First-year bookkeeping and accounts' }],
-          image: sampleImage('ledger-desk'),
+          image: sampleImage('bike-workshop'),
           actionLabel: '',
           linkLabel: 'What each service covers',
           link: collectionLink('services')
@@ -198,19 +191,19 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Not sure which one you are?', lead: 'Tell us how the business works now and we will say which kind of help fits.', primaryLabel: 'Request a consultation', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'getting-started', title: 'Getting started', route: '/getting-started/', description: 'How becoming a client of {siteName} works, in three stages.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Getting started', heading: 'How becoming a client works', lead: 'Three stages, with nothing agreed until you have read it.' }),
+        b.place('intro.page', { eyebrow: 'Getting started', heading: 'How becoming a client works', lead: 'Three stages, from the first call to a routine that runs on the dates we agree. Nothing is agreed until you have read it.' }, { variant: { layout: 'statement', tone: 'default' } }),
         b.place('content.steps', {
           eyebrow: '',
-          heading: 'Three stages',
-          lead: 'From the first call to a routine that runs on the dates we agree.',
+          heading: '',
+          lead: '',
           steps: [
             { title: 'A first conversation', description: 'We talk by phone or video. We ask how the business runs, how you keep your records now and what is worrying you. If we can help, we say what we would do. If we are not the right firm, we say that too.', outcome: 'Whether we can help, and how', duration: 'About half an hour' },
-            { title: 'An agreement in writing', description: 'We send you a short agreement: the work we will do, how often, who does what, and what it will cost. Take your time. Nothing starts until you have said yes.', outcome: 'A written agreement to read and decide on' },
+            { title: 'The engagement letter', description: 'We send you a letter of a page or two: the work we will do, how often, who does what, and what it will cost. Take your time. Nothing starts until you have said yes.', outcome: 'A written agreement to read and decide on' },
             { title: 'Setting up and settling in', description: 'We set up the software and agree how records reach us. We take on the first month together and check that the routine suits you. After that, you hear from us on the dates we agreed.', outcome: 'Software and a routine set up with you', duration: 'The first month' }
           ],
           actionLabel: '',
           actionLink: { type: 'none', target: '' }
-        }),
+        }, { variant: { layout: 'across', tone: 'inverse' } }),
         b.place(
           'layout.split',
           {},
@@ -243,46 +236,41 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Ready for the first conversation?', lead: 'Request a consultation and tell us a little about the business. The conversation is where stage one begins.', primaryLabel: 'Request a consultation', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'team', title: 'Team', route: '/team/', description: 'The people at {siteName} who will look after your books.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Team', heading: 'The people who look after your books', lead: 'A small practice, so you know who you are dealing with.' }),
-        b.place('team.grid', { eyebrow: 'People', heading: 'Who you will work with', lead: '', people: PEOPLE }),
+        b.place('intro.page', { eyebrow: 'Team', heading: 'The people who look after your books', lead: 'Three desks, one set of files, and a name to ask for.' }, { variant: { layout: 'statement', tone: 'field' } }),
+        b.place('team.grid', { eyebrow: '', heading: '', lead: '', people: PEOPLE }, { variant: { layout: 'wide' } }),
         b.place('content.text', {
           eyebrow: 'How we work',
           heading: 'One named person for each client',
           body: [
             'Every client has one person who knows the business and answers the questions. If that person is away, someone else on the team is briefed to cover.',
-            'We explain what we are doing and why, in plain words, and we tell you early if something looks wrong.'
+            'If a figure looks wrong we ring you the week we notice it, not at the year end.'
           ]
         }, { variant: { tone: 'muted' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Meet us for a conversation', lead: 'Request a consultation and tell us about the business.', primaryLabel: 'Request a consultation', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'faqs', title: 'FAQs', route: '/faqs/', description: 'Practical questions about working with {siteName}: who we help, how the first conversation works, pricing and documents.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'FAQs', heading: 'Practical questions', lead: 'What people usually ask before they get in touch.' }),
-        b.place('faq.list', { eyebrow: '', heading: 'Working with us', lead: '', items: QUESTIONS }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Another question?', lead: 'Ask it when you request a consultation, or tell us in the form.', primaryLabel: 'Request a consultation', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
+        b.place('faq.list', { eyebrow: '', heading: 'Practical questions', headingLevel: 'h1', lead: 'What people usually ask before they get in touch.', items: QUESTIONS }, { variant: { layout: 'register' } }),
+        b.place('cta.banner', { eyebrow: '', heading: 'Another question?', lead: 'Ask it when you request a consultation, or tell us in the form.', primaryLabel: 'Request a consultation', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'inverse', layout: 'line' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Request a consultation with {siteName}: tell us which service you need and how big the business is.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Request a consultation', lead: 'Tell us which service you are interested in and a little about the business.' }),
         b.place('contact.form', {
           eyebrow: '',
-          heading: 'Your request',
-          lead: 'We only need enough to arrange a conversation. Please do not include account numbers, passwords or identity numbers.',
+          heading: 'Request a consultation',
+          headingLevel: 'h1',
+          lead: 'Start with the work, then tell us who you are. Please do not include account numbers, passwords or identity numbers.',
+          stepsHeading: 'From tick to first month',
           steps: [
             { title: 'We reply by email', text: 'To arrange a first conversation at a time that suits you.' },
             { title: 'A first conversation', text: 'About half an hour, by phone or video. We ask how the business runs and what you need, and you ask us anything.' },
-            { title: 'An agreement in writing', text: 'What we will do, how often and what it will cost. Nothing starts until you have said yes.' }
+            { title: 'The engagement letter', text: 'What we will do, how often and what it will cost. Nothing starts until you have said yes.' }
           ],
           contacts: [
             { icon: 'mail', label: 'Email', value: 'hello@clearbrook.example', link: { type: 'email', target: 'hello@clearbrook.example' } },
             { icon: 'phone', label: 'Phone', value: '+1 555 0172', link: { type: 'tel', target: '+15550172' } }
           ],
           fields: [
-            { group: 'Your details', label: 'Name', name: 'name', type: 'text', required: true },
-            { label: 'Email', name: 'email', type: 'email', required: true },
-            { label: 'Phone', name: 'phone', type: 'tel', required: false },
-            { label: 'Business name', name: 'business', type: 'text', required: false },
             {
-              group: 'What you need',
-              label: 'Which services interest you?',
+              label: 'Tick what you want to hand over',
               name: 'services',
               type: 'checkboxes',
               required: true,
@@ -294,6 +282,10 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
                 { label: 'Not sure yet', value: 'not-sure' }
               ]
             },
+            { group: 'Your details', label: 'Name', name: 'name', type: 'text', required: true },
+            { label: 'Email', name: 'email', type: 'email', required: true },
+            { label: 'Phone', name: 'phone', type: 'tel', required: false },
+            { label: 'Business name', name: 'business', type: 'text', required: false },
             {
               label: 'How many people work in the business?',
               name: 'size',
@@ -327,7 +319,7 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
           successMessage: 'Thank you. We have your request and will reply by email to arrange a conversation.',
           errorMessage: 'Your request did not send. Please try again, or email us directly.',
           privacyNotice: ['We use these details only to reply to your request. Our privacy notice, linked in the footer, says more.']
-        })
+        }, { variant: { layout: 'guided' } })
       ]),
       kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details you send through this site.', inMenu: false }, (b) => [
         b.place('intro.page', { eyebrow: 'Privacy', heading: 'Privacy notice', lead: 'What this website does with the details you send us.' }),
@@ -442,7 +434,7 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
             slug: 'management-reports',
             draft: false,
             publishedAt: '2026-09-04',
-            excerpt: 'A regular, plain-language report on the numbers, and a conversation about what they mean for the next few months.',
+            excerpt: 'A monthly report on the numbers, and a conversation about what they mean for the next few months.',
             values: {
               rhythm: 'Monthly',
               facts: [

@@ -90,7 +90,6 @@
 	.cta:where(.cta--tone-brand) {
 		--cta-close: var(--so-color-close, var(--so-color-brand));
 		--cta-on-close: var(--so-color-on-close, var(--so-color-on-brand));
-		--cta-mark: var(--so-color-close-mark, var(--so-color-accent));
 		--so-surface-ink: var(--cta-on-close);
 		--so-surface-ink-text: var(--cta-close);
 		--so-surface-ink-hover: color-mix(in srgb, var(--cta-on-close) 88%, var(--cta-close));
@@ -158,20 +157,11 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	.cta__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 7px;
-		height: 7px;
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - 7px) / 2);
-		background: var(--cta-mark, var(--so-color-accent));
-	}
 	:where(.cta--tone-inverse) .cta__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
-	/* Gold words would be faint on the green, so the label takes the band's own ink and the gold stays the square. */
+	/* The label takes the band's own ink. */
 	:where(.cta--tone-brand) .cta__eyebrow {
 		color: var(--cta-on-close);
 	}
@@ -307,6 +297,44 @@
 			grid-column: 1 / span round(var(--cta-columns) * 7 / 12, 1);
 			padding-inline-start: 0;
 			border-inline-start: 0;
+		}
+	}
+	/* One line: a small invitation for the foot of a short page, the question and the button level with each other. */
+	.cta:where(.cta--layout-line) {
+		padding-block: var(--so-space-xl);
+	}
+	:where(.cta--layout-line) .cta__heading {
+		max-width: 24em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+	}
+	:where(.cta--layout-line) .cta__lead {
+		margin-block-start: var(--so-space-xs);
+		max-width: 40em;
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+	@media (min-width: 1024px) {
+		.cta__panel:where(.cta--layout-line .cta__panel) {
+			flex-direction: row;
+			align-items: center;
+			justify-content: space-between;
+			padding-block: 0;
+			border-block-start-width: 0;
+		}
+		.cta__actions:where(.cta--layout-line .cta__actions) {
+			flex: 0 0 auto;
+			flex-direction: row;
+		}
+		.cta__note:where(.cta--layout-line .cta__note) {
+			display: none;
 		}
 	}
 </style>

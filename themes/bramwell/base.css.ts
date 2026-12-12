@@ -480,6 +480,16 @@ ${ALL_PANELS()}
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
 /* Under a page's opening the joined section keeps a step of room, so its first rule never sits on the opening's own. */
 ${AFTER_INTRO} { padding-block-start: var(--so-space-xl); }
+/* An index page's heading, which the Builder draws above the layout's own sections: the introduction's ground and ink, its
+   title at the size of a page introduction, so an index opens as every other page of the site does. */
+.so-archive:where(:not(:has(.so-archive__header ~ *))) {
+  --so-space-3xl: var(--so-space-2xl);
+  --so-color-brand: currentColor;
+  --so-color-muted: currentColor;
+  background: var(--so-color-intro);
+  color: var(--so-color-on-intro);
+}
+.so-archive__heading { text-wrap: balance; }
 `;
 
 /**

@@ -2,7 +2,7 @@
 	"componentId": "contact.form",
 	"contractVersion": 1,
 	"name": "Contact form",
-	"description": "A contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), laid out as a rail beside a ruled form (its heading, optional numbered steps on what happens next and the ways to write or call instead, which come before the first field on a phone) with labels above, square fields, a visible required mark, clear error, sent and failed messages, and an optional line under the button on what happens next. Spam protection included. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
+	"description": "A contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), laid out as a rail beside a ruled form (its heading, optional numbered steps on what happens next and the ways to write or call instead, which come before the first field on a phone) with labels above, square fields, a visible required mark, clear error, sent and failed messages, and an optional line under the button on what happens next. Its Layout can lead with the phone and email, the form, one column, a first question with large answers, or a ruled specification sheet. Spam protection included. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -716,6 +716,31 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Heading beside the form"
+				},
+				"direct": {
+					"label": "Ways to reach you first"
+				},
+				"desk": {
+					"label": "Form first, details in a panel"
+				},
+				"letter": {
+					"label": "One column"
+				},
+				"guided": {
+					"label": "First question as the opening"
+				},
+				"sheet": {
+					"label": "Specification sheet"
 				}
 			}
 		}

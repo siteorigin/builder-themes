@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "The opening for a home page: a wide heading, then the supporting copy and up to two actions in the start rail beside a wide field on a ground of its own that runs to the window's edge. The field holds what a visitor came to check, from the facts the owner fills in: a numbered index of services, numbered steps, doors for different visitors, or a short record of one piece of work, with or without a picture. Works with neither.",
+	"description": "The opening for a home page: a wide heading, then the supporting copy and up to two actions in the start rail beside a wide field on a ground of its own that runs to the window's edge. The field holds what a visitor came to check, from the facts the owner fills in: a numbered index of services, numbered steps, doors for different visitors, or a short record of one piece of work, with or without a picture. Works with neither. A compact size opens inner pages with the same arrangements.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -139,11 +139,25 @@
 			"description": "A short label above the facts (the title of the piece of work, for a record). Leave it empty for none.",
 			"group": "Facts panel"
 		},
+		"beforeLabel": {
+			"type": "string",
+			"label": "Before heading",
+			"default": "Before",
+			"description": "Shown over its half when the evidence is Before and after.",
+			"group": "Facts panel"
+		},
+		"afterLabel": {
+			"type": "string",
+			"label": "After heading",
+			"default": "After",
+			"description": "Shown over its half when the evidence is Before and after.",
+			"group": "Facts panel"
+		},
 		"facts": {
 			"type": "list",
 			"label": "Facts",
 			"itemLabel": "Fact",
-			"description": "What the field holds. In an index or a set of doors, the label is the title and the value a line about it; in a record, the label is small and the value is the fact. With a link the whole row goes there. Add only facts you can stand behind: with no rows the field is left out.",
+			"description": "What the field holds. In an index or a set of doors, the label is the title and the value a line about it; in a record, the label is small and the value is the fact. In portraits, the picture stands over the label. With a link the whole row goes there. Add only facts you can stand behind: with no rows the field is left out.",
 			"fields": {
 				"label": {
 					"type": "string",
@@ -157,6 +171,12 @@
 					"default": "Value",
 					"sampleDefault": true
 				},
+				"after": {
+					"type": "string",
+					"label": "After",
+					"default": "",
+					"description": "What it became, when the evidence is Before and after; the value is what it was before."
+				},
 				"link": {
 					"type": "link",
 					"label": "Link",
@@ -165,6 +185,15 @@
 						"target": ""
 					},
 					"description": "When set, the whole row is a link to this page, with an arrow at its end."
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Shown over the name when the evidence is Portraits with names."
 				}
 			},
 			"default": [
@@ -202,8 +231,11 @@
 		"primaryLabel",
 		"secondaryLabel",
 		"factsHeading",
+		"beforeLabel",
+		"afterLabel",
 		"facts.label",
 		"facts.value",
+		"facts.after",
 		"image"
 	],
 	"outline": {
@@ -613,6 +645,9 @@
 				"column": {
 					"label": "Field the full height"
 				},
+				"column-end": {
+					"label": "Full-height panel at the start"
+				},
 				"foot": {
 					"label": "Field along the foot"
 				},
@@ -621,6 +656,9 @@
 				},
 				"picture-rail": {
 					"label": "Picture in the rail"
+				},
+				"doors": {
+					"label": "Doors fill the opening"
 				}
 			}
 		},
@@ -640,6 +678,28 @@
 				},
 				"ledger": {
 					"label": "Short record"
+				},
+				"portraits": {
+					"label": "Portraits with names"
+				},
+				"compare": {
+					"label": "Before and after"
+				},
+				"cascade": {
+					"label": "A plan in stages"
+				}
+			}
+		},
+		"size": {
+			"label": "Size",
+			"prop": "variant_size",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Home opening"
+				},
+				"compact": {
+					"label": "Inner page"
 				}
 			}
 		}

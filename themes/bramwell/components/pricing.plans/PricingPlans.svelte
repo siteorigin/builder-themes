@@ -128,17 +128,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	.pricing__eyebrow::before {
-		content: '';
-		flex: none;
-		width: var(--so-space-xs);
-		height: var(--so-space-xs);
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - var(--so-space-xs)) / 2);
-		background: var(--so-color-accent);
-	}
 	:where(.pricing--tone-inverse) .pricing__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 	.pricing__heading {

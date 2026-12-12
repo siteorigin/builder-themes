@@ -58,6 +58,17 @@ const CASE_FIELDS = {
     itemLabel: 'Fact',
     titleField: 'label',
     fields: { label: { type: 'string', label: 'Label', required: true }, value: { type: 'string', label: 'Value' } }
+  },
+  changes: {
+    type: 'list',
+    label: 'What changed',
+    itemLabel: 'Change',
+    titleField: 'what',
+    fields: {
+      what: { type: 'string', label: 'What it concerns', required: true },
+      before: { type: 'string', label: 'How it was', multiline: true },
+      after: { type: 'string', label: 'How it runs now', multiline: true }
+    }
   }
 };
 
@@ -76,29 +87,30 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
         b.place(
           'hero.split',
           {
-            eyebrow: 'For owner-led and mid-sized firms',
+            eyebrow: '',
             heading: 'Operations advice for growing businesses',
-            lead: 'When decisions pile up and familiar ways of working stop working, we help your team redesign how the business runs.',
+            lead: 'One example: how a regional installer priced its work, and how it prices it now.',
             primaryLabel: 'Discuss your needs',
             primaryLink: pageLink('contact'),
-            secondaryLabel: 'See our services',
-            secondaryLink: collectionLink('services'),
-            // The kit opens on a piece of its work: one example engagement, as a record beside its picture.
-            image: sampleImage('production-table'),
+            secondaryLabel: 'See the case studies',
+            secondaryLink: collectionLink('case-studies'),
+            // The kit opens on a piece of its work, as a record: what was beside what is, line by line.
             factsHeading: 'A new quoting process for a regional installer',
+            beforeLabel: 'How it was',
+            afterLabel: 'How it runs now',
             facts: [
-              { label: 'The bottleneck', value: 'Each estimator kept a price sheet of their own. Most quotes waited for the owner.' },
-              { label: 'The change', value: 'One shared price sheet. Only the exceptions go to the owner.' },
-              { label: 'Explore the case studies', value: '', link: collectionLink('case-studies') }
+              { label: 'Prices', value: 'A sheet for every estimator', after: 'One shared price sheet' },
+              { label: 'Sign-off', value: 'Every quote waits for the owner', after: 'The owner sees the exceptions' },
+              { label: 'Follow-up', value: 'Whoever remembers', after: 'A name against every quote' }
             ]
           },
-          { variant: { panel: 'ledger', layout: 'media-start' } }
+          { variant: { tone: 'inverse', panel: 'compare', layout: 'foot' } }
         ),
         connected(
           b,
           'features.grid',
-          { eyebrow: 'Services', heading: 'Three ways we work with you', lead: 'Each service is a defined piece of work with a written scope. Most clients start with one.' },
-          { variant: { layout: 'index' } },
+          { eyebrow: '', heading: 'Three ways we work with you', lead: 'Each is a defined piece of work. Most clients start with one.' },
+          { variant: { layout: 'default' } },
           'services'
         ),
         b.place(
@@ -109,24 +121,10 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           },
           { variant: { layout: 'wrap', tone: 'muted' } }
         ),
-        b.place('content.steps', {
-          eyebrow: 'Our approach',
-          heading: 'Four steps from first call to handover',
-          lead: 'The same shape every time, whatever the problem.',
-          steps: [
-            { title: 'Introductory conversation', description: 'You describe the problem and what has been tried. We say whether there is work worth scoping.' },
-            { title: 'Scope and brief', description: 'A short written brief sets the questions, the timetable and what you will receive. Nothing starts until you approve it.' },
-            { title: 'Working together', description: 'We work alongside your team and check every finding with the people who described it.' },
-            { title: 'Handover', description: 'Your leadership team gets a report, a plan and the working papers, and a readout to go with them.' }
-          ],
-          actionLabel: 'How an engagement runs',
-          actionStyle: 'secondary',
-          actionLink: pageLink('approach')
-        }, { variant: { tone: 'inverse' } }),
         b.place(
           'team.grid',
           {
-            eyebrow: 'Who you work with',
+            eyebrow: '',
             heading: 'Two advisers, each leading their own engagements',
             lead: 'You deal with the person doing the work, from the first call to the readout.',
             people: [
@@ -134,7 +132,12 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
               { portrait: sampleImage('p-tom-ashby'), name: 'Tom Ashby', role: 'Senior adviser, process and systems', bio: 'Leads process and systems work. Starts by watching how the work is really done, then helps the team redesign it.' }
             ]
           },
-          { variant: { tone: 'muted' } }
+          { variant: { tone: 'muted', layout: 'wide' } }
+        ),
+        b.place(
+          'blog.posts',
+          { eyebrow: '', heading: 'Two engagements, start to finish', lead: 'What was going wrong, what we did about it and what the business kept.', collection: 'case-studies', count: 2, columns: '2', showReadMore: true, readMoreLabel: 'Read the case study' },
+          { variant: { layout: 'grid', tone: 'default' } }
         ),
         b.place('faq.list', {
           eyebrow: 'Questions',
@@ -153,7 +156,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           {
             eyebrow: 'Get in touch',
             heading: 'Start with a conversation',
-            lead: 'Tell us where work is getting stuck. We will arrange an hour to talk it through, and say plainly whether we are the right people to help.',
+            lead: 'Tell us where work is getting stuck. We will arrange an hour to talk it through, and tell you at the end of it whether we can help.',
             primaryLabel: 'Discuss your needs',
             primaryLink: pageLink('contact'),
             secondaryLabel: '',
@@ -163,7 +166,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
         )
       ]),
       kitPage({ key: 'approach', title: 'Approach', route: '/approach/', description: 'How a {siteName} engagement runs, from the first conversation to the handover.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Approach', heading: 'How an engagement runs', lead: 'The shape is the same whatever the problem: listen, agree the scope in writing, work alongside your people, then hand over something you can use without us.' }),
+        b.place('intro.page', { eyebrow: '', heading: 'How an engagement runs', lead: 'The shape is the same whatever the problem: listen, agree the scope, work alongside your people, then hand over something you can use without us.', image: sampleImage('process-wall') }, { variant: { tone: 'inverse', layout: 'split' } }),
         b.place('content.steps', {
           eyebrow: '',
           heading: 'Four steps',
@@ -181,7 +184,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           eyebrow: 'How we work',
           heading: 'Three habits we keep',
           body: [
-            '**We write things down.** Scopes, findings and plans are written in plain language, so people who were not in the room can use them.',
+            '**We write things down.** Scopes, findings and plans are written for the people who use them, so anyone who was not in the room can use them.',
             '**We work with your people.** The people who do the work know most about it. Their account is the starting point, and they see the findings before anyone else does.',
             '**We say when we cannot help.** Some problems need a lawyer, an accountant or a technical specialist. If that is what you need, we will tell you and leave the appointment to you.'
           ]
@@ -189,44 +192,37 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Ready to talk it through?', lead: 'Tell us what is going on and roughly when you would like help.', primaryLabel: 'Discuss your needs', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The two advisers behind {siteName}, and why the practice works the way it does.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'About', heading: 'A small practice, by design', lead: '{siteName} is two advisers who prefer to do the work themselves rather than hand it down.' }),
-        b.place(
-          'content.media',
-          {
-            eyebrow: 'Our story',
-            heading: 'Advice from the people who do the work',
-            body: [
-              '{siteName} began because the founders kept seeing the same pattern in the businesses they worked for: a firm grows, its habits do not change, and the owner ends up as the bottleneck in every decision.',
-              'We keep the practice small so that each engagement is led by one of us, start to finish.'
-            ],
-            points: [{ text: 'Each engagement is led by one named adviser' }, { text: 'Scopes, findings and plans written in plain language' }, { text: 'We say when another specialist would serve you better' }],
-            image: sampleImage('meeting-room'),
-            actionLabel: '',
-            linkLabel: ''
-          },
-          { variant: { layout: 'media-end', ratio: 'three-two' }, overrides: { container: { base: { 'var:pictureShare': 8 } } } }
-        ),
+        b.place('intro.page', { eyebrow: '', heading: 'Two advisers, by design', lead: '{siteName} is two advisers who would rather do the work themselves than hand it down.' }, { variant: { tone: 'inverse', layout: 'statement' } }),
         b.place(
           'team.grid',
           {
-            eyebrow: 'People',
-            heading: 'Who you will work with',
+            eyebrow: '',
+            heading: 'Whoever scopes it, runs it',
             lead: '',
             people: [
               { portrait: sampleImage('p-nadia-okafor'), name: 'Nadia Okafor', role: 'Principal, operations and strategy', bio: 'Leads operating model reviews and growth planning. Earlier work was in operations roles inside owner-led manufacturing and distribution firms.' },
               { portrait: sampleImage('p-tom-ashby'), name: 'Tom Ashby', role: 'Senior adviser, process and systems', bio: 'Leads process and systems work. Starts by watching how the work is really done, then helps the team redesign it.' }
             ]
           },
-          { variant: { tone: 'default' } }
+          { variant: { tone: 'default', layout: 'rows' } }
         ),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'Advice from the people who do the work',
+          body: [
+            '{siteName} began because the founders kept seeing the same pattern in the businesses they worked for: a firm grows, its habits do not change, and the owner ends up as the bottleneck in every decision.',
+            'Each engagement is led by one of us, start to finish. Scopes, findings and plans are set down so that people who were not in the room can use them, and when another specialist would serve you better we tell you who.'
+          ]
+        }, { variant: { tone: 'muted' } }),
         b.place('cta.banner', { eyebrow: '', heading: 'Start with a conversation', lead: 'Tell us about the business and what is getting in its way.', primaryLabel: 'Discuss your needs', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Tell {siteName} what you need help with and roughly when.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Discuss your needs', lead: 'Tell us what is going on and roughly when you would like help.' }),
         b.place('contact.form', {
           eyebrow: '',
-          heading: 'Your enquiry',
-          lead: 'A few sentences is enough. Please leave out confidential detail until we have spoken.',
+          heading: 'Discuss your needs',
+          headingLevel: 'h1',
+          lead: 'Tell us what is going on and roughly when you would like help. Please leave out confidential detail until we have spoken.',
+          stepsHeading: 'How your enquiry travels',
           steps: [
             { title: 'An adviser reads it', text: 'The person who would lead the work reads your enquiry and replies by email.' },
             { title: 'An introductory conversation', text: 'We listen to the problem as you see it and agree whether there is a useful engagement to scope.' },
@@ -277,7 +273,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           successMessage: 'Thank you. We have your enquiry and will reply by email.',
           errorMessage: 'Your enquiry did not send. Please try again, or email us directly.',
           privacyNotice: ['We use these details only to reply to your enquiry. Our privacy notice, linked in the footer, says more.']
-        })
+        }, { variant: { layout: 'desk' } })
       ]),
       kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details you send through this site.', inMenu: false }, (b) => [
         b.place('intro.page', { eyebrow: 'Privacy', heading: 'Privacy notice', lead: 'What this website does with the details you send us.' }),
@@ -325,7 +321,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
                 { label: 'You keep', value: 'The findings, the working papers and the change plan' }
               ],
               deliverables: [
-                { title: 'Current-state map', detail: 'A plain picture of how work and decisions flow today, checked with the people who do the work.' },
+                { title: 'Current-state map', detail: 'One page showing how work and decisions flow today, checked with the people who do the work.' },
                 { title: 'Findings report', detail: 'What is working, what is not, and the evidence behind each point.' },
                 { title: 'Prioritized change plan', detail: 'Changes ordered by effort and effect, with owners and a sensible sequence.' },
                 { title: 'Readout session', detail: 'A working session with your leadership team to agree what happens next.' }
@@ -392,7 +388,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
               ],
               deliverables: [
                 { title: 'Process map', detail: 'The process as it runs today and as it will run, drawn with the people who do it.' },
-                { title: 'Working instructions', detail: 'Short, plain instructions that a new colleague could follow.' },
+                { title: 'Working instructions', detail: 'Instructions that a new colleague could follow.' },
                 { title: 'Team briefing', detail: 'A session and a one-page summary for everyone the change touches.' }
               ]
             },
@@ -437,6 +433,11 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
                 { label: 'Service', value: 'Process and systems improvement' },
                 { label: 'Length', value: 'Ten weeks' },
                 { label: 'Worked with', value: 'The owner, the estimating team and the office administrator' }
+              ],
+              changes: [
+                { what: 'Prices', before: 'Each estimator kept a spreadsheet of their own, and two could price one job differently', after: 'One set of pricing assumptions for everyone' },
+                { what: 'Approval', before: 'The owner approved most quotes himself', after: 'The owner sees only the quotes outside agreed limits' },
+                { what: 'Enquiries', before: 'Phone, email and a web form, retyped in three places', after: 'One place, and a name against each the same day' }
               ]
             },
             body: [
@@ -467,6 +468,11 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
                 { label: 'Example client', value: 'A design agency' },
                 { label: 'Service', value: 'Operating model review' },
                 { label: 'Length', value: 'Six weeks' }
+              ],
+              changes: [
+                { what: 'Decisions', before: 'Most things waited for the founders', after: 'A one-page statement of who decides what' },
+                { what: 'Project leads', before: 'Unsure how far their own authority went', after: 'Their own decisions, named in writing' },
+                { what: 'Approvals', before: 'One to one, whenever a founder was free', after: 'One weekly review for the whole team' }
               ]
             },
             body: [
@@ -491,6 +497,11 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
                 { label: 'Example client', value: 'A family-owned distributor' },
                 { label: 'Service', value: 'Growth planning' },
                 { label: 'Length', value: 'Eight weeks' }
+              ],
+              changes: [
+                { what: 'The choice', before: 'Three directions, each of them plausible', after: 'One recommended, with the reasons written down' },
+                { what: 'The other two', before: 'Open, and raised again by every customer who asked', after: 'Set aside, with dates to look at them again' },
+                { what: 'The cost', before: 'Not set out', after: 'What each would ask of staff, stock and cash' }
               ]
             },
             body: [

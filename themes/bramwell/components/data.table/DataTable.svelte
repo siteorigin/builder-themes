@@ -135,18 +135,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	/* The gold mark: a small square before the eyebrow, decoration only. */
-	.data-table__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 7px;
-		height: 7px;
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - 7px) / 2);
-		background: var(--so-color-accent);
-	}
 	:where(.data-table--tone-inverse) .data-table__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 	.data-table__heading {
@@ -206,6 +196,14 @@
 	@media (max-width: 639.98px) {
 		.data-table__body :global(:is(.data-table__cell, .data-table__column-head, .data-table__row-head)) {
 			min-width: 5.5em;
+		}
+		/* design-lint-allow selector-weight: three columns keep a few words a line and a whole word in the pinned one, and scroll when that is more than the phone holds */
+		.data-table__body:where(:has(:global(.data-table__column-head:nth-child(3)))) :global(:is(.data-table__cell, .data-table__column-head)) {
+			min-width: min(10em, 44vw);
+		}
+		/* design-lint-allow selector-weight: the pinned column of such a table */
+		.data-table__body:where(:has(:global(.data-table__column-head:nth-child(3)))) :global(:is(.data-table__row-head, .data-table__column-head:first-child)) {
+			min-width: 7.75em;
 		}
 		/* design-lint-allow selector-weight: a table of four or more columns scrolls on a phone anyway, so its columns keep a readable width rather than a word a line: a short sentence in three lines, a row's name in two */
 		.data-table__body:where(:has(:global(.data-table__column-head:nth-child(4)))) :global(:is(.data-table__cell, .data-table__column-head)) {

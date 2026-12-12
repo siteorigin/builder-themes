@@ -17,8 +17,9 @@ const GENERAL_NOTE = 'This page is general information, not personal advice. The
 export const FINANCIAL_ADVISER_COLLECTION_LAYOUTS: CollectionLayout[] = [
   recordEntryLayout({
     id: 'financial-adviser-service-entry',
+    opening: 'ledger',
     name: 'Financial adviser: service',
-    description: 'A service in the theme\'s record grammar: the title band, who it suits, what it covers and the first step at a glance with the action to arrange an introduction beside the text, a general note, the other services and a closing band.',
+    description: 'A service in the theme\'s record grammar: the title over three ruled rows, who it suits, what it covers and the first step, with the action to arrange an introduction, then the text in the same column, a general note, the other services and a closing band.',
     kicker: 'Service',
     panelHeading: 'At a glance',
     facts: [
@@ -34,8 +35,9 @@ export const FINANCIAL_ADVISER_COLLECTION_LAYOUTS: CollectionLayout[] = [
   }),
   recordArchiveLayout({
     id: 'financial-adviser-service-archive',
+    form: 'chapters',
     name: 'Financial adviser: services index',
-    description: 'Services as ruled rows that open each service: the name beside a summary and who it suits, then a closing band to arrange an introduction.',
+    description: 'Services one after another with room around them, each opening its page: the name set large beside a summary and who it suits, then a closing band to arrange an introduction.',
     lead: 'Each service has its own page: what it covers, who it suits and how it usually begins.',
     facts: [{ field: 'suitedTo', label: 'Who it suits' }],
     cue: 'See the service →',
@@ -43,8 +45,9 @@ export const FINANCIAL_ADVISER_COLLECTION_LAYOUTS: CollectionLayout[] = [
   }),
   articleEntryLayout({
     id: 'financial-adviser-resource-entry',
+    relatedAs: 'columns',
     name: 'Financial adviser: resource',
-    description: 'A resource in the theme\'s record grammar: the title band, its topic, date and author at a glance beside the text, a general note, more resources and a closing band.',
+    description: 'A resource in the theme\'s record grammar: the title and summary, its topic, date and author at a glance beside the text, a general note, more resources and a closing band.',
     note: GENERAL_NOTE,
     kicker: 'Resource',
     back: { label: 'All resources', collection: 'resources' },
@@ -53,8 +56,10 @@ export const FINANCIAL_ADVISER_COLLECTION_LAYOUTS: CollectionLayout[] = [
   }),
   articleArchiveLayout({
     id: 'financial-adviser-resource-archive',
+    form: 'rows',
+    leadAs: 'rail',
     name: 'Financial adviser: resources index',
-    description: 'Resources as ruled rows that open each guide: the title with its topic and date beside its lead, then a closing band to arrange an introduction.',
+    description: 'The lead and the way to arrange an introduction in the rail beside the guides, each a large ruled row: the topic and date, the title and its lead, then a closing band to arrange an introduction.',
     lead: 'Guides to questions people often ask before a first conversation. General information, not advice on your own circumstances.',
     cue: 'Read the guide →',
     close: CLOSE

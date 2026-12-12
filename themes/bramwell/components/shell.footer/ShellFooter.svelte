@@ -631,8 +631,8 @@
 		}
 	}
 	/* Desktop: the page's own 4/8 rail. The firm stands in the rail; beside it how to reach it is set like the address
-	   page of a prospectus, each value as large as a service's title, and the page links run under that, four groups
-	   across. */
+	   page of a prospectus, each value as large as a service's title. One or two groups of page links stand beside
+	   that, so the footer is three columns and no taller than its contact details; three or four run under it. */
 	@media (min-width: 1024px) {
 		.footer__top,
 		.footer__notice {
@@ -658,11 +658,20 @@
 		:where(.footer--groups-2) .footer__groups {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+		:where(.footer--layout-default:is(.footer--groups-1, .footer--groups-2):not(.footer--no-contact, .footer--no-links)) .footer__top {
+			grid-template-columns: minmax(0, 3.5fr) minmax(0, 5.5fr) minmax(0, 3fr);
+		}
+		:where(.footer--layout-default:is(.footer--groups-1, .footer--groups-2):not(.footer--no-contact, .footer--no-links)) .footer__brand {
+			grid-row: 1;
+		}
+		:where(.footer--layout-default:is(.footer--groups-1, .footer--groups-2):not(.footer--no-contact, .footer--no-links)) .footer__groups {
+			grid-column: 3;
+		}
 		/* One group alone runs its links in columns, rather than down one side of an empty band. */
 		:where(.footer--groups-1) .footer__groups {
 			grid-template-columns: minmax(0, 1fr);
 		}
-		:where(.footer--groups-1 .footer__groups) ul {
+		:where(.footer--groups-1:is(.footer--no-contact, .footer--layout-minimal) .footer__groups) ul {
 			columns: 3;
 			column-gap: var(--so-grid-gutter);
 		}
@@ -681,6 +690,9 @@
 		}
 		:where(.footer--layout-default) .footer__row {
 			grid-template-columns: 7.5rem minmax(0, 1fr);
+		}
+		:where(.footer--layout-default:is(.footer--groups-1, .footer--groups-2):not(.footer--no-contact, .footer--no-links)) .footer__row:where(:not(.footer__row--bare)) {
+			grid-template-columns: 4.5rem minmax(0, 1fr);
 		}
 		:where(.footer--layout-default) .footer__row:where(.footer__row--bare) {
 			grid-template-columns: minmax(0, 1fr);

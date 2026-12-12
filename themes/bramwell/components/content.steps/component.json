@@ -425,7 +425,7 @@
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"gap"
+				"rowGap"
 			]
 		},
 		"heading": {
@@ -448,10 +448,7 @@
 		},
 		"list": {
 			"nodeId": "list",
-			"label": "Steps",
-			"styleControls": [
-				"gap"
-			]
+			"label": "Steps"
 		},
 		"step": {
 			"nodeId": "step",
@@ -545,6 +542,12 @@
 				},
 				"stacked": {
 					"label": "Heading above steps"
+				},
+				"across": {
+					"label": "Side by side, large numerals"
+				},
+				"stages": {
+					"label": "Full-width stages, the outcome large"
 				}
 			}
 		}

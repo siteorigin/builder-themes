@@ -5,15 +5,16 @@
  */
 import type { CollectionLayout } from '@catalogue/content';
 import { pageLink } from '@catalogue/content-dsl';
-import { tok } from '@catalogue/dsl';
 import { archiveLayout, entryLayout } from './entry';
 
 export const ACCOUNTANT_SERVICE_ENTRY = entryLayout({
   id: 'accountant-service-entry',
   name: 'Service',
-  description: 'A service page in the theme\'s record grammar: the title band, the service at a glance (who it suits, recurring support, what to bring to the first conversation) with the consultation action beside the full description, the other services and a consultation request.',
+  description: 'A service page in the theme\'s record grammar: the title on the page beside the strong field, which holds who it suits, how often it recurs, what to bring and the consultation action; then the full description with the other services beside it, and a consultation request.',
   tags: ['service', 'accounting', 'bookkeeping', 'tax'],
   kicker: 'Service',
+  opening: 'record',
+  relatedAs: 'beside',
   back: { label: 'All services', collection: 'services' },
   rail: { heading: 'At a glance', factList: 'field.facts', actions: (b) => [b.link('enquire', pageLink('contact'), 'Request a consultation', 'primary', { name: 'Enquiry' })] },
   related: { eyebrow: 'Also', heading: 'Other services', fields: { title: 'title', tag: 'field.rhythm', description: 'excerpt', link: 'entryLink' } },
@@ -28,11 +29,11 @@ export const ACCOUNTANT_SERVICE_ENTRY = entryLayout({
 export const ACCOUNTANT_SERVICE_ARCHIVE = archiveLayout({
   id: 'accountant-service-archive',
   name: 'Services index',
-  description: 'A lead, then each service as a ruled row that opens its page: its name and how often it recurs beside what it covers, then a consultation request.',
+  description: 'A lead, then the services as a register on the strong field: each name as large as a page heading with how often it recurs, beside what it covers, then a consultation request.',
   tags: ['service', 'index', 'accounting'],
   lead: 'Take one service or several. Each is agreed in writing before work starts.',
-  meta: (b) => [b.text('row-rhythm', 'p', { $item: 'field.rhythm' }, { name: 'How often', when: { $item: 'field.rhythm' }, styles: { textStyle: tok('text.small'), color: tok('color.brand') } })],
-  words: (b) => [b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body') } })],
+  form: 'register',
+  tag: 'field.rhythm',
   cue: 'See the service →',
   close: {
     heading: 'Not sure which you need?',

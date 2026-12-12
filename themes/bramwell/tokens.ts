@@ -10,18 +10,18 @@ const body = { token: 'font.body' };
 
 export const BRAMWELL_TOKENS: TokenDef[] = [
   // Colors
-  { id: 'color.background', label: 'Background', group: 'color', value: '#E4EAE3' },
-  { id: 'color.surface', label: 'Cards and panels', group: 'color', value: '#F5F8F3' },
-  { id: 'color.surface-alt', label: 'Alternate background', group: 'color', value: '#D3DDD3' },
+  { id: 'color.background', label: 'Background', group: 'color', value: '#E6EAEB' },
+  { id: 'color.surface', label: 'Cards and panels', group: 'color', value: '#F6F8F8' },
+  { id: 'color.surface-alt', label: 'Alternate background', group: 'color', value: '#D2DADC' },
   { id: 'color.text', label: 'Primary text', group: 'color', value: '#0E2A2D' },
-  { id: 'color.muted', label: 'Muted text', group: 'color', value: '#425553' },
+  { id: 'color.muted', label: 'Muted text', group: 'color', value: '#405357' },
   { id: 'color.brand', label: 'Brand', group: 'color', value: '#123F38' },
   { id: 'color.brand-strong', label: 'Brand (strong)', group: 'color', value: '#0A2A25' },
   { id: 'color.on-brand', label: 'Text on brand color', group: 'color', value: '#FFFFFF' },
   { id: 'color.accent', label: 'Accent', group: 'color', value: '#D09A3C' },
   { id: 'color.inverse', label: 'Dark sections', group: 'color', value: '#0D2B2F' },
-  { id: 'color.on-inverse', label: 'Text on dark sections', group: 'color', value: '#F3F7F1' },
-  { id: 'color.border', label: 'Border', group: 'color', value: '#AEBBB0' },
+  { id: 'color.on-inverse', label: 'Text on dark sections', group: 'color', value: '#F1F6F6' },
+  { id: 'color.border', label: 'Border', group: 'color', value: '#ABB8BB' },
   { id: 'color.focus', label: 'Keyboard focus outline', group: 'color', value: '#1D4DB5' },
   { id: 'color.error', label: 'Errors', group: 'color', value: '#9B2429' },
   { id: 'color.error-on-inverse', label: 'Errors on dark sections', group: 'color', value: '#FF9C96' },
@@ -45,22 +45,20 @@ export const BRAMWELL_TOKENS: TokenDef[] = [
   // The evidence field: the wide ground beside the rail in a page's opening, and the one that takes its place where the
   // opening is itself dark. Bramwell's own; its components fall back to the dark section and card colours.
   { id: 'color.field', label: 'Evidence field', group: 'color', value: '#0D2B2F', description: "The ground of the wide field beside an opening's text: its index, steps or figures." },
-  { id: 'color.on-field', label: 'Text on the evidence field', group: 'color', value: '#F3F7F1' },
+  { id: 'color.on-field', label: 'Text on the evidence field', group: 'color', value: '#F1F6F6' },
   { id: 'color.field-mark', label: 'Numbers on the evidence field', group: 'color', value: '#D09A3C' },
-  { id: 'color.plate', label: 'Evidence field on dark openings', group: 'color', value: '#F5F8F3', description: 'The ground the field takes when the opening around it is dark.' },
+  { id: 'color.plate', label: 'Evidence field on dark openings', group: 'color', value: '#F6F8F8', description: 'The ground the field takes when the opening around it is dark.' },
   { id: 'color.on-plate', label: 'Text on that field', group: 'color', value: '#0E2A2D' },
   { id: 'color.door', label: 'Second route', group: 'color', value: '#D09A3C', description: 'The ground of every second door, where an opening sends two kinds of visitor two ways.' },
   { id: 'color.on-door', label: 'Text on the second route', group: 'color', value: '#0D2B2F' },
 
   // The closing call to action: the last ground of most pages, above the dark footer.
-  { id: 'color.close', label: 'Closing band', group: 'color', value: '#123F38' },
+  { id: 'color.close', label: 'Closing band', group: 'color', value: '#0D2B2F' },
   { id: 'color.on-close', label: 'Text on the closing band', group: 'color', value: '#FFFFFF' },
-  { id: 'color.close-mark', label: 'Mark on the closing band', group: 'color', value: '#D09A3C' },
 
   // The introduction at the head of an inner page: a light ground in most looks, the opening's own colour in the loud ones.
-  { id: 'color.intro', label: 'Page introduction', group: 'color', value: '#D3DDD3' },
-  { id: 'color.on-intro', label: 'Text on the page introduction', group: 'color', value: '#0E2A2D' },
-  { id: 'color.intro-mark', label: 'Mark on the page introduction', group: 'color', value: '#D09A3C' },
+  { id: 'color.intro', label: 'Page introduction', group: 'color', value: '#0D2B2F' },
+  { id: 'color.on-intro', label: 'Text on the page introduction', group: 'color', value: '#F1F6F6' },
 
   // Font families
   { id: 'font.body', label: 'Body font', group: 'font', value: "'IBM Plex Sans Variable', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif" },

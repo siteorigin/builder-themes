@@ -443,6 +443,9 @@
 				},
 				"start": {
 					"label": "Actions under the copy"
+				},
+				"line": {
+					"label": "One line, small"
 				}
 			}
 		}

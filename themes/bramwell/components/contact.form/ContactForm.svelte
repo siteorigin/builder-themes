@@ -4,6 +4,11 @@
 	 * rule in the wide column beside it: labels above, square 44px fields, a visible required mark, error words with a
 	 * mark under the field they belong to, and one truthful line under the send button about what happens next.
 	 *
+	 * The Layout option puts the parts in another order for another kind of enquiry. Ways to reach you first sets the
+	 * phone and email across the page on the theme's strong ground, as large as a heading, with the form under them; Form
+	 * first gives the form the start of the page and the ways to reach you and what happens next a panel of their own down
+	 * its end; Letter is one column, read from top to bottom. Each of the three opens a page: its heading is a page heading.
+	 *
 	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
 	 * service's HTTPS endpoint (or one of the site's own /api/ endpoints), to Web3Forms or to Netlify Forms, and cannot
@@ -48,6 +53,7 @@
 		redirect = null,
 		whatNext = '',
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -112,6 +118,8 @@
 	// A way to write or call goes somewhere; an address or opening hours are words. On a phone only the first kind comes
 	// before the form, so the fields start sooner, and the rest follows what happens next.
 	const reachable = (item) => !!item?.link?.href;
+	// While the form cannot send, the ways that do work stand right under its status: the firm's own email and phone.
+	const directRoutes = $derived(shownContacts.filter((item) => /^(mailto:|tel:)/i.test(item?.link?.href ?? '')).slice(0, 2));
 	const later = $derived(shownContacts.filter((item) => !reachable(item)));
 	const allLater = $derived(later.length === shownContacts.length);
 	// The rail's own headings sit one level under the form's.
@@ -508,7 +516,7 @@
 	</button>
 {/snippet}
 
-<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, rail && `so-form--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', rail && 'so-form__inner--split', so_o?.container]}>
 		{#if rail}
 		<!-- The rail: what the form is for, what happens once it is sent, and the ways to write or call instead. It rides
@@ -588,7 +596,7 @@
 				{#if provider === 'web3forms'}<input type="hidden" name="access_key" value={key} />{/if}
 				{#if nativeRedirect}<input type="hidden" name="redirect" value={nativeRedirect} />{/if}
 				<!-- A form that cannot send yet says so before anyone fills it in, not after. -->
-				{#if noticeKind === 'setup' && notice}<p class={['so-form__status', 'so-form__status--setup', 'so-form__setup']}>{@render mark('setup')}<span>{notice}</span></p>{/if}
+				{#if noticeKind === 'setup' && notice}<p class={['so-form__status', 'so-form__status--setup', 'so-form__setup']}>{@render mark('setup')}<span class="so-form__setup-words">{notice}{#if directRoutes.length}<SoLink link={directRoutes[0].link} appearance="link" class="so-form__meanwhile-link">{directRoutes[0].value}</SoLink>{/if}</span></p>{/if}
 				{#each fields as field, i (field.id)}
 					<!-- A long form changes subject here: a heading across the form, one level under the form's own. -->
 					{#if has(field.group) && !isHidden(field)}<svelte:element this={subLevel} data-so-text={so_text?.('fields.group', field.id)} class={['so-form__group', i === firstShown && 'so-form__group--first']}>{field.group}</svelte:element>{/if}
@@ -822,7 +830,7 @@
 		}
 	}
 
-	/* The rail: a small gold square before the eyebrow, the heading, the lead. */
+	/* The rail: the eyebrow, the heading, the lead. */
 	.so-form__intro {
 		display: flex;
 		flex-direction: column;
@@ -841,17 +849,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	.so-form__eyebrow::before {
-		content: '';
-		flex: none;
-		width: var(--so-space-xs);
-		height: var(--so-space-xs);
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - var(--so-space-xs)) / 2);
-		background: var(--so-color-accent);
-	}
 	:where(.so-form--tone-inverse) .so-form__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 	.so-form__heading {
@@ -1441,9 +1440,10 @@
 	/* Until the form is connected, the notice says so in the form's own ink on a hairline panel, so it reads as the
 	   state of the form rather than a footnote, with the ways to write or call just above it. */
 	.so-form__status:where(.so-form__setup) {
+		max-width: none;
 		padding: var(--so-space-sm) var(--so-space-md);
-		border: 1px solid var(--so-form-rule);
 		border-radius: var(--so-radius-md);
+		background: color-mix(in srgb, var(--so-form-ink) 7%, transparent);
 		color: var(--so-form-ink);
 	}
 	.so-form__status:where(.so-form__status--sent, .so-form__status--error):where(:not(:empty)) {
@@ -1486,9 +1486,400 @@
 			display: none;
 		}
 	}
+	/* The guided form's first question is what its heading promises, so on a phone it comes before the other ways to write. */
+	@media (max-width: 1023.98px) {
+		.so-form__direct:where(.so-form--layout-guided .so-form__direct) {
+			order: 4;
+		}
+		.so-form__steps:where(.so-form--layout-guided .so-form__steps) {
+			order: 5;
+		}
+	}
 	@media (min-width: 1024px) {
 		.so-form__direct:where(.so-form__direct--after) {
 			display: none;
 		}
+	}
+
+	/* ---- The layouts that open a page: the heading at a page heading's size ---- */
+	.so-form__heading:where(.so-form--layout-direct .so-form__heading, .so-form--layout-desk .so-form__heading, .so-form--layout-letter .so-form__heading, .so-form--layout-guided .so-form__heading, .so-form--layout-sheet .so-form__heading) {
+		font-family: var(--so-text-h1-family);
+		font-size: calc(var(--so-text-h1-size) * 1.08);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+		text-wrap: balance;
+	}
+	.so-form__lead:where(.so-form--layout-direct .so-form__lead, .so-form--layout-desk .so-form__lead, .so-form--layout-letter .so-form__lead, .so-form--layout-guided .so-form__lead, .so-form--layout-sheet .so-form__lead) {
+		max-width: 34em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+	}
+	.so-form:where(.so-form--layout-direct, .so-form--layout-desk, .so-form--layout-letter, .so-form--layout-guided, .so-form--layout-sheet) {
+		--form-bleed: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2));
+		padding-block-start: calc(var(--so-space-2xl) + var(--so-space-2xs));
+		overflow-x: clip;
+	}
+	.so-form__intro:where(.so-form--layout-direct .so-form__intro, .so-form--layout-letter .so-form__intro) {
+		max-width: none;
+	}
+	/* The strong ground, edge to edge: the ways to write or call in its own ink. */
+	.so-form__direct:where(.so-form--layout-direct .so-form__direct, .so-form--layout-desk .so-form__direct) {
+		--so-form-ink: var(--so-color-on-field, var(--so-color-on-inverse));
+		--so-form-muted: color-mix(in srgb, currentColor 84%, transparent);
+		--so-form-rule: color-mix(in srgb, currentColor 26%, transparent);
+		--so-surface-ink: var(--so-color-on-field, var(--so-color-on-inverse));
+		--so-surface-ink-text: var(--so-color-field, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
+		max-width: none;
+		margin-inline: calc(-1 * var(--so-container-gutter));
+		padding-block: var(--so-space-lg);
+		padding-inline: var(--so-container-gutter);
+		background: var(--so-color-field, var(--so-color-inverse));
+		color: var(--so-form-ink);
+	}
+	/* Each way to reach you as large as a section's heading. */
+	.so-form__direct-value:where(.so-form--layout-direct .so-form__direct-value) {
+		font-family: var(--so-text-h2-family);
+		font-size: calc(var(--so-text-h2-size) * 0.8);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		overflow-wrap: anywhere;
+	}
+	.so-form__direct-value:where(.so-form--layout-desk .so-form__direct-value) {
+		font-family: var(--so-text-h3-family);
+		/* An address as long as a firm's own stays on one line of the panel. */
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	/* In one column the ways to write are a short row rather than a list. */
+	.so-form__direct-list:where(.so-form--layout-letter .so-form__direct-list) {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+		column-gap: var(--so-grid-gutter);
+	}
+	.so-form__direct:where(.so-form--layout-letter .so-form__direct),
+	.so-form__steps:where(.so-form--layout-letter .so-form__steps) {
+		max-width: none;
+	}
+	.so-form__inner:where(.so-form--layout-letter .so-form__inner) {
+		max-width: 46rem;
+		gap: var(--so-space-xl);
+	}
+	@media (min-width: 1024px) {
+		.so-form__inner:where(.so-form--layout-letter .so-form__inner) {
+			display: flex;
+			flex-direction: column;
+			align-items: stretch;
+		}
+		.so-form__rail:where(.so-form--layout-direct .so-form__rail, .so-form--layout-desk .so-form__rail, .so-form--layout-letter .so-form__rail, .so-form--layout-guided .so-form__rail, .so-form--layout-sheet .so-form__rail) {
+			display: contents;
+		}
+		.so-form__step-list:where(.so-form--layout-letter .so-form__step-list) {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+
+		/* Ways to reach you first. */
+		.so-form__inner:where(.so-form--layout-direct .so-form__inner--split) {
+			row-gap: 0;
+		}
+		.so-form__intro:where(.so-form--layout-direct .so-form__intro) {
+			grid-row: 1;
+			grid-column: 1 / -1;
+			padding-block-end: var(--so-space-xl);
+		}
+		.so-form__direct:where(.so-form--layout-direct .so-form__direct) {
+			grid-row: 2;
+			grid-column: 1 / -1;
+			margin-block-end: var(--so-space-section);
+			margin-inline: calc(-1 * var(--form-bleed));
+			padding-block: var(--so-space-xl);
+			padding-inline: var(--form-bleed);
+		}
+		.so-form__direct-list:where(.so-form--layout-direct .so-form__direct-list) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			border-block-start: 0;
+		}
+		.so-form__direct-row:where(.so-form--layout-direct .so-form__direct-row) {
+			padding-block: var(--so-space-md);
+			border-block-start: 1px solid currentColor;
+			border-block-end: 0;
+		}
+		.so-form__direct-value:where(.so-form--layout-direct .so-form__direct-value) {
+			font-size: var(--so-text-h2-size);
+		}
+		.so-form__steps:where(.so-form--layout-direct .so-form__steps) {
+			grid-row: 3;
+			grid-column: 1 / var(--form-line);
+			padding-inline-end: var(--so-space-lg);
+		}
+		.so-form__body:where(.so-form--layout-direct .so-form__body) {
+			grid-row: 3;
+			grid-column: var(--form-line) / -1;
+		}
+		.so-form__body:where(.so-form--layout-direct .so-form__inner:not(:has(.so-form__steps)) .so-form__body) {
+			grid-column: 1 / -1;
+		}
+
+		/* Form first: the panel is the section's own end, from its top edge to its foot. */
+		.so-form__inner:where(.so-form--layout-desk .so-form__inner--split) {
+			position: relative;
+			--form-end: calc(var(--form-columns) - var(--form-line) + 2);
+			grid-template-rows: auto auto minmax(0, 1fr);
+			row-gap: 0;
+		}
+		.so-form__inner:where(.so-form--layout-desk .so-form__inner--split)::before {
+			content: '';
+			grid-row: 1 / -1;
+			grid-column: var(--form-end) / -1;
+			align-self: stretch;
+			margin-block: calc(-1 * (var(--so-space-2xl) + var(--so-space-2xs))) calc(-1 * var(--so-space-section));
+			margin-inline-end: calc(-1 * var(--form-bleed));
+			background: var(--so-color-field, var(--so-color-inverse));
+		}
+		.so-form__intro:where(.so-form--layout-desk .so-form__intro) {
+			grid-row: 1;
+			grid-column: 1 / calc(var(--form-end) - 1);
+			max-width: none;
+			padding-block-end: var(--so-space-xl);
+		}
+		.so-form__body:where(.so-form--layout-desk .so-form__body) {
+			grid-row: 2 / -1;
+			grid-column: 1 / calc(var(--form-end) - 1);
+		}
+		.so-form__direct:where(.so-form--layout-desk .so-form__direct),
+		.so-form__steps:where(.so-form--layout-desk .so-form__steps) {
+			--so-form-ink: var(--so-color-on-field, var(--so-color-on-inverse));
+			--so-form-muted: color-mix(in srgb, currentColor 84%, transparent);
+			--so-form-rule: color-mix(in srgb, currentColor 26%, transparent);
+			grid-column: var(--form-end) / -1;
+			max-width: none;
+			margin-inline: 0;
+			padding-block: 0;
+			padding-inline: var(--so-space-xl) 0;
+			background: none;
+			color: var(--so-form-ink);
+		}
+		.so-form__direct:where(.so-form--layout-desk .so-form__direct) {
+			grid-row: 1 / span 2;
+			padding-block-end: var(--so-space-xl);
+		}
+		.so-form__steps:where(.so-form--layout-desk .so-form__steps) {
+			grid-row: 3;
+		}
+		.so-form__steps:where(.so-form--layout-desk .so-form__inner:not(:has(.so-form__direct)) .so-form__steps) {
+			grid-row: 1 / -1;
+		}
+	}
+	@media (min-width: 1024px) and (min-height: 56rem) {
+		.so-form__rail:where(.so-form--layout-direct .so-form__rail, .so-form--layout-desk .so-form__rail, .so-form--layout-letter .so-form__rail, .so-form--layout-guided .so-form__rail, .so-form--layout-sheet .so-form__rail) {
+			position: static;
+		}
+	}
+
+	/* ---- A guided choice: the form's first question is the opening, its answers large cells on the strong field ---- */
+	.so-form__intro:where(.so-form--layout-guided .so-form__intro, .so-form--layout-sheet .so-form__intro) {
+		max-width: none;
+	}
+	.so-form__body:where(.so-form--layout-guided .so-form__body, .so-form--layout-sheet .so-form__body) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	.so-form__choices:where(.so-form--layout-guided .so-form__choices:first-of-type) {
+		--so-form-ink: var(--so-color-on-field, var(--so-color-on-inverse));
+		--so-form-muted: color-mix(in srgb, currentColor 84%, transparent);
+		--so-form-edge: var(--so-color-on-field, var(--so-color-on-inverse));
+		--so-form-edge-hover: var(--so-color-on-field, var(--so-color-on-inverse));
+		--so-form-field: var(--so-color-field, var(--so-color-inverse));
+		--so-form-tick: var(--so-color-on-field, var(--so-color-on-inverse));
+		--so-form-on-tick: var(--so-color-field, var(--so-color-inverse));
+		--so-form-error: currentColor;
+		--so-surface-ink: var(--so-color-on-field, var(--so-color-on-inverse));
+		--so-surface-ink-text: var(--so-color-field, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
+		margin-inline: calc(-1 * var(--form-bleed));
+		padding-block: var(--so-space-xl);
+		padding-inline: var(--form-bleed);
+		background: var(--so-color-field, var(--so-color-inverse));
+		color: var(--so-form-ink);
+	}
+	:where(.so-form--layout-guided .so-form__choices:first-of-type) > .so-form__label {
+		margin-block-end: var(--so-space-lg);
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.so-form__legend-note:where(.so-form--layout-guided .so-form__choices:first-of-type .so-form__legend-note) {
+		margin-block-start: var(--so-space-2xs);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		color: inherit;
+	}
+	.so-form__options:where(.so-form--layout-guided .so-form__choices:first-of-type .so-form__options) {
+		clear: both;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+		border-block-start: 1px solid currentColor;
+	}
+	.so-form__option:where(.so-form--layout-guided .so-form__choices:first-of-type .so-form__option) {
+		min-height: 4rem;
+		align-items: center;
+		border-block-end: 1px solid currentColor;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.so-form__box:where(.so-form--layout-guided .so-form__choices:first-of-type .so-form__box) {
+		width: 1.75rem;
+		height: 1.75rem;
+		margin-block-start: 0;
+	}
+
+	/* ---- A specification sheet: every answer a cell of one ruled sheet, each subject under a bar of the strong field ---- */
+	.so-form__form:where(.so-form--layout-sheet .so-form__form) {
+		gap: 0;
+		align-items: stretch;
+		border: 1px solid var(--so-form-edge);
+		border-block-end: 0;
+		background: var(--so-form-field);
+	}
+	.so-form__group:where(.so-form--layout-sheet .so-form__group) {
+		margin: 0;
+		padding: var(--so-space-sm) var(--so-space-md);
+		border-block: 1px solid var(--so-form-edge);
+		border-block-start-color: transparent;
+		background: var(--so-color-field, var(--so-color-inverse));
+		color: var(--so-color-on-field, var(--so-color-on-inverse));
+	}
+	.so-form__field:where(.so-form--layout-sheet .so-form__field) {
+		gap: var(--so-space-2xs);
+		padding: var(--so-space-sm) var(--so-space-md);
+		border-block-end: 1px solid var(--so-form-edge);
+	}
+	.so-form__label:where(.so-form--layout-sheet .so-form__label) {
+		font-weight: var(--so-text-button-weight);
+		color: var(--so-form-ink);
+	}
+	/* The cell being filled in lights as a whole. */
+	.so-form__field:where(.so-form--layout-sheet .so-form__field:focus-within) {
+		background: color-mix(in srgb, currentColor 8%, transparent);
+	}
+	/* The cell is the control's edge, so inside it the control is only its words. */
+	.so-form__control:where(.so-form--layout-sheet .so-form__control:not([type='file'], [aria-invalid='true'])) {
+		padding-inline: 0;
+		border-color: transparent;
+		border-block-end: 1px dashed color-mix(in srgb, var(--so-form-ink) 45%, transparent);
+		border-radius: 0;
+		background: transparent;
+		font-size: var(--so-text-lead-size);
+	}
+	.so-form__control:where(.so-form--layout-sheet .so-form__control:focus-visible) {
+		outline-offset: 6px;
+	}
+	.so-form__status:where(.so-form--layout-sheet .so-form__setup) {
+		padding: var(--so-space-md);
+		border: 0;
+		border-radius: 0;
+	}
+	:where(.so-form--layout-sheet .so-form__form) > :global(.so-form__privacy) {
+		padding: var(--so-space-md);
+	}
+	.so-form__actions:where(.so-form--layout-sheet .so-form__actions) {
+		padding: var(--so-space-md);
+		border-block: 1px solid var(--so-form-edge);
+	}
+	@media (min-width: 640px) {
+		/* The second of two answers on a line is ruled off from the first. */
+		.so-form__field:where(.so-form--layout-sheet .so-form__field--paired) {
+			box-shadow: 1px 0 0 var(--so-form-edge);
+			clip-path: inset(0 -1px 0 0);
+		}
+	}
+	@media (min-width: 1024px) {
+		.so-form__inner:where(.so-form--layout-guided .so-form__inner--split, .so-form--layout-sheet .so-form__inner--split) {
+			row-gap: var(--so-space-xl);
+		}
+		.so-form__intro:where(.so-form--layout-guided .so-form__intro, .so-form--layout-sheet .so-form__intro) {
+			grid-row: 1;
+			grid-column: 1 / -1;
+		}
+		.so-form__body:where(.so-form--layout-guided .so-form__body) {
+			grid-row: 2;
+			grid-column: 1 / -1;
+		}
+		/* After the choice, what is left of the form is short: its fields stand in a row of three. */
+		.so-form__options:where(.so-form--layout-guided .so-form__choices:first-of-type .so-form__options) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			border-block-start: 0;
+		}
+		.so-form__option:where(.so-form--layout-guided .so-form__choices:first-of-type .so-form__option) {
+			min-height: 5.5rem;
+			border-block-start: 1px solid currentColor;
+			border-block-end: 0;
+			font-family: var(--so-text-h2-family);
+			font-size: calc(var(--so-text-h2-size) * 0.8);
+			font-weight: var(--so-text-h2-weight);
+			letter-spacing: var(--so-text-h2-tracking);
+		}
+		.so-form__direct:where(.so-form--layout-guided .so-form__direct) {
+			grid-row: 3;
+			grid-column: 1 / var(--form-line);
+		}
+		.so-form__steps:where(.so-form--layout-guided .so-form__steps) {
+			grid-row: 3;
+			grid-column: var(--form-line) / -1;
+			max-width: none;
+		}
+		.so-form__body:where(.so-form--layout-sheet .so-form__body) {
+			grid-row: 2 / span 3;
+			grid-column: 1 / calc(var(--form-columns) - 2);
+		}
+		.so-form__direct:where(.so-form--layout-sheet .so-form__direct),
+		.so-form__steps:where(.so-form--layout-sheet .so-form__steps) {
+			grid-column: calc(var(--form-columns) - 2) / -1;
+			max-width: none;
+		}
+		.so-form__inner:where(.so-form--layout-sheet .so-form__inner--split) {
+			grid-template-rows: auto auto auto minmax(0, 1fr);
+		}
+	}
+	/* While the form is not connected, the way that does work is in the same notice, at reading size. */
+	.so-form__setup-words {
+		display: flex;
+		flex: 1 1 auto;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0 var(--so-space-lg);
+		min-width: 0;
+	}
+	:where(.so-form__setup-words) :global(.so-form__meanwhile-link) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		margin-block: calc((44px - 1lh) / -2);
+		font-size: var(--so-text-body-size);
+		font-weight: var(--so-text-button-weight);
+		overflow-wrap: anywhere;
 	}
 </style>

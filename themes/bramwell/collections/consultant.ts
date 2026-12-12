@@ -6,11 +6,10 @@
  */
 import type { CollectionLayout } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import { collectionLayout, pageLink } from '@catalogue/content-dsl';
-import { tok } from '@catalogue/dsl';
+import { pageLink } from '@catalogue/content-dsl';
 import { archiveLayout, entryLayout } from './entry';
 
-type Extra = { when?: unknown; listSources?: unknown };
+type Extra = { when?: unknown };
 
 /** Places a component and adds what a placement in a collection layout can carry beyond its props. */
 function put(b: ContentBuilder, componentId: string, props: Record<string, unknown>, opts: Parameters<ContentBuilder['place']>[2], extra: Extra = {}): string {
@@ -19,20 +18,17 @@ function put(b: ContentBuilder, componentId: string, props: Record<string, unkno
   return id;
 }
 
-/** A list of this collection's own entries, newest or manual order, each as an item that links to its page. */
-const entriesOfThisCollection = (fields: Record<string, string>, direction: 'asc' | 'desc', excludeCurrent = false) => ({
-  items: { query: { collectionId: '$current', sort: [{ field: 'publishedAt', direction }], ...(excludeCurrent ? { excludeCurrent: true } : {}) }, fields }
-});
-
 const SERVICE_ROWS = { title: 'title', description: 'excerpt', link: 'entryLink' };
 const CASE_ROWS = { title: 'title', tag: 'field.sector', description: 'excerpt', link: 'entryLink' };
 
 export const CONSULTANT_SERVICE_ENTRY = entryLayout({
   id: 'consultant-service-entry',
   name: 'Service',
-  description: 'A service page in the theme\'s record grammar: the title band, the service at a glance with the enquiry action beside the full description, what the client keeps, the other services and an enquiry invitation.',
+  description: 'A service page in the theme\'s record grammar: the title and summary, the service at a glance with the enquiry action beside the full description, what the client keeps, the other services and an enquiry invitation.',
   tags: ['service', 'consulting', 'advisory'],
   kicker: 'Service',
+  opening: 'field',
+  relatedAs: 'columns',
   back: { label: 'All services', collection: 'services' },
   rail: { heading: 'At a glance', factList: 'field.facts', actions: (b) => [b.link('enquire', pageLink('contact'), 'Discuss your needs', 'primary', { name: 'Enquiry' })] },
   sections: (b) => [
@@ -57,10 +53,11 @@ export const CONSULTANT_SERVICE_ENTRY = entryLayout({
 export const CONSULTANT_SERVICE_ARCHIVE = archiveLayout({
   id: 'consultant-service-archive',
   name: 'Services index',
-  description: 'A lead, then each service as a ruled row that opens its page: its name beside what it is, then an enquiry invitation.',
+  description: 'The lead and the enquiry route in the rail beside the services, each a large ruled row that opens its page, then an enquiry invitation.',
   tags: ['service', 'index', 'consulting'],
   lead: 'Each service is a defined piece of work with a written scope. Most clients start with one.',
-  words: (b) => [b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body') } })],
+  form: 'rows',
+  leadAs: 'rail',
   cue: 'See the service →',
   close: {
     heading: 'Not sure which one fits?',
@@ -74,10 +71,12 @@ export const CONSULTANT_SERVICE_ARCHIVE = archiveLayout({
 export const CONSULTANT_CASE_ENTRY = entryLayout({
   id: 'consultant-case-entry',
   name: 'Case study',
-  description: 'A case study in the theme\'s record grammar: the title band, the engagement at a glance beside its lead picture and account, other case studies and an enquiry invitation.',
+  description: 'A case study in the theme\'s record grammar: the title beside its picture, what changed in ruled pairs of before and after on the strong field, the engagement at a glance beside the account, other case studies and an enquiry invitation.',
   tags: ['case study', 'project', 'consulting'],
   // An example engagement, said so above the title, so no owner publishes it as their own result by accident.
   kicker: 'Example engagement',
+  opening: 'picture',
+  compare: { field: 'field.changes', heading: 'What changed', before: 'How it was', after: 'How it runs now' },
   back: { label: 'All case studies', collection: 'case-studies' },
   rail: { heading: 'The engagement', factList: 'field.facts', actions: (b) => [b.link('enquire', pageLink('contact'), 'Discuss your needs', 'primary', { name: 'Enquiry' })] },
   picture: true,
@@ -90,42 +89,27 @@ export const CONSULTANT_CASE_ENTRY = entryLayout({
   }
 });
 
-export const CONSULTANT_CASE_ARCHIVE = collectionLayout(
-  {
-    id: 'consultant-case-archive',
-    name: 'Case studies index',
-    description: 'The case studies as ruled index rows, each linking to its account, with an enquiry invitation beneath.',
-    tags: ['case study', 'index', 'consulting'],
-    target: 'archive',
-    kind: 'structured'
+export const CONSULTANT_CASE_ARCHIVE = archiveLayout({
+  id: 'consultant-case-archive',
+  name: 'Case studies index',
+  description: 'A lead, then each case study as a large picture beside its sector, title and summary, with an enquiry invitation beneath.',
+  tags: ['case study', 'index', 'consulting'],
+  form: 'spreads',
+  lead: 'Examples of the work, each told as it happened: the situation, what we did and what it changed.',
+  tag: 'field.sector',
+  cue: 'Read the case study →',
+  query: {
+    direction: 'desc',
+    empty: 'No case studies are published yet. The services pages describe the work we take on, and a first conversation is the quickest way to see whether it fits.'
   },
-  (b) => [
-    put(
-      b,
-      'features.grid',
-      // The features.grid index, not the shared archive rows: only its list can say something when nothing is published.
-      { eyebrow: '', heading: '', lead: 'Examples of the work, each told as it happened: the situation, what we did and what it changed.', headingLevel: 'h1' },
-      { variant: { layout: 'index' }, name: 'Case studies', overrides: { root: { base: { paddingBlockStart: tok('space.md') } } } },
-      {
-        listSources: {
-          items: {
-            ...entriesOfThisCollection(CASE_ROWS, 'desc').items,
-            empty: 'No case studies are published yet. The services pages describe the work we take on, and a first conversation is the quickest way to see whether it fits.'
-          }
-        }
-      }
-    ),
-    b.place('cta.banner', {
-      eyebrow: '',
-      heading: 'Have a similar problem?',
-      lead: 'Every engagement starts with listening. Tell us about yours.',
-      primaryLabel: 'Discuss your needs',
-      primaryLink: pageLink('contact'),
-      secondaryLabel: '',
-      note: 'We reply by email.'
-    }, { variant: { tone: 'brand' } })
-  ]
-);
+  close: {
+    heading: 'Have a similar problem?',
+    lead: 'Every engagement starts with listening. Tell us about yours.',
+    primaryLabel: 'Discuss your needs',
+    primaryLink: pageLink('contact'),
+    note: 'We reply by email.'
+  }
+});
 
 export const CONSULTANT_COLLECTION_LAYOUTS: CollectionLayout[] = [
   CONSULTANT_SERVICE_ENTRY,

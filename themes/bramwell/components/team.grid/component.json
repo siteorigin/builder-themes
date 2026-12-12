@@ -340,7 +340,7 @@
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
-				"gap"
+				"rowGap"
 			]
 		},
 		"heading": {
@@ -383,7 +383,6 @@
 				"shadow",
 				"paddingBlock",
 				"paddingInline",
-				"columnGap",
 				"translateX",
 				"translateY",
 				"scale",
@@ -463,6 +462,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Beside the heading"
+				},
+				"wide": {
+					"label": "Large portraits across"
+				},
+				"rows": {
+					"label": "One person to a row"
 				}
 			}
 		}

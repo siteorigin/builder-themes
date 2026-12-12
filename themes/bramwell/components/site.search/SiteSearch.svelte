@@ -316,15 +316,6 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--search-label);
 	}
-	.site-search__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 8px;
-		height: 8px;
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - 8px) / 2);
-		background: var(--so-color-accent);
-	}
 	.site-search__heading {
 		font-family: var(--so-text-h2-family);
 		font-size: var(--so-text-h2-size);

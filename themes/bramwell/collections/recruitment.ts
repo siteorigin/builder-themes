@@ -11,47 +11,14 @@
  * apply action at all, only a note and the way to send details. The index lists the open roles alone, says so plainly
  * when there are none, and always ends with the route to a conversation.
  */
-import type { ResponsiveStyles } from '@shared/types';
 import type { CollectionLayout } from '@catalogue/content';
-import { eq, item, tok } from '@catalogue/dsl';
-import { collectionLayout, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
-import { ARCHIVE_ROW, ARCHIVE_ROWS, RAIL_SPAN, TEXT_SPAN, cell, closingBand, entryLayout, type EntryClose } from './entry';
-
-type B = ContentBuilder;
+import { eq, tok } from '@catalogue/dsl';
+import { pageLink } from '@catalogue/content-dsl';
+import { archiveLayout, entryLayout, type EntryClose } from './entry';
 
 /** The links the layouts offer: the two enquiry routes on the contact page. */
 const EMPLOYERS_ROUTE = { ...pageLink('contact'), anchor: 'employers' };
 const CANDIDATES_ROUTE = { ...pageLink('contact'), anchor: 'candidates' };
-
-const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...extra });
-
-/** A full-width band whose content hangs in the 1200px column. */
-function band(b: B, id: string, name: string, kids: string[], opts: { background?: string; rule?: boolean; tag?: 'section' | 'header'; tight?: boolean } = {}): string {
-  return b.el(
-    id,
-    opts.tag ?? 'section',
-    {
-      name,
-      styles: {
-        base: {
-          paddingBlock: tok('space.2xl'),
-          // An archive's list follows its lead closely: one reading sequence from the page heading to the first row.
-          ...(opts.tight ? { paddingBlockStart: tok('space.md') } : {}),
-          paddingInline: tok('container.gutter'),
-          ...(opts.background ? { background: tok(opts.background) } : {}),
-          ...(opts.rule ? { borderBlockStart: tok('border.default') } : {})
-        }
-      }
-    },
-    [b.el(`${id}-column`, 'div', { name: `${name} column`, styles: { base: column({ gap: tok('space.lg') }) } }, kids)]
-  );
-}
-
-/** A repeat over the archive page's entries or a query: written straight into the tree (the builder's own helper repeats a component property). */
-function loop(b: B, id: string, list: Record<string, unknown>, children: string[]): string {
-  (b.nodes as Record<string, unknown>)[id] = { id, kind: 'repeat', list, children };
-  return id;
-}
 
 /** The closing band of a record page: both enquiry routes, one each. A role's page is read by candidates, so theirs leads there. */
 function closeFor(candidatesFirst: boolean): EntryClose {
@@ -71,34 +38,18 @@ function closeFor(candidatesFirst: boolean): EntryClose {
   };
 }
 
-const closing = (b: B, candidatesFirst = false): string => closingBand(b, closeFor(candidatesFirst));
-
 const OPEN = eq({ $entry: 'field.status' }, 'open');
 const CLOSED = eq({ $entry: 'field.status' }, 'closed');
-
-/** The theme's one index row (collections/entry.ts). */
-const ROW_STYLES: ResponsiveStyles = ARCHIVE_ROW;
-
-/**
- * The index's opening: the Builder already puts the collection's name above an index layout as the page's one h1, so
- * this is a plain section with the sentence that says what the list is.
- */
-/** The index's introduction: the page's own heading is the archive's (the Builder draws it), so this is the lead alone, close under it. */
-function indexHeader(b: B, lead: string): string {
-  return b.el('intro', 'section', { name: 'Introduction', styles: { base: { paddingBlockStart: '0', paddingBlockEnd: tok('space.sm'), paddingInline: tok('container.gutter') } } }, [
-    b.el('intro-column', 'div', { name: 'Introduction column', styles: { base: column() } }, [
-      b.text('lead', 'p', lead, { name: 'Lead', styles: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: tok('container.reading') } })
-    ])
-  ]);
-}
 
 /** Specialism pages: a sector's page in the theme's one record grammar, its typical roles in the rail with both routes. */
 export const RECRUITMENT_SPECIALISM_ENTRY = entryLayout({
   id: 'recruitment-specialism-entry',
   name: 'Specialism',
-  description: 'A sector page in the theme\'s record grammar: the title band, typical roles and hiring types at a glance with both enquiry routes beside the text, the other specialisms and both routes again at the end.',
+  description: 'A sector page in the theme\'s record grammar: a poster on the strong field with the sector as large as a Home heading, its typical roles, hiring types and both enquiry routes along the foot, then the text, the other specialisms and both routes again at the end.',
   tags: ['specialism', 'sector', 'recruitment'],
   kicker: 'Specialism',
+  opening: 'field',
+  facts: 'across',
   back: { label: 'All specialisms', collection: 'specialisms' },
   rail: {
     heading: 'In this specialism',
@@ -113,48 +64,28 @@ export const RECRUITMENT_SPECIALISM_ENTRY = entryLayout({
 });
 
 /** The Specialisms index: one ruled row for each sector, then both enquiry routes. */
-export const RECRUITMENT_SPECIALISM_ARCHIVE = collectionLayout(
-  {
-    id: 'recruitment-specialism-archive',
-    name: 'Specialisms',
-    description: 'A header band and a ruled row for each specialism: its name beside what it covers and the roles it fills.',
-    tags: ['specialism', 'sector', 'recruitment', 'index'],
-    target: 'archive',
-    kind: 'structured'
-  },
-  (b) => {
-    const row = b.el(
-      'row',
-      'div',
-      { name: 'Specialism', link: item('entryLink'), styles: ROW_STYLES },
-      [
-        b.el('row-head', 'div', { name: 'Title', styles: cell({ layout: 'stack', minWidth: '0' }, RAIL_SPAN) }, [b.text('row-title', 'h2', item('title'), { styles: { textStyle: tok('text.h3') } })]),
-        b.el('row-text', 'div', { name: 'About', styles: cell({ layout: 'stack', gap: tok('space.xs'), minWidth: '0' }, TEXT_SPAN) }, [
-          b.text('row-excerpt', 'p', item('excerpt'), { when: item('excerpt'), styles: { textStyle: tok('text.body') } }),
-          b.text('row-roles', 'p', item('field.roles'), { when: item('field.roles'), styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
-        ])
-      ]
-    );
-    const list = band(b, 'list', 'Specialisms', [
-      b.el('rows', 'div', { name: 'Rows', styles: ARCHIVE_ROWS }, [loop(b, 'each', { $archive: true }, [row])])
-    ], { tight: true });
-    return [
-      b.el('index', 'div', { name: 'Specialisms' }, [
-        indexHeader(b, 'Each consultant keeps to one or two sectors, so the conversation starts from the work and the people, not from a job title.'),
-        list,
-        closing(b)
-      ])
-    ];
-  }
-);
+export const RECRUITMENT_SPECIALISM_ARCHIVE = archiveLayout({
+  id: 'recruitment-specialism-archive',
+  name: 'Specialisms',
+  description: 'A lead, then the specialisms as doors two across on the strong field: the name set large over what it covers, then both enquiry routes.',
+  tags: ['specialism', 'sector', 'recruitment', 'index'],
+  form: 'doors',
+  lead: 'Each consultant keeps to one or two sectors, so the conversation starts from the work and the people, not from a job title.',
+  cue: 'See the roles we fill →',
+  close: closeFor(false)
+});
 
 /** An opportunity page: the facts in the rail with the apply action that follows the record's state, the role beside them. */
 export const RECRUITMENT_OPPORTUNITY_ENTRY = entryLayout({
   id: 'recruitment-opportunity-entry',
   name: 'Opportunity',
-  description: 'A role page in the theme\'s record grammar: the title band (with a notice when the role is closed), status, sector, location, arrangement and contract at a glance with an apply action that hides when the role is closed or has no destination, the role beside it, other open roles and the routes at the end.',
+  description: 'A role page in the theme\'s record grammar: the title and summary (with a notice when the role is closed), status, sector, location, arrangement and contract at a glance with an apply action that hides when the role is closed or has no destination, the role beside it, other open roles and the routes at the end.',
   tags: ['opportunity', 'job', 'role', 'recruitment'],
   kicker: 'Opportunity',
+  opening: 'statement',
+  facts: 'across',
+  ask: { heading: 'Sounds like you?', text: 'Send your details and name the role. A consultant rings you before anything goes to the employer.', first: true },
+  shortFacts: true,
   back: { label: 'All opportunities', collection: 'opportunities' },
   // The role's summary is its opening: what the work is, read before the facts and the apply action.
   excerpt: 'field.summary',
@@ -200,70 +131,39 @@ export const RECRUITMENT_OPPORTUNITY_ENTRY = entryLayout({
 });
 
 /** The Opportunities index: the open roles as ruled rows; when there are none, a plain message, and always the way to get in touch. */
-export const RECRUITMENT_OPPORTUNITY_ARCHIVE = collectionLayout(
-  {
-    id: 'recruitment-opportunity-archive',
-    name: 'Opportunities',
-    description: 'A header band and a ruled row for each open role (title, sector, location, work arrangement and contract), a plain message while none is open, and the route to send details either way.',
-    tags: ['opportunity', 'job', 'recruitment', 'index'],
-    target: 'archive',
-    kind: 'structured'
+export const RECRUITMENT_OPPORTUNITY_ARCHIVE = archiveLayout({
+  id: 'recruitment-opportunity-archive',
+  name: 'Opportunities',
+  description: 'A lead, then the open roles as a table (title, sector, location, work arrangement and contract), a message while none is open, and the route to send details either way.',
+  tags: ['opportunity', 'job', 'recruitment', 'index'],
+  form: 'table',
+  titleLabel: 'Role',
+  lead: 'A few of the roles on our desks, with where they are, how they are worked and how to apply.',
+  summary: false,
+  facts: [
+    { label: 'Sector', field: 'categories' },
+    { label: 'Location', field: 'field.location' },
+    { label: 'Arrangement', field: 'field.arrangement' },
+    { label: 'Contract', field: 'field.contract' }
+  ],
+  query: {
+    where: [{ field: 'field.status', op: 'eq', value: 'open' }],
+    direction: 'desc',
+    empty: 'No roles are open at the moment. New ones are added as employers brief us, so send your details and a consultant will write when something fits.'
   },
-  (b) => {
-    const meta = b.el('row-meta', 'p', { name: 'Location and terms', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), rowGap: tok('space.2xs'), textStyle: tok('text.small'), color: tok('color.muted') } } }, [
-      b.text('row-location', 'span', item('field.location'), { when: item('field.location') }),
-      b.text('row-arrangement', 'span', item('field.arrangement'), { when: item('field.arrangement') }),
-      b.text('row-contract', 'span', item('field.contract'), { when: item('field.contract') })
-    ]);
-    const row = b.el('row', 'div', { name: 'Opportunity', link: item('entryLink'), styles: ROW_STYLES }, [
-      b.el('row-head', 'div', { name: 'Title and sector', styles: cell({ layout: 'stack', gap: tok('space.2xs'), minWidth: '0' }, RAIL_SPAN) }, [
-        b.text('row-title', 'h2', item('title'), { styles: { textStyle: tok('text.h3') } }),
-        b.text('row-sector', 'p', item('categories'), { when: item('categories'), styles: { textStyle: tok('text.small'), color: tok('color.brand') } })
-      ]),
-      b.el('row-text', 'div', { name: 'About', styles: cell({ layout: 'stack', gap: tok('space.xs'), minWidth: '0' }, TEXT_SPAN) }, [
-        meta,
-        b.text('row-summary', 'p', item('field.summary'), { when: item('field.summary'), styles: { textStyle: tok('text.body') } }),
-        // The whole row opens the role; this says so at rest, where there is no hover to show it.
-        b.text('row-cue', 'span', 'See the role →', { name: 'Cue', styles: { textStyle: tok('text.small'), fontWeight: '600', color: tok('color.brand') } })
-      ])
-    ]);
-    const list = band(b, 'list', 'Open roles', [
-      b.el('rows', 'div', { name: 'Rows', styles: ARCHIVE_ROWS }, [
-        loop(
-          b,
-          'each',
-          {
-            $query: {
-              collectionId: '$current',
-              where: [{ field: 'field.status', op: 'eq', value: 'open' }],
-              sort: [{ field: 'publishedAt', direction: 'desc' }]
-            },
-            empty: 'No roles are open at the moment. New ones are added as employers brief us, so send your details and a consultant will write when something fits.'
-          },
-          [row]
-        )
-      ]),
-      b.text('note', 'p', 'Only open roles are listed here. A role that has closed keeps its own page but takes no more applications.', { styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
-    ], { tight: true });
-    const contact = b.place('cta.banner', {
-    note: 'We reply by email.',
-      eyebrow: 'Not seeing the right role?',
-      heading: 'Tell us what you are looking for',
-      lead: 'Many roles are filled before they are advertised. Send your details and what you want next, and a consultant will get in touch when one fits.',
-      primaryLabel: 'Send your details',
-      primaryLink: CANDIDATES_ROUTE,
-      secondaryLabel: 'Register a vacancy',
-      secondaryLink: EMPLOYERS_ROUTE
-    }, { variant: { tone: 'brand' } });
-    return [
-      b.el('index', 'div', { name: 'Opportunities' }, [
-        indexHeader(b, 'A few of the roles on our desks, with where they are, how they are worked and how to apply. Each one says plainly whether it is still open.'),
-        list,
-        contact
-      ])
-    ];
+  footnote: 'Only open roles are listed here. A role that has closed keeps its own page but takes no more applications.',
+  cue: 'See the role →',
+  close: {
+    eyebrow: 'Not seeing the right role?',
+    heading: 'Tell us what you are looking for',
+    lead: 'Many roles are filled before they are advertised. Send your details and what you want next, and a consultant will get in touch when one fits.',
+    primaryLabel: 'Send your details',
+    primaryLink: CANDIDATES_ROUTE,
+    secondaryLabel: 'Register a vacancy',
+    secondaryLink: EMPLOYERS_ROUTE,
+    note: 'We reply by email.'
   }
-);
+});
 
 export const RECRUITMENT_COLLECTION_LAYOUTS: CollectionLayout[] = [
   RECRUITMENT_SPECIALISM_ENTRY,

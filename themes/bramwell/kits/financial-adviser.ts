@@ -54,25 +54,29 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
     tags: ['financial adviser', 'financial advisor', 'financial planner', 'financial planning', 'retirement planning', 'ifa', 'money guides', 'professional services'],
     siteDescription: '{siteName} is a financial planning practice for individuals, families and owner-managed businesses. General information, not personal advice.',
     pages: [
-      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: financial planning for retirement, family changes and owner-managed businesses, explained in plain words.' }, (b) => {
+      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: financial planning for retirement, family changes and owner-managed businesses, set out so you can decide.' }, (b) => {
         const hero = b.place('hero.split', {
-          eyebrow: 'Financial planning and advice',
+          eyebrow: '',
           heading: 'Financial planning for life’s big decisions',
-          lead: 'Retirement, family changes and the business you own: where you stand, what your options are, and a plan you can keep to.',
+          lead: 'Retirement, family changes and the business you own, set out in the order they arrive.',
           primaryLabel: 'Arrange an introduction',
           primaryLink: pageLink('contact'),
-          secondaryLabel: 'How we help',
-          secondaryLink: pageLink('how-we-help'),
-          image: sampleImage('hill-walk'),
-          factsHeading: '',
-          facts: []
-        }, { variant: { tone: 'inverse', layout: 'panorama' } });
+          secondaryLabel: '',
+          // The opening is the thing a client receives: one example plan, each stage beginning where the last leaves off.
+          factsHeading: 'An example plan: a couple easing out of work',
+          facts: [
+            { label: 'This year', value: 'Add up the pensions, savings and what a year really costs' },
+            { label: 'At sixty', value: 'Drop to three days; live on savings before pensions' },
+            { label: 'At sixty-seven', value: 'State pension begins; take less from everything else' },
+            { label: 'Later on', value: 'The house, care, and what passes to the family' }
+          ]
+        }, { variant: { tone: 'default', panel: 'cascade', layout: 'foot' } });
         // Four starting points, read here rather than chosen: each is one reader's situation, set out in a sentence, and
         // How we help (the hero's second action) says how each is usually approached.
         const situations = b.place(
           'features.grid',
           {
-            eyebrow: 'Situations',
+            eyebrow: '',
             heading: 'Where people usually are when they get in touch',
             lead: 'Four starting points. Yours may be a mix, or none of them. The introduction is for working that out.',
             items: SITUATIONS.map((x, i) => ({ icon: ['clock', 'users', 'briefcase', 'layers'][i], title: x.label, description: x.value }))
@@ -84,8 +88,8 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           b,
           b.place(
             'features.grid',
-            { eyebrow: 'Services', heading: 'Three areas of planning', lead: 'Each service has its own page: who it suits, what it covers and how we usually begin.' },
-            { variant: { layout: 'index' } }
+            { eyebrow: '', heading: 'Three areas of planning', lead: 'Each service has its own page: who it suits, what it covers and how we usually begin.' },
+            { variant: { layout: 'sticky-split' } }
           ),
           'items',
           'services',
@@ -95,9 +99,9 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
         const process = b.place(
           'content.media',
           {
-            eyebrow: 'How we work together',
+            eyebrow: '',
             heading: 'What you take away',
-            body: ['Planning should leave you with something you can read again a year later. After each stage we write down what we heard, what we suggest and why, in plain words.'],
+            body: ['Planning should leave you with something you can read again a year later. After each stage we write down what we heard, what we suggest and why.'],
             points: [
               { text: 'A summary of where you stand, for you to correct' },
               { text: 'A written plan: the options, our recommendation and the reasons' },
@@ -111,18 +115,18 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           { variant: { layout: 'media-end', tone: 'inverse' } }
         );
         const team = b.place('team.grid', {
-          eyebrow: 'Team',
+          eyebrow: '',
           heading: 'The people you will meet',
-          lead: 'A small team, so the person you first speak to is the person who knows your plan.',
+          lead: 'Two planners. Whoever you meet first keeps your plan.',
           people: [
             { portrait: sampleImage('p-clara-vance'), name: 'Clara Vance', role: 'Founder and planner', bio: 'Clara works with people approaching retirement and families facing a change, and leads the practice.' },
             { portrait: sampleImage('p-daniel-reyes'), name: 'Daniel Reyes', role: 'Planner', bio: 'Daniel works with owner-managed businesses and with people starting to put their finances in order.' }
           ]
-        });
+        }, { variant: { layout: 'rows', tone: 'default' } });
         const resources = b.place(
           'blog.posts',
-          { eyebrow: 'Resources', heading: 'Notes you can read before we meet', lead: 'Short, plain guides to the questions people ask first.', collection: 'resources', count: 3, showReadMore: true, readMoreLabel: 'Read the guide' },
-          { variant: { tone: 'muted', layout: 'grid' } }
+          { eyebrow: '', heading: 'Notes you can read before we meet', lead: 'Guides to the questions people ask first.', collection: 'resources', count: 3, showReadMore: true, readMoreLabel: 'Read the guide' },
+          { variant: { tone: 'muted', layout: 'text' } }
         );
         const cta = b.place('cta.banner', {
           eyebrow: '',
@@ -132,10 +136,10 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: '', note: 'We reply by email.'
         }, { variant: { tone: 'brand' } });
-        return [hero, situations, scope, process, team, resources, cta];
+        return [hero, situations, process, scope, team, resources, cta];
       }),
       kitPage({ key: 'how-we-help', title: 'How we help', route: '/how-we-help/', description: 'The situations {siteName} helps with and what is in and out of scope.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'How we help', heading: 'What we help with, and what we do not', lead: 'The situations people come to us with, and the scope of the work we do.', showBreadcrumbs: true }),
+        b.place('intro.page', { eyebrow: 'How we help', heading: 'What we help with, and what we do not', lead: 'The situations people come to us with, and the scope of the work we do.', showBreadcrumbs: true }, { variant: { layout: 'statement', tone: 'default' } }),
         b.place('content.text', {
           eyebrow: 'Scope',
           heading: 'Planning first, products second',
@@ -179,13 +183,13 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Not sure which applies?', lead: 'That is a normal place to start. The introduction is a conversation, not a form to fill.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'our-process', title: 'Our process', route: '/our-process/', description: 'How an engagement with {siteName} works, from the first conversation to regular reviews.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Our process', heading: 'What happens, and in what order', lead: 'A planning engagement is a sequence of conversations. This is what each one is for.', showBreadcrumbs: true }),
+        b.place('intro.page', { eyebrow: 'Our process', heading: 'Five stages, at your pace', lead: 'A planning engagement is a sequence of conversations. Each has one purpose, so you always know what the next is for.', showBreadcrumbs: true }, { variant: { tone: 'field' } }),
         b.place(
           'content.steps',
           {
-            eyebrow: 'The stages',
-            heading: 'Five stages, at your pace',
-            lead: 'Each stage has one purpose, so you always know what the next conversation is for.',
+            eyebrow: '',
+            heading: '',
+            lead: '',
             steps: [
               { title: 'First conversation', description: 'An introduction by phone, video or in person. We ask about your situation and what you want, and you ask us anything. There is no commitment to go further.', outcome: 'Your decision on whether to go further' },
               { title: 'Understanding your position', description: 'We gather the facts together: the figures, the documents and what matters most to you.', outcome: 'A written summary you can correct' },
@@ -193,8 +197,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
               { title: 'Putting it in place', description: 'Applications, transfers and the providers: we deal with them and keep you informed of what happens next.', outcome: 'The plan in place, once you have decided' },
               { title: 'Reviews', description: 'We meet again at intervals you choose and whenever something important changes, and adjust the plan.', outcome: 'A plan that changes when your life does' }
             ]
-          }
-        ),
+          }, { variant: { layout: 'stages' } }),
         b.place(
           'content.media',
           {
@@ -207,7 +210,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
               { text: 'Anything coming up that you are worried about or waiting on' },
               { text: 'Your questions about how we work' }
             ],
-            image: sampleImage('planning-table'),
+            image: sampleImage('consultation-room'),
             actionLabel: 'Arrange an introduction',
             actionLink: pageLink('contact')
           },
@@ -227,23 +230,15 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Start with an introduction', lead: 'The first stage is a conversation about your situation. You decide afterwards whether to go further.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}: how we work and the people you will meet.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'About', heading: 'A small practice that explains itself', lead: 'We work with a limited number of people at a time, so that each plan gets the attention it needs.', showBreadcrumbs: true }),
-        b.place(
-          'content.media',
-          {
-            eyebrow: 'How we work',
-            heading: 'We say what we think, and why',
-            body: [
-              'Financial advice can feel like a performance for people who do not already know the vocabulary. We try to do the opposite: explain the options, say which we would choose and give the reasons, so that you can disagree with us and still be well informed.',
-              'We would rather tell you that nothing needs to change than propose something to justify a meeting.'
-            ],
-            points: [{ text: 'Plain words, and reasons for every recommendation' }, { text: 'Written summaries after each important conversation' }, { text: 'A review of the plan at intervals you choose' }],
-            image: sampleImage('consultation-room'),
-            actionLabel: '',
-            actionLink: NO_LINK
-          },
-          { variant: { layout: 'media-end' } }
-        ),
+        b.place('intro.page', { eyebrow: '', heading: 'A practice that explains itself', lead: 'We work with a limited number of people at a time, so that each plan gets the attention it needs.', image: sampleImage('consultation-room') }, { variant: { tone: 'muted', layout: 'panorama' } }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'We say what we think, and why',
+          body: [
+            'Financial advice can feel like a performance for people who do not already know the vocabulary. We try to do the opposite: explain the options, say which we would choose and give the reasons, so that you can disagree with us and still be well informed.',
+            'We would rather tell you that nothing needs to change than propose something to justify a meeting. After each important conversation you get a summary of it, and the plan is looked at again at intervals you choose.'
+          ]
+        }),
         b.place(
           'team.grid',
           {
@@ -265,16 +260,17 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
               }
             ]
           },
-          { variant: { tone: 'muted' } }
+          { variant: { tone: 'muted', layout: 'wide' } }
         ),
         b.place('cta.banner', { eyebrow: '', heading: 'Meet us before you decide', lead: 'An introduction is a conversation about your situation and how we work. Nothing more.', primaryLabel: 'Arrange an introduction', primaryLink: pageLink('contact'), secondaryLabel: '', note: 'We reply by email.' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Arrange an introduction with {siteName}: tell us what you would like to talk about.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Arrange an introduction', lead: 'Tell us what you would like to talk about and how to reach you.' }),
         b.place('contact.form', {
           eyebrow: '',
-          heading: 'Send us a message',
-          lead: 'A few lines are enough. Please do not include account numbers, balances or identity documents in this form.',
+          heading: 'Arrange an introduction',
+          headingLevel: 'h1',
+          lead: 'Tell us what you would like to talk about and how to reach you. Please do not include account numbers, balances or identity documents in this form.',
+          stepsHeading: 'Towards a first meeting',
           steps: [
             { title: 'We reply by email', text: 'Usually to arrange an introduction by phone, video or in person.' },
             { title: 'First conversation', text: 'We ask about your situation and what you want, and you ask us anything. There is no commitment to go further.' },
@@ -317,7 +313,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           submitLabel: 'Send message',
           whatNext: 'We reply by email.',
           privacyNotice: ['We use what you send only to reply to you, by email. This form is not for advice, and nothing on this site is personal advice.']
-        })
+        }, { variant: { layout: 'letter' } })
       ]),
       kitPage({ key: 'disclosures', title: 'Disclosures', route: '/disclosures/', description: 'General information about this website: it is not personal advice, and the value of investments can fall as well as rise.', inMenu: false }, (b) => [
         b.place('intro.page', { eyebrow: 'Disclosures', heading: 'About the information on this site', lead: 'What this website is, and what it is not.', showBreadcrumbs: true }),
@@ -426,7 +422,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
               '## Separating the business from your own finances',
               'We look at how you take income from the business, what you would need if you stopped, and what would happen to your family’s finances if you could not work. The answers often point to simple changes.',
               '## Taking income',
-              'There is more than one way to take money out of a business, and each has consequences. We explain them in plain words and, where it matters, work alongside your accountant.',
+              'There is more than one way to take money out of a business, and each has consequences. We set them side by side and, where it matters, work alongside your accountant.',
               '## Planning for the future of the business',
               'Selling, passing the business on or stepping back takes years of preparation. We help you decide what you would like to happen, work out what that would mean for your own plan and think about when to start.',
               '## Working with your other advisers',
@@ -442,7 +438,7 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           singularName: 'Resource',
           kind: 'editorial',
           route: '/resources/',
-          description: 'Plain guides from {siteName} to the questions people ask first. General information, not personal advice.',
+          description: 'Guides from {siteName} to the questions people ask first. General information, not personal advice.',
           taxonomies: {
             categories: {
               label: 'Categories',

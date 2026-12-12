@@ -5,12 +5,9 @@
  * through `{ $entry: field }` (an index repeats over `{ $archive: true }`, reading `{ $item: field }`), and a field an
  * entry lacks makes its element disappear, so no empty wrapper or label is left behind.
  */
-import { tok } from '@catalogue/dsl';
-import { collectionLayout, type ContentBuilder } from '@catalogue/content-dsl';
-import { archiveLayout, entryLayout } from './entry';
-import type { CollectionLayout, PackNode } from '@catalogue/content';
-
-export { EYEBROW_MARK } from './entry';
+import { archiveLayout, entryLayout, type ArchiveOptions, type EntryOptions } from './entry';
+import type { CollectionLayout } from '@catalogue/content';
+import type { ContentBuilder } from '@catalogue/content-dsl';
 
 /** One fact an entry shows in its "at a glance" panel, read from a custom field. */
 export interface EntryFact {
@@ -18,21 +15,9 @@ export interface EntryFact {
   label: string;
 }
 
-/** The page width the content sits in, centred. */
-const page = (extra: Record<string, unknown> = {}) => ({
-  layout: 'stack',
-  width: 'fill',
-  maxWidth: tok('container.content'),
-  marginInline: 'auto',
-  ...extra
-});
-
-/** The loop an index repeats over: one article per entry the page lists. */
-function archiveLoop(b: ContentBuilder, name: string, card: string): string {
-  const id = 'entries-loop';
-  (b.nodes as Record<string, PackNode>)[id] = { id, kind: 'repeat', name, list: { $archive: true }, children: [card] };
-  return id;
-}
+/** How a kit sets its record pages, and how it sets an index (./entry.ts). */
+type EntrySetting = Pick<EntryOptions, 'opening' | 'facts' | 'relatedAs' | 'ask'>;
+type ArchiveSetting = Pick<ArchiveOptions, 'form' | 'strong' | 'ratio' | 'leadAs'>;
 
 /** The contact route every professional-services kit closes on. */
 export interface Close {
@@ -43,7 +28,7 @@ export interface Close {
 
 const CONTACT = { type: 'page', target: '@page:contact' } as const;
 
-/** An entry of a structured collection of services or practice areas, in the theme's one record grammar (./entry.ts). */
+/** An entry of a structured collection of services or practice areas, in the theme's record grammar (./entry.ts). */
 export function recordEntryLayout(o: {
   id: string;
   name: string;
@@ -56,13 +41,18 @@ export function recordEntryLayout(o: {
   back: { label: string; collection: string };
   related: { eyebrow: string; heading: string; tagField?: string };
   close: Close;
-}): CollectionLayout {
+  /** Where the facts stand (EntryOptions.facts). */
+  factsAt?: EntryOptions['facts'];
+} & Omit<EntrySetting, 'facts'>): CollectionLayout {
   return entryLayout({
     id: o.id,
     name: o.name,
     description: o.description,
     tags: ['service', 'practice area', 'detail', 'professional services'],
     kicker: o.kicker,
+    opening: o.opening,
+    facts: o.factsAt,
+    relatedAs: o.relatedAs,
     back: o.back,
     rail: {
       heading: o.panelHeading,
@@ -75,7 +65,7 @@ export function recordEntryLayout(o: {
   });
 }
 
-/** An entry of a people collection: the record grammar with the portrait at the top of the rail, over the role and focus. */
+/** An entry of a people collection: the record grammar, opening on the portrait. */
 export function personEntryLayout(o: {
   id: string;
   name: string;
@@ -89,13 +79,17 @@ export function personEntryLayout(o: {
   back: { label: string; collection: string };
   related: { eyebrow: string; heading: string };
   close: Close;
-}): CollectionLayout {
+} & EntrySetting): CollectionLayout {
   return entryLayout({
     id: o.id,
     name: o.name,
     description: o.description,
     tags: ['person', 'team', 'profile', 'professional services'],
     kicker: o.kicker,
+    opening: o.opening,
+    facts: o.facts,
+    ask: o.ask,
+    relatedAs: o.relatedAs,
     back: o.back,
     rail: {
       heading: 'Profile',
@@ -122,7 +116,9 @@ export function articleEntryLayout(o: {
   back: { label: string; collection: string };
   related: { eyebrow: string; heading: string };
   close: Close;
-}): CollectionLayout {
+  /** The action under the question beside the text (`ask`). */
+  askLabel?: string;
+} & EntrySetting): CollectionLayout {
   return entryLayout({
     id: o.id,
     name: o.name,
@@ -130,9 +126,14 @@ export function articleEntryLayout(o: {
     tags: ['article', 'insight', 'resource', 'blog', 'professional services'],
     kind: 'editorial',
     kicker: o.kicker,
+    opening: o.opening,
+    facts: o.facts,
+    ask: o.ask,
+    relatedAs: o.relatedAs,
     back: o.back,
     rail: {
       heading: 'About this article',
+      ...(o.askLabel ? { actions: (b: ContentBuilder) => [b.link('contact', CONTACT, o.askLabel!, 'secondary', { name: 'Contact action' })] } : {}),
       facts: [
         { label: 'Topic', field: 'categories' },
         { label: 'Published', field: 'publishedAt', date: true },
@@ -151,77 +152,41 @@ export function articleEntryLayout(o: {
  * The index of a structured collection of services or practice areas, in the theme's one index grammar (./entry.ts):
  * the title beside its summary and facts, the whole row one link, then the closing band.
  */
-export function recordArchiveLayout(o: { id: string; name: string; description: string; lead?: string; facts: EntryFact[]; cue: string; close: Close }): CollectionLayout {
+export function recordArchiveLayout(o: { id: string; name: string; description: string; lead?: string; facts: EntryFact[]; cue: string; close: Close } & ArchiveSetting): CollectionLayout {
   return archiveLayout({
     id: o.id,
     name: o.name,
     description: o.description,
     lead: o.lead,
     tags: ['index', 'services', 'practice areas', 'list'],
-    // Each fact is its label over its value, so a long value never moves its label onto a line of its own.
-    words: (b) => [
-      b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body') } }),
-      b.el(
-        'facts',
-        'dl',
-        // An index row does not collapse an emptied wrapper, so a list of one fact is guarded by that fact itself.
-        { name: 'Facts', collapseEmpty: true, ...(o.facts.length === 1 ? { when: { $item: `field.${o.facts[0].field}` } } : {}), styles: { base: { layout: 'stack', gap: tok('space.xs'), marginBlock: '0' } } },
-        o.facts.map((f, i) =>
-          b.el(`fact-${i}`, 'div', { name: f.label, when: { $item: `field.${f.field}` }, styles: { base: { layout: 'stack', gap: '0', textStyle: tok('text.small'), color: tok('color.muted') } } }, [
-            b.text(`fact-${i}-label`, 'dt', f.label, { name: `${f.label} label`, styles: { fontWeight: '600', color: tok('color.text') } }),
-            b.text(`fact-${i}-value`, 'dd', { $item: `field.${f.field}` }, { name: f.label, styles: { marginInline: '0' } })
-          ])
-        )
-      )
-    ],
+    form: o.form,
+    leadAs: o.leadAs,
+    strong: o.strong,
+    ratio: o.ratio,
+    facts: o.facts.map((f) => ({ label: f.label, field: `field.${f.field}` })),
     cue: o.cue,
     close: { heading: o.close.heading, lead: o.close.lead, primaryLabel: o.close.label, primaryLink: CONTACT }
   });
 }
 
-/** The index of a people collection: a grid of portraits with the name, role and a line about each person. */
-export function peopleArchiveLayout(o: { id: string; name: string; description: string; roleField: string; lead: string; closing: { heading: string; lead: string; label: string } }): CollectionLayout {
-  return collectionLayout(
-    { id: o.id, name: o.name, description: o.description, tags: ['index', 'people', 'team', 'list'], target: 'archive', kind: 'structured' },
-    (b) => {
-      // The whole entry opens the profile, as the home page's team entries do: hung from an ink rule, the name in ink with
-      // no resting underline, the role in the weight of a title's small print, and a cue that says where it goes.
-      const card = b.el('entry', 'div', { name: 'Person', link: { $item: 'entryLink' }, styles: { base: { layout: 'stack', gap: tok('space.sm'), borderBlockStart: tok('border.strong'), paddingBlockStart: tok('space.md'), color: tok('color.text'), textDecorationLine: 'none' } } }, [
-        b.image('portrait', { $item: 'cardImage' }, { name: 'Portrait', when: { $item: 'cardImage' }, styles: { width: 'fill', aspectRatio: '4/5', objectFit: 'cover', radius: tok('radius.md') } }),
-        b.text('title', 'h2', { $item: 'title' }, { name: 'Name', styles: { textStyle: tok('text.h3') } }),
-        b.text('role', 'p', { $item: `field.${o.roleField}` }, { name: 'Role', when: { $item: `field.${o.roleField}` }, styles: { textStyle: tok('text.small'), fontWeight: '600' } }),
-        b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body'), color: tok('color.muted') } }),
-        b.text('cue', 'span', 'View profile →', { name: 'Cue', styles: { textStyle: tok('text.small'), fontWeight: '600', color: tok('color.brand') } })
-      ]);
-      const grid = b.el(
-        'entries',
-        'div',
-        { name: 'Entries list', styles: { base: page({ layout: 'grid', columns: 3, gap: tok('space.xl') }), tablet: { columns: 2 }, phone: { columns: 1 } } },
-        [archiveLoop(b, 'People on this page', card)]
-      );
-      // The lead sits close under the page heading the Builder draws, then the people, then the way to reach them.
-      const lead = b.el('intro', 'div', { name: 'Introduction', styles: { base: page() } }, [
-        b.text('lead', 'p', o.lead, { name: 'Lead', styles: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: tok('container.reading') } })
-      ]);
-      const close = b.place('cta.banner', {
-        eyebrow: '',
-        heading: o.closing.heading,
-        lead: o.closing.lead,
-        primaryLabel: o.closing.label,
-        primaryLink: { type: 'page', target: '@page:contact' },
-        secondaryLabel: '',
-        note: 'We reply by email.'
-      }, { variant: { tone: 'brand' } });
-      return [
-        b.el('index', 'section', { name: 'People', styles: { base: { layout: 'stack', gap: tok('space.xl'), paddingBlockStart: '0', paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [lead, grid]),
-        close
-      ];
-    }
-  );
+/** The index of a people collection: a person to a row, with a portrait, the role and a line about them. */
+export function peopleArchiveLayout(o: { id: string; name: string; description: string; roleField: string; lead: string; closing: Close } & ArchiveSetting): CollectionLayout {
+  return archiveLayout({
+    id: o.id,
+    name: o.name,
+    description: o.description,
+    lead: o.lead,
+    tags: ['index', 'people', 'team', 'list'],
+    form: o.form ?? 'directory',
+    ratio: o.ratio ?? '4/5',
+    tag: `field.${o.roleField}`,
+    cue: 'View profile →',
+    close: { heading: o.closing.heading, lead: o.closing.lead, primaryLabel: o.closing.label, primaryLink: CONTACT, note: 'We reply by email.' }
+  });
 }
 
 /** The index of an editorial collection, in the theme's one index grammar: the title with its category and date, the lead beside it, then the closing band. */
-export function articleArchiveLayout(o: { id: string; name: string; description: string; lead?: string; cue: string; close: Close }): CollectionLayout {
+export function articleArchiveLayout(o: { id: string; name: string; description: string; lead?: string; cue: string; close: Close } & ArchiveSetting): CollectionLayout {
   return archiveLayout({
     id: o.id,
     name: o.name,
@@ -229,13 +194,12 @@ export function articleArchiveLayout(o: { id: string; name: string; description:
     lead: o.lead,
     tags: ['index', 'articles', 'insights', 'resources', 'list'],
     kind: 'editorial',
-    meta: (b) => [
-      b.el('meta', 'p', { name: 'Category and date', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.sm'), textStyle: tok('text.small'), color: tok('color.muted') } } }, [
-        b.text('category', 'span', { $item: 'categories' }, { name: 'Category', when: { $item: 'categories' }, styles: { color: tok('color.brand'), fontWeight: '600' } }),
-        b.text('date', 'span', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' } })
-      ])
-    ],
-    words: (b) => [b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Excerpt', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body') } })],
+    form: o.form,
+    leadAs: o.leadAs,
+    strong: o.strong,
+    ratio: o.ratio,
+    tag: 'categories',
+    date: true,
     cue: o.cue,
     close: { heading: o.close.heading, lead: o.close.lead, primaryLabel: o.close.label, primaryLink: CONTACT }
   });
@@ -248,8 +212,9 @@ const GENERAL_NOTE = 'This page is general information, not legal advice. Sendin
 export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
   recordEntryLayout({
     id: 'law-firm-practice-entry',
+    opening: 'statement',
     name: 'Law firm: practice area',
-    description: 'A practice area in the theme\'s record grammar: the title band, who the firm acts for, typical matters and the first step at a glance with the contact action beside the text, a general note, the other practice areas and a closing band.',
+    description: 'A practice area in the theme\'s record grammar: the title and summary, who the firm acts for, typical matters and the first step at a glance with the contact action beside the text, a general note, the other practice areas and a closing band.',
     kicker: 'Practice area',
     panelHeading: 'At a glance',
     facts: [
@@ -265,8 +230,9 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
   }),
   recordArchiveLayout({
     id: 'law-firm-practice-archive',
+    form: 'cells',
     name: 'Law firm: practice areas index',
-    description: 'Practice areas as ruled rows that open each area: the name beside a summary and who the firm acts for, then a closing band to contact the firm.',
+    description: 'Practice areas two across between hairlines, each opening its page: the name, a summary and who the firm acts for, then a closing band to contact the firm.',
     lead: 'Each practice area has its own page: what we do, who we act for and how a matter usually begins.',
     facts: [{ field: 'forWhom', label: 'Who we act for' }],
     cue: 'See the practice area →',
@@ -274,8 +240,10 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
   }),
   personEntryLayout({
     id: 'law-firm-person-entry',
+    opening: 'portrait',
+    relatedAs: 'columns',
     name: 'Law firm: person',
-    description: 'A person in the theme\'s record grammar: the title band, the portrait, role and practice focus with the contact action beside the biography, the other people and a closing band.',
+    description: 'A person in the theme\'s record grammar: the portrait beside the name, the role, a first line, what they work on and the contact action, then the biography, the other people and a closing band.',
     kicker: 'Person',
     roleField: 'role',
     focusField: 'focus',
@@ -289,15 +257,19 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
   peopleArchiveLayout({
     id: 'law-firm-people-archive',
     name: 'Law firm: people index',
-    description: 'A sentence on who you will deal with, the people as a grid of portraits with the name, role and a line about each, and a closing band to contact the firm.',
+    description: 'A sentence on who you will deal with, each person a row with a portrait, the name, the role and a line about them, and a closing band to contact the firm.',
     roleField: 'role',
     lead: 'The people who will handle your matter. Each profile says what they work on and how they usually start.',
     closing: { heading: 'Not sure who to ask for?', lead: 'Describe the matter in your message and the firm will pass it to the right person.', label: 'Contact the firm' }
   }),
   articleEntryLayout({
     id: 'law-firm-insight-entry',
+    opening: 'statement',
+    facts: 'across',
+    ask: { heading: 'Is this your situation?', text: 'An article can only describe the general position. Tell the firm which part applies to you.' },
+    askLabel: 'Contact the firm',
     name: 'Law firm: insight',
-    description: 'An article in the theme\'s record grammar: the title band, its topic, date and author at a glance beside the text, more insights and a closing band to contact the firm.',
+    description: 'An article in the theme\'s record grammar: the title and summary, its topic, date and author at a glance beside the text, more insights and a closing band to contact the firm.',
     note: GENERAL_NOTE,
     kicker: 'Insight',
     back: { label: 'All insights', collection: 'insights' },
@@ -308,7 +280,7 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
     id: 'law-firm-insight-archive',
     name: 'Law firm: insights index',
     description: 'Articles as ruled rows that open each article: the title with its category and date beside its lead, then a closing band to contact the firm.',
-    lead: 'Plain explanations of questions people bring to us. General information, not advice on your own matter.',
+    lead: 'Answers to questions people bring to us. General information, not advice on your own matter.',
     cue: 'Read the article →',
     close: { heading: 'Questions about your own situation?', lead: 'An article can only explain the general position. Tell the firm what has happened and it will say whether it can help.', label: 'Contact the firm' }
   })

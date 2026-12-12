@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A compact page title for the top of inner pages: an eyebrow with a small gold mark, a heading with its description beside it from desktop up, one hairline beneath, and an optional meta line (a date, a reference, a reading time) under it. With breadcrumbs on, the trail back up to Home stands above the eyebrow.",
+	"description": "A compact page title for the top of inner pages: an eyebrow with a small gold mark, a heading with its description beside it from desktop up, one hairline beneath, and an optional meta line (a date, a reference, a reading time) under it. Its Layout opens the page another way: a statement as large as Home's heading, or a picture filling one half, running across the top, filling the opening behind a title plate, or standing upright beside the title. With breadcrumbs on, the trail back up to Home stands above the eyebrow.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -11,7 +11,9 @@
 		"heading",
 		"inner page",
 		"breadcrumb",
-		"breadcrumbs"
+		"breadcrumbs",
+		"page banner",
+		"page opening"
 	],
 	"icon": "heading-1",
 	"properties": {
@@ -24,7 +26,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "How we work with owner-managed businesses",
+			"default": "How we work with the firms we advise",
 			"sampleDefault": true
 		},
 		"headingLevel": {
@@ -77,6 +79,16 @@
 			"label": "Show breadcrumb",
 			"default": false,
 			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
+		},
+		"image": {
+			"type": "image",
+			"label": "Image",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Shown by the picture layouts (one half, across the top, behind a title plate, upright). Without one they open as the plain band.",
+			"group": "Media"
 		}
 	},
 	"copyFields": [
@@ -189,6 +201,23 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Image container",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Image",
+			"styleControls": [
+				"objectFit",
+				"objectPosition",
+				"parallax",
+				"radius"
+			]
 		}
 	},
 	"variantAxes": {
@@ -205,6 +234,34 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"field": {
+					"label": "Strong colour"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Title band"
+				},
+				"statement": {
+					"label": "Large statement"
+				},
+				"split": {
+					"label": "Picture fills one half"
+				},
+				"panorama": {
+					"label": "Picture across the top"
+				},
+				"plate": {
+					"label": "Title plate over a picture"
+				},
+				"portrait": {
+					"label": "Upright picture beside"
 				}
 			}
 		}

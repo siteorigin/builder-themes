@@ -120,7 +120,6 @@
 		gap: var(--so-space-sm);
 		max-width: 34rem;
 	}
-	/* A small gold square before the label: a mark, never the label's colour. */
 	.contact__eyebrow {
 		display: flex;
 		align-items: flex-start;
@@ -133,17 +132,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	.contact__eyebrow::before {
-		content: '';
-		flex: none;
-		width: var(--so-space-xs);
-		height: var(--so-space-xs);
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - var(--so-space-xs)) / 2);
-		background: var(--so-color-accent);
-	}
 	:where(.contact--tone-inverse) .contact__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 	.contact__heading {

@@ -211,7 +211,6 @@
 		margin-inline: auto;
 	}
 
-	/* A small gold square marks the label: decoration, never the only signal. */
 	.logos__heading {
 		display: flex;
 		align-items: center;
@@ -223,13 +222,6 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-	}
-	.logos__heading::before {
-		content: '';
-		flex: none;
-		width: 7px;
-		height: 7px;
-		background: var(--so-color-accent);
 	}
 
 	.logos__viewport {

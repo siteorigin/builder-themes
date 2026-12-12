@@ -329,6 +329,18 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
               { label: 'We quote from', value: 'A PDF drawing and the quantity' }
             ]
           }, { variant: { panel: 'ledger', layout: 'column' }, overrides: { media: { base: { objectPosition: '100% 60%' } } } }),
+          // The job on its way through the building, each stage with its picture: no other kit shows its process this way.
+          b.place('content.steps-media', {
+            eyebrow: 'How a job moves',
+            heading: 'From drawing to shipped parts, in one building',
+            lead: 'Four stages, in the order a job moves through the building.',
+            steps: [
+              { title: 'We read the drawing', description: 'The person who will program it and the person who will inspect it read it together, and send any questions back first. You get a quotation.', image: sampleImage('technical-drawings') },
+              { title: 'We set up and make', description: 'Machining and fabrication run in the same building. A first part is checked against the drawing before the batch is released.', image: sampleImage('machine-shop') },
+              { title: 'We assemble and finish', description: 'Assembly, deburring and, where the drawing asks, finishing arranged with partners. Parts are packed in the order they are used.', image: sampleImage('shopfloor-team') },
+              { title: 'We inspect and ship', description: 'Measured against the drawing revision you named, with a report where you asked for one. Anything out of tolerance is reported with the batch.', image: sampleImage('inspection-bench') }
+            ]
+          }, { overrides: { layout: { base: { 'var:stepsShare': 4 } } } }),
           rows,
           b.place(
             'content.media',
@@ -347,18 +359,6 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             },
             { variant: { layout: 'media-end', tone: 'muted' } }
           ),
-          // The job on its way through the building, each stage with its picture: no other kit shows its process this way.
-          b.place('content.steps-media', {
-            eyebrow: 'How a job moves',
-            heading: 'From drawing to shipped parts, in one building',
-            lead: 'Four stages, in the order a job moves through the building.',
-            steps: [
-              { title: 'We read the drawing', description: 'The person who will program it and the person who will inspect it read it together, and send any questions back first. You get a quotation.', image: sampleImage('technical-drawings') },
-              { title: 'We set up and make', description: 'Machining and fabrication run in the same building. A first part is checked against the drawing before the batch is released.', image: sampleImage('machine-shop') },
-              { title: 'We assemble and finish', description: 'Assembly, deburring and, where the drawing asks, finishing arranged with partners. Parts are packed in the order they are used.', image: sampleImage('shopfloor-team') },
-              { title: 'We inspect and ship', description: 'Measured against the drawing revision you named, with a report where you asked for one. Anything out of tolerance is reported with the batch.', image: sampleImage('inspection-bench') }
-            ]
-          }, { overrides: { layout: { base: { 'var:stepsShare': 4 } } } }),
           b.place(
             'logos.strip',
             {
@@ -394,11 +394,11 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           eyebrow: 'Sectors',
           heading: 'Who we make parts for',
           lead: 'We make parts for equipment builders. These three sectors send most of our work, and each brings a different kind of drawing.'
-        }),
+        }, { variant: { tone: 'default', layout: 'statement' } }),
         b.place('features.alternating', {
           eyebrow: '',
-          heading: 'Three kinds of work',
-          lead: 'What each sector usually sends us, and what we do differently for it.',
+          heading: '',
+          lead: '',
           items: [
             {
               eyebrow: 'Industrial machinery',
@@ -477,15 +477,11 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The shop, the way we work with drawings and revisions, and the people who answer your quotation request.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'About',
-          heading: 'A machine shop and fabrication bay under one roof',
-          lead: '{siteName} makes parts to your drawings. Machining, fabrication, assembly and inspection happen in one building, so the people who quote a job are the people who see it through.'
-        }),
+        b.place('intro.page', { eyebrow: '', heading: 'Machine shop, fabrication bay, one roof', lead: '{siteName} makes parts to your drawings. The people who quote a job are the people who see it through.', image: sampleImage('machine-shop') }, { variant: { tone: 'field', layout: 'plate' } }),
         b.place(
           'content.media',
           {
-            eyebrow: 'The shop',
+            eyebrow: '',
             heading: 'Four working areas',
             body: [
               'The shop is organized around the path a part takes. Raw material comes in at one end and finished, inspected parts go out of the other.',
@@ -497,7 +493,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
               { text: 'Assembly bench: mechanical assembly, kitting and packing' },
               { text: 'Inspection bench: dimensional inspection and reports' }
             ],
-            image: sampleImage('machine-shop')
+            image: sampleImage('fabrication-bay')
           },
           { variant: { layout: 'media-end', ratio: 'three-two' } }
         ),
@@ -505,7 +501,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           'content.text',
           {
             eyebrow: 'How we work',
-            heading: 'Drawings, revisions and plain answers',
+            heading: 'Drawings, revisions and straight answers',
             body: [
               '**We work from your drawing.** We quote and build against the revision you name, and the inspection record carries the same revision. If a drawing changes, tell us and we will confirm what changes in the quotation.',
               '**We say what we cannot do.** If a part is better made elsewhere, or by a process we do not run, we tell you at quotation rather than after the first batch.',
@@ -522,22 +518,19 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             { portrait: sampleImage('p-gareth-pryce', 'Portrait of Gareth Pryce'), name: 'Gareth Pryce', role: 'Production manager', specialism: 'Machining and scheduling', bio: 'Reads every drawing before it is quoted and decides how the job will run through the shop.', link: NO_LINK },
             { portrait: sampleImage('p-lena-fischer', 'Portrait of Lena Fischer'), name: 'Lena Fischer', role: 'Quality lead', specialism: 'Inspection and reports', bio: 'Agrees the inspection plan with you at quotation and signs off the report that goes with the batch.', link: NO_LINK }
           ]
-        }),
+        }, { variant: { layout: 'rows' } }),
         b.place('cta.banner', { note: '', eyebrow: '', heading: 'Have a part in mind?', lead: 'Send the drawing, the material and the quantity.', primaryLabel: 'Request a quotation', primaryLink: pageLink('quote'), secondaryLabel: '' }, { variant: { tone: 'brand' } })
       ]),
 
       kitPage({ key: 'quote', title: 'Request a quotation', route: '/request-a-quote/', description: 'Tell us the part, the material, the quantity and when you need it. We reply by email.', inMenu: false }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Request a quotation',
-          heading: 'Tell us about the part',
-          lead: 'The part, the material, the quantity and when you need it: the more we know, the closer the first quotation will be.'
-        }),
         b.place(
           'contact.form',
           {
             eyebrow: '',
-            heading: 'Quotation request',
+            heading: 'Specify the part',
+            headingLevel: 'h1',
             lead: 'Have the part’s material, the quantity and when you need it to hand. This form does not take files: send drawings with your reply to our first email.',
+            stepsHeading: 'From request to quotation',
             steps: [
               { title: 'We reply by email', text: 'With any questions about the part, the material or the quantity.' },
               { title: 'You send the drawings', text: 'With your reply. Say if you need an agreement signed first.' },
@@ -593,8 +586,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             privacyNotice: ['Drawings and specifications you send us are treated as confidential and used only to prepare your quotation. If you need an agreement signed first, say so in the notes.'],
             whatNext: 'We reply by email.'
           },
-          { anchor: 'quotation' }
-        ),
+          { variant: { layout: 'sheet' }, anchor: 'quotation' }),
         // A resource with no file attached asks for it here: a short form of its own, so asking for a document never
         // means describing a part.
         b.place(
@@ -733,6 +725,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
   {
     header: (b) => [
       b.place('shell.header', {
+        arrangement: 'block',
         siteName: '{siteName}',
         ctaStyle: 'secondary',
         links: [

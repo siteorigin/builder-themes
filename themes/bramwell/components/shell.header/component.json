@@ -186,6 +186,26 @@
 				}
 			]
 		},
+		"arrangement": {
+			"type": "enum",
+			"label": "Arrangement",
+			"default": "rail",
+			"options": [
+				{
+					"value": "rail",
+					"label": "Name in the rail"
+				},
+				{
+					"value": "centered",
+					"label": "Name in the middle"
+				},
+				{
+					"value": "block",
+					"label": "Action closes the bar"
+				}
+			],
+			"description": "How the bar is laid out on a wide screen. On a phone it is always the name and the menu button."
+		},
 		"sticky": {
 			"type": "boolean",
 			"label": "Stick to top while scrolling",

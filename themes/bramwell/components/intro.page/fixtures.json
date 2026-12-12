@@ -102,5 +102,84 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"picture-half": {
+		"variants": {
+			"layout": "split"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:process-wall",
+				"alt": "Sample picture"
+			}
+		}
+	},
+	"picture-across": {
+		"variants": {
+			"layout": "panorama"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:planning-table",
+				"alt": "Sample picture"
+			},
+			"heading": "What we help with, and what we do not"
+		}
+	},
+	"title-plate": {
+		"variants": {
+			"layout": "plate",
+			"tone": "field"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:machine-shop",
+				"alt": "Sample picture"
+			},
+			"meta": "Visits by arrangement"
+		}
+	},
+	"picture-upright": {
+		"variants": {
+			"layout": "portrait",
+			"tone": "default"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:law-library",
+				"alt": "Sample picture"
+			}
+		}
+	},
+	"statement-strong": {
+		"variants": {
+			"layout": "statement",
+			"tone": "field"
+		},
+		"props": {
+			"heading": "You decide who sees your CV"
+		}
+	},
+	"statement-long": {
+		"variants": {
+			"layout": "statement"
+		},
+		"props": {
+			"heading": "A much longer statement that runs over several lines on a phone, to show how the opening holds it",
+			"meta": "Updated 14 March 2027"
+		}
+	},
+	"picture-half-long": {
+		"variants": {
+			"layout": "split"
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:meeting-room",
+				"alt": "Sample picture"
+			},
+			"heading": "Employment law for owner-managed businesses and the people who work in them",
+			"lead": "A longer passage that runs to three or four sentences, to show how the half holds more text than its defaults give. Long words and short ones all wrap as they should. Nothing here is about any one business."
+		}
 	}
 }

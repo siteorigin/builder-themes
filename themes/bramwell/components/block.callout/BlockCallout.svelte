@@ -96,7 +96,7 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
 	:where(.callout--tone-inverse) .callout__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 

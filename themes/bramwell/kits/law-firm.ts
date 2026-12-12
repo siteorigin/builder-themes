@@ -63,48 +63,47 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
     tags: ['law firm', 'lawyer', 'solicitor', 'attorney', 'legal services', 'practice areas', 'wills and estates', 'property law', 'employment law'],
     siteDescription: '{siteName} is a small law firm acting for individuals, families and owner-run businesses on property, employment, estates and business agreements.',
     pages: [
-      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: legal advice on property, employment, estates and business agreements, explained in plain words.' }, (b) => {
+      kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: legal advice on property, employment, estates and business agreements, from three solicitors you can name.' }, (b) => {
         const hero = b.place(
           'hero.split',
           {
-            eyebrow: 'Solicitors for people and businesses',
-            heading: 'Plain legal advice from a small firm',
-            lead: 'We explain each step before we take it, and tell you early whether we are the right firm for your matter.',
+            eyebrow: '',
+            heading: 'Know your lawyer by name',
+            lead: 'Three solicitors for homes, work, families and business. The one you speak to first is the one who handles your matter.',
             primaryLabel: 'Contact the firm',
             primaryLink: pageLink('contact'),
             secondaryLabel: '',
             factsHeading: '',
-            // The firm's register of work: four areas, each row opening its own page.
+            // The three principals, each under the work they do: the practice index is the people who practise.
             facts: [
-              { label: 'Property and tenancy', value: 'Buying, selling, letting and lease disputes', link: entry('en_property') },
-              { label: 'Employment', value: 'Agreements and disputes, for both sides', link: entry('en_employment') },
-              { label: 'Wills and estates', value: 'Wills, powers of attorney and administration', link: entry('en_wills') },
-              { label: 'Business agreements', value: 'Formation, contracts and shareholders', link: entry('en_business') }
+              { label: 'Helen Marsh', value: 'Property, tenancy and business agreements', image: sampleImage('p-helen-marsh'), link: entry('en_helen') },
+              { label: 'Oluwaseun Bello', value: 'Employment, and disputes at work', image: sampleImage('p-oluwaseun-bello'), link: entry('en_seun') },
+              { label: 'Ingrid Solberg', value: 'Wills, powers of attorney and estates', image: sampleImage('p-ingrid-solberg'), link: entry('en_ingrid') }
             ]
           },
-          // One line across the page, as a firm's name is set across its letterhead.
-          { variant: { panel: 'index' }, overrides: { heading: { desktop: { maxWidth: '18em' } } } }
+          { variant: { panel: 'portraits', layout: 'column-end' } }
         );
-        const people = connect(
+        // The people are the opening, so the work comes next: each practice area, opening its own page.
+        const areas = connect(
           b,
           b.place(
-            'team.grid',
-            { eyebrow: 'People', heading: 'The people you will deal with', lead: 'You speak to the person doing the work, from the first call to the end of the matter.' },
-            { variant: { tone: 'muted' } }
+            'features.grid',
+            { eyebrow: '', heading: 'What we act on', lead: 'Four practice areas. If yours is not among them we will tell you, and who to ask instead.' },
+            { variant: { layout: 'two-columns', tone: 'muted' } }
           ),
-          'people',
-          PEOPLE,
-          { name: 'title', role: 'field.role', specialism: 'field.focus', bio: 'excerpt', portrait: 'featuredImage', link: 'entryLink' }
+          'items',
+          'practice-areas',
+          { title: 'title', description: 'excerpt', link: 'entryLink' }
         );
         const steps = b.place(
           'content.steps',
           {
-            eyebrow: 'How an engagement works',
+            eyebrow: '',
             heading: 'From first call to closing the matter',
             lead: 'Four steps from the first conversation, the same for every practice area, so you always know what comes next.',
             steps: [
               { title: 'First conversation', description: 'A short call or meeting to hear what has happened, what you want and any dates that matter. We tell you if we are not the right firm.', outcome: 'Whether we are the right firm, and your decision on going further' },
-              { title: 'Scope and costs in writing', description: 'Before work starts we agree who handles your matter, so nothing about the arrangement is a surprise.', outcome: 'What we will do and how it is charged, in writing' },
+              { title: 'Your client care letter', description: 'Before work starts we agree who handles your matter, so nothing about the arrangement is a surprise.', outcome: 'What we will do and how it is charged, in writing' },
               { title: 'The work', description: 'We deal with the documents, the other side and any deadlines.', outcome: 'Each step explained before we take it' },
               { title: 'Closing the matter', description: 'We confirm what has been done, return your papers and tell you what, if anything, remains with you.', outcome: 'Your papers back, and a note of what remains' }
             ],
@@ -112,15 +111,15 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             actionStyle: 'secondary',
             actionLink: pageLink('our-approach')
           },
-          { variant: { tone: 'default' } }
+          { variant: { tone: 'muted', layout: 'stacked' } }
         );
-        const article = b.place('blog.posts', { eyebrow: 'Insights', heading: 'A practical read', lead: 'Plain explanations of things people ask us before they instruct a firm.', collection: INSIGHTS, count: 1, showReadMore: true, readMoreLabel: 'Read the article' }, { variant: { layout: 'image-left', tone: 'muted' } });
+        const article = b.place('blog.posts', { eyebrow: '', heading: 'Before you instruct anyone', lead: 'Answers to things people ask us before they instruct a firm.', collection: INSIGHTS, count: 1, showReadMore: true, readMoreLabel: 'Read the article' }, { variant: { layout: 'image-right', tone: 'default' } });
         // The contact-and-location close is the closing band: where the office is and when it is open, the intake
         // guidance and the one action. Email, phone and hours are in the footer directly below.
         const contact = b.place(
           'cta.banner',
           {
-            eyebrow: 'Contact and location',
+            eyebrow: '',
             heading: 'Write to us, call or visit',
             lead: 'We are at 2 Alder Court, Millbrook, Monday to Friday. The contact form lets you choose the practice area your matter falls under; please keep confidential detail for the conversation that follows.',
             primaryLabel: 'Contact the firm',
@@ -130,18 +129,18 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'brand' } }
         );
-        return [hero, people, steps, article, contact];
+        return [hero, areas, article, steps, contact];
       }),
       kitPage({ key: 'our-approach', title: 'Our approach', route: '/our-approach/', description: 'How {siteName} works with clients: the first conversation, agreeing scope and costs in writing, and keeping you informed.' }, (b) => [
         b.place('intro.page', {
-          eyebrow: 'Our approach',
+          eyebrow: '',
           heading: 'Advice you can follow without a glossary',
           lead: 'How we work with clients, what we ask of you, and what you can expect from us at each stage.',
-          showBreadcrumbs: true
-        }),
+          image: sampleImage('law-library')
+        }, { variant: { tone: 'muted', layout: 'portrait' } }),
         b.place('content.text', {
           eyebrow: 'Principles',
-          heading: 'Say it plainly, then do what we said',
+          heading: 'Say it once, then do what we said',
           body: [
             'Most people who contact a law firm are dealing with something they would rather not be dealing with: a contract to sign, a dispute, a loss. They do not need to be impressed. They need to understand where they stand and what their choices are.',
             'So we write in ordinary words, we explain the reason for each step, and we agree the shape of the work before it starts. If a matter is better handled by another firm, an adviser from another profession or by you alone, we say so.',
@@ -157,12 +156,12 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             steps: [
               { title: 'You get in touch', description: 'Use the contact form, call or write. Tell us the practice area and, in a few lines, what the matter is about. Please leave out confidential detail.', outcome: 'A first conversation arranged' },
               { title: 'First conversation', description: 'We hear the whole story, ask what you want to happen and note any dates that matter.', outcome: 'Whether we are the right firm, and your decision on going further' },
-              { title: 'Scope and costs in writing', description: 'We confirm what we will do, who will do it, how the work is charged and what could change that.', outcome: 'What we will do and how it is charged, in writing' },
+              { title: 'Your client care letter', description: 'We confirm what we will do, who will do it, how the work is charged and what could change that.', outcome: 'What we will do and how it is charged, in writing' },
               { title: 'The work', description: 'We act on your instructions, keep you informed in writing at the points that matter and ask before taking any step that commits you.', outcome: 'Each step explained before we take it' },
               { title: 'Closing the matter', description: 'We confirm the work is complete, return your documents and say what remains for you to do or keep an eye on.', outcome: 'Your papers back, and a note of what remains' }
             ]
           },
-          { variant: { tone: 'muted' } }
+          { variant: { tone: 'inverse' } }
         ),
         b.place(
           'content.media',
@@ -176,7 +175,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
               { text: 'Any dates that cannot move, such as a completion, a notice or a deadline' },
               { text: 'What you would count as a good result, even if you are not sure it is possible' }
             ],
-            image: sampleImage('consultation-room'),
+            image: sampleImage('working-hands'),
             actionLabel: 'Contact the firm',
             actionLink: pageLink('contact')
           },
@@ -201,15 +200,16 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Tell us what you are dealing with', lead: 'A short message is enough to start. We reply by email.', primaryLabel: 'Contact the firm', primaryLink: pageLink('contact'), secondaryLabel: '', note: '' }, { variant: { tone: 'brand' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}: choose a practice area and tell us briefly what the matter is about.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Contact the firm', lead: 'Choose the practice area that fits and tell us briefly what is going on.' }),
+        b.place('intro.page', { eyebrow: '', heading: 'Write, call, or come to the door', lead: 'We are at 2 Alder Court, Millbrook, Monday to Friday. Please arrange a time before you visit, so the right person is in.', image: sampleImage('firm-doorway') }, { variant: { tone: 'field', layout: 'split' } }),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Send us a message',
           lead: 'A few lines are enough. Please do not include confidential detail or documents in this form: we ask for those once we have spoken.',
+          stepsHeading: 'After you write to us',
           steps: [
             { title: 'We reply by email', text: 'Someone from the firm reads your message, usually to arrange a short call.' },
             { title: 'First conversation', text: 'We hear what has happened, what you want and any dates that matter. We tell you if we are not the right firm.' },
-            { title: 'Scope and costs in writing', text: 'Before work starts: what we will do, who will do it and how it is charged.' }
+            { title: 'Your client care letter', text: 'Before work starts: what we will do, who will do it and how it is charged.' }
           ],
           contacts: CONTACT,
           fields: [
@@ -398,7 +398,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
         archiveLayout: 'law-firm-people-archive',
         inMenu: true,
         entries: [
-          {
+          known('en_helen', {
             title: 'Helen Marsh',
             slug: 'helen-marsh',
             draft: false,
@@ -410,8 +410,8 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
               'Helen founded {siteName} to give advice that people can follow without a glossary. She leads the firm’s property work, and advises the owners of small businesses on the agreements they make with each other and with their customers.',
               'She prefers a short call to a long letter, and a plain summary to a page of caveats. Clients usually hear from her first, and again at each point where a decision is theirs to make.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_seun', {
             title: 'Oluwaseun Bello',
             slug: 'oluwaseun-bello',
             draft: false,
@@ -423,8 +423,8 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
               'Oluwaseun works with employees who have been handed a contract, a change or a settlement offer and want to understand it before responding, and with owners of small businesses who want their employment arrangements in good order.',
               'He is known inside the firm for asking one question early: what would a good outcome look like for you? The advice that follows is built around the answer, including when the honest advice is that the best route is a conversation rather than a claim.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_ingrid', {
             title: 'Ingrid Solberg',
             slug: 'ingrid-solberg',
             draft: false,
@@ -436,7 +436,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
               'Ingrid works with individuals and families on the decisions people tend to put off: who should receive what, who should speak for you if you cannot, and what your family will need to know.',
               'She also helps people who are dealing with an estate for the first time. She explains the steps in order, handles the correspondence and makes it clear which decisions belong to the family and which are procedure.'
             ].join('\n\n')
-          }
+          })
         ]
       },
       {
@@ -446,7 +446,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           singularName: 'Article',
           kind: 'editorial',
           route: '/insights/',
-          description: 'Plain explanations from {siteName} of things people ask before they instruct a firm. General information, not legal advice.',
+          description: 'Explanations from {siteName} of things people ask before they instruct a firm. General information, not legal advice.',
           taxonomies: {
             categories: {
               label: 'Categories',
@@ -468,7 +468,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Helen Marsh' }],
             excerpt: 'A short list of the papers, dates and questions that make a first conversation with any law firm more useful.',
-            featuredImage: sampleRef('consultation-room'),
+            featuredImage: sampleRef('ledger-desk'),
             body: [
               'A first conversation goes further when both sides start from the same facts. You do not need to be organised or to know the law. These are the things that help most.',
               '## Gather the papers',
@@ -539,6 +539,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
   {
     header: (b) => [
       b.place('shell.header', {
+        arrangement: 'centered',
         siteName: '{siteName}',
         ctaStyle: 'secondary',
         links: [
@@ -554,7 +555,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',
-        tagline: 'Legal advice on property, work, estates and business, in plain words.',
+        tagline: 'Solicitors for property, work, estates and business.',
         linksHeading: 'The firm',
         links2Heading: 'Our work',
         links: [

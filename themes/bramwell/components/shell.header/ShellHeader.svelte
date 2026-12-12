@@ -44,6 +44,7 @@
 		// A reminder for the author (Project health reads it); the header shows the notice until it is cleared.
 		noticeEndDate: _noticeEndDate = '',
 		surface = 'background',
+		arrangement = 'rail',
 		sticky = true,
 		so_text,
 		so_o = undefined,
@@ -417,7 +418,7 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, `so-header--${arrangement}`, sticky && 'so-header--sticky', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<p class="so-header__notice">
 			<span class="so-header__notice-text" data-so-text={so_text?.('notice')}>{noticeText}</span>
@@ -1196,6 +1197,69 @@
 	@media (forced-colors: active) {
 		:global(.so-header__link:where([aria-current='page'])) {
 			border-block-end-color: CanvasText;
+		}
+	}
+
+	/* ---- The bar arranged another way, from the width its links lie in it ---- */
+	@media (min-width: 1100px) {
+		/* The name in the middle, as on a letterhead: the links before it, the number and the action after it. */
+		.so-header__inner:where(.so-header--centered .so-header__inner) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+			column-gap: var(--so-space-xl);
+		}
+		.so-header__nav:where(.so-header--centered .so-header__nav) {
+			display: contents;
+		}
+		.so-header__brand:where(.so-header--centered .so-header__brand) {
+			grid-row: 1;
+			grid-column: 2;
+			justify-content: center;
+			max-width: 24rem;
+			min-width: 0;
+			text-align: center;
+		}
+		.so-header__list:where(.so-header--centered .so-header__list) {
+			grid-row: 1;
+			grid-column: 1;
+			margin-inline-end: 0;
+		}
+		.so-header__phone:where(.so-header--centered .so-header__phone) {
+			grid-row: 1;
+			grid-column: 3;
+			justify-self: start;
+		}
+		:where(.so-header--centered) :global(.so-header__cta) {
+			grid-row: 1;
+			grid-column: 3;
+			justify-self: end;
+		}
+		.so-header__search:where(.so-header--centered .so-header__search) {
+			grid-row: 1;
+			grid-column: 3;
+			justify-self: start;
+		}
+		/* The action as a block of the theme's strong colour that closes the bar, from its top to its foot and out to the
+		   window's edge. */
+		:where(.so-header--block) :global(.so-header__cta) {
+			align-self: stretch;
+			min-height: 0;
+			margin-inline-end: calc(-1 * max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2));
+			padding-inline: var(--so-space-xl) max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2));
+			border: 0;
+			border-radius: 0;
+			background: var(--so-color-field, var(--so-color-inverse));
+			color: var(--so-color-on-field, var(--so-color-on-inverse));
+		}
+		@media (hover: hover) {
+			:where(.so-header--block) :global(.so-header__cta:where(:hover)) {
+				text-decoration: underline;
+				text-underline-offset: 0.28em;
+			}
+		}
+		:where(.so-header--block) :global(.so-header__cta:where(:focus-visible)) {
+			outline: 2px solid currentColor;
+			outline-offset: -6px;
 		}
 	}
 </style>
