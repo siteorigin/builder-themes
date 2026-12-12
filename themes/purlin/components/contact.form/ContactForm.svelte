@@ -704,7 +704,11 @@
 		color: var(--so-form-ink);
 		font: inherit;
 	}
+	/* Sent to the first field to put right, the page stops with the field's label in view under the header. */
+	.so-form__control, .so-form__toggle { scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem); }
 	.so-form__control::placeholder { color: var(--so-form-muted); opacity: 1; }
+	/* Filled in by the browser, a field keeps its own fill and ink. */
+	.so-form__control:where(:autofill) { -webkit-text-fill-color: var(--so-form-ink); caret-color: var(--so-form-ink); box-shadow: inset 0 0 0 100vmax var(--so-form-field); }
 	.so-form__control:where(textarea) { min-height: calc(5lh + 2 * var(--so-space-xs) + 3px); resize: vertical; }
 	/* A dropdown: the browser's own arrow is swapped for a square-cornered chevron at the end edge. */
 	.so-form__control:where(select) {

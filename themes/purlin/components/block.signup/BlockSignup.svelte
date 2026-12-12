@@ -553,6 +553,7 @@
 		--so-form-edge-hover: color-mix(in srgb, var(--so-color-text) 80%, transparent);
 		--so-form-raised: color-mix(in srgb, var(--so-color-text) 7%, var(--so-color-surface));
 		--so-form-tick: var(--so-color-brand);
+		--so-form-on-tick: var(--so-color-on-brand);
 		--so-form-error: var(--so-color-error);
 		container: so-form / inline-size;
 		width: 100%;
@@ -570,6 +571,7 @@
 		--so-form-edge-hover: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
 		--so-form-raised: color-mix(in srgb, var(--so-color-on-inverse) 14%, var(--so-color-inverse));
 		--so-form-tick: var(--so-color-on-inverse);
+		--so-form-on-tick: var(--so-color-inverse);
 		--so-form-error: var(--so-color-error-on-inverse);
 		color-scheme: dark;
 	}
@@ -626,7 +628,16 @@
 		color: var(--so-form-ink);
 		font: inherit;
 	}
+	/* Sent to the first field to put right, the page stops with the field's label in view under the header. */
+	.so-form__control, .so-form__toggle { scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem); }
 	.so-form__control::placeholder { color: var(--so-form-muted); opacity: 0.85; }
+	/* Filled in by the browser, a field keeps its own fill and ink. */
+	.so-form__control:where(:autofill) { -webkit-text-fill-color: var(--so-form-ink); caret-color: var(--so-form-ink); box-shadow: inset 0 0 0 100vmax var(--so-form-field); }
+	/* The browser draws its calendar and clock in black, which a dark field hides: the same signs in the field's own ink. */
+	.so-form__control:where([type='date'], [type='time'])::-webkit-calendar-picker-indicator { background: var(--so-form-ink); mask: var(--picker-sign) center / 1.25rem no-repeat; opacity: 1; }
+	.so-form__control:where([type='date']) { --picker-sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Cpath d='M4 5h16v16H4zM4 10h16M8 2v5M16 2v5'/%3E%3C/svg%3E"); }
+	.so-form__control:where([type='time']) { --picker-sign: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v5l3 2'/%3E%3C/svg%3E"); }
+	@media (forced-colors: active) { .so-form__control:where([type='date'], [type='time'])::-webkit-calendar-picker-indicator { background: CanvasText; } }
 	.so-form__control:where(textarea) { min-height: calc(5lh + 2 * var(--so-space-xs) + 2px); resize: vertical; }
 	.so-form__control:where(:focus-visible) { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; }
 	.so-form__control:where([readonly], :disabled) { background-color: var(--so-form-raised); }
@@ -656,7 +667,18 @@
 	/* A question with choices: a group of rows, each at least 44px tall, the whole row the target. */
 	.so-form__choices { flex-basis: 100%; min-inline-size: 0; margin: 0; padding: 0; border: 0; }
 	.so-form__option { position: relative; display: flex; align-items: center; gap: var(--so-space-sm); min-height: 44px; cursor: pointer; }
-	.so-form__toggle { flex: none; width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--so-form-tick); cursor: inherit; }
+	/* The boxes are drawn in the form's own colours, so none is a white hole in a dark panel. */
+	.so-form__toggle { display: grid; flex: none; width: 1.25rem; height: 1.25rem; margin: 0; appearance: none; border: 1.5px solid var(--so-form-edge); border-radius: var(--so-radius-sm); background: var(--so-form-field); cursor: inherit; }
+	.so-form__toggle:where([type='radio']) { border-radius: var(--so-radius-pill); }
+	.so-form__toggle:where(:checked) { border-color: var(--so-form-tick); background: var(--so-form-tick); }
+	.so-form__toggle:where([type='radio']:checked) { box-shadow: inset 0 0 0 0.25rem var(--so-form-field); }
+	.so-form__toggle:where([type='checkbox']:checked)::before { content: ''; background: var(--so-form-on-tick); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='2.5'%3E%3Cpath d='M3 8.5l3.5 3.5L13 4.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+	.so-form__toggle:where([aria-invalid='true'], .so-form__choices[aria-invalid='true'] *) { border-color: var(--so-form-error); }
+	.so-form__toggle:where(:focus-visible) { outline: 2px solid var(--so-surface-ink, var(--so-color-focus)); outline-offset: 2px; }
+	@media (forced-colors: active) {
+		.so-form__toggle { appearance: auto; }
+		.so-form__toggle:where([type='checkbox']:checked)::before { content: none; }
+	}
 	.so-form__option-text { min-width: 0; }
 	.so-form__field:where(:has(> .so-form__control:where(textarea))) { flex-basis: 100%; }
 
