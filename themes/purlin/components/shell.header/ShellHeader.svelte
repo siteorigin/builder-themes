@@ -841,16 +841,14 @@
 	   bar that has to take two rows of links gets room above and below them. */
 	@media (min-width: 1024px) {
 		.so-header__inner { padding-block: var(--so-space-2xs); }
-		/* A long business name gives up its spare width first, on to a second line, before the links wrap. */
-		.so-header__brand { flex-shrink: 3; min-width: min-content; }
+		/* A long business name gives up its spare width first, on to a second line, before the links wrap. The ratio is
+		   this steep because a link wraps as soon as the list loses a fraction of a pixel. */
+		.so-header__brand { flex-shrink: 100000; min-width: min-content; }
 		.so-header__name { text-wrap: balance; overflow-wrap: normal; }
 		.so-header__nav { flex-wrap: nowrap; }
 		.so-header__list { flex: 0 1 auto; justify-content: flex-end; min-width: 0; }
 		:global(.so-header__cta) { flex: none; }
 	}
-
-	/* With room for two lines of the name, the links never wrap on its account. */
-	@media (min-width: 1200px) { .so-header__brand { flex-shrink: 100000; } }
 
 	/* Below 1024 px the links fold into an opaque panel hanging from the bar. */
 	@media (max-width: 1023.98px) {
@@ -1004,11 +1002,14 @@
 		:where(.so-header--plate) :global(.so-header__call:where([href^='tel:'])) { border: 1.5px solid currentColor; border-radius: var(--so-radius-md); }
 		:where(.so-header--bar, .so-header--plate) :global(:where(.so-header__call[href^='tel:']) .so-header__call-text) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 	}
-	/* In those two a long name takes its second line before the links would. The ratio is this steep because a link
-	   wraps as soon as the list loses a fraction of a pixel. */
-	@media (min-width: 1024px) and (max-width: 1439.98px) {
-		:where(.so-header--bar, .so-header--plate) .so-header__brand { flex-shrink: 100000; }
+	/* With its number on a row of its own, the name shares the bar with the links alone: both close up a little, so a
+	   long name stops at two lines. */
+	@media (min-width: 1024px) and (max-width: 1199.98px) {
+		:where(.so-header--below) .so-header__name { font-size: calc(var(--so-text-h3-size) * 1.1); }
+		:where(.so-header--below .so-header__list > .so-header__item) > :global(.so-header__link) { padding-inline: var(--so-space-xs); }
+		:where(.so-header--below .so-header__list > .so-header__item) > :global(.so-header__link)::after { inset-inline: var(--so-space-xs); }
 	}
+	/* A little wider, the bar's whole number fits at a smaller size. */
 	@media (min-width: 1280px) and (max-width: 1439.98px) {
 		:where(.so-header--bar) :global(.so-header__call) { padding-inline: var(--so-space-md); font-size: calc(var(--so-text-h3-size) * 0.85); }
 	}
