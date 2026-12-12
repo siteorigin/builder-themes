@@ -91,6 +91,12 @@
 					"default": "Say what happens at this step and what the reader gets from it.",
 					"multiline": true,
 					"sampleDefault": true
+				},
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "",
+					"description": "Shown on the rail instead of the step’s number and icon, such as a day or a date."
 				}
 			},
 			"default": [
@@ -252,8 +258,35 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
-			]
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--steps-heading-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "The heading rail’s share of twelve beside the list in Heading beside steps, from desktop up.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide steps"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -261,7 +294,33 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"titleShare": {
+					"css": "--steps-title-split",
+					"kind": "number",
+					"label": "Title width",
+					"description": "How many of twelve shares the title takes beside the lead in the default layout, from desktop up.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide lead"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide title"
+						}
+					]
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -305,7 +364,8 @@
 			"label": "Step description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "steps"
 		},
@@ -326,6 +386,35 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Title column",
+			"styleControls": []
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Lead column",
+			"styleControls": []
+		},
+		"headingRail": {
+			"nodeId": "headingRail",
+			"label": "Heading rail",
+			"styleControls": []
+		},
+		"stepColumn": {
+			"nodeId": "stepColumn",
+			"label": "Steps column",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"stepList": {
+			"nodeId": "stepList",
+			"label": "Steps list",
+			"styleControls": [
+				"rowGap"
 			]
 		}
 	},
@@ -359,5 +448,31 @@
 				}
 			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and lead",
+			"part": "intro",
+			"variable": "titleShare",
+			"between": [
+				"titleColumn",
+				"leadColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Heading and steps",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"headingRail",
+				"stepColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	]
 }

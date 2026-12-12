@@ -271,5 +271,233 @@
 				}
 			]
 		}
+	},
+	"stage": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "stage"
+		}
+	},
+	"titleShare-min": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it above the tour",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability wrap as they should.",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A step title long enough to wrap onto a second and a third line in the selector list",
+					"description": "A longer description that runs to four or five sentences, to show how an open step holds more words than the defaults give, and that the stage beside it keeps its size whichever step is open.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Plan the week",
+					"description": "Drag tasks into the week and see what each person already has on.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Ask for a review",
+					"description": "Request a review from a teammate. Their comments stay on the task.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Close it out",
+					"description": "Approve the task and it moves to done in every view of the plan.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:titleShare": 5
+				}
+			}
+		}
+	},
+	"titleShare-max": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it above the tour",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability wrap as they should.",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A step title long enough to wrap onto a second and a third line in the selector list",
+					"description": "A longer description that runs to four or five sentences, to show how an open step holds more words than the defaults give, and that the stage beside it keeps its size whichever step is open.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Plan the week",
+					"description": "Drag tasks into the week and see what each person already has on.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Ask for a review",
+					"description": "Request a review from a teammate. Their comments stay on the task.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Close it out",
+					"description": "Approve the task and it moves to done in every view of the plan.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:titleShare": 8
+				}
+			}
+		}
+	},
+	"handles-set": {
+		"props": {
+			"headingLevel": "h1",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A step title long enough to wrap onto a second and a third line in the selector list",
+					"description": "A longer description that runs to four or five sentences, to show how an open step holds more words than the defaults give, and that the stage beside it keeps its size whichever step is open.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "An open task with an owner and a checklist"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Plan the week",
+					"description": "Drag tasks into the week and see what each person already has on.",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "Taskline’s board for the week"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Ask for a review",
+					"description": "Request a review from a teammate. Their comments stay on the task.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A design in the review queue"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Close it out",
+					"description": "Approve the task and it moves to done in every view of the plan.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "The weekly summary of tasks"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "stage"
+		},
+		"overrides": {
+			"stageRail": {
+				"base": {
+					"rowGap": "2rem"
+				}
+			},
+			"stepText": {
+				"base": {
+					"maxWidth": "17em",
+					"paddingBlockEnd": "1.5rem"
+				}
+			},
+			"pictureFrame": {
+				"base": {
+					"paddingBlock": "1.25rem",
+					"paddingInline": "1.5rem"
+				}
+			}
+		}
+	},
+	"stage-wide-steps": {
+		"props": {
+			"headingLevel": "h1",
+			"steps": [
+				{
+					"id": "item-1",
+					"title": "A step title long enough to wrap onto a second and a third line in the selector list",
+					"description": "A longer description that runs to four or five sentences, to show how an open step holds more words than the defaults give, and that the stage beside it keeps its size whichever step is open.",
+					"image": {
+						"assetId": "@media:taskline-task",
+						"alt": "An open task with an owner and a checklist"
+					}
+				},
+				{
+					"id": "item-2",
+					"title": "Plan the week",
+					"description": "Drag tasks into the week and see what each person already has on.",
+					"image": {
+						"assetId": "@media:taskline-hero",
+						"alt": "Taskline’s board for the week"
+					}
+				},
+				{
+					"id": "item-3",
+					"title": "Ask for a review",
+					"description": "Request a review from a teammate. Their comments stay on the task.",
+					"image": {
+						"assetId": "@media:taskline-review",
+						"alt": "A design in the review queue"
+					}
+				},
+				{
+					"id": "item-4",
+					"title": "Close it out",
+					"description": "Approve the task and it moves to done in every view of the plan.",
+					"image": {
+						"assetId": "@media:taskline-weekly",
+						"alt": "The weekly summary of tasks"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "stage"
+		},
+		"overrides": {
+			"layout": {
+				"base": {
+					"var:stepsShare": 8
+				}
+			}
+		}
 	}
 }

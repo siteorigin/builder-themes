@@ -46,9 +46,9 @@
 			<div class={['features__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="features__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['features__heading', so_o?.heading]}>{heading}</svelte:element>
+					<div class={['features__title-column', so_o?.titleColumn]}><svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['features__heading', so_o?.heading]}>{heading}</svelte:element></div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['features__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(lead)}<div class={['features__lead-column', so_o?.leadColumn]}><p data-so-text={so_text?.('lead')} class={['features__lead', so_o?.lead]}>{lead}</p></div>{/if}
 			</div>
 		{/if}
 		{#if has(items)}
@@ -58,7 +58,7 @@
 						{#if has(item.image)}
 							<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 						{:else}
-							<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
+							<span class="features__mark"><SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} /></span>
 						{/if}
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['features__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
 						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['features__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
@@ -119,7 +119,9 @@
 	}
 
 	/* The introduction: eyebrow over a heading, the lead beside the heading's last line from desktop up. */
+	.features__title-column, .features__lead-column { display: contents; }
 	.features__intro {
+		--features-title-split: 7;
 		display: grid;
 		row-gap: var(--so-space-xs);
 		min-width: 0;
@@ -153,18 +155,22 @@
 	}
 	@media (min-width: 1024px) {
 		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__intro {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--features-title-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 		}
 		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__eyebrow {
 			grid-column: 1 / -1;
 		}
-		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__lead {
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__lead-column {
+			display: flow-root;
 			grid-column: 2;
 			align-self: end;
+		}
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__lead {
 			margin-block-start: 0;
 		}
-		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__heading {
+		:where(.features--layout-default, .features--layout-two-columns, .features--layout-four-columns) .features__title-column {
+			display: flow-root;
 			grid-column: 1;
 		}
 	}
@@ -203,9 +209,13 @@
 		font-variant-numeric: tabular-nums;
 		letter-spacing: var(--so-text-eyebrow-tracking);
 	}
-	:where(.features__card) :global(.features__icon) {
+	.features__mark {
 		grid-column: 2;
 		grid-row: 1;
+		display: flex;
+		align-items: center;
+	}
+	:where(.features__mark) :global(.features__icon) {
 		width: 1.375rem;
 		height: 1.375rem;
 		color: var(--features-mark);

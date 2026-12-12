@@ -55,9 +55,9 @@
 			<div class={['bento__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="bento__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['bento__heading', so_o?.heading]}>{heading}</svelte:element>
+					<div class={['bento__title-column', so_o?.titleColumn]}><svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['bento__heading', so_o?.heading]}>{heading}</svelte:element></div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['bento__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(lead)}<div class={['bento__lead-column', so_o?.leadColumn]}><p data-so-text={so_text?.('lead')} class={['bento__lead', so_o?.lead]}>{lead}</p></div>{/if}
 			</div>
 		{/if}
 		<ul class={['bento__grid', so_o?.grid]}>
@@ -73,11 +73,13 @@
 				{/if}
 				<!-- No picture: a published panel closes after its copy; the empty frame stays in Edit, to be filled. -->
 				{#if has(featured?.image) || so_editing}
-					<SoImage image={featured?.image} eager={so_eager} sizes="100vw" class={['bento__featured-image', so_o?.featuredImage]} />
+					<div class={['bento__featured-media', so_o?.featuredMedia]}>
+						<SoImage image={featured?.image} eager={so_eager} sizes="100vw" class={['bento__featured-image', so_o?.featuredImage, variant_layout === 'panels' && so_o?.panelPicture]} />
+					</div>
 				{/if}
 			</li>
 			{#each items as item (item.id)}
-				<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
+				<li class={['bento__card', !has(item.image) && 'bento__card--bare', so_o?.card, so_oi?.[item.id]?.card]}>
 					<div class={['bento__body', so_o?.cardBody, so_oi?.[item.id]?.cardBody]}>
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
 						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="bento__text">{@render prose(item.description)}</p>{/if}
@@ -137,7 +139,9 @@
 	}
 
 	/* The introduction: eyebrow over a heading, the lead beside the heading's last line from desktop up. */
+	.bento__title-column, .bento__lead-column { display: contents; }
 	.bento__intro {
+		--bento-title-split: 7;
 		display: grid;
 		row-gap: var(--so-space-xs);
 		min-width: 0;
@@ -171,23 +175,28 @@
 	}
 	@media (min-width: 1024px) {
 		.bento__intro {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--bento-title-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 		}
 		.bento__eyebrow {
 			grid-column: 1 / -1;
 		}
-		.bento__heading {
+		.bento__title-column {
+			display: flow-root;
 			grid-column: 1;
 		}
-		.bento__lead {
+		.bento__lead-column {
+			display: flow-root;
 			grid-column: 2;
 			align-self: end;
+		}
+		.bento__lead {
 			margin-block-start: 0;
 		}
 	}
 
 	.bento__grid {
+		--bento-featured-share: 7;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-xl);
@@ -201,6 +210,7 @@
 
 	/* The featured panel: a quiet stage the frame sits in. */
 	.bento__featured {
+		--bento-featured-split: 6;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
@@ -222,6 +232,7 @@
 	:where(.bento--tone-inverse) .bento__featured {
 		background: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
 	}
+	.bento__featured-media { display: contents; }
 	.bento__body {
 		display: grid;
 		justify-items: start;
@@ -389,21 +400,156 @@
 			align-items: start;
 		}
 		.bento__featured {
-			grid-column: 1 / span 7;
+			grid-column: 1 / span var(--bento-featured-share);
 			grid-row: 1 / span 8;
 			align-self: stretch;
 		}
 		.bento__card {
-			grid-column: 8 / -1;
+			grid-column: calc(var(--bento-featured-share) + 1) / -1;
 		}
 		:where(.bento--layout-featured-end) .bento__featured {
-			grid-column: 6 / -1;
+			grid-column: calc(var(--bento-columns) - var(--bento-featured-share) + 1) / -1;
 		}
 		.bento__featured:where(.bento__featured--bare) {
 			align-self: start;
 		}
 		:where(.bento--layout-featured-end) .bento__card {
-			grid-column: 1 / span 5;
+			grid-column: 1 / span calc(var(--bento-columns) - var(--bento-featured-share));
+		}
+	}
+	/* From four cards, two stand beside the panel and the rest run in rows under both, so the panel is never stretched
+	   past its picture. */
+	@media (min-width: 1024px) {
+		.bento__featured:where(.bento__grid:has(> :nth-child(5)) > *) {
+			grid-row: 1 / span 2;
+		}
+		.bento__card:where(.bento__grid:has(> :nth-child(5)) > :nth-child(n + 4)) {
+			grid-column: span 6;
+			margin-block-start: var(--so-space-xl);
+		}
+		.bento__card:where(.bento__grid:has(> :nth-child(6):last-child) > :nth-child(n + 4)) {
+			grid-column: span 4;
+		}
+	}
+
+	/* Opening a page, the heading is the page's title, at the size every other page's title takes. */
+	.bento__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	/* Panels: the featured item on the stage colour across the row, its words beside a tall screen; the others two to a
+	   row on the soft stage, each screen rising from the panel's foot. Made for phone screens, which show at a phone's
+	   size and are cut by the panel rather than shrunk. */
+	.bento__grid:where(.bento--layout-panels *) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-md);
+	}
+	.bento__featured:where(.bento--layout-panels *),
+	.bento__card:where(.bento--layout-panels *) {
+		display: grid;
+		grid-column: auto;
+		grid-row: auto;
+		align-content: space-between;
+		gap: var(--so-space-xl);
+		margin: 0;
+		padding: var(--so-space-xl) var(--so-space-lg) 0;
+		overflow: clip;
+		border: 0;
+		border-radius: var(--so-radius-lg);
+	}
+	.bento__featured:where(.bento--layout-panels *) {
+		--bento-muted: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 82% 70%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+	}
+	.bento__card:where(.bento--layout-panels *) {
+		--bento-muted: color-mix(in srgb, var(--so-color-text) 78%, var(--so-color-stage-soft, var(--so-color-surface-alt)));
+		background: var(--so-color-stage-soft, var(--so-color-surface-alt));
+		color: var(--so-color-text);
+	}
+	.bento__body:where(.bento--layout-panels *) {
+		padding-inline: 0;
+	}
+	.bento__body:where(.bento--layout-panels *)::before {
+		display: none;
+	}
+	.bento__title:where(.bento--layout-panels *) {
+		font-family: var(--so-text-h2-family);
+		font-size: max(var(--so-text-h3-size) * 1.2, var(--so-text-h2-size) * 0.7);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.bento__title:where(.bento--layout-panels .bento__featured *) {
+		font-size: var(--so-text-h2-size);
+	}
+	:where(.bento--layout-panels) :global(:is(.bento__featured-image, .bento__card-image)) {
+		justify-self: center;
+		align-self: end;
+		width: min(17rem, 100%);
+		max-width: none;
+		max-height: none;
+		aspect-ratio: 4 / 5;
+		margin: 0;
+		border: 1px solid var(--so-color-frame-edge, var(--so-color-border));
+		border-block-end: 0;
+		border-radius: var(--so-radius-lg) var(--so-radius-lg) 0 0;
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
+		object-fit: cover;
+		object-position: top center;
+	}
+	@media (min-width: 768px) {
+		.bento__grid:where(.bento--layout-panels *) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: var(--so-grid-gutter);
+		}
+		.bento__featured:where(.bento--layout-panels *) {
+			grid-column: 1 / -1;
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-xl)) * var(--bento-featured-split) / 12)) minmax(0, 1fr);
+			align-items: center;
+			padding: var(--so-space-2xl) var(--so-space-2xl) 0;
+		}
+		.bento__body:where(.bento--layout-panels .bento__featured *) {
+			padding-block-end: var(--so-space-2xl);
+		}
+		.bento__featured-media:where(.bento--layout-panels *) {
+			display: grid;
+			min-width: 0;
+			align-self: end;
+		}
+		:where(.bento--layout-panels) :global(.bento__featured-image) {
+			width: min(22rem, 100%);
+		}
+		.bento__card:where(.bento--layout-panels *) {
+			padding: var(--so-space-xl) var(--so-space-xl) 0;
+		}
+	}
+
+	/* Panels without a picture close after their words, with the room above them repeated below. */
+	.bento__card:where(.bento--layout-panels .bento__card--bare) {
+		padding-block-end: var(--so-space-xl);
+	}
+	@media (max-width: 767.98px) {
+		.bento__featured:where(.bento--layout-panels .bento__featured--bare) {
+			padding-block-end: var(--so-space-xl);
+		}
+	}
+	@media (min-width: 768px) {
+		.bento__body:where(.bento--layout-panels .bento__featured--bare *) {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

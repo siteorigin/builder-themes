@@ -546,5 +546,52 @@
 				}
 			]
 		}
+	},
+	"stage": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "stage"
+		}
+	},
+	"split": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "split"
+		}
+	},
+	"cards": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "cards"
+		}
+	},
+	"handles-set": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "cards"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"rowGap": "2rem",
+					"columnGap": "2.5rem"
+				}
+			},
+			"answer": {
+				"base": {
+					"paddingBlockEnd": "2rem"
+				}
+			}
+		}
 	}
 }

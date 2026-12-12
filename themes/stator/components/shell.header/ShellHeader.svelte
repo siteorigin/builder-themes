@@ -351,7 +351,7 @@
 
 <header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
-		<p class="so-header__notice">
+		<p class={['so-header__notice', so_o?.notice]}>
 			<span data-so-text={so_text?.('notice')}>{noticeText}</span>
 			{#if noticeLinked}
 				<SoLink data-so-text={so_text?.('noticeLabel')} link={noticeLink} data-siteorigin-event={noticeLink.event} onclick={chose} class="so-header__notice-link">{noticeLabel}</SoLink>
@@ -366,7 +366,7 @@
 			aria-label={nameShown || logoAlt ? undefined : name || text().home}
 			lang={nameShown || logoAlt || name ? undefined : textLang('home')}
 		>
-			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class="so-header__logo" />
+			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class={['so-header__logo', so_o?.logo]} />
 			{:else if nameShown}<span class="so-header__mark" aria-hidden="true">{Array.from(name)[0]}</span>{/if}
 			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>{/if}
 		</a>
@@ -379,7 +379,7 @@
 			<nav id="so-site-nav" class="so-header__nav" aria-labelledby={navNameId} bind:this={nav}>
 				<span id={navNameId} hidden lang={textLang('mainNav')}>{text().mainNav}</span>
 				{#if groups.length}
-					<ul class="so-header__list">
+					<ul class={['so-header__list', so_o?.navList]}>
 						{#each groups as { item, children } (item.id)}
 							{#if children.length}
 								<!-- A link with others under it keeps going to its own page; the button beside it shows and hides them. -->
@@ -481,6 +481,17 @@
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 	}
+	/* Stage: the bar continues the field of colour the opening stands on, with no line between them. */
+	:where(.so-header--surface-stage) {
+		--header-ground: var(--so-color-stage, var(--so-color-brand));
+		--header-ink: var(--so-color-on-stage, var(--so-color-on-brand));
+		--header-line: transparent;
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
 	.so-header {
 		position: relative;
 		z-index: 40;
@@ -557,11 +568,11 @@
 		text-transform: uppercase;
 	}
 	.so-header__mark {
-		background: var(--header-ink);
-		color: var(--header-ground);
+		background: var(--so-surface-ink, var(--so-color-brand));
+		color: var(--so-surface-ink-text, var(--so-color-on-brand));
 	}
 	.so-header__name {
-		font-family: var(--so-text-h3-family);
+		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h3-size);
 		line-height: var(--so-text-h3-line-height);
 		font-weight: var(--so-text-h3-weight);
@@ -770,14 +781,14 @@
 		cursor: pointer;
 		user-select: none;
 	}
-	:where(.so-header--surface-inverse) .so-header__toggle {
+	:where(.so-header--surface-inverse, .so-header--surface-stage) .so-header__toggle {
 		background: none;
 		color: inherit;
 	}
 	:where(.so-header__menu[open]) > .so-header__toggle {
 		background: color-mix(in srgb, currentColor 8%, transparent);
 	}
-	:where(.so-header--surface-inverse .so-header__menu[open]) > .so-header__toggle {
+	:where(:is(.so-header--surface-inverse, .so-header--surface-stage) .so-header__menu[open]) > .so-header__toggle {
 		background: color-mix(in srgb, currentColor 10%, transparent);
 	}
 	.so-header__bars {
@@ -844,6 +855,7 @@
 		:where(.so-header__menu[open]) ~ .so-header__nav {
 			display: block;
 		}
+		.so-header__list { display: flex; flex-direction: column; }
 		.so-header__item,
 		.so-header__sub :where(.so-header__item) {
 			display: block;
@@ -907,7 +919,7 @@
 			background: var(--so-color-surface);
 			color: var(--so-color-text);
 		}
-		:where(.so-header--surface-inverse) .so-header__search {
+		:where(.so-header--surface-inverse, .so-header--surface-stage) .so-header__search {
 			background: none;
 			color: inherit;
 		}

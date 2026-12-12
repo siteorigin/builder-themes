@@ -751,5 +751,182 @@
 		"variants": {
 			"layout": "grid"
 		}
+	},
+	"handles-set": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Browsers",
+					"value": "Current Chrome, Edge, Firefox and Safari",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Desktop app",
+					"value": "macOS 13 or later, Windows 11, Linux (AppImage)",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Mobile",
+					"value": "iOS 17 or later, Android 13 or later",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Sign-in",
+					"value": "Email and password, or single sign-on",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Network",
+					"value": "HTTPS on port 443; no inbound ports",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Data export",
+					"value": "CSV and JSON, from Settings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/docs/export"
+					}
+				},
+				{
+					"id": "item-7",
+					"label": "Storage",
+					"value": "Attachments up to 100 MB each",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"label": "Support",
+					"value": "Email, weekdays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/support"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "grid"
+		},
+		"overrides": {
+			"factsList": {
+				"base": {
+					"columnGap": "2rem",
+					"var:labelShare": 6
+				}
+			}
+		}
+	},
+	"wide-labels": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Browsers",
+					"value": "Current Chrome, Edge, Firefox and Safari",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Desktop app",
+					"value": "macOS 13 or later, Windows 11, Linux (AppImage)",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Mobile",
+					"value": "iOS 17 or later, Android 13 or later",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Sign-in",
+					"value": "Email and password, or single sign-on",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Network",
+					"value": "HTTPS on port 443; no inbound ports",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"label": "Data export",
+					"value": "CSV and JSON, from Settings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/docs/export"
+					}
+				},
+				{
+					"id": "item-7",
+					"label": "Storage",
+					"value": "Attachments up to 100 MB each",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-8",
+					"label": "Support",
+					"value": "Email, weekdays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/support"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "default"
+		},
+		"overrides": {
+			"factsList": {
+				"base": {
+					"var:labelShare": 6
+				}
+			}
+		}
 	}
 }

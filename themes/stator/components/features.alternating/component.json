@@ -101,12 +101,21 @@
 						"alt": ""
 					}
 				},
+				"imagePhone": {
+					"type": "image",
+					"label": "Picture for phones",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Optional. A picture drawn for a narrow screen, shown whole in place of the picture above on phones. Not used with the Phone screen shape."
+				},
 				"code": {
 					"type": "string",
 					"label": "Code",
 					"default": "",
 					"multiline": true,
-					"description": "Optional. A command and what it prints, or a short code sample, shown as real, selectable text on a terminal panel in place of the picture. Spaces are kept, so columns line up; a line longer than about 40 characters scrolls inside the panel on a phone."
+					"description": "Optional. A command and what it prints, or a short code sample, shown as real, selectable text on a terminal panel in place of the picture. Spaces are kept, so columns line up; a line longer than about 40 characters scrolls inside the panel on a phone. In the first row it stands on the product stage, larger."
 				},
 				"side": {
 					"type": "enum",
@@ -365,7 +374,33 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"titleShare": {
+					"css": "--alternating-title-split",
+					"kind": "number",
+					"label": "Title width",
+					"description": "How many twelfths of the available width the heading takes beside the lead.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide lead"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide title"
+						}
+					]
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -400,7 +435,7 @@
 					"min": 4,
 					"max": 8,
 					"step": 1,
-					"default": 5,
+					"default": 4,
 					"presets": [
 						{
 							"value": 4,
@@ -426,7 +461,8 @@
 			"nodeId": "row",
 			"label": "Row",
 			"styleControls": [
-				"rowGap"
+				"rowGap",
+				"paddingBlock"
 			],
 			"list": "items"
 		},
@@ -463,7 +499,8 @@
 			"label": "Row image",
 			"styleControls": [
 				"objectPosition",
-				"aspectRatio"
+				"aspectRatio",
+				"width"
 			],
 			"list": "items"
 		},
@@ -477,6 +514,34 @@
 				"shadow"
 			],
 			"list": "items"
+		},
+		"rowStage": {
+			"nodeId": "rowStage",
+			"label": "Picture stage",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "items"
+		},
+		"codePadding": {
+			"nodeId": "codePadding",
+			"label": "Code inset",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "items"
+		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Heading column",
+			"styleControls": []
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Lead column",
+			"styleControls": []
 		}
 	},
 	"variantAxes": {
@@ -515,5 +580,19 @@
 				}
 			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and lead",
+			"part": "intro",
+			"variable": "titleShare",
+			"between": [
+				"titleColumn",
+				"leadColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	]
 }

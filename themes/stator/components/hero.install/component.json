@@ -2,7 +2,7 @@
 	"componentId": "hero.install",
 	"contractVersion": 1,
 	"name": "Install hero",
-	"description": "An opening for a developer tool: a heading and supporting copy, then the install command in one mono bar with a Copy button, and up to two actions. Several commands (a package manager or an operating system each) become tabs over the one bar. Beside the copy (below it when centred) an interface frame shows what the tool prints as real, selectable terminal text, or else a picture of the product. The command is always real, selectable text; the Copy button shows only where the browser can copy.",
+	"description": "An opening for a developer tool: a heading and supporting copy, then the install command in one mono bar with a Copy button, and up to two actions. Several commands (a package manager or an operating system each) become tabs over the one bar. Beside the copy (below it when centred) an interface frame shows what the tool prints as real, selectable terminal text, or else a picture of the product. The command is always real, selectable text; the Copy button shows only where the browser can copy. The open prompt layout leads with a full-width install command.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -187,7 +187,7 @@
 			"default": "",
 			"group": "Picture",
 			"multiline": true,
-			"description": "Optional. What a command prints, shown in the frame as real, selectable text on a terminal ground, in place of the picture: write the command on the first line after a $, then its output. Spaces are kept, so columns line up; a line longer than about 40 characters scrolls inside the frame on a phone."
+			"description": "Optional. What a command prints, shown in the frame as real, selectable text on a terminal ground, in place of the picture: write the command on the first line after a $, then its output. Spaces are kept, so columns line up; a line longer than about 40 characters scrolls inside the frame on a phone. On the full-width stage, a first line of output with a blank line after it is set large, as the result; on a phone, output in three or more columns then shows its first and last."
 		},
 		"image": {
 			"type": "image",
@@ -440,6 +440,30 @@
 							"label": "Wide copy"
 						}
 					]
+				},
+				"promptIndent": {
+					"css": "--install-prompt-indent",
+					"kind": "number",
+					"label": "Prompt indent",
+					"description": "How far the command stands in from its prompt sign in the prompt layout, as a percentage of the theme’s own. The introduction, the tabs and the note move with it.",
+					"min": 75,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Tight"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 120,
+							"label": "Open"
+						}
+					]
 				}
 			}
 		},
@@ -450,6 +474,47 @@
 				"gap",
 				"align"
 			]
+		},
+		"opening": {
+			"nodeId": "opening",
+			"label": "Opening row",
+			"styleControls": [],
+			"variables": {
+				"introShare": {
+					"css": "--install-intro-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many of twelve shares the introduction takes beside the install command in the full-width stage, from desktop up; the command takes the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide installer"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Standard"
+						}
+					]
+				}
+			}
+		},
+		"introColumn": {
+			"nodeId": "introColumn",
+			"label": "Introduction side",
+			"styleControls": []
+		},
+		"installColumn": {
+			"nodeId": "installColumn",
+			"label": "Install side",
+			"styleControls": []
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -552,7 +617,8 @@
 				"border",
 				"radius",
 				"paddingInline",
-				"minHeight"
+				"minHeight",
+				"paddingBlock"
 			]
 		},
 		"note": {
@@ -634,6 +700,14 @@
 				"color"
 			]
 		},
+		"screen": {
+			"nodeId": "screen",
+			"label": "Output area",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
 		"output": {
 			"nodeId": "output",
 			"label": "Terminal output",
@@ -655,7 +729,8 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},
@@ -671,6 +746,18 @@
 			],
 			"of": 12,
 			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Introduction and installer",
+			"part": "opening",
+			"variable": "introShare",
+			"between": [
+				"introColumn",
+				"installColumn"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	],
 	"variantAxes": {
@@ -699,7 +786,13 @@
 					"label": "Copy and picture side by side"
 				},
 				"centered": {
-					"label": "Centered, picture below"
+					"label": "Centred, picture below"
+				},
+				"stage": {
+					"label": "Copy above, output on the full-width stage"
+				},
+				"prompt": {
+					"label": "Open terminal prompt"
 				}
 			}
 		}

@@ -143,6 +143,15 @@
 						"assetId": null,
 						"alt": ""
 					}
+				},
+				"imagePhone": {
+					"type": "image",
+					"label": "Picture for phones",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Optional. A picture drawn for a narrow screen, shown whole in place of the image above on phones."
 				}
 			},
 			"default": [
@@ -168,6 +177,10 @@
 						"target": ""
 					},
 					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"imagePhone": {
 						"assetId": null,
 						"alt": ""
 					}
@@ -196,6 +209,10 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"imagePhone": {
+						"assetId": null,
+						"alt": ""
 					}
 				},
 				{
@@ -222,6 +239,10 @@
 					"image": {
 						"assetId": null,
 						"alt": ""
+					},
+					"imagePhone": {
+						"assetId": null,
+						"alt": ""
 					}
 				},
 				{
@@ -246,6 +267,10 @@
 						"target": ""
 					},
 					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"imagePhone": {
 						"assetId": null,
 						"alt": ""
 					}
@@ -417,7 +442,33 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"titleShare": {
+					"css": "--tabs-title-split",
+					"kind": "number",
+					"label": "Title width",
+					"description": "How many twelfths of the available width the heading takes beside the lead.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide lead"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide title"
+						}
+					]
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -448,7 +499,7 @@
 					"css": "--tabs-list-split",
 					"kind": "number",
 					"label": "Tab list width",
-					"description": "How many twelfths of the available width the tab list takes beside the panel.",
+					"description": "How many twelfths of the available width the tab list takes beside the panel. Only with the tabs beside the picture.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
@@ -474,7 +525,7 @@
 			"nodeId": "list",
 			"label": "Tab list",
 			"styleControls": [
-				"gap"
+				"rowGap"
 			]
 		},
 		"panels": {
@@ -491,7 +542,7 @@
 					"css": "--tabs-split",
 					"kind": "number",
 					"label": "Caption width",
-					"description": "How many of twelve columns of the panel the text under its picture takes, from tablet up.",
+					"description": "How many twelfths of the panel the caption takes when the tab list sits beside it, from desktop up.",
 					"min": 5,
 					"max": 12,
 					"step": 1,
@@ -508,6 +559,30 @@
 						{
 							"value": 12,
 							"label": "Full width"
+						}
+					]
+				},
+				"captionTitleShare": {
+					"css": "--tabs-caption-title-split",
+					"kind": "number",
+					"label": "Caption title width",
+					"description": "How many twelfths of the space after the figure number the title takes in wide captions, from tablet up.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide text"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
 						}
 					]
 				}
@@ -532,6 +607,41 @@
 				"aspectRatio",
 				"radius"
 			]
+		},
+		"tab": {
+			"nodeId": "tab",
+			"label": "Tab button",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			],
+			"list": "tabs"
+		},
+		"panel": {
+			"nodeId": "panel",
+			"label": "Tab panel",
+			"styleControls": [
+				"rowGap"
+			],
+			"list": "tabs"
+		},
+		"captionCopy": {
+			"nodeId": "captionCopy",
+			"label": "Caption text",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Heading column",
+			"styleControls": []
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Lead column",
+			"styleControls": []
 		}
 	},
 	"fullListingOnly": true,
@@ -547,6 +657,18 @@
 			],
 			"of": 12,
 			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Heading and lead",
+			"part": "intro",
+			"variable": "titleShare",
+			"between": [
+				"titleColumn",
+				"leadColumn"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	],
 	"variantAxes": {
@@ -563,6 +685,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"stage": {
+					"label": "Product stage"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Tabs beside the picture"
+				},
+				"wide": {
+					"label": "Tabs in a row over a wide picture"
 				}
 			}
 		}

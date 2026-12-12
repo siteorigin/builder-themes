@@ -61,15 +61,21 @@
 			<div class={['schedule__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="schedule__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['schedule__heading', so_o?.heading]}>{heading}</svelte:element>
+					<div class={['schedule__title-column', so_o?.titleColumn]}>
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['schedule__heading', so_o?.heading]}>{heading}</svelte:element>
+					</div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['schedule__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(lead)}
+					<div class={['schedule__lead-column', so_o?.leadColumn]}>
+						<p data-so-text={so_text?.('lead')} class={['schedule__lead', so_o?.lead]}>{lead}</p>
+					</div>
+				{/if}
 			</div>
 		{/if}
 		{#if has(days) || has(actionLabel)}
-			<div class="schedule__body">
+			<div class={['schedule__body', so_o?.days]}>
 				{#each days as day (day.id)}
-					<div class="schedule__day">
+					<div class={['schedule__day', so_o?.dayGroup]}>
 						{#if has(day.label)}
 							<svelte:element this={dayHeading} class={['schedule__day-heading', so_o?.day]}>{day.label}</svelte:element>
 						{/if}
@@ -79,7 +85,11 @@
 									<!-- A time reads in its own direction, so "10:30–11:15" never runs backwards in right-to-left text. -->
 									{#if has(words(item.time))}<p class={['schedule__time', so_o?.time]}><bdi data-so-text={so_text?.('items.time', item.id)}>{item.time}</bdi></p>{/if}
 									{#if has(words(item.title))}<p data-so-text={so_text?.('items.title', item.id)} class={['schedule__title', so_o?.title]}>{item.title}</p>{/if}
-									{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class="schedule__details">{item.details}</p>{/if}
+									{#if has(words(item.details))}
+										<div class="schedule__details-cell">
+											<p data-so-text={so_text?.('items.details', item.id)} class={['schedule__details', so_o?.details]}>{item.details}</p>
+										</div>
+									{/if}
 									{#if has(words(item.place))}<p data-so-text={so_text?.('items.place', item.id)} class="schedule__place">{item.place}</p>{/if}
 								</li>
 							{/each}
@@ -138,9 +148,14 @@
 
 	/* The introduction: eyebrow over a heading, the lead beside the heading's last line from desktop up. */
 	.schedule__intro {
+		--schedule-title-split: 7;
 		display: grid;
 		row-gap: var(--so-space-xs);
 		min-width: 0;
+	}
+	.schedule__title-column,
+	.schedule__lead-column {
+		display: contents;
 	}
 	.schedule__eyebrow {
 		color: var(--schedule-muted);
@@ -171,23 +186,31 @@
 	}
 	@media (min-width: 1024px) {
 		.schedule__intro {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--schedule-title-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 		}
 		.schedule__eyebrow {
 			grid-column: 1 / -1;
 		}
-		.schedule__heading {
+		.schedule__title-column,
+		.schedule__lead-column {
+			display: flow-root;
+			min-width: 0;
+		}
+		.schedule__title-column {
 			grid-column: 1;
 		}
-		.schedule__lead {
+		.schedule__lead-column {
 			grid-column: 2;
 			align-self: end;
+		}
+		.schedule__lead {
 			margin-block-start: 0;
 		}
 	}
 
 	.schedule__body {
+		--schedule-day-split: 3;
 		display: grid;
 		row-gap: var(--so-space-2xl);
 	}
@@ -255,7 +278,7 @@
 	/* Tablet and up: the day's name in a rail, the rows on three columns. */
 	@media (min-width: 768px) {
 		.schedule__day {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--schedule-day-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 		}
 		.schedule__item {
@@ -271,7 +294,7 @@
 			grid-column: 2;
 			grid-row: 1;
 		}
-		.schedule__details {
+		.schedule__details-cell {
 			grid-column: 2;
 			grid-row: 2;
 		}

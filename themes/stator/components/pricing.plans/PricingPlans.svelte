@@ -7,6 +7,10 @@
 	 * instead), then a snug stack on a phone, each plan opening with its name and amount on one row. One or two plans take two thirds
 	 * of the width on the section's start edge rather than stretching across it. An optional text link under the panel
 	 * leads on, for example to the full pricing page from a Home overview.
+	 *
+	 * As a statement, the plans are one written offer instead: a sheet where each plan is a sentence in the largest type
+	 * (its name marked, its price and period, then any condition under the highlighter), with who it is for, what it
+	 * includes and its action in the margin beside it.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -21,6 +25,7 @@
 		linkLabel = '',
 		link = null,
 		variant_tone = 'default',
+		variant_layout = 'panel',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -43,44 +48,72 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, so_o?.root, className]}
+	class={['pricing', 'so-section', `pricing--tone-${variant_tone}`, `pricing--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['pricing__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['pricing__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="pricing__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['pricing__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['pricing__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if has(plans)}
-			<ul class={['pricing__plans', `pricing__plans--count-${Math.min(plans.length, 6)}`, so_o?.grid]}>
-				{#each plans as plan (plan.id)}
-					{@const featured = plan.id === featuredId}
-					<li class={['pricing__plan', featured && 'pricing__plan--featured', !has(plan.features) && 'pricing__plan--lean', so_o?.plan, so_oi?.[plan.id]?.plan]}>
-						<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
-						{#if has(plan.badge)}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
-						{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="pricing__description">{@render prose(plan.description)}</p>{/if}
-						<p class="pricing__price-row">
-							{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
-							<span data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', !/\p{N}/u.test(plan.price ?? '') && 'pricing__price--word', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.price}</span>
-							{#if has(plan.period)}<span data-so-text={so_text?.('plans.period', plan.id)} class="pricing__period">{plan.period}</span>{/if}
-							{#if has(plan.priceNote)}<span data-so-text={so_text?.('plans.priceNote', plan.id)} class="pricing__price-note">{plan.priceNote}</span>{/if}
-						</p>
-						{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="pricing__features" />{/if}
-						{#if has(plan.actionLabel)}
-							<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['pricing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
+		<div class={['pricing__layout', variant_layout === 'panel' && hasIntro && plans?.length === 2 && 'pricing__layout--split', so_o?.planLayout]}>
+			{#if hasIntro}
+				<div class={['pricing__intro-column', so_o?.introColumn]}>
+					<div class={['pricing__intro', so_o?.intro]}>
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="pricing__eyebrow">{eyebrow}</p>{/if}
+						{#if has(heading)}
+							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['pricing__heading', so_o?.heading]}>{heading}</svelte:element>
 						{/if}
-					</li>
-				{/each}
-			</ul>
-		{/if}
-		{#if has(linkLabel)}
-			<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['pricing__link', so_o?.link]}>{linkLabel}</SoLink>
-		{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['pricing__lead', so_o?.lead]}>{lead}</p>{/if}
+					</div>
+				</div>
+			{/if}
+			{#if has(plans) || has(linkLabel)}
+				<div class={['pricing__plans-column', has(linkLabel) && 'pricing__plans-column--linked', so_o?.plansColumn]}>
+					{#if has(plans)}
+						<ul class={['pricing__plans', `pricing__plans--count-${Math.min(plans.length, 6)}`, so_o?.grid]}>
+							{#each plans as plan (plan.id)}
+								{@const featured = plan.id === featuredId}
+								<li class={['pricing__plan', featured && 'pricing__plan--featured', !has(plan.features) && 'pricing__plan--lean', so_o?.plan, so_oi?.[plan.id]?.plan]}>
+									{#if variant_layout === 'statement'}
+										<div class="pricing__statement">
+											<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
+											<p class="pricing__price-row">
+												{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
+												<span data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', !/\p{N}/u.test(plan.price ?? '') && 'pricing__price--word', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.price}</span>
+												{#if has(plan.period)}<span data-so-text={so_text?.('plans.period', plan.id)} class="pricing__period">{plan.period}</span>{/if}
+												{#if has(plan.priceNote)}<span class="pricing__condition"><span data-so-text={so_text?.('plans.priceNote', plan.id)} class="pricing__price-note">{plan.priceNote}</span></span>{/if}
+											</p>
+										</div>
+										<div class={['pricing__terms', so_o?.terms, so_oi?.[plan.id]?.terms]}>
+											{#if has(plan.badge)}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
+											{#if has(plan.description)}<div class="pricing__description-cell"><p data-so-text={so_text?.('plans.description', plan.id)} class={['pricing__description', so_o?.description, so_oi?.[plan.id]?.description]}>{@render prose(plan.description)}</p></div>{/if}
+											{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="pricing__features" />{/if}
+											{#if has(plan.actionLabel)}
+												<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['pricing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
+											{/if}
+										</div>
+									{:else}
+										<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="pricing__name">{plan.name}</svelte:element>
+										{#if has(plan.badge)}<p data-so-text={so_text?.('plans.badge', plan.id)} class="pricing__badge">{plan.badge}</p>{/if}
+										{#if has(plan.description)}<div class="pricing__description-cell"><p data-so-text={so_text?.('plans.description', plan.id)} class={['pricing__description', so_o?.description, so_oi?.[plan.id]?.description]}>{@render prose(plan.description)}</p></div>{/if}
+										<p class="pricing__price-row">
+											{#if has(plan.pricePrefix)}<span data-so-text={so_text?.('plans.pricePrefix', plan.id)} class="pricing__prefix">{plan.pricePrefix}</span>{/if}
+											<span data-so-text={so_text?.('plans.price', plan.id)} class={['pricing__price', !/\p{N}/u.test(plan.price ?? '') && 'pricing__price--word', so_o?.price, so_oi?.[plan.id]?.price]}>{plan.price}</span>
+											{#if has(plan.period)}<span data-so-text={so_text?.('plans.period', plan.id)} class="pricing__period">{plan.period}</span>{/if}
+											{#if has(plan.priceNote)}<span data-so-text={so_text?.('plans.priceNote', plan.id)} class="pricing__price-note">{plan.priceNote}</span>{/if}
+										</p>
+										{#if has(plan.features)}<SoRichText data-so-text={so_text?.('plans.features', plan.id)} value={plan.features} class="pricing__features" />{/if}
+										{#if has(plan.actionLabel)}
+											<SoLink data-so-text={so_text?.('plans.actionLabel', plan.id)} link={plan.actionLink} appearance={featured ? 'primary' : 'secondary'} class={['pricing__action', so_o?.action, so_oi?.[plan.id]?.action]}>{plan.actionLabel}</SoLink>
+										{/if}
+									{/if}
+								</li>
+							{/each}
+						</ul>
+					{/if}
+					{#if has(linkLabel)}
+						<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['pricing__link', so_o?.link]}>{linkLabel}</SoLink>
+					{/if}
+				</div>
+			{/if}
+		</div>
 	</div>
 </section>
 
@@ -88,17 +121,15 @@
 	/* The tone sets the ground and three colours the rest reads: muted text, the panel's own ground, its hairlines. */
 	:where(.pricing--tone-default) {
 		--pricing-muted: var(--so-color-muted);
-		--pricing-panel: color-mix(in srgb, var(--so-color-surface-alt) 62%, var(--so-color-background));
+		--pricing-panel: var(--so-color-surface);
 		--pricing-line: var(--so-color-border);
-		--pricing-lift: var(--so-color-surface);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	:where(.pricing--tone-muted) {
 		--pricing-muted: var(--so-color-muted);
-		--pricing-panel: color-mix(in srgb, var(--so-color-background) 70%, var(--so-color-surface-alt));
+		--pricing-panel: var(--so-color-surface);
 		--pricing-line: color-mix(in srgb, var(--so-color-border) 100%, var(--so-color-text) 8%);
-		--pricing-lift: var(--so-color-surface);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
@@ -106,7 +137,6 @@
 		--pricing-muted: color-mix(in srgb, var(--so-color-on-inverse) 70%, var(--so-color-inverse));
 		--pricing-panel: color-mix(in srgb, var(--so-color-on-inverse) 4%, var(--so-color-inverse));
 		--pricing-line: color-mix(in srgb, var(--so-color-on-inverse) 16%, var(--so-color-inverse));
-		--pricing-lift: color-mix(in srgb, var(--so-color-on-inverse) 10%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -170,6 +200,7 @@
 	 * features, action) and lays its parts on them, so those rows line up across plans. Four columns at most per row.
 	 */
 	.pricing__plans {
+		--pricing-statement-split: 8;
 		--pricing-cols: 1;
 		display: grid;
 		grid-template-columns: repeat(var(--pricing-cols), minmax(0, 1fr));
@@ -206,8 +237,8 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
+	.pricing__description-cell { display: flow-root; grid-row: 3; }
 	.pricing__description {
-		grid-row: 3;
 		max-width: 28em;
 		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-small-family);
@@ -279,7 +310,7 @@
 		margin-block-start: var(--so-space-lg);
 	}
 
-	/* The recommended plan: the surface colour and the one elevation, standing a little proud of the panel. */
+	/* The recommended plan is the product stage in small: its colour and its action. */
 	.pricing__plan--featured {
 		position: relative;
 		z-index: 1;
@@ -287,12 +318,15 @@
 		margin: -1px;
 		border-block-start-color: transparent;
 		border-radius: var(--so-radius-lg);
-		background: var(--pricing-lift);
-		/* A hairline as well as the shadow, so the lift still reads on a dark variation, where shadows do not. */
-		box-shadow: var(--so-shadow-md), inset 0 0 0 1px var(--pricing-line);
-	}
-	:where(.pricing--tone-inverse) .pricing__plan--featured {
-		box-shadow: inset 0 0 0 1px var(--pricing-line);
+		box-shadow: var(--so-shadow-sm);
+		--pricing-muted: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+		background-color: var(--so-color-stage, var(--so-color-brand));
 	}
 	/* The hairline after it would show at its rounded corners: the card's own edge stands in for it. */
 	.pricing__plan:where(.pricing__plan--featured + *) { border-block-start-color: transparent; }
@@ -307,11 +341,11 @@
 	@media (max-width: 767.98px) {
 		/* A long plan name wraps in its own column; the amount keeps up to just over half the row and never breaks. */
 		.pricing__plan { grid-template-columns: minmax(0, 1fr) fit-content(55%); column-gap: var(--so-space-lg); }
-		.pricing__badge, .pricing__description { grid-column: 1 / -1; }
+		.pricing__badge, .pricing__description-cell { grid-column: 1 / -1; }
 		.pricing__name { grid-column: 1; grid-row: 2; align-self: baseline; }
 		.pricing__price-row { grid-column: 2; grid-row: 2; align-self: baseline; justify-content: end; margin-block-start: 0; text-align: end; }
 		.pricing__period { flex-basis: 100%; }
-		.pricing__description { grid-row: 3; }
+		.pricing__description-cell { grid-row: 3; }
 		:where(.pricing__plan) :global(:is(.pricing__features, .pricing__action)) { grid-column: 1 / -1; }
 	}
 
@@ -323,10 +357,10 @@
 			padding: var(--so-space-xl);
 			align-items: start;
 		}
-		.pricing__badge, .pricing__name, .pricing__description, .pricing__price-row { grid-column: 1; }
+		.pricing__badge, .pricing__name, .pricing__description-cell, .pricing__price-row { grid-column: 1; }
 		.pricing__badge { grid-row: 1; }
 		.pricing__name { grid-row: 2; }
-		.pricing__description { grid-row: 3; }
+		.pricing__description-cell { grid-row: 3; }
 		.pricing__price-row { grid-row: 4; }
 		:where(.pricing__plan) :global(.pricing__features) { grid-column: 2; grid-row: 1 / span 5; margin-block-start: 0; align-self: start; }
 		:where(.pricing__plan) :global(.pricing__action) { grid-column: 1; grid-row: 5; align-self: start; justify-self: start; margin-block-start: var(--so-space-lg); }
@@ -355,16 +389,16 @@
 		}
 		.pricing__plan:where(:not(.pricing__plans--count-6) > :first-child, .pricing__plans--count-6 > :nth-child(3n + 1)) { border-inline-start: 0; }
 		.pricing__plan:where(.pricing__plans--count-6 > :nth-child(n + 4)) { border-block-start: 1px solid var(--pricing-line); }
-		.pricing__badge, .pricing__name, .pricing__description, .pricing__price-row, :where(.pricing__plan) :global(.pricing__features), :where(.pricing__plan) :global(.pricing__action) { grid-column: 1; }
+		.pricing__badge, .pricing__name, .pricing__description-cell, .pricing__price-row, :where(.pricing__plan) :global(.pricing__features), :where(.pricing__plan) :global(.pricing__action) { grid-column: 1; }
 		.pricing__badge { grid-row: 1; }
 		.pricing__name { grid-row: 2; }
-		.pricing__description { grid-row: 3; }
+		.pricing__description-cell { grid-row: 3; }
 		.pricing__price-row { grid-row: 4; }
 		:where(.pricing__plan) :global(.pricing__features) { grid-row: 5; margin-block-start: var(--so-space-lg); }
 		:where(.pricing__plan) :global(.pricing__action) { grid-row: 6; align-self: end; justify-self: stretch; margin-block-start: var(--so-space-xl); }
 		.pricing__price-row:where(.pricing__plan--lean *) { grid-row: 4; justify-content: start; text-align: start; margin-block-start: var(--so-space-lg); }
-		/* One or two plans: two thirds of the width on the start edge, the buttons as wide as their words. */
-		.pricing__plans:where(.pricing__plans--count-1, .pricing__plans--count-2) { max-width: calc(var(--so-container-content) * 2 / 3); }
+		/* Two plans: two thirds of the width on the start edge, the buttons as wide as their words. */
+		.pricing__plans:where(.pricing__plans--count-2) { max-width: calc(var(--so-container-content) * 2 / 3); }
 		/* One plan is one column of copy: the reading width, not a two-thirds panel half empty. */
 		.pricing__plans:where(.pricing__plans--count-1) { max-width: var(--so-container-reading); }
 		:where(.pricing__plans--count-1, .pricing__plans--count-2) :global(.pricing__action) { justify-self: start; }
@@ -372,5 +406,202 @@
 		   whatever their digits. */
 		.pricing__period { flex-basis: 100%; }
 		.pricing__plan:where(.pricing__plan--featured, .pricing__plan--featured + *) { border-inline-start-color: transparent; }
+	}
+	.pricing__layout {
+		--pricing-intro-split: 5;
+		display: contents;
+	}
+	.pricing__intro-column, .pricing__plans-column { display: contents; }
+
+	/* The comparison link shares the outer grid's next row, even when the introduction is taller than the plans. */
+	@media (min-width: 1024px) {
+		.pricing__inner:where(:has(> .pricing__layout > .pricing__intro-column):has(.pricing__plans--count-2)) {
+			column-gap: var(--so-space-2xl);
+			align-items: start;
+		}
+		.pricing__layout:where(.pricing__layout--split) {
+			display: grid;
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--pricing-intro-split) / 12)) minmax(0, 1fr);
+			gap: inherit;
+			align-items: start;
+		}
+		:where(.pricing__layout--split) .pricing__intro-column {
+			display: flow-root;
+			grid-column: 1;
+			grid-row: 1;
+		}
+		:where(.pricing__layout--split) .pricing__plans-column {
+			display: grid;
+			grid-column: 2;
+			grid-row: 1;
+			grid-template-rows: subgrid;
+			grid-template-columns: minmax(0, 1fr);
+			align-items: start;
+			align-self: stretch;
+		}
+		:where(.pricing__layout--split) .pricing__plans-column--linked { grid-row: 1 / span 2; }
+	}
+
+	/* Product stage: the words on the stage colour, as the theme's other openings have them. */
+	:where(.pricing--tone-stage) {
+		--pricing-muted: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+		--pricing-panel: var(--so-color-surface);
+		--pricing-line: var(--so-color-border);
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+	}
+	.pricing__plans:where(.pricing--tone-stage *) {
+		--pricing-muted: var(--so-color-muted);
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+		color: var(--so-color-text);
+	}
+
+	/* Over the stage the recommended plan takes its soft shade: the full colour would run into the ground behind. */
+	.pricing__plan--featured:where(.pricing--tone-stage *) {
+		--pricing-muted: color-mix(in srgb, var(--so-color-text) 80%, var(--so-color-stage-soft, var(--so-color-surface-alt)));
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+		background-color: var(--so-color-stage-soft, var(--so-color-surface-alt));
+		color: var(--so-color-text);
+	}
+
+	/* A written offer: one sheet, a sentence for each plan, its terms in the margin. On the stage the sheet stands on the
+	   section's foot. */
+	.pricing:where(.pricing--layout-statement.pricing--tone-stage) {
+		padding-block: var(--so-space-2xl) 0;
+		overflow: clip;
+	}
+	.pricing__inner:where(.pricing--layout-statement *) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.pricing__intro:where(.pricing--layout-statement *) {
+		margin-block-end: var(--so-space-xl);
+	}
+	.pricing__heading:where(.pricing--layout-statement *),
+	.pricing__lead:where(.pricing--layout-statement *) {
+		max-width: none;
+	}
+	.pricing__plans:where(.pricing--layout-statement *) {
+		display: block;
+		max-width: none;
+		border-color: transparent;
+		border-end-start-radius: 0;
+		border-end-end-radius: 0;
+		box-shadow: var(--so-shadow-lg);
+	}
+	.pricing__plan:where(.pricing--layout-statement *) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto;
+		row-gap: var(--so-space-lg);
+		margin: 0;
+		padding: var(--so-space-xl) var(--so-space-lg);
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+		background: none;
+		color: inherit;
+		--pricing-muted: var(--so-color-muted);
+		--so-surface-ink: initial;
+		--so-surface-ink-text: initial;
+		--so-surface-ink-hover: initial;
+		--so-surface-ink-secondary: initial;
+		--so-surface-ink-secondary-edge: initial;
+	}
+	.pricing__plan:where(.pricing--layout-statement * + *) {
+		padding-block-start: 0;
+	}
+	.pricing__statement {
+		min-width: 0;
+		text-align: start;
+		overflow-wrap: anywhere;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-h1-size);
+		line-height: 1.2;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		font-variant-numeric: tabular-nums;
+	}
+	.pricing__name:where(.pricing__statement *),
+	.pricing__price-row:where(.pricing__statement *),
+	.pricing__price:where(.pricing__statement *),
+	.pricing__period:where(.pricing__statement *),
+	.pricing__prefix:where(.pricing__statement *) {
+		display: inline;
+		text-align: inherit;
+		font: inherit;
+		letter-spacing: inherit;
+		color: inherit;
+	}
+	.pricing__name:where(.pricing__statement *),
+	.pricing__price-note:where(.pricing__statement *) {
+		padding: 0.02em 0.16em 0.06em;
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+	}
+	.pricing__name:where(.pricing__statement *) {
+		margin-inline-end: 0.12em;
+		background: var(--so-color-text);
+		color: var(--so-color-surface);
+	}
+	/* The condition someone should check is under the highlighter, on lines of its own. */
+	.pricing__condition {
+		display: block;
+		margin-block-start: var(--so-space-sm);
+		font-size: var(--so-text-h2-size);
+		line-height: 1.36;
+	}
+	.pricing__price-note:where(.pricing__statement *) {
+		font: inherit;
+		letter-spacing: inherit;
+		background: var(--so-color-stage, var(--so-color-brand));
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+	}
+	.pricing__terms {
+		display: grid;
+		align-content: start;
+		gap: var(--so-space-md);
+		min-width: 0;
+	}
+	.pricing__badge:where(.pricing__terms *) {
+		grid-row: auto;
+		margin-block-end: 0;
+	}
+	.pricing__description-cell:where(.pricing__terms *) { grid-row: auto; grid-column: 1; }
+	.pricing__description:where(.pricing__terms *) {
+		margin-block-start: 0;
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		color: inherit;
+	}
+	:where(.pricing__terms) :global(:is(.pricing__features, .pricing__action)) {
+		grid-row: auto;
+		grid-column: 1;
+		justify-self: start;
+		margin-block-start: 0;
+	}
+	@media (min-width: 1024px) {
+		.pricing__plans:where(.pricing--layout-statement *) { column-gap: var(--so-space-2xl); }
+		.pricing__plan:where(.pricing--layout-statement *) {
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--pricing-statement-split) / 12)) minmax(0, 1fr);
+			column-gap: inherit;
+			padding: var(--so-space-2xl);
+		}
+		.pricing__plan:where(.pricing--layout-statement * + *) {
+			padding-block-start: 0;
+		}
+		.pricing__statement {
+			font-size: var(--so-text-display-size);
+		}
 	}
 </style>

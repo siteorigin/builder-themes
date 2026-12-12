@@ -182,6 +182,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"stage": {
+					"label": "Product stage"
+				}
+			}
+		},
+		"layout": {
+			"label": "Title",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Plain"
+				},
+				"marked": {
+					"label": "Marked with a highlighter"
 				}
 			}
 		}

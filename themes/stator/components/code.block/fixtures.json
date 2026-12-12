@@ -65,5 +65,103 @@
 			"copiedLabel": "تم النسخ",
 			"caption": "تظل الشيفرة من اليسار إلى اليمين في الصفحات العربية."
 		}
+	},
+	"with-output": {
+		"props": {
+			"title": "Terminal",
+			"language": "Shell",
+			"code": "example-cli list --assigned-to me",
+			"output": "Review the launch checklist   due friday\nWrite the release notes       due monday"
+		}
+	},
+	"prompt": {
+		"props": {
+			"title": "",
+			"language": "",
+			"code": "example-cli list --open",
+			"output": "task                     state\nReview launch checklist  open\nPublish notes            waiting"
+		},
+		"variants": {
+			"layout": "prompt"
+		}
+	},
+	"prompt-long": {
+		"props": {
+			"title": "",
+			"language": "",
+			"code": "example-cli inspect --project=long-project-name-long-project-name-long-project-name-long-project-name-long-project-name-long-project-name-long-project-name-long-project-name-release",
+			"output": "project   long-project-name-long-project-name-long-project-name-long-project-name-long-project-name-long-project-name-long-project-name-long-project-name-release",
+			"copyLabel": "Copy command"
+		},
+		"variants": {
+			"layout": "prompt"
+		}
+	},
+	"prompt-tight": {
+		"props": {
+			"title": "",
+			"language": "",
+			"code": "example-cli list --open",
+			"output": "task                     state\nReview launch checklist  open\nPublish notes            waiting"
+		},
+		"variants": {
+			"layout": "prompt"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"var:promptIndent": 75
+				}
+			},
+			"result": {
+				"base": {
+					"marginBlockStart": "3rem"
+				}
+			}
+		}
+	},
+	"prompt-open": {
+		"props": {
+			"title": "",
+			"language": "",
+			"code": "example-cli list --open",
+			"output": "task                     state\nReview launch checklist  open\nPublish notes            waiting"
+		},
+		"variants": {
+			"layout": "prompt"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"var:promptIndent": 125
+				}
+			},
+			"copy": {
+				"base": {
+					"paddingInline": "1.5rem"
+				}
+			}
+		}
+	},
+	"handles-set": {
+		"props": {
+			"title": "Terminal",
+			"language": "Shell",
+			"code": "example-cli list --assigned-to me",
+			"output": "Review the launch checklist   due friday\nWrite the release notes       due monday"
+		},
+		"overrides": {
+			"commandBlock": {
+				"base": {
+					"paddingBlock": "2.5rem",
+					"paddingInline": "3rem"
+				}
+			},
+			"caption": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			}
+		}
 	}
 }

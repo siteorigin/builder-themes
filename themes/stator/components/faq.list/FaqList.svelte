@@ -18,6 +18,7 @@
 		items,
 		structuredData = true,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -31,7 +32,7 @@
 </script>
 
 <section
-	class={['faq', 'so-section', `faq--tone-${variant_tone}`, !hasIntro && 'faq--bare', so_o?.root, className]}
+	class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${variant_layout}`, !hasIntro && 'faq--bare', variant_layout === 'split' && 'faq--ends-on-stage', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['faq__inner', so_o?.container]}>
@@ -47,7 +48,7 @@
 		{#if has(items)}
 			<div class={['faq__list', so_o?.list]}>
 				{#each items as item (item.id)}
-					<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
+					<details open={variant_layout === 'cards'} class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
 						<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
 							<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
 							<span class="faq__glyph" aria-hidden="true"></span>
@@ -135,6 +136,8 @@
 
 	/* The list: a strong rule above, hairlines between rows. */
 	.faq__list {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		min-width: 0;
 		border-block-start: 1px solid var(--faq-rule);
 	}
@@ -206,5 +209,119 @@
 			flex: var(--faq-split) 1 0;
 		}
 		.faq__list { flex: calc(12 - var(--faq-split)) 1 0; }
+	}
+
+	/* Product stage: the section opens a page on the theme's stage colour. */
+	:where(.faq--tone-stage) {
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 12% 120%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--faq-muted: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+		--faq-line: color-mix(in srgb, currentColor 28%, transparent);
+		--faq-rule: currentColor;
+		--faq-label: currentColor;
+	}
+	/* Opening a page, the heading is the page's title, at the size every other page's title takes. */
+	.faq__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	.faq__heading:where(h1):where(.faq--layout-split *) {
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	/* Split: the heading's share of the section is the stage itself, out to the page's edge, the questions on the
+	   page beside it. On a phone the heading's stage sits across the top. */
+	.faq:where(.faq--layout-split) {
+		overflow: clip;
+	}
+	.faq__intro:where(.faq--layout-split *) {
+		--faq-muted: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		position: relative;
+		isolation: isolate;
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+	}
+	.faq__intro:where(.faq--layout-split *)::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset-block: -200vh calc(var(--so-space-xl) * -1);
+		inset-inline: -100vw;
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 30% 100%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+	}
+	.faq__list:where(.faq--layout-split *) {
+		padding-block-start: var(--so-space-sm);
+		border-block-start: 0;
+	}
+	@media (min-width: 1024px) {
+		.faq__inner:where(.faq--layout-split *) {
+			column-gap: var(--so-space-3xl);
+			min-height: 26rem;
+		}
+		.faq__intro:where(.faq--layout-split *)::before {
+			inset-block-end: -200vh;
+			inset-inline: -100vw calc(var(--so-space-xl) * -1);
+		}
+		.faq__list:where(.faq--layout-split *) {
+			padding-block-start: 0;
+		}
+	}
+
+	/* Cards: every answer open, two to a row, the heading across the top. */
+	.faq__inner:where(.faq--layout-cards *) {
+		display: grid;
+		row-gap: var(--so-space-xl);
+	}
+	.faq__intro:where(.faq--layout-cards *) {
+		position: static;
+		max-width: var(--so-container-reading);
+	}
+	.faq__list:where(.faq--layout-cards *) {
+		gap: var(--so-space-md);
+		max-width: none;
+		border: 0;
+	}
+	.faq__item:where(.faq--layout-cards *) {
+		padding-inline: var(--so-space-lg);
+		border: 1px solid var(--faq-line);
+		border-radius: var(--so-radius-lg);
+		background-color: color-mix(in srgb, var(--so-color-surface) 100%, transparent);
+		color: var(--so-color-text);
+	}
+	.faq__item:where(.faq--layout-cards.faq--tone-inverse *, .faq--layout-cards.faq--tone-stage *) {
+		--faq-muted: var(--so-color-muted);
+		--faq-label: var(--so-color-brand);
+		border-color: transparent;
+	}
+	.faq__summary:where(.faq--layout-cards [open] > *) {
+		padding-block-end: var(--so-space-xs);
+	}
+	@media (min-width: 768px) {
+		.faq__list:where(.faq--layout-cards *) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 	}
 </style>

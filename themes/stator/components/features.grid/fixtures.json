@@ -999,5 +999,326 @@
 				}
 			]
 		}
+	},
+	"titleShare-min": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it before the first card",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability and a figure such as 1,250 wrap as they should, and nothing here is about any one team.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A feature title long enough to wrap onto a second and third line in a narrow column",
+					"description": "A longer description that runs to three or four sentences, to show how a cell holds more words than the defaults give. The links in the neighbouring cells stay on the same line along the foot of the row.",
+					"linkLabel": "See plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One owner per task",
+					"description": "Every task has one owner and a due date, so a glance shows who has what.",
+					"linkLabel": "How owners work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/owners"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "clipboard-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Reviews inside the task",
+					"description": "Ask for a review, comment in place and approve without leaving the task.",
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A timeline from the same tasks",
+					"description": "See the plan as a board, a list or a timeline. All three read from the same data.",
+					"linkLabel": "See the timeline",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/timeline"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "inbox",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One inbox for what needs you",
+					"description": "Mentions, reviews and due dates land in a single list, newest first.",
+					"linkLabel": "Inbox settings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/inbox"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "history",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A history you can export",
+					"description": "Every change is recorded on the task. Export it as a CSV when someone asks what happened.",
+					"linkLabel": "Export a history",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/history"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:titleShare": 5
+				}
+			}
+		}
+	},
+	"titleShare-max": {
+		"props": {
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it before the first card",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words such as interoperability and a figure such as 1,250 wrap as they should, and nothing here is about any one team.",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A feature title long enough to wrap onto a second and third line in a narrow column",
+					"description": "A longer description that runs to three or four sentences, to show how a cell holds more words than the defaults give. The links in the neighbouring cells stay on the same line along the foot of the row.",
+					"linkLabel": "See plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One owner per task",
+					"description": "Every task has one owner and a due date, so a glance shows who has what.",
+					"linkLabel": "How owners work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/owners"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "clipboard-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Reviews inside the task",
+					"description": "Ask for a review, comment in place and approve without leaving the task.",
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A timeline from the same tasks",
+					"description": "See the plan as a board, a list or a timeline. All three read from the same data.",
+					"linkLabel": "See the timeline",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/timeline"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "inbox",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One inbox for what needs you",
+					"description": "Mentions, reviews and due dates land in a single list, newest first.",
+					"linkLabel": "Inbox settings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/inbox"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "history",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A history you can export",
+					"description": "Every change is recorded on the task. Export it as a CSV when someone asks what happened.",
+					"linkLabel": "Export a history",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/history"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:titleShare": 8
+				}
+			}
+		}
+	},
+	"handles-set": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "clipboard-list",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Plans that stay current",
+					"description": "Break a project into tasks with owners and dates. When a task moves, the plan moves with it.",
+					"linkLabel": "See plans",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/plans"
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "user-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One owner per task",
+					"description": "Every task has one owner and a due date, so a glance shows who has what.",
+					"linkLabel": "How owners work",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/owners"
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "clipboard-check",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "Reviews inside the task",
+					"description": "Ask for a review, comment in place and approve without leaving the task.",
+					"linkLabel": "About reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/reviews"
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "calendar-days",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A timeline from the same tasks",
+					"description": "See the plan as a board, a list or a timeline. All three read from the same data.",
+					"linkLabel": "See the timeline",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/timeline"
+					}
+				},
+				{
+					"id": "item-5",
+					"icon": "inbox",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "One inbox for what needs you",
+					"description": "Mentions, reviews and due dates land in a single list, newest first.",
+					"linkLabel": "Inbox settings",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/inbox"
+					}
+				},
+				{
+					"id": "item-6",
+					"icon": "history",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A history you can export",
+					"description": "Every change is recorded on the task. Export it as a CSV when someone asks what happened.",
+					"linkLabel": "Export a history",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/features/history"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"columnGap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"cardIcon": {
+				"base": {
+					"width": "2rem",
+					"height": "2rem"
+				}
+			}
+		}
 	}
 }

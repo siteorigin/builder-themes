@@ -73,14 +73,14 @@
 >
 	<div class={['shop-search__inner', so_o?.container]}>
 		{#if has(heading) || has(lead)}
-			<div class="shop-search__intro">
+			<div class={['shop-search__intro', so_o?.intro]}>
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['shop-search__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['shop-search__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<form class="shop-search__form" role="search" onsubmit={submit}>
+		<form class={['shop-search__form', so_o?.searchForm]} role="search" onsubmit={submit}>
 			<label class="shop-search__label" for="{uid}-q">{label || text().searchLabel}</label>
 			<input
 				class={['shop-search__field', so_o?.field]}
@@ -99,8 +99,8 @@
 				<ShopNote status={found.status} empty={!total} sampled={found.unreached} retry={found.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 				{#if suggest && total}
 					<ul class={['shop-search__suggestions', so_o?.suggestions]}>
-						{#each products as item (item.id)}<li><a href={productHref(item.handle)}>{item.title}</a></li>{/each}
-						{#each links as item (item.id)}<li><a href={collectionHref(item.handle)}>{item.title}</a></li>{/each}
+						{#each products as item (item.id)}<li><a class={['shop-search__suggestion', so_o?.suggestionRow]} href={productHref(item.handle)}>{item.title}</a></li>{/each}
+						{#each links as item (item.id)}<li><a class={['shop-search__suggestion', so_o?.suggestionRow]} href={collectionHref(item.handle)}>{item.title}</a></li>{/each}
 					</ul>
 				{:else if products.length}
 					<ul class={['shop-search__grid', so_o?.grid]}>
@@ -273,7 +273,7 @@
 	.shop-search__suggestions > li + li {
 		border-block-start: var(--so-border-default);
 	}
-	:where(.shop-search__suggestions) a {
+	.shop-search__suggestion {
 		display: flex;
 		align-items: center;
 		min-height: 2.75rem;
@@ -282,11 +282,11 @@
 		text-decoration: none;
 	}
 	@media (hover: hover) {
-		:where(.shop-search__suggestions) a:where(:hover) {
+		.shop-search__suggestion:where(:hover) {
 			background: var(--so-color-surface-alt);
 		}
 	}
-	:where(.shop-search__suggestions) a:where(:focus-visible) {
+	.shop-search__suggestion:where(:focus-visible) {
 		outline: 3px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: -3px;
 	}

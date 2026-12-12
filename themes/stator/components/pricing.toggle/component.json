@@ -2,7 +2,7 @@
 	"componentId": "pricing.toggle",
 	"contractVersion": 1,
 	"name": "Pricing with billing switch",
-	"description": "Subscription plans with a Monthly and Annual switch that changes every plan’s price and billing note, the recommended plan marked. There is no checkout.",
+	"description": "Subscription plans with a billing switch and optional totals for a team size the visitor chooses. There is no checkout.",
 	"category": "conversion",
 	"tags": [
 		"pricing",
@@ -98,6 +98,16 @@
 			"description": "What the other billing period saves, in your own terms, such as “Billed yearly, paid plans cost a quarter less.” Leave empty for none.",
 			"group": "Billing switch"
 		},
+		"initialMembers": {
+			"type": "number",
+			"label": "Starting member count",
+			"default": 0,
+			"min": 0,
+			"max": 9999,
+			"step": 1,
+			"group": "Billing switch",
+			"description": "Set a positive count to show a team size control and compare totals. Enter both prices as monthly rates per member, such as $12 monthly and $9 when paid yearly. Use 0 for standard plan cards."
+		},
 		"plans": {
 			"type": "list",
 			"label": "Plans",
@@ -120,6 +130,14 @@
 					"label": "Badge",
 					"default": "",
 					"description": "A short label such as Recommended. The plan with one is the recommended one and gets the primary button: give it to one plan."
+				},
+				"memberLimit": {
+					"type": "number",
+					"label": "Member limit",
+					"default": 0,
+					"min": 0,
+					"step": 1,
+					"description": "Maximum team size when using member totals. Leave at 0 for no limit."
 				},
 				"monthlyPrice": {
 					"type": "string",
@@ -559,7 +577,9 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns",
-				"columnGap"
+				"columnGap",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"plan": {
@@ -578,7 +598,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"minHeight"
 			],
 			"list": "plans"
 		},
@@ -589,6 +610,35 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			],
+			"list": "plans"
+		},
+		"boardRows": {
+			"nodeId": "boardRows",
+			"label": "Calculator rows",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"team": {
+			"nodeId": "team",
+			"label": "Team size",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"period": {
+			"nodeId": "period",
+			"label": "Billing period",
+			"styleControls": [
+				"columnGap"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Plan description",
+			"styleControls": [
+				"maxWidth"
 			],
 			"list": "plans"
 		}
@@ -607,6 +657,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"stage": {
+					"label": "Product stage"
 				}
 			}
 		}

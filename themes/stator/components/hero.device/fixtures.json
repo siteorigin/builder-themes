@@ -201,5 +201,108 @@
 				"alt": "A task's detail screen with its owner and due date"
 			}
 		}
+	},
+	"stage": {
+		"variants": {
+			"tone": "stage"
+		}
+	},
+	"phones-narrow": {
+		"props": {
+			"stores": [
+				{
+					"id": "s1",
+					"platform": "ios",
+					"label": "App Store",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/ios"
+					}
+				},
+				{
+					"id": "s2",
+					"platform": "android",
+					"label": "Google Play",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/android"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:trailnote-note",
+				"alt": "The product on screen"
+			},
+			"imageSecondary": {
+				"assetId": "@media:trailnote-share",
+				"alt": "The product on screen"
+			},
+			"caption": "Sample screens. The tasks and names are made up."
+		},
+		"overrides": {
+			"phone": {
+				"base": {
+					"width": "12rem"
+				}
+			},
+			"phoneSecondary": {
+				"base": {
+					"width": "12rem"
+				}
+			}
+		}
+	},
+	"stage-handles": {
+		"props": {
+			"stores": [
+				{
+					"id": "s1",
+					"platform": "ios",
+					"label": "App Store",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/ios"
+					}
+				},
+				{
+					"id": "s2",
+					"platform": "android",
+					"label": "Google Play",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/android"
+					}
+				}
+			],
+			"image": {
+				"assetId": "@media:trailnote-note",
+				"alt": "The product on screen"
+			},
+			"imageSecondary": {
+				"assetId": "@media:trailnote-share",
+				"alt": "The product on screen"
+			},
+			"caption": "Sample screens. The tasks and names are made up."
+		},
+		"variants": {
+			"tone": "stage"
+		},
+		"overrides": {
+			"phone": {
+				"base": {
+					"width": "16rem"
+				}
+			},
+			"phoneSecondary": {
+				"base": {
+					"width": "13rem"
+				}
+			},
+			"caption": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			}
+		}
 	}
 }

@@ -158,5 +158,10 @@
 				}
 			}
 		}
+	},
+	"pin-primary": {
+		"variants": {
+			"sticky": "pin-primary"
+		}
 	}
 }

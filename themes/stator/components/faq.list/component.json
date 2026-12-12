@@ -291,7 +291,7 @@
 					"css": "--faq-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the heading takes beside the questions, from desktop up; the questions take the rest.",
+					"description": "How many of twelve columns the heading takes beside the questions, from desktop up; the questions take the rest. Not used by Open cards.",
 					"min": 3,
 					"max": 6,
 					"step": 1,
@@ -341,7 +341,10 @@
 		"list": {
 			"nodeId": "list",
 			"label": "List",
-			"styleControls": []
+			"styleControls": [
+				"rowGap",
+				"columnGap"
+			]
 		},
 		"item": {
 			"nodeId": "item",
@@ -378,7 +381,8 @@
 			"styleControls": [
 				"textStyle",
 				"color",
-				"maxWidth"
+				"maxWidth",
+				"paddingBlockEnd"
 			],
 			"list": "items"
 		}
@@ -411,6 +415,25 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"stage": {
+					"label": "Product stage"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Heading beside the questions"
+				},
+				"split": {
+					"label": "Heading on the stage, to the edge"
+				},
+				"cards": {
+					"label": "Open cards, two to a row"
 				}
 			}
 		}

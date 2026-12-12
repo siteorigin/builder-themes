@@ -82,6 +82,13 @@
 			"default": "",
 			"multiline": true
 		},
+		"emptyText": {
+			"type": "string",
+			"label": "When nothing is published",
+			"default": "",
+			"multiline": true,
+			"description": "Shown in place of the supporting text until the first entry is published, so the page says what will come."
+		},
 		"collection": {
 			"type": "string",
 			"label": "Collection",
@@ -111,6 +118,13 @@
 			"max": 24,
 			"description": "The most entries shown, newest first.",
 			"group": "Entries shown"
+		},
+		"skipNewest": {
+			"type": "boolean",
+			"label": "Leave out the newest",
+			"default": false,
+			"group": "Entries shown",
+			"description": "For a list under a Featured post, which already shows the newest entry."
 		},
 		"columns": {
 			"type": "enum",
@@ -267,6 +281,7 @@
 		"eyebrow",
 		"heading",
 		"lead",
+		"emptyText",
 		"readMoreLabel"
 	],
 	"outline": {
@@ -416,7 +431,33 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--posts-heading-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "The heading rail’s share of the site grid beside the entries in Text only and Standard, from desktop up.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide list"
+						},
+						{
+							"value": 4,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -450,7 +491,105 @@
 			"styleControls": [
 				"gap",
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--posts-picture-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "The shared width of pictures in cards that put the picture beside the text.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide copy"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide picture"
+						}
+					]
+				},
+				"dateRailWidth": {
+					"css": "--posts-date-rail",
+					"kind": "number",
+					"label": "Date rail width",
+					"description": "The width in rem of the date and author rail in Text only on tablet and desktop.",
+					"min": 6,
+					"max": 14,
+					"step": 1,
+					"default": 10,
+					"presets": [
+						{
+							"value": 8,
+							"label": "Narrow"
+						},
+						{
+							"value": 10,
+							"label": "Standard"
+						},
+						{
+							"value": 12,
+							"label": "Wide"
+						}
+					]
+				},
+				"masonryColumnGap": {
+					"css": "--posts-masonry-column-gap",
+					"kind": "number",
+					"label": "Masonry column gap",
+					"description": "The space between masonry columns, as a percentage of the theme’s usual gap.",
+					"min": 50,
+					"max": 200,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Tight"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 150,
+							"label": "Open"
+						}
+					]
+				},
+				"masonryRowGap": {
+					"css": "--posts-masonry-row-gap",
+					"kind": "number",
+					"label": "Masonry row gap",
+					"description": "The space below each masonry entry, as a percentage of the theme’s usual gap.",
+					"min": 50,
+					"max": 200,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Tight"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 150,
+							"label": "Open"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -521,7 +660,8 @@
 			"label": "Card excerpt",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"cardReadMore": {
@@ -530,6 +670,24 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"headingColumn": {
+			"nodeId": "headingColumn",
+			"label": "Heading column",
+			"styleControls": []
+		},
+		"entriesColumn": {
+			"nodeId": "entriesColumn",
+			"label": "Entries column",
+			"styleControls": []
+		},
+		"entry": {
+			"nodeId": "entry",
+			"label": "Entry row",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
 			]
 		}
 	},
@@ -581,5 +739,19 @@
 				}
 			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and entries",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"headingColumn",
+				"entriesColumn"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	]
 }

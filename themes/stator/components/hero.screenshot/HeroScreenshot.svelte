@@ -1,8 +1,9 @@
 <script>
 	/**
-	 * Screenshot hero: the heading and its copy, then the product in Stator's interface frame, docked to the bottom of
-	 * a quiet stage, with a numbered caption under it. The window frame carries a slim mono title bar (no dots); the
-	 * plain frame is the picture alone, ruled and lifted. The frame is where the page proves what the product is.
+	 * Screenshot hero: a compact headline and its copy, then the product, large, rising out of the page onto Stator's
+	 * stage: a full-width field of colour with fine rings on it. The frame straddles the stage's edge, so the headline,
+	 * the product and the colour read as one picture. The window frame can carry a slim mono title bar (no dots); the
+	 * plain frame is the picture alone, ruled and lifted, with no stage.
 	 *
 	 * With no picture, a published hero is the copy alone; the empty frame stays in the editor's Edit, to be filled.
 	 */
@@ -21,6 +22,7 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: '' },
+		imagePhone = null,
 		frameTitle = 'Launch plan / Board',
 		caption = 'The board view of a sample launch plan. Task names and owners are illustrative.',
 		variant_tone = 'default',
@@ -44,6 +46,8 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
+		(has(image) || so_editing) && variant_tone !== 'stage' && 'hero--ends-on-stage',
+		!(has(image) || so_editing) && 'hero--bare',
 		so_o?.root,
 		className
 	]}
@@ -84,13 +88,12 @@
 		{/if}
 		{#if has(image) || so_editing}
 		<figure class={['hero__figure', so_o?.figure]}>
-			<div class="hero__stage">
-				<div class={['hero__frame', so_o?.frame]}>
-					{#if variant_frame === 'window' && has(frameTitle)}
-						<p data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</p>
-					{/if}
-					<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 1240px, 100vw" class={['hero__media', so_o?.media]} />
-				</div>
+			<div class={['hero__frame', so_o?.frame]}>
+				{#if variant_frame === 'window' && has(frameTitle)}
+					<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.windowBar]}>{frameTitle}</p>
+				{/if}
+				<SoImage {image} eager={so_eager && !has(imagePhone)} sizes="(min-width: 1280px) 1240px, 100vw" class={['hero__media', has(imagePhone) && 'hero__media--wide', so_o?.media]} />
+				{#if has(imagePhone)}<SoImage image={imagePhone} sizes="100vw" class={['hero__media', 'hero__media--phone', so_o?.media]} />{/if}
 			</div>
 			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 		</figure>
@@ -115,26 +118,41 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+	/* Product stage: the colour carries the whole introduction, and the frame descends from it onto the page. */
+	:where(.hero--tone-stage) {
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 50% 96%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+		--so-surface-ink: var(--so-color-stage-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-stage-action, var(--so-color-brand-strong));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-stage-action, var(--so-color-on-brand)) 88%, var(--so-color-stage, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
 	.hero {
 		align-content: center;
-		/* Open with air above the heading, none below: the frame stands on the section's own bottom edge. */
-		padding-block-start: min(var(--so-space-section), var(--so-space-3xl));
+		padding-block-start: min(var(--so-space-section), var(--so-space-2xl));
 		padding-block-end: var(--so-space-section);
 		overflow-x: clip;
 	}
 	.hero__container {
-		display: grid;
-		gap: var(--so-space-2xl);
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
 		width: 100%;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
-		align-content: center;
+		justify-content: center;
 	}
 
 	/* The introduction: heading group at the start, copy and actions beside it, level on the last baseline. */
 	.hero__intro {
-		--hero-split: 7;
+		--hero-split: 8;
 		display: grid;
 		gap: var(--so-space-lg);
 		min-width: 0;
@@ -164,14 +182,17 @@
 	:where(.hero--tone-inverse) .hero__eyebrow {
 		color: var(--so-color-accent);
 	}
+	:where(.hero--tone-stage) .hero__eyebrow {
+		color: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+	}
 	.hero__heading {
 		margin: 0;
-		max-width: 16em;
-		font-family: var(--so-text-h1-family);
-		font-size: var(--so-text-h1-size);
-		line-height: var(--so-text-h1-line-height);
-		font-weight: var(--so-text-h1-weight);
-		letter-spacing: var(--so-text-h1-tracking);
+		max-width: 13em;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
 		text-wrap: balance;
 	}
 	.hero__lead {
@@ -186,6 +207,9 @@
 	}
 	:where(.hero--tone-inverse) .hero__lead {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
+	}
+	.hero__lead:where(.hero--tone-stage *) {
+		color: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
 	}
 	.hero__actions {
 		display: flex;
@@ -237,69 +261,62 @@
 		justify-content: center;
 	}
 
-	/* The product. */
+	/* The product, on the stage. The stage runs the width of the page behind the frame and starts a step below the
+	   frame's top, so the product stands half on the page and half on the colour, and ends the section. */
 	.hero__figure {
-		margin: 0;
+		--hero-frame-step: 100;
+		--hero-rise: calc(clamp(1.75rem, 4.5vw, 3.75rem) * var(--hero-frame-step) / 100);
+		position: relative;
+		isolation: isolate;
+		width: 100%;
+		margin: 0 auto;
 		min-width: 0;
 	}
-	/* A quiet stage: the surface-alt tone eased into the ground, never a hue swing, and no edge of its own, so the
-	   window is the one frame. The frame rises out of its foot. */
-	.hero__stage {
-		padding: var(--so-space-lg) var(--so-space-lg) 0;
-		border-radius: calc(var(--so-radius-lg) + var(--so-space-xs));
-		background: linear-gradient(
-			180deg,
-			color-mix(in srgb, var(--so-color-surface-alt) 45%, var(--so-color-background)),
-			color-mix(in srgb, var(--so-color-surface-alt) 85%, var(--so-color-background))
-		);
-		overflow: hidden;
+	.hero:where(.hero--frame-window) {
+		padding-block-end: 0;
 	}
-	:where(.hero--tone-muted) .hero__stage {
-		background: linear-gradient(
-			180deg,
-			color-mix(in srgb, var(--so-color-background) 45%, var(--so-color-surface-alt)),
-			color-mix(in srgb, var(--so-color-background) 15%, var(--so-color-surface-alt))
+	:where(.hero--frame-window) .hero__figure {
+		padding-block-end: var(--so-space-2xl);
+		color: var(--so-color-on-stage, var(--so-color-on-brand));
+	}
+	:where(.hero--frame-window) .hero__figure::before {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset-block: var(--hero-rise) 0;
+		inset-inline: calc(50% - 50vw);
+		background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 50% 130%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
 		);
 	}
-	:where(.hero--tone-inverse) .hero__stage {
-		border-color: color-mix(in srgb, var(--so-color-on-inverse) 14%, transparent);
-		background: linear-gradient(
-			180deg,
-			color-mix(in srgb, var(--so-color-on-inverse) 5%, var(--so-color-inverse)),
-			color-mix(in srgb, var(--so-color-on-inverse) 10%, var(--so-color-inverse))
-		);
+	/* From the stage the frame steps down onto the page's own ground, which carries the caption and ends the section. */
+	:where(.hero--tone-stage.hero--frame-window) .hero__figure {
+		padding-block-end: var(--so-space-sm);
+	}
+	:where(.hero--tone-stage.hero--frame-window) .hero__figure::before {
+		inset-block: auto 0;
+		height: calc(clamp(6rem, 13vw, 11rem) * var(--hero-frame-step) / 100);
+		background: var(--so-color-background);
 	}
 	.hero__frame {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		overflow: hidden;
-		border: 1px solid var(--so-color-border);
+		border: 1px solid var(--so-color-frame-edge, var(--so-color-border));
+		border-radius: var(--so-radius-frame, var(--so-radius-lg));
 		background: var(--so-color-surface);
 		color: var(--so-color-text);
-		box-shadow: var(--so-shadow-md);
-	}
-	/* Window: docked to the stage's foot, so only its top corners round and no bottom edge is drawn. */
-	:where(.hero--frame-window) .hero__frame {
-		border-block-end: 0;
-		border-start-start-radius: var(--so-radius-lg);
-		border-start-end-radius: var(--so-radius-lg);
-	}
-	/* Plain: the picture alone, ruled and lifted, free of any stage. */
-	:where(.hero--frame-plain) .hero__stage {
-		padding: 0;
-		border: 0;
-		background: none;
-		overflow: visible;
-	}
-	:where(.hero--frame-plain) .hero__frame {
-		border-radius: var(--so-radius-lg);
+		box-shadow: var(--so-shadow-frame, var(--so-shadow-md));
 	}
 	.hero__frame-title {
 		display: block;
 		margin: 0;
 		padding: var(--so-space-sm) var(--so-space-lg);
 		overflow: hidden;
-		border-block-end: 1px solid var(--so-color-border);
+		border-block-end: 1px solid var(--so-color-frame-edge, var(--so-color-border));
 		background: var(--so-color-surface-alt);
 		font-family: var(--so-font-mono, ui-monospace, monospace);
 		font-size: var(--so-text-eyebrow-size);
@@ -349,60 +366,45 @@
 	}
 	@media (min-width: 768px) {
 		:where(.hero__frame) :global(.hero__media) {
-			aspect-ratio: 16 / 10;
+			aspect-ratio: 16 / 9;
 		}
 	}
 
-	/* A numbered caption under the frame, in the manner of a figure in a manual, on the frame's start edge in either
-	   layout (it belongs to the figure, not the centred statement). */
+	/* The caption sits on the stage under the frame, on the frame's start edge in either layout. */
 	.hero__caption {
-		display: flex;
-		gap: var(--so-space-sm);
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-md);
 		max-width: 44em;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-color-muted);
 	}
-	.hero__caption::before {
-		content: '01' / '';
-		flex: none;
-		font-family: var(--so-font-mono, ui-monospace, monospace);
-		font-variant-numeric: tabular-nums;
-		color: var(--so-color-text);
+	:where(.hero--frame-window) .hero__caption {
+		color: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
 	}
-	:where(.hero--tone-inverse) .hero__caption {
+	:where(.hero--tone-stage.hero--frame-plain) .hero__caption {
+		color: color-mix(in srgb, var(--so-color-on-stage, var(--so-color-on-brand)) 84%, var(--so-color-stage, var(--so-color-brand)));
+	}
+	:where(.hero--tone-stage.hero--frame-window) .hero__caption {
+		color: var(--so-color-muted);
+	}
+	:where(.hero--tone-inverse.hero--frame-plain) .hero__caption {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 72%, transparent);
 	}
-	:where(.hero--tone-inverse) .hero__caption::before {
-		color: var(--so-color-on-inverse);
-	}
 
-	@media (min-width: 768px) {
-		.hero__stage {
-			padding-block-start: var(--so-space-lg);
-		}
-	}
-	/* Phone: the frame is the page's width, with no stage around it; the actions stack at the full width. */
-	@media (max-width: 767px) {
-		/* The product comes up a step sooner on a phone, where the copy and stacked actions already fill the screen. */
-		.hero__container {
-			gap: var(--so-space-xl);
-		}
-		:where(.hero--frame-window) .hero__stage {
-			padding: 0;
-			border: 0;
-			background: none;
-			overflow: visible;
-		}
-		:where(.hero--frame-window) .hero__frame {
-			border-block-end: 1px solid var(--so-color-border);
-			border-radius: var(--so-radius-lg);
-		}
-	}
+	/* On a phone the words and actions stay close, so the product arrives on the first screen: the actions share a row
+	   while their labels fit, and take one each when they do not. */
 	@media (max-width: 479px) {
+		.hero {
+			padding-block-start: var(--so-space-xl);
+		}
+		.hero__container {
+			gap: var(--so-space-lg);
+		}
+		.hero__intro,
+		.hero__copy {
+			gap: var(--so-space-md);
+		}
 		.hero__actions {
-			flex-direction: column;
 			align-items: stretch;
 			justify-self: stretch;
 		}
@@ -410,9 +412,30 @@
 		:where(.hero--layout-centered) .hero__copy {
 			justify-self: stretch;
 		}
-		/* The theme sizes a button to its label; here a button is the row's width. */
 		:where(.hero__actions) :global(.hero__action) {
-			width: 100%;
+			flex: 1 1 auto;
 		}
+	}
+
+	/* A picture of its own for phones, shown whole at its own proportions in place of the wide one. */
+	@media (max-width: 767.98px) {
+		:where(.hero__frame) :global(.hero__media--wide) {
+			display: none;
+		}
+		:where(.hero__frame) :global(.hero__media--phone) {
+			aspect-ratio: auto;
+			height: auto;
+			max-height: none;
+		}
+	}
+	@media (min-width: 768px) {
+		:where(.hero__frame) :global(.hero__media--phone) {
+			display: none;
+		}
+	}
+
+	/* No picture: nothing descends from the stage, so the words keep a full section's room above and below. */
+	.hero:where(.hero--bare) {
+		padding-block: var(--so-space-section);
 	}
 </style>

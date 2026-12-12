@@ -26,6 +26,7 @@
 		downloadLabel = 'Download',
 		variant_tone = 'default',
 		so_text,
+		so_editing,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -40,6 +41,8 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
+<!-- With nothing to play or read the section leaves a published page, unless its heading is the page’s title. -->
+{#if so_editing || headingLevel === 'h1' || src || has(transcript)}
 <section
 	class={['audio', 'so-section', `audio--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -57,7 +60,7 @@
 		{#if has(title) || has(artist) || src || has(transcript) || download}
 			<figure class={['audio__recording', so_o?.card]}>
 				{#if has(title) || has(artist)}
-					<figcaption class="audio__caption">
+					<figcaption class={['audio__caption', so_o?.captionGroup]}>
 						{#if has(title)}<p data-so-text={so_text?.('title')} class={['audio__title', so_o?.title]}>{title}</p>{/if}
 						{#if has(artist)}<p data-so-text={so_text?.('artist')} class={['audio__artist', so_o?.artist]}>{artist}</p>{/if}
 					</figcaption>
@@ -78,6 +81,7 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	:where(.audio--tone-default) {

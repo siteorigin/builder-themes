@@ -73,6 +73,13 @@
 			"default": "",
 			"multiline": true
 		},
+		"emptyText": {
+			"type": "string",
+			"label": "When nothing is published",
+			"default": "",
+			"multiline": true,
+			"description": "Shown in place of the supporting text until the first entry is published, so the page says what will come."
+		},
 		"collection": {
 			"type": "string",
 			"label": "Collection",
@@ -164,7 +171,8 @@
 	"copyFields": [
 		"eyebrow",
 		"heading",
-		"lead"
+		"lead",
+		"emptyText"
 	],
 	"outline": {
 		"root": {
@@ -338,7 +346,7 @@
 					"css": "--featured-split",
 					"kind": "number",
 					"label": "Picture width",
-					"description": "How many of twelve columns the picture takes beside the text in the image-left layout, from tablet up; the text takes the rest.",
+					"description": "How many of twelve columns the picture takes beside the text in the Image left layout, from tablet up; the text takes the rest.",
 					"min": 3,
 					"max": 8,
 					"step": 1,
@@ -394,7 +402,8 @@
 			"label": "Title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"cardMeta": {
@@ -410,7 +419,8 @@
 			"label": "Excerpt",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},
@@ -442,6 +452,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"stage": {
+					"label": "Product stage"
 				}
 			}
 		},

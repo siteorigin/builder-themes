@@ -193,7 +193,7 @@
 					"pricePrefix": "",
 					"price": "$9",
 					"period": "per member, per month",
-					"priceNote": "Billed annually",
+					"priceNote": "Billed monthly",
 					"description": "For teams that plan together and review work before it ships.",
 					"badge": "Recommended",
 					"features": [
@@ -240,7 +240,7 @@
 					"pricePrefix": "",
 					"price": "$18",
 					"period": "per member, per month",
-					"priceNote": "Billed annually",
+					"priceNote": "Billed monthly",
 					"description": "For larger teams with several departments and admin needs.",
 					"badge": "",
 					"features": [
@@ -529,7 +529,33 @@
 				"gridAutoRows",
 				"gridAutoColumns",
 				"columnGap"
-			]
+			],
+			"variables": {
+				"statementShare": {
+					"css": "--pricing-statement-split",
+					"kind": "number",
+					"label": "Price statement width",
+					"description": "How many twelfths of the available width each price statement takes beside its terms on desktop.",
+					"min": 6,
+					"max": 9,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Standard"
+						},
+						{
+							"value": 9,
+							"label": "Wide statement"
+						}
+					]
+				}
+			}
 		},
 		"plan": {
 			"nodeId": "plan",
@@ -575,8 +601,66 @@
 			"label": "Text link",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
+		},
+		"planLayout": {
+			"nodeId": "planLayout",
+			"label": "Introduction and plans",
+			"styleControls": [],
+			"variables": {
+				"introShare": {
+					"css": "--pricing-intro-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many twelfths of the available width the introduction takes beside two plans on desktop.",
+					"min": 4,
+					"max": 6,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide plans"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"introColumn": {
+			"nodeId": "introColumn",
+			"label": "Introduction column",
+			"styleControls": []
+		},
+		"plansColumn": {
+			"nodeId": "plansColumn",
+			"label": "Plans column",
+			"styleControls": []
+		},
+		"terms": {
+			"nodeId": "terms",
+			"label": "Plan terms",
+			"styleControls": [
+				"rowGap"
+			],
+			"list": "plans"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Plan description",
+			"styleControls": [
+				"maxWidth"
+			],
+			"list": "plans"
 		}
 	},
 	"variantAxes": {
@@ -593,8 +677,38 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"stage": {
+					"label": "Product stage"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "panel",
+			"options": {
+				"panel": {
+					"label": "Joined panel"
+				},
+				"statement": {
+					"label": "Written offer"
 				}
 			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and plans",
+			"part": "planLayout",
+			"variable": "introShare",
+			"between": [
+				"introColumn",
+				"plansColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	]
 }

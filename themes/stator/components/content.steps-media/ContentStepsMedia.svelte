@@ -43,6 +43,7 @@
 	const showPicture = (step) => has(step.image) || Boolean(so_editing);
 	/** With no picture anywhere the stage leaves the page, and the steps read as a list on their own. */
 	const hasStage = $derived(Array.isArray(steps) && steps.some(showPicture));
+	const picturedStage = $derived(variant_layout === 'stage' && hasStage);
 	/** What a step's button opens: its description, when it has one, and its picture, when it is drawn. */
 	const controls = (step) => [has(step.description) && detailsId(step), showPicture(step) && pictureId(step)].filter(Boolean).join(' ') || undefined;
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
@@ -56,7 +57,7 @@
 	<div class={['tour__stage', so_o?.stage]}>
 		{#each steps as step, i (step.id)}
 			{#if showPicture(step)}
-				<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)} style:--tour-i={i}>
+				<figure class={['tour__figure', so_o?.pictureFrame, open !== step.id && 'so-state-off']} id={pictureId(step)} style:--tour-i={i}>
 					<SoImage image={step.image} sizes="auto, 100vw" class={['tour__picture', so_o?.picture]} />
 				</figure>
 			{/if}
@@ -64,46 +65,64 @@
 	</div>
 {/snippet}
 
+{#snippet introduction()}
+	{#if hasIntro}
+		<div class={['tour__intro', so_o?.intro]}>
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="tour__eyebrow">{eyebrow}</p>{/if}
+			{#if has(heading)}
+				<div class={['tour__title-column', so_o?.titleColumn]}>
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['tour__heading', so_o?.heading]}>{heading}</svelte:element>
+				</div>
+			{/if}
+			{#if has(lead)}
+				<div class={['tour__lead-column', so_o?.leadColumn]}>
+					<p data-so-text={so_text?.('lead')} class={['tour__lead', so_o?.lead]}>{lead}</p>
+				</div>
+			{/if}
+		</div>
+	{/if}
+{/snippet}
+
 <section
-	class={['tour', 'so-section', `tour--tone-${variant_tone}`, `tour--layout-${variant_layout}`, so_o?.root, className]}
+	class={['tour', 'so-section', `tour--tone-${variant_tone}`, `tour--layout-${variant_layout}`, variant_layout === 'stage' && 'tour--ends-on-stage', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['tour__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['tour__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="tour__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['tour__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['tour__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
+		{#if !picturedStage}{@render introduction()}{/if}
 		{#if has(steps)}
-			<div class={['tour__layout', !hasStage && 'tour__layout--bare', so_o?.layout]}>
+			<div class={['tour__layout', picturedStage && 'tour__layout--stage', !hasStage && 'tour__layout--bare', so_o?.layout]}>
 				{#if hasStage && variant_layout === 'media-first'}{@render pictures()}{/if}
-				<ol class={['tour__steps', so_o?.list]}>
-					{#each steps as step, i (step.id)}
-						<li class={['tour__step', so_o?.step, so_oi?.[step.id]?.step]} style:--tour-i={i}>
-							<SoLink
-								data-so-text={so_text?.('steps.title', step.id)}
-								appearance="plain"
-								so_control
-								class={['tour__trigger', so_o?.stepTitle]}
-								onclick={() => (chosen = step.id)}
-								aria-expanded={open === step.id}
-								aria-disabled={open === step.id ? 'true' : undefined}
-								aria-controls={controls(step)}
-							>{step.title}</SoLink>
-							{#if has(step.description)}
-								<p
-									data-so-text={so_text?.('steps.description', step.id)}
-									id={detailsId(step)}
-									class={['tour__text', so_o?.stepText, so_oi?.[step.id]?.stepText, open !== step.id && 'so-state-off']}
-								>{@render prose(step.description)}</p>
-							{/if}
-						</li>
-					{/each}
-				</ol>
+				<!-- The rail and its list's holder draw a box only beside the pictures, from desktop up. -->
+				<div class={['tour__stage-rail', so_o?.stageRail]}>
+					{#if picturedStage}{@render introduction()}{/if}
+					<div class="tour__stage-steps">
+						<ol class={['tour__steps', picturedStage && 'tour__steps--stage', so_o?.list]}>
+							{#each steps as step, i (step.id)}
+								<li class={['tour__step', so_o?.step, so_oi?.[step.id]?.step]} style:--tour-i={i}>
+									<SoLink
+										data-so-text={so_text?.('steps.title', step.id)}
+										appearance="plain"
+										so_control
+										class={['tour__trigger', so_o?.stepTitle]}
+										onclick={() => (chosen = step.id)}
+										aria-expanded={open === step.id}
+										aria-disabled={open === step.id ? 'true' : undefined}
+										aria-controls={controls(step)}
+									>{step.title}</SoLink>
+									{#if has(step.description)}
+										<div class={['tour__text-cell', open !== step.id && 'so-state-off']}>
+											<p
+												data-so-text={so_text?.('steps.description', step.id)}
+												id={detailsId(step)}
+												class={['tour__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}
+											>{@render prose(step.description)}</p>
+										</div>
+									{/if}
+								</li>
+							{/each}
+						</ol>
+					</div>
+				</div>
 				{#if hasStage && variant_layout !== 'media-first'}{@render pictures()}{/if}
 			</div>
 		{/if}
@@ -157,9 +176,14 @@
 
 	/* The introduction: eyebrow over a heading, the lead beside the heading's last line from desktop up. */
 	.tour__intro {
+		--tour-title-split: 7;
 		display: grid;
 		row-gap: var(--so-space-xs);
 		min-width: 0;
+	}
+	.tour__title-column,
+	.tour__lead-column {
+		display: contents;
 	}
 	.tour__eyebrow {
 		color: var(--tour-muted);
@@ -189,24 +213,30 @@
 		letter-spacing: var(--so-text-lead-tracking);
 	}
 	@media (min-width: 1024px) {
-		.tour__intro {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		:where(.tour:not(.tour--layout-stage)) .tour__intro {
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--tour-title-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 		}
 		.tour__eyebrow {
 			grid-column: 1 / -1;
 		}
-		.tour__heading {
+		:where(.tour:not(.tour--layout-stage)) .tour__title-column,
+		:where(.tour:not(.tour--layout-stage)) .tour__lead-column {
+			display: flow-root;
+			min-width: 0;
+		}
+		:where(.tour:not(.tour--layout-stage)) .tour__title-column {
 			grid-column: 1;
 		}
-		.tour__lead {
+		:where(.tour:not(.tour--layout-stage)) .tour__lead-column {
 			grid-column: 2;
 			align-self: end;
-			margin-block-start: 0;
 		}
-		/* With no heading the lead is the introduction: it takes the start edge, never a stranded right column. */
-		.tour__lead:where(.tour__intro:not(:has(.tour__heading)) *) {
+		.tour__lead-column:where(.tour__intro:not(:has(> .tour__title-column)) *) {
 			grid-column: 1;
+		}
+		:where(.tour:not(.tour--layout-stage)) .tour__lead {
+			margin-block-start: 0;
 		}
 	}
 
@@ -216,6 +246,10 @@
 		flex-direction: column;
 		row-gap: var(--so-space-lg);
 		counter-reset: tour;
+	}
+	.tour__stage-rail,
+	.tour__stage-steps {
+		display: contents;
 	}
 	.tour__steps {
 		min-width: 0;
@@ -279,8 +313,11 @@
 			color: inherit;
 		}
 	}
-	.tour__text {
+	.tour__text-cell {
 		grid-column: 2;
+		min-width: 0;
+	}
+	.tour__text {
 		max-width: 26em;
 		padding-block-end: var(--so-space-md);
 		color: var(--tour-muted);
@@ -368,6 +405,10 @@
 		.tour__stage {
 			display: contents;
 		}
+		.tour__intro:where(.tour__stage-rail > *) {
+			order: -1;
+			margin-block-end: var(--so-space-2xl);
+		}
 		.tour__step {
 			order: calc(var(--tour-i, 0) * 2);
 		}
@@ -387,7 +428,18 @@
 			align-items: flex-start;
 			column-gap: var(--so-space-2xl);
 		}
-		.tour__steps {
+		.tour__stage-rail {
+			display: grid;
+			flex: var(--tour-split) 1 0;
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: inherit;
+			min-width: 0;
+		}
+		/* No pictures: no rail, the list alone. */
+		.tour__stage-rail:where(.tour__layout--bare *) {
+			display: contents;
+		}
+		.tour__steps:where(.tour__layout--bare *) {
 			flex: var(--tour-split) 1 0;
 		}
 		.tour__stage {
@@ -395,6 +447,138 @@
 			order: 0;
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
+		}
+	}
+
+	/* Opening a page, the heading is the page's title, at the size every other page's title takes. */
+	.tour__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	/* Stage: the words and the steps at the start, and the rest of the section, out to the page's edge, is the stage the
+	   picture stands on. */
+	.tour:where(.tour--layout-stage) {
+		overflow: clip;
+	}
+	.tour__figure:where(.tour--layout-stage *) {
+		padding: 0;
+		border: 0;
+		border-radius: var(--so-radius-frame, var(--so-radius-lg));
+		background: transparent;
+	}
+	:where(.tour--layout-stage .tour__figure) :global(.tour__picture) {
+		border: 1px solid var(--so-color-frame-edge, var(--so-color-border));
+		border-radius: var(--so-radius-frame, var(--so-radius-lg));
+		box-shadow: none;
+	}
+	@media (max-width: 1023.98px) {
+		.tour__figure:where(.tour--layout-stage *) {
+			padding: var(--so-space-lg);
+			border-radius: var(--so-radius-lg);
+			background: var(--so-color-stage, var(--so-color-brand));
+		}
+	}
+	@media (min-width: 1024px) {
+		.tour__inner:where(.tour--layout-stage *) {
+			column-gap: var(--so-space-3xl);
+		}
+		.tour__inner:where(.tour--layout-stage *):where(:not(:has(> .tour__layout--stage))) {
+			grid-template-rows: auto 1fr;
+		}
+		.tour__layout--stage {
+			--tour-split: 4;
+			display: grid;
+			grid-template-columns: calc((100% - var(--so-space-3xl)) * var(--tour-split) / 12) minmax(0, 1fr);
+			column-gap: inherit;
+			row-gap: inherit;
+			align-items: stretch;
+		}
+		.tour__stage-rail:where(.tour__layout--stage *) {
+			grid-template-rows: auto 1fr;
+		}
+		.tour__stage-steps:where(.tour__layout--stage *) {
+			display: block;
+			align-self: start;
+			border-block-end: 1px solid var(--tour-line);
+		}
+		/* The stage rail owns this list’s outer edge, so a separate list box would add another edge. */
+		.tour__steps--stage {
+			display: contents;
+		}
+		.tour__intro:where(.tour--layout-stage *) {
+			grid-template-columns: minmax(0, 1fr);
+			grid-column: 1;
+		}
+		.tour__lead:where(.tour--layout-stage *) {
+			grid-column: 1;
+			margin-block-start: var(--so-space-sm);
+		}
+		.tour__layout--bare:where(.tour--layout-stage *) {
+			display: contents;
+		}
+		.tour__stage:where(.tour--layout-stage *) {
+			position: relative;
+			isolation: isolate;
+			inset-block-start: 0;
+			grid-column: 2;
+			align-self: stretch;
+			align-content: center;
+		}
+		.tour__stage:where(.tour--layout-stage *)::before {
+			content: '';
+			position: absolute;
+			z-index: -1;
+			inset-block: -100vh;
+			inset-inline: calc(var(--so-space-2xl) * -1) -100vw;
+			background-color: var(--so-color-stage, var(--so-color-brand));
+		background-image: repeating-radial-gradient(
+			circle at 40% 60%,
+			transparent 0 calc(var(--so-space-stage-ring, 72px) - 1.5px),
+			var(--so-color-stage-line, transparent) calc(var(--so-space-stage-ring, 72px) - 1px) var(--so-space-stage-ring, 72px)
+		);
+		}
+	}
+
+	/* Without pictures there is no stage: the steps take its side of the row. */
+	@media (min-width: 1024px) {
+		.tour__steps:where(.tour--layout-stage .tour__layout--bare *) {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+			align-self: start;
+			max-width: none;
+		}
+	}
+	/* A chevron at the end of each row says it opens: down while it is closed, up on the open one. */
+	.tour__step {
+		grid-template-columns: auto minmax(0, 1fr) auto;
+	}
+	.tour__step::after {
+		content: '';
+		grid-column: 3;
+		grid-row: 1;
+		align-self: start;
+		width: 0.5em;
+		height: 0.5em;
+		margin-block-start: calc(var(--so-space-md) + 0.35em);
+		margin-inline-end: var(--so-space-2xs);
+		border-block-end: 2px solid var(--tour-muted);
+		border-inline-end: 2px solid var(--tour-muted);
+		rotate: 45deg;
+	}
+	.tour__step:where(:dir(rtl))::after {
+		rotate: -45deg;
+	}
+	.tour__step:where(:has(:global([aria-expanded='true'])))::after {
+		margin-block-start: calc(var(--so-space-md) + 0.6em);
+		border-color: var(--tour-mark);
+		scale: -1;
+	}
+	@media print {
+		.tour__step::after {
+			display: none;
 		}
 	}
 </style>

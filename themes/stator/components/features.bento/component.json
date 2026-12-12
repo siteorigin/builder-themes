@@ -393,7 +393,33 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"titleShare": {
+					"css": "--bento-title-split",
+					"kind": "number",
+					"label": "Title width",
+					"description": "How many twelfths of the available width the heading takes beside the lead.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide lead"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide title"
+						}
+					]
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -420,7 +446,33 @@
 				"columns",
 				"gridAutoFlow",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"featuredShare": {
+					"css": "--bento-featured-share",
+					"kind": "number",
+					"label": "Featured width",
+					"description": "How many of twelve desktop columns the featured item takes beside the other features.",
+					"min": 6,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Standard"
+						},
+						{
+							"value": 8,
+							"label": "Wide featured panel"
+						}
+					]
+				}
+			}
 		},
 		"featured": {
 			"nodeId": "featured",
@@ -435,8 +487,37 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
-			]
+				"transitionEasing",
+				"paddingBlock",
+				"paddingInline",
+				"rowGap"
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--bento-featured-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many twelfths of the available width the copy takes beside the picture in the Panels layout.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide copy"
+						}
+					]
+				}
+			}
 		},
 		"featuredBody": {
 			"nodeId": "featuredBody",
@@ -471,7 +552,9 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"paddingBlock",
+				"paddingInline"
 			],
 			"list": "items"
 		},
@@ -505,6 +588,28 @@
 				"transitionEasing"
 			],
 			"list": "items"
+		},
+		"featuredMedia": {
+			"nodeId": "featuredMedia",
+			"label": "Featured picture column",
+			"styleControls": []
+		},
+		"panelPicture": {
+			"nodeId": "panelPicture",
+			"label": "Featured panel picture",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Heading column",
+			"styleControls": []
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Lead column",
+			"styleControls": []
 		}
 	},
 	"variantAxes": {
@@ -534,8 +639,37 @@
 				},
 				"featured-end": {
 					"label": "Featured card on the end side"
+				},
+				"panels": {
+					"label": "Colour panels, for phone screens"
 				}
 			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Copy and picture",
+			"part": "featured",
+			"variable": "copyShare",
+			"between": [
+				"featuredBody",
+				"featuredMedia"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Heading and lead",
+			"part": "intro",
+			"variable": "titleShare",
+			"between": [
+				"titleColumn",
+				"leadColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	]
 }

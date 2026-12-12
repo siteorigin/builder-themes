@@ -16,12 +16,14 @@ export function inSection(b: ContentBuilder, children: string[], tone: 'default'
 }
 
 /**
- * A kit's contact form: a name, an email, a topic chosen from the kit's own list and a message, on a muted band, with
- * the kit's heading and lead. Every kit writes its own, so no product's questions reach another's Contact page.
+ * A kit's contact form: a name, an email, a topic chosen from the kit's own list and a message, with the
+ * kit's heading, lead and addresses, arranged the way the kit's Contact page asks for. Every kit writes its own, so no product's questions reach another's Contact page.
  */
 export function contactForm(
   b: ContentBuilder,
-  form: { heading: string; lead: string; emailLabel?: string; topics: Array<[label: string, value: string]>; message: string; extra?: Array<{ label: string; name: string }> }
+  form: { heading: string; lead: string; contacts?: Array<[label: string, email: string]>; /** The address to use while the form is not connected, when none is listed beside it. */ instead?: string; emailLabel?: string; topics: Array<[label: string, value: string]>; message: string; extra?: Array<{ label: string; name: string }> },
+  /** How the page is arranged: the form's tone and layout, and Heading 1 where the form opens the page. */
+  look: { tone?: 'default' | 'muted' | 'stage'; layout?: 'default' | 'split' | 'centered'; title?: boolean } = {}
 ): string {
   const fields = [
     { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
@@ -37,5 +39,14 @@ export function contactForm(
     },
     { label: 'Message', name: 'message', type: 'textarea', required: true, placeholder: form.message }
   ].map((f, i) => ({ id: `item-${i + 1}`, ...f }));
-  return b.place('contact.form', { eyebrow: '', heading: form.heading, lead: form.lead, fields, endpoint: '', accessKey: '' }, { variant: { tone: 'muted' } });
+  return b.place('contact.form', {
+    eyebrow: '',
+    heading: form.heading,
+    headingLevel: look.title ? 'h1' : 'h2',
+    lead: form.lead,
+    contacts: (form.contacts ?? []).map(([label, email], i) => ({ id: `address-${i + 1}`, label, value: email, link: { type: 'email', target: email } })),
+    ...(form.instead ? { insteadLabel: form.instead, insteadLink: { type: 'email', target: form.instead } } : {}),
+    fields, endpoint: '',
+    accessKey: ''
+  }, { variant: { tone: look.tone ?? 'muted', layout: look.layout ?? 'default' } });
 }

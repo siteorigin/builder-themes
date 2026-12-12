@@ -248,7 +248,33 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"titleShare": {
+					"css": "--tour-title-split",
+					"kind": "number",
+					"label": "Title width",
+					"description": "How many of twelve shares the title takes beside the lead, outside Stage, from desktop up.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide lead"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide title"
+						}
+					]
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -279,7 +305,7 @@
 					"css": "--tour-split",
 					"kind": "number",
 					"label": "Steps width",
-					"description": "How many of twelve columns the steps take beside the picture, from tablet up; the picture takes the rest.",
+					"description": "How many of twelve columns the steps take beside the picture, from desktop up; the picture takes the rest. With the full-width stage they take four until you set it.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -333,7 +359,9 @@
 			"label": "Step description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth",
+				"paddingBlockEnd"
 			],
 			"list": "steps"
 		},
@@ -350,6 +378,31 @@
 				"radius",
 				"shadow"
 			]
+		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Title column",
+			"styleControls": []
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Lead column",
+			"styleControls": []
+		},
+		"stageRail": {
+			"nodeId": "stageRail",
+			"label": "Steps side",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"pictureFrame": {
+			"nodeId": "pictureFrame",
+			"label": "Picture frame",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
 		}
 	},
 	"handles": [
@@ -359,8 +412,20 @@
 			"part": "layout",
 			"variable": "stepsShare",
 			"between": [
-				"list",
+				"stageRail",
 				"stage"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Heading and lead",
+			"part": "intro",
+			"variable": "titleShare",
+			"between": [
+				"titleColumn",
+				"leadColumn"
 			],
 			"of": 12,
 			"sizing": "space"
@@ -393,6 +458,9 @@
 				},
 				"media-first": {
 					"label": "Picture first"
+				},
+				"stage": {
+					"label": "Picture on the stage, to the edge"
 				}
 			}
 		}

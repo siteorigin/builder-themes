@@ -7,7 +7,7 @@
 	 * picture, category or author simply leaves that part out.
 	 *
 	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
-	 * nothing when there are none. The Read more cue follows the title's link too, but is left out of the Tab order and
+	 * nothing when there are none, unless `emptyText` says so. The Read more cue follows the title's link too, but is left out of the Tab order and
 	 * hidden from screen readers, which hear the title's link once.
 	 */
 	import { has, isDate } from '../runtime/util.js';
@@ -19,6 +19,7 @@
 		heading = 'Latest articles',
 		headingLevel = 'h2',
 		lead = '',
+		emptyText = '',
 		collection = '',
 		category = '',
 		tag = '',
@@ -31,6 +32,7 @@
 		showCategories = true,
 		showReadMore = false,
 		readMoreLabel = 'Read more',
+		skipNewest = false,
 		items = [],
 		so_editing = false,
 		variant_tone = 'default',
@@ -43,7 +45,9 @@
 		class: className = ''
 	} = $props();
 
-	const entries = $derived(items.filter((item) => has(item.pageLink)));
+	const entries = $derived(items.filter((item) => has(item.pageLink)).slice(skipNewest ? 1 : 0));
+	/** Nothing is published yet and there are words for it: they stand where the supporting text would, which speaks of the entries. */
+	const waiting = $derived(entries.length === 0 && has(emptyText));
 	const pictured = $derived(variant_layout !== 'text');
 	const dated = (item) => showDate && has(item.dateLabel);
 	const authored = (item) => showAuthor && has(item.byline);
@@ -51,9 +55,10 @@
 	const withMeta = $derived(entries.some((item) => dated(item) || authored(item)));
 </script>
 
-<!-- A collection with no entries yet: a published page leaves the listing out, unless its heading is the page's title;
+<!-- A collection with no entries yet: a published page leaves the listing out, unless its heading is the page's title or
+     it has words for that;
      in Edit it stays, so the placement can be found and its collection chosen. -->
-{#if entries.length > 0 || so_editing || headingLevel === 'h1'}
+{#if entries.length > 0 || waiting || so_editing || headingLevel === 'h1'}
 <section
 	class={[
 		'posts',
@@ -69,41 +74,49 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['posts__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class={['posts__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
+		{#if has(eyebrow) || has(heading) || has(lead) || waiting}
+			<div class={['posts__heading-column', so_o?.headingColumn]}>
+				<div class={['posts__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="posts__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['posts__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if waiting}<p data-so-text={so_text?.('emptyText')} class={['posts__lead', so_o?.lead]}>{emptyText}</p>{:else if has(lead)}<p data-so-text={so_text?.('lead')} class={['posts__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
 			</div>
 		{/if}
 		{#if entries.length > 0}
-			<ul class={['posts__list', so_o?.list]}>
-				{#each entries as item (item.id)}
-					<li class="posts__item">
-						<article class={['posts__card', !(pictured && has(item.image)) && 'posts__card--bare', so_o?.card]}>
-							{#if pictured && has(item.image)}<SoImage image={item.image} sizes="auto, 100vw" class={['posts__image', so_o?.cardImage]} />{/if}
-							<div class={['posts__body', so_o?.cardBody]}>
-								{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-								<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink>
-								{#if dated(item) || authored(item)}
-									<p class={['posts__meta', so_o?.cardMeta]}>
-										{#if dated(item)}
-											{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}
-										{/if}
-										{#if authored(item)}<span>{item.byline}</span>{/if}
-									</p>
-								{/if}
-								{#if showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
-								{#if showReadMore && has(readMoreLabel)}
-									<SoLink link={item.pageLink} appearance="text" tabindex="-1" aria-hidden="true" class={['posts__more', so_o?.cardReadMore]}>{readMoreLabel}</SoLink>
-								{/if}
-							</div>
-						</article>
-					</li>
-				{/each}
-			</ul>
+			<div class={['posts__entries-column', so_o?.entriesColumn]}>
+				<ul class={['posts__list', so_o?.list]}>
+					{#each entries as item (item.id)}
+						<li class={['posts__item', so_o?.entry]}>
+							<article class={['posts__card', !(pictured && has(item.image)) && 'posts__card--bare', so_o?.card]}>
+								{#if pictured && has(item.image)}<SoImage image={item.image} sizes={variant_layout === 'masonry' ? '(min-width: 768px) 50vw, 100vw' : 'auto, 100vw'} class={['posts__image', so_o?.cardImage]} />{/if}
+								<div class={['posts__body', so_o?.cardBody]}>
+									{#if showCategories && has(item.category)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+									<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink>
+									{#if dated(item) || authored(item)}
+										<p class={['posts__meta', so_o?.cardMeta]}>
+											{#if dated(item)}
+												{#if isDate(item.date)}<time datetime={item.date}>{item.dateLabel}</time>{:else}<span>{item.dateLabel}</span>{/if}
+											{/if}
+											{#if authored(item)}<span>{item.byline}</span>{/if}
+										</p>
+									{/if}
+									{#if showExcerpt && has(item.excerpt)}
+										<div class="posts__text-cell">
+											<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>
+										</div>
+									{/if}
+									{#if showReadMore && has(readMoreLabel)}
+										<SoLink link={item.pageLink} appearance="text" tabindex="-1" aria-hidden="true" class={['posts__more', so_o?.cardReadMore]}>{readMoreLabel}</SoLink>
+									{/if}
+								</div>
+							</article>
+						</li>
+					{/each}
+				</ul>
+			</div>
 		{/if}
 	</div>
 </section>
@@ -127,11 +140,16 @@
 		padding-block: var(--so-space-section);
 	}
 	.posts__inner {
+		--posts-heading-split: 4;
 		display: grid;
 		gap: var(--so-space-2xl);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
+	}
+	.posts__heading-column,
+	.posts__entries-column {
+		display: contents;
 	}
 	.posts__intro {
 		display: grid;
@@ -212,6 +230,10 @@
 	}
 
 	.posts__list {
+		--posts-picture-split: 6;
+		--posts-date-rail: 10;
+		--posts-masonry-column-gap: 100;
+		--posts-masonry-row-gap: 100;
 		display: grid;
 		min-width: 0;
 	}
@@ -267,7 +289,7 @@
 		color: inherit;
 	}
 	:where(.posts--layout-standard .posts__card, .posts--layout-image-left .posts__card, .posts--layout-image-right .posts__card, .posts--layout-alternating .posts__card, .posts--layout-featured .posts__item:first-child) :global(.posts__title) {
-		font-size: max(var(--so-text-h3-size) * 1.3, var(--so-text-h2-size) * 0.55);
+		font-size: max(var(--so-text-h3-size) * 1.3, var(--so-text-h2-size) * 0.72);
 		letter-spacing: var(--so-text-h2-tracking);
 	}
 	.posts__text:where(:is(.posts--layout-standard, .posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) *, .posts--layout-featured .posts__item:first-child *) {
@@ -296,6 +318,9 @@
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		font-variant-numeric: tabular-nums;
 		color: var(--posts-muted);
+	}
+	.posts__text-cell {
+		min-width: 0;
 	}
 	.posts__text {
 		max-width: 36em;
@@ -330,11 +355,11 @@
 	/* Masonry: columns of cards that keep each picture's own shape. */
 	:where(.posts--layout-masonry) .posts__list {
 		display: block;
-		column-gap: var(--so-space-lg);
+		column-gap: calc(var(--so-space-lg) * var(--posts-masonry-column-gap) / 100);
 	}
 	:where(.posts--layout-masonry) .posts__item {
 		break-inside: avoid;
-		margin-block-end: var(--so-space-lg);
+		margin-block-end: calc(var(--so-space-lg) * var(--posts-masonry-row-gap) / 100);
 	}
 	:where(.posts--layout-masonry) .posts__card {
 		gap: 0;
@@ -417,12 +442,12 @@
 			column-count: 2;
 		}
 		:where(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card:where(:not(.posts__card--bare)) {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-			column-gap: var(--so-space-xl);
-			align-items: start;
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--posts-picture-split) / 12) minmax(0, 1fr);
+			column-gap: var(--so-space-2xl);
+			align-items: center;
 		}
 		.posts__card:where(:not(.posts__card--bare)):where(.posts--layout-image-right *, .posts--layout-alternating .posts__item:nth-child(even) *) {
-			grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * (12 - var(--posts-picture-split)) / 12) minmax(0, 1fr);
 		}
 		:where(.posts--layout-image-right .posts__card:not(.posts__card--bare), .posts--layout-alternating .posts__item:nth-child(even) .posts__card:not(.posts__card--bare)) :global(.posts__image) {
 			order: 2;
@@ -433,13 +458,13 @@
 			padding: var(--so-space-xl);
 		}
 		.posts__card:where(:not(.posts__card--bare)):where(.posts--layout-featured .posts__item:first-child *) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * (var(--posts-picture-split) + 1) / 12) minmax(0, 1fr);
 			align-items: center;
 		}
 		/* The changelog row: dates hang in their own column at the start. A list with no date or byline on any row (guides)
 		   is one reading column: category, title and excerpt together. */
 		:where(.posts--layout-text.posts--with-meta) .posts__body {
-			grid-template-columns: 10rem minmax(0, 1fr);
+			grid-template-columns: calc(var(--posts-date-rail) * 1rem) minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
 		}
 		:where(.posts--layout-text.posts--with-meta) .posts__body > * {
@@ -459,7 +484,7 @@
 			grid-column: 1 / -1;
 		}
 		.posts__card:where(:not(.posts__card--bare)):where(.posts--layout-grid .posts__item:nth-child(2n + 1):last-child *) {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: calc((100% - var(--so-space-xl)) * (var(--posts-picture-split) - 1) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 			align-items: start;
 		}
@@ -474,20 +499,27 @@
 		/* A heading rail beside the list, for the layouts that are one long column. */
 		.posts__inner:where(.posts--layout-text *, .posts--layout-standard *) {
 			--posts-columns: max(2, var(--so-grid-columns));
-			--posts-rail: round(max(1, min(var(--posts-columns) - 1, var(--posts-columns) * 4 / 12)), 1);
+			--posts-rail: round(max(1, min(var(--posts-columns) - 1, var(--posts-columns) * var(--posts-heading-split) / 12)), 1);
 			grid-template-columns: repeat(var(--posts-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		.posts__intro:where(.posts--layout-text *, .posts--layout-standard *) {
+		.posts__heading-column:where(.posts--layout-text *, .posts--layout-standard *) {
+			display: block;
+			min-width: 0;
 			grid-column: 1 / span var(--posts-rail);
 		}
-		.posts__list:where(.posts--layout-text *, .posts--layout-standard *) {
+		.posts__entries-column:where(.posts--layout-text *, .posts--layout-standard *) {
+			display: block;
+			min-width: 0;
 			grid-column: calc(var(--posts-rail) + 1) / -1;
 		}
 		/* With no heading there is no rail: the list starts on the section's start edge, at the same measure. */
-		.posts__list:where(.posts--layout-text *, .posts--layout-standard *):where(:first-child) {
-			grid-column: 1 / span calc(var(--posts-columns) - var(--posts-rail));
+		.posts__entries-column:where(.posts--layout-text *, .posts--layout-standard *):where(:first-child) {
+			grid-column: 1 / -1;
+		}
+		:where(.posts--layout-text .posts__entries-column:first-child, .posts--layout-standard .posts__entries-column:first-child) .posts__list {
+			max-width: 50rem;
 		}
 	}
 	@media (max-width: 767.98px) {
@@ -496,6 +528,53 @@
 		}
 		:where(.posts--layout-text) .posts__meta {
 			order: -1;
+		}
+	}
+
+	/* Opening a page, the heading is the page's title, at the size every other page's title takes. */
+	.posts__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+
+	/* Text rows carry the page by themselves, so their words are a size up from a card's. */
+	:where(.posts--layout-text .posts__card) :global(.posts__title) {
+		font-size: calc(var(--so-text-h3-size) * 1.2);
+	}
+	.posts__text:where(.posts--layout-text *) {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+
+	/* In the layouts with a picture at the side, a post without one sets its title on one side and its text on the other. */
+	@media (min-width: 768px) {
+		.posts__body:where(:is(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--bare *) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			column-gap: var(--so-space-2xl);
+		}
+		.posts__category:where(:is(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--bare *) {
+			grid-column: 1 / -1;
+		}
+		:where(:is(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--bare) :global(.posts__title) {
+			grid-area: 2 / 1;
+		}
+		.posts__meta:where(:is(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--bare *) {
+			grid-area: 3 / 1;
+		}
+		.posts__text:where(:is(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--bare *) {
+			grid-area: 2 / 2;
+		}
+		:where(:is(.posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) .posts__card--bare) :global(.posts__more) {
+			grid-area: 3 / 2;
+		}
+	}
+	/* Exactly four in a grid are two rows of two, never three and a lonely fourth. */
+	@media (min-width: 1024px) {
+		.posts__list:where(.posts--layout-grid:not(.posts--columns-4) *):where(:has(> :nth-child(4):last-child)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 </style>

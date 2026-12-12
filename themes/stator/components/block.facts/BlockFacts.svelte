@@ -29,7 +29,7 @@
 		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
 	{#if has(items)}
-		<dl class="facts__list">
+		<dl class={['facts__list', so_o?.factsList]}>
 			{#each items as item (item.id)}
 				<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
 					<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
@@ -111,6 +111,9 @@
 		letter-spacing: var(--so-text-h3-tracking);
 	}
 	.facts__list {
+		--facts-label-split: 4;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		margin: 0;
 	}
 	.facts__row {
@@ -140,7 +143,7 @@
 	/* Labels beside values: from tablet up, a label column and the value. */
 	@media (min-width: 480px) {
 		:where(.facts--layout-default) .facts__row {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-columns: calc((100% - var(--so-space-md)) * var(--facts-label-split) / 12) minmax(0, 1fr);
 			align-items: baseline;
 			column-gap: var(--so-space-md);
 		}
@@ -150,7 +153,6 @@
 	 * the body's own size, as many columns as the width holds.
 	 */
 	:where(.facts--layout-grid) .facts__list {
-		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
 		column-gap: var(--so-space-lg);
 	}

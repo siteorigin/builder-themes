@@ -53,5 +53,25 @@
 			"initials": "ع",
 			"disclosure": "اقتباس تجريبي: استبدله بكلمات عميل حقيقي."
 		}
+	},
+	"handles-set": {
+		"props": {
+			"quote": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"name": "A longer name for the person quoted",
+			"role": "A longer line on what they had done, running onto a second line on a phone",
+			"sourceLabel": "Where the quote first appeared",
+			"sourceLink": {
+				"type": "url",
+				"target": "https://example.com/source"
+			},
+			"disclosure": "A longer disclosure that runs to two or three sentences, to show how the small print wraps beneath the signature."
+		},
+		"overrides": {
+			"portrait": {
+				"base": {
+					"width": "4.25rem"
+				}
+			}
+		}
 	}
 }

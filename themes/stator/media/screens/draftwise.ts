@@ -8,10 +8,10 @@
  *   npx tsx --tsconfig tsconfig.json themes/stator/media/screens/draftwise.ts review     those whose ID ends so
  *   ... --out <dir>                                                                     somewhere else, to compare
  *
- * Each is drawn to be read where the kit shows it. The workspace (the brief and draft, then the review) fills the hero's full-width frame
- * (896 × 560 CSS pixels, its brief and draft in the start half, which a phone shows); the three How it works steps
- * (640 × 400) and the template picker (720 × 450) fill a step or a feature row at 16:10; the four
- * documents, one each, fill a use-case or example card and its entry page (420 × 280, 3:2). Phones crop a picture from
+ * Each is drawn to be read where the kit shows it. The hero's two papers stand across the opening at nearly their own size (1136 × 520
+ * CSS pixels), with one of its own for phones (332 × 400); the three How it works steps
+ * (500 × 400, 5:4) and the template picker (720 × 450) fill a step or a feature row at 16:10; the four
+ * documents, one each, fill a use-case or example card and its entry page (342 × 228, 3:2). Phones crop a picture from
  * its top start, so the start of each wide view holds what its copy talks about. There is no window chrome: the theme's
  * own frame is the window.
  */
@@ -48,9 +48,9 @@ const CSS = `
 @font-face { font-family: Inter; src: url(data:font/woff2;base64,${font('inter', 'inter-latin-wght-normal.woff2')}) format('woff2'); font-weight: 100 900; }
 @font-face { font-family: Mono; src: url(data:font/woff2;base64,${font('jetbrains-mono', 'jetbrains-mono-latin-wght-normal.woff2')}) format('woff2'); font-weight: 100 800; }
 :root {
-  --ink: #122033; --muted: #52647b; --faint: #5f6f85; --line: #e2e8f1; --line-2: #d5ddea;
-  --ground: #f6f8fc; --panel: #ffffff; --accent: #2454d6; --accent-soft: #e9effc;
-  --ok: #17704a; --ok-soft: #e2f3ea; --added: #8f5208; --added-soft: #fcf1df; --mark: #fdf0d5;
+  --ink: #141414; --muted: #5c5b55; --faint: #6b6a63; --line: #e6e4da; --line-2: #d3d0c3;
+  --ground: #f8f7f2; --panel: #ffffff; --accent: #141414; --accent-soft: #fff0ab;
+  --ok: #17704a; --ok-soft: #e2f3ea; --added: #8f5208; --added-soft: #fcf1df; --mark: #ffe476;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100%; height: 100%; }
@@ -124,32 +124,44 @@ body { font: 500 14px/1.45 Inter, sans-serif; color: var(--ink); background: var
 .card.added .t { color: var(--added); }
 .card .acts { display: flex; gap: 6px; margin-top: 6px; }
 
-/* Hero: the brief and draft at the start, the review at the end, each half of the frame. */
-.hero { display: grid; grid-template-columns: 448px 1fr; flex: 1; min-height: 0; }
-.lhs { display: flex; flex-direction: column; gap: 14px; padding: 16px 22px 0; border-inline-end: 1px solid var(--line); min-width: 0; }
-.briefbox { display: flex; flex-direction: column; gap: 4px; padding: 10px 14px 12px; border-radius: 10px; background: var(--ground); border: 1px solid var(--line); }
-.briefbox .label { margin-block-end: 2px; }
+/* Hero: two papers on the highlighter's yellow. What the visitor wrote is white on black, on the brief and again where
+   it turns up in the draft; what nobody wrote is marked in the yellow itself. */
+.papers { position: relative; display: block; background: #ffd836; }
+.papers .slab { position: absolute; left: 36px; top: 40px; width: 360px; height: 300px; padding: 28px 30px; background: #141414; color: #fff; }
+.papers .slab b { display: block; margin-top: 18px; font-size: 41px; font-weight: 640; letter-spacing: -.04em; line-height: 1.12; }
+.papers .cap { display: block; font-size: 19px; font-weight: 600; letter-spacing: -.012em; }
+.papers .sheet { position: absolute; left: 352px; top: 76px; right: 0; bottom: 0; padding: 32px 0 0 46px; background: #fff; box-shadow: 0 18px 44px rgb(60 45 0 / .26); }
+.papers .sheet .cap { color: var(--muted); }
+.papers .sheet i { margin-inline-start: 12px; padding: 2px 7px; border: 1px solid var(--line-2); font-style: normal; font-size: 14px; font-weight: 500; }
+.papers p { margin-top: 18px; font-size: 57px; font-weight: 660; letter-spacing: -.05em; line-height: 1.24; white-space: nowrap; }
+.papers .mine { padding: 0 14px 5px; margin-inline-start: -14px; background: #141414; color: #fff; }
+.papers .theirs { display: block; width: fit-content; margin: 24px 0 0 -14px; padding: 4px 14px 9px; background: #ffd836; }
+.papers .ask { position: absolute; left: 46px; bottom: 34px; font-size: 20px; font-weight: 500; letter-spacing: -.012em; color: var(--muted); }
+.papers .ask b { color: var(--ink); font-weight: 660; }
+.papers.small .slab { left: 12px; top: 12px; width: 236px; height: 140px; padding: 12px 16px; }
+.small .slab b { margin-top: 5px; font-size: 26px; }
+.papers.small .cap { font-size: 14px; }
+.papers.small .sheet { left: 34px; top: 114px; padding: 12px 0 0 22px; }
+.papers.small .sheet i { font-size: 12px; margin-inline-start: 8px; }
+.papers.small p { margin-top: 7px; font-size: 31px; line-height: 1.22; }
+.papers.small .mine { padding: 0 8px 3px; margin-inline-start: -8px; }
+.papers.small .theirs { margin: 9px 0 0 -8px; padding: 1px 8px 4px; }
+.papers.small .ask { left: 22px; bottom: 12px; font-size: 15px; }
 .kv { display: grid; grid-template-columns: 76px 1fr; gap: 8px; font-size: 14.5px; line-height: 1.4; }
 .kv b { font-weight: 600; color: var(--muted); }
 .kv ul { list-style: none; display: flex; flex-direction: column; gap: 2px; }
 .kv li { display: flex; gap: 7px; }
 .kv li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--faint); margin-top: 8px; flex: none; }
-.draft > .label { display: block; margin-block-end: 6px; }
-.cue { display: flex; align-items: center; gap: 6px; font-size: 14px !important; font-weight: 650; color: var(--added); margin-top: -2px; }
-.cue .i { width: 16px; height: 16px; }
-.draft h1 { font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.015em; margin-block-end: 8px; }
-.draft p { font-size: 17px; line-height: 1.48; margin-block-end: 7px; }
-.hero .side { gap: 10px; padding: 18px 20px; }
 .side.quiet { background: var(--ground); gap: 8px; }
 .side.quiet .kv { grid-template-columns: 1fr; gap: 1px; font-size: 13.5px; }
 
 /* How it works: each step's screen, its work at the start (a phone's 4:5 crop), its context at the end. */
-.tour { display: grid; grid-template-columns: 340px 1fr; flex: 1; min-height: 0; }
-.tour > section { padding: 16px 20px 0; border-inline-end: 1px solid var(--line); min-width: 0; display: flex; flex-direction: column; }
+.tour { display: grid; grid-template-columns: 321px 1fr; flex: 1; min-height: 0; }
+.tour > section { padding: 14px 16px 0; border-inline-end: 1px solid var(--line); min-width: 0; display: flex; flex-direction: column; }
 .form { gap: 8px; padding-block-end: 16px !important; }
-.form .row { display: grid; grid-template-columns: 74px 1fr; gap: 8px; align-items: start; }
+.form .row { display: grid; grid-template-columns: 64px 1fr; gap: 4px; align-items: start; }
 .form .row b { font-size: 13px; font-weight: 600; color: var(--muted); padding-top: 7px; }
-.form .row span, .form .row ul { display: block; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--panel); font-size: 14px; line-height: 1.35; }
+.form .row span, .form .row ul { display: block; padding: 5px 9px; letter-spacing: -.012em; border-radius: 8px; border: 1px solid var(--line-2); background: var(--panel); font-size: 14px; line-height: 1.35; }
 .form .row ul { list-style: none; display: flex; flex-direction: column; gap: 3px; }
 .form .row li { display: flex; gap: 7px; }
 .form .row li::before { content: ''; width: 4px; height: 4px; border-radius: 50%; background: var(--faint); margin-top: 8px; flex: none; }
@@ -157,7 +169,7 @@ body { font: 500 14px/1.45 Inter, sans-serif; color: var(--ink); background: var
 .page p { font-size: 15px; line-height: 1.5; margin-block-end: 8px; }
 .page .part { font: 500 11px/1.2 Mono, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--faint); margin-block-end: 3px; }
 .page .card { margin-top: 2px; }
-.tour .side { padding: 16px 16px; gap: 8px; }
+.tour .side { padding: 14px; gap: 8px; }
 .parts { list-style: none; display: flex; flex-direction: column; gap: 6px; counter-reset: s; }
 .parts li { display: flex; gap: 10px; font-size: 15px; font-weight: 600; counter-increment: s; padding: 8px 10px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line-2); }
 .parts li::before { content: counter(s, decimal-leading-zero); font: 500 12px/1.7 Mono, monospace; color: var(--faint); }
@@ -187,7 +199,7 @@ body { font: 500 14px/1.45 Inter, sans-serif; color: var(--ink); background: var
 .tpl li::before { content: counter(s, decimal-leading-zero); font: 500 12px/1.6 Mono, monospace; color: var(--faint); }
 .tpl.on .chosen { margin-inline-start: auto; }
 
-/* A document on its own, for cards (420 × 280). */
+/* A document on its own, for cards (342 × 228). */
 .one { flex: 1; padding: 16px 20px 0; display: flex; flex-direction: column; min-height: 0; }
 .one h1 { font-size: 19px; line-height: 1.22; font-weight: 650; letter-spacing: -.015em; margin-block-end: 9px; }
 .one p { font-size: 15px; line-height: 1.45; margin-block-end: 7px; }
@@ -203,27 +215,22 @@ body { font: 500 14px/1.45 Inter, sans-serif; color: var(--ink); background: var
 
 const top = (title: string, path: string, end: string, mini = false) => `<header class="top ${mini ? 'mini' : ''}"><span class="mark">${icon('mark')}</span><div class="crumb"><small>${path}</small><b>${title}</b></div><span class="sample">Sample</span><span class="grow"></span>${end}</header>`;
 const checkIcon = (s: Check['state']) => icon(s === 'ok' ? 'check' : s === 'added' ? 'flag' : 'todo');
-const ck = (c: Check) => `<div class="ck ${c.state}">${checkIcon(c.state)}<b>${c.label}</b><span>${c.detail}</span></div>`;
 
 /** The added line, wherever a screen marks it. */
 const ADDED = DOCS.followup.draft[2].p;
-const briefRows = (d: Doc) => `${d.brief.map(([k, v]) => `<div class="kv"><b>${k}</b><span>${v}</span></div>`).join('')}${d.points.length ? `<div class="kv"><b>Key points</b><ul>${d.points.map((p) => `<li>${p}</li>`).join('')}</ul></div>` : ''}`;
 const checkCard = (c: Check, actions = true) => `<div class="card ${c.state}"><div class="t">${checkIcon(c.state)}${c.label}</div><p>${c.detail}</p>${c.state === 'added' && actions ? '<div class="acts"><span class="btn sm">Keep</span><span class="btn sm">Take out</span></div>' : ''}</div>`;
 
-/** The hero: the brief and the draft written from it at the start (all a phone's crop shows, the flag included), the
- * review at the end. */
-const workspace = () => {
-  const d = DOCS.followup;
-  const done = d.checks.filter((c) => c.state === 'ok').length;
-  return `<div class="app">${top('Website relaunch follow-up', 'Drafts / Meeting follow-up', `<span class="waits">1 decision waiting</span><span class="btn off">Mark as reviewed</span>`)}
-  <div class="hero">
-    <section class="lhs">
-      <div class="briefbox"><span class="label">Brief</span>${d.brief.map(([k, v]) => `<div class="kv"><b>${k}</b><span>${v}</span></div>`).join('')}<div class="kv"><b>Key points</b><span>${d.points.join(' · ')}</span></div></div>
-      <div class="draft"><span class="label">First draft</span>
-        <h1>${d.title}</h1>${d.draft.map((x) => (x.p === ADDED ? `<p><span class="hl">${x.p}</span></p><p class="cue">${icon('flag')}Not in your brief: keep it or take it out</p>` : `<p>${x.p}</p>`)).join('')}</div>
-    </section>
-    <aside class="side"><h3>Review<small>${done} of ${d.checks.length} checked</small></h3>${d.checks.map((c) => checkCard(c)).join('')}</aside>
-  </div></div>`;
+/** The hero: one fact of the brief, the sentence it became with those words still in black, and the sentence nobody
+ * asked for, marked and waiting for an answer. */
+const OWNER = DOCS.followup.points.find((x) => x.startsWith('Sam'))!;
+const MADE = DOCS.followup.draft.map((x) => x.p).join(' ').match(new RegExp(`${OWNER}([^.]*\\.)`))![1].trim();
+const papers = (phone = false) => {
+  const [first, second] = [OWNER.slice(0, OWNER.indexOf(' the ')), OWNER.slice(OWNER.indexOf('the '))];
+  const asked = phone ? ADDED.replace(' by ', '<br>by ') : ADDED;
+  return `<div class="app papers${phone ? ' small' : ''}"><div class="slab"><span class="cap">Your brief</span><b>${OWNER}</b></div>
+    <div class="sheet"><span class="cap">The draft<i>Sample</i></span>
+      <p><span class="mine">${first}</span><br><span class="mine">${second}</span>${phone ? '<br>' : ' '}${MADE}<span class="theirs">${asked}</span></p>
+      <span class="ask"><b>Not in your brief.</b> Keep it${phone ? '?' : ', or take it out?'}</span></div></div>`;
 };
 
 /** How it works, step 1: the brief filled in for the chosen template, with the next step under it (all a phone's crop
@@ -244,7 +251,7 @@ const draft = () => {
   return `<div class="app">${top('Meeting follow-up', 'Drafts / First draft', '<span class="pill">First draft</span>', true)}
   <div class="tour">
     <section class="page"><h1>${d.title}</h1>${d.draft.map((x) => `<small class="part">${x.part}</small><p>${x.p}</p>`).join('')}</section>
-    <aside class="side quiet"><h3>From your brief</h3>${briefRows(d)}</aside>
+    <aside class="side quiet"><h3>From your brief</h3><ol class="parts">${d.points.map((p) => `<li>${p}</li>`).join('')}</ol><p class="hint">Short and friendly, for the website relaunch team.</p></aside>
   </div></div>`;
 };
 
@@ -274,24 +281,28 @@ const templates = () => {
 /** One document, as its card shows it: the draft and the one check that matters most. */
 const single = (d: Doc) => () => {
   const first = d.checks.find((c) => c.state !== 'ok') ?? d.checks[0];
+  // A card holds two lines of the draft and the one that needs a person: the entry prints the rest.
+  const last = d.draft.slice(-2);
+  const shown = last.some((x) => x.h || x.p.length > 60) ? last.slice(1) : last;
   const body = d.draft.some((x) => x.h)
-    ? d.draft.map((x) => `<div class="row"><b>${x.h}</b><span>${x.p}</span></div>`).join('')
-    : d.draft.map((x) => `<p>${x.p}</p>`).join('');
+    ? shown.map((x) => `<div class="row"><b>${x.h}</b><span>${x.p}</span></div>`).join('')
+    : shown.map((x) => `<p>${x.p === ADDED ? `<span class="hl">${x.p}</span>` : x.p.replace('we will arrange another day', '<span class="hl">$&</span>')}</p>`).join('');
   return `<div class="app">${top(d.template, 'First draft', '', true)}
-  <div class="one"><h1>${d.title}</h1>${body}${ck(first)}</div></div>`;
+  <div class="one"><h1>${d.title}</h1>${body}<div class="ck ${first.state}">${checkIcon(first.state)}<b>${first.state === 'added' ? first.label : `To check: ${first.label.toLowerCase()}`}</b></div></div></div>`;
 };
 
 /** Each picture: its CSS canvas and the size it is saved at (16:10 for the workspace views, 3:2 for the documents). */
 const SCREENS: Record<string, { width: number; height: number; out: [number, number]; draw: () => string }> = {
-  'draftwise-hero': { width: 896, height: 560, out: [2048, 1280], draw: workspace },
-  'draftwise-brief': { width: 640, height: 400, out: [2048, 1280], draw: brief },
-  'draftwise-draft': { width: 640, height: 400, out: [2048, 1280], draw: draft },
-  'draftwise-review': { width: 640, height: 400, out: [2048, 1280], draw: review },
+  'draftwise-hero': { width: 1136, height: 520, out: [2272, 1040], draw: () => papers() },
+  'draftwise-hero-phone': { width: 332, height: 400, out: [1328, 1600], draw: () => papers(true) },
+  'draftwise-brief': { width: 500, height: 400, out: [2000, 1600], draw: brief },
+  'draftwise-draft': { width: 500, height: 400, out: [2000, 1600], draw: draft },
+  'draftwise-review': { width: 500, height: 400, out: [2000, 1600], draw: review },
   'draftwise-templates': { width: 720, height: 450, out: [2048, 1280], draw: templates },
-  'draftwise-followup': { width: 420, height: 280, out: [1920, 1280], draw: single(DOCS.followup) },
-  'draftwise-update': { width: 420, height: 280, out: [1920, 1280], draw: single(DOCS.update) },
-  'draftwise-policy': { width: 420, height: 280, out: [1920, 1280], draw: single(DOCS.policy) },
-  'draftwise-email': { width: 420, height: 280, out: [1920, 1280], draw: single(DOCS.email) }
+  'draftwise-followup': { width: 342, height: 228, out: [1920, 1280], draw: single(DOCS.followup) },
+  'draftwise-update': { width: 342, height: 228, out: [1920, 1280], draw: single(DOCS.update) },
+  'draftwise-policy': { width: 342, height: 228, out: [1920, 1280], draw: single(DOCS.policy) },
+  'draftwise-email': { width: 342, height: 228, out: [1920, 1280], draw: single(DOCS.email) }
 };
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

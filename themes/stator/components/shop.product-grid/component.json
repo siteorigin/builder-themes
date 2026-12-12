@@ -342,6 +342,28 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"filterRail": {
+			"nodeId": "filterRail",
+			"label": "Filter rail",
+			"styleControls": [
+				"width"
+			]
+		},
+		"main": {
+			"nodeId": "main",
+			"label": "Product list",
+			"styleControls": [
+				"rowGap"
+			]
 		}
 	},
 	"slots": {

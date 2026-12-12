@@ -484,5 +484,102 @@
 				}
 			]
 		}
+	},
+	"strip": {
+		"variants": {
+			"arrangement": "strip"
+		}
+	},
+	"strip-stage": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "stage",
+			"arrangement": "strip",
+			"shape": "screen"
+		}
+	},
+	"handles-set": {
+		"props": {
+			"headingLevel": "h1",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:trailnote-map",
+						"alt": "A walk on the map"
+					},
+					"caption": "A walk on the map",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:trailnote-new",
+						"alt": "Writing a note"
+					},
+					"caption": "Writing a note",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:trailnote-share",
+						"alt": "Sharing a walk"
+					},
+					"caption": "Sharing a walk",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "stage",
+			"arrangement": "strip",
+			"shape": "screen"
+		},
+		"overrides": {
+			"strip": {
+				"base": {
+					"columnGap": {
+						"token": "space.xl"
+					}
+				}
+			},
+			"item": {
+				"base": {
+					"paddingBlockStart": {
+						"token": "space.sm"
+					}
+				}
+			},
+			"caption": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.md"
+					},
+					"paddingInline": {
+						"token": "space.sm"
+					}
+				}
+			},
+			"image": {
+				"base": {
+					"width": "12rem"
+				}
+			}
+		}
 	}
 }
