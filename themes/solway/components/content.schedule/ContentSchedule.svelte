@@ -130,7 +130,7 @@
 											{#if has(words(item.title))}<p data-so-text={so_text?.('items.title', item.id)} class={['schedule__title', so_o?.title]}>{item.title}</p>{/if}
 											{#if has(words(item.details)) || has(words(item.place))}
 												<!-- Who and where run on as one line, the dot between them held to the place's first word. -->
-												<div class="schedule__meta">{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class={['schedule__details', so_o?.details]}>{item.details}</p>{/if}{#if has(words(item.place))}<p data-so-text={so_text?.('items.place', item.id)} class="schedule__place">{item.place}</p>{/if}</div>
+												<div class={['schedule__meta', so_o?.meta]}>{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class={['schedule__details', so_o?.details]}>{item.details}</p>{/if}{#if has(words(item.place))}<p data-so-text={so_text?.('items.place', item.id)} class="schedule__place">{item.place}</p>{/if}</div>
 											{/if}
 											{#if tags(item).length}
 												<ul class="schedule__tags">

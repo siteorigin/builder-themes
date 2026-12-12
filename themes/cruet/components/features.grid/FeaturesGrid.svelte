@@ -122,6 +122,9 @@
 		padding-block: var(--so-space-section);
 	}
 	.features__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-2xl);
 		--features-split: 5;
 		--features-rule: color-mix(in srgb, currentColor 40%, transparent);
 		inline-size: 100%;
@@ -135,7 +138,6 @@
 		display: grid;
 		justify-items: start;
 		row-gap: var(--so-space-xs);
-		margin-block-end: var(--so-space-2xl);
 	}
 	.features__eyebrow {
 		margin: 0;
@@ -388,14 +390,12 @@
 			--features-columns: max(2, var(--so-grid-columns));
 			--features-span: round(max(1, min(var(--features-columns) - 1, var(--features-columns) * var(--features-split) / 12)), 1);
 			--features-line: calc(var(--features-span) + 1);
-			display: grid;
 			grid-template-columns: repeat(var(--features-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
 		:where(.features--layout-sticky-split .features__inner) > .features__intro {
 			grid-column: 1 / var(--features-line);
-			margin-block-end: 0;
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 		}

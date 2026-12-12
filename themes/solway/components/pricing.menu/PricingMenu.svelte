@@ -171,6 +171,10 @@
 		--menu-rule: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
 	}
 
+	.menu__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
 
 	/* The intro: a sentence-case eyebrow, a modest heading, one orienting sentence. */
 	.menu__intro {
@@ -235,7 +239,6 @@
 		/* The short list: the intro beside it rather than above, so the list keeps a hand's width of leader and the
 		   section is one balanced band, not a heading over a line running the whole screen. */
 		:where(.menu--layout-tight) .menu__inner:where(:has(> .menu__intro)) {
-			display: grid;
 			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 			column-gap: var(--so-space-2xl);
 			align-items: start;

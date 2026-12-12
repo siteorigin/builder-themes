@@ -179,6 +179,8 @@
 
 	/* The contact ledger: an ink rule at its head, label above value, hairlines between the rows. */
 	.cta__ledger {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		align-self: start;
 		min-width: 0;
 		border-block-start: 1px solid currentColor;
@@ -254,7 +256,6 @@
 	/* Under the words: the ledger's rows side by side under one rule. */
 	@media (min-width: 768px) {
 		:where(.cta--layout-start) .cta__ledger {
-			display: grid;
 			grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}

@@ -254,7 +254,8 @@
 		.contact__content {
 			grid-column: 1 / -1;
 			display: grid;
-			grid-template-columns: subgrid;
+			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
 			align-items: start;
 			row-gap: var(--so-space-xl);
 		}
@@ -262,7 +263,8 @@
 		.contact__intro {
 			grid-column: 1 / -1;
 			display: grid;
-			grid-template-columns: subgrid;
+			grid-template-columns: repeat(var(--so-grid-columns), minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-sm);
 		}
 		.contact__eyebrow,

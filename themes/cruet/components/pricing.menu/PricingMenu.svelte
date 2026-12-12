@@ -268,6 +268,8 @@
 
 	/* The section keeps the page's start edge and its width, the same as the masthead rule over it. */
 	.menu__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		inline-size: 100%;
 		max-inline-size: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
@@ -752,7 +754,6 @@
 	/* From desktop up the plate sits beside the dishes, from the links down, level with the first course. */
 	@media (min-width: 1024px) {
 		:where(.menu--pictured) .menu__inner {
-			display: grid;
 			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
 			grid-template-areas: 'intro intro' 'routes routes' 'body figure';
 			column-gap: calc(var(--so-space-2xl) + var(--so-space-lg));

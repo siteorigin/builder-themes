@@ -92,9 +92,14 @@
 	.download__tile {
 		grid-area: tile;
 		display: grid;
+		grid-template-columns: fit-content(7ch);
+		place-content: center;
 		place-items: center;
-		min-width: 3rem;
+		inline-size: 3rem;
+		min-inline-size: max-content;
+		overflow-wrap: anywhere;
 		block-size: 3rem;
+		min-block-size: min-content;
 		padding-inline: var(--so-space-xs);
 		border-radius: var(--so-radius-sm);
 		background: color-mix(in srgb, var(--so-color-brand) 11%, transparent);

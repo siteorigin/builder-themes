@@ -240,7 +240,6 @@
 			"nodeId": "content",
 			"label": "Copy",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},

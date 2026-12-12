@@ -101,9 +101,6 @@
 		min-width: 0;
 	}
 	@media (min-width: 768px) {
-		.text__inner {
-			display: block;
-		}
 		:where(.text:not(.text--layout-stacked)) .text__inner {
 			display: flex;
 			gap: var(--so-space-2xl);
@@ -124,11 +121,6 @@
 	}
 	:where(.text--layout-stacked) .text__intro {
 		max-inline-size: var(--so-container-reading);
-	}
-	@media (min-width: 768px) {
-		:where(.text--layout-stacked) .text__intro {
-			margin-block-end: var(--so-space-xl);
-		}
 	}
 
 	/* The reading column: 700px of DM Sans with Fraunces subheadings and a standfirst opening the text. */

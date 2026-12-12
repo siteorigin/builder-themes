@@ -127,10 +127,14 @@
 	.download__tile {
 		grid-area: tile;
 		display: grid;
+		grid-template-columns: fit-content(7ch);
+		place-content: center;
 		place-items: center;
 		box-sizing: border-box;
-		min-inline-size: 3.25rem;
-		min-block-size: 3.25rem;
+		inline-size: 3.25rem;
+		min-inline-size: max-content;
+		block-size: 3.25rem;
+		min-block-size: min-content;
 		margin: 0;
 		margin-inline-end: var(--so-space-md);
 		padding: var(--so-space-2xs);
