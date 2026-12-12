@@ -305,11 +305,13 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
         contactForm(b, {
           heading: 'What are you writing?',
-          lead: 'Say what it is and who reads it. A person will tell you by email whether this helps.',
+          lead: 'A person reads this, and tells you by email whether {siteName} helps.',
           contacts: [['General questions, plans and privacy', 'hello@draftwise.example'], ['Help with a draft or your account', 'support@draftwise.example']],
           topics: [['Plans and the trial', 'pricing'], ['Privacy and your briefs', 'privacy'], ['Whether it suits what you write', 'fit']],
-          message: 'What are you trying to write?'
-        }, { tone: 'default', layout: 'split', title: true })
+          messageLabel: 'What is it, and who reads it?',
+          first: 'message',
+          message: 'For example: an email to a customer whose order is late'
+        }, { tone: 'stage', layout: 'page', title: true })
       ])
     ],
     collections: [

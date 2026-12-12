@@ -6,6 +6,9 @@
 	 * tablet up and centred on a phone). A published gallery leaves out a picture that is not set; in the editor's Edit
 	 * it stays, an empty frame to fill.
 	 *
+	 * Its arrangement is rows that wrap, one row that scrolls sideways, or a trail: every picture in view, each caption a
+	 * numbered stop on one line, for pictures that follow one another.
+	 *
 	 * What a click on a picture does is the runtime Action's: open it full size in the page's image viewer (one viewer
 	 * for the whole gallery, stepping from picture to picture, which loads the full-size file only then, so the list
 	 * shows a smaller copy), follow its link, or nothing. With the Settle in entrance each picture is marked for the
@@ -59,7 +62,7 @@
 			</div>
 		{/if}
 		{#if has(images) && anyShown}
-			<ul class={['gallery__grid', so_o?.grid, variant_arrangement === 'strip' && 'gallery__strip', variant_arrangement === 'strip' && so_o?.strip]} class:gallery__wall={variant_arrangement !== 'strip'}>
+			<ul class={['gallery__grid', so_o?.grid, variant_arrangement === 'strip' && 'gallery__strip', variant_arrangement === 'strip' && so_o?.strip]} class:gallery__wall={variant_arrangement === 'wall'}>
 				{#each images as item (item.id)}
 					{#if so_editing || has(item.image)}
 					<li class="gallery__item">
@@ -376,5 +379,86 @@
 	}
 	:where(.gallery--arrangement-strip.gallery--shape-screen .gallery__caption--action) .gallery__caption-text {
 		padding-inline-end: 0;
+	}
+
+	/* Trail: every picture in view at once, each a numbered stop on one line that runs under the row, out past the
+	   page's end and into the next. The last stop ends it. */
+	.gallery:where(.gallery--arrangement-trail) {
+		overflow: clip;
+	}
+	.gallery__grid:where(.gallery--arrangement-trail *) {
+		counter-reset: stop;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: var(--so-space-md);
+		row-gap: var(--so-space-xl);
+		align-items: stretch;
+	}
+	.gallery__item:where(.gallery--arrangement-trail *) {
+		counter-increment: stop;
+	}
+	.gallery__figure:where(.gallery--arrangement-trail *) {
+		padding-block-start: 0;
+		overflow: visible;
+		border: 0;
+		background: none;
+		box-shadow: none;
+		color: inherit;
+	}
+	:where(.gallery--arrangement-trail .gallery__figure) :global(.gallery__image) {
+		width: 100%;
+	}
+	.gallery__caption:where(.gallery--arrangement-trail *) {
+		--stop: 2.5rem;
+		position: relative;
+		padding: calc(var(--stop) + var(--so-space-lg)) 0 0;
+		border: 0;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		color: inherit;
+	}
+	.gallery__caption:where(.gallery--arrangement-trail *)::before {
+		content: counter(stop) / '';
+		position: absolute;
+		z-index: 1;
+		inset-block-start: var(--so-space-md);
+		inset-inline-start: 0;
+		display: grid;
+		place-items: center;
+		width: var(--stop);
+		height: var(--stop);
+		border-radius: 50%;
+		background-color: var(--so-color-accent);
+		color: var(--so-color-inverse);
+		font-size: var(--so-text-body-size);
+		line-height: 1;
+	}
+	.gallery__caption:where(.gallery--arrangement-trail *)::after {
+		content: '';
+		position: absolute;
+		inset-block-start: calc(var(--so-space-md) + var(--stop) / 2 - 2px);
+		inset-inline-start: 0;
+		width: calc(100% + var(--so-space-lg));
+		border-block-start: 4px solid var(--so-color-accent);
+	}
+	/* A row's last stop sends the line out past the page. */
+	.gallery__caption:where(.gallery--arrangement-trail .gallery__item:nth-child(2n) *)::after {
+		width: calc(100% + 50vw);
+	}
+	.gallery__caption:where(.gallery--arrangement-trail .gallery__item:last-child *)::after {
+		content: none;
+	}
+	@media (min-width: 768px) {
+		.gallery__grid:where(.gallery--arrangement-trail *) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			column-gap: var(--so-space-lg);
+			row-gap: var(--so-space-2xl);
+		}
+		.gallery__caption:where(.gallery--arrangement-trail .gallery__item:not(:nth-child(4n)) *)::after {
+			width: calc(100% + var(--so-space-lg));
+		}
 	}
 </style>

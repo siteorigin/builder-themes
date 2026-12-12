@@ -367,6 +367,9 @@
 				},
 				"strip": {
 					"label": "One row that scrolls sideways"
+				},
+				"trail": {
+					"label": "A trail of numbered stops"
 				}
 			}
 		}

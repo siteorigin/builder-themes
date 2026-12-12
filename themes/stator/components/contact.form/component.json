@@ -75,7 +75,7 @@
 			"type": "list",
 			"label": "Other ways to write",
 			"itemLabel": "Address",
-			"description": "Addresses listed under the supporting text, beside the form.",
+			"description": "Addresses listed with the introduction or, in Handover, alongside the reply.",
 			"fields": {
 				"label": {
 					"type": "string",
@@ -104,7 +104,7 @@
 			"type": "string",
 			"label": "While the form cannot send",
 			"default": "Email works in the meantime:",
-			"description": "Shown with the first address while the form is not connected to a form service.",
+			"description": "Shown with the fallback address while the form is not connected. Handover already shows the addresses beside the button, so it only repeats one here if you specify it.",
 			"group": "Sending"
 		},
 		"insteadLabel": {
@@ -406,6 +406,41 @@
 			},
 			"description": "A page of the site or a web address visitors go to once their message is sent, such as a thank-you page. It opens in the same tab. None: they stay and read the sent message.",
 			"group": "Messages"
+		},
+		"firstHeading": {
+			"type": "string",
+			"label": "First group heading",
+			"default": "Your details",
+			"group": "Handover"
+		},
+		"firstGroupSize": {
+			"type": "number",
+			"label": "Fields in the first group",
+			"default": 2,
+			"min": 1,
+			"max": 12,
+			"description": "In the Handover layout, the remaining visible fields go in the second group. Hidden fields do not count.",
+			"group": "Handover"
+		},
+		"secondHeading": {
+			"type": "string",
+			"label": "Second group heading",
+			"default": "Your question",
+			"group": "Handover"
+		},
+		"replyHeading": {
+			"type": "string",
+			"label": "Reply heading",
+			"default": "With us",
+			"group": "Handover"
+		},
+		"replyText": {
+			"type": "string",
+			"label": "How you will reply",
+			"default": "",
+			"description": "If both this and the address list are empty, Handover puts the supporting text here.",
+			"group": "Handover",
+			"multiline": true
 		}
 	},
 	"copyFields": [
@@ -414,7 +449,11 @@
 		"lead",
 		"contacts.label",
 		"contacts.value",
-		"insteadText"
+		"insteadText",
+		"firstHeading",
+		"secondHeading",
+		"replyHeading",
+		"replyText"
 	],
 	"parts": {
 		"root": {
@@ -438,7 +477,7 @@
 					"css": "--form-split",
 					"kind": "number",
 					"label": "Introduction width",
-					"description": "How many twelfths of the available width the introduction takes beside the form. Not used by Centred, one column.",
+					"description": "How many twelfths of the available width the introduction takes beside the form. Used by the two side-by-side layouts.",
 					"min": 4,
 					"max": 7,
 					"step": 1,
@@ -510,7 +549,33 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
-			]
+			],
+			"variables": {
+				"formShare": {
+					"css": "--form-work",
+					"kind": "number",
+					"label": "Form width",
+					"description": "In Handover, how many twelfths of the available width the form takes beside the reply on desktop.",
+					"min": 7,
+					"max": 9,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 7,
+							"label": "Wide reply"
+						},
+						{
+							"value": 8,
+							"label": "Standard"
+						},
+						{
+							"value": 9,
+							"label": "Wide form"
+						}
+					]
+				}
+			}
 		},
 		"form": {
 			"nodeId": "form",
@@ -518,7 +583,33 @@
 			"styleControls": [
 				"columnGap",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"firstGroupShare": {
+					"css": "--form-first",
+					"kind": "number",
+					"label": "First group width",
+					"description": "In Handover, how many twelfths of the form the first group of fields takes beside the second, from tablet up.",
+					"min": 6,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Standard"
+						},
+						{
+							"value": 8,
+							"label": "Wide first group"
+						}
+					]
+				}
+			}
 		},
 		"label": {
 			"nodeId": "label",
@@ -565,6 +656,44 @@
 				"rowGap"
 			],
 			"list": "contacts"
+		},
+		"firstGroup": {
+			"nodeId": "firstGroup",
+			"label": "First group",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"secondGroup": {
+			"nodeId": "secondGroup",
+			"label": "Second group",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"step": {
+			"nodeId": "step",
+			"label": "Group heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"reply": {
+			"nodeId": "reply",
+			"label": "Reply",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"promise": {
+			"nodeId": "promise",
+			"label": "How you will reply",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -579,6 +708,18 @@
 			],
 			"of": 12,
 			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Form and reply",
+			"part": "panel",
+			"variable": "formShare",
+			"between": [
+				"form",
+				"reply"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	],
 	"variantAxes": {
@@ -614,6 +755,18 @@
 				},
 				"centered": {
 					"label": "Centred, one column"
+				},
+				"page": {
+					"label": "A page to write on"
+				},
+				"options": {
+					"label": "Large choices first"
+				},
+				"prompt": {
+					"label": "A line at a time"
+				},
+				"handover": {
+					"label": "Handover, two groups and a reply"
 				}
 			}
 		}

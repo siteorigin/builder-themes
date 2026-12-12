@@ -581,5 +581,15 @@
 				}
 			}
 		}
+	},
+	"trail": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"tone": "stage",
+			"arrangement": "trail",
+			"shape": "screen"
+		}
 	}
 }

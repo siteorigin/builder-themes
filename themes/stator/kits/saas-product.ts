@@ -276,14 +276,20 @@ export const SAAS_PRODUCT_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}: sales, support and general questions.' }, (b) => [
         contactForm(b, {
-          heading: 'Talk to a person',
-          lead: 'Questions about plans, moving a project over or rolling {siteName} out to a team? Tell us what you are trying to do and we will reply by email.',
+          heading: 'What are you trying to get done?',
+          lead: 'Ask us about plans, moving a project over or rolling {siteName} out to your team.',
           contacts: [['Sales and plans', 'sales@taskline.example'], ['Support', 'support@taskline.example']],
           emailLabel: 'Work email',
           extra: [{ label: 'Team or company', name: 'company' }],
           topics: [['Plans and pricing', 'pricing'], ['Moving a project over', 'migration'], ['Using {siteName}', 'support']],
-          message: 'What are you trying to get done?'
-        }, { tone: 'stage', title: true })
+          first: 'question',
+          message: 'Where could you use a hand?'
+        }, {
+          tone: 'default',
+          layout: 'handover',
+          title: true,
+          handover: { firstHeading: 'Your question', secondHeading: 'Your team', replyHeading: 'With {siteName}', replyText: 'A person on our team will reply by email.' }
+        })
       ])
     ],
     collections: [

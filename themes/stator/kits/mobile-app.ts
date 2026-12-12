@@ -113,6 +113,26 @@ function changedParts(b: ContentBuilder): string {
   ]);
 }
 
+/** What the app's screens are for: each one's name large, what it does beside it. */
+function screensInWords(b: ContentBuilder): string {
+  const screens = [
+    ['Map and notes', 'The walk with its numbered notes. Tap a number to read the note, or the green button to pin a new one where you stand.'],
+    ['Offline maps', 'The areas saved on your phone, how much room each takes, and whether to wait for Wi-Fi.'],
+    ['Sharing', 'One walk as a link, a three-page PDF or a route file. Turn sharing off and the link stops.']
+  ];
+  return b.el('screens', 'section', { name: 'What each screen is for', styles: { base: { background: tok('color.surface-alt'), paddingInline: tok('container.gutter'), paddingBlock: tok('space.section') } } }, [
+    b.el('screens-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+      b.text('screens-title', 'h2', 'What each screen is for', { name: 'Title', styles: { textStyle: tok('text.h3') } }),
+      b.el('screens-list', 'dl', { name: 'Screens', styles: { base: { layout: 'stack', gap: tok('space.xl'), customCss: 'margin: 0' } } }, screens.map(([name, does], i) =>
+        b.el(`screen-${i + 1}`, 'div', { name, styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 6fr) minmax(0, 6fr)', columnGap: tok('space.2xl'), align: 'start' }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.xs') } } }, [
+          b.text(`screen-${i + 1}-name`, 'dt', name, { name: 'Screen', styles: { textStyle: tok('text.h2'), color: tok('color.brand') } }),
+          b.text(`screen-${i + 1}-does`, 'dd', does, { name: 'What it is for', styles: { textStyle: tok('text.lead'), customCss: 'margin: 0' } })
+        ])
+      ))
+    ])
+  ]);
+}
+
 export const MOBILE_APP_KIT: SiteKit = siteKit(
   {
     id: 'mobile-app',
@@ -193,35 +213,24 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'screenshots', title: 'Screenshots', route: '/screenshots/', description: 'Screenshots of {siteName}.' }, (b) => [
         b.place('media.gallery', {
-          eyebrow: 'Screenshots',
-          heading: 'The app, screen by screen',
+          eyebrow: '',
+          heading: 'One walk, start to finish',
           headingLevel: 'h1',
-          lead: 'One walk, from the map to sharing it. The walks and notes in them are samples.',
+          lead: 'Open any screen to see it full size. The walks and notes in them are samples.',
           images: [
-            { image: sampleImage('trailnote-map'), caption: 'A walk on the map', action: 'image' },
-            { image: sampleImage('trailnote-walking'), caption: 'On the way round', action: 'image' },
-            { image: sampleImage('trailnote-new'), caption: 'Writing a note', action: 'image' },
-            { image: sampleImage('trailnote-note'), caption: 'A pinned note', action: 'image' },
-            { image: sampleImage('trailnote-walks'), caption: 'Your walks', action: 'image' },
-            { image: sampleImage('trailnote-offline'), caption: 'Offline maps', action: 'image' },
-            { image: sampleImage('trailnote-share'), caption: 'Sharing a walk', action: 'image' },
-            { image: sampleImage('trailnote-pdf'), caption: 'Exporting a PDF', action: 'image' }
+            { image: sampleImage('trailnote-offline'), caption: 'Save the map at home', action: 'image' },
+            { image: sampleImage('trailnote-walking'), caption: 'Follow it without a signal', action: 'image' },
+            { image: sampleImage('trailnote-new'), caption: 'Write a note where you stand', action: 'image' },
+            { image: sampleImage('trailnote-map'), caption: 'See the whole walk on the map', action: 'image' },
+            { image: sampleImage('trailnote-note'), caption: 'Read a note again', action: 'image' },
+            { image: sampleImage('trailnote-walks'), caption: 'Find the walk later', action: 'image' },
+            { image: sampleImage('trailnote-share'), caption: 'Share it as a link', action: 'image' },
+            { image: sampleImage('trailnote-pdf'), caption: 'Or as a PDF', action: 'image' }
           ]
-        }, { variant: { tone: 'stage', shape: 'screen', arrangement: 'strip' } }),
+        }, { variant: { tone: 'stage', shape: 'screen', arrangement: 'trail' } }),
         // What each screen is for, in words: the page still says something to a reader who cannot see the pictures, and on
         // a site that starts without them.
-        b.place('content.steps', {
-          eyebrow: '',
-          heading: 'What each screen is for',
-          lead: '',
-          steps: [
-            { icon: 'map-pin', label: '', title: 'Map and notes', description: 'The walk with its numbered notes. Tap a number to read the note, or the green button to pin a new one where you stand.' },
-            { icon: 'download', label: '', title: 'Offline maps', description: 'The areas saved on your phone, how much room each takes, and whether to wait for Wi-Fi.' },
-            { icon: 'route', label: '', title: 'Sharing', description: 'One walk as a link, a three-page PDF or a route file. Turn sharing off and the link stops.' }
-          ],
-          actionLabel: '',
-          actionLink: NO_LINK
-        }, muted),
+        screensInWords(b),
         downloadBand(b, 'screenshots-download', 'default')
       ]),
       kitPage({ key: 'support', title: 'Support', route: '/support/', description: 'Help with {siteName}: common problems and how to reach us.' }, (b) => [
@@ -274,8 +283,10 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
           lead: 'For a bug, tell us your phone, its software version and what you did. We reply by email.',
           contacts: [['General', 'hello@trailnote.example'], ['Support', 'support@trailnote.example']],
           topics: [['Something is not working', 'bug'], ['An idea for the app', 'idea']],
+          topicLabel: 'What is it about?',
+          first: 'topic',
           message: 'What happened, or what would you like it to do?'
-        }, { tone: 'stage', layout: 'centered', title: true })
+        }, { tone: 'stage', layout: 'options', title: true })
       ])
     ],
     collections: [

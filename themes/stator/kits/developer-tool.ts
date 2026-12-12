@@ -327,17 +327,17 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
         beforeYouPost(b)
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact the makers of {siteName}.' }, (b) => [
-        b.place('contact.details', { eyebrow: 'Contact', heading: 'Write to the maintainers', headingLevel: 'h1', items: [
-          { icon: 'mail', label: 'Maintainers', value: 'maintainers@branchkit.example', link: { type: 'email', target: 'maintainers@branchkit.example' } },
+        // Where a security report goes comes first, on its own ground, before any form it could be typed into.
+        b.place('contact.details', { eyebrow: '', heading: 'Found a security problem?', headingLevel: 'h1', items: [
           { icon: 'shield-check', label: 'Security reports', value: 'security@branchkit.example', link: { type: 'email', target: 'security@branchkit.example' } }
-        ], lead: 'Report a security problem to its own address, never in a public issue. Everything else private goes to the maintainers.', actionLabel: '', actionLink: NO_LINK }, { variant: { layout: 'directory' } }),
+        ], lead: 'Report it here, never in a public issue.', actionLabel: '', actionLink: NO_LINK }, { variant: { tone: 'stage', layout: 'directory' } }),
         contactForm(b, {
-          heading: 'Send the maintainers a message',
-          lead: 'Questions and bugs belong in Discussions and the issue tracker, where others can find the answer. Use this for anything that should stay private.',
-          instead: 'maintainers@branchkit.example',
+          heading: 'Write to the maintainers',
+          lead: 'Questions and bugs belong in Discussions and the issue tracker, where others can find the answer. Use this for anything else that should stay private.',
+          contacts: [['Maintainers', 'maintainers@branchkit.example']],
           topics: [['Using it at work', 'work'], ['Talks, articles or interviews', 'press']],
           message: 'What would you like to ask?'
-        })
+        }, { tone: 'default', layout: 'prompt' })
       ])
     ],
     collections: [
