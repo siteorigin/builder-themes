@@ -1,54 +1,212 @@
-/**
- * Northline Advisory's collection layouts: a service and a case study on a page of their own (the theme's one record
- * grammar, ./entry.ts), and how the two indexes list them. Every layout is made of Bramwell's own components, bound to the entry (`{ $entry: field }`)
- * or, on an index, to the collection's entries (a list connected to `$current`), so a field an entry leaves empty
- * leaves no heading or wrapper behind (`when`).
- */
+/** Northline Advisory's service pages, case studies and indexes. */
 import type { CollectionLayout } from '@catalogue/content';
-import type { ContentBuilder } from '@catalogue/content-dsl';
-import { collectionLayout, pageLink } from '@catalogue/content-dsl';
-import { tok } from '@catalogue/dsl';
-import { archiveLayout, entryLayout } from './entry';
+import { collectionLink, pageLink } from '@catalogue/content-dsl';
+import { eq, tok } from '@catalogue/dsl';
+import { archiveLayout, column, each, entryLayout, FIELD_GROUND, OTHERS, type B } from './entry';
 
-type Extra = { when?: unknown; listSources?: unknown };
+const CASE_ROWS = { title: 'title', tag: 'field.sector', description: 'excerpt', link: 'entryLink' };
+const field = (key: string) => ({ $entry: `field.${key}` });
+const ROLES = { owner: 'Owner', sales: 'Sales', operations: 'Operations' };
 
-/** Places a component and adds what a placement in a collection layout can carry beyond its props. */
-function put(b: ContentBuilder, componentId: string, props: Record<string, unknown>, opts: Parameters<ContentBuilder['place']>[2], extra: Extra = {}): string {
-  const id = b.place(componentId, props, opts);
-  Object.assign(b.nodes[id], extra);
-  return id;
+// Leave extra room for Operations at the narrowest widths. Every row grows with its decision.
+const TRACKS = 'display: grid; grid-template-columns: minmax(0, 2.5fr) repeat(3, minmax(0, 1fr)); gap: var(--so-space-2xs)';
+const COMPACT = 'grid-template-columns: minmax(0, 1fr) repeat(3, max(19.5%, 4.15rem))';
+const GAP = tok('space.2xs');
+const LINK = 'text-decoration-line: underline; text-underline-offset: 0.22em; text-decoration-thickness: 1px';
+
+// The key and the cells share their fills. The grain distinguishes consultation without relying on hue.
+const DECIDES = 'background-color: var(--so-color-field-mark)';
+const ASKED = 'background-color: color-mix(in srgb, var(--so-color-on-field) 32%, var(--so-color-field)); background-image: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, currentColor 55%, transparent) 6px 7px)';
+const BLANK = 'background-color: color-mix(in srgb, var(--so-color-on-field) 7%, transparent)';
+
+function key(b: B, id: string, label: string, fill: string): string {
+  return b.el(id, 'span', { name: label, styles: { layout: 'row', align: 'center', gap: tok('space.xs') } }, [
+    b.el(`${id}-sample`, 'span', { name: 'Sample', styles: { customCss: `width: 2em; height: 1.15em; ${fill}` } }, []),
+    b.text(`${id}-label`, 'span', label)
+  ]);
 }
 
-/** A list of this collection's own entries, newest or manual order, each as an item that links to its page. */
-const entriesOfThisCollection = (fields: Record<string, string>, direction: 'asc' | 'desc', excludeCurrent = false) => ({
-  items: { query: { collectionId: '$current', sort: [{ field: 'publishedAt', direction }], ...(excludeCurrent ? { excludeCurrent: true } : {}) }, fields }
-});
+/** A description list pairs each decision with three answers in reading order, including the unmarked ones. */
+function decision(b: B): string {
+  const cells = Object.entries(ROLES).flatMap(([role, name], i) => {
+    const answer = (value: string, words: string, fill: string) => {
+      const id = `${role}-${value}`;
+      const label = `${name} ${words}`;
+      return b.el(id, 'dd', { name: label, when: eq({ $item: role }, value), styles: { position: 'relative', customCss: `grid-column: ${i + 2}; ${fill}` } }, [
+        b.text(`${id}-answer`, 'span', label, { name: 'Spoken answer', styles: {
+          position: 'absolute', customCss: 'width: 1px; height: 1px; overflow: hidden; white-space: nowrap; clip-path: inset(50%)'
+        } })
+      ]);
+    };
+    return [
+      answer('decides', 'decides.', DECIDES),
+      answer('asked', 'is asked first.', ASKED),
+      answer('none', 'is not involved.', BLANK)
+    ];
+  });
+  return b.el('decision', 'div', { name: 'Decision', when: { $item: 'decision' }, styles: {
+    base: { customCss: TRACKS }, phone: { customCss: COMPACT }
+  } }, [
+    b.text('decision-name', 'dt', { $item: 'decision' }, { name: 'Decision', styles: {
+      base: { textStyle: tok('text.h3'), fontWeight: '400', paddingBlock: tok('space.md'), paddingInlineEnd: tok('space.md'), customCss: 'text-wrap: pretty; font-variant-numeric: tabular-nums' },
+      tablet: { textStyle: tok('text.lead') },
+      phone: { textStyle: tok('text.small'), paddingBlock: tok('space.sm'), paddingInlineEnd: GAP, customCss: 'line-height: 1.2' }
+    } }),
+    ...cells
+  ]);
+}
 
-const SERVICE_ROWS = { title: 'title', description: 'excerpt', link: 'entryLink' };
-const CASE_ROWS = { title: 'title', tag: 'field.sector', description: 'excerpt', link: 'entryLink' };
+function opening(b: B): string[] {
+  const headings = b.el('headings', 'div', { name: 'Example and roles', styles: {
+    base: { customCss: `${TRACKS}; align-items: end`, paddingBlockEnd: tok('space.sm') },
+    phone: { customCss: COMPACT, paddingBlockEnd: tok('space.xs') }
+  } }, [
+    b.el('context', 'p', { name: 'Example', when: field('example'), styles: {
+      base: { layout: 'row', gap: tok('space.sm'), textStyle: tok('text.body'), paddingInlineEnd: tok('space.md') },
+      phone: { textStyle: tok('text.small'), paddingInlineEnd: '0', paddingBlockEnd: tok('space.xs'), customCss: 'grid-column: 1 / -1' }
+    } }, [
+      b.text('example-label', 'strong', 'Example', { name: 'Example label', styles: { fontWeight: '600', customCss: 'flex: none' } }),
+      b.text('example', 'span', field('example'), { name: 'Situation', styles: { customCss: 'color: color-mix(in srgb, currentColor 80%, transparent); text-wrap: pretty' } })
+    ]),
+    ...Object.entries(ROLES).map(([role, name], i) => b.text(`role-${role}`, 'span', name, { name, styles: {
+      base: { textStyle: tok('text.lead'), fontWeight: '600', customCss: `text-align: center; grid-column: ${i + 2}` },
+      phone: { textStyle: tok('text.small'), fontWeight: '600', customCss: 'font-size: 0.8125rem' }
+    } }))
+  ]);
+
+  const matrix = b.el('matrix', 'section', { name: 'Who can say yes?', when: field('decisions'), styles: {
+    base: { layout: 'stack', gap: tok('space.lg') }, phone: { gap: tok('space.md') }
+  } }, [
+    b.el('key', 'div', { name: 'Reading the example', styles: {
+      base: { layout: 'row', wrap: true, align: 'center', justify: 'space-between', gap: tok('space.md') },
+      phone: { gap: tok('space.sm') }
+    } }, [
+      b.text('question', 'h2', 'Who can say yes?', { name: 'Question', styles: { textStyle: tok('text.h2'), fontWeight: '400' } }),
+      b.el('fills', 'div', { name: 'Key', styles: { layout: 'row', wrap: true, gap: tok('space.lg'), textStyle: tok('text.small') } }, [
+        key(b, 'decides', 'Decides', DECIDES),
+        key(b, 'asked', 'Asked first', ASKED)
+      ])
+    ]),
+    b.el('comparison', 'div', { name: 'Decision rights' }, [
+      headings,
+      b.el('rows', 'dl', { name: 'Decisions', styles: { layout: 'stack', gap: GAP } }, [
+        each(b, 'decisions', 'Decisions', field('decisions'), decision(b))
+      ])
+    ]),
+    b.text('observation', 'p', field('observation'), { name: 'What to notice', when: field('observation'), styles: {
+      base: { textStyle: tok('text.lead'), fontWeight: '500', customCss: 'text-wrap: pretty' }, phone: { textStyle: tok('text.body') }
+    } })
+  ]);
+  return [
+    b.el('header', 'header', { name: 'Service and example', styles: {
+      base: { ...FIELD_GROUND, paddingInline: tok('container.gutter'), paddingBlock: tok('space.2xl') },
+      phone: { paddingBlock: tok('space.lg') }
+    } }, [
+      b.el('opening', 'div', { name: 'Opening', styles: { base: column({ gap: tok('space.2xl') }), phone: { gap: tok('space.lg') } } }, [
+        b.text('title', 'h1', { $entry: 'title' }, { name: 'Service', styles: { base: { textStyle: tok('text.display') }, phone: { textStyle: tok('text.h1') } } }),
+        matrix
+      ])
+    ])
+  ];
+}
+
+/** The short brief and the papers to keep use the same paired cells, with solid ink for the work handed over. */
+function brief(b: B): string {
+  const pair = 'display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--so-space-2xs)';
+  const fact = b.el('fact', 'div', { name: 'Fact', when: { $item: 'value' }, styles: { customCss: pair } }, [
+    b.text('label', 'dt', { $item: 'label' }, { name: 'Label', when: { $item: 'label' }, styles: {
+      textStyle: tok('text.small'), fontWeight: '600', background: tok('color.surface-alt'), paddingBlock: tok('space.sm'), paddingInline: tok('space.sm')
+    } }),
+    b.text('value', 'dd', { $item: 'value' }, { name: 'Value', styles: { textStyle: tok('text.small'), paddingBlock: tok('space.sm'), paddingInlineStart: tok('space.sm'), customCss: 'grid-column: 2; text-wrap: pretty' } })
+  ]);
+  const paper = b.el('paper', 'div', { name: 'What you keep', when: { $item: 'title' }, styles: { customCss: pair } }, [
+    b.text('paper-title', 'dt', { $item: 'title' }, { name: 'Document', styles: {
+      base: { ...FIELD_GROUND, textStyle: tok('text.body'), fontWeight: '600', paddingBlock: tok('space.md'), paddingInline: tok('space.sm') },
+      phone: { textStyle: tok('text.small'), fontWeight: '600', paddingInline: tok('space.xs') }
+    } }),
+    b.text('detail', 'dd', { $item: 'detail' }, { name: 'Contents', when: { $item: 'detail' }, styles: {
+      base: { background: tok('color.surface'), paddingBlock: tok('space.md'), paddingInline: tok('space.sm'), customCss: 'text-wrap: pretty' },
+      phone: { textStyle: tok('text.small') }
+    } })
+  ]);
+  return b.el('brief', 'div', { name: 'The brief', collapseEmpty: true, styles: { layout: 'stack', gap: tok('space.xl') } }, [
+    b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: {
+      textStyle: tok('text.h3'), fontWeight: '500', customCss: 'text-wrap: pretty'
+    } }),
+    b.el('terms', 'dl', { name: 'Scope', when: field('facts'), styles: { layout: 'stack', gap: GAP } }, [
+      each(b, 'facts', 'Facts', field('facts'), fact)
+    ]),
+    b.el('handover', 'section', { name: 'What you keep', when: field('deliverables'), styles: { layout: 'stack', gap: tok('space.md') } }, [
+      b.text('keep', 'h2', 'What you keep', { name: 'Heading', styles: { textStyle: tok('text.h3') } }),
+      b.el('papers', 'dl', { name: 'Working papers', styles: { layout: 'stack', gap: GAP } }, [
+        each(b, 'deliverables', 'Deliverables', field('deliverables'), paper)
+      ])
+    ])
+  ]);
+}
+
+function work(b: B): string[] {
+  return [
+    b.el('work', 'div', { name: 'The work', collapseEmpty: true, styles: {
+      base: { paddingBlock: tok('space.section'), paddingInline: tok('container.gutter') }, phone: { paddingBlock: tok('space.xl') }
+    } }, [
+      b.el('work-column', 'div', { name: 'The brief and the work', collapseEmpty: true, styles: {
+        base: column({ gap: tok('space.2xl') }),
+        desktop: { customCss: 'display: grid; grid-template-columns: 38% minmax(0, 1fr); column-gap: 7.5%; align-items: start' }
+      } }, [
+        brief(b),
+        b.rich('body', { $entry: 'body' }, { name: 'The work', when: { $entry: 'body' }, styles: { textStyle: tok('text.lead'), maxWidth: '56ch' } })
+      ])
+    ])
+  ];
+}
+
+function more(b: B): string[] {
+  const service = b.el('service', 'div', { name: 'Other service', link: { $item: 'entryLink' }, when: { $item: 'title' }, styles: {
+    base: { color: 'inherit', textDecorationLine: 'none', background: tok('color.surface'), customCss: 'display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center' },
+    phone: { layout: 'stack', customCss: 'display: flex; align-items: stretch' },
+    'base:hover': { background: tok('color.door'), color: tok('color.on-door') }
+  } }, [
+    b.text('other-question', 'p', { $item: 'field.question' }, { name: 'Question', when: { $item: 'field.question' }, styles: {
+      base: { textStyle: tok('text.h3'), fontWeight: '400', paddingBlock: tok('space.lg'), paddingInline: tok('space.lg') },
+      phone: { paddingInline: tok('space.md'), paddingBlock: tok('space.md') }
+    } }),
+    b.text('other-title', 'h3', { $item: 'title' }, { name: 'Service', styles: {
+      base: { ...FIELD_GROUND, textStyle: tok('text.h3'), paddingBlock: tok('space.lg'), paddingInline: tok('space.lg'), customCss: `grid-column: 2; align-self: stretch; display: grid; align-items: center; ${LINK}` },
+      phone: { paddingInline: tok('space.md'), paddingBlock: tok('space.md') }
+    } })
+  ]);
+  return [
+    b.el('more', 'section', { name: 'Other services', styles: { background: tok('color.surface-alt'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } }, [
+      b.el('more-column', 'div', { name: 'Other services', styles: { base: column({ gap: tok('space.md') }) } }, [
+        b.el('more-head', 'div', { name: 'Other services and index', styles: { layout: 'row', wrap: true, align: 'center', justify: 'space-between', columnGap: tok('space.md') } }, [
+          b.text('more-heading', 'h2', 'Other services', { name: 'Heading', styles: { textStyle: tok('text.h3') } }),
+          b.el('back', 'div', { name: 'Services index', link: collectionLink('services'), styles: {
+            base: { color: 'inherit', textStyle: tok('text.small'), fontWeight: '600', customCss: `display: flex; align-items: center; min-height: 44px; ${LINK}` },
+            'base:hover': { textDecorationThickness: '2px' }
+          } }, [b.text('back-name', 'span', 'All services')])
+        ]),
+        b.el('routes', 'div', { name: 'Questions and services', collapseEmpty: true, styles: { base: { layout: 'stack', gap: GAP }, phone: { gap: tok('space.md') } } }, [
+          each(b, 'others', 'Other services', OTHERS(4), service)
+        ])
+      ])
+    ])
+  ];
+}
 
 export const CONSULTANT_SERVICE_ENTRY = entryLayout({
   id: 'consultant-service-entry',
   name: 'Service',
-  description: 'A service page in the theme\'s record grammar: the title band, the service at a glance with the enquiry action beside the full description, what the client keeps, the other services and an enquiry invitation.',
+  description: 'A decision map for an example firm, the brief and working papers alongside the service, then questions linking to the other services.',
   tags: ['service', 'consulting', 'advisory'],
   kicker: 'Service',
-  back: { label: 'All services', collection: 'services' },
-  rail: { heading: 'At a glance', factList: 'field.facts', actions: (b) => [b.link('enquire', pageLink('contact'), 'Discuss your needs', 'primary', { name: 'Enquiry' })] },
-  sections: (b) => [
-    put(
-      b,
-      'features.grid',
-      { eyebrow: 'What you receive', heading: 'The work you keep', lead: '', items: { $entry: 'field.deliverables', fields: { title: 'title', description: 'detail' } } },
-      // The record's band above keeps its own bottom padding, so this section adds none on top: one seam.
-      { variant: { layout: 'index' }, name: 'What you receive', overrides: { root: { base: { paddingBlockStart: '0' } } } },
-      { when: { $entry: 'field.deliverables' } }
-    )
-  ],
-  related: { eyebrow: 'Also', heading: 'Other ways we work', fields: SERVICE_ROWS },
+  head: opening,
+  main: work,
+  others: more,
+  rail: { heading: 'Scope' },
   close: {
-    heading: 'Tell us what you are dealing with',
-    lead: 'A first conversation costs you an hour and a few notes. We say plainly whether we are the right people to help.',
+    heading: 'Which decision is waiting?',
+    lead: 'Bring one example to a first conversation. Allow an hour. We’ll tell you whether we can help.',
     primaryLabel: 'Discuss your needs',
     primaryLink: pageLink('contact')
   }
@@ -57,11 +215,12 @@ export const CONSULTANT_SERVICE_ENTRY = entryLayout({
 export const CONSULTANT_SERVICE_ARCHIVE = archiveLayout({
   id: 'consultant-service-archive',
   name: 'Services index',
-  description: 'A lead, then each service as a ruled row that opens its page: its name beside what it is, then an enquiry invitation.',
+  description: 'The lead in the rail beside the services, each a large ruled row that opens its page, then an enquiry invitation.',
   tags: ['service', 'index', 'consulting'],
   lead: 'Each service is a defined piece of work with a written scope. Most clients start with one.',
-  words: (b) => [b.text('row-excerpt', 'p', { $item: 'excerpt' }, { name: 'Summary', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body') } })],
-  cue: 'See the service →',
+  form: 'rows',
+  leadAs: 'rail',
+  cue: 'See the service',
   close: {
     heading: 'Not sure which one fits?',
     lead: 'Most engagements begin with a conversation about the problem, not a choice from a list.',
@@ -73,11 +232,14 @@ export const CONSULTANT_SERVICE_ARCHIVE = archiveLayout({
 
 export const CONSULTANT_CASE_ENTRY = entryLayout({
   id: 'consultant-case-entry',
+  prose: { as: 'chapters' },
   name: 'Case study',
-  description: 'A case study in the theme\'s record grammar: the title band, the engagement at a glance beside its lead picture and account, other case studies and an enquiry invitation.',
+  description: 'A case study in the theme\'s record grammar: the title beside its picture, what changed in ruled pairs of before and after on the strong field, the engagement at a glance beside the account, other case studies and an enquiry invitation.',
   tags: ['case study', 'project', 'consulting'],
   // An example engagement, said so above the title, so no owner publishes it as their own result by accident.
   kicker: 'Example engagement',
+  opening: 'picture',
+  compare: { field: 'field.changes', heading: 'What changed', before: 'How it was', after: 'How it runs now' },
   back: { label: 'All case studies', collection: 'case-studies' },
   rail: { heading: 'The engagement', factList: 'field.facts', actions: (b) => [b.link('enquire', pageLink('contact'), 'Discuss your needs', 'primary', { name: 'Enquiry' })] },
   picture: true,
@@ -90,42 +252,27 @@ export const CONSULTANT_CASE_ENTRY = entryLayout({
   }
 });
 
-export const CONSULTANT_CASE_ARCHIVE = collectionLayout(
-  {
-    id: 'consultant-case-archive',
-    name: 'Case studies index',
-    description: 'The case studies as ruled index rows, each linking to its account, with an enquiry invitation beneath.',
-    tags: ['case study', 'index', 'consulting'],
-    target: 'archive',
-    kind: 'structured'
+export const CONSULTANT_CASE_ARCHIVE = archiveLayout({
+  id: 'consultant-case-archive',
+  name: 'Case studies index',
+  description: 'A lead, then each case study as a large picture beside its sector, title and summary, with an enquiry invitation beneath.',
+  tags: ['case study', 'index', 'consulting'],
+  form: 'spreads',
+  lead: 'Examples of the work, each told as it happened: the situation, what we did and what it changed.',
+  tag: 'field.sector',
+  cue: 'Read the case study',
+  query: {
+    direction: 'desc',
+    empty: 'No case studies are published yet. The services pages describe the work we take on, and a first conversation is the quickest way to see whether it fits.'
   },
-  (b) => [
-    put(
-      b,
-      'features.grid',
-      // The features.grid index, not the shared archive rows: only its list can say something when nothing is published.
-      { eyebrow: '', heading: '', lead: 'Examples of the work, each told as it happened: the situation, what we did and what it changed.', headingLevel: 'h1' },
-      { variant: { layout: 'index' }, name: 'Case studies', overrides: { root: { base: { paddingBlockStart: tok('space.md') } } } },
-      {
-        listSources: {
-          items: {
-            ...entriesOfThisCollection(CASE_ROWS, 'desc').items,
-            empty: 'No case studies are published yet. The services pages describe the work we take on, and a first conversation is the quickest way to see whether it fits.'
-          }
-        }
-      }
-    ),
-    b.place('cta.banner', {
-      eyebrow: '',
-      heading: 'Have a similar problem?',
-      lead: 'Every engagement starts with listening. Tell us about yours.',
-      primaryLabel: 'Discuss your needs',
-      primaryLink: pageLink('contact'),
-      secondaryLabel: '',
-      note: 'We reply by email.'
-    }, { variant: { tone: 'brand' } })
-  ]
-);
+  close: {
+    heading: 'Have a similar problem?',
+    lead: 'Every engagement starts with listening. Tell us about yours.',
+    primaryLabel: 'Discuss your needs',
+    primaryLink: pageLink('contact'),
+    note: 'We reply by email.'
+  }
+});
 
 export const CONSULTANT_COLLECTION_LAYOUTS: CollectionLayout[] = [
   CONSULTANT_SERVICE_ENTRY,

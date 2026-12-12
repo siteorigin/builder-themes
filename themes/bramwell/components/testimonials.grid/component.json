@@ -401,7 +401,8 @@
 			"styleControls": [
 				"gridTemplate",
 				"gridAutoFlow",
-				"columnGap"
+				"columnGap",
+				"rowGap"
 			]
 		},
 		"card": {
@@ -419,7 +420,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -448,7 +450,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -468,6 +471,14 @@
 			"styleControls": [
 				"width",
 				"aspectRatio"
+			],
+			"list": "items"
+		},
+		"attribution": {
+			"nodeId": "attribution",
+			"label": "Portrait and name",
+			"styleControls": [
+				"columnGap"
 			],
 			"list": "items"
 		}

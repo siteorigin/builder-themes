@@ -8,7 +8,7 @@ import { pageLink, pattern, sampleImage } from '@catalogue/content-dsl';
 import { defaultItems, enquiryRail, teamWithPortraits } from '../defaults';
 
 const muted = { variant: { tone: 'muted' } };
-/** The page's closing ask: the green band, set apart from the navy footer under it. */
+/** The page's closing ask: the closing band, set apart from the dark footer under it. */
 const closingBand = { variant: { tone: 'brand' as const } };
 
 const ctaLinks = { note: '', primaryLabel: 'Discuss your needs', primaryLink: pageLink('contact'), secondaryLabel: 'See our services', secondaryLink: pageLink('services') };
@@ -44,7 +44,7 @@ export const BRAMWELL_PATTERNS: Pattern[] = [
   ]),
 
   // Conversion.
-  pattern({ id: 'enquiry-invitation', name: 'Enquiry invitation', description: 'A closing banner on the green band that invites a considered first conversation.', category: 'conversion', tags: ['cta', 'enquiry', 'banner', 'closing'] }, (b) => [b.place('cta.banner', ctaLinks, closingBand)]),
+  pattern({ id: 'enquiry-invitation', name: 'Enquiry invitation', description: 'A closing banner on the closing band that invites a considered first conversation.', category: 'conversion', tags: ['cta', 'enquiry', 'banner', 'closing'] }, (b) => [b.place('cta.banner', ctaLinks, closingBand)]),
   pattern({ id: 'contact-and-form', name: 'Contact details and enquiry form', description: 'An enquiry form with what happens next and the ways to write or call beside it.', category: 'conversion', tags: ['contact', 'form', 'enquiry'] }, (b) => [
     // Not connected to any form service until the author connects it; the ways to write or call work meanwhile.
     b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '', ...enquiryRail() })

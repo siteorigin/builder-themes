@@ -414,6 +414,19 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Ruled list"
+				},
+				"register": {
+					"label": "Large, on the strong field"
+				}
+			}
 		}
 	},
 	"examples": [

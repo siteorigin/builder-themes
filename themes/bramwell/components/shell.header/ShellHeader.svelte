@@ -44,6 +44,7 @@
 		// A reminder for the author (Project health reads it); the header shows the notice until it is cleared.
 		noticeEndDate: _noticeEndDate = '',
 		surface = 'background',
+		arrangement = 'rail',
 		sticky = true,
 		so_text,
 		so_o = undefined,
@@ -417,9 +418,9 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, `so-header--${arrangement}`, sticky && 'so-header--sticky', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
-		<p class="so-header__notice">
+		<p class={['so-header__notice', so_o?.notice]}>
 			<span class="so-header__notice-text" data-so-text={so_text?.('notice')}>{noticeText}</span>
 			{#if noticeLinked}
 				<SoLink data-so-text={so_text?.('noticeLabel')} link={noticeLink} data-siteorigin-event={noticeLink.event} onclick={chose} class="so-header__notice-link">{noticeLabel}</SoLink>
@@ -434,7 +435,7 @@
 			aria-label={nameShown || logoAlt ? undefined : name || text().home}
 			lang={nameShown || logoAlt || name ? undefined : textLang('home')}
 		>
-			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class="so-header__logo" />{/if}
+			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class={['so-header__logo', so_o?.logo]} />{/if}
 			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>{/if}
 		</a>
 		{#if searchRoute}
@@ -584,7 +585,7 @@
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 		--header-hair: color-mix(in srgb, var(--so-color-on-inverse) 22%, transparent);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
@@ -596,7 +597,7 @@
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
@@ -669,20 +670,23 @@
 		overflow-wrap: anywhere;
 		color: inherit;
 		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-lead-size);
-		font-weight: var(--so-text-button-weight);
-		line-height: 1.2;
-		letter-spacing: var(--so-text-h3-tracking);
+		font-size: var(--so-header-brand-size, calc(var(--so-text-lead-size) * 1.18));
+		font-weight: var(--so-text-h3-weight);
+		line-height: 1.1;
+		letter-spacing: var(--so-text-h2-tracking);
 		text-decoration: none;
 	}
-	/* A name with no logo gets a small gold square before it: decoration, never the only mark of the brand. */
+	/* A name with no logo gets the firm's small identifying mark before it: a square divided as the page is, a narrow
+	   ochre rail beside the ink field. Decoration, never the only mark of the brand. */
 	.so-header__brand:where(.so-header__brand--mark)::before {
 		content: '';
 		flex: none;
-		width: 8px;
-		height: 8px;
+		box-sizing: border-box;
+		width: 0.95em;
+		height: 0.95em;
 		margin-inline-end: var(--so-space-2xs);
-		background: var(--so-color-accent);
+		border-inline-start: 0.3em solid var(--so-color-accent);
+		background: currentColor;
 	}
 	.so-header__brand:where(.so-header__brand--lockup) {
 		gap: var(--so-space-sm);
@@ -756,7 +760,7 @@
 		min-height: 44px;
 		padding-inline: var(--so-space-sm);
 		/* The same edge as a secondary button, so the control's boundary clears 3:1 on every ground. */
-		border: 1px solid color-mix(in srgb, currentColor 52%, transparent);
+		border: 1px solid color-mix(in srgb, currentColor 62%, transparent);
 		border-radius: var(--so-radius-sm);
 		color: inherit;
 		font-family: var(--so-text-button-family);
@@ -818,6 +822,23 @@
 	:where(.so-header__item--current) > :global(.so-header__link) {
 		border-block-end-color: currentColor;
 		color: inherit;
+	}
+
+	/* From the width the links lie in the bar, the brand takes the page's start rail and the first link stands on the line
+	   every section's wide column starts on; the action closes the bar at its end. */
+	@media (min-width: 1100px) {
+		.so-header__brand {
+			flex: 0 1 calc((100% + var(--so-grid-gutter)) * 4 / 12 - var(--so-space-lg));
+			min-width: 9rem;
+			margin-inline-end: 0;
+		}
+		.so-header__nav {
+			flex: 1 0 auto;
+			max-width: calc(100% - 9rem - var(--so-space-lg));
+		}
+		.so-header__list {
+			margin-inline: calc(-1 * var(--so-header-link-x)) auto;
+		}
 	}
 
 	/* A link with others under it: the link, then a button that opens them in a panel hanging from the bar's foot. */
@@ -1176,6 +1197,69 @@
 	@media (forced-colors: active) {
 		:global(.so-header__link:where([aria-current='page'])) {
 			border-block-end-color: CanvasText;
+		}
+	}
+
+	/* ---- The bar arranged another way, from the width its links lie in it ---- */
+	@media (min-width: 1100px) {
+		/* The name in the middle, as on a letterhead: the links before it, the number and the action after it. */
+		.so-header__inner:where(.so-header--centered .so-header__inner) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+			column-gap: var(--so-space-xl);
+		}
+		.so-header__nav:where(.so-header--centered .so-header__nav) {
+			display: contents;
+		}
+		.so-header__brand:where(.so-header--centered .so-header__brand) {
+			grid-row: 1;
+			grid-column: 2;
+			justify-content: center;
+			max-width: 24rem;
+			min-width: 0;
+			text-align: center;
+		}
+		.so-header__list:where(.so-header--centered .so-header__list) {
+			grid-row: 1;
+			grid-column: 1;
+			margin-inline-end: 0;
+		}
+		.so-header__phone:where(.so-header--centered .so-header__phone) {
+			grid-row: 1;
+			grid-column: 3;
+			justify-self: start;
+		}
+		:where(.so-header--centered) :global(.so-header__cta) {
+			grid-row: 1;
+			grid-column: 3;
+			justify-self: end;
+		}
+		.so-header__search:where(.so-header--centered .so-header__search) {
+			grid-row: 1;
+			grid-column: 3;
+			justify-self: start;
+		}
+		/* The action as a block of the theme's strong colour that closes the bar, from its top to its foot and out to the
+		   window's edge. */
+		:where(.so-header--block) :global(.so-header__cta) {
+			align-self: stretch;
+			min-height: 0;
+			margin-inline-end: calc(-1 * max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2));
+			padding-inline: var(--so-space-xl) max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2));
+			border: 0;
+			border-radius: 0;
+			background: var(--so-color-field, var(--so-color-inverse));
+			color: var(--so-color-on-field, var(--so-color-on-inverse));
+		}
+		@media (hover: hover) {
+			:where(.so-header--block) :global(.so-header__cta:where(:hover)) {
+				text-decoration: underline;
+				text-underline-offset: 0.28em;
+			}
+		}
+		:where(.so-header--block) :global(.so-header__cta:where(:focus-visible)) {
+			outline: 2px solid currentColor;
+			outline-offset: -6px;
 		}
 	}
 </style>

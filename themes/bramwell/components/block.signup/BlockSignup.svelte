@@ -4,7 +4,7 @@
 	 * then the form's fields (an email address to start with), an optional privacy notice and the send button, with the
 	 * form's own messages under it. It is the contact form's code in a block. The move is the ruled rail inside a flat
 	 * panel: from a medium card the offer sits in a start rail and the form hangs from one hairline beside it; narrower,
-	 * the form follows under the offer. Square fields with persistent labels, the native tick boxes in the brand
+	 * the form follows under the offer. Square fields with persistent labels, tick boxes drawn in the brand
 	 * colour, and the form's messages as ruled notes (a 2px rule in the colour of what happened).
 	 *
 	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
@@ -407,7 +407,10 @@
 
 <div class={['so-form', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', so_o?.inner]}>
+		<div class={['so-form__split', so_o?.split]}>
+		<div class="so-form__row">
 		{#if has(eyebrow) || has(heading) || has(lead)}
+			<div class={['so-form__side', so_o?.introColumn]}>
 			<div class={['so-form__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
@@ -422,9 +425,11 @@
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
+			</div>
 		{/if}
+		<div class={['so-form__main', so_o?.formColumn]}>
 		<form
-			class="so-form__form"
+			class={['so-form__form', so_o?.form]}
 			method="POST"
 			action={nativeAction}
 			enctype={sendsFiles ? 'multipart/form-data' : undefined}
@@ -518,11 +523,16 @@
 				</button>
 			</div>
 		</form>
+		</div>
+		</div>
 		<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
 		     yet or how sending goes, and an error. Empty, they show nothing. -->
-		<div class="so-form__messages">
-			<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
-			<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
+		<div class={['so-form__messages', (has(eyebrow) || has(heading) || has(lead)) && 'so-form__messages--beside']}>
+			<div class="so-form__says">
+				<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
+				<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
+			</div>
+		</div>
 		</div>
 	</div>
 </div>
@@ -537,11 +547,12 @@
 		--so-form-muted: var(--so-color-muted);
 		--so-form-field: var(--so-color-surface);
 		/* A control's edge, not a hairline: 3:1 against the field and the card (WCAG 1.4.11). */
-		--so-form-edge: color-mix(in srgb, var(--so-color-text) 55%, transparent);
+		--so-form-edge: color-mix(in srgb, var(--so-color-text) 62%, transparent);
 		--so-form-edge-hover: color-mix(in srgb, var(--so-color-text) 80%, transparent);
 		/* One step raised: a field that is read-only while its message sends. */
 		--so-form-raised: color-mix(in srgb, var(--so-color-text) 5%, var(--so-color-surface));
 		--so-form-tick: var(--so-color-brand);
+		--so-form-on-tick: var(--so-color-on-brand);
 		--so-form-error: var(--so-color-error);
 		--so-form-hairline: color-mix(in srgb, currentColor 14%, transparent);
 		/* Measured by the card, not the screen: a block is as narrow as the column it sits in. */
@@ -564,10 +575,11 @@
 		--so-form-ink: var(--so-color-on-inverse);
 		--so-form-muted: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
 		--so-form-field: color-mix(in srgb, var(--so-color-on-inverse) 7%, var(--so-color-inverse));
-		--so-form-edge: color-mix(in srgb, var(--so-color-on-inverse) 45%, transparent);
+		--so-form-edge: color-mix(in srgb, var(--so-color-on-inverse) 62%, transparent);
 		--so-form-edge-hover: color-mix(in srgb, var(--so-color-on-inverse) 75%, transparent);
 		--so-form-raised: color-mix(in srgb, var(--so-color-on-inverse) 13%, var(--so-color-inverse));
 		--so-form-tick: var(--so-color-accent);
+		--so-form-on-tick: var(--so-color-inverse);
 		--so-form-error: var(--so-color-error-on-inverse);
 		border-color: color-mix(in srgb, var(--so-color-on-inverse) 14%, transparent);
 		background: var(--so-color-inverse);
@@ -576,33 +588,61 @@
 
 	/* One column; from a medium card the offer takes a start rail and the form hangs from one hairline beside it. */
 	.so-form__inner {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-lg);
 		padding: var(--so-space-lg);
 	}
+	/* How many of twelve columns the offer takes beside the form. The space between them is the inner box's own. */
+	.so-form__split {
+		--signup-split: 4;
+		display: flex;
+		flex-direction: column;
+		gap: inherit;
+	}
+	.so-form__row {
+		display: flex;
+		flex-direction: column;
+		gap: inherit;
+	}
+	.so-form__main {
+		min-width: 0;
+	}
 	@container so-form (min-width: 720px) {
 		.so-form__inner {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
 			column-gap: var(--so-space-xl);
-			align-items: start;
 		}
-		.so-form__inner:where(:not(:has(.so-form__intro))) {
-			grid-template-columns: minmax(0, 1fr);
+		.so-form__row {
+			flex-direction: row;
+			align-items: flex-start;
 		}
-		:where(.so-form__intro) ~ .so-form__form,
-		:where(.so-form__intro) ~ .so-form__messages {
-			grid-column: 2;
+		.so-form__side {
+			flex: var(--signup-split) 1 0;
+			min-width: 0;
+		}
+		.so-form__main {
+			flex: calc(12 - var(--signup-split)) 1 0;
+		}
+		.so-form__form:where(.so-form__side + .so-form__main > .so-form__form) {
+			max-width: 38rem;
 			padding-inline-start: var(--so-space-xl);
 			border-inline-start: 1px solid var(--so-form-hairline);
 		}
-		:where(.so-form__intro) ~ .so-form__form {
-			grid-row: 1;
-			max-width: 38rem;
+		/* What the form has to say stands under it, on its words' edge: the offer's share kept clear beside it. */
+		.so-form__messages:where(.so-form__messages--beside) {
+			display: flex;
+			gap: inherit;
 		}
-		:where(.so-form__intro) ~ .so-form__messages {
-			grid-row: 2;
-			border-inline-start-color: transparent;
+		.so-form__messages:where(.so-form__messages--beside)::before {
+			content: '';
+			flex: var(--signup-split) 1 0;
+		}
+		.so-form__says:where(.so-form__messages--beside > .so-form__says) {
+			flex: calc(12 - var(--signup-split)) 1 0;
+			min-width: 0;
+		}
+		.so-form__status:where(.so-form__messages--beside .so-form__status) {
+			margin-inline-start: calc(var(--so-space-xl) + 1px);
 		}
 	}
 
@@ -622,7 +662,7 @@
 		color: var(--so-color-brand);
 	}
 	:where(.so-form--tone-inverse) .so-form__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 	.so-form__heading {
@@ -667,6 +707,12 @@
 		font-weight: var(--so-text-body-weight);
 	}
 
+	/* Moved to from below, a field or the first answer of a question stops far enough under the site header to keep its
+	   label in view. */
+	.so-form__control,
+	.so-form__toggle {
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
+	}
 	.so-form__control {
 		display: block;
 		width: 100%;
@@ -744,6 +790,17 @@
 		-webkit-text-fill-color: var(--so-form-ink);
 		box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--so-form-tick) 6%, var(--so-form-field));
 	}
+	/* The browser's calendar and clock buttons, drawn in the field's own ink: its own icons follow the page's colour
+	   scheme, not the field's, so they all but vanish on a dark look's field. */
+	.so-form__control::-webkit-calendar-picker-indicator {
+		background: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4M16 2v4M3 10h18'/%3E%3Cpath d='M3 4h18v18H3z'/%3E%3C/svg%3E") center / 1.125em no-repeat;
+		forced-color-adjust: none;
+		cursor: pointer;
+	}
+	.so-form__control:where([type='time'])::-webkit-calendar-picker-indicator {
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
+	}
 	/* Email addresses and phone numbers are typed left to right, whichever way the page runs, and start at the side
 	   the page's text does. */
 	.so-form__control:where([type='email'], [type='tel'], [type='url']) {
@@ -801,7 +858,8 @@
 		font-weight: var(--so-text-button-weight);
 	}
 
-	/* A group of choices: each option is a row at least 44px tall, all of it the target; the native box takes the brand colour. */
+	/* A group of choices: each option is a row at least 44px tall, all of it the target; its box is drawn in the form's own
+	   colours, so it is never a white hole in a dark card. */
 	.so-form__choices {
 		min-inline-size: 0;
 		margin: 0;
@@ -830,9 +888,43 @@
 		width: 1.125rem;
 		height: 1.125rem;
 		margin: 0;
+		/* The words' own line, so the box is level with the first of them. */
+		font: inherit;
 		margin-block-start: calc((1lh - 1.125rem) / 2);
-		accent-color: var(--so-form-tick);
+		appearance: none;
+		border: 1px solid var(--so-form-edge);
+		border-radius: var(--so-radius-sm);
+		background: var(--so-form-field);
 		cursor: inherit;
+	}
+	.so-form__toggle:where([type='radio']) {
+		border-radius: var(--so-radius-pill);
+	}
+	.so-form__toggle:where(:checked) {
+		border-color: var(--so-form-tick);
+		background: var(--so-form-tick);
+	}
+	.so-form__toggle:where([type='checkbox']:checked)::before {
+		content: '';
+		display: block;
+		height: 100%;
+		background: var(--so-form-on-tick);
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.75 8.25 6.75 11.25 12.25 5'/%3E%3C/svg%3E") center / contain no-repeat;
+	}
+	/* The chosen radio button: a dot in the field's own fill ringing it. */
+	.so-form__toggle:where([type='radio']:checked) {
+		background: radial-gradient(circle, var(--so-form-field) 0 28%, var(--so-form-tick) 32%);
+	}
+	.so-form__toggle:where([aria-invalid='true']:not(:checked), .so-form__choices[aria-invalid='true'] *) {
+		border-color: var(--so-form-error);
+	}
+	@media (forced-colors: active) {
+		.so-form__toggle {
+			appearance: auto;
+		}
+		.so-form__toggle:where([type='checkbox']:checked)::before {
+			content: none;
+		}
 	}
 	.so-form__toggle:where(:focus-visible) {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
@@ -854,13 +946,13 @@
 	}
 
 	/* The form's own words, as ruled notes: a 2px rule in the colour of what happened. Empty, they take no room. */
-	.so-form__messages {
+	.so-form__says {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
 	.so-form__status {
-		margin: 0;
+		margin-block: 0;
 		padding-block: var(--so-space-2xs);
 		padding-inline-start: var(--so-space-sm);
 		border-inline-start: 2px solid var(--so-form-muted);

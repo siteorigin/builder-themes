@@ -65,7 +65,7 @@
 						{#if pictured && pictureFirst}
 							<SoImage image={item.image} sizes="auto, (min-width: 1024px) 60vw, 100vw" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 						{/if}
-						<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
+						<div class={['alternating__copy', pictured && so_o?.rowCopy, pictured && so_oi?.[item.id]?.rowCopy]}>
 							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
 							{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
 							{#if has(item.linkLabel)}
@@ -136,7 +136,6 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
-	/* The gold square before the eyebrow is a mark, never text. */
 	.alternating__eyebrow {
 		display: flex;
 		align-items: flex-start;
@@ -149,17 +148,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	.alternating__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.5em;
-		height: 0.5em;
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - 0.5em) / 2);
-		background: var(--so-color-accent);
-	}
 	:where(.alternating--tone-inverse) .alternating__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 	.alternating__heading {

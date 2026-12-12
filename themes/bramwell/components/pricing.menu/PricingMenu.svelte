@@ -58,7 +58,9 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['menu__inner', !hasIntro && 'menu__inner--bare', so_o?.container]}>
+		<div class={['menu__split', so_o?.split]}>
 		{#if hasIntro}
+			<div class={['menu__rail', so_o?.rail]}>
 			<div class={['menu__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="menu__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
@@ -66,11 +68,12 @@
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['menu__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
+			</div>
 		{/if}
 		{#if groups.length || has(note)}
-			<div class="menu__body">
+			<div class={['menu__body', so_o?.body]}>
 				{#if groups.length}
-					<div class="menu__groups">
+					<div class={['menu__groups', so_o?.groups]}>
 						{#each groups as group (group.key)}
 							<div class="menu__group">
 								{#if has(group.label)}
@@ -98,6 +101,7 @@
 				{#if has(note)}<p data-so-text={so_text?.('note')} class={['menu__note', so_o?.note]}>{note}</p>{/if}
 			</div>
 		{/if}
+		</div>
 	</div>
 </section>
 
@@ -123,12 +127,20 @@
 		align-content: center;
 	}
 	.menu__inner {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-2xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+	}
+	/* The heading and the menu: how many of twelve columns the heading takes, from desktop up. The space between them
+	   is the container's. */
+	.menu__split {
+		--menu-heading-share: 4;
+		display: flex;
+		flex-direction: column;
+		gap: inherit;
 	}
 
 	/* The rail. */
@@ -150,17 +162,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	.menu__eyebrow::before {
-		content: '';
-		flex: none;
-		width: var(--so-space-xs);
-		height: var(--so-space-xs);
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - var(--so-space-xs)) / 2);
-		background: var(--so-color-accent);
-	}
 	:where(.menu--tone-inverse) .menu__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 	.menu__heading {
@@ -292,15 +295,20 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
-	/* From desktop the rail takes four of twelve columns and the schedule the wide column beside it. */
+	/* From desktop the heading takes its share of twelve columns (four by default) and the rest stands beside it; with no
+	   heading it keeps to the container. */
 	@media (min-width: 1024px) {
-		.menu__inner {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-			column-gap: var(--so-space-2xl);
-			align-items: start;
+		.menu__split:where(:has(> .menu__rail + *)) {
+			flex-direction: row;
+			align-items: flex-start;
 		}
-		.menu__inner:where(.menu__inner--bare) {
-			grid-template-columns: minmax(0, 1fr);
+		.menu__rail:where(:not(:only-child)) {
+			flex: var(--menu-heading-share) 1 0;
+			min-width: 0;
+		}
+		:where(.menu__rail) + .menu__body {
+			flex: calc(12 - var(--menu-heading-share)) 1 0;
+			min-width: 0;
 		}
 	}
 </style>

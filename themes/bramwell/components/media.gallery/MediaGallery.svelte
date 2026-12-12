@@ -27,14 +27,19 @@
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
+		so_editing = false,
 		class: className = ''
 	} = $props();
 
 	const uid = $props.id();
 	const settle = $derived(imageEntrance === 'settle');
+	// An image not chosen yet, or taken away, leaves no empty frame on the published page; the editor keeps it to fill in.
+	const shown = (item) => so_editing || has(item.image);
+	const hasImages = $derived((images ?? []).some(shown));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
+{#if hasImages || hasIntro}
 <section
 	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -49,28 +54,31 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['gallery__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(images)}
+		{#if hasImages}
 			<ul class={['gallery__grid', so_o?.grid]}>
 				{#each images as item (item.id)}
-					<li class="gallery__item">
-						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
-							<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
-								<SoImage
-									image={item.action === 'image' ? thumbnail(item.image) : item.image}
-									sizes="auto, 100vw"
-									class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
-									data-appear={settle ? 'settle' : undefined}
-									data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
-								/>
-								{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
-							</figure>
-						</SoAction>
-					</li>
+					{#if shown(item)}
+						<li class="gallery__item">
+							<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
+								<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
+									<SoImage
+										image={item.action === 'image' ? thumbnail(item.image) : item.image}
+										sizes="auto, 100vw"
+										class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
+										data-appear={settle ? 'settle' : undefined}
+										data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
+									/>
+									{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+								</figure>
+							</SoAction>
+						</li>
+					{/if}
 				{/each}
 			</ul>
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* Each tone paints its ground from the core tokens, at no specificity. */
@@ -119,17 +127,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	.gallery__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 7px;
-		height: 7px;
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - 7px) / 2);
-		background: var(--so-color-accent);
-	}
 	:where(.gallery--tone-inverse) .gallery__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 	.gallery__heading {
@@ -214,6 +213,10 @@
 	@media (min-width: 768px) {
 		.gallery__grid {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+		/* Three pictures stand three across from a tablet, so none is left alone on a row. */
+		.gallery__grid:where(:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
 	/* From desktop the intro is an editorial split: the heading group at the start, the supporting copy beside it. */

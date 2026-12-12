@@ -60,7 +60,7 @@
 							>{item.quote}</p>
 						</blockquote>
 						{#if has(item.portrait) || has(item.name) || has(item.role) || has(item.source)}
-							<div class="testimonials__who">
+							<div class={['testimonials__who', so_o?.attribution, so_oi?.[item.id]?.attribution]}>
 								{#if has(item.portrait)}<SoImage image={item.portrait} sizes="64px" class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />{/if}
 								<div class="testimonials__person">
 									{#if has(item.name)}<cite data-so-text={so_text?.('items.name', item.id)} class="testimonials__name">{item.name}</cite>{/if}
@@ -130,18 +130,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	/* The gold mark: a small square before the eyebrow, decoration only. */
-	.testimonials__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 7px;
-		height: 7px;
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - 7px) / 2);
-		background: var(--so-color-accent);
-	}
 	:where(.testimonials--tone-inverse) .testimonials__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 	.testimonials__heading {

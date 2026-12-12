@@ -85,9 +85,9 @@
 						tabindex="0"
 						data-tab-label={label(tab, i)}
 					>
-						<div class="tabs__content">
+						<div class={['tabs__content', so_o?.panelCopy]}>
 							{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
-							{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class="tabs__copy" />{/if}
+							{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class={['tabs__copy', so_o?.panelText]} />{/if}
 							{#if has(tab.actionLabel)}
 								<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
 							{/if}
@@ -143,7 +143,6 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 	}
-	/* The gold square before the eyebrow is a mark, never text. */
 	.tabs__eyebrow {
 		display: flex;
 		align-items: flex-start;
@@ -156,17 +155,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	.tabs__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 0.5em;
-		height: 0.5em;
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - 0.5em) / 2);
-		background: var(--so-color-accent);
-	}
 	:where(.tabs--tone-inverse) .tabs__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 	.tabs__heading {

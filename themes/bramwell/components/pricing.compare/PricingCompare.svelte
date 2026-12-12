@@ -1,7 +1,7 @@
 <script>
 	/**
 	 * Pricing comparison: the strong move is a ruled table hung from one ink rule, with the recommended plan's whole
-	 * column set on the navy ground from its name down to its button (white when the section itself is navy). Everything
+	 * column set on the dark ground from its name down to its button (white when the section itself is dark). Everything
 	 * is flush to the start edge; figures are tabular so prices and notes line up. On a phone the table stacks: each
 	 * plan's heading, then each feature with its values labelled by plan.
 	 *
@@ -48,7 +48,7 @@
 	);
 	const actions = $derived(plans.some((plan) => has(plan.actionLabel)));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	/** The recommended plan's column, set on the navy ground (white on a navy section, through so-surface). */
+	/** The recommended plan's column, set on the dark ground (white on a dark section, through so-surface). */
 	const flat = (plan) => plan.key === variant_highlight;
 	const lift = (plan) => (flat(plan) ? ['compare__lift', variant_tone === 'inverse' && 'so-surface'] : []);
 </script>
@@ -58,7 +58,9 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['compare__inner', !hasIntro && 'compare__inner--bare', so_o?.container]}>
+		<div class={['compare__split', so_o?.split]}>
 		{#if hasIntro}
+			<div class={['compare__rail', so_o?.rail]}>
 			<div class={['compare__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="compare__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
@@ -66,8 +68,9 @@
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['compare__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
+			</div>
 		{/if}
-		<div class="compare__body">
+		<div class={['compare__body', so_o?.body]}>
 			<table class="compare__table">
 				<thead>
 					<tr class={['compare__plans', so_o?.plans]}>
@@ -128,6 +131,7 @@
 			</table>
 			{#if has(note)}<p data-so-text={so_text?.('note')} class={['compare__note', so_o?.note]}>{note}</p>{/if}
 		</div>
+		</div>
 	</div>
 </section>
 
@@ -153,12 +157,20 @@
 		align-content: center;
 	}
 	.compare__inner {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-2xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+	}
+	/* The heading and the comparison: how many of twelve columns the heading takes, from desktop up. The space between them
+	   is the container's. */
+	.compare__split {
+		--compare-heading-share: 4;
+		display: flex;
+		flex-direction: column;
+		gap: inherit;
 	}
 
 	/* The rail. */
@@ -180,17 +192,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	.compare__eyebrow::before {
-		content: '';
-		flex: none;
-		width: var(--so-space-xs);
-		height: var(--so-space-xs);
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - var(--so-space-xs)) / 2);
-		background: var(--so-color-accent);
-	}
 	:where(.compare--tone-inverse) .compare__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 	.compare__heading {
@@ -386,7 +389,7 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
-	/* The recommended plan's heading on a phone: the navy ground (white on a navy section), set a step out. */
+	/* The recommended plan's heading on a phone: the dark ground (white on a dark section), set a step out. */
 	.compare__plan:where(.compare__lift) {
 		margin-inline: calc(var(--so-space-md) * -1);
 		padding-inline: var(--so-space-md);
@@ -526,17 +529,24 @@
 		}
 	}
 
-	/* From desktop, up to three plans sit in the wide column beside the heading rail; four take the whole width. */
+	/* From desktop, up to three plans sit in the wide column beside the heading rail. Four plans, or no heading, take the
+	   whole width. */
 	@media (min-width: 1024px) {
-		.compare__inner {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-			column-gap: var(--so-space-2xl);
-			align-items: start;
+		.compare__split:where(:not(.compare--wide .compare__split, .compare__inner--bare .compare__split)) {
+			flex-direction: row;
+			align-items: flex-start;
 		}
-		/* Four plans, or no heading, take the whole width. */
-		:where(.compare--wide) .compare__inner,
-		.compare__inner:where(.compare__inner--bare) {
-			grid-template-columns: minmax(0, 1fr);
+		:where(:not(.compare--wide) > .compare__inner:not(.compare__inner--bare)) .compare__rail {
+			flex: var(--compare-heading-share) 1 0;
+			min-width: 0;
+		}
+		:where(:not(.compare--wide) > .compare__inner:not(.compare__inner--bare)) .compare__body {
+			flex: calc(12 - var(--compare-heading-share)) 1 0;
+		}
+		/* A narrow comparison brings its plans' names down a little, so a long one holds its column. */
+		.compare__plan-name:where(:not(.compare--wide) > .compare__inner:not(.compare__inner--bare) .compare__plan-name) {
+			/* design-lint-allow literal-font-size: the heading's own size, capped by the comparison's share of the window */
+			font-size: min(var(--so-text-h3-size), calc((12 - var(--compare-heading-share)) * 0.33vw));
 		}
 	}
 </style>

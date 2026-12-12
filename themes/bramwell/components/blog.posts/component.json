@@ -475,6 +475,67 @@
 			"label": "Entries",
 			"styleControls": [
 				"gap"
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--posts-picture-share",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns each entry’s picture takes beside its words, from tablet up, in the Image left, Image right and Alternating layouts.",
+					"min": 3,
+					"max": 9,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide text"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide picture"
+						}
+					]
+				},
+				"featuredPictureShare": {
+					"css": "--posts-featured-picture-share",
+					"kind": "number",
+					"label": "Featured picture width",
+					"description": "How many of twelve columns the first entry’s picture takes beside its words, from tablet up, in the Featured layout.",
+					"min": 4,
+					"max": 9,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Standard"
+						}
+					]
+				}
+			}
+		},
+		"entry": {
+			"nodeId": "entry",
+			"label": "Entry",
+			"styleControls": [
+				"marginBlockEnd"
 			]
 		},
 		"card": {
@@ -546,7 +607,8 @@
 			"label": "Card excerpt",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"cardReadMore": {

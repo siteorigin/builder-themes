@@ -2,7 +2,7 @@
 	"componentId": "contact.form",
 	"contractVersion": 1,
 	"name": "Contact form",
-	"description": "A contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), laid out as a rail beside a ruled form (its heading, optional numbered steps on what happens next and the ways to write or call instead, which come before the first field on a phone) with labels above, square fields, a visible required mark, clear error, sent and failed messages, and an optional line under the button on what happens next. Spam protection included. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
+	"description": "A contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), laid out as a rail beside a ruled form (its heading, optional numbered steps on what happens next and the ways to write or call instead, which come before the first field on a phone) with labels above, square fields, a visible required mark, clear error, sent and failed messages, and an optional line under the button on what happens next. Its Layout can lead with the phone and email, the form, one column, a first question with large answers, or a ruled specification sheet. Spam protection included. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -145,6 +145,7 @@
 			"type": "list",
 			"label": "Fields",
 			"itemLabel": "Field",
+			"description": "For the First choice question large layout, put a single or multiple choice field first.",
 			"fields": {
 				"group": {
 					"type": "string",
@@ -458,7 +459,7 @@
 					"css": "--form-split",
 					"kind": "number",
 					"label": "Introduction width",
-					"description": "How many twelfths of the available width the introduction takes beside the form.",
+					"description": "How many of twelve columns the introduction takes beside the form, from desktop up, in the layout with the introduction beside it.",
 					"min": 3,
 					"max": 7,
 					"step": 1,
@@ -477,6 +478,78 @@
 							"label": "Wide introduction"
 						}
 					]
+				},
+				"stepsShare": {
+					"css": "--form-steps-split",
+					"kind": "number",
+					"label": "Steps width",
+					"description": "How many of twelve columns the steps take beside the form, from desktop up, where the ways to reach you open the page.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide form"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				},
+				"panelShare": {
+					"css": "--form-panel-split",
+					"kind": "number",
+					"label": "Panel width",
+					"description": "How many of twelve columns the contact panel takes beside the form, from desktop up, where the form comes first.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide form"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				},
+				"contactShare": {
+					"css": "--form-contact-split",
+					"kind": "number",
+					"label": "Contact width",
+					"description": "How many of twelve columns the contact details take beside the steps under the form, from desktop up.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide steps"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
 				}
 			}
 		},
@@ -490,6 +563,52 @@
 		"body": {
 			"nodeId": "body",
 			"label": "Form fields"
+		},
+		"contactPanel": {
+			"nodeId": "contactPanel",
+			"label": "Ways to reach you",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"rowGap"
+			]
+		},
+		"nextSteps": {
+			"nodeId": "nextSteps",
+			"label": "What happens next",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"stepsColumn": {
+			"nodeId": "stepsColumn",
+			"label": "Steps beside the form",
+			"styleControls": []
+		},
+		"formColumn": {
+			"nodeId": "formColumn",
+			"label": "Form column",
+			"styleControls": []
+		},
+		"deskPanel": {
+			"nodeId": "deskPanel",
+			"label": "Panel beside the form",
+			"styleControls": []
+		},
+		"deskForm": {
+			"nodeId": "deskForm",
+			"label": "Form beside the panel",
+			"styleControls": []
+		},
+		"contactColumn": {
+			"nodeId": "contactColumn",
+			"label": "Contact details under the form",
+			"styleControls": []
+		},
+		"footColumn": {
+			"nodeId": "footColumn",
+			"label": "Steps under the form",
+			"styleControls": []
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -523,6 +642,14 @@
 			"styleControls": [
 				"rowGap",
 				"columnGap"
+			]
+		},
+		"choiceGroup": {
+			"nodeId": "choiceGroup",
+			"label": "Opening choice",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"label": {
@@ -700,6 +827,42 @@
 			],
 			"of": 12,
 			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Steps and form",
+			"part": "container",
+			"variable": "stepsShare",
+			"between": [
+				"stepsColumn",
+				"formColumn"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Panel and form",
+			"part": "container",
+			"variable": "panelShare",
+			"between": [
+				"deskPanel",
+				"deskForm"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Contact and steps",
+			"part": "container",
+			"variable": "contactShare",
+			"between": [
+				"contactColumn",
+				"footColumn"
+			],
+			"of": 12,
+			"sizing": "tracks"
 		}
 	],
 	"variantAxes": {
@@ -716,6 +879,31 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Heading beside the form"
+				},
+				"direct": {
+					"label": "Ways to reach you first"
+				},
+				"desk": {
+					"label": "Form first, details in a panel"
+				},
+				"letter": {
+					"label": "One column"
+				},
+				"guided": {
+					"label": "First choice question large"
+				},
+				"sheet": {
+					"label": "Specification sheet"
 				}
 			}
 		}

@@ -89,7 +89,7 @@
 		<figure class={['hero__figure', so_o?.figure]}>
 			<div class={['hero__frame', so_o?.frame]}>
 				{#if variant_frame === 'window' && has(frameTitle)}
-					<p data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</p>
+					<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.frameBar]}>{frameTitle}</p>
 				{/if}
 				<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 1198px, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
 			</div>
@@ -154,17 +154,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	.hero__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 7px;
-		height: 7px;
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - 7px) / 2);
-		background: var(--so-color-accent);
-	}
 	:where(.hero--tone-inverse) .hero__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 

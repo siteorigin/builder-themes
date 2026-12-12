@@ -30,7 +30,7 @@ const SURFACES = `:where(
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
   --so-table-pin-fill: var(--so-color-inverse);
   --so-surface-ink-secondary: currentColor;
-  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 }
 :where(${ends('--tone-brand')}) {
   --so-surface-ink: var(--so-color-on-brand);
@@ -38,7 +38,7 @@ const SURFACES = `:where(
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
   --so-table-pin-fill: var(--so-color-brand);
   --so-surface-ink-secondary: currentColor;
-  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
 }`;
 
 
@@ -48,6 +48,8 @@ const SURFACES = `:where(
  * never taken for a neighbour on the same ground.
  */
 const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
+/** The first of the pair is never an opening whose field runs to its foot: that has no room of its own under it. */
+const FIRST = `${SECTION_ROOT}:not(.intro):not(:is([class*='hero--aside-']):not(.hero--aside-none))`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's
@@ -57,10 +59,13 @@ const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
  */
 const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-default')}), [class*='--height-']:not(${ends('--height-default')}))`;
 const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
-  .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
+  .map((tone) => `${FIRST}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
-/** The same join under a page's opening (intro.page), which closes on a rule of its own and so needs room under it. */
-const AFTER_INTRO = ['default', 'muted', 'inverse', 'brand']
+/**
+ * The same join under a page's opening (intro.page), which closes on a rule of its own and so needs room under it. The
+ * muted opening is left out: its ground is its own, so the section under it keeps its full room.
+ */
+const AFTER_INTRO = ['default', 'inverse', 'brand']
   .map((tone) => `${SECTION_ROOT}.intro${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
   .join(',\n');
 
@@ -107,9 +112,9 @@ h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
 /* A word too long for its line (a German compound in a display heading) hyphenates where the page's language allows,
    in browsers with a dictionary for it. Only words of 12 letters or more, at least 5 from either end, so a shorter
    word still moves to the next line whole; the body's overflow-wrap stays the last resort. */
-h1, h2, h3, h4, h5, h6 { font-weight: inherit; font-size: inherit; text-wrap: balance; hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+h1, h2, h3, h4, h5, h6 { font-stretch: var(--so-space-heading-width); font-weight: inherit; font-size: inherit; text-wrap: balance; hyphens: auto; hyphenate-limit-chars: 16 6 6; }
 /* Narrow boxes that hold a word or two, a submenu link or a table cell, hyphenate long words on the same terms. */
-nav, th, td { hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+nav, th, td { hyphens: auto; hyphenate-limit-chars: 16 6 6; }
 /* WebKit (the only engine with the prefixed hyphenation limits) breaks at a word's first hyphenation point even when
    the letters before it are wider than the line, and never wraps those letters, so at an enlarged text size a heading
    ran past the page's edge. Its headings, navigation and table cells wrap long words by the body's overflow-wrap alone. */
@@ -349,6 +354,9 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 .so-img--placeholder svg { width: 36px; height: 36px; }
 
 .so-icon { width: 1.25em; height: 1.25em; flex: none; }
+/* An arrow drawn as an icon points the way the page reads: the two horizontal arrows turn round on a right-to-left page.
+   At no specificity, so a component that moves or turns its own arrow still decides. */
+:where(.so-icon:dir(rtl):has(> path[d^='m12 5 7 7'], > path[d^='m12 19-7-7'])) { transform: scaleX(-1); }
 .so-divider { border: 0; border-top: 1px solid var(--so-color-border); margin: 0; width: 100%; }
 
 .so-rich--check, .so-rich--bullet { display: grid; gap: 0.65em; }
@@ -475,16 +483,28 @@ ${ALL_PANELS()}
 ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
 /* Under a page's opening the joined section keeps a step of room, so its first rule never sits on the opening's own. */
 ${AFTER_INTRO} { padding-block-start: var(--so-space-xl); }
+/* An index page's heading, which the Builder draws above the layout's own sections: the introduction's ground and ink, its
+   title at the size of a page introduction, so an index opens as every other page of the site does. */
+.so-archive:where(:not(:has(.so-archive__header ~ *))) {
+  --so-space-3xl: var(--so-space-2xl);
+  --so-color-brand: currentColor;
+  --so-color-muted: currentColor;
+  background: var(--so-color-intro);
+  color: var(--so-color-on-intro);
+}
+.so-archive__heading { text-wrap: balance; }
 `;
 
 /**
  * The Bramwell chassis: what the shared primitives above leave to the theme. Ruled and square: a hairline is the unit
- * of structure, corners are 4px, figures are tabular wherever they are compared, and a link's underline is the cue that
+ * of structure, corners are 2px, figures are tabular wherever they are compared, and a link's underline is the cue that
  * it is one. Nothing here names a component: a component's own rules read the same tokens.
  */
 const BRAMWELL_CHASSIS = `
 /* One text family carries the whole page; its figures line up wherever they are compared. */
 body { font-feature-settings: 'kern', 'liga', 'calt'; font-optical-sizing: auto; }
+/* Titles and names set outside a heading element are drawn as wide as the headings are. */
+:where([class*='__title'], [class*='__name'], [class*='__heading']) { font-stretch: var(--so-space-heading-width); }
 :where(table, dl) { font-variant-numeric: tabular-nums; }
 /* A text button reads as a link with an arrow: its underline is the cue, thickened under the pointer. */
 .so-btn--text { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.28em; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); }

@@ -16,31 +16,25 @@ page (several services, several people, long case studies, FAQs) and must stay c
 
 ## Mood
 
-Capable, precise, calm. **Precision** (hairlines, flat surfaces, 4px corners) with the **Swiss-editorial** habit of a
-12-column grid, flush-left text, numbered rows and a single restrained spot colour. Not warm-editorial (Foundation),
-not product-software, not cold corporate blue.
+Capable, precise and sure of itself. One idea runs through every page: **a four-column rail and an eight-column field**.
+The rail says who is speaking; the field holds the evidence, and on an opening it runs to the window's edge. Swiss in its
+grid, its flush-left type and its numbered rows, and bold in its grounds: each firm owns a colour a visitor would
+remember it by. Not warm-editorial (Foundation), not product software, not cold corporate blue.
 
 ## Materials
 
-- **Face.** DM Sans for display, headings, body, labels and buttons: the specification prefers IBM Plex Sans and names
-  DM Sans as its fallback, and IBM Plex Sans is not bundled. One family, weights 400 / 500 / 600; hierarchy comes from
-  scale, weight and tracking (display 600 at about -0.028em, body at 0). Tabular figures wherever numbers are compared.
-  Fonts offered beside it in Site styles: Inter, Plus Jakarta Sans, Space Grotesk, Lora, Playfair Display.
-- **Colour (Paper, the default).** Paper `#F7F4EE`, white panels, quiet grey-green alternate `#ECEEE9`, navy ink
-  `#172A3A`, muted `#526271`, deep green action `#174E46` (strong `#113C35`), muted gold `#CDA968` for small marks only
-  (never essential text), navy dark band `#172A3A`, hairline `#C4CAC6`, focus blue `#2255BB`, error `#A62D32`
-  (`#FF9C96` on the dark band). Variations: **Paper**, **Slate** (cool near-white, navy ink, blue brand) and
-  **Charcoal** (white canvas, charcoal text, dark neutral action colour; a light variation, not a dark mode).
-- **Shape.** 4px buttons and fields, 6px panels, 10px for framed media at most. 1px hairlines in `border.default`;
-  `border.strong` (ink) for the one rule that anchors a section. Flat surfaces; the shadow tokens are restrained and
-  used only on a floating surface (menu, dialog).
-- **Space.** Sections 52-104px (`space.section`), container 1200, reading 720, gutter 20-32px; related groups 24-32px.
-- **Motion.** Colour and underline changes at 150ms; optional small lift-in at 240ms only when the author chooses an
-  entrance preset; nothing moves at rest; reduced motion honoured; nothing autoplays.
-- **Imagery.** Original fictional CC0 photographs (workplaces, desks, rooms, practical work, portraits at 4:5, case
-  images at 3:2, hero at 4:3), cool-warm restrained grading, no people staged as stock. Every kit works without them.
-- **Voice.** Direct and specific ("Accounting support for growing independent businesses"), no superlatives, no
-  invented results, clients, awards, accreditations, ratings or counts. Empty proof fields disappear.
+- **Face.** IBM Plex Sans, variable in weight and width, for everything. Hierarchy comes from scale, weight and, in one
+  look, width (`space.heading-width`: Signal sets its headings at 75%). Tabular figures wherever numbers are compared.
+- **Grounds.** A look is a set of large grounds, not a button colour. Beyond the core tokens the theme names the ground
+  of each bold area: `color.field` (the hero's evidence), `color.plate` (a light panel), `color.door` (the second of two
+  routes), `color.intro` (an inner page's introduction) and `color.close` (the closing band), each with its own ink.
+- **Shape.** Square: 2px controls, 1px hairlines, one strong rule to anchor a section. Evergreen softens to 6px. Flat;
+  shadows only on a floating surface (menu, dialog).
+- **Space.** Sections 52-104px (`space.section`), container 1200, reading 720, gutter 20-32px.
+- **Motion.** Colour and underline changes at 150ms; nothing moves at rest; reduced motion honoured.
+- **Imagery.** Original fictional CC0 photographs of the work itself: hands, benches, racks, rooms, portraits at 4:5.
+  Every kit works without them.
+- **Voice.** Direct and specific, no superlatives, no invented results, clients, awards, ratings or counts.
 
 ## The structural move of the theme
 
@@ -55,12 +49,12 @@ colours and pictures change.
 
 | | Foundation | Bramwell |
 | --- | --- | --- |
-| Headings | Fraunces serif display at weight 480 | DM Sans 600, tight tracking |
-| Controls | pill buttons, 6/12/22px radii | 4px buttons and fields, 4/6/10px radii |
+| Headings | Fraunces serif display at weight 480 | IBM Plex Sans, weight and width set by the look |
+| Controls | pill buttons, 6/12/22px radii | square 2px buttons and fields |
 | Lists | cards, bento, large serif numerals | ruled numbered rows, rail + hairline, compact panels |
-| Hero | editorial split, big picture, serif headline | 7:5 text-first split with an expertise panel; works with no picture |
-| Surfaces | paper, framed media, a featured shadow | paper + white flat panels, hairlines, navy band, no resting shadow |
-| Numbers | oversized serif figures | small tabular figures in rows and panels |
+| Hero | editorial split, big picture, serif headline | headline and a full-bleed evidence field: an index, two doors, a record or a photograph |
+| Surfaces | paper, framed media, a featured shadow | large flat grounds, hairlines, a coloured closing band, no resting shadow |
+| Numbers | oversized serif figures | tabular figures leading numbered rows, large in an index |
 
 A first-three-sections capture of any Bramwell kit must not read as a recoloured Foundation business kit: that is the
 rejection test.
@@ -97,17 +91,19 @@ Adopted:
   tokens, phone optional, button copy that completes "I want to...", one truthful line under the button.
 
 Rejected: dashboard/analytics mock previews (invented proof), above-the-fold logo walls and review scores (no
-fabricated proof), serif display for headlines (Foundation's territory), full-bleed hero photography, dark mode.
+fabricated proof), serif display for headlines (Foundation's territory), text set over photographs.
 
 ## Component families: the move in each
 
 Every one of Foundation's 62 component IDs is redesigned for Bramwell (contracts are Bramwell's own and may differ).
 
 - `shell`: opaque compact header (brand, services route, optional phone, one square enquiry button, collapsing menu);
-  footer hung from a strong top rule on the navy band: firm identity, contact, grouped links, policy links.
-- `hero`: `hero.split` is the expertise split (copy 7 : panel/picture 5, text first in DOM, a ruled facts panel the
-  owner fills in, hidden when empty); `hero.centered` a left-aligned type-only opening; `hero.screenshot` a framed
-  picture under the copy in hairline chrome.
+  footer hung from a strong top rule on the dark band: firm identity, contact, grouped links, policy links.
+- `hero`: `hero.split` is the evidence field: a headline in the page's own rail and a field that bleeds to the window's
+  edge and foot. Its **evidence** is a numbered index, numbered steps, doors for different visitors or a short record;
+  its **layout** puts the field the full height, along the foot, before or after a picture, under a panorama, or beside
+  a picture standing in the rail. `hero.centered` is a left-aligned type-only opening; `hero.screenshot` a framed
+  picture under the copy.
 - `intro`: page title with breadcrumb-like eyebrow and a hairline beneath.
 - `features`: **service index rows** (number, title, summary, tag, arrow, whole row clickable) hung from a rail; the
   `columns` layout is a hairline-celled grid of three or fewer; alternating and bento are re-composed as ruled
@@ -118,23 +114,25 @@ Every one of Foundation's 62 component IDs is redesigned for Bramwell (contracts
 - `testimonials`, `logos`: quotes set plainly with provenance lines; a sector strip of labelled text items.
 - `team`: portraits 4:5, name, role, specialism, profile link, ruled top.
 - `faq`: rail + hairline list. `data`: ruled tables that stack on phones. `pricing`: ruled comparison, one featured
-  plan on the navy ground.
+  plan on the dark ground.
 - `contact`, `block.signup`: labels above, square fields, microcopy, visible success and error states.
-- `cta`: navy band, start-aligned, one primary action and a direct line (phone/email).
+- `cta`: the closing band, its headline as large as a page title, one primary action and a direct line beside it.
 - `blog`, `media`, `block`, `site`, `layout`, `tabs`: same hairlines and numbered/meta conventions.
 - `shop`: restyled on the tokens only (no commerce design of its own); present for portability.
 
 ## Kits (seven, all `siteTypes: ['business']`)
 
-| Kit id | Demo business | Primary action |
-| --- | --- | --- |
-| `consultant` | Northline Advisory | Discuss your needs |
-| `accountant` | Clearbrook Accounting | Request a consultation |
-| `law-firm` | Alder Practice | Contact the firm |
-| `financial-adviser` | Westmere Planning | Arrange an introduction |
-| `recruitment` | Bridgefield Talent | Employers: Register a vacancy; Candidates: Send your CV |
-| `it-services` | Northpoint Technology | Discuss your business needs |
-| `engineering` | Stonebridge Engineering | Request a quotation |
+No two kits share a look or a first screen. The rail and the field are what they share.
+
+| Kit | Demo business | Look | First screen | Primary action |
+| --- | --- | --- | --- | --- |
+| `consultant` | Northline Advisory | the theme's own: mineral and petroleum | one piece of work, before and after, either side of an arrow | Discuss your needs |
+| `accountant` | Clearbrook Accounting | `ledger`: white, yellow, black | four services as a full-height yellow index | Request a consultation |
+| `law-firm` | Alder Practice | `paper`: cream and umber | the three lawyers and what each handles, beside a quiet headline | Contact the firm |
+| `financial-adviser` | Westmere Planning | `evergreen`: green and mint | an example plan, stepping down the page in four dates | Arrange an introduction |
+| `recruitment` | Bridgefield Talent | `signal`: persimmon, condensed headings | two doors, one for each side of a hire | Register a vacancy; Send your details |
+| `it-services` | Northpoint Technology | `slate`: blue and navy | a wall of cables running into a six-part index | Discuss your business needs |
+| `engineering` | Stonebridge Engineering | `charcoal`: graphite and silver | a machined impeller behind the words, over a short specification ledger | Request a quotation |
 
 Route plans (static page or collection-owned route, never both) are recorded in the kit files and the handoff report.
 
@@ -154,12 +152,12 @@ Classification of each recommendation (the specification and the one-way overlap
 
 | Recommendation | Decision | Where it lands |
 | --- | --- | --- |
-| Distinctive professional voice in an orderly system: confident sans, compact headings, ruled rows, limited accent | Adopt | DM Sans 600 headings, numbered ruled rows, hairlines, gold marks only |
+| Distinctive professional voice in an orderly system: confident sans, compact headings, ruled rows, limited accent | Adopt | IBM Plex Sans headings, numbered ruled rows, hairlines, one small mark |
 | Situation-led entry points beside formal service names | Adopt / already satisfied | Accountant "client types" list, adviser "situations" list, law-firm practice areas written as client situations, recruitment "I am hiring / I am looking"; every row links to a real page or anchor |
 | Human authority: practitioners beside the relevant service, one contextual portrait, no stock handshakes | Adopt | team.grid portraits with specialism and link; people paired with services; original fictional portraits |
 | Optional original illustration to explain a process | Defer | Not needed; process is typographic (numbered steps) |
 | Warm editorial accents without a serif takeover | Adopt (warmth), reject (new serif) | Paper tone and people carry warmth; no serif variation, to stay distinct from Foundation |
-| Warm-paper vs cooler-white comparison | Experiment, done | Paper (default) and Slate/Charcoal variations on identical composition |
+| Warm-paper vs cooler-white comparison | Experiment, done | six variations, each the look of one kit |
 | Useful decision content before a sales conversation: scope, deliverables, suitable situations, next step; pricing only if owner-supplied | Adopt | Service/practice/capability entry layouts carry an "At a glance" ruled panel and headed parts; pricing omitted from every kit; HTML first, downloads supplementary |
 | Transparent identities, explicit audience routes (recruitment) | Adopt | Recruitment: separate employer and candidate pages, forms and calls to action; no fake ATS or upload |
 | Proof-free page composition | Adopt | No kit contains testimonials, logos, counts or results; the facts panel and process carry the page |
@@ -190,4 +188,4 @@ nothing; no form asks for passwords, identity numbers, financial records or conf
 - Gate A1 (brief): approved by the supplied specification, 2026-12-11.
 - Gate A2 (foundations): approved by the supplied specification, 2026-12-11.
 - Gate B (showcase and kits): approved by the supplied specification, 2026-12-11.
-- Foundations (tokens, base chassis, contrast pairs: 38 pass), all 62 components, 13 page layouts, 10 patterns, 7 kits with collection layouts, 3 variations and 37 sample pictures are built. Outcomes and open points of the run: `.tmp/handoff/s1-report.md` (not committed).
+- Foundations (tokens, base chassis, contrast pairs: 38 pass), all 62 components, 13 page layouts, 10 patterns, 7 kits with collection layouts, 6 variations and 41 sample pictures are built. Outcomes and open points of the run: `.tmp/handoff/s1-report.md` (not committed).

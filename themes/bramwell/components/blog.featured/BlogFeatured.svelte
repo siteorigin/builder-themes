@@ -132,18 +132,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--so-color-brand);
 	}
-	/* The gold mark: a small square before the eyebrow, decoration only. */
-	.featured-post__eyebrow::before {
-		content: '';
-		flex: none;
-		width: 7px;
-		height: 7px;
-		/* Level with the first line, however many lines the eyebrow takes. */
-		margin-block: calc((1lh - 7px) / 2);
-		background: var(--so-color-accent);
-	}
 	:where(.featured-post--tone-inverse) .featured-post__eyebrow {
-		/* On a dark ground the words take the ground's own ink; gold stays the square's alone. */
+		/* On a dark ground the words take the ground's own ink. */
 		color: inherit;
 	}
 	.featured-post__heading {
@@ -311,10 +301,11 @@
 			column-gap: var(--so-space-2xl);
 		}
 		:where(.featured-post--layout-standard) .featured-post__intro {
-			flex: var(--featured-rail) 1 0;
+			flex: 0 0 calc((100% - var(--so-space-2xl)) * var(--featured-rail) / 12);
 		}
 		:where(.featured-post--layout-standard) .featured-post__card {
-			flex: calc(12 - var(--featured-rail)) 1 0;
+			flex: 1 1 0;
+			min-width: 0;
 		}
 		:where(.featured-post--layout-standard) .featured-post__card:where(:only-child) {
 			flex-basis: 100%;

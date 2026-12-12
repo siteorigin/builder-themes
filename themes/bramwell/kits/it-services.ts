@@ -31,7 +31,7 @@ import { connect } from './law-firm';
 
 const PROJECTS = '@collection:projects';
 
-const EMAIL = 'hello@example.com';
+const EMAIL = 'hello@northpoint.example';
 const PHONE = '+1 555 010 0100';
 
 /** A form field's choices, each with the ID the form wants. */
@@ -42,6 +42,12 @@ const SERVICES_INDEX = collectionLink('services');
 const CONTACT = pageLink('contact');
 const NOTE = 'We reply by email.';
 
+/** A link straight to one entry: a row that names a service opens that service. */
+const entry = (entryId: string) => ({ type: 'entry', target: entryId });
+/** An entry with an ID of its own, so that a row on Home can name it. The kit type leaves `entryId` out. */
+type KitEntry = NonNullable<SiteKit['collections']>[number]['entries'][number];
+const known = (entryId: string, fields: KitEntry): KitEntry => ({ ...fields, entryId }) as KitEntry;
+
 export const IT_SERVICES_KIT: SiteKit = siteKit(
   {
     id: 'it-services',
@@ -49,30 +55,60 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
     description:
       'For managed IT providers and technology consultancies serving small businesses: leads with a business-problem hero and a services index, with services and project examples as collections, the sectors served, a support page, FAQs and a quote request form.',
     siteTypes: ['business'],
+    variation: 'slate',
     tags: ['it services', 'managed it', 'msp', 'it support', 'tech support', 'cloud migration', 'backup and recovery', 'technology consulting'],
     siteDescription: '{siteName} provides managed IT support, infrastructure and technology projects for small and mid-sized businesses.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName} provides managed IT support, network and cloud projects and technology planning for growing businesses.' }, (b) => [
         b.place('hero.split', {
-          eyebrow: 'Managed IT and technology projects',
-          heading: 'Managed IT for businesses without an IT team of their own',
-          lead: '{siteName} looks after the devices, accounts, networks and backups you run on, and plans the bigger changes with you when they come.',
+          eyebrow: '',
+          heading: 'Managed IT for businesses without an IT team',
+          lead: 'We look after the devices, accounts, networks and backups you run on, and plan the bigger changes with you.',
           primaryLabel: 'Discuss your needs',
           primaryLink: CONTACT,
-          secondaryLabel: 'Our services',
-          secondaryLink: SERVICES_INDEX,
-          factsHeading: 'How we work',
+          secondaryLabel: '',
+          image: sampleImage('patch-cables'),
+          factsHeading: '',
           facts: [
-            { label: 'First step', value: 'A conversation about how the business runs and what is in place' },
-            { label: 'Delivered as', value: 'Ongoing support, or a defined project' },
-            { label: 'You get', value: 'A named team that has your setup written down' }
+            { label: 'Managed support', value: '', link: entry('en_managed') },
+            { label: 'Networks', value: '', link: entry('en_networks') },
+            { label: 'Cloud migration', value: '', link: entry('en_cloud') },
+            { label: 'Backup and recovery', value: '', link: entry('en_backup') },
+            { label: 'Technology planning', value: '', link: entry('en_planning') },
+            { label: 'Example projects', value: '', link: collectionLink('projects') }
           ]
-        }),
-        // The work first: the example projects, with their pictures, right under the opening, which no other kit leads with.
+        }, { variant: { panel: 'index', layout: 'patch' }, overrides: { media: { base: { objectPosition: '100% 50%' } } } }),
+        // How support runs, right under the index of what is supported.
+        b.place(
+          'content.steps',
+          {
+            eyebrow: '',
+            heading: 'From a written inventory to a regular review',
+            lead: 'Four stages, written down at the start and reviewed as we go, so nothing about how we support you is a surprise.',
+            steps: [
+              { title: 'We write down what you have', description: 'Devices, accounts, the network, who has access to what and what depends on what. That record is the base for everything after.', outcome: 'A written record of your setup' },
+              { title: 'We agree what matters first', description: 'A short plan of what to fix, what to leave and what to watch, with the reasons, so the work follows your priorities.', outcome: 'A short plan, with the reasons' },
+              { title: 'Your staff ask, we answer', description: 'People contact us by email or phone. Every request is logged and answered by someone who has your record in front of them. Urgent problems come before routine ones.', outcome: 'Every request logged and answered' },
+              { title: 'We review what came up', description: 'Regularly, we go through what was asked, what went wrong and what should change, and recommend what to change.', outcome: 'A dated list of changes' }
+            ],
+            actionLabel: 'How we handle support',
+            actionStyle: 'secondary',
+            actionLink: pageLink('support')
+          },
+          { variant: { layout: 'stacked' } }
+        ),
+        b.place('logos.strip', {
+          heading: 'Sectors we support',
+          logos: [
+            { name: 'Professional services', detail: 'Accountants, solicitors and consultancies' },
+            { name: 'Healthcare practices', detail: 'Clinics, dental and physiotherapy practices' },
+            { name: 'Light manufacturing and distribution', detail: 'Offices, warehouses and the floor between them' }
+          ]
+        }, { variant: { tone: 'muted' } }),
         b.place(
           'blog.posts',
           {
-            eyebrow: 'Example projects',
+            eyebrow: '',
             heading: 'Three kinds of project, and how each one usually goes',
             lead: 'A practice moving premises, a firm moving to the cloud, a business replacing its devices: the situation, the work and what it changes.',
             collection: PROJECTS,
@@ -88,56 +124,12 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
           },
           { variant: { layout: 'grid', tone: 'muted' } }
         ),
-        // The rows are the services collection's entries, each linking to its own page.
-        connect(
-          b,
-          b.place(
-            'features.grid',
-            {
-              eyebrow: 'Services',
-              heading: 'Five services, from daily support to a written plan',
-              lead: 'Some are recurring, some are projects, and most businesses use more than one.'
-            },
-            { variant: { layout: 'index' } }
-          ),
-          'items',
-          'services',
-          { title: 'title', tag: 'field.delivery', description: 'excerpt', link: 'entryLink' }
-        ),
-        b.place('logos.strip', {
-          heading: 'Sectors we support',
-          logos: [
-            { name: 'Professional services', detail: 'Accountants, solicitors and consultancies' },
-            { name: 'Healthcare practices', detail: 'Clinics, dental and physiotherapy practices' },
-            { name: 'Light manufacturing and distribution', detail: 'Offices, warehouses and the floor between them' }
-          ]
-        }, { variant: { tone: 'muted' } }),
-        b.place(
-          'content.steps',
-          {
-            eyebrow: 'How support works',
-            heading: 'From a written inventory to a regular review',
-            lead: 'Four stages, written down at the start and reviewed as we go, so nothing about how we support you is a surprise.',
-            steps: [
-              { title: 'We write down what you have', description: 'Devices, accounts, the network, who has access to what and what depends on what. That record is the base for everything after.', outcome: 'A written record of your setup' },
-              { title: 'We agree what matters first', description: 'A short plan of what to fix, what to leave and what to watch, with the reasons, so the work follows your priorities.', outcome: 'A short plan, with the reasons' },
-              { title: 'Your staff ask, we answer', description: 'People contact us by email or phone. Every request is logged and answered by someone who has your record in front of them. Urgent problems come before routine ones.', outcome: 'Every request logged and answered' },
-              { title: 'We review what came up', description: 'Regularly, we go through what was asked, what went wrong and what should change, and tell you plainly what we recommend.', outcome: 'Plain recommendations on what to change' }
-            ],
-            actionLabel: 'How we handle support',
-            actionStyle: 'secondary',
-            actionLink: pageLink('support')
-          },
-          // On Paper between the two muted bands: this kit keeps its navy for the footer, so its Home does not repeat the
-          // dark process band the other kits share.
-          {}
-        ),
         b.place(
           'team.grid',
           {
-            eyebrow: 'People',
+            eyebrow: '',
             heading: 'The people you will deal with',
-            lead: 'A small team with your setup written down, so you rarely explain anything twice.',
+            lead: 'Three people with your setup on file, so you rarely explain anything twice.',
             people: [
               { portrait: sampleImage('p-rahul-mehta', 'Rahul Mehta'), name: 'Rahul Mehta', role: 'Technical director', specialism: 'Planning, cloud and infrastructure projects', bio: 'Rahul designs the larger changes and writes the plans.', link: NO_LINK },
               { portrait: sampleImage('p-sofia-lindqvist', 'Sofia Lindqvist'), name: 'Sofia Lindqvist', role: 'Service delivery lead', specialism: 'Managed support', bio: 'Sofia runs the support team and the regular reviews.', link: NO_LINK },
@@ -163,42 +155,42 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'industries', title: 'Industries', route: '/industries/', description: 'The sectors {siteName} supports: professional services, healthcare practices, and light manufacturing and distribution.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Industries',
+        // The three sectors are the opening: a place each, and the thing in it that cannot stop.
+        b.place('hero.split', {
+          eyebrow: '',
           heading: 'Three kinds of business we know well',
-          lead: 'Each has its own pressures and its own things that cannot go wrong. We say which we have worked with so you can judge the fit for yourself.'
-        }),
+          lead: 'Each has something that cannot stop. We start there, and say which we have worked with so you can judge the fit.',
+          primaryLabel: '',
+          secondaryLabel: '',
+          factsHeading: '',
+          facts: [
+            { label: 'Professional services', value: 'Offices with staff in, out and at home', image: sampleImage('open-office') },
+            { label: 'Healthcare practices', value: 'Surgeries, clinics and dental practices', image: sampleImage('clinic-desk') },
+            { label: 'Manufacturing and distribution', value: 'Workshops, warehouses and packing floors', image: sampleImage('packing-floor') }
+          ]
+        }, { variant: { tone: 'default', panel: 'portraits', layout: 'foot', size: 'compact' } }),
         b.place(
-          'features.alternating',
+          'data.table',
           {
-            eyebrow: 'Sectors',
-            heading: 'What each one needs from its IT',
+            eyebrow: '',
+            heading: 'What cannot stop, and what we do about it',
             lead: 'The same services, put to different uses.',
-            items: [
-              {
-                eyebrow: 'Professional services',
-                title: 'Firms that hold other people’s documents',
-                text: 'Accountants, law practices and consultancies depend on confidential files, shared access and staff who work between the office and home. We concentrate on who can see what, secure sharing, devices that are kept up to date and backups that have been tested.',
-                linkLabel: '',
-                link: NO_LINK
-              },
-              {
-                eyebrow: 'Healthcare practices',
-                title: 'Practices where the front desk cannot wait',
-                text: 'Clinics and dental and physiotherapy practices run on a record system, a reception desk and rooms that all need a connection. We look after the network, the devices and the phones around the clinical systems, which stay with their own suppliers.',
-                linkLabel: '',
-                link: NO_LINK
-              },
-              {
-                eyebrow: 'Light manufacturing and distribution',
-                title: 'Businesses with an office and a floor',
-                text: 'A network that reaches the warehouse, shared PCs on the floor, label printers and scanners, and one older system everyone relies on. We work around the shift pattern and treat the older systems carefully.',
-                linkLabel: '',
-                link: NO_LINK
-              }
-            ]
+            caption: '',
+            rowHeaders: true,
+            table: {
+              columns: [
+                { id: 'col_kind', label: 'Business' },
+                { id: 'col_stop', label: 'What cannot stop' },
+                { id: 'col_do', label: 'Where we concentrate' }
+              ],
+              rows: [
+                { id: 'row_prof', cells: { col_kind: [{ text: 'Professional services' }], col_stop: [{ text: 'Confidential files, shared access and staff who work between the office and home' }], col_do: [{ text: 'Who can see what, secure sharing and backups that have been tested' }] } },
+                { id: 'row_health', cells: { col_kind: [{ text: 'Healthcare practices' }], col_stop: [{ text: 'The record system, the reception desk and the rooms that all need a connection' }], col_do: [{ text: 'The network, devices and phones around the clinical systems, which stay with their own suppliers' }] } },
+                { id: 'row_floor', cells: { col_kind: [{ text: 'Light manufacturing and distribution' }], col_stop: [{ text: 'Label printers, scanners and the one older system everyone relies on' }], col_do: [{ text: 'A network that reaches the warehouse, and changes made around the shift pattern' }] } }
+              ]
+            }
           },
-          { variant: { tone: 'muted' } }
+          { variant: { tone: 'default' } }
         ),
         b.place(
           'cta.banner',
@@ -206,7 +198,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             note: NOTE,
             eyebrow: 'Not on the list?',
             heading: 'Describe your business and what is happening',
-            lead: 'If your sector is not here, say so. We will tell you honestly whether we are the right firm for it.',
+            lead: 'If your sector is not here, say so. If another firm knows it better, we will name one.',
             primaryLabel: 'Discuss your business needs',
             primaryLink: CONTACT,
             secondaryLabel: ''
@@ -217,26 +209,19 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'support', title: 'Support approach', route: '/support/', description: 'How {siteName} handles support: what to expect, how requests are handled and answers to six common questions.' }, (b) => [
         b.place('intro.page', {
-          eyebrow: 'Support approach',
+          eyebrow: '',
           heading: 'How support works, and what you can expect from it',
-          lead: 'We describe expectations in plain terms. Specific response times, where a business needs them, are agreed in writing, not promised on a web page.'
+          lead: 'Who answers, what gets looked at first and what is on record. Response times, where you need them, go in your service agreement.',
+          image: sampleImage('support-desk')
+        }, { variant: { tone: 'muted', layout: 'split' } }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'A team that already knows your setup',
+          body: [
+            'When a member of your staff contacts us, the person who answers has your record in front of them: your devices, your accounts, your network and what we last changed. Nobody has to explain the office from the beginning.',
+            'We keep the record up to date as things change, and we tell you when something in it is ageing, so a problem is usually dealt with before it is noticed.'
+          ]
         }),
-        b.place(
-          'content.media',
-          {
-            eyebrow: 'The support team',
-            heading: 'A team that already knows your setup',
-            body: [
-              'When a member of your staff contacts us, the person who answers has your record in front of them: your devices, your accounts, your network and what we last changed. Nobody has to explain the office from the beginning.',
-              'We keep the record up to date as things change, and we tell you when something in it is ageing, so a problem is usually dealt with before it is noticed.'
-            ],
-            points: [{ text: 'Requests come in by email or phone and are logged' }, { text: 'Urgent problems are looked at before routine ones' }, { text: 'Changes are explained to you before they are made' }],
-            image: sampleImage('support-desk'),
-            actionLabel: '',
-            linkLabel: ''
-          },
-          { variant: { layout: 'media-end' } }
-        ),
         b.place(
           'features.grid',
           {
@@ -245,12 +230,12 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             lead: 'None of these is a number. They are how the team is expected to behave.',
             items: [
               { icon: 'life-buoy', title: 'Urgent problems first', tag: 'Priority', description: 'When something is stopping people working, it is looked at before anything routine, and you are told who is on it.', linkLabel: '', link: NO_LINK },
-              { icon: 'message-square', title: 'Plain explanations', tag: 'Communication', description: 'We say what happened and what we did in words your staff can follow, not in a list of codes.', linkLabel: '', link: NO_LINK },
+              { icon: 'message-square', title: 'No list of codes', tag: 'Communication', description: 'We say what happened and what we did in words your staff can follow.', linkLabel: '', link: NO_LINK },
               { icon: 'check', title: 'Changes agreed first', tag: 'Control', description: 'Anything that changes how your systems work is explained and agreed before it is done.', linkLabel: '', link: NO_LINK },
               { icon: 'file-text', title: 'A written record', tag: 'Transparency', description: 'What was asked and what was done is recorded, and reviewed with you regularly.', linkLabel: '', link: NO_LINK }
             ]
           },
-          { variant: { layout: 'index', tone: 'muted' } }
+          { variant: { layout: 'two-columns', tone: 'muted' } }
         ),
         b.place('faq.list', {
           eyebrow: 'Questions',
@@ -281,40 +266,61 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}: a small team that looks after business technology, and the three people you will deal with.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'About',
-          heading: 'A small team that treats your IT as part of your business',
-          lead: '{siteName} supports businesses that depend on technology but do not want to run it themselves.'
-        }),
+        b.place('intro.page', { eyebrow: '', heading: 'Your IT department, down the road', lead: '{siteName} supports businesses that depend on technology but do not want to run it themselves.' }, { variant: { tone: 'field', layout: 'statement' } }),
         b.place(
           'content.media',
           {
-            eyebrow: 'How we think about the work',
-            heading: 'Written down, explained and reviewed',
+            eyebrow: '',
+            heading: 'A record that outlives anyone’s memory',
             body: [
               'Most IT problems start as things nobody wrote down. We write down what you have, why it is set up the way it is and what we changed, and we keep that record up to date. It makes support quicker and it means you are never dependent on one person’s memory, including ours.',
-              'We also say no. If a project is not worth doing, or a system should be replaced rather than repaired, we tell you plainly, with the reasons.'
+              'We also say no. If a project is not worth doing, or a system should be replaced rather than repaired, we tell you, with the reasons.'
             ],
             points: [{ text: 'A written record of your setup, shared with you' }, { text: 'Recommendations with reasons, including when the answer is to do nothing' }, { text: 'No hidden dependencies on us' }],
-            image: sampleImage('open-office'),
+            image: sampleImage('network-cabinet'),
             actionLabel: 'Discuss your business needs',
             actionLink: CONTACT
           },
           { variant: { layout: 'media-end' } }
         ),
         b.place(
+          'data.table',
+          {
+            eyebrow: '',
+            heading: 'What the record holds',
+            lead: 'You get a copy, and it is yours if you ever leave.',
+            caption: '',
+            rowHeaders: true,
+            table: {
+              columns: [
+                { id: 'col_part', label: 'Item' },
+                { id: 'col_record', label: 'On file' },
+                { id: 'col_keeper', label: 'Owner' }
+              ],
+              rows: [
+                { id: 'row_machines', cells: { col_part: [{ text: 'Computers and phones' }], col_record: [{ text: 'Who has it, what is on it, when it is due to be replaced' }], col_keeper: [{ text: 'Marcus Boateng' }] } },
+                { id: 'row_accounts', cells: { col_part: [{ text: 'Accounts and licences' }], col_record: [{ text: 'Who can open what, and who approved it' }], col_keeper: [{ text: 'Sofia Lindqvist' }] } },
+                { id: 'row_network', cells: { col_part: [{ text: 'Network and Wi‑Fi' }], col_record: [{ text: 'What is plugged in where, with a drawing of each cabinet' }], col_keeper: [{ text: 'Marcus Boateng' }] } },
+                { id: 'row_backups', cells: { col_part: [{ text: 'Backups' }], col_record: [{ text: 'What is copied, where it goes and the last restore we tried' }], col_keeper: [{ text: 'Marcus Boateng' }] } },
+                { id: 'row_plans', cells: { col_part: [{ text: 'Planned changes' }], col_record: [{ text: 'What we recommend next, why, and what can wait' }], col_keeper: [{ text: 'Rahul Mehta' }] } }
+              ]
+            }
+          },
+          { variant: { tone: 'muted' } }
+        ),
+        b.place(
           'team.grid',
           {
             eyebrow: 'People',
             heading: 'Your team',
-            lead: 'The same small team from the first conversation onward.',
+            lead: 'The same three people from the first visit onward.',
             people: [
               { portrait: sampleImage('p-rahul-mehta', 'Rahul Mehta'), name: 'Rahul Mehta', role: 'Technical director', specialism: 'Planning, cloud and infrastructure projects', bio: 'Rahul designs the larger changes and writes the plans. He is the person to talk to when the question is what to do about a system, not how to fix it.', link: NO_LINK },
               { portrait: sampleImage('p-sofia-lindqvist', 'Sofia Lindqvist'), name: 'Sofia Lindqvist', role: 'Service delivery lead', specialism: 'Managed support', bio: 'Sofia runs the support team and the regular reviews. She makes sure what was asked, and what was done, is written down.', link: NO_LINK },
               { portrait: sampleImage('p-marcus-boateng', 'Marcus Boateng'), name: 'Marcus Boateng', role: 'Senior engineer', specialism: 'Networks, devices and backups', bio: 'Marcus builds networks, sets up devices and tests the backups. He is usually the person on site.', link: NO_LINK }
             ]
           },
-          { variant: { tone: 'muted' } }
+          { variant: { tone: 'default', layout: 'wide' } }
         ),
         b.place(
           'cta.banner',
@@ -332,19 +338,16 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask {siteName} for a quote or a conversation about your business’s IT.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Contact',
-          heading: 'Discuss your business needs',
-          lead: 'Tell us what is happening and which service you are interested in.'
-        }),
         b.place('contact.form', {
           eyebrow: '',
-          heading: 'Ask for a quote or a conversation',
+          heading: 'Discuss your business needs',
+          headingLevel: 'h1',
           lead: 'A few lines is enough. We will ask for more if we need it.',
+          stepsHeading: 'From your message to a quote',
           steps: [
             { title: 'We read your request', text: 'With the service you chose, and anything you said about the business.' },
             { title: 'We reply by email', text: 'Usually with a question or two about the business and the systems you use now.' },
-            { title: 'A call, if it would help', text: 'Then a quote or a proposal in writing.' }
+            { title: 'A call, if it would help', text: 'Then a quote, or a proposal for a project.' }
           ],
           contacts: [
             { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
@@ -364,7 +367,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             { label: 'Service of interest', name: 'service', type: 'select', required: true, placeholder: 'Choose a service', options: choices('Managed IT support', 'Network and infrastructure', 'Cloud and workplace migration', 'Backup and recovery planning', 'Technology planning', 'Not sure yet') },
             { label: 'What is happening?', name: 'message', type: 'textarea', required: true, hint: 'What you are dealing with and what you would like to be different.' }
           ]
-        })
+        }, { variant: { layout: 'direct' } })
       ]),
 
       kitPage({ key: 'privacy', title: 'Privacy', route: '/privacy/', description: 'What {siteName} does with the details sent through its form.', inMenu: false }, (b) => [
@@ -392,7 +395,19 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
           fields: {
             delivery: { type: 'string', label: 'How it is delivered', default: '' },
             suits: { type: 'string', label: 'Suits', default: '' },
-            covers: { type: 'string', label: 'Typically covers', default: '' }
+            covers: { type: 'string', label: 'Typically covers', default: '' },
+            event: { type: 'string', label: 'Everyday event', default: '' },
+            first: { type: 'string', label: 'First requirement', default: '' },
+            firstA: { type: 'string', label: 'First requirement · input A', default: '' },
+            firstANote: { type: 'string', label: 'Input A detail', default: '' },
+            firstB: { type: 'string', label: 'First requirement · input B', default: '' },
+            firstBNote: { type: 'string', label: 'Input B detail', default: '' },
+            second: { type: 'string', label: 'Second requirement', default: '' },
+            secondA: { type: 'string', label: 'Second requirement · input C', default: '' },
+            secondANote: { type: 'string', label: 'Input C detail', default: '' },
+            secondB: { type: 'string', label: 'Second requirement · highlighted input', default: '' },
+            secondBNote: { type: 'string', label: 'Highlighted input detail', default: '' },
+            finding: { type: 'string', label: 'Question for the client', default: '' }
           },
           cardFields: ['delivery', 'covers'],
           termArchives: false,
@@ -402,96 +417,151 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
         archiveLayout: 'it-services-service-archive',
         inMenu: false,
         entries: [
-          {
+          known('en_managed', {
             title: 'Managed IT support',
             slug: 'managed-it-support',
             publishedAt: '2026-11-05',
             draft: false,
-            excerpt: 'Day-to-day help for your staff, devices and accounts, from a team that already knows how your business is set up.',
-            values: { delivery: 'Recurring service', suits: 'Businesses with no IT team, or a small one', covers: 'Staff support, devices, accounts, updates, monitoring' },
+            excerpt: 'We keep a record of your setup and use it to handle everyday IT requests.',
+            values: {
+              delivery: 'Ongoing support by phone and email',
+              suits: 'Small firms with a part-time IT lead or no IT staff',
+              covers: 'Staff requests, accounts, devices, updates and monitoring',
+              event: 'Someone starts on Monday.',
+              first: 'A laptop',
+              firstA: 'Assigned hardware',
+              firstANote: 'Serial number and owner',
+              firstB: 'Standard build',
+              firstBNote: 'Updates and work apps',
+              second: 'An account',
+              secondA: 'A spare licence',
+              secondANote: 'Email and shared files',
+              secondB: 'Access approval',
+              secondBNote: 'From the folder owner',
+              finding: 'Who can approve access on Friday?'
+            },
             body: [
-              '## What it covers',
-              'Help for staff when something does not work, setting up and removing accounts as people join and leave, looking after laptops, phones and printers, keeping software up to date, and watching the things that fail quietly: backups, disk space and expiring licences.',
-              '## How it works',
-              'We begin by writing down what you have: devices, accounts, the network, who has access to what and what depends on what. That record is the base for everything after. Staff contact us by email or phone; each request is logged, answered by someone with the record in front of them and closed with a note of what was done. Urgent problems are looked at before routine ones.',
-              '## What we ask of you',
-              'One person on your side who can say yes to changes, and who we can call. And a heads-up about anything unusual: a new system being bought, a move, a person leaving.',
-              '## Where it stops',
-              'Support covers the setup we have written down. Large changes, such as moving to a new system or rebuilding the network, are agreed as separate projects so you know what they involve before they start. Response expectations are agreed in writing, not assumed.'
+              'A job title rarely tells us which client files someone should see. When you send a start date, we check the equipment register and ask the folder owner to confirm access. We can prepare the laptop while we wait.',
+              'The same record helps when someone calls about a fault. We can see which machine they use, what changed recently and who else might be affected. We log the request, deal with interruptions to work first and record the fix.',
+              'Between calls we check for missed updates, failed backups and licences due to expire. Your agreement sets out the equipment we cover and the response times. We quote separately for larger changes such as an office move.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_networks', {
             title: 'Network and infrastructure',
             slug: 'network-and-infrastructure',
             publishedAt: '2026-11-04',
             draft: false,
-            excerpt: 'Office networks, Wi-Fi, servers and cabling, designed around how the building is used.',
-            values: { delivery: 'Project, with optional ongoing support', suits: 'New premises, growth, or a network that has been patched for years', covers: 'Survey, design, cabling, Wi-Fi, firewalls, servers' },
+            excerpt: 'We design and install office networks around the rooms people use and the work they do there.',
+            values: {
+              delivery: 'A survey and installation, with support available afterwards',
+              suits: 'Teams moving office, adding desks or working around dead spots',
+              covers: 'Cabling, switches, Wi-Fi, firewalls and on-site servers',
+              event: 'The team joins a video call.',
+              first: 'Room Wi-Fi',
+              firstA: 'Signal at the table',
+              firstANote: 'With the door closed',
+              firstB: 'A cable run',
+              firstBNote: 'Access point to switch',
+              second: 'Internet service',
+              secondA: 'Upload capacity',
+              secondANote: 'For the other calls too',
+              secondB: 'A live circuit',
+              secondBNote: 'Confirmed by the carrier',
+              finding: 'When will the line actually be live?'
+            },
             body: [
-              '## What it covers',
-              'The network a business sits on: the cabling in the walls, the switches and Wi-Fi that serve each room, the firewall at the edge and any servers that remain on site.',
-              '## How we approach it',
-              'We start with a survey of how the space is used: where people sit, where the awkward rooms are, what must stay connected without a break. Then we write a design, with a plan of the building and a list of equipment, and agree it with you before anything is bought. The work is scheduled around your day, and we leave a diagram and a record of what is where.',
-              '## Repair or replace',
-              'We tell you plainly which parts are worth keeping. Sometimes an old network needs a few changes, and sometimes the honest answer is a new one. Either way you see the reasoning before you decide.',
-              '## Afterwards',
-              'We hand over the documentation and explain it. You can look after the network yourselves, or we can support it as part of a managed service.'
+              'The carrier’s installation date and your move date can be weeks apart. We check the order early. If the dates do not line up, we price a temporary connection and explain how much work it can carry.',
+              'On site, we trace the cabling, measure coverage and ask which rooms fill up at the same time. The design marks what can stay, what needs moving and where new equipment will go. You see the costs before we order it.',
+              'We agree a window for the change and test from the desks and meeting rooms. We leave a diagram and a port list so the next person can trace a cable without moving the furniture.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_cloud', {
             title: 'Cloud and workplace migration',
             slug: 'cloud-and-workplace-migration',
             publishedAt: '2026-11-03',
             draft: false,
-            excerpt: 'Moving email, files and shared tools to the cloud without losing anything or stopping the day’s work.',
-            values: { delivery: 'Project, with optional ongoing support', suits: 'Businesses with files on an old server or email on old hosting', covers: 'Email, files, sharing and access, staff guidance' },
+            excerpt: 'We move mail and files to the cloud in stages. Staff test the work they normally do before we switch over.',
+            values: {
+              delivery: 'A staged move with help on the first working days',
+              suits: 'Firms retiring a file server or changing email providers',
+              covers: 'Mailboxes, calendars, shared files, permissions and staff guidance',
+              event: 'Two people edit a quote.',
+              first: 'One shared file',
+              firstA: 'Current version',
+              firstANote: 'Last edits copied across',
+              firstB: 'A working link',
+              firstBNote: 'In the team’s bookmarks',
+              second: 'Shared access',
+              secondA: 'Cloud accounts',
+              secondANote: 'Both users signed in',
+              secondB: 'Edit rights',
+              secondBNote: 'For the sales group',
+              finding: 'Can both people save a change?'
+            },
             body: [
-              '## What it covers',
-              'Moving a business’s email, shared files and everyday tools from old servers and hosting to cloud services, and setting up who can see and do what.',
-              '## How we approach it',
-              'We begin with an inventory: every mailbox, every shared folder, who uses them and what depends on them. From that we plan the order of the move, usually in stages out of hours, and agree it with you. We test access with the people who will use it before anyone depends on it.',
-              '## Keeping people working',
-              'Staff get short, practical guidance on what is different, and we are on hand in the first days. The old system stays available, read-only, for a period, so that nothing is lost if something was missed.',
-              '## Afterwards',
-              'You receive a record of how it is set up, and a plan for who looks after it. We can do that as a managed service or leave it with you.'
+              'A folder can look complete while half the team has read-only access. We ask two people who share a document to open it, edit it and check that each can see the other’s change.',
+              'First we inventory the mailboxes, calendars and folders. You confirm who owns each one and who needs access. We move a small group first, check the results with them and agree times for the remaining groups.',
+              'At the switch we copy the final changes and give staff the new links. The old files stay available for reference, read-only, until the date we agree. We record the new settings and who will maintain them.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_backup', {
             title: 'Backup and recovery planning',
             slug: 'backup-and-recovery-planning',
             publishedAt: '2026-11-02',
             draft: false,
-            excerpt: 'Working out what must be recoverable and setting up backups that are tested, not just switched on.',
-            values: { delivery: 'Project, then recurring checks', suits: 'Businesses that are not sure what would happen if a system failed', covers: 'What to protect, how, where it is kept, restore tests' },
+            excerpt: 'We work out which records you need back first, then time a recovery with your team.',
+            values: {
+              delivery: 'Initial setup followed by scheduled restore tests',
+              suits: 'Businesses that have yet to try recovering a working file',
+              covers: 'Backup scope, storage, retention periods and recovery tests',
+              event: 'A lost folder is restored.',
+              first: 'An earlier copy',
+              firstA: 'Backup scope',
+              firstANote: 'The folder is included',
+              firstB: 'Version history',
+              firstBNote: 'From before the deletion',
+              second: 'A restore test',
+              secondA: 'A test folder',
+              secondANote: 'Clear of current work',
+              secondB: 'A file check',
+              secondBNote: 'By someone who uses it',
+              finding: 'Is it the right version?'
+            },
             body: [
-              '## What it covers',
-              'Deciding what a business could not do without, how quickly it would want it back, and setting up copies of that data kept somewhere else.',
-              '## How we approach it',
-              'We ask what you would need first if something went wrong: the client files, the accounting system, the email. From that we write down what must be protected and how fast you would want it back, set up the backups to match and tell you where the copies are kept.',
-              '## Testing',
-              'A backup you have never restored is a hope. We restore real data on a schedule, check it opens and report what happened, including what did not work.',
-              '## What it does not do',
-              'No backup arrangement removes every risk, and we do not promise one. We tell you what is covered, what is not and what it would take to cover more.'
+              'Yesterday’s folder may be missing this morning’s orders. We restore a copy to a separate location and ask the person who entered the orders to check the last one they can see.',
+              'That gives us two figures to discuss. How much work could you reasonably enter again? How long could you run without the folder? The answers determine how often we take copies, where we keep them and what we restore first.',
+              'We repeat the test on an agreed schedule. You get a record of what opened, how long it took and any gaps we found. We list systems outside the plan so you can decide whether to include them.'
             ].join('\n\n')
-          },
-          {
+          }),
+          known('en_planning', {
             title: 'Technology planning',
             slug: 'technology-planning',
             publishedAt: '2026-11-01',
             draft: false,
-            excerpt: 'A written view of what you have, what is ageing and what to do next, in an order we can argue for.',
-            values: { delivery: 'Project (consulting)', suits: 'Owners deciding what to replace, move or leave alone', covers: 'Review, written plan, priorities and costs' },
+            excerpt: 'We put proposed changes in order and show what each one costs, including the cost of waiting.',
+            values: {
+              delivery: 'A review, a written plan and a meeting to go through it',
+              suits: 'Owners deciding which purchases can wait until next year',
+              covers: 'Equipment life, contract dates, priorities and estimated costs',
+              event: 'The team swaps laptops.',
+              first: 'A decision',
+              firstA: 'Equipment register',
+              firstANote: 'Which laptops are leased',
+              firstB: 'Renewal terms',
+              firstBNote: 'Notice period and cost',
+              second: 'A handover',
+              secondA: 'Time to transfer',
+              secondANote: 'Files and work apps',
+              secondB: 'A delivery date',
+              secondBNote: 'For the new laptops',
+              finding: 'Which date sets the deadline?'
+            },
             body: [
-              '## What it covers',
-              'A review of the technology a business runs on and a written plan for what to do about it: what to keep, what to replace, what to move and in what order.',
-              '## How we approach it',
-              'We look at the systems, the devices, the network and how people use them, and we talk to the people who rely on them. We then write a plan with the reasoning for each recommendation, the order we would do things in and the costs we expect, with the assumptions behind them.',
-              '## What you get',
-              'A document you can read without a technical background, and a conversation to go through it. The plan belongs to you; you can carry it out with us, with someone else or yourselves.',
-              '## What it is not',
-              'It is not a sales document. If the right answer is to leave something alone, the plan says so.'
+              'The return date on a laptop lease is a poor day to order replacements. We work back through delivery, setup and staff handovers, then check the last date you can give notice.',
+              'We do the same for the rest of your equipment and software. We read the contracts with you and ask staff which tasks would stop if a system went away. Sometimes extending a lease is the least expensive way to finish another change first.',
+              'The plan records what to keep, what to replace and when to decide. Each estimate has its assumptions alongside it. You can use the document to get quotes from us or any other supplier.'
             ].join('\n\n')
-          }
+          })
         ]
       },
       {
@@ -550,7 +620,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             terms: { categories: ['professional-services'] },
             publishedAt: '2026-10-28',
             draft: false,
-            featuredImage: sampleRef('open-office'),
+            featuredImage: sampleRef('rack-technician'),
             excerpt: 'An accountancy with files on an office server and email on old hosting moved both, in stages, while the office kept working.',
             values: { client: 'A small accountancy with partners and staff working between office and home', work: 'Inventory, migration plan, staged move, access review, staff guidance', engagement: 'Project' },
             body: [
@@ -590,6 +660,7 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
     header: (b) => [
       b.place('shell.header', {
         siteName: '{siteName}',
+        ctaStyle: 'secondary',
         links: [
           { label: 'Services', link: SERVICES_INDEX },
           { label: 'Industries', link: pageLink('industries') },

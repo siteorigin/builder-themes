@@ -464,7 +464,9 @@
 				"paddingInline",
 				"background",
 				"border",
-				"radius"
+				"radius",
+				"gap",
+				"rowSpan"
 			]
 		},
 		"featuredBody": {
@@ -473,6 +475,15 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline"
+			]
+		},
+		"featuredText": {
+			"nodeId": "featuredText",
+			"label": "Featured text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			]
 		},
 		"featuredImage": {
@@ -493,7 +504,8 @@
 				"paddingInline",
 				"background",
 				"border",
-				"radius"
+				"radius",
+				"gap"
 			],
 			"list": "items"
 		},
@@ -512,6 +524,16 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			],
+			"list": "items"
+		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Card text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
 			],
 			"list": "items"
 		},
