@@ -2,7 +2,8 @@
 	/**
 	 * Team, drawn as a roster of hosts: from desktop the intro takes the start rail and the people the wide column
 	 * beside it, portraits all at one 4:5 shape with the name flush below a hairline, then the role in small caps and a
-	 * short line about them. A person without a portrait keeps their place as quiet contour artwork. On a phone each
+	 * short line about them. A person without a portrait keeps their place as quiet contour artwork, and when nobody has one the
+	 * roster is words alone, each hung from its rule. On a phone each
 	 * person is a row, the portrait beside their words. Few people (up to four) share two columns; more, three. Two fill
 	 * the width in two large portraits; one alone stands as a row, portrait beside words.
 	 */
@@ -33,6 +34,8 @@
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + (has(heading) ? 1 : 0), 6)}`);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const count = $derived((people ?? []).length);
+	/** Nobody has a portrait: the roster is drawn in words, not as a row of empty plates. */
+	const wordsOnly = $derived(!(people ?? []).some((person) => has(person.portrait)));
 	const crowd = $derived(count > 4 ? 'many' : count > 2 ? 'few' : 'pair');
 </script>
 
@@ -50,7 +53,7 @@
 	</svg>
 {/snippet}
 
-<section class={['team', 'so-section', `team--tone-${variant_tone}`, `team--${crowd}`, hasIntro && 'team--rail', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['team', 'so-section', `team--tone-${variant_tone}`, `team--${crowd}`, hasIntro && 'team--rail', wordsOnly && 'team--words', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['team__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['team__intro', so_o?.intro]}>
@@ -67,7 +70,7 @@
 					<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
 						{#if has(person.portrait)}
 							<SoImage image={person.portrait} sizes="auto, 100vw" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
-						{:else}
+						{:else if !wordsOnly}
 							<div class={['team__portrait', 'team__portrait--empty', so_o?.portrait, so_oi?.[person.id]?.portrait]}>{@render contour()}</div>
 						{/if}
 						<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
@@ -242,6 +245,22 @@
 		color: var(--team-muted);
 	}
 
+	/* Words alone: one column of words to each person, the line about them at the size of the page's text. */
+	.team__member:where(.team--words *) {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+	}
+	:is(.team__name, .team__role, .team__bio):where(.team--words *) {
+		grid-column: 1;
+	}
+	.team__name:where(.team--words *) {
+		padding-block-start: var(--so-space-sm);
+	}
+	.team__bio:where(.team--words *) {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+
 	/* From tablet the portrait stands over the words, and the people share columns. */
 	@media (min-width: 640px) {
 		.team {
@@ -257,7 +276,7 @@
 			display: flex;
 			flex-direction: column;
 		}
-		.team__name {
+		.team__name:where(:not(.team--words *)) {
 			margin-block-start: var(--so-space-sm);
 		}
 	}
@@ -283,7 +302,7 @@
 			aspect-ratio: 6 / 5;
 			object-position: 50% 22%;
 		}
-		.team__member:where(.team__member:only-child) {
+		.team__member:where(.team__member:only-child):where(:not(.team--words *)) {
 			display: grid;
 			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 		}

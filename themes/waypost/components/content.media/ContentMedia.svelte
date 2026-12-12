@@ -4,7 +4,7 @@
 	 * beside copy that stands on the picture's lower edge under a hairline, rather than centred against it. The copy
 	 * is a heading, reading-width text, a ruled list of points and up to two actions; the picture sits first or last.
 	 * With no picture the copy stands alone at reading width, and from desktop a list of points takes the picture's
-	 * place beside it, in two ruled columns. The Programme layout draws no picture: its points are a short programme,
+	 * place beside it, as one ruled list. The Programme layout draws no picture: its points are a short programme,
 	 * each hung from a square node, running across one ruled row under the heading and its text from desktop. From
 	 * desktop the picture and copy share the site's grid; below it they stack, the picture first (or last with Image
 	 * last).
@@ -315,7 +315,8 @@
 			padding-block-start: 0;
 			border-block-start: 0;
 		}
-		/* With no picture but a list of points, the points take the picture's place beside the copy, in two ruled columns. */
+		/* With no picture but a list of points, the points take the picture's place beside the copy: one ruled list
+		   at the size of the page's text, so it holds the column; five or more run in two. */
 		:where(.media--plain) .media__content:where(:has(> .media__points)) {
 			display: grid;
 			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -331,10 +332,15 @@
 			grid-column: 2;
 			grid-row: 1 / span 4;
 			display: grid;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 			align-self: start;
 			max-width: none;
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
+		}
+		:where(.media--plain .media__content) > .media__points:where(:has(> :nth-child(5))) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		:where(.media--plain .media__points) .media__point {
 			padding-block: var(--so-space-sm);

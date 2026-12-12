@@ -1056,6 +1056,7 @@
 		:where(.hero--layout-index.hero--has-routes) .hero__media {
 			--hero-ratio: 13 / 6;
 			display: grid;
+			grid-template-columns: minmax(0, 1fr);
 			grid-column: 1;
 			grid-row: 1;
 		}
@@ -1064,6 +1065,20 @@
 		:where(.hero--layout-index.hero--has-routes) .hero__art {
 			max-height: none;
 			min-height: 100%;
+		}
+		/* The contours fill whatever height the routes leave, and never reach past their own column. */
+		:where(.hero--layout-index.hero--has-routes) .hero__art {
+			position: relative;
+			aspect-ratio: auto;
+			min-height: max(100%, 15rem);
+		}
+		.hero__art-lines:where(.hero--layout-index.hero--has-routes *) {
+			position: absolute;
+			inset: 0;
+		}
+		/* The band is shallow here, so the river would show as a sliver at its foot. */
+		.hero__river:where(.hero--layout-index.hero--has-routes *) {
+			display: none;
 		}
 		.hero__body:where(.hero--layout-index.hero--has-routes *) {
 			display: contents;

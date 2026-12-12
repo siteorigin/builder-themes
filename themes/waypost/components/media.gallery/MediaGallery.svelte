@@ -42,6 +42,9 @@
 	/** Only pictures that have an image: an empty frame is never drawn. */
 	const shown = $derived((images ?? []).filter((item) => has(item.image)));
 
+	// With no picture to show, a heading over nothing is left out too, unless it is the page's own title.
+	const standing = $derived(has(shown) || so_editing || (hasIntro && headingLevel === 'h1'));
+
 	/**
 	 * The mosaic's shape from the picture count: `solo` (one panorama), `pair` (two at one shape, side by side) or
 	 * `many` (the large picture, then the others in rows of two to four, shared out as evenly as they go).
@@ -68,9 +71,9 @@
 	];
 </script>
 
-{#if has(shown) || hasIntro || so_editing}
+{#if standing}
 	<section
-		class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--layout-${variant_layout}`, `gallery--shape-${shape}`, hasIntro && 'gallery--intro', so_o?.root, className]}
+		class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--layout-${variant_layout}`, `gallery--shape-${shape}`, !has(shown) && 'gallery--bare', hasIntro && 'gallery--intro', so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	>
 		<div class={['gallery__inner', so_o?.container]}>
@@ -330,6 +333,10 @@
 		background: var(--so-color-intro, var(--so-color-surface-alt));
 		color: var(--so-color-intro-text, var(--so-color-text));
 		--gallery-muted: currentColor;
+	}
+	/* A title with no pictures under it is the whole band, so nothing of the page's ground is left hanging below it. */
+	.gallery:where(.gallery--layout-panel.gallery--intro.gallery--bare) {
+		padding-block-end: 0;
 	}
 	.gallery__eyebrow:where(.gallery--layout-panel *) {
 		color: currentColor;
