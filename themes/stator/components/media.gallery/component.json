@@ -287,7 +287,8 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing",
-				"gap"
+				"gap",
+				"paddingBlockStart"
 			],
 			"list": "images"
 		},
@@ -300,7 +301,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"width"
 			],
 			"list": "images"
 		},
@@ -309,7 +311,16 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"strip": {
+			"nodeId": "strip",
+			"label": "Scrolling strip",
+			"styleControls": [
+				"columnGap"
 			]
 		}
 	},

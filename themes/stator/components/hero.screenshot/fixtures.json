@@ -134,5 +134,61 @@
 		"variants": {
 			"tone": "stage"
 		}
+	},
+	"handles-set": {
+		"props": {
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "See how it works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/tour"
+			},
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "The product on screen"
+			}
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"maxWidth": "48rem",
+					"var:frameStep": 140
+				}
+			},
+			"windowBar": {
+				"base": {
+					"paddingBlock": "1.5rem",
+					"paddingInline": "3rem"
+				}
+			},
+			"caption": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			}
+		}
+	},
+	"stage-step": {
+		"variants": {
+			"tone": "stage"
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"width": "70%",
+					"var:frameStep": 60
+				}
+			}
+		},
+		"props": {
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "The product on screen"
+			}
+		}
 	}
 }

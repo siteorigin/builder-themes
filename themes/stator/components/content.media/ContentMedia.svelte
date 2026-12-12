@@ -55,28 +55,38 @@
 	<div class={['media__inner', so_o?.container]}>
 		{#if framed && variant_layout !== 'media-end'}{@render picture()}{/if}
 		<div class={['media__content', so_o?.content]}>
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
-			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
-			{/if}
-			{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
-			{#if has(points)}
-				<ul class={['media__points', so_o?.points]}>
-					{#each points as point (point.id)}
-						<li class="media__point">
-							<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
-							<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
-						</li>
-					{/each}
-				</ul>
-			{/if}
-			{#if has(actionLabel) || has(linkLabel)}
-				<div class={['media__actions', so_o?.actions]}>
-					{#if has(actionLabel)}
-						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+			{#if has(eyebrow) || has(heading)}
+				<div class={['media__heading-column', so_o?.headingColumn]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
-					{#if has(linkLabel)}
-						<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+				</div>
+			{/if}
+			{#if has(body) || has(points) || has(actionLabel) || has(linkLabel)}
+				<div class={['media__body-column', so_o?.bodyColumn]}>
+					{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
+					{#if has(points)}
+						<ul class={['media__points', so_o?.points]}>
+							{#each points as point (point.id)}
+								<li class={['media__point', so_o?.point, so_oi?.[point.id]?.point]}>
+									<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
+									<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
+								</li>
+							{/each}
+						</ul>
+					{/if}
+					{#if has(actionLabel) || has(linkLabel)}
+						<div class={['media__actions', so_o?.actions]}>
+							{#if has(actionLabel)}
+								<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+							{/if}
+							{#if has(linkLabel)}
+								<div class="media__link-slot">
+									<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+								</div>
+							{/if}
+						</div>
 					{/if}
 				</div>
 			{/if}
@@ -148,10 +158,15 @@
 	}
 
 	.media__content {
+		--media-text-split: 6;
 		display: grid;
 		justify-items: start;
 		align-content: center;
 		min-width: 0;
+	}
+	.media__heading-column,
+	.media__body-column {
+		display: contents;
 	}
 	.media__eyebrow {
 		margin-block-end: var(--so-space-xs);
@@ -205,8 +220,11 @@
 		gap: var(--so-space-md) var(--so-space-lg);
 		margin-block-start: var(--so-space-lg);
 	}
+	.media__link-slot {
+		display: flex;
+	}
 	/* A text link's own transparent edge would indent it a pixel from the start edge. */
-	:where(.media__actions) :global(.media__link) {
+	:where(.media__link-slot) :global(.media__link) {
 		margin-inline-start: -1px;
 	}
 	@media (any-pointer: coarse) {
@@ -234,6 +252,7 @@
 	}
 	:where(.media__frame) :global(.media__image) {
 		width: 100%;
+		max-width: 100%;
 		aspect-ratio: 16 / 10;
 		border: 1px solid var(--so-color-frame-edge, var(--so-color-border));
 		border-block-end: 0;
@@ -417,26 +436,37 @@
 	/* No picture: the heading takes one side of the row and what it introduces the other, so no column stands empty. */
 	@media (min-width: 768px) {
 		.media__content:where(.media--bare *) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--media-text-split) / 12) minmax(0, 1fr);
 			grid-template-rows: auto auto auto 1fr;
 			column-gap: var(--so-space-2xl);
 			align-content: start;
 		}
-		.media__eyebrow:where(.media--bare *) {
-			grid-area: 1 / 1;
+		.media__heading-column:where(.media--bare *),
+		.media__body-column:where(.media--bare *) {
+			display: grid;
+			grid-row: 1 / -1;
+			grid-template-rows: subgrid;
+			justify-self: stretch;
+			justify-items: start;
+			min-width: 0;
 		}
-		.media__heading:where(.media--bare *) {
-			grid-area: 2 / 1 / span 3;
+		.media__heading-column { grid-column: 1; }
+		.media__body-column { grid-column: 2; }
+		:where(.media--bare .media__heading-column) .media__eyebrow {
+			grid-row: 1;
 		}
-		:where(.media--bare) :global(.media__body) {
-			grid-area: 2 / 2;
+		:where(.media--bare .media__heading-column) .media__heading {
+			grid-row: 2 / span 3;
+		}
+		:where(.media--bare .media__body-column) :global(.media__body) {
+			grid-row: 2;
 			margin-block-start: 0;
 		}
-		.media__points:where(.media--bare *) {
-			grid-area: 3 / 2;
+		:where(.media--bare .media__body-column) .media__points {
+			grid-row: 3;
 		}
-		.media__actions:where(.media--bare *) {
-			grid-area: 4 / 2;
+		:where(.media--bare .media__body-column) .media__actions {
+			grid-row: 4;
 			align-self: start;
 		}
 	}

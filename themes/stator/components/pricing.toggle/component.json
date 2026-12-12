@@ -577,7 +577,9 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns",
-				"columnGap"
+				"columnGap",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"plan": {
@@ -596,7 +598,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"minHeight"
 			],
 			"list": "plans"
 		},
@@ -607,6 +610,35 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			],
+			"list": "plans"
+		},
+		"boardRows": {
+			"nodeId": "boardRows",
+			"label": "Calculator rows",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"team": {
+			"nodeId": "team",
+			"label": "Team size",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"period": {
+			"nodeId": "period",
+			"label": "Billing period",
+			"styleControls": [
+				"columnGap"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Plan description",
+			"styleControls": [
+				"maxWidth"
 			],
 			"list": "plans"
 		}

@@ -508,14 +508,16 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"form": {
 			"nodeId": "form",
 			"label": "Form",
 			"styleControls": [
-				"columnGap"
+				"columnGap",
+				"rowGap"
 			]
 		},
 		"label": {
@@ -536,7 +538,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"submit": {
@@ -553,6 +556,15 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"contactRow": {
+			"nodeId": "contactRow",
+			"label": "Contact row",
+			"styleControls": [
+				"paddingBlock",
+				"rowGap"
+			],
+			"list": "contacts"
 		}
 	},
 	"handles": [

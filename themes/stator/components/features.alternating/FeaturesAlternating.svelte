@@ -48,9 +48,9 @@
 			<div class={['alternating__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="alternating__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['alternating__heading', so_o?.heading]}>{heading}</svelte:element>
+					<div class={['alternating__title-column', so_o?.titleColumn]}><svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['alternating__heading', so_o?.heading]}>{heading}</svelte:element></div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['alternating__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(lead)}<div class={['alternating__lead-column', so_o?.leadColumn]}><p data-so-text={so_text?.('lead')} class={['alternating__lead', so_o?.lead]}>{lead}</p></div>{/if}
 			</div>
 		{/if}
 		{#if has(items)}
@@ -69,16 +69,16 @@
 							<!-- Code reads left to right whatever the page's direction; a line wider than the panel scrolls inside
 							     it, so the panel is focusable and named for the keyboard. -->
 							<div class={['alternating__code', so_o?.rowCode, so_oi?.[item.id]?.rowCode]} dir="ltr" role="region" aria-label={has(item.title) ? item.title : 'Code'} tabindex="0">
-								<pre class="alternating__pre"><code data-so-text={so_text?.('items.code', item.id)} class="alternating__code-text">{#if so_editing}{item.code}{:else}{#each String(item.code).split('\n') as line, l}{#if l}{'\n'}{/if}{#if /^[$>] /.test(line)}<b class="alternating__prompt">{line}</b>{:else}{line}{/if}{/each}{/if}</code></pre>
+								<pre class={['alternating__pre', so_o?.codePadding, so_oi?.[item.id]?.codePadding]}><code data-so-text={so_text?.('items.code', item.id)} class="alternating__code-text">{#if so_editing}{item.code}{:else}{#each String(item.code).split('\n') as line, l}{#if l}{'\n'}{/if}{#if /^[$>] /.test(line)}<b class="alternating__prompt">{line}</b>{:else}{line}{/if}{/each}{/if}</code></pre>
 							</div>
 						{:else if !has(item.image) && !so_editing}
 							<!-- No picture: a published row is its copy alone; the empty frame stays in Edit, to be filled. -->
 						{:else if variant_shape === 'phone'}
-							<div class="alternating__stage">
+							<div class={['alternating__stage', so_o?.rowStage, so_oi?.[item.id]?.rowStage]}>
 								<SoImage image={item.image} sizes="(min-width: 768px) 288px, 280px" fallbackAlt="" class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 							</div>
 						{:else}
-							<div class="alternating__field">
+							<div class={['alternating__field', so_o?.rowStage, so_oi?.[item.id]?.rowStage]}>
 							<SoImage image={item.image} sizes="auto, 100vw" fallbackAlt="" class={['alternating__picture', has(item.imagePhone) && 'alternating__picture--wide', item.phoneCrop && item.phoneCrop !== 'start' && `alternating__picture--crop-${item.phoneCrop}`, so_o?.rowImage, so_oi?.[item.id]?.rowImage]} />
 							{#if has(item.imagePhone)}
 								<!-- A plain width, not `auto`: a lazy picture sized `auto` has no natural shape to be shown whole at. -->
@@ -137,7 +137,9 @@
 	}
 
 	/* The introduction: eyebrow over a heading, the lead beside the heading's last line from desktop up. */
+	.alternating__title-column, .alternating__lead-column { display: contents; }
 	.alternating__intro {
+		--alternating-title-split: 7;
 		display: grid;
 		row-gap: var(--so-space-xs);
 		min-width: 0;
@@ -171,18 +173,22 @@
 	}
 	@media (min-width: 1024px) {
 		.alternating__intro {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--alternating-title-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 		}
 		.alternating__eyebrow {
 			grid-column: 1 / -1;
 		}
-		.alternating__heading {
+		.alternating__title-column {
+			display: flow-root;
 			grid-column: 1;
 		}
-		.alternating__lead {
+		.alternating__lead-column {
+			display: flow-root;
 			grid-column: 2;
 			align-self: end;
+		}
+		.alternating__lead {
 			margin-block-start: 0;
 		}
 	}
@@ -261,7 +267,8 @@
 
 	/* The stage: a soft field, the frame raised on it and running off its foot. */
 	.alternating__field {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		min-width: 0;
 		overflow: hidden;
 		padding: calc(var(--so-space-stage-inset, 2rem) * 1.25) calc(var(--so-space-stage-inset, 2rem) * 1.25) 0;
@@ -276,6 +283,7 @@
 	   shape of a laptop screenshot, so a full interface shows whole rather than cut off at its end edge. */
 	:where(.alternating__row) :global(.alternating__picture) {
 		width: 100%;
+		max-width: 100%;
 		aspect-ratio: 16 / 10;
 		border: 1px solid var(--so-color-frame-edge, var(--so-color-border));
 		border-block-end: 0;

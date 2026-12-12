@@ -48,6 +48,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -476,7 +477,7 @@
 		{#if has(contacts)}
 			<ul class={['so-form__contacts', so_o?.contacts]}>
 				{#each contacts as contact (contact.id)}
-					<li class="so-form__contact">
+					<li class={['so-form__contact', so_o?.contactRow, so_oi?.[contact.id]?.contactRow]}>
 						<span data-so-text={so_text?.('contacts.label', contact.id)} class="so-form__contact-label">{contact.label}</span>
 						<SoLink data-so-text={so_text?.('contacts.value', contact.id)} link={contact.link} appearance="plain" class="so-form__contact-value">{contact.value}</SoLink>
 					</li>
@@ -670,6 +671,7 @@
 
 	/* The panel: one white surface for the whole form, on its hairline. */
 	.so-form__panel {
+		align-content: center;
 		--form-edge: color-mix(in srgb, var(--so-color-muted) 70%, var(--so-color-border));
 		min-width: 0;
 		padding: var(--so-space-md);

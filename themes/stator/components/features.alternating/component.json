@@ -374,7 +374,33 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"titleShare": {
+					"css": "--alternating-title-split",
+					"kind": "number",
+					"label": "Title width",
+					"description": "How many twelfths of the available width the heading takes beside the lead.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide lead"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide title"
+						}
+					]
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -435,7 +461,8 @@
 			"nodeId": "row",
 			"label": "Row",
 			"styleControls": [
-				"rowGap"
+				"rowGap",
+				"paddingBlock"
 			],
 			"list": "items"
 		},
@@ -472,7 +499,8 @@
 			"label": "Row image",
 			"styleControls": [
 				"objectPosition",
-				"aspectRatio"
+				"aspectRatio",
+				"width"
 			],
 			"list": "items"
 		},
@@ -486,6 +514,34 @@
 				"shadow"
 			],
 			"list": "items"
+		},
+		"rowStage": {
+			"nodeId": "rowStage",
+			"label": "Picture stage",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "items"
+		},
+		"codePadding": {
+			"nodeId": "codePadding",
+			"label": "Code inset",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "items"
+		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Heading column",
+			"styleControls": []
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Lead column",
+			"styleControls": []
 		}
 	},
 	"variantAxes": {
@@ -524,5 +580,19 @@
 				}
 			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and lead",
+			"part": "intro",
+			"variable": "titleShare",
+			"between": [
+				"titleColumn",
+				"leadColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	]
 }

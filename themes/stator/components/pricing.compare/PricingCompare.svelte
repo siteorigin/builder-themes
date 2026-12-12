@@ -120,7 +120,7 @@
 				<tbody class="compare__body" role="rowgroup">
 					{#if has(group.label)}
 						<tr class="compare__group" role="row">
-							<th scope="rowgroup" role="rowheader" colspan={columns} class="compare__group-name"><span data-so-text={so_text?.('features.group', group.first.id)}>{group.label}</span></th>
+							<th scope="rowgroup" role="rowheader" colspan={columns} class={['compare__group-name', so_o?.groupHeading]}><span data-so-text={so_text?.('features.group', group.first.id)}>{group.label}</span></th>
 						</tr>
 					{/if}
 					{#each group.rows as row (row.id)}

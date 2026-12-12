@@ -90,7 +90,7 @@
 		<figure class={['hero__figure', so_o?.figure]}>
 			<div class={['hero__frame', so_o?.frame]}>
 				{#if variant_frame === 'window' && has(frameTitle)}
-					<p data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</p>
+					<p data-so-text={so_text?.('frameTitle')} class={['hero__frame-title', so_o?.windowBar]}>{frameTitle}</p>
 				{/if}
 				<SoImage {image} eager={so_eager && !has(imagePhone)} sizes="(min-width: 1280px) 1240px, 100vw" class={['hero__media', has(imagePhone) && 'hero__media--wide', so_o?.media]} />
 				{#if has(imagePhone)}<SoImage image={imagePhone} sizes="100vw" class={['hero__media', 'hero__media--phone', so_o?.media]} />{/if}
@@ -140,13 +140,14 @@
 		overflow-x: clip;
 	}
 	.hero__container {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-xl);
 		width: 100%;
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
-		align-content: center;
+		justify-content: center;
 	}
 
 	/* The introduction: heading group at the start, copy and actions beside it, level on the last baseline. */
@@ -263,10 +264,12 @@
 	/* The product, on the stage. The stage runs the width of the page behind the frame and starts a step below the
 	   frame's top, so the product stands half on the page and half on the colour, and ends the section. */
 	.hero__figure {
-		--hero-rise: clamp(1.75rem, 4.5vw, 3.75rem);
+		--hero-frame-step: 100;
+		--hero-rise: calc(clamp(1.75rem, 4.5vw, 3.75rem) * var(--hero-frame-step) / 100);
 		position: relative;
 		isolation: isolate;
-		margin: 0;
+		width: 100%;
+		margin: 0 auto;
 		min-width: 0;
 	}
 	.hero:where(.hero--frame-window) {
@@ -295,7 +298,7 @@
 	}
 	:where(.hero--tone-stage.hero--frame-window) .hero__figure::before {
 		inset-block: auto 0;
-		height: clamp(6rem, 13vw, 11rem);
+		height: calc(clamp(6rem, 13vw, 11rem) * var(--hero-frame-step) / 100);
 		background: var(--so-color-background);
 	}
 	.hero__frame {

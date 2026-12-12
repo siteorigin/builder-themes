@@ -59,7 +59,11 @@
 				{/if}
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
+					{#if variant_layout === 'marked'}
+						<svelte:element this={headingLevel} class={['intro__heading', so_o?.heading]}><span data-so-text={so_text?.('heading')} class="intro__mark">{heading}</span></svelte:element>
+					{:else}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
@@ -216,7 +220,7 @@
 	}
 
 	/* Marked: the title runs large across the page with the highlighter drawn behind each of its lines, as a
-	   highlighter would leave it. The title is inline, so the mark follows the words and not their box. */
+	   highlighter would leave it. The inline span keeps the mark behind the words. */
 	.intro:where(.intro--layout-marked) {
 		--intro-mark: var(--so-color-highlight, var(--so-color-surface-alt));
 		border-block-end: 0;
@@ -228,7 +232,8 @@
 		--intro-mark: color-mix(in srgb, currentColor 20%, transparent);
 	}
 	.intro__content:where(.intro--layout-marked *) {
-		display: block;
+		align-items: stretch;
+		gap: 0;
 		max-width: 62rem;
 		text-wrap: balance;
 	}
@@ -236,19 +241,22 @@
 		margin-block-end: var(--so-space-md);
 	}
 	.intro__heading:where(.intro--layout-marked *) {
-		display: inline;
+		font-size: var(--so-text-display-size);
+		line-height: 1.12;
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.intro__mark {
 		padding-inline: 0.06em;
 		margin-inline-start: -0.06em;
 		background-image: linear-gradient(transparent 46%, var(--intro-mark) 46% 88%, transparent 88%);
 		-webkit-box-decoration-break: clone;
 		box-decoration-break: clone;
-		font-size: var(--so-text-display-size);
-		line-height: 1.12;
-		letter-spacing: var(--so-text-display-tracking);
 	}
 	.intro__lead:where(.intro--layout-marked *) {
 		margin-block-start: var(--so-space-lg);
 		text-wrap: pretty;
 	}
-	/* A saturated stage under dark words or light ones: the words on it take the colour that reads on it. */
+	.intro__lead:where(.intro--layout-marked :is(.intro__eyebrow, .intro__breadcrumb) + *) {
+		margin-block-start: max(0px, calc(var(--so-space-lg) - var(--so-space-md)));
+	}
 </style>

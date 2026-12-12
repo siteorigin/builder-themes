@@ -262,7 +262,9 @@
 			"styleControls": [
 				"textStyle",
 				"color",
-				"maxWidth"
+				"maxWidth",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"list": {
@@ -297,6 +299,23 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"fileRow": {
+			"nodeId": "fileRow",
+			"label": "File row",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			],
+			"list": "files"
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "File description",
+			"styleControls": [
+				"maxWidth"
+			],
+			"list": "files"
 		}
 	},
 	"variantAxes": {

@@ -498,5 +498,80 @@
 		"props": {
 			"surface": "stage"
 		}
+	},
+	"handles-set": {
+		"props": {
+			"notice": "A short notice shown on every page, such as a closure or new opening hours.",
+			"noticeLabel": "More details",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/notice"
+			},
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Main action",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"logo": {
+				"assetId": "@media:taskline-board",
+				"alt": "Taskline board"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "70rem"
+				}
+			},
+			"link": {
+				"base": {
+					"minHeight": "3.25rem"
+				}
+			},
+			"logo": {
+				"base": {
+					"height": "2.75rem",
+					"maxWidth": "9rem"
+				}
+			},
+			"notice": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.sm"
+					},
+					"paddingInline": {
+						"token": "space.xl"
+					},
+					"columnGap": {
+						"token": "space.lg"
+					}
+				}
+			},
+			"navList": {
+				"base": {
+					"columnGap": {
+						"token": "space.xs"
+					}
+				}
+			}
+		}
 	}
 }

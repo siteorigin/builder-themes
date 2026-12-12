@@ -71,5 +71,26 @@
 			"tone": "inverse",
 			"layout": "marked"
 		}
+	},
+	"handles-set": {
+		"props": {
+			"heading": "A much longer title that runs over two or three lines, to show the marker following every one of them"
+		},
+		"variants": {
+			"tone": "default",
+			"layout": "marked"
+		},
+		"overrides": {
+			"heading": {
+				"base": {
+					"maxWidth": "13em"
+				}
+			},
+			"content": {
+				"base": {
+					"gap": "1rem"
+				}
+			}
+		}
 	}
 }

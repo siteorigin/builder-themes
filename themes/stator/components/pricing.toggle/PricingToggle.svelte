@@ -230,7 +230,7 @@
 			</div>
 		{/if}
 		{#if byMember}
-			<div class="billing__team">
+			<div class={['billing__team', so_o?.team]}>
 				<div class="billing__count" style:--digits={String(members).length}>
 					<input id={uid} class="billing__number" type="number" min="1" max={maxMembers} step="1" inputmode="numeric"
 						value={members}
@@ -256,7 +256,7 @@
 					oninput={(event) => changeMembers(event.currentTarget.valueAsNumber)} />
 			</div>
 		{/if}
-		<div class="billing__period" hidden={!has(plans) || !differs}>
+		<div class={['billing__period', so_o?.period]} hidden={!has(plans) || !differs}>
 			<div class={['billing__switch', 'so-choice-group', so_o?.switch]} role="group" aria-label={has(switchLabel) ? switchLabel : 'Billing period'}>
 				<SoLink
 					data-so-text={so_text?.('monthlyLabel')}
@@ -281,13 +281,13 @@
 		</div>
 		<p class="so-visually-hidden" role="status">{announced}</p>
 		{#if has(plans)}
-			<ul class={['billing__list', byMember && 'billing__board', byMember && 'so-surface', !byMember && 'billing__plans', !byMember && `billing__plans--count-${Math.min(plans.length, 6)}`, so_o?.grid]}>
+			<ul class={['billing__list', byMember && 'billing__board', byMember && 'so-surface', !byMember && 'billing__plans', !byMember && `billing__plans--count-${Math.min(plans.length, 6)}`, so_o?.grid, byMember && so_o?.boardRows]}>
 				{#each plans as plan, i (plan.id)}
 					{@const featured = plan.id === featuredId}
 					<li class={['billing__offer', byMember && 'billing__row', !byMember && 'billing__plan', !byMember && featured && 'billing__plan--featured', !byMember && !has(plan.features) && 'billing__plan--lean', so_o?.plan, so_oi?.[plan.id]?.plan]}>
 						<svelte:element this={itemHeading} data-so-text={so_text?.('plans.name', plan.id)} class="billing__name">{plan.name}</svelte:element>
 						{#if has(plan.badge)}<p data-so-text={so_text?.('plans.badge', plan.id)} class="billing__badge">{plan.badge}</p>{/if}
-						{#if has(plan.description)}<p data-so-text={so_text?.('plans.description', plan.id)} class="billing__description">{@render prose(plan.description)}</p>{/if}
+						{#if has(plan.description)}<div class="billing__description-cell"><p data-so-text={so_text?.('plans.description', plan.id)} class={['billing__description', so_o?.description, so_oi?.[plan.id]?.description]}>{@render prose(plan.description)}</p></div>{/if}
 						{#if differs && twoRates(plan) && (!byMember || plan.monthlyPrice !== plan.annualPrice || plan.monthlyNote !== plan.annualNote)}
 							{@render price(plan, i, 'monthly', plan.monthlyPrice, plan.monthlyNote)}
 							{@render price(plan, i, 'annual', plan.annualPrice, plan.annualNote)}
@@ -470,8 +470,8 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
+	.billing__description-cell { display: flow-root; grid-row: 3; }
 	.billing__description {
-		grid-row: 3;
 		max-width: 28em;
 		margin-block-start: var(--so-space-xs);
 		font-family: var(--so-text-small-family);
@@ -563,12 +563,12 @@
 	@media (max-width: 767.98px) {
 		/* A long plan name wraps in its own column; the amount keeps up to just over half the row. */
 		.billing__plan { grid-template-columns: minmax(0, 1fr) fit-content(55%); column-gap: var(--so-space-lg); }
-		.billing__badge, .billing__description { grid-column: 1 / -1; }
+		.billing__badge, .billing__description-cell { grid-column: 1 / -1; }
 		.billing__name { grid-column: 1; grid-row: 2; align-self: baseline; }
 		.billing__price-row { grid-column: 2; grid-row: 2; align-self: baseline; justify-content: end; margin-block-start: 0; text-align: end; }
 		:where(:root:not(.so-js)) .billing__price-row--annual:where(:not(.billing__price-row--alone)) { grid-row: 3; margin-block-start: var(--so-space-xs); }
 		.billing__price-note { flex-basis: 100%; }
-		.billing__description { grid-row: 4; }
+		.billing__description-cell { grid-row: 4; }
 		:where(.billing__plan) :global(:is(.billing__features, .billing__action)) { grid-column: 1 / -1; }
 	}
 
@@ -584,7 +584,7 @@
 			align-items: start;
 		}
 		.billing__price-note { flex-basis: 100%; }
-		.billing__badge, .billing__name, .billing__description, .billing__price-row { grid-column: 1; }
+		.billing__badge, .billing__name, .billing__description-cell, .billing__price-row { grid-column: 1; }
 		:where(.billing__plan) :global(.billing__features) { grid-column: 2; grid-row: 1 / span 6; margin-block-start: 0; align-self: start; }
 		:where(.billing__plan) :global(.billing__action) { grid-column: 1; grid-row: 6; align-self: start; justify-self: start; margin-block-start: var(--so-space-lg); }
 		.billing__plan:where(.billing__plan--lean) { grid-template-columns: minmax(0, 1fr) auto; }
@@ -855,7 +855,7 @@
 	.billing__row {
 		display: grid;
 		min-inline-size: 0;
-		min-block-size: var(--so-space-3xl);
+		min-height: var(--so-space-3xl);
 		align-items: center;
 		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		column-gap: var(--so-space-xs);
@@ -920,7 +920,7 @@
 		justify-self: start;
 		max-inline-size: 100%;
 	}
-	:where(.billing__row) .billing__description { grid-column: 1 / -1; grid-row: 6; }
+	:where(.billing__row) .billing__description-cell { grid-column: 1 / -1; grid-row: 6; }
 	:where(.billing__row) :global(.billing__features) { grid-column: 1 / -1; grid-row: 7; }
 	@media (max-width: 767.98px) {
 		:where(.billing__row) .billing__name { align-self: end; }
@@ -956,7 +956,7 @@
 		.billing__people { grid-column: 2; grid-row: 1 / span 2; }
 		.billing__slider { grid-column: 1; }
 		.billing__row {
-			min-block-size: var(--so-text-stat-size);
+			min-height: var(--so-text-stat-size);
 			grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr) minmax(0, 1.1fr) minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
 		}

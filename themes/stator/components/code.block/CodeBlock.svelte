@@ -137,12 +137,12 @@
 			aria-label={wrap || prompt ? undefined : regionLabel}
 			tabindex={wrap || prompt ? undefined : 0}
 		>
-			<pre class={['codeblock__pre', (wrap || prompt) && 'codeblock__pre--wrap']}><code bind:this={codeEl} data-so-text={so_text?.('code')} class={['codeblock__code', so_o?.code]}>{#if prompt && !so_editing}{#each pieces as piece}{#if option(piece)}<span class="codeblock__option">{piece}</span>{:else}{piece}{/if}{/each}{#if flag}<span class="codeblock__flag">{flag}</span>{/if}{:else}{source}{/if}</code></pre>
+			<pre class={['codeblock__pre', (wrap || prompt) && 'codeblock__pre--wrap', so_o?.commandBlock]}><code bind:this={codeEl} data-so-text={so_text?.('code')} class={['codeblock__code', so_o?.code]}>{#if prompt && !so_editing}{#each pieces as piece}{#if option(piece)}<span class="codeblock__option">{piece}</span>{:else}{piece}{/if}{/each}{#if flag}<span class="codeblock__flag">{flag}</span>{/if}{:else}{source}{/if}</code></pre>
 			{#if !prompt && has(output)}{@render result()}{/if}
 		</div>
 		{#if prompt && has(output)}
 			<!-- svelte-ignore a11y_no_noninteractive_tabindex (The scrolling output needs keyboard access.) -->
-			<div class="codeblock__result" dir="ltr" role={wrap ? undefined : 'region'} aria-label={wrap ? undefined : regionLabel} tabindex={wrap ? undefined : 0}>
+			<div class={['codeblock__result', so_o?.result]} dir="ltr" role={wrap ? undefined : 'region'} aria-label={wrap ? undefined : regionLabel} tabindex={wrap ? undefined : 0}>
 				{@render result()}
 			</div>
 		{/if}
@@ -165,6 +165,7 @@
 
 	/* Always the inverse ground, on every section's tone, with its own ink for focus rings and links. */
 	.codeblock__frame {
+		--codeblock-prompt-indent: 100;
 		display: block;
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
@@ -336,8 +337,6 @@
 	   Its ink follows the surrounding ground, including a section with its own tone. */
 	.codeblock:where(.codeblock--layout-prompt) {
 		container-type: inline-size;
-		--prompt-width: var(--so-space-2xl);
-		--prompt-gap: var(--so-space-lg);
 	}
 	:where(.codeblock--layout-prompt) .codeblock__frame {
 		--so-surface-ink: inherit;
@@ -345,6 +344,8 @@
 		--so-surface-ink-secondary: inherit;
 		--so-surface-ink-secondary-edge: inherit;
 		--prompt-ink: var(--so-surface-ink, var(--so-color-brand));
+		--prompt-width: calc(var(--so-space-2xl) * var(--codeblock-prompt-indent) / 100);
+		--prompt-gap: calc(var(--so-space-lg) * var(--codeblock-prompt-indent) / 100);
 		--prompt-size: var(--so-text-h2-size);
 		display: grid;
 		grid-template-columns: var(--prompt-width) minmax(0, 1fr) fit-content(40%);
@@ -377,8 +378,12 @@
 		color: inherit;
 	}
 	:where(.codeblock--layout-prompt) .codeblock__copy {
-		min-width: min(11.5ch, 32cqi);
-		max-width: 100%;
+		/* Its own size before padding, so more padding makes a larger button and takes no room from the label. */
+		box-sizing: content-box;
+		min-width: calc(min(11.5ch, 32cqi) - 2 * var(--so-space-xs) - 2px);
+		min-height: 42px;
+		max-width: calc(100% - 2 * var(--so-space-xs) - 2px);
+		padding-block: 0;
 		padding-inline: var(--so-space-xs);
 		border-color: color-mix(in srgb, currentColor 52%, transparent);
 		color: inherit;
@@ -465,9 +470,9 @@
 		font-variant-ligatures: none;
 	}
 	@media (max-width: 767.98px) {
-		.codeblock:where(.codeblock--layout-prompt) {
-			--prompt-width: var(--so-space-lg);
-			--prompt-gap: var(--so-space-xs);
+		:where(.codeblock--layout-prompt) .codeblock__frame {
+			--prompt-width: calc(var(--so-space-lg) * var(--codeblock-prompt-indent) / 100);
+			--prompt-gap: calc(var(--so-space-xs) * var(--codeblock-prompt-indent) / 100);
 		}
 	}
 	@container (max-width: 479.98px) {

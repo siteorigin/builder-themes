@@ -90,10 +90,16 @@
 					{#if has(item.pageLink) && has(item.title)}
 						<li class={['page-list__card', so_o?.card, active !== null && filterKey(item.group) !== active && 'so-state-off']}>
 							{#if has(item.image)}
-								<SoImage image={item.image} sizes="auto, 100vw" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+								<div class="page-list__image-cell">
+									<SoImage image={item.image} sizes="auto, 100vw" class={['page-list__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+								</div>
 							{/if}
 							<SoLink link={item.pageLink} appearance="plain" class={['page-list__title', so_o?.cardTitle]}>{item.title}</SoLink>
-							{#if has(item.description)}<p class={['page-list__text', so_o?.cardText]}>{@render prose(item.description)}</p>{/if}
+							{#if has(item.description)}
+								<div class="page-list__text-cell">
+									<p class={['page-list__text', so_o?.cardText]}>{@render prose(item.description)}</p>
+								</div>
+							{/if}
 						</li>
 					{/if}
 				{/each}
@@ -231,7 +237,6 @@
 		place-items: center;
 		width: 100%;
 		aspect-ratio: 3 / 2;
-		margin-block-end: var(--so-space-md);
 		object-fit: cover;
 		object-position: top left;
 		border: 1px solid var(--pages-rule);
@@ -256,6 +261,14 @@
 		content: '';
 		position: absolute;
 		inset: 0;
+	}
+	.page-list__image-cell,
+	.page-list__text-cell {
+		display: flow-root;
+		min-width: 0;
+	}
+	.page-list__image-cell {
+		margin-block-end: var(--so-space-md);
 	}
 	.page-list__text {
 		margin-block-start: var(--so-space-xs);
@@ -353,12 +366,14 @@
 		.page-list__card:where(.page-list--layout-rows *)::after {
 			grid-column: 3;
 		}
-		.page-list__text:where(.page-list--layout-rows *) {
+		.page-list__text-cell:where(.page-list--layout-rows *) {
 			grid-column: 2;
-			margin-block-start: 0;
 		}
-		.page-list__text:where(.page-list--layout-rows *):where(:not(:global(.page-list__image) ~ *)) {
+		.page-list__text-cell:where(.page-list--layout-rows *):where(:not(.page-list__image-cell ~ *)) {
 			grid-row: 1;
+		}
+		.page-list__text:where(.page-list--layout-rows *) {
+			margin-block-start: 0;
 		}
 	}
 </style>

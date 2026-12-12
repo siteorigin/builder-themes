@@ -341,7 +341,10 @@
 		"list": {
 			"nodeId": "list",
 			"label": "List",
-			"styleControls": []
+			"styleControls": [
+				"rowGap",
+				"columnGap"
+			]
 		},
 		"item": {
 			"nodeId": "item",
@@ -378,7 +381,8 @@
 			"styleControls": [
 				"textStyle",
 				"color",
-				"maxWidth"
+				"maxWidth",
+				"paddingBlockEnd"
 			],
 			"list": "items"
 		}

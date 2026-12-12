@@ -199,6 +199,9 @@
 >
 	<div class={['install__container', so_o?.container]}>
 		<div class={['install__content', so_o?.content]}>
+			<!-- The full-width stage's opening row and its two sides; in every other layout they draw no box. -->
+			<div class={['install__opening', so_o?.opening]}>
+			<div class={['install__intro-side', so_o?.introColumn]}>
 			{#if has(eyebrow) || has(heading) || has(lead)}
 				<div class={['install__intro', so_o?.intro]}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['install__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -209,6 +212,8 @@
 				</div>
 			{/if}
 
+			</div>
+			<div class={['install__side', so_o?.installColumn]}>
 			{#if shown.length || has(note)}
 				<div class={['install__try', so_o?.install]}>
 					{#if has(note)}<p data-so-text={so_text?.('note')} class={['install__note', so_o?.note]}>{note}</p>{/if}
@@ -276,6 +281,8 @@
 					{/if}
 				</div>
 			{/if}
+			</div>
+			</div>
 		</div>
 
 		{#if hasFigure}
@@ -286,7 +293,7 @@
 						<!-- Output reads left to right whatever the page's direction. A line wider than the panel scrolls inside
 						     it, so the panel is focusable and named for the keyboard. -->
 						<div class="install__screen" dir="ltr" role="region" aria-label={has(frameTitle) ? frameTitle : 'Terminal output'} tabindex="0">
-							<pre class="install__pre"><code data-so-text={typed ? so_text?.('output') : undefined} class={['install__output', so_o?.output]}>{#if so_editing && typed}{output}{:else}{#if verdict < 0}{@render rows(lines)}{:else}<span class="install__result">{@render rows(lines.slice(0, verdict))}{#if verdict}{'\n'}{/if}<span class="install__verdict">{@render parts(halves[0])}</span>{#if halves[1]}<span class="install__aside"><span class="install__dot">{' · '}</span>{@render parts(halves[1])}</span>{/if}{'\n\n'}</span><span class="install__evidence">{#if table}{#each table as row, i}{#if i}{'\n'}{/if}{@render parts(row.name)}<span class="install__between">{row.between}</span><span class="install__gap" aria-hidden="true">{row.gap}</span>{@render parts(row.last)}{/each}{:else}{@render rows(lines.slice(verdict + 2))}{/if}</span>{/if}{/if}</code></pre>
+							<pre class={['install__pre', so_o?.screen]}><code data-so-text={typed ? so_text?.('output') : undefined} class={['install__output', so_o?.output]}>{#if so_editing && typed}{output}{:else}{#if verdict < 0}{@render rows(lines)}{:else}<span class="install__result">{@render rows(lines.slice(0, verdict))}{#if verdict}{'\n'}{/if}<span class="install__verdict">{@render parts(halves[0])}</span>{#if halves[1]}<span class="install__aside"><span class="install__dot">{' · '}</span>{@render parts(halves[1])}</span>{/if}{'\n\n'}</span><span class="install__evidence">{#if table}{#each table as row, i}{#if i}{'\n'}{/if}{@render parts(row.name)}<span class="install__between">{row.between}</span><span class="install__gap" aria-hidden="true">{row.gap}</span>{@render parts(row.last)}{/each}{:else}{@render rows(lines.slice(verdict + 2))}{/if}</span>{/if}{/if}</code></pre>
 						</div>
 					{:else}
 						<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" class={['install__media', so_o?.media]} />
@@ -324,6 +331,7 @@
 	/* The copy's share of twelve columns beside the picture, from desktop up (a split, docs/SVELTE.md). */
 	.install__container {
 		--install-split: 6;
+		--install-prompt-indent: 100;
 		display: flex;
 		flex-direction: column;
 		row-gap: var(--so-space-xl);
@@ -367,6 +375,14 @@
 		text-align: center;
 	}
 
+	.install__opening {
+		--install-intro-split: 7;
+	}
+	.install__opening,
+	.install__intro-side,
+	.install__side {
+		display: contents;
+	}
 	.install__intro {
 		display: flex;
 		flex-direction: column;
@@ -720,21 +736,28 @@
 		:where(.install--layout-stage.install--has-figure) .install__container {
 			min-height: calc(46rem - var(--so-space-xl));
 		}
-		:where(.install--layout-stage) .install__content {
+		:where(.install--layout-stage) .install__opening {
 			display: grid;
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--install-intro-split) / 12) minmax(0, 1fr);
+			row-gap: inherit;
 			column-gap: var(--so-space-2xl);
 			align-items: end;
 		}
-		:where(.install--layout-stage) .install__intro {
+		:where(.install--layout-stage) .install__intro-side {
+			display: block;
 			grid-row: 1 / span 2;
+			min-width: 0;
 		}
-		:where(.install--layout-stage) .install__try,
-		:where(.install--layout-stage) .install__actions {
+		/* The command and its actions stand on the same two rows the introduction spans. */
+		:where(.install--layout-stage) .install__side {
+			display: grid;
 			grid-column: 2;
-		}
-		:where(.install--layout-stage) .install__try {
-			align-self: end;
+			grid-row: 1 / span 2;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: subgrid;
+			align-self: stretch;
+			align-items: end;
+			min-width: 0;
 		}
 	}
 	:where(.install--layout-stage) .install__figure {
@@ -905,10 +928,12 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 	/* The first prompt. Give the command the width of the page, with the same start edge as
 	   the prompts in Code block. On a narrow page it breaks at the space before the package. */
 	.install:where(.install--layout-prompt) {
-		--install-gutter: var(--so-space-2xl);
-		--install-gap: var(--so-space-lg);
-		--install-indent: calc(var(--install-gutter) + var(--install-gap));
 		padding-block-start: var(--so-space-2xl);
+	}
+	.install__container:where(.install--layout-prompt *) {
+		--install-gutter: calc(var(--so-space-2xl) * var(--install-prompt-indent) / 100);
+		--install-gap: calc(var(--so-space-lg) * var(--install-prompt-indent) / 100);
+		--install-indent: calc(var(--install-gutter) + var(--install-gap));
 	}
 	:where(.install--layout-prompt) .install__content,
 	:where(.install--layout-prompt) .install__try {
@@ -995,9 +1020,12 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 	:where(.install--layout-prompt) .install__copy {
 		position: static;
 		align-self: center;
-		min-width: 11.5ch;
-		max-width: 100%;
+		/* Its own size before padding, so more padding makes a larger button and takes no room from the label. */
+		box-sizing: content-box;
+		min-width: calc(11.5ch - 2 * var(--so-space-xs) - 2px);
+		min-height: 42px;
 		overflow-wrap: anywhere;
+		padding-block: 0;
 		padding-inline: var(--so-space-xs);
 		color: inherit;
 		border: 1px solid color-mix(in srgb, currentColor 52%, transparent);
@@ -1021,9 +1049,11 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 	}
 	@media (max-width: 767.98px) {
 		.install:where(.install--layout-prompt) {
-			--install-gutter: var(--so-space-lg);
-			--install-gap: var(--so-space-xs);
 			padding-block-start: var(--so-space-xl);
+		}
+		.install__container:where(.install--layout-prompt *) {
+			--install-gutter: calc(var(--so-space-lg) * var(--install-prompt-indent) / 100);
+			--install-gap: calc(var(--so-space-xs) * var(--install-prompt-indent) / 100);
 		}
 	}
 	/* Leave both lines to the command on phones. Each tab panel keeps its own Copy
@@ -1036,7 +1066,7 @@ background-color: var(--so-color-stage, var(--so-color-brand));
 			position: absolute;
 			inset-block-start: 0;
 			inset-inline-end: 0;
-			max-width: 11.5ch;
+			max-width: calc(11.5ch - 2 * var(--so-space-xs) - 2px);
 		}
 		:where(.install--layout-prompt .install__terminal--tabs) .install__command {
 			grid-column: 2 / -1;

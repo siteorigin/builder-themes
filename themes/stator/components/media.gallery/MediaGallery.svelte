@@ -59,20 +59,22 @@
 			</div>
 		{/if}
 		{#if has(images) && anyShown}
-			<ul class={['gallery__grid', so_o?.grid]}>
+			<ul class={['gallery__grid', so_o?.grid, variant_arrangement === 'strip' && 'gallery__strip', variant_arrangement === 'strip' && so_o?.strip]} class:gallery__wall={variant_arrangement !== 'strip'}>
 				{#each images as item (item.id)}
 					{#if so_editing || has(item.image)}
 					<li class="gallery__item">
 						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
 							<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
-								<SoImage
-									image={item.action === 'image' ? thumbnail(item.image) : item.image}
-									sizes="auto, 100vw"
-									class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
-									data-appear={settle ? 'settle' : undefined}
-									data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
-								/>
-								{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', item.action === 'image' && 'gallery__caption--action', so_o?.caption]}>{item.caption}</figcaption>{/if}
+								<div class="gallery__picture">
+									<SoImage
+										image={item.action === 'image' ? thumbnail(item.image) : item.image}
+										sizes="auto, 100vw"
+										class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
+										data-appear={settle ? 'settle' : undefined}
+										data-appear-stagger={settle ? `${uid} ${item.id}` : undefined}
+									/>
+								</div>
+								{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', item.action === 'image' && 'gallery__caption--action', so_o?.caption]}><span class="gallery__caption-text">{item.caption}</span></figcaption>{/if}
 							</figure>
 						</SoAction>
 					</li>
@@ -171,10 +173,12 @@
 	:where(.gallery--tone-inverse) .gallery__figure {
 		box-shadow: none;
 	}
+	.gallery__picture { width: 100%; }
 	:where(.gallery__figure) :global(.gallery__image) {
 		display: grid;
 		place-items: center;
 		width: 100%;
+		max-width: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 		object-position: top left;
@@ -192,8 +196,9 @@
 		overflow-wrap: anywhere;
 	}
 	/* A picture that opens full size carries the zoom badge at the caption's end: the caption keeps clear of it. */
-	.gallery__caption--action {
-		padding-inline-end: calc(var(--so-space-md) + 2.25rem);
+	.gallery__caption-text { display: block; }
+	:where(.gallery__caption--action) .gallery__caption-text {
+		padding-inline-end: 2.25rem;
 	}
 	.gallery__grid {
 		display: grid;
@@ -225,6 +230,8 @@
 	@media (min-width: 1024px) {
 		.gallery__grid {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.gallery__wall {
 			gap: var(--so-grid-gutter);
 		}
 	}
@@ -238,7 +245,6 @@
 	}
 	/* A screen stands on a soft stage of its own, so a wall of them fills the row and each keeps its size. */
 	:where(.gallery--shape-screen) .gallery__figure {
-		justify-items: center;
 		padding-block-start: var(--so-space-xl);
 		border-color: transparent;
 		background-color: var(--so-color-stage-soft, var(--so-color-surface-alt));
@@ -246,6 +252,7 @@
 	}
 	:where(.gallery--shape-screen .gallery__figure) :global(.gallery__image) {
 		width: min(16rem, calc(100% - 2 * var(--so-space-lg)));
+		margin-inline: auto;
 		border: 1px solid var(--so-color-frame-edge, var(--so-color-border));
 		border-radius: var(--so-radius-lg);
 		box-shadow: var(--so-shadow-md);
@@ -275,7 +282,7 @@
 		}
 	}
 	@media (min-width: 1024px) {
-		.gallery__grid:where(.gallery--shape-screen *) {
+		.gallery__wall:where(.gallery--shape-screen *) {
 			column-gap: var(--so-grid-gutter);
 			row-gap: var(--so-space-2xl);
 		}
@@ -332,7 +339,7 @@
 	.gallery:where(.gallery--arrangement-strip) {
 		overflow: clip;
 	}
-	.gallery__grid:where(.gallery--arrangement-strip *) {
+	.gallery__strip {
 		--gallery-bleed: max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2));
 		display: flex;
 		flex-wrap: nowrap;
@@ -366,5 +373,8 @@
 	}
 	.gallery__caption:where(.gallery--arrangement-strip.gallery--shape-screen *) {
 		padding: var(--so-space-sm) var(--so-space-2xs) 0;
+	}
+	:where(.gallery--arrangement-strip.gallery--shape-screen .gallery__caption--action) .gallery__caption-text {
+		padding-inline-end: 0;
 	}
 </style>

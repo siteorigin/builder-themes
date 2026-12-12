@@ -136,6 +136,8 @@
 
 	/* The list: a strong rule above, hairlines between rows. */
 	.faq__list {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		min-width: 0;
 		border-block-start: 1px solid var(--faq-rule);
 	}
@@ -298,7 +300,6 @@
 		max-width: var(--so-container-reading);
 	}
 	.faq__list:where(.faq--layout-cards *) {
-		display: grid;
 		gap: var(--so-space-md);
 		max-width: none;
 		border: 0;

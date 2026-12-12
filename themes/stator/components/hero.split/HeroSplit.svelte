@@ -174,6 +174,7 @@
 
 	/* The stage: from tablet down it lies under the copy, the page's full width. */
 	.hero__figure {
+		--hero-frame-inset: 100;
 		display: grid;
 		align-items: center;
 		min-width: 0;
@@ -201,6 +202,8 @@
 		width: 100%;
 		height: auto;
 		min-width: 0;
+		/* A shape set on the stage is the picture's own. */
+		aspect-ratio: inherit;
 		max-height: 44rem;
 		border: 1px solid var(--so-color-frame-edge, var(--so-color-border));
 		border-radius: var(--so-radius-frame, var(--so-radius-lg));
@@ -255,9 +258,11 @@
 			padding-inline-end: var(--so-space-lg);
 		}
 		.hero__figure {
-			--hero-inset: calc(var(--so-space-stage-inset, 2rem) + var(--so-space-xs));
+			--hero-inset: calc((var(--so-space-stage-inset, 2rem) + var(--so-space-xs)) * var(--hero-frame-inset) / 100);
 			grid-row: 1;
 			grid-column: var(--hero-line) / -1;
+			/* The stage fills its side whatever shape is set on it: the shape is the picture's. */
+			place-self: stretch;
 			margin-inline: 0 calc(-1 * var(--hero-bleed));
 			padding-block: var(--hero-inset);
 			padding-inline: var(--hero-inset) var(--hero-bleed);
@@ -316,7 +321,6 @@
 			display: none;
 		}
 		:where(.hero__figure) :global(.hero__media--phone) {
-			aspect-ratio: auto;
 			height: auto;
 			max-height: none;
 		}

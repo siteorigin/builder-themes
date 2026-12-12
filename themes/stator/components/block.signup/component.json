@@ -310,7 +310,33 @@
 				"paddingBlock",
 				"paddingInline",
 				"gap"
-			]
+			],
+			"variables": {
+				"introShare": {
+					"css": "--signup-intro-split",
+					"kind": "number",
+					"label": "Intro width",
+					"description": "The intro’s share of eleven where it sits beside the signup form.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide form"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Wide intro"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -381,6 +407,13 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"form": {
+			"nodeId": "form",
+			"label": "Signup form",
+			"styleControls": [
+				"rowGap"
 			]
 		}
 	},

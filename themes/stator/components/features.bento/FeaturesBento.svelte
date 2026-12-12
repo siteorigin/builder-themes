@@ -55,9 +55,9 @@
 			<div class={['bento__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="bento__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['bento__heading', so_o?.heading]}>{heading}</svelte:element>
+					<div class={['bento__title-column', so_o?.titleColumn]}><svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['bento__heading', so_o?.heading]}>{heading}</svelte:element></div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['bento__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(lead)}<div class={['bento__lead-column', so_o?.leadColumn]}><p data-so-text={so_text?.('lead')} class={['bento__lead', so_o?.lead]}>{lead}</p></div>{/if}
 			</div>
 		{/if}
 		<ul class={['bento__grid', so_o?.grid]}>
@@ -73,7 +73,9 @@
 				{/if}
 				<!-- No picture: a published panel closes after its copy; the empty frame stays in Edit, to be filled. -->
 				{#if has(featured?.image) || so_editing}
-					<SoImage image={featured?.image} eager={so_eager} sizes="100vw" class={['bento__featured-image', so_o?.featuredImage]} />
+					<div class={['bento__featured-media', so_o?.featuredMedia]}>
+						<SoImage image={featured?.image} eager={so_eager} sizes="100vw" class={['bento__featured-image', so_o?.featuredImage, variant_layout === 'panels' && so_o?.panelPicture]} />
+					</div>
 				{/if}
 			</li>
 			{#each items as item (item.id)}
@@ -137,7 +139,9 @@
 	}
 
 	/* The introduction: eyebrow over a heading, the lead beside the heading's last line from desktop up. */
+	.bento__title-column, .bento__lead-column { display: contents; }
 	.bento__intro {
+		--bento-title-split: 7;
 		display: grid;
 		row-gap: var(--so-space-xs);
 		min-width: 0;
@@ -171,23 +175,28 @@
 	}
 	@media (min-width: 1024px) {
 		.bento__intro {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--bento-title-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 		}
 		.bento__eyebrow {
 			grid-column: 1 / -1;
 		}
-		.bento__heading {
+		.bento__title-column {
+			display: flow-root;
 			grid-column: 1;
 		}
-		.bento__lead {
+		.bento__lead-column {
+			display: flow-root;
 			grid-column: 2;
 			align-self: end;
+		}
+		.bento__lead {
 			margin-block-start: 0;
 		}
 	}
 
 	.bento__grid {
+		--bento-featured-share: 7;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-xl);
@@ -201,6 +210,7 @@
 
 	/* The featured panel: a quiet stage the frame sits in. */
 	.bento__featured {
+		--bento-featured-split: 6;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-lg);
@@ -222,6 +232,7 @@
 	:where(.bento--tone-inverse) .bento__featured {
 		background: color-mix(in srgb, var(--so-color-on-inverse) 6%, var(--so-color-inverse));
 	}
+	.bento__featured-media { display: contents; }
 	.bento__body {
 		display: grid;
 		justify-items: start;
@@ -389,21 +400,21 @@
 			align-items: start;
 		}
 		.bento__featured {
-			grid-column: 1 / span 7;
+			grid-column: 1 / span var(--bento-featured-share);
 			grid-row: 1 / span 8;
 			align-self: stretch;
 		}
 		.bento__card {
-			grid-column: 8 / -1;
+			grid-column: calc(var(--bento-featured-share) + 1) / -1;
 		}
 		:where(.bento--layout-featured-end) .bento__featured {
-			grid-column: 6 / -1;
+			grid-column: calc(var(--bento-columns) - var(--bento-featured-share) + 1) / -1;
 		}
 		.bento__featured:where(.bento__featured--bare) {
 			align-self: start;
 		}
 		:where(.bento--layout-featured-end) .bento__card {
-			grid-column: 1 / span 5;
+			grid-column: 1 / span calc(var(--bento-columns) - var(--bento-featured-share));
 		}
 	}
 	/* From four cards, two stand beside the panel and the rest run in rows under both, so the panel is never stretched
@@ -507,12 +518,17 @@
 		}
 		.bento__featured:where(.bento--layout-panels *) {
 			grid-column: 1 / -1;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-xl)) * var(--bento-featured-split) / 12)) minmax(0, 1fr);
 			align-items: center;
 			padding: var(--so-space-2xl) var(--so-space-2xl) 0;
 		}
 		.bento__body:where(.bento--layout-panels .bento__featured *) {
 			padding-block-end: var(--so-space-2xl);
+		}
+		.bento__featured-media:where(.bento--layout-panels *) {
+			display: grid;
+			min-width: 0;
+			align-self: end;
 		}
 		:where(.bento--layout-panels) :global(.bento__featured-image) {
 			width: min(22rem, 100%);

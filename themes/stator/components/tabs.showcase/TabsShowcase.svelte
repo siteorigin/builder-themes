@@ -24,6 +24,7 @@
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
+		so_oi,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -68,9 +69,9 @@
 			<div class={['tabs__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="tabs__eyebrow">{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['tabs__heading', so_o?.heading]}>{heading}</svelte:element>
+					<div class={['tabs__title-column', so_o?.titleColumn]}><svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['tabs__heading', so_o?.heading]}>{heading}</svelte:element></div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['tabs__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(lead)}<div class={['tabs__lead-column', so_o?.leadColumn]}><p data-so-text={so_text?.('lead')} class={['tabs__lead', so_o?.lead]}>{lead}</p></div>{/if}
 			</div>
 		{/if}
 		<!-- With no tabs there is no tab list to name, only the section's own words. -->
@@ -80,7 +81,7 @@
 					{#each tabs as tab, i (tab.id)}
 						<button
 							type="button"
-							class="tabs__tab"
+							class={['tabs__tab', so_o?.tab, so_oi?.[tab.id]?.tab]}
 							role="tab"
 							id={tabId(tab)}
 							aria-selected={open === tab.id}
@@ -104,7 +105,7 @@
 					{#each tabs as tab, i (tab.id)}
 						<!-- data-tab-label names the panel where every panel shows at once (in print). -->
 						<div
-							class={['tabs__panel', open !== tab.id && 'so-state-off']}
+							class={['tabs__panel', open !== tab.id && 'so-state-off', so_o?.panel, so_oi?.[tab.id]?.panel]}
 							id={panelId(tab)}
 							role="tabpanel"
 							aria-labelledby={tabId(tab)}
@@ -119,7 +120,11 @@
 							{/if}
 							<div class="tabs__content" data-figure={index(i)}>
 								{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
-								{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class="tabs__copy" />{/if}
+								{#if has(tab.copy)}
+									<div class="tabs__copy-cell">
+										<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class={['tabs__copy', so_o?.captionCopy]} />
+									</div>
+								{/if}
 								{#if has(tab.actionLabel)}
 									<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
 								{/if}
@@ -176,7 +181,9 @@
 	}
 
 	/* The introduction: eyebrow over a heading, the lead beside the heading's last line from desktop up. */
+	.tabs__title-column, .tabs__lead-column { display: contents; }
 	.tabs__intro {
+		--tabs-title-split: 7;
 		display: grid;
 		row-gap: var(--so-space-xs);
 		min-width: 0;
@@ -210,18 +217,22 @@
 	}
 	@media (min-width: 1024px) {
 		.tabs__intro {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--tabs-title-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 		}
 		.tabs__eyebrow {
 			grid-column: 1 / -1;
 		}
-		.tabs__heading {
+		.tabs__title-column {
+			display: flow-root;
 			grid-column: 1;
 		}
-		.tabs__lead {
+		.tabs__lead-column {
+			display: flow-root;
 			grid-column: 2;
 			align-self: end;
+		}
+		.tabs__lead {
 			margin-block-start: 0;
 		}
 	}
@@ -319,6 +330,8 @@
 	/* The panel: frame first, caption under it. */
 	.tabs__panels {
 		--tabs-split: 8;
+		--tabs-caption-title-split: 5;
+		--tabs-caption-share: var(--tabs-caption-title-split);
 		min-width: 0;
 	}
 	.tabs__panel {
@@ -413,9 +426,11 @@
 		font-weight: var(--so-text-h3-weight);
 		letter-spacing: var(--so-text-h3-tracking);
 	}
-	:global(.tabs__copy) {
+	.tabs__copy-cell {
 		grid-column: 2;
 		margin-block-start: var(--so-space-xs);
+	}
+	:where(.tabs__copy-cell) :global(.tabs__copy) {
 		color: var(--tabs-muted);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -526,7 +541,27 @@
 			grid-template-columns: auto minmax(0, 5fr) minmax(0, 7fr);
 			column-gap: var(--so-grid-gutter);
 		}
-		:where(.tabs--layout-wide .tabs__content) :global(.tabs__copy) {
+		@container style(--tabs-caption-share: 4) {
+			.tabs__content:where(.tabs--layout-wide *) {
+				grid-template-columns: auto minmax(0, 4fr) minmax(0, 8fr);
+			}
+		}
+		@container style(--tabs-caption-share: 6) {
+			.tabs__content:where(.tabs--layout-wide *) {
+				grid-template-columns: auto minmax(0, 6fr) minmax(0, 6fr);
+			}
+		}
+		@container style(--tabs-caption-share: 7) {
+			.tabs__content:where(.tabs--layout-wide *) {
+				grid-template-columns: auto minmax(0, 7fr) minmax(0, 5fr);
+			}
+		}
+		@container style(--tabs-caption-share: 8) {
+			.tabs__content:where(.tabs--layout-wide *) {
+				grid-template-columns: auto minmax(0, 8fr) minmax(0, 4fr);
+			}
+		}
+		.tabs__copy-cell:where(.tabs--layout-wide *) {
 			grid-column: 3;
 			margin-block-start: 0;
 		}

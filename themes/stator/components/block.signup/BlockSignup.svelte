@@ -432,7 +432,7 @@
 			</div>
 		{/if}
 		<form
-			class="so-form__form"
+			class={['so-form__form', so_o?.form]}
 			method="POST"
 			action={nativeAction}
 			enctype={sendsFiles ? 'multipart/form-data' : undefined}
@@ -579,6 +579,7 @@
 		border-radius: var(--so-radius-lg);
 	}
 	.so-form__inner {
+		--signup-intro-split: 5;
 		display: grid;
 		gap: var(--so-space-lg);
 		padding: var(--so-space-lg);
@@ -956,7 +957,7 @@
 	}
 	@container (min-width: 44rem) {
 		.so-form__inner {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--signup-intro-split) / 11) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 			padding: var(--so-space-xl);

@@ -199,5 +199,137 @@
 		"variants": {
 			"layout": "prompt"
 		}
+	},
+	"stage-intro-narrow": {
+		"props": {
+			"primaryLabel": "Read the docs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/docs"
+			},
+			"secondaryLabel": "View on GitHub",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/repo"
+			},
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "The product on screen"
+			}
+		},
+		"variants": {
+			"layout": "stage"
+		},
+		"overrides": {
+			"opening": {
+				"base": {
+					"var:introShare": 5
+				}
+			}
+		}
+	},
+	"stage-intro-wide": {
+		"props": {
+			"primaryLabel": "Read the docs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/docs"
+			},
+			"secondaryLabel": "View on GitHub",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/repo"
+			},
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "The product on screen"
+			}
+		},
+		"variants": {
+			"layout": "stage"
+		},
+		"overrides": {
+			"opening": {
+				"base": {
+					"var:introShare": 8
+				}
+			}
+		}
+	},
+	"prompt-tight": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Your first project",
+			"note": "Commands and output are examples."
+		},
+		"variants": {
+			"layout": "prompt"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:promptIndent": 75
+				}
+			}
+		}
+	},
+	"prompt-open": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Your first project",
+			"note": "Commands and output are examples."
+		},
+		"variants": {
+			"layout": "prompt"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:promptIndent": 125
+				}
+			},
+			"copy": {
+				"base": {
+					"paddingInline": "1.5rem",
+					"paddingBlock": "1rem"
+				}
+			}
+		}
+	},
+	"handles-set": {
+		"props": {
+			"primaryLabel": "Read the docs",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/docs"
+			},
+			"secondaryLabel": "View on GitHub",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/repo"
+			},
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "The product on screen"
+			}
+		},
+		"overrides": {
+			"screen": {
+				"base": {
+					"paddingBlock": "3rem",
+					"paddingInline": "2.5rem"
+				}
+			},
+			"caption": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			},
+			"copy": {
+				"base": {
+					"paddingBlock": "1rem"
+				}
+			}
+		}
 	}
 }

@@ -60,7 +60,7 @@
 		{#if has(title) || has(artist) || src || has(transcript) || download}
 			<figure class={['audio__recording', so_o?.card]}>
 				{#if has(title) || has(artist)}
-					<figcaption class="audio__caption">
+					<figcaption class={['audio__caption', so_o?.captionGroup]}>
 						{#if has(title)}<p data-so-text={so_text?.('title')} class={['audio__title', so_o?.title]}>{title}</p>{/if}
 						{#if has(artist)}<p data-so-text={so_text?.('artist')} class={['audio__artist', so_o?.artist]}>{artist}</p>{/if}
 					</figcaption>

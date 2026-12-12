@@ -80,5 +80,29 @@
 			"title": "A short title for the video",
 			"caption": "A caption that says what the video shows."
 		}
+	},
+	"handles-set": {
+		"props": {
+			"title": "Taskline in two minutes",
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aBcDeFgHiJk"
+			},
+			"poster": {
+				"assetId": "@media:taskline-hero",
+				"alt": "",
+				"decorative": true
+			},
+			"caption": "The board, the timeline and the review queue."
+		},
+		"variants": {
+			"tone": "card"
+		},
+		"overrides": {
+			"player": {
+				"base": {
+					"aspectRatio": "4/3"
+				}
+			}
+		}
 	}
 }

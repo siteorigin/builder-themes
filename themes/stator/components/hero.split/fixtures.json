@@ -155,5 +155,97 @@
 		"variants": {
 			"layout": "above"
 		}
+	},
+	"handles-set": {
+		"props": {
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "See how it works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/tour"
+			},
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "The product on screen"
+			}
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"aspectRatio": "1/1",
+					"var:frameInset": 150
+				}
+			},
+			"content": {
+				"base": {
+					"paddingBlock": "6rem"
+				}
+			}
+		}
+	},
+	"above-shape": {
+		"props": {
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "See how it works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/tour"
+			},
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "The product on screen"
+			}
+		},
+		"variants": {
+			"layout": "above"
+		},
+		"overrides": {
+			"media": {
+				"base": {
+					"aspectRatio": "21/9"
+				}
+			},
+			"figure": {
+				"base": {
+					"paddingBlock": "3rem"
+				}
+			}
+		}
+	},
+	"inset-tight": {
+		"props": {
+			"primaryLabel": "Start a free trial",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/trial"
+			},
+			"secondaryLabel": "See how it works",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/tour"
+			},
+			"image": {
+				"assetId": "@media:taskline-hero",
+				"alt": "The product on screen"
+			}
+		},
+		"variants": {
+			"layout": "media-start"
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"var:frameInset": 50
+				}
+			}
+		}
 	}
 }

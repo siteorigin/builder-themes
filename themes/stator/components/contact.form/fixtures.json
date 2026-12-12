@@ -486,5 +486,57 @@
 			"tone": "muted",
 			"layout": "centered"
 		}
+	},
+	"handles-set": {
+		"props": {
+			"headingLevel": "h1",
+			"contacts": [
+				{
+					"id": "item-1",
+					"label": "Support",
+					"value": "support@taskline.example",
+					"link": {
+						"type": "email",
+						"target": "support@taskline.example"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Sales",
+					"value": "sales@taskline.example",
+					"link": {
+						"type": "email",
+						"target": "sales@taskline.example"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "centered"
+		},
+		"overrides": {
+			"form": {
+				"base": {
+					"rowGap": "2rem"
+				}
+			},
+			"field": {
+				"base": {
+					"minHeight": "4.5rem"
+				}
+			},
+			"panel": {
+				"base": {
+					"minHeight": "34rem"
+				}
+			},
+			"contactRow": {
+				"base": {
+					"paddingBlock": "1rem",
+					"rowGap": "0.75rem"
+				}
+			}
+		}
 	}
 }

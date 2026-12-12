@@ -687,5 +687,75 @@
 				}
 			]
 		}
+	},
+	"handles-set": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "A much longer name that runs over two lines in a narrow column",
+					"role": "A longer role that also needs to wrap onto a second line",
+					"bio": "A longer bio that runs to three or four sentences, to show how the roster holds more text than its defaults give. Long words and short ones all wrap as they should.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Short",
+					"role": "Role",
+					"bio": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Name",
+					"role": "",
+					"bio": "Only a bio.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"bio": {
+				"base": {
+					"maxWidth": "17em"
+				}
+			},
+			"portrait": {
+				"base": {
+					"width": "4rem"
+				}
+			},
+			"card": {
+				"base": {
+					"columnGap": {
+						"token": "space.sm"
+					}
+				}
+			}
+		}
 	}
 }

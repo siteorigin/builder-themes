@@ -342,7 +342,8 @@
 	   curve. It is drawn at a size whose interface text reads: 17rem a phone beside the copy, 17.5rem alone. */
 	.device__phone {
 		--device-bezel: calc(var(--so-space-2xs) * 1.5);
-		flex: 0 1 17rem;
+		flex: 0 1 auto;
+		width: 17rem;
 		min-width: 0;
 		overflow: clip;
 		border: var(--device-bezel) solid var(--so-color-inverse);
@@ -377,7 +378,7 @@
 			display: none;
 		}
 		.device__phone {
-			flex-basis: 17.5rem;
+			width: 17.5rem;
 		}
 	}
 
@@ -390,6 +391,8 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 72%, var(--so-color-inverse));
 	}
 	:where(.device--layout-centered) .device__caption {
+		width: 100%;
+		margin-inline: auto;
 		text-align: center;
 	}
 
@@ -407,7 +410,8 @@
 		background: none;
 	}
 	:where(.device--tone-stage) .device__phone {
-		flex: 0 0 min(17.5rem, 100%);
+		flex-shrink: 0;
+		width: min(17.5rem, 100%);
 		border-color: color-mix(in srgb, var(--so-color-inverse) 92%, black);
 		background: color-mix(in srgb, var(--so-color-inverse) 92%, black);
 		box-shadow: var(--so-shadow-frame, var(--so-shadow-lg));
@@ -427,7 +431,7 @@
 			height: 46rem;
 		}
 		:where(.device--tone-stage:not(.device--layout-centered)) .device__phone {
-			flex-basis: min(21.25rem, 50%);
+			width: min(21.25rem, 50%);
 		}
 		/* The second phone stands a long step lower, so the foot of the opening cuts it clear of its tab bar. */
 		:where(.device--tone-stage .device__phones) .device__phone--second {

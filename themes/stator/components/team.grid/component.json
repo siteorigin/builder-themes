@@ -357,7 +357,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"columnGap"
 			],
 			"list": "people"
 		},
@@ -381,6 +382,14 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			],
+			"list": "people"
+		},
+		"bio": {
+			"nodeId": "bio",
+			"label": "Bio",
+			"styleControls": [
+				"maxWidth"
 			],
 			"list": "people"
 		}

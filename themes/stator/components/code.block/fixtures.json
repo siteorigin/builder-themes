@@ -96,5 +96,72 @@
 		"variants": {
 			"layout": "prompt"
 		}
+	},
+	"prompt-tight": {
+		"props": {
+			"title": "",
+			"language": "",
+			"code": "example-cli list --open",
+			"output": "task                     state\nReview launch checklist  open\nPublish notes            waiting"
+		},
+		"variants": {
+			"layout": "prompt"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"var:promptIndent": 75
+				}
+			},
+			"result": {
+				"base": {
+					"marginBlockStart": "3rem"
+				}
+			}
+		}
+	},
+	"prompt-open": {
+		"props": {
+			"title": "",
+			"language": "",
+			"code": "example-cli list --open",
+			"output": "task                     state\nReview launch checklist  open\nPublish notes            waiting"
+		},
+		"variants": {
+			"layout": "prompt"
+		},
+		"overrides": {
+			"frame": {
+				"base": {
+					"var:promptIndent": 125
+				}
+			},
+			"copy": {
+				"base": {
+					"paddingInline": "1.5rem"
+				}
+			}
+		}
+	},
+	"handles-set": {
+		"props": {
+			"title": "Terminal",
+			"language": "Shell",
+			"code": "example-cli list --assigned-to me",
+			"output": "Review the launch checklist   due friday\nWrite the release notes       due monday"
+		},
+		"overrides": {
+			"commandBlock": {
+				"base": {
+					"paddingBlock": "2.5rem",
+					"paddingInline": "3rem"
+				}
+			},
+			"caption": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			}
+		}
 	}
 }

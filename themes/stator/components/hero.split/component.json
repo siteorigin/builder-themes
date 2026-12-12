@@ -288,7 +288,8 @@
 			"label": "Copy",
 			"styleControls": [
 				"gap",
-				"align"
+				"align",
+				"paddingBlock"
 			]
 		},
 		"eyebrow": {
@@ -368,8 +369,35 @@
 			"nodeId": "figure",
 			"label": "Image container",
 			"styleControls": [
-				"aspectRatio"
-			]
+				"aspectRatio",
+				"paddingBlock"
+			],
+			"variables": {
+				"frameInset": {
+					"css": "--hero-frame-inset",
+					"kind": "number",
+					"label": "Picture inset",
+					"description": "How far the picture stands in from the stage’s top, foot and inner edge beside the copy, from desktop up, as a percentage of the theme’s own.",
+					"min": 50,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Tight"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 125,
+							"label": "Open"
+						}
+					]
+				}
+			}
 		},
 		"media": {
 			"nodeId": "media",
@@ -379,7 +407,8 @@
 				"objectPosition",
 				"parallax",
 				"radius",
-				"shadow"
+				"shadow",
+				"aspectRatio"
 			]
 		}
 	},

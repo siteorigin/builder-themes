@@ -187,5 +187,43 @@
 				}
 			}
 		}
+	},
+	"handles-set": {
+		"props": {
+			"eyebrow": "Podcast",
+			"heading": "Listen to the team",
+			"lead": "Short talks on how teams plan their weeks.",
+			"title": "Planning a week in twenty minutes",
+			"artist": "The Taskline team",
+			"audio": {
+				"url": "https://developer.mozilla.org/shared-assets/audio/t-rex-roar.mp3"
+			},
+			"transcript": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Welcome back. This week we look at how a team plans a release on a Taskline board."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "First, we move what slipped from last week into the new one."
+						}
+					]
+				}
+			],
+			"showDownload": true
+		},
+		"overrides": {
+			"captionGroup": {
+				"base": {
+					"rowGap": "1rem"
+				}
+			}
+		}
 	}
 }

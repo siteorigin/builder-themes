@@ -53,7 +53,9 @@
 			<ul class={['contact__list', so_o?.list]}>
 				{#each items as item (item.id)}
 					<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
-						<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
+						<div class="contact__icon-cell">
+							<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
+						</div>
 						<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
 						<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="plain" class="contact__value">{item.value}</SoLink>
 					</li>
@@ -157,13 +159,21 @@
 		padding-block: var(--so-space-md);
 		border-block-end: 1px solid var(--contact-rule);
 	}
+	.contact__icon-cell {
+		align-self: center;
+	}
 	.contact__icon {
 		display: grid;
 		place-items: center;
-		align-self: center;
+		container-type: inline-size;
 		width: 1.25rem;
-		height: 1.25rem;
+		min-height: 0;
+		aspect-ratio: 1;
 		color: var(--contact-muted);
+	}
+	:where(.contact__icon) > :global(.so-icon) {
+		inline-size: calc(1.25em + 100cqi - 1.25rem);
+		block-size: calc(1.25em + 100cqi - 1.25rem);
 	}
 	.contact__label {
 		font-family: var(--so-text-eyebrow-family);

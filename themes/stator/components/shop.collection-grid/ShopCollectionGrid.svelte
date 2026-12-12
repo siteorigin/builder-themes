@@ -40,7 +40,7 @@
 >
 	<div class={['collection-grid__inner', so_o?.container]}>
 		{#if has(heading) || has(lead)}
-			<div class="collection-grid__intro">
+			<div class={['collection-grid__intro', so_o?.intro]}>
 				{#if has(heading)}
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['collection-grid__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
@@ -55,7 +55,7 @@
 					<li class={['collection-grid__card', so_o?.card]}>
 						<!-- The title names the link, so the picture beside it is decorative. -->
 						{#if image}<img class={['collection-grid__image', so_o?.cardImage]} {...image} alt="" loading="lazy" decoding="async" />{:else}<div class={['collection-grid__image', so_o?.cardImage]}></div>{/if}
-						<div class="collection-grid__row">
+						<div class={['collection-grid__row', so_o?.cardBody]}>
 							<span class="collection-grid__index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
 							<a class={['collection-grid__title', so_o?.cardTitle]} href={collectionHref(item.handle)}>{item.title}</a>
 							<span class="collection-grid__arrow" aria-hidden="true">→</span>

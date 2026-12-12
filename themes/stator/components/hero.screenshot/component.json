@@ -424,7 +424,33 @@
 			"styleControls": [
 				"width",
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"frameStep": {
+					"css": "--hero-frame-step",
+					"kind": "number",
+					"label": "Frame step",
+					"description": "How far the colour and the page’s own ground step past each other behind the frame, as a percentage of the theme’s own. With the window frame.",
+					"min": 60,
+					"max": 140,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Shallow"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 125,
+							"label": "Deep"
+						}
+					]
+				}
+			}
 		},
 		"frame": {
 			"nodeId": "frame",
@@ -434,6 +460,15 @@
 				"shadow",
 				"border",
 				"background"
+			]
+		},
+		"windowBar": {
+			"nodeId": "windowBar",
+			"label": "Title bar",
+			"styleControls": [
+				"background",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"media": {
@@ -449,7 +484,8 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},

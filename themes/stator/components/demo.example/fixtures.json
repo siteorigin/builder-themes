@@ -277,5 +277,100 @@
 			"checkQuote": "ships Tuesday",
 			"check": "Confirm the day with the person who owns the page, or take the line out."
 		}
+	},
+	"inputShare-min": {
+		"props": {
+			"output": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "ExampleCliDeploymentManifestWithAnExtremelyLongUnbrokenIdentifierThatKeepsGoingAndGoingWithoutAnySpaceAtAll_v2_final_FINAL_use_this_one.yaml"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A normal paragraph follows it."
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"body": {
+				"base": {
+					"var:inputShare": 4
+				}
+			}
+		}
+	},
+	"inputShare-max": {
+		"props": {
+			"output": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "ExampleCliDeploymentManifestWithAnExtremelyLongUnbrokenIdentifierThatKeepsGoingAndGoingWithoutAnySpaceAtAll_v2_final_FINAL_use_this_one.yaml"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A normal paragraph follows it."
+						}
+					]
+				}
+			]
+		},
+		"overrides": {
+			"body": {
+				"base": {
+					"var:inputShare": 8
+				}
+			}
+		}
+	},
+	"handles-set": {
+		"props": {
+			"checkLabel": "Not in the notes",
+			"checkQuote": "ships Tuesday",
+			"check": "Confirm the day with the person who owns the page, or take the line out.",
+			"note": "The brief and draft show the example as it stood before the final review."
+		},
+		"overrides": {
+			"tab": {
+				"base": {
+					"paddingBlock": "0.75rem"
+				}
+			},
+			"note": {
+				"base": {
+					"maxWidth": "22em"
+				}
+			},
+			"body": {
+				"base": {
+					"var:checkedInputBias": 1
+				}
+			},
+			"checkPanel": {
+				"base": {
+					"rowGap": "1rem",
+					"paddingBlock": "2rem",
+					"paddingInline": "1.25rem"
+				}
+			},
+			"checkAdvice": {
+				"base": {
+					"maxWidth": "13em"
+				}
+			}
+		}
 	}
 }

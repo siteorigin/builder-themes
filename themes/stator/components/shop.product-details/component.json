@@ -292,7 +292,9 @@
 			"label": "Description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth",
+				"paddingBlockStart"
 			]
 		}
 	},

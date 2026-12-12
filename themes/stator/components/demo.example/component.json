@@ -430,7 +430,8 @@
 				"background",
 				"border",
 				"radius",
-				"paddingInline"
+				"paddingInline",
+				"paddingBlock"
 			]
 		},
 		"provenance": {
@@ -444,7 +445,57 @@
 		"body": {
 			"nodeId": "body",
 			"label": "Input and output",
-			"styleControls": []
+			"styleControls": [],
+			"variables": {
+				"inputShare": {
+					"css": "--example-input-split",
+					"kind": "number",
+					"label": "Input width",
+					"description": "The input’s share of twelve beside the output in side-by-side examples. In examples with a check, this applies on tablet.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide output"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				},
+				"checkedInputBias": {
+					"css": "--example-checked-input-bias",
+					"kind": "number",
+					"label": "Brief and draft balance",
+					"description": "How much width moves from the draft to the brief when the check panel sits beside both, from desktop up.",
+					"min": -1,
+					"max": 1,
+					"step": 0.25,
+					"default": 0,
+					"presets": [
+						{
+							"value": -1,
+							"label": "Wide draft"
+						},
+						{
+							"value": 0,
+							"label": "Standard"
+						},
+						{
+							"value": 1,
+							"label": "Wide brief"
+						}
+					]
+				}
+			}
 		},
 		"inputPanel": {
 			"nodeId": "inputPanel",
@@ -511,7 +562,34 @@
 			"label": "Note",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
+			]
+		},
+		"inputColumn": {
+			"nodeId": "inputColumn",
+			"label": "Input column",
+			"styleControls": []
+		},
+		"outputColumn": {
+			"nodeId": "outputColumn",
+			"label": "Output column",
+			"styleControls": []
+		},
+		"checkPanel": {
+			"nodeId": "checkPanel",
+			"label": "Check panel",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"rowGap"
+			]
+		},
+		"checkAdvice": {
+			"nodeId": "checkAdvice",
+			"label": "Check advice",
+			"styleControls": [
+				"maxWidth"
 			]
 		}
 	},
@@ -908,6 +986,20 @@
 					"target": "https://example.com/examples/pantry"
 				}
 			}
+		}
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Input and output",
+			"part": "body",
+			"variable": "inputShare",
+			"between": [
+				"inputColumn",
+				"outputColumn"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	]
 }

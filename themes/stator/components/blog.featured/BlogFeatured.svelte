@@ -56,7 +56,9 @@
 				{#if has(item.image)}<SoImage image={item.image} sizes="auto, 100vw" class={['featured-post__image', so_o?.cardImage]} />{/if}
 				<div class={['featured-post__body', so_o?.cardBody]}>
 					{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
-					<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', so_o?.cardTitle]}>{item.title}</SoLink>
+					<div class="featured-post__title-cell">
+						<SoLink link={item.pageLink} appearance="plain" class={['featured-post__title', so_o?.cardTitle]}>{item.title}</SoLink>
+					</div>
 					{#if has(item.dateLabel) || has(item.byline)}
 						<p class={['featured-post__meta', so_o?.cardMeta]}>
 							{#if has(item.dateLabel)}
@@ -65,7 +67,11 @@
 							{#if has(item.byline)}<span>{item.byline}</span>{/if}
 						</p>
 					{/if}
-					{#if has(item.excerpt)}<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
+					{#if has(item.excerpt)}
+						<div class="featured-post__text-cell">
+							<p class={['featured-post__text', so_o?.cardText]}>{item.excerpt}</p>
+						</div>
+					{/if}
 				</div>
 			</article>
 		{/each}
@@ -189,6 +195,14 @@
 	}
 	:where(.featured-post--tone-inverse) .featured-post__category {
 		color: var(--so-color-accent);
+	}
+	.featured-post__title-cell,
+	.featured-post__text-cell {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		min-width: 0;
+		max-width: 100%;
 	}
 	:where(.featured-post__card) :global(.featured-post__title) {
 		max-width: 20em;
@@ -347,13 +361,15 @@
 			align-content: start;
 			column-gap: var(--so-space-2xl);
 		}
-		.featured-post__body:where(.featured-post__card--words *) > :where(:not(:global(.featured-post__title))) {
+		.featured-post__body:where(.featured-post__card--words *) > :where(:not(.featured-post__title-cell)) {
 			grid-column: 2;
 		}
-		:where(.featured-post__card--words) :global(.featured-post__title) {
+		.featured-post__title-cell:where(.featured-post__card--words *) {
 			grid-column: 1;
 			grid-row: 1 / span 4;
 			align-self: start;
+		}
+		:where(.featured-post__card--words) :global(.featured-post__title) {
 			font-size: var(--so-text-h1-size);
 			line-height: var(--so-text-h1-line-height);
 		}

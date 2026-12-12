@@ -209,7 +209,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"minHeight"
+				"minHeight",
+				"maxWidth"
 			]
 		},
 		"brand": {
@@ -238,7 +239,8 @@
 				"color",
 				"background",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"linkCurrent": {
@@ -265,6 +267,30 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
+			]
+		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Notice",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"columnGap"
+			]
+		},
+		"navList": {
+			"nodeId": "navList",
+			"label": "Navigation list",
+			"styleControls": [
+				"columnGap"
 			]
 		}
 	}

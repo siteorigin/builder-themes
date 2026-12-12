@@ -92,35 +92,43 @@
 				</div>
 			{/if}
 			<div class={['example__body', checks && 'example__body--checked', so_o?.body]}>
-				<div class={['example__input', so_o?.inputPanel]}>
-					{#if has(inputLabel)}<p data-so-text={so_text?.('inputLabel')} class={['example__label', so_o?.inputLabel]}>{inputLabel}</p>{/if}
-					<!-- dir="auto": an example in another language reads in its own direction. -->
-					<p dir="auto" data-so-text={so_text?.('input')} class={['example__input-text', so_o?.input]}>{input}</p>
-				</div>
-				<div class={['example__output', so_o?.outputPanel]}>
-					{#if has(outputLabel)}<p data-so-text={so_text?.('outputLabel')} class={['example__label', so_o?.outputLabel]}>{outputLabel}</p>{/if}
-					<div class={['example__clip', capped && 'example__clip--capped']} style="--example-cap: {limit}">
-						<!-- Terminal output keeps its lines whole: a line wider than the panel scrolls, in a region a keyboard can reach. -->
-						<div
-							class="example__inner"
-							bind:this={inner}
-							role={code ? 'region' : undefined}
-							aria-label={code ? (has(outputLabel) ? outputLabel : 'Output') : undefined}
-							tabindex={code ? 0 : undefined}
-							style={code && limit ? `--example-scroll: ${limit}rem` : undefined}
-						>
-							<SoRichText dir="auto" data-so-text={so_text?.('output')} value={output} class={['example__output-text', so_o?.output]} />
-						</div>
+				<div class={['example__input-column', so_o?.inputColumn]}>
+					<div class={['example__input', so_o?.inputPanel]}>
+						{#if has(inputLabel)}<p data-so-text={so_text?.('inputLabel')} class={['example__label', so_o?.inputLabel]}>{inputLabel}</p>{/if}
+						<!-- dir="auto": an example in another language reads in its own direction. -->
+						<p dir="auto" data-so-text={so_text?.('input')} class={['example__input-text', so_o?.input]}>{input}</p>
 					</div>
-					{#if has(moreLabel) && !checks}
-						<SoLink data-so-text={so_text?.('moreLabel')} link={moreLink} appearance="text" class={['example__more', so_o?.more]}>{moreLabel}</SoLink>
-					{/if}
+				</div>
+				<div class={['example__output-column', so_o?.outputColumn]}>
+					<div class={['example__output', so_o?.outputPanel]}>
+						{#if has(outputLabel)}<p data-so-text={so_text?.('outputLabel')} class={['example__label', so_o?.outputLabel]}>{outputLabel}</p>{/if}
+						<div class={['example__clip', capped && 'example__clip--capped']} style="--example-cap: {limit}">
+							<!-- Terminal output keeps its lines whole: a line wider than the panel scrolls, in a region a keyboard can reach. -->
+							<div
+								class="example__inner"
+								bind:this={inner}
+								role={code ? 'region' : undefined}
+								aria-label={code ? (has(outputLabel) ? outputLabel : 'Output') : undefined}
+								tabindex={code ? 0 : undefined}
+								style={code && limit ? `--example-scroll: ${limit}rem` : undefined}
+							>
+								<SoRichText dir="auto" data-so-text={so_text?.('output')} value={output} class={['example__output-text', so_o?.output]} />
+							</div>
+						</div>
+						{#if has(moreLabel) && !checks}
+							<SoLink data-so-text={so_text?.('moreLabel')} link={moreLink} appearance="text" class={['example__more', so_o?.more]}>{moreLabel}</SoLink>
+						{/if}
+					</div>
 				</div>
 				{#if checks}
-					<div class="example__check">
+					<div class={['example__check', so_o?.checkPanel]}>
 						{#if has(checkLabel)}<p data-so-text={so_text?.('checkLabel')} class="example__label">{checkLabel}</p>{/if}
 						{#if has(checkQuote)}<p class="example__quote"><mark dir="auto" data-so-text={so_text?.('checkQuote')} class="example__mark">{checkQuote}</mark></p>{/if}
-						{#if has(check)}<p data-so-text={so_text?.('check')} class="example__advice">{check}</p>{/if}
+						{#if has(check)}
+							<div class="example__advice-cell">
+								<p data-so-text={so_text?.('check')} class={['example__advice', so_o?.checkAdvice]}>{check}</p>
+							</div>
+						{/if}
 						{#if has(moreLabel)}<SoLink data-so-text={so_text?.('moreLabel')} link={moreLink} appearance="text" class={['example__more', so_o?.more]}>{moreLabel}</SoLink>{/if}
 					</div>
 				{/if}
@@ -238,12 +246,23 @@
 	}
 
 	.example__body {
+		--example-input-split: 5;
+		--example-checked-input-bias: 0;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 	}
+	.example__input-column,
+	.example__output-column {
+		display: contents;
+	}
 	@media (min-width: 768px) {
 		:where(.example:not(.example--layout-stacked)) .example__body {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: calc(100% * var(--example-input-split) / 12) minmax(0, 1fr);
+		}
+		:where(.example:not(.example--layout-stacked)) .example__input-column,
+		:where(.example:not(.example--layout-stacked)) .example__output-column {
+			display: grid;
+			min-width: 0;
 		}
 	}
 
@@ -466,7 +485,14 @@
 	}
 	@media (min-width: 1024px) {
 		.example__body:where(.example__body--checked):where(.example:not(.example--layout-stacked) *) {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 4fr);
+			grid-template-columns:
+				calc(100% * (4 + var(--example-checked-input-bias)) / 13)
+				calc(100% * (5 - var(--example-checked-input-bias)) / 13)
+				minmax(0, 1fr);
+		}
+		:where(.example__body--checked) .example__input-column,
+		:where(.example__body--checked) .example__output-column {
+			display: contents;
 		}
 		.example__check:where(.example:not(.example--layout-stacked) *) {
 			grid-column: auto;
