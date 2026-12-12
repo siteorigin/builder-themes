@@ -593,6 +593,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"stage": {
+					"label": "Product stage"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "panel",
+			"options": {
+				"panel": {
+					"label": "Joined panel"
+				},
+				"statement": {
+					"label": "Written offer"
 				}
 			}
 		}

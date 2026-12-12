@@ -16,7 +16,7 @@
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
 import { contactForm, inSection } from './shared';
-import { CONFIG, DRY_RUN, GRAPH, STATUS, TIDY, configText, dryRunText, graphText, keepColumns, session, statusText, tidyText } from './branchkit-samples';
+import { CONFIG, DRY_RUN, GRAPH, STATUS, TIDY, configText, dryRunText, graphText, keepColumns, session, staleText, statusText, tidyText } from './branchkit-samples';
 import { tok } from '@catalogue/dsl';
 import { paragraphs } from '../rich';
 
@@ -37,6 +37,14 @@ const COMMANDS = [
 /** The newest release, as Home names it: the first of the Releases collection below. */
 const LATEST = { version: 'v0.3.0', date: '10 March 2026' };
 const REQUIRES = { git: '2.30 or newer', systems: 'macOS, Linux and Windows' };
+
+/** What `branchkit --help` says of each command. */
+const HELP = [
+  ['status', 'Every branch: ahead, behind, safe to delete or not'],
+  ['graph', 'How the branches meet'],
+  ['tidy', 'Deletes the merged ones. Try \u2060-\u2060-\u2060dry-run first'],
+  ['config', 'The settings in effect, and where they came from']
+];
 
 /** One step of Getting started: its number in mono, a heading, one sentence, then the commands. Each step is the same
  * unit, so the page reads as one sequence. Each command the visitor chooses between, or runs in turn, is a block of its
@@ -167,24 +175,20 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Next: the guides', lead: 'Protect branches, read the status table and run it in CI.', primaryLabel: 'Documentation', primaryLink: pageLink('docs'), secondaryLabel: '' }, stage)
       ]),
       kitPage({ key: 'docs', title: 'Documentation', route: '/docs/', description: 'Guides for {siteName}.' }, (b) => [
-        // The guides beside the command they are about and what it prints, so the page shows the tool and not only a list.
-        b.place('layout.split', {}, {
-          variant: { sticky: 'pin-secondary' },
-          overrides: { container: { base: { 'var:primaryShare': 6 } } },
-          slots: {
-            primary: [
-              b.text('docs-eyebrow', 'p', 'Documentation', { name: 'Eyebrow', styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
-              b.text('docs-title', 'h1', 'Guides', { name: 'Title', styles: { textStyle: tok('text.display') } }),
-              b.text('docs-lead', 'p', 'Protect branches, read the status table, and run it in continuous integration.', { name: 'Lead', styles: { textStyle: tok('text.lead'), color: tok('color.muted'), marginBlockEnd: tok('space.lg') } }),
-              b.place('blog.posts', { collection: GUIDES, heading: '', eyebrow: '', emptyText: 'The guides are still being written. The commands on this page are enough to start with.', count: 12, showDate: false, showAuthor: false, readMoreLabel: 'Read the guide' }, { variant: { layout: 'text' }, overrides: { root: { base: { paddingBlock: 0 } }, list: { base: { maxWidth: '34rem' } } } })
-            ],
-            secondary: [
-              b.place('code.block', { title: 'Run in any repository', language: 'bash', code: STATUS.command, output: statusText(false).join('\n'), showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: 'A sample. 0 ahead means merged.' }),
-              b.place('code.block', { title: '.branchkit.toml', language: 'toml', code: CONFIG, showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: 'The main branch, and the ones tidy must never delete.' }),
-              b.place('code.block', { title: 'Every command’s options', language: 'bash', code: 'branchkit --help', showCopy: true, copyLabel: 'Copy', copiedLabel: 'Copied', wrap: false, caption: 'Example commands for a sample tool.' })
-            ]
-          }
-        })
+        // The tool's own help, large on the stage: what a developer types first is the page's title and its index.
+        b.el('help', 'section', { name: 'Help', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl'), background: tok('color.stage'), color: tok('color.on-stage') } } }, [
+          b.el('help-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.lg'), maxWidth: tok('container.content'), marginInline: 'auto', containerType: 'inline-size' } } }, [
+            b.text('help-prompt', 'p', '$ branchkit', { name: 'Prompt', styles: { textStyle: tok('text.h2'), fontFamily: tok('font.mono') } }),
+            b.text('help-title', 'h1', '\u2060-\u2060-\u2060help', { name: 'Title', styles: { textStyle: tok('text.display'), fontFamily: tok('font.mono'), customCss: 'font-size: 29cqi; line-height: 0.86; margin-inline-start: -0.07em; white-space: nowrap' } }),
+            b.el('help-commands', 'dl', { name: 'Commands', styles: { base: { layout: 'stack', gap: tok('space.sm'), marginBlockStart: tok('space.md') } } }, HELP.map(([name, text]) =>
+              b.el(`help-${name}`, 'div', { name, styles: { base: { layout: 'grid', gridTemplate: '10rem minmax(0, 1fr)', columnGap: tok('space.lg'), align: 'baseline' }, phone: { gridTemplate: '6.5rem minmax(0, 1fr)', columnGap: tok('space.sm') } } }, [
+                b.text(`help-${name}-name`, 'dt', name, { name: 'Command', styles: { base: { textStyle: tok('text.h2'), fontFamily: tok('font.mono') }, phone: { textStyle: tok('text.lead'), fontFamily: tok('font.mono'), customCss: 'font-weight: 700' } } }),
+                b.text(`help-${name}-text`, 'dd', text, { name: 'What it does', styles: { base: { textStyle: tok('text.lead') }, phone: { textStyle: tok('text.body') } } })
+              ])
+            ))
+          ])
+        ]),
+        b.place('blog.posts', { collection: GUIDES, heading: 'Guides', eyebrow: '', emptyText: 'The guides are still being written. The commands above are enough to start with.', count: 12, showDate: false, showAuthor: false, showCategories: false, readMoreLabel: 'Read the guide' }, { variant: { layout: 'text' } })
       ]),
       kitPage({ key: 'changelog', title: 'Changelog', route: '/changelog/', description: 'Release notes for {siteName}.' }, (b) => [
         b.place('blog.featured', { collection: RELEASES, eyebrow: '', heading: 'Changelog', headingLevel: 'h1', lead: 'The latest release. Earlier ones follow, newest first.', emptyText: 'Nothing is released yet. The notes for each version will appear here, newest first.' }, onStage),
@@ -221,13 +225,13 @@ export const DEVELOPER_TOOL_KIT: SiteKit = siteKit(
     collections: [
       {
         key: 'guides',
-        settings: { name: 'Guides', singularName: 'Guide', route: '/guide/', kind: 'editorial', pages: { detail: true, archive: false }, fields: { requires: { type: 'string', label: 'Needs', default: '' } }, taxonomies: { categories: { label: 'Topics', terms: { basics: { label: 'Basics' }, automation: { label: 'Automation' } } } } },
+        settings: { name: 'Guides', singularName: 'Guide', route: '/guide/', kind: 'editorial', pages: { detail: true, archive: false }, fields: { requires: { type: 'string', label: 'Needs', default: '' }, command: { type: 'string', label: 'Command', default: '' }, output: { type: 'string', label: 'Output', default: '', multiline: true } }, taxonomies: { categories: { label: 'Topics', terms: { basics: { label: 'Basics' }, automation: { label: 'Automation' } } } } },
         entryLayout: 'guide',
         // Lists show the newest first, so the dates set the reading order: the two basics, then automation.
         entries: [
-          { title: 'Protect branches from tidy', terms: { categories: ['basics'] }, publishedAt: '2026-03-13', draft: false, excerpt: 'Name the branches that must never be deleted, with patterns.', values: { requires: 'Version 0.3.0 or newer' }, body: ['Some branches should outlive every tidy: main, release branches, long-running work.', '## Name them', 'List them under `protect` in `.branchkit.toml`. Patterns with `*` match any ending.', '```toml\nprotect = ["main", "release/*"]\n```', '## Check it', 'Run `branchkit tidy --dry-run` (version 0.3.0 or newer). A protected branch is listed as kept, never as deleted:', '```text\n' + dryRunText().join('\n') + '\n```'].join('\n\n') },
-          { title: 'Read the status table', terms: { categories: ['basics'] }, publishedAt: '2026-03-12', draft: false, excerpt: 'What ahead, behind and state mean, and what to do with each.', values: { requires: 'Version 0.3.0 or newer' }, body: ['`branchkit status` prints a one-line verdict, then one row for each branch other than main, newest first.', '```text\n' + statusText(false).join('\n') + '\n```', '## Ahead and behind', 'Ahead is how many commits the branch has that the main branch does not. Behind is the reverse.', 'A branch that is 0 ahead has nothing the main branch lacks: `fix/login-typo` and `chore/bump-deps` above are merged, and `tidy` will delete them. `release/2.4` is merged too, but `protect` names it, so `tidy` keeps it.', '## State', 'Merged, protected, or while a branch is open, its checks: passing, pending or failing, as reported for its latest commit.', 'A branch that is ahead with failing checks, like `feat/csv-export`, needs work before it is merged. Tidy leaves it alone.'].join('\n\n') },
-          { title: 'Run it in continuous integration', terms: { categories: ['automation'] }, publishedAt: '2026-03-11', draft: false, excerpt: 'Fail a build when branches go stale, using the exit code.', values: { requires: 'Version 0.3.0 or newer' }, body: ['In a pipeline, use the exit code rather than the table.', '## The command', '```bash\nbranchkit status --stale 30 --exit-code\n```', '## What it does', 'Exits with a non-zero code when a branch has had no commit for more than 30 days, so the build fails and names it. These flags are examples: use the options your own tool has.'].join('\n\n') }
+          { title: 'Protect branches from tidy', terms: { categories: ['basics'] }, publishedAt: '2026-03-13', draft: false, excerpt: 'Name the branches that must never be deleted, with patterns.', values: { requires: 'Version 0.3.0 or newer', command: `$ ${DRY_RUN.command}`, output: dryRunText().join('\n') }, body: ['Some branches should outlive every tidy: main, release branches, long-running work.', '## Name them', 'List them under `protect` in `.branchkit.toml`. Patterns with `*` match any ending.', '```toml\nprotect = ["main", "release/*"]\n```', '## Check it', 'Run `branchkit tidy --dry-run`. Nothing is deleted, and a protected branch is listed as kept.', 'Here `release/2.4` is merged, so tidy would take it, but it matches `release/*` and stays.'].join('\n\n') },
+          { title: 'Read the status table', terms: { categories: ['basics'] }, publishedAt: '2026-03-12', draft: false, excerpt: 'What ahead, behind and state mean, and what to do with each.', values: { requires: 'Version 0.3.0 or newer', command: `$ ${STATUS.command}`, output: statusText(false).join('\n') }, body: ['`branchkit status` prints a one-line verdict, then one row for each branch other than main, newest first.', '## Ahead and behind', 'Ahead is how many commits the branch has that the main branch does not. Behind is the reverse.', 'A branch that is 0 ahead has nothing the main branch lacks: `fix/login-typo` and `chore/bump-deps` are merged, and `tidy` will delete them. `release/2.4` is merged too, but `protect` names it, so `tidy` keeps it.', '## State', 'Merged, protected, or while a branch is open, its checks: passing, pending or failing, as reported for its latest commit.', 'A branch that is ahead with failing checks, like `feat/csv-export`, needs work before it is merged. Tidy leaves it alone.'].join('\n\n') },
+          { title: 'Run it in continuous integration', terms: { categories: ['automation'] }, publishedAt: '2026-03-11', draft: false, excerpt: 'Fail a build when branches go stale, using the exit code.', values: { requires: 'Version 0.3.0 or newer', command: '$ branchkit status --stale 30 --exit-code', output: staleText().join('\n') }, body: ['In a pipeline, use the exit code rather than the table.', '## What it does', 'Exits with code 1 when a branch has had no commit for more than 30 days, so the build fails and names it. With none, it exits with 0 and the build goes on.', '## Choose the days', 'Change `30` to suit how long your branches live. These flags are examples: use the options your own tool has.'].join('\n\n') }
         ]
       },
       {

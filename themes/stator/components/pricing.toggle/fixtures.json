@@ -907,5 +907,152 @@
 		"variants": {
 			"tone": "stage"
 		}
+	},
+	"member-rate": {
+		"variants": {
+			"tone": "stage"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Who gets a task?",
+			"headingLevel": "h1",
+			"lead": "Guests don’t count as members.",
+			"initialMembers": 1,
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Project team",
+					"description": "",
+					"badge": "",
+					"memberLimit": 0,
+					"monthlyPrice": "$12",
+					"monthlyNote": "per member",
+					"annualPrice": "$9",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
+	},
+	"member-limits": {
+		"variants": {
+			"tone": "stage"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Who gets a task?",
+			"headingLevel": "h1",
+			"lead": "Guests don’t count as members.",
+			"initialMembers": 6,
+			"plans": [
+				{
+					"id": "plan-1",
+					"name": "Starter",
+					"description": "",
+					"badge": "",
+					"memberLimit": 5,
+					"monthlyPrice": "$0",
+					"monthlyNote": "per member",
+					"annualPrice": "$0",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-2",
+					"name": "Team",
+					"description": "",
+					"badge": "",
+					"memberLimit": 0,
+					"monthlyPrice": "$12",
+					"monthlyNote": "per member",
+					"annualPrice": "$9",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-3",
+					"name": "Business",
+					"description": "",
+					"badge": "",
+					"memberLimit": 0,
+					"monthlyPrice": "$24",
+					"monthlyNote": "per member",
+					"annualPrice": "$18",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-4",
+					"name": "Multiple departments with separate workspaces and shared reporting",
+					"description": "",
+					"badge": "",
+					"memberLimit": 12,
+					"monthlyPrice": "$36.50",
+					"monthlyNote": "per member",
+					"annualPrice": "$31.25",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-5",
+					"name": "Annual membership",
+					"description": "",
+					"badge": "",
+					"memberLimit": 0,
+					"monthlyPrice": "",
+					"monthlyNote": "per member",
+					"annualPrice": "$48",
+					"annualNote": "per member",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "plan-6",
+					"name": "Custom",
+					"description": "",
+					"badge": "",
+					"memberLimit": 0,
+					"monthlyPrice": "Custom",
+					"monthlyNote": "",
+					"annualPrice": "Custom",
+					"annualNote": "",
+					"features": [],
+					"actionLabel": "",
+					"actionLink": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		}
 	}
 }

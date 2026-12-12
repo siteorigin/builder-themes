@@ -1064,5 +1064,104 @@
 				}
 			]
 		}
+	},
+	"statement": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Starter",
+					"pricePrefix": "",
+					"price": "$0",
+					"period": "per member, per month",
+					"priceNote": "Free for small teams",
+					"description": "For a small team getting its first projects in order.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Unlimited projects and tasks"
+									}
+								],
+								[
+									{
+										"text": "Board, list and timeline views"
+									}
+								],
+								[
+									{
+										"text": "Comments and file attachments"
+									}
+								],
+								[
+									{
+										"text": "Email and calendar reminders"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Start free",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Team",
+					"pricePrefix": "",
+					"price": "$9",
+					"period": "per member, per month",
+					"priceNote": "Billed annually",
+					"description": "For teams that plan together and review work before it ships.",
+					"badge": "Recommended",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "Everything in Starter"
+									}
+								],
+								[
+									{
+										"text": "Review and approval steps"
+									}
+								],
+								[
+									{
+										"text": "Workload view across the team"
+									}
+								],
+								[
+									{
+										"text": "Recurring tasks and templates"
+									}
+								],
+								[
+									{
+										"text": "Shared dashboards"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Try Team",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "stage",
+			"layout": "statement"
+		}
 	}
 }

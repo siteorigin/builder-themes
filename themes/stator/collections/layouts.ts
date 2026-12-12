@@ -5,14 +5,14 @@
  * - `article`: a dated piece in one reading column (what a new blog starts with);
  * - `detail`: a product page, such as a use case or a workflow: the title and the picture on the stage, the text in one
  *   reading column;
- * - `feature` and `guide`: the same page with one fact before the text, for a collection that has the field: where the
- *   feature is available (`availability`), or what the guide needs (`requires`). A layout shows only fields its
- *   collection has, since the Builder reports any other as a problem;
+ * - `feature`: the same page with one fact before the text, where the feature is available (`availability`). A layout
+ *   shows only fields its collection has, since the Builder reports any other as a problem;
+ * - `guide`: the text beside the command it is about (`command`) and what that prints (`output`), on the stage;
  * - `release`: a release note, with the kind of change in mono over a title that names the version, then the date and version;
  * - `example`: a hand-written example, labelled as static and with where it comes from before its text, undated;
  * - `list`: the collection's own address, every entry in one ruled, dated list.
  *
- * Every entry opens on the look's product stage, as its kit's Home does: the title large, its facts in mono, and the
+ * Every other entry opens on the look's product stage, as its kit's Home does: the title large, its facts in mono, and the
  * picture standing on the stage's foot, cropped by it and by the page's edge. All share one previous/next pair (two labelled cells on a hairline). Styles are structured properties, not
  * custom CSS, so the generator emits every one of them.
  */
@@ -34,8 +34,8 @@ function moreCell(b: ContentBuilder, id: 'prev' | 'next', label: string): string
 }
 
 /** The previous and next entries every entry page ends with: two cells on one hairline, the next one at the end. */
-function more(b: ContentBuilder): string {
-  return b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+function more(b: ContentBuilder, inColumn = false): string {
+  return b.el('more', 'nav', { name: 'Previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { paddingBlock: tok('space.xl'), ...(inColumn ? {} : { paddingInline: tok('container.gutter') }) } } }, [
     b.el('more-row', 'div', { name: 'Links', collapseEmpty: true, styles: { base: column({ layout: 'grid', gridTemplate: '1fr 1fr', gridTemplateAreas: '"prev next"', columnGap: tok('space.lg'), borderBlockStart: tok('border.default') }), phone: { gridTemplate: '1fr', gridTemplateAreas: '"prev" "next"' } } }, [
       moreCell(b, 'prev', 'Previous'),
       moreCell(b, 'next', 'Next')
@@ -143,9 +143,42 @@ export const FEATURE_LAYOUT = collectionLayout(
   productPage('feature', 'Feature', 'wide', { field: 'availability', name: 'Where it is available' })
 );
 
+/** Where the page's own words start: the content's start edge. */
+const FROM_EDGE = 'max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2)';
+
+/** A guide is a manual beside its terminal: the words at the start, and down the whole end side the stage with the
+ * command the guide is about and what it prints, in view while the words go by. On a phone the sample comes straight
+ * after the title. A guide with no sample shows its picture there; with neither, the words have the page. */
 export const GUIDE_LAYOUT = collectionLayout(
-  { id: 'guide', name: 'Guide', description: 'A guide: the title and lead large on the stage, what the guide needs (the Requires field) under them and its picture, when it has one, beside them, the text in one reading column and links to the next and previous entries.', tags: ['guide', 'documentation', 'how to', 'tutorial'], target: 'entry' },
-  productPage('guide', 'Guide', 'half', { field: 'requires', name: 'What it needs' })
+  { id: 'guide', name: 'Guide', description: 'A guide beside its terminal: the title, what the guide needs (the Requires field) and the text at the start; and down the end side, on the stage, the command the guide is about (Command) and what it prints (Output), or its picture, in view while the text goes by. Links to the next and previous guides follow the text.', tags: ['guide', 'documentation', 'how to', 'tutorial'], target: 'entry' },
+  (b) => {
+    const start = { base: { paddingInlineStart: FROM_EDGE, paddingInlineEnd: tok('space.2xl') }, phone: { paddingInline: tok('container.gutter') } };
+    const words = (extra: Record<string, unknown>, order: number) => ({ base: { ...start.base, ...extra }, phone: { ...start.phone, customCss: `order: ${order}` } });
+    const has = { $entry: 'field.command' };
+    return [b.el('guide', 'article', { name: 'Guide', styles: { base: { layout: 'row', align: 'stretch' }, phone: { layout: 'stack' } } }, [
+      b.el('manual', 'div', { name: 'Manual', styles: { base: { layout: 'stack', flexGrow: 1, flexBasis: '0', minWidth: '0' }, phone: { customCss: 'display: contents' } } }, [
+        b.el('header', 'header', { name: 'Opening', styles: words({ layout: 'stack', gap: tok('space.md'), paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.lg') }, 1) }, [
+          b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1'), maxWidth: '18em' } }),
+          b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Lead', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted'), maxWidth: '34rem' } }),
+          b.text('requires', 'p', { $entry: 'field.requires' }, { name: 'What it needs', when: { $entry: 'field.requires' }, styles: { textStyle: tok('text.small'), fontFamily: tok('font.mono'), color: tok('color.muted') } })
+        ]),
+        b.el('content', 'div', { name: 'Content', styles: words({ paddingBlock: tok('space.lg') }, 3) }, [
+          b.el('column', 'div', { name: 'Reading column', styles: { base: { layout: 'stack', gap: tok('space.xl'), maxWidth: tok('container.reading') } } }, [body(b), tags(b)])
+        ]),
+        b.el('after', 'div', { name: 'After the text', styles: words({}, 4) }, [more(b, true)])
+      ]),
+      b.el('sample', 'aside', { name: 'Sample', collapseEmpty: true, ariaLabel: 'Sample output', styles: {
+        base: { width: '44%', flexShrink: 0, background: tok('color.stage'), color: tok('color.on-stage'), paddingInline: tok('space.xl'), customCss: RINGS },
+        phone: { width: 'fill', paddingInline: tok('container.gutter'), customCss: 'order: 2' }
+      } }, [
+        b.el('terminal', 'div', { name: 'Terminal', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.lg'), position: 'sticky', insetBlockStart: '5rem', paddingBlock: tok('space.2xl'), containerType: 'inline-size' }, phone: { position: 'static', gap: tok('space.md'), paddingBlock: tok('space.xl') } } }, [
+          b.text('command', 'p', has, { name: 'Command', when: has, styles: { textStyle: tok('text.h2'), fontFamily: tok('font.mono'), customCss: "overflow-wrap: anywhere; font-size: clamp(var(--so-text-body-size), 100cqi / 16.4, var(--so-text-h2-size)); line-height: 1.3" } }),
+          b.text('output', 'div', { $entry: 'field.output' }, { name: 'Output', when: { $entry: 'field.output' }, styles: { fontFamily: tok('font.mono'), whiteSpace: 'pre', overflow: 'auto', customCss: 'font-size: clamp(var(--so-text-small-size) * 0.9, 100cqi / 23.4, var(--so-text-lead-size) * 1.1); line-height: 1.6' } }),
+          b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { base: { width: '100%', radius: tok('radius.md') } } })
+        ])
+      ])
+    ])];
+  }
 );
 
 export const RELEASE_LAYOUT = collectionLayout(

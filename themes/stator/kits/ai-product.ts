@@ -34,8 +34,8 @@ const TEAM_MIN = 3;
 /** The plans, in the one wording Home and Pricing both show. Prices are placeholders. Both plans start with the same
  * free trial, which the sections around them state once; a plan's note says only what its price leaves out. */
 const PLANS = [
-  { name: 'Individual', pricePrefix: '', price: '$12', period: 'per month', priceNote: '', description: 'For one person who writes work documents every week.', badge: '', features: checks('50 drafts a month', 'All templates', 'Review checklist', 'Export and copy'), actionLabel: 'Start free trial', actionLink: TRIAL },
-  { name: 'Team', pricePrefix: '', price: `$${TEAM_RATE}`, period: 'per member, per month', priceNote: `${TEAM_MIN} members or more: from\u00a0$${TEAM_RATE * TEAM_MIN}\u00a0a\u00a0month`, description: 'For teams of three or more that share templates and a style guide.', badge: 'Recommended', features: checks('200 drafts a month per member', 'Everything in Individual', 'Shared templates', 'A style guide the drafts follow'), actionLabel: 'Start free trial', actionLink: TRIAL }
+  { name: 'Individual', pricePrefix: '', price: '$12', period: 'a\u00a0month', priceNote: '', description: 'For one person who writes work documents every week.', badge: '', features: checks('50 drafts a month', 'All templates', 'Review checklist', 'Export and copy'), actionLabel: 'Start free trial', actionLink: TRIAL },
+  { name: 'Team', pricePrefix: '', price: `$${TEAM_RATE}`, period: 'per member a\u00a0month', priceNote: `${TEAM_MIN} members or more: from\u00a0$${TEAM_RATE * TEAM_MIN}\u00a0a\u00a0month`, description: 'For teams of three or more that share templates and a style guide.', badge: 'Recommended', features: checks('200 drafts a month per member', 'Everything in Individual', 'Shared templates', 'A style guide the drafts follow'), actionLabel: 'Start free trial', actionLink: TRIAL }
 ];
 
 /** The limits every page that states them states the same way. */
@@ -201,12 +201,12 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
       kitPage({ key: 'pricing', title: 'Pricing', route: '/pricing/', description: 'Plans for {siteName}, with a free trial.' }, (b) => [
         // The page's title and the plans share the first band, so the prices are on the first screen.
         b.place('pricing.plans', {
-          eyebrow: 'Pricing',
+          eyebrow: '',
           heading: 'Try it free, then choose a plan',
           headingLevel: 'h1',
           lead: 'Both plans start with the same 7-day trial, with every feature. You choose a plan when it ends. Prices are samples.',
           plans: PLANS
-        }),
+        }, { variant: { tone: 'stage', layout: 'statement' } }),
         b.place('faq.list', { lead: '', eyebrow: '', heading: 'Questions about pricing', items: [
           { question: 'What happens when the trial ends?', answer: paragraphs('You choose a plan to keep using it. Your documents stay available to export either way.') },
           { question: 'Can I cancel?', answer: paragraphs('Yes, at any time. A cancelled plan stays active until the end of the period you paid for.') }
