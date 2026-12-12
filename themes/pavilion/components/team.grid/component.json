@@ -386,6 +386,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Page opening"
 				}
 			}
 		}

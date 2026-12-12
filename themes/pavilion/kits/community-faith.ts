@@ -11,12 +11,12 @@
  *                                          gathering, meal and groups by day), the next three events (a query of those
  *                                          still to come, as the Events index's rows), team.grid (who to ask),
  *                                          cta.banner (closing band)
- *   about         /about/                  intro.page, content.media, content.pages, faq.list (5 newcomer questions), cta.banner
- *   gatherings    /gatherings/             intro.page, blog.posts (gathering cards), info.panel, content.steps, cta.banner
+ *   about         /about/                  hero.split (picture at the page edge), content.media, content.pages, faq.list (5 newcomer questions), cta.banner
+ *   gatherings    /gatherings/             blog.posts (opening: the two gatherings), info.panel, content.steps, cta.banner
  *   (events)      /events/, /events/<slug>/     collection: archive (upcoming only, soonest first) and detail
  *   (groups)      /groups/, /groups/<slug>/     collection: archive (community-faith-groups) and detail
- *   get-involved  /get-involved/           intro.page, routes.audience (rows), content.steps, content.media, cta.banner
- *   contact       /contact/                intro.page, contact.details, contact.form (not connected), info.panel
+ *   get-involved  /get-involved/           hero.split (the routes as a list), content.media, cta.banner
+ *   contact       /contact/                hero.split (contacts beside the entrance), contact.form (not connected), info.panel
  *
  * Collections: gatherings (2, detail pages under /gatherings/<slug>/, no archive: the Gatherings page is its index),
  * events (4: 3 upcoming, 1 past), groups (3), contacts (2, data only; a group's optional leader), faqs (5, data only).
@@ -128,7 +128,7 @@ const gatherings: KitCollection = {
       publishedAt: demoDate(-119),
       draft: false,
       excerpt: 'Sundays, 10:30 am to 11:45 am at Cedar Hall. Everyone is welcome and no booking is needed.',
-      featuredImage: sampleRef('community-faith-hall'),
+      featuredImage: sampleRef('community-faith-tea'),
       values: {
         schedule: 'Every Sunday, 10:30 am to 11:45 am',
         venue: `${ADDRESS}, main hall`,
@@ -150,7 +150,7 @@ const gatherings: KitCollection = {
       publishedAt: demoDate(-120),
       draft: false,
       excerpt: 'Wednesdays, 6:30 pm to 8:00 pm. A simple meal at long tables, with time to talk. Nobody needs to bring anything.',
-      featuredImage: sampleRef('community-faith-table'),
+      featuredImage: sampleRef('community-faith-lunch'),
       values: {
         schedule: 'Every Wednesday, 6:30 pm to 8:00 pm',
         venue: `${ADDRESS}, hall and kitchen`,
@@ -517,7 +517,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
             { label: 'Booking', value: 'Not needed' }
           ],
           note: '',
-          image: sampleImage('community-faith-lunch')
+          image: sampleImage('community-faith-supper')
         }, { variant: { layout: 'bleed' }, overrides: { container: { base: { 'var:copyShare': 7 } } } }),
         // Newcomer information that the opening does not already give: arriving, access, children and who to ask.
         b.place(
@@ -581,11 +581,28 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
         )
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Who {siteName} is, what we do and answers to common first-time questions.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'About',
-          heading: 'A local community, run by its neighbours',
-          lead: '{siteName} brings people together through a weekly gathering, small groups and shared events.'
-        }),
+        b.place(
+          'hero.split',
+          {
+            eyebrow: 'About',
+            heading: 'A local community, run by its neighbours',
+            lead: '{siteName} brings people together through a weekly gathering, small groups and shared events.',
+            primaryLabel: '',
+            primaryLink: NO_LINK,
+            secondaryLabel: '',
+            secondaryLink: NO_LINK,
+            dateLabel: '',
+            dateDay: '',
+            dateTime: '',
+            facts: [
+            { label: 'Who it is for', value: 'Everyone, whatever brings you' },
+            { label: 'Run by', value: 'Volunteers and coordinators' }
+            ],
+            note: '',
+            image: sampleImage('community-faith-tea')
+          },
+          { variant: { layout: 'aside', size: 'page' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }
+        ),
         b.place(
           'content.media',
           {
@@ -595,7 +612,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
               'We began as a handful of neighbours who wanted somewhere to meet. Today we share a hall, a garden and a calendar, and everything is run by volunteers with a small team of coordinators.',
               'Everyone is welcome, whatever brings you. We meet to share a meal, talk, learn something new and look out for one another.'
             ],
-            points: [{ text: 'Everyone is welcome, whatever brings you' }, { text: 'Run by volunteers and coordinators' }, { text: 'Most things need no booking' }],
+            points: [],
             image: sampleImage('community-faith-table'),
             actionLabel: 'Plan your visit',
             actionLink: pageLink('gatherings')
@@ -628,16 +645,13 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: 'Still wondering?', heading: 'Ask us anything before you come', lead: 'A friendly volunteer will reply.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'band' } })
       ]),
       kitPage({ key: 'gatherings', title: 'Gatherings', route: '/gatherings/', description: 'When and where {siteName} meets each week, and what to expect on a first visit.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Gatherings',
-          heading: 'Our regular gatherings',
-          lead: 'Where and when we meet each week, and what to expect when you arrive. Nobody needs to book.'
-        }),
         b.place(
           'blog.posts',
           {
-            eyebrow: 'Every week',
-            heading: 'When we meet',
+            eyebrow: 'Gatherings',
+            heading: 'Two gatherings, every week',
+            headingLevel: 'h1',
+            lead: 'Where and when we meet, and what to expect when you arrive. Nobody needs to book.',
             collection: '@collection:gatherings',
             count: 4,
             columns: '2',
@@ -649,7 +663,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
             showReadMore: true,
             readMoreLabel: 'Gathering details'
           },
-          { variant: { tone: 'default', layout: 'grid' } }
+          { variant: { tone: 'opening', layout: 'grid' } }
         ),
         b.place(
           'info.panel',
@@ -674,7 +688,7 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
           {
             eyebrow: 'What to expect',
             heading: 'What happens when you arrive',
-            lead: 'Four small steps, and none of them is compulsory.',
+            lead: 'Four moments, and none of them is compulsory.',
             steps: [
               { icon: 'smile', title: 'Say hello', description: 'A welcomer at the door will greet you and answer any questions.' },
               { icon: 'armchair', title: 'Find a seat', description: 'Sit wherever you like. The back rows are popular with first-timers.' },
@@ -687,41 +701,29 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: 'Not sure yet?', heading: 'Send us your question first', lead: 'Ask about access, children or anything else. A volunteer will reply.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'band' } })
       ]),
       kitPage({ key: 'get-involved', title: 'Get involved', route: '/get-involved/', description: 'Ways to take part in {siteName}: come along, join a group or lend a hand.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Get involved',
-          heading: 'Ways to take part',
-          lead: 'Come along for an hour, join a group, or give a little time to help things run.'
-        }),
         b.place(
-          'routes.audience',
+          'hero.split',
           {
-            eyebrow: 'Choose a way in',
-            heading: 'Start wherever feels comfortable',
-            items: [
-              { audience: 'Come along', title: 'Visit a gathering', description: 'The easiest first step. Sit at the back if you like.', linkLabel: 'Plan your visit', link: pageLink('gatherings') },
-              { audience: 'Meet people', title: 'Join a group', description: 'Small groups for families, older neighbours and conversation.', linkLabel: 'See the groups', link: collectionLink('groups') },
-              { audience: 'Help out', title: 'Lend a hand', description: 'Set up the hall, make tea, tend the garden or welcome newcomers.', linkLabel: 'Tell us what you enjoy', link: pageLink('contact') },
-              { audience: 'Suggest', title: 'Share an idea', description: 'Tell us about an event or group you would like to see.', linkLabel: 'Get in touch', link: pageLink('contact') }
-            ]
-          },
-          { variant: { tone: 'default', layout: 'rows' } }
-        ),
-        b.place(
-          'content.steps',
-          {
-            eyebrow: 'How it works',
-            heading: 'Getting started takes four steps',
-            lead: 'There is nothing to sign and nothing to prepare.',
-            steps: [
-              { icon: 'message-circle', title: 'Say hello', description: 'Come to a gathering or send us a message. Either is fine.' },
-              { icon: 'handshake', title: 'Meet a welcomer', description: 'Someone will show you around and answer your questions.' },
-              { icon: 'sprout', title: 'Try a group or a job', description: 'Come to a group once, or help at an event, and see how it feels.' },
-              { icon: 'calendar', title: 'Come back when you like', description: 'There is no membership. Take part as often as suits you.' }
+            eyebrow: 'Get involved',
+            heading: 'Come along, join in or lend a hand',
+            lead: 'Start wherever feels comfortable. There is nothing to sign.',
+            primaryLabel: '',
+            primaryLink: NO_LINK,
+            secondaryLabel: '',
+            secondaryLink: NO_LINK,
+            dateLabel: '',
+            dateDay: '',
+            dateTime: '',
+            facts: [
+            { label: 'Come along', value: 'Visit a gathering', link: pageLink('gatherings') },
+            { label: 'Meet people', value: 'Join a group', link: collectionLink('groups') },
+            { label: 'Help out', value: 'Lend a hand', link: pageLink('contact') },
+            { label: 'Suggest', value: 'Share an idea', link: pageLink('contact') }
             ],
-            actionLabel: 'Ask us a question',
-            actionLink: pageLink('contact')
+            note: '',
+            image: null
           },
-          { variant: { tone: 'muted' } }
+          { variant: { layout: 'ledger', size: 'page', tone: 'brand' } }
         ),
         b.place(
           'content.media',
@@ -746,29 +748,35 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
         )
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}: ask a question, tell us you are coming, or offer to help.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Contact',
-          heading: 'Talk to us',
-          lead: 'Ask a question before your first visit, tell us you are coming to an event, or offer to help.'
-        }),
-        b.place('contact.details', {
-          heading: 'How to reach us',
-          lead: 'A volunteer answers messages in the evenings, usually within two days.',
-          items: [
-            { icon: 'phone', label: 'Phone', value: PHONE, link: tel(PHONE_LINK) },
-            { icon: 'mail', label: 'Email', value: EMAIL, link: email(EMAIL) },
-            { icon: 'map-pin', label: 'Visit', value: ADDRESS, link: NO_LINK },
-            { icon: 'clock', label: 'Gatherings', value: 'Sundays, 10:30 am to 11:45 am', link: NO_LINK }
-          ],
-          actionLabel: '',
-          actionLink: NO_LINK
-        }),
+        b.place(
+          'hero.split',
+          {
+            eyebrow: 'Contact',
+            heading: 'Talk to us',
+            lead: 'Ask a question before your first visit, or offer to help. A volunteer answers in the evenings.',
+            primaryLabel: '',
+            primaryLink: NO_LINK,
+            secondaryLabel: '',
+            secondaryLink: NO_LINK,
+            dateLabel: '',
+            dateDay: '',
+            dateTime: '',
+            facts: [
+            { label: 'Phone', value: PHONE, link: tel(PHONE_LINK) },
+            { label: 'Email', value: EMAIL, link: email(EMAIL) },
+            { label: 'Sundays', value: '10:30 to 11:45 am' }
+            ],
+            note: '',
+            image: sampleImage('community-faith-entrance')
+          },
+          { variant: { layout: 'ledger', size: 'page' }, overrides: { container: { base: { 'var:copyShare': 7 } } } }
+        ),
         b.place(
           'contact.form',
           {
             eyebrow: 'Send a message',
             heading: 'Prefer to write?',
-            lead: 'Prefer to write it down? Send us a note, or use the phone number and email address above.',
+            lead: 'Send us a note and we will reply by email, usually within two days.',
             fields: [
               { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
               { label: 'Email address', name: 'email', type: 'email', required: true, placeholder: '' },

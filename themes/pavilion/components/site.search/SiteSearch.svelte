@@ -429,4 +429,43 @@
 		background: var(--so-color-accent);
 		color: var(--so-color-text);
 	}
+
+	/* The search is one large bar: the box and its button joined on a single edge, the full width of the results. */
+	.site-search__form,
+	.site-search__status,
+	.site-search__results {
+		max-width: 60rem;
+	}
+	.site-search__field {
+		gap: 0;
+		border: 2px solid var(--so-color-brand);
+		border-radius: var(--so-radius-md);
+		background: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	.site-search__field:where(.site-search--tone-inverse *) {
+		border-color: var(--so-color-accent);
+	}
+	.site-search__input {
+		min-height: 4rem;
+		border: 0;
+		border-radius: var(--so-radius-md);
+		background: transparent;
+		font-size: var(--so-text-lead-size);
+	}
+	.site-search__clear {
+		padding-inline: var(--so-space-md);
+	}
+	.site-search__button {
+		min-height: 4rem;
+		margin: 0;
+		padding-inline: var(--so-space-xl);
+		border-radius: 0;
+	}
+	@media (max-width: 479.98px) {
+		.site-search__button {
+			flex: 1 1 100%;
+			min-height: 3.5rem;
+		}
+	}
 </style>

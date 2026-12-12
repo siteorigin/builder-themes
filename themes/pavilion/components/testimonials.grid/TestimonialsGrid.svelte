@@ -279,4 +279,49 @@
 			grid-column: 1 / -1;
 		}
 	}
+
+	/* One joined board: the featured words fill its head in the brand colour, the rest are cells on shared hairlines. */
+	.testimonials__grid:where(:not(:empty)) {
+		gap: 1px;
+		overflow: hidden;
+		border: var(--so-border-default);
+		border-radius: var(--so-radius-lg);
+		background: var(--so-color-border);
+	}
+	.testimonials__card {
+		padding: var(--so-space-lg);
+		border: 0;
+		border-radius: 0;
+	}
+	.testimonials__person {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	.testimonials__card--featured {
+		gap: var(--so-space-xl);
+		padding: var(--so-space-xl) var(--so-space-lg);
+		background: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+	}
+	.testimonials__quote:where(.testimonials__card--featured *) {
+		max-width: 30em;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: pretty;
+	}
+	.testimonials__who:where(.testimonials__card--featured *),
+	.testimonials__name:where(.testimonials__card--featured *) {
+		color: inherit;
+	}
+	@container testimonials (min-width: 704px) {
+		.testimonials__card {
+			padding: var(--so-space-xl);
+		}
+		.testimonials__card--featured {
+			padding: var(--so-space-2xl);
+		}
+	}
 </style>

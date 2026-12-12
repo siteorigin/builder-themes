@@ -21,5 +21,6 @@ export const CHARITY_MEDIA: PackMediaSource[] = [
   photo('charity-hall', 'hall.jpg', 'Community hall', 'A community hall with folding tables, chairs and a tea urn, set up for a session'),
   photo('charity-seeds', 'seeds.jpg', 'Seed swap', 'A wooden tray of seed envelopes on a hall table with seedlings in terracotta pots'),
   photo('charity-bench', 'bench.jpg', 'Repair bench', 'A repair bench with a lamp, a chair leg being glued and jars of screws'),
-  photo('charity-portrait', 'portrait.jpg', 'Volunteer coordinator', 'Portrait of Mara Ellison, the volunteer coordinator, in a community garden')
+  photo('charity-portrait', 'portrait.jpg', 'Volunteer coordinator', 'Portrait of Mara Ellison, the volunteer coordinator, in a community garden'),
+  photo('charity-supplies', 'supplies.jpg', 'What the programmes use', 'Seed packets, seedlings, a trowel, onions, carrots, an enamel pot, screwdrivers and an opened toaster laid out on a dark workbench')
 ];

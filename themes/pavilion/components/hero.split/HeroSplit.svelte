@@ -6,7 +6,7 @@
 	 * booking, who for). A fact with a link is a route: the whole cell is the way in.
 	 *
 	 * Layout arranges the same cells: the details along the foot with the picture last or first; a tall picture beside the
-	 * title and its ruled details; a wide picture below or above the two; or a picture across the whole opening. Tone sets the cells' grounds. With no
+	 * title and its ruled details; a wide picture below or above the two; a picture across the whole opening; or a picture that runs to the page's edge beside open details. Size is Home's or an inner page's: smaller type, a shorter board. Tone sets the cells' grounds. With no
 	 * picture the title takes the board's width over its details, and with no date and no facts it is a statement.
 	 *
 	 * A phone stacks the cells: the picture as a band on top (below the date in Wide picture below), then the title, the
@@ -34,6 +34,7 @@
 		image = { src: null, alt: '' },
 		variant_tone = 'default',
 		variant_layout = 'default',
+		variant_size = 'default',
 		so_text,
 		so_editing,
 		so_oi = undefined,
@@ -56,6 +57,8 @@
 	const dated = $derived(has(dateDay));
 	const detailed = $derived(dated || factRows.length > 0);
 	const hasCopy = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions || has(note));
+	/** A word too long for a narrow cell at the larger detail size, such as an email address. */
+	const LONG_WORD = /\S{22,}/;
 	const pictured = $derived(!!image?.src);
 	/** A hero with nothing in it is left off the published page; the editor still shows it, to be filled. */
 	const shown = $derived(hasCopy || detailed || pictured || !!so_editing);
@@ -68,6 +71,7 @@
 		'so-section',
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
+		`hero--size-${variant_size}`,
 		pictured ? 'hero--pictured' : 'hero--type',
 		detailed && 'hero--detailed',
 		so_o?.root,
@@ -119,7 +123,7 @@
 				{/if}
 				{#each facts ?? [] as fact (fact.id)}
 					{#if factRows.includes(fact)}
-						<div class={['hero__fact', has(fact.link) && 'hero__fact--route', so_o?.fact, so_oi?.[fact.id]?.fact]}>
+						<div class={['hero__fact', has(fact.link) && 'hero__fact--route', LONG_WORD.test(String(fact.value ?? '')) && 'hero__fact--long', so_o?.fact, so_oi?.[fact.id]?.fact]}>
 							<dt data-so-text={so_text?.('facts.label', fact.id)} class={['hero__fact-label', so_o?.factLabel, so_oi?.[fact.id]?.factLabel]}>{fact.label}</dt>
 							<dd class={['hero__fact-value', so_o?.factValue, so_oi?.[fact.id]?.factValue]}><SoLink data-so-text={so_text?.('facts.value', fact.id)} link={fact.link} appearance="plain" class="hero__fact-link">{fact.value}</SoLink></dd>
 						</div>
@@ -389,6 +393,8 @@
 		color: var(--hero-cell-muted);
 	}
 	.hero__fact-value {
+		min-width: 0;
+		overflow-wrap: break-word;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: 1.35;
@@ -399,8 +405,13 @@
 		font-variant-numeric: tabular-nums;
 	}
 	/* A route's cell is its link: the link's box is stretched over it, its arrow after the words, its ring drawn inside. */
+	:where(.hero__fact--route) :global(.hero__fact-link) {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+	}
 	:where(.hero__fact--route) :global(.hero__fact-link)::before {
-		float: inline-end;
+		order: 1;
 	}
 	:where(.hero__fact--route) :global(.hero__fact-link)::after {
 		content: '';
@@ -457,17 +468,11 @@
 		}
 	}
 	/* Ledger and Wide picture below: the title stands on the opening ground itself, on the page's own edge. In Ledger
-	   the details are one ruled list on the page's surface. */
+	   the details are one ruled list in the board's detail colour. */
 	.hero:where(.hero--layout-ledger, .hero--layout-stage) {
 		--hero-title: transparent;
 		--hero-title-ink: currentColor;
 		--hero-title-muted: var(--so-color-on-opening-muted, var(--so-color-muted));
-	}
-	.hero:where(.hero--layout-ledger) {
-		--hero-cell: var(--so-color-surface);
-		--hero-cell-ink: var(--so-color-text);
-		--hero-cell-muted: var(--so-color-muted);
-		--hero-rule: var(--so-color-border);
 	}
 	.hero:where(:is(.hero--layout-ledger, .hero--layout-stage):is(.hero--tone-brand, .hero--tone-inverse)) {
 		--hero-title-muted: currentColor;
@@ -817,5 +822,447 @@
 		:where(.hero--pictured:is(.hero--layout-default, .hero--layout-media-start)) .hero__fact:where(:not(:first-child, .hero__date + *)) {
 			border-block-start: 1px solid var(--hero-rule);
 		}
+	}
+
+	/*
+	 * Picture to the edge: the picture runs from the board's split to the edge of the page, the section's full height;
+	 * the title and its details stand open on the opening ground, the details ruled.
+	 */
+	.hero:where(.hero--layout-aside) {
+		--hero-title: transparent;
+		--hero-title-ink: currentColor;
+		--hero-title-muted: var(--so-color-on-opening-muted, var(--so-color-muted));
+		--hero-cell: transparent;
+		--hero-cell-ink: currentColor;
+		--hero-cell-muted: var(--so-color-on-opening-muted, var(--so-color-muted));
+		--hero-rule: color-mix(in srgb, currentColor 26%, transparent);
+	}
+	.hero:where(.hero--layout-aside:is(.hero--tone-brand, .hero--tone-inverse)) {
+		--hero-title-muted: currentColor;
+		--hero-cell-muted: currentColor;
+	}
+	.hero:where(.hero--layout-aside.hero--tone-brand) {
+		background: var(--so-color-brand);
+		color: var(--so-color-on-brand);
+	}
+	.hero__board:where(.hero--layout-aside *) {
+		border-radius: 0;
+		overflow: visible;
+	}
+	.hero__content:where(.hero--layout-aside *) {
+		padding: 0 0 var(--so-space-lg);
+	}
+	.hero__details:where(.hero--layout-aside *) {
+		border-block: 1px solid var(--hero-rule);
+	}
+	.hero__fact:where(.hero--layout-aside *) {
+		padding: var(--so-space-sm) 0;
+	}
+	.hero__date:where(.hero--layout-aside *) {
+		padding: var(--so-space-md);
+	}
+	@media (max-width: 767.98px) {
+		.hero:where(.hero--layout-aside.hero--pictured) {
+			padding-block-start: 0;
+		}
+		.hero__figure:where(.hero--layout-aside *) {
+			order: -1;
+			min-height: clamp(12rem, 62vw, 22rem);
+			margin-inline: calc(-1 * var(--so-container-gutter));
+			margin-block-end: var(--so-space-lg);
+		}
+		.hero__content:where(.hero--layout-aside.hero--pictured *) {
+			order: 0;
+		}
+		.hero__details:where(.hero--layout-aside.hero--pictured *) {
+			display: flex;
+			order: 1;
+		}
+		.hero__fact:where(.hero--layout-aside *) {
+			background: none;
+		}
+	}
+	@media (min-width: 768px) {
+		.hero:where(.hero--layout-aside.hero--pictured) {
+			position: relative;
+		}
+		.hero__board:where(.hero--layout-aside.hero--pictured *) {
+			grid-template-rows: auto auto;
+			align-content: center;
+			column-gap: var(--so-space-2xl);
+		}
+		.hero__figure:where(.hero--layout-aside *) {
+			position: absolute;
+			inset-block: 0;
+			inset-inline-end: 0;
+			/* From the end of the title's share of the content width to the page's own edge. */
+			inset-inline-start: calc(max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2) + min(100% - 2 * var(--so-container-gutter), var(--so-container-content)) * var(--hero-split) / 12);
+			min-height: 0;
+		}
+		.hero__content:where(.hero--layout-aside.hero--pictured *),
+		.hero__details:where(.hero--layout-aside.hero--pictured *) {
+			margin-inline-end: var(--so-space-2xl);
+		}
+		.hero__details:where(.hero--layout-aside *) {
+			flex-direction: column;
+		}
+		.hero__details:where(.hero--layout-aside.hero--pictured *) {
+			grid-area: 2 / 1;
+		}
+		.hero__date:where(.hero--layout-aside *) {
+			flex: none;
+		}
+		.hero__fact:where(.hero--layout-aside *) {
+			flex: none;
+			display: grid;
+			align-items: baseline;
+			padding: var(--so-space-sm) 0;
+			border-inline-start: 0;
+		}
+		.hero__fact:where(.hero--layout-aside :not(:first-child)) {
+			border-block-start: 1px solid var(--hero-rule);
+		}
+	}
+
+	/* Ledger with no picture: the title and the list side by side, the list the wider. */
+	@media (min-width: 900px) {
+		.hero__board:where(.hero--layout-ledger.hero--type.hero--detailed *) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: var(--so-space-2xl);
+			align-items: center;
+		}
+		.hero__content:where(.hero--layout-ledger.hero--type.hero--detailed *) {
+			padding-block: var(--so-space-lg);
+			padding-inline: 0;
+		}
+	}
+
+	/*
+	 * An inner page: the same board at a page's scale. The title takes the page title's size, and the board is as tall
+	 * as its cells and its picture need, so the page's own content starts on the first screen.
+	 */
+	.hero__heading:where(.hero--size-page *) {
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	.hero__fact-value:where(.hero--size-page.hero--layout-ledger *) {
+		font-size: calc(0.92 * var(--so-text-h3-size));
+	}
+	@media (min-width: 768px) {
+		.hero__board:where(.hero--size-page.hero--pictured *) {
+			min-height: 24rem;
+		}
+		.hero__fact:where(.hero--size-page.hero--layout-ledger *) {
+			min-height: 4rem;
+			padding-block: var(--so-space-sm);
+		}
+	}
+	@media (min-width: 1024px) {
+		.hero:where(.hero--size-page:not(.hero--layout-bleed.hero--pictured)) {
+			padding-block: var(--so-space-xl) var(--so-space-2xl);
+		}
+		.hero__board:where(.hero--size-page.hero--pictured *) {
+			min-height: 28rem;
+		}
+		.hero__board:where(.hero--size-page.hero--pictured:is(.hero--layout-wide, .hero--layout-stage) *) {
+			min-height: 34rem;
+		}
+		.hero__board:where(.hero--size-page.hero--pictured.hero--layout-bleed *) {
+			min-height: 36rem;
+			padding-block-start: clamp(15rem, 21vw, 19rem);
+		}
+		.hero__board:where(.hero--size-page.hero--pictured.hero--layout-aside *) {
+			min-height: 32rem;
+		}
+	}
+
+	/* A full-width picture's details with no date: the facts share the panel's height. */
+	@media (min-width: 768px) {
+		.hero__fact:where(.hero--layout-bleed.hero--pictured .hero__details:not(:has(.hero__date)) *) {
+			flex: 1 0 auto;
+			align-items: center;
+			align-content: center;
+		}
+	}
+
+	/* Date beside the title with no picture: the title on the opening ground, the date and its details in one panel beside it. */
+	@media (min-width: 900px) {
+		.hero__board:where(.hero--layout-stage.hero--type.hero--detailed *) {
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: var(--so-space-2xl);
+			align-items: center;
+		}
+		.hero__details:where(.hero--layout-stage.hero--type *) {
+			flex-direction: column;
+		}
+		.hero__fact:where(.hero--layout-stage.hero--type *) {
+			flex: none;
+			align-items: baseline;
+			border-inline-start: 0;
+			border-block-start: 1px solid var(--hero-rule);
+		}
+	}
+
+	/* On a phone a value stands beside its label while its longest word fits there and under it when not, so an email
+	   address never breaks inside a word. */
+	@media (max-width: 767.98px) {
+		.hero__fact {
+			display: flex;
+			flex-wrap: wrap;
+		}
+		.hero__fact-label {
+			flex: 0 0 max(5.5rem, 30%);
+		}
+		.hero__fact-value {
+			flex: 1 1 0;
+			min-width: min-content;
+			max-width: 100%;
+		}
+	}
+
+	/*
+	 * Ledger with a picture: the details are the opening. The title runs across the opening ground; under it the routes
+	 * are one solid column from the page's edge, set large, and the picture has the rest of the width to the other edge.
+	 * On a phone the list follows the title and the picture closes it, whole enough to show what is going on in it.
+	 */
+	.hero__fact-value:where(.hero--layout-ledger.hero--pictured *) {
+		font-size: calc(1.15 * var(--so-text-h3-size));
+		line-height: 1.15;
+	}
+	@media (max-width: 767.98px) {
+		.hero__figure:where(.hero--layout-ledger.hero--pictured *) {
+			order: 3;
+			min-height: 88vw;
+			border-radius: 0 0 var(--so-radius-board, var(--so-radius-lg)) var(--so-radius-board, var(--so-radius-lg));
+			object-position: 50% 60%;
+		}
+		.hero__details:where(.hero--layout-ledger.hero--pictured *) {
+			border-radius: var(--so-radius-board, var(--so-radius-lg)) var(--so-radius-board, var(--so-radius-lg)) 0 0;
+		}
+	}
+	@media (min-width: 1024px) {
+		.hero:where(.hero--layout-ledger.hero--pictured) {
+			padding: 0;
+		}
+		.hero__board:where(.hero--layout-ledger.hero--pictured *) {
+			--hero-edge: max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2);
+			grid-template-columns:
+				[edge] var(--hero-edge) [start] calc((100% - 2 * var(--hero-edge)) * var(--hero-split) / 12)
+				[split] minmax(0, 1fr) [end] var(--hero-edge) [page];
+			grid-template-rows: auto minmax(0, 1fr);
+			max-width: none;
+			min-height: 45.5rem;
+		}
+		.hero__content:where(.hero--layout-ledger.hero--pictured *) {
+			grid-area: 1 / start / auto / end;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
+			column-gap: var(--so-space-2xl);
+			align-items: end;
+			align-content: center;
+			padding: var(--so-space-lg) 0;
+		}
+		.hero__content:where(.hero--layout-ledger.hero--pictured *) > :where(:not(.hero__lead, .hero__actions)) {
+			grid-column: 1 / -1;
+		}
+		.hero__actions:where(.hero--layout-ledger.hero--pictured *) {
+			grid-column: 2;
+			margin: 0;
+		}
+		.hero__heading:where(.hero--layout-ledger.hero--pictured *) {
+			max-width: none;
+			font-size: var(--so-text-h1-size);
+			line-height: var(--so-text-h1-line-height);
+			text-wrap: pretty;
+		}
+		.hero__lead:where(.hero--layout-ledger.hero--pictured *) {
+			margin-block-start: var(--so-space-xs);
+		}
+		.hero__figure:where(.hero--layout-ledger.hero--pictured *) {
+			grid-area: 2 / split / auto / page;
+			border-radius: 0;
+			object-position: 50% 45%;
+		}
+		.hero__details:where(.hero--layout-ledger.hero--pictured *) {
+			display: grid;
+			grid-area: 2 / edge / auto / split;
+			grid-template-columns: subgrid;
+			grid-auto-rows: minmax(0, 1fr);
+			border-radius: 0;
+		}
+		.hero__fact:where(.hero--layout-ledger.hero--pictured *) {
+			grid-column: edge / split;
+			grid-template-columns: subgrid;
+			align-content: center;
+			row-gap: var(--so-space-2xs);
+			column-gap: 0;
+			padding-block: var(--so-space-sm);
+			padding-inline: 0 var(--so-space-xl);
+		}
+		.hero__fact-label:where(.hero--layout-ledger.hero--pictured *),
+		.hero__fact-value:where(.hero--layout-ledger.hero--pictured *) {
+			grid-column: start;
+		}
+		.hero__fact-value:where(.hero--layout-ledger.hero--pictured *) {
+			font-size: var(--so-text-h2-size);
+		}
+	}
+
+	/*
+	 * Stage, from desktop: the date leads. It takes the start side and the larger share, as large as its cell, with the
+	 * details joined under it as cells side by side; the title stands beside it on the opening ground.
+	 */
+	@media (min-width: 1024px) {
+		.hero__board:where(.hero--layout-stage.hero--pictured *) {
+			grid-template-columns: minmax(0, 1fr) calc(100% * var(--hero-split) / 12);
+		}
+		.hero__content:where(.hero--layout-stage.hero--pictured *) {
+			grid-area: 1 / 2;
+			padding-inline: var(--so-space-2xl) 0;
+		}
+		.hero__heading:where(.hero--layout-stage.hero--pictured *) {
+			font-size: var(--so-text-h1-size);
+			line-height: var(--so-text-h1-line-height);
+		}
+		.hero__details:where(.hero--layout-stage.hero--pictured *) {
+			grid-area: 1 / 1;
+			flex-flow: row wrap;
+		}
+		.hero__date:where(.hero--layout-stage.hero--pictured *) {
+			flex: 1 0 100%;
+			padding: var(--so-space-lg) var(--so-space-xl);
+		}
+		.hero__day:where(.hero--layout-stage.hero--pictured *) {
+			font-size: calc(3.5 * var(--so-text-date-size, var(--so-text-stat-size)));
+			line-height: 0.86;
+		}
+		.hero__fact:where(.hero--layout-stage.hero--pictured *) {
+			display: flex;
+			flex: 1 1 0;
+			flex-direction: column;
+			align-items: stretch;
+			justify-content: center;
+			gap: var(--so-space-2xs);
+			border-block-start: 0;
+			border-inline-start: 1px solid var(--hero-rule);
+			padding: var(--so-space-md) var(--so-space-lg);
+		}
+		.hero__fact:where(.hero--layout-stage.hero--pictured .hero__date + *) {
+			border-inline-start: 0;
+			padding-inline-start: var(--so-space-xl);
+		}
+		.hero__fact-value:where(.hero--layout-stage.hero--pictured *) {
+			font-size: var(--so-text-body-size);
+		}
+		.hero__figure:where(.hero--layout-stage.hero--pictured *) {
+			border-start-start-radius: 0;
+			border-start-end-radius: var(--so-radius-board, var(--so-radius-lg));
+		}
+	}
+
+	/* Wide picture above: tall enough for the picture to show what is happening in it. */
+	@media (min-width: 1024px) {
+		.hero__board:where(.hero--layout-wide.hero--pictured.hero--size-default *) {
+			min-height: 43rem;
+		}
+		.hero__figure:where(.hero--layout-wide *) {
+			object-position: 50% 42%;
+		}
+	}
+	/* On a tablet the title has the full width, and under it the date fills one cell with the facts ruled beside it. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.hero__board:where(.hero--layout-stage.hero--pictured *) {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: auto auto auto;
+		}
+		.hero__content:where(.hero--layout-stage.hero--pictured *) {
+			grid-area: 1 / 1;
+			padding: 0 0 var(--so-space-xl);
+		}
+		.hero__details:where(.hero--layout-stage.hero--pictured *) {
+			grid-area: 2 / 1;
+		}
+		.hero__details:where(.hero--layout-stage.hero--pictured *):where(:has(> .hero__date + .hero__fact)) {
+			--hero-fact-rows: 1;
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		}
+		.hero__details:where(.hero--layout-stage.hero--pictured *):where(:has(> :nth-child(3))) {
+			--hero-fact-rows: 2;
+		}
+		.hero__details:where(.hero--layout-stage.hero--pictured *):where(:has(> :nth-child(4))) {
+			--hero-fact-rows: 3;
+		}
+		.hero__details:where(.hero--layout-stage.hero--pictured *):where(:has(> :nth-child(5))) {
+			--hero-fact-rows: 4;
+		}
+		.hero__details:where(.hero--layout-stage.hero--pictured *):where(:has(> :nth-child(6))) {
+			--hero-fact-rows: 6;
+		}
+		.hero__date:where(.hero--layout-stage.hero--pictured *) {
+			grid-row: 1 / span var(--hero-fact-rows, 1);
+		}
+		.hero__day:where(.hero--layout-stage.hero--pictured *) {
+			font-size: calc(2.4 * var(--so-text-date-size, var(--so-text-stat-size)));
+			line-height: 0.9;
+		}
+		.hero__fact:where(.hero--layout-stage.hero--pictured *) {
+			justify-content: center;
+		}
+		.hero__figure:where(.hero--layout-stage.hero--pictured *) {
+			grid-area: 3 / 1;
+			border-start-end-radius: 0;
+			border-start-start-radius: 0;
+		}
+	}
+	/* On a phone the date opens the page, the title follows it, then the picture and the facts as one panel. */
+	@media (max-width: 767.98px) {
+		.hero__details:where(.hero--layout-stage.hero--pictured:has(.hero__date) *) {
+			display: contents;
+		}
+		.hero__date:where(.hero--layout-stage.hero--pictured *) {
+			order: -1;
+			margin-block-end: var(--so-space-lg);
+			border-radius: var(--so-radius-board, var(--so-radius-lg));
+		}
+		.hero__day:where(.hero--layout-stage.hero--pictured *) {
+			font-size: calc(1.75 * var(--so-text-date-size, var(--so-text-stat-size)));
+			line-height: 0.95;
+		}
+		.hero__figure:where(.hero--layout-stage.hero--pictured:has(.hero__date) *) {
+			order: 1;
+			min-height: 0;
+			height: 11rem;
+			border-end-start-radius: 0;
+			border-end-end-radius: 0;
+		}
+		.hero__fact:where(.hero--layout-stage.hero--pictured:has(.hero__date) *) {
+			order: 2;
+			background: var(--hero-cell);
+			color: var(--hero-cell-ink);
+		}
+	}
+
+	/* A detail with one long unbroken word, such as an email address, has the cell's whole width under its label. */
+	@media (max-width: 767.98px) {
+		.hero__fact-label:where(.hero__fact--long *),
+		.hero__fact-value:where(.hero__fact--long *) {
+			flex: 1 1 100%;
+		}
+		.hero__fact-value:where(.hero__fact--long *) {
+			min-width: 0;
+			font-size: var(--so-text-small-size);
+		}
+	}
+	@media (min-width: 1024px) {
+		.hero__fact-value:where(.hero--layout-ledger.hero--pictured .hero__fact--long *) {
+			font-size: var(--so-text-h3-size);
+		}
+	}
+	.hero__fact-value:where(.hero__fact--long *) {
+		overflow-wrap: anywhere;
 	}
 </style>

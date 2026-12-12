@@ -503,4 +503,43 @@
 		border: 0;
 		border-radius: 0;
 	}
+
+	/* Opening: the section opens its page, on the ground of the look's openings and with the title at a page's size. */
+	.schedule:where(.schedule--tone-opening) {
+		padding-block-start: var(--so-space-xl);
+		background: var(--so-color-opening, var(--so-color-background));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	.schedule__intro:where(.schedule--tone-opening *) {
+		--so-surface-ink: var(--so-color-board-link, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-opening, var(--so-color-background));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+	}
+	.schedule__eyebrow:where(.schedule--tone-opening *) {
+		color: var(--so-color-board-link, var(--so-color-brand));
+	}
+	.schedule__heading:where(.schedule--tone-opening *) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
+	.schedule__lead:where(.schedule--tone-opening *) {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
+	:where(.schedule--tone-opening) :global(:is(.schedule__action)) {
+		--so-surface-ink: var(--so-color-board-action, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-on-board-action, var(--so-color-on-brand));
+		--so-surface-ink-hover: var(--so-color-board-action-hover, var(--so-color-brand-strong));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+	}
+	@media (min-width: 768px) {
+		.schedule:where(.schedule--tone-opening) {
+			padding-block-start: var(--so-space-2xl);
+		}
+	}
 </style>

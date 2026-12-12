@@ -6,14 +6,14 @@
  * routine entry, a team member or a question changes every page that shows it.
  *
  * Route plan
- *   /                          Home: introduction and visit action, age-group routes, a glimpse of the day, approach, team, admissions, visit
- *   /learning-and-care/        Learning and care
+ *   /                          Home: introduction and visit action, age-group routes, a glimpse of the day, approach, team, a visit
+ *   /learning-and-care/        Learning and care: the garden across the page, then what children do
  *   /age-groups/               age-groups collection index (archive layout `preschool-age-groups`)
  *   /age-groups/<slug>/        age-group page (entry layout `preschool-age-group`)
- *   /typical-day/              Typical day (the `routine` collection, in order)
- *   /team/                     Team (the `staff` collection)
- *   /admissions/               Admissions (four steps, practical facts, the `faqs` collection)
- *   /contact/                  Contact and the parent enquiry form
+ *   /typical-day/              Typical day: opens on the day itself (the `routine` collection, in order)
+ *   /team/                     Team: opens on the portraits (the `staff` collection)
+ *   /admissions/               Admissions: opens on the four steps (then practical facts, the `faqs` collection)
+ *   /contact/                  Contact: the entrance and the contacts, then the parent enquiry form
  * `staff`, `routine` and `faqs` are data only (no pages of their own): other pages show them.
  *
  * What is supplied by the provider and never invented here: fees, opening hours, group sizes and staffing,
@@ -97,7 +97,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             { label: 'Visits', value: 'By arrangement' }
           ],
           note: '',
-          image: sampleImage('preschool-playroom')
+          image: sampleImage('preschool-play')
         }, { variant: { layout: 'wide' }, overrides: { container: { base: { 'var:copyShare': 8 } } } });
         const routes = b.place(
           'routes.audience',
@@ -134,7 +134,7 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
               { text: 'Stories, songs and talking all through the day' },
               { text: 'Messy play, making and quiet rest in balance' }
             ],
-            image: sampleImage('preschool-garden'),
+            image: sampleImage('preschool-playroom'),
             actionLabel: 'Read about learning and care',
             actionLink: pageLink('learning-and-care'),
             linkLabel: ''
@@ -148,58 +148,56 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           people: []
         }, { variant: { tone: 'inverse' } });
         connect(b, team, 'people', ORDERED('staff', 'order'), TEAM_FIELDS);
-        const steps = b.place(
-          'content.steps',
-          {
-            eyebrow: 'Admissions',
-            heading: 'From first visit to first day',
-            lead: 'Four steps, at a pace that suits your family. You choose whether to go on after each one.',
-            steps: [
-              { icon: 'calendar-check', title: 'Arrange a visit', description: 'Tell us which group you are interested in and when you could come.' },
-              { icon: 'door-open', title: 'Visit and ask', description: 'Look around the rooms, meet the team and ask anything you like.' },
-              { icon: 'message-circle', title: 'Agree a start', description: 'We talk through hours, fees and a start date with you.' },
-              { icon: 'sprout', title: 'Settle in', description: 'Short first sessions, built up gradually, so your child gets to know the place.' }
-            ],
-            actionLabel: 'Read about admissions',
-            actionLink: pageLink('admissions')
-          },
-          { variant: { tone: 'muted' } }
-        );
-        const visit = b.place('info.panel', {
-          eyebrow: 'Visit us',
-          heading: 'Come and see the rooms',
-          lead: 'Visits are by arrangement, so there is time to look around and ask questions.',
-          items: [
-            { label: 'Where', value: '12 Cedar Lane\nMaplewood' },
-            { label: 'Phone', value: '+1 555 0148', link: PHONE },
-            { label: 'Email', value: 'hello@littleoaks.example', link: EMAIL },
-            { label: 'Opening hours', value: SUPPLIED }
-          ],
-          actionLabel: '',
-          actionLink: NO_LINK
-        });
-        const close = b.place(
-          'cta.banner',
+        const visit = b.place(
+          'hero.split',
           {
             eyebrow: 'Arrange a visit',
-            heading: 'Come and see if it feels right for your family',
-            lead: 'Tell us your child’s age group and when suits you. We will reply to arrange a time.',
+            heading: 'Hang your coat up and look around',
+            headingLevel: 'h2',
+            lead: 'See the rooms, meet the team and ask whatever you like. Bring your child: they may find the train first.',
             primaryLabel: 'Arrange a visit',
             primaryLink: pageLink('contact'),
-            secondaryLabel: 'Ask about admissions',
-            secondaryLink: pageLink('admissions')
+            secondaryLabel: '',
+            secondaryLink: NO_LINK,
+            dateLabel: '',
+            dateDay: '',
+            dateTime: '',
+            facts: [
+              { label: 'Open', value: 'Monday to Friday, 8:00 to 18:00' },
+              { label: 'Where', value: '12 Cedar Lane, Maplewood' },
+              { label: 'Starting here', value: 'How admissions work', link: pageLink('admissions') }
+            ],
+            note: '',
+            image: sampleImage('preschool-entrance')
           },
-          { variant: { layout: 'band' } }
+          { variant: { size: 'page' } }
         );
-        return [hero, routes, day, approach, team, steps, visit, close];
+        return [hero, routes, day, approach, team, visit];
       }),
 
       kitPage({ key: 'learning-and-care', title: 'Learning and care', route: '/learning-and-care/', description: 'How {siteName} supports learning and looks after each child through the day.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Learning and care',
-          heading: 'How we learn and how we look after each child',
-          lead: 'Play is how young children learn here, and care is part of every part of the day: arriving, eating, resting and going home.'
-        }),
+        b.place(
+          'hero.split',
+          {
+            eyebrow: 'Learning and care',
+            heading: 'Play is how we learn. Care is in all of it',
+            lead: 'Arriving, eating, resting and going home are as much a part of the day as paint and stories.',
+            primaryLabel: '',
+            primaryLink: NO_LINK,
+            secondaryLabel: '',
+            secondaryLink: NO_LINK,
+            dateLabel: '',
+            dateDay: '',
+            dateTime: '',
+            facts: [
+            { label: 'Indoors', value: 'Making, stories and quiet rest' },
+            { label: 'Outdoors', value: 'In the garden whenever the weather allows' }
+            ],
+            note: '',
+            image: sampleImage('preschool-garden')
+          },
+          { variant: { layout: 'wide', size: 'page' }, overrides: { container: { base: { 'var:copyShare': 8 } } } }
+        ),
         b.place('features.alternating', {
           eyebrow: '',
           heading: 'What children do',
@@ -266,17 +264,13 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'typical-day', title: 'Typical day', route: '/typical-day/', description: 'An example day at {siteName}, from arrival to home time.' }, (b) => {
-        const intro = b.place('intro.page', {
-          eyebrow: 'Typical day',
-          heading: 'A day at {siteName}, from arrival to home time',
-          lead: 'A steady rhythm helps young children feel secure. Times move a little with each age group, and we go through your child’s day with you at a visit.'
-        });
         const day = b.place('content.schedule', {
-          eyebrow: '',
-          heading: 'The day in order',
-          lead: 'Younger children rest and eat on their own schedules; older groups follow this one more closely.',
+          eyebrow: 'Typical day',
+          heading: 'From arrival to home time',
+          headingLevel: 'h1',
+          lead: 'A steady rhythm helps young children feel secure. Times move a little with each age group: younger children rest and eat on their own schedules.',
           items: []
-        });
+        }, { variant: { tone: 'opening' } });
         connect(b, day, 'items', ORDERED('routine', 'position'), DAY_FIELDS);
         const facts = b.place(
           'info.panel',
@@ -305,21 +299,17 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           actionLabel: '',
           linkLabel: ''
         });
-        return [intro, day, facts, hello];
+        return [day, hello, facts];
       }),
 
       kitPage({ key: 'team', title: 'Team', route: '/team/', description: 'The team at {siteName}.' }, (b) => {
-        const intro = b.place('intro.page', {
+        const team = b.place('team.grid', {
           eyebrow: 'Team',
           heading: 'The people who care for your child',
-          lead: 'Meet the team at a visit, and ask who your child’s key adult would be.'
-        });
-        const team = b.place('team.grid', {
-          eyebrow: '',
-          heading: 'Our team',
+          headingLevel: 'h1',
           lead: 'Every child has a key adult, who gets to know them and talks with you about how they are getting on.',
           people: []
-        });
+        }, { variant: { tone: 'opening' } });
         connect(b, team, 'people', ORDERED('staff', 'order'), TEAM_FIELDS);
         const note = b.place(
           'content.text',
@@ -333,21 +323,22 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'muted' } }
         );
-        return [intro, team, note];
+        const close = b.place(
+          'cta.banner',
+          { eyebrow: '', heading: 'Come and meet them', lead: 'See the rooms, and talk to the person who would look after your child.', primaryLabel: 'Arrange a visit', primaryLink: pageLink('contact'), secondaryLabel: '' },
+          { variant: { layout: 'band' } }
+        );
+        return [team, note, close];
       }),
 
       kitPage({ key: 'admissions', title: 'Admissions', route: '/admissions/', description: 'How admissions work at {siteName}: the steps, the practical facts and answers to common questions.' }, (b) => {
-        const intro = b.place('intro.page', {
-          eyebrow: 'Admissions',
-          heading: 'How to start at {siteName}',
-          lead: 'Four steps, with a visit first. Nobody is asked to decide before they have seen the rooms.'
-        });
         const steps = b.place(
           'content.steps',
           {
-            eyebrow: '',
-            heading: 'The four steps',
-            lead: '',
+            eyebrow: 'Admissions',
+            heading: 'How to start at {siteName}',
+            headingLevel: 'h1',
+            lead: 'Four steps, with a visit first. Nobody is asked to decide before they have seen the rooms.',
             steps: [
               { icon: 'calendar-check', title: 'Arrange a visit', description: 'Phone or email us. Tell us the age group you are interested in and the time of year you would like to visit.' },
               { icon: 'door-open', title: 'Visit and ask', description: 'Look around the rooms and garden, meet the team and ask about the day, the group and anything else.' },
@@ -357,19 +348,19 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
             actionLabel: 'Arrange a visit',
             actionLink: pageLink('contact')
           },
-          { variant: { layout: 'split' } }
+          { variant: { tone: 'opening' } }
         );
         const facts = b.place(
           'info.panel',
           {
             eyebrow: 'Practical facts',
             heading: 'Fees, hours and places',
-            lead: 'At your visit we go through fees, opening hours, places for your child’s age group and our registration, with what is included. Ask about places when you first get in touch, too.',
+            lead: 'We go through all of this in person, for your child’s age group.',
             items: [
-              { label: 'Fees', value: SUPPLIED },
-              { label: 'Opening hours', value: SUPPLIED },
-              { label: 'Places', value: SUPPLIED },
-              { label: 'Registration and inspection', value: SUPPLIED }
+              { label: 'Fees', value: 'Explained at your visit, with what is included' },
+              { label: 'Opening hours', value: 'Monday to Friday, 8:00 to 18:00' },
+              { label: 'Places', value: 'Ask when you first get in touch, and we will tell you what is free' },
+              { label: 'Registration', value: 'Certificates are on the wall by the door, for you to read at your visit' }
             ],
             actionLabel: '',
             actionLink: NO_LINK
@@ -396,28 +387,33 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           },
           { variant: { layout: 'band' } }
         );
-        return [intro, steps, facts, faq, close];
+        return [steps, facts, faq, close];
       }),
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Arrange a visit to {siteName} or ask a question.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Contact',
-          heading: 'Arrange a visit',
-          lead: 'Tell us how to reach you, which group you are interested in and when you could visit. We reply to arrange a time.'
-        }),
-        b.place('contact.details', {
-          eyebrow: '',
-          heading: 'Phone, email and address',
-          lead: 'Call or write: we reply to arrange a time.',
-          items: [
-            { icon: 'phone', label: 'Phone', value: '+1 555 0148', link: PHONE },
-            { icon: 'mail', label: 'Email', value: 'hello@littleoaks.example', link: EMAIL },
-            { icon: 'map-pin', label: 'Address', value: '12 Cedar Lane, Maplewood', link: NO_LINK },
-            { icon: 'clock', label: 'Opening hours', value: SUPPLIED, link: NO_LINK }
-          ],
-          actionLabel: '',
-          actionLink: NO_LINK
-        }),
+        b.place(
+          'hero.split',
+          {
+            eyebrow: 'Contact',
+            heading: 'Arrange a visit',
+            lead: 'Tell us which group you are interested in and when you could come. We reply to arrange a time.',
+            primaryLabel: '',
+            primaryLink: NO_LINK,
+            secondaryLabel: '',
+            secondaryLink: NO_LINK,
+            dateLabel: '',
+            dateDay: '',
+            dateTime: '',
+            facts: [
+            { label: 'Phone', value: '+1 555 0148', link: PHONE },
+            { label: 'Email', value: 'hello@littleoaks.example', link: EMAIL },
+            { label: 'Where', value: '12 Cedar Lane, Maplewood' }
+            ],
+            note: '',
+            image: sampleImage('preschool-entrance')
+          },
+          { variant: { layout: 'media-start', size: 'page' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }
+        ),
         b.place(
           'contact.form',
           {
@@ -581,9 +577,9 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
           }
         },
         entries: [
-          { title: 'Helen Marlow', publishedAt: demoDate(-60), draft: false, excerpt: '', values: { role: 'Setting manager', credentials: '', order: 1 } },
-          { title: 'Amina Yusuf', publishedAt: demoDate(-59), draft: false, excerpt: '', values: { role: 'Room leader', credentials: '', order: 2 } },
-          { title: 'Tom Ashby', publishedAt: demoDate(-58), draft: false, excerpt: '', values: { role: 'Early years practitioner', credentials: '', order: 3 } }
+          { title: 'Helen Marlow', publishedAt: demoDate(-60), draft: false, featuredImage: sampleRef('preschool-helen'), excerpt: '', values: { role: 'Setting manager', credentials: '', order: 1 } },
+          { title: 'Amina Yusuf', publishedAt: demoDate(-59), draft: false, featuredImage: sampleRef('preschool-amina'), excerpt: '', values: { role: 'Room leader', credentials: '', order: 2 } },
+          { title: 'Tom Ashby', publishedAt: demoDate(-58), draft: false, featuredImage: sampleRef('preschool-tom'), excerpt: '', values: { role: 'Early years practitioner', credentials: '', order: 3 } }
         ]
       },
       {

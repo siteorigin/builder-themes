@@ -315,4 +315,50 @@
 			order: -1;
 		}
 	}
+
+	/* From tablets the steps and their picture are one joined board: the rows share its height, the picture fills its side. */
+	@media (min-width: 768px) {
+		.tour__layout {
+			align-items: stretch;
+			gap: 0;
+			overflow: hidden;
+			border: 1px solid var(--tour-rule);
+			border-radius: var(--so-radius-lg);
+		}
+		.tour__steps:where(.tour__layout > *) {
+			display: flex;
+			flex: 0 0 calc(100% * var(--tour-split) / 12);
+			flex-direction: column;
+			border: 0;
+			border-radius: 0;
+		}
+		.tour__step {
+			display: flex;
+			flex: 1 1 auto;
+			flex-direction: column;
+			padding-block: var(--so-space-sm);
+		}
+		.tour__step::before {
+			inset-block-start: calc(2 * var(--so-space-sm));
+			inset-inline-start: var(--so-space-lg);
+		}
+		.tour__step:where(:has(:global([aria-expanded='true']))) {
+			background: color-mix(in srgb, var(--so-surface-ink, var(--so-color-brand)) 9%, transparent);
+		}
+		:where(.tour__steps) :global(.tour__trigger) {
+			padding-inline: calc(var(--so-space-lg) + 2rem + var(--so-space-md)) var(--so-space-lg);
+			font-size: var(--so-text-h3-size);
+		}
+		.tour__text {
+			padding-inline: calc(var(--so-space-lg) + 2rem + var(--so-space-md)) var(--so-space-lg);
+		}
+		.tour__figure {
+			height: 100%;
+			border: 0;
+			border-radius: 0;
+		}
+		:where(.tour__figure) :global(.tour__picture) {
+			height: 100%;
+		}
+	}
 </style>

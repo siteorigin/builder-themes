@@ -108,8 +108,9 @@ export const PAVILION_TOKENS: TokenDef[] = [
   { id: 'space.xl', label: 'XL', group: 'space', value: '32px' },
   { id: 'space.2xl', label: '2XL', group: 'space', value: '48px' },
   { id: 'space.3xl', label: '3XL', group: 'space', value: '72px' },
-  { id: 'space.section', label: 'Section', group: 'space', value: 'clamp(3rem, 1.75rem + 5vw, 5.75rem)' },
+  { id: 'space.section', label: 'Section', group: 'space', value: 'clamp(2.75rem, 1.75rem + 3.4vw, 4.5rem)' },
 
+  { id: 'space.join', label: 'Between sections on one ground', group: 'space', value: 'clamp(0.5rem, 0.25rem + 1.4vw, 1.5rem)', description: 'The extra room above a section that continues the ground of the one before it.' },
   { id: 'space.after-intro', label: 'After a page introduction', group: 'space', value: 'clamp(0.5rem, -0.25rem + 3vw, 2.5rem)', description: 'The room above the first section when it stands on the same ground as the page introduction.' },
   { id: 'space.board', label: 'Board cells', group: 'space', value: 'clamp(1.25rem, 0.75rem + 2vw, 2.5rem)', description: 'The room inside each cell of the board.' },
 

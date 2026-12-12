@@ -233,4 +233,47 @@
 			align-items: start;
 		}
 	}
+
+	/* Opening: the section opens its page, on the ground of the look's openings and with the title at a page's size. */
+	.contact:where(.contact--tone-opening) {
+		padding-block-start: var(--so-space-xl);
+		background: var(--so-color-opening, var(--so-color-background));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	.contact__intro:where(.contact--tone-opening *) {
+		--so-surface-ink: var(--so-color-board-link, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-opening, var(--so-color-background));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+	}
+	.contact__eyebrow:where(.contact--tone-opening *) {
+		color: var(--so-color-board-link, var(--so-color-brand));
+	}
+	.contact__heading:where(.contact--tone-opening *) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
+	.contact__lead:where(.contact--tone-opening *) {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
+	:where(.contact--tone-opening) :global(:is(.contact__action)) {
+		--so-surface-ink: var(--so-color-board-action, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-on-board-action, var(--so-color-on-brand));
+		--so-surface-ink-hover: var(--so-color-board-action-hover, var(--so-color-brand-strong));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+	}
+	@media (min-width: 768px) {
+		.contact:where(.contact--tone-opening) {
+			padding-block-start: var(--so-space-2xl);
+		}
+	}
+
+	.contact__label:where(.contact--tone-opening *) {
+		color: var(--so-color-muted);
+	}
 </style>

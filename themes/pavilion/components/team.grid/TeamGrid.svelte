@@ -463,4 +463,40 @@
 			align-items: start;
 		}
 	}
+
+	/* Opening: the section opens its page, on the ground of the look's openings and with the title at a page's size. */
+	.team:where(.team--tone-opening) {
+		padding-block-start: var(--so-space-xl);
+		background: var(--so-color-opening, var(--so-color-background));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	.team__intro:where(.team--tone-opening *) {
+		--so-surface-ink: var(--so-color-board-link, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-opening, var(--so-color-background));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+	}
+	.team__eyebrow:where(.team--tone-opening *) {
+		color: var(--so-color-board-link, var(--so-color-brand));
+	}
+	.team__heading:where(.team--tone-opening *) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
+	.team__lead:where(.team--tone-opening *) {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
+	@media (min-width: 768px) {
+		.team:where(.team--tone-opening) {
+			padding-block-start: var(--so-space-2xl);
+		}
+	}
+	.team__role:where(.team--tone-opening *),
+	.team__bio:where(.team--tone-opening *) {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
 </style>

@@ -233,22 +233,20 @@
 			padding: 0;
 		}
 	}
-	/* From desktop the band sets the copy at the start and the action at the band's end edge, both on the copy's last
-	   line, so the action keeps one place from page to page however long the copy runs; long labels wrap rather than
-	   squeeze the copy. With no copy the action keeps the start. */
+	/* From desktop the band sets the copy in eight columns and the actions in the last four, from that column's start, so
+	   they keep one place from page to page however long the copy runs. With no copy the actions keep the start. */
 	@media (min-width: 1024px) {
 		.cta__panel:where(.cta--layout-band *) {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) auto;
-			align-items: end;
-			column-gap: var(--so-space-2xl);
+			grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+			align-items: center;
+			column-gap: var(--so-space-xl);
 		}
 		.cta__copy:where(.cta--layout-band *) {
 			max-width: 40rem;
 		}
 		.cta__actions:where(.cta--layout-band .cta__copy + *) {
-			justify-content: flex-end;
-			max-width: 24rem;
+			justify-content: flex-start;
 		}
 	}
 

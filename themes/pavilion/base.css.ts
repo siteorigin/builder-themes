@@ -63,6 +63,8 @@ const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
   .join(',\n');
 const AFTER_INTRO = `${SECTION_ROOT}:where(.intro)${ends('--tone-muted')} + ${SECTION_ROOT}${ends('--tone-default')}:not(${EXPLICIT_SPACING})`;
 
+const OPENED = `${SECTION_ROOT}${ends('--tone-opening')} + ${SECTION_ROOT}${ends('--tone-default')}:not(${EXPLICIT_SPACING})`;
+
 /**
  * Every tab's panel shown at once, each under its tab's label, without the row of tabs: in print, and on screen inside
  * `root` where no script runs. (Pricing's billing switch leaves itself out in both, in its own styles.)
@@ -474,8 +476,9 @@ ${ALL_PANELS()}
    author chose its spacing, keep both paddings. */
 /* A page introduction on the opening ground (its standard tone) and a section on the page's own after it: where a look
    gives the two one colour the section stands closer, so the page reaches its content sooner. */
-${AFTER_INTRO} { padding-block-start: var(--so-space-after-intro, var(--so-space-section)); }
-${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+${AFTER_INTRO},
+${OPENED} { padding-block-start: var(--so-space-after-intro, var(--so-space-section)); }
+${SAME_TONE} { padding-block-start: var(--so-space-join, 0rem); scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
 `;
 
 /** Foundation base stylesheet: reset, document defaults and shared primitive styles. */

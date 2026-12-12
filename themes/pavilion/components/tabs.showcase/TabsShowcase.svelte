@@ -300,4 +300,24 @@
 			margin-block-start: var(--so-space-md);
 		}
 	}
+
+	/* From tablets the open panel is two joined cells: the copy in the middle of its own, the picture to the board's edges. */
+	@media (min-width: 768px) {
+		.tabs__panels {
+			padding: 0;
+		}
+		.tabs__panel {
+			align-items: stretch;
+			gap: 0;
+		}
+		.tabs__content {
+			justify-content: center;
+			padding: var(--so-space-xl);
+		}
+		:where(.tabs__frame) :global(.tabs__image) {
+			height: 100%;
+			aspect-ratio: 3/2;
+			border-radius: 0;
+		}
+	}
 </style>

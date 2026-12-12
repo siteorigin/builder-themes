@@ -343,4 +343,107 @@
 			color: var(--so-color-accent);
 		}
 	}
+
+	/* Opening: the section opens its page, on the ground of the look's openings and with the title at a page's size. */
+	.steps:where(.steps--tone-opening) {
+		padding-block-start: var(--so-space-xl);
+		background: var(--so-color-opening, var(--so-color-background));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	.steps__intro:where(.steps--tone-opening *) {
+		--so-surface-ink: var(--so-color-board-link, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-opening, var(--so-color-background));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+	}
+	.steps__eyebrow:where(.steps--tone-opening *) {
+		color: var(--so-color-board-link, var(--so-color-brand));
+	}
+	.steps__heading:where(.steps--tone-opening *) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
+	.steps__lead:where(.steps--tone-opening *) {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
+	:where(.steps--tone-opening) :global(:is(.steps__action)) {
+		--so-surface-ink: var(--so-color-board-action, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-on-board-action, var(--so-color-on-brand));
+		--so-surface-ink-hover: var(--so-color-board-action-hover, var(--so-color-brand-strong));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 66%, transparent);
+	}
+	@media (min-width: 768px) {
+		.steps:where(.steps--tone-opening) {
+			padding-block-start: var(--so-space-2xl);
+		}
+	}
+	.steps__text:where(.steps--tone-opening.steps--layout-split *) {
+		color: var(--so-color-on-opening-muted, var(--so-color-muted));
+	}
+	.steps:where(.steps--tone-opening) {
+		--steps-rule: color-mix(in srgb, currentColor 32%, transparent);
+	}
+	.steps__marker:where(.steps--tone-opening.steps--layout-split *) {
+		background: var(--so-color-board-action, var(--so-color-brand));
+		color: var(--so-color-on-board-action, var(--so-color-on-brand));
+	}
+	@media (max-width: 1023.98px) {
+		.steps__text:where(.steps--tone-opening *) {
+			color: var(--so-color-on-opening-muted, var(--so-color-muted));
+		}
+		.steps__marker:where(.steps--tone-opening *) {
+			background: var(--so-color-board-action, var(--so-color-brand));
+			color: var(--so-color-on-board-action, var(--so-color-on-brand));
+		}
+	}
+
+	/*
+	 * The steps climb: joined columns on one floor, each a step taller than the one before and a tone nearer the brand,
+	 * the last one solid. Only for the steps that share one row; longer lists wrap as level cells.
+	 */
+	@media (min-width: 1024px) {
+		.steps__list:where(.steps--layout-default .steps__list--row) {
+			align-items: stretch;
+			gap: 0;
+			/* The first step starts low: the list rises towards the heading by as much. */
+			margin-block-start: calc(-1 * var(--so-space-xl));
+			overflow: visible;
+			border: 0;
+			border-radius: 0;
+			background: none;
+		}
+		.steps__step:where(.steps--layout-default .steps__list--row > *) {
+			--steps-rise: 0;
+			margin-block-start: calc((3 - var(--steps-rise)) * var(--so-space-xl));
+			border-start-start-radius: var(--so-radius-md);
+			border-start-end-radius: var(--so-radius-md);
+		}
+		.steps__step:where(.steps--layout-default .steps__list--row > :nth-child(2)) {
+			--steps-rise: 1;
+			background: color-mix(in srgb, var(--so-color-brand) 9%, var(--so-color-surface));
+		}
+		.steps__step:where(.steps--layout-default .steps__list--row > :nth-child(3)) {
+			--steps-rise: 2;
+			background: color-mix(in srgb, var(--so-color-brand) 18%, var(--so-color-surface));
+		}
+		.steps__step:where(.steps--layout-default .steps__list--row > :nth-child(4)) {
+			--steps-rise: 3;
+		}
+		.steps__step:where(.steps--layout-default .steps__list--row > :last-child:not(:first-child)) {
+			background: var(--so-color-brand);
+			color: var(--so-color-on-brand);
+		}
+		.steps__marker:where(.steps--layout-default .steps__list--row > :last-child:not(:first-child) *),
+		.steps__text:where(.steps--layout-default .steps__list--row > :last-child:not(:first-child) *) {
+			color: inherit;
+		}
+		.steps__text:where(.steps--layout-default .steps__list--row *) {
+			color: inherit;
+		}
+	}
 </style>

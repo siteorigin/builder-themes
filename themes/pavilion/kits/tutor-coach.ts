@@ -4,15 +4,16 @@
  * promise about grades or exam results, and states no qualifications: those are the tutor's to add.
  *
  * Route plan
- *   /                         Home            hero.split (the learner levels), content.media (tutor), content.steps,
- *                                             info.panel, faq.list, cta.banner
+ *   /                         Home            hero.split (the learner levels), content.media (tutor),
+ *                                             content.steps-media (a lesson), info.panel, cta.banner
  *   /programmes/              Programmes      the `programmes` collection's index (collection archive, layout
  *                                             tutor-coach-programmes)
  *   /programmes/<slug>/       Programme       one entry of `programmes` (layout tutor-coach-programme)
- *   /approach/                Approach        intro.page, content.text, features.alternating, content.steps, cta.banner
- *   /about/                   About           intro.page, content.media (portrait), info.panel, content.text, cta.banner
- *   /faqs/                    FAQs            intro.page, faq.list, cta.banner
- *   /contact/                 Contact         intro.page, contact.details, contact.form (not connected)
+ *   /approach/                Approach        content.steps (opening), content.text, features.alternating, cta.banner
+ *   /about/                   About           hero.split (portrait at the page edge), content.text, info.panel, content.text,
+ *                                             cta.banner
+ *   /faqs/                    FAQs            faq.list (opening), cta.banner
+ *   /contact/                 Contact         contact.form (opening, with the contacts; not connected)
  *
  * Collections: `programmes` (4, entry and index pages), `instructors` (1, data only: the tutor's profile), `faqs` (6,
  * data only: the questions the Home and FAQs pages show). The process steps (4) are the content.steps placements'
@@ -133,26 +134,28 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
               heading: 'Nadia Brennan',
               body: [
                 'Nadia teaches maths, reading and writing, and study skills, to learners from primary school to adulthood. Every learner starts with a conversation about what feels hard at the moment.',
-                'Lessons are patient and practical: one idea at a time, in the learner’s own words, with a small task to take away.'
+                'Lessons are patient and practical: one idea at a time, in the learner’s own words, with a task to take away.'
               ],
               points: [],
               image: sampleImage('tutor-coach-tutor'),
               // A reading link, not a button: the page's filled buttons stay the enquiry.
               actionLabel: '',
-              linkLabel: 'About the tutor',
+              linkLabel: 'How Nadia teaches',
               link: pageLink('about')
             },
             { variant: { layout: 'media-end' } }
           ),
-          b.place('content.steps', {
-            eyebrow: 'How we work',
-            heading: 'Four steps from first message to lessons',
-            lead: 'There is no pressure to book. The first conversation is how we both find out whether lessons are a good fit.',
-            steps: stepItems(),
-            actionLabel: 'Read about the approach',
-            actionLink: pageLink('approach')
-          }, { variant: { tone: 'muted' } }),
-          b.place('info.panel', {
+          b.place('content.steps-media', {
+            eyebrow: 'Inside a lesson',
+            heading: 'How we work through a problem',
+            lead: 'Choose a stage to see it.',
+            steps: [
+              { title: 'Sketch the problem', description: 'Nadia and the learner draw it before anyone calculates, so the question is clear on the page.', image: sampleImage('tutor-coach-tablet') },
+              { title: 'Explain the next step', description: 'The learner says what comes next in their own words. If the words run out, that is where the teaching starts.', image: sampleImage('tutor-coach-lesson') },
+              { title: 'Try another alone', description: 'A similar question, with no help, then the same idea again at home.', image: sampleImage('tutor-coach-desk') }
+            ]
+          }),
+        b.place('info.panel', {
             eyebrow: 'Practical details',
             heading: 'Formats, places and times',
             lead: 'How, where and when lessons happen, and what comes first.',
@@ -167,16 +170,11 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             actionLink: pageLink('contact')
           }, { variant: { tone: 'inverse', layout: 'beside' } }),
           b.place(
-            'faq.list',
-            { eyebrow: 'Questions', heading: 'What parents and learners ask first', lead: 'More answers are on the FAQs page.', items: faqItems(4) },
-            { variant: { tone: 'muted' } }
-          ),
-          b.place(
             'cta.banner',
             {
               eyebrow: 'Introductory enquiry',
               heading: 'Tell us about the learner',
-              lead: 'A few details are enough to start: the programme, the level and the format you prefer. We will reply with what happens next.',
+              lead: 'A few details are enough to start: the programme, the level and the format you prefer. Nadia replies to every message herself.',
               primaryLabel: 'Ask about lessons',
               primaryLink: pageLink('contact'),
               secondaryLabel: 'Read the FAQs',
@@ -187,7 +185,11 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
         ]
       ),
       kitPage({ key: 'approach', title: 'Approach', route: '/approach/', description: 'How lessons are planned and taught, and what we do not promise.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Approach', heading: 'How lessons work', lead: 'Plain explanations, small steps and regular reviews: what to expect from the first conversation onwards.' }),
+        b.place(
+          'content.steps',
+          { eyebrow: 'Approach', heading: 'How lessons work', headingLevel: 'h1', lead: 'The same four steps for every learner, from the first message onwards.', steps: stepItems(), actionLabel: 'Ask about lessons', actionLink: pageLink('contact') },
+          { variant: { tone: 'opening', layout: 'split' } }
+        ),
         b.place('content.text', {
           eyebrow: 'Principles',
           heading: 'What guides the lessons',
@@ -212,7 +214,6 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'muted' } }
         ),
-        b.place('content.steps', { eyebrow: 'Working together', heading: 'From first message to lessons', lead: 'The same four steps for every learner.', steps: stepItems() }, { variant: { layout: 'split' } }),
         b.place(
           'cta.banner',
           { eyebrow: 'Next step', heading: 'Ask about lessons', lead: 'Tell us who the learner is and what you hope lessons will help with.', primaryLabel: 'Ask about lessons', primaryLink: pageLink('contact') },
@@ -220,37 +221,50 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
         )
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About the tutor behind {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'About', heading: 'About your tutor', lead: 'Who teaches, how they teach and what to expect from the first lesson.' }),
         b.place(
-          'content.media',
+          'hero.split',
           {
-            eyebrow: 'Nadia Brennan',
-            heading: 'Patient, practical lessons',
-            body: [
-              'Nadia teaches maths, reading and writing, and study skills to learners from primary school to adulthood. She works best with learners who have lost confidence, and with families who want to understand the plan.',
-              'Lessons are unhurried. A learner is never rushed past a question, and every session ends with something small to try before the next.'
+            eyebrow: 'Your tutor',
+            heading: 'Nadia Brennan',
+            lead: 'Patient, practical lessons for learners who have lost confidence, and for families who want to understand the plan.',
+            primaryLabel: 'Ask about lessons',
+            primaryLink: pageLink('contact'),
+            secondaryLabel: '',
+            secondaryLink: NO_LINK,
+            dateLabel: '',
+            dateDay: '',
+            dateTime: '',
+            facts: [
+            { label: 'Teaches', value: 'Maths, reading and writing, study skills' },
+            { label: 'Learners', value: 'Primary school to adults' },
+            { label: 'Where', value: 'Online, or at 12 Cedar Lane' }
             ],
-            points: [],
-            image: sampleImage('tutor-coach-tutor'),
-            actionLabel: 'Ask about lessons',
-            actionLink: pageLink('contact')
+            note: '',
+            image: sampleImage('tutor-coach-tutor')
           },
-          { variant: { layout: 'media-end' } }
+          { variant: { layout: 'aside', size: 'page' }, overrides: { container: { base: { 'var:copyShare': 7 } } } }
         ),
+        b.place('content.text', {
+          eyebrow: 'How Nadia teaches',
+          heading: 'Unhurried, and never rushed past a question',
+          body: [
+            'Every learner starts with a conversation about what feels hard at the moment. The first lessons find out what is already secure, so time is spent on the right things.',
+            'Every session ends with one thing to try before the next.'
+          ]
+        }),
         b.place(
           'info.panel',
           {
             eyebrow: 'Background',
-            heading: 'Qualifications, experience and checks',
-            lead: 'Families are right to ask. Ask in your enquiry, and the details are shared in full before the first lesson.',
+            heading: 'What you can check first',
+            lead: 'Families are right to ask, and every answer comes before the first lesson.',
             items: [
-              // The tutor's own qualifications, experience and checks: empty, their rows stay hidden until they are added.
-              { label: 'Qualifications', value: '', link: NO_LINK },
-              { label: 'Teaching experience', value: '', link: NO_LINK },
-              { label: 'Background and safeguarding checks', value: 'Shared before the first lesson: ask in your enquiry', link: NO_LINK }
+              { label: 'Qualifications', value: 'Certificates to see before the first lesson', link: NO_LINK },
+              { label: 'Safeguarding', value: 'A current background check, shown to every family', link: NO_LINK },
+              { label: 'First lesson', value: 'A parent or carer is welcome to sit in', link: NO_LINK }
             ]
           },
-          { variant: { tone: 'muted', layout: 'stacked' } }
+          { variant: { tone: 'muted', layout: 'beside' } }
         ),
         b.place('content.text', {
           eyebrow: 'Working with families',
@@ -262,45 +276,39 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
         }),
         b.place(
           'cta.banner',
-          { eyebrow: 'Next step', heading: 'Start with a conversation', lead: 'Ask about lessons and we will reply with what happens next.', primaryLabel: 'Ask about lessons', primaryLink: pageLink('contact') },
+          { eyebrow: 'Next step', heading: 'Start with a conversation', lead: 'Ask about lessons. Nadia replies to every message herself.', primaryLabel: 'Ask about lessons', primaryLink: pageLink('contact') },
           { variant: { layout: 'band' } }
         )
       ]),
       kitPage({ key: 'faqs', title: 'FAQs', route: '/faqs/', description: 'Answers to common questions about lessons, formats and fees.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'FAQs', heading: 'Questions and answers', lead: 'About lessons, formats, fees and what to send. Anything missing? Ask.' }),
-        b.place('faq.list', { eyebrow: '', heading: 'Common questions', lead: 'Short, honest answers.', items: faqItems() }),
+        b.place('faq.list', { eyebrow: 'FAQs', heading: 'Questions and answers', headingLevel: 'h1', lead: 'About lessons, formats, fees and what to send. Anything missing? Ask.', items: faqItems() }, { variant: { tone: 'opening' } }),
         b.place(
           'cta.banner',
           { eyebrow: 'Still wondering?', heading: 'Ask us directly', lead: 'If your question is not here, send it with your enquiry.', primaryLabel: 'Ask about lessons', primaryLink: pageLink('contact') },
-          { variant: { layout: 'band' } }
+          { variant: { layout: 'default', tone: 'inverse' } }
         )
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask about lessons with {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Ask about lessons', lead: 'Tell us who the learner is and what you would like lessons to help with.' }),
-        b.place('contact.details', {
-          eyebrow: 'Write or call',
-          heading: 'Contact details',
-          lead: 'Write or call: whichever suits you.',
-          items: [
-            { icon: 'mail', label: 'Email', value: 'lessons@example.com', link: { type: 'email', target: 'lessons@example.com' } },
-            { icon: 'phone', label: 'Phone', value: '+1 555 0142', link: { type: 'tel', target: '+15550142' } },
-            { icon: 'map-pin', label: 'Where', value: '12 Cedar Lane, or online', link: NO_LINK },
-            { icon: 'clock', label: 'Hours', value: 'After school and weekends, by arrangement', link: NO_LINK }
-          ]
-        }),
         b.place(
           'contact.form',
           {
-            eyebrow: '',
-            heading: 'Your enquiry',
-            lead: 'Contact details, the programme, the learner’s level and your preferred format. Nothing else is needed.',
+            eyebrow: 'Contact',
+            heading: 'Ask about lessons',
+            headingLevel: 'h1',
+            lead: 'Tell us who the learner is and what you would like lessons to help with.',
+            contacts: [
+              { label: 'Email', value: 'lessons@example.com', link: { type: 'email', target: 'lessons@example.com' } },
+              { label: 'Phone', value: '+1 555 0142', link: { type: 'tel', target: '+15550142' } },
+              { label: 'Where', value: '12 Cedar Lane, or online', link: NO_LINK },
+              { label: 'When', value: 'After school and weekends, by arrangement', link: NO_LINK }
+            ],
             fields: FORM_FIELDS,
             endpoint: '',
             accessKey: '',
             submitLabel: 'Send enquiry',
             privacyNotice: []
           },
-          { variant: { tone: 'muted' } }
+          { variant: { tone: 'opening' } }
         )
       ])
     ],

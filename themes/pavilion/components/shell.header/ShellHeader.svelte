@@ -1527,4 +1527,58 @@
 			border-color: Highlight;
 		}
 	}
+
+	/*
+	 * The bar is one joined row, as the theme's boards are: each link a full-height cell between hairlines, the page
+	 * shown a tinted cell on its tab, and the action the last cell, filled, out to the page's own edge.
+	 */
+	@media (min-width: 1024px) {
+		.so-header__inner:where(.so-header:not(.so-header--folded) *) {
+			column-gap: 0;
+			max-width: none;
+			padding-block: 0;
+			padding-inline-start: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
+		}
+		.so-header__inner:where(.so-header:not(.so-header--folded) *):where(:has(> :global(.so-header__cta:last-child))) {
+			padding-inline-end: 0;
+		}
+		.so-header__identity:where(.so-header:not(.so-header--folded) *) {
+			padding-inline-end: var(--so-space-lg);
+		}
+		.so-header__nav:where(.so-header:not(.so-header--folded) *) {
+			margin-block: 0;
+		}
+		.so-header__list:where(.so-header:not(.so-header--folded) *) {
+			column-gap: 0;
+		}
+		.so-header__item:where(.so-header:not(.so-header--folded) .so-header__list > *) {
+			min-height: 72px;
+			border-inline-start: 1px solid var(--so-header-line);
+		}
+		:where(.so-header:not(.so-header--folded) .so-header__list > .so-header__item) > :global(.so-header__link) {
+			padding-inline: clamp(var(--so-space-sm), 1.3vw, var(--so-space-lg));
+		}
+		.so-header__item--current:where(.so-header:not(.so-header--folded) .so-header__list > *) {
+			background: color-mix(in srgb, var(--so-header-tab) 9%, transparent);
+		}
+		.so-header__item--current:where(.so-header:not(.so-header--folded) .so-header__list > *)::after {
+			inset-inline: 0;
+			border-radius: 0;
+		}
+		:where(.so-header:not(.so-header--folded) .so-header__inner) > :global(.so-header__cta) {
+			align-self: stretch;
+			align-items: center;
+			min-height: 72px;
+			padding-inline: var(--so-space-xl);
+			border-radius: 0;
+		}
+		:where(.so-header:not(.so-header--folded) .so-header__inner) > :global(.so-header__cta:where(.so-btn--secondary)) {
+			border-width: 0;
+			border-inline-start: 1px solid var(--so-header-line);
+			background: none;
+		}
+		:where(.so-header:not(.so-header--folded) .so-header__inner) > :global(.so-header__cta:where(:focus-visible)) {
+			outline-offset: -5px;
+		}
+	}
 </style>

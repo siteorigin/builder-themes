@@ -10,9 +10,9 @@
  *   /programme/category/<id>/  one track's sessions (the same layout; the term archive of "categories")
  *   /speakers/                 the speakers collection's index (conference-speakers)
  *   /speakers/<slug>/          a speaker (conference-speaker)
- *   /venue/                    Venue (kit page): practical facts, arriving, rooms
- *   /register/                 Register (kit page): registration provider not connected yet, what to know
- *   /contact/                  Contact (kit page): details and a form that says it is not connected
+ *   /venue/                    Venue (kit page): opens on the door time and the hall; practical facts, arriving, rooms
+ *   /register/                 Register (kit page): opens on the dates panel; the steps once the registration provider is connected, what to know
+ *   /contact/                  Contact (kit page): opens on the contact details; a form that says it is not connected
  * Collections own /programme/ and /speakers/, so no kit page claims either.
  *
  * Dates are all counted from the demo anchor (dates.ts). The programme lists every session of both days, so a site
@@ -194,11 +194,13 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
           dateDay: SHORT_RANGE.split(' ')[0].replace('–', '\u2060–\u2060'),
           dateTime: SHORT_RANGE.split(' ').slice(1).join(' '),
           facts: [
+            { label: 'Thursday', value: 'Opening keynote at 9:30' },
+            { label: 'Friday', value: 'First session at 9:45' },
             { label: 'Where', value: 'The Quay Hall, Alder Bridge' }
           ],
           note: '',
           image: sampleImage('conference-session')
-        }, { variant: { layout: 'stage' }, overrides: { container: { base: { 'var:copyShare': 7 } } } }),
+        }, { variant: { layout: 'stage' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),
         // The agenda leads the page: both days side by side, every session time first, from the sessions collection. The
         // hero's second action jumps here (a phone reaches it a screen and more down); the full programme is below it.
         connectSessions(b, b.place('content.schedule', {
@@ -236,20 +238,17 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
         ),
         connectSpeakers(b, b.place('team.grid', { eyebrow: 'Speakers', heading: 'Who is speaking', lead: 'Practitioners from community venues, local groups and public services. Each name opens their page.' })),
         b.place(
-          'info.panel',
+          'content.media',
           {
             eyebrow: 'Venue',
             heading: 'The Quay Hall, Alder Bridge',
-            lead: 'A civic hall a short walk from the tram stop.',
-            items: [
-              { label: 'Address', value: 'The Quay Hall\n12 Cedar Lane\nAlder Bridge', link: NO_LINK },
-              { label: 'Getting there', value: 'Tram 4 to Cedar Lane, then two minutes on foot. Bicycle racks by the main entrance.', link: NO_LINK },
-              { label: 'Access', value: 'Step-free entrance and lifts to every floor. Ask us about a quiet room or any other need.', link: NO_LINK },
-              { label: 'Doors', value: `8:30 on both days, ${ZONE}`, link: NO_LINK },
-              { label: 'Questions', value: EMAIL, link: { type: 'email', target: EMAIL } }
-            ],
+            body: ['A civic hall two minutes on foot from the tram. Sessions run in two rooms, with coffee and conversation in the foyer between them.'],
+            points: [{ text: 'Doors at 8:30 on both days' }, { text: 'Tram 4 to Cedar Lane' }, { text: 'Step-free entrance and lifts to every floor' }],
+            image: sampleImage('conference-foyer'),
             actionLabel: 'Venue and travel',
-            actionLink: pageLink('venue')
+            actionLink: pageLink('venue'),
+            linkLabel: '',
+            link: NO_LINK
           },
           { variant: { tone: 'muted' } }
         ),
@@ -269,11 +268,28 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
         )
       ]),
       kitPage({ key: 'venue', title: 'Venue', route: '/venue/', description: 'Where {siteName} takes place, how to get there and what access is like.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Venue',
-          heading: 'The Quay Hall',
-          lead: 'Everything you need to find us, get in and feel at home for two days.'
-        }),
+        b.place(
+          'hero.split',
+          {
+            eyebrow: 'Venue',
+            heading: 'The Quay Hall',
+            lead: 'A civic hall on the quay in Alder Bridge, two minutes from the tram.',
+            primaryLabel: 'Ask about access',
+            primaryLink: pageLink('contact'),
+            secondaryLabel: '',
+            secondaryLink: NO_LINK,
+            dateLabel: 'Doors, both mornings',
+            dateDay: '8:30',
+            dateTime: 'Sessions from 9:30',
+            facts: [
+            { label: 'Address', value: '12 Cedar Lane, Alder Bridge' },
+            { label: 'Tram', value: 'Line 4 to Cedar Lane' }
+            ],
+            note: '',
+            image: sampleImage('conference-hall')
+          },
+          { variant: { layout: 'stage', size: 'page' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }
+        ),
         b.place(
           'info.panel',
           {
@@ -321,7 +337,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
               'Each session page names its room, so you always know where to go next.'
             ],
             points: [{ text: 'Main hall: keynotes and larger sessions' }, { text: 'Lecture room: workshops and smaller sessions' }, { text: 'Foyer: registration, coffee and quiet corners' }],
-            image: sampleImage('conference-foyer'),
+            image: sampleImage('conference-lecture-room'),
             actionLabel: 'View the programme',
             actionLink: collectionLink('sessions'),
             linkLabel: '',
@@ -344,39 +360,29 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
         )
       ]),
       kitPage({ key: 'register', title: 'Register', route: '/register/', description: 'How registration for {siteName} works and what to know before you book.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Register',
-          heading: 'Register for the forum',
-          lead: `Tickets for ${DATE_RANGE} are sold through an external ticketing provider.`
-        }),
-        b.place('layout.section', {}, { variant: { width: 'default', spacing: 'compact' }, slots: { content: [b.place('block.callout', {
-          icon: 'info',
-          eyebrow: 'Registration',
-          heading: 'Registration opens soon',
-          // The callout sits straight under the page's h1, so its heading is the next level down.
-          headingLevel: 'h2',
-          text: 'Ticket options and prices will appear here when booking opens. Until then, explore the programme or write to the organisers with a question.',
-          actionLabel: 'Contact the organisers',
-          actionLink: pageLink('contact')
-        })] } }),
         b.place(
-          'info.panel',
+          'hero.split',
           {
-            eyebrow: '',
-            heading: 'Before you register',
-            lead: '',
-            items: [
-              { label: 'Dates', value: WHEN, link: NO_LINK },
-              // Ticket types and fees are the organisers' own: empty, their rows stay hidden until they are added.
-              { label: 'Ticket types', value: '', link: NO_LINK },
-              { label: 'Fees', value: '', link: NO_LINK },
-              { label: 'Group bookings', value: 'Write to the organisers to ask.', link: pageLink('contact') },
-              { label: 'Venue', value: ADDRESS, link: pageLink('venue') }
+            eyebrow: 'Register',
+            heading: 'Registration opens soon',
+            lead: 'Ticket options and prices will appear here when booking opens, through an external ticketing provider.',
+            primaryLabel: 'Contact the organisers',
+            primaryLink: pageLink('contact'),
+            secondaryLabel: 'View the programme',
+            secondaryLink: collectionLink('sessions'),
+            dateLabel: 'Thursday and Friday',
+            dateDay: SHORT_RANGE.split(' ')[0].replace('–', '\u2060–\u2060'),
+            dateTime: SHORT_RANGE.split(' ').slice(1).join(' '),
+            facts: [
+            { label: 'Thursday', value: '9:30 to 15:00' },
+            { label: 'Friday', value: '9:45 to 15:30' },
+            { label: 'Where', value: 'The Quay Hall, Alder Bridge', link: pageLink('venue') },
+            { label: 'Group bookings', value: 'Write to the organisers', link: pageLink('contact') }
             ],
-            actionLabel: 'View the programme',
-            actionLink: collectionLink('sessions')
+            note: '',
+            image: null
           },
-          { variant: { tone: 'muted', layout: 'beside' } }
+          { variant: { layout: 'stage', size: 'page' } }
         ),
         b.place('content.steps', {
           eyebrow: 'When registration opens',
@@ -408,11 +414,11 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
         b.place('faq.list', { eyebrow: 'Questions', heading: 'About registering', lead: '', items: [{ ...FAQ[0], answer: registerAnswer(true) }, FAQ[1], FAQ[4]] }, { variant: { tone: 'default' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact the organisers of {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Write to the organisers', lead: 'Questions about sessions, access, group bookings or when registration opens.' }),
         b.place('contact.details', {
-          eyebrow: '',
-          heading: 'Contact details',
-          lead: 'The quickest way to reach us is by email.',
+          eyebrow: 'Contact',
+          heading: 'Write to the organisers',
+          headingLevel: 'h1',
+          lead: 'Questions about sessions, access, group bookings or when registration opens. Email is the quickest way.',
           items: [
             { icon: 'mail', label: 'Email', value: EMAIL, link: { type: 'email', target: EMAIL } },
             { icon: 'phone', label: 'Telephone', value: PHONE, link: { type: 'tel', target: '+15550142' } },
@@ -420,7 +426,7 @@ export const CONFERENCE_KIT: SiteKit = siteKit(
           ],
           actionLabel: '',
           actionLink: NO_LINK
-        }),
+        }, { variant: { tone: 'opening' } }),
         b.place(
           'contact.form',
           {

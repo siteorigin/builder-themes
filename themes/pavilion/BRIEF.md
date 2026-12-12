@@ -43,9 +43,11 @@ information. A preschool page is spacious, a conference programme is compact.
 
 ## The strong moves
 
-1. **The board** (`hero.split`): six layouts of the same cells. Default, the title beside the picture with the date and
+1. **The board** (`hero.split`): seven layouts of the same cells. Default, the title beside the picture with the date and
    details along the foot; Picture first, its mirror; Wide picture below, under a large date; Wide picture above;
-   Full-width picture, the board rising from its foot; Ledger, the title over a list of routes beside a tall picture.
+   Full-width picture, the board rising from its foot; Ledger, the title over a directory of large routes joined to a
+   picture that runs to the page's edge; Picture to the edge, the title and ruled details on open ground beside it. A
+   smaller size opens an inner page.
    On a phone the date comes straight after a band of the picture, and Ledger's picture heads its list of routes.
 2. **The date cell.** The highlight colour, with the day set large. It appears only for a real date; an empty day hides it.
 3. **Open ground between boards.** Route rows, questions, a featured story and the participation copy stand on the
@@ -53,17 +55,26 @@ information. A preschool page is spacious, a conference programme is compact.
 
 ### Moves by family
 
-- `shell`: the header stands on its look's own ground with the name large and one action; its notice is optional and
+- `shell`: the header stands on its look's own ground with the name large; from laptops up its links are full-height
+  cells on hairlines and the action is a filled cell that closes the bar at the page's edge; its notice is optional and
   carries one dated line. The footer leads with the name and a panel of contact facts, the page lists beside it.
 - `hero`, `intro`: `hero.split` is the board; `intro.page` opens an inner page on the same ground with a large title.
 - `routes.audience`: Panel (cells side by side), Rows (open ruled rows beside the heading), Week (a board led by a brand
   cell, each row led by its day; with five or more rows the brand cell runs across the top).
 - `info.panel`: Beside is a board of the title cell and the ruled facts; Stacked is the list alone under its heading.
-- `content`: `content.steps` is a board of numbered cells (or a rail beside the heading); `content.schedule` heads each
+- `content`: `content.steps` is a staircase of joined cells, each higher and deeper than the last (or a rail
+  beside the heading); `content.schedule` heads each
   day with a brand bar and joins days side by side; `content.media` sets a large picture beside open copy.
 - `blog`: cards with the picture to their edges, date rows with a chip, and a featured story with no box.
 - `features`: cells in one board, pictures to the edge.
 - `cta`: Default is a board of the copy and its action; Closing band fills the page's width in the look's closing colour.
+- **Page opening** (a tone of `content.steps`, `content.schedule`, `faq.list`, `team.grid`, `routes.audience`,
+  `blog.posts`, `contact.details` and `contact.form`): the section that is the point of a page opens it, on the look's
+  opening ground with the page's title. A page of questions opens on the questions, a day on the day.
+- `contact.form`: the ways to reach someone are ruled beside the form, so a form with no service still has an
+  alternative; its Board layout joins a brand panel to the form. The notice that it is not connected heads the panel.
+- `testimonials`: the featured words fill the head of one joined board. `logos`: a joined strip, one cell to a name.
+  `site.search`: one large bar, the box and its button joined.
 - `team`, `faq`, `contact`, `pricing`, `data`, `tabs`, `media`, `site`, `block`, `shop`: hairlines and white cells on the
   same tokens. `stats`, `testimonials` and `logos` make no claim until the owner supplies one.
 
@@ -140,9 +151,12 @@ Each kit ships in a look of its own, with an opening composed for its purpose.
 | Kit | Name | Look | Opening | Collections |
 | --- | --- | --- | --- | --- |
 | `charity` | Open Hands Initiative | the theme's own | the board: next garden day beside people sharing the harvest | programmes, stories, volunteer roles |
-| `community-faith` | Cedar Community | `gather` | full-width picture of the lunch table, the Sunday invitation rising from it | gatherings, events, groups, contacts, faqs |
+| `community-faith` | Cedar Community | `gather` | full-width picture of a shared supper, the Sunday invitation rising from it | gatherings, events, groups, contacts, faqs |
 | `tutor-coach` | Clear Path Learning | `quiet` | a directory of learner levels joined to a photograph of a lesson | programmes, faqs |
-| `preschool-daycare` | Little Oaks Early Learning | `learning` | the illustrated room across the top, admissions facts under it | age groups, team, routine, faqs |
+| `preschool-daycare` | Little Oaks Early Learning | `learning` | painted blocks, a train and a knitted elephant across the top, admissions facts under them | age groups, team, routine, faqs |
 | `conference` | Common Ground Forum | `civic` | the two dates set very large over the hall in session, then the programme | sessions, speakers, faqs |
+
+Past its Home each kit opens its pages its own way: Charity on joined boards, Cedar Community on photographs at the page's
+edge, Clear Path on open ruled type, Little Oaks on its illustrations and staircase, Common Ground on one giant figure.
 
 Route plans are in each kit file's header comment. Demo dates anchor in `kits/dates.ts`; refresh them before a release.
