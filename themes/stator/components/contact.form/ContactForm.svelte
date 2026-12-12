@@ -14,8 +14,8 @@
 	 * page of the site or a web address, and it tells the site's analytics (siteorigin:form-submitted, by form name) and
 	 * the site's draft keeper (data-keep-draft, draftsendstart, draftsendfailed, draftsendstate).
 	 *
-	 * Three layouts set it open on the page, for a page that is all form: a page to write on, the message as large as a
-	 * heading; the choice first, its answers as large as an app's; and a prompt, asked a line at a time. The fields, their names and their checks are the same in every one.
+	 * Three layouts set it open on the page, for a page that is all form: the fields alone, on the
+	 * section's own ground; the same with its choices as tags; and a prompt, asked a line at a time. The fields, their names and their checks are the same in every one.
 	 */
 	import { flushSync, tick } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -1390,66 +1390,39 @@
 		border: 0;
 	}
 
-	/* A page to write on: the message is the largest thing here, and is written in type as large as a heading. */
-	:where(.so-form__field:where(.so-form--layout-page *):where(:has(> textarea))) .so-form__control {
-		min-height: max(16rem, 42vh);
-		padding: var(--so-space-lg);
-		border: 2px solid var(--so-color-text);
-		border-radius: 0;
-		box-shadow: none;
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: 1.25;
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-	}
-	/* The example in it is lighter, so it never passes for an answer. */
-	.so-form__control:where(.so-form--layout-page *)::placeholder {
-		font-weight: var(--so-text-body-weight);
-	}
+	/* Open on the page: the fields alone on the section's own ground, each with a strong edge. */
 	.so-form__control:where(.so-form--layout-page *) {
 		border-color: var(--so-color-text);
 		box-shadow: none;
 	}
 
-	/* The choice first, as the app draws one: each answer a row as wide as the form with its mark at the end. */
+	/* Choices as tags, the way an app offers them: each as wide as its words, and filled once it is chosen. */
+	.so-form__choices:where(.so-form--layout-options *) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--so-space-sm);
+	}
 	:where(.so-form__choices:where(.so-form--layout-options *)) .so-form__label {
-		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
-		line-height: var(--so-text-h3-line-height);
+		flex: 0 0 100%;
+	}
+	:where(.so-form__choices:where(.so-form--layout-options *)) :is(.so-form__hint, .so-form__error) {
+		flex: 0 0 100%;
+		margin-block-start: 0;
 	}
 	:where(.so-form__choices:where(.so-form--layout-options *)) .so-form__option {
-		flex-direction: row-reverse;
-		justify-content: space-between;
-		gap: var(--so-space-lg);
-		min-height: 4.5rem;
-		padding: var(--so-space-md) var(--so-space-lg);
+		min-height: 3rem;
+		margin-block-start: 0;
+		padding: var(--so-space-xs) var(--so-space-md);
+		border: 1px solid var(--form-edge);
+		border-radius: var(--so-radius-lg);
+		background-color: transparent;
+		color: var(--form-ink);
+	}
+	:where(.so-form__choices:where(.so-form--layout-options *)) .so-form__option:where(:has(:checked)) {
+		border-color: var(--so-color-surface);
+		background-color: var(--so-color-surface);
+		box-shadow: 0 0 0 1px var(--form-edge);
 		color: var(--so-color-text);
-	}
-	:where(.so-form__choices:where(.so-form--layout-options *)) .so-form__option:where(:first-of-type) {
-		border-start-start-radius: var(--so-radius-lg);
-		border-start-end-radius: var(--so-radius-lg);
-	}
-	:where(.so-form__choices:where(.so-form--layout-options *)) .so-form__option:where(:last-of-type) {
-		border-end-start-radius: var(--so-radius-lg);
-		border-end-end-radius: var(--so-radius-lg);
-	}
-	:where(.so-form__choices:where(.so-form--layout-options *)) .so-form__option-text {
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: 1.15;
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		overflow-wrap: anywhere;
-	}
-	:where(.so-form__choices:where(.so-form--layout-options *)) .so-form__toggle {
-		width: 2.25rem;
-		height: 2.25rem;
-		border-width: 3px;
-		border-color: color-mix(in srgb, var(--so-color-muted) 80%, var(--so-color-surface));
-	}
-	:where(.so-form__choices:where(.so-form--layout-options *)) .so-form__toggle:where(:checked) {
-		border-color: var(--so-color-brand);
 	}
 
 	/* Asked a line at a time, as a terminal asks: the question at the start, the answer typed after it. */

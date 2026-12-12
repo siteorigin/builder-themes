@@ -757,10 +757,10 @@
 					"label": "Centred, one column"
 				},
 				"page": {
-					"label": "A page to write on"
+					"label": "Open on the page"
 				},
 				"options": {
-					"label": "Large choices first"
+					"label": "Open on the page, choices as tags"
 				},
 				"prompt": {
 					"label": "A line at a time"

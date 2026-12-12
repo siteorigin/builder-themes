@@ -21,7 +21,7 @@ export function inSection(b: ContentBuilder, children: string[], tone: 'default'
  */
 export function contactForm(
   b: ContentBuilder,
-  form: { heading: string; lead: string; contacts?: Array<[label: string, email: string]>; /** The address to use while the form is not connected, when none is listed beside it. */ instead?: string; emailLabel?: string; topics: Array<[label: string, value: string]>; message: string; extra?: Array<{ label: string; name: string }>; /** What the message and the topic are asked as, when not by those names. */ messageLabel?: string; topicLabel?: string; /** What is asked first: the message, the topic as a list of choices, or the question whole (the topic, then the message). */ first?: 'message' | 'topic' | 'question' },
+  form: { heading: string; lead: string; contacts?: Array<[label: string, email: string]>; /** The address to use while the form is not connected, when none is listed beside it. */ instead?: string; emailLabel?: string; topics: Array<[label: string, value: string]>; message: string; extra?: Array<{ label: string; name: string }>; /** What the topic is asked as, when not by that name. */ topicLabel?: string; /** What is asked first: the topic, as choices to tick, or the question whole (the topic, then the message). */ first?: 'topic' | 'question' },
   /** How the page is arranged: the form's tone and layout, and Heading 1 where the form opens the page. */
   look: { tone?: 'default' | 'muted' | 'stage'; layout?: 'default' | 'split' | 'centered' | 'page' | 'options' | 'prompt' | 'handover'; title?: boolean; /** Handover: what its two groups and its reply are headed, and the reply. */ handover?: { firstHeading: string; secondHeading: string; replyHeading: string; replyText: string } } = {}
 ): string {
@@ -37,7 +37,7 @@ export function contactForm(
       placeholder: 'Choose a topic',
       options: [...form.topics, ['Something else', 'other'] as [string, string]].map(([label, value], i) => ({ id: `choice-${i + 1}`, label, value }))
     },
-    { label: form.messageLabel ?? 'Message', name: 'message', type: 'textarea', required: true, placeholder: form.message }
+    { label: 'Message', name: 'message', type: 'textarea', required: true, placeholder: form.message }
   ];
   const opens = (f: { name: string }) => Number(f.name === form.first || (form.first === 'question' && (f.name === 'topic' || f.name === 'message')));
   const fields = [...asked].sort((x, y) => opens(y) - opens(x)).map((f, i) => ({ id: `item-${i + 1}`, ...f }));

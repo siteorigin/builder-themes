@@ -133,6 +133,24 @@ function screensInWords(b: ContentBuilder): string {
   ]);
 }
 
+/** Contact opens on the easiest way to describe a fault: what was pressed, in order, as the app's own buttons. */
+function lastTap(b: ContentBuilder): string {
+  const taps = ['Offline maps', 'Riverside woods', 'Save'];
+  return b.el('taps', 'section', { name: 'What did you tap last?', styles: { base: { background: tok('color.stage'), color: tok('color.on-stage'), paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.3xl') }, phone: { paddingBlockEnd: tok('space.2xl') } } }, [
+    b.el('taps-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+      b.text('taps-title', 'h1', 'What did you tap last?', { name: 'Title', styles: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' } }),
+      b.el('taps-order', 'ol', { name: 'What was tapped, in order', styles: { base: { layout: 'row', align: 'center', customCss: 'list-style-type: none; margin: 0; padding: 0' }, tablet: { layout: 'stack', align: 'start' }, phone: { layout: 'stack', align: 'start' } } }, taps.map((tap, i) => {
+        const last = i === taps.length - 1;
+        return b.el(`tap-${i + 1}`, 'li', { name: tap, styles: { base: { layout: 'row', align: 'center' }, tablet: { layout: 'stack', align: 'start' }, phone: { layout: 'stack', align: 'start' } } }, [
+          b.text(`tap-${i + 1}-button`, 'span', tap, { name: 'Button', styles: { textStyle: tok('text.h2'), background: tok(last ? 'color.stage-action' : 'color.surface'), color: tok(last ? 'color.on-stage-action' : 'color.text'), paddingInline: tok('space.xl'), paddingBlock: tok('space.md'), radius: tok('radius.lg') } }),
+          ...(last ? [] : [b.el(`tap-${i + 1}-then`, 'div', { name: 'Then', styles: { base: { width: '3rem', height: '4px', background: tok('color.stage-action') }, tablet: { width: '4px', height: '1.5rem', marginInlineStart: tok('space.xl') }, phone: { width: '4px', height: '1.5rem', marginInlineStart: tok('space.xl') } } }, [])])
+        ]);
+      })),
+      b.text('taps-note', 'p', 'For example, to save a map before a walk. What you pressed, in order, and what happened next tells us more than the name of the fault.', { name: 'Note', styles: { textStyle: tok('text.lead'), maxWidth: '34em' } })
+    ])
+  ]);
+}
+
 export const MOBILE_APP_KIT: SiteKit = siteKit(
   {
     id: 'mobile-app',
@@ -278,6 +296,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
       ]),
       kitPage({ key: 'whats-new', title: 'What’s new', route: '/whats-new/', description: 'Release notes for {siteName}.' }, (b) => [changedParts(b)]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact the makers of {siteName}.' }, (b) => [
+        lastTap(b),
         contactForm(b, {
           heading: 'Write to us',
           lead: 'For a bug, tell us your phone, its software version and what you did. We reply by email.',
@@ -286,7 +305,7 @@ export const MOBILE_APP_KIT: SiteKit = siteKit(
           topicLabel: 'What is it about?',
           first: 'topic',
           message: 'What happened, or what would you like it to do?'
-        }, { tone: 'stage', layout: 'options', title: true })
+        }, { tone: 'default', layout: 'options' })
       ])
     ],
     collections: [

@@ -147,6 +147,23 @@ function briefAndDraft(b: ContentBuilder): string {
   ]);
 }
 
+/** Contact opens on the question that shapes a draft: three of the sample documents, with only their readers marked. */
+function whoReadsIt(b: ContentBuilder): string {
+  const pieces = [['A project update for ', 'the leadership team'], ['A policy summary for ', 'all staff'], ['An email to ', 'a customer whose order is late']];
+  return b.el('readers', 'section', { name: 'Who reads it', styles: { base: { background: tok('color.background'), color: tok('color.text'), paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.2xl') } } }, [
+    b.el('readers-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, phone: { gap: tok('space.lg') } } }, [
+      b.text('readers-title', 'h1', 'Who are you writing for?', { name: 'Title', styles: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' } }),
+      b.el('readers-pieces', 'div', { name: 'Three pieces of writing', styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
+        ...pieces.map(([before, reader], i) => b.el(`piece-${i + 1}`, 'p', { name: 'Piece of writing', styles: { textStyle: tok('text.h2') } }, [
+          b.text(`piece-${i + 1}-what`, 'span', before, { name: 'What it is' }),
+          b.text(`piece-${i + 1}-reader`, 'span', reader, { name: 'Its reader', styles: { customCss: 'background-image: linear-gradient(var(--so-color-highlight), var(--so-color-highlight)); padding-inline: 0.12em; margin-inline: -0.06em' } })
+        ])),
+        b.text('piece-other', 'p', 'Or something quite different', { name: 'Anything else', styles: { textStyle: tok('text.h2') } })
+      ])
+    ])
+  ]);
+}
+
 export const AI_PRODUCT_KIT: SiteKit = siteKit(
   {
     id: 'ai-product',
@@ -303,15 +320,14 @@ export const AI_PRODUCT_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'open' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
+        whoReadsIt(b),
         contactForm(b, {
-          heading: 'What are you writing?',
-          lead: 'A person reads this, and tells you by email whether {siteName} helps.',
+          heading: 'Tell us about yours',
+          lead: 'Say what it is and who reads it. A person will tell you by email whether {siteName} helps.',
           contacts: [['General questions, plans and privacy', 'hello@draftwise.example'], ['Help with a draft or your account', 'support@draftwise.example']],
           topics: [['Plans and the trial', 'pricing'], ['Privacy and your briefs', 'privacy'], ['Whether it suits what you write', 'fit']],
-          messageLabel: 'What is it, and who reads it?',
-          first: 'message',
-          message: 'For example: an email to a customer whose order is late'
-        }, { tone: 'stage', layout: 'page', title: true })
+          message: 'What are you trying to write?'
+        }, { tone: 'stage', layout: 'page' })
       ])
     ],
     collections: [
