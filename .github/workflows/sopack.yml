@@ -39,7 +39,7 @@ jobs:
     name: Sopack (test key)
     if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.production) }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v6
         with:
@@ -70,7 +70,7 @@ jobs:
     name: Sopack (release build)
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.production }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 150
     steps:
       - name: Only develop is signed with the release key
         run: |
@@ -110,7 +110,7 @@ jobs:
     name: Sopack (release key)
     needs: release-build
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 45
     environment: theme-release
     steps:
       - name: Only develop is signed with the release key
