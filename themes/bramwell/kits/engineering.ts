@@ -319,7 +319,7 @@ const PROJECTS = [
     title: 'Service kits for a field team',
     slug: 'service-kits',
     date: '2026-04-08',
-    image: 'shopfloor-team',
+    image: 'kit-box',
     supplied: 'By the visit.',
     line: 'Machined spares, seals and fasteners for one job on site, in one box.',
     stop: 'Before we close the lid, agree what counts as a complete visit.',
@@ -481,7 +481,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
             lead: 'Four stages, in the order a job moves through the building.',
             steps: [
               { title: 'We read the drawing', description: 'The person who will program it and the person who will inspect it read it together, and send any questions back first. You get a quotation.', image: sampleImage('technical-drawings') },
-              { title: 'We set up and make', description: 'Machining and fabrication run in the same building. A first part is checked against the drawing before the batch is released.', image: sampleImage('machine-shop') },
+              { title: 'We set up and make', description: 'Machining and fabrication run in the same building. A first part is checked against the drawing before the batch is released.', image: sampleImage('first-part') },
               { title: 'We assemble and finish', description: 'Assembly, deburring and, where the drawing asks, finishing arranged with partners. Parts are packed in the order they are used.', image: sampleImage('shopfloor-team') },
               { title: 'We inspect and ship', description: 'Measured against the drawing revision you named, with a report where you asked for one. Anything out of tolerance is reported with the batch.', image: sampleImage('inspection-bench') }
             ]

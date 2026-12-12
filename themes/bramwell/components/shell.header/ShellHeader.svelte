@@ -473,7 +473,7 @@
 				</summary>
 			</details>
 			<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
-			<nav id="so-site-nav" class="so-header__nav" aria-labelledby={navNameId} bind:this={nav}>
+			<nav id="so-site-nav" class="so-header__nav" style:--header-bands={Math.max(1, groups.length)} style:--header-menu-fill={groups.length ? undefined : 0} aria-labelledby={navNameId} bind:this={nav}>
 				<span id={navNameId} hidden lang={textLang('mainNav')}>{text().mainNav}</span>
 				{#if groups.length}
 					<ul class="so-header__list">
@@ -551,6 +551,7 @@
 	.so-header {
 		/* A bar link's inline padding, and the hairline every rule in the bar and its menu is drawn in. */
 		--so-header-link-x: var(--so-space-sm);
+		--header-menu-fill: 100;
 		--header-hair: var(--so-color-border);
 		--header-quiet: color-mix(in srgb, currentColor 78%, transparent);
 		/* Its own light ground: the theme's colours for what is drawn straight on it. */
@@ -976,10 +977,11 @@
 	}
 
 	/*
-	 * The menu, below 1100px: an opaque panel hanging from the bar, its links ruled rows at least 48px tall on the
-	 * page's own start edge, submenus open in place and indented, the number and then the action at the foot. Taller
-	 * than the room below a sticky bar, it scrolls on its own. It takes the header's background and text colour, so it
-	 * reads as the header does. The current page is marked by a 2px bar on the gutter, left of the row's words.
+	 * The menu, below 1100px: the whole screen under the bar. Its links are ruled bands that share the screen's height
+	 * between them, their words as large as that many bands have room for, and the action is the last band, the width of
+	 * the screen, in the firm's strong colour, where a thumb reaches it. Submenus open in place and indented. Taller than
+	 * the screen, the menu scrolls on its own, and no band is under 48px. It takes the header's background and text
+	 * colour. The current page is marked by a thick bar on the window's edge, beside its words.
 	 */
 	@media (max-width: 1099.98px) {
 		.so-header__menu {
@@ -1004,8 +1006,12 @@
 			gap: 0;
 			max-height: calc(100vh - 100% + var(--so-header-notice, 0px));
 			max-height: calc(100dvh - 100% + var(--so-header-notice, 0px));
+			/* --header-menu-fill is the owner's: how much of the screen under the bar the menu covers, at least. */
+			min-height: calc((100vh - 100% + var(--so-header-notice, 0px)) * var(--header-menu-fill) / 100);
+			min-height: calc((100dvh - 100% + var(--so-header-notice, 0px)) * var(--header-menu-fill) / 100);
 			overflow-y: auto;
-			padding-block: 0 var(--so-space-lg);
+			--header-band-size: clamp(var(--so-text-h3-size), calc((100svh - 5rem) * var(--header-menu-fill) / 100 / (var(--header-bands) + 1) * 0.34), var(--so-text-display-size));
+			padding-block: 0;
 			padding-inline: var(--so-container-gutter);
 			border-block-end: 1px solid var(--header-hair);
 			box-shadow: var(--so-shadow-md);
@@ -1025,37 +1031,44 @@
 			display: flex;
 		}
 		.so-header__list {
+			flex: var(--header-bands) 0 auto;
 			flex-direction: column;
 			flex-wrap: nowrap;
+			align-items: stretch;
 			gap: 0;
 		}
 		.so-header__item {
-			display: block;
+			display: flex;
+			flex: 1 0 auto;
 		}
 		:where(.so-header__list) > .so-header__item:where(:not(:first-child)) {
 			border-block-start: 1px solid var(--header-hair);
 		}
 		:where(.so-header__item) > :global(.so-header__link) {
 			position: relative;
+			flex: 1;
+			align-items: center;
 			min-height: 48px;
 			padding-block: var(--so-space-xs);
 			padding-inline: 0;
 			border-block: 0;
 			color: inherit;
-			font-size: var(--so-text-body-size);
-		}
-		:where(.so-header__item) > :global(.so-header__link:where([aria-current='page'])),
-		:where(.so-header__item--current) > :global(.so-header__link) {
-			font-weight: var(--so-text-button-weight);
+			font-family: var(--so-text-h1-family);
+			font-size: var(--header-band-size);
+			line-height: 1.1;
+			font-weight: var(--so-text-h1-weight);
+			letter-spacing: var(--so-text-h1-tracking);
+			white-space: normal;
+			overflow-wrap: anywhere;
 		}
 		:where(.so-header__item) > :global(.so-header__link:where([aria-current='page'])::before),
 		:where(.so-header__item--current) > :global(.so-header__link::before) {
 			content: '';
 			position: absolute;
-			inset-block: var(--so-space-xs);
+			inset-block: 0;
 			inset-inline-start: calc(-1 * var(--so-container-gutter));
-			width: 2px;
-			background: currentColor;
+			width: calc(var(--so-container-gutter) * 0.5);
+			background: var(--so-color-accent);
 		}
 		.so-header__group {
 			display: flex;
@@ -1093,6 +1106,9 @@
 			padding-inline: 0;
 			border-radius: 0;
 			color: var(--header-quiet);
+			font-family: var(--so-text-body-family);
+			font-size: var(--so-text-lead-size);
+			letter-spacing: var(--so-text-lead-tracking);
 			font-weight: var(--so-text-body-weight);
 		}
 		:where(.so-header__sub) :where(.so-header__item--current) > :global(.so-header__link),
@@ -1107,15 +1123,40 @@
 		}
 		.so-header__phone {
 			align-self: stretch;
-			min-height: 48px;
+			flex: 0 0 auto;
+			min-height: 56px;
 			border-block-start: 1px solid var(--header-hair);
+			font-size: var(--so-text-lead-size);
 			text-decoration: none;
 		}
 		:global(.so-header__cta) {
+			flex: 1 0 auto;
 			align-self: stretch;
-			justify-content: center;
-			min-height: 48px;
-			margin-block-start: var(--so-space-md);
+			justify-content: flex-start;
+			min-height: 64px;
+			margin-inline: calc(-1 * var(--so-container-gutter));
+			padding-inline: var(--so-container-gutter);
+			border: 0;
+			border-radius: 0;
+			background: var(--so-color-field, var(--so-color-brand));
+			color: var(--so-color-on-field, var(--so-color-on-brand));
+			font-family: var(--so-text-h1-family);
+			font-size: var(--header-band-size);
+			line-height: 1.1;
+			font-weight: var(--so-text-h1-weight);
+			letter-spacing: var(--so-text-h1-tracking);
+			text-align: start;
+			text-wrap: balance;
+		}
+		/* The band runs to the window's edges, so its focus ring is drawn inside it. */
+		:global(.so-header__cta:where(:focus-visible)) {
+			outline: 2px solid currentColor;
+			outline-offset: -6px;
+		}
+		/* On the dark header the action takes the accent, so it stays a band of its own. */
+		:where(.so-header--surface-inverse) :global(.so-header__cta) {
+			background: var(--so-color-accent);
+			color: var(--so-color-inverse);
 		}
 	}
 	/* The bar's own copy of the action, shown on a tablet only (see the markup). */

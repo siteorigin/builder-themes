@@ -224,7 +224,33 @@
 				"shadow",
 				"backdropBlur",
 				"hidden"
-			]
+			],
+			"variables": {
+				"menuFill": {
+					"css": "--header-menu-fill",
+					"kind": "number",
+					"label": "Phone menu: screen covered",
+					"description": "How much of the screen under the header the open menu covers on phones and tablets, at least. Its links share that height, and their words grow with it.",
+					"min": 0,
+					"max": 100,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "As its links need"
+						},
+						{
+							"value": 60,
+							"label": "Over half"
+						},
+						{
+							"value": 100,
+							"label": "All of it"
+						}
+					]
+				}
+			}
 		},
 		"notice": {
 			"nodeId": "notice",

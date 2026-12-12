@@ -526,9 +526,18 @@ ${AFTER_INTRO} { padding-block-start: var(--so-space-xl); }
 .so-not-found .so-not-found__inner.so-not-found__inner { position: relative; width: 100%; max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); margin-inline: auto; }
 .so-not-found .so-not-found__heading.so-not-found__heading { max-width: 5.2em; font-size: clamp(3.5rem, 9.5vw, 9.5rem); line-height: 0.94; overflow-wrap: anywhere; }
 .so-not-found .so-not-found__message.so-not-found__message { max-width: 26em; text-wrap: pretty; }
-@media (max-width: 767.98px) {
-  .so-not-found.so-not-found { min-height: min(84svh, 44rem); }
-  .so-not-found.so-not-found::before { inset-block-start: -22%; inset-inline-end: -24%; }
+/* Beside the sheet the words keep to their own half. */
+@media (min-width: 768px), (orientation: landscape) { .so-not-found .so-not-found__message.so-not-found__message { max-width: min(26em, 50vw); } }
+/* On a phone the sheet has the room above the words to itself, however short the screen or long the heading. */
+@media (max-width: 767.98px) and (orientation: portrait) {
+  .so-not-found.so-not-found { grid-template-rows: minmax(8rem, 1fr) auto; min-height: min(84svh, 44rem); padding-block: 0 var(--so-space-xl); }
+  .so-not-found.so-not-found::before { position: static; grid-row: 1; justify-self: end; align-self: end; margin-block: -30rem 4.5rem; margin-inline-end: -3.5rem; }
+  .so-not-found .so-not-found__inner.so-not-found__inner { grid-row: 2; }
+}
+/* A phone on its side: less room round the words, so the way home is on the first screen. */
+@media (orientation: landscape) and (max-height: 480px) {
+  .so-not-found.so-not-found { min-height: 0; padding-block: var(--so-space-md); }
+  .so-not-found .so-not-found__heading.so-not-found__heading { font-size: 3.25rem; }
 }
 `;
 

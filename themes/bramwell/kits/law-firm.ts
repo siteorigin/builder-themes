@@ -550,7 +550,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Helen Marsh' }],
             excerpt: 'Start with the agreement and the most recent email. If something has to happen by a particular date, have that to hand too.',
-            featuredImage: sampleRef('consultation-room'),
+            featuredImage: sampleRef('bring-papers'),
             values: {
               passage: 'If you are not sure when something happened, say so. A rough date is useful. A precise one you have had to guess can be rather unhelpful.',
               sayLead: 'You can begin with this.',
