@@ -65,7 +65,7 @@ jobs:
     name: Publish releases
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.release_run != '' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 120
     environment: theme-release
     steps:
       - name: Only develop publishes
