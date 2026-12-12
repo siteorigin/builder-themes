@@ -581,10 +581,11 @@ Published, MIT-0. Brief: `themes/waypost/BRIEF.md`.
   corners; no shadows.
 - **Motion:** sections fade in at the standard pace.
 - **Kits:**
-  - Alder House (hotel, the default; Countryside): a framed evening panorama, the title stepping over its foot.
+  - Alder House (hotel, the default; Countryside): the whole house in an evening panorama, the title under it.
   - Seaward Cottage (holiday cottage; Coastal): a tall picture beside a full-height sea-glass panel of what it sleeps.
   - Open Trail Experiences (tours; Headland): the tours as a lichen key column beside the coast.
-  - Harbour & Hill Property (estate agent; City Residence): the title beside the street, over a row of homes for sale.
+  - Harbour & Hill Property (estate agent; City Residence): one house for sale pictured large, the title and an index
+    of other homes with their prices beside it.
   - Stonewater Residences (development; Slate): the facts ruled beside a labelled rendering, the title at its foot.
 - **Looks:** its own (limestone, no kit's); Coastal; Countryside (linen and olive); Headland (white, pine and lichen);
   City Residence (navy over mineral white); Slate (dark, with limestone lettering).
@@ -595,7 +596,7 @@ Published, MIT-0. Brief: `themes/waypost/BRIEF.md`.
   log with the newest update large and the earlier ones as dated rows.
 - **Moves by family:**
   - `shell`: a header in the look's own colour with one full-height action; a dark footer hung from one rule.
-  - `hero`, `intro`: seven arrangements of panorama, panel and facts; an inner title with its summary beside it, on a
+  - `hero`, `intro`: eight arrangements of panorama, panel and facts; an inner title with its summary beside it, on a
     key column or in a ruled line.
   - `listing`: rooms, tours and homes compared on up to four labelled facts in fixed columns, with status in words and
     a price with its basis.
