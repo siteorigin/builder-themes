@@ -46,37 +46,23 @@ export const CAFE_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: bread, buns and coffee from a neighbourhood bakery.' }, (b) => [
         // 1. The name and what is baked, centred over the counter.
         b.place('hero.screenshot', {
-          eyebrow: 'Bakery and café on Cooper Street',
+          eyebrow: '',
           heading: 'Bread, buns and coffee, baked here every morning',
-          lead: 'Sourdough from a long ferment, butter pastries folded over two days and coffee to go with them.',
+          lead: '',
           primaryLabel: 'See the menu',
           primaryLink: pageLink('menu'),
-          secondaryLabel: 'Hours and directions',
-          secondaryLink: pageLink('visit'),
-          note: '9 Cooper Street. Tuesday to Friday from 7 am, weekends from 8 am.',
-          image: sampleImage('bakery-counter', 'A glass counter of croissants, buns and sourdough loaves in morning light'),
-          frameTitle: 'The cabinet, most mornings',
-          caption: 'What the counter usually holds at opening: sourdough, buns and butter pastries.'
-          // The picture's bread is in its lower part: anchoring the crop there puts the pastries, not the wall above
-          // them, in a laptop's first screen.
-        }, { overrides: { media: { base: { objectPosition: '50% 100%' } } } }),
-        // 2. Address and the week's hours.
-        b.place('visit.strip', {
-          eyebrow: 'Come by',
-          heading: 'On Cooper Street, six days a week',
-          address: '9 Cooper Street\nOld Market',
-          addressNote: 'Next to the flower stall. Step-free entrance.',
-          addressLabel: 'Hours and directions',
-          addressLink: pageLink('visit'),
-          hours: WEEK,
-          hoursNote: HOURS_NOTE,
-          contactHeading: 'Ordering a cake or loaves?',
-          contactText: 'Tell us the day and what you need; we reply to confirm.',
-          ...PHONE,
-          primaryLabel: 'Order ahead',
-          primaryLink: pageLink('orders')
-        }, muted),
-        // 3. Signature products. Icons off: without pictures each bake opens on its name, never on four identical
+          secondaryLabel: '',
+          note: '',
+          facts: [
+            { label: 'Open', text: 'Tue to Fri 7 am, weekends 8 am', link: { ...pageLink('home'), anchor: 'hours' } },
+            { label: 'Find us', text: '9 Cooper Street', link: pageLink('visit') },
+            { label: 'Call', text: PHONE.phone, link: PHONE.phoneLink }
+          ],
+          image: sampleImage('crumb-counter', 'A laminated bun torn open between slices of sourdough and glazed buns in low morning light'),
+          frameTitle: '',
+          caption: ''
+        }, { variant: { frame: 'plain' } }),
+        // 2. Signature products. Icons off: without pictures each bake opens on its name, never on four identical
         //    utensils.
         b.place('features.grid', {
           eyebrow: 'Baked today',
@@ -90,7 +76,7 @@ export const CAFE_KIT: SiteKit = siteKit(
           ],
           showIcons: false
         }, { variant: { layout: 'four-columns' } }),
-        // 4. The menu in brief.
+        // 3. The menu in brief.
         b.place('pricing.menu', {
           eyebrow: 'The short menu',
           heading: 'Coffee, bakes and a little lunch',
@@ -106,7 +92,7 @@ export const CAFE_KIT: SiteKit = siteKit(
           // No picture: the counter's bakes are pictured just above, and the seasonal notes below use the room, so
           // the short menu stands as a printed card.
         }, { variant: { layout: 'excerpt', tone: 'muted' } }),
-        // 5. The story.
+        // 4. The story.
         b.place('content.media', {
           eyebrow: 'Our story',
           heading: 'Baked before the street is awake',
@@ -119,21 +105,25 @@ export const CAFE_KIT: SiteKit = siteKit(
           linkLabel: 'Read our story',
           link: pageLink('our-story')
         }, { variant: { layout: 'media-end' } }),
-        // 6. Seasonal notes, from the collection.
+        // 5. Seasonal notes, from the collection.
         b.place('blog.posts', { collection: NOTES, eyebrow: 'Seasonal notes', heading: 'This season at the counter', lead: '', count: 2, columns: '2', showAuthor: false, showCategories: false, showReadMore: true, readMoreLabel: 'Read the note' }, { variant: { layout: 'grid' } }),
-        // 7. Visit information.
-        b.place('contact.details', {
-          eyebrow: 'Visit',
-          heading: 'Come in, or ring ahead',
-          lead: 'We are a counter and eight seats. Dogs welcome on the pavement benches.',
-          items: [
-            { icon: 'map-pin', label: 'Address', value: '9 Cooper Street, Old Market', link: { type: 'page', target: '@page:visit' } },
-            { icon: 'clock', label: 'Hours', value: 'Tuesday to Friday from 7 am, Saturday and Sunday from 8 am', link: { type: 'page', target: '@page:visit' } },
-            { icon: 'phone', label: 'Phone', value: '+1 555 0177', link: { type: 'tel', target: '+15550177' } }
-          ],
-          actionLabel: ''
-        }, muted),
-        // 8. The enquiry.
+        // 6. Address and the week's hours.
+        b.place('visit.strip', {
+          eyebrow: 'Come by',
+          heading: 'On Cooper Street, six days a week',
+          address: '9 Cooper Street\nOld Market',
+          addressNote: 'Next to the flower stall. A counter and eight seats, with a step-free entrance.',
+          addressLabel: 'Hours and directions',
+          addressLink: pageLink('visit'),
+          hours: WEEK,
+          hoursNote: HOURS_NOTE,
+          contactHeading: 'Ordering a cake or loaves?',
+          contactText: 'Tell us the day and what you need; we reply to confirm.',
+          ...PHONE,
+          primaryLabel: 'Order ahead',
+          primaryLink: pageLink('orders')
+        }, { ...muted, anchor: 'hours' }),
+        // 7. The enquiry.
         b.place('cta.banner', {
           eyebrow: 'Advance orders',
           heading: 'Birthday cake, loaves for a party, a box for the office',
@@ -144,12 +134,12 @@ export const CAFE_KIT: SiteKit = siteKit(
         }, dark)
       ]),
       kitPage({ key: 'menu', title: 'Menu', route: '/menu/', description: 'The menu at {siteName}: coffee, bakes, savoury and cold drinks, with prices.' }, (b) => [
-        intro(b, { eyebrow: 'The menu', lead: 'Coffee from opening, the cabinet from the oven, and a little lunch until we close.' }),
+        intro(b, { lead: 'Coffee from opening, the cabinet from the oven, and a little lunch until we close.' }),
         b.place('pricing.menu', { eyebrow: '', heading: '', lead: '', items: MENU, note: 'Please tell us about any allergy before you order. Seasonal items change through the year; order ahead if you need a loaf on a set day.' }),
         b.place('cta.banner', { eyebrow: '', heading: 'Need a loaf or a cake for a day?', lead: 'Two days of notice for loaves and boxes, a week for a celebration cake.', primaryLabel: 'Order ahead', primaryLink: pageLink('orders'), secondaryLabel: '' }, muted)
       ]),
       kitPage({ key: 'our-story', title: 'Our story', route: '/our-story/', description: 'How {siteName} bakes and why.' }, (b) => [
-        intro(b, { eyebrow: 'Our story', lead: 'A small bakery that wanted to be the one on the corner.' }),
+        intro(b, { lead: 'A small bakery that wanted to be the one on the corner.' }),
         b.place('content.media', {
           eyebrow: 'The bakery',
           heading: 'Slow dough, short list',
@@ -173,7 +163,7 @@ export const CAFE_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Come by for breakfast', lead: 'Open Tuesday to Sunday: from 7 am on weekdays, 8 am at the weekend.', primaryLabel: 'Hours and directions', primaryLink: pageLink('visit'), secondaryLabel: '' })
       ]),
       kitPage({ key: 'visit', title: 'Locations and hours', route: '/visit/', description: 'Where {siteName} is and when it is open.' }, (b) => [
-        intro(b, { eyebrow: 'Visit', lead: 'One counter, eight seats and a bench outside.' }),
+        intro(b, { lead: 'One counter, eight seats and a bench outside.' }),
         b.place('visit.strip', {
           eyebrow: '',
           heading: '',
@@ -207,7 +197,7 @@ export const CAFE_KIT: SiteKit = siteKit(
       ]),
       // The header's action leads here on every page, so the page stays out of the menus (as Gather's quote page does).
       kitPage({ key: 'orders', title: 'Catering and orders', route: '/orders/', description: 'Order cakes, loaves and boxes ahead from {siteName}.', inMenu: false }, (b) => [
-        intro(b, { eyebrow: 'Advance orders', lead: 'Order ahead for loaves, cakes and boxes. We ask for at least two days of notice and reply to confirm.' }),
+        intro(b, { lead: 'Order ahead for loaves, cakes and boxes. We ask for at least two days of notice and reply to confirm.' }),
         // What to know before asking: notice, collection and what is confirmed.
         inSection(b, b.place('block.facts', {
           heading: 'Before you order',
@@ -288,7 +278,7 @@ export const CAFE_KIT: SiteKit = siteKit(
     ]
   },
   {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Order ahead', ctaLink: pageLink('orders'), ctaStyle: 'secondary' })],
+    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: 'Order ahead', ctaLink: pageLink('orders'), ctaStyle: 'secondary', arrangement: 'centered' })],
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',

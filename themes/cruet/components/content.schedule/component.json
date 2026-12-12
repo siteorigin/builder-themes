@@ -203,6 +203,16 @@
 			"titleField": "title",
 			"sampleDefault": true
 		},
+		"image": {
+			"type": "image",
+			"label": "Image",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "Beside the week in the page opening layout: the food or the truck, tall. Without one the week takes the whole width."
+		},
 		"emptyText": {
 			"type": "string",
 			"label": "Text when there are no stops",
@@ -254,7 +264,8 @@
 		"items.place",
 		"actionLabel",
 		"emptyText",
-		"emptyActionLabel"
+		"emptyActionLabel",
+		"image"
 	],
 	"outline": {
 		"buttonsOnly": true,
@@ -420,6 +431,22 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture",
+			"styleControls": [
+				"background"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Image",
+			"styleControls": [
+				"objectFit",
+				"objectPosition",
+				"radius"
 			]
 		}
 	},

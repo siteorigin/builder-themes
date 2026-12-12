@@ -165,6 +165,7 @@
 		.media__content {
 			grid-row: 1;
 			grid-column: var(--media-line) / -1;
+			padding-inline-start: var(--so-space-xl);
 		}
 		:where(.media--layout-media-end, .media--layout-rail) .media__inner {
 			--media-line: calc(var(--media-columns) - var(--media-span) + 1);
@@ -174,6 +175,7 @@
 		}
 		:where(.media--layout-media-end, .media--layout-rail) .media__content {
 			grid-column: 1 / var(--media-line);
+			padding-inline: 0 var(--so-space-xl);
 		}
 	}
 	/* The picture: 3:2 on a paper mat. */
@@ -312,6 +314,7 @@
 	@media (min-width: 1024px) {
 		:where(.media--spread, .media--column) .media__content {
 			grid-column: 1 / -1;
+			padding-inline: 0;
 		}
 		:where(.media--column) .media__content {
 			max-inline-size: var(--so-container-reading);

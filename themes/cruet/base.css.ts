@@ -57,6 +57,11 @@ const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta)`;
 const EXPLICIT_SPACING = `:is([class*='--spacing-']:not(${ends('--spacing-default')}), [class*='--height-']:not(${ends('--height-default')}))`;
 const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
   .map((tone) => `${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${ends('--spacing-none')}) + ${SECTION_ROOT}${ends(`--tone-${tone}`)}:not(${EXPLICIT_SPACING})`)
+  .concat(
+    // A Call to action's band is always the page's ground, whatever its panel's tone, so it joins a default section
+    // before it as a default section would.
+    `${SECTION_ROOT}${ends('--tone-default')}:not(${ends('--spacing-none')}) + section.so-section.cta:not([class*='so-o-'], ${EXPLICIT_SPACING})`
+  )
   .join(',\n');
 
 /**

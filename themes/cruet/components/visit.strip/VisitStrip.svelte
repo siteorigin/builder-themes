@@ -164,7 +164,7 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform);
 		text-wrap: balance;
-		max-width: 28ch;
+		max-width: 20em;
 	}
 
 	/* The masthead rule over the columns: 2 px ink over a 1 px hairline. */
@@ -228,10 +228,11 @@
 	.visit__address {
 		font-style: normal;
 		white-space: pre-line;
-		font-family: var(--so-text-h3-family, var(--so-font-display));
-		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
-		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
+		font-family: var(--so-text-menu-category-family, var(--so-text-h3-family));
+		font-size: var(--so-text-menu-category-size, var(--so-text-h3-size));
+		line-height: var(--so-text-menu-category-line-height, var(--so-text-h3-line-height));
+		font-weight: var(--so-text-menu-category-weight, var(--so-text-h3-weight));
+		letter-spacing: var(--so-text-menu-category-tracking, var(--so-text-h3-tracking));
 	}
 	.visit__text {
 		max-width: 34ch;
@@ -257,7 +258,7 @@
 		flex-wrap: wrap;
 		justify-content: space-between;
 		column-gap: var(--so-space-md);
-		padding-block: var(--so-space-2xs, 0.3rem);
+		padding-block: var(--so-space-xs);
 		border-block-end: 1px dotted var(--so-color-border);
 		font-variant-numeric: tabular-nums;
 	}

@@ -43,7 +43,7 @@
 	const headingId = `so-intro:${uid}`;
 </script>
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, variant_tone === 'default' && 'intro--spacing-none', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['intro__inner', so_o?.container]}>
 		{#if hasContent}
 			<div class={['intro__content', so_o?.content]}>
@@ -85,22 +85,41 @@
 </section>
 
 <style>
-	/* Each tone paints its ground and the ink of the title rule: the text's own colour, or the ground's text on dark, its
+	/* Each tone paints its ground and its inks. The default is the opening ground the header stands on, so an inner page
+	   begins as its home page does. The title rule is the ground's text colour, its
 	   hairline the same ink at 40% (the share the other masthead rules take), so it holds on the tan band too. */
 	:where(.intro--tone-default) {
-		--intro-ink: var(--so-color-text);
-		--intro-edge: color-mix(in srgb, var(--so-color-text) 40%, transparent);
-		background-color: var(--so-color-background);
-		color: var(--so-color-text);
+		--intro-ink: var(--so-color-on-opening, var(--so-color-text));
+		--intro-quiet: var(--so-color-opening-muted, var(--so-color-muted));
+		--intro-label: var(--so-color-opening-accent, var(--so-color-brand));
+		--intro-mark: var(--so-color-opening-accent, var(--so-color-olive, var(--so-color-muted)));
+		--intro-edge: color-mix(in srgb, var(--intro-ink) 40%, transparent);
+		background-color: var(--so-color-opening, var(--so-color-background));
+		color: var(--intro-ink);
 	}
 	:where(.intro--tone-muted) {
 		--intro-ink: var(--so-color-text);
+		--intro-quiet: var(--so-color-muted);
+		--intro-label: var(--so-color-brand);
+		--intro-mark: var(--so-color-olive, var(--so-color-muted));
 		--intro-edge: color-mix(in srgb, var(--so-color-text) 40%, transparent);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
+	:where(.intro--tone-brand) {
+		--intro-ink: var(--so-color-on-service, var(--so-color-on-brand));
+		--intro-quiet: var(--intro-ink);
+		--intro-label: var(--intro-ink);
+		--intro-mark: var(--intro-ink);
+		--intro-edge: color-mix(in srgb, var(--intro-ink) 55%, transparent);
+		background-color: var(--so-color-service, var(--so-color-brand));
+		color: var(--intro-ink);
+	}
 	:where(.intro--tone-inverse) {
 		--intro-ink: var(--so-color-on-inverse);
+		--intro-quiet: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
+		--intro-label: var(--so-color-accent);
+		--intro-mark: var(--so-color-accent);
 		--intro-edge: color-mix(in srgb, var(--so-color-on-inverse) 40%, transparent);
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
@@ -131,12 +150,9 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		color: var(--so-color-muted);
+		color: var(--intro-quiet);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
-	}
-	:where(.intro--tone-inverse) .intro__crumbs {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 	.intro__crumb {
 		display: flex;
@@ -156,24 +172,18 @@
 		text-decoration: none;
 	}
 	:where(.intro__crumb) [aria-current='page'] {
-		color: var(--so-color-text);
-	}
-	:where(.intro--tone-inverse .intro__crumb) [aria-current='page'] {
-		color: var(--so-color-on-inverse);
+		color: var(--intro-ink);
 	}
 
 	.intro__eyebrow {
 		margin-block-end: var(--so-space-xs);
-		color: var(--so-color-brand);
+		color: var(--intro-label);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
 		line-height: var(--so-text-eyebrow-line-height);
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-	}
-	:where(.intro--tone-inverse) .intro__eyebrow {
-		color: var(--so-color-accent);
 	}
 
 	.intro__heading {
@@ -198,15 +208,12 @@
 	.intro__lead {
 		max-width: 34em;
 		margin-block-start: var(--so-space-md);
-		color: var(--so-color-muted);
+		color: var(--intro-quiet);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
-	}
-	:where(.intro--tone-inverse) .intro__lead {
-		color: color-mix(in srgb, var(--so-color-on-inverse) 82%, var(--so-color-inverse));
 	}
 
 	/* The links to the page's parts: a row between dotted hairlines, an olive diamond before each, as a menu sets its
@@ -246,10 +253,7 @@
 		inline-size: 5px;
 		block-size: 5px;
 		rotate: 45deg;
-		background-color: var(--so-color-olive, var(--so-color-muted));
-	}
-	:where(.intro--tone-inverse .intro__jump-item) :global(.intro__jump)::before {
-		background-color: var(--so-color-accent);
+		background-color: var(--intro-mark);
 	}
 
 	@media (hover: hover) {
@@ -257,12 +261,9 @@
 			text-decoration-color: currentColor;
 		}
 		.intro__crumb-link:where(:hover) {
-			color: var(--so-color-text);
+			color: var(--intro-ink);
 			text-decoration: underline;
 			text-underline-offset: 0.2em;
-		}
-		:where(.intro--tone-inverse) .intro__crumb-link:where(:hover) {
-			color: var(--so-color-on-inverse);
 		}
 	}
 	@media (prefers-reduced-motion: no-preference) {

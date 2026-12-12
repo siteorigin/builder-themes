@@ -200,13 +200,16 @@
 			"default": "muted",
 			"options": {
 				"default": {
-					"label": "Default"
+					"label": "Opening"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Brand color"
 				}
 			}
 		}

@@ -18,7 +18,7 @@ const SATURDAY_LAST_ORDERS = '2:30 pm';
 /** The five stops of a usual week: days, not dates, so the schedule never shows a day that has passed. */
 const STOPS = [
   { day: 'Tuesday', time: '11:30 am to 2 pm', title: 'Dockside lunch', details: 'By the east gate. Lunch for the offices around the harbour.', place: 'Harbour Street, east gate' },
-  { day: 'Wednesday', time: '11:30 am to 2 pm', title: 'Hall Square', details: 'On the square beside the market stalls.', place: 'Hall Square' },
+  { day: 'Wednesday', time: '11:30 am to 2 pm', title: 'Market lunch', details: 'On the square beside the market stalls.', place: 'Hall Square' },
   { day: 'Thursday', time: '5 pm to 9 pm', title: 'Pier Market, evening', details: 'The weekly evening market, beside the fountain.', place: 'Pier Market, Quay Street car park' },
   { day: 'Friday', time: '5 pm to 9:30 pm', title: 'Brewery yard', details: 'In the yard behind the brewery taproom.', place: 'Brewery yard, Mill Lane' },
   { day: 'Saturday', time: '11 am to 3 pm', title: 'Saturday market', details: `At the top of the market. Last orders at ${SATURDAY_LAST_ORDERS}.`, place: 'Old Market, north end' },
@@ -56,7 +56,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
     siteTypes: ['hospitality', 'business'],
     tags: ['food truck', 'street food', 'food van', 'mobile catering', 'market', 'weekly schedule', 'event hire', 'menu'],
     siteDescription: '{siteName} is a food truck. See where we stop each week, the menu and how to book us for an event.',
-    variation: 'terracotta-kitchen',
+    variation: 'street-corner',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: the truck’s usual weekly stops, what is on the menu and how to book it.' }, (b) => [
         // 1. The week first: the page's one headline is where to find the truck, every usual stop in one screen. It
@@ -66,6 +66,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           heading: 'Find the truck',
           headingLevel: 'h1',
           lead: 'Our usual week. If a stop changes, it goes on the Find us page first.',
+          image: sampleImage('hatch-flatbread', 'A charred flatbread filled with chicken, herbs and pickled onion held out from the truck’s hatch'),
           linkLabel: 'See the menu',
           link: { ...pageLink('home'), anchor: 'menu' },
           items: HOME_STOPS,
@@ -118,14 +119,14 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: 'Say hello', heading: 'Questions before you come?', lead: 'Message us the morning of; we answer as soon as the truck is parked.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, dark)
       ]),
       kitPage({ key: 'menu', title: 'Menu', route: '/menu/', description: 'The menu from the {siteName} truck, with prices.' }, (b) => [
-        intro(b, { eyebrow: 'The menu', lead: 'Ten things, the same at every stop, each cooked to order.' }),
+        intro(b, { lead: 'Ten things, the same at every stop, each cooked to order.' }),
         b.place('pricing.menu', { eyebrow: '', heading: '', lead: '', items: MENU, note: MENU_NOTE }),
         // A text link: the header's action already goes to the week, so the page keeps one filled action.
         b.place('cta.banner', { eyebrow: '', heading: 'Where to find us', lead: 'The week’s stops are on one page.', primaryLabel: '', secondaryLabel: 'See the week’s stops', secondaryLink: pageLink('find-us') }, muted)
       ]),
       // The header's action leads here on every page, so the page stays out of the menus (as Gather's quote page does).
       kitPage({ key: 'find-us', title: 'Find us', route: '/find-us/', description: 'Where the {siteName} truck stops each week.', inMenu: false }, (b) => [
-        intro(b, { eyebrow: 'Find us', lead: 'The usual week, in plain text. Changes are posted here first.' }),
+        intro(b, { lead: 'The usual week, in plain text. Changes are posted here first.' }),
         // The week, where changes are made first: a stop that moves or is cancelled is changed here, in its own row.
         // Home's "Weather and changes" lands here, with the weather and cancellation facts directly under it.
         b.place('content.schedule', { eyebrow: '', heading: 'Our week at the hatch', lead: 'Stops, times and the street to look for. We serve in light rain; in strong wind or a storm we may cancel a stop. If a stop moves or is cancelled, we change it here first, in its own row.', items: STOPS }, { anchor: 'this-week' }),
@@ -154,7 +155,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'event-catering', title: 'Event catering', route: '/event-catering/', description: 'Hire the {siteName} truck for a party, a wedding or a works lunch.' }, (b) => [
-        intro(b, { eyebrow: 'Event catering', lead: 'The truck, at your place, serving your guests from the hatch.' }),
+        intro(b, { lead: 'The truck, at your place, serving your guests from the hatch.' }),
         b.place('features.grid', { eyebrow: 'What we do', heading: 'Three ways to book the truck', lead: 'Tell us the day and the numbers; we reply with what is possible.', items: EVENT_SERVICES }, { variant: { layout: 'default' } }),
         inSection(b, b.place('block.facts', {
           headingLevel: 'h2',
@@ -197,7 +198,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The truck and the people behind {siteName}.' }, (b) => [
-        intro(b, { eyebrow: 'About', lead: 'A truck, a flat-top and a short menu.' }),
+        intro(b, { lead: 'A truck, a flat-top and a short menu.' }),
         b.place('content.media', {
           eyebrow: 'The truck',
           heading: 'Cooking to order, from a hatch',
@@ -220,7 +221,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
         }, muted)
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
-        intro(b, { eyebrow: 'Contact', lead: 'The quickest way to reach us is a message; we reply when the truck is parked.' }),
+        intro(b, { lead: 'The quickest way to reach us is a message; we reply when the truck is parked.' }),
         b.place('contact.details', {
           eyebrow: '',
           heading: 'Get in touch',

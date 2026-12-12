@@ -175,13 +175,13 @@
 		text-transform: var(--so-text-eyebrow-transform);
 	}
 	.cta__heading {
-		max-width: 18em;
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform);
+		max-width: 14em;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform);
 	}
 	.cta__lead {
 		max-width: 30em;
@@ -223,7 +223,7 @@
 
 	@media (min-width: 768px) {
 		.cta__panel {
-			padding: var(--so-space-2xl) var(--so-space-xl);
+			padding: var(--so-space-3xl) var(--so-space-2xl);
 		}
 		/* Start-aligned: the copy at the start edge, the action at the end, on the copy's last line. */
 		:where(.cta--layout-start) .cta__panel {

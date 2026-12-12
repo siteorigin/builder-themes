@@ -18,8 +18,8 @@ export const field = (label: string, name: string, type: string, extra: Record<s
 /** A list of facts as written for a person: a row per period, a closed day said as Closed. */
 export const hours = (...rows: Array<[days: string, time: string]>) => rows.map(([days, time]) => ({ days, time }));
 
-/** The page that follows the title: a page's own title over its introduction. */
-export const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
+/** The page that follows the title: a page's own title over its introduction, on the opening ground its header stands on. */
+export const intro = (b: ContentBuilder, props: Record<string, unknown> = {}, tone = 'default') => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props }, { variant: { tone } });
 
 /** A paragraph of rich text, for an answer that links to another page. */
 type RichParagraph = { type: 'p'; spans: Array<{ text: string; link?: ReturnType<typeof pageLink> }> };

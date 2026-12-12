@@ -45,6 +45,7 @@
 		// A reminder for the author (Project health reads it); the header shows the notice until it is cleared.
 		noticeEndDate: _noticeEndDate = '',
 		surface = 'background',
+		arrangement = 'start',
 		sticky = true,
 		so_text,
 		so_o = undefined,
@@ -439,7 +440,7 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', compact && 'so-header--compact', !groups.length && 'so-header--action-only', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', arrangement === 'centered' && 'so-header--centered', compact && 'so-header--compact', !groups.length && 'so-header--action-only', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<p class={['so-header__notice', noticeLinked && 'so-header__notice--linked']}>
 			<span data-so-text={so_text?.('notice')}>{noticeText}</span>
@@ -560,11 +561,16 @@
 	 * to a section's tone classes.
 	 */
 	:where(.so-header--surface-background) {
-		--header-ground: var(--so-color-background);
-		--header-ink: var(--so-color-text);
-		--header-quiet: var(--so-color-muted);
-		--header-edge: var(--so-color-border);
-		--header-hover: var(--so-color-brand);
+		--header-ground: var(--so-color-opening, var(--so-color-background));
+		--header-ink: var(--so-color-on-opening, var(--so-color-text));
+		--header-quiet: var(--so-color-opening-muted, var(--so-color-muted));
+		--header-edge: color-mix(in srgb, var(--header-ink) 34%, transparent);
+		--header-hover: var(--so-color-opening-accent, var(--so-color-brand));
+		--so-surface-ink: var(--so-color-opening-accent, var(--so-color-brand));
+		--so-surface-ink-text: var(--so-color-on-opening-accent, var(--so-color-on-brand));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 88%, var(--header-ground));
+		--so-surface-ink-secondary: var(--header-ink);
+		--so-surface-ink-secondary-edge: color-mix(in srgb, var(--header-ink) 62%, transparent);
 	}
 	:where(.so-header--surface-surface) {
 		--header-ground: var(--so-color-surface);
@@ -671,7 +677,7 @@
 		align-items: center;
 		gap: var(--so-space-sm);
 		width: 100%;
-		min-height: var(--so-space-3xl);
+		min-height: calc(var(--so-space-3xl) + var(--so-space-2xs));
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
@@ -688,12 +694,12 @@
 		text-decoration: none;
 	}
 	.so-header__name {
-		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
-		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
-		letter-spacing: var(--so-text-h3-tracking);
-		text-transform: var(--so-text-h3-transform);
+		font-family: var(--so-text-wordmark-family, var(--so-text-h3-family));
+		font-size: var(--so-text-wordmark-size, var(--so-text-h3-size));
+		line-height: var(--so-text-wordmark-line-height, var(--so-text-h3-line-height));
+		font-weight: var(--so-text-wordmark-weight, var(--so-text-h3-weight));
+		letter-spacing: var(--so-text-wordmark-tracking, var(--so-text-h3-tracking));
+		text-transform: var(--so-text-wordmark-transform, var(--so-text-h3-transform));
 	}
 	:where(.so-header__brand) :global(.so-header__logo) {
 		width: auto;
@@ -1077,6 +1083,41 @@
 		}
 		:where(.so-header:not(.so-header--compact) .so-header__nav) :global(.so-header__cta) {
 			margin-inline-start: var(--so-space-xs);
+		}
+	}
+
+	/* Centred, from desktop up: the links at the start, the name in the middle of the bar, the action at the end, as a
+	   shop sign hangs over its door. The menu button's header below desktop stays as it is. */
+	@media (min-width: 1024px) {
+		:where(.so-header--centered:not(.so-header--compact)) .so-header__inner {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+			column-gap: var(--so-space-lg);
+		}
+		:where(.so-header--centered:not(.so-header--compact)) .so-header__nav {
+			display: contents;
+		}
+		:where(.so-header--centered:not(.so-header--compact)) .so-header__list {
+			grid-row: 1;
+			grid-column: 1;
+			justify-self: start;
+			margin-inline-start: calc(var(--so-space-xs) * -1);
+		}
+		:where(.so-header--centered:not(.so-header--compact)) .so-header__brand {
+			grid-row: 1;
+			grid-column: 2;
+			margin-inline: auto;
+			text-align: center;
+		}
+		:where(.so-header--centered:not(.so-header--compact) .so-header__nav) > :global(.so-header__cta) {
+			grid-row: 1;
+			grid-column: 3;
+			justify-self: end;
+		}
+		:where(.so-header--centered:not(.so-header--compact)) .so-header__search {
+			grid-row: 1;
+			grid-column: 3;
+			justify-self: start;
 		}
 	}
 

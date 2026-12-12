@@ -215,12 +215,12 @@
 		object-fit: contain;
 	}
 	.footer__name {
-		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
-		line-height: var(--so-text-h2-line-height);
-		font-weight: var(--so-text-h2-weight);
-		letter-spacing: var(--so-text-h2-tracking);
-		text-transform: var(--so-text-h2-transform);
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
 	}
 	.footer__tagline {
 		max-width: 24em;
@@ -277,7 +277,12 @@
 		padding-block: var(--so-space-2xs);
 		color: inherit;
 	}
+	/* Where and when, with the weight a menu's back page gives them: the display face, a size up from the links. */
 	:where(.footer__contact) :global(.footer__link) {
+		font-family: var(--so-text-menu-item-family, var(--so-text-h3-family));
+		font-size: var(--so-text-menu-item-size, var(--so-text-h3-size));
+		line-height: var(--so-text-menu-item-line-height, var(--so-text-h3-line-height));
+		font-weight: var(--so-text-menu-item-weight, var(--so-text-h3-weight));
 		min-height: 0;
 		padding-block: var(--so-space-2xs);
 	}
@@ -368,7 +373,7 @@
 	}
 	@media (min-width: 1024px) {
 		.footer__columns {
-			grid-template-columns: minmax(0, 1.6fr) repeat(var(--footer-count), minmax(0, 1fr));
+			grid-template-columns: minmax(0, 1.9fr) repeat(calc(var(--footer-count) - 1), minmax(0, 1fr)) minmax(0, 1.5fr);
 			gap: var(--so-space-xl);
 			column-gap: var(--so-grid-gutter);
 		}

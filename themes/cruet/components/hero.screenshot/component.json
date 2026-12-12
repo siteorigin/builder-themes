@@ -125,6 +125,37 @@
 			"description": "One short practical line under the actions, such as the hours and the address. Leave it empty to leave it out.",
 			"group": "Text"
 		},
+		"facts": {
+			"type": "list",
+			"label": "Service strip",
+			"itemLabel": "Fact",
+			"description": "Up to three practical facts (the hours, the address, a phone number) set as one line that closes the opening, with the buttons at its end. Leave the list empty and the buttons stay under the text.",
+			"group": "Service strip",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Open"
+				},
+				"text": {
+					"type": "string",
+					"label": "Fact",
+					"default": "Tuesday to Sunday, from 5 pm",
+					"multiline": true
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 3,
+			"titleField": "label"
+		},
 		"image": {
 			"type": "image",
 			"label": "Picture",
@@ -161,7 +192,9 @@
 		"note",
 		"frameTitle",
 		"caption",
-		"image"
+		"image",
+		"facts.label",
+		"facts.text"
 	],
 	"outline": {
 		"root": {
@@ -273,6 +306,52 @@
 							"when": {
 								"$prop": "image"
 							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "strip",
+					"tag": "div",
+					"when": {
+						"$prop": "facts"
+					},
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-fact",
+							"list": "facts",
+							"children": [
+								{
+									"kind": "element",
+									"id": "fact",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "md-fact-label",
+											"tag": "dt",
+											"text": {
+												"$item": "label"
+											},
+											"when": {
+												"$item": "label"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-fact-text",
+											"tag": "dd",
+											"text": {
+												"$item": "text"
+											},
+											"when": {
+												"$item": "text"
+											}
+										}
+									]
+								}
+							]
 						}
 					]
 				}
@@ -466,6 +545,22 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"strip": {
+			"nodeId": "strip",
+			"label": "Service strip",
+			"styleControls": [
+				"maxWidth",
+				"paddingBlock"
+			]
+		},
+		"fact": {
+			"nodeId": "fact",
+			"label": "Service fact",
+			"styleControls": [
+				"paddingInline"
+			],
+			"list": "facts"
 		}
 	},
 	"handles": [
@@ -509,6 +604,9 @@
 				},
 				"split": {
 					"label": "Heading beside text"
+				},
+				"picture-first": {
+					"label": "Picture first, heading under it"
 				}
 			}
 		},
@@ -521,7 +619,7 @@
 					"label": "Mat with plate line"
 				},
 				"plain": {
-					"label": "Plain"
+					"label": "Edge to edge"
 				}
 			}
 		}
