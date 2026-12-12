@@ -4,7 +4,9 @@
 	 * from a square field with a strong edge), a visible focus and error state on each, 44 px targets, and the send
 	 * button after them. On a wide section the heading and its line sit in a rail beside the form, which stays one
 	 * readable column; short answers pair up two to a row, long ones and choices take the whole width. Letter sets the
-	 * form as a sheet of writing paper: the heading is the salutation and every field a ruled line to write on.
+	 * form as a sheet of writing paper: the heading is the salutation and every field a ruled line to write on. Across the
+	 * table sits the visitor opposite somebody: a cut-out picture stands on the far edge of a table of cover ink, and
+	 * the form is laid on it.
 	 *
 	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
@@ -23,6 +25,7 @@
 	import { has, isDate } from '../runtime/util.js';
 	import { visitorText } from '../runtime/visitor-text.js';
 	import { siteAddress } from '../runtime/site-address.js';
+	import SoImage from '../runtime/Image.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 	import SoTurnstile from '../runtime/Turnstile.svelte';
 
@@ -31,6 +34,7 @@
 		heading = 'Send us a message',
 		headingLevel = 'h2',
 		lead = 'Pitches, corrections and questions are all welcome, and every message is read.',
+		picture = { src: '', alt: '' },
 		provider = 'endpoint',
 		endpoint = '',
 		accessKey = '',
@@ -48,6 +52,7 @@
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
+		so_eager = false,
 		so_appear = undefined,
 		so_stagger = undefined,
 		class: className = ''
@@ -451,8 +456,8 @@
 {/snippet}
 
 <!-- A letter is a light sheet whatever lies under it, so its tone names the desk, not the colours the form is drawn in. -->
-<section class={['so-form', 'so-section', variant_layout === 'letter' ? `so-form--desk-${variant_tone}` : `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, variant_layout === 'split' && `so-form--ink-${variant_ink} so-form--spacing-none`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['so-form__inner', (has(eyebrow) || has(heading) || has(lead)) && 'so-form__inner--rail', so_o?.container]}>
+<section class={['so-form', 'so-section', variant_layout === 'letter' ? `so-form--desk-${variant_tone}` : `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, (variant_layout === 'split' || variant_layout === 'table') && `so-form--ink-${variant_ink} so-form--spacing-none`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<div class={['so-form__inner', (has(eyebrow) || has(heading) || has(lead)) && 'so-form__inner--rail', variant_layout === 'table' && has(picture) && 'so-form__inner--picture', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 		<div class={['so-form__intro', variant_layout === 'split' ? so_o?.panelIntro : so_o?.intro]}>
 		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -469,6 +474,7 @@
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 		</div>
 		{/if}
+		{#if variant_layout === 'table' && has(picture)}<div class={['so-form__picture', so_o?.picture]}><SoImage image={picture} sizes="(min-width: 900px) 55vw, 100vw" eager={so_eager} class="so-form__cut-out" /></div>{/if}
 		<div class={['so-form__main', so_o?.body]}>
 		<form
 			class={['so-form__form', so_o?.form]}
@@ -956,7 +962,7 @@
 	 * kicker under the rail's rule.
 	 */
 	@container (min-width: 56rem) {
-		.so-form__inner:where(.so-form__inner--rail:not(.so-form--layout-letter *)) {
+		.so-form__inner:where(.so-form__inner--rail:not(:is(.so-form--layout-letter, .so-form--layout-table) *)) {
 			--form-columns: max(2, var(--so-grid-columns));
 			--form-rail: round(max(1, min(var(--form-columns) - 1, var(--form-columns) * var(--form-split) / 12)), 1);
 			display: grid;
@@ -1151,5 +1157,93 @@
 		background-image: repeating-linear-gradient(transparent 0 calc(var(--form-line) - 1px), var(--so-form-edge) calc(var(--form-line) - 1px) var(--form-line));
 		background-attachment: local;
 		line-height: var(--form-line);
+	}
+
+	/*
+	 * Across the table: the heading and the picture above the table's far edge, the table itself the page's whole width
+	 * in cover ink, and the form laid on it. The picture's foot is the edge, so it never floats.
+	 */
+	.so-form:where(.so-form--layout-table) {
+		padding-block: 0;
+	}
+	.so-form__inner:where(.so-form--layout-table .so-form__inner) {
+		--form-bleed: calc(var(--so-container-gutter) + max(0px, (100cqi - var(--so-container-content)) / 2));
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+	}
+	:where(.so-form--layout-table) .so-form__intro {
+		max-width: none;
+		padding-block: var(--so-space-xl) var(--so-space-lg);
+		border-block-start: 0;
+	}
+	:where(.so-form--layout-table) .so-form__heading {
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.25), 12cqi);
+		line-height: 0.98;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+		text-wrap: balance;
+	}
+	:where(.so-form--layout-table) .so-form__lead {
+		max-width: 24em;
+	}
+	.so-form__picture {
+		--form-picture: 100;
+		align-self: end;
+		justify-self: center;
+		width: calc(100% * var(--form-picture) / 100);
+		max-width: 30rem;
+	}
+	:where(.so-form__picture) :global(.so-form__cut-out) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.so-form__main:where(.so-form--layout-table .so-form__main) {
+		--so-form-edge: color-mix(in srgb, var(--form-on-field) 82%, transparent);
+		--so-form-error: var(--form-on-field);
+		--so-form-ink: var(--form-on-field);
+		--so-surface-ink: var(--form-on-field);
+		--so-surface-ink-text: var(--form-field);
+		--so-surface-ink-hover: color-mix(in srgb, var(--form-on-field) 86%, var(--form-field));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		grid-column: 1 / -1;
+		margin-inline: calc(-1 * var(--form-bleed));
+		padding: var(--so-space-lg) var(--form-bleed) var(--so-space-2xl);
+		background-color: var(--form-field);
+		color: var(--form-on-field);
+	}
+	:where(.so-form--layout-table) .so-form__form {
+		max-width: none;
+	}
+	:where(.so-form--layout-table) .so-form__label {
+		font-size: var(--so-text-body-size);
+	}
+	.so-form__control:where(.so-form--layout-table .so-form__control) {
+		min-height: 56px;
+		background-color: transparent;
+		color: inherit;
+	}
+	@container (min-width: 56rem) {
+		.so-form__inner:where(.so-form--layout-table .so-form__inner--rail.so-form__inner--picture) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			column-gap: var(--so-space-xl);
+		}
+		.so-form__intro:where(.so-form--layout-table .so-form__intro) {
+			grid-column: 1;
+			align-self: center;
+			padding-block: var(--so-space-lg);
+		}
+		.so-form__picture {
+			max-width: 38rem;
+			margin-block-start: var(--so-space-lg);
+		}
+		.so-form__main:where(.so-form--layout-table .so-form__main) {
+			grid-column: 1 / -1;
+			padding-block-start: var(--so-space-lg);
+		}
 	}
 </style>

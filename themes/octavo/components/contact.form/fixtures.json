@@ -659,5 +659,16 @@
 				}
 			}
 		}
+	},
+	"across-the-table": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Sit down and tell us about it",
+			"headingLevel": "h1",
+			"lead": "A line about what happens to a message once it is sent."
+		},
+		"variants": {
+			"layout": "table"
+		}
 	}
 }

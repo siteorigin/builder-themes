@@ -2,7 +2,7 @@
 	"componentId": "testimonials.grid",
 	"contractVersion": 1,
 	"name": "Pull quotes",
-	"description": "Typeset quotes with the source named beneath, each under a strong rule: an optional role and source and a small square portrait. One quote can be set large across two columns. No stars, no ratings.",
+	"description": "Typeset quotes with the source named beneath, each under a strong rule: an optional role and source and a small square portrait. One quote can be set large across two columns. No stars, no ratings. In its First words layout each answer opens on its first phrase at the size of a headline and the rest follows small, for several people answering one question.",
 	"category": "social-proof",
 	"tags": [
 		"testimonials",
@@ -403,7 +403,33 @@
 				"gridTemplate",
 				"gridAutoFlow",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"openingScale": {
+					"css": "--testimonials-opening",
+					"kind": "number",
+					"label": "First words size",
+					"description": "In the First words large layout, the size of each answer’s opening phrase, as a percentage.",
+					"min": 50,
+					"max": 130,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 70,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 125,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -495,6 +521,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "grid",
+			"options": {
+				"grid": {
+					"label": "Pull quotes"
+				},
+				"answers": {
+					"label": "First words large"
 				}
 			}
 		}

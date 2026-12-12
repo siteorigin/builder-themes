@@ -71,6 +71,16 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
+		"picture": {
+			"type": "image",
+			"label": "Picture across the table",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "Used by the Across the table layout: a cut-out with a straight foot that stands on the table’s far edge. Leave it empty and the heading stands there alone."
+		},
 		"fields": {
 			"type": "list",
 			"label": "Fields",
@@ -463,6 +473,39 @@
 				"maxWidth"
 			]
 		},
+		"picture": {
+			"nodeId": "picture",
+			"label": "Picture across the table",
+			"styleControls": [
+				"maxWidth"
+			],
+			"variables": {
+				"pictureScale": {
+					"css": "--form-picture",
+					"kind": "number",
+					"label": "Picture size",
+					"description": "In the Across the table layout, the size of the picture, as a percentage.",
+					"min": 50,
+					"max": 130,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 120,
+							"label": "Large"
+						}
+					]
+				}
+			}
+		},
 		"form": {
 			"nodeId": "form",
 			"label": "Form",
@@ -566,6 +609,9 @@
 				},
 				"letter": {
 					"label": "A letter to write on"
+				},
+				"table": {
+					"label": "Across the table"
 				}
 			}
 		},

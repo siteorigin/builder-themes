@@ -324,5 +324,54 @@
 				}
 			]
 		}
+	},
+	"answers": {
+		"props": {
+			"eyebrow": "",
+			"heading": "One question, asked of everyone",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "The first words, and then the rest of what this person said in answer.",
+					"name": "First person",
+					"role": "Role",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "Nothing. Then a sentence that explains it.",
+					"name": "Second person",
+					"role": "Role",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "An answer with no mark to stop at until the very end of the line",
+					"name": "Third person",
+					"role": "Role",
+					"source": "",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		},
+		"variants": {
+			"layout": "answers",
+			"tone": "default"
+		}
 	}
 }

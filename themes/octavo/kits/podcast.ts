@@ -61,28 +61,32 @@ export const PODCAST_KIT: SiteKit = siteKit(
         signupSection(b, { eyebrow: 'Newsletter', heading: 'A note when an episode is out', lead: 'An email per episode, with its notes and the guest’s reading list.', ...signup }, 'cover')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}.' }, (b) => [
-        // The host opens the page; how a conversation goes follows, step by step.
+        // The show is one question and the different ways people answer it, so About asks it. Each answer is the one on that
+        // guest's own page (podcast-data.ts), word for word: two of them begin alike and part at the punctuation.
+        b.place('testimonials.grid', {
+          eyebrow: 'Ellis asks every guest',
+          heading: 'What is the first thing you write in a new notebook?',
+          headingLevel: 'h1',
+          lead: '',
+          items: [
+            { id: 'a1', quote: 'The date, and a sentence about why I started it. Not a plan, just a sentence.', name: 'Ada Renner', role: 'One paper notebook', source: '', portrait: sampleImage('guest-ada', 'Portrait of Ada Renner'), featured: false },
+            { id: 'a2', quote: 'Nothing. A card has no first page, so there is nothing to be nervous about.', name: 'Joaquim Bell', role: 'A box of index cards', source: '', portrait: sampleImage('guest-joaquim', 'Portrait of Joaquim Bell'), featured: false },
+            { id: 'a3', quote: 'Nothing, for about a week. Then something I am sure I will not need.', name: 'Suri Hale', role: 'Ten years of old notes', source: '', portrait: sampleImage('guest-suri', 'Portrait of Suri Hale'), featured: false }
+          ]
+        }, { variant: { layout: 'answers', tone: 'default' } }),
         b.place('content.media', {
           eyebrow: 'Your host',
-          heading: 'Ellis Marlow asks to see your notebook',
-          headingLevel: 'h1',
+          heading: 'Then Ellis Marlow asks to see it',
           image: sampleImage('portrait-host', 'Portrait of Ellis Marlow'),
           caption: '',
           credit: '',
-          body: ['The Open Notebook is an interview podcast about how people keep their notes. Ellis hosts it, records it in the corner of a spare room and edits every episode himself.'],
+          body: [
+            'A notebook, a drawer, a folder, a shoebox of cards: guests bring whatever they keep their notes in, and it is opened on the table, page by page.',
+            'Ellis records The Open Notebook in the corner of a spare room and edits every episode himself. Each one gets a page here, with notes and, for some, a transcript.'
+          ],
           points: []
         }, { variant: { layout: 'poster-end', tone: 'muted' } }),
-        b.place('content.steps', {
-          eyebrow: '',
-          heading: 'How an episode goes',
-          lead: '',
-          steps: [
-            { id: 's1', title: 'A guest brings it in', description: 'A notebook, a drawer, a folder, a shoebox of cards. It can be one they use every day or one they have not opened in years.', icon: 'notebook-pen' },
-            { id: 's2', title: 'We open it together', description: 'Page by page, with the first question always the same: what did you write first?', icon: 'messages-square' },
-            { id: 's3', title: 'The notes go up', description: 'Every episode gets its own page here, with show notes and, for some, a transcript.', icon: 'file-text' }
-          ]
-        }, { variant: { layout: 'split', marker: 'number' } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Start with the first one', lead: 'Six episodes, in order, with notes for each.', primaryLabel: 'Browse the episodes', primaryLink: pageLink('listen'), secondaryLabel: '' }, { variant: { tone: 'cover' } })
+        b.place('cta.banner', { eyebrow: '', heading: 'What would you write?', lead: 'The chair across the table is for anyone with something to open.', primaryLabel: 'Tell Ellis', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { tone: 'cover' } })
       ]),
       kitPage({ key: 'listen', title: 'Listen', route: '/listen/', description: 'How to listen to {siteName}.' }, (b) => [
         // What the notes are for: the page opens in the middle of a conversation, on an answer from the fourth transcript.
@@ -113,9 +117,17 @@ export const PODCAST_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Write to {siteName}.' }, (b) => [
-        // The invitation fills one half of the screen and the form the other.
+        // The visitor has the guest's chair: Ellis across the table, and the form laid on it.
         // Not connected to any form service until its owner connects one; the addresses below work meanwhile.
-        b.place('contact.form', { eyebrow: 'Guests wanted', heading: 'What do you keep your notes in?', headingLevel: 'h1', lead: 'Tell Ellis about your notebook, drawer or shoebox. It does not have to be tidy.', endpoint: '', accessKey: '' }, { variant: { layout: 'split' } }),
+        b.place('contact.form', {
+          eyebrow: '',
+          heading: 'So, what did you bring?',
+          headingLevel: 'h1',
+          lead: 'A notebook, a drawer, a shoebox of cards. Tell Ellis what you keep your notes in. It does not have to be tidy.',
+          picture: sampleImage('host-table', 'An illustration of Ellis Marlow leaning on a table behind a microphone, listening'),
+          endpoint: '',
+          accessKey: ''
+        }, { variant: { layout: 'table' } }),
         b.place('contact.details', {
           eyebrow: '',
           heading: '',

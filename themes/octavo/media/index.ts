@@ -41,6 +41,7 @@ export const OCTAVO_MEDIA: PackMediaSource[] = [
   picture('guest-suri', 'guest-suri.jpg', 'Portrait of Suri Hale', 'Portrait of Suri Hale, a woman with long straight dark hair, printed in aubergine and apricot'),
   picture('portrait-mara', 'portrait-mara.jpg', 'Portrait of Mara Linden', 'Portrait of Mara Linden, a woman with silver-streaked hair beside a bookshelf, printed in burgundy and salmon'),
   picture('mara-writing', 'mara-writing.jpg', 'Mara Linden writing', 'Mara Linden, a woman with silver-streaked hair, at a table writing a letter, printed in burgundy and salmon'),
+  picture('host-table', 'host-table.png', 'Ellis Marlow across the table', 'An illustration of Ellis Marlow leaning on his folded arms behind a microphone, a notebook and a mug beside him, cut out along the table’s edge to stand on any colour'),
   picture('portrait-host', 'portrait-host.jpg', 'Portrait of Ellis Marlow', 'Portrait of Ellis Marlow, a man with short black hair beside a microphone, printed in aubergine and apricot'),
   picture('cover-salt-ledger', 'cover-salt-ledger.jpg', 'Cover of The Salt Ledger', 'Book cover artwork: a small red boat left on a tidal flat beside a winding channel, under a pale empty sky'),
   picture('book-salt-ledger', 'book-salt-ledger.jpg', 'The Salt Ledger, lettered cover', 'Cover of The Salt Ledger by Mara Linden: the title over a small red boat on a tidal flat'),
