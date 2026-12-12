@@ -1,12 +1,24 @@
 <script>
 	/**
-	 * Split hero, Mullion's featured-project opener: one large 3:2 picture (an upright one or a panorama keeps its own
-	 * shape, an upright one held to the screen's height) takes about two thirds of the site grid, with its caption under it, and the title and a one-line statement hang in the margin beside it from a hairline, the way
-	 * a wall label hangs beside a hung work. The copy takes the share of twelve columns its split sets (four by
-	 * default), at the start or, with Picture first, at the end. On phones the picture comes first and the copy
-	 * follows it, stacked. With no picture chosen yet the frame holds its place as a quiet plate while the page is being
-	 * edited, where the owner drops one in; everywhere else (the editor's Preview, the published site) the plate and its
-	 * caption are left out and the copy is a type-only opener across the grid, rather than an empty box.
+	 * Split hero, Mullion's opener: the picture is the page. One large plate takes nine of twelve columns, and the
+	 * words hang in the three beside it like a wall label: the title level with the picture's top edge, the statement
+	 * and the actions standing on its bottom edge, the caption starting at the picture's own start edge. The copy can
+	 * take more columns (its split), and stand at the end with Picture first.
+	 *
+	 * A second picture hangs beside the first as a pair: the first keeps the larger share, the second stands on the
+	 * same line, smaller, with its own caption. An upright picture or a panorama alone keeps its own shape. On a mat,
+	 * the work is shown whole in the middle of a field of the theme's mat colour, uncropped.
+	 *
+	 * Edge to edge, the plate leaves the page's margin on its own side and starts right under the header, the caption
+	 * keeping the margin, and the title takes the display size.
+	 *
+	 * Centred on the wall hangs one work in the middle of the page at its own proportions, the title to its left and its
+	 * label to its right, as a gallery hangs a single print; with a mat it wears a narrow one, like a framed sheet.
+	 *
+	 * On a phone the picture opens the page edge to edge, its caption under it, and the copy follows. With no picture
+	 * chosen yet the frame holds its place as a quiet plate while the page is being edited, where the owner drops one
+	 * in; everywhere else (the editor's Preview, the published site) the plate and its caption are left out and the
+	 * copy is a type-only opener across the grid, rather than an empty box.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -23,9 +35,15 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: '' },
+		captionTitle = '',
+		captionLink = null,
 		caption = 'Project title, place, year.',
+		detail = { src: null, alt: '' },
+		detailCaption = '',
 		variant_tone = 'default',
 		variant_layout = 'default',
+		variant_mat = 'none',
+		variant_width = 'content',
 		so_text,
 		so_o = undefined,
 		so_px = undefined,
@@ -41,8 +59,11 @@
 	// A picture's width over its height. An upright one, or a panorama wider than 9:5, keeps its own shape rather than
 	// being cut to the landscape slot (or shrunk inside it, when the placement shows it whole).
 	const own = $derived(Number(image?.width) > 0 && Number(image?.height) > 0 ? Number(image.width) / Number(image.height) : undefined);
-	const upright = $derived(own !== undefined && own < 1);
-	const panorama = $derived(own !== undefined && own > 1.8);
+	const matted = $derived(variant_mat === 'mat');
+	const wall = $derived(variant_layout === 'wall');
+	const paired = $derived(!wall && has(image) && has(detail));
+	const upright = $derived(!wall && !matted && !paired && own !== undefined && own < 1);
+	const panorama = $derived(!wall && !matted && !paired && own !== undefined && own > 1.8);
 
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
@@ -54,6 +75,8 @@
 		'so-section',
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
+		`hero--mat-${variant_mat}`,
+		`hero--width-${variant_width}`,
 		so_o?.root,
 		className
 	]}
@@ -85,12 +108,23 @@
 			</div>
 		{/if}
 		{#if hasPlate}
-		<figure class={['hero__plate', upright && 'hero__plate--upright', panorama && 'hero__plate--panorama', so_o?.plate]} style:--hero-own={upright || panorama ? own : undefined}>
+		<figure class={['hero__plate', upright && 'hero__plate--upright', panorama && 'hero__plate--panorama', paired && 'hero__plate--pair', so_o?.plate]} style:--hero-own={wall || upright || panorama ? own : undefined}>
 			<div class={['hero__figure', so_o?.figure]}>
-				<!-- Eight of twelve columns from tablet up at the default split. On phones it takes the whole width. -->
-				<SoImage {image} eager={so_eager} sizes="(min-width: 1320px) 880px, (min-width: 768px) 66vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+				<!-- Nine of twelve columns from desktop up at the default split. On phones it runs edge to edge. -->
+				<SoImage {image} eager={so_eager} sizes={paired ? '(min-width: 1024px) 560px, 100vw' : '(min-width: 1320px) 983px, (min-width: 1024px) 75vw, 100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
 			</div>
-			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+			{#if has(captionTitle) || has(caption)}
+				<figcaption class={['hero__caption', so_o?.label]}>
+					{#if has(captionTitle)}<SoLink data-so-text={so_text?.('captionTitle')} link={captionLink} appearance="plain" class={['hero__work', so_o?.captionTitle]}>{captionTitle}</SoLink>{/if}
+					{#if has(caption)}<span data-so-text={so_text?.('caption')} class={['hero__note', so_o?.caption]}>{caption}</span>{/if}
+				</figcaption>
+			{/if}
+			{#if paired}
+				<div class={['hero__figure', 'hero__figure--detail', so_o?.detailFigure]}>
+					<SoImage image={detail} eager={so_eager} sizes="(min-width: 1024px) 440px, 55vw" class={['hero__media', so_o?.detailMedia]} />
+				</div>
+				{#if has(detailCaption)}<p data-so-text={so_text?.('detailCaption')} class={['hero__caption', 'hero__caption--detail', so_o?.detailCaption]}>{detailCaption}</p>{/if}
+			{/if}
 		</figure>
 		{/if}
 	</div>
@@ -116,11 +150,10 @@
 		color: var(--so-color-on-inverse);
 	}
 
-	/* The Container part, a column on a phone: the picture first, then the copy. Its row gap spaces them stacked; from
-	   tablet up it is the site grid, a gutter between the columns. Its split is how many of twelve columns the copy
-	   takes beside the picture. */
+	/* The Container part, a column on a phone: the picture first, then the copy. From desktop up it is the site grid. Its
+	   split is how many of twelve columns the copy takes beside the picture. */
 	.hero__container {
-		--hero-split: 4;
+		--hero-split: 3;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -129,15 +162,13 @@
 		margin-inline: auto;
 	}
 
-	/* The copy hangs from a hairline that sits level with the picture's top edge, like a wall label beside a hung work. */
 	.hero__content {
 		display: flex;
 		flex-direction: column;
 		align-items: start;
-		gap: var(--so-space-xs);
+		gap: var(--so-space-sm);
 		order: 1;
-		padding-block-start: var(--so-space-md);
-		border-block-start: 1px solid var(--hero-rule);
+		min-width: 0;
 	}
 	.hero__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -148,9 +179,8 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 		color: var(--hero-muted);
 	}
-	/* The title is the page's first heading, a step above every section title, yet still smaller than the picture. */
 	.hero__heading {
-		max-width: 20em;
+		max-width: 16em;
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
 		line-height: var(--so-text-h1-line-height);
@@ -160,7 +190,6 @@
 	}
 	.hero__lead {
 		max-width: 30em;
-		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
@@ -172,9 +201,8 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		/* A text action wrapped under the button keeps close to it: its 44px target already adds space above it. */
 		gap: var(--so-space-xs) var(--so-space-lg);
-		margin-block-start: var(--so-space-lg);
+		margin-block-start: var(--so-space-sm);
 	}
 
 	/* A text link keeps a 44px target without drawing a taller line. */
@@ -186,14 +214,14 @@
 		order: 0;
 		min-width: 0;
 	}
-	/* The Image container part: the slot the picture fills, a fixed 3:2 so nothing shifts as it loads. */
+	/* The Image container part: the slot the picture fills, a fixed shape so nothing shifts as it loads. */
 	.hero__figure {
 		width: 100%;
-		aspect-ratio: 3 / 2;
+		aspect-ratio: 7 / 5;
 		object-fit: cover;
 		object-position: 50% 30%;
 		background: var(--so-color-surface-alt);
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 	:where(.hero__figure) :global(.hero__media) {
 		width: 100%;
@@ -204,10 +232,8 @@
 		object-position: inherit;
 		border-radius: inherit;
 	}
-	/* An upright picture keeps its own shape, held to the screen's height and as wide as that makes it, from the
-	   column's start edge with its caption under it: a portrait or a tall work is shown whole and large rather than
-	   cut to the landscape slot or shrunk inside it. A panorama keeps its shape too, across the column, its caption
-	   straight under it. */
+	/* An upright picture keeps its own shape, held to the screen's height; a panorama keeps its shape too, across the
+	   column. */
 	:where(.hero__plate--upright) .hero__figure,
 	:where(.hero__plate--upright) .hero__caption {
 		width: min(100%, calc(min(80vh, 52rem) * var(--hero-own, 1)));
@@ -215,13 +241,28 @@
 	:where(.hero__plate--upright, .hero__plate--panorama) .hero__figure {
 		aspect-ratio: var(--hero-own, 3 / 2);
 	}
+	/* On a mat: the work whole, in the middle of the mat, with the same generous margin on its tightest sides. */
+	:where(.hero--mat-mat) .hero__figure {
+		padding: clamp(1.75rem, 5vw, var(--so-space-mat, 4rem));
+		background: var(--so-color-mat, var(--so-color-surface-alt));
+		object-fit: contain;
+		object-position: 50% 50%;
+	}
+	:where(.hero--mat-mat .hero__figure) :global(.hero__media) {
+		aspect-ratio: auto;
+		border-radius: 0;
+	}
 	/* Where the owner has not chosen a picture, the plate stays a quiet hairline field of the same shape. */
 	:where(.hero__figure) :global(.so-img--placeholder) {
 		border-color: var(--hero-rule);
 		color: var(--hero-muted);
 	}
+	/* The label: the work's name in the page's ink, a link when it leads somewhere, then what it is in the quiet one. */
 	.hero__caption {
-		max-width: 40em;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0 var(--so-space-md);
 		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
@@ -230,26 +271,192 @@
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--hero-muted);
 	}
+	:where(.hero__caption) :global(.hero__work) {
+		font-size: 1.0714em;
+		font-weight: var(--so-text-button-weight);
+		color: var(--so-surface-ink, var(--so-color-text));
+	}
+	:where(.hero--tone-inverse .hero__caption) :global(.hero__work) {
+		color: var(--so-color-on-inverse);
+	}
+	/* A link's target is 44px tall without moving the line it stands on. */
+	:where(.hero__caption) :global(.hero__work:where(a)) {
+		padding-block: 0.75rem;
+		margin-block: -0.75rem;
+	}
+	:where(.hero__caption) :global(.hero__work:where(a))::after {
+		content: '→';
+		content: '→' / '';
+		margin-inline-start: 0.4em;
+	}
+	:where(.hero__caption) :global(.hero__work:where(a:dir(rtl)))::after {
+		content: '←';
+		content: '←' / '';
+	}
+	@media (hover: hover) {
+		:where(.hero__caption) :global(.hero__work:where(a:hover)) {
+			text-decoration: underline;
+			text-decoration-thickness: 1px;
+			text-underline-offset: 0.25em;
+		}
+	}
+	.hero__note {
+		max-width: 40em;
+		white-space: pre-line;
+	}
 
-	/* From tablet up the copy takes its share on either side of the picture. */
+	/* A pair: two unequal uprights standing on one line, each over its own caption. */
+	.hero__plate:where(.hero__plate--pair) {
+		display: grid;
+		grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
+		column-gap: var(--so-space-picture, var(--so-grid-gutter));
+		align-items: end;
+	}
+	:where(.hero__plate--pair) .hero__figure {
+		grid-row: 1;
+		aspect-ratio: 4 / 5;
+	}
+	:where(.hero__plate--pair) .hero__figure--detail {
+		aspect-ratio: 5 / 6;
+	}
+	:where(.hero__plate--pair) .hero__caption {
+		grid-row: 2;
+		align-self: start;
+	}
+
+	/* Centred on the wall: the work keeps its own shape, held to the screen's height, and a mat is a narrow, even one. */
+	.hero:where(.hero--layout-wall) {
+		padding-block-start: var(--so-space-lg);
+	}
+	:where(.hero--layout-wall) .hero__figure {
+		width: min(100%, calc(min(82vh, 46rem) * var(--hero-own, 1)));
+		margin-inline: auto;
+		aspect-ratio: var(--hero-own, 1);
+	}
+	:where(.hero--layout-wall.hero--mat-mat) .hero__figure {
+		padding: clamp(0.75rem, 4vw, var(--so-space-mat, 2.5rem));
+	}
+
+	/* A phone: the picture opens the page edge to edge, close under the header. */
+	@media (max-width: 767.98px) {
+		.hero:where(:not(.hero--layout-wall):has(.hero__plate)) {
+			padding-block-start: 0;
+		}
+		.hero__container {
+			gap: var(--so-space-lg);
+		}
+		.hero__figure:where(:not(.hero__figure--detail, .hero--layout-wall *)) {
+			width: auto;
+			margin-inline: calc(-1 * var(--so-container-gutter));
+			aspect-ratio: 5 / 4;
+			border-radius: 0;
+		}
+		:where(.hero__plate--panorama) .hero__figure {
+			aspect-ratio: 3 / 2;
+		}
+		:where(.hero__plate--upright) .hero__figure {
+			aspect-ratio: max(var(--hero-own, 1), 0.8);
+		}
+		:where(.hero__plate--upright) .hero__caption {
+			width: auto;
+		}
+		/* The pair: the first across the screen with its label, then the copy, and the second as the way on to the rest. */
+		.hero__plate:where(.hero__plate--pair) {
+			display: contents;
+		}
+		:where(.hero__plate--pair) .hero__caption {
+			margin-block-start: calc(var(--so-space-sm) - var(--so-space-lg));
+		}
+		:where(.hero__plate--pair) .hero__figure:where(:not(.hero__figure--detail)) {
+			aspect-ratio: 1 / 1;
+		}
+		:where(.hero__plate--pair) .hero__figure--detail,
+		:where(.hero__plate--pair) .hero__caption--detail {
+			order: 2;
+		}
+		:where(.hero__plate--pair) .hero__figure--detail {
+			margin-block-start: var(--so-space-lg);
+		}
+	}
+	/* A tablet: the plate across the page, then the title and the statement side by side under it. */
 	@media (min-width: 768px) {
+		.hero:where(:not(.hero--layout-wall):has(.hero__plate)) {
+			padding-block-start: var(--so-space-opening, var(--so-space-lg));
+		}
+	}
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.hero__content {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+			width: 100%;
+		}
+		.hero__content > * {
+			grid-column: 2;
+		}
+		.hero__eyebrow,
+		.hero__heading {
+			grid-column: 1;
+		}
+		.hero__heading {
+			grid-row: 2 / span 3;
+		}
+		.hero__lead {
+			grid-row: 2;
+		}
+		.hero__actions {
+			grid-row: 3;
+		}
+	}
+
+	/* From desktop up: the label beside the plate. The grid's first row is the picture's height, its second the
+	   caption's, so the words can stand on the picture's own bottom edge. */
+	@media (min-width: 1024px) {
 		.hero__container {
 			--hero-columns: max(2, var(--so-grid-columns));
 			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
 			--hero-line: calc(var(--hero-span) + 1);
 			display: grid;
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
-			column-gap: var(--so-grid-gutter);
+			grid-template-rows: auto auto;
+			gap: 0 var(--so-grid-gutter);
 			align-items: start;
 		}
 		.hero__content {
 			grid-row: 1;
 			grid-column: 1 / var(--hero-line);
+			align-self: stretch;
 			order: 0;
 		}
+		/* The title's capitals sit on the picture's top edge, the last line or the button on its bottom one. */
+		.hero__eyebrow,
+		.hero__heading:where(:first-child) {
+			margin-block-start: -0.22em;
+		}
+		:where(.hero__container:has(.hero__plate)) .hero__lead,
+		:where(.hero__container:has(.hero__plate)) .hero__actions:where(:not(.hero__lead + *)) {
+			margin-block-start: auto;
+			padding-block-start: var(--so-space-xl);
+		}
+		/* In a narrow rail the second action stands under the first, close to it. */
+		:where(.hero__container:has(.hero__plate)) .hero__actions {
+			column-gap: var(--so-space-lg);
+			row-gap: 0;
+		}
 		.hero__plate {
-			grid-row: 1;
+			grid-row: 1 / span 2;
 			grid-column: var(--hero-line) / -1;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: subgrid;
+		}
+		/* Copy longer than the picture is tall: the picture grows with it, so the caption never leaves it. */
+		:where(.hero__plate:not(.hero__plate--upright, .hero__plate--panorama, .hero__plate--pair)) .hero__figure {
+			align-self: stretch;
+		}
+		.hero__plate:where(.hero__plate--pair) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 4fr);
 		}
 		/* The picture first: the copy keeps its columns, at the end. */
 		:where(.hero--layout-media-start) .hero__container {
@@ -260,6 +467,54 @@
 		}
 		:where(.hero--layout-media-start) .hero__plate {
 			grid-column: 1 / var(--hero-line);
+		}
+		/* On the wall: the title in the first three columns, the work in the middle six, its label in the last three. */
+		.hero:where(.hero--layout-wall) {
+			padding-block-start: var(--so-space-lg);
+		}
+		:where(.hero--layout-wall) .hero__plate {
+			grid-template-columns: minmax(0, 20fr) minmax(0, 7fr);
+			column-gap: var(--so-grid-gutter);
+			grid-row: 1;
+			grid-template-rows: auto;
+		}
+		:where(.hero--layout-wall) .hero__caption {
+			align-self: end;
+			flex-direction: column;
+			max-width: 18em;
+			margin-block-end: -0.3em;
+		}
+		/* With a mat, the label stands on the line the print itself ends on. */
+		:where(.hero--layout-wall.hero--mat-mat) .hero__caption {
+			margin-block-end: calc(clamp(0.75rem, 4vw, var(--so-space-mat, 2.5rem)) - 0.3em);
+		}
+		/* Edge to edge: the plate runs out to the window on its own side, straight under the header. */
+		.hero:where(.hero--width-full:not(.hero--layout-wall)) {
+			--hero-bleed: calc(-1 * (var(--so-container-gutter) + max(0px, (100cqi - var(--so-container-content)) / 2)));
+			container-type: inline-size;
+		}
+		.hero:where(.hero--width-full:not(.hero--layout-wall):has(.hero__plate)) {
+			padding-block-start: 0;
+		}
+		:where(.hero--width-full:not(.hero--layout-wall, .hero--mat-mat)) .hero__figure:where(:not(.hero__figure--detail)) {
+			aspect-ratio: 29 / 20;
+			border-radius: 0;
+		}
+		:where(.hero--width-full.hero--layout-media-start) .hero__figure:where(:not(.hero__figure--detail)) {
+			width: auto;
+			margin-inline-start: var(--hero-bleed);
+		}
+		:where(.hero--width-full.hero--layout-default .hero__plate:not(.hero__plate--pair)) .hero__figure {
+			width: auto;
+			margin-inline-end: var(--hero-bleed);
+		}
+		:where(.hero--width-full:not(.hero--layout-wall)) .hero__content {
+			padding-block-start: var(--so-space-opening, var(--so-space-lg));
+		}
+		:where(.hero--width-full:not(.hero--layout-wall)) .hero__heading {
+			font-size: var(--so-text-display-size);
+			line-height: var(--so-text-display-line-height);
+			letter-spacing: var(--so-text-display-tracking);
 		}
 		/* A picture with no copy beside it takes the whole width; copy with no picture takes the grid as a type-only opener. */
 		:where(.hero__container:not(:has(.hero__content))) .hero__plate {

@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "A featured-project opener: one large picture across about two thirds of the page with its caption beneath, and the title and a line of statement in the margin beside it. It also opens a page on its own with no picture chosen yet.",
+	"description": "Mullion's opener: one large picture across nine of twelve columns with its caption beneath, the title level with its top edge and the statement and actions on its bottom edge. Takes a second, closer picture beside the first, shows an artwork whole on a mat, or hangs one work in the middle of the page as a gallery wall does. The caption can name the work and link to it. It also opens a page on its own with no picture chosen yet.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -126,13 +126,48 @@
 			},
 			"group": "Media"
 		},
+		"captionTitle": {
+			"type": "string",
+			"label": "Work title",
+			"default": "",
+			"description": "The name of the pictured work, at the start of its caption.",
+			"group": "Media"
+		},
+		"captionLink": {
+			"type": "link",
+			"label": "Work link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"description": "Where the work's name leads, such as its own page.",
+			"group": "Media"
+		},
 		"caption": {
 			"type": "string",
 			"label": "Caption",
 			"default": "Project title, place, year.",
 			"description": "Shown under the picture: what it shows, where and when.",
 			"group": "Media",
-			"sampleDefault": true
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"detail": {
+			"type": "image",
+			"label": "Second picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Optional. A closer view or a companion picture, hung smaller beside the first.",
+			"group": "Media"
+		},
+		"detailCaption": {
+			"type": "string",
+			"label": "Second caption",
+			"default": "",
+			"description": "Shown under the second picture.",
+			"group": "Media"
 		}
 	},
 	"copyFields": [
@@ -142,7 +177,10 @@
 		"primaryLabel",
 		"secondaryLabel",
 		"image",
-		"caption"
+		"captionTitle",
+		"caption",
+		"detail",
+		"detailCaption"
 	],
 	"outline": {
 		"root": {
@@ -232,14 +270,52 @@
 							"tag": "figure",
 							"children": [
 								{
-									"kind": "text",
-									"id": "caption",
+									"kind": "element",
+									"id": "label",
 									"tag": "figcaption",
+									"children": [
+										{
+											"kind": "link",
+											"id": "captionTitle",
+											"link": {
+												"$prop": "captionLink"
+											},
+											"label": {
+												"$prop": "captionTitle"
+											},
+											"appearance": "plain",
+											"when": {
+												"$prop": "captionTitle"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "caption",
+											"tag": "span",
+											"text": {
+												"$prop": "caption"
+											},
+											"when": {
+												"$prop": "caption"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "detailFigure",
+									"tag": "div",
+									"children": []
+								},
+								{
+									"kind": "text",
+									"id": "detailCaption",
+									"tag": "p",
 									"text": {
-										"$prop": "caption"
+										"$prop": "detailCaption"
 									},
 									"when": {
-										"$prop": "caption"
+										"$prop": "detailCaption"
 									}
 								}
 							]
@@ -265,7 +341,6 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"rowGap",
 				"align"
 			],
 			"variables": {
@@ -274,22 +349,22 @@
 					"kind": "number",
 					"label": "Copy width",
 					"description": "How many of twelve columns the copy takes beside the picture from tablet up. The picture takes the rest.",
-					"min": 4,
+					"min": 3,
 					"max": 8,
 					"step": 1,
-					"default": 4,
+					"default": 3,
 					"presets": [
 						{
-							"value": 4,
+							"value": 3,
 							"label": "Wide picture"
+						},
+						{
+							"value": 5,
+							"label": "Balanced"
 						},
 						{
 							"value": 6,
 							"label": "Equal"
-						},
-						{
-							"value": 7,
-							"label": "Wide copy"
 						}
 					]
 				}
@@ -299,7 +374,7 @@
 			"nodeId": "content",
 			"label": "Copy",
 			"styleControls": [
-				"gap",
+				"rowGap",
 				"align"
 			]
 		},
@@ -394,6 +469,21 @@
 				"shadow"
 			]
 		},
+		"label": {
+			"nodeId": "label",
+			"label": "Caption line",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"captionTitle": {
+			"nodeId": "captionTitle",
+			"label": "Work title",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"caption": {
 			"nodeId": "caption",
 			"label": "Caption",
@@ -406,6 +496,31 @@
 		"plate": {
 			"nodeId": "plate",
 			"label": "Picture and caption"
+		},
+		"detailFigure": {
+			"nodeId": "detailFigure",
+			"label": "Second picture",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"detailMedia": {
+			"nodeId": "detailMedia",
+			"label": "Second image",
+			"styleControls": [
+				"objectFit",
+				"objectPosition",
+				"radius"
+			]
+		},
+		"detailCaption": {
+			"nodeId": "detailCaption",
+			"label": "Second caption",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
 		}
 	},
 	"handles": [
@@ -449,6 +564,35 @@
 				},
 				"media-start": {
 					"label": "Picture first"
+				},
+				"wall": {
+					"label": "Centred on the wall"
+				}
+			}
+		},
+		"mat": {
+			"label": "Mat",
+			"prop": "variant_mat",
+			"default": "none",
+			"options": {
+				"none": {
+					"label": "Picture fills the plate"
+				},
+				"mat": {
+					"label": "Whole, on a mat"
+				}
+			}
+		},
+		"width": {
+			"label": "Picture width",
+			"prop": "variant_width",
+			"default": "content",
+			"options": {
+				"content": {
+					"label": "Page width"
+				},
+				"full": {
+					"label": "To the window's edge"
 				}
 			}
 		}

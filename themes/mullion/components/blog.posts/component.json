@@ -2,7 +2,7 @@
 	"componentId": "blog.posts",
 	"contractVersion": 1,
 	"name": "Posts",
-	"description": "The work index and the journal: a collection's newest entries as captioned pictures, the title as the link and the category and year beneath, with no excerpts unless asked. Lay them out as a grid, masonry, a sequence of a large plate then a pair, a featured first entry, rows of picture and details, a single column or a ruled text index, with an optional text link to the whole collection after them.",
+	"description": "The work index and the journal: a collection's newest entries as captioned pictures, the title as the link and the category and year beneath, with no excerpts unless asked. Lay them out as a grid, masonry, a sequence hung by the shape of each picture, a featured first entry, rows of picture and details, a single column or a ruled text index, with an optional text link to the whole collection after them.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -472,7 +472,6 @@
 			"nodeId": "list",
 			"label": "Entries",
 			"styleControls": [
-				"rowGap",
 				"maxWidth"
 			]
 		},

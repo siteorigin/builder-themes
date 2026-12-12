@@ -473,7 +473,7 @@
 		--header-ground: var(--so-color-background);
 		position: relative;
 		z-index: 50;
-		border-block-end: 1px solid var(--header-rule);
+		/* Nearly invisible: no rule under it, so the picture below is the first edge on the page. */
 		background: var(--header-ground);
 		/* Everything inside takes its colour from here, so one colour change reaches the whole header. */
 		color: var(--so-color-text);
@@ -558,7 +558,7 @@
 		justify-content: space-between;
 		gap: var(--so-space-lg);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
-		min-height: 64px;
+		min-height: 72px;
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}

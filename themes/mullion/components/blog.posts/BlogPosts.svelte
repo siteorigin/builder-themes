@@ -5,10 +5,11 @@
 	 * date. No excerpts or author unless asked for, and no card around anything.
 	 *
 	 * Layouts: Grid (two to four across), Masonry (each picture keeps its own shape, in rows set to one height that
-	 * fill the measure, read left to right), Sequence (a monograph's rhythm: a
-	 * large plate, then a pair of unequal width, then a plate on the other side, each picture with its caption under
-	 * it and more room between entries than inside one), Featured first (the first entry large with its details
-	 * beside it, the rest in the grid), Standard (a single journal column), Image left, Image right and Alternating (a
+	 * fill the measure, read left to right), Sequence (a monograph's rhythm, set by the pictures themselves: a landscape
+	 * is a plate nine columns wide with its label standing in the margin beside its foot, an upright hangs in a pair
+	 * with the picture after it, the two on one line, and a panorama runs the whole measure), Featured first (the first
+	 * entry large with its details beside it, the rest in the grid), Standard (a single journal column), Image left,
+	 * Image right and Alternating (a
 	 * row each: picture and details), and Text only (a ruled index of titles). Masonry with no
 	 * more entries than columns is one row, held lower, like a contact sheet. On a phone the pictures stack,
 	 * or, with Compact rows, each entry is a row with its picture small beside its title (more of the work under an
@@ -88,6 +89,37 @@
 		}
 		return out;
 	};
+	// Sequence hangs the entries one after another by the shape of their pictures. Each place is [its kind, its first
+	// column, the line it ends on]; plates change sides, so the label moves from one margin to the other.
+	const hang = (list) => {
+		const out = new Map();
+		const shape = (item) => {
+			const r = SHAPES[imageShape] ?? ratio(item.image) ?? 1.5;
+			return r >= 2 ? 'wide' : r < 1 ? 'tall' : 'land';
+		};
+		let plate = list.length < 2 || shape(list[0]) !== 'tall';
+		let side = 0;
+		for (let i = 0; i < list.length; i++) {
+			const kind = shape(list[i]);
+			const next = list[i + 1];
+			if (kind === 'wide') {
+				out.set(list[i].id, ['wide', 1, 13]);
+				plate = false;
+			} else if (!next || shape(next) === 'wide' || (plate && kind === 'land')) {
+				out.set(list[i].id, kind === 'tall' ? (side ? ['plate', 8, 13] : ['plate', 1, 6]) : side ? ['plate', 4, 13] : ['plate', 1, 10]);
+				side = 1 - side;
+				plate = false;
+			} else {
+				const pair = kind === 'tall' ? (shape(next) === 'tall' ? [1, 6, 8, 13] : [1, 6, 7, 13]) : shape(next) === 'tall' ? [1, 8, 9, 13] : [1, 8, 9, 13];
+				out.set(list[i].id, ['first', pair[0], pair[1]]);
+				out.set(next.id, ['second', pair[2], pair[3]]);
+				i++;
+				plate = true;
+			}
+		}
+		return out;
+	};
+	const hung = $derived(variant_layout === 'sequence' ? hang(entries) : new Map());
 	const masonry = $derived(variant_layout === 'masonry');
 	const wide = $derived(masonry ? rowsOf(entries, Math.max(1, Number(columns) || 3)) : new Map());
 	// A list of no more entries than columns is one row, a contact sheet: a preview, so its height is held lower; a
@@ -158,7 +190,9 @@
 			<ul class={['posts__list', sheet && 'posts__list--sheet', pair && 'posts__list--pair', rest > 0 && `posts__list--rest-${rest}`, so_o?.list]}>
 				{#each entries as item, i (item.id)}
 					<li
-						class="posts__item"
+						class={['posts__item', hung.has(item.id) && `posts__item--${hung.get(item.id)[0]}`, hung.get(item.id)?.[0] === 'plate' && hung.get(item.id)[2] === 13 && 'posts__item--plate-end']}
+						style:--posts-from={hung.get(item.id)?.[1]}
+						style:--posts-to={hung.get(item.id)?.[2]}
 						style:--posts-share={masonry ? share(item).toFixed(3) : undefined}
 						style:--posts-n={masonry ? wide.get(item.id).n : undefined}
 						style:--posts-sum={masonry ? wide.get(item.id).sum.toFixed(3) : undefined}
@@ -263,16 +297,11 @@
 		margin-inline: auto;
 	}
 
-	/* The intro hangs from a hairline: the title in the first columns, the lead in the second half of the row. */
+	/* The intro: the title at the start of the measure, the lead on the same line from the second half. */
 	.posts__intro {
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
-		padding-block-start: var(--so-space-lg);
-		border-block-start: 1px solid var(--posts-rule, var(--so-color-border));
-	}
-	:where(.posts--tone-inverse) .posts__intro {
-		border-color: color-mix(in srgb, currentColor 24%, transparent);
 	}
 	.posts__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -325,7 +354,7 @@
 		aspect-ratio: var(--posts-ratio);
 		object-fit: cover;
 		object-position: 50% 30%;
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 	.posts__body {
 		display: flex;
@@ -396,7 +425,7 @@
 	   project. Entries sit further apart than a picture and its caption, so where one project ends is never in doubt.
 	   An entry without a picture hangs its caption from a hairline instead. */
 	:where(.posts--layout-sequence) .posts__list {
-		row-gap: var(--so-space-2xl);
+		row-gap: clamp(var(--so-space-2xl), 8vw, calc(var(--so-space-2xl) * 2));
 	}
 	:where(.posts--layout-sequence) .posts__card {
 		gap: var(--so-space-sm);
@@ -572,18 +601,38 @@
 		:where(.posts--layout-alternating .posts__item:nth-child(even)) .posts__body {
 			grid-column: 1 / span 5;
 		}
-		/* Sequence on a tablet: the first of every three entries across the width, the next two as an even pair. */
+		/* Sequence: every row is two tracks, the pictures over their captions, so the pictures of a pair stand on one line
+		   and the captions start together. On a tablet plates run the measure and a pair shares it. */
 		:where(.posts--layout-sequence) .posts__list {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
 		:where(.posts--layout-sequence) .posts__item {
 			grid-column: 1 / -1;
+			grid-row: span 2;
+			display: grid;
+			grid-template-columns: subgrid;
+			grid-template-rows: subgrid;
+			gap: var(--so-space-sm) var(--so-grid-gutter);
 		}
-		:where(.posts--layout-sequence) .posts__item:where(:nth-child(3n + 2)) {
-			grid-column: 1 / span 6;
+		:where(.posts--layout-sequence) .posts__item:where(.posts__item--first, .posts__item--second) {
+			grid-column: var(--posts-from) / var(--posts-to);
 		}
-		:where(.posts--layout-sequence) .posts__item:where(:nth-child(3n)) {
-			grid-column: 7 / -1;
+		:where(.posts--layout-sequence) .posts__card {
+			grid-column: 1 / -1;
+			grid-row: 1 / -1;
+			display: grid;
+			grid-template-columns: subgrid;
+			grid-template-rows: subgrid;
+			gap: var(--so-space-sm) var(--so-grid-gutter);
+		}
+		:where(.posts--layout-sequence .posts__card) :global(.posts__image) {
+			grid-column: 1 / -1;
+			grid-row: 1;
+			align-self: end;
+		}
+		:where(.posts--layout-sequence) .posts__body {
+			grid-column: 1 / -1;
+			grid-row: 2;
 		}
 		/* Text only: a ruled index, the title and then its caption on one row. */
 		:where(.posts--layout-text) .posts__body {
@@ -621,12 +670,8 @@
 			justify-self: start;
 		}
 	}
-	/* Text only on a tablet: a column more for the date, so a long one stays on one line. Sequence on a tablet: the
-	   pair stands further apart than a picture from its caption, so the two read as two projects. */
+	/* Text only on a tablet: a column more for the date, so a long one stays on one line. */
 	@media (min-width: 768px) and (max-width: 1023.98px) {
-		:where(.posts--layout-sequence) .posts__list {
-			column-gap: var(--so-space-xl);
-		}
 		:where(.posts--layout-text) .posts__name {
 			grid-column: 1 / span 6;
 		}
@@ -700,26 +745,27 @@
 			grid-column: 1 / span 4;
 		}
 
-		/* Sequence from desktop: a plate of ten columns set in from one edge, then a pair of six and five columns with a
-		   column of paper between them; the next plate is set in from the other edge, and its pair is mirrored. The
-		   pictures keep their own proportions, top-aligned, so a pair reads as two plates on one spread. */
-		:where(.posts--layout-sequence) .posts__item:where(:nth-child(6n + 1)) {
-			grid-column: 3 / -1;
+		/* Sequence from desktop: a plate is nine columns, its label in the three beside it, standing on the picture's foot. */
+		:where(.posts--layout-sequence .posts__item--plate .posts__card) :global(.posts__image) {
+			grid-column: var(--posts-from) / var(--posts-to);
+			grid-row: 1 / -1;
 		}
-		:where(.posts--layout-sequence) .posts__item:where(:nth-child(6n + 4)) {
-			grid-column: 1 / span 10;
+		:where(.posts--layout-sequence .posts__item--plate) .posts__body {
+			grid-column: var(--posts-to) / span 3;
+			grid-row: 1 / -1;
+			align-self: end;
+			margin-block-end: -0.3em;
 		}
-		:where(.posts--layout-sequence) .posts__item:where(:nth-child(6n + 2)) {
-			grid-column: 1 / span 6;
+		:where(.posts--layout-sequence .posts__item--plate-end) .posts__body {
+			grid-column: calc(var(--posts-from) - 3) / span 3;
 		}
-		:where(.posts--layout-sequence) .posts__item:where(:nth-child(6n + 3)) {
-			grid-column: 8 / -1;
+		:where(.posts--layout-sequence .posts__item--plate) .posts__body:where(:only-child) {
+			grid-column: 1 / -1;
 		}
-		:where(.posts--layout-sequence) .posts__item:where(:nth-child(6n + 5)) {
-			grid-column: 1 / span 5;
-		}
-		:where(.posts--layout-sequence) .posts__item:where(:nth-child(6n)) {
-			grid-column: 7 / -1;
+		:where(.posts--layout-sequence .posts__item--plate .posts__body) :global(.posts__title) {
+			font-family: var(--so-text-h3-family);
+			font-size: var(--so-text-h3-size);
+			line-height: var(--so-text-h3-line-height);
 		}
 
 		/* Featured first: the first entry across the whole width, large, with its details in the margin beside it. */

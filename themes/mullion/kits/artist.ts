@@ -42,13 +42,14 @@ const tombstone = (medium: string, size: string, year: string, availability: str
   facts([['Medium', medium], ['Size', size], ['Year', year], ['Availability', availability]]);
 
 const NAV: NavLink[] = [['Work', collectionLink('work')], ['Commissions', pageLink('commissions')], ['About', pageLink('about')], ['Contact', pageLink('contact')]];
-const SHELL = shellFor({ nav: NAV, action: 'Ask about a commission', actionLink: pageLink('contact'), tagline: 'Illustration and printmaking. All work shown is original and invented for this sample.', prompt: 'Looking for something made for you? Tell me what you have in mind.', email: 'studio@rowanvale.example' });
+const SHELL = shellFor({ nav: NAV, action: 'Ask about a commission', actionLink: pageLink('contact'), tagline: 'Illustration and printmaking', prompt: 'Looking for something made for you? Tell me what you have in mind.', email: 'studio@rowanvale.example' });
 
 export const ARTIST_KIT: SiteKit = siteKit(
   {
     id: 'mullion-artist',
     name: 'Artist or illustrator',
     description: 'For an illustrator, printmaker or painter: opens on a whole artwork, then work hung by series and a work index filtered by series and availability, medium and size on every piece, how commissions work with an FAQ, an about page and an enquiry form. Works are sold by enquiry, not a shop.',
+    variation: 'ochre',
     siteTypes: ['portfolio', 'personal', 'business'],
     tags: ['artist', 'illustrator', 'illustration', 'printmaker', 'painter', 'art portfolio', 'commissions', 'artwork'],
     siteDescription: DESCRIPTION,
@@ -60,16 +61,15 @@ export const ARTIST_KIT: SiteKit = siteKit(
           lead: 'Original work, limited editions and commissions in gouache and linocut.',
           primaryLabel: 'Ask about a commission',
           primaryLink: pageLink('contact'),
-          secondaryLabel: 'See the work',
-          secondaryLink: collectionLink('work'),
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
           image: sampleImage('ac-garden-3', 'An illustration of a moonlit greenhouse full of plants in ink blue and sage'),
-          caption: 'The Greenhouse at Night, 2025. Gouache and linocut on paper, 48 × 36 cm. A sample work, invented for this site.'
+          captionTitle: 'The Greenhouse at Night',
+          captionLink: collectionLink('work'),
+          caption: 'Gouache and linocut on paper\n40 × 40 cm, 2025'
         }, {
-          // The work on the start edge, so the page opens on it and the studio section below (picture last) answers
-          // from the other side.
-          variant: { layout: 'media-start' },
-          // An artwork is shown whole: a work of another shape sits on the frame's quiet ground rather than being cut.
-          overrides: { media: { base: { objectFit: 'contain' } } }
+          // One print in a narrow mat, alone in the middle of a painted wall, with its label beside it.
+          variant: { layout: 'wall', mat: 'mat' }
         }),
         // The work is hung by series, each with its line, so a visitor reads the series before the whole wall; the Work
         // page keeps every piece with its filters.
@@ -240,7 +240,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
             values: {
               year: '2026',
               availability: AVAILABLE,
-              facts: tombstone('Gouache and linocut on paper', '42 × 30 cm', '2026', 'Available'),
+              facts: tombstone('Gouache and linocut on paper', '42 × 40 cm', '2026', 'Available'),
               pictures: shots([['ac-tide-1', 'Wading Birds, Low Tide, 2026.'], ['ac-detail', 'Detail of the layered surface.']])
             },
             body: 'The first of the Tide Lines series: a stretch of shore drawn as flat bands, with the birds the only things that move.'
@@ -255,7 +255,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
             values: {
               year: '2026',
               availability: ENQUIRY,
-              facts: tombstone('Gouache and linocut on paper', '25 × 60 cm', '2026', 'Enquiry only'),
+              facts: tombstone('Gouache and linocut on paper', '28 × 60 cm', '2026', 'Enquiry only'),
               pictures: shots([['ac-tide-2', 'Strata, 2026.']])
             },
             body: 'A tall, narrow piece, made to hang in a hall or beside a door. Ask about it, or about a commission in the same vein.'
@@ -270,7 +270,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
             values: {
               year: '2026',
               availability: AVAILABLE,
-              facts: tombstone('Gouache and linocut on paper', '90 × 30 cm', '2026', 'Available'),
+              facts: tombstone('Gouache and linocut on paper', '90 × 30 cm', '2026', 'Available'),
               pictures: shots([['ac-tide-3', 'Long Shore, 2026.']])
             },
             body: 'The widest piece in the series, made to run along a wall above a sofa or a table.'
@@ -285,7 +285,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
             values: {
               year: '2026',
               availability: AVAILABLE,
-              facts: tombstone('Gouache and linocut on paper', '30 × 42 cm', '2026', 'Available'),
+              facts: tombstone('Gouache and linocut on paper', '40 × 42 cm', '2026', 'Available'),
               pictures: shots([['ac-garden-1', 'Night Garden I, 2026.']])
             },
             body: 'The first of the Night Garden pieces: the same plants as the day garden, seen once the colour has gone.'
@@ -300,7 +300,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
             values: {
               year: '2026',
               availability: ENQUIRY,
-              facts: tombstone('Gouache and linocut on paper', '35 × 35 cm', '2026', 'Enquiry only'),
+              facts: tombstone('Gouache and linocut on paper', '35 × 35 cm', '2026', 'Enquiry only'),
               pictures: shots([['ac-garden-2', 'Lantern Moths, 2026.']])
             },
             body: 'A square piece with the lantern at the centre and every other shape arranged around its light.'
@@ -315,7 +315,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
             values: {
               year: '2025',
               availability: AVAILABLE,
-              facts: tombstone('Gouache and linocut on paper', '48 × 36 cm', '2025', 'Available'),
+              facts: tombstone('Gouache and linocut on paper', '40 × 40 cm', '2025', 'Available'),
               pictures: shots([['ac-garden-3', 'The Greenhouse at Night, 2025.']])
             },
             body: 'The most detailed of the series. The plants inside were carved on a separate block so the glass could be painted over them.'
@@ -330,7 +330,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
             values: {
               year: '2025',
               availability: AVAILABLE,
-              facts: tombstone('Gouache and linocut on paper', '25 × 25 cm', '2025', 'Available'),
+              facts: tombstone('Gouache and linocut on paper', '25 × 25 cm', '2025', 'Available'),
               pictures: shots([['ac-weather-1', 'Small Cloud, Field, 2025.']])
             },
             body: 'The smallest piece, and the quietest: a study in leaving most of the paper alone.'
@@ -345,7 +345,7 @@ export const ARTIST_KIT: SiteKit = siteKit(
             values: {
               year: '2025',
               availability: AVAILABLE,
-              facts: tombstone('Gouache and linocut on paper', '30 × 40 cm', '2025', 'Available'),
+              facts: tombstone('Gouache and linocut on paper', '29 × 40 cm', '2025', 'Available'),
               pictures: shots([['ac-weather-2', 'Wind in the Grass, 2025.']])
             },
             body: 'A piece about direction: every line in the picture leans the same way, and so does the eye.'

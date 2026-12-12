@@ -19,46 +19,51 @@ export const INTERIORS_KIT: SiteKit = siteKit(
     id: 'mullion-interiors',
     name: 'Interior designer',
     description: 'For an interior designer or decorator: opens on a room, then a featured interior and three more with a page for each showing the room and its details, the materials up close, services with a page each, the approach in four steps, an about page and an enquiry form.',
+    variation: 'clay',
     siteTypes: ['portfolio', 'business'],
     tags: ['interior designer', 'interior design', 'interiors', 'decorator', 'home renovation', 'kitchen design', 'residential', 'portfolio'],
     siteDescription: DESCRIPTION,
     pages: [
-      kitPage({ key: 'home', title: 'Home', route: '/', description: 'Calm, practical interiors in oak, lime and linen.' }, (b) => [
+      kitPage({ key: 'home', title: 'Home', route: '/', description: 'Interiors built on colour, daylight and a few good materials.' }, (b) => [
         b.place('hero.split', {
           eyebrow: 'Interior design',
-          heading: 'Rooms that are easy to live in',
-          lead: 'Stillform designs homes and small workplaces from the materials up: oak, lime, linen and stone, chosen to be touched every day.',
+          heading: 'Colour, light, a place to sit',
+          lead: 'Rooms for homes and small workplaces, built from one strong colour and very few things.',
           primaryLabel: 'Arrange a consultation',
           primaryLink: pageLink('contact'),
-          secondaryLabel: 'See projects',
-          secondaryLink: collectionLink('projects'),
-          image: sampleImage('in-flat-2', 'A corner of a living room with a low oak table, a ceramic lamp and a linen-covered sofa against a limewashed wall'),
-          caption: 'Garden Flat, concept interior. A corner of the living room in oak, linen and limewash.'
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
+          image: sampleImage('in-landing-1', 'A stair landing with a cobalt blue wall, an oxblood red stair and one bentwood chair'),
+          captionTitle: 'Blue Landing',
+          captionLink: collectionLink('projects'),
+          caption: 'Concept interior, 2026',
+          detail: sampleImage('in-landing-2', 'The oxblood red handrail against white plaster and the cobalt wall'),
+          detailCaption: 'Oxblood steel against cobalt limewash'
         }),
-        // The rooms come straight after the opening room: one large, its details in the margin, then three more.
+        // The rooms come straight after the opening room: one large, then two more as a pair.
         b.place('blog.posts', {
           eyebrow: '',
           heading: 'Concept interiors',
           lead: 'Rooms we have designed on paper, each with the materials it is made from.',
           collection: '@collection:projects',
-          count: 4,
+          count: 3,
           columns: '3',
-          imageShape: '4/3',
+          imageShape: 'auto',
           showExcerpt: false,
           showCategories: true,
           showDate: false,
           showAuthor: false,
           linkLabel: 'All projects',
           link: collectionLink('projects')
-        }, { variant: { layout: 'featured' } }),
+        }, { variant: { layout: 'sequence' } }),
         // Then the materials up close, on the soft ground: a smaller picture than the rooms, so the page goes from the
         // room to what it is made of.
         b.place('content.media', {
           points: [],
           eyebrow: 'Materials first',
           heading: 'We choose what you will touch before we draw what you will see',
-          body: ['Every project starts on a table of samples: timber, plaster, fabric, stone. The room follows from what feels right in the hand.', 'It keeps choices honest, and it keeps the finished room calm.'],
-          image: sampleImage('in-materials', 'Material samples laid flat on plaster: oak veneer, limewash, linen, stone tile and a brass offcut'),
+          body: ['Every project starts on a table of samples: timber, plaster, cloth, stone, and the one colour the room will be known by.', 'It keeps the choices honest. The finished room holds nothing that was not on the table.'],
+          image: sampleImage('in-materials', 'Material samples laid flat on plaster: oak, cobalt limewash, oxblood linen, stone and a brass offcut'),
           actionLabel: '',
           actionLink: NO_LINK,
           linkLabel: 'Our approach',
@@ -124,7 +129,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           eyebrow: '',
           heading: 'On the sample table',
           body: ['Each room is decided on a table like this one: the timber, plaster, fabric and stone laid out together, in the light of the room they are for.'],
-          image: sampleImage('in-materials', 'Material samples laid flat on plaster: oak veneer, limewash, linen, stone tile and a brass offcut'),
+          image: sampleImage('in-materials', 'Material samples laid flat on plaster: oak, cobalt limewash, oxblood linen, stone and a brass offcut'),
           caption: 'Oak veneer, limewash, linen, stone tile and a brass offcut, for a living room.',
           actionLabel: '',
           actionLink: NO_LINK,
@@ -210,6 +215,44 @@ export const INTERIORS_KIT: SiteKit = siteKit(
         inMenu: true,
         entries: [
           {
+            title: 'Red Galley',
+            terms: { categories: ['kitchens'] },
+            publishedAt: '2026-11-04',
+            draft: false,
+            excerpt: 'A one-wall kitchen in oxblood lacquer and terrazzo, with a single cobalt lamp.',
+            featuredImage: sampleRef('in-galley-1'),
+            values: {
+              place: 'Top-floor flat, one long wall',
+              year: '2026',
+              status: CONCEPT,
+              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Kitchen'], ['Materials', 'Lacquered doors, terrazzo, oak floor'], ['Palette', 'Oxblood, white, cobalt'], ['Role', 'Interior design: Stillform']]),
+              pictures: shots([
+                ['in-galley-1', 'The whole kitchen on one wall, in afternoon sun.'],
+                ['in-materials', 'The samples it was chosen from.']
+              ])
+            },
+            body: 'A study for a kitchen seen from the sofa. Everything that stores, cooks or washes is behind one colour, so the room has one thing to look at and nothing to tidy.'
+          },
+          {
+            title: 'Blue Landing',
+            terms: { categories: ['living'] },
+            publishedAt: '2026-01-30',
+            draft: false,
+            excerpt: 'A stair landing in cobalt limewash, with an oxblood rail and one chair.',
+            featuredImage: sampleRef('in-landing-1'),
+            values: {
+              place: 'Stair landing, town house',
+              year: '2026',
+              status: CONCEPT,
+              facts: facts([['Status', 'Concept interior'], ['Year', '2026'], ['Rooms', 'Hall and stair'], ['Materials', 'Limewash, painted steel, oak'], ['Palette', 'Cobalt, oxblood, chalk'], ['Role', 'Interior design: Stillform']]),
+              pictures: shots([
+                ['in-landing-1', 'The landing in late morning, one chair at the turn of the stair.'],
+                ['in-landing-2', 'The steel rail against the limewashed wall.']
+              ])
+            },
+            body: 'A study for the part of a house people only pass through. Two colours and the sun do the work, and the chair gives anyone a reason to stop.'
+          },
+          {
             title: 'Garden Flat',
             terms: { categories: ['living'] },
             publishedAt: '2026-10-06',
@@ -251,7 +294,7 @@ export const INTERIORS_KIT: SiteKit = siteKit(
           {
             title: 'Reading Room',
             terms: { categories: ['living'] },
-            publishedAt: '2026-06-24',
+            publishedAt: '2026-10-20',
             draft: false,
             excerpt: 'A small room of shelves, an armchair and a lamp.',
             featuredImage: sampleRef('in-reading-1'),

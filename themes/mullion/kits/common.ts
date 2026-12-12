@@ -70,13 +70,16 @@ export type NavLink = [label: string, link: { type: string; target: string }];
  * enquiry, and the footer's prompt with that action, so every page ends on the way to start a conversation. The footer
  * is the one-row colophon: the studio, the links and the email on one ruled line.
  */
-export function shellFor(o: { nav: NavLink[]; action: string; actionLink: { type: string; target: string }; tagline: string; prompt: string; email: string }): {
+export function shellFor(o: { nav: NavLink[]; action: string; actionLink: { type: string; target: string }; tagline: string; prompt: string; email: string; plainHeader?: boolean }): {
   header: (b: ContentBuilder) => string[];
   footer: (b: ContentBuilder) => string[];
 } {
   const links = o.nav.map(([label, link], i) => ({ id: `nav-${i + 1}`, label, link }));
+  // The header's enquiry already leads to Contact, so the header does not name that page twice; the footer does.
+  // A kit whose opening has its action right under the header keeps the plain link there instead.
+  const top = o.plainHeader ? links : links.filter((l) => l.link.target !== o.actionLink.target);
   return {
-    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: o.action, ctaLink: o.actionLink, links: links.map((l) => ({ ...l, sub: false })) })],
+    header: (b) => [b.place('shell.header', { siteName: '{siteName}', ctaLabel: o.plainHeader ? '' : o.action, ctaLink: o.plainHeader ? NO_LINK : o.actionLink, links: top.map((l) => ({ ...l, sub: false })) })],
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',

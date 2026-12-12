@@ -98,7 +98,7 @@
 			<div class={['footer__prompt', so_o?.prompt]}>
 				{#if has(prompt)}<p data-so-text={so_text?.('prompt')} class={['footer__prompt-text', so_o?.promptText]}>{prompt}</p>{/if}
 				{#if actionShown}
-					<SoLink data-so-text={so_text?.('promptLabel')} link={promptLink} appearance="primary" class={['footer__action', so_o?.action]}>{promptLabel}</SoLink>
+					<SoLink data-so-text={so_text?.('promptLabel')} link={promptLink} appearance={oneRow ? 'text' : 'primary'} class={['footer__action', so_o?.action]}>{promptLabel}</SoLink>
 				{/if}
 			</div>
 		{/if}
@@ -379,10 +379,42 @@
 			grid-column: calc(var(--footer-studio) + var(--footer-nav) + 1) / -1;
 		}
 	}
-	/* One row: the studio, the links and the contact details on a single ruled line, the studio at the start and the
-	   rest at the end; on a phone they stack close, the links wrapping as a line of words rather than a list of rows. */
+	/* One row, signed like a print: the name and what the studio does in the first columns, level with the prompt; the
+	   links, the email and the small print on the line under them. One rule above it all, none inside. */
+	:where(.footer--layout-minimal) :is(.footer__prompt, .footer__columns, .footer__small) {
+		border-block-start: 0;
+	}
+	:where(.footer--layout-minimal) .footer__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-xl);
+		border-block-start: 1px solid var(--footer-rule);
+		padding-block-start: var(--so-space-xl);
+	}
+	:where(.footer--layout-minimal) .footer__prompt {
+		flex-direction: column;
+		align-items: start;
+		gap: 0;
+		padding-block: 0 var(--so-space-md);
+	}
+	:where(.footer--layout-minimal) .footer__prompt-text {
+		max-width: 26em;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	:where(.footer--layout-minimal .footer__prompt) :global(.footer__action) {
+		padding-block: calc((44px - 1em * var(--so-text-button-line-height)) / 2);
+	}
 	:where(.footer--layout-minimal) .footer__columns {
+		display: flex;
 		gap: var(--so-space-md);
+		padding-block: 0;
+	}
+	:where(.footer--layout-minimal) .footer__studio {
+		gap: var(--so-space-2xs);
 	}
 	:where(.footer--layout-minimal) .footer__links {
 		gap: 0 var(--so-space-lg);
@@ -392,37 +424,65 @@
 		flex-wrap: wrap;
 		column-gap: var(--so-space-lg);
 	}
+	:where(.footer--layout-minimal) .footer__small {
+		padding-block-end: var(--so-space-lg);
+	}
+	.footer:where(.footer--layout-minimal) {
+		padding-block-end: 0;
+	}
 	@media (min-width: 768px) {
-		:where(.footer--layout-minimal) .footer__columns {
-			display: flex;
-			flex-direction: row;
-			flex-wrap: wrap;
-			align-items: baseline;
-			gap: var(--so-space-xs) var(--so-space-xl);
-		}
-		:where(.footer--layout-minimal) .footer__studio {
-			flex: 1 1 18em;
-		}
-		/* The links and the email together at the end of the row; when it runs out, the email wraps under the links,
-		   on their start edge. */
 		:where(.footer--layout-minimal) .footer__end {
 			display: flex;
 			flex-wrap: wrap;
 			align-items: baseline;
-			gap: 0 var(--so-space-lg);
+			justify-content: space-between;
+			gap: 0 var(--so-space-xl);
 			min-width: 0;
-		}
-		/* Tablet: the links a little closer, so a longer menu and its email still share the line. */
-		:where(.footer--layout-minimal) .footer__list {
-			column-gap: var(--so-space-md);
 		}
 	}
 	@media (min-width: 1024px) {
-		:where(.footer--layout-minimal) .footer__end {
-			column-gap: var(--so-space-xl);
+		:where(.footer--layout-minimal) .footer__inner {
+			--footer-grid: max(4, var(--so-grid-columns));
+			--footer-rail: round(max(1, var(--footer-grid) * 3 / 12), 1);
+			display: grid;
+			grid-template-columns: repeat(var(--footer-grid), minmax(0, 1fr));
+			gap: var(--so-space-2xl) var(--so-grid-gutter);
+			align-items: start;
 		}
-		:where(.footer--layout-minimal) .footer__list {
-			column-gap: var(--so-space-lg);
+		:where(.footer--layout-minimal) .footer__columns {
+			display: contents;
+		}
+		:where(.footer--layout-minimal) .footer__studio {
+			grid-column: 1 / span var(--footer-rail);
+			grid-row: 1;
+		}
+		:where(.footer--layout-minimal) .footer__prompt {
+			grid-column: calc(var(--footer-rail) + 1) / -1;
+			grid-row: 1;
+			padding-block-end: var(--so-space-lg);
+		}
+		/* With no prompt (the page its action leads to) the links take its place beside the name. */
+		:where(.footer--layout-minimal) .footer__end {
+			grid-column: calc(var(--footer-rail) + 1) / -1;
+			grid-row: 2;
+		}
+		:where(.footer--layout-minimal .footer__inner:not(:has(.footer__prompt))) .footer__end {
+			grid-row: 1;
+		}
+		:where(.footer--layout-minimal) .footer__small {
+			grid-column: 1 / span var(--footer-rail);
+			grid-row: 2;
+		}
+		:where(.footer--layout-minimal) .footer__small:where(:has(.footer__legal)) {
+			grid-column: 1 / -1;
+			grid-row: 3;
+		}
+		:where(.footer--layout-minimal) .footer__newsletter {
+			grid-column: calc(var(--footer-rail) + 1) / -1;
+			grid-row: 4;
+		}
+		:where(.footer--layout-minimal) .footer__copyright {
+			padding-block: calc((44px - 1em * var(--so-text-small-line-height)) / 2);
 		}
 	}
 </style>

@@ -132,7 +132,7 @@
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 		object-position: 50% 30%;
-		border-radius: var(--so-radius-sm);
+		border-radius: var(--so-radius-picture, var(--so-radius-sm));
 	}
 	.media__caption {
 		max-width: 60ch;
@@ -148,17 +148,15 @@
 		opacity: 0.78;
 	}
 
-	/* The text, from a hairline at its start that runs the width of its columns; the words keep a reading measure. */
+	/* The text: the heading level with the picture's top edge. Beside a large picture, in a narrow rail, the words stand
+	   on its foot as a label hangs beside a hung work; with more room they follow the heading. Both keep a reading
+	   measure. */
 	.media__content {
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-sm);
 		min-width: 0;
-		padding-block-start: var(--so-space-lg);
-		border-block-start: 1px solid var(--so-color-border);
-	}
-	:where(.media--tone-inverse) .media__content {
-		border-color: color-mix(in srgb, currentColor 24%, transparent);
 	}
 	.media__content > :global(*) {
 		max-width: 52ch;
@@ -256,6 +254,20 @@
 		}
 		:where(.media--layout-media-end .media__inner > .media__frame) {
 			grid-column: calc(var(--media-columns) - var(--media-span) + 1) / -1;
+		}
+		:where(.media__inner:has(> .media__frame) > .media__content) {
+			align-self: stretch;
+		}
+		:where(.media__inner:has(> .media__frame)) .media__heading {
+			margin-block-start: -0.16em;
+		}
+		:where(.media__inner:has(> .media__frame)) .media__heading:where(:not(:last-child)) {
+			padding-block-end: var(--so-space-md);
+		}
+		@container (max-width: 25rem) {
+			:where(.media__inner:has(> .media__frame)) .media__heading {
+				margin-block-end: auto;
+			}
 		}
 		/* Text with no picture keeps its measure from the start of the grid. */
 		:where(.media__inner:not(:has(> .media__frame)) > .media__content) {

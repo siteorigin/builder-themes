@@ -15,29 +15,38 @@ const answer = (text: string) => [{ type: 'p', spans: [{ text }] }];
 const CONCEPT = statusValue('Concept study');
 
 const NAV: NavLink[] = [['Projects', collectionLink('projects')], ['Practice', pageLink('practice')], ['Services', pageLink('services')], ['Process', pageLink('process')], ['Journal', collectionLink('journal')], ['Contact', pageLink('contact')]];
-const SHELL = shellFor({ nav: NAV, action: 'Discuss your project', actionLink: pageLink('contact'), tagline: 'Architecture for houses and small buildings. Projects shown are concept studies.', prompt: 'Thinking about a house or an extension? Tell us about the site.', email: 'studio@fieldline.example' });
+const SHELL = shellFor({ nav: NAV, action: 'Discuss your project', actionLink: pageLink('contact'), tagline: 'Architecture for houses and small buildings. Projects shown are concept studies.', prompt: 'Thinking about a house or an extension? Tell us about the site.', email: 'studio@fieldline.example', plainHeader: true });
 
 export const ARCHITECT_KIT: SiteKit = siteKit(
   {
     id: 'mullion-architect',
     name: 'Architect',
     description: 'For a small architecture practice: opens on a house study, then selected projects as a monograph sequence, each with a page of pictures and facts, plus the practice, services with an FAQ, a four-stage process, a journal (blog) and an enquiry form.',
+    variation: 'bright',
     siteTypes: ['portfolio', 'business'],
     tags: ['architect', 'architecture', 'architecture practice', 'residential architect', 'house extension', 'new build', 'journal', 'portfolio'],
     siteDescription: DESCRIPTION,
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: 'Houses, extensions and small public buildings in brick, timber and lime.' }, (b) => [
-        b.place('hero.split', {
-          eyebrow: 'Architecture',
-          heading: 'Houses and extensions',
-          lead: 'New houses, extensions and small community buildings in brick, timber and lime, each drawn for the people who will use it.',
+        // One building, the whole width of the window, under a single line of type.
+        b.place('hero.screenshot', {
+          eyebrow: '',
+          heading: 'Houses for open ground',
+          lead: 'New houses, extensions and small community buildings in brick, timber and lime.',
           primaryLabel: 'Discuss your project',
           primaryLink: pageLink('contact'),
-          secondaryLabel: 'See projects',
-          secondaryLink: collectionLink('projects'),
-          image: sampleImage('ar-long-2', 'A long living room with a timber ceiling and a full-height window onto a meadow'),
-          caption: 'Meadow House, an unbuilt study, 2026. The long room, looking out to the meadow.'
-        }, { variant: { layout: 'media-start' } }),
+          secondaryLabel: '',
+          secondaryLink: NO_LINK,
+          image: sampleImage('ar-moor-1', 'A long low house in dark brick across a moor of silver grass, one window lit'),
+          frameTitle: '',
+          captionTitle: 'Moor House',
+          captionLink: collectionLink('projects'),
+          caption: 'Unbuilt study in dark brick, 2026'
+        }, {
+          variant: { width: 'full' },
+          // Both ends of the house stay in the frame when a phone crops the panorama.
+          overrides: { frame: { base: { objectPosition: '92% 60%' } } }
+        }),
         b.place('blog.posts', {
           eyebrow: '',
           heading: 'Concept projects',
@@ -212,6 +221,25 @@ export const ARCHITECT_KIT: SiteKit = siteKit(
         archiveLayout: 'project-index',
         inMenu: true,
         entries: [
+          {
+            title: 'Moor House',
+            terms: { categories: ['residential'] },
+            publishedAt: '2026-02-12',
+            draft: false,
+            excerpt: 'An unbuilt 2026 study for a long brick house on open moorland, one room deep behind a single line of windows.',
+            featuredImage: sampleRef('ar-moor-1'),
+            values: {
+              place: 'Open moorland, seen from the track',
+              year: '2026',
+              status: CONCEPT,
+              facts: facts([['Status', 'Concept study, unbuilt'], ['Year', '2026'], ['Type', 'New house'], ['Site', 'Open moorland'], ['Materials', 'Dark brick, oak windows, lime plaster'], ['Role', 'Architect, concept design: Fieldline']]),
+              pictures: shots([
+                ['ar-moor-1', 'The whole house from the track, one lamp lit.'],
+                ['ar-model', 'An early study model, testing the chimney against the roofline.']
+              ])
+            },
+            body: ['A study for a house that has to stand up to weather and still look at it. The plan is a single line of rooms, so every one of them faces the moor.', 'It is a concept: the site and the household are invented, and the house has not been built.'].join('\n\n')
+          },
           {
             title: 'Meadow House',
             terms: { categories: ['residential'] },
