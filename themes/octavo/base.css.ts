@@ -455,10 +455,19 @@ body .so-rich.so-article-body > blockquote { margin-block: 1.35em; margin-inline
 @media (min-width: 1100px) { body .so-rich.so-article-body > blockquote { margin-inline: -4rem; } }
 /* In a person's note the quotation is what they said, and the largest thing after their name. */
 body .so-rich.so-article-body > p:first-child + blockquote:last-child { margin: var(--so-space-sm) 0 0; font-family: var(--so-text-h2-family); font-size: calc(var(--so-text-h1-size) * 0.9); font-weight: var(--so-text-h2-weight); line-height: 1.12; letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
+/* The same across a whole page (an aside, collections/parts.ts): a writer's sentence in the reading face, as large as a
+   headline, with the piece it comes from over it. */
+body aside > .so-rich.so-article-body > p:first-child + blockquote:last-child { max-inline-size: 19em; font-family: var(--so-text-body-family); font-size: clamp(2rem, 1.1rem + 3.6vw, 4.25rem); font-weight: var(--so-text-body-weight); line-height: 1.1; letter-spacing: -0.02em; }
+/* A page of prose (a section within a section, collections/parts.ts): larger, and its paragraphs run on with an indent
+   as a book's do, except the first and any that follows something else. */
+body section > section > .so-rich.so-article-body { font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem); line-height: 1.55; }
+body section > section > .so-rich.so-article-body > p { text-wrap: pretty; }
+@media (min-width: 768px) { body section > section > .so-rich.so-article-body > p:last-child { text-wrap: balance; } }
+body section > section > .so-rich.so-article-body > p + p { margin-top: 0; text-indent: 1.6em; }
 body .so-rich.so-article-body > :is(p, blockquote):last-child::after,
 body .so-rich.so-article-body > :is(ul, ol):last-child > li:last-child::after { content: ''; display: inline-block; inline-size: 0.5em; block-size: 0.5em; margin-inline-start: 0.4em; background: currentColor; vertical-align: 0.02em; }
-body section > .so-rich.so-article-body > :is(p, blockquote):last-child::after,
-body section > .so-rich.so-article-body > :is(ul, ol):last-child > li:last-child::after { content: none; }
+body :is(article > div > section, aside) > .so-rich.so-article-body > :is(p, blockquote):last-child::after,
+body :is(article > div > section, aside) > .so-rich.so-article-body > :is(ul, ol):last-child > li:last-child::after { content: none; }
 /* A table in a piece reads as the Text section's do: the whole of it in the small sans with tabular figures, the header
    row a step heavier on its rule. */
 body .so-rich.so-article-body table { font-family: var(--so-text-small-family); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); font-variant-numeric: tabular-nums; }
@@ -703,6 +712,15 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
   .so-archive .so-archive__list:has(.so-archive__card--flip):has(.so-archive__facts) .so-archive__card { align-items: end; }
   .so-archive .so-archive__list:has(.so-archive__card--flip):has(.so-archive__facts) .so-archive__title { font-size: var(--so-text-h1-size); line-height: var(--so-text-h1-line-height); font-family: var(--so-text-h1-family); letter-spacing: var(--so-text-h1-tracking); font-weight: var(--so-text-h1-weight); }
   .so-archive .so-archive__list:has(.so-archive__card--flip):has(.so-archive__facts) .so-archive__excerpt { font-size: var(--so-text-lead-size); }
+}
+
+/* On a phone a portrait keeps its size: the name, large, stands level with its foot, and open ground parts the people. */
+@media (max-width: 639.98px) {
+  .so-archive .so-archive__inner:has(> .so-archive__list .so-archive__card--flip .so-archive__facts) > ul.so-archive__list { --so-archive-thumb: clamp(7rem, 35vw, 9rem); border-block: 0; }
+  .so-archive .so-archive__inner:has(> .so-archive__list .so-archive__card--flip .so-archive__facts) > ul.so-archive__list > li { padding-block: 0 var(--so-space-xl); border-block: 0; }
+  .so-archive .so-archive__inner:has(> .so-archive__list .so-archive__card--flip .so-archive__facts) > ul.so-archive__list .so-archive__card.so-archive__card--side { grid-template-rows: 1fr auto auto; }
+  .so-archive .so-archive__inner:has(> .so-archive__list .so-archive__card--flip .so-archive__facts) > ul.so-archive__list .so-archive__card .so-archive__title { align-self: end; font-family: var(--so-text-h1-family); font-size: min(var(--so-text-h1-size), 9vw); font-weight: var(--so-text-h1-weight); line-height: var(--so-text-h1-line-height); letter-spacing: var(--so-text-h1-tracking); }
+  .so-archive .so-archive__inner:has(> .so-archive__list .so-archive__card--flip .so-archive__facts) > ul.so-archive__list .so-archive__card .so-archive__excerpt { font-size: var(--so-text-body-size); }
 }
 
 /* Records that begin with a date, each with its picture at the row's start, are a programme: the date is the headline,

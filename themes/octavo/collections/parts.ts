@@ -230,6 +230,34 @@ export function reading(b: ContentBuilder, o: ReadingOptions = {}): string {
 }
 
 /**
+ * What a person is known for saying, across the page: their note, then a sentence of theirs at the display size. The
+ * column is an aside, which is what base.css.ts sets that sentence by; like any note it takes no end mark.
+ */
+export function saying(b: ContentBuilder): string {
+  return b.el('content', 'div', { name: 'Content', collapseEmpty: true, styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+    b.el('column', 'aside', { name: 'In their words', collapseEmpty: true, styles: { base: wide() } }, [
+      b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } })
+    ])
+  ]);
+}
+
+/**
+ * The text of a page of prose, larger than an article's on the same measure, its date and topic under it. A section within a
+ * section is what base.css.ts indents the paragraphs by.
+ */
+export function prose(b: ContentBuilder): string {
+  return b.el('content', 'section', { name: 'Content', collapseEmpty: true, styles: { base: { paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+    b.el('column', 'section', { name: 'Page', collapseEmpty: true, styles: { base: measure({ gap: tok('space.xl') }) } }, [
+      b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } }),
+      metaLine(b, 'meta', 'Date and topic', [
+        { id: 'date', field: 'publishedAt', name: 'Date', datetime: true },
+        { id: 'topic', field: 'categories.links', name: 'Topic', rich: true }
+      ])
+    ])
+  ]);
+}
+
+/**
  * The signup a newsletter edition earns: after the reader has read the sample, never inside it. Not connected to a
  * form service until the owner connects one, and it says so rather than claiming success.
  */

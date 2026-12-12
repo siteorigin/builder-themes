@@ -223,7 +223,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         role: { type: 'string', label: 'Role' }
       }
     },
-    entryLayout: 'person',
+    entryLayout: 'contributor',
     inMenu: true,
     entries: [
       {
@@ -234,8 +234,8 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         featuredImage: sampleRef('portrait-nell'),
         values: { role: 'Contributing writer' },
         body: md(
-          'Nell writes about streets: stops, markets, frontages and the arrangements neighbours make without meaning to.',
-          '[Read her stories](/articles/tag/nell-okafor/)'
+          'From [What the bus shelter taught the town](/articles/what-the-bus-shelter-taught-the-town/)',
+          '> A stop is a small room with no walls.'
         )
       },
       {
@@ -246,8 +246,8 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         featuredImage: sampleRef('portrait-tomas'),
         values: { role: 'Contributing writer' },
         body: md(
-          'Tomas tests ordinary objects, handles, benches, chairs, by living with them and noting what he notices on the fortieth try.',
-          '[Read his stories](/articles/tag/tomas-reyes/)'
+          'From [The quiet argument for benches](/articles/the-quiet-argument-for-benches/)',
+          '> A bench is the cheapest invitation a street can make.'
         )
       },
       {
@@ -258,8 +258,8 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         featuredImage: sampleRef('portrait-dara'),
         values: { role: 'Contributing writer' },
         body: md(
-          'Dara writes short notes about rooms and the objects that collect in them.',
-          '[Read her stories](/articles/tag/dara-quill/)'
+          'From [The pencil on the desk](/articles/the-pencil-on-the-desk/)',
+          '> A pen commits; a pencil says you may change your mind.'
         )
       }
     ]

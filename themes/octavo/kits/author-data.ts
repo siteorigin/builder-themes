@@ -126,7 +126,7 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         categories: { label: 'Topics', terms: { writing: { label: 'Writing' }, reading: { label: 'Reading' }, places: { label: 'Places' } } }
       }
     },
-    entryLayout: 'article',
+    entryLayout: 'essay',
     inMenu: true,
     entries: [
       {
@@ -142,7 +142,7 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         )
       },
       {
-        title: 'Three books for a long train journey',
+        title: 'What I take to read on the train',
         terms: { categories: ['reading'] },
         publishedAt: '2026-10-03',
         draft: false,

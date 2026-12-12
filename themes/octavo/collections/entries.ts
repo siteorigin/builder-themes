@@ -6,7 +6,7 @@
 import { tok } from '@catalogue/dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLayout } from '@catalogue/content-dsl';
-import { DATED, NOTE_COLUMN, MEASURE, SCHEDULED, WAVE, coverOpening, credits, editionSignup, entryHeader, figure, measure, metaLine, neighbours, onInk, reading, related, startEdge, wide } from './parts';
+import { DATED, NOTE_COLUMN, MEASURE, SCHEDULED, WAVE, coverOpening, credits, editionSignup, entryHeader, figure, measure, metaLine, neighbours, onInk, prose, reading, related, saying, startEdge, wide } from './parts';
 
 export const ARTICLE_LAYOUT = collectionLayout(
   {
@@ -272,7 +272,7 @@ export const EVENT_LAYOUT = collectionLayout(
 );
 
 /** A person's page: the portrait at the page's edge, the name and summary beside it, then a note in one column. */
-const person = (b: ContentBuilder, name: string, after: string[] = []): string[] => [
+const person = (b: ContentBuilder, name: string, after: string[] = [], said = false): string[] => [
   b.el('person', 'article', { name }, [
     b.el('person-band', 'header', { name: 'Header', styles: { base: { layout: 'row', wrap: true, align: 'stretch', gap: 0, marginBlockEnd: tok('space.2xl'), background: tok('color.surface-alt') } } }, [
       b.image('portrait', { $entry: 'featuredImage' }, { name: 'Portrait', when: { $entry: 'featuredImage' }, styles: { base: { aspectRatio: '1 / 1', customCss: 'flex: 1 1 min(100%, 24rem); min-width: 0; max-width: 36rem; height: auto; object-fit: cover' }, phone: { customCss: 'flex: 1 1 100%; min-width: 0; max-width: 100%; height: auto; object-fit: cover' } } }),
@@ -283,7 +283,7 @@ const person = (b: ContentBuilder, name: string, after: string[] = []): string[]
         b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), customCss: 'max-width: 32em; text-wrap: pretty' } })
       ])
     ]),
-    reading(b, { endMark: false }),
+    said ? saying(b) : reading(b, { endMark: false }),
     ...after,
     neighbours(b)
   ])
@@ -314,4 +314,48 @@ export const GUEST_LAYOUT = collectionLayout(
   (b) => person(b, 'Guest', [
     b.place('blog.posts', { heading: 'On the show', eyebrow: '', collection: 'episodes', tag: { $entry: 'title' }, columns: '2', count: 4, hideWhenEmpty: true, showAuthor: false, showExcerpt: true }, { id: 'recordings', variant: { layout: 'grid', thumbnail: 'square' } })
   ])
+);
+
+/** Someone who writes for a publication: one sentence of theirs across the page, then what they have written. */
+export const CONTRIBUTOR_LAYOUT = collectionLayout(
+  {
+    id: 'contributor',
+    name: 'Contributor and their stories',
+    description: 'Someone who writes for a publication: a large portrait at the page\'s edge with the name, role and summary beside it, a sentence of theirs set across the page, then the articles tagged with their name, the newest leading.',
+    tags: ['contributor', 'author', 'writer', 'magazine', 'profile'],
+    target: 'entry',
+    kind: 'structured'
+  },
+  (b) => person(b, 'Contributor', [
+    b.place('blog.posts', { heading: 'Stories', eyebrow: '', collection: 'articles', tag: { $entry: 'title' }, railLabel: 'Earlier', count: 4, hideWhenEmpty: true, showAuthor: false, showExcerpt: true }, { id: 'stories', variant: { layout: 'feature' } })
+  ], true)
+);
+
+/** A short piece by a writer of books, set as a page of prose: no deck, no byline, nothing beside the words. */
+export const ESSAY_LAYOUT = collectionLayout(
+  {
+    id: 'essay',
+    name: 'Essay',
+    description: 'A page of prose: the title alone and centred, the picture wide under it when there is one, then the text large with its paragraphs indented, ending on an end mark. The date and the topic close it, and the previous and next pieces follow.',
+    tags: ['essay', 'journal', 'author', 'diary', 'prose'],
+    target: 'entry',
+    kind: 'editorial'
+  },
+  (b) => [
+    b.el('article', 'article', { name: 'Essay' }, [
+      b.el('header', 'header', { name: 'Title', styles: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') }, phone: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.xl') } } }, [
+        b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.display'), textAlign: 'center', marginInline: 'auto', customCss: 'max-width: 14em; text-wrap: balance' } })
+      ]),
+      b.image('image', { $entry: 'featuredImage' }, {
+        name: 'Picture',
+        when: { $entry: 'featuredImage' },
+        styles: {
+          base: { width: 'fill', aspectRatio: '2 / 1', marginInline: 'auto', marginBlockEnd: tok('space.2xl'), customCss: 'max-width: 60rem; object-fit: cover' },
+          phone: { aspectRatio: '3 / 2', marginBlockEnd: tok('space.xl'), customCss: 'max-width: none; object-fit: cover' }
+        }
+      }),
+      prose(b),
+      neighbours(b, 'reading', DATED)
+    ])
+  ]
 );
