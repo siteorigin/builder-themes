@@ -2,7 +2,7 @@
 	"componentId": "content.text",
 	"contractVersion": 1,
 	"name": "Text section",
-	"description": "A heading and rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For longer copy, policies and stories. The Typeset passage layout sets a short extract or a statement large, as a page of a book is shown, with its heading as a small line above. As a letter, the text is set on a sheet of paper laid on a field of cover ink.",
+	"description": "A heading and rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For longer copy, policies and stories. The Typeset passage layout sets a short extract or a statement large, as a page of a book is shown, with its heading as a small line above. As a letter, the text is set on a sheet of paper laid on a field of cover ink. As a conversation, a paragraph that opens with a name in bold and a line break is someone speaking: the first voice asks quietly and the second answers at headline size.",
 	"category": "content",
 	"tags": [
 		"text",
@@ -256,6 +256,58 @@
 							"label": "Deep step"
 						}
 					]
+				},
+				"nameShare": {
+					"css": "--text-name-share",
+					"kind": "number",
+					"label": "Name width",
+					"description": "In the conversation layout, how many of twelve columns the names take beside the words, from a section about 900 px wide up.",
+					"min": 1,
+					"max": 4,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 1,
+							"label": "Narrow"
+						},
+						{
+							"value": 2,
+							"label": "Short"
+						},
+						{
+							"value": 3,
+							"label": "One quarter"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						}
+					]
+				},
+				"answerScale": {
+					"css": "--text-answer-scale",
+					"kind": "number",
+					"label": "Answer size",
+					"description": "In the conversation layout, the size of the second voice as a percentage of its own.",
+					"min": 70,
+					"max": 130,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Smaller"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 120,
+							"label": "Larger"
+						}
+					]
 				}
 			}
 		},
@@ -316,11 +368,14 @@
 				},
 				"letter": {
 					"label": "A letter on cover ink"
+				},
+				"conversation": {
+					"label": "A conversation, set large"
 				}
 			}
 		},
 		"ink": {
-			"label": "Letter’s ink",
+			"label": "Cover ink",
 			"prop": "variant_ink",
 			"default": "first",
 			"options": {

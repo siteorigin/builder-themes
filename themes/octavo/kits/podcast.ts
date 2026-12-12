@@ -85,9 +85,21 @@ export const PODCAST_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'Start with the first one', lead: 'Six episodes, in order, with notes for each.', primaryLabel: 'Browse the episodes', primaryLink: pageLink('listen'), secondaryLabel: '' }, { variant: { tone: 'cover' } })
       ]),
       kitPage({ key: 'listen', title: 'Listen', route: '/listen/', description: 'How to listen to {siteName}.' }, (b) => [
-        // The directory itself opens the page, all in type: number, title, who is on it and what it comes with. The Episodes
-        // page is the one with the art.
-        b.place('blog.posts', { collection: '@collection:episodes', heading: 'Every episode', headingLevel: 'h1', eyebrow: '', lead: 'Each has a page of its own, with show notes and, where it says so, a transcript.', count: 24, showCategories: false }, { variant: { layout: 'ledger', numbers: 'title' } }),
+        // What the notes are for: the page opens in the middle of a conversation, on an answer from the fourth transcript.
+        b.place('content.text', {
+          eyebrow: 'From episode 4, with Suri Hale',
+          heading: 'Notes and transcripts',
+          headingLevel: 'h1',
+          body: [
+            '**Ellis**\\\nWhat is the oldest thing in there?',
+            '**Suri**\\\nA list of things to do before moving house. Two of them are still not done.',
+            '**Ellis**\\\nDoes that bother you?',
+            '**Suri**\\\nNo. It is the only proof that I lived there.',
+            { type: 'p', spans: [{ text: 'Open the rest of the drawer', link: termLink('episodes', 'categories', 'archives') }] }
+          ]
+        }, { variant: { layout: 'conversation' } }),
+        // Every episode in type: number, title, who is on it and what it comes with. The Episodes page is the one with the art.
+        b.place('blog.posts', { collection: '@collection:episodes', heading: 'Every episode', eyebrow: '', lead: 'Each has a page of its own, with show notes and, where it says so, a transcript.', count: 24, showCategories: false }, { variant: { layout: 'ledger', numbers: 'title' } }),
         b.place('content.pages', {
           eyebrow: '',
           heading: 'Other ways in',

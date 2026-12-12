@@ -2345,5 +2345,280 @@
 			"layout": "letter",
 			"ink": "third"
 		}
+	},
+	"conversation": {
+		"props": {
+			"eyebrow": "From the second reel",
+			"heading": "The shelter keeper",
+			"headingLevel": "h1",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Nell",
+							"strong": true
+						},
+						{
+							"text": "\nWho sweeps it?"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Margaret, who lives opposite",
+							"strong": true
+						},
+						{
+							"text": "\nNobody. I do, when the leaves come in, but I would not call it sweeping."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Nell",
+							"strong": true
+						},
+						{
+							"text": "\nHas anyone ever asked you to?"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Margaret, who lives opposite",
+							"strong": true
+						},
+						{
+							"text": "\nThey would have to notice first."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Read the whole conversation",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "conversation"
+		}
+	},
+	"conversation-narrow-names": {
+		"props": {
+			"eyebrow": "From the second reel",
+			"heading": "The shelter keeper",
+			"headingLevel": "h1",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Nell",
+							"strong": true
+						},
+						{
+							"text": "\nWho sweeps it?"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Margaret, who lives opposite",
+							"strong": true
+						},
+						{
+							"text": "\nNobody. I do, when the leaves come in, but I would not call it sweeping."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Nell",
+							"strong": true
+						},
+						{
+							"text": "\nHas anyone ever asked you to?"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Margaret, who lives opposite",
+							"strong": true
+						},
+						{
+							"text": "\nThey would have to notice first."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Read the whole conversation",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "conversation",
+			"ink": "second"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:nameShare": 1,
+					"var:answerScale": 130
+				}
+			}
+		}
+	},
+	"conversation-wide-names": {
+		"props": {
+			"eyebrow": "From the second reel",
+			"heading": "The shelter keeper",
+			"headingLevel": "h1",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Nell",
+							"strong": true
+						},
+						{
+							"text": "\nWho sweeps it?"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Margaret, who lives opposite",
+							"strong": true
+						},
+						{
+							"text": "\nNobody. I do, when the leaves come in, but I would not call it sweeping."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Nell",
+							"strong": true
+						},
+						{
+							"text": "\nHas anyone ever asked you to?"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Margaret, who lives opposite",
+							"strong": true
+						},
+						{
+							"text": "\nThey would have to notice first."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Read the whole conversation",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "conversation",
+			"ink": "third"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:nameShare": 4,
+					"var:answerScale": 70
+				}
+			},
+			"container": {
+				"base": {
+					"rowGap": "48px"
+				}
+			}
+		}
+	},
+	"conversation-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "من الحلقة الرابعة",
+			"heading": "ملاحظات ونصوص",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "إليس",
+							"strong": true
+						},
+						{
+							"text": "\nما أقدم شيء هناك؟"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "سوري",
+							"strong": true
+						},
+						{
+							"text": "\nقائمة بأشياء يجب فعلها قبل الانتقال إلى بيت جديد."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "conversation"
+		}
 	}
 }
