@@ -27,20 +27,20 @@ never published, until it moves into `PUBLISHED_THEMES` in [`themes/index.ts`](t
 
 | Theme | For | Look |
 |---|---|---|
-| [Foundation](themes/foundation/) | Interior designers, architects, small service businesses, studio portfolios and blogs | Fraunces serif over Inter on warm paper, hairline rules, deep green with a sparing amber |
-| [Broadsheet](themes/broadsheet/) | Magazines, email newsletters, essayists and research groups | Newsreader headlines, Libre Franklin capital bylines, ruled columns, black ink on off-white with one red |
-| [Barrow](themes/barrow/) | Small shops on a connected Shopify store: clothing, homeware, skin care, coffee, packaged goods | Flat and light, Inter throughout, 4:5 product grids, the facts and delivery beside the buy button |
-| [Bramwell](themes/bramwell/) | Consultants, accountants, law firms, financial advisers, recruiters, IT and engineering firms | DM Sans on warm paper and navy ink, numbered ruled rows instead of cards, one green action |
-| [Cruet](themes/cruet/) | Restaurants, cafés, bakeries, caterers and food trucks | Fraunces over DM Sans on cream and espresso, a menu card's dotted and double rules, one rust action |
-| [Mullion](themes/mullion/) | Photographers, architects, interior designers, artists and illustrators | Image-led on off-white gallery paper, Plus Jakarta Sans, a caption under every picture |
-| [Octavo](themes/octavo/) | Independent magazines and blogs, newsletters, authors, interview podcasts | Inter headlines over Lora reading text on cream, a compact masthead, one rust accent |
-| [Pavilion](themes/pavilion/) | Charities, community and faith groups, preschools and nurseries, tutors, small conferences | DM Sans over Inter on soft neutrals, white ruled panels of practical facts, date-led agendas, deep blue |
-| [Purlin](themes/purlin/) | Local trades and home services: plumbers, electricians, heating, builders, landscapers, cleaners, garages | Space Grotesk over Inter on chalk, evergreen with amber markers, a dark line with service area, hours and phone |
-| [Rondo](themes/rondo/) | Branding and marketing agencies, freelance designers, video studios, wedding planners | Huge Space Grotesk headlines, stepped asymmetric columns, solid violet or ink colour fields |
-| [Solway](themes/solway/) | Therapists, physiotherapy and dental practices, yoga and Pilates studios, trainers, hair salons | Lora over Inter on sage, sand or clinic white, rounded visit cards, practitioner portraits |
-| [Stator](themes/stator/) | Software products: SaaS apps, AI tools, mobile apps and developer tools | Inter with JetBrains Mono labels, screenshots in interface frames on a cool canvas, one blue |
-| [Tenure](themes/tenure/) | Financial planners, wealth managers, family offices, insurance brokers, wills and probate practices | Newsreader over Inter on paper and sand, a claret hero and footer, the advisers at the centre of each page |
-| [Waypost](themes/waypost/) | Boutique hotels, B&Bs, holiday cottages, tour operators, estate agents, new-build developments | Playfair Display over Inter, wide panoramas under a title panel, ruled bands of facts, stone and teal |
+| [Foundation](themes/foundation/) | Interior designers, architects, small service businesses, studio portfolios and blogs | Fraunces over Inter on ivory and sand, pictures set in wide honey mats, hairline ledgers, mineral green |
+| [Broadsheet](themes/broadsheet/) | Magazines, email newsletters, essayists and research groups | A newspaper front: Newsreader headlines, Libre Franklin capitals, ruled columns, black ink on off-white with one red |
+| [Barrow](themes/barrow/) | Small shops on a connected Shopify store: clothing, homeware, skin care, coffee, packaged goods | One campaign photograph joined to a shelf of priced products, Manrope, 4:5 pictures, a flat white shop floor |
+| [Bramwell](themes/bramwell/) | Consultants, accountants, law firms, financial advisers, recruiters, IT and engineering firms | IBM Plex Sans on mineral grey and petroleum, a narrow rail beside a wide field of evidence, numbered ruled rows |
+| [Cruet](themes/cruet/) | Restaurants, cafés, bakeries, caterers and food trucks | A full ground of colour under one display heading and one large dish, prices on dotted leaders, cream and tomato |
+| [Mullion](themes/mullion/) | Photographers, architects, interior designers, artists and illustrators | One large picture hung like an exhibit with its caption at its edge, Plus Jakarta Sans, warm grey walls |
+| [Octavo](themes/octavo/) | Independent magazines and blogs, newsletters, authors, interview podcasts | Cut-paper covers on flat fields of ink beside a reading rail, heavy Source Sans 3 over Source Serif 4, ivory |
+| [Pavilion](themes/pavilion/) | Charities, community and faith groups, preschools and nurseries, tutors, small conferences | One joined board of title, photograph, next date and details, Nunito Sans over Source Sans 3, mist, marine and lime |
+| [Purlin](themes/purlin/) | Local trades and home services: plumbers, electricians, heating, builders, landscapers, cleaners, garages | A service sign over a ruled job sheet, heavy Archivo lettering, a phone tab on every page, evergreen and amber |
+| [Rondo](themes/rondo/) | Branding and marketing agencies, freelance designers, video studios, wedding planners | Very large Space Grotesk on a stair of solid fields and pictures, bone, violet and lime |
+| [Solway](themes/solway/) | Therapists, physiotherapy and dental practices, yoga and Pilates studios, trainers, hair salons | A visit card of practical facts across the picture's edge, Lora over Source Sans 3, sage, ivory and deep green |
+| [Stator](themes/stator/) | Software products: SaaS apps, AI tools, mobile apps and developer tools | The product raised on one saturated stage, Sora over Inter with JetBrains Mono labels, periwinkle and electric blue |
+| [Tenure](themes/tenure/) | Financial planners, wealth managers, family offices, insurance brokers, wills and probate practices | A solid plaque standing on a photograph, EB Garamond over Source Sans 3, ivory, linen and oxblood |
+| [Waypost](themes/waypost/) | Boutique hotels, B&Bs, holiday cottages, tour operators, estate agents, new-build developments | Wide panoramas with a title panel stepping over the edge, Playfair Display over Inter, ruled facts, limestone and green |
 
 A theme gains its row here when it is published. Each theme's `pack.ts` describes it in full, and its `kits/` folder
 holds its site kits.
