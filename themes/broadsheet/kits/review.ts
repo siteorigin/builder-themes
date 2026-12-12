@@ -263,6 +263,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
         b.place('pricing.plans', {
           eyebrow: '',
           heading: 'Online, in print, or as a gift',
+          lead: 'Every subscription includes all fourteen issues online. Prices are in US dollars, with postage in the US included.',
           headingLevel: 'h2',
           // Each rate is taken by email to the subscriptions desk until the author connects a shop, and says so.
           plans: defaultItems('pricing.plans', 'plans', (plan, i) => ({
@@ -270,7 +271,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             actionLabel: ['Subscribe online by email', 'Subscribe in print by email', 'Give a year by email'][i] ?? plan.actionLabel,
             actionLink: SUBSCRIPTIONS_DESK
           }))
-        }, { overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } } } }),
+        }, { variant: { layout: 'lines' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } }, heading: { base: { textStyle: tok('text.h3') } } } }),
         b.place('faq.list', {
           items: defaultItems('faq.list', 'items', (item) =>
             item.question === 'When will my first issue arrive?'

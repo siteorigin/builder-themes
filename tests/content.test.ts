@@ -738,17 +738,19 @@ describe("Broadsheet's column rules", () => {
 describe("Broadsheet's plans", () => {
   it.each([['pricing.plans/PricingPlans', 'pricing'], ['pricing.toggle/PricingToggle', 'billing']])('stand in equal columns with their sentences level in %s (REVIEW.md D45)', (file, block) => {
     const source = readFileSync(`themes/broadsheet/components/${file}.svelte`, 'utf8');
-    for (const [, tracks] of source.slice(source.indexOf(`.${block}__plans {`)).matchAll(/grid-template-columns: ([^;]+);/g)) {
+    // Lines is one plan under another, with columns of its own inside each.
+    const columns = source.slice(source.indexOf(`.${block}__plans {`)).split('* Lines: each plan is one line')[0];
+    for (const [, tracks] of columns.matchAll(/grid-template-columns: ([^;]+);/g)) {
       expect(tracks).toMatch(/^(minmax\(0, (1fr|var\(--so-container-reading\))\)|repeat\([234], minmax\(0, 1fr\)\))$/);
     }
     expect(source).toMatch(new RegExp(`\\.${block}__body \\{\\s*grid-row: 2 / span 2;\\s*grid-template-rows: subgrid;`));
     expect(source).toMatch(new RegExp(`\\.${block}__intro \\{\\s*display: flex;\\s*flex-direction: column;\\s*align-items: center;\\s*text-align: center;`));
   });
-  it.each([['pricing.plans', 'PricingPlans'], ['pricing.toggle', 'PricingToggle']])('can stand in thin frames with no tint or shadow in %s (REVIEW.md D47)', (id, name) => {
+  it.each([['pricing.plans', 'PricingPlans', ['columns', 'boxes', 'lines']], ['pricing.toggle', 'PricingToggle', ['columns', 'boxes']]])('can stand in thin frames with no tint or shadow in %s (REVIEW.md D47)', (id, name, layouts) => {
     const { layout } = JSON.parse(readFileSync(`themes/broadsheet/components/${id}/component.json`, 'utf8')).variantAxes;
-    expect([layout.default, Object.keys(layout.options)]).toEqual(['columns', ['columns', 'boxes']]);
+    expect([layout.default, Object.keys(layout.options)]).toEqual(['columns', layouts]);
     const source = readFileSync(`themes/broadsheet/components/${id}/${name}.svelte`, 'utf8');
-    const boxes = source.slice(source.indexOf('* Boxes (REVIEW.md D47)'));
+    const boxes = source.slice(source.indexOf('* Boxes (REVIEW.md D47)')).split('* Lines: each plan is one line')[0];
     expect(boxes).toContain('border: 1px solid color-mix(in srgb, currentColor 20%, transparent);');
     expect(boxes).toMatch(/__plan--featured\) \{\s*border-color: currentColor;/);
     expect([...boxes.matchAll(/background(?:-color)?: ([^;]+);/g)].every(([, value]) => value === 'inherit')).toBe(true);

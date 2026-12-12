@@ -470,6 +470,30 @@
 							"label": "Loose"
 						}
 					]
+				},
+				"lineScale": {
+					"css": "--pricing-line-scale",
+					"kind": "number",
+					"label": "Line size",
+					"description": "In Lines, the size of each plan’s name and price, as a percentage of the layout’s own.",
+					"min": 70,
+					"max": 140,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 120,
+							"label": "Large"
+						}
+					]
 				}
 			}
 		},
@@ -554,6 +578,9 @@
 				},
 				"boxes": {
 					"label": "Boxes"
+				},
+				"lines": {
+					"label": "Lines"
 				}
 			}
 		},

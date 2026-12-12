@@ -91,7 +91,9 @@ export const SHARED_BASE_CSS = `*, *::before, *::after { box-sizing: border-box;
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 /* A placement's styles for a code component are important; ":not(#so-motion)" (an id no element has) gives the
    reduced-motion rule an id's weight, so it still wins over them. */
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
+/* An element that names no property to move moves them all, its type size included, so with the 0.01ms below a page could be
+   drawn while its type was still at the size it was leaving. Here it moves none; what names its own still does. */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition-property: none; } :not(#so-motion), :not(#so-motion)::before, :not(#so-motion)::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; } }
 body {
   margin: 0;
   background: var(--so-color-background);

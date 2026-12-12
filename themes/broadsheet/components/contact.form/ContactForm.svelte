@@ -57,6 +57,8 @@
 	// As a postcard: the first long answer is the message, on the card's start half; the other fields are the sender's
 	// lines under the stamp.
 	const postcard = $derived(variant_layout === 'postcard');
+	// As a sentence: each label runs on into its blank, and the blank into the next label.
+	const sentence = $derived(variant_layout === 'sentence');
 	const message = $derived((fields ?? []).findIndex((field) => field?.type === 'textarea'));
 	// Each arrival on a page, the form's first included: a form in the header or footer stays as the visitor moves on.
 	let visits = 0;
@@ -600,7 +602,7 @@
 		</div>
 		{/if}
 	{:else}
-		<div class={['so-form__field', postcard && (i === message ? 'so-form__field--message' : 'so-form__field--line')]}>
+		<div class={['so-form__field', postcard && (i === message ? 'so-form__field--message' : 'so-form__field--line'), sentence && (field.type === 'textarea' ? 'so-form__field--long' : 'so-form__field--blank')]}>
 			{@render answer(field, i)}
 		</div>
 	{/if}
@@ -636,7 +638,7 @@
 	</div>
 {/snippet}
 
-<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, postcard && 'so-form--postcard', postcard && message !== 0 && 'so-form--postcard-below', postcard && message < 0 && 'so-form--postcard-plain', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, postcard && 'so-form--postcard', sentence && 'so-form--sentence', postcard && message !== 0 && 'so-form--postcard-below', postcard && message < 0 && 'so-form--postcard-plain', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['so-form__intro', so_o?.intro]}>
@@ -817,6 +819,7 @@
 
 	/* The form: one field under another, each label 8px over its field and fields 24px apart. */
 	.so-form__form {
+		--form-sentence-scale: 100;
 		--postcard-message-split: 7;
 		--postcard-stamp-scale: 100;
 		display: grid;
@@ -1450,5 +1453,103 @@
 			min-height: 0;
 			resize: none;
 		}
+	}
+
+	/*
+	 * Sentence: the form is read as prose at headline size. A label runs on into its blank, a line the visitor writes on,
+	 * and the blank into the next label; a long answer takes lines of its own. Choices keep their rows.
+	 */
+	.so-form__inner:where(.so-form--sentence > *) {
+		display: block;
+	}
+	.so-form__form:where(.so-form--sentence *) {
+		display: block;
+		max-width: none;
+		--form-sentence-size: calc(var(--so-text-story-size, var(--so-text-h3-size)) * var(--form-sentence-scale) / 100);
+	}
+	.so-form__form:where(.so-form--sentence *):where(:not(:first-child)) {
+		margin-block-start: var(--so-space-2xl);
+	}
+	.so-form__field:where(.so-form__field--blank) {
+		display: inline;
+	}
+	.so-form__label:where(.so-form__field--blank > *, .so-form__field--long > *) {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--form-sentence-size);
+		line-height: 1.7;
+		font-weight: 400;
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.so-form__control:where(.so-form__field--blank > *, .so-form__field--long > *) {
+		padding-inline: 0.15em;
+		border: 0;
+		border-block-end: 2px solid currentColor;
+		background-color: transparent;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--form-sentence-size);
+		line-height: 1.3;
+		font-style: italic;
+		font-weight: 400;
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.so-form__control:where(.so-form__field--blank > *) {
+		display: inline-block;
+		width: 8em;
+		max-width: calc(100% - 0.3em);
+		min-height: 44px;
+		margin-inline-end: 0.3em;
+		padding-block: 0;
+		vertical-align: baseline;
+	}
+	/* Where the browser can, a blank grows with what is written on it. */
+	@supports (field-sizing: content) {
+		.so-form__control:where(.so-form__field--blank > *) {
+			field-sizing: content;
+			width: auto;
+			min-width: min(5em, 100%);
+		}
+	}
+	.so-form__control:where(.so-form__field--blank > select) {
+		padding-inline-end: calc(var(--so-space-sm) + 1.25rem);
+	}
+	.so-form__field:where(.so-form__field--long, .so-form--sentence .so-form__choices) {
+		margin-block-start: var(--so-space-lg);
+	}
+	.so-form__control:where(.so-form__field--long > *) {
+		height: calc(3lh + 2 * var(--so-space-xs) + 2px);
+		min-height: calc(2lh + 2 * var(--so-space-xs) + 2px);
+	}
+	.so-form__control:where(.so-form__field--blank > [aria-invalid='true'], .so-form__field--long > [aria-invalid='true']) {
+		border-color: var(--so-form-error);
+	}
+	/* The words stop a word's space before their blank, and a star is small enough to read past. */
+	.so-form__label:where(.so-form__field--blank > *) {
+		margin-inline-end: 0.2em;
+	}
+	.so-form__required:where(.so-form--sentence *) {
+		margin-inline-start: 0.1em;
+		font-size: 0.6em;
+		vertical-align: super;
+		line-height: 1;
+	}
+	.so-form__field:where(.so-form--sentence *):where(:has(.so-form__option)) {
+		margin-block: var(--so-space-lg);
+	}
+	@media (min-width: 768px) {
+		.so-form__form:where(.so-form--sentence *) {
+			--form-sentence-size: calc(var(--so-text-h2-size) * var(--form-sentence-scale) / 100);
+		}
+		.so-form__control:where(.so-form__field--blank > *) {
+			min-width: min(8em, 100%);
+		}
+	}
+	.so-form__setup:where(.so-form--sentence *) {
+		margin-block-end: var(--so-space-md);
+	}
+	.so-form__actions:where(.so-form--sentence *) {
+		margin-block-start: var(--so-space-xl);
+	}
+	.so-form__control:where(.so-form__field--blank > *, .so-form__field--long > *)::placeholder {
+		font-style: italic;
 	}
 </style>

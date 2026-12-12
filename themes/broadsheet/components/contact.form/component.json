@@ -517,6 +517,30 @@
 							"label": "Large"
 						}
 					]
+				},
+				"sentenceScale": {
+					"css": "--form-sentence-scale",
+					"kind": "number",
+					"label": "Sentence size",
+					"description": "In Sentence, the size of the words and their blanks, as a percentage of the layout’s own.",
+					"min": 70,
+					"max": 140,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 120,
+							"label": "Large"
+						}
+					]
 				}
 			}
 		},
@@ -638,6 +662,9 @@
 				},
 				"postcard": {
 					"label": "Postcard"
+				},
+				"sentence": {
+					"label": "Sentence"
 				}
 			}
 		}

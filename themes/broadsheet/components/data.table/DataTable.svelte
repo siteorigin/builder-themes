@@ -287,6 +287,13 @@
 	:where(.data-table--stress-last.data-table--tone-inverse .data-table__body) :global(:where(tbody > tr) > .so-table__cell:where(:last-child:not(:first-child))) {
 		color: var(--so-color-accent);
 	}
+	/* A figure and its unit are one word: a column of them, set to the end, never breaks one, at any width or size. A table
+	 * they make too wide scrolls in its own region. */
+	/* design-lint-allow selector-weight: the runtime Table lets any cell break anywhere at its own class and scope (two classes, and it loads after the section's styles); Data table's one part is its root, so nothing a placement styles is outweighed */
+	:where(.data-table__body) :global(:where(tbody > tr) > .so-table__cell.so-table__cell.so-table__cell--end) {
+		white-space: nowrap;
+		overflow-wrap: normal;
+	}
 	/* First row stressed: the row the table is about, its name and its figures in the headline face; the rest stay small.
 	 * A group's label is not such a row and keeps its small capitals. */
 	:where(.data-table--stress-first .data-table__body) :global(:where(tbody > tr:first-child:has(> :not(:first-child):not(:empty))) > .so-table__cell) {
@@ -303,6 +310,30 @@
 	/* design-lint-allow selector-weight: the runtime Table gives every column a least width at its own class and scope (two classes, and it loads after the section's styles); Data table's one part is its root, so nothing a placement styles is outweighed */
 	:where(.data-table--stress-first .data-table__body) :global(:where(tbody > tr:first-child:has(> :not(:first-child):not(:empty))) > .so-table__cell.so-table__cell.so-table__cell:not(:first-child)) {
 		min-width: 0;
+		overflow-wrap: normal;
+	}
+	/* The large row sets the columns, so the small rows under it ask for no least width of their own. */
+	/* design-lint-allow selector-weight: as above, for the rows under the large one */
+	:where(.data-table--stress-first .data-table__body) :global(:where(tr) > .so-table__cell.so-table__cell.so-table__cell:not(:first-child)) {
+		min-width: 0;
+	}
+	/* Beside its notes on a small desktop the table has the least room for its columns, so they stand closer. */
+	@media (min-width: 1024px) and (max-width: 1279.98px) {
+		.data-table:where(.data-table--layout-margin.data-table--stress-first) {
+			--so-table-cell-padding-inline: var(--so-space-sm);
+		}
+	}
+	/* On the narrowest phones a large column steps down too. */
+	@media (max-width: 379.98px) {
+		:where(.data-table--stress-last .data-table__body) :global(:where(tbody > tr) > .so-table__cell:where(:last-child:not(:first-child))) {
+			--data-table-cell-size: var(--so-text-body-size);
+		}
+	}
+	/* On the narrowest phones the large row steps down, so four short figures stay on the screen. */
+	@media (max-width: 379.98px) {
+		:where(.data-table--stress-first .data-table__body) :global(:where(tbody > tr:first-child:has(> :not(:first-child):not(:empty))) > .so-table__cell) {
+			--data-table-cell-size: var(--so-text-body-size);
+		}
 	}
 	:where(.data-table--stress-first.data-table--tone-inverse .data-table__body) :global(:where(tbody > tr:first-child:has(> :not(:first-child):not(:empty))) > .so-table__cell) {
 		color: var(--so-color-accent);

@@ -1307,5 +1307,137 @@
 			"stress": "first",
 			"tone": "inverse"
 		}
+	},
+	"first-row-long-figures": {
+		"props": {
+			"heading": "Who rides the night buses",
+			"caption": "Riders and what they paid, by route",
+			"lead": "Source: the same four routes.",
+			"table": {
+				"columns": [
+					{
+						"id": "c0",
+						"label": "What was counted"
+					},
+					{
+						"id": "c1",
+						"label": "N1",
+						"align": "end"
+					},
+					{
+						"id": "c2",
+						"label": "N4",
+						"align": "end"
+					},
+					{
+						"id": "c3",
+						"label": "N7",
+						"align": "end"
+					},
+					{
+						"id": "c4",
+						"label": "N9",
+						"align": "end"
+					}
+				],
+				"rows": [
+					{
+						"id": "r0",
+						"cells": {
+							"c0": [
+								{
+									"text": "Riders counted after midnight in the year"
+								}
+							],
+							"c1": [
+								{
+									"text": "1,204,318 riders"
+								}
+							],
+							"c2": [
+								{
+									"text": "864,902 riders"
+								}
+							],
+							"c3": [
+								{
+									"text": "71.25%"
+								}
+							],
+							"c4": [
+								{
+									"text": "$1,250,000.00"
+								}
+							]
+						}
+					},
+					{
+						"id": "r1",
+						"cells": {
+							"c0": [
+								{
+									"text": "Visiting family or friends"
+								}
+							],
+							"c1": [
+								{
+									"text": "14%"
+								}
+							],
+							"c2": [
+								{
+									"text": "19.75%"
+								}
+							],
+							"c3": [
+								{
+									"text": "22%"
+								}
+							],
+							"c4": [
+								{
+									"text": "$1,860 a month"
+								}
+							]
+						}
+					},
+					{
+						"id": "r2",
+						"cells": {
+							"c0": [
+								{
+									"text": "Something else"
+								}
+							],
+							"c1": [
+								{
+									"text": "9%"
+								}
+							],
+							"c2": [
+								{
+									"text": "12%"
+								}
+							],
+							"c3": [
+								{
+									"text": "12%"
+								}
+							],
+							"c4": [
+								{
+									"text": "10%"
+								}
+							]
+						}
+					}
+				]
+			},
+			"rowHeaders": true
+		},
+		"variants": {
+			"stress": "first",
+			"layout": "margin"
+		}
 	}
 }

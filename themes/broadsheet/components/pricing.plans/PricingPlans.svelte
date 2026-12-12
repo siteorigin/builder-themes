@@ -172,6 +172,7 @@
 
 	/* The plans: one under another on a phone, parted by space; from tablet, columns parted by column rules. */
 	.pricing__plans {
+		--pricing-line-scale: 100;
 		--pricing-box-gap-scale: 100; /* The space between the plans in Boxes, as a percentage of its own. */
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -463,6 +464,106 @@
 		}
 		.pricing__plan:where(.pricing--layout-boxes .pricing__plans--4 > *) {
 			margin-block-start: 0;
+		}
+	}
+
+	/*
+	 * Lines: each plan is one line as large as a headline, its name and then its rate in the second ink, with the sentence,
+	 * what it includes and the button in a row under it. The plans follow one another down the page, parted by space.
+	 */
+	.pricing__intro:where(.pricing--layout-lines *) {
+		display: block;
+		text-align: start;
+	}
+	.pricing__plans:where(.pricing--layout-lines .pricing__inner > *) {
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-3xl);
+	}
+	.pricing__plan:where(.pricing--layout-lines .pricing__plans > *) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var(--pricing-line-gap);
+		margin-block-start: 0;
+		--pricing-line-size: calc(var(--so-text-display-size) * var(--pricing-line-scale) / 100);
+		--pricing-line-gap: calc(var(--pricing-line-size) * 0.28);
+	}
+	.pricing__plan:where(.pricing--layout-lines .pricing__plans > *)::after {
+		content: none;
+	}
+	.pricing__body:where(.pricing--layout-lines *) {
+		display: contents;
+	}
+	.pricing__head:where(.pricing--layout-lines *) {
+		display: contents;
+	}
+	.pricing__name:where(.pricing--layout-lines *),
+	.pricing__price:where(.pricing--layout-lines *) {
+		min-width: 0;
+		font-family: var(--so-text-display-family);
+		font-size: var(--pricing-line-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform, none);
+		font-variant-numeric: lining-nums;
+	}
+	.pricing__price:where(.pricing--layout-lines *) {
+		color: var(--so-color-brand);
+	}
+	.pricing__price:where(.pricing--layout-lines.pricing--tone-inverse *) {
+		color: var(--so-color-accent);
+	}
+	/* The badge closes the line, after the rate. */
+	.pricing__badge:where(.pricing--layout-lines *) {
+		order: 1;
+	}
+	/* The line ends here, however short it is. */
+	.pricing__plan:where(.pricing--layout-lines .pricing__plans > *)::before {
+		content: '';
+		order: 2;
+		flex: 0 0 100%;
+	}
+	.pricing__terms:where(.pricing--layout-lines *) {
+		order: 3;
+		flex: 1 0 100%;
+		min-width: 0;
+	}
+	.pricing__description:where(.pricing--layout-lines *) {
+		max-width: var(--so-container-reading);
+	}
+	.pricing__actions:where(.pricing--layout-lines *) {
+		order: 4;
+		flex: 0 1 auto;
+		margin-block-start: var(--so-space-lg);
+	}
+	.pricing__price-row:where(.pricing--layout-lines *) {
+		min-width: 0;
+	}
+	.pricing__price-note:where(.pricing--layout-lines *) {
+		flex-basis: auto;
+	}
+	.pricing__period:where(.pricing--layout-lines *) {
+		font-family: var(--so-text-h2-family);
+		font-size: calc(var(--so-text-h2-size) * var(--pricing-line-scale) / 100);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: 400;
+		font-style: italic;
+		color: inherit;
+	}
+	/* From desktop the sentence, the list and the button share the row under the line. */
+	@media (min-width: 1024px) {
+		.pricing__terms:where(.pricing--layout-lines *) {
+			flex: 1 1 0;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			column-gap: var(--so-space-2xl);
+			align-items: baseline;
+		}
+		.pricing__actions:where(.pricing--layout-lines *) {
+			flex: 0 0 18rem;
+			align-items: end;
+			margin-block-start: var(--so-space-md);
 		}
 	}
 </style>

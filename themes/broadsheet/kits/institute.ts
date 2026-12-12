@@ -277,21 +277,27 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             { icon: 'map', label: 'Office', value: 'Third floor, 40 Quay Street, Harbor City', link: NO_LINK }
           ]
         }, { variant: { layout: 'lines' } }),
-        // Not connected to any form service until the author connects it.
+        // What people write to a research group about: a correction, as a sentence to finish. Not connected to any form
+        // service until the author connects it.
         b.place('contact.form', {
           eyebrow: '',
-          heading: 'Send us a message',
-          lead: 'Say which report or table you are writing about, if it is one of ours.',
+          heading: 'Did we get something wrong?',
+          lead: 'We correct mistakes in the open: a corrected table says so in its source line, with the date and what changed.',
           endpoint: '',
           accessKey: '',
-          fields: defaultItems('contact.form', 'fields', (field) =>
-            field.name === 'town' ? { label: 'Organization', name: 'organization' } : field.name === 'message' ? { label: 'Message' } : {}
-          )
-        }, { variant: { tone: 'muted' } })
+          fields: [
+            { label: 'In', name: 'report', type: 'text', required: true, placeholder: 'a report or a table' },
+            { label: 'you say', name: 'quote', type: 'text', required: true, placeholder: 'the words or the figure' },
+            { label: 'My name is', name: 'name', type: 'text', required: true, placeholder: '' },
+            { label: 'and you can answer me at', name: 'email', type: 'email', required: true, placeholder: '' },
+            { label: 'What it should say, and how I know:', name: 'message', type: 'textarea', required: true, placeholder: '' }
+          ],
+          submitLabel: 'Send the correction'
+        }, { variant: { tone: 'muted', layout: 'sentence' } })
       ]),
       // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
       kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [
-        b.place('site.search', { eyebrow: '', heading: 'Search the reports', headingLevel: 'h1', lead: 'Every report, data note and method the Lab has published. Search by a word, a place or a figure you remember.', placeholder: 'A title, a place or a figure' }),
+        b.place('site.search', { eyebrow: '', heading: 'Search the reports', headingLevel: 'h1', lead: 'Every report, data note and method {siteName} has published. Search by a word, a place or a figure you remember.', placeholder: 'A title, a place or a figure' }),
         // What a search is for, shown before one is made: the same word, and the two reports it can mean.
         b.el('words', 'section', { name: 'One word, two reports', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.section') } } }, [
           b.el('words-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.3xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, phone: { gap: tok('space.2xl') } } }, [
