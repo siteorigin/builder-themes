@@ -38,5 +38,30 @@
 				}
 			}
 		}
+	},
+	"roomy-options": {
+		"overrides": {
+			"options": {
+				"base": {
+					"rowGap": {
+						"token": "space.2xl"
+					}
+				}
+			}
+		}
+	},
+	"roomy-dropdowns": {
+		"variants": {
+			"presentation": "dropdowns"
+		},
+		"overrides": {
+			"options": {
+				"base": {
+					"rowGap": {
+						"token": "space.2xl"
+					}
+				}
+			}
+		}
 	}
 }

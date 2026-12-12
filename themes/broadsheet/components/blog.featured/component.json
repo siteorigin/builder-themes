@@ -107,6 +107,15 @@
 			"multiline": true,
 			"sampleDefault": true
 		},
+		"coverImage": {
+			"type": "image",
+			"label": "Cover drawing",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "In Cover, the picture that runs edge to edge along the foot. Empty: the story’s own picture. A drawing with a clear background stands on the cover’s color."
+		},
 		"collection": {
 			"type": "string",
 			"label": "Collection",
@@ -133,6 +142,13 @@
 			"label": "Pinned entry",
 			"default": "",
 			"description": "One published entry of the collection, by its ID, shown in place of the newest whatever the category and tag. Empty: automatic.",
+			"group": "Entries shown"
+		},
+		"showCategory": {
+			"type": "boolean",
+			"label": "Category",
+			"default": true,
+			"description": "Shows the story’s category over its headline.",
 			"group": "Entries shown"
 		},
 		"items": {
@@ -233,6 +249,9 @@
 									"tag": "p",
 									"text": {
 										"$item": "category"
+									},
+									"when": {
+										"$prop": "showCategory"
 									}
 								},
 								{
@@ -318,13 +337,81 @@
 				"minHeight"
 			]
 		},
+		"spread": {
+			"nodeId": "spread",
+			"label": "Story and note",
+			"variables": {
+				"storyShare": {
+					"css": "--featured-story-split",
+					"kind": "number",
+					"label": "Story width",
+					"description": "How many of twelve parts of the width a story with a picture takes beside the editor’s note, from desktop up; the note takes the rest.",
+					"min": 6,
+					"max": 9,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide story"
+						},
+						{
+							"value": 9,
+							"label": "Narrow note"
+						}
+					]
+				},
+				"storyMeasure": {
+					"css": "--featured-story-measure",
+					"kind": "number",
+					"label": "Story measure",
+					"description": "How wide a story with no picture runs beside the editor’s note, in hundredths of its own measure.",
+					"min": 75,
+					"max": 110,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 85,
+							"label": "Narrow"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 110,
+							"label": "Wide"
+						}
+					]
+				}
+			}
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"editorialRail": {
+			"nodeId": "editorialRail",
+			"label": "Note column"
 		},
 		"card": {
 			"nodeId": "card",
@@ -371,6 +458,10 @@
 				}
 			}
 		},
+		"pictureColumn": {
+			"nodeId": "pictureColumn",
+			"label": "Picture column"
+		},
 		"cardImage": {
 			"nodeId": "cardImage",
 			"label": "Featured image",
@@ -405,7 +496,9 @@
 			"label": "Title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"fontSize",
+				"color",
+				"maxWidth"
 			]
 		},
 		"cardMeta": {
@@ -421,7 +514,16 @@
 			"label": "Excerpt",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
+			]
+		},
+		"coverImage": {
+			"nodeId": "coverImage",
+			"label": "Cover drawing",
+			"styleControls": [
+				"aspectRatio",
+				"marginBlockStart"
 			]
 		}
 	},
@@ -432,8 +534,20 @@
 			"part": "card",
 			"variable": "pictureShare",
 			"between": [
-				"cardImage",
+				"pictureColumn",
 				"cardBody"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Story and editor’s note",
+			"part": "spread",
+			"variable": "storyShare",
+			"between": [
+				"card",
+				"editorialRail"
 			],
 			"of": 12,
 			"sizing": "space"
@@ -466,6 +580,22 @@
 				},
 				"standard": {
 					"label": "Standard"
+				},
+				"cover": {
+					"label": "Cover"
+				}
+			}
+		},
+		"initial": {
+			"label": "First letter of the supporting text (stories without a picture)",
+			"prop": "variant_initial",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Drop initial"
+				},
+				"tall": {
+					"label": "Tall initial in the brand color"
 				}
 			}
 		}

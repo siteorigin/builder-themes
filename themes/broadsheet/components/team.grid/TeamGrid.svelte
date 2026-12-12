@@ -19,6 +19,7 @@
 		lead = 'We work from two rooms above a hardware store, and from wherever our writers happen to be that season.',
 		people,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -34,7 +35,7 @@
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
 </script>
 
-<section class={['team', 'so-section', `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['team', 'so-section', `team--tone-${variant_tone}`, `team--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['team__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class="team__intro">
@@ -125,6 +126,15 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* As the page's title (Heading 1) it opens the page, at the size of one. */
+	.team__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 	/* The standfirst on the reading measure (REVIEW.md D4). */
 	.team__lead {
 		max-width: var(--so-container-reading);
@@ -141,6 +151,8 @@
 
 	/* The staff list: one column on a phone. */
 	.team__grid {
+		--team-portrait-scale: 100;
+		--team-directory-split: 5;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);
@@ -159,7 +171,7 @@
 		min-width: 0;
 	}
 	.team__member:where(.team__member--portrait) {
-		grid-template-columns: 6rem minmax(0, 1fr);
+		grid-template-columns: calc(6rem * var(--team-portrait-scale) / 100) minmax(0, 1fr);
 		grid-template-areas: 'portrait head' 'bio bio';
 		column-gap: var(--so-space-md);
 	}
@@ -276,7 +288,7 @@
 			position: absolute;
 			inset-block: 0;
 			inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--so-grid-gutter) / 7);
-			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		}
 		.team__member:where(:nth-child(2n))::after {
 			content: '';
@@ -296,8 +308,9 @@
 			row-gap: var(--so-space-2xl);
 		}
 		.team__intro {
-			display: grid;
-			justify-items: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
 			text-align: center;
 		}
 		.team__lead {
@@ -316,7 +329,7 @@
 
 	@media (min-width: 1024px) {
 		.team__member:where(.team__member--portrait) {
-			grid-template-columns: 10rem minmax(0, 1fr);
+			grid-template-columns: calc(10rem * var(--team-portrait-scale) / 100) minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
 		}
 		/* Three across without portraits. */
@@ -331,6 +344,55 @@
 		}
 		.team__member:where(.team__grid:not(.team__grid--portraits) > :nth-child(3n + 1))::after {
 			content: none;
+		}
+	}
+
+	/* Directory: a page of who does what. The heading runs along the start edge, the standfirst under it, then one
+	 * ruled row a person across the page: the name with the role under it, then the line about them in the wider
+	 * column, so a reader runs down the names. */
+	.team__heading:where(.team--layout-directory *) {
+		max-width: none;
+	}
+	.team__intro:where(.team--layout-directory *) {
+		align-items: start;
+		text-align: start;
+	}
+	.team__lead:where(.team--layout-directory *) {
+		text-wrap: pretty;
+	}
+	.team__grid:where(.team--layout-directory *) {
+		display: block;
+	}
+	.team__member:where(.team--layout-directory *) {
+		margin-block-start: 0;
+		padding-block: var(--so-space-lg);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+	}
+	.team__member:where(.team--layout-directory *):where(:first-child) {
+		border-block-start-color: currentColor;
+	}
+	.team__member:where(.team--layout-directory *):where(:last-child) {
+		border-block-end: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+	}
+	.team__member:where(.team--layout-directory .team__grid:not(.team__grid--portraits) > *)::after {
+		content: none;
+	}
+	@media (min-width: 768px) {
+		.team__member:where(.team--layout-directory .team__grid > :not(.team__member--portrait)) {
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--team-directory-split) / 12)) minmax(0, 1fr);
+			grid-template-rows: auto;
+			grid-template-areas: 'head bio';
+			column-gap: var(--so-grid-gutter);
+			align-items: baseline;
+		}
+		.team__bio:where(.team--layout-directory .team__member:not(.team__member--portrait) *) {
+			margin-block-start: 0;
+		}
+		/* The names are what the page is read by, so they are its largest type under the title. */
+		.team__name:where(.team--layout-directory *) {
+			font-size: var(--so-text-h2-size);
+			line-height: var(--so-text-h2-line-height);
+			letter-spacing: var(--so-text-h2-tracking);
 		}
 	}
 </style>

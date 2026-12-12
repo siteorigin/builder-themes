@@ -11,8 +11,9 @@
 	 * Masonry lets the columns run to their own heights under the same rules; Image left, Image right and Alternating set
 	 * a 3:2 picture beside each entry's text. Pictures are optional everywhere: an entry without one reads complete.
 	 *
-	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them, and
-	 * nothing when there are none. The Read more cue is words only: the entry's one link is its headline, which stretches
+	 * The Builder fills `items` from the collection, category, tag and count chosen; the component only draws them. With
+	 * none the visitor sees no section at all, not a heading over nothing, unless its heading is the page's title; the
+	 * editor keeps it in view. The Read more cue is words only: the entry's one link is its headline, which stretches
 	 * over the entry wherever a finger can tap, and under a mouse while the cue shows.
 	 */
 	import { has, isDate } from '../runtime/util.js';
@@ -37,6 +38,7 @@
 		showReadMore = false,
 		readMoreLabel = 'Continue reading',
 		items = [],
+		so_editing = false,
 		variant_tone = 'default',
 		variant_layout = 'grid',
 		so_text,
@@ -79,6 +81,7 @@
 	const sizes = (first) => (first ? SIZES.lead : indexed ? SIZES.index : beside ? SIZES.side : SIZES[across]);
 </script>
 
+{#if entries.length > 0 || so_editing || headingLevel === 'h1'}
 <section
 	class={['posts', 'so-section', `posts--tone-${variant_tone}`, `posts--layout-${variant_layout}`, shape && `posts--shape-${shape.replace('/', '-')}`, compact && 'posts--compact', undated && 'posts--undated', so_o?.root, className]}
 	id={so_id}
@@ -104,7 +107,7 @@
 					{@const authored = showAuthor && has(item.byline)}
 					{@const filed = showCategories && has(item.category)}
 					{@const cue = more && has(item.title)}
-					<li class={['posts__item', first && 'posts__item--lead']}>
+					<li class={['posts__item', first && 'posts__item--lead', so_o?.row]}>
 						<article
 							class={[
 								'posts__card',
@@ -143,13 +146,11 @@
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	.posts {
 		align-content: center;
-		/* The dated index's date column: wide enough for the longest English date in its tracked capitals ("September
-		 * 30, 2026") on one line; a longer localised date wraps. */
-		--posts-date-track: 12rem;
 		padding-block: var(--so-space-section);
 		padding-inline: max(var(--so-container-gutter), calc((100% - var(--so-container-content)) / 2));
 		background-color: var(--so-color-background);
@@ -165,7 +166,7 @@
 
 	/* Measured by its own width, so a narrow column of a page lays the entries out as a phone does. */
 	.posts__inner {
-		--posts-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		--posts-rule: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		/* The site grid's gutter (REVIEW.md D18), and how far a column rule stands from its middle towards the text before
 		   it (REVIEW.md D44). */
 		--posts-gutter: var(--so-grid-gutter);
@@ -200,6 +201,15 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* As the page's title (Heading 1) it opens the page, at the size of one. */
+	.posts__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.posts__lead {
 		max-width: var(--so-container-reading);
@@ -214,7 +224,14 @@
 		text-wrap: pretty;
 	}
 
+	/* The dated index's date column in rem, wide enough for the longest English date in its tracked capitals ("September
+	 * 30, 2026") on one line, a longer localised date wrapping; then the picture beside the text, as a percentage of what
+	 * the gutter leaves, and the lead entry's, in twelfths of it. */
 	.posts__list {
+		--posts-date-width: 12;
+		--posts-side-picture: 40;
+		--posts-lead-picture: 4;
+		--posts-date-track: calc(var(--posts-date-width) * 1rem);
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);
@@ -256,6 +273,12 @@
 	}
 	:where(.posts--shape-1-1 .posts__card) :global(.posts__image) {
 		aspect-ratio: 1/1;
+	}
+	/* A square in the index stays a small plate on a phone, over its date. */
+	@media (max-width: 599.98px) {
+		.posts__media:where(.posts--layout-standard.posts--shape-1-1 *) {
+			max-width: 12rem;
+		}
 	}
 	:where(.posts--shape-3-4 .posts__card) :global(.posts__image) {
 		aspect-ratio: 3/4;
@@ -415,6 +438,16 @@
 		.posts__list:where(.posts--layout-masonry *) {
 			column-count: 2;
 		}
+		/* Two across by the owner's choice, the entries are stories, not an index: each headline stands between the
+		   section's heading and an index's titles. */
+		:where(.posts--layout-grid .posts__list--columns-2) :global(.posts__title) {
+			font-family: var(--so-text-story-family, var(--so-text-h3-family));
+			font-size: var(--so-text-story-size, var(--so-text-h3-size));
+			line-height: var(--so-text-story-line-height, var(--so-text-h3-line-height));
+			font-weight: var(--so-text-story-weight, var(--so-text-h3-weight));
+			letter-spacing: var(--so-text-story-tracking, var(--so-text-h3-tracking));
+			text-transform: var(--so-text-story-transform, var(--so-text-h3-transform, none));
+		}
 
 		/* Featured first: the newest entry across the measure, with its picture in a narrow end column; the columns
 		 * follow after a generous space. */
@@ -428,7 +461,7 @@
 			gap: 0 var(--posts-gutter);
 		}
 		.posts__card--lead:where(.posts__card--pictured) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+			grid-template-columns: minmax(0, 1fr) minmax(0, calc((100% - var(--posts-gutter)) * var(--posts-lead-picture) / 12));
 		}
 		:where(.posts__card--lead) .posts__media {
 			grid-area: 1 / 2;
@@ -440,8 +473,9 @@
 		/* Under the centred masthead the section opens on the page's axis: the kicker, heading and standfirst centred over
 		 * the entries, which fill the measure or keep to a centred column of their own. */
 		.posts__intro {
-			display: grid;
-			justify-items: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
 			text-align: center;
 		}
 		/* The entries, the lead among them, start on their columns' edges under the centred opening (REVIEW.md D11). */
@@ -469,8 +503,18 @@
 			grid-template-columns: var(--posts-date-track) minmax(0, 1fr);
 			gap: 0 var(--so-space-lg);
 		}
-		.posts__card:where(.posts--layout-standard *):where(.posts__card--pictured) {
-			grid-template-columns: var(--posts-date-track) minmax(0, var(--so-container-reading)) minmax(0, 14rem);
+		/* One picture gives every row its track, so the entries without one keep the same measure; the words sit together
+		 * at the top of a taller picture. */
+		.posts__card:where(.posts--layout-standard .posts__list:has(.posts__card--pictured) *) {
+			grid-template-columns: var(--posts-date-track) minmax(0, var(--so-container-reading)) minmax(0, min(14rem, 18vw));
+			grid-template-rows: repeat(4, auto) 1fr;
+		}
+		/* A square is taller than a landscape for its width, so it takes less of the row. */
+		.posts__card:where(.posts--layout-standard.posts--shape-1-1 .posts__list:has(.posts__card--pictured) *) {
+			grid-template-columns: var(--posts-date-track) minmax(0, var(--so-container-reading)) minmax(0, min(11rem, 18vw));
+		}
+		.posts__list:where(.posts--layout-standard.posts--shape-1-1 *):where(:has(.posts__card--pictured)) {
+			max-width: calc(var(--posts-date-track) + 2 * var(--so-space-lg) + var(--so-container-reading) + 11rem);
 		}
 		:where(.posts--layout-standard, .posts--layout-text) .posts__body {
 			display: contents;
@@ -527,17 +571,18 @@
 			grid-area: 5 / 1;
 		}
 
-		/* Image left, Image right and Alternating: the picture beside the text, two parts to three. */
+		/* Image left, Image right and Alternating: the picture beside the text, two parts to three unless the owner
+		 * sets another width. */
 		.posts__card--side {
 			display: grid;
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			grid-template-columns: minmax(0, calc((100% - var(--posts-gutter)) * var(--posts-side-picture) / 100)) minmax(0, 1fr);
 			align-items: start;
 			gap: 0 var(--posts-gutter);
 		}
 		/* Image left and Image right keep their side of the screen whichever way the text runs; Alternating starts where reading starts. */
 		.posts__card--flip,
 		.posts__card--side:where(.posts--layout-image-right *:dir(ltr), .posts--layout-image-left *:dir(rtl)) {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+			grid-template-columns: minmax(0, 1fr) minmax(0, calc((100% - var(--posts-gutter)) * var(--posts-side-picture) / 100));
 		}
 		:where(.posts__card--flip, .posts--layout-image-right .posts__card--side:dir(ltr), .posts--layout-image-left .posts__card--side:dir(rtl)) .posts__media {
 			grid-area: 1 / 2;

@@ -367,7 +367,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -376,7 +377,8 @@
 			"label": "Quote",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "items"
 		},
@@ -393,7 +395,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -430,6 +433,15 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"portrait": {
+			"nodeId": "portrait",
+			"label": "Portrait",
+			"list": "items",
+			"styleControls": [
+				"width",
+				"aspectRatio"
 			]
 		}
 	},

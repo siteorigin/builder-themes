@@ -93,7 +93,8 @@
 				"radius",
 				"hidden",
 				"rowGap",
-				"maxWidth"
+				"maxWidth",
+				"minHeight"
 			]
 		},
 		"player": {

@@ -147,6 +147,15 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* As the page's title (Heading 1) it opens the page, at the size of one. */
+	.pricing__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.pricing__lead {
 		max-width: var(--so-container-reading);
@@ -163,6 +172,7 @@
 
 	/* The plans: one under another on a phone, parted by space; from tablet, columns parted by column rules. */
 	.pricing__plans {
+		--pricing-box-gap-scale: 100; /* The space between the plans in Boxes, as a percentage of its own. */
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);
@@ -302,8 +312,9 @@
 			row-gap: var(--so-space-2xl);
 		}
 		.pricing__intro {
-			display: grid;
-			justify-items: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
 			text-align: center;
 		}
 		.pricing__lead {
@@ -343,7 +354,7 @@
 			position: absolute;
 			inset-block: 0;
 			inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--pricing-lean));
-			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		}
 		.pricing__plan:where(.pricing__plans--2 > :nth-child(2n), .pricing__plans--4 > :nth-child(2n), .pricing__plans--many > :nth-child(2n))::after,
 		.pricing__plan:where(.pricing__plans--3 > :not(:nth-child(3n + 1)))::after {
@@ -396,7 +407,8 @@
 	}
 	.pricing__plans:where(.pricing--layout-boxes *) {
 		--pricing-pad: var(--so-space-lg);
-		gap: var(--so-space-lg);
+		--pricing-box-gap: calc(var(--so-space-lg) * var(--pricing-box-gap-scale) / 100);
+		gap: var(--pricing-box-gap);
 	}
 	.pricing__plan:where(.pricing--layout-boxes *) {
 		position: relative;
@@ -414,7 +426,7 @@
 	.pricing__badge:where(.pricing--layout-boxes *) {
 		position: absolute;
 		inset-block-start: 0;
-		inset-inline-start: calc(var(--pricing-pad) - var(--so-space-xs));
+		margin-inline-start: calc(-1 * var(--so-space-xs));
 		max-width: calc(100% - 2 * var(--pricing-pad) + 2 * var(--so-space-xs));
 		padding-inline: var(--so-space-xs);
 		background-color: inherit;
@@ -429,7 +441,7 @@
 			--pricing-pad: var(--so-space-md);
 		}
 		.pricing__plan:where(.pricing--layout-boxes .pricing__plans--4 > :nth-child(n + 3), .pricing--layout-boxes .pricing__plans--many > :nth-child(n + 3)) {
-			margin-block-start: var(--so-space-lg);
+			margin-block-start: var(--pricing-box-gap);
 		}
 	}
 	/* Four boxes stay two by two until there is room for four. */

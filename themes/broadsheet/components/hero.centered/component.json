@@ -239,9 +239,35 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap",
+				"rowGap",
 				"align"
-			]
+			],
+			"variables": {
+				"leadShare": {
+					"css": "--hero-banner-split",
+					"kind": "number",
+					"label": "Standfirst width",
+					"description": "How many of twelve parts of the width the standfirst takes beside the actions and note in Banner, from desktop up; they take the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide actions"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide standfirst"
+						}
+					]
+				}
+			}
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -324,8 +350,30 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"bannerLead": {
+			"nodeId": "bannerLead",
+			"label": "Banner standfirst"
+		},
+		"bannerAside": {
+			"nodeId": "bannerAside",
+			"label": "Banner actions and note"
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Standfirst and actions",
+			"part": "container",
+			"variable": "leadShare",
+			"between": [
+				"bannerLead",
+				"bannerAside"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -356,6 +404,9 @@
 				},
 				"start": {
 					"label": "Start-aligned"
+				},
+				"banner": {
+					"label": "Headline across the page"
 				}
 			}
 		}

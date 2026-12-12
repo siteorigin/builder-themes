@@ -234,7 +234,45 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"color"
+				"color",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"paddingInline"
+			],
+			"variables": {
+				"brandShare": {
+					"css": "--footer-brand-split",
+					"kind": "number",
+					"label": "Brand width",
+					"description": "How many of the footer’s four columns the name and tagline take beside the links, from desktop up; the links wrap in the rest. Only in Columns.",
+					"min": 1,
+					"max": 2,
+					"step": 1,
+					"default": 1,
+					"presets": [
+						{
+							"value": 1,
+							"label": "One column"
+						},
+						{
+							"value": 2,
+							"label": "Two columns"
+						}
+					]
+				}
+			}
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Name and tagline",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"brand": {
@@ -242,7 +280,25 @@
 			"label": "Site name",
 			"styleControls": [
 				"textStyle",
+				"fontSize",
 				"color"
+			]
+		},
+		"tagline": {
+			"nodeId": "tagline",
+			"label": "Tagline",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"color",
+				"maxWidth"
+			]
+		},
+		"columns": {
+			"nodeId": "columns",
+			"label": "Links",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"copyright": {
@@ -299,8 +355,28 @@
 				},
 				"minimal": {
 					"label": "One row"
+				},
+				"statement": {
+					"label": "Closing line"
+				},
+				"signoff": {
+					"label": "Sign-off"
 				}
 			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Brand and links",
+			"part": "container",
+			"variable": "brandShare",
+			"between": [
+				"lead",
+				"columns"
+			],
+			"of": 4,
+			"sizing": "tracks"
+		}
+	]
 }

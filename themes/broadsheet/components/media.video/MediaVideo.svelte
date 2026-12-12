@@ -175,6 +175,20 @@
 		--video-mark-hover: var(--so-color-accent);
 		--video-mark-hover-on: var(--so-color-inverse);
 	}
+	/* The frame's shape, 16:9 until the author sets another, taken up by the box that holds it open. `auto` keeps the
+	   ratio to the picture inside any hairline round the frame, and a wide shape in a narrow column stays as tall as the
+	   players' controls need. */
+	:where(.video__figure) :global(.so-video) {
+		aspect-ratio: auto 16 / 9;
+		min-height: 200px !important;
+	}
+	/* On the ink ground the hairline stands outside that height. */
+	:where(.video--tone-inverse .video__figure) :global(.so-video) {
+		min-height: 202px !important;
+	}
+	:where(.video__figure) :global(.so-video)::before {
+		aspect-ratio: inherit !important;
+	}
 	:where(.video__figure) :global(.so-video:where(:not(.so-video--poster))) {
 		background-color: color-mix(in srgb, currentColor 6%, transparent) !important;
 		color: inherit !important;

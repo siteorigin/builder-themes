@@ -388,5 +388,54 @@
 				}
 			}
 		}
+	},
+	"heading-least": {
+		"props": {},
+		"variants": {
+			"layout": "beside"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"heading-most": {
+		"props": {},
+		"variants": {
+			"layout": "beside"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"beside-sized": {
+		"props": {},
+		"variants": {
+			"layout": "beside"
+		},
+		"overrides": {
+			"heading": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			},
+			"list": {
+				"base": {
+					"maxWidth": "30rem"
+				}
+			}
+		}
 	}
 }

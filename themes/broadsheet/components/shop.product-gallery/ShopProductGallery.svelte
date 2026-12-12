@@ -75,12 +75,12 @@
 
 <div class={['product-gallery', `product-gallery--thumbnails-${variant_thumbnails}`, indexed && 'product-gallery--indexed', strip && 'product-gallery--strip-beside', so_o?.root, className]} id={so_id}>
 	{#if shop}
-		<div class="product-gallery__layout" bind:this={layout}>
+		<div class={['product-gallery__layout', so_o?.layout]} bind:this={layout}>
 			<ShopGallery {showThumbnails} beside={variant_thumbnails === 'beside'} imageClass={so_o?.image} thumbnailsClass={so_o?.thumbnails} thumbnailClass={so_o?.thumbnail} />
 			{#if shown}
 				<p class="product-gallery__caption" aria-hidden="true">
 					{#if indexed}<span class="product-gallery__number">{number}</span>{/if}
-					<span class="product-gallery__words">{shown.altText || product.title}</span>
+					<span class={['product-gallery__words', so_o?.caption]}>{shown.altText || product.title}</span>
 				</p>
 			{/if}
 		</div>

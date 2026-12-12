@@ -382,6 +382,32 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Heading over the table"
+				},
+				"margin": {
+					"label": "Notes in the margin"
+				}
+			}
+		},
+		"stress": {
+			"label": "Emphasis",
+			"prop": "variant_stress",
+			"default": "none",
+			"options": {
+				"none": {
+					"label": "None"
+				},
+				"last": {
+					"label": "Last column large, in the brand color"
+				}
+			}
 		}
 	}
 }

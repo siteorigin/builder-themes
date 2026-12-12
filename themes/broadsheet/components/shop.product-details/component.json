@@ -208,7 +208,8 @@
 			"label": "Thumbnail",
 			"styleControls": [
 				"border",
-				"radius"
+				"radius",
+				"minHeight"
 			]
 		},
 		"title": {
@@ -216,7 +217,8 @@
 			"label": "Title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"vendor": {
@@ -233,6 +235,13 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"order": {
+			"nodeId": "order",
+			"label": "Order row",
+			"styleControls": [
+				"columnGap"
 			]
 		},
 		"options": {
@@ -282,7 +291,8 @@
 			"label": "Description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},

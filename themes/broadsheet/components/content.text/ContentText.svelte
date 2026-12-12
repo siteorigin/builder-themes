@@ -3,7 +3,7 @@
 	 * Broadsheet's article: running text on the reading measure, container.reading taken whole (REVIEW.md D4). The
 	 * kicker and headline stand centred over the article's column; in the other layout they take a wide column of their
 	 * own beside it from desktop (REVIEW.md D37). Under a headline the first paragraph
-	 * opens with a drop cap; text without one continues an article and opens plainly. A quote block in the text
+	 * opens with a drop cap; text without one continues an article and opens plainly, unless its first letter is set. A quote block in the text
 	 * is an extract that stays in the article's column: the body's type, stepped in space.lg from its start edge, with a
 	 * body line of room above and below; nothing moves into the margin (D15).
 	 */
@@ -17,6 +17,7 @@
 		body = [],
 		variant_tone = 'default',
 		variant_layout = 'stacked',
+		variant_initial = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -27,18 +28,20 @@
 </script>
 
 <section
-	class={['text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`, (has(eyebrow) || has(heading)) && 'text--opening', so_o?.root, className]}
+	class={['text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`, `text--initial-${variant_initial}`, (has(eyebrow) || has(heading)) && 'text--opening', (variant_initial === 'large' || (variant_initial === 'default' && (has(eyebrow) || has(heading)))) && 'text--initial', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(eyebrow) || has(heading)}
-		<div class="text__head">
-			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['text__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['text__heading', so_o?.heading]}>{heading}</svelte:element>
-			{/if}
-		</div>
-	{/if}
-	{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['text__body', so_o?.body]} />{/if}
+	<div class={['text__inner', so_o?.container]}>
+		{#if has(eyebrow) || has(heading)}
+			<div class="text__head">
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['text__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['text__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+			</div>
+		{/if}
+		{#if has(body)}<div class="text__column"><SoRichText data-so-text={so_text?.('body')} value={body} class={['text__body', so_o?.body]} /></div>{/if}
+	</div>
 </section>
 
 <style>
@@ -60,6 +63,12 @@
 	.text:where(.text--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	/* The heading and the text. The heading's width is how many of twelve parts it takes beside the text, from desktop
+	   up: at its default the text has the article's measure whole, and each step gives a twelfth to one or the other. */
+	.text__inner {
+		--text-split: 4;
 	}
 
 	/* The opening to the text is the item tier, space.2xl, at every width. */
@@ -96,6 +105,15 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* As the page's title (Heading 1) it opens the page, at the size of one. */
+	.text__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 
 	/* The running text: the reading face at text size, on the measure. */
 	:where(.text) :global(.text__body) {
@@ -113,10 +131,10 @@
 	 * worked from the body's line height (three lines of 1.6 and a cap height), not a type step.
 	 */
 	/* The opening paragraph holds its letter, so a short one never pushes the next paragraph's first line in. */
-	:where(.text--opening) :global(.text__body > p:where(:first-child)) {
+	:where(.text--initial) :global(.text__body > p:where(:first-child)) {
 		display: flow-root;
 	}
-	:where(.text--opening) :global(.text__body > p:where(:first-child)::first-letter) {
+	:where(.text--initial) :global(.text__body > p:where(:first-child)::first-letter) {
 		float: inline-start;
 		margin-block-start: 0.04em;
 		margin-inline-end: 0.08em;
@@ -128,7 +146,7 @@
 		text-transform: var(--so-text-display-transform, none);
 	}
 	@supports (initial-letter: 3) {
-		:where(.text--opening) :global(.text__body > p:where(:first-child)::first-letter) {
+		:where(.text--initial) :global(.text__body > p:where(:first-child)::first-letter) {
 			float: none;
 			margin-block-start: 0;
 			margin-inline-end: var(--so-space-2xs);
@@ -139,22 +157,26 @@
 	}
 	/* On a phone's narrow column the letter sinks two lines, so it never takes a third of the measure. */
 	@media (max-width: 599.98px) {
-		:where(.text--opening) :global(.text__body > p:where(:first-child)::first-letter) {
+		:where(.text--initial) :global(.text__body > p:where(:first-child)::first-letter) {
 			font-size: 3.3em;
 		}
 		@supports (initial-letter: 2) {
-			:where(.text--opening) :global(.text__body > p:where(:first-child)::first-letter) {
+			:where(.text--initial) :global(.text__body > p:where(:first-child)::first-letter) {
 				font-size: inherit;
 				initial-letter: 2;
 			}
 		}
 	}
 	/* Japanese, Chinese and Korean have no first letter to drop. */
-	:where(.text--opening) :global(.text__body:where(:lang(ja), :lang(zh), :lang(ko)) > p:where(:first-child)::first-letter) {
+	:where(.text--initial) :global(.text__body:where(:lang(ja), :lang(zh), :lang(ko)) > p:where(:first-child)::first-letter) {
 		float: none;
 		margin: 0;
 		font: inherit;
 		initial-letter: normal;
+	}
+
+	:where(.text--initial-large) :global(.text__body > p:where(:first-child)::first-letter) {
+		color: var(--so-color-brand);
 	}
 
 	/* An extract: in the column, the body's own type, stepped in space.lg from the start edge with no rule or italic of
@@ -173,6 +195,13 @@
 			margin-inline: auto;
 			text-align: center;
 		}
+		.text__heading {
+			margin-inline: auto;
+		}
+		/* A byline alone belongs to the text under it, so it takes the text's start edge. */
+		.text__head:where(:not(:has(> .text__heading))) {
+			text-align: start;
+		}
 		:where(.text) :global(.text__body) {
 			margin-inline: auto;
 		}
@@ -180,16 +209,34 @@
 	/* Heading beside text, from desktop: the opening takes all the room beside the article's column, at least 20rem,
 	 * on its own start edge, so a headline keeps its lines. Text with no opening stays on the axis. */
 	@media (min-width: 1024px) {
-		.text:where(.text--layout-default.text--opening) {
+		.text__inner:where(.text--layout-default.text--opening > *) {
 			display: grid;
-			grid-template-columns: minmax(20rem, 1fr) minmax(0, var(--text-measure));
+			grid-template-columns: minmax(20rem, 1fr) minmax(0, calc(var(--text-measure) + (4 - var(--text-split)) * 100% / 12));
 			column-gap: var(--so-space-2xl);
 			align-items: start;
+		}
+		/* The column rule between the headline and its text, a seventh of the gutter nearer the headline (REVIEW.md D44). */
+		.text__column:where(.text--layout-default.text--opening *) {
+			position: relative;
+		}
+		/* Beside its heading the text fills the column the heading's width leaves it. */
+		:where(.text--layout-default.text--opening) :global(.text__body) {
+			max-width: none;
+		}
+		.text__column:where(.text--layout-default.text--opening *)::before {
+			content: '';
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: calc(var(--so-space-2xl) / -2 - var(--so-space-2xl) / 7);
+			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		}
 		:where(.text--layout-default) .text__head {
 			max-width: none;
 			margin: 0;
 			text-align: start;
+		}
+		:where(.text--layout-default) .text__heading {
+			margin-inline: 0;
 		}
 	}
 </style>

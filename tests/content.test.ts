@@ -283,24 +283,36 @@ describe("Broadsheet's content", () => {
     institute: { routes: ['/', '/people/', '/data/', '/contact/', '/search/'], collection: 'reports', route: '/reports/', entries: 4, menu: ['Reports', 'People', 'Contact'] }
   } as const;
 
-  it('starts new projects from the Review kit and new blogs on the article layout, with no motion, and sample pictures only for its shop and its current issue', () => {
+  it('starts new projects from the Review kit and new blogs on the article layout, with no motion, and sample pictures only for its shop, its current issue and the Newsletter’s sun prints', () => {
     expect(BROADSHEET_PACK.defaults).toEqual({ siteKit: 'review', entryLayout: 'article', motion: { entrance: 'none', speed: 'standard' } });
     expect(pack(THEME).switchFamily).toBe('broadsheet');
     expect(BROADSHEET_PACK.siteKits!.map((k) => k.id)).toEqual(['review', 'newsletter', 'institute']);
     // The only pictures it ships are the sample shop's drawn products (REVIEW.md D59), the current issue's cover on
-    // the Review kit's Home (D60), and nothing else names them but the components' review cases
+    // the Review kit's Home (D60) with its bridge drawn out across the opening, and the Newsletter's sun prints, and nothing else names them but the components' review cases
     const review = BROADSHEET_PACK.siteKits!.find((k) => k.id === 'review')!;
     const shop = (review.shopSamples!.products ?? []).flatMap((p) => (p.images ?? []).map((i) => ('assetId' in i ? i.assetId : '')));
     const home = JSON.stringify(review.pages.find((p) => p.key === 'home')).match(/@media:[\w-]+/g) ?? [];
-    expect(home).toEqual(['@media:issue-14-cover']);
+    expect(home).toEqual(['@media:crossings-bridge', '@media:issue-14-cover']);
+    // Its Letters page wears that cover as a stamp, and Subscribe stands it on a shelf with the two before it.
+    const covers = (key: string) => JSON.stringify(review.pages.find((p) => p.key === key)).match(/@media:[\w-]+/g) ?? [];
+    expect(covers('letters')).toEqual(['@media:issue-14-cover']);
+    expect(covers('subscribe')).toEqual(['@media:issue-12-cover', '@media:issue-13-cover', '@media:issue-14-cover']);
+    // The Newsletter's five sun prints: the letterhead on its Home, the sea holly on About, and the letters the others were made for.
+    const newsletter = BROADSHEET_PACK.siteKits!.find((k) => k.id === 'newsletter')!;
+    const prints = (value: unknown) => JSON.stringify(value).match(/@media:[\w-]+/g) ?? [];
+    expect(newsletter.pages.map((p) => [p.key, prints(p)]).filter(([, used]) => used.length)).toEqual([['home', ['@media:print-fennel']], ['about', ['@media:print-sea-holly']]]);
+    expect(newsletter.collections!.flatMap((c) => c.entries ?? []).map((e) => prints(e))).toEqual([['@media:print-tools'], ['@media:print-leaves'], [], ['@media:print-garlic'], []]);
+    const { pages: _pages, collections: _collections, ...newsletterRest } = newsletter;
     // and the review cases that show a picture component filled in (the gallery's covers, REVIEW.md D62).
     const fixtures = readdirSync('themes/broadsheet/components').flatMap((id) => (existsSync(`themes/broadsheet/components/${id}/fixtures.json`) ? readFileSync(`themes/broadsheet/components/${id}/fixtures.json`, 'utf8').match(/@media:[\w-]+/g) ?? [] : []));
-    expect((BROADSHEET_PACK.media ?? []).map((m) => `@media:${m.id}`).sort()).toEqual([...new Set([...shop, ...home, ...fixtures])].sort());
-    const { shopSamples: _shop, pages, ...rest } = review;
-    const elsewhere = JSON.stringify([rest, pages.filter((p) => p.key !== 'home'), BROADSHEET_PACK.siteKits!.filter((k) => k.id !== 'review'), BROADSHEET_PACK.pageLayouts, BROADSHEET_PACK.patterns, BROADSHEET_PACK.collectionLayouts]);
+    expect((BROADSHEET_PACK.media ?? []).map((m) => `@media:${m.id}`).sort()).toEqual([...new Set([...shop, ...home, ...prints(newsletter), ...fixtures])].sort());
+    // Every essay ends on the cover of the issue it ran in.
+    const { shopSamples: _shop, pages, collections: essays, ...rest } = review;
+    expect(essays!.flatMap((c) => c.entries ?? []).map((e) => prints(e))).toEqual(Array(6).fill(['@media:issue-14-cover']));
+    const elsewhere = JSON.stringify([rest, pages.filter((p) => !['home', 'letters', 'subscribe'].includes(p.key)), newsletterRest, BROADSHEET_PACK.siteKits!.filter((k) => k.id !== 'review' && k.id !== 'newsletter'), BROADSHEET_PACK.pageLayouts, BROADSHEET_PACK.patterns, BROADSHEET_PACK.collectionLayouts]);
     expect(elsewhere).not.toContain('@media:');
     expect(startersFor(THEME)[0]).toMatchObject({ id: 'review', kit: true });
-    expect(BROADSHEET_PACK.collectionLayouts!.map((l) => [l.id, l.target])).toEqual([['article', 'entry'], ['essay', 'entry'], ['index', 'archive']]);
+    expect(BROADSHEET_PACK.collectionLayouts!.map((l) => [l.id, l.target])).toEqual([['article', 'entry'], ['essay', 'entry'], ['print-letter', 'entry'], ['report', 'entry'], ['index', 'archive'], ['prints', 'archive'], ['contents', 'archive'], ['findings', 'archive']]);
   });
 
   it('has the page layouts the Builder asks for by name, and one of every kind', () => {
@@ -344,12 +356,13 @@ describe("Broadsheet's content", () => {
     expect(leftovers(s)).toEqual([]);
   });
 
-  it('puts the Review’s essays on the essay layout, its pull quote from each essay’s own field, and leads Home with the issue’s lead essay', () => {
+  it('puts the Review’s essays on the essay layout, its pull quote, note and cover from each essay’s own fields, and leads Home with the issue’s lead essay', () => {
     const s = createStarterState('review', 'Harbor Review', false, THEME);
     const essays = s.collections.essays;
     const used = Object.values(essays.settings.template!.nodes).map((n) => (n as { definitionId?: string }).definitionId).filter(Boolean);
-    expect(used).toEqual(expect.arrayContaining(['broadsheet.content.pullquote', 'broadsheet.content.text']));
-    expect(Object.keys(essays.settings.fields ?? {})).toContain('pullQuote');
+    expect(used).toContain('broadsheet.content.text');
+    expect(Object.keys(essays.settings.fields ?? {})).toEqual(['pullQuote', 'note', 'cover', 'startPage']);
+    expect(JSON.stringify(essays.settings.template)).toContain('field.pullQuote');
     expect(Object.values(essays.entries).filter((e) => e.values?.pullQuote).length).toBeGreaterThan(0);
     const home = pageAt(s, '/');
     const placed = instances(s, home.id);
@@ -385,7 +398,7 @@ describe("Broadsheet's content", () => {
   it('sends the Institute’s action to the email sign-up on Home', () => {
     const s = createStarterState('institute', 'Harbor Review', false, THEME);
     const home = pageAt(s, '/');
-    expect(header(s).props).toMatchObject({ ctaLabel: 'Get reports by email', ctaLink: { type: 'page', target: home.id, anchor: 'signup' } });
+    expect(header(s).props).toMatchObject({ ctaLabel: 'Get\u00a0reports', ctaLink: { type: 'page', target: home.id, anchor: 'signup' } });
     expect(Object.values(home.nodes).some((n) => (n as { anchor?: string }).anchor === 'signup')).toBe(true);
   });
 
@@ -626,7 +639,9 @@ describe("Broadsheet's article", () => {
     expect(manifest.variantAxes.layout.default).toBe('stacked');
     const source = readFileSync(`${folder}/ContentText.svelte`, 'utf8');
     expect(source).toContain("variant_layout = 'stacked'");
-    expect(source).toContain('grid-template-columns: minmax(20rem, 1fr) minmax(0, var(--text-measure));');
+    // At its default the heading's width leaves the text its whole measure.
+    expect(source).toContain('--text-split: 4;');
+    expect(source).toContain('grid-template-columns: minmax(20rem, 1fr) minmax(0, calc(var(--text-measure) + (4 - var(--text-split)) * 100% / 12));');
     expect(manifest.properties.body.default.map((block: { type: string }) => block.type)).not.toContain('blockquote');
   });
   it.each(['kits/review.ts', 'kits/institute.ts', 'kits/newsletter.ts', 'patterns/index.ts', 'layouts/index.ts'])('indents no aside as a quote in %s (REVIEW.md D37)', (file) => {
@@ -697,7 +712,8 @@ describe("Broadsheet's staff box", () => {
     expect(source).not.toContain('padding-inline-end');
   });
   it('shows a portrait at 160 px on a wide screen and 96 below (REVIEW.md D43)', () => {
-    expect(source.match(/grid-template-columns: \d+rem/g)).toEqual(['grid-template-columns: 6rem', 'grid-template-columns: 10rem']);
+    expect(source).toContain('--team-portrait-scale: 100;');
+    expect(source.match(/grid-template-columns: calc\(\d+rem \* var\(--team-portrait-scale\) \/ 100\)/g)).toEqual(['6rem', '10rem'].map((width) => `grid-template-columns: calc(${width} * var(--team-portrait-scale) / 100)`));
   });
 });
 
@@ -726,7 +742,7 @@ describe("Broadsheet's plans", () => {
       expect(tracks).toMatch(/^(minmax\(0, (1fr|var\(--so-container-reading\))\)|repeat\([234], minmax\(0, 1fr\)\))$/);
     }
     expect(source).toMatch(new RegExp(`\\.${block}__body \\{\\s*grid-row: 2 / span 2;\\s*grid-template-rows: subgrid;`));
-    expect(source).toMatch(new RegExp(`\\.${block}__intro \\{\\s*display: grid;\\s*justify-items: center;\\s*text-align: center;`));
+    expect(source).toMatch(new RegExp(`\\.${block}__intro \\{\\s*display: flex;\\s*flex-direction: column;\\s*align-items: center;\\s*text-align: center;`));
   });
   it.each([['pricing.plans', 'PricingPlans'], ['pricing.toggle', 'PricingToggle']])('can stand in thin frames with no tint or shadow in %s (REVIEW.md D47)', (id, name) => {
     const { layout } = JSON.parse(readFileSync(`themes/broadsheet/components/${id}/component.json`, 'utf8')).variantAxes;
@@ -751,7 +767,7 @@ describe("Broadsheet's comparison", () => {
     expect(tablet).toMatch(/\.compare__feature,\s*\.compare__cell \{\s*border-block-end: var\(--compare-rule\);/);
   });
   it('centres its opening from tablet (REVIEW.md D48)', () => {
-    expect(rule(tablet, '.compare__intro')).toMatch(/justify-items: center;\s*text-align: center;/);
+    expect(rule(tablet, '.compare__intro')).toMatch(/align-items: center;\s*text-align: center;/);
   });
   it('sets its small print under the last line, beside the buttons (REVIEW.md D48)', () => {
     expect(source.slice(source.indexOf('<tr class="compare__actions"')).split('</td>')[0]).toContain('class="compare__note"');
@@ -862,7 +878,8 @@ describe("Broadsheet's front page", () => {
 describe("Broadsheet's lead story", () => {
   it('fits a story set in type to its words, so its column rule stands between the words and the note (REVIEW.md D44, D61)', () => {
     const style = readFileSync('themes/broadsheet/components/blog.featured/BlogFeatured.svelte', 'utf8').split('<style>')[1];
-    expect(style).toMatch(/\.featured__inner:where\(\.featured--type \*\) \{\s*grid-template-columns: fit-content\(calc\(var\(--so-container-reading\) \* 1\.2\)\) minmax\(16rem, 1fr\);/);
+    expect(style).toContain('--featured-story-measure: 100;');
+    expect(style).toMatch(/\.featured__inner:where\(\.featured--type \*\) \{\s*grid-template-columns: fit-content\(calc\(var\(--so-container-reading\) \* 1\.2 \* var\(--featured-story-measure\) \/ 100\)\) minmax\(16rem, 1fr\);/);
     expect(style).toMatch(/\.featured__inner:where\(\.featured--type \*\) \{\s*grid-template-columns: fit-content\(/);
   });
 });

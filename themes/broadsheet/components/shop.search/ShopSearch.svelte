@@ -167,7 +167,7 @@
 			</div>
 		{/if}
 		<div class="shop-search__panel" bind:this={panel}>
-			<form class="shop-search__form" role="search" onsubmit={submit}>
+			<form class={['shop-search__form', so_o?.form]} role="search" onsubmit={submit}>
 				<label class="shop-search__label" for="{uid}-q">{has(label) ? label : text().searchLabel}</label>
 				<div class="shop-search__row">
 					<input
@@ -181,7 +181,7 @@
 						aria-controls="{uid}-found"
 						aria-describedby={hinted ? `${uid}-hint` : undefined}
 					/>
-					<button type="submit" class="so-btn so-btn--primary shop-search__submit">{text().searchButton}</button>
+					<button type="submit" class={['so-btn', 'so-btn--primary', 'shop-search__submit', so_o?.submit]}>{text().searchButton}</button>
 				</div>
 				{#if hinted}<p class="shop-search__hint" id="{uid}-hint">{text().searchEmpty}</p>{/if}
 				<!-- A search asked for with too few characters is announced; typing one is only shown. -->
@@ -276,7 +276,6 @@
 	.shop-search__panel {
 		container: shop-search-panel / inline-size;
 		min-width: 0;
-		max-inline-size: var(--so-container-reading);
 	}
 	/* The field and its button share one edge: the button closes the line at its end. */
 	.shop-search__row {
@@ -376,6 +375,7 @@
 		flex-direction: column;
 		align-items: start;
 		gap: var(--so-space-xs);
+		max-inline-size: var(--so-container-reading);
 	}
 	/* How many were found: a small line in the quieter ink, a small step under the box. */
 	.shop-search__count {

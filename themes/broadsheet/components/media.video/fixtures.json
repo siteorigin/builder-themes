@@ -119,5 +119,39 @@
 				}
 			}
 		}
+	},
+	"square": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=M7lc1UVf-VE"
+			}
+		},
+		"overrides": {
+			"player": {
+				"base": {
+					"aspectRatio": "1 / 1"
+				}
+			}
+		}
+	},
+	"cinema-shape": {
+		"props": {
+			"heading": "How the winter issue was printed",
+			"lead": "Twelve hours at the press in two minutes, from the first plate to the last sewn copy.",
+			"title": "The winter issue on press, two minutes",
+			"url": {
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+			}
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"player": {
+				"base": {
+					"aspectRatio": "21 / 9"
+				}
+			}
+		}
 	}
 }

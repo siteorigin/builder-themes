@@ -30,7 +30,7 @@
 	<!-- A figure with a label is a term and its description; without one, the figure stands alone. The value and unit
 	     are written out in each (not a snippet), so the assistant finds their text from a selected part. -->
 	{#if has(label)}
-		<dl class="stat__figure">
+		<dl class={['stat__figure', so_o?.figure]}>
 			<dt data-so-text={so_text?.('label')} class={['stat__label', so_o?.label]}>{label}</dt>
 			<dd class="stat__reading">
 				<span data-so-text={so_text?.('value')} class={['stat__value', so_o?.value]}>{#if range}<bdo dir="ltr">{value}</bdo>{:else}{value}{/if}</span>

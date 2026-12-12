@@ -166,5 +166,67 @@
 				}
 			]
 		}
+	},
+	"heading-least": {
+		"props": {},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"heading-most": {
+		"props": {},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"sized": {
+		"props": {},
+		"overrides": {
+			"heading": {
+				"base": {
+					"maxWidth": "12rem"
+				}
+			},
+			"body": {
+				"base": {
+					"maxWidth": "24rem"
+				}
+			}
+		},
+		"variants": {
+			"layout": "default"
+		}
+	},
+	"stacked-sized": {
+		"props": {},
+		"overrides": {
+			"heading": {
+				"base": {
+					"maxWidth": "12rem"
+				}
+			},
+			"body": {
+				"base": {
+					"maxWidth": "24rem"
+				}
+			}
+		},
+		"variants": {
+			"layout": "stacked"
+		}
 	}
 }

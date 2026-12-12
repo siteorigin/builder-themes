@@ -8,9 +8,16 @@
 	 *
 	 * Layouts: "Four across" (the default) and "Three across" set that many columns from desktop and two from tablet, or
 	 * as many as there are figures when there are fewer; "Heading beside figures" holds the introduction in a start rail
-	 * beside a ledger, one row a figure: the figure and its unit in a start track, its sentence in the wide column.
+	 * beside a ledger, one row a figure: the figure and its unit in a start track, its sentence in the wide column; "Index
+	 * of figures" runs the heading along the start edge over one ruled row a figure, each printed large with its sentence
+	 * beside it and the first in the brand color, so a page is read by its numbers.
+	 *
+	 * A figure can lead somewhere (the table it comes from, the report that found it): its sentence is then the link, with
+	 * a small arrow, and the pointer can take it from anywhere in the entry.
 	 */
 	import { has } from '../runtime/util.js';
+	import SoIcon from '../runtime/Icon.svelte';
+	import SoLink from '../runtime/Link.svelte';
 
 	let {
 		eyebrow = '',
@@ -23,6 +30,7 @@
 		variant_layout = 'default',
 		so_text,
 		so_oi,
+		so_editing = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -31,8 +39,8 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
-	/** How many figures stand side by side from desktop: none in the ledger. */
-	const across = $derived(variant_layout === 'split' ? 0 : Math.min(items?.length ?? 0, variant_layout === 'three-columns' ? 3 : 4));
+	/** How many figures stand side by side from desktop: none in the ledger and the index. */
+	const across = $derived(variant_layout === 'split' || variant_layout === 'index' ? 0 : Math.min(items?.length ?? 0, variant_layout === 'three-columns' ? 3 : 4));
 	/** A figure too long for a narrow column at the large size: the whole section takes the smaller one. */
 	const long = $derived(Boolean(items?.some((item) => String(item.value ?? '').length > 6)));
 	/** A unit with no letter in it, such as %, belongs to its figure. */
@@ -41,6 +49,8 @@
 	const units = $derived(Boolean(items?.some((item) => has(item.unit) && !isSign(item.unit))));
 </script>
 
+<!-- With no figure and no note the visitor sees no section, not a heading over nothing, unless its heading is the page's title. -->
+{#if has(items) || has(note) || so_editing || headingLevel === 'h1'}
 <section
 	class={['stats', 'so-section', `stats--tone-${variant_tone}`, `stats--layout-${variant_layout}`, across > 0 && `stats--across stats--across-${across}`, units && 'stats--units', long && 'stats--long', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -60,8 +70,14 @@
 				{#if has(items)}
 					<dl class={['stats__grid', so_o?.grid]}>
 						{#each items as item (item.id)}
-							<div class="stats__figure">
-								<dt data-so-text={so_text?.('items.label', item.id)} class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
+							<div class={['stats__figure', so_o?.figure, so_oi?.[item.id]?.figure]}>
+								<dt class={['stats__label', so_o?.label, so_oi?.[item.id]?.label]}>
+									{#if has(item.link)}
+										<SoLink link={item.link} appearance="plain" class="stats__link"><span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span><span class="stats__tail" aria-hidden="true">&#8288;<SoIcon name="arrow-right" class="stats__arrow" /></span></SoLink>
+									{:else}
+										<span data-so-text={so_text?.('items.label', item.id)}>{item.label}</span>
+									{/if}
+								</dt>
 								<dd class="stats__amount">
 									<span data-so-text={so_text?.('items.value', item.id)} class={['stats__value', so_o?.value, so_oi?.[item.id]?.value]}>{item.value}</span>
 									{#if has(item.unit)}<span data-so-text={so_text?.('items.unit', item.id)} class={isSign(item.unit) ? 'stats__sign' : 'stats__unit'}>{item.unit}</span>{/if}
@@ -71,11 +87,12 @@
 						{/each}
 					</dl>
 				{/if}
-				{#if has(note)}<p data-so-text={so_text?.('note')} class="stats__note">{note}</p>{/if}
+				{#if has(note)}<p data-so-text={so_text?.('note')} class={['stats__note', so_o?.note]}>{note}</p>{/if}
 			</div>
 		{/if}
 	</div>
 </section>
+{/if}
 
 <style>
 	/* A taller section than its content (the Section part's minimum height) holds the content on its middle. */
@@ -149,6 +166,7 @@
 
 	/* One entry under another on a phone, parted by space. */
 	.stats__grid {
+		--stats-index-share: 5; /* How many of twelve parts of the row a figure takes beside its sentence in the index. */
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);
@@ -249,6 +267,84 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
 	}
 
+	/* A figure that leads somewhere: its sentence is the link, and its box reaches over the whole entry. */
+	.stats__figure:where(:has(:global(.stats__link))) {
+		position: relative;
+	}
+	:where(.stats__label) :global(.stats__link)::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	/* The arrow holds to the sentence's last word. */
+	.stats__tail {
+		white-space: nowrap;
+	}
+	:where(.stats__label) :global(.stats__arrow) {
+		display: inline-block;
+		inline-size: 0.8em;
+		block-size: 0.8em;
+		margin-inline-start: var(--so-space-xs);
+		vertical-align: -0.05em;
+	}
+	:where(.stats__label) :global(.stats__arrow:where(:dir(rtl))) {
+		scale: -1 1;
+	}
+
+	/* The index: one ruled row a figure, printed at the display size, its sentence a standfirst's size beside it. The
+	 * first is the page's lead, in the brand color. */
+	.stats__heading:where(.stats--layout-index *) {
+		max-width: none;
+	}
+	.stats__grid:where(.stats--layout-index *) {
+		row-gap: 0;
+	}
+	.stats__figure:where(.stats--layout-index *) {
+		padding-block: var(--so-space-lg);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+	}
+	.stats__figure:where(.stats--layout-index *):where(:first-child) {
+		border-block-start-color: currentColor;
+	}
+	.stats__figure:where(.stats--layout-index *):where(:last-child) {
+		border-block-end: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+	}
+	.stats__value:where(.stats--layout-index *),
+	.stats__sign:where(.stats--layout-index *) {
+		font-size: var(--so-text-display-size);
+		line-height: 1;
+	}
+	.stats__amount:where(.stats--layout-index .stats__figure:first-child *) {
+		color: var(--so-color-brand);
+	}
+	.stats__amount:where(.stats--layout-index.stats--tone-inverse .stats__figure:first-child *) {
+		color: var(--so-color-accent);
+	}
+	.stats__label:where(.stats--layout-index *) {
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+	}
+	@media (min-width: 768px) {
+		.stats__figure:where(.stats--layout-index *) {
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--stats-index-share) / 12)) minmax(0, 1fr);
+			grid-template-rows: auto 1fr;
+			gap: 0 var(--so-grid-gutter);
+		}
+		/* The figure stands beside both its lines, so its height never opens a gap between them. */
+		.stats__amount:where(.stats--layout-index *) {
+			grid-row: 1 / span 2;
+		}
+		.stats__label:where(.stats--layout-index *) {
+			grid-column: 2;
+			grid-row: 1;
+		}
+		.stats__context:where(.stats--layout-index *) {
+			grid-column: 2;
+			grid-row: 2;
+			margin-block-start: var(--so-space-xs);
+		}
+	}
+
 	/* From tablet the figures stand side by side under the centred opening, a column rule between them, a little nearer the text before
 	 * it (REVIEW.md D44). */
 	@media (min-width: 768px) {
@@ -256,8 +352,9 @@
 			row-gap: var(--so-space-2xl);
 		}
 		.stats__intro:where(.stats--across *) {
-			display: grid;
-			justify-items: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
 			text-align: center;
 		}
 		.stats__grid:where(.stats--across *) {
@@ -295,7 +392,7 @@
 			position: absolute;
 			inset-block: 0;
 			inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--so-grid-gutter) / 7);
-			border-inline-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		}
 		.stats__figure:where(.stats--across *:nth-child(2n))::after {
 			content: '';

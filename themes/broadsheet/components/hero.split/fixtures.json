@@ -147,5 +147,103 @@
 				}
 			}
 		}
+	},
+	"printed": {
+		"props": {
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"image": {
+				"assetId": "@media:issue-14-cover",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			},
+			"printed": true
+		},
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"printed-split-least": {
+		"props": {
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"image": {
+				"assetId": "@media:issue-14-cover",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			},
+			"printed": true
+		},
+		"variants": {
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 4
+				}
+			}
+		}
+	},
+	"printed-split-most-media-start": {
+		"props": {
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"image": {
+				"assetId": "@media:issue-14-cover",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			},
+			"printed": true
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "media-start"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:copyShare": 8
+				}
+			}
+		}
+	},
+	"resized-figure": {
+		"props": {
+			"primaryLabel": "Read the essay",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/essay"
+			},
+			"image": {
+				"assetId": "@media:issue-14-cover",
+				"alt": "The cover of Issue 14, Crossings: a white bridge drawn on red"
+			}
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"marginBlockStart": {
+						"token": "space.3xl"
+					}
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "20rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "18rem"
+				}
+			}
+		}
 	}
 }

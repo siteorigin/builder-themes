@@ -293,7 +293,45 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--faq-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve parts of the width the heading takes beside the questions, from desktop up; the questions take the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Widest questions"
+						},
+						{
+							"value": 4,
+							"label": "Wide questions"
+						},
+						{
+							"value": 5,
+							"label": "Questions a little wider"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction"
+		},
+		"questionsColumn": {
+			"nodeId": "questionsColumn",
+			"label": "Questions column"
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -384,6 +422,33 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Heading over the questions"
+				},
+				"beside": {
+					"label": "Heading beside the questions"
+				}
+			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and questions",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"questionsColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	]
 }

@@ -434,14 +434,14 @@
 
 <header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', sticky && revealed && 'so-header--revealed', sticky && pinned && 'so-header--pinned', cramped && 'so-header--cramped', live && 'so-header--live', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
-		<p class="so-header__notice">
+		<p class={['so-header__notice', so_o?.notice]}>
 			<span data-so-text={so_text?.('notice')}>{noticeText}</span>
 			{#if noticeLinked}
 				<SoLink data-so-text={so_text?.('noticeLabel')} link={noticeLink} data-siteorigin-event={noticeLink.event} onclick={chose} class="so-header__notice-link">{noticeLabel}</SoLink>
 			{/if}
 		</p>
 	{/if}
-	<div class="so-header__inner">
+	<div class={['so-header__inner', so_o?.container]}>
 		<!-- The nameplate's start side: search as a magnifier, named "Search" for screen readers, and one utility link. -->
 		{#if searchRoute || startShown}
 			<div class="so-header__start">
@@ -458,13 +458,13 @@
 		{/if}
 		<!-- Without a visible name or a logo's own words, the link is still named for screen readers. -->
 		<a
-			class={['so-header__brand', `so-header__brand--${logoSize}`]}
+			class={['so-header__brand', `so-header__brand--${logoSize}`, so_o?.nameplate]}
 			href={resolve(home())}
 			aria-label={nameShown || logoAlt ? undefined : name || text().home}
 			lang={nameShown || logoAlt || name ? undefined : textLang('home')}
 		>
-			<span class="so-header__plate">
-				{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class="so-header__logo" />{/if}
+			<span class={['so-header__plate', so_o?.logo && 'so-header__plate--set']}>
+				{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class={['so-header__logo', so_o?.logo]} />{/if}
 				{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>
 				{:else if !logo?.src}<span class={['so-header__name', so_o?.brand]} aria-hidden="true">{text().home}</span>{/if}
 			</span>
@@ -496,7 +496,7 @@
 			<nav id="so-site-nav" class="so-header__nav" aria-labelledby={navNameId} bind:this={nav}>
 				<span id={navNameId} hidden lang={textLang('mainNav')}>{text().mainNav}</span>
 				{#if groups.length}
-					<ul class="so-header__list">
+					<ul class={['so-header__list', so_o?.navigation]}>
 						{#each groups as { item, children } (item.id)}
 							{#if children.length}
 								<!-- A link with others under it keeps going to its own page; the button beside it shows and hides them. -->
@@ -663,8 +663,11 @@
 			align-items: center;
 			gap: var(--so-space-xs);
 			padding-block: var(--so-space-xs);
+			/* With less padding than this the strip still holds the link's whole target. */
+			min-height: 44px;
 		}
 		:where(.so-header__notice) :global(.so-header__notice-link) {
+			position: relative;
 			display: inline-flex;
 			align-items: center;
 			min-height: 44px;
@@ -693,11 +696,13 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
-	/* The one hairline, under the whole masthead, inside the page's measure. */
+	/* The one hairline, under the whole masthead, inside the page's measure. It hangs just below the masthead's edge, over
+	 * the page: a line on paper, and lost in the ink of a page that opens on the dark ground, which draws its own edge. */
 	.so-header__inner::after {
 		content: '';
 		grid-column: 1 / -1;
-		border-block-end: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		border-block-end: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 22%, transparent));
+		margin-block-end: -1px;
 	}
 
 	/* The nameplate: the site's name in the headline face, as large as a page title on a wide screen. */
@@ -748,6 +753,11 @@
 	:where(.so-header__brand--large) :global(.so-header__logo) {
 		height: 56px;
 		width: auto;
+	}
+
+	/* A logo set to a height of its own keeps its shape where the row is too narrow for it. */
+	:where(.so-header__plate--set) :global(.so-header__logo) {
+		object-fit: contain;
 	}
 
 	/* The nameplate's two sides, each centred on the nameplate's height: search and a utility link at the start, a
@@ -876,7 +886,9 @@
 	:where(.so-header__nav) :global(.so-header__link:where([aria-current='page'], .so-header__item--current > *)) {
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
+	/* A utility link has no rule, so its weight marks it too, for a look whose brand colour is its ink. */
 	:where(.so-header__start, .so-header__end, .so-header__more) :global(.so-header__quiet:where([aria-current='page'])) {
+		font-weight: 600;
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
 	:where(.so-header__list) :global(a.so-header__link:where([aria-current='page'], .so-header__item--current > *)) {
@@ -975,9 +987,33 @@
 		.so-header__list {
 			display: grid;
 		}
+		/* Open, the menu is the publication's contents page: each section a headline in the nameplate's face, in its own
+		 * case, with the errands under them in the small voice. The page the visitor is on is marked by colour alone. */
 		:where(.so-header__nav) :global(.so-header__link) {
 			flex: 1;
 			min-height: 48px;
+			padding-block: var(--so-space-2xs);
+			font-family: var(--so-text-h2-family);
+			font-size: var(--so-text-h2-size);
+			font-weight: var(--so-text-h2-weight);
+			line-height: var(--so-text-h2-line-height);
+			letter-spacing: var(--so-text-h2-tracking);
+			text-transform: none;
+			overflow-wrap: anywhere;
+		}
+		/* A section's own pages are a size down, in the plain weight. */
+		:where(.so-header__nav .so-header__sub) :global(.so-header__link) {
+			font-size: var(--so-text-h3-size);
+			font-weight: var(--so-text-body-weight);
+		}
+		.so-header__list {
+			--so-plain-link-line: none;
+		}
+		:where(.so-header__list) :global(a.so-header__link:where([aria-current='page'], .so-header__item--current > *)) {
+			text-decoration: none;
+		}
+		.so-header__more:where(.so-header__list + *) {
+			margin-block-start: var(--so-space-md);
 		}
 		.so-header__sub {
 			flex-basis: 100%;
@@ -991,8 +1027,46 @@
 	/* On a phone the action gives up room before the nameplate does: its sides tighten to the button's own block
 	 * padding. */
 	@media (max-width: 767.98px) {
+		.so-header__inner {
+			column-gap: var(--so-space-sm);
+		}
+		/* Room for a long label on three lines beside a long name, which would otherwise take all there is to spare. */
+		.so-header__end {
+			min-inline-size: 6.25rem;
+		}
 		:where(.so-header__end) :global(.so-header__cta) {
 			padding-inline: 0.7em;
+		}
+	}
+	/* On the narrowest phones the row closes up round a name that is one long word, so it sits whole beside the action
+	 * and Menu; a longer word still breaks before the page would scroll sideways. */
+	@media (max-width: 359.98px) {
+		.so-header__inner {
+			column-gap: var(--so-space-xs);
+		}
+		.so-header__end {
+			min-inline-size: 0;
+		}
+		.so-header__name {
+			font-size: calc(var(--so-text-h3-size) * 0.9);
+			overflow-wrap: anywhere;
+		}
+		.so-header__toggle,
+		:where(.so-header__end) :global(.so-header__cta) {
+			padding-inline: 0.5em;
+			letter-spacing: var(--so-text-small-tracking);
+		}
+	}
+
+	/* On a phone a logo set to a height of its own gives way, in its own shape, before the name beside it breaks inside
+	 * a word or runs under the action. */
+	@media (max-width: 767.98px) {
+		:where(.so-header__plate--set) :global(.so-header__logo) {
+			min-width: 0;
+		}
+		.so-header__name:where(.so-header__plate--set *) {
+			min-width: min-content;
+			overflow-wrap: break-word;
 		}
 	}
 
@@ -1021,6 +1095,15 @@
 		}
 		.so-header__menu {
 			justify-self: start;
+		}
+		/* The open menu takes the row's width and never sets it, so a long link wraps rather than widening the ears. */
+		.so-header__nav {
+			inline-size: 0;
+			min-inline-size: calc(100% + 2 * var(--so-space-xs));
+		}
+		/* Room for a long label on two lines. */
+		.so-header__end {
+			min-inline-size: 8.25rem;
 		}
 	}
 

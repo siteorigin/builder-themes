@@ -244,7 +244,7 @@
 			<div class="collection-filters__sort" role="group" aria-labelledby="{id}-sort">
 				<span class={['collection-filters__kicker', so_o?.sort]} id="{id}-sort">{text().browseSort}</span>
 				{#snippet order(sort, word)}
-					<button type="button" class={['collection-filters__order', so_o?.sort]} aria-pressed={grid.view.sort === sort} onclick={() => grid.sort(sort)}>{text()[word]}</button>
+					<button type="button" class={['collection-filters__order', so_o?.sort, so_o?.sortControl]} aria-pressed={grid.view.sort === sort} onclick={() => grid.sort(sort)}>{text()[word]}</button>
 				{/snippet}
 				<!-- The seven orders share one track after the kicker and wrap inside it. -->
 				<span class="collection-filters__orders">
@@ -260,7 +260,7 @@
 				<label class={['collection-filters__kicker', so_o?.sort]} for="{id}-order">{text().browseSort}</label>
 				<!-- The native dropdown, its own indicator traded for a drawn chevron that takes no clicks. -->
 				<span class="collection-filters__chooser">
-					<select class={['collection-filters__select', so_o?.sort]} id="{id}-order" value={grid.view.sort} onchange={(event) => grid.sort(event.currentTarget.value)}>
+					<select class={['collection-filters__select', so_o?.sort, so_o?.sortControl]} id="{id}-order" value={grid.view.sort} onchange={(event) => grid.sort(event.currentTarget.value)}>
 						{#each SORTS as [sort, word] (sort)}<option value={sort}>{text()[word]}</option>{/each}
 					</select>
 				</span>
@@ -273,11 +273,11 @@
 					{#if group.type === 'PRICE_RANGE'}
 						<form class={['collection-filters__price', so_o?.group]} onsubmit={setPrice}>
 							<div class="collection-filters__field">
-								<label class="collection-filters__bound">{text().browseMin}<input name="min" inputmode="decimal" autocomplete="off" bind:this={lowField} bind:value={low} aria-invalid={lowWrong || inverted || undefined} aria-describedby={[lowWrong && `${id}-low`, inverted && `${id}-wrong`].filter(Boolean).join(' ') || undefined} /></label>
+								<label class="collection-filters__bound">{text().browseMin}<input class={so_o?.priceField} name="min" inputmode="decimal" autocomplete="off" bind:this={lowField} bind:value={low} aria-invalid={lowWrong || inverted || undefined} aria-describedby={[lowWrong && `${id}-low`, inverted && `${id}-wrong`].filter(Boolean).join(' ') || undefined} /></label>
 								{#if lowWrong}<p class="collection-filters__wrong" id="{id}-low" role="alert">{malformed || text().browseRange}</p>{/if}
 							</div>
 							<div class="collection-filters__field">
-								<label class="collection-filters__bound">{text().browseMax}<input name="max" inputmode="decimal" autocomplete="off" bind:this={highField} bind:value={high} aria-invalid={highWrong || inverted || undefined} aria-describedby={[highWrong && `${id}-high`, inverted && `${id}-wrong`].filter(Boolean).join(' ') || undefined} /></label>
+								<label class="collection-filters__bound">{text().browseMax}<input class={so_o?.priceField} name="max" inputmode="decimal" autocomplete="off" bind:this={highField} bind:value={high} aria-invalid={highWrong || inverted || undefined} aria-describedby={[highWrong && `${id}-high`, inverted && `${id}-wrong`].filter(Boolean).join(' ') || undefined} /></label>
 								{#if highWrong}<p class="collection-filters__wrong" id="{id}-high" role="alert">{malformed || text().browseRange}</p>{/if}
 							</div>
 							<button type="submit" class="so-btn so-btn--secondary collection-filters__apply">{text().shopApply}</button>

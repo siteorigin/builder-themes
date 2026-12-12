@@ -94,7 +94,8 @@
 			"label": "Quote",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"source": {

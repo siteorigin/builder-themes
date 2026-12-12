@@ -127,6 +127,7 @@
 	 * plates in columns (three, or the layout's count), the number and title under each.
 	 */
 	.collection-grid__grid {
+		--collection-grid-split: 2;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-md);
@@ -138,12 +139,12 @@
 		counter-increment: collection-grid-entry;
 		min-width: 0;
 	}
-	/* The entry is the link: a grid of the plate and the caption, a medium space between at every width. */
+	/* The entry is the link: the caption under its plate, a medium space between at every width. */
 	.collection-grid__link {
 		display: grid;
-		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-md);
-		align-items: center;
+		align-items: start;
 		min-width: 0;
 	}
 	.collection-grid__entry {
@@ -160,14 +161,24 @@
 		.collection-grid__grid:where(.collection-grid--layout-two-columns *) {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
-		.collection-grid__link {
-			grid-template-columns: minmax(0, 1fr);
-			align-items: start;
-		}
 	}
 	@media (min-width: 1024px) {
 		.collection-grid__grid:where(.collection-grid--layout-four-columns *) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+	}
+	/* On a phone the plate and the caption share the row in fifths, after the gap between them. */
+	@media (max-width: 767.98px) {
+		.collection-grid__link:where(:not(.collection-grid--bare *)) {
+			display: flex;
+			align-items: center;
+		}
+		.collection-grid__image:where(:not(.collection-grid--bare *)) {
+			flex: var(--collection-grid-split) 1 0;
+			min-width: 0;
+		}
+		.collection-grid__entry:where(:not(.collection-grid--bare *)) {
+			flex: calc(5 - var(--collection-grid-split)) 1 0;
 		}
 	}
 	/*

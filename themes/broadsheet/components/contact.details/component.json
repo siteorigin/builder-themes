@@ -289,14 +289,15 @@
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"rowGap"
 			],
 			"variables": {
 				"introShare": {
 					"css": "--contact-split",
 					"kind": "number",
 					"label": "Introduction width",
-					"description": "How many twelfths of the available width the introduction takes beside the contact details.",
+					"description": "How many twelfths of the available width the introduction takes beside the contact details. Only in Heading beside the list.",
 					"min": 4,
 					"max": 7,
 					"step": 1,
@@ -331,11 +332,37 @@
 			"nodeId": "list",
 			"label": "Contact list",
 			"styleControls": [
-				"gap",
+				"rowGap",
 				"columns",
 				"gridAutoFlow",
 				"gridAutoRows"
-			]
+			],
+			"variables": {
+				"labelShare": {
+					"css": "--contact-line-split",
+					"kind": "number",
+					"label": "Label width",
+					"description": "In Large addresses, how many of twelve parts of the width the names take beside the addresses, from tablet up.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Narrow label"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"method": {
 			"nodeId": "method",
@@ -346,6 +373,26 @@
 				"radius",
 				"paddingBlock",
 				"paddingInline"
+			],
+			"list": "items"
+		},
+		"label": {
+			"nodeId": "md-label",
+			"label": "Method name",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"color"
+			],
+			"list": "items"
+		},
+		"value": {
+			"nodeId": "md-value",
+			"label": "Method details",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"color"
 			],
 			"list": "items"
 		},
@@ -417,6 +464,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Heading beside the list"
+				},
+				"desks": {
+					"label": "Desks in columns"
+				},
+				"lines": {
+					"label": "Large addresses"
 				}
 			}
 		}

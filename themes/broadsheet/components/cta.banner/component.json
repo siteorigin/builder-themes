@@ -205,7 +205,9 @@
 				"radius",
 				"paddingBlock",
 				"paddingInline",
-				"maxWidth"
+				"maxWidth",
+				"rowGap",
+				"minHeight"
 			],
 			"variables": {
 				"headingShare": {

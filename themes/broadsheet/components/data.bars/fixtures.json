@@ -1,0 +1,218 @@
+{
+	"rents": {
+		"props": {
+			"heading": "What a one-bedroom apartment rents for",
+			"chiefLabel": "a month, under half a mile from the port",
+			"items": [
+				{
+					"id": "a",
+					"label": "Under half a mile from the port",
+					"value": 1860,
+					"display": "$1,860",
+					"highlight": true
+				},
+				{
+					"id": "b",
+					"label": "Half a mile to a mile",
+					"value": 1720,
+					"display": "$1,720",
+					"highlight": false
+				},
+				{
+					"id": "c",
+					"label": "One to two miles",
+					"value": 1610,
+					"display": "$1,610",
+					"highlight": false
+				},
+				{
+					"id": "d",
+					"label": "The rest of the city",
+					"value": 1580,
+					"display": "$1,580",
+					"highlight": false
+				}
+			],
+			"note": "Median monthly asking rent, January 2026, by distance from the container terminal."
+		}
+	},
+	"long": {
+		"props": {
+			"eyebrow": "From the report",
+			"lead": "The main reason riders on four night routes gave for traveling after midnight.",
+			"heading": "Most people on a night bus are on their way to a shift or on their way home from one",
+			"items": [
+				{
+					"id": "a",
+					"label": "Going to work, or coming home from it at the end of a late shift",
+					"value": 64,
+					"display": "64 percent of riders",
+					"highlight": true
+				},
+				{
+					"id": "b",
+					"label": "Visiting family or friends",
+					"value": 17,
+					"display": "17 percent",
+					"highlight": false
+				},
+				{
+					"id": "c",
+					"label": "A hospital or an all-night pharmacy",
+					"value": 7,
+					"display": "",
+					"highlight": false
+				},
+				{
+					"id": "d",
+					"label": "Something else",
+					"value": 0,
+					"display": "None",
+					"highlight": false
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"dark": {
+		"variants": {
+			"tone": "inverse"
+		}
+	},
+	"lead-amount": {
+		"props": {
+			"heading": "What a one-bedroom apartment rents for",
+			"chiefLabel": "a month, under half a mile from the port",
+			"items": [
+				{
+					"id": "a",
+					"label": "Under half a mile from the port",
+					"value": 1860,
+					"display": "$1,860",
+					"highlight": true
+				},
+				{
+					"id": "b",
+					"label": "Half a mile to a mile",
+					"value": 1720,
+					"display": "$1,720",
+					"highlight": false
+				},
+				{
+					"id": "c",
+					"label": "One to two miles",
+					"value": 1610,
+					"display": "$1,610",
+					"highlight": false
+				},
+				{
+					"id": "d",
+					"label": "The rest of the city",
+					"value": 1580,
+					"display": "$1,580",
+					"highlight": false
+				}
+			],
+			"note": "Median monthly asking rent, January 2026, by distance from the container terminal."
+		},
+		"variants": {
+			"layout": "lead"
+		}
+	},
+	"figure-least": {
+		"props": {
+			"heading": "What a one-bedroom apartment rents for",
+			"chiefLabel": "a month, under half a mile from the port",
+			"items": [
+				{
+					"id": "a",
+					"label": "Under half a mile from the port",
+					"value": 1860,
+					"display": "$1,860",
+					"highlight": true
+				},
+				{
+					"id": "b",
+					"label": "Half a mile to a mile",
+					"value": 1720,
+					"display": "$1,720",
+					"highlight": false
+				},
+				{
+					"id": "c",
+					"label": "One to two miles",
+					"value": 1610,
+					"display": "$1,610",
+					"highlight": false
+				},
+				{
+					"id": "d",
+					"label": "The rest of the city",
+					"value": 1580,
+					"display": "$1,580",
+					"highlight": false
+				}
+			],
+			"note": "Median monthly asking rent, January 2026, by distance from the container terminal."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:figureShare": 4
+				}
+			}
+		},
+		"variants": {
+			"layout": "lead"
+		}
+	},
+	"figure-most": {
+		"props": {
+			"heading": "What a one-bedroom apartment rents for",
+			"chiefLabel": "a month, under half a mile from the port",
+			"items": [
+				{
+					"id": "a",
+					"label": "Under half a mile from the port",
+					"value": 1860,
+					"display": "$1,860",
+					"highlight": true
+				},
+				{
+					"id": "b",
+					"label": "Half a mile to a mile",
+					"value": 1720,
+					"display": "$1,720",
+					"highlight": false
+				},
+				{
+					"id": "c",
+					"label": "One to two miles",
+					"value": 1610,
+					"display": "$1,610",
+					"highlight": false
+				},
+				{
+					"id": "d",
+					"label": "The rest of the city",
+					"value": 1580,
+					"display": "$1,580",
+					"highlight": false
+				}
+			],
+			"note": "Median monthly asking rent, January 2026, by distance from the container terminal."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:figureShare": 7
+				}
+			}
+		},
+		"variants": {
+			"layout": "lead"
+		}
+	}
+}

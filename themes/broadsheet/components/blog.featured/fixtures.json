@@ -54,5 +54,167 @@
 			"titleLevel": "h1",
 			"lead": "A year with the volunteers who mend a riverbank by hand, nine bridges walked in a single night, and the reading rooms that stay open until ten."
 		}
+	},
+	"story-least": {
+		"props": {
+			"eyebrow": "Fieldnotes No. 212, Sunday 6 December",
+			"heading": "Also this week",
+			"lead": "The first hard frost, what to do with the dahlias now, and a reader’s question about leaf mold."
+		},
+		"variants": {
+			"layout": "standard",
+			"tone": "muted"
+		},
+		"overrides": {
+			"spread": {
+				"base": {
+					"var:storyShare": 6
+				}
+			}
+		}
+	},
+	"story-most": {
+		"props": {
+			"eyebrow": "Issue 14, the winter issue, published 4 December and on sale until the end of February",
+			"heading": "Inside this issue, and what we left out of it for the spring",
+			"lead": "Six essays on the crossings that hold a city together, from the night crew on the Orchard Street bridge to the last ferry on the estuary and the librarians who keep a branch open until midnight. Two of them run past 9,000 words. We also print a correction to Issue 13, three letters about bus fares and a reading list for the long evenings."
+		},
+		"variants": {
+			"layout": "standard"
+		},
+		"overrides": {
+			"spread": {
+				"base": {
+					"var:storyShare": 9
+				}
+			}
+		}
+	},
+	"measure-least": {
+		"props": {
+			"eyebrow": "Issue 14, Winter 2026",
+			"heading": "Crossings",
+			"headingLevel": "h2",
+			"titleLevel": "h3",
+			"lead": "A year with the volunteers who mend a riverbank by hand, nine bridges walked in a single night, and the reading rooms that stay open until ten: essays on the places where a city meets itself.",
+			"collection": "essays",
+			"category": "lead",
+			"tag": "issue-14"
+		},
+		"overrides": {
+			"spread": {
+				"base": {
+					"var:storyMeasure": 75
+				}
+			}
+		}
+	},
+	"measure-most": {
+		"props": {
+			"eyebrow": "Issue 14, the winter issue, published 4 December and on sale until the end of February",
+			"heading": "Inside this issue, and what we left out of it for the spring",
+			"lead": "Six essays on the crossings that hold a city together, from the night crew on the Orchard Street bridge to the last ferry on the estuary and the librarians who keep a branch open until midnight. Two of them run past 9,000 words. We also print a correction to Issue 13, three letters about bus fares and a reading list for the long evenings."
+		},
+		"overrides": {
+			"spread": {
+				"base": {
+					"var:storyMeasure": 110
+				}
+			}
+		}
+	},
+	"sized": {
+		"props": {
+			"eyebrow": "Fieldnotes No. 212, Sunday 6 December",
+			"heading": "Also this week",
+			"lead": "The first hard frost, what to do with the dahlias now, and a reader’s question about leaf mold."
+		},
+		"variants": {
+			"layout": "image-left",
+			"tone": "muted"
+		},
+		"overrides": {
+			"heading": {
+				"base": {
+					"maxWidth": "10rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "12rem"
+				}
+			},
+			"cardTitle": {
+				"base": {
+					"maxWidth": "14rem"
+				}
+			},
+			"cardText": {
+				"base": {
+					"maxWidth": "18rem"
+				}
+			}
+		}
+	},
+	"cover": {
+		"props": {
+			"eyebrow": "Issue 14, Winter 2026",
+			"heading": "Crossings",
+			"headingLevel": "h2",
+			"titleLevel": "h3",
+			"lead": "A year with the volunteers who mend a riverbank by hand, nine bridges walked in a single night, and the reading rooms that stay open until ten: essays on the places where a city meets itself.",
+			"collection": "essays",
+			"category": "lead",
+			"tag": "issue-14",
+			"coverImage": {
+				"assetId": "@media:crossings-bridge",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "cover"
+		}
+	},
+	"cover-long": {
+		"props": {
+			"eyebrow": "Issue 14, the winter issue, published 4 December and on sale until the end of February",
+			"heading": "Inside this issue, and what we left out of it for the spring",
+			"lead": "Six essays on the crossings that hold a city together, from the night crew on the Orchard Street bridge to the last ferry on the estuary and the librarians who keep a branch open until midnight. Two of them run past 9,000 words. We also print a correction to Issue 13, three letters about bus fares and a reading list for the long evenings."
+		},
+		"variants": {
+			"layout": "cover"
+		}
+	},
+	"cover-sized": {
+		"props": {
+			"eyebrow": "Issue 14, Winter 2026",
+			"heading": "Crossings",
+			"headingLevel": "h2",
+			"titleLevel": "h3",
+			"lead": "A year with the volunteers who mend a riverbank by hand, nine bridges walked in a single night, and the reading rooms that stay open until ten: essays on the places where a city meets itself.",
+			"collection": "essays",
+			"category": "lead",
+			"tag": "issue-14",
+			"coverImage": {
+				"assetId": "@media:crossings-bridge",
+				"alt": ""
+			}
+		},
+		"variants": {
+			"layout": "cover"
+		},
+		"overrides": {
+			"heading": {
+				"base": {
+					"maxWidth": "30rem"
+				}
+			},
+			"coverImage": {
+				"base": {
+					"aspectRatio": "12/1",
+					"marginBlockStart": "6rem"
+				}
+			}
+		}
 	}
 }

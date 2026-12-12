@@ -222,5 +222,27 @@
 				}
 			}
 		}
+	},
+	"resized-copy": {
+		"props": {
+			"image": {
+				"assetId": "@media:year-in-print",
+				"alt": "Four issues fanned out, the newest, Thresholds, on top"
+			}
+		},
+		"overrides": {
+			"copy": {
+				"base": {
+					"maxWidth": "20rem"
+				}
+			},
+			"content": {
+				"base": {
+					"rowGap": {
+						"token": "space.2xl"
+					}
+				}
+			}
+		}
 	}
 }

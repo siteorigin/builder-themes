@@ -72,6 +72,15 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
+		"stamp": {
+			"type": "image",
+			"label": "Stamp",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "The picture on the stamp, in the Postcard layout. With none the stamp is plain, in the brand color."
+		},
 		"fields": {
 			"type": "list",
 			"label": "Fields",
@@ -391,7 +400,33 @@
 		},
 		"intro": {
 			"nodeId": "intro",
-			"label": "Introduction"
+			"label": "Introduction",
+			"variables": {
+				"titleShare": {
+					"css": "--postcard-title-split",
+					"kind": "number",
+					"label": "Title width",
+					"description": "In Postcard, how many of twelve parts of the width the title takes beside the introduction, from desktop up.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Wide title"
+						}
+					]
+				}
+			}
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -419,11 +454,85 @@
 				"maxWidth"
 			]
 		},
+		"postcardTitle": {
+			"nodeId": "postcardTitle",
+			"label": "Title column"
+		},
+		"postcardLead": {
+			"nodeId": "postcardLead",
+			"label": "Introduction column"
+		},
 		"form": {
 			"nodeId": "form",
 			"label": "Form",
 			"styleControls": [
-				"rowGap"
+				"rowGap",
+				"minHeight"
+			],
+			"variables": {
+				"messageShare": {
+					"css": "--postcard-message-split",
+					"kind": "number",
+					"label": "Message width",
+					"description": "In Postcard, how many of twelve parts of the card the message takes beside the sender’s lines, from desktop up.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Wide message"
+						}
+					]
+				},
+				"stampScale": {
+					"css": "--postcard-stamp-scale",
+					"kind": "number",
+					"label": "Stamp size",
+					"description": "In Postcard, the size of the stamp, in hundredths of the layout’s own; the lines under it make room.",
+					"min": 75,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 130,
+							"label": "Large"
+						}
+					]
+				}
+			}
+		},
+		"messageSide": {
+			"nodeId": "messageSide",
+			"label": "Message side",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"senderSide": {
+			"nodeId": "senderSide",
+			"label": "Sender side",
+			"styleControls": [
+				"paddingInline"
 			]
 		},
 		"label": {
@@ -476,6 +585,30 @@
 			],
 			"of": 12,
 			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Message and sender",
+			"part": "form",
+			"variable": "messageShare",
+			"between": [
+				"messageSide",
+				"senderSide"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Title and introduction",
+			"part": "intro",
+			"variable": "titleShare",
+			"between": [
+				"postcardTitle",
+				"postcardLead"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	],
 	"variantAxes": {
@@ -492,6 +625,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "beside",
+			"options": {
+				"beside": {
+					"label": "Beside the introduction"
+				},
+				"postcard": {
+					"label": "Postcard"
 				}
 			}
 		}

@@ -95,7 +95,7 @@
 						<td class="compare__corner" role="cell"></td>
 						{#each plans as plan (plan.key)}
 							{@const highlighted = plan.key === variant_highlight}
-							<th scope="col" role="columnheader" id={planId(plan)} class={['compare__plan', highlighted && 'compare__plan--highlight']}>
+							<th scope="col" role="columnheader" id={planId(plan)} class={['compare__plan', highlighted && 'compare__plan--highlight', so_o?.planHeader]}>
 								{#if has(plan.name)}<p class="compare__plan-name">{plan.name}</p>{/if}
 								{#if has(plan.price) || has(plan.period)}
 									<p class="compare__price-row">
@@ -512,8 +512,9 @@
 			row-gap: var(--so-space-2xl);
 		}
 		.compare__intro {
-			display: grid;
-			justify-items: center;
+			display: flex;
+			flex-direction: column;
+			align-items: center;
 			text-align: center;
 		}
 		.compare__lead {
@@ -581,8 +582,10 @@
 			padding-block: 0 var(--so-space-md);
 		}
 		/* The other plans keep one line free where the recommended plan has its label, so prices stay level. */
-		.compare__plan:where(.compare__plans:has(.compare__flag) > :not(.compare__plan--highlight)) {
-			padding-block-end: calc(var(--so-space-md) + var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height));
+		.compare__plan:where(.compare__plans:has(.compare__flag) > :not(.compare__plan--highlight))::after {
+			content: '';
+			display: block;
+			block-size: calc(var(--so-text-eyebrow-size) * var(--so-text-eyebrow-line-height));
 		}
 		.compare__price-row:where(.compare__plan > *) {
 			display: flex;

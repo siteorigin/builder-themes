@@ -39,13 +39,15 @@
 	// The issues a visitor sees: those with something to show. In Edit every issue stays, to be filled in.
 	const visible = (item) => has(item?.number) || has(item?.date) || has(item?.title) || has(item?.contents) || has(item?.cover);
 	const listed = $derived(so_editing ? (items ?? []) : (items ?? []).filter(visible));
+	/** One issue shown by its cover, or by its contents, is the current number, not an archive: it takes the page. */
+	const lone = $derived(variant_layout === 'rows' && listed.length === 1 && (has(listed[0].cover) || has(listed[0].contents)));
 </script>
 
 <!-- An archive with no intro and no issue to show leaves no empty band in the page; in Edit it stays, to be filled. -->
 {#if so_editing || hasIntro || listed.length}
 
 <section
-	class={['issues', 'so-section', `issues--tone-${variant_tone}`, `issues--layout-${variant_layout}`, so_o?.root, className]}
+	class={['issues', 'so-section', `issues--tone-${variant_tone}`, `issues--layout-${variant_layout === 'numerals' ? 'columns' : variant_layout}`, variant_layout === 'numerals' && 'issues--numerals', lone && 'issues--lone', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -64,30 +66,43 @@
 			{#each items ?? [] as item (item.id)}
 				{#if so_editing || visible(item)}
 					<li class={['issues__issue', has(item.cover) && 'issues__issue--covered', so_o?.issue, so_oi?.[item.id]?.issue]}>
-						{#if has(item.cover)}
-							<SoImage image={item.cover} sizes="(min-width: 768px) 16rem, 14rem" class={['issues__cover', so_o?.issueCover, so_oi?.[item.id]?.issueCover]} />
-						{/if}
-						{#if has(item.number) || has(item.date)}
-							<p class="issues__rail">
-								{#if has(item.number)}<span data-so-text={so_text?.('items.number', item.id)} class={['issues__number', so_o?.issueNumber, so_oi?.[item.id]?.issueNumber]}>{item.number}</span>{/if}
-								{#if has(item.date)}<span data-so-text={so_text?.('items.date', item.id)} class={['issues__date', so_o?.issueDate, so_oi?.[item.id]?.issueDate]}>{item.date}</span>{/if}
-							</p>
-						{/if}
-						{#if has(item.title) || has(item.contents)}
-							<div class="issues__body">
-								{#if has(item.title)}
-									<svelte:element this={itemHeading} class={['issues__title', so_o?.issueTitle, so_oi?.[item.id]?.issueTitle]}>
-										{#if has(item.link)}
-											<SoLink link={item.link} appearance="plain" class="issues__title-link"><span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span><svg class="issues__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg></SoLink>
-										{:else}
-											<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>
-										{/if}
-									</svelte:element>
-								{/if}
-								{#if has(item.contents)}
-									<SoRichText data-so-text={so_text?.('items.contents', item.id)} value={item.contents} class={['issues__contents', so_o?.issueContents, so_oi?.[item.id]?.issueContents]} />
-								{/if}
+						{#snippet words()}
+							{#if has(item.number) || has(item.date)}
+								<p class="issues__rail">
+									{#if has(item.number)}<span data-so-text={so_text?.('items.number', item.id)} class={['issues__number', so_o?.issueNumber, so_oi?.[item.id]?.issueNumber]}>{item.number}</span>{/if}
+									{#if has(item.date)}<span data-so-text={so_text?.('items.date', item.id)} class={['issues__date', so_o?.issueDate, so_oi?.[item.id]?.issueDate]}>{item.date}</span>{/if}
+								</p>
+							{/if}
+							{#if has(item.title) || has(item.contents)}
+								<div class="issues__body">
+									{#if has(item.title)}
+										<svelte:element this={itemHeading} class={['issues__title', so_o?.issueTitle, so_oi?.[item.id]?.issueTitle]}>
+											{#if has(item.link)}
+												<SoLink link={item.link} appearance="plain" class="issues__title-link"><span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span><svg class="issues__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 8h10.5M9 4l4 4-4 4" /></svg></SoLink>
+											{:else}
+												<span data-so-text={so_text?.('items.title', item.id)}>{item.title}</span>
+											{/if}
+										</svelte:element>
+									{/if}
+									{#if has(item.contents)}
+										<SoRichText data-so-text={so_text?.('items.contents', item.id)} value={item.contents} class={['issues__contents', so_o?.issueContents, so_oi?.[item.id]?.issueContents]} />
+									{/if}
+								</div>
+							{/if}
+						{/snippet}
+						<!-- The current number on its own: the cover at the start, everything said about it beside it. -->
+						{#if lone && has(item.cover)}
+							<div class={['issues__spread', so_o?.currentIssue]}>
+								<div class={['issues__plate', so_o?.currentCover]}>
+									<SoImage image={item.cover} sizes="(min-width: 768px) 40vw, 100vw" class={['issues__cover', so_o?.issueCover, so_oi?.[item.id]?.issueCover]} />
+								</div>
+								<div class={['issues__story', so_o?.currentStory]}>{@render words()}</div>
 							</div>
+						{:else}
+							{#if has(item.cover)}
+								<SoImage image={item.cover} sizes="(min-width: 768px) 16rem, 14rem" class={['issues__cover', so_o?.issueCover, so_oi?.[item.id]?.issueCover]} />
+							{/if}
+							{@render words()}
 						{/if}
 					</li>
 				{/if}
@@ -143,6 +158,15 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* As the page's title (Heading 1) it opens the page, at the size of one. */
+	.issues__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.issues__lead {
 		max-width: var(--so-container-reading);
@@ -158,7 +182,8 @@
 	}
 
 	.issues__list {
-		--issues-rule: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		--issues-row-cover: 16;
+		--issues-rule: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xl);
@@ -331,7 +356,7 @@
 		/* Rows, an issue with a cover: the cover at the start, then the number and date on one line over the title and
 		   contents, the words centred on the cover's height. */
 		.issues__issue:where(.issues--layout-rows .issues__issue--covered) {
-			grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+			grid-template-columns: minmax(0, calc(var(--issues-row-cover) * 1rem)) minmax(0, 1fr);
 			grid-template-rows: 1fr auto auto 1fr;
 			column-gap: var(--so-space-2xl);
 		}
@@ -438,7 +463,7 @@
 		}
 		/* An issue with a cover keeps its own two columns, out of the contents page's. */
 		.issues__issue:where(.issues--layout-rows .issues__issue--covered) {
-			grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+			grid-template-columns: minmax(0, calc(var(--issues-row-cover) * 1rem)) minmax(0, 1fr);
 		}
 		.issues__body:where(.issues--layout-rows .issues__issue--covered *) {
 			display: block;
@@ -449,5 +474,114 @@
 			margin-block-start: var(--so-space-sm);
 			padding-block-start: 0;
 		}
+	}
+
+	/* The current number on its own: the cover in five of the row's twelve parts, its title at a page title's size, and
+	   the pieces as a compact index, one to a row between hairlines (REVIEW.md D9). */
+	:where(.issues--lone .issues__issue) :global(.issues__cover) {
+		max-inline-size: none;
+	}
+	.issues__title:where(.issues--lone *) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
+	:where(.issues--lone .issues__body) :global(.issues__contents) {
+		margin-block-start: var(--so-space-lg);
+	}
+	:where(.issues--lone .issues__body) :global(.issues__contents :is(ul, ol)) {
+		gap: 0;
+	}
+	:where(.issues--lone .issues__body) :global(.issues__contents li) {
+		padding-block: var(--so-space-sm);
+		border-block-start: var(--issues-rule);
+	}
+	/* Its split is how many of twelve parts of the row the cover takes. */
+	.issues__spread {
+		--issues-cover-split: 5;
+	}
+	.issues__plate,
+	.issues__story {
+		min-width: 0;
+	}
+	@container issues (min-width: 680px) {
+		.issues__issue:where(.issues--lone .issues__issue--covered) {
+			display: block;
+		}
+		.issues__spread {
+			display: grid;
+			grid-template-columns: minmax(0, calc((100% - var(--so-grid-gutter)) * var(--issues-cover-split) / 12)) minmax(0, 1fr);
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		.issues__story {
+			align-self: center;
+		}
+		.issues__list:where(.issues--lone *) {
+			grid-template-columns: minmax(0, 1fr);
+		}
+		.issues__issue:where(.issues--lone *) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: var(--so-grid-gutter);
+		}
+		.issues__body:where(.issues--lone *) {
+			display: block;
+			max-width: none;
+		}
+		.issues__body:where(.issues--lone .issues__issue:not(.issues__issue--covered) *) {
+			grid-column: 2;
+		}
+		.issues__title:where(.issues--lone *) {
+			padding-block-start: 0;
+		}
+		:where(.issues--lone .issues__body) :global(.issues__contents) {
+			margin-block-start: var(--so-space-lg);
+			padding-block-start: 0;
+		}
+	}
+	/* Without a cover its number stands in the cover's place, as large as the Large numerals layout sets one. */
+	.issues__rail:where(.issues--lone .issues__issue:not(.issues__issue--covered) *) {
+		row-gap: var(--so-space-sm);
+	}
+	.issues__number:where(.issues--lone .issues__issue:not(.issues__issue--covered) *) {
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-display-size) * 2.4);
+		margin-inline-start: -0.05em;
+		line-height: 0.8;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		font-variant-numeric: lining-nums proportional-nums;
+	}
+
+	/* Large numerals: the columns with each issue's number as its picture, set more than twice the size of the page's
+	   headline, the season under it and the title and pieces below, so a page of issues is read by its numbers. */
+	.issues__rail:where(.issues--numerals *) {
+		flex-direction: column;
+		align-items: start;
+		row-gap: var(--so-space-sm);
+		margin-block-end: var(--so-space-lg);
+	}
+	.issues__number:where(.issues--numerals *) {
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-display-size) * 2.4);
+		/* The numeral's own side room comes off its start, so its stem stands on the column's edge. */
+		margin-inline-start: -0.05em;
+		line-height: 0.72;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		font-variant-numeric: lining-nums proportional-nums;
+	}
+	.issues__title:where(.issues--numerals *) {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.issues__intro:where(.issues--numerals *) {
+		margin-block-end: var(--so-space-2xl);
 	}
 </style>

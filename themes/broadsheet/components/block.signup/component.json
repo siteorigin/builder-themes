@@ -66,6 +66,46 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
+		"signature": {
+			"type": "string",
+			"label": "Signature",
+			"default": "",
+			"description": "A name signed under the words, large and in italic: the writer of a personal newsletter. Beside the heading, it stands across the foot of the heading’s column.",
+			"group": "Text"
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"imageCaption": {
+			"type": "string",
+			"label": "Picture caption",
+			"default": "",
+			"group": "Text"
+		},
+		"printed": {
+			"type": "boolean",
+			"label": "Print the picture in the site’s colors",
+			"default": true,
+			"description": "Shows the picture in two of the site’s colors: the dark section color and the text color used on it. Off shows the picture in its own colors."
+		},
+		"promise": {
+			"type": "string",
+			"label": "Promise over the field",
+			"default": "",
+			"description": "What signing up brings and when, in a few words set large over the field.",
+			"group": "Text"
+		},
+		"promiseNote": {
+			"type": "string",
+			"label": "Small print under the promise",
+			"default": "",
+			"group": "Text"
+		},
 		"align": {
 			"type": "enum",
 			"label": "Alignment",
@@ -78,9 +118,13 @@
 				{
 					"value": "center",
 					"label": "Centred"
+				},
+				{
+					"value": "spread",
+					"label": "Beside the heading"
 				}
 			],
-			"description": "Centred when the sign-up opens a section of its own (a newsletter’s lead, a closing sign-up): from tablet width its heading and standfirst are centred on the page’s axis, the form under them. Start edge beside other content, as in a column. On a phone it keeps the start edge either way.",
+			"description": "Centred when the sign-up opens a section of its own (a newsletter’s lead, a closing sign-up): from tablet width its heading and standfirst are centred on the page’s axis, the form under them. Start edge beside other content, as in a column. Beside the heading makes a wide opening of two columns, the heading at the start and the text and form across from it; give it a section at the Content width. With a picture, the words and form share the first column and the picture takes the second. On a phone it keeps the start edge every way.",
 			"group": "Text"
 		},
 		"fields": {
@@ -267,6 +311,22 @@
 			"description": "Empty: the send button of the site’s visitor text, in the page’s language.",
 			"group": "Messages"
 		},
+		"alternativeLabel": {
+			"type": "string",
+			"label": "Until it is connected: link words",
+			"default": "",
+			"description": "Shown under the form only while it is not connected to a service: another way to sign up that works now, such as an email address.",
+			"group": "Messages"
+		},
+		"alternativeLink": {
+			"type": "link",
+			"label": "Until it is connected: link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Messages"
+		},
 		"successMessage": {
 			"type": "string",
 			"label": "Sent message",
@@ -321,8 +381,35 @@
 				"paddingBlock",
 				"paddingInline",
 				"rowGap",
-				"maxWidth"
-			]
+				"maxWidth",
+				"minHeight"
+			],
+			"variables": {
+				"copyBalance": {
+					"css": "--signup-copy-balance",
+					"kind": "number",
+					"label": "Copy column width",
+					"description": "In Spread, how many parts of the width to give the words from what stands beside them, or to take from them, on a wide page.",
+					"min": -2,
+					"max": 2,
+					"step": 1,
+					"default": 0,
+					"presets": [
+						{
+							"value": -1,
+							"label": "More room beside"
+						},
+						{
+							"value": 0,
+							"label": "Original"
+						},
+						{
+							"value": 1,
+							"label": "Wider copy"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -349,11 +436,91 @@
 				"maxWidth"
 			]
 		},
+		"signature": {
+			"nodeId": "signature",
+			"label": "Signature",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"print": {
+			"nodeId": "print",
+			"label": "Print",
+			"styleControls": [
+				"width"
+			],
+			"variables": {
+				"printBleed": {
+					"css": "--signup-print-bleed",
+					"kind": "number",
+					"label": "Print overhang",
+					"description": "In Spread, how far past its column the picture runs on a wide page, in rems beyond where it stands.",
+					"min": -1,
+					"max": 2,
+					"step": 0.25,
+					"default": 0,
+					"presets": [
+						{
+							"value": -1,
+							"label": "Tuck in"
+						},
+						{
+							"value": 0,
+							"label": "Original"
+						},
+						{
+							"value": 1,
+							"label": "Overhang"
+						}
+					]
+				}
+			}
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Picture",
+			"styleControls": [
+				"aspectRatio",
+				"objectPosition"
+			]
+		},
+		"imageCaption": {
+			"nodeId": "image-caption",
+			"label": "Picture caption",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"promise": {
+			"nodeId": "promise",
+			"label": "Promise over the field",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"promiseNote": {
+			"nodeId": "promise-note",
+			"label": "Small print under the promise",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"form": {
 			"nodeId": "form",
 			"label": "Form",
 			"styleControls": [
 				"columnGap"
+			]
+		},
+		"fieldRow": {
+			"nodeId": "fieldRow",
+			"label": "Field and button",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"label": {
@@ -391,6 +558,14 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"alternative": {
+			"nodeId": "alternative",
+			"label": "Link until connected",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},

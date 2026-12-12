@@ -36,5 +36,37 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"small-pictures": {
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:pictureShare": 1
+				}
+			}
+		}
+	},
+	"wide-pictures": {
+		"overrides": {
+			"grid": {
+				"base": {
+					"var:pictureShare": 3
+				}
+			}
+		}
+	},
+	"own-measures": {
+		"overrides": {
+			"heading": {
+				"base": {
+					"maxWidth": "12rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "18rem"
+				}
+			}
+		}
 	}
 }

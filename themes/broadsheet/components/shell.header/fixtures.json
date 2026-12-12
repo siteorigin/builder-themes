@@ -557,5 +557,322 @@
 		"props": {
 			"links": []
 		}
+	},
+	"own-spacing": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "A longer link label",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/one"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Another longer link label",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/two"
+					}
+				},
+				{
+					"id": "n4",
+					"label": "Third link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/three"
+					}
+				},
+				{
+					"id": "n5",
+					"label": "Fourth link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/four"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "Fifth link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/five"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Sixth link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/six"
+					}
+				},
+				{
+					"id": "n8",
+					"label": "Seventh link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/seven"
+					}
+				},
+				{
+					"id": "n9",
+					"label": "Eighth link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/eight"
+					}
+				},
+				{
+					"id": "n10",
+					"label": "Ninth link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/nine"
+					}
+				},
+				{
+					"id": "n11",
+					"label": "Tenth link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/ten"
+					}
+				}
+			],
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"notice": "The winter issue is out: six essays on the crossings that hold a city together.",
+			"noticeLabel": "Read the issue",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/notice"
+			},
+			"logo": {
+				"assetId": "@media:year-in-print",
+				"alt": ""
+			},
+			"showSiteName": false
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "56rem"
+				}
+			},
+			"nameplate": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.3xl"
+					}
+				}
+			},
+			"logo": {
+				"base": {
+					"height": "88px"
+				}
+			},
+			"navigation": {
+				"base": {
+					"rowGap": {
+						"token": "space.md"
+					},
+					"columnGap": {
+						"token": "space.md"
+					}
+				}
+			},
+			"notice": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.lg"
+					}
+				}
+			}
+		}
+	},
+	"own-spacing-least": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Long reads",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/first"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/second"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Letters",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/third"
+					},
+					"sub": true
+				},
+				{
+					"id": "n6",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"notice": "The winter issue is out: six essays on the crossings that hold a city together.",
+			"noticeLabel": "Read the issue",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/notice"
+			},
+			"logo": {
+				"assetId": "@media:year-in-print",
+				"alt": ""
+			},
+			"showSiteName": false
+		},
+		"overrides": {
+			"nameplate": {
+				"base": {
+					"paddingBlock": "0px"
+				}
+			},
+			"logo": {
+				"base": {
+					"height": "120px"
+				}
+			},
+			"notice": {
+				"base": {
+					"paddingBlock": "0px"
+				}
+			}
+		}
+	},
+	"tall-logo-and-name": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "Long reads",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/first"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Reviews",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/second"
+					},
+					"sub": true
+				},
+				{
+					"id": "n5",
+					"label": "Letters",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/services/third"
+					},
+					"sub": true
+				},
+				{
+					"id": "n6",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/work"
+					}
+				},
+				{
+					"id": "n7",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Subscribe",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"logo": {
+				"assetId": "@media:year-in-print",
+				"alt": ""
+			}
+		},
+		"overrides": {
+			"logo": {
+				"base": {
+					"height": "120px"
+				}
+			}
+		}
 	}
 }

@@ -14,11 +14,15 @@
  * soft ground marks one section of another kind, and the dark ground is the footer's.
  */
 import type { PageLayout } from '@catalogue/content';
+import type { ResponsiveStyles } from '@shared/types';
 import { pageLayout, pageLink } from '@catalogue/content-dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 
+/** The page's title, given to the section the page opens with, so the page starts on its own business. */
+const title = { eyebrow: '', heading: '{pageTitle}', headingLevel: 'h1' };
+
 /** A page's own title over its section front, with nothing else said yet. */
-const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
+const intro = (b: ContentBuilder, props: Record<string, unknown> = {}, variant?: Record<string, string>) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props }, variant && { variant });
 
 const muted = { variant: { tone: 'muted' } };
 
@@ -30,38 +34,38 @@ const subscribe = { primaryLink: pageLink('subscribe') };
 
 /**
  * A signup form in a section of its own on the reading measure, not connected to any service until the author connects
- * it. It opens with one line, its heading (REVIEW.md D11).
+ * it. It opens with one line, its heading (REVIEW.md D11). One that leads its page takes the Content width, so its
+ * headline has room past the form's measure.
  */
-export const signupSection = (b: ContentBuilder, props: Record<string, unknown> = {}, opts: { anchor?: string; tone?: string } = {}) => {
+export const signupSection = (b: ContentBuilder, props: Record<string, unknown> = {}, opts: { anchor?: string; tone?: string; width?: string; spacing?: string; overrides?: Record<string, ResponsiveStyles> } = {}) => {
   const signup = b.place('block.signup', { endpoint: '', accessKey: '', ...props });
-  return b.place('layout.section', {}, { variant: { width: 'reading', ...(opts.tone ? { tone: opts.tone } : {}) }, slots: { content: [signup] }, ...(opts.anchor ? { anchor: opts.anchor } : {}) });
+  return b.place('layout.section', {}, { variant: { width: opts.width ?? 'reading', ...(opts.tone ? { tone: opts.tone } : {}), ...(opts.spacing ? { spacing: opts.spacing } : {}) }, slots: { content: [signup] }, ...(opts.overrides ? { overrides: opts.overrides } : {}), ...(opts.anchor ? { anchor: opts.anchor } : {}) });
 };
 
 export const BROADSHEET_LAYOUTS: PageLayout[] = [
   // The page starters the Builder asks every theme for by name.
   pageLayout({ id: 'intro', name: 'Page introduction', description: 'The page title as a section front, ready for the sections you add.', category: 'other', tags: ['blank', 'simple', 'title'] }, (b) => [intro(b)]),
-  pageLayout({ id: 'services', name: 'Services', description: 'A section front, what you offer as columns of type parted by rules, and how it works as numbered steps.', category: 'services', tags: ['services', 'what we offer', 'subscription', 'membership'] }, (b) => [
-    intro(b),
-    b.place('features.grid'),
+  pageLayout({ id: 'services', name: 'Services', description: 'The page’s title beside what you offer, then how it works as numbered steps.', category: 'services', tags: ['services', 'what we offer', 'subscription', 'membership'] }, (b) => [
+    b.place('features.grid', title, { variant: { layout: 'sticky-split' } }),
     b.place('content.steps', { eyebrow: '' }, muted)
   ]),
-  pageLayout({ id: 'about', name: 'About', description: 'A section front, the editor’s letter with a drop cap, and the staff box.', category: 'about', tags: ['about', 'story', 'masthead', 'who we are'] }, (b) => [
-    intro(b),
-    b.place('content.text', { eyebrow: '' }),
+  pageLayout({ id: 'about', name: 'About', description: 'The page’s title beside the editor’s letter with its drop cap, then the staff box.', category: 'about', tags: ['about', 'story', 'masthead', 'who we are'] }, (b) => [
+    b.place('content.text', title, { variant: { layout: 'default' } }),
     b.place('team.grid', { eyebrow: '' }, muted)
   ]),
-  pageLayout({ id: 'contact', name: 'Contact', description: 'A section front, the addresses for letters, tips and advertising, and a form for letters to the editor.', category: 'contact', tags: ['contact', 'letters', 'get in touch', 'form'] }, (b) => [
-    intro(b),
-    b.place('contact.details', { eyebrow: '' }),
+  pageLayout({ id: 'contact', name: 'Contact', description: 'The addresses for letters, tips and advertising as large as headlines under the page’s title, and a form for letters to the editor.', category: 'contact', tags: ['contact', 'letters', 'get in touch', 'form'] }, (b) => [
+    b.place('contact.details', title, { variant: { layout: 'lines' } }),
     // Not connected to any form service until the author connects it.
     b.place('contact.form', { eyebrow: '', endpoint: '', accessKey: '' }, muted)
   ]),
-  pageLayout({ id: 'pricing', name: 'Subscribe', description: 'A section front, the rates box, and the questions readers ask before subscribing.', category: 'pricing', tags: ['pricing', 'subscribe', 'rates', 'plans', 'membership'] }, (b) => [
-    intro(b),
-    b.place('pricing.plans', { eyebrow: '' }),
-    b.place('faq.list', {}, muted)
+  pageLayout({ id: 'pricing', name: 'Subscribe', description: 'The rates side by side under the page’s title, and the questions readers ask before subscribing.', category: 'pricing', tags: ['pricing', 'subscribe', 'rates', 'plans', 'membership'] }, (b) => [
+    b.place('pricing.plans', title),
+    b.place('faq.list', {}, { variant: { tone: 'muted', layout: 'beside' } })
   ]),
-  pageLayout({ id: 'faq', name: 'Questions', description: 'A section front and the questions readers ask, set as an interview.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' })]),
+  pageLayout({ id: 'faq', name: 'Questions', description: 'The questions readers ask beside the page’s title, and where to write with any other.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [
+    b.place('faq.list', { ...title, lead: '' }, { variant: { layout: 'beside' } }),
+    b.place('contact.details', { eyebrow: '', heading: 'If yours is not here', lead: 'Write to the desk it belongs to, and an editor will answer.' }, { variant: { tone: 'muted', layout: 'desks' } })
+  ]),
 
   // Front pages.
   // A statement hero, then the index it promises: no entry set larger than the section's heading.
@@ -74,7 +78,7 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
   // The sign-up is the lead (its title, standfirst and field one opening), then the issues as a dated index, which the
   // collection keeps current.
   pageLayout({ id: 'home-newsletter', name: 'Home: newsletter', description: 'The sign-up as the page’s lead, then the issues as a dated index.', category: 'home', tags: ['home', 'newsletter', 'email', 'weekly', 'letter'] }, (b) => [
-    signupSection(b, { headingLevel: 'h1', align: 'center' }, { anchor: 'signup' }),
+    signupSection(b, { headingLevel: 'h1', align: 'center' }, { anchor: 'signup', width: 'default' }),
     b.place('blog.posts', { heading: 'Recent issues', lead: '', count: 6 }, { variant: { layout: 'text' } })
   ]),
   // The lead story is the first section and carries its section label; more stories follow on the same ground.
@@ -86,66 +90,88 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
 
   // Other kinds of page.
   // One feed: a featured entry above an index of the latest would show the newest twice.
-  pageLayout({ id: 'blog', name: 'Index', description: 'A section front, then the latest entries as an index: datelines, headlines, standfirsts and bylines.', category: 'blog', tags: ['blog', 'news', 'journal', 'essays', 'archive', 'index'] }, (b) => [
-    intro(b),
-    b.place('blog.posts', { eyebrow: '', heading: '', lead: '', count: 10 }, { variant: { layout: 'standard' } })
+  pageLayout({ id: 'blog', name: 'Index', description: 'The latest entries as an index under the page’s title: datelines, headlines, standfirsts and bylines.', category: 'blog', tags: ['blog', 'news', 'journal', 'essays', 'archive', 'index'] }, (b) => [
+    b.place('blog.posts', { ...title, lead: '', count: 10 }, { variant: { layout: 'standard' } })
   ]),
-  pageLayout({ id: 'issues', name: 'Back issues', description: 'A section front, every issue with its number, date and contents, and a subscription notice.', category: 'blog', tags: ['issues', 'archive', 'back issues', 'magazine', 'contents'] }, (b) => [
-    intro(b),
-    b.place('blog.issues', { eyebrow: '' }),
+  pageLayout({ id: 'issues', name: 'Back issues', description: 'Every issue under the page’s title, its number as large as a headline over its date and contents, and a subscription notice.', category: 'blog', tags: ['issues', 'archive', 'back issues', 'magazine', 'contents'] }, (b) => [
+    b.place('blog.issues', title, { variant: { layout: 'numerals' } }),
     b.place('cta.banner', subscribe, muted)
   ]),
-  pageLayout({ id: 'team', name: 'Masthead', description: 'A section front, the staff box, and how a piece goes from pitch to print.', category: 'team', tags: ['team', 'people', 'staff', 'masthead', 'contributors'] }, (b) => [
-    intro(b),
-    b.place('team.grid', { eyebrow: '' }),
+  pageLayout({ id: 'team', name: 'Masthead', description: 'A ruled line for each person under the page’s title, and how a piece goes from pitch to print.', category: 'team', tags: ['team', 'people', 'staff', 'masthead', 'contributors'] }, (b) => [
+    b.place('team.grid', title, { variant: { layout: 'directory' } }),
     b.place('content.steps', { eyebrow: '' }, muted)
   ]),
-  pageLayout({ id: 'data', name: 'Data', description: 'A section front, a plain table with its source, large figures side by side, and a note on method.', category: 'other', tags: ['data', 'tables', 'figures', 'research', 'sources'] }, (b) => [
-    intro(b),
-    b.place('data.table', { eyebrow: '' }),
-    b.place('stats.row', { eyebrow: '' }, muted),
+  pageLayout({ id: 'data', name: 'Data', description: 'The page’s title, one figure printed large beside its bars, a table with its source in the margin, the totals as an index, and a note on method.', category: 'other', tags: ['data', 'tables', 'figures', 'research', 'sources'] }, (b) => [
+    intro(b, { lead: 'Every table carries its source. Reuse any of them, with credit.' }, { layout: 'across', tone: 'default' }),
+    b.place('data.bars', { chiefLabel: 'of every $80 print subscription goes to writers' }, { variant: { layout: 'lead' } }),
+    b.place('data.table', { eyebrow: '' }, { variant: { layout: 'margin' } }),
+    b.place('stats.row', { eyebrow: '' }, { variant: { tone: 'muted', layout: 'index' } }),
     b.place('content.text', {
       eyebrow: '',
       heading: 'How these figures were counted',
       body: [
-        'Say where each figure comes from, the period it covers and who counted it. Name anything left out, and why.',
-        'Give the date the tables were last checked, and how readers can write in with a correction.'
+        'The counts come from the contents pages of issues 12 to 14, made by one editor and checked by a second. A piece that runs in two parts is counted once, and a letter counts as one piece however short it is.',
+        'The tables were last checked on December 4, 2026. If a figure looks wrong, write to letters@example.com, and the correction will be printed here with its date.'
       ]
-    }, { variant: { layout: 'stacked' } })
+    }, { variant: { layout: 'default' } })
   ]),
-  pageLayout({ id: 'sponsor', name: 'Sponsorship', description: 'A section front, the rates as a list grouped by kind, the terms in figures, and a notice to ask about a date.', category: 'pricing', tags: ['sponsor', 'advertise', 'rates', 'media kit', 'newsletter'] }, (b) => [
-    intro(b),
-    b.place('pricing.menu', { eyebrow: '' }),
-    b.place('stats.row', { eyebrow: '' }, muted),
-    b.place('cta.banner', { eyebrow: '', heading: 'Ask about a date', lead: 'Write with the issue you have in mind and a line about what you would like to say.', primaryLabel: 'Write to us', primaryLink: pageLink('contact') })
+  pageLayout({ id: 'sponsor', name: 'Sponsorship', description: 'The rates on one sheet under the page’s title, the terms in figures, and a notice to ask about a date.', category: 'pricing', tags: ['sponsor', 'advertise', 'rates', 'media kit', 'newsletter'] }, (b) => [
+    b.place('pricing.menu', {
+      ...title,
+      lead: 'Every notice is marked as the sponsor’s. Prices are in US dollars.',
+      items: [
+        { category: 'In the letter', name: 'One letter', price: '$250', description: 'Your name at the top and a paragraph of up to 80 words near the end, with one link.', tags: '' },
+        { category: 'In the letter', name: 'Four in a row', price: '$900', description: 'The same place in four letters, with a different paragraph each week if you like.', tags: 'Book four weeks ahead' },
+        { category: 'In print', name: 'A full page', price: '$600', description: 'One page of an issue, facing the letters. Send the artwork or have us set the words.', tags: '' },
+        { category: 'In print', name: 'The inside cover', price: '$850', description: 'The first page a reader turns to. One sponsor an issue.', tags: '' }
+      ],
+      note: 'Sponsors never see an essay before it is published, and nothing they sell is reviewed.'
+    }, { variant: { layout: 'sheet' } }),
+    b.place('stats.row', {
+      eyebrow: '',
+      heading: 'The terms in figures',
+      lead: '',
+      items: [
+        { value: '1', unit: 'sponsor', label: 'In each letter, never more', context: '' },
+        { value: '80', unit: 'words', label: 'For the sponsor’s paragraph, marked as theirs', context: '' },
+        { value: '4', unit: 'weeks', label: 'Of notice to book a date', context: '' }
+      ],
+      note: ''
+    }, muted),
+    b.place('cta.banner', { eyebrow: '', heading: 'Ask about a date', lead: 'Write with the issue you have in mind and a line about what you would like to say.', primaryLabel: 'Write to us', primaryLink: { type: 'email', target: 'ads@example.com' } })
   ]),
   pageLayout({ id: 'landing', name: 'Subscription offer', description: 'A page of its own for one offer, with no shared menu: the pitch, what comes with it, the rates, questions and one closing notice.', category: 'landing', tags: ['landing', 'subscribe', 'offer', 'campaign'], showHeader: false }, (b) => [
     // A page of its own, without the shared menu: its buttons go to its rates. The closing notice is the one section on
     // the soft ground; the dark ground stays the footer's.
-    b.place('hero.centered', { primaryLabel: 'See the rates', primaryLink: { type: 'anchor', target: 'rates' } }, { variant: { layout: 'start' } }),
+    b.place('hero.centered', { primaryLabel: 'See the rates', primaryLink: { type: 'anchor', target: 'rates' } }, { variant: { layout: 'banner' } }),
     b.place('features.grid'),
     b.place('pricing.plans', { eyebrow: '' }, { anchor: 'rates' }),
     b.place('faq.list'),
-    b.place('cta.banner', { primaryLabel: 'See the rates', primaryLink: { type: 'anchor', target: 'rates' } }, muted)
+    b.place('cta.banner', { heading: 'Start with the winter issue', lead: 'Read Crossings online today, with all thirteen earlier issues in the archive.', primaryLabel: 'See the rates', primaryLink: { type: 'anchor', target: 'rates' } }, muted)
   ]),
-  pageLayout({ id: 'portfolio', name: 'Photo essay', description: 'A section front, numbered plates with their captions, and the essay that goes with them.', category: 'portfolio', tags: ['photo essay', 'gallery', 'pictures', 'portfolio', 'plates'] }, (b) => [
-    intro(b),
-    b.place('media.gallery', { eyebrow: '' }),
-    b.place('content.text', { eyebrow: '' })
-  ]),
-  pageLayout({ id: 'legal', name: 'Policy', description: 'A plain page for a privacy policy, terms or another policy: the title and the text on the reading measure.', category: 'legal', tags: ['privacy', 'terms', 'policy', 'legal', 'cookies'] }, (b) => [
-    intro(b),
+  pageLayout({ id: 'portfolio', name: 'Photo essay', description: 'The essay beside the page’s title, and the numbered plates that go with it, each with its caption.', category: 'portfolio', tags: ['photo essay', 'gallery', 'pictures', 'portfolio', 'plates'] }, (b) => [
+    // The essay opens on its words, so the page stands up before its pictures are in.
     b.place('content.text', {
-      eyebrow: '',
-      heading: '',
+      ...title,
+      body: [
+        'The bridge closes at midnight, and the crew is on it ten minutes later. They work under two lamps on a trailer, in gloves thin enough to hold a rivet, and they talk less as the night goes on.',
+        'The deck comes up in sections, each the size of a dining table. Under it the old beams are sound in most places and not in four of them, and those four are what the eleven nights are for.',
+        'At half past five the lamps go off, the barriers are stacked against the parapet, and the first bus crosses a bridge that looks exactly as it did the evening before.'
+      ]
+    }, { variant: { layout: 'default' } }),
+    b.place('media.gallery', { eyebrow: '', heading: 'The plates', lead: '', images: [{ image: { assetId: null, alt: '' }, caption: 'The east span at one in the morning, its deck boards lifted.' }] })
+  ]),
+  pageLayout({ id: 'legal', name: 'Policy', description: 'A plain page for a privacy policy, terms or another policy: the text on the reading measure beside the title.', category: 'legal', tags: ['privacy', 'terms', 'policy', 'legal', 'cookies'] }, (b) => [
+    b.place('content.text', {
+      ...title,
       body: [
         '### Who we are',
-        'Say who publishes this website and how to reach you about this policy.',
+        'The editors named on the masthead publish this website. Write to letters@example.com with any question about this policy, and an editor will answer it.',
         '### What we collect',
-        'List what the site collects (the addresses readers give to subscribe, and letters sent through its forms, for example) and why.',
+        'The email address you give to subscribe, so that we can send what you asked for, and the name, town and words of any letter you send through our form, so that we can print or answer it.',
         '### How long we keep it',
-        'Say how long you keep each kind of information, and how a reader can ask you to remove theirs.'
+        'Your address until you unsubscribe, and letters we have not printed for one year. Write to us to have either removed sooner.'
       ]
-    }, { variant: { layout: 'stacked' } })
+    }, { variant: { layout: 'default' } })
   ])
 ];

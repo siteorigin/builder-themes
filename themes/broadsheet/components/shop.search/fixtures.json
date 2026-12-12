@@ -50,5 +50,77 @@
 			"heading": "",
 			"lead": ""
 		}
+	},
+	"own-sizes": {
+		"overrides": {
+			"heading": {
+				"base": {
+					"maxWidth": "8rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			},
+			"form": {
+				"base": {
+					"maxWidth": "24rem"
+				}
+			},
+			"submit": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.lg"
+					},
+					"paddingInline": {
+						"token": "space.xl"
+					},
+					"minHeight": "72px"
+				}
+			}
+		}
+	},
+	"suggestions-own-sizes": {
+		"variants": {
+			"layout": "suggestions"
+		},
+		"overrides": {
+			"heading": {
+				"base": {
+					"maxWidth": "8rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			},
+			"form": {
+				"base": {
+					"maxWidth": "24rem"
+				}
+			},
+			"submit": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.lg"
+					},
+					"paddingInline": {
+						"token": "space.xl"
+					},
+					"minHeight": "72px"
+				}
+			}
+		}
+	},
+	"wide-form": {
+		"overrides": {
+			"form": {
+				"base": {
+					"maxWidth": "60rem"
+				}
+			}
+		}
 	}
 }

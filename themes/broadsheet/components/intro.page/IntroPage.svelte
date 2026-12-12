@@ -4,7 +4,8 @@
 	 * section in red, the page title and an italic standfirst, centred on the page's axis at every width (REVIEW.md D29),
 	 * closed by space rather than a rule. The standfirst takes the reading measure whole and the
 	 * title is no wider than 1.2 times it (REVIEW.md D4, D5); on its own ground the front is a band with the section's
-	 * room below its words as above them (D3).
+	 * room below its words as above them (D3). Brief sets the description as plain reading text, for a page that goes
+	 * straight to its tables or names.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -18,6 +19,7 @@
 		lead = 'Who we are, how we choose what we publish and how a reader becomes a writer here.',
 		showBreadcrumbs = false,
 		variant_tone = 'muted',
+		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -37,7 +39,7 @@
 	const nameId = `so-crumbs:${uid}`;
 </script>
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	{#if steps.length}
 		<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
 		<nav class="intro__breadcrumb" aria-labelledby={nameId}>
@@ -181,6 +183,16 @@
 		text-wrap: balance;
 	}
 
+	/* Brief: the description is a note before the matter, not a standfirst, so it is the page's own reading text. */
+	.intro__lead:where(.intro--layout-brief *) {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		font-style: normal;
+	}
+
 	/* On its own ground the band's last line gives up its half-leading, so the words sit as far inside the lower edge as
 	 * inside the upper one, by glyphs (REVIEW.md D3: above over below 0.9 to 1.1). */
 	.intro__lead:where(.intro--tone-muted *, .intro--tone-inverse *) {
@@ -190,5 +202,38 @@
 	.intro__crumb-link:where(:active) {
 		text-decoration: underline;
 		background: color-mix(in srgb, currentColor 12%, transparent);
+	}
+
+	/* Across the page: the title on the page's start edge, as long as its line needs, the description under it at the
+	 * start of the page's end column, so what follows runs the width of the page under one headline. */
+	.intro:where(.intro--layout-across) {
+		align-items: stretch;
+		text-align: start;
+	}
+	.intro__crumbs:where(.intro--layout-across *) {
+		justify-content: start;
+	}
+	.intro__heading:where(.intro--layout-across *) {
+		max-width: none;
+	}
+	.intro__lead:where(.intro--layout-across *) {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		font-style: normal;
+		text-wrap: balance;
+	}
+	@media (min-width: 1024px) {
+		.intro__heading:where(.intro--layout-across *) {
+			font-size: var(--so-text-display-size);
+			line-height: var(--so-text-display-line-height);
+			letter-spacing: var(--so-text-display-tracking);
+		}
+		.intro__lead:where(.intro--layout-across *) {
+			margin-block-start: var(--so-space-xl);
+			margin-inline-start: calc((100% + var(--so-grid-gutter)) / 3);
+		}
 	}
 </style>

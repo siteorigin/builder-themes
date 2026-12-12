@@ -541,5 +541,25 @@
 			"eyebrow": "Compare subscriptions",
 			"heading": ""
 		}
+	},
+	"resized-parts": {
+		"props": {},
+		"overrides": {
+			"heading": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			},
+			"planHeader": {
+				"base": {
+					"paddingBlockStart": {
+						"token": "space.lg"
+					},
+					"paddingBlockEnd": {
+						"token": "space.xl"
+					}
+				}
+			}
+		}
 	}
 }

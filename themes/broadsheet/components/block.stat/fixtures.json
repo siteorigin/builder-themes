@@ -28,5 +28,22 @@
 			"label": "Notice to move a weekday booking at no charge",
 			"footnote": "Applies to visits booked Monday to Friday. Weekend and emergency visits can be moved until noon the day before."
 		}
+	},
+	"sized": {
+		"props": {},
+		"overrides": {
+			"figure": {
+				"base": {
+					"gap": {
+						"token": "space.3xl"
+					}
+				}
+			},
+			"footnote": {
+				"base": {
+					"maxWidth": "16rem"
+				}
+			}
+		}
 	}
 }

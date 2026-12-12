@@ -22,6 +22,7 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: 'Volunteers laying willow along a riverbank at low water' },
+		printed = false,
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -35,10 +36,6 @@
 		class: className = ''
 	} = $props();
 </script>
-
-{#snippet picture()}
-	<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
-{/snippet}
 
 <section
 	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, so_editing && 'hero--editing', so_o?.root, className]}
@@ -67,7 +64,9 @@
 				</div>
 			{/if}
 		</div>
-		{@render picture()}
+		<div class={['hero__figure', printed && has(image) && 'hero__print', so_o?.figure]}>
+			<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 50vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+		</div>
 	</div>
 </section>
 
@@ -104,20 +103,17 @@
 		margin-inline: auto;
 	}
 
-	/* The Copy part: kicker, headline, standfirst and actions, a grid of one column so their margins stay their own. */
+	/* The Copy part: kicker, headline, standfirst and actions, one column whose items keep margins of their own. */
 	.hero__content {
 		grid-area: content;
-		display: grid;
-		grid-template-columns: minmax(0, 1fr);
-		grid-template-areas: 'eyebrow' 'heading' 'lead' 'actions';
-		align-content: start;
+		display: flex;
+		flex-direction: column;
 		min-width: 0;
 	}
 
 	/* The opening's parts open up going down (REVIEW.md D19): the kicker `space.lg` over the headline, the headline
 	 * `space.md` over the standfirst, the standfirst `space.xl` over its actions. */
 	.hero__eyebrow {
-		grid-area: eyebrow;
 		margin-block-end: var(--so-space-lg);
 		font-family: var(--so-text-eyebrow-family);
 		font-size: var(--so-text-eyebrow-size);
@@ -132,7 +128,6 @@
 	}
 
 	.hero__heading {
-		grid-area: heading;
 		max-width: 20em;
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
@@ -145,7 +140,6 @@
 
 	/* The standfirst takes the reading measure whole, within its column (REVIEW.md D4), in the ground's own ink (D8). */
 	.hero__lead {
-		grid-area: lead;
 		max-width: var(--so-container-reading);
 		margin-block-start: var(--so-space-md);
 		font-family: var(--so-text-lead-family);
@@ -159,11 +153,9 @@
 	}
 
 	.hero__actions {
-		grid-area: actions;
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
-		align-self: start;
 		gap: var(--so-space-sm);
 		margin-block-start: var(--so-space-xl);
 	}
@@ -171,16 +163,21 @@
 		width: 100%;
 	}
 
+	/* The picture's side of the split: the box the copy's share leaves, which the picture fills. */
+	.hero__figure {
+		grid-area: media;
+		min-width: 0;
+		margin-block-start: var(--so-space-2xl);
+	}
 	/* The picture: 4:5 on a phone, no rounded corners, a faint paper tint showing until it loads. */
 	:where(.hero__container) :global(.hero__media) {
-		grid-area: media;
 		width: 100%;
-		margin-block-start: var(--so-space-2xl);
 		aspect-ratio: 4 / 5;
 		object-fit: cover;
 		border-radius: var(--so-radius-md);
 	}
 	:where(.hero__container) :global(.hero__media:where(:not(.so-img--placeholder))) {
+		display: block;
 		background: color-mix(in srgb, currentColor 6%, transparent);
 	}
 
@@ -237,31 +234,53 @@
 		:where(.hero--layout-media-start) .hero__content {
 			grid-column: var(--hero-line) / -1;
 		}
-		:where(.hero__container) :global(.hero__media) {
+		.hero__figure {
 			grid-row: 1;
 			grid-column: var(--hero-line) / -1;
 			align-self: center;
 			margin-block-start: 0;
-			aspect-ratio: 1;
 		}
-		:where(.hero--layout-media-start .hero__container) :global(.hero__media) {
+		:where(.hero--layout-media-start) .hero__figure {
 			grid-column: 1 / var(--hero-line);
 		}
+		:where(.hero__container) :global(.hero__media) {
+			aspect-ratio: 1;
+		}
+	}
+
+	/* Printed: the picture takes the site's own two inks, its darks the dark ground and its lights the ink on it. The
+	 * print stands where the picture does, and the picture fills it. */
+	.hero__print {
+		position: relative;
+		isolation: isolate;
+		background-color: var(--so-color-on-inverse);
+	}
+	.hero__print::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background-color: var(--so-color-inverse);
+		mix-blend-mode: screen;
+		pointer-events: none;
+	}
+	:where(.hero__print) :global(.hero__media) {
+		filter: grayscale(1) contrast(1.5);
+		mix-blend-mode: multiply;
 	}
 
 	/* Published, or in Preview, with no picture: the empty slot goes and the copy keeps one column, its headline at the
 	 * display size from tablet up. */
-	:where(.hero:not(.hero--editing) .hero__container) :global(.so-img--placeholder) {
+	.hero__figure:where(.hero:not(.hero--editing) *):where(:has(> :global(.so-img--placeholder))) {
 		display: none;
 	}
 	@media (min-width: 1024px) {
-		:where(.hero:not(.hero--editing)) .hero__container:where(:has(> :global(.so-img--placeholder))) {
+		:where(.hero:not(.hero--editing)) .hero__container:where(:has(.hero__figure > :global(.so-img--placeholder))) {
 			grid-template-columns: minmax(0, 1fr);
 		}
-		.hero__content:where(.hero:not(.hero--editing) .hero__container:has(> :global(.so-img--placeholder)) *) {
+		.hero__content:where(.hero:not(.hero--editing) .hero__container:has(.hero__figure > :global(.so-img--placeholder)) *) {
 			grid-column: 1 / -1;
 		}
-		.hero__heading:where(.hero:not(.hero--editing) .hero__container:has(> :global(.so-img--placeholder)) *) {
+		.hero__heading:where(.hero:not(.hero--editing) .hero__container:has(.hero__figure > :global(.so-img--placeholder)) *) {
 			font-family: var(--so-text-display-family);
 			font-size: var(--so-text-display-size);
 			line-height: var(--so-text-display-line-height);
