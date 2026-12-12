@@ -128,7 +128,7 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "A smaller picture beside the first. Shown only in Two pictures over the title."
+			"description": "A smaller picture beside the first in Two pictures over the title. In Second picture leads it opens the page, and the first stands in when there is none."
 		},
 		"caption": {
 			"type": "string",
@@ -963,6 +963,9 @@
 				},
 				"sequence": {
 					"label": "Two pictures over the title"
+				},
+				"inside": {
+					"label": "Second picture leads, title under it"
 				}
 			}
 		},

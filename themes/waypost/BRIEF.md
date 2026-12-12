@@ -74,6 +74,8 @@ fake ratings, a full-screen film before the rooms, hover-only information, and F
 - `log`: `blog.posts` with the `log` layout, the newest update large beside its picture and the earlier ones as rows read down
   their dates. `storeys` stacks the updates with the first at the foot, as a building goes up; the `progress-log`
   archive layout opens a development's progress page with it.
+- `stay`: `stay.welcome`, a whole place introduced by its one house rule beside a cut-out drawing that hangs from the top of
+  the page. Hero `inside` opens an update on a picture taken within the work, where the list shows it from outside.
 - `facts`: `facts.band`, a ruled `<dl>` of three to five label-over-value facts, joined to the title surface above it.
 - `listing`: `listing.cards`, built to compare: a picture (or, for a home, its whole plan) with its status in words and a
   square mark, title and summary, then up to four labelled facts in fixed columns (a missing value keeps its place),

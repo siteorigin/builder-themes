@@ -1833,5 +1833,65 @@
 				}
 			}
 		]
+	},
+	"inside-two": {
+		"variants": {
+			"layout": "inside"
+		},
+		"props": {
+			"eyebrow": "27 March 2026",
+			"heading": "The frame is rising",
+			"lead": "The concrete frames are up to their gables.",
+			"facts": [],
+			"routes": [],
+			"image": {
+				"assetId": "@media:sr-progress-2",
+				"alt": ""
+			},
+			"image2": {
+				"assetId": "@media:sr-inside-2",
+				"alt": ""
+			}
+		}
+	},
+	"inside-one-picture": {
+		"variants": {
+			"layout": "inside"
+		},
+		"props": {
+			"eyebrow": "27 March 2026",
+			"heading": "The frame is rising",
+			"lead": "The concrete frames are up to their gables.",
+			"facts": [],
+			"routes": [],
+			"image": {
+				"assetId": "@media:sr-progress-2",
+				"alt": ""
+			},
+			"image2": {
+				"assetId": null,
+				"alt": ""
+			}
+		}
+	},
+	"inside-long": {
+		"variants": {
+			"layout": "inside"
+		},
+		"props": {
+			"eyebrow": "27 March 2026",
+			"heading": "The concrete frames of Blocks A and B are up to their gables beside the water",
+			"lead": "The concrete frames are up to their gables.",
+			"facts": [],
+			"routes": [],
+			"image": {
+				"assetId": "@media:sr-progress-2",
+				"alt": ""
+			},
+			"image2": {
+				"assetId": "@media:sr-inside-2",
+				"alt": ""
+			}
+		}
 	}
 }

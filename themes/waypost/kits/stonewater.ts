@@ -16,6 +16,7 @@ import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/c
 import { entryLink, listFrom, listing, listingFields, pictureList, pictures, PLAN_CARD_FIELDS, contactFields } from './shared';
 
 const NONE = { type: 'none', target: '' };
+const NO_PICTURE = { assetId: null, alt: '' };
 const RENDER = 'Illustrative rendering';
 
 /** The four homes' entry IDs, so the pages can link to each. */
@@ -137,14 +138,14 @@ const HOMES = [
 ];
 
 // Each seeded update says it is a sample in its own excerpt, so the framing travels with it to the archive and its page.
-const update = (title: string, date: string, excerpt: string, image: string, body: string[]) => ({
+const update = (title: string, date: string, excerpt: string, image: string, inside: { image: string; alt: string }, body: string[]) => ({
   title,
   publishedAt: date,
   draft: false,
   excerpt: `Illustrative update. ${excerpt}`,
   featuredImage: `@media:${image}`,
   body: body.join('\n\n'),
-  values: { gallery: [] }
+  values: { inside: { assetId: sampleRef(inside.image), alt: inside.alt }, gallery: [] }
 });
 
 export const STONEWATER_KIT: SiteKit = siteKit(
@@ -268,18 +269,12 @@ export const STONEWATER_KIT: SiteKit = siteKit(
         b.place('booking.panel', { eyebrow: '', heading: 'Ask about a home, or for the brochure', lead: 'Tell us which home interests you and we will send its current price and plans, or the brochure.', primaryLabel: 'Send an enquiry', primaryLink: pageLink('book'), secondaryLabel: '', details: [], phone: '', email: '', note: 'An enquiry is not a reservation.' }, { variant: { tone: 'default' } })
       ]),
       kitPage({ key: 'location', title: 'Location', route: '/location/', description: 'Where {siteName} is and how far everything else is.' }, (b) => [
-        // The place itself, not the building again: the promenade and the old harbour across the water.
+        // Where the garden ends and the public path begins: the question every waterside buyer asks.
         b.place('hero.panorama', {
-          eyebrow: 'Location', heading: 'Across from the old harbour', headingLevel: 'h1', lead: 'Times from the front door, as the developer estimates them.',
-          image: sampleImage('sr-promenade'), caption: 'Illustrative view', primaryLabel: '', secondaryLabel: '', note: '',
-          factsLabel: 'From the front door',
-          facts: [
-            { id: 'a1', label: 'Shops', value: '5 min walk' },
-            { id: 'a2', label: 'Station', value: '8 min walk' },
-            { id: 'a3', label: 'School', value: '12 min walk' },
-            { id: 'a4', label: 'Old town', value: '10 min by bike' }
-          ]
-        }, { variant: { layout: 'sheet' } }),
+          eyebrow: '', heading: 'The promenade is for everyone. The garden is for residents.', headingLevel: 'h1',
+          lead: 'It is a 5 minute walk to the shops, 8 to the station and 12 to the school, or 10 minutes by bike to the old town. Times are from the front door, as the developer estimates them.',
+          image: sampleImage('sr-garden'), caption: 'Illustrative rendering', primaryLabel: '', secondaryLabel: '', note: ''
+        }, { variant: { layout: 'inside' } }),
         b.place('place.arrival', {
           eyebrow: 'Where it is',
           heading: 'On the waterside promenade',
@@ -289,18 +284,18 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           items: [
             { id: 'l1', label: 'By train', text: 'The station is at the end of the high street, with trains to the city.' },
             { id: 'l4', label: 'By bike', text: 'The promenade leads to the old town and the park. Residents have a covered cycle store.' },
-            { id: 'l5', label: 'On foot', text: 'The promenade runs the length of the site and is open to everyone.' }
+            { id: 'l5', label: 'On foot', text: 'The promenade runs the length of the site.' }
           ],
           directionsLabel: '',
           directionsLink: NONE,
           mapNote: '',
-          caption: ''
+          image: sampleImage('sr-promenade'),
+          caption: 'Illustrative view'
         }),
         b.place('faq.list', {
           eyebrow: 'Practical', heading: 'Getting about', headingLevel: 'h2', lead: '',
           items: [
             { id: 'q5', question: 'Is there parking?', answer: ['There are spaces off the access road, some with charging points. Allocation is agreed when you reserve a home.'] },
-            { id: 'q7', question: 'Is the promenade public?', answer: ['Yes. The path along the water is open to everyone, and the courtyard garden is for residents.'] },
             { id: 'q8', question: 'Where is the sales suite?', answer: ['On the promenade, beside Block A. It is open Thursday to Sunday, 10am to 4pm.'] }
           ],
           structuredData: true
@@ -396,22 +391,22 @@ export const STONEWATER_KIT: SiteKit = siteKit(
           singularName: 'Update',
           route: '/progress/',
           kind: 'editorial',
-          fields: { gallery: pictureList('Pictures'), ...contactFields('+44 1632 960518', 'sales@stonewater.example') },
+          fields: { inside: { type: 'image', label: 'Picture from inside', default: NO_PICTURE, description: 'Opens this update’s own page, from within the work. The featured picture shows it from outside, in the list.' }, gallery: pictureList('Pictures'), ...contactFields('+44 1632 960518', 'sales@stonewater.example') },
           archivePreset: { layout: 'featured', show: { author: false, categories: false, readMore: false } }
         },
         entryLayout: 'update',
         archiveLayout: 'progress-log',
         inMenu: false,
         entries: [
-          update('Groundworks have started', '2025-11-21', 'The quay has been cleared and levelled, and the foundation trenches are being dug.', 'sr-progress-1', [
+          update('Groundworks have started', '2025-11-21', 'The quay has been cleared and levelled, and the foundation trenches are being dug.', 'sr-progress-1', { image: 'sr-inside-1', alt: 'The view along a foundation trench, with its steel cage laid in it' }, [
             'The quay has been cleared and levelled for Blocks A and B, the four buildings on the water, and their foundation trenches are being dug. The foundations and then the concrete frames come next.',
             'Dates in this log are illustrative.'
           ]),
-          update('The frame is rising', '2026-03-27', 'The concrete frames of Blocks A and B, the four buildings on the water, are up to their gables.', 'sr-progress-2', [
+          update('The frame is rising', '2026-03-27', 'The concrete frames of Blocks A and B, the four buildings on the water, are up to their gables.', 'sr-progress-2', { image: 'sr-inside-2', alt: 'Looking up through the open concrete frame to the gable and the sky' }, [
             'Each floor was cast, left to cure and then carried the next. The crane stays until the roofs are on.', 'The stairs and lift shafts follow the frames. After them come the windows, so the rooms can dry out before the plastering starts.',
             'Dates in this log are illustrative.'
           ]),
-          update('Cladding begins on the lower floors', '2026-11-20', 'Limestone cladding is going on to the lower floors, behind scaffolding.', 'sr-progress-3', [
+          update('Cladding begins on the lower floors', '2026-11-20', 'Limestone cladding is going on to the lower floors, behind scaffolding.', 'sr-progress-3', { image: 'sr-inside-3', alt: 'The walkway between the scaffold and the new limestone, with one panel still to go on' }, [
             'The first limestone panels are on the lower floors. The timber details follow.',
             'Dates in this log are illustrative.'
           ])

@@ -8,10 +8,11 @@
  * /gallery/ · /amenities/ · /area-guide/ · /faqs/ · /book/ (every enquiry button goes there).
  */
 import type { SiteKit } from '@catalogue/content';
-import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
+import { kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { listing, listingFields, table, contactFields } from './shared';
 
 const NONE = { type: 'none', target: '' };
+const NO_PICTURE = { assetId: null, alt: '' };
 const g = (id: string, caption: string) => ({ id: `g-${id}`, image: sampleImage(id), caption, action: 'image', link: NONE });
 
 const COTTAGE = listing(
@@ -21,6 +22,8 @@ const COTTAGE = listing(
     kicker: 'Holiday cottage by the sea',
     excerpt: 'A whitewashed stone cottage above a pebble bay: three bedrooms, a wood stove and a terrace that faces the water.',
     image: 'sw-living',
+    // The page opens on its drawing, so the living room stays in the gallery.
+    galleryKeepsImage: true,
     card: ['Sleeps 5', '3 bedrooms', '1 bathroom'],
     price: 'Quoted for your dates',
     priceNote: 'The owner replies with the price',
@@ -49,6 +52,7 @@ const COTTAGE = listing(
       ['Arriving', 'Dogs', 'Up to two, not upstairs or on the furniture'],
       ['Arriving', 'Steps', 'At the front door, and a steep stair to the attic']
     ],
+    extra: { rule: 'Dogs downstairs, please.', ruleNote: 'Up to two, and off the furniture. For the rest of you: three bedrooms, a wood stove and a terrace that faces the water.', drawing: { assetId: sampleRef('sw-dogs'), alt: 'Two dogs sitting at the foot of a steep wooden stair, looking up it' } },
     body: [
       'Seaward Cottage sits on a grassy headland, a few minutes’ walk from a pebble bay. The front door opens onto a living room with a wood stove, and the kitchen, dining table and terrace all face the sea.',
       'The three bedrooms sleep five: a double, a twin and a single under the eaves. There is one bathroom, with a roll-top bath.'
@@ -262,7 +266,12 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
           route: '/cottage/',
           kind: 'structured',
           pages: { detail: true, archive: false },
-          fields: listingFields(contactFields('+44 1632 960245', 'owner@seawardcottage.example'))
+          fields: listingFields({
+            rule: { type: 'string', label: 'House rule', default: '', description: 'The one rule guests will remember, set large at the top of the page. With none, the name is set large instead.' },
+            ruleNote: { type: 'string', label: 'Under the rule', default: '', description: 'A sentence under the house rule.' },
+            drawing: { type: 'image', label: 'Cut-out picture', default: NO_PICTURE, description: 'A picture of the rule on a transparent ground. With none, the featured picture stands there.' },
+            ...contactFields('+44 1632 960245', 'owner@seawardcottage.example')
+          })
         },
         entryLayout: 'rental',
         entries: [COTTAGE]

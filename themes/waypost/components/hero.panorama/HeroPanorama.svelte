@@ -14,7 +14,8 @@
 	 * foot, and the other homes are a narrow index under the title beside it; sheet is a drawing sheet,
 	 * the facts a ruled ledger beside the picture and the title a block across its foot; panel-overlap stands a panel of
 	 * the content's width on the picture's foot, for a facts.band to join; sequence adds a second picture beside the
-	 * first. On a phone every layout is the picture, then the stepped title and plain blocks under it, except homes, whose
+	 * first; inside is flush again, taller, and opens on the second picture where there is one, so a list can show a place
+	 * from outside and its own page can start within. On a phone every layout is the picture, then the stepped title and plain blocks under it, except homes, whose
 	 * title comes first. With no picture, the frame shows quiet contour lines.
 	 */
 	import { has } from '../runtime/util.js';
@@ -66,12 +67,15 @@
 	const working = $derived(factList.length > 0 || routeList.length > 0);
 	// A heading of a dozen words steps down from the display style to the page-title style, so it stays within three or four lines.
 	const long = $derived(String(heading ?? '').trim().length > 46);
+	const inside = $derived(variant_layout === 'inside');
+	/** The picture that leads: Inside opens on the second one, and keeps the first for an entry that has no other. */
+	const opening = $derived(inside && has(image2) ? image2 : image);
 	const pair = $derived(variant_layout === 'sequence' && has(image2));
 	// The picture label says what the picture is (an illustrative rendering), so it shows only with a picture.
-	const captionShown = $derived(has(caption) && has(image));
+	const captionShown = $derived(has(caption) && has(opening));
 	// With every field cleared there is nothing to show: the published page draws no empty plate, and Edit keeps a
 	// place to click.
-	const empty = $derived(!has(image) && !pair && !hasPanel && routeList.length === 0);
+	const empty = $derived(!has(opening) && !pair && !hasPanel && routeList.length === 0);
 	const shaped = $derived(typeof so_o?.image === 'string' && so_o.image.split(/\s+/).some((name) => name && !name.startsWith('so-part--')));
 	const routedIndex = $derived(variant_layout === 'index' && routeList.length > 0);
 	const homesSplit = $derived(variant_layout === 'homes' && !routeList.length && hasPanel);
@@ -109,10 +113,11 @@
 			'hero',
 			'so-section',
 			`hero--tone-${variant_tone}`,
-			`hero--layout-${variant_layout}`,
+			`hero--layout-${inside ? 'panel-flush' : variant_layout}`,
+			inside && 'hero--inside',
 			`hero--shape-${variant_shape}`,
 			pair && 'hero--pair',
-			!has(image) && 'hero--no-image',
+			!has(opening) && 'hero--no-image',
 			working && 'hero--working',
 			factList.length > 0 && 'hero--has-facts',
 			routeList.length > 0 && 'hero--has-routes',
@@ -125,9 +130,9 @@
 			<div class={['hero__picture-side', routedIndex && so_o?.indexPicture, pair && so_o?.firstPicture, homesSplit && so_o?.homesPicture]}>
 				<figure class={['hero__media', fullCrop && 'hero__media--fill', shaped && 'hero__media--shaped', so_o?.media]}>
 					<div class="hero__crop">
-						{#if has(image)}
+						{#if has(opening)}
 							<!-- A phone's frame is far taller than a panorama, so the cropped picture is drawn wider than the screen. -->
-							<SoImage {image} eager={so_eager} sizes="(min-width: 768px) 100vw, 170vw" class={['hero__image', so_o?.image]} />
+							<SoImage image={opening} eager={so_eager} sizes="(min-width: 768px) 100vw, 170vw" class={['hero__image', so_o?.image]} />
 						{:else}
 							{@render art()}
 						{/if}
@@ -288,6 +293,9 @@
 	}
 	.hero:where(.hero--shape-strip) {
 		--hero-ratio: 5 / 2;
+	}
+	.hero:where(.hero--inside) {
+		--hero-ratio: 4 / 5;
 	}
 
 	.hero__inner {
@@ -1047,6 +1055,9 @@
 		/* Flush: the title runs along the picture's foot with the copy and the actions at its end. */
 		.hero:where(.hero--layout-panel-flush:not(.hero--shape-strip)) {
 			--hero-ratio: 13 / 5;
+		}
+		.hero:where(.hero--inside) {
+			--hero-ratio: 12 / 5;
 		}
 		.hero__panel:where(.hero--layout-panel-flush *):where(:nth-child(n)) {
 			grid-template-columns: minmax(0, 1fr) auto;

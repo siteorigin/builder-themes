@@ -93,17 +93,19 @@ const panorama = (b: ContentBuilder, layout: 'panel-overlap' | 'panel-below' | '
     { variant: { layout } }
   );
 
-/** One neighbouring entry as a whole-row link: a small "Previous" or "Next" over the entry's name in the display face. */
-function neighbour(b: ContentBuilder, id: 'prev' | 'next', label: string, rows = false): string {
+/**
+ * One neighbouring entry as a whole-row link: a small "Previous" or "Next" over the entry's name in the display face.
+ * `end` puts it at the row's end, its arrow pointing on.
+ */
+function neighbour(b: ContentBuilder, id: 'prev' | 'next', label: string, rows = false, end = id === 'next'): string {
   const entry = id === 'prev' ? 'prevEntry' : 'nextEntry';
-  const end = id === 'next';
   // The arrow points the way the entry lies (base.css.ts mirrors it on right-to-left pages); decorative, as the label says it.
   const arrow = b.icon(`${id}-arrow`, end ? 'arrow-right' : 'arrow-left', { name: 'Arrow', styles: { customCss: 'flex: none; width: 1.1em; height: 1.1em; color: var(--so-color-brand)' } });
   return b.el(
     id,
     'div',
     {
-      name: end ? 'Next entry' : 'Previous entry',
+      name: id === 'next' ? 'Next entry' : 'Previous entry',
       link: e(entry),
       when: e(entry),
       styles: {
@@ -134,8 +136,10 @@ function neighbour(b: ContentBuilder, id: 'prev' | 'next', label: string, rows =
  * a small label over the entry's name, each in half the row. Each shows only
  * while there is an entry that way. `tone` is the ground of the section before it, so the row reads as that section's
  * foot rather than a band of its own. `all` adds a way back to the collection's own page between the two.
+ * `told` is for a record read in the order things happened: the collection lists its newest first, so the entry after
+ * this one in the list came before it, and stands at the start.
  */
-function entryNav(b: ContentBuilder, tone: 'default' | 'muted' = 'default', all?: { label: string; collection: string }): string {
+function entryNav(b: ContentBuilder, tone: 'default' | 'muted' = 'default', all?: { label: string; collection: string }, told?: { before: string; after: string }): string {
   return b.el(
     'more',
     'nav',
@@ -174,9 +178,9 @@ function entryNav(b: ContentBuilder, tone: 'default' | 'muted' = 'default', all?
           }
         },
         [
-          neighbour(b, 'prev', 'Previous', Boolean(all)),
+          told ? neighbour(b, 'next', told.before, Boolean(all), false) : neighbour(b, 'prev', 'Previous', Boolean(all)),
           ...(all ? [b.link('more-all', collectionLink(all.collection), all.label, 'text', { name: 'All entries', styles: { base: { customCss: 'grid-column: 2 / 3; grid-row: 1; justify-self: center' }, phone: { customCss: 'grid-column: 1 / -1; grid-row: 3; justify-self: start' } } })] : []),
-          neighbour(b, 'next', 'Next', Boolean(all))
+          told ? neighbour(b, 'prev', told.after, Boolean(all), true) : neighbour(b, 'next', 'Next', Boolean(all))
         ]
       )
     ]
@@ -256,7 +260,7 @@ export const STAY_LAYOUT = layout(
 export const RENTAL_LAYOUT = layout(
   'rental',
   'Holiday home',
-  'One whole place to stay: its name and the facts on a panel beside its picture, the quote and the enquiry together, who sleeps where, what is provided and how arriving works, the house room by room, the description, then an enquiry about dates that the owner answers.',
+  'One whole place to stay: its name, its one house rule set large beside a drawing (or its photograph), and the facts in a line, the quote and the enquiry together, who sleeps where, what is provided and how arriving works, the house room by room, the description, then an enquiry about dates that the owner answers.',
   ['cottage', 'holiday home', 'rental', 'villa', 'self-catering'],
   (b) => {
     const c: Cues = {
@@ -267,7 +271,7 @@ export const RENTAL_LAYOUT = layout(
       next: [['You send', 'Your dates and who is coming'], ['The owner replies', 'With what is free and the price'], ['Then', 'Nothing is reserved until you agree']]
     };
     return [
-      panorama(b, 'panel-beside', '', FACTS),
+      b.place('stay.welcome', { heading: e('title'), headingLevel: 'h1', line: e('field.rule'), lead: e('field.ruleNote'), facts: FACTS, image: e('field.drawing'), photo: e('featuredImage') }),
       decision(b, c),
       particulars(b, 'Planning your stay', 'default'),
       pictures(b, 'Room by room'),
@@ -425,17 +429,17 @@ export const UNIT_LAYOUT = layout(
 export const UPDATE_LAYOUT = layout(
   'update',
   'Dated progress update',
-  'A dated update: the photograph of the month whole, its date, title and summary under it, the account, any further pictures, the previous and next updates and the whole log, then an enquiry.',
+  'A dated update: the month’s photograph, from inside the work where there is one, its date, title and summary under it, the account, any further pictures, what came before and after it and the whole log, then an enquiry.',
   ['progress', 'update', 'news', 'construction'],
   (b) => [
     b.place(
       'hero.panorama',
-      { eyebrow: e('publishedAt'), heading: e('title'), headingLevel: 'h1', lead: e('excerpt'), image: e('featuredImage'), primaryLabel: '', secondaryLabel: '', caption: '', note: '' },
-      { variant: { layout: 'panel-flush' } }
+      { eyebrow: e('publishedAt'), heading: e('title'), headingLevel: 'h1', lead: e('excerpt'), image: e('featuredImage'), image2: e('field.inside'), primaryLabel: '', secondaryLabel: '', caption: '', note: '' },
+      { variant: { layout: 'inside' } }
     ),
     about(b, 'On site', 'muted'),
     only(b, b.place('media.gallery', { eyebrow: '', heading: 'More photographs', lead: '', images: PICTURES }, { variant: { tone: 'muted' } }), 'field.gallery'),
-    entryNav(b, 'muted', { label: 'All updates', collection: 'progress' }),
+    entryNav(b, 'muted', { label: 'All updates', collection: 'progress' }, { before: 'What came before', after: 'What came next' }),
     closing(b, {
       action: 'Enquire about a home',
       note: 'An enquiry is not a reservation.',
