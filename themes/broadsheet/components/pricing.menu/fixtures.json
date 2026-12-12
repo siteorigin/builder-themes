@@ -197,5 +197,10 @@
 			"eyebrow": "Rates",
 			"heading": ""
 		}
+	},
+	"sheet": {
+		"variant": {
+			"layout": "sheet"
+		}
 	}
 }

@@ -56,6 +56,7 @@
 	import { has } from '../runtime/util.js';
 	import { visitorLanguage, visitorText } from '../runtime/visitor-text.js';
 	import { siteAddress } from '../runtime/site-address.js';
+	import SoLink from '../runtime/Link.svelte';
 	import SoRichText from '../runtime/RichText.svelte';
 	import SoTurnstile from '../runtime/Turnstile.svelte';
 
@@ -75,6 +76,9 @@
 		privacyNotice = [],
 		redirect = null,
 		align = 'start',
+		signature = '',
+		alternativeLabel = '',
+		alternativeLink = null,
 		variant_tone = 'default',
 		so_text,
 		so_editing,
@@ -527,6 +531,7 @@
 					{/if}
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(signature)}<p data-so-text={so_text?.('signature')} class={['so-form__signature', so_o?.signature]} style:--so-form-letters={Math.max(6, String(signature).length)}>{signature}</p>{/if}
 			</div>
 		{/if}
 		<div class="so-form__body">
@@ -550,7 +555,7 @@
 				{#if provider === 'netlify'}<input type="hidden" name="form-name" value={netlifyName} />{/if}
 				{#if provider === 'web3forms'}<input type="hidden" name="access_key" value={key} />{/if}
 				{#if nativeRedirect}<input type="hidden" name="redirect" value={nativeRedirect} />{/if}
-				{#if setup}{@render setupNote(uid + '-setup', setup)}{/if}
+				{#if setup && !oneRow}{@render setupNote(uid + '-setup', setup)}{/if}
 				{#each fields as field, i (field.id)}
 					{#if field.type === 'choice' || field.type === 'checkboxes'}
 						<!-- Disabled while a message sends, as the text fields are read-only: its answers were already taken. -->
@@ -654,7 +659,13 @@
 				{#if !oneRow}
 					<div class="so-form__actions">{@render send()}</div>
 				{/if}
+				<!-- One field and its button read as one object; why it cannot send yet stands under it. -->
+				{#if setup && oneRow}<div class="so-form__after">{@render setupNote(uid + '-setup', setup)}</div>{/if}
 			</form>
+			<!-- Until a service takes the form, the way to reach the writer that does work. -->
+			{#if !connected && has(alternativeLabel)}
+				<p class="so-form__alternative"><SoLink data-so-text={so_text?.('alternativeLabel')} link={alternativeLink} class={['so-link', so_o?.alternative]}>{alternativeLabel}</SoLink></p>
+			{/if}
 			<!-- Live regions stay in the page, outside the busy form, so their changes are announced. Empty, they take no room. -->
 			<div class="so-form__messages">
 				<p class={['so-form__status', 'so-form__status--' + noticeKind]} role="status">{#if notice}{#if noticeKind === 'sent'}{@render mark('sent')}{/if}<span>{notice}</span>{/if}</p>
@@ -827,6 +838,24 @@
 		line-height: var(--so-text-display-line-height);
 		text-transform: var(--so-text-display-transform, none);
 	}
+	/* The writer's name, signed: the reading face's italic, set large, in the ground's second ink. */
+	.so-form__signature {
+		margin-block-start: var(--so-space-lg);
+		font-family: var(--so-text-lead-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.15), max(calc(100cqi / (var(--so-form-letters, 12) * 0.46)), var(--so-text-h1-size)));
+		line-height: 1;
+		font-weight: var(--so-text-lead-weight);
+		font-style: italic;
+		letter-spacing: var(--so-text-display-tracking);
+		color: var(--so-color-brand);
+		text-wrap: balance;
+	}
+	.so-form__signature:where(.so-form--tone-default *) {
+		color: var(--so-surface-ink, var(--so-color-brand));
+	}
+	.so-form__signature:where(.so-form--tone-inverse *) {
+		color: var(--so-color-accent);
+	}
 	.so-form__lead:where(.so-form--align-spread *) {
 		white-space: pre-line;
 		text-wrap: pretty;
@@ -844,6 +873,21 @@
 		.so-form__heading:where(.so-form--align-spread *) {
 			grid-area: 1 / 1 / span 2;
 		}
+		/* Signed, the heading is the letter's first line and the name its last, across the foot of the same column. */
+		.so-form__heading:where(.so-form--align-spread .so-form__intro:has(> .so-form__signature) *) {
+			grid-area: 1 / 1 / span 2;
+		}
+		/* The invitation and its field run on their own beside them, the ordinary step apart. */
+		.so-form__inner:where(.so-form--align-spread *):where(:has(.so-form__signature)) {
+			grid-template-rows: auto 1fr auto;
+		}
+		.so-form__signature:where(.so-form--align-spread *) {
+			grid-area: 3 / 1;
+			align-self: end;
+			margin-block-start: 0;
+			/* As large as the name's length lets it stand on one line; a longer one keeps Heading 1's size and wraps. */
+			font-size: min(calc(var(--so-text-display-size) * 1.65), max(calc(47cqi / (var(--so-form-letters, 12) * 0.46)), var(--so-text-h1-size)));
+		}
 		.so-form__lead:where(.so-form--align-spread *) {
 			grid-area: 1 / 2;
 			margin-block-start: var(--so-space-2xs);
@@ -851,11 +895,18 @@
 		.so-form__body:where(.so-form--align-spread *) {
 			grid-area: 2 / 2;
 		}
+		.so-form__body:where(.so-form--align-spread .so-form__intro:has(> .so-form__signature) + *) {
+			grid-area: 2 / 2 / span 2;
+		}
 	}
 	/* Wide, the letter and its field take the larger share, on the reading measure, so the heading stacks beside them. */
 	@container so-form (min-width: 68rem) {
 		.so-form__inner:where(.so-form--align-spread *) {
 			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		}
+		/* Signed and leading its page, the letter's opening takes the larger share and the field stays close beside it. */
+		.so-form__inner:where(.so-form--align-spread *):where(:has(h1):has(.so-form__signature)) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 		}
 		.so-form__lead:where(.so-form--align-spread *),
 		.so-form__body:where(.so-form--align-spread *) {
@@ -1317,7 +1368,7 @@
 	   a working button takes, so it never reads as the live action; the notice above the fields says in words why it
 	   cannot send. It neither moves nor changes under the pointer (the theme's hover passes a disabled button by). */
 	.so-form__send:where(:disabled) {
-		--so-btn-bg: color-mix(in srgb, var(--so-form-ink) 64%, transparent);
+		--so-btn-bg: color-mix(in srgb, var(--so-form-ink) 78%, transparent);
 		--so-btn-bg-hover: var(--so-btn-bg);
 		border-color: transparent;
 		cursor: not-allowed;
@@ -1356,6 +1407,18 @@
 	}
 	.so-form__setup:where(.so-form__field > *) {
 		margin-block: calc(var(--so-space-2xs) - var(--so-space-xs)) 0;
+	}
+	/* Under the one-row field it explains. */
+	.so-form__after {
+		grid-column: 1 / -1;
+		margin-block-start: var(--so-space-sm);
+	}
+	/* The way that works until then: a sentence of the page's own, at reading size. */
+	.so-form__alternative {
+		margin-block-start: var(--so-space-sm);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
 	}
 	.so-form__status {
 		display: flex;

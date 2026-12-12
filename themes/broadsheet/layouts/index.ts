@@ -33,9 +33,9 @@ const subscribe = { primaryLink: pageLink('subscribe') };
  * it. It opens with one line, its heading (REVIEW.md D11). One that leads its page takes the Content width, so its
  * headline has room past the form's measure.
  */
-export const signupSection = (b: ContentBuilder, props: Record<string, unknown> = {}, opts: { anchor?: string; tone?: string; width?: string } = {}) => {
+export const signupSection = (b: ContentBuilder, props: Record<string, unknown> = {}, opts: { anchor?: string; tone?: string; width?: string; spacing?: string } = {}) => {
   const signup = b.place('block.signup', { endpoint: '', accessKey: '', ...props });
-  return b.place('layout.section', {}, { variant: { width: opts.width ?? 'reading', ...(opts.tone ? { tone: opts.tone } : {}) }, slots: { content: [signup] }, ...(opts.anchor ? { anchor: opts.anchor } : {}) });
+  return b.place('layout.section', {}, { variant: { width: opts.width ?? 'reading', ...(opts.tone ? { tone: opts.tone } : {}), ...(opts.spacing ? { spacing: opts.spacing } : {}) }, slots: { content: [signup] }, ...(opts.anchor ? { anchor: opts.anchor } : {}) });
 };
 
 export const BROADSHEET_LAYOUTS: PageLayout[] = [

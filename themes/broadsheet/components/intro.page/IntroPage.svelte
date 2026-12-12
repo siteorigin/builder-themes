@@ -203,4 +203,37 @@
 		text-decoration: underline;
 		background: color-mix(in srgb, currentColor 12%, transparent);
 	}
+
+	/* Across the page: the title on the page's start edge, as long as its line needs, the description under it at the
+	 * start of the page's end column, so what follows runs the width of the page under one headline. */
+	.intro:where(.intro--layout-across) {
+		align-items: stretch;
+		text-align: start;
+	}
+	.intro__crumbs:where(.intro--layout-across *) {
+		justify-content: start;
+	}
+	.intro__heading:where(.intro--layout-across *) {
+		max-width: none;
+	}
+	.intro__lead:where(.intro--layout-across *) {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+		font-style: normal;
+		text-wrap: pretty;
+	}
+	@media (min-width: 1024px) {
+		.intro__heading:where(.intro--layout-across *) {
+			font-size: var(--so-text-display-size);
+			line-height: var(--so-text-display-line-height);
+			letter-spacing: var(--so-text-display-tracking);
+		}
+		.intro__lead:where(.intro--layout-across *) {
+			margin-block-start: var(--so-space-xl);
+			margin-inline-start: calc((100% + var(--so-grid-gutter)) / 3);
+		}
+	}
 </style>

@@ -292,6 +292,9 @@
 				},
 				"columns": {
 					"label": "Two columns"
+				},
+				"sheet": {
+					"label": "Rate sheet"
 				}
 			}
 		}

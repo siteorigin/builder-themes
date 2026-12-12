@@ -521,6 +521,9 @@
 				},
 				"columns": {
 					"label": "Columns"
+				},
+				"numerals": {
+					"label": "Large numerals"
 				}
 			}
 		}

@@ -384,6 +384,19 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Heading over the questions"
+				},
+				"beside": {
+					"label": "Heading beside the questions"
+				}
+			}
 		}
 	}
 }

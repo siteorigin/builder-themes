@@ -478,6 +478,19 @@
 					"label": "Standard"
 				}
 			}
+		},
+		"initial": {
+			"label": "Editor’s note opening",
+			"prop": "variant_initial",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Drop initial"
+				},
+				"tall": {
+					"label": "Tall initial in the brand color"
+				}
+			}
 		}
 	}
 }

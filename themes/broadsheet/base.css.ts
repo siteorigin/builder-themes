@@ -108,6 +108,9 @@ body {
   text-rendering: optimizeLegibility;
 }
 h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
+/* The rule between two sections, where a style variation draws one (it then gives the second section its top padding
+   back through space.join, so the words never touch the rule). */
+.so-section + .so-section { border-block-start: var(--so-border-section, 0); }
 /* A word too long for its line (a German compound in a display heading) hyphenates where the page's language allows,
    in browsers with a dictionary for it. Only words of 12 letters or more, at least 5 from either end, so a shorter
    word still moves to the next line whole; the body's overflow-wrap stays the last resort. */
@@ -490,7 +493,7 @@ ${ALL_PANELS()}
    top edge. Across a change of ground each side keeps space.2xl toward the edge instead (REVIEW.md D1, D3), so the
    words either side are about one section gap apart there too. A section whose ground or padding the page has
    restyled, and one whose author chose its spacing, keep their own. */
-${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+${SAME_TONE} { padding-block-start: var(--so-space-join, 0); scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
 `;
 
 /** Foundation base stylesheet: reset, document defaults and shared primitive styles. */

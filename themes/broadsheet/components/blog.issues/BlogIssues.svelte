@@ -47,7 +47,7 @@
 {#if so_editing || hasIntro || listed.length}
 
 <section
-	class={['issues', 'so-section', `issues--tone-${variant_tone}`, `issues--layout-${variant_layout}`, lone && 'issues--lone', so_o?.root, className]}
+	class={['issues', 'so-section', `issues--tone-${variant_tone}`, `issues--layout-${variant_layout === 'numerals' ? 'columns' : variant_layout}`, variant_layout === 'numerals' && 'issues--numerals', lone && 'issues--lone', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -144,6 +144,15 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
+	}
+	/* As the page's title (Heading 1) it opens the page, at the size of one. */
+	.issues__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
 	}
 	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.issues__lead {
@@ -484,5 +493,34 @@
 		.issues__body:where(.issues--lone *) {
 			max-width: none;
 		}
+	}
+
+	/* Large numerals: the columns with each issue's number as its picture, set more than twice the size of the page's
+	   headline, the season under it and the title and pieces below, so a page of issues is read by its numbers. */
+	.issues__rail:where(.issues--numerals *) {
+		flex-direction: column;
+		align-items: start;
+		row-gap: var(--so-space-sm);
+		margin-block-end: var(--so-space-lg);
+	}
+	.issues__number:where(.issues--numerals *) {
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-display-size) * 2.4);
+		/* The numeral's own side room comes off its start, so its stem stands on the column's edge. */
+		margin-inline-start: -0.05em;
+		line-height: 0.72;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		font-variant-numeric: lining-nums proportional-nums;
+	}
+	.issues__title:where(.issues--numerals *) {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.issues__intro:where(.issues--numerals *) {
+		margin-block-end: var(--so-space-2xl);
 	}
 </style>

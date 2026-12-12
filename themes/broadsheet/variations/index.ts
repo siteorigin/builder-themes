@@ -11,17 +11,17 @@
 import type { StyleVariation } from '@catalogue/content';
 import type { TextStyleValue } from '@shared/types';
 import { styleVariation } from '@catalogue/content-dsl';
-import { SOURCE_SERIF } from '../fonts';
+import { LIBRE_FRANKLIN, SOURCE_SERIF } from '../fonts';
 import { BROADSHEET_TOKENS } from '../tokens';
 
 const base = (id: string) => BROADSHEET_TOKENS.find((t) => t.id === id)!.value;
 
 /** Every headline size in another weight, its tracking opened or closed by the same amount. */
-const headlines = (weight: number, tracking: number) =>
+const headlines = (weight: number, tracking: number, lineHeight = 0) =>
   Object.fromEntries(
     ['text.display', 'text.headline', 'text.h1', 'text.h2', 'text.story', 'text.h3', 'text.stat'].map((id) => {
       const style = base(id) as TextStyleValue;
-      return [id, { ...style, weight, tracking: `${(parseFloat(String(style.tracking)) + tracking).toFixed(3)}em` }];
+      return [id, { ...style, weight, tracking: `${(parseFloat(String(style.tracking)) + tracking).toFixed(3)}em`, lineHeight: String(Number((Number(style.lineHeight) + lineHeight).toFixed(2))) }];
     })
   );
 
@@ -80,23 +80,26 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'ink',
     name: 'Ink only',
-    description: 'Light and monochrome: black on white with the heaviest, tightest headlines and firm black column rules, and no red at all, so labels, links and the active section take the black of the text.',
-    tags: ['black and white', 'monochrome', 'gray', 'grey', 'minimal', 'bold'],
+    description: 'Light and monochrome: black on white, set like a poster. Heavy, tight Libre Franklin headlines over Newsreader text, thick black rules between columns and across the page between sections, and no second ground and no red at all.',
+    tags: ['black and white', 'monochrome', 'sans-serif', 'grid', 'minimal', 'bold'],
     tokens: {
-      'color.background': '#fafaf9',
+      'color.background': '#ffffff',
       'color.surface': '#ffffff',
-      'color.surface-alt': '#f0f0ee',
+      'color.surface-alt': '#ffffff',
       'color.text': '#111111',
       'color.muted': '#555555',
       'color.brand': '#111111',
       'color.brand-strong': '#000000',
-      'color.on-brand': '#fafaf9',
+      'color.on-brand': '#ffffff',
       'color.accent': '#c9c9c6',
       'color.inverse': '#111111',
-      'color.on-inverse': '#fafaf9',
+      'color.on-inverse': '#ffffff',
       'color.border': '#111111',
-      'border.column': rule(60),
-      ...headlines(700, -0.01)
+      'border.column': '3px solid currentColor',
+      'border.section': '3px solid var(--so-color-text)',
+      'space.join': 'var(--so-space-2xl)',
+      'font.display': LIBRE_FRANKLIN.stack,
+      ...headlines(800, -0.022, -0.02)
     }
   })
 ];

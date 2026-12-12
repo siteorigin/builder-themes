@@ -31,6 +31,7 @@
 		items = [],
 		variant_tone = 'default',
 		variant_layout = 'image-left',
+		variant_initial = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -50,6 +51,7 @@
 		'so-section',
 		`featured--tone-${variant_tone}`,
 		`featured--layout-${variant_layout}`,
+		`featured--initial-${variant_initial}`,
 		hasNote && entries.length > 0 && 'featured--noted',
 		hasNote && entries.length > 0 && !pictured && 'featured--type',
 		has(eyebrow) && 'featured--issued',
@@ -189,6 +191,15 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 	}
+	/* Over a tall initial the subject is the issue's title, a step larger again. */
+	.featured__heading:where(.featured--type.featured--initial-tall *) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 	.featured__lead {
 		white-space: pre-line;
 		margin-block-start: var(--so-space-md);
@@ -216,6 +227,14 @@
 			font-weight: var(--so-text-display-weight);
 			letter-spacing: var(--so-text-display-tracking);
 			initial-letter: 2;
+		}
+		/* Tall, under the story on a phone: four lines deep in the brand color (seven beside the story, below). */
+		.featured__lead:where(.featured--type.featured--initial-tall *:not(:lang(ja), :lang(zh), :lang(ko)))::first-letter {
+			color: var(--so-color-brand);
+			initial-letter: 4;
+		}
+		.featured__lead:where(.featured--type.featured--initial-tall.featured--tone-inverse *:not(:lang(ja), :lang(zh), :lang(ko)))::first-letter {
+			color: var(--so-color-accent);
 		}
 	}
 
@@ -397,6 +416,13 @@
 		@supports (initial-letter: 3) {
 			.featured__lead:where(.featured--type *:not(:lang(ja), :lang(zh), :lang(ko)))::first-letter {
 				initial-letter: 3;
+			}
+			/* Tall: the letter is the front page's one picture, seven lines deep in the brand color with the note set
+			   around it, as a printed review opens an issue. */
+			.featured__lead:where(.featured--type.featured--initial-tall *:not(:lang(ja), :lang(zh), :lang(ko)))::first-letter {
+				margin-block-start: var(--so-space-xs);
+				margin-inline-end: var(--so-space-sm);
+				initial-letter: 7;
 			}
 		}
 		.featured__note:where(.featured--noted *)::before {

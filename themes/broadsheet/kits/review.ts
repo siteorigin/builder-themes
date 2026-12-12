@@ -73,7 +73,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
           collection: ESSAYS,
           category: 'lead',
           tag: CURRENT_ISSUE
-        }),
+        }, { variant: { initial: 'tall' } }),
         // The issue's contents by department, newest first, on the same ground. Each section opens with one line, the
         // department's name, so its entries do not repeat it.
         b.place('blog.posts', { collection: ESSAYS, category: 'essays', tag: CURRENT_ISSUE, showCategories: false, heading: 'Essays', lead: '', count: 2, columns: '2' }, { variant: { layout: 'grid' } }),
@@ -105,6 +105,8 @@ export const REVIEW_KIT: SiteKit = siteKit(
           headingLevel: 'h2',
           lead: 'A letter from the editors each Friday: what we published that week, and what we are reading. Free.',
           submitLabel: 'Sign up',
+          alternativeLabel: 'Or write to letters@example.com',
+          alternativeLink: { type: 'email', target: 'letters@example.com' },
           align: 'center'
         }, { tone: 'muted' }),
         b.place('blog.posts', { collection: ESSAYS, category: 'dispatches', tag: CURRENT_ISSUE, showCategories: false, heading: 'Dispatches', lead: '', count: 2 }, { variant: { layout: 'standard' } }),
@@ -117,32 +119,13 @@ export const REVIEW_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'default', tone: 'muted' } })
       ]),
       kitPage({ key: 'issues', title: 'Issues', route: '/issues/', description: 'The current issue of {siteName} and the contents of recent ones.' }, (b) => [
-        b.place('intro.page', {
-          // The page's own name as the menu gives it (REVIEW.md D12), over what the page offers.
-          eyebrow: 'Issues',
-          heading: 'The issues, and what is in them',
-          lead: 'Four issues a year since the autumn of 2023, each built around one subject. The latest are below; subscribers read every back issue in full online.'
-        }),
-        // The current issue's front: its lead essay set large, with the editor's note on what else is inside a level below
-        // its headline (the section front above is the page's h1).
-        b.place('blog.featured', {
-          eyebrow: 'Issue 14, Winter 2026',
-          heading: 'In this issue',
-          headingLevel: 'h3',
-          showCategory: false,
-          lead: 'Crossings is about the people who keep a city’s meeting places working. After the lead, the dispatches follow the night crew on the Orchard Street bridge and the keeper of the Mill Cut swing bridge.',
-          collection: ESSAYS,
-          category: 'lead',
-          tag: CURRENT_ISSUE
-        }, {
-          // Under the section front's title, the lead's headline is a step below it, not a second page title.
-          overrides: { cardTitle: { base: { textStyle: { token: 'text.h2' } } } }
-        }),
+        // The page is its issues: each one's number as large as a headline, with its season, its title and its pieces
+        // under it, in ruled columns. The current issue links to its pieces; the back issues are listed with theirs.
         b.place('blog.issues', {
-          eyebrow: '',
-          heading: 'Recent issues',
-          lead: '',
-          // The current issue links to its pieces; the back issues are listed with their contents.
+          eyebrow: 'Issues',
+          heading: 'Four issues a year, each built around one subject',
+          headingLevel: 'h1',
+          lead: 'Subscribers read every one of them in full online.',
           items: defaultItems('blog.issues', 'items', (issue, i) =>
             i === 0
               ? {
@@ -156,7 +139,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
                 }
               : issue
           )
-        }),
+        }, { variant: { layout: 'numerals' } }),
         b.place('cta.banner', {
           heading: 'The next issue is posted in March',
           lead: 'Subscribe in print by 20 February and the spring issue is posted to you; online, every back issue is yours while you wait.',
@@ -165,10 +148,12 @@ export const REVIEW_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Who makes {siteName}, and what it publishes.' }, (b) => [
-        b.place('intro.page'),
+        // Home's spread again, as a page about the magazine: the headline holds the start column and the text runs beside
+        // it across the column rule, from its drop initial.
         b.place('content.text', {
-          eyebrow: '',
+          eyebrow: 'About',
           heading: 'Essays about cities, by writers who stayed long enough',
+          headingLevel: 'h1',
           body: [
             'Each issue leads with three essays, then a few shorter dispatches and a book review or two. Each piece starts with a person whose work keeps some part of a city going: a bridge keeper, a librarian, a crew that resurfaces a road between midnight and six.',
             'We ask our writers to spend a season with them before they write a word. Most come back with more than they can use, and the essays are better for what was left out.',
@@ -176,8 +161,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             'We take no advertising inside the issue. Subscriptions pay for the writing, the printing and the post, and nothing else pays for any of it.',
             'If you have a story about the place where you live, the pitch guide below says how to send it.'
           ]
-          // A full sentence for a title: above the text, at the reading measure, not broken into a rail's short lines.
-        }, { variant: { layout: 'stacked' } }),
+        }, { variant: { layout: 'default' } }),
         b.place('team.grid', {
           eyebrow: '',
           heading: 'The people who make {siteName}',
@@ -186,14 +170,11 @@ export const REVIEW_KIT: SiteKit = siteKit(
         b.place('content.steps', { eyebrow: '', actionLabel: 'Write to the editors', actionLink: pageLink('letters') })
       ]),
       kitPage({ key: 'subscribe', title: 'Subscribe', route: '/subscribe/', description: 'Subscribe to {siteName}: online, in print or as a gift.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Subscribe',
-          heading: 'Read every issue, and the archive behind it',
-          lead: 'Online, in print or as a gift. Every rate opens the whole archive, back to the first issue.'
-        }),
+        // The page opens on the rates themselves.
         b.place('pricing.plans', {
-          eyebrow: '',
-          heading: 'Three ways to read',
+          eyebrow: 'Subscribe',
+          heading: 'Every issue, and the archive behind it',
+          headingLevel: 'h1',
           // Each rate is taken by email to the subscriptions desk until the author connects a shop, and says so.
           plans: defaultItems('pricing.plans', 'plans', (plan, i) => ({
             ...(i === 2 ? { description: 'A year of the quarterly for someone else, starting with the issue you choose.' } : {}),
@@ -209,36 +190,34 @@ export const REVIEW_KIT: SiteKit = siteKit(
                 ? { answer: [{ type: 'p', spans: [{ text: 'We do. Send three hundred words about the place and the person at its centre, and say why you are the one to write it. We reply to every pitch within three weeks.' }] }] }
                 : {}
           )
-        }, { variant: { tone: 'muted' } })
+        }, { variant: { tone: 'muted', layout: 'beside' } })
       ]),
       kitPage({ key: 'letters', title: 'Letters', route: '/letters/', description: 'Write to the editors of {siteName}.' }, (b) => [
-        b.place('intro.page', {
+        // The page opens on the letter itself: what to say and where it goes at the start, the form beside it. Not connected
+        // to any form service until the author connects it.
+        b.place('contact.form', {
           eyebrow: 'Letters',
           heading: 'Write back to any essay',
-          lead: 'Agree, disagree or tell us what we missed. The writers read every letter and answer some of them in the next issue.'
-        }),
-        b.place('contact.details', {
-          eyebrow: '',
-          heading: 'Where to send what',
-          lead: 'Letters for print go to the first address. Tips, advertising and subscriptions each have a desk of their own.',
-          items: defaultItems('contact.details', 'items', (item) =>
-            item.label === 'Subscriptions' ? { icon: 'mail', value: 'subscriptions@example.com', link: SUBSCRIPTIONS_DESK } : {}
-          )
-        }),
-        // Not connected to any form service until the author connects it.
-        b.place('contact.form', {
-          eyebrow: '',
-          heading: 'Send a letter',
-          lead: 'Say which essay you are answering. Letters we print carry the writer’s name and town, and may be cut for length.',
+          headingLevel: 'h1',
+          lead: 'Agree, disagree or tell us what we missed. Say which essay you are answering. Letters we print carry the writer’s name and town, and may be cut for length.',
           submitLabel: 'Send the letter',
           privacyNotice: [{ type: 'p', spans: [{ text: 'Or email your letter to ' }, { text: 'letters@example.com', link: { type: 'email', target: 'letters@example.com' } }, { text: '. We keep your name and town only to print what you allow.' }] }],
           endpoint: '',
           accessKey: ''
+        }),
+        b.place('contact.details', {
+          eyebrow: '',
+          heading: 'For anything else',
+          lead: 'Tips, advertising and subscriptions each have a desk of their own.',
+          items: defaultItems('contact.details', 'items', (item) =>
+            item.label === 'Subscriptions' ? { icon: 'mail', value: 'subscriptions@example.com', link: SUBSCRIPTIONS_DESK } : {}
+          )
         }, { variant: { tone: 'muted' } })
       ]),
       // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
       kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [
-        b.place('site.search', { eyebrow: '', heading: 'Search the Review', headingLevel: 'h1', lead: 'Every essay, dispatch and review the magazine has published. Search by title, by a writer or by a line you remember.', placeholder: 'A title, a writer or a line' })
+        b.place('site.search', { eyebrow: '', heading: 'Search the Review', headingLevel: 'h1', lead: 'Every essay, dispatch and review the magazine has published. Search by title, by a writer or by a line you remember.', placeholder: 'A title, a writer or a line' }),
+        b.place('blog.posts', { collection: ESSAYS, category: 'essays', showCategories: false, heading: 'Or start with one of these', lead: '', count: 2, columns: '2' }, { variant: { layout: 'grid', tone: 'muted' } })
       ])
     ],
     collections: [

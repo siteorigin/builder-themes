@@ -111,8 +111,8 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   rule; Broadsheet's header is a two-tier centred nameplate, and its footer is ruled only once.
 - `hero`: the front page. `hero.centered` is a centred lead headline (start-aligned in its `start` layout) at the largest display size, held to a
   balanced block over its standfirst rather than the full measure, an italic standfirst and a small-caps byline and
-  dateline close below, no picture; on a front page it carries no kicker (`REVIEW.md` D5, D12). Its `banner` layout runs
-  the headline across the page over two even columns parted by a column rule: the standfirst, then the actions and note.
+  dateline close below, no picture; on a front page it carries no kicker (`REVIEW.md` D5, D12). Its `banner` layout sets
+  the headline in a start column and the standfirst and actions level with it.
   `hero.split` is a lead story beside its picture: the headline, standfirst and action as one group, centred on a large
   square picture in an equal column (`REVIEW.md` D27). With no picture the headline spans the page at display size.
   `hero.screenshot` centres the title, standfirst and actions over the product shot, a hairline plate as wide as the
@@ -170,7 +170,8 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   edge.
 - `data`: `data.table` is a plain newspaper table: full-ink lines under the head and over the total, hairlines between the
   rows (`REVIEW.md` D38), groups marked by extra space and a label,
-  figures in tabular Libre Franklin, the source line under it after a space. Foundation's table uses cell hairlines.
+  figures in tabular Libre Franklin, the source line under it after a space, or with the heading in the margin; its last column can be stressed. `data.bars` draws a few
+  amounts as solid bars, the chief one printed at poster size. Foundation's table uses cell hairlines.
 - `faq`: questions in Newsreader semibold with no mark before them, parted by hairlines (`REVIEW.md` D50), the answer in
   text size beneath. Foundation puts the heading in a rail beside a
   dense hairline list.
@@ -204,7 +205,7 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
   when both hold running text. Foundation's splits are set proportions with an optional hairline.
 - `block`: sidebars without boxes: a heading grouped with its content by space, with no kicker over it (`REVIEW.md` D25). `block.callout` is
   an editor's note in italic; `block.signup` is the field and button as one object, and as a page's lead it can stand beside its heading, the
-  writer's invitation over the field; `block.facts` is a
+  writer's invitation over the field, with the writer's name signed large under the heading; `block.facts` is a
   two-column fact list; `block.stat` is the figure and its sentence on one line.
 
 ## Its own components
@@ -221,18 +222,29 @@ A front page has one lead, and every section opens once. Read top to bottom (`RE
 ## Looks
 
 The base and three style variations, each a publication of its own: its ground, headline weight and tracking, and the
-strength of its column rules (`border.column`). The masthead, spacing, measures and display size never change.
+strength of its column rules (`border.column`); Ink only also rules between sections (`border.section`, `space.join`). The masthead, spacing, measures and display size never change.
 
 - **Base:** cool off-white paper, ink, masthead red, Newsreader 620.
 - **Late edition:** charcoal, warm white type, coral labels, lighter and more open headlines, pale rules.
 - **Newsprint:** buff paper printed in one navy ink, text and all, with heavy Source Serif 4 headlines.
-- **Ink only:** black on white, the heaviest headlines, firm black rules, no red.
+- **Ink only:** pure white and black, set like a poster: Libre Franklin 800 headlines, 3 px rules between columns and
+  across the page between sections, no second ground, no red.
 
 ## Kits
 
-Each kit ships in a look of its own, shared with no other kit, and opens on a first screen of its own composition: the
-Review on the lead story's spread, the Newsletter on its invitation beside the heading, the Institute on a headline
-across the page. Their inner pages open differently too: on a soft band, on the letter's own paper, and on a plain brief.
+Each kit ships in a look of its own, shared with no other kit, and opens on a first screen of its own composition, its
+loudest mark made of type: the Review on the lead story beside the issue's title and a seven-line red initial, the
+Newsletter on a navy letter ("Dear gardener") signed across its foot, the Institute on a statement over one rent at
+poster size and its bar figure. Inside, a page opens on its own business instead of a title band:
+
+- Review: About is a spread (title beside the editor's letter), Issues the issue numbers as giant numerals, Subscribe the
+  rates, Letters the form.
+- Newsletter: About a navy head over the letter and the garden's facts, Sponsor a ruled rate sheet with a sample of the
+  paragraph sold, Questions the questions beside their title.
+- Institute: People a ruled directory, Data the tables with their sources in the margin and the newest year large,
+  Contact its desks.
+
+Search pages suggest entries to read under the field. Until a sign-up form is connected, it offers an email address that works.
 
 - `review` (base): The Lantern Review, a fictional quarterly of long essays about cities. Pages: home (the current issue's
   lead essay as the page's lead, then the rest of the issue's contents grouped by department, then a subscription
@@ -240,8 +252,8 @@ across the page. Their inner pages open differently too: on a soft band, on the 
   (contact). Collection: essays.
 - `newsletter` (Newsprint): Fieldnotes, a fictional weekly email newsletter by one writer on gardening and weather. Pages: home (a
   sign-up as its lead, then the issues as a dated index), Archive (numbered issues, a collection), About, Sponsor (rates and the
-  audience in numbers), FAQ. Collection: issues.
-- `institute` (Late edition): Harbour Policy Lab, a fictional five-person research group. Pages: home (a statement hero, then
+  arrangement in numbers), FAQ. Collection: issues.
+- `institute` (Late edition): Harbour Policy Lab, a fictional five-person research group. Pages: home (a statement hero, a bar figure, then
   recent reports as an index, how the work is done on the soft paper, and a sign-up), Reports (collection, an entry with tables and figures), People (staff box), Data (tables with sources),
   Contact. Collection: reports.
 

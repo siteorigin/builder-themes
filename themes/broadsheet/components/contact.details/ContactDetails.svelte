@@ -18,6 +18,7 @@
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_oi,
 		so_editing,
@@ -54,7 +55,7 @@
 {#snippet value(copy)}{@const parts = emailParts(copy)}{#if parts}{#each parts as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['contact', 'so-section', `contact--tone-${variant_tone}`, hasIntro && listed.length && 'contact--paired', so_o?.root, className]}
+	class={['contact', 'so-section', `contact--tone-${variant_tone}`, `contact--layout-${variant_layout}`, hasIntro && listed.length && 'contact--paired', so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -152,6 +153,15 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
+	}
+	/* As the page's title (Heading 1) it opens the page, at the size of one. */
+	.contact__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
 	}
 	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.contact__lead {
@@ -327,6 +337,70 @@
 		.contact__list:where(.contact--paired *) {
 			min-width: 0;
 			padding-block-start: var(--so-space-xs);
+		}
+	}
+
+	/* Desks in columns: the heading runs along the start edge over its standfirst, then each way to write stands in a
+	   column of its own between column rules, its name over its address, as a paper lists its desks. One under another
+	   on a phone, two across on a tablet, all of them (up to four) from desktop. */
+	@media (min-width: 600px) {
+		.contact__list:where(.contact--layout-desks *:not(.contact__list--styled)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-2xl);
+		}
+		.contact__method:where(.contact--layout-desks .contact__list:not(.contact__list--styled) > *) {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			flex-wrap: nowrap;
+			grid-column: auto;
+			row-gap: var(--so-space-sm);
+		}
+		.contact__label:where(.contact--layout-desks *) {
+			flex-basis: auto;
+			padding-block-start: 0;
+		}
+		:where(.contact--layout-desks .contact__method) :global(.contact__value) {
+			flex: none;
+			text-wrap: balance;
+		}
+		.contact__method:where(.contact--layout-desks .contact__list:not(.contact__list--styled) > :nth-child(even))::before {
+			content: '';
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--so-grid-gutter) / 7);
+			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
+		}
+	}
+	.contact__intro:where(.contact--layout-desks.contact--layout-desks *) {
+		max-width: none;
+	}
+	.contact__lead:where(.contact--layout-desks *) {
+		max-width: var(--so-container-reading);
+	}
+	@media (min-width: 1024px) {
+		.contact__inner:where(.contact--layout-desks.contact--paired *) {
+			display: block;
+		}
+		.contact__intro:where(.contact--layout-desks.contact--paired *) {
+			margin-block-end: var(--so-space-2xl);
+		}
+		.contact__list:where(.contact--layout-desks *) {
+			padding-block-start: 0;
+		}
+		.contact__list:where(.contact--layout-desks *:not(.contact__list--styled)) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+		}
+		.contact__list:where(.contact--layout-desks *:not(.contact__list--styled)):where(:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.contact__method:where(.contact--layout-desks .contact__list:not(.contact__list--styled) > :not(:nth-child(4n + 1)))::before {
+			content: '';
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--so-grid-gutter) / 7);
+			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		}
 	}
 </style>

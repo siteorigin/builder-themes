@@ -66,6 +66,13 @@
 			"group": "Text",
 			"sampleDefault": true
 		},
+		"signature": {
+			"type": "string",
+			"label": "Signature",
+			"default": "",
+			"description": "A name signed under the words, large and in italic: the writer of a personal newsletter. Beside the heading, it stands across the foot of the heading’s column.",
+			"group": "Text"
+		},
 		"align": {
 			"type": "enum",
 			"label": "Alignment",
@@ -271,6 +278,22 @@
 			"description": "Empty: the send button of the site’s visitor text, in the page’s language.",
 			"group": "Messages"
 		},
+		"alternativeLabel": {
+			"type": "string",
+			"label": "Until it is connected: link words",
+			"default": "",
+			"description": "Shown under the form only while it is not connected to a service: another way to sign up that works now, such as an email address.",
+			"group": "Messages"
+		},
+		"alternativeLink": {
+			"type": "link",
+			"label": "Until it is connected: link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Messages"
+		},
 		"successMessage": {
 			"type": "string",
 			"label": "Sent message",
@@ -353,6 +376,14 @@
 				"maxWidth"
 			]
 		},
+		"signature": {
+			"nodeId": "signature",
+			"label": "Signature",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
 		"form": {
 			"nodeId": "form",
 			"label": "Form",
@@ -395,6 +426,14 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"alternative": {
+			"nodeId": "alternative",
+			"label": "Link until connected",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},

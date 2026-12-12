@@ -96,6 +96,15 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* As the page's title (Heading 1) it opens the page, at the size of one. */
+	.text__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 
 	/* The running text: the reading face at text size, on the measure. */
 	:where(.text) :global(.text__body) {
@@ -185,6 +194,17 @@
 			grid-template-columns: minmax(20rem, 1fr) minmax(0, var(--text-measure));
 			column-gap: var(--so-space-2xl);
 			align-items: start;
+		}
+		/* The column rule between the headline and its text, a seventh of the gutter nearer the headline (REVIEW.md D44). */
+		:where(.text--layout-default.text--opening) :global(.text__body) {
+			position: relative;
+		}
+		:where(.text--layout-default.text--opening) :global(.text__body)::before {
+			content: '';
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: calc(var(--so-space-2xl) / -2 - var(--so-space-2xl) / 7);
+			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		}
 		:where(.text--layout-default) .text__head {
 			max-width: none;

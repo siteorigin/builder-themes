@@ -116,6 +116,10 @@ export const BROADSHEET_TOKENS: TokenDef[] = [
   // The theme's identifying edge: the vertical rule between two columns of type, and the masthead's hairline. A style
   // variation draws it firmer or fainter.
   { id: 'border.column', label: 'Column rule', group: 'border', value: '1px solid color-mix(in srgb, currentColor 20%, transparent)' },
+  // A rule across the page between one section and the next: none in the theme, whose sections part by space and ground.
+  // Ink only, which has no second ground to part them by, draws one.
+  { id: 'space.join', label: 'Space under a section rule', group: 'space', value: '0px' },
+  { id: 'border.section', label: 'Rule between sections', group: 'border', value: '0px solid transparent' },
   { id: 'shadow.sm', label: 'Small', group: 'shadow', value: 'none' },
   { id: 'shadow.md', label: 'Medium', group: 'shadow', value: '0 14px 30px -18px rgb(23 24 26 / 0.2), 0 1px 3px rgb(23 24 26 / 0.06)' },
   { id: 'shadow.lg', label: 'Large', group: 'shadow', value: { token: 'shadow.md' }, description: 'The same faint shadow as Medium: Broadsheet has one elevation.' }

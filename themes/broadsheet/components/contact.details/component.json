@@ -331,7 +331,7 @@
 			"nodeId": "list",
 			"label": "Contact list",
 			"styleControls": [
-				"gap",
+				"rowGap",
 				"columns",
 				"gridAutoFlow",
 				"gridAutoRows"
@@ -417,6 +417,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Heading beside the list"
+				},
+				"desks": {
+					"label": "Desks in columns"
 				}
 			}
 		}

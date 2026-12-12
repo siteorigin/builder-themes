@@ -5,8 +5,8 @@
 	 * centred on a phone too (REVIEW.md D26); start-aligned, it stands on the page's start edge. In both the
 	 * standfirst and byline take the reading measure and the headline is a balanced block no wider than 1.2 times it
 	 * (D4, D5). On a front page it carries no kicker, since the masthead already names the publication (D12); an
-	 * optional red kicker stays for other pages. Banner runs the headline across the
-	 * page over two ruled columns, the standfirst and the actions. No picture: the type does the work.
+	 * optional red kicker stays for other pages. Banner sets
+	 * the headline in a start column and the standfirst and actions level with it. No picture: the type does the work.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -38,7 +38,7 @@
 </script>
 
 <section
-	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, variant_layout !== 'start' && 'hero--centred', columned && 'hero--columned', so_px?.root && 'so-px', so_o?.root, className]}
+	class={['hero', 'so-section', `hero--tone-${variant_tone}`, `hero--layout-${variant_layout}`, variant_layout === 'default' && 'hero--centred', columned && 'hero--columned', so_px?.root && 'so-px', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	{#if so_px?.root}<span class="so-px-layer" aria-hidden="true"></span>{/if}
@@ -99,7 +99,7 @@
 		margin-inline: auto;
 		text-align: center;
 	}
-	.hero__container:where(.hero--layout-start *) {
+	.hero__container:where(.hero--layout-start *, .hero--layout-banner *) {
 		align-items: start;
 		text-align: start;
 	}
@@ -222,7 +222,7 @@
 		:where(.hero__actions) :global(.hero__action) {
 			width: auto;
 		}
-		:where(.hero--layout-start) .hero__actions {
+		:where(.hero--layout-start, .hero--layout-banner) .hero__actions {
 			justify-content: start;
 		}
 	}
@@ -236,12 +236,12 @@
 	/* Centred on a phone, two actions share the row where both fit and stack at full width where they don't; one alone
 	 * keeps its own width (REVIEW.md D26). */
 	@media (max-width: 599.98px) {
-		.hero__actions:where(.hero--centred *) {
+		.hero__actions:where(.hero--centred *, .hero--layout-banner *) {
 			flex-direction: row;
 			flex-wrap: wrap;
 			justify-content: center;
 		}
-		:where(.hero--centred .hero__actions) :global(.hero__action) {
+		:where(:is(.hero--centred, .hero--layout-banner) .hero__actions) :global(.hero__action) {
 			flex: 1 1 auto;
 			width: auto;
 		}
@@ -257,55 +257,36 @@
 		text-wrap: balance;
 	}
 
-	/* Banner: the headline centred across the page, and under it two columns of type parted by a column rule, the
-	 * standfirst before the rule, the actions and their note after it. The standfirst does not sit under the headline on
-	 * its axis, so the stacked opening's cap does not apply (REVIEW.md D5). Below desktop, or with nothing for the second
-	 * column, it is the Centred layout. */
+	/* Banner: the headline in its start column and, level with it across the gutter, the standfirst over the actions and
+	 * their note, so a figure or an index can follow inside the same screen. Set side by side, the stacked opening's cap
+	 * does not apply (REVIEW.md D5). Below desktop, or with nothing beside the headline, the parts stack on the start edge. */
 	@media (min-width: 1024px) {
 		.hero__heading:where(.hero--layout-banner *) {
-			max-width: none;
+			max-width: 14em;
 		}
 		.hero__container:where(.hero--columned *) {
-			position: relative;
 			display: grid;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			grid-template-rows: repeat(3, auto) 1fr;
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
-			text-align: start;
 		}
 		.hero__eyebrow:where(.hero--columned *) {
 			grid-area: 1 / 1 / auto / -1;
-			justify-self: center;
 		}
 		.hero__heading:where(.hero--columned *) {
-			grid-area: 2 / 1 / auto / -1;
-			justify-self: center;
-			margin-block-end: var(--so-space-2xl);
-			text-align: center;
+			grid-area: 2 / 1 / span 3;
 		}
 		.hero__lead:where(.hero--columned *) {
-			grid-area: 3 / 1 / span 2;
-			margin-block-start: 0;
-			text-wrap: pretty;
+			grid-area: 2 / 2;
+			margin-block-start: var(--so-space-2xs);
 		}
 		.hero__actions:where(.hero--columned *) {
 			grid-area: 3 / 2;
-			justify-content: start;
-			margin-block-start: 0;
+			margin-block-start: var(--so-space-lg);
 		}
 		.hero__note:where(.hero--columned *) {
 			grid-area: 4 / 2;
-			text-wrap: pretty;
-		}
-		/* The column rule, a seventh of the gutter nearer the text before it (REVIEW.md D44). */
-		.hero__container:where(.hero--columned *)::after {
-			content: '';
-			grid-area: 3 / 2 / span 2;
-			align-self: stretch;
-			justify-self: start;
-			margin-inline-start: calc(var(--so-grid-gutter) / -2 - var(--so-grid-gutter) / 7);
-			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		}
 	}
 </style>

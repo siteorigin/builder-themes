@@ -1,0 +1,397 @@
+{
+	"componentId": "data.bars",
+	"contractVersion": 1,
+	"name": "Bar figure",
+	"description": "A few amounts drawn as solid bars, each named and written out, with a title and a line on where the figures come from.",
+	"category": "content",
+	"tags": [
+		"chart",
+		"bar chart",
+		"graph",
+		"figure",
+		"data",
+		"statistics",
+		"comparison"
+	],
+	"icon": "chart-line",
+	"properties": {
+		"eyebrow": {
+			"type": "string",
+			"label": "Eyebrow",
+			"default": ""
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Where the subscription goes",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "",
+			"multiline": true
+		},
+		"items": {
+			"type": "list",
+			"label": "Amounts",
+			"itemLabel": "Amount",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Name",
+					"default": "Writers",
+					"sampleDefault": true
+				},
+				"value": {
+					"type": "number",
+					"label": "Amount",
+					"default": 10,
+					"min": 0,
+					"description": "The number the bar is drawn from. The longest bar is the largest amount."
+				},
+				"display": {
+					"type": "string",
+					"label": "Amount as written",
+					"default": "",
+					"description": "How the amount reads at the end of its bar, such as $1,860 or 64%. Empty shows the number."
+				},
+				"highlight": {
+					"type": "boolean",
+					"label": "Brand color",
+					"default": false,
+					"description": "Draws this bar in the brand color, for the amount to notice."
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"label": "Writers",
+					"value": 34,
+					"display": "$34",
+					"highlight": true
+				},
+				{
+					"id": "item-2",
+					"label": "Printing and paper",
+					"value": 22,
+					"display": "$22",
+					"highlight": false
+				},
+				{
+					"id": "item-3",
+					"label": "Postage",
+					"value": 14,
+					"display": "$14",
+					"highlight": false
+				},
+				{
+					"id": "item-4",
+					"label": "Two rooms and a phone",
+					"value": 10,
+					"display": "$10",
+					"highlight": false
+				}
+			],
+			"max": 10,
+			"titleField": "label",
+			"sampleDefault": true
+		},
+		"note": {
+			"type": "string",
+			"label": "Source note",
+			"default": "Each $80 print subscription, by what it pays for.",
+			"multiline": true,
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"eyebrow",
+		"heading",
+		"lead",
+		"note",
+		"items.label",
+		"items.display"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "chief",
+							"tag": "p",
+							"children": []
+						},
+						{
+							"kind": "element",
+							"id": "md-intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "lead",
+									"tag": "p",
+									"text": {
+										"$prop": "lead"
+									}
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "list",
+							"tag": "dl",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-items",
+									"list": "items",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-row",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "element",
+													"id": "label",
+													"tag": "dt",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-label",
+															"tag": "span",
+															"text": {
+																"$item": "label"
+															}
+														}
+													]
+												},
+												{
+													"kind": "element",
+													"id": "md-measure",
+													"tag": "dd",
+													"children": [
+														{
+															"kind": "element",
+															"id": "bar",
+															"tag": "span",
+															"children": []
+														},
+														{
+															"kind": "text",
+															"id": "amount",
+															"tag": "span",
+															"text": {
+																"$item": "display"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "text",
+							"id": "note",
+							"tag": "p",
+							"text": {
+								"$prop": "note"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"chief": {
+			"nodeId": "chief",
+			"label": "Lead amount",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Eyebrow",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Bars",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"bar": {
+			"nodeId": "bar",
+			"label": "Bar",
+			"styleControls": [
+				"height",
+				"background"
+			],
+			"list": "items"
+		},
+		"amount": {
+			"nodeId": "amount",
+			"label": "Amount",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "items"
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Source note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	},
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Title over the bars"
+				},
+				"lead": {
+					"label": "Lead amount"
+				}
+			}
+		}
+	}
+}

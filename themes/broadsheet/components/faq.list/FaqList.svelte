@@ -24,6 +24,7 @@
 		items,
 		structuredData = true,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -36,7 +37,7 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
-<section class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['faq__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class="faq__intro">
@@ -120,6 +121,15 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
+	}
+	/* As the page's title (Heading 1) it opens the page, at the size of one. */
+	.faq__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
 	}
 	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.faq__lead {
@@ -240,6 +250,31 @@
 		}
 		.faq__mark {
 			padding-inline-start: var(--so-space-xl);
+		}
+		/* Heading beside the questions: the heading holds the start column while the questions run down the wider one
+		 * across the gutter, parted by the column rule, so a page of questions opens on its questions. */
+		.faq__inner:where(.faq--layout-beside *:has(> .faq__intro):has(> .faq__list)) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+		}
+		.faq__intro:where(.faq--layout-beside *) {
+			justify-items: start;
+			text-align: start;
+		}
+		.faq__lead:where(.faq--layout-beside *) {
+			text-wrap: pretty;
+		}
+		.faq__list:where(.faq--layout-beside .faq__intro + *) {
+			position: relative;
+			max-width: none;
+		}
+		.faq__list:where(.faq--layout-beside .faq__intro + *)::after {
+			content: '';
+			position: absolute;
+			inset-block: 0;
+			inset-inline-start: calc(var(--so-grid-gutter) / -2 - var(--so-grid-gutter) / 7);
+			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		}
 	}
 </style>

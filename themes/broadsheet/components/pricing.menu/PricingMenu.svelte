@@ -155,6 +155,15 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* As the page's title (Heading 1) it opens the page, at the size of one. */
+	.menu__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 	/* The standfirst in the ground's own ink, not the small print's grey (REVIEW.md D8). */
 	.menu__lead {
 		max-width: var(--so-container-reading);
@@ -347,6 +356,62 @@
 			grid-row: 1;
 			grid-column: 2;
 			margin-inline-start: 0;
+		}
+	}
+	/* Rate sheet: ruled rows across the page, each price as large as a figure. The opening starts on the same edge, and a
+	 * line in the full ink opens each kind. */
+	.menu__intro:where(.menu--layout-sheet *) {
+		justify-items: start;
+		text-align: start;
+	}
+	.menu__group:where(.menu--layout-sheet *) {
+		border-block-start: 1px solid currentColor;
+		padding-block-start: var(--so-space-md);
+	}
+	.menu__category:where(.menu--layout-sheet *) {
+		margin-block-end: var(--so-space-sm);
+	}
+	.menu__items:where(.menu--layout-sheet *) {
+		row-gap: 0;
+	}
+	.menu__item:where(.menu--layout-sheet *) {
+		max-width: none;
+		padding-block: var(--so-space-md);
+	}
+	.menu__item:where(.menu--layout-sheet *):where(:not(:first-child)) {
+		border-block-start: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+	}
+	.menu__price:where(.menu--layout-sheet *) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-stat-size, var(--so-text-h2-size));
+		line-height: 1;
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		font-variant-numeric: lining-nums proportional-nums;
+		justify-self: end;
+		text-align: end;
+	}
+	@media (min-width: 1024px) {
+		.menu__group:where(.menu--layout-sheet *) {
+			grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+			column-gap: var(--so-grid-gutter);
+		}
+		.menu__category:where(.menu--layout-sheet *) {
+			padding-block-start: var(--so-space-md);
+		}
+		.menu__items:where(.menu--layout-sheet *) {
+			--menu-price: 21rem;
+			grid-column: 2;
+		}
+		.menu__price:where(.menu--layout-sheet *) {
+			font-size: var(--so-text-display-size);
+			grid-row: 1 / span 3;
+			align-self: start;
+			justify-self: end;
+			text-align: end;
+		}
+		.menu__note:where(.menu--layout-sheet *) {
+			margin-inline-start: calc((100% - var(--so-grid-gutter)) * 0.25 + var(--so-grid-gutter));
 		}
 	}
 	/* Printed, a rate stays whole with its terms. */

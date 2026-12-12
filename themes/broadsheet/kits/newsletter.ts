@@ -6,6 +6,7 @@
  */
 import type { LinkValue } from '@shared/types';
 import type { SiteKit } from '@catalogue/content';
+import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, siteKit } from '@catalogue/content-dsl';
 import { signupSection } from '../layouts';
 
@@ -13,11 +14,14 @@ const ISSUES = '@collection:issues';
 /** The sign-up form at the top of Home, which the header's button and other pages' notices go to. */
 const SIGNUP: LinkValue = { ...pageLink('home'), anchor: 'signup' };
 const WRITER = 'Ada Whitlock';
+const NO_LINK: LinkValue = { type: 'none', target: '' };
+/** What works until a mailing service is connected. */
+const BY_EMAIL = { alternativeLabel: 'Or write to letters@example.com', alternativeLink: { type: 'email', target: 'letters@example.com' } };
 /**
  * The sign-up on the other pages: a section of its own that opens with one line, its heading at the level of the
- * page's other sections, centred on the page's axis (REVIEW.md D11).
+ * page's other sections, beside the note and its field, as on Home.
  */
-const SIGNUP_COPY = { heading: 'Get the letter on Friday', headingLevel: 'h2', lead: 'One email a week and nothing else. Every letter ends with a link to stop them, and it works the first time.', submitLabel: 'Sign up', align: 'center' };
+const SIGNUP_COPY = { ...BY_EMAIL, heading: 'Get the letter on Friday', headingLevel: 'h2', lead: 'One email a week and nothing else. Every letter ends with a link to stop them, and it works the first time.', submitLabel: 'Sign up', align: 'spread' };
 
 export const NEWSLETTER_KIT: SiteKit = siteKit(
   {
@@ -27,7 +31,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
     tags: ['newsletter', 'email newsletter', 'weekly', 'writer', 'blog', 'personal blog', 'sponsorship', 'gardening'],
     variation: 'newsprint',
     siteTypes: ['publication', 'personal'],
-    siteDescription: '{siteName} is a weekly letter about gardening and the weather, written from one small garden and sent every Friday morning.',
+    siteDescription: '{siteName} is a weekly letter about gardening and the weather, written from one garden and sent every Friday morning.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
         // The sign-up is the page's lead: the title in one column and, across from it, the writer's own invitation
@@ -35,33 +39,53 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
         signupSection(
           b,
           {
-            heading: 'One good job worth doing in the garden this weekend',
+            heading: 'Dear gardener, here is your job for the weekend',
             headingLevel: 'h1',
-            lead: `Every Friday I send a free, five-minute letter from my garden: what grew, what failed, and one job for the weekend.\n\n${WRITER}`,
+            lead: `Every Friday I send a free, five-minute letter from a third of an acre by the sea: what grew, what failed, and what to do about it before Monday.`,
+            signature: WRITER,
             submitLabel: 'Sign up',
+            ...BY_EMAIL,
             align: 'spread'
           },
-          { anchor: 'signup', width: 'default' }
+          { anchor: 'signup', width: 'default', tone: 'inverse', spacing: 'spacious' }
         ),
         // The letters as a dated index, newest first: the collection keeps it current.
-        b.place('blog.posts', { collection: ISSUES, heading: 'Recent letters', lead: '', count: 6, showCategories: false, showAuthor: false }, { variant: { layout: 'standard' } })
+        b.place('blog.posts', { collection: ISSUES, heading: 'Recent letters', lead: '', count: 4, showCategories: false, showAuthor: false }, { variant: { layout: 'standard' } })
       ]),
-      // The inner pages open on the letter's own paper: one sheet from the title into the writing, no band.
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Who writes {siteName}, and from where.' }, (b) => [
+        // Home's navy again, as the head of a letter: the title on it, then the letter itself beside the garden's facts.
         b.place('intro.page', {
           eyebrow: 'About',
           heading: 'One garden, one writer, every Friday',
           lead: 'A letter about what grows, what does not and what the weather had to do with it.'
-        }, { variant: { tone: 'default' } }),
-        b.place('content.text', {
-          eyebrow: WRITER,
-          heading: '',
-          body: [
-            'I garden a third of an acre on a hill that faces the sea wind, on clay that is wet for half the year and baked hard for the rest. I have kept a weather notebook here every morning for eleven years.',
-            'The letter began as notes to a neighbor who had just moved in and asked what would grow. It turned out that a lot of people wanted to know what would grow, and why it had not.',
-            'I write about my own garden and nobody else’s. When I am wrong about something, the next letter says so.',
-            'There is no shop and no course, and there never will be. The letter is free. Most weeks it carries a short paragraph from a sponsor, marked as theirs, and that pays for the mailing service.'
-          ]
+        }, { variant: { tone: 'inverse' } }),
+        b.place('layout.split', {}, {
+          overrides: { container: { base: { 'var:primaryShare': 7 } } },
+          slots: {
+            primary: [
+              b.rich('letter', [
+                'I garden a third of an acre on a hill that faces the sea wind, on clay that is wet for half the year and baked hard for the rest. I have kept a weather notebook here every morning for eleven years.',
+                'The letter began as notes to a neighbor who had just moved in and asked what would grow. It turned out that a lot of people wanted to know what would grow, and why it had not.',
+                'I write about my own garden and nobody else’s. When I am wrong about something, the next letter says so.',
+                'There is no shop and no course, and there never will be. The letter is free. Most weeks it carries a short paragraph from a sponsor, marked as theirs, and that pays for the mailing service.'
+              ], { name: 'Letter', styles: { textStyle: tok('text.lead') } }),
+              b.text('signature', 'p', WRITER, { name: 'Signature', styles: { textStyle: tok('text.story'), paddingBlockStart: tok('space.md') } })
+            ],
+            secondary: [
+              b.place('block.facts', {
+                heading: 'The garden',
+                headingLevel: 'h2',
+                items: [
+                  { label: 'Size', value: 'A third of an acre', link: NO_LINK },
+                  { label: 'Where', value: 'A windy hill, a mile from the sea', link: NO_LINK },
+                  { label: 'Soil', value: 'Heavy clay: wet until April, hard by July', link: NO_LINK },
+                  { label: 'Zone', value: 'USDA zone 7', link: NO_LINK },
+                  { label: 'Notebook', value: 'Every morning for eleven years', link: NO_LINK },
+                  { label: 'Letters', value: 'letters@example.com', link: { type: 'email', target: 'letters@example.com' } }
+                ]
+              }, { variant: { tone: 'muted', layout: 'stacked' } })
+            ]
+          }
         }),
         b.place('features.grid', {
           heading: 'What goes into the Friday letter',
@@ -74,24 +98,39 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             { title: 'This weekend', description: 'One job worth doing before Monday, and why now rather than next month.', linkLabel: '', link: { type: 'none', target: '' } }
           ]
         }, { variant: { layout: 'four-columns' } }),
-        signupSection(b, SIGNUP_COPY, { tone: 'muted' })
+        signupSection(b, SIGNUP_COPY, { tone: 'muted', width: 'default' })
       ]),
       kitPage({ key: 'sponsor', title: 'Sponsor', route: '/sponsor/', description: 'Sponsor an issue of {siteName}.' }, (b) => [
-        b.place('intro.page', {
+        // The page opens on its rates, one clear line each.
+        b.place('pricing.menu', {
           eyebrow: 'Sponsor',
           heading: 'One sponsor a letter, marked as theirs',
-          lead: 'The sponsor’s name goes at the top of the letter and a short paragraph near the end, in their words and clearly labeled.'
-        }, { variant: { tone: 'default' } }),
-        b.place('pricing.menu', {
-          eyebrow: '',
-          heading: 'Rates',
-          lead: 'Prices are in US dollars.',
+          headingLevel: 'h1',
+          lead: 'Your name at the top of a Friday letter and a short paragraph near the end. Prices are in US dollars.',
           items: [
             { category: 'In the letter', name: 'One Friday', price: '$250', description: 'Your name at the top and a paragraph of up to 80 words near the end, with one link.', tags: '' },
             { category: 'In the letter', name: 'A month of Fridays', price: '$900', description: 'Four or five letters in a row, with a different paragraph each week if you like.', tags: 'Book at least four weeks ahead' },
-            { category: 'On the site', name: 'The archive page', price: '$150 a month', description: 'A line with your name and link at the top of the archive, for a calendar month.', tags: '' }
+            { category: 'On the site', name: 'The archive page', price: '$150', description: 'A line with your name and link at the top of the archive, for one calendar month.', tags: '' }
           ],
           note: 'I take sponsors whose work has to do with gardens, weather or the outdoors, and turn down the rest. A sponsor’s products are never reviewed in the letter.'
+        }, { variant: { layout: 'sheet' } }),
+        // What a sponsor buys, shown as a reader sees it.
+        b.place('layout.split', {}, {
+          variant: { tone: 'muted' },
+          overrides: { container: { base: { 'var:primaryShare': 5 } } },
+          slots: {
+            primary: [
+              b.text('sample-heading', 'h2', 'How it reads in the letter', { name: 'Heading', styles: { textStyle: tok('text.h2') } }),
+              b.text('sample-note', 'p', 'An example, with a made-up sponsor. It stands near the end of the letter, after the weekend’s job, and nothing else in the letter is for sale.', { name: 'Text', styles: { textStyle: tok('text.body') } })
+            ],
+            secondary: [
+              b.place('block.callout', {
+                heading: 'This week’s sponsor: Tern Hand Tools',
+                headingLevel: 'h3',
+                text: 'Tern makes three trowels and a hand fork in a workshop by the harbor, and sharpens them for nothing, for as long as you own them. Send yours in January, when the ground is frozen and you will not miss it, and it comes back before the first seed tray.'
+              }, { variant: { tone: 'inverse' } })
+            ]
+          }
         }),
         b.place('stats.row', {
           eyebrow: '',
@@ -104,7 +143,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             { value: '4', unit: 'weeks', label: 'The notice I need to book a date', context: '' }
           ],
           note: ''
-        }, { variant: { tone: 'muted' } }),
+        }, { variant: { tone: 'default' } }),
         b.place('cta.banner', {
           heading: 'Ask about a Friday',
           lead: 'Write with the Fridays or the month you have in mind and a line about what you do. I reply within a week.',
@@ -113,11 +152,12 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'default' } })
       ]),
       kitPage({ key: 'faq', title: 'Questions', route: '/questions/', description: 'Questions readers ask about {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Questions', heading: 'What readers ask before signing up', lead: 'If yours is not here, reply to any letter, or write to letters@example.com if you have not signed up yet. I read every one.' }, { variant: { tone: 'default' } }),
+        // The page opens on the questions: the title holds the start column and they run beside it.
         b.place('faq.list', {
-          eyebrow: '',
-          heading: '',
-          lead: '',
+          eyebrow: 'Questions',
+          heading: 'What readers ask before signing up',
+          headingLevel: 'h1',
+          lead: 'If yours is not here, reply to any letter, or write to letters@example.com. I read every one.',
           items: [
             { question: 'Is it free?', answer: ['Yes, and it will stay free. Most letters carry a short paragraph from a sponsor, marked as theirs, which pays for the mailing service.'] },
             { question: 'When does it arrive?', answer: ['Every Friday at seven in the morning, Eastern time. If it has not come by eight, look in your spam folder and mark it as safe.'] },
@@ -125,12 +165,13 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             { question: 'Can I write to you?', answer: ['Yes. Reply to any letter you receive, or use the email address above. I answer what I can, and some questions turn into letters of their own, with your name left out unless you ask for it in.'] },
             { question: 'How do I stop it?', answer: ['Every letter ends with a link that stops them. One click, no questions, and no letter asking you to stay.'] }
           ]
-        }),
-        signupSection(b, SIGNUP_COPY, { tone: 'muted' })
+        }, { variant: { layout: 'beside' } }),
+        signupSection(b, SIGNUP_COPY, { tone: 'muted', width: 'default' })
       ]),
       // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
       kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [
-        b.place('site.search', { eyebrow: '', heading: 'Search the letters', headingLevel: 'h1', lead: 'Every letter in the archive. Search by a plant, a month or a line you remember.', placeholder: 'A plant, a month or a line' })
+        b.place('site.search', { eyebrow: '', heading: 'Search the letters', headingLevel: 'h1', lead: 'Every letter in the archive. Search by a plant, a month or a line you remember.', placeholder: 'A plant, a month or a line' }),
+        b.place('blog.posts', { collection: ISSUES, heading: 'The last three letters', lead: '', count: 3, showCategories: false, showAuthor: false }, { variant: { layout: 'standard', tone: 'muted' } })
       ])
     ],
     collections: [

@@ -26,6 +26,8 @@
 		table,
 		rowHeaders = true,
 		variant_tone = 'default',
+		variant_layout = 'default',
+		variant_stress = 'none',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -67,7 +69,7 @@
 </script>
 
 <section
-	class={['data-table', 'so-section', `data-table--tone-${variant_tone}`, so_o?.root, className]}
+	class={['data-table', 'so-section', `data-table--tone-${variant_tone}`, `data-table--layout-${variant_layout}`, `data-table--stress-${variant_stress}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	style:--data-table-columns={columns === 4 ? 5 : columns || undefined}
 >
@@ -161,6 +163,15 @@
 		text-transform: var(--so-text-h2-transform, none);
 		text-wrap: balance;
 	}
+	/* As the page's title (Heading 1) it opens the page, at the size of one. */
+	.data-table__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
+	}
 
 	/* The table keeps a measure for its columns (room for the row names, then a figure's width and its gutters for each
 	 * column after), never wider than the page. Four columns take the measure of five, so two tables that follow one
@@ -228,7 +239,7 @@
 	}
 	/* The table closes on a hairline, unless it closes on its total. */
 	:where(.data-table__body) :global(:where(tbody > tr:last-child) > .so-table__cell) {
-		--data-table-end-line: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+		--data-table-end-line: 1px solid color-mix(in srgb, var(--so-table-pin-text) 20%, transparent);
 	}
 	/* The total: a last row whose first and last cells are in bold, under a full-ink line. */
 	:where(.data-table__body) :global(:where(tbody > tr:last-child:has(> :first-child strong):has(> :last-child strong)) > .so-table__cell) {
@@ -252,6 +263,29 @@
 	}
 	:where(.data-table__body) :global(:where(tbody > tr:has(> :nth-child(2)):not(:has(> :not(:first-child):not(:empty))) + tr) > .so-table__cell) {
 		--data-table-line: 0;
+	}
+	/* Last column stressed: the newest figures in the headline face, a size that is read before the rest of the row. */
+	:where(.data-table--stress-last .data-table__body) :global(:where(tbody > tr) > .so-table__cell:where(:last-child:not(:first-child))) {
+		--data-table-cell-family: var(--so-text-h3-family);
+		--data-table-cell-size: var(--so-text-story-size, var(--so-text-h3-size));
+		--data-table-cell-line-height: 1.1;
+		--data-table-cell-weight: var(--so-text-h3-weight);
+		--data-table-cell-tracking: var(--so-text-h3-tracking);
+		--data-table-line: 1px solid color-mix(in srgb, var(--so-table-pin-text) 20%, transparent);
+		color: var(--so-color-brand);
+		white-space: nowrap;
+	}
+	/* Every cell of a row stands on the large figure's baseline, and the column is as wide as its figures. */
+	:where(.data-table--stress-last .data-table__body) :global(:where(tbody > tr) > .so-table__cell) {
+		vertical-align: baseline;
+	}
+	@media (min-width: 768px) {
+		:where(.data-table--stress-last .data-table__body) :global(:where(tr) > .so-table__cell:where(:last-child:not(:first-child))) {
+			width: 11rem;
+		}
+	}
+	:where(.data-table--stress-last.data-table--tone-inverse .data-table__body) :global(:where(tbody > tr) > .so-table__cell:where(:last-child:not(:first-child))) {
+		color: var(--so-color-accent);
 	}
 	/* The first row stands under the column names' own line. */
 	:where(.data-table__body) :global(:where(tbody > tr:first-child) > .so-table__cell) {
@@ -391,5 +425,34 @@
 	}
 	:where(.data-table--tone-inverse) .data-table__source {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 80%, var(--so-color-inverse));
+	}
+
+	/* Notes in the margin, from desktop: the heading and the source stand in a narrow start column, the table takes the
+	 * rest of the page beside them, so a run of tables keeps one pair of edges and its sources are read beside the
+	 * figures they vouch for. */
+	@media (min-width: 1024px) {
+		.data-table__inner:where(.data-table--layout-margin *) {
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			grid-template-rows: auto 1fr;
+			column-gap: var(--so-grid-gutter);
+			row-gap: var(--so-space-md);
+			align-items: start;
+		}
+		.data-table__intro:where(.data-table--layout-margin *) {
+			grid-area: 1 / 1;
+			justify-items: start;
+			text-align: start;
+		}
+		.data-table__body:where(.data-table--layout-margin *) {
+			display: contents;
+		}
+		.data-table__frame:where(.data-table--layout-margin *) {
+			grid-area: 1 / 2 / span 2;
+			min-width: 0;
+		}
+		.data-table__source:where(.data-table--layout-margin *) {
+			grid-area: 2 / 1;
+			margin-block-start: 0;
+		}
 	}
 </style>

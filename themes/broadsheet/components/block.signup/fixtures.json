@@ -206,5 +206,18 @@
 				}
 			}
 		}
+	},
+	"signed": {
+		"props": {
+			"heading": "Dear gardener, here is your job for the weekend",
+			"headingLevel": "h1",
+			"signature": "Ada Whitlock",
+			"align": "spread",
+			"alternativeLabel": "Or write to letters@example.com",
+			"alternativeLink": {
+				"type": "email",
+				"target": "letters@example.com"
+			}
+		}
 	}
 }

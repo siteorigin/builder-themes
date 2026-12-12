@@ -1,20 +1,19 @@
 /**
  * The Institute kit: a five-person research group publishing reports on housing, transport and work in one port city
- * (Harbour Policy Lab in the theme's brief). Home is a front page: a statement hero with no kicker, then the recent
- * reports as an index (each entry no larger than the section's heading, its subject in its meta line), how the work is
- * done on the soft ground, and a sign-up (REVIEW.md D11, D12). Reports is a collection whose
- * entries carry their tables in the text; People is the staff box; Data sets the tables behind the reports with their
- * sources; Contact gives the addresses and a form.
+ * (Harbour Policy Lab in the theme's brief). Home is a front page: a statement hero with no kicker over the
+ * rent figures it speaks of, then the recent reports as an index (each entry no larger than the section's heading, its
+ * subject in its meta line), how the work is done on the soft ground, and a sign-up (REVIEW.md D11, D12). Reports is a
+ * collection whose entries carry their tables in the text; People is a ruled directory; Data sets the tables behind the
+ * reports with their sources in the margin; Contact gives the addresses and a form.
  */
 import type { SiteKit } from '@catalogue/content';
 import type { LinkValue } from '@shared/types';
+import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, siteKit } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
 import { signupSection } from '../layouts';
 
 const REPORTS = '@collection:reports';
-/** How the inner pages open: a plain brief on the page's own ground, then straight to the names and tables. */
-const BRIEF = { variant: { tone: 'default', layout: 'brief' } };
 const NO_LINK = { type: 'none', target: '' };
 /** The email sign-up on Home, where the masthead's action leads. */
 const SIGNUP: LinkValue = { ...pageLink('home'), anchor: 'signup' };
@@ -55,14 +54,21 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           {
             heading: 'What it costs to live in Harbor City',
             lead: 'A staff of five studies housing, transport and work in Harbor City. We publish our data tables with their sources, free to read and free to reuse.',
-            note: 'Independent, and paid for by none of the industries we study',
+            note: '',
             primaryLabel: 'Read the reports',
             primaryLink: collectionLink('reports'),
             secondaryLabel: 'See the data',
             secondaryLink: pageLink('data')
           },
-          { variant: { layout: 'banner' } }
+          { variant: { layout: 'banner' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.xl') } }, heading: { base: { maxWidth: '7.5em' } } } }
         ),
+        // The answer to the headline, drawn from the Data page's own table: the page's one picture is its figures.
+        b.place('data.bars', {
+          heading: 'Asking rent for a one-bedroom apartment, January 2026',
+          lead: '',
+          items: RENTS.map(([label, , , rent], i) => ({ label, value: Number(rent.replace(/\D/g, '')), display: rent, highlight: i === 0 })),
+          note: 'Median asking rent a month, by distance from the container terminal.'
+        }, { variant: { layout: 'lead' } }),
         // The index the hero promises: the newest reports with their datelines, none set larger than the heading.
         b.place('blog.posts', { collection: REPORTS, heading: 'Recently published', lead: '', count: 4, showExcerpt: false }, { variant: { layout: 'standard' } }),
         // How the work is done: a section of another kind, on the soft ground. Each item's number is its one mark
@@ -86,21 +92,20 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             headingLevel: 'h2',
             lead: 'About six a year, each with the summary and a link to the data. Nothing else.',
             submitLabel: 'Sign up',
-            align: 'center'
+            alternativeLabel: 'Or write to lab@example.com',
+            alternativeLink: { type: 'email', target: 'lab@example.com' },
+            align: 'spread'
           },
-          { anchor: 'signup' }
+          { anchor: 'signup', width: 'default' }
         )
       ]),
       kitPage({ key: 'people', title: 'People', route: '/people/', description: 'The people who research and write for {siteName}.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'People',
-          heading: 'A staff of five, and who does what',
-          lead: 'Each report has a lead author, and a second reader on the staff who checks the method and the figures. Questions about a figure go to Sam Adeyemi, the data editor, at data@example.com.'
-        }, BRIEF),
+        // The page is its names: the title across the page, then a ruled row for each person.
         b.place('team.grid', {
-          eyebrow: '',
-          heading: 'Who to ask',
-          lead: '',
+          eyebrow: 'People',
+          heading: 'Five people, and what each one knows',
+          headingLevel: 'h1',
+          lead: 'Every report has a lead author, and a second reader on the staff who checks the method and the figures.',
           people: [
             { portrait: { assetId: null, alt: '' }, name: 'Lena Ortiz', role: 'Director', bio: 'Leads the housing work and edits every report before its second reader sees it.', link: NO_LINK },
             { portrait: { assetId: null, alt: '' }, name: 'Sam Adeyemi', role: 'Data editor', bio: 'Builds the tables, keeps the Data page and answers questions about how a figure was counted.', link: NO_LINK },
@@ -108,23 +113,22 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             { portrait: { assetId: null, alt: '' }, name: 'Tom Bell', role: 'Work and wages', bio: 'Researches shift work at the port and the warehouses around it.', link: NO_LINK },
             { portrait: { assetId: null, alt: '' }, name: 'Mira Chen', role: 'Editor', bio: 'Turns drafts into reports people finish reading, and looks after the email list.', link: NO_LINK }
           ]
-        }),
+        }, { variant: { layout: 'directory' } }),
         b.place('content.text', {
           eyebrow: '',
-          heading: 'Who decides what we study',
+          heading: 'The staff choose what we study',
           body: [
             'The staff choose the subjects, in a meeting each January that sets the year’s reports. A board of five volunteers from the city meets four times a year to check the money and the plan, and does not see a report before it is published.',
             'We take no money from developers, landlords, the port authority or the transport companies we study. Ask who paid for any report, and the director will tell you.'
           ]
-          // A question for a title: above the text, as on Data's methods note, not broken into a rail's short lines.
-        }, { variant: { tone: 'muted', layout: 'stacked' } })
+        }, { variant: { tone: 'muted', layout: 'default' } })
       ]),
       kitPage({ key: 'data', title: 'Data', route: '/data/', description: 'The tables behind the reports of {siteName}, with their sources.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'Data',
           heading: 'The tables behind the reports',
-          lead: 'The rent and night-bus tables behind two of our reports, each with where its figures came from. Use them freely, and say where you found them.'
-        }, BRIEF),
+          lead: 'Two reports’ tables, each with its source. Reuse them freely, and say where you found them.'
+        }, { variant: { tone: 'default', layout: 'across' } }),
         b.place('data.table', {
           eyebrow: '',
           heading: 'Asking rents near the port',
@@ -132,7 +136,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           caption: 'Median monthly asking rent for a one-bedroom apartment, by distance from the container terminal',
           table: table(RENTS_HEAD, RENTS),
           rowHeaders: true
-        }),
+        }, { variant: { layout: 'margin', stress: 'last' } }),
         b.place('data.table', {
           eyebrow: '',
           heading: 'Who rides the night buses',
@@ -148,29 +152,30 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             ]
           ),
           rowHeaders: true
-        }),
+        }, { variant: { layout: 'margin' } }),
         b.place('content.text', {
           eyebrow: '',
           heading: 'How the figures were counted',
           body: [
-            'Each table names its source under it. Where we collected the figures ourselves, the report that first used them describes how, and the full files are available by writing to the data editor.',
+            'Each table carries its source. Where we collected the figures ourselves, the report that first used them describes how, and the full files are available by writing to the data editor.',
             'We correct mistakes in the open: a corrected table says so in its source line, with the date and what changed.'
           ]
-        }, { variant: { layout: 'stacked', tone: 'muted' }, anchor: 'method' })
+        }, { variant: { layout: 'default', tone: 'muted' }, anchor: 'method' })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Contact', heading: 'Questions about a report, the data or a deadline', lead: 'Each desk has its own address. For general questions, use the General address below.' }, BRIEF),
+        // The page is its desks: the title in the start column, the addresses beside it.
         b.place('contact.details', {
-          eyebrow: '',
-          heading: 'Who to write to',
-          lead: 'Questions about a report go to General, requests for a table or its files to Data, and press deadlines to Press.',
+          eyebrow: 'Contact',
+          heading: 'Ask about a report, a table or a date',
+          headingLevel: 'h1',
+          lead: 'Four desks, each with its own address. If you are not sure which, write to General.',
           items: [
             { icon: 'mail', label: 'General', value: 'lab@example.com', link: { type: 'email', target: 'lab@example.com' } },
             { icon: 'file-text', label: 'Data', value: 'data@example.com', link: { type: 'email', target: 'data@example.com' } },
             { icon: 'megaphone', label: 'Press', value: 'press@example.com', link: { type: 'email', target: 'press@example.com' } },
             { icon: 'map', label: 'Office', value: 'Third floor, 40 Quay Street, Harbor City', link: NO_LINK }
           ]
-        }),
+        }, { variant: { layout: 'default' } }),
         // Not connected to any form service until the author connects it.
         b.place('contact.form', {
           eyebrow: '',
@@ -185,7 +190,8 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
       ]),
       // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
       kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [
-        b.place('site.search', { eyebrow: '', heading: 'Search the reports', headingLevel: 'h1', lead: 'Every report, data note and method the Lab has published. Search by title, by a place or by a figure you remember.', placeholder: 'A title, a place or a figure' })
+        b.place('site.search', { eyebrow: '', heading: 'Search the reports', headingLevel: 'h1', lead: 'Every report, data note and method the Lab has published. Search by title, by a place or by a figure you remember.', placeholder: 'A title, a place or a figure' }),
+        b.place('blog.posts', { collection: REPORTS, heading: 'The latest reports', lead: '', count: 3, showExcerpt: false }, { variant: { layout: 'grid', tone: 'muted' } })
       ])
     ],
     collections: [
