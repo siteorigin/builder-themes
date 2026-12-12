@@ -468,6 +468,43 @@ body .so-rich.so-article-body > :is(p, blockquote):last-child::after,
 body .so-rich.so-article-body > :is(ul, ol):last-child > li:last-child::after { content: ''; display: inline-block; inline-size: 0.5em; block-size: 0.5em; margin-inline-start: 0.4em; background: currentColor; vertical-align: 0.02em; }
 body :is(article > div > section, aside) > .so-rich.so-article-body > :is(p, blockquote):last-child::after,
 body :is(article > div > section, aside) > .so-rich.so-article-body > :is(ul, ol):last-child > li:last-child::after { content: none; }
+/*
+ * A book's page (a division inside a section, collections/entries.ts). A table that opens the text belongs to the band
+ * above it: it carries the cover ink on, its figures the size of a headline, and a column with nothing in it keeps its
+ * rules past the last row, so that it reads as left blank. With one, the cover steps back beside the title.
+ */
+body article > section > div > .so-rich.so-article-body > :is(p, ul, ol) { font-size: var(--so-text-lead-size); line-height: 1.6; }
+body article > section > div > .so-rich.so-article-body > :is(p, blockquote):last-child::after { content: none; }
+body article > section > div > .so-rich.so-article-body > h2 { max-inline-size: 13em; font-size: calc(var(--so-text-h1-size) * 0.92); line-height: 1.08; text-wrap: balance; }
+body article > section > div > .so-rich.so-article-body > div:first-child:has(> table) { overflow: visible; inline-size: auto; max-inline-size: none; margin: calc(-1 * var(--so-space-2xl)) calc(50% - 50vw) var(--so-space-2xl); padding: 0 max(var(--so-container-gutter), calc((100vw - var(--so-container-content)) / 2)) var(--so-space-2xl); border: 0; background-color: var(--so-color-cover-2); color: var(--so-color-on-cover-2); }
+body article > section > div > .so-rich.so-article-body > div:first-child:has(> table) table { inline-size: 100%; min-inline-size: 0; table-layout: fixed; font-family: var(--so-text-body-family); font-size: clamp(1.75rem, 0.9rem + 3.4vw, 3.75rem); line-height: 1.1; font-variant-numeric: oldstyle-nums tabular-nums; }
+body article > section > div > .so-rich.so-article-body > div:first-child:has(> table) :is(th, td) { padding-block: 0.16em; padding-inline: 0 var(--so-space-sm); border: 0; border-block-end: 1px solid color-mix(in srgb, currentColor 30%, transparent); text-align: start; }
+body article > section > div > .so-rich.so-article-body > div:first-child:has(> table) th { padding-block: var(--so-space-sm); font-family: var(--so-text-small-family); font-size: var(--so-text-body-size); border-block-end-color: currentColor; }
+body article > section > div > .so-rich.so-article-body > div:first-child:has(> table) tr > * + * { padding-inline-start: clamp(0.75rem, 1.8vw, 1.5rem); border-inline-start: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+body article > section > div > .so-rich.so-article-body > div:first-child:has(> table) tr:last-child > td { padding-block-end: var(--so-space-xl); border-block-end: 0; }
+body article > section > div > .so-rich.so-article-body > div:first-child:has(> table) td:empty { border-block-end-color: transparent; }
+body article:has(> section > div > .so-article-body > div:first-child > table) { overflow-x: clip; }
+body article:has(> section > div > .so-article-body > div:first-child > table) > header img { inline-size: clamp(6rem, 15vw, 12rem); flex: 0 0 auto; margin-block-end: 0; }
+body article:has(> section > div > .so-article-body > div:first-child > table) > header > div { flex-wrap: nowrap; align-items: flex-start; column-gap: var(--so-space-lg); padding-block-end: var(--so-space-lg); }
+body article:has(> section > div > .so-article-body > div:first-child > table) > header > div > div { padding-block-end: 0; }
+/*
+ * Quotations in a row are one printed page: paper, a shade where it runs into the spine, a book's margins and measure,
+ * paragraphs that run on with an indent, and the opening words of the chapter standing alone at its head.
+ */
+body article > section > div > .so-rich.so-article-body > blockquote { margin: 0 calc(-1 * var(--so-container-gutter)); padding-inline: 1.75rem 1.5rem; background: linear-gradient(to right, color-mix(in srgb, var(--so-color-text) 13%, transparent), transparent 2.5rem) var(--so-color-surface); color: var(--so-color-text); font-size: 1.1875rem; line-height: 1.62; text-wrap: pretty; }
+body article > section > div > .so-rich.so-article-body > blockquote:dir(rtl) { background-image: linear-gradient(to left, color-mix(in srgb, var(--so-color-text) 13%, transparent), transparent 2.5rem); }
+body article > section > div > .so-rich.so-article-body > blockquote + blockquote { text-indent: 1.5em; }
+body article > section > div > .so-rich.so-article-body > :not(blockquote) + blockquote { margin-block-start: var(--so-space-2xl); padding-block-start: 4rem; }
+body article > section > div > .so-rich.so-article-body > blockquote:not(:has(+ blockquote)) { margin-block-end: var(--so-space-md); padding-block-end: 4rem; }
+body article > section > div > .so-rich.so-article-body > blockquote:has(> strong:only-child) { padding-block-end: 2.5rem; font-size: 1.5rem; text-align: center; }
+body article > section > div > .so-rich.so-article-body > blockquote:has(> strong:only-child) strong { font-weight: 500; }
+body article > section > div > .so-rich.so-article-body > blockquote:has(> strong:only-child) + blockquote { text-indent: 0; }
+@media (min-width: 768px) {
+  body article:has(> section > div > .so-article-body > div:first-child > table) > header > div { align-items: flex-end; }
+  body article > section > div > .so-rich.so-article-body > blockquote { margin-inline: calc((100% - 41rem) / 2); padding-inline: 6rem 5rem; font-size: 1.3125rem; line-height: 1.6; }
+  body article > section > div > .so-rich.so-article-body > :not(blockquote) + blockquote { padding-block-start: 7rem; }
+  body article > section > div > .so-rich.so-article-body > blockquote:not(:has(+ blockquote)) { padding-block-end: 7rem; }
+}
 /* A table in a piece reads as the Text section's do: the whole of it in the small sans with tabular figures, the header
    row a step heavier on its rule. */
 body .so-rich.so-article-body table { font-family: var(--so-text-small-family); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); font-variant-numeric: tabular-nums; }

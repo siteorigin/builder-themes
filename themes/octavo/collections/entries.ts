@@ -185,14 +185,14 @@ export const BOOK_LAYOUT = collectionLayout(
   {
     id: 'book',
     name: 'Book',
-    description: 'A book on its own page: the cover standing on a field of cover ink beside the title, deck and facts, then the description at the reading measure and the buy link. The buy link shows only while the book has one.',
+    description: 'A book on its own page: the cover standing on a field of cover ink beside the title, deck and facts, then its text and the buy link. A table that opens the text is set across the cover ink at the size of a headline, and quotations that follow one another are set as a printed page of the book. The buy link shows only while the book has one.',
     tags: ['book', 'author', 'novel', 'publication'],
     target: 'entry',
     kind: 'structured'
   },
   (b) => [
     b.el('book', 'article', { name: 'Book' }, [
-      b.el('book-band', 'header', { name: 'Book', styles: { base: { paddingBlockStart: tok('space.2xl'), paddingInline: tok('container.gutter'), marginBlockEnd: tok('space.2xl'), ...onInk('cover-2') }, phone: { paddingBlockStart: tok('space.lg') } } }, [
+      b.el('book-band', 'header', { name: 'Book', styles: { base: { paddingBlockStart: tok('space.2xl'), paddingInline: tok('container.gutter'), ...onInk('cover-2') }, phone: { paddingBlockStart: tok('space.lg') } } }, [
         b.el('book-grid', 'div', { name: 'Cover and title', styles: { base: wide({ layout: 'row', wrap: true, columnGap: tok('space.2xl'), rowGap: tok('space.lg'), align: 'end' }) } }, [
           // The cover stands on the band's foot and a little over it, as a book does on a table's edge.
           b.image('cover', { $entry: 'featuredImage' }, { name: 'Cover', when: { $entry: 'featuredImage' }, styles: { base: { width: '26rem', aspectRatio: '2 / 3', shadow: tok('shadow.lg'), position: 'relative', customCss: 'max-width: 100%; flex: 0 1 26rem; min-width: 0; margin-block-end: -1.5rem' }, tablet: { width: '18rem', customCss: 'max-width: 100%; flex: 0 1 18rem; min-width: 0; margin-block-end: -1.5rem' }, phone: { width: '12rem', customCss: 'max-width: 100%; flex: 0 0 auto; margin-block-end: 0' } } }),
@@ -212,7 +212,11 @@ export const BOOK_LAYOUT = collectionLayout(
           ])
         ])
       ]),
-      reading(b, { endMark: false }),
+      // The text is a division inside a section, which is how the base stylesheet knows a book's page: there an opening
+      // table carries the band on, and quotations in a row are one printed page (base.css.ts, "A book's page").
+      b.el('book-reading', 'section', { name: 'About the book', collapseEmpty: true, styles: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
+        b.el('book-column', 'div', { name: 'Reading column', collapseEmpty: true, styles: { base: measure() } }, [b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } })])
+      ]),
       b.el('buy-band', 'div', { name: 'Where to buy', collapseEmpty: true, styles: { base: { paddingBlockEnd: tok('space.xl'), paddingInline: tok('container.gutter') } } }, [
         b.el('buy-column', 'div', { name: 'Column', collapseEmpty: true, styles: { base: measure() } }, [
           b.link('buy', { $entry: 'field.buyLink' }, { $entry: 'field.buyLabel' }, 'primary', { name: 'Where to buy', when: { $entry: 'field.buyLink' }, styles: { customCss: 'align-self: flex-start' } })
@@ -245,7 +249,7 @@ export const EVENT_LAYOUT = collectionLayout(
           b.el('header-column', 'div', { name: 'Header column', styles: { base: wide() } }, [
             b.el('slip', 'div', { name: 'Announcement', styles: {
               base: { layout: 'stack', gap: tok('space.md'), paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl'), background: tok('color.cover'), position: 'relative', customCss: 'align-self: flex-start; width: fit-content; max-width: calc(100% + 2 * var(--so-container-gutter)); margin-inline-start: calc(-1 * var(--so-container-gutter)); padding-inline: var(--so-container-gutter) var(--so-space-2xl)' },
-              phone: { paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.xl'), position: 'relative', customCss: 'align-self: flex-start; width: fit-content; max-width: calc(100% + 2 * var(--so-container-gutter)); margin-inline-start: calc(-1 * var(--so-container-gutter)); padding-inline: var(--so-container-gutter) var(--so-space-md)' }
+              phone: { paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.xl'), position: 'relative', customCss: 'align-self: stretch; margin-inline: calc(-1 * var(--so-container-gutter)); padding-inline: var(--so-container-gutter)' }
             } }, [
               b.text('date', 'p', { $entry: 'field.date' }, { name: 'Date', when: { $entry: 'field.date' }, datetime: { $entry: 'field.date' }, styles: { textStyle: tok('text.display'), customCss: 'font-size: min(calc(var(--so-text-display-size) * 1.7), 10.5vw); line-height: 0.95; text-wrap: balance' } }),
               b.el('header-foot', 'div', { name: 'Title and place', styles: { base: { layout: 'stack', gap: tok('space.xs') } } }, [

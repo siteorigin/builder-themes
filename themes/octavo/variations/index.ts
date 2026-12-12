@@ -47,7 +47,7 @@ const VARIATIONS: StyleVariation[] = [
       'color.cover-2': '#6d291a',
       'color.on-cover-2': '#fdf0e2',
       'color.cover-3': '#fcefe1',
-      'color.on-cover-3': '#2b1812',
+      'color.on-cover-3': '#6d291a',
       'border.masthead': '1px solid var(--so-color-text)',
       'grid.gutter': '2rem',
       'text.display': bookish('clamp(2.375rem, 1.8rem + 2.5vw, 4rem)', '1.02', 500, '-0.035em'),

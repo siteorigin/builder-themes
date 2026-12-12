@@ -3,7 +3,7 @@
  * essays. No awards, quotes or sales figures are claimed, and a book with no buy link shows no Buy button.
  */
 import type { KitCollection } from '@catalogue/content';
-import { sampleRef } from '@catalogue/content-dsl';
+import { pageLink, sampleRef } from '@catalogue/content-dsl';
 
 const md = (...blocks: string[]) => blocks.join('\n\n');
 
@@ -40,10 +40,20 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'A quiet novel about a family that keeps the tide tables for a forgotten harbour, and the winter one of them stops.',
         featuredImage: sampleRef('book-salt-ledger'),
-        values: { format: 'Novel', binding: 'Hardback', pages: '288 pages', imprint: 'Quay Row Press', buyLabel: 'Find a bookseller' },
+        values: { format: 'Novel', binding: 'Hardback', pages: '288 pages', imprint: 'Quay Row Press', buyLabel: 'Ask Mara for a signed copy', buyLink: pageLink('contact') },
         body: md(
+          // The ledger itself, with the column Ines did not fill in, then the story and one printed page of the first chapter.
+          '| October | High water | Low water |\n| --- | --- | --- |\n| 14 | 6.12 | |\n| 15 | 6.58 | |\n| 16 | 7.46 | |\n| 17 | 8.35 | |\n| 18 | 9.26 | |',
+          '## This winter, Ines has left a column blank.',
           'For four generations the Aldous family has written the tide tables for a harbour too small to appear on most maps. Every autumn the new year’s figures are copied out by hand into a ledger bound in salt-stained cloth.',
-          'When the ledger’s keeper, Ines, leaves a single column blank, her brother and daughter must decide whether to fill it in, and what the harbour will do if they do not.'
+          'Now her brother and her daughter must decide whether to fill it in, and what the harbour will do if they do not.',
+          '> **One**',
+          '> The tables came due in October, as they always had. Ines laid the ledger open on the kitchen table and ran her thumb down the margin, where her father had written the same three words for forty years: check it twice.',
+          '> She had checked it twice. She had checked it so many times that the numbers had stopped being numbers and become a kind of weather.',
+          '> “You’ve stopped,” her brother said. He had coal on his hands and did not come in past the door.',
+          '> “I’m thinking.”',
+          '> “You never used to think. You used to copy.”',
+          '> Outside, the boats had begun to lean, the way they did before the mud took them, one after another, as though someone were walking along the harbour and telling them the news. She wrote the date. She wrote the hour of the high water and blotted it. Then she put the cap back on the pen, turned the ledger round so that he could see the column for himself, and'
         )
       },
       {

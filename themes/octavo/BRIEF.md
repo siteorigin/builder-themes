@@ -50,7 +50,7 @@ Each kit ships in a colour scheme of its own, and its first screen is led by a d
 | Kit | Variation | Dominant | First screen |
 | --- | --- | --- | --- |
 | `niche-publication` "Field Notes Quarterly" | the theme's own | vermilion and marigold on ivory | an illustrated cover over a vermilion headline field, a dense rail beside it |
-| `newsletter-creator` "Useful on Fridays" | `modern` | cobalt | the promise in very large Sora, an envelope illustration drawn on the same cobalt, a whole sample edition as a sheet of white paper |
+| `newsletter-creator` "Useful on Fridays" | `modern` | cream letter paper, cobalt ink | the promise in very large cobalt Sora, an airmail envelope as large as the page with useful things spilling from it, a sample edition beside it |
 | `author` "Mara Linden" | `paper` | salmon and burgundy | the book standing on a burgundy field, its title in a very large light serif |
 | `podcast` "The Open Notebook" | `evening` | aubergine and apricot | the latest episode's square art at poster size off the end edge, the earlier episodes under its headline |
 
