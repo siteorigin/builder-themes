@@ -6,7 +6,7 @@
 import { tok } from '@catalogue/dsl';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { collectionLayout } from '@catalogue/content-dsl';
-import { DATED, NOTE_COLUMN, SCHEDULED, WAVE, coverOpening, credits, editionSignup, entryHeader, figure, measure, metaLine, neighbours, onInk, reading, related, startEdge, wide } from './parts';
+import { DATED, NOTE_COLUMN, MEASURE, SCHEDULED, WAVE, coverOpening, credits, editionSignup, entryHeader, figure, measure, metaLine, neighbours, onInk, reading, related, startEdge, wide } from './parts';
 
 export const ARTICLE_LAYOUT = collectionLayout(
   {
@@ -126,11 +126,43 @@ export const EPISODE_LAYOUT = collectionLayout(
   ]
 );
 
+/**
+ * An edition's opening: its words on the text's own start edge, and beside them the one object the edition is about,
+ * lying across the sheet's edge on to the field as far as the window leaves room. A cut-out picture keeps its outline
+ * there; any other stands as a picture does. With none, the words have the line.
+ */
+const editionHeader = (b: ContentBuilder): string => {
+  const edge = `calc((100% - ${MEASURE}) / 2)`;
+  return b.el('header', 'header', { name: 'Header', styles: {
+    base: { layout: 'row', align: 'center', gap: tok('space.lg'), paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.xl'), customCss: `padding-inline-start: ${edge}` },
+    phone: { layout: 'stack', align: 'stretch', gap: 0, paddingBlockStart: tok('space.lg'), paddingInline: tok('container.gutter'), customCss: 'padding-inline-start: var(--so-container-gutter)' }
+  } }, [
+    b.el('header-column', 'div', { name: 'Header column', styles: { base: { layout: 'stack', gap: tok('space.sm'), customCss: `flex: 1 1 0; min-width: 0; max-width: ${MEASURE}` }, phone: { customCss: 'order: 1; min-width: 0' } } }, [
+      b.text('kicker', 'p', { $entry: 'field.issue' }, { name: 'Issue', when: { $entry: 'field.issue' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+      b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1'), customCss: 'text-wrap: balance' } }),
+      b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Deck', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), customCss: 'text-wrap: pretty; margin-block-end: var(--so-space-xs)' } }),
+      metaLine(b, 'meta', 'Facts', [
+        { id: 'topic', field: 'categories', name: 'Topic' },
+        { id: 'author', field: 'authors.links', name: 'Writer', rich: true },
+        [
+          { id: 'date', field: 'publishedAt', name: 'Date', datetime: true },
+          { id: 'reading-time', field: 'readingTime', name: 'Reading time' }
+        ]
+      ])
+    ]),
+    b.image('object', { $entry: 'featuredImage' }, { name: 'Object', when: { $entry: 'featuredImage' }, styles: {
+      base: { width: '26rem', customCss: 'flex: 0 1 26rem; min-width: 0; max-width: 46%; height: auto; margin-inline-end: calc(-1 * clamp(0rem, (100vw - 64rem) / 2, 8rem))' },
+      tablet: { width: '17rem', customCss: 'flex: 0 1 17rem; min-width: 0; max-width: 40%; height: auto; margin-inline-end: calc(-0.5 * var(--so-space-md))' },
+      phone: { width: '17rem', customCss: 'flex: none; max-width: 82%; height: auto; align-self: flex-end; margin-block: calc(-1 * var(--so-space-md)) 0' }
+    } })
+  ]);
+};
+
 export const EDITION_LAYOUT = collectionLayout(
   {
     id: 'edition',
     name: 'Edition',
-    description: 'A newsletter edition as the letter it was: one sheet of paper on a field of cover ink, with the issue number, title, summary, writer and date, the full text in one reading column, its topics, then the signup the sample has earned, previous and next, and more editions.',
+    description: 'A newsletter edition as the letter it was: one sheet of paper on a field of cover ink, with the issue number, title, summary, writer and date beside a picture of the object it is about, the full text in one reading column, its topics, then the signup the sample has earned, previous and next, and more editions.',
     tags: ['newsletter', 'edition', 'issue', 'archive'],
     target: 'entry',
     kind: 'editorial'
@@ -139,17 +171,7 @@ export const EDITION_LAYOUT = collectionLayout(
     b.el('edition', 'article', { name: 'Edition', styles: { base: { paddingBlockStart: tok('space.xl'), paddingInline: tok('container.gutter'), background: tok('color.cover') }, phone: { paddingBlockStart: tok('space.md'), paddingInline: tok('space.sm') } } }, [
       // The edition as it arrives: one sheet of paper on the cover's field, running off its foot.
       b.el('sheet', 'div', { name: 'Sheet', styles: { base: { layout: 'stack', width: 'fill', maxWidth: '60rem', marginInline: 'auto', background: tok('color.surface'), color: tok('color.text') } } }, [
-        entryHeader(b, {
-        kicker: 'field.issue',
-        meta: [
-          { id: 'topic', field: 'categories', name: 'Topic' },
-          { id: 'author', field: 'authors.links', name: 'Writer', rich: true },
-          [
-            { id: 'date', field: 'publishedAt', name: 'Date', datetime: true },
-            { id: 'reading-time', field: 'readingTime', name: 'Reading time' }
-          ]
-        ]
-      }),
+        editionHeader(b),
         reading(b, { topics: true }),
         editionSignup(b),
         neighbours(b, 'reading', DATED)
@@ -173,7 +195,7 @@ export const BOOK_LAYOUT = collectionLayout(
       b.el('book-band', 'header', { name: 'Book', styles: { base: { paddingBlockStart: tok('space.2xl'), paddingInline: tok('container.gutter'), marginBlockEnd: tok('space.2xl'), ...onInk('cover-2') }, phone: { paddingBlockStart: tok('space.lg') } } }, [
         b.el('book-grid', 'div', { name: 'Cover and title', styles: { base: wide({ layout: 'row', wrap: true, columnGap: tok('space.2xl'), rowGap: tok('space.lg'), align: 'end' }) } }, [
           // The cover stands on the band's foot and a little over it, as a book does on a table's edge.
-          b.image('cover', { $entry: 'featuredImage' }, { name: 'Cover', when: { $entry: 'featuredImage' }, styles: { base: { width: '26rem', aspectRatio: '2 / 3', shadow: tok('shadow.lg'), customCss: 'max-width: 100%; flex: 0 1 26rem; min-width: 0; margin-block-end: -3rem; position: relative' }, tablet: { width: '18rem', customCss: 'max-width: 100%; flex: 0 1 18rem; min-width: 0; margin-block-end: -3rem; position: relative' }, phone: { width: '12rem', customCss: 'max-width: 100%; flex: 0 0 auto' } } }),
+          b.image('cover', { $entry: 'featuredImage' }, { name: 'Cover', when: { $entry: 'featuredImage' }, styles: { base: { width: '26rem', aspectRatio: '2 / 3', shadow: tok('shadow.lg'), position: 'relative', customCss: 'max-width: 100%; flex: 0 1 26rem; min-width: 0; margin-block-end: -1.5rem' }, tablet: { width: '18rem', customCss: 'max-width: 100%; flex: 0 1 18rem; min-width: 0; margin-block-end: -1.5rem' }, phone: { width: '12rem', customCss: 'max-width: 100%; flex: 0 0 auto; margin-block-end: 0' } } }),
           b.el('book-text', 'div', { name: 'Title and facts', styles: { base: { layout: 'stack', gap: tok('space.sm'), paddingBlockEnd: tok('space.2xl'), customCss: 'flex: 1 1 22rem; min-width: 0' }, phone: { paddingBlockEnd: tok('space.lg') } } }, [
             b.text('kicker', 'p', { $entry: 'field.format' }, { name: 'Kicker', when: { $entry: 'field.format' }, styles: { textStyle: tok('text.eyebrow') } }),
             b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' } }),
@@ -205,23 +227,35 @@ export const EVENT_LAYOUT = collectionLayout(
   {
     id: 'event',
     name: 'Appearance',
-    description: 'A reading, talk or appearance on its own page: the date, title, place and status, then the details, with the link shown only while there is one.',
+    description: 'A reading, talk or appearance on its own page: the room across the page, the date very large on a slip laid over its foot with the title, place and status, then the details, with the link shown only while there is one.',
     tags: ['event', 'appearance', 'reading', 'talk'],
     target: 'entry',
     kind: 'structured'
   },
   (b) => [
     b.el('event', 'article', { name: 'Appearance' }, [
-      // The date is what a reader came for, so it is the largest thing on the page.
-      b.el('header', 'header', { name: 'Header', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), marginBlockEnd: tok('space.2xl'), ...onInk('cover') }, phone: { paddingBlock: tok('space.xl') } } }, [
-        b.el('header-column', 'div', { name: 'Header column', styles: { base: wide({ gap: tok('space.lg') }) } }, [
-          b.text('status', 'p', { $entry: 'field.status' }, { name: 'Status', when: { $entry: 'field.status' }, styles: { textStyle: tok('text.eyebrow') } }),
-          b.text('date', 'p', { $entry: 'field.date' }, { name: 'Date', when: { $entry: 'field.date' }, datetime: { $entry: 'field.date' }, styles: { textStyle: tok('text.display'), customCss: 'font-size: min(calc(var(--so-text-display-size) * 1.7), 10.5vw); line-height: 0.95; text-wrap: balance' } }),
-          b.el('header-foot', 'div', { name: 'Title and place', styles: { base: { layout: 'stack', gap: tok('space.xs') } } }, [
-            b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h2'), customCss: 'max-width: 22em; text-wrap: balance' } }),
-            b.el('place', 'div', { name: 'Place', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), rowGap: 0, textStyle: tok('text.lead') } } }, [
-              b.text('venue', 'p', { $entry: 'field.venue' }, { name: 'Venue', when: { $entry: 'field.venue' } }),
-              b.text('city', 'p', { $entry: 'field.city' }, { name: 'City', when: { $entry: 'field.city' } })
+      // The room first, the whole width of the page; then the announcement, a slip of the cover's ink laid over its foot
+      // with the date set largest, since the date is what a reader came for. With no picture the slip is the opening.
+      b.el('header', 'header', { name: 'Header', styles: { base: { marginBlockEnd: tok('space.2xl'), ...onInk('cover') } } }, [
+        b.image('room', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: {
+          base: { width: 'fill', aspectRatio: '2 / 1', customCss: 'display: block; max-height: min(44rem, 76svh); object-fit: cover; object-position: 50% 62%; margin-block-end: calc(-1 * clamp(4rem, 9vw, 8rem))' },
+          phone: { aspectRatio: '4 / 3', customCss: 'display: block; object-fit: cover; margin-block-end: calc(-1 * var(--so-space-lg))' }
+        } }),
+        b.el('header-band', 'div', { name: 'Band', styles: { base: { paddingInline: tok('container.gutter') } } }, [
+          b.el('header-column', 'div', { name: 'Header column', styles: { base: wide() } }, [
+            b.el('slip', 'div', { name: 'Announcement', styles: {
+              base: { layout: 'stack', gap: tok('space.md'), paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.2xl'), background: tok('color.cover'), position: 'relative', customCss: 'align-self: flex-start; width: fit-content; max-width: calc(100% + 2 * var(--so-container-gutter)); margin-inline-start: calc(-1 * var(--so-container-gutter)); padding-inline: var(--so-container-gutter) var(--so-space-2xl)' },
+              phone: { paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.xl'), position: 'relative', customCss: 'align-self: flex-start; width: fit-content; max-width: calc(100% + 2 * var(--so-container-gutter)); margin-inline-start: calc(-1 * var(--so-container-gutter)); padding-inline: var(--so-container-gutter) var(--so-space-md)' }
+            } }, [
+              b.text('date', 'p', { $entry: 'field.date' }, { name: 'Date', when: { $entry: 'field.date' }, datetime: { $entry: 'field.date' }, styles: { textStyle: tok('text.display'), customCss: 'font-size: min(calc(var(--so-text-display-size) * 1.7), 10.5vw); line-height: 0.95; text-wrap: balance' } }),
+              b.el('header-foot', 'div', { name: 'Title and place', styles: { base: { layout: 'stack', gap: tok('space.xs') } } }, [
+                b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h2'), customCss: 'max-width: 22em; text-wrap: balance' } }),
+                b.el('place', 'div', { name: 'Place', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), rowGap: 0, textStyle: tok('text.lead') } } }, [
+                  b.text('venue', 'p', { $entry: 'field.venue' }, { name: 'Venue', when: { $entry: 'field.venue' } }),
+                  b.text('city', 'p', { $entry: 'field.city' }, { name: 'City', when: { $entry: 'field.city' } }),
+                  b.text('status', 'p', { $entry: 'field.status' }, { name: 'Status', when: { $entry: 'field.status' } })
+                ])
+              ])
             ])
           ])
         ])
@@ -237,6 +271,24 @@ export const EVENT_LAYOUT = collectionLayout(
   ]
 );
 
+/** A person's page: the portrait at the page's edge, the name and summary beside it, then a note in one column. */
+const person = (b: ContentBuilder, name: string, after: string[] = []): string[] => [
+  b.el('person', 'article', { name }, [
+    b.el('person-band', 'header', { name: 'Header', styles: { base: { layout: 'row', wrap: true, align: 'stretch', gap: 0, marginBlockEnd: tok('space.2xl'), background: tok('color.surface-alt') } } }, [
+      b.image('portrait', { $entry: 'featuredImage' }, { name: 'Portrait', when: { $entry: 'featuredImage' }, styles: { base: { aspectRatio: '1 / 1', customCss: 'flex: 1 1 min(100%, 24rem); min-width: 0; max-width: 36rem; height: auto; object-fit: cover' }, phone: { customCss: 'flex: 1 1 100%; min-width: 0; max-width: 100%; height: auto; object-fit: cover' } } }),
+      startEdge(b),
+      b.el('person-text', 'div', { name: 'Name and role', styles: { base: { layout: 'stack', gap: tok('space.sm'), justify: 'end', paddingBlock: tok('space.2xl'), customCss: 'flex: 1 1 24rem; min-width: 0; padding-inline: var(--so-space-xl) var(--so-container-gutter)' }, phone: { paddingBlock: tok('space.lg'), customCss: 'flex: 1 1 100%; min-width: 0; padding-inline: var(--so-container-gutter)' } } }, [
+        b.text('role', 'p', { $entry: 'field.role' }, { name: 'Role', when: { $entry: 'field.role' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+        b.text('title', 'h1', { $entry: 'title' }, { name: 'Name', styles: { textStyle: tok('text.display'), customCss: 'font-size: min(calc(var(--so-text-display-size) * 1.4), 13vw); line-height: 0.98' } }),
+        b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), customCss: 'max-width: 32em; text-wrap: pretty' } })
+      ])
+    ]),
+    reading(b, { endMark: false }),
+    ...after,
+    neighbours(b)
+  ])
+];
+
 export const PERSON_LAYOUT = collectionLayout(
   {
     id: 'person',
@@ -246,19 +298,20 @@ export const PERSON_LAYOUT = collectionLayout(
     target: 'entry',
     kind: 'structured'
   },
-  (b) => [
-    b.el('person', 'article', { name: 'Contributor' }, [
-      b.el('person-band', 'header', { name: 'Header', styles: { base: { layout: 'row', wrap: true, align: 'stretch', gap: 0, marginBlockEnd: tok('space.2xl'), background: tok('color.surface-alt') } } }, [
-        b.image('portrait', { $entry: 'featuredImage' }, { name: 'Portrait', when: { $entry: 'featuredImage' }, styles: { base: { aspectRatio: '1 / 1', customCss: 'flex: 1 1 min(100%, 24rem); min-width: 0; max-width: 36rem; height: auto; object-fit: cover' }, phone: { customCss: 'flex: 1 1 100%; min-width: 0; max-width: 100%; height: auto; object-fit: cover' } } }),
-        startEdge(b),
-        b.el('person-text', 'div', { name: 'Name and role', styles: { base: { layout: 'stack', gap: tok('space.sm'), justify: 'end', paddingBlock: tok('space.2xl'), customCss: 'flex: 1 1 24rem; min-width: 0; padding-inline: var(--so-space-xl) var(--so-container-gutter)' }, phone: { paddingBlock: tok('space.lg'), customCss: 'flex: 1 1 100%; min-width: 0; padding-inline: var(--so-container-gutter)' } } }, [
-          b.text('role', 'p', { $entry: 'field.role' }, { name: 'Role', when: { $entry: 'field.role' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
-          b.text('title', 'h1', { $entry: 'title' }, { name: 'Name', styles: { textStyle: tok('text.display'), customCss: 'font-size: min(calc(var(--so-text-display-size) * 1.4), 13vw); line-height: 0.98' } }),
-          b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), customCss: 'max-width: 32em; text-wrap: pretty' } })
-        ])
-      ]),
-      reading(b, { endMark: false }),
-      neighbours(b)
-    ])
-  ]
+  (b) => person(b, 'Contributor')
+);
+
+/** Someone who was on the show: their page is the way to their recordings, so the sleeves stand on it. */
+export const GUEST_LAYOUT = collectionLayout(
+  {
+    id: 'guest',
+    name: 'Guest',
+    description: 'Someone who was on the show: a large portrait at the page\'s edge with the name and summary beside it, what they said in one reading column, then every episode tagged with their name, its artwork large.',
+    tags: ['guest', 'podcast', 'interview', 'profile'],
+    target: 'entry',
+    kind: 'structured'
+  },
+  (b) => person(b, 'Guest', [
+    b.place('blog.posts', { heading: 'On the show', eyebrow: '', collection: 'episodes', tag: { $entry: 'title' }, columns: '2', count: 4, hideWhenEmpty: true, showAuthor: false, showExcerpt: true }, { id: 'recordings', variant: { layout: 'grid', thumbnail: 'square' } })
+  ])
 );

@@ -876,6 +876,11 @@
 		}
 	}
 
+	/* Sleeves: square art in a grid stays square, whole. */
+	:where(.posts--layout-grid.posts--thumbnail-square .posts__card--pictured) :global(.posts__image) {
+		aspect-ratio: 1;
+		object-fit: contain;
+	}
 	/* Books as a pair: each cover whole and large, its words beside it and level with its foot. */
 	.posts__card:where(.posts--layout-grid.posts--thumbnail-portrait .posts__card--pictured) {
 		grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);

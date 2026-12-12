@@ -186,6 +186,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         draft: false,
         authors: [{ credit: 'Nell Okafor' }],
         excerpt: 'A paint chart went door to door for a summer. What each house argued for.',
+        featuredImage: sampleRef('window-frames'),
         body: md(
           'It started with one green frame. Within a fortnight the house next door had asked what the colour was called, and by the summer the whole terrace was talking about a shared chart.',
           'The disagreement, when it came, was not about taste. It was about who gets to decide what a street looks like, and whether a window belongs to the house or to the road.',
@@ -200,6 +201,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         draft: false,
         authors: [{ credit: 'Tomas Reyes' }],
         excerpt: 'What it costs to keep a spare room waiting, and what it gives back.',
+        featuredImage: sampleRef('spare-room'),
         body: md(
           'Most houses have a room that is kept for an occasion. It is dusted, it is warm in December and it is used, on average, once a year.',
           'I used to think this was wasteful. After visiting a dozen of them I changed my mind: a room kept for an occasion changes how a household talks about its own life.'

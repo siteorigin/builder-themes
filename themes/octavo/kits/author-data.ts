@@ -78,8 +78,8 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
       kind: 'structured',
       route: '/events/',
       pageSize: 12,
-      archivePreset: { layout: 'text' },
-      cardFields: ['date', 'status', 'venue'],
+      archivePreset: { layout: 'image-left' },
+      cardFields: ['date', 'venue', 'status'],
       hasBody: true,
       fields: {
         date: { type: 'date', label: 'Date' },
@@ -97,6 +97,7 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         publishedAt: '2027-02-18',
         draft: false,
         excerpt: 'A reading from The Salt Ledger, then questions from the room.',
+        featuredImage: sampleRef('reading-room'),
         values: { date: '2027-02-18', status: 'Upcoming', venue: 'The Reading Room', city: 'Harbour Town' },
         body: md('Mara reads from the first chapters of The Salt Ledger, then takes questions from the room.', 'To ask about the evening, or to invite her to another, [write to Mara](/contact/).')
       },
@@ -105,6 +106,7 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         publishedAt: '2026-06-02',
         draft: false,
         excerpt: 'A short talk on cutting a long draft down to a short book, and what goes first.',
+        featuredImage: sampleRef('morning-talk'),
         values: { date: '2026-06-02', status: 'Past', venue: 'Harbour Library', city: 'Harbour Town' },
         body: md('Mara talked about the drafts of Small Weather, which began at twice its length, and about the essays that were cut first.')
       }

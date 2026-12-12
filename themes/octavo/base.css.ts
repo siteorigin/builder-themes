@@ -452,6 +452,8 @@ body .so-rich.so-article-body > p > strong:first-child:has(+ br) { font-family: 
 }
 body .so-rich.so-article-body > blockquote { margin-block: 1.6em; margin-inline: 0; padding-block: var(--so-space-md); padding-inline-start: 0; border-inline-start: 0; border-block: 1px solid color-mix(in srgb, currentColor 28%, transparent); font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); font-style: normal; text-wrap: pretty; }
 body .so-rich.so-article-body > blockquote + * { margin-top: 0; }
+/* In a person's note the quotation is what they said, and the largest thing after their name. */
+body .so-rich.so-article-body > p:first-child + blockquote:last-child { margin-block: var(--so-space-sm) 0; padding-block: 0; border-block: 0; font-family: var(--so-text-h2-family); font-size: calc(var(--so-text-h1-size) * 0.9); font-weight: var(--so-text-h2-weight); line-height: 1.12; letter-spacing: var(--so-text-h2-tracking); text-wrap: balance; }
 body .so-rich.so-article-body > :is(p, blockquote):last-child::after,
 body .so-rich.so-article-body > :is(ul, ol):last-child > li:last-child::after { content: ''; display: inline-block; inline-size: 0.5em; block-size: 0.5em; margin-inline-start: 0.4em; background: currentColor; vertical-align: 0.02em; }
 body section > .so-rich.so-article-body > :is(p, blockquote):last-child::after,
@@ -685,6 +687,50 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
   .so-archive .so-archive__list:has(.so-archive__card--flip):has(.so-archive__facts) .so-archive__excerpt { font-size: var(--so-text-lead-size); }
 }
 
+/* Records that begin with a date, each with its picture at the row's start, are a programme: the date is the headline,
+   as it is on the appearance's own page, the title under it, and the pictures large on the first cover ink. */
+.so-archive:has(.so-archive__list .so-archive__facts > div:first-child time) { background-color: var(--so-color-cover); color: var(--so-color-on-cover); }
+.so-archive:has(.so-archive__list .so-archive__facts > div:first-child time):not(:has(.so-archive__list--narrow)) { --so-color-text: var(--so-color-on-cover); --so-color-muted: var(--so-color-on-cover); --so-color-brand: var(--so-color-on-cover); --so-color-link: var(--so-color-on-cover); --so-color-border: color-mix(in srgb, var(--so-color-on-cover) 34%, transparent); }
+.so-archive .so-archive__inner:has(> .so-archive__list:not(.so-archive__list--narrow) .so-archive__facts > div:first-child time) > .so-archive__header { padding-block-start: 0; border-block-start: 0; }
+.so-archive .so-archive__inner:has(> .so-archive__list:not(.so-archive__list--narrow) .so-archive__facts > div:first-child time) > .so-archive__header .so-archive__heading { font-family: var(--so-text-h2-family); font-size: var(--so-text-h2-size); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); }
+.so-archive .so-archive__list:not(.so-archive__list--narrow):has(.so-archive__facts > div:first-child time) .so-archive__text { display: flex; flex-direction: column; gap: var(--so-space-sm); }
+.so-archive .so-archive__list:not(.so-archive__list--narrow) .so-archive__facts:has(> div:first-child time) { order: -1; }
+.so-archive .so-archive__inner .so-archive__list:not(.so-archive__list--narrow):has(.so-archive__facts > div:first-child time) .so-archive__title { font-family: var(--so-text-h2-family); font-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2); font-weight: var(--so-text-h2-weight); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); }
+.so-archive .so-archive__inner .so-archive__list:not(.so-archive__list--narrow) .so-archive__facts:has(> div:first-child time) dt { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.so-archive .so-archive__inner .so-archive__list:not(.so-archive__list--narrow) .so-archive__facts:has(> div:first-child time) > div:first-child { flex: 1 0 100%; margin-block-end: var(--so-space-2xs); }
+.so-archive .so-archive__list:not(.so-archive__list--narrow) .so-archive__facts > div:first-child time { font-family: var(--so-text-display-family); font-size: min(calc(var(--so-text-display-size) * 1.1), 9vw); font-weight: var(--so-text-display-weight); line-height: 1; letter-spacing: var(--so-text-display-tracking); text-wrap: balance; }
+@container (min-width: 56rem) {
+  .so-archive .so-archive__inner:has(> .so-archive__list:not(.so-archive__list--narrow) .so-archive__facts > div:first-child time) > :is(.so-archive__header, .so-archive__list) { grid-column: 1 / -1; grid-row: auto; }
+}
+@media (min-width: 768px) {
+  .so-archive .so-archive__list:has(.so-archive__card--side):has(.so-archive__facts > div:first-child time) { --so-archive-thumb: minmax(0, 6fr); }
+  .so-archive .so-archive__inner .so-archive__list:has(.so-archive__card--side):has(.so-archive__facts > div:first-child time) .so-archive__card { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); align-items: end; }
+}
+@media (max-width: 767.98px) {
+  .so-archive .so-archive__inner .so-archive__list:has(.so-archive__facts > div:first-child time) .so-archive__card--side { display: flex; flex-direction: column; align-items: stretch; gap: var(--so-space-sm); }
+}
+
+/* Dated entries with their pictures at the row's end are an index of objects on the first cover ink: each headline large,
+   and what it is about lying beside it. A cut-out picture keeps its outline there. */
+.so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) {
+  --so-color-text: var(--so-color-on-cover); --so-color-muted: var(--so-color-on-cover); --so-color-brand: var(--so-color-on-cover); --so-color-link: var(--so-color-on-cover); --so-color-border: color-mix(in srgb, var(--so-color-on-cover) 34%, transparent);
+  --so-surface-ink: var(--so-color-on-cover); background-color: var(--so-color-cover); color: var(--so-color-on-cover);
+}
+.so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner > .so-archive__header { grid-column: 1 / -1; padding-block-start: 0; border-block-start: 0; }
+.so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner > .so-archive__header .so-archive__heading { font-family: var(--so-text-display-family); font-size: min(calc(var(--so-text-display-size) * 1.35), 13vw); font-weight: var(--so-text-display-weight); line-height: var(--so-text-display-line-height); letter-spacing: var(--so-text-display-tracking); overflow-wrap: break-word; }
+.so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner > .so-archive__header ~ * { grid-column: 1 / -1; grid-row: auto; }
+.so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner > ul.so-archive__list { border-block-end: 0; }
+.so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner .so-archive__list { --so-archive-thumb: clamp(6.5rem, 30vw, 9rem); }
+.so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner .so-archive__list .so-archive__title { font-family: var(--so-text-h2-family); font-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); font-weight: var(--so-text-h2-weight); }
+.so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner .so-archive__list .so-archive__meta { order: -1; }
+@media (min-width: 768px) {
+  .so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner .so-archive__list { --so-archive-thumb: clamp(13rem, 28%, 20rem); }
+  .so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner .so-archive__list .so-archive__card { align-items: center; }
+  .so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner .so-archive__list .so-archive__title { font-size: var(--so-text-h1-size); line-height: var(--so-text-h1-line-height); max-inline-size: 16em; }
+  .so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner .so-archive__list .so-archive__excerpt { font-size: var(--so-text-lead-size); }
+  .so-archive:has(.so-archive__list .so-archive__card--flip):not(:has(:is(.so-archive__facts, .so-archive__card--side:not(.so-archive__card--flip)))) .so-archive__inner > ul.so-archive__list > li { padding-block: var(--so-space-sm); }
+}
+
 /* Records led by the newest, in upright pictures, are books: every cover is shown whole, two by three. The newest stands
    on the second cover ink, so a pale cover keeps its edge; the rest are a shelf, each cover beside its title and facts. */
 .so-archive .so-archive__inner > .so-archive__card--lead.so-archive__card--shaped:has(.so-archive__facts) {
@@ -748,6 +794,27 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
   .so-choice-group > .so-btn--secondary[aria-pressed='true']::after {
     content: ''; position: absolute; inset-inline: 25%; inset-block-end: 4px; border-block-end: 2px solid ButtonText; pointer-events: none;
   }
+}
+
+/* An address the site does not have is a leaf the publication never printed: one sheet of its first cover ink, the
+   words at the head and the folio, 404, standing off the foot of the page. */
+main:has(> .so-not-found) { display: flex; flex-direction: column; }
+.so-not-found.so-not-found {
+  --so-surface-ink: var(--so-color-on-cover); --so-surface-ink-text: var(--so-color-cover);
+  --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-cover) 88%, var(--so-color-cover));
+  container-type: inline-size; overflow: clip; padding-block: var(--so-space-2xl) 0;
+  background-color: var(--so-color-cover); color: var(--so-color-on-cover);
+}
+.so-not-found .so-not-found__inner.so-not-found__inner { max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); }
+.so-not-found .so-not-found__inner > .so-not-found__heading { font-family: var(--so-text-display-family); font-size: var(--so-text-display-size); font-weight: var(--so-text-display-weight); line-height: var(--so-text-display-line-height); letter-spacing: var(--so-text-display-tracking); text-wrap: balance; }
+.so-not-found .so-not-found__inner > .so-not-found__message { max-inline-size: 34em; text-wrap: pretty; }
+.so-not-found .so-not-found__inner::after {
+  content: '404'; content: '404' / ''; align-self: flex-end; margin-block: var(--so-space-lg) -0.17em; margin-inline-end: 0.02em;
+  font-family: var(--so-text-display-family); font-size: 42cqi; font-weight: var(--so-text-display-weight); line-height: 0.8;
+  letter-spacing: -0.05em; font-variant-numeric: lining-nums; white-space: nowrap; pointer-events: none;
+}
+@container (min-width: 56rem) {
+  .so-not-found .so-not-found__inner::after { margin-block-start: calc(-1 * var(--so-space-2xl)); font-size: min(37cqi, 34rem); }
 }
 
 /* Two neighbouring sections on the same tone read as one band (from PageSugar's section wrapper, with the Section

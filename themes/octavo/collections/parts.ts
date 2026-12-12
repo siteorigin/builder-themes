@@ -127,7 +127,7 @@ export function coverOpening(b: ContentBuilder, o: OpeningOptions): string {
   const picture = b.image('art', { $entry: 'featuredImage' }, {
     name: 'Picture',
     when: { $entry: 'featuredImage' },
-    styles: { base: { aspectRatio: o.shape, customCss: 'flex: 1 1 min(100%, 34rem); min-width: 0; max-width: 100%; height: auto; min-height: min(34rem, 70svh); object-fit: cover' }, phone: { customCss: 'flex: 1 1 100%; min-width: 0; max-width: 100%; height: auto; min-height: 0; object-fit: cover' } }
+    styles: { base: { aspectRatio: o.shape, customCss: 'flex: 1.5 1 min(100%, 36rem); min-width: 0; max-width: 100%; height: auto; object-fit: cover' }, phone: { customCss: 'flex: 1 1 100%; min-width: 0; max-width: 100%; height: auto; min-height: 0; object-fit: cover' } }
   });
   const words = b.el('header-column', 'div', {
     name: 'Headline',

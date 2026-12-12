@@ -1040,7 +1040,9 @@
 		}
 		.so-header__strap {
 			order: 1;
-			flex: 0 1 16.5rem;
+			/* It narrows before the action would leave the line. */
+			flex: 1 1 9rem;
+			max-inline-size: 16.5rem;
 			align-self: center;
 			margin-block-start: 0;
 			line-height: 1.3;
@@ -1121,6 +1123,11 @@
 			flex: 1 1 8rem;
 			align-self: center;
 			margin-block-start: var(--so-space-xs);
+		}
+		/* A long action under a short name has the strapline beside it, never a line to itself. */
+		.so-header__strap:where(.so-header__inner:has(> :global(.so-header__cta--long)):not(:has(.so-header__name--mid, .so-header__name--long)) > *) {
+			display: block;
+			order: 2;
 		}
 		.so-header__nav {
 			display: none;

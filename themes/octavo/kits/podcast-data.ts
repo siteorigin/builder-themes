@@ -135,35 +135,35 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
       hasBody: true,
       fields: { role: { type: 'string', label: 'Keeps' } }
     },
-    entryLayout: 'person',
+    entryLayout: 'guest',
     inMenu: true,
     entries: [
       {
         title: 'Ada Renner',
         publishedAt: '2026-10-22',
         draft: false,
-        excerpt: 'Keeps one paper notebook at a time. On “The notebook that outlived three apps” and “Writing things down when nothing is happening”.',
+        excerpt: 'Keeps one paper notebook at a time, and has outlasted three apps with it.',
         featuredImage: sampleRef('guest-ada'),
         values: { role: 'One paper notebook' },
-        body: md('Ada keeps one paper notebook at a time and talks about why.', '[Her episodes](/episodes/tag/ada-renner/)')
+        body: md('Ellis asks every guest the same first question: what is the first thing you write in a new notebook?', '> The date, and a sentence about why I started it. Not a plan, just a sentence.')
       },
       {
         title: 'Joaquim Bell',
         publishedAt: '2026-10-08',
         draft: false,
-        excerpt: 'Believes in boring systems. On “Labels, lists and the case for boring systems” and “Index cards, still”.',
+        excerpt: 'Believes in boring systems, index cards and a bin within reach.',
         featuredImage: sampleRef('guest-joaquim'),
         values: { role: 'A box of index cards' },
-        body: md('Joaquim believes in boring systems and index cards.', '[His episodes](/episodes/tag/joaquim-bell/)')
+        body: md('Ellis asks every guest the same first question: what is the first thing you write in a new notebook?', '> Nothing. A card has no first page, so there is nothing to be nervous about.')
       },
       {
         title: 'Suri Hale',
         publishedAt: '2026-09-24',
         draft: false,
-        excerpt: 'Reads old notes aloud. On “Why keep notes at all” and “What a drawer of old notes can tell you”.',
+        excerpt: 'Reads ten-year-old notes aloud and finds out what they were about.',
         featuredImage: sampleRef('guest-suri'),
         values: { role: 'Ten years of old notes' },
-        body: md('Suri reads old notes aloud and finds out what they were about.', '[Her episodes](/episodes/tag/suri-hale/)')
+        body: md('Ellis asks every guest the same first question: what is the first thing you write in a new notebook?', '> Nothing, for about a week. Then something I am sure I will not need.')
       }
     ]
   }
