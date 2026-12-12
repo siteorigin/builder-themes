@@ -116,24 +116,16 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           {
             eyebrow: '',
             heading: 'Operations advice for growing businesses',
-            lead: 'One example: a regional installer’s quotes used to wait for the owner. Now only the exceptions do.',
+            lead: 'One example: at a regional installer, estimators now send quotes themselves, within limits the owner set.',
             primaryLabel: 'Discuss your needs',
             primaryLink: pageLink('contact'),
             secondaryLabel: 'See the case studies',
             secondaryLink: collectionLink('case-studies'),
-            // The kit opens on a piece of its work, drawn as the work runs: where a quote waited, and the same line without the
-            // wait. The stage with nothing after it is the one that is gone.
+            // The kit opens on a piece of its work, drawn: every line stopped at one person, then all but one running past.
             factsHeading: '',
-            beforeLabel: 'A quote, as it was',
-            afterLabel: 'The same quote now',
-            facts: [
-              { label: 'Enquiry', value: 'Retyped in three places', after: 'Entered once' },
-              { label: 'Price', value: 'A sheet for every estimator', after: 'One shared sheet' },
-              { label: 'Sign-off', value: 'Waits for the owner', after: '' },
-              { label: 'Quote', value: 'Sent', after: 'Sent' }
-            ]
+            facts: [{ label: 'Owner', value: 'Every quote waits', after: 'Now only exceptions do' }]
           },
-          { variant: { tone: 'inverse', panel: 'compare', layout: 'foot' } }
+          { variant: { tone: 'inverse', panel: 'holdup', layout: 'foot' } }
         ),
         connected(
           b,
@@ -513,13 +505,13 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
               ],
               changes: [
                 { what: 'Prices', before: 'Each estimator kept a spreadsheet of their own, and two could price one job differently', after: 'One set of pricing assumptions for everyone' },
-                { what: 'Approval', before: 'The owner approved most quotes himself', after: 'The owner sees only the quotes outside agreed limits' },
+                { what: 'Approval', before: 'The owner approved every quote himself', after: 'The owner sees only the quotes outside agreed limits' },
                 { what: 'Enquiries', before: 'Phone, email and a web form, retyped in three places', after: 'One place, and a name against each the same day' }
               ]
             },
             body: [
               '## The situation',
-              'The firm installs heating and ventilation systems in commercial buildings. Enquiries arrived by phone, email and a web form, and each estimator kept a personal spreadsheet for pricing. Quotes took longer than customers expected, two estimators priced the same job differently, and the owner approved most quotes himself because he did not trust the numbers.',
+              'The firm installs heating and ventilation systems in commercial buildings. Enquiries arrived by phone, email and a web form, and each estimator kept a personal spreadsheet for pricing. Quotes took longer than customers expected, two estimators priced the same job differently, and the owner approved every quote himself because he did not trust the numbers.',
               '## What we did',
               'We spent the first two weeks shadowing the estimators and the office administrator, following recent enquiries from first contact to sent quote. The map we drew showed three places where information was retyped, and one approval step that existed only because a quote had once been lost.',
               'With the team we then redesigned the process in working sessions. We agreed one set of pricing assumptions, a short checklist for site-visit notes, and clear rules for which quotes the owner needs to see. We trialled the new process on live enquiries for three weeks, and changed the checklist twice after estimators pointed out what it missed.',

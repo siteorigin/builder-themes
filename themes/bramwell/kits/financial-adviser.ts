@@ -66,12 +66,12 @@ export const FINANCIAL_ADVISER_KIT: SiteKit = siteKit(
           // The opening is the thing a client receives, and what it is for: one example plan, stepping down as work does,
           // with the life it makes room for opening up above it.
           image: sampleImage('red-canoe'),
-          factsHeading: 'An example plan: a couple easing out of work',
+          factsHeading: 'An example plan, by age: a couple easing out of work',
           facts: [
-            { label: 'Now', value: 'Add up the pensions, savings and what a year really costs' },
-            { label: 'At 60', value: 'Drop to three days; live on savings before pensions' },
-            { label: 'At 67', value: 'State pension begins; take less from everything else' },
-            { label: 'Later', value: 'The house, care, and what passes to the family' }
+            { label: '58', value: 'Add up the pensions, savings and what a year really costs' },
+            { label: '60', value: 'Drop to three days; live on savings before pensions' },
+            { label: '67', value: 'State pension begins; take less from everything else' },
+            { label: '75', value: 'The house, care, and what passes to the family' }
           ]
         }, { variant: { tone: 'default', panel: 'cascade', layout: 'foot' } });
         // Four starting points, read here rather than chosen: each is one reader's situation, set out in a sentence, and

@@ -1799,5 +1799,44 @@
 				}
 			]
 		}
+	},
+	"a-hold-up-cleared": {
+		"variants": {
+			"tone": "inverse",
+			"layout": "foot",
+			"panel": "holdup"
+		},
+		"props": {
+			"heading": "Operations advice for growing businesses",
+			"lead": "One example: estimators now send quotes themselves, within agreed limits.",
+			"factsHeading": "",
+			"facts": [
+				{
+					"id": "a",
+					"label": "Owner",
+					"value": "Every quote waits",
+					"after": "Now only exceptions do"
+				}
+			]
+		}
+	},
+	"a-hold-up-long-words": {
+		"variants": {
+			"tone": "default",
+			"layout": "default",
+			"panel": "holdup"
+		},
+		"props": {
+			"heading": "One approval that stood in front of everything",
+			"factsHeading": "An example engagement",
+			"facts": [
+				{
+					"id": "a",
+					"label": "Managing director",
+					"value": "Every purchase order waits for a signature",
+					"after": "Now only the orders above the agreed limit do"
+				}
+			]
+		}
 	}
 }

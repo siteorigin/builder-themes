@@ -157,7 +157,7 @@
 			"type": "list",
 			"label": "Facts",
 			"itemLabel": "Fact",
-			"description": "What the field holds. In an index or a set of doors, the label is the title and the value a line about it; in a record, the label is small and the value is the fact. In portraits, the picture stands over the label. With a link the whole row goes there. Add only facts you can stand behind: with no rows the field is left out.",
+			"description": "What the field holds. In an index or a set of doors, the label is the title and the value a line about it; in a record, the label is small and the value is the fact. In portraits, the picture stands over the label. A hold-up, cleared draws the first fact alone: the label is written on the block, the value beside the lines it stops and After beside the one it still stops. With a link the whole row goes there. Add only facts you can stand behind: with no rows the field is left out.",
 			"fields": {
 				"label": {
 					"type": "string",
@@ -175,7 +175,7 @@
 					"type": "string",
 					"label": "After",
 					"default": "",
-					"description": "What it became, when the evidence is Before and after; the value is what it was before. Along the foot, leave it empty for a stage that no longer happens: the facts are then drawn as two lines of work, with that stage's time missing from the second."
+					"description": "What it became, when the evidence is Before and after or A hold-up, cleared; the value is what it was before. Along the foot, leave it empty for a stage that no longer happens: the facts are then drawn as two lines of work, with that stage's time missing from the second."
 				},
 				"link": {
 					"type": "link",
@@ -843,6 +843,47 @@
 				"maxWidth"
 			],
 			"list": "facts"
+		},
+		"gate": {
+			"nodeId": "gate",
+			"label": "Hold-up",
+			"styleControls": [],
+			"variables": {
+				"gateShare": {
+					"css": "--hero-gate-split",
+					"kind": "number",
+					"label": "Where the block stands",
+					"description": "How many of twelve columns the lines run before the block stops them, from tablet up, when the evidence is A hold-up, cleared.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Early"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 7,
+							"label": "Late"
+						}
+					]
+				}
+			}
+		},
+		"gateRun": {
+			"nodeId": "gateRun",
+			"label": "Lines",
+			"styleControls": []
+		},
+		"gateSide": {
+			"nodeId": "gateSide",
+			"label": "Block and words",
+			"styleControls": []
 		}
 	},
 	"handles": [
@@ -914,6 +955,18 @@
 			"between": [
 				"patchHeading",
 				"patchCopy"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Lines and words",
+			"part": "gate",
+			"variable": "gateShare",
+			"between": [
+				"gateRun",
+				"gateSide"
 			],
 			"of": 12,
 			"sizing": "tracks"
@@ -998,6 +1051,9 @@
 				},
 				"cascade": {
 					"label": "A plan in stages"
+				},
+				"holdup": {
+					"label": "A hold-up, cleared"
 				}
 			}
 		},
