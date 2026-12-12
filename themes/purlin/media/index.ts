@@ -7,10 +7,14 @@ const LICENSE = 'CC0-1.0';
 
 const photo = (id: string, name: string, alt: string): PackMediaSource => ({ id, src: fileURLToPath(new URL(`./${id}.jpg`, import.meta.url)), name, alt, license: LICENSE });
 
+/** A picture cut out of its ground, so it stands on whatever colour the site's style gives the sign. */
+const cutout = (id: string, name: string, alt: string): PackMediaSource => ({ ...photo(id, name, alt), src: fileURLToPath(new URL(`./${id}.png`, import.meta.url)) });
+
 export const PURLIN_MEDIA: PackMediaSource[] = [
   photo('harbour-hero', 'Harbour hero', 'A plumber kneeling at an open kitchen cupboard, hand-tightening the trap under the sink with a red bucket below'),
   photo('harbour-visit', 'Arriving for a job', 'A plumber lifting a length of copper pipe and a canvas tool bag from the side of a plain white van'),
   photo('harbour-pipework', 'Pipework', 'Tidy copper and white plastic pipework along a plastered utility room wall, clips evenly spaced'),
+  cutout('harbour-house', 'House cut open', 'A model of a two-storey house cut open, a yellow water pipe running to the bath, basin, toilet, hot water cylinder, kitchen sink and washing machine'),
   photo('harbour-team', 'Plumbing van', 'A plain unmarked white work van parked on a quiet residential street beside a hedge, open rear doors showing neat shelves of fittings'),
   photo('harbour-bathroom', 'Bathroom', 'A freshly fitted bathroom with a white basin, chrome taps and pale grey wall tiles, morning light'),
   photo('harbour-heater', 'Hot water cylinder', 'A modern white hot water cylinder with insulated copper pipes in a clean cupboard'),
@@ -63,6 +67,7 @@ export const PURLIN_MEDIA: PackMediaSource[] = [
   photo('westside-brakes', 'Brakes', 'A close view of a car wheel hub with new brake disc and caliper before reassembly'),
   photo('westside-engine', 'Engine bay', 'An open car engine bay, clean, with a service oil dipstick pulled and a rag beside, daylight'),
   photo('paw-hero', 'Paw & Comb hero', 'A small friendly terrier-type dog on a grooming table being brushed by hands in the frame, bright studio, no human face'),
+  cutout('paw-half', 'Half groomed', 'A large cream dog looking straight at the camera, one half of its coat long and shaggy, the other freshly trimmed short and round'),
   photo('paw-tub', 'Bath', 'A dog sitting calmly in a grooming bath with soft suds on its back, towel on the edge, no human face'),
   photo('paw-table', 'Grooming table', 'An empty grooming table with brushes, combs and clippers laid out tidily on a towel, soft light'),
   photo('paw-small', 'Small dog', 'A small fluffy white dog freshly groomed sitting on a pale rug, looking at the camera'),

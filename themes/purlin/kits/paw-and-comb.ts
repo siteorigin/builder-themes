@@ -102,14 +102,14 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
             primaryLabel: 'Request an appointment',
             primaryLink: pageLink('contact'),
             secondaryLabel: '',
-            image: sampleImage('paw-trim'),
+            image: sampleImage('paw-half'),
             services: [
               { label: 'Grooming services', note: 'Baths, trims and tidy-ups', link: pageLink('services') },
               { label: 'See the gallery', note: 'The salon and finished grooms', link: pageLink('gallery') },
               { label: 'First visit', note: 'What people ask before they come', link: pageLink('faqs') },
               { label: 'Packages', note: 'Three ways to groom', link: pageLink('prices') }
             ]
-          }, { variant: { layout: 'centered' }, overrides: { media: { base: { objectPosition: '50% 40%' } } } }),
+          }, { variant: { tone: 'reversed', layout: 'portrait' }, overrides: { container: { base: { 'var:copyShare': 6 } }, media: { base: { objectPosition: '100% 50%' } } } }),
           b.place(
             'block.facts',
             {
@@ -139,7 +139,7 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
           b.place('media.gallery', {
             eyebrow: 'The salon',
             heading: 'Where the grooming happens',
-            images: [photo('paw-tub', 'Bath time'), photo('paw-reception', 'The front desk'), photo('paw-table', 'Tools laid out for a groom'), photo('paw-tools', 'Comb and scissors')]
+            images: [photo('paw-tub', 'Bath time'), photo('paw-trim', 'A trim on the table'), photo('paw-reception', 'The front desk'), photo('paw-tools', 'Comb and scissors')]
           }, { variant: { tone: 'muted', layout: 'lead' } }),
           b.place('faq.list', {
             eyebrow: 'Questions',

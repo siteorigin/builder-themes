@@ -97,7 +97,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             { label: 'Hot water', note: 'Repaired or replaced', link: entryLink('en_hphotwater') },
             { label: 'Bathrooms', note: 'Pipework and fitting', link: entryLink('en_hpbathrooms') }
           ]
-        }, { variant: { layout: 'default' }, overrides: { container: { base: { 'var:copyShare': 6 } }, media: { tablet: { objectPosition: '50% 8%' } } } }),
+        }, { variant: { layout: 'pipes' }, overrides: { media: { base: { objectPosition: '50% 30%' } } } }),
         b.place('content.routes', {
           eyebrow: 'Get started',
           heading: 'Repair or installation?',
@@ -154,12 +154,12 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'services', title: 'Services', route: '/services/', description: 'The plumbing jobs {siteName} takes on, from blocked drains to bathroom pipework.' }, (b) => [
         b.place('intro.page', {
-          eyebrow: 'What we do',
-          heading: 'Plumbing services', image: sampleImage('harbour-pipework'),
-          lead: 'Repairs, replacements and new pipework for homes in Harbour Bay and around. Open a service to see what it covers.',
+          eyebrow: 'Plumbing services',
+          heading: 'Every pipe in the house', image: sampleImage('harbour-house'),
+          lead: 'Repairs, replacements and new pipework, from the taps to the drains. Open a service to see what it covers.',
           actionLabel: `Call ${PHONE}`,
           actionLink: TEL
-        }),
+        }, { variant: { layout: 'whole' } }),
         b.place('blog.posts', { eyebrow: '', heading: 'All services', lead: '', collection: SERVICES, count: 12, showDate: false, showAuthor: false, showCategories: true, showExcerpt: true, showReadMore: true, readMoreLabel: 'See what is covered' }, { variant: { layout: 'text' } }),
         b.place(
           'content.steps',

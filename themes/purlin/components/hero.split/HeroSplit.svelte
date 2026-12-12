@@ -39,7 +39,7 @@
 {#snippet picture()}
 	{#if image?.src || so_text}
 	<figure class={['hero__figure', styled(so_o?.figure) && 'hero__figure--sized', so_o?.figure]}>
-		<SoImage {image} eager={so_eager} sizes={['stacked', 'photo-first', 'plate', 'centered'].includes(variant_layout) ? '100vw' : '(min-width: 1024px) 50vw, 100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
+		<SoImage {image} eager={so_eager} sizes={['stacked', 'photo-first', 'plate', 'centered', 'pipes', 'portrait'].includes(variant_layout) ? '100vw' : '(min-width: 1024px) 50vw, 100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
 	</figure>
 	{/if}
 {/snippet}
@@ -120,6 +120,18 @@
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-sign-action, var(--so-color-on-brand)) 86%, var(--so-color-on-sign, var(--so-color-brand)));
 		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
+	}
+
+	/* The sign turned inside out: its button's colour is the ground, and its own ground is the button. */
+	:where(.hero--tone-reversed) {
+		background-color: var(--so-color-sign-action, var(--so-color-brand-strong));
+		color: var(--so-color-on-sign-action, var(--so-color-on-brand));
+		--so-surface-ink: var(--so-color-sign, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-sign, var(--so-color-brand-strong));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-sign, var(--so-color-on-brand)) 88%, var(--so-color-sign-action, var(--so-color-brand)));
+		--so-eyebrow-mark: currentColor;
 	}
 
 	.hero { container-type: inline-size; align-content: center; }
@@ -406,6 +418,167 @@
 		.hero__content:where(.hero--layout-centered :not(:has(~ .hero__figure))) { justify-self: center; }
 		/* Across the whole sign the line and the actions still stand beside each other, so the words keep its full width. */
 		.hero__content:where(:is(.hero--layout-stacked, .hero--layout-photo-first) :not(:has(~ .hero__figure))) { max-width: none; }
+	}
+	/* The pipe: one run of it comes in at the top of the sign, turns under the headline and drops to each service. It is drawn in the sign's button colour, which always stands out on the sign. The photograph lies
+	   under the services, so the run seems to carry on into it. */
+	.hero__container:where(.hero--layout-pipes *) {
+		/* Whole pixels, so the pieces of the run meet without a step. */
+		--hero-pipe: round(clamp(1.1rem, 2.3cqi, 2.1rem), 2px);
+		--hero-bend: round(2.6 * var(--hero-pipe), 1px);
+		--hero-drop: round(clamp(2.75rem, 4.6cqi, 4.25rem), 1px);
+		--hero-pipe-ink: var(--so-surface-ink, var(--so-color-brand));
+		/* A collar is the pipe's colour a shade deeper, a little wider than the pipe. */
+		--hero-collar: color-mix(in srgb, var(--hero-pipe-ink) 76%, var(--so-surface-ink-text, var(--so-color-on-brand)));
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.hero__services:where(.hero--layout-pipes *) { background: none; color: inherit; }
+	.hero__service:where(.hero--layout-pipes *) { border: 0; }
+	.hero__service-copy:where(.hero--layout-pipes *) { grid-template-columns: minmax(0, 1fr); }
+	.hero__service-copy:where(.hero--layout-pipes *)::before { display: none; }
+	.hero__service-note:where(.hero--layout-pipes *) { grid-column: 1; }
+	:where(.hero--layout-pipes) .hero__service::before, :where(.hero--layout-pipes) .hero__service::after { content: ''; position: absolute; }
+	@media (max-width: 1023.98px) {
+		/* Narrow, the run comes in from the end edge under the photograph, turns down the start edge and feeds each service in turn. */
+		.hero__services:where(.hero--layout-pipes *) { position: relative; grid-template-columns: minmax(0, 1fr); padding-block: calc(var(--hero-pipe) + var(--so-space-sm)) var(--so-space-md); }
+		.hero__services:where(.hero--layout-pipes *)::before {
+			content: '';
+			position: absolute;
+			inset-block: 0 calc(var(--so-space-md) + 2.1rem);
+			inset-inline: var(--hero-edge) 0;
+			border: solid var(--hero-pipe-ink);
+			border-block-width: var(--hero-pipe) 0;
+			border-inline-width: var(--hero-pipe) 0;
+			border-start-start-radius: var(--hero-bend);
+			pointer-events: none;
+		}
+		.hero__service:where(.hero--layout-pipes *) { min-height: 4.2rem; padding-inline-start: calc(var(--hero-pipe) + 2.6rem); }
+		:where(.hero--layout-pipes) .hero__service::before { inset-block-start: calc(50% - var(--hero-pipe) / 2); inset-inline-start: calc(var(--hero-pipe) / 2); width: calc(var(--hero-pipe) / 2 + 1.4rem); height: var(--hero-pipe); background: var(--hero-pipe-ink); }
+		:where(.hero--layout-pipes) .hero__service::after { inset-block-start: calc(50% - var(--hero-pipe) / 2 - 0.2rem); inset-inline-start: calc(var(--hero-pipe) + 1.2rem); width: 0.5rem; height: calc(var(--hero-pipe) + 0.4rem); background: var(--hero-collar); }
+		.hero__service:where(.hero--layout-pipes *):where(:last-child)::before { border-end-start-radius: calc(var(--hero-pipe) / 2); inset-inline-start: 0; width: calc(var(--hero-pipe) + 1.4rem); }
+	}
+	@media (min-width: 1024px) {
+		.hero__container:where(.hero--layout-pipes .hero__container, .hero--layout-pipes .hero__container:not(:has(> .hero__figure))) { min-height: 0; grid-template-rows: auto auto auto; }
+		/* The run itself, around the copy: down the end edge and along the foot. */
+		.hero__container:where(.hero--layout-pipes:has(.hero__services) *)::before {
+			content: '';
+			grid-area: 1 / 1;
+			margin-inline-start: var(--hero-bend);
+			border: solid var(--hero-pipe-ink);
+			border-block-width: 0 var(--hero-pipe);
+			border-inline-width: 0 var(--hero-pipe);
+			border-end-end-radius: var(--hero-bend);
+			pointer-events: none;
+		}
+		.hero__container:where(.hero--layout-pipes:has(.hero__services) *)::after {
+			content: '';
+			grid-area: 1 / 1;
+			justify-self: end;
+			width: calc(var(--hero-pipe) + 0.9rem);
+			height: 0.7rem;
+			margin-block-start: 2.25rem;
+			margin-inline-end: -0.45rem;
+			background: var(--hero-collar);
+		}
+		.hero__content:where(.hero--layout-pipes *, .hero--layout-pipes :not(:has(~ .hero__figure))) {
+			grid-area: 1 / 1;
+			grid-template-columns: minmax(0, 1fr) auto;
+			max-width: none;
+			padding-block: var(--so-space-xl) calc(var(--hero-pipe) + var(--so-space-xl));
+			padding-inline: 0 calc(var(--hero-pipe) + var(--so-space-xl));
+		}
+		:where(.hero--layout-pipes .hero__content) > * { grid-column: 1 / -1; }
+		:where(.hero--layout-pipes .hero__content) > .hero__lead { grid-column: 1; align-self: center; }
+		:where(.hero--layout-pipes .hero__content) > .hero__actions { grid-column: 2; align-self: center; margin: 0; }
+		.hero__heading:where(.hero--layout-pipes *) { font-size: min(calc(var(--so-text-display-size) * 1.5), 8.7 / 100 * min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter))); line-height: 0.96; }
+		.hero__services:where(.hero--layout-pipes *) { grid-area: 2 / 1; grid-template-columns: repeat(var(--hero-count), minmax(0, 1fr)); padding-block-end: var(--so-space-lg); }
+		.hero__service:where(.hero--layout-pipes *, .hero--layout-pipes :not(:first-child)) { align-items: start; min-height: 0; margin: 0; padding: calc(var(--hero-drop) + var(--so-space-sm)) 0 0; border: 0; }
+		:where(.hero--layout-pipes) .hero__service::before { inset-block-start: 0; inset-inline-start: 0; width: var(--hero-pipe); height: var(--hero-drop); background: var(--hero-pipe-ink); }
+		/* The run's far end bends down into the first drop. */
+		.hero__service:where(.hero--layout-pipes *):where(:first-child)::before {
+			inset-block-start: calc(-1 * var(--hero-pipe));
+			width: var(--hero-bend);
+			height: calc(var(--hero-drop) + var(--hero-pipe));
+			border: solid var(--hero-pipe-ink);
+			border-block-width: var(--hero-pipe) 0;
+			border-inline-width: var(--hero-pipe) 0;
+			border-start-start-radius: var(--hero-bend);
+			background: none;
+		}
+		:where(.hero--layout-pipes) .hero__service::after { inset-block-start: calc(var(--hero-drop) - 0.7rem); inset-inline-start: -0.45rem; width: calc(var(--hero-pipe) + 0.9rem); height: 0.7rem; background: var(--hero-collar); }
+		:where(.hero--layout-pipes .hero__service) :global(.hero__service-name) { font-size: calc(var(--so-text-h3-size) * 1.15); }
+		/* Five or six services have narrow places: their names step down so no word breaks. */
+		:where(.hero--layout-pipes .hero__services:has(> :nth-child(5)) .hero__service) :global(.hero__service-name) { font-size: clamp(0.86 * var(--so-text-body-size), 1.45cqi, var(--so-text-h3-size)); }
+		.hero__figure:where(.hero--layout-pipes *) { grid-area: 3 / 1; margin-inline: calc(-1 * var(--hero-edge)); aspect-ratio: 5 / 2; }
+	}
+
+	/* The dial: the photograph in a thermostat's round face, its ring of marks running from cold to warm. */
+	.hero__figure:where(.hero--layout-dial *) { overflow: visible; background: none; }
+	.hero__figure:where(.hero--layout-dial *)::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: 50%;
+		background: conic-gradient(from 224.4deg, color-mix(in srgb, currentColor 38%, transparent), currentColor 45deg 110deg, var(--so-eyebrow-mark, var(--so-color-accent)) 190deg 271.2deg, transparent 0);
+		mask: repeating-conic-gradient(from 224.4deg, currentColor 0 1.2deg, transparent 0 4.5deg), radial-gradient(closest-side, transparent 90%, currentColor 90.2% 99.4%, transparent 99.6%);
+		mask-composite: intersect;
+	}
+	/* The setting: one long pointer across the ring, on the warm side. */
+	.hero__figure:where(.hero--layout-dial *)::after { content: ''; position: absolute; inset-block-start: -1%; inset-inline-start: calc(50% - 1.2%); width: 2.4%; height: 51%; background: linear-gradient(var(--so-eyebrow-mark, var(--so-color-accent)) 24%, transparent 0); transform-origin: 50% 100%; rotate: 54deg; }
+	:where(.hero--layout-dial .hero__figure) :global(:is(picture, img, .so-img--placeholder):where(:not(picture > img))) { inset: 7.5%; width: 85%; height: 85%; border-radius: 50%; overflow: hidden; }
+	.hero__services:where(.hero--layout-dial *) { background: none; color: inherit; }
+	.hero__service-copy:where(.hero--layout-dial *)::before { background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	@media (max-width: 1023.98px) {
+		/* Narrow, the upper half of the dial stands on the copy, as a gauge. */
+		.hero__figure:where(.hero--layout-dial *) { grid-row: 1; width: min(100%, 34rem); margin: var(--so-space-md) auto 0; aspect-ratio: 1; margin-block-end: calc(-0.4 * min(100%, 34rem)); clip-path: inset(0 0 40% 0); }
+	}
+	@media (min-width: 1024px) {
+		.hero:where(.hero--layout-dial) { overflow: clip; }
+		.hero__container:where(.hero--layout-dial .hero__container) { grid-template-rows: minmax(0, 1fr) auto; }
+		.hero__figure:where(.hero--layout-dial *) { grid-row: 1 / -1; grid-column: var(--hero-line) / -1; align-self: center; justify-self: end; width: min(100% + var(--so-container-gutter) - var(--so-space-sm), var(--so-opening-height, 42.4375rem) - var(--so-space-lg)); margin: 0; margin-inline-end: calc(var(--so-space-sm) - var(--so-container-gutter)); aspect-ratio: 1; }
+		.hero__content:where(.hero--layout-dial *) { padding-block: var(--so-space-xl) var(--so-space-lg); }
+		.hero__services:where(.hero--layout-dial *) { grid-row: 2; grid-column: 1 / var(--hero-line); margin-inline: 0; padding-inline: 0; padding-block-end: var(--so-space-lg); border-block-start: 2px solid currentColor; }
+		.hero__services:where(.hero--layout-dial .hero__container:not(:has(> .hero__figure)) > *) { grid-column: 1 / -1; }
+		.hero__service:where(.hero--layout-dial *) { align-items: start; min-height: 0; }
+		/* Half the sign is narrow for the choices, so they give up their marks and arrows and keep their words whole. */
+		:where(.hero--layout-dial .hero__service) :global(.hero__service-arrow) { display: none; }
+		.hero__service-copy:where(.hero--layout-dial *) { grid-template-columns: minmax(0, 1fr); }
+		.hero__service-copy:where(.hero--layout-dial *)::before { display: none; }
+		.hero__service-note:where(.hero--layout-dial *) { grid-column: 1; }
+		:where(.hero--layout-dial .hero__service) :global(.hero__service-name) { font-size: clamp(var(--so-text-body-size), 1.85cqi, var(--so-text-h3-size)); }
+	}
+
+	/* The portrait: one very large figure, cut out of its picture, stands on the sign's own ground beside the words. An
+	   ordinary photograph fades into that ground before it reaches them. */
+	.hero__figure:where(.hero--layout-portrait *) { background: none; }
+	.hero__services:where(.hero--layout-portrait *) { background: none; color: inherit; }
+	.hero__service-copy:where(.hero--layout-portrait *) { grid-template-columns: minmax(0, 1fr); }
+	.hero__service-copy:where(.hero--layout-portrait *)::before { display: none; }
+	.hero__service-note:where(.hero--layout-portrait *) { grid-column: 1; }
+	.hero__heading:where(.hero--layout-portrait *) { line-height: 0.94; }
+	@media (max-width: 1023.98px) {
+		.hero__figure:where(.hero--layout-portrait *) { grid-row: 1; aspect-ratio: 1; mask: linear-gradient(currentColor 66%, transparent); }
+		.hero__content:where(.hero--layout-portrait .hero__figure ~ *, .hero--layout-portrait :has(~ .hero__figure)) { position: relative; z-index: 1; margin-block-start: calc(-1 * var(--so-space-2xl)); padding-block-start: 0; }
+		.hero__heading:where(.hero--layout-portrait *) { font-size: clamp(var(--so-text-display-size), 13cqi, 1.7 * var(--so-text-display-size)); }
+	}
+	@media (min-width: 600px) and (max-width: 1023.98px) {
+		.hero__figure:where(.hero--layout-portrait *) { aspect-ratio: 3 / 2; }
+	}
+	@media (min-width: 1024px) {
+		.hero__figure:where(.hero--layout-portrait *) { 
+			grid-row: 1 / -1;
+			grid-column: 1 / -1;
+			align-self: end;
+			justify-self: end;
+			width: min(80cqi, 1.5 * var(--so-opening-height, 42.4375rem));
+			aspect-ratio: 3 / 2;
+			margin-inline: 0 calc(-1 * min(var(--hero-edge), 8 * var(--so-space-lg)));
+			mask: linear-gradient(to right, transparent 28%, currentColor 40%);
+		}
+		.hero__figure:where(.hero--layout-portrait :dir(rtl)) { mask: linear-gradient(to left, transparent 28%, currentColor 40%); }
+		.hero__content:where(.hero--layout-portrait *) { position: relative; z-index: 1; align-content: end; padding-block: var(--so-space-xl) var(--so-space-lg); }
+		.hero__heading:where(.hero--layout-portrait *, .hero--layout-portrait .hero__container:has(> .hero__figure) *) { font-size: min(calc(var(--so-text-display-size) * 1.4), 8.4 / 100 * min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter))); }
+		.hero__services:where(.hero--layout-portrait *) { position: relative; z-index: 1; grid-column: 1 / var(--hero-line); grid-template-columns: repeat(2, minmax(0, 1fr)); margin-inline: 0; padding-inline: 0; padding-block-end: var(--so-space-lg); }
+		.hero__service:where(.hero--layout-portrait *, .hero--layout-portrait :not(:first-child)) { min-height: 0; margin: 0; padding: var(--so-space-sm) 0; border: 0; border-block-start: 1px solid var(--hero-sheet-rule); }
 	}
 	@media (forced-colors: active) { .hero__eyebrow::before, .hero__service-copy::before { background: Highlight; } }
 </style>

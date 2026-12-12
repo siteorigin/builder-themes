@@ -591,5 +591,258 @@
 			},
 			"services": []
 		}
+	},
+	"pipes": {
+		"description": "A pipe from the top of the sign to each service",
+		"props": {
+			"eyebrow": "Repairs and new pipework",
+			"heading": "Plumbing repairs in Harbour Bay",
+			"lead": "Leaks, blocked drains, hot water and new pipework for homes around Harbour Bay.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "See our services",
+			"secondaryLink": {
+				"type": "url",
+				"target": "/services/"
+			},
+			"image": {
+				"assetId": "@media:harbour-hero",
+				"alt": "A plumber tightening the trap under a sink"
+			},
+			"services": [
+				{
+					"label": "Leaks and taps",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "Blocked drains",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "Hot water",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Bathrooms",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-4"
+				}
+			]
+		},
+		"variants": {
+			"layout": "pipes"
+		}
+	},
+	"pipes-long": {
+		"description": "Six services, long words and no picture",
+		"props": {
+			"eyebrow": "Repairs and new pipework",
+			"heading": "Plumbing repairs, bathroom fitting and emergency drain clearance in Harbour Bay",
+			"lead": "Leaks, blocked drains, hot water and new pipework for homes around Harbour Bay.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "See our services",
+			"secondaryLink": {
+				"type": "url",
+				"target": "/services/"
+			},
+			"services": [
+				{
+					"label": "Leaks, taps and stopcocks",
+					"note": "Traced, repaired, tested",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "Blocked drains and gullies",
+					"note": "Cleared, and the cause explained",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "Hot water cylinders",
+					"note": "Repaired or replaced",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Bathroom refurbishment",
+					"note": "Pipework and fitting",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-4"
+				},
+				{
+					"label": "Kitchen and laundry",
+					"note": "Sinks and washing machines",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-5"
+				},
+				{
+					"label": "Yearly maintenance",
+					"note": "Checked in one visit",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-6"
+				}
+			]
+		},
+		"variants": {
+			"layout": "pipes"
+		}
+	},
+	"dial": {
+		"description": "The photograph in a round dial",
+		"props": {
+			"eyebrow": "Heating and cooling",
+			"heading": "Heating and cooling in Northfield",
+			"lead": "Heat pumps, boilers and air conditioning: installed, repaired and serviced.",
+			"primaryLabel": "Request a quote",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"secondaryLabel": "See our services",
+			"secondaryLink": {
+				"type": "url",
+				"target": "/services/"
+			},
+			"image": {
+				"assetId": "@media:northwind-hero",
+				"alt": "A technician checking the pressure of an outdoor heat pump"
+			},
+			"services": [
+				{
+					"label": "Install a new system",
+					"note": "Heat pumps, boilers, air conditioning",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "Repair or service",
+					"note": "No heat, a noise, a yearly check",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "Compare systems",
+					"note": "What suits which home",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-3"
+				}
+			]
+		},
+		"variants": {
+			"layout": "dial"
+		}
+	},
+	"portrait": {
+		"description": "One large portrait fading into the sign in its button colour",
+		"props": {
+			"eyebrow": "",
+			"heading": "Dog grooming in Birchfield",
+			"lead": "Baths, trims and tidy-ups, matched to your dog’s size and coat.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"image": {
+				"assetId": "@media:paw-half",
+				"alt": "A cream dog with one half of its coat long and the other freshly trimmed"
+			},
+			"services": [
+				{
+					"label": "Grooming services",
+					"note": "Baths, trims and tidy-ups",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-1"
+				},
+				{
+					"label": "See the gallery",
+					"note": "The salon and finished grooms",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-2"
+				},
+				{
+					"label": "First visit",
+					"note": "What people ask before they come",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-3"
+				},
+				{
+					"label": "Packages",
+					"note": "Three ways to groom",
+					"link": {
+						"type": "url",
+						"target": "/services/"
+					},
+					"id": "item-4"
+				}
+			]
+		},
+		"variants": {
+			"layout": "portrait",
+			"tone": "reversed"
+		}
 	}
 }

@@ -441,5 +441,25 @@
 		"variants": {
 			"layout": "board"
 		}
+	},
+	"whole": {
+		"description": "A cutaway shown whole beside the title",
+		"props": {
+			"eyebrow": "Plumbing services",
+			"heading": "Every pipe in the house",
+			"lead": "Repairs, replacements and new pipework, from the taps to the drains.",
+			"actionLabel": "Request a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "/contact/"
+			},
+			"image": {
+				"assetId": "@media:harbour-house",
+				"alt": "A model house cut open to show its water pipes"
+			}
+		},
+		"variants": {
+			"layout": "whole"
+		}
 	}
 }

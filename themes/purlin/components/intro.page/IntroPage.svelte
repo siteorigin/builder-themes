@@ -38,7 +38,7 @@
 	const trail = getContext('siteorigin:breadcrumb');
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
 	// These layouts run the photograph across the page; the others stand it beside the title from desktop up.
-	const sizes = $derived(['stacked', 'photo-first', 'plate', 'centered'].includes(variant_layout) ? '100vw' : '(min-width: 1024px) 45vw, 100vw');
+	const sizes = $derived(['stacked', 'photo-first', 'plate', 'centered'].includes(variant_layout) ? '100vw' : variant_layout === 'whole' ? '(min-width: 1024px) 64vw, 100vw' : '(min-width: 1024px) 45vw, 100vw');
 	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead) || has(actionLabel));
 	// The breadcrumb's name and Home's, in the language of the page.
 	const text = visitorText();
@@ -314,6 +314,16 @@
 		:where(.intro--layout-board .intro__inner--pictured) .intro__figure { grid-row: 1; grid-column: 7 / -1; }
 		:where(.intro--layout-board .intro__inner--pictured) .intro__choices { grid-row: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
 		:where(.intro--layout-board .intro__inner--pictured) .intro__choice:where(:nth-child(2)) { border-block-start: 0; }
+	}
+	/* A drawing or a cutaway is shown whole, at its own shape and without a frame, so nothing in it is lost. */
+	.intro__figure:where(.intro--layout-whole *) { aspect-ratio: auto; background: none; overflow: visible; }
+	:where(.intro--layout-whole .intro__figure) :global(:is(picture, img, .so-img--placeholder)) { position: static; display: block; height: auto; }
+	:where(.intro--layout-whole .intro__figure) :global(.so-img--placeholder) { aspect-ratio: 3 / 2; }
+	@media (min-width: 1024px) {
+		.intro__inner--pictured:where(.intro--layout-whole *) { grid-template-rows: auto; }
+		:where(.intro--layout-whole .intro__inner--pictured) .intro__content { grid-row: 1; grid-column: 1 / 5; padding-inline-end: 0; }
+		.intro__figure:where(.intro--layout-whole *) { grid-row: 1; grid-column: 5 / -1; align-self: center; margin-block: var(--so-space-sm); margin-inline: 0 calc(-0.6 * var(--so-container-gutter)); }
+		:where(.intro--layout-whole) .intro__choices { grid-row: auto; }
 	}
 	/* Centred at every width, so a phone carries the same sign. */
 	@media (max-width: 1023.98px) {

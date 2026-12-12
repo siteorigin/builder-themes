@@ -74,7 +74,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
             { label: 'Repair or service', note: 'No heat, a noise, a yearly check', link: page('repairs') },
             { label: 'Compare systems', note: 'What suits which home', link: page('systems') }
           ]
-        }, { variant: { layout: 'plate' }, overrides: { container: { base: { 'var:copyShare': 6 } }, media: { tablet: { objectPosition: '50% 25%' }, phone: { objectPosition: '50% 8%' } } } }),
+        }, { variant: { layout: 'dial' }, overrides: { container: { base: { 'var:copyShare': 6 } }, media: { base: { objectPosition: '100% 50%' } } } }),
         b.place('content.media', {
           eyebrow: 'Repairs',
           heading: 'No heat, no cooling, or a new noise?',

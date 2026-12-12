@@ -578,6 +578,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"reversed": {
+					"label": "Button colour"
 				}
 			}
 		},
@@ -612,6 +615,15 @@
 				},
 				"centered": {
 					"label": "Centred, photo under"
+				},
+				"pipes": {
+					"label": "Pipe to each service"
+				},
+				"dial": {
+					"label": "Photo in a round dial"
+				},
+				"portrait": {
+					"label": "Large cut-out portrait"
 				}
 			}
 		}
