@@ -30,6 +30,7 @@ export const WAYPOST_MEDIA: PackMediaSource[] = [
   picture('alder-exp-river', 'alder-exp-river.jpg', 'Riverside walk', 'A riverside path lined with alder trees in morning light'),
   picture('alder-exp-market', 'alder-exp-market.jpg', 'Market morning', 'A small village market stall with bread, cheese and jars on a wooden table'),
   picture('alder-exp-stars', 'alder-exp-stars.jpg', 'Evening on the hill', 'A hillside field under a deep blue evening sky with the first stars'),
+  picture('alder-map', 'alder-map.png', 'Map of the valley', 'A drawn map of the valley, north at the top, not to scale. River Lane leaves the village beside the church and runs south to Alder House, with parking beside it. The river path leaves the village too, follows the river and comes in at the gate of the walled garden'),
   picture('alder-exp-pottery', 'alder-exp-pottery.jpg', 'Pottery workshop', 'Hand-thrown ceramic bowls and cups on wooden shelves in a bright workshop'),
   picture('sw-hero', 'sw-hero.jpg', 'Seaward Cottage exterior', 'Seaward Cottage, a whitewashed stone cottage on a grassy headland above a pebble bay'),
   picture('sw-exterior', 'sw-exterior.jpg', 'Cottage front door', 'The front of the cottage with a teal door, a bench and pots of thrift'),

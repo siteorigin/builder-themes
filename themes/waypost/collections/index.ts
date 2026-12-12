@@ -3,8 +3,8 @@
  * composed for the decision its visitor is making, so a room, a holiday home, a tour, a house for sale and a home in a
  * development each have a page of their own in one language:
  *
- *   stay      the panorama with its title panel and the facts lifted onto it, the decision line, the room's pictures,
- *             then its particulars (what is in it, where it is) and the description
+ *   stay      a detail beside the room's introduction, facts and rate, then the whole bedroom, the description
+ *             and particulars alongside the remaining photographs
  *   rental    the cottage beside its title and facts on one joined panel, the decision line, the practical sheet a group plans by (who
  *             sleeps where, what is provided, arriving), the house room by room, then the description
  *   tour      the panorama with its panel joined under it, the trip summary, the decision line, the day on its time
@@ -214,25 +214,47 @@ const layout = (id: string, name: string, description: string, tags: string[], b
 export const STAY_LAYOUT = layout(
   'stay',
   'Room or home to stay in',
-  'The panorama with the room’s name and the facts lifted onto it, the rate and the request together, the room’s pictures, what is in it and where it is, the description, then a request for availability.',
+  'An opening detail beside the room’s description, facts and rate. The bedroom follows in full width, then the practical details, other rooms and an enquiry.',
   ['room', 'suite', 'cottage', 'stay', 'hotel', 'rental'],
   (b) => {
-    const c: Cues = {
-      action: 'Request availability',
-      note: 'A request is not a confirmed booking.',
-      bookHeading: 'Ask about these dates',
-      bookLead: 'Tell us when you would like to stay and we will reply with what is available.',
-      next: [['You send', 'Your dates and who is coming'], ['We reply', 'With what is free and the rate, within a day'], ['Then', 'Nothing is booked until you confirm']]
-    };
+    const action = 'Request availability';
+    const note = 'Nothing is booked until you confirm.';
     return [
-      panorama(b, 'panel-overlap'),
-      facts(b, 'overlap'),
-      decision(b, c),
-      pictures(b, 'The room'),
-      particulars(b, 'The room in detail', 'two-columns'),
-      about(b, 'About this room'),
+      b.place('listing.room', {
+        heading: e('title'),
+        headingLevel: 'h1',
+        location: e('field.kicker'),
+        lead: e('excerpt'),
+        images: PICTURES,
+        facts: FACTS,
+        status: e('field.status'),
+        statusKind: e('field.statusKind'),
+        price: e('field.price'),
+        priceNote: e('field.priceNote'),
+        actionLabel: action,
+        actionLink: pageLink('book'),
+        note,
+        image: e('featuredImage'),
+        body: e('body'),
+        items: PARTICULARS
+      }),
       entryNav(b),
-      closing(b, c)
+      b.place(
+        'booking.panel',
+        {
+          eyebrow: '',
+          heading: 'When would you like to stay?',
+          lead: 'Tell us your dates and who’s coming. We’ll write back within a day with the rooms we have free and the rates.',
+          primaryLabel: action,
+          primaryLink: pageLink('book'),
+          secondaryLabel: '',
+          details: [],
+          phone: e('field.phone'),
+          email: e('field.email'),
+          note
+        },
+        { variant: { layout: 'line' } }
+      )
     ];
   }
 );

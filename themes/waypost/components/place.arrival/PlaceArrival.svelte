@@ -91,7 +91,7 @@
 							{#if showMedia}
 								<figure class="arrival__figure">
 									<div class={['arrival__media', styled(so_o?.media) && 'arrival__media--sized', so_o?.media]}>
-										<SoImage {image} sizes={variant_layout === 'stacked' ? '(min-width: 1280px) 1200px, 100vw' : '(min-width: 1280px) 500px, (min-width: 768px) 45vw, 100vw'} class={['arrival__image', so_o?.image]} />
+										<SoImage {image} sizes={variant_layout === 'map' ? '(min-width: 1536px) 768px, (min-width: 768px) 50vw, 100vw' : variant_layout === 'stacked' ? '(min-width: 1280px) 1200px, 100vw' : '(min-width: 1280px) 500px, (min-width: 768px) 45vw, 100vw'} class={['arrival__image', so_o?.image]} />
 									</div>
 									{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['arrival__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 								</figure>
@@ -386,6 +386,138 @@
 		}
 		:where(.arrival--layout-stacked) .arrival__media {
 			aspect-ratio: 21 / 9;
+		}
+	}
+
+	/* Map: a tall sheet (4:5, so a map drawn to that shape is never cropped) to the edge of the window and the directions
+	   beside it on one ground. On a phone the heading, then the map across the window, then the address and the ways to arrive. */
+	.arrival:where(.arrival--layout-map) {
+		padding: 0;
+	}
+	.arrival:where(.arrival--layout-map.arrival--tone-default) {
+		background: var(--so-color-sand, var(--so-color-surface-alt));
+		--arrival-muted: color-mix(in srgb, var(--so-color-text) 84%, var(--so-color-sand, var(--so-color-surface-alt)));
+	}
+	.arrival__inner:where(.arrival--layout-map *) {
+		gap: 0;
+		max-width: none;
+	}
+	.arrival__intro:where(.arrival--layout-map *) {
+		padding: var(--so-space-xl) var(--so-container-gutter) var(--so-space-lg);
+	}
+	.arrival__heading:where(.arrival--layout-map *) {
+		max-width: 12em;
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-wrap: balance;
+	}
+	.arrival__body:where(.arrival--layout-map *) {
+		gap: 0;
+	}
+	.arrival__aside:where(.arrival--layout-map *) {
+		order: -1;
+		gap: 0;
+	}
+	.arrival__media:where(.arrival--layout-map *) {
+		aspect-ratio: 4 / 5;
+	}
+	:is(.arrival__caption, .arrival__map-note):where(.arrival--layout-map *) {
+		padding: var(--so-space-2xs) var(--so-container-gutter);
+	}
+	.arrival__panel:where(.arrival--layout-map *) {
+		padding: var(--so-space-lg) var(--so-container-gutter) var(--so-space-2xl);
+	}
+	.arrival__address:where(.arrival--layout-map *) {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.arrival__list:where(.arrival--layout-map *) {
+		display: grid;
+		gap: var(--so-space-md);
+		border-block-start: 0;
+	}
+	.arrival__item:where(.arrival--layout-map *) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+		padding-block: 0;
+		border-block-end: 0;
+	}
+	.arrival__label:where(.arrival--layout-map *) {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-button-weight);
+		letter-spacing: 0;
+		text-transform: none;
+	}
+	@media (min-width: 768px) and (max-width: 1199px) {
+		/* Between the two, the map stands beside the address and the ways to arrive, under the heading. */
+		.arrival__body:where(.arrival--layout-map:not(.arrival--no-media) *):where(:nth-child(n)) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			align-items: start;
+		}
+		.arrival__panel:where(.arrival--layout-map *) {
+			padding-block-start: 0;
+		}
+	}
+	@media (min-width: 1200px) {
+		/* The intro and the panel share the second half; the map stands beside them both. */
+		.arrival__inner:where(.arrival--layout-map:not(.arrival--no-media) *) {
+			display: grid;
+			grid-template-columns: minmax(0, min(50%, 48rem)) minmax(0, 1fr);
+			grid-template-rows: auto 1fr;
+		}
+		.arrival__body:where(.arrival--layout-map:not(.arrival--no-media) *) {
+			display: contents;
+		}
+		.arrival__aside:where(.arrival--layout-map *) {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+		}
+		.arrival__figure:where(.arrival--layout-map *) {
+			flex: 1;
+			gap: 0;
+		}
+		.arrival__media:where(.arrival--layout-map *):where(:not(.arrival__media--sized)) {
+			flex: 1 0 auto;
+		}
+		.arrival__intro:where(.arrival--layout-map *) {
+			grid-column: 2;
+			max-width: calc(var(--so-container-content) / 2 + var(--so-container-gutter));
+			padding-block: var(--so-space-2xl) var(--so-space-xl);
+			padding-inline: var(--so-space-2xl) var(--so-container-gutter);
+		}
+		.arrival__panel:where(.arrival--layout-map *):where(:nth-child(n)) {
+			display: flex;
+			grid-column: 2;
+			max-width: calc(var(--so-container-content) / 2 + var(--so-container-gutter));
+			padding-block: 0 var(--so-space-2xl);
+			padding-inline: var(--so-space-2xl) var(--so-container-gutter);
+		}
+		/* With no picture the heading stands where it would be, and the directions beside it. */
+		.arrival__inner:where(.arrival--layout-map.arrival--no-media *) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			align-items: start;
+			max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		}
+		.arrival__intro:where(.arrival--layout-map.arrival--no-media *) {
+			grid-column: 1;
+			padding-inline: var(--so-container-gutter);
+		}
+		.arrival__body:where(.arrival--layout-map.arrival--no-media *):where(:nth-child(n)) {
+			display: block;
+			grid-column: 2;
+		}
+		.arrival__panel:where(.arrival--layout-map.arrival--no-media *):where(:nth-child(n)) {
+			padding-block-start: var(--so-space-2xl);
 		}
 	}
 </style>

@@ -2,7 +2,7 @@
 	"componentId": "features.alternating",
 	"contractVersion": 1,
 	"name": "Alternating features",
-	"description": "Rooms, spaces or services shown as a spread: a large picture and, anchored to its lower edge, a ruled block of copy with a numeral, an eyebrow, a title, text and an optional link. Each row says which side its picture takes; on a phone the picture always comes first. A row without a picture becomes a ruled text row. Use it for the rooms of a hotel, the parts of a property or the stages of a tour.",
+	"description": "Rooms, spaces or services shown as a spread: a large picture and, anchored to its lower edge, a ruled block of copy with a numeral, an eyebrow, a title, text and an optional link. Each row says which side its picture takes; on a phone the picture always comes first. A row without a picture becomes a ruled text row. As tall pictures side by side, the rows become columns running edge to edge, their ground deepening from the first to the last; on a phone they become one ribbon of pictures down the side. Use it for the rooms of a hotel, the parts of a property or the stages of a tour.",
 	"category": "content",
 	"tags": [
 		"features",
@@ -461,6 +461,19 @@
 				},
 				"wide": {
 					"label": "Panorama (2:1)"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rows",
+			"options": {
+				"rows": {
+					"label": "A row for each"
+				},
+				"daylight": {
+					"label": "Tall pictures side by side, light to dark"
 				}
 			}
 		}

@@ -320,4 +320,45 @@
 			grid-column: 1 / -1;
 		}
 	}
+
+	/* Distances: how far it is comes first, in the display face, and the place reads on from it like the rest of the
+	   sentence. The words need no rules between them. */
+	.guide__list:where(.guide--layout-distances *) {
+		display: grid;
+		row-gap: var(--so-space-xl);
+		border-block-start: 0;
+	}
+	.guide__item:where(.guide--layout-distances *) {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: 'distance' 'name' 'text' 'kind';
+		row-gap: var(--so-space-2xs);
+		padding-block: 0;
+		border-block-end: 0;
+	}
+	.guide__distance:where(.guide--layout-distances *) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-align: start;
+		text-wrap: balance;
+	}
+	@media (min-width: 768px) {
+		.guide__item:where(.guide--layout-distances *):where(:nth-child(n)) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-areas: 'distance name' 'distance text' 'distance kind';
+			grid-template-rows: auto auto 1fr;
+			column-gap: var(--so-space-2xl);
+		}
+		/* A place with no distance given reads from the start, its name where the distance would be. */
+		.guide__item:where(.guide--layout-distances *):where(:nth-child(n)):where(:not(:has(.guide__distance))) {
+			grid-template-areas: 'name text' 'name kind';
+			grid-template-rows: auto 1fr;
+			align-items: baseline;
+		}
+		.guide__name:where(.guide--layout-distances *) {
+			padding-block-start: 0.45em;
+		}
+	}
 </style>

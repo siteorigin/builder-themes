@@ -240,5 +240,122 @@
 			"items": [],
 			"mapNote": ""
 		}
+	},
+	"map": {
+		"props": {
+			"image": {
+				"assetId": "@media:alder-hero",
+				"alt": ""
+			},
+			"caption": "The house from the river bridge.",
+			"directionsLabel": "Open directions",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			},
+			"mapNote": "The map opens in your maps app. This page does not need it."
+		},
+		"variants": {
+			"layout": "map"
+		}
+	},
+	"map-no-image": {
+		"props": {
+			"directionsLabel": "Open directions",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			}
+		},
+		"variants": {
+			"layout": "map"
+		}
+	},
+	"map-long": {
+		"props": {
+			"eyebrow": "Alder House in the river valley beyond Aldermoor",
+			"heading": "Finding Alder House when you arrive by road, by rail or on foot",
+			"lead": "The house stands beside the river bridge, with parking in the walled courtyard, but the last mile of the lane is narrow and the signs from the main road are easy to miss.",
+			"address": "The Reception Lodge, Alder House Country Hotel\nRiver Lane, Aldermoor-on-the-Water\nLower Aldermoor Valley\nAX1 4RV",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "By road, from the north and the coast, if you are travelling in the summer months",
+					"text": "Follow the valley road for about twenty minutes beyond the market town, ignore the first signs for the camp site and turn in at the second gate on River Lane. Parking is in the walled courtyard, and there is space for two further cars on the verge when the courtyard is full. Please do not follow a satnav down the farm track."
+				},
+				{
+					"id": "item-2",
+					"label": "By rail",
+					"text": "The nearest station is in the market town. We can suggest local taxi firms when you ask for directions."
+				},
+				{
+					"id": "item-3",
+					"label": "Arriving after the front desk has closed at ten in the evening",
+					"text": "A key safe beside the gatehouse door holds your key. We send the code the day before you arrive."
+				}
+			],
+			"directionsLabel": "Open directions in your maps app",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			},
+			"mapNote": "The map opens in your maps app. This page does not need it, and none of the directions above depend on it.",
+			"image": {
+				"assetId": "@media:alder-garden",
+				"alt": ""
+			},
+			"caption": "The walled garden, which you can see from the courtyard on arrival, with the house behind it."
+		},
+		"variants": {
+			"layout": "map"
+		}
+	},
+	"map-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "الموقع",
+			"heading": "كيف تصل إلى البيت",
+			"lead": "يقع البيت بجانب جسر النهر مع موقف للسيارات في الفناء المسوّر.",
+			"address": "بيت الدردار\nشارع النهر\nألدرمور\nAX1 4RV",
+			"directionsLabel": "افتح الاتجاهات",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			},
+			"items": [
+				{
+					"id": "item-1",
+					"label": "بالسيارة",
+					"text": "اتبع طريق الوادي حتى جسر النهر ثم انعطف عند البوابة في شارع النهر. موقف السيارات في الفناء."
+				},
+				{
+					"id": "item-2",
+					"label": "بالقطار",
+					"text": "أقرب محطة في بلدة السوق، ويمكننا اقتراح شركات سيارات الأجرة المحلية."
+				},
+				{
+					"id": "item-3",
+					"label": "سيرًا على الأقدام",
+					"text": "يصل مسار مُعلَّم من القرية إلى البيت على طول النهر."
+				}
+			],
+			"mapNote": "تفتح الخريطة في تطبيق الخرائط ولا يحتاجها هذا الموضع."
+		},
+		"variants": {
+			"layout": "map"
+		}
+	},
+	"map-inverse": {
+		"props": {
+			"directionsLabel": "Open directions",
+			"directionsLink": {
+				"type": "url",
+				"target": "https://example.com/directions"
+			}
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "map"
+		}
 	}
 }

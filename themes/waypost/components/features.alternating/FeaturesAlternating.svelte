@@ -17,6 +17,7 @@
 		items,
 		variant_tone = 'default',
 		variant_shape = 'default',
+		variant_layout = 'rows',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -29,6 +30,8 @@
 	/** Each row's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+	/** Side by side: up to four in one row, more in even rows of three or four. */
+	const columns = $derived(!has(items) || items.length <= 4 ? Math.max(1, items?.length ?? 1) : items.length % 3 === 0 ? 3 : 4);
 	// A clock range in the text ("16:30–17:30", in any digits, a word written onto it or not) reads from its start time
 	// whichever way the page runs: in right-to-left prose the Unicode bidi rules would otherwise show its end time first.
 	const CLOCK_RANGE = /(?<![\p{N}:])(\p{Nd}{1,2}:\p{Nd}{2}[ \t\u00a0\u202f]*[–—-][ \t\u00a0\u202f]*\p{Nd}{1,2}:\p{Nd}{2})(?![\p{N}:])/u;
@@ -38,7 +41,7 @@
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['alternating', 'so-section', `alternating--tone-${variant_tone}`, `alternating--shape-${variant_shape}`, so_o?.root, className]}
+	class={['alternating', 'so-section', `alternating--tone-${variant_tone}`, `alternating--shape-${variant_shape}`, `alternating--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['alternating__inner', so_o?.container]}>
@@ -52,7 +55,7 @@
 			</div>
 		{/if}
 		{#if has(items)}
-			<ul class={['alternating__rows', so_o?.rows]}>
+			<ul class={['alternating__rows', so_o?.rows]} style:--alt-columns={variant_layout === 'daylight' ? columns : undefined}>
 				{#each items as item (item.id)}
 					{@const pictureFirst = item.side === 'start'}
 					<li class={['alternating__row', `alternating__row--side-${pictureFirst ? 'start' : 'end'}`, !has(item.image) && 'alternating__row--bare', so_o?.row, so_oi?.[item.id]?.row]}>
@@ -219,6 +222,106 @@
 		min-height: 44px;
 	}
 
+	/* Daylight: the parts of a day. The rows stand side by side, edge to edge, a tall picture over its words, and each
+	   ground is a little deeper than the one before, the last the dark of the theme. On a phone the pictures are one
+	   ribbon down the start of the window and the light falls down the page. */
+	.alternating:where(.alternating--layout-daylight) {
+		--day-1: var(--so-color-background);
+		--day-2: var(--so-color-surface-alt);
+		--day-3: var(--so-color-sand, var(--so-color-surface-alt));
+		padding: 0;
+	}
+	.alternating:where(.alternating--layout-daylight.alternating--tone-muted) {
+		--day-1: var(--so-color-surface-alt);
+		--day-2: color-mix(in srgb, var(--so-color-surface-alt), var(--so-color-sand, var(--so-color-surface-alt)));
+	}
+	.alternating:where(.alternating--layout-daylight.alternating--tone-inverse) {
+		--day-1: color-mix(in srgb, var(--so-color-on-inverse) 14%, var(--so-color-inverse));
+		--day-2: color-mix(in srgb, var(--so-color-on-inverse) 9%, var(--so-color-inverse));
+		--day-3: color-mix(in srgb, var(--so-color-on-inverse) 5%, var(--so-color-inverse));
+	}
+	.alternating__inner:where(.alternating--layout-daylight *) {
+		max-width: none;
+		gap: 0;
+	}
+	.alternating__intro:where(.alternating--layout-daylight *) {
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding: var(--so-space-xl) var(--so-container-gutter) var(--so-space-lg);
+	}
+	.alternating__heading:where(.alternating--layout-daylight *) {
+		max-width: none;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+	}
+	.alternating__lead:where(.alternating--layout-daylight *) {
+		margin-block-start: var(--so-space-xs);
+	}
+	.alternating__rows:where(.alternating--layout-daylight *) {
+		gap: 0;
+	}
+	.alternating__row:where(.alternating--layout-daylight *) {
+		display: grid;
+		grid-template-columns: 34% minmax(0, 1fr);
+		gap: 0;
+		min-height: 15rem;
+		background: var(--day-1);
+	}
+	.alternating__row:where(.alternating--layout-daylight *):where(:nth-child(2)) {
+		background: var(--day-2);
+	}
+	.alternating__row:where(.alternating--layout-daylight *):where(:nth-child(n + 3)) {
+		background: var(--day-3);
+	}
+	.alternating__row:where(.alternating--layout-daylight *):where(:last-child:not(:first-child)) {
+		background: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		--alt-muted: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
+		--alt-accent: var(--so-color-accent);
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
+	}
+	:where(.alternating--layout-daylight .alternating__row) :global(.alternating__picture:where(:nth-child(n))) {
+		grid-column: 1;
+		grid-row: 1;
+		order: 0;
+		height: 100%;
+		min-height: 0;
+		aspect-ratio: auto;
+		/* The words set the row's height; the picture fills it. */
+		contain: size;
+	}
+	.alternating__copy:where(.alternating--layout-daylight *) {
+		grid-column: 2;
+		grid-row: 1;
+		padding-block: var(--so-space-lg) var(--so-space-xl);
+		padding-inline: var(--so-space-md) var(--so-container-gutter);
+		border-block-start: 0;
+	}
+	.alternating__copy:where(.alternating--layout-daylight .alternating__row--bare *) {
+		grid-column: 1 / -1;
+		padding-inline-start: var(--so-container-gutter);
+	}
+	.alternating__copy:where(.alternating--layout-daylight *)::before {
+		content: none;
+	}
+	.alternating__row-eyebrow:where(.alternating--layout-daylight *) {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-button-weight);
+		letter-spacing: 0;
+		text-transform: none;
+	}
+
 	@media (min-width: 768px) {
 		.alternating__row {
 			flex-direction: row;
@@ -258,6 +361,47 @@
 		}
 		:where(.alternating__row--bare) .alternating__text {
 			grid-area: text;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.alternating__row:where(.alternating--layout-daylight *) {
+			align-items: stretch;
+			gap: 0;
+		}
+	}
+	@media (min-width: 1024px) {
+		.alternating__intro:where(.alternating--layout-daylight *) {
+			display: grid;
+			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+			align-items: end;
+			column-gap: var(--so-space-2xl);
+		}
+		.alternating__eyebrow:where(.alternating--layout-daylight *) {
+			grid-column: 1 / -1;
+		}
+		.alternating__rows:where(.alternating--layout-daylight *) {
+			display: grid;
+			grid-template-columns: repeat(var(--alt-columns, 4), minmax(0, 1fr));
+		}
+		.alternating__row:where(.alternating--layout-daylight *):where(:nth-child(n)) {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: clamp(24rem, 60svh, 38rem) minmax(0, 1fr);
+			align-items: stretch;
+		}
+		.alternating__copy:where(.alternating--layout-daylight *):where(:nth-child(n)) {
+			display: flex;
+			grid-column: 1;
+			grid-row: 2;
+			padding: var(--so-space-lg) var(--so-space-lg) var(--so-space-2xl);
+		}
+		.alternating__copy:where(.alternating--layout-daylight .alternating__row:first-child *) {
+			padding-inline-start: var(--so-container-gutter);
+		}
+		/* With no picture the words stand where it would be, at its foot. */
+		.alternating__copy:where(.alternating--layout-daylight .alternating__row--bare *):where(:nth-child(n)) {
+			grid-row: 1 / -1;
+			justify-content: center;
 		}
 	}
 </style>

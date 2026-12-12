@@ -2,7 +2,7 @@
 	"componentId": "place.arrival",
 	"contractVersion": 1,
 	"name": "Arrival and location",
-	"description": "How to get there, in text first: an address and a ruled list of ways to arrive (by road, by rail, on foot, parking, step-free access) on a sand panel, with an optional directions button, beside a picture when there is one. Without a picture the panel spans the band, with nothing standing in for a map. The arrival information never depends on a map or a script. Use for a hotel, rental, tour meeting point, sales suite or property viewing.",
+	"description": "How to get there, in text first: an address and a ruled list of ways to arrive (by road, by rail, on foot, parking, step-free access) on a sand panel, with an optional directions button, beside a picture when there is one. Without a picture the panel spans the band, with nothing standing in for a map. The arrival information never depends on a map or a script. Use for a hotel, rental, tour meeting point, sales suite or property viewing. Drawn map beside the directions gives half the window to a map or a picture of the approach and the other half to the heading, the address and the ways to arrive.",
 	"category": "content",
 	"tags": [
 		"location",
@@ -461,6 +461,9 @@
 				},
 				"stacked": {
 					"label": "Stacked"
+				},
+				"map": {
+					"label": "Drawn map beside the directions"
 				}
 			}
 		},

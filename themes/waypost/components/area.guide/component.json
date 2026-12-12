@@ -2,7 +2,7 @@
 	"componentId": "area.guide",
 	"contractVersion": 1,
 	"name": "Area guide",
-	"description": "Nearby places as a ruled list: a kind label (Walk, Food, Beach), the place's name, a line or two of text and the distance at the end of the row, exactly as the owner supplied it. Choose Rows (heading in a rail beside one wide list) or Columns. A place can link to its own page. Use for the area around a hotel, a cottage, a development or a tour's meeting point.",
+	"description": "Nearby places as a ruled list: a kind label (Walk, Food, Beach), the place's name, a line or two of text and the distance at the end of the row, exactly as the owner supplied it. Choose Rows (heading in a rail beside one wide list) or Columns. A place can link to its own page. Use for the area around a hotel, a cottage, a development or a tour's meeting point. Distances large sets how far each place is in the display face, with the place beside it, for a short list.",
 	"category": "content",
 	"tags": [
 		"area",
@@ -433,6 +433,9 @@
 				},
 				"columns": {
 					"label": "Two columns"
+				},
+				"distances": {
+					"label": "Distances large, the place beside each"
 				}
 			}
 		},
