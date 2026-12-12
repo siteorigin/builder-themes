@@ -1173,6 +1173,8 @@
 		transition:
 			border-color 150ms cubic-bezier(0.2, 0, 0, 1),
 			background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+		/* Jumped to when it is the first one wrong, a field keeps its label in view under the masthead. */
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
 	}
 	.so-form__control::placeholder {
 		color: var(--so-form-muted);
@@ -1365,6 +1367,7 @@
 		cursor: default;
 	}
 	.so-form__toggle {
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
 		position: absolute;
 		inset: 0;
 		width: 100%;

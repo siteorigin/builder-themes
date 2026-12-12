@@ -1006,6 +1006,25 @@
 			padding-inline: 0.7em;
 		}
 	}
+	/* On the narrowest phones the row closes up round a name that is one long word, so it sits whole beside the action
+	 * and Menu; a longer word still breaks before the page would scroll sideways. */
+	@media (max-width: 359.98px) {
+		.so-header__inner {
+			column-gap: var(--so-space-xs);
+		}
+		.so-header__end {
+			min-inline-size: 0;
+		}
+		.so-header__name {
+			font-size: calc(var(--so-text-h3-size) * 0.9);
+			overflow-wrap: anywhere;
+		}
+		.so-header__toggle,
+		:where(.so-header__end) :global(.so-header__cta) {
+			padding-inline: 0.5em;
+			letter-spacing: var(--so-text-small-tracking);
+		}
+	}
 
 	@media (min-width: 768px) {
 		.so-header__name {

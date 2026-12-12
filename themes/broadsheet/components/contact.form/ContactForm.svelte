@@ -816,6 +816,8 @@
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 		text-transform: var(--so-text-body-transform, none);
+		/* Jumped to when it is the first one wrong, a field keeps its label in view under the masthead. */
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
 	}
 	.so-form__control::placeholder {
 		color: var(--so-form-quiet);
@@ -867,6 +869,23 @@
 	.so-form__control:where([aria-invalid='true']:not(:focus-visible)) {
 		outline: 1px solid var(--so-form-error);
 		outline-offset: -2px;
+	}
+	/* The browser's autofill keeps the field's own fill and ink. */
+	.so-form__control:where(:autofill) {
+		-webkit-text-fill-color: var(--so-form-ink);
+		caret-color: var(--so-form-ink);
+		box-shadow: inset 0 0 0 100vmax var(--so-form-field);
+	}
+	/* The browser's calendar and clock buttons, drawn in the field's own ink: its own icons follow the page's colour
+	   scheme, not the field's, so they all but vanish on a dark look's field. */
+	.so-form__control::-webkit-calendar-picker-indicator {
+		background: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Cpath d='M8 2v4M16 2v4M3 10h18'/%3E%3Cpath d='M3 4h18v18H3z'/%3E%3C/svg%3E") center / 1.125em no-repeat;
+		forced-color-adjust: none;
+		cursor: pointer;
+	}
+	.so-form__control:where([type='time'])::-webkit-calendar-picker-indicator {
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='square'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
 	}
 	/* Addresses and numbers are typed left to right, whichever way the page runs, and start where the page's text does. */
 	.so-form__control:where([type='email'], [type='tel'], [type='url']) {
@@ -986,6 +1005,7 @@
 		min-width: 0;
 	}
 	.so-form__toggle {
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
 		position: absolute;
 		inset: 0;
 		width: 100%;
