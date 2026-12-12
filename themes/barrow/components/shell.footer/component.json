@@ -294,7 +294,33 @@
 			"styleControls": [
 				"textStyle",
 				"color"
-			]
+			],
+			"variables": {
+				"nameWidth": {
+					"css": "--footer-name-width",
+					"kind": "number",
+					"label": "Name across the footer",
+					"description": "How much of the footer’s width the site name is drawn to fill, as a percentage. At 0 it keeps its usual size. A long name never goes below that size.",
+					"min": 0,
+					"max": 100,
+					"step": 5,
+					"default": 0,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Usual size"
+						},
+						{
+							"value": 50,
+							"label": "Half"
+						},
+						{
+							"value": 100,
+							"label": "Edge to edge"
+						}
+					]
+				}
+			}
 		},
 		"tagline": {
 			"nodeId": "tagline",

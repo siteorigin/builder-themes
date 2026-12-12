@@ -435,7 +435,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
         { label: 'Textiles', link: collectionRoute('textiles') },
         { label: 'Rooms', link: pageLink('rooms') },
         { label: 'Guides', link: collectionLink('guides') }
-      ], { surface: 'campaign', navPosition: 'end' }),
+      ], { surface: 'campaign', navPosition: 'end', menu: { scale: 220, fill: 100, weight: 500, tracking: '-0.03em' } }),
     footer: (b) =>
       shopFooter(b, {
         tagline: 'Furniture, ceramics and textiles for the home.',

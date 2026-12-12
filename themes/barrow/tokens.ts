@@ -225,6 +225,20 @@ export const BARROW_TOKENS: TokenDef[] = [
     description: 'How far campaign pictures and panels stand in from the screen’s edges. At 0 they run edge to edge.'
   },
   {
+    id: 'space.lost-furniture',
+    label: 'Wrong address: furniture',
+    group: 'space',
+    value: '0px',
+    description: 'How tall a drawing of furniture with one piece gone stands under “Page not found”. At 0 there is none.'
+  },
+  {
+    id: 'space.lost-drops',
+    label: 'Wrong address: drops',
+    group: 'space',
+    value: '0px',
+    description: 'How tall a drawing of clear drops with one gone stands under “Page not found”. At 0 there is none.'
+  },
+  {
     id: 'space.button-secondary-edge',
     label: 'Secondary button edge width',
     group: 'space',

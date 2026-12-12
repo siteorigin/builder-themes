@@ -683,7 +683,11 @@
 {/snippet}
 
 <style>
+	/* --header-menu-scale and --header-menu-fill are the owner's to set, for the menu a phone opens: its links' size
+	   against the header's own, as a percentage, and how much of the screen under the brand row it covers at least. */
 	.so-header {
+		--header-menu-scale: 100;
+		--header-menu-fill: 0;
 		/* The submenu button: small beside a link under a mouse, a whole 44 px target under a finger. */
 		--so-header-sub-toggle: 28px;
 		/* A bar link's inline padding: the room each pill takes beside its words, narrower on a tablet's shorter row. */
@@ -1330,6 +1334,7 @@
 			gap: var(--so-space-lg);
 			max-height: calc(100vh - 100% + var(--so-header-notice, 0px));
 			max-height: calc(100dvh - 100% + var(--so-header-notice, 0px));
+			min-height: calc((100dvh - 100% + var(--so-header-notice, 0px)) * var(--header-menu-fill) / 100);
 			overflow-y: auto;
 			padding-block: var(--so-space-xs) var(--so-space-lg);
 			padding-inline: max(5px, calc(var(--so-container-gutter) - var(--so-space-sm)));
@@ -1360,7 +1365,8 @@
 			padding-inline: var(--so-space-sm);
 			color: inherit;
 			/* design-lint-allow literal-font-size: the header's own scale (notice, brand, navigation), which no text style carries yet */
-			font-size: 1.0625rem;
+			font-size: calc(1.0625rem * var(--header-menu-scale) / 100);
+			overflow-wrap: anywhere;
 		}
 		.so-header__group {
 			display: flex;
@@ -1435,6 +1441,7 @@
 		gap: var(--so-space-lg);
 		max-height: calc(100vh - 100% + var(--so-header-notice, 0px));
 		max-height: calc(100dvh - 100% + var(--so-header-notice, 0px));
+		min-height: calc((100dvh - 100% + var(--so-header-notice, 0px)) * var(--header-menu-fill) / 100);
 		overflow-y: auto;
 		padding-block: var(--so-space-xs) var(--so-space-lg);
 		padding-inline: max(5px, calc(var(--so-container-gutter) - var(--so-space-sm)));
@@ -1465,7 +1472,8 @@
 		padding-inline: var(--so-space-sm);
 		color: inherit;
 		/* design-lint-allow literal-font-size: the header's own scale (notice, brand, navigation), which no text style carries yet */
-		font-size: 1.0625rem;
+		font-size: calc(1.0625rem * var(--header-menu-scale) / 100);
+		overflow-wrap: anywhere;
 	}
 	:where(.so-header--compact) .so-header__group {
 		display: flex;

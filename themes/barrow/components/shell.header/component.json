@@ -225,7 +225,53 @@
 				"shadow",
 				"backdropBlur",
 				"hidden"
-			]
+			],
+			"variables": {
+				"menuScale": {
+					"css": "--header-menu-scale",
+					"kind": "number",
+					"label": "Phone menu: link size",
+					"description": "The size of the links in the menu a phone opens, against their usual size. Large ones turn the menu into a page of its own.",
+					"min": 80,
+					"max": 260,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 100,
+							"label": "Usual"
+						},
+						{
+							"value": 160,
+							"label": "Large"
+						},
+						{
+							"value": 220,
+							"label": "Huge"
+						}
+					]
+				},
+				"menuFill": {
+					"css": "--header-menu-fill",
+					"kind": "number",
+					"label": "Phone menu: screen covered",
+					"description": "How much of the screen under the header the open phone menu covers at least, as a percentage. It is always as tall as its links need.",
+					"min": 0,
+					"max": 100,
+					"step": 5,
+					"default": 0,
+					"presets": [
+						{
+							"value": 0,
+							"label": "As its links need"
+						},
+						{
+							"value": 100,
+							"label": "All of it"
+						}
+					]
+				}
+			}
 		},
 		"noticeInner": {
 			"nodeId": "noticeInner",

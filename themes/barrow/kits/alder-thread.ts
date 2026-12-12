@@ -325,7 +325,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
         { label: 'Knitwear', link: collectionRoute('knitwear') },
         { label: 'Accessories', link: collectionRoute('accessories') },
         { label: 'About', link: pageLink('about') }
-      ]),
+      ], { menu: { scale: 210, weight: 600, tracking: '-0.03em' } }),
     footer: (b) =>
       shopFooter(b, {
         tagline: 'Everyday clothes in natural fibres.',

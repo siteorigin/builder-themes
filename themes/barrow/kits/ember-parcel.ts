@@ -400,7 +400,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
         { label: 'Brewing gear', link: collectionRoute('brewing-gear') },
         { label: 'Brewing', link: pageLink('brewing') },
         { label: 'Producers', link: collectionLink('producers') }
-      ], { surface: 'campaign' }),
+      ], { surface: 'campaign', menu: { scale: 230, fill: 100, weight: 700, tracking: '-0.04em' } }),
     footer: (b) =>
       shopFooter(b, {
         tagline: 'Small-batch coffee, roasted to order, with its origin on every page.',
@@ -418,6 +418,6 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
         ],
         about: [{ label: 'About', link: pageLink('about') }, { label: 'Producers', link: collectionLink('producers') }],
         contactEmail: 'hello@emberparcel.example'
-      })
+      }, 'default', { brand: { base: { 'var:nameWidth': 100 } } })
   }
 );

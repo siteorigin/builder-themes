@@ -417,7 +417,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
         { label: 'Treat', link: collectionRoute('treat-and-moisturise') },
         { label: 'Body', link: collectionRoute('body-and-lips') },
         { label: 'Ingredients', link: pageLink('ingredients') }
-      ], { navPosition: 'centred' }),
+      ], { navPosition: 'centred', menu: { scale: 220, weight: 400, tracking: '-0.045em' } }),
     footer: (b) =>
       shopFooter(b, {
         tagline: 'Simple skin and body care, with every ingredient listed.',

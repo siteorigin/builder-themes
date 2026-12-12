@@ -79,6 +79,7 @@ const ALL_PANELS = (root = '') => {
  * the colours drawn on dark and brand grounds, the image viewer, the carousel controls, reduced motion and print.
  * A theme's stylesheet starts with its own title line, then this, then any rules of its own.
  */
+import { MISSING_DROP, MISSING_STOOL } from './not-found';
 export const SHARED_BASE_CSS = `*, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
 /* A placement's styles for a code component are important; ":not(#so-motion)" (an id no element has) gives the
@@ -736,8 +737,8 @@ const ARCHIVE_SKIN = `.so-archive__grid.so-archive__grid .so-archive__card.so-ar
 }
 `;
 
-/** The page a wrong address shows: the same few words, as a poster on the shop's own ground. */
-const NOT_FOUND_SKIN = `.so-not-found.so-not-found { display: flex; align-items: flex-end; min-height: min(72svh, 48rem); background: var(--so-color-campaign, var(--so-color-surface-alt)); }
+/** The page a wrong address shows: the same few words, as a poster on the shop's own ground, over its drawing when it has one. */
+const NOT_FOUND_SKIN = `.so-not-found.so-not-found.so-not-found { display: flex; align-items: flex-end; min-height: min(72svh, 48rem); padding-block-end: calc(var(--so-space-section) + var(--so-space-lost-furniture, 0px) + var(--so-space-lost-drops, 0px)); background: ${MISSING_STOOL} 50% 100% / auto var(--so-space-lost-furniture, 0px) no-repeat, ${MISSING_DROP} 50% 100% / auto var(--so-space-lost-drops, 0px) no-repeat, var(--so-color-campaign, var(--so-color-surface-alt)); }
 .so-not-found .so-not-found__inner.so-not-found__inner { width: 100%; max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); }
 .so-not-found .so-not-found__heading.so-not-found__heading { font-size: clamp(3.25rem, 13vw, 13rem); line-height: 0.92; text-wrap: balance; }
 .so-not-found .so-not-found__message.so-not-found__message { max-width: 36ch; margin-block-start: var(--so-space-lg); }

@@ -41,9 +41,9 @@ export interface Nav {
   link: LinkValue;
 }
 
-/** The shopping header: the shop's name, category links and a search box that leads to the search page. The header's own search link only recognises a Site search page, not the shop's product search, and the cart is a storefront link that needs a connected store (both in the builder-gaps handoff). */
-export function shopHeader(b: ContentBuilder, links: Nav[], look: { surface?: string; navPosition?: string } = {}): string[] {
-  return [b.place('shell.header', { siteName: '{siteName}', links, ctaLabel: 'Search', ctaLink: pageLink('search'), ctaStyle: 'search', showSearch: true, ...look })];
+/** The shopping header: the shop's name, category links and a search box that leads to the search page. The header's own search link only recognises a Site search page, not the shop's product search, and the cart is a storefront link that needs a connected store (both in the builder-gaps handoff). `menu` is the one a phone opens: its links at headline size, in the weight and spacing of the shop's headlines. */
+export function shopHeader(b: ContentBuilder, links: Nav[], { menu, ...look }: { surface?: string; navPosition?: string; menu?: { scale: number; fill?: number; weight: number; tracking: string } } = {}): string[] {
+  return [b.place('shell.header', { siteName: '{siteName}', links, ctaLabel: 'Search', ctaLink: pageLink('search'), ctaStyle: 'search', showSearch: true, ...look }, menu ? { overrides: { root: { base: { 'var:menuScale': menu.scale, 'var:menuFill': menu.fill ?? 0 } }, link: { phone: { fontWeight: menu.weight, letterSpacing: menu.tracking } } } } : {})];
 }
 
 export interface FooterSpec {
@@ -55,7 +55,7 @@ export interface FooterSpec {
 }
 
 /** The footer: help with an order first, then the shop and the company in columns, one contact line, the policies, no social icons. */
-export function shopFooter(b: ContentBuilder, spec: FooterSpec, tone: 'default' | 'light' | 'campaign' = 'default'): string[] {
+export function shopFooter(b: ContentBuilder, spec: FooterSpec, tone: 'default' | 'light' | 'campaign' = 'default', overrides?: NonNullable<Parameters<ContentBuilder['place']>[2]>['overrides']): string[] {
   const column = (items: Nav[], n: '1' | '2' | '3') => items.map((i) => ({ ...i, column: n }));
   return [
     b.place('shell.footer', {
@@ -71,7 +71,7 @@ export function shopFooter(b: ContentBuilder, spec: FooterSpec, tone: 'default' 
       contact: [],
       copyright: '© {year} {siteName}.',
       legal: []
-    }, { variant: { tone } })
+    }, { variant: { tone }, ...(overrides ? { overrides } : {}) })
   ];
 }
 

@@ -63,6 +63,8 @@
 	// or else read by screen readers alone, so the brand is announced once. With no name it says what its own text says.
 	const logoShown = $derived(!!showLogo && !!logo?.src);
 	const named = $derived(has(siteName));
+	// How many letters share the width, when the name is drawn across the footer. A very short one still leaves room.
+	const letters = $derived(Math.max(4, [...siteName.trim()].length));
 	const nameHidden = $derived(logoShown && named && !showSiteName);
 	/** How many groups of links stand beside the brand: the columns, and the contact details. */
 	const groups = $derived(columns.length + (has(contact) ? 1 : 0));
@@ -75,10 +77,10 @@
 				{#if logoShown}
 					<div class={['footer__lockup', nameHidden && 'footer__lockup--alone']}>
 						<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="220px" />
-						<p data-so-text={so_text?.('siteName')} class={['footer__name', nameHidden && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
+						<p data-so-text={so_text?.('siteName')} style:--footer-letters={letters} class={['footer__name', nameHidden && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
 					</div>
 				{:else}
-					<p data-so-text={so_text?.('siteName')} class={['footer__name', so_o?.brand]}>{siteName}</p>
+					<p data-so-text={so_text?.('siteName')} style:--footer-letters={letters} class={['footer__name', so_o?.brand]}>{siteName}</p>
 				{/if}
 				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
 				{#if has(social)}
@@ -204,9 +206,13 @@
 		padding-block-start: 0;
 		border-block-start: none;
 	}
+	/* --footer-name-width is the owner's to set: how much of the footer the name fills. Its size then comes from that
+	   width shared between its letters (--footer-letters), and never falls below its usual one. */
 	.footer__name {
+		--footer-name-width: 0;
 		font-family: var(--so-text-display-family);
-		font-size: var(--so-text-display-size);
+		/* design-lint-allow literal-font-size: the display size at least, and above it the size that fills the width asked for */
+		font-size: max(var(--so-text-display-size), calc(min(100vw - 2 * var(--so-container-gutter), var(--so-container-content)) * var(--footer-name-width) / 100 / (var(--footer-letters, 12) * 0.54)));
 		line-height: var(--so-text-display-line-height);
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
