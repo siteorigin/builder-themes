@@ -174,6 +174,7 @@ export function renderPage(index: CatalogueIndex | null): string {
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="only light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free website themes · SiteOrigin Builder</title>
 <meta name="description" content="Browse free website themes for SiteOrigin Builder. Preview site kits on desktop and mobile and download a theme for your next project.">

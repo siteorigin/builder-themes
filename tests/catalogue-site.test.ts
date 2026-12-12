@@ -137,6 +137,7 @@ describe('the catalogue home page', () => {
     expect(res.headers.get('content-type')).toMatch(/^text\/html/);
     const html = await res.text();
     expect(html).toContain('<h2>Foundation</h2>');
+    expect(html).toContain('<meta name="color-scheme" content="only light">');
     const script = html.match(/<script>([\s\S]+?)<\/script>/)![1];
     const hash = createHash('sha256').update(script).digest('base64');
     expect(res.headers.get('content-security-policy')).toContain(`script-src 'sha256-${hash}';`);
@@ -174,18 +175,20 @@ describe('the catalogue home page', () => {
     const body = await response.text();
     const browser = await chromium.launch();
     try {
-      const page = await browser.newPage({ viewport: { width: 360, height: 800 }, hasTouch: true });
+      const page = await browser.newPage({ viewport: { width: 360, height: 800 }, hasTouch: true, colorScheme: 'dark' });
       const errors: string[] = [];
       page.on('pageerror', (e) => errors.push(e.message));
       await page.route('**/*', (route) => route.request().url() === origin + '/'
         ? route.fulfill({ body, headers: Object.fromEntries(response.headers) })
         : route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="32" height="64"/>' }));
       await page.goto(origin);
+      expect(await page.locator('html').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 255, 255)');
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
       await page.getByRole('button', { name: 'Filters' }).click();
       await page.getByLabel('Blog & magazine').check();
       expect(await page.locator('.cover img').getAttribute('src')).toBe(origin + '/covers/journal.webp');
       await page.getByRole('link', { name: 'Preview Foundation' }).click();
+      expect(await page.getByRole('dialog').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgb(255, 255, 255)');
       expect(await page.locator('#kit').inputValue()).toBe('Journal');
       await page.locator('#kit').selectOption({ label: 'Business' });
       expect(await page.locator('#picture').getAttribute('src')).toBe(origin + '/renders/full.webp');

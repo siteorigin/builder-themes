@@ -1,5 +1,6 @@
 export const styles = `
 :root {
+  color-scheme: only light;
   --ink: #121212;
   --muted: #656565;
   --line: #dfdfdf;
@@ -201,10 +202,5 @@ dd { text-align: right; color: var(--ink); }
   .tools { gap: 4px; }
   .caption .download { padding-inline: 10px; }
   footer nav { gap: 12px; }
-}
-@media (prefers-color-scheme: dark) {
-  :root { color-scheme: dark; --ink: #f5f5f4; --muted: #b4b4b4; --line: #424242; --page: #171717; --soft: #2b2b2b; }
-  .brand svg { filter: brightness(3.3); }
-  search { background: #212121; }
 }
 `;
