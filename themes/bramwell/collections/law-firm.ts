@@ -29,40 +29,90 @@ export interface Close {
 
 const CONTACT = { type: 'page', target: '@page:contact' } as const;
 
-/** An entry of a structured collection of services or practice areas, in the theme's record grammar (./entry.ts). */
-export function recordEntryLayout(o: {
+/**
+ * A practice area, opened on something ordinary that ends up on a solicitor's desk: the thing itself in plain daylight
+ * from edge to edge, and what is the matter with it in words as large as a heading. An area without a picture keeps the
+ * words; one without either is its name and its summary.
+ */
+function practiceEntryLayout(o: {
   id: string;
   name: string;
   description: string;
-  kicker: string;
-  panelHeading: string;
-  facts: EntryFact[];
   contactLabel: string;
   note: string;
   back: { label: string; collection: string };
-  related: { eyebrow: string; heading: string; tagField?: string };
+  related: { heading: string };
   close: Close;
-  /** Where the facts stand (EntryOptions.facts). */
-  factsAt?: EntryOptions['facts'];
-} & Omit<EntrySetting, 'facts'>): CollectionLayout {
+}): CollectionLayout {
+  const field = (name: string) => ({ $entry: `field.${name}` }) as never;
+  const head = (b: B): string[] => [
+    b.el('header', 'header', { name: 'Opening', styles: { base: { paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.lg'), paddingInline: tok('container.gutter') } } }, [
+      b.el('header-column', 'div', { name: 'Name', styles: { base: column({ align: 'start', gap: tok('space.xs') }) } }, [
+        wayBack(b, o.back.collection, o.back.label),
+        b.text('title', 'h1', { $entry: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } })
+      ])
+    ]),
+    b.image('picture', { $entry: 'featuredImage' } as never, {
+      name: 'An ordinary thing',
+      when: { $entry: 'featuredImage' } as never,
+      styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover', customCss: 'object-position: 62% 50%' }, tablet: { aspectRatio: '2/1' }, desktop: { aspectRatio: '5/2', maxHeight: '34rem' } }
+    }),
+    b.el('sight', 'section', { name: 'What is the matter', when: field('sight'), styles: { base: { paddingBlockStart: tok('space.lg'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockStart: tok('space.xl') } } }, [
+      b.el('sight-column', 'div', { name: 'What is the matter', styles: { base: column() } }, [
+        b.text('sight-words', 'p', field('sight'), { name: 'What is the matter', styles: { textStyle: tok('text.h1'), fontWeight: '400', maxWidth: '22em', customCss: 'text-wrap: balance' } })
+      ])
+    ])
+  ];
+  const main = (b: B): string[] => {
+    const fact = (name: string, label: string) =>
+      b.el(`yours-${name}`, 'div', { name: label, when: field(name), styles: { base: { layout: 'stack', gap: '0' } } }, [
+        b.text(`yours-${name}-label`, 'dt', label, { name: 'Label', styles: { textStyle: tok('text.body'), fontWeight: '600' } }),
+        b.text(`yours-${name}-value`, 'dd', field(name), { name: label, styles: { textStyle: tok('text.body'), color: tok('color.muted'), marginInline: '0', customCss: 'text-wrap: pretty' } })
+      ]);
+    return [
+    b.el('main', 'div', { name: 'What we do', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockEnd: tok('space.3xl') } } }, [
+      b.el('main-grid', 'div', { name: 'What we do', styles: { base: column({ gap: tok('space.2xl') }), desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
+        b.el('text', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xl'), minWidth: '0' }, desktop: { columnSpan: '7' } } }, [
+          b.text('excerpt', 'p', { $entry: 'excerpt' } as never, { name: 'Summary', when: { $entry: 'excerpt' } as never, styles: { textStyle: tok('text.h3'), maxWidth: '32em', customCss: 'text-wrap: pretty' } }),
+          b.rich('body', { $entry: 'body' } as never, { name: 'Text', when: { $entry: 'body' } as never, styles: { maxWidth: '46ch' } }),
+          ...(o.note ? [b.text('note', 'p', o.note, { name: 'Note', styles: { textStyle: tok('text.small'), color: tok('color.muted'), maxWidth: '46ch' } })] : [])
+        ]),
+        b.el('yours', 'aside', { name: 'If it is yours', ariaLabel: 'If it is yours', styles: { base: { layout: 'stack', gap: tok('space.lg'), align: 'start' }, desktop: { columnSpan: '4', columnStart: '9', position: 'sticky', top: '7rem' } } }, [
+          b.text('yours-first', 'p', field('firstStep'), { name: 'First step', when: field('firstStep'), styles: { textStyle: tok('text.h3'), customCss: 'text-wrap: pretty' } }),
+          b.link('contact', CONTACT, o.contactLabel, 'primary', { name: 'Contact action' }),
+          b.el('yours-facts', 'dl', { name: 'Matters and clients', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.md'), marginBlock: '0' } } }, [
+            fact('typicalMatters', 'Typical matters'),
+            fact('forWhom', 'Who we act for')
+          ])
+        ])
+      ])
+    ])
+    ];
+  };
+  const others = (b: B): string[] => {
+    const other = b.el('other', 'div', { name: 'Practice area', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', gap: tok('space.sm'), color: 'inherit', textDecorationLine: 'none', minWidth: '0' }, 'base:hover': { textDecorationLine: 'underline' } } }, [
+      b.image('other-picture', { $item: 'cardImage' } as never, { name: 'Picture', when: { $item: 'cardImage' } as never, styles: { base: { width: 'fill', aspectRatio: '2/1', objectFit: 'cover', customCss: 'object-position: 70% 50%' } } }),
+      b.text('other-title', 'h3', { $item: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } })
+    ]);
+    return [
+      b.el('others', 'section', { name: o.related.heading, styles: { base: { background: tok('color.surface-alt'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+        b.el('others-column', 'div', { name: o.related.heading, styles: { base: column({ gap: tok('space.lg') }) } }, [
+          b.text('others-heading', 'h2', o.related.heading, { name: 'Heading', styles: { textStyle: tok('text.h2') } }),
+          b.el('others-row', 'div', { name: 'Practice areas', styles: { base: { customCss: 'display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: var(--so-space-xl) var(--so-grid-gutter)' } } }, [each(b, 'others-each', 'Practice areas', OTHERS(3, { sort: [{ field: 'publishedAt', direction: 'desc' }] }), other)])
+        ])
+      ])
+    ];
+  };
   return entryLayout({
     id: o.id,
     name: o.name,
     description: o.description,
     tags: ['service', 'practice area', 'detail', 'professional services'],
-    kicker: o.kicker,
-    opening: o.opening,
-    facts: o.factsAt,
-    relatedAs: o.relatedAs,
-    prose: o.prose,
-    back: o.back,
-    rail: {
-      heading: o.panelHeading,
-      facts: o.facts.map((f) => ({ label: f.label, field: `field.${f.field}` })),
-      actions: (b) => [b.link('contact', CONTACT, o.contactLabel, 'primary', { name: 'Contact action' })]
-    },
-    note: o.note,
-    related: { eyebrow: o.related.eyebrow, heading: o.related.heading, fields: { title: 'title', description: 'excerpt', link: 'entryLink', ...(o.related.tagField ? { tag: `field.${o.related.tagField}` } : {}) } },
+    kicker: 'Practice area',
+    head,
+    main,
+    others,
+    rail: { heading: 'At a glance' },
     close: { heading: o.close.heading, lead: o.close.lead, primaryLabel: o.close.label, primaryLink: CONTACT }
   });
 }
@@ -266,23 +316,14 @@ export const ARTICLE_ENTRY = articleEntryLayout({
 });
 
 export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
-  recordEntryLayout({
+  practiceEntryLayout({
     id: 'law-firm-practice-entry',
-    prose: { as: 'sheet' },
-    opening: 'statement',
     name: 'Law firm: practice area',
-    description: 'A practice area in the theme\'s record grammar: the title and summary, who the firm acts for, typical matters and the first step at a glance with the contact action beside the text, a general note, the other practice areas and a closing band.',
-    kicker: 'Practice area',
-    panelHeading: 'At a glance',
-    facts: [
-      { field: 'forWhom', label: 'Who we act for' },
-      { field: 'typicalMatters', label: 'Typical matters' },
-      { field: 'firstStep', label: 'First step' }
-    ],
+    description: 'A practice area opened on an ordinary thing that ends up on a solicitor’s desk: its picture from edge to edge and what is the matter with it in large words; then the account of the work beside the first step and the contact action, a general note, the other practice areas by their pictures and a closing band.',
     contactLabel: 'Contact the firm about this area',
     note: GENERAL_NOTE,
     back: { label: 'All practice areas', collection: 'practice-areas' },
-    related: { eyebrow: 'Also', heading: 'Other practice areas' },
+    related: { heading: 'Something else?' },
     close: { heading: 'Tell us what has happened', lead: 'Describe the matter in general terms and say which area it concerns. The firm replies by email and says plainly whether it can act.', label: 'Contact the firm' }
   }),
   recordArchiveLayout({

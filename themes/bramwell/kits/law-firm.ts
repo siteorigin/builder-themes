@@ -297,6 +297,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           route: '/practice-areas/',
           description: 'The practice areas of {siteName}: property and tenancy, employment, wills and estates, and business agreements.',
           fields: {
+            sight: { type: 'string', label: 'What the picture shows', multiline: true, description: 'A sentence or two under the picture: an ordinary thing, and why it ends up on a solicitor’s desk.' },
             forWhom: { type: 'string', label: 'Who we act for' },
             typicalMatters: { type: 'string', label: 'Typical matters' },
             firstStep: { type: 'string', label: 'First step' }
@@ -313,7 +314,9 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: '2026-06-04',
             excerpt: 'Help with buying or selling a home, taking or granting a lease, and disagreements between landlords and tenants.',
+            featuredImage: sampleRef('side-gate'),
             values: {
+              sight: 'There is one gate into the gardens. Both houses have always had a key. One of them is now for sale.',
               forWhom: 'Home owners, landlords, tenants and small businesses that rent premises',
               typicalMatters: 'Purchases and sales, residential and commercial leases, deposits, repairs, rent and service charge disagreements',
               firstStep: 'A short call to confirm what you hold or want to sign, and any dates that cannot move'
@@ -336,7 +339,9 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: '2026-06-03',
             excerpt: 'Advice for employees and for owners of small businesses on contracts, changes to terms, and disagreements at work.',
+            featuredImage: sampleRef('factory-bus-stop'),
             values: {
+              sight: 'The new shift starts at six. The first bus gets in at ten past.',
               forWhom: 'Employees, and owners of small businesses who employ staff',
               typicalMatters: 'Employment contracts and handbooks, changes to terms, redundancy and settlement agreements, disciplinary and grievance processes',
               firstStep: 'A call to set out what has happened, what is in writing and what you would like to change'
@@ -359,7 +364,9 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: '2026-06-02',
             excerpt: 'Planning ahead with a will or a power of attorney, and practical help when you are dealing with the estate of someone who has died.',
+            featuredImage: sampleRef('landing-piano'),
             values: {
+              sight: 'The piano goes to Jo. Nobody has said who gets it down the stairs.',
               forWhom: 'Individuals and families planning ahead, and people dealing with the estate of someone who has died',
               typicalMatters: 'Wills, powers of attorney, trusts, applying for authority to deal with an estate, collecting and distributing what is left',
               firstStep: 'A conversation about who and what is involved, in your own words, without forms'
@@ -382,7 +389,9 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             draft: false,
             publishedAt: '2026-06-01',
             excerpt: 'Setting up a business, agreeing terms between owners, and the contracts a small business signs with its customers and suppliers.',
+            featuredImage: sampleRef('shared-van'),
             values: {
+              sight: 'The van belongs to both of you. One of you is leaving.',
               forWhom: 'Founders, partners and owners of small and medium-sized businesses',
               typicalMatters: 'Choosing a structure, founder and shareholder agreements, customer and supplier terms, buying into, selling or leaving a business',
               firstStep: 'A call on what the business does, who owns it and what is about to change'

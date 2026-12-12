@@ -33,7 +33,34 @@ function connected(b: ContentBuilder, componentId: string, props: Record<string,
   return id;
 }
 
+const responsibility = (label: string) => ({
+  type: 'enum',
+  label,
+  default: 'none',
+  options: [
+    { value: 'decides', label: 'Decides' },
+    { value: 'asked', label: 'Asked first' },
+    { value: 'none', label: 'Not involved' }
+  ]
+});
+
 const SERVICE_FIELDS = {
+  question: { type: 'string', label: 'Question on other service pages' },
+  example: { type: 'string', label: 'Example firm and situation' },
+  decisions: {
+    type: 'list',
+    label: 'Who can say yes?',
+    description: 'Choose one person to decide each question and anyone they need to ask first.',
+    itemLabel: 'Decision',
+    titleField: 'decision',
+    fields: {
+      decision: { type: 'string', label: 'Decision', required: true },
+      owner: responsibility('Owner'),
+      sales: responsibility('Sales'),
+      operations: responsibility('Operations')
+    }
+  },
+  observation: { type: 'string', label: 'What to notice in the example', multiline: true },
   facts: {
     type: 'list',
     label: 'At a glance',
@@ -259,7 +286,7 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
           fields: [
             { label: 'Name', name: 'name', type: 'text', required: true },
             { label: 'Work email', name: 'email', type: 'email', required: true },
-            { label: 'Organisation', name: 'organisation', type: 'text', required: false },
+            { label: 'Organization', name: 'organisation', type: 'text', required: false },
             { label: 'Phone', name: 'phone', type: 'tel', required: false },
             { label: 'What do you need help with?', name: 'need', type: 'textarea', required: true, hint: 'The problem as you see it, and what has been tried.' },
             {
@@ -338,33 +365,40 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             publishedAt: '2026-09-01',
             excerpt: 'A structured look at how decisions, work and responsibilities move through your business, ending in a clear list of what to change first.',
             values: {
+              question: 'Why does every job wait for me?',
+              example: 'A 12-person print shop today',
+              decisions: [
+                { decision: 'Offer 5% off', owner: 'decides', sales: 'asked', operations: 'none' },
+                { decision: 'Take a rush job', owner: 'decides', sales: 'asked', operations: 'asked' },
+                { decision: 'Approve 4 hours’ overtime', owner: 'decides', sales: 'none', operations: 'asked' },
+                { decision: 'Set the run order', owner: 'none', sales: 'asked', operations: 'decides' },
+                { decision: 'Lease a second press', owner: 'decides', sales: 'asked', operations: 'asked' }
+              ],
+              observation: 'A 5% discount needs the same signature as a new press.',
               facts: [
-                { label: 'Suited to', value: 'Owner-led firms whose structure has not kept up with their growth' },
-                { label: 'Format', value: 'Interviews, observation and working sessions, then a written report' },
-                { label: 'Starts with', value: 'A scoping conversation and a short written brief' },
-                { label: 'You keep', value: 'The findings, the working papers and the change plan' }
+                { label: 'For', value: 'Owners whose firms have outgrown the original set-up' },
+                { label: 'First', value: 'A conversation and a written brief' },
+                { label: 'Time', value: 'Three to six weeks with your team' },
+                { label: 'Work', value: 'Interviews, observation and working sessions' }
               ],
               deliverables: [
-                { title: 'Current-state map', detail: 'One page showing how work and decisions flow today, checked with the people who do the work.' },
-                { title: 'Findings report', detail: 'What is working, what is not, and the evidence behind each point.' },
-                { title: 'Prioritized change plan', detail: 'Changes ordered by effort and effect, with owners and a sensible sequence.' },
-                { title: 'Readout session', detail: 'A working session with your leadership team to agree what happens next.' }
+                { title: 'Map of the work', detail: 'One page showing who does what and who decides. Your team checks it.' },
+                { title: 'Findings', detail: 'What works, what gets stuck and the evidence for each finding.' },
+                { title: 'Change plan', detail: 'What to change first, who takes it on, the effort and the likely effect.' },
+                { title: 'Agreed actions', detail: 'The decisions your leadership team makes at the final working session.' }
               ]
             },
             body: [
-              '## When this fits',
-              'You run a business that has grown past the way it was set up. Decisions queue behind two or three people, the same problems come back under different names, and nobody can say with confidence who owns what. An operating model review is for owners and leadership teams who want an unhurried outside look before they hire, reorganize or buy another tool.',
-              '## How the work runs',
-              'We start with a scoping conversation and agree a short written brief: the questions to answer, the people to talk to, and what you will see at the end. Then we spend three to six weeks alongside your team. We interview people at every level, sit in on the meetings where decisions are made, and read the documents that actually get used rather than the ones that exist. Everything is checked back with the people who described it.',
-              '## What we look at',
-              '- How work and decisions move between roles, teams and tools',
-              '- Where responsibility is unclear, or held by one person out of habit',
-              '- Which meetings, reports and approvals earn their place, and which do not',
-              '- How the structure fits the business you are now, and the one you intend to run',
-              '## What stays out of scope',
-              'We do not audit finances, assess individuals or recommend software before we understand the process it would support. If the review shows that you need legal, tax or technical specialists, we say so and leave the appointment to you.',
-              '## What happens next',
-              'The review ends with a readout for your leadership team and a plan you can act on without us. Some clients ask us to stay on to help with the first changes. That is a separate, agreed piece of work, not an assumption built into the first.'
+              '## Who is waiting for whom?',
+              'The firm has grown. Two or three people still make most decisions. The same problems keep coming back under different names and nobody is quite sure whose job it is to fix them.',
+              'Before you hire, reorganize or buy another tool, we take an outside look at how the firm runs.',
+              '## Which decisions need you?',
+              'We agree a short brief covering the questions, the people to talk to and what you’ll see at the end. Over three to six weeks we speak to people at every level, sit in on decisions and read the papers people actually use. We check our account with them.',
+              'We follow the work between teams and tools. Where do people ask permission out of habit? Which meetings, reports and approvals earn their place? Would the same set-up work for the firm you want to run?',
+              '## Where do we stop?',
+              'We don’t audit the accounts or assess individuals. We only discuss software once we understand the work. If you need legal, tax or technical advice, we’ll say so. You choose the specialist.',
+              '## Who makes the changes?',
+              'Your leadership team agrees the first moves with us. You keep the working papers and a plan you can carry out yourselves. If you want help putting it into practice, we agree that separately.'
             ].join('\n\n')
           },
           {
@@ -374,27 +408,36 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             publishedAt: '2026-09-02',
             excerpt: 'A one-to-three-year plan built from your own numbers, customers and capacity, with the choices and trade-offs written down.',
             values: {
+              question: 'What can I hand over before we grow?',
+              example: 'A print shop planning a second press',
+              decisions: [
+                { decision: 'Offer 5% off', owner: 'none', sales: 'decides', operations: 'none' },
+                { decision: 'Take a rush job', owner: 'none', sales: 'decides', operations: 'asked' },
+                { decision: 'Approve 4 hours’ overtime', owner: 'none', sales: 'asked', operations: 'decides' },
+                { decision: 'Set the run order', owner: 'none', sales: 'asked', operations: 'decides' },
+                { decision: 'Lease a second press', owner: 'decides', sales: 'asked', operations: 'asked' }
+              ],
+              observation: 'Let Sales agree discounts and rush jobs. Let Operations approve overtime. Keep the decision on the lease.',
               facts: [
-                { label: 'Suited to', value: 'Leadership teams choosing between several directions' },
-                { label: 'Format', value: 'Working sessions over a few weeks, then a written plan' },
-                { label: 'Starts with', value: 'A review of what you already know about customers and capacity' },
-                { label: 'You keep', value: 'The plan, the options considered and the reasons for each choice' }
+                { label: 'For', value: 'Teams with more options than capacity' },
+                { label: 'First', value: 'A look at your customers and spare capacity' },
+                { label: 'Time', value: 'Working sessions over a few weeks' },
+                { label: 'Horizon', value: 'One to three years' }
               ],
               deliverables: [
-                { title: 'Options paper', detail: 'The realistic directions open to you, and what each would ask of people, cash and attention.' },
-                { title: 'Growth plan', detail: 'A few priorities, what stops to make room for them, and the first ninety days of work.' },
-                { title: 'Review points', detail: 'When to revisit the plan, and which signals should prompt it.' }
+                { title: 'Options paper', detail: 'What each route needs in people, cash and time. Why you picked one over another.' },
+                { title: 'Growth plan', detail: 'Your priorities, what stops to make room and the first 90 days of work.' },
+                { title: 'Review dates', detail: 'When to check the plan and what would make you look again sooner.' }
               ]
             },
             body: [
-              '## When this fits',
-              'You know the business could grow, and you have more ideas than capacity. Perhaps two service lines compete for the same people, or an opportunity has arrived and you are unsure whether to say yes. Growth planning gives the leadership team one shared picture to decide from.',
-              '## How the work runs',
-              'We work from what you already have: sales records, capacity, customer conversations and the plans people carry in their heads. Over a series of working sessions we set out the options, say what each would ask of the business, and test them against the people and cash you actually have.',
-              '## What you end up with',
-              'A written plan that names a small number of priorities, what you will stop or delay to make room for them, and the first ninety days of work. It is meant to be read by your whole management team and revised, not framed.',
-              '## What it is not',
-              'We do not produce market forecasts or financial projections for lenders or investors. Where the plan depends on numbers we have not seen checked, it says so.'
+              '## Which work takes priority?',
+              'Two services could grow. Both need the same people. Or a customer offers you a contract and you’re unsure whether to say yes. We give your leadership team a common set of facts to decide from.',
+              '## What can you afford to take on?',
+              'We start with sales records, capacity, customer conversations and the plans still in people’s heads. In working sessions we set out the options and test each against the people and cash you have.',
+              '## What will you stop?',
+              'We write down a few priorities, what to drop or delay and the first 90 days of work. The whole management team should be able to read the plan and change it.',
+              'We flag any figures we can’t verify. We don’t forecast the market or prepare financial projections for lenders or investors.'
             ].join('\n\n')
           },
           {
@@ -404,25 +447,35 @@ export const CONSULTANT_KIT: SiteKit = siteKit(
             publishedAt: '2026-09-03',
             excerpt: 'Redesigning one process that matters, such as quoting, onboarding or handover, with the people who run it, and helping the team adopt the change.',
             values: {
+              question: 'Where does a quote get stuck?',
+              example: 'A print shop quoting for 500 menus by noon',
+              decisions: [
+                { decision: 'Move another print run', owner: 'none', sales: 'asked', operations: 'decides' },
+                { decision: 'Use a different paper', owner: 'none', sales: 'decides', operations: 'asked' },
+                { decision: 'Book a same-day courier', owner: 'none', sales: 'none', operations: 'decides' },
+                { decision: 'Waive the rush fee', owner: 'decides', sales: 'asked', operations: 'none' },
+                { decision: 'Promise noon delivery', owner: 'none', sales: 'decides', operations: 'asked' }
+              ],
+              observation: 'Sales can promise noon once Operations checks the press and the courier. Only the owner can waive the fee.',
               facts: [
-                { label: 'Suited to', value: 'A single process that crosses two or more teams' },
-                { label: 'Format', value: 'Mapping sessions, a redesign and a trial on live work' },
-                { label: 'Starts with', value: 'Walking through the process with the people who run it' },
-                { label: 'You keep', value: 'The new process, its documentation and the briefing material' }
+                { label: 'For', value: 'Two or more teams sharing one process' },
+                { label: 'First', value: 'One recent job, step by step, with the people who did it' },
+                { label: 'Trial', value: 'The revised process on live work' },
+                { label: 'Support', value: 'Briefings and follow-up in the first few weeks' }
               ],
               deliverables: [
-                { title: 'Process map', detail: 'The process as it runs today and as it will run, drawn with the people who do it.' },
-                { title: 'Working instructions', detail: 'Instructions that a new colleague could follow.' },
-                { title: 'Team briefing', detail: 'A session and a one-page summary for everyone the change touches.' }
+                { title: 'Process map', detail: 'The old and new ways of working, drawn with your team.' },
+                { title: 'Instructions', detail: 'Enough detail for a new starter to run the job.' },
+                { title: 'Team briefing', detail: 'A short session and a page to keep for everyone affected.' }
               ]
             },
             body: [
-              '## When this fits',
-              'One process keeps causing trouble: quotes that take too long, handovers that drop information, onboarding that depends on whoever is free. It costs time and goodwill every week, and the fix keeps getting postponed.',
-              '## How the work runs',
-              'We map the process as it runs today, with the people who do it. Then we redesign it together, test the new version on live work, and adjust before it becomes the standard. Tools come last: we help you choose or configure them to fit the process, not the other way round.',
-              '## Support for the change',
-              'A better process fails if only its designer understands it. We write the working instructions, run short sessions with the team and stay in touch through the first weeks of use.'
+              '## Where does work stall?',
+              'Quotes take too long. Details go missing at handover. Whoever is free shows the new starter the ropes. One process costs you time and goodwill every week, and nobody gets round to fixing it.',
+              '## What happens on a real job?',
+              'We map the work with the people who do it. Together we change the steps, try them on live work and make adjustments before the team adopts them. Only then do we help you choose or set up the tools to fit.',
+              '## Can the next person do it?',
+              'A process that only its designer understands won’t last. We write the instructions, run short sessions with the team and stay in touch through the first few weeks.'
             ].join('\n\n')
           }
         ]
