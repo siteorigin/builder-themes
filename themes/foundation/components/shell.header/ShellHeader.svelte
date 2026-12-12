@@ -106,14 +106,17 @@
 	 * long name starts compact, so it never shows wrapped. The script measures the row once it starts and again
 	 * whenever its width or contents change (see measureFit).
 	 */
-	const crowded = $derived.by(() => {
+	const estimate = $derived.by(() => {
 		const words = (value) => (typeof value === 'string' ? value.trim().length : 0);
 		let width = (nameShown ? words(name) * 12.5 : 0) + (logo?.src ? LOGO_BOXES[logoBox][1] + 10 : 0);
 		if (groups.length) width += 24 + groups.reduce((sum, { item, children }) => sum + words(item?.label) * 8.5 + (children.length ? 30 : 0), 0) + (groups.length - 1) * 24;
 		if (ctaLabel && ctaLink?.href) width += 24 + 32 + words(ctaLabel) * 8.8 + 37;
 		if (searchRoute) width += 32 + 44;
-		return width > 1200;
+		return width;
 	});
+	const crowded = $derived(estimate > 1200);
+	// Wider than a small tablet's row, which is known only there: styles show the menu button first (see the styles).
+	const tight = $derived(estimate > 700);
 	// What the row measured as, once the script has measured it: null until then.
 	let fits = $state(null);
 	const compact = $derived(fits === null ? crowded : !fits);
@@ -541,7 +544,7 @@
 
 <svelte:window onkeydown={onKeydown} onpointerdown={onPointerdown} onfocusin={onFocusin} onfocusout={onFocusout} />
 
-<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', compact && 'so-header--compact', fits === null && !compact && 'so-header--unmeasured', !live && 'so-header--plain', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
+<header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', compact && 'so-header--compact', fits === null && !compact && 'so-header--unmeasured', fits === null && !compact && tight && 'so-header--tight', !live && 'so-header--plain', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<div class="so-header__notice">
 			<div class="so-header__notice-inner">
@@ -1208,6 +1211,27 @@
 		:where(.so-header--unmeasured:not(.so-header--measure)) .so-header__list {
 			flex-wrap: nowrap;
 			white-space: nowrap;
+		}
+	}
+
+	/* On a small tablet a row known to be too long starts as the menu button it is about to become. Opened before the
+	   script has measured it, the links show in the row below, so they are in reach whatever the script does. */
+	@media (min-width: 768px) and (max-width: 899.98px) and (scripting: enabled) {
+		:where(.so-header--tight:not(.so-header--measure)) .so-header__menu {
+			display: block;
+		}
+		:where(.so-header--tight:not(.so-header--measure)) .so-header__nav {
+			display: none;
+		}
+		:where(.so-header--tight:not(.so-header--measure) .so-header__menu[open]) ~ .so-header__nav {
+			display: flex;
+			flex-basis: 100%;
+		}
+		:where(.so-header--tight:not(.so-header--measure)) .so-header__inner {
+			flex-wrap: wrap;
+		}
+		:where(.so-header--tight:not(.so-header--measure) .so-header__menu[open] ~ .so-header__nav) .so-header__list {
+			flex-wrap: wrap;
 		}
 	}
 

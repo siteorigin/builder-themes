@@ -27,8 +27,14 @@ export const JOURNAL_KIT: SiteKit = siteKit(
         b.place(
           'blog.posts',
           { collection: JOURNAL, heading: 'Notes on making a home work', headingLevel: 'h1', eyebrow: '', lead: 'What each project teaches us, written down.', count: 4 },
-          { variant: { layout: 'featured' } }
+          { variant: { layout: 'featured' }, overrides: { root: { base: { paddingBlockEnd: tok('space.lg') } } } }
         ),
+        // The way on from the four newest, for a reader who wants the rest.
+        b.el('more-notes', 'div', { name: 'More notes', styles: { base: { paddingInline: tok('container.gutter') } } }, [
+          b.el('more-notes-row', 'div', { name: 'Row', styles: { base: { layout: 'row', justify: 'end', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', paddingBlockStart: tok('space.xs'), borderBlockStart: '1px solid color-mix(in srgb, currentColor 22%, transparent)' }, phone: { justify: 'start' } } }, [
+            b.link('all-notes', collectionLink('journal'), 'All notes', 'text', { icon: 'arrow-right', iconPosition: 'end', styles: { base: { minHeight: '44px' } } })
+          ])
+        ]),
         // A block, so it goes in a section of its own, which gives it the page's gutters and room like its neighbours.
         // Not connected to any form service until the author connects it.
         b.place('layout.section', {}, { slots: { content: [b.place('block.signup', { headingLevel: 'h2', heading: 'A new note, now and then', lead: 'We write when a project teaches us something. No spam, and you can leave at any time.', endpoint: '', accessKey: '' })] } }),
@@ -61,7 +67,7 @@ export const JOURNAL_KIT: SiteKit = siteKit(
               { label: 'Sofia Alvarez', value: 'Color, paint and cloth, each tested on a real wall first.' },
               { label: 'Marcus Lee', value: 'Checks every measurement, price and date before a note goes out.' }
             ]
-          }, { variant: { layout: 'stacked' }, overrides: OPEN_FACTS })
+          }, { variant: { layout: 'stacked' }, overrides: { ...OPEN_FACTS, label: { base: { textStyle: tok('text.h3'), color: tok('color.text') } }, value: { base: { textStyle: tok('text.body'), color: tok('color.muted') } } } })
         ]),
         b.place('hero.screenshot', {
           eyebrow: '',
@@ -78,7 +84,10 @@ export const JOURNAL_KIT: SiteKit = siteKit(
         cardAndIndex(b, [
           letterForm(b, { heading: 'Write to the editors', lead: 'Spotted a mistake, or have a room you would like us to write about? We read every letter, and corrections are made in the note itself, with the date beside them.' })
         ], [
-          b.image('letters', sampleImage('letters'), { styles: { base: { width: 'fill', aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.picture') } } }),
+          // One picture with nothing round it, which is simply not there on a site without it.
+          b.place('media.gallery', { eyebrow: '', heading: '', lead: '', images: [{ image: sampleImage('letters'), caption: '', action: 'none' }] }, {
+            overrides: { root: { base: { paddingBlock: '0px', paddingInline: '0px', background: 'transparent' } }, grid: { base: { gridTemplate: 'minmax(0, 1fr)' } }, image: { base: { aspectRatio: '3/2' } } }
+          }),
           b.place('block.facts', {
             heading: 'Or by email',
             items: [

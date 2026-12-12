@@ -9,6 +9,9 @@ import type { ContentBuilder } from '@catalogue/content-dsl';
 /** A ruled list of facts standing on the section's own ground, with no card round it. */
 export const OPEN_FACTS = { root: { base: { background: 'transparent', border: '0px solid transparent', radius: '0px', paddingBlock: '0px', paddingInline: '0px' } } };
 
+/** A form standing on the ground it is placed on, with no card of its own round it. */
+export const OPEN_FORM = { root: { base: { background: 'transparent', border: '0px solid transparent', radius: '0px' } }, inner: { base: { paddingBlock: '0px', paddingInline: '0px' } } };
+
 /** The theme's wide surround on the first column, seven of twelve wide, and the index beside it. */
 export function cardAndIndex(b: ContentBuilder, card: string[], index: string[], opts: { tone?: string } = {}): string {
   return b.place('layout.split', {}, {
@@ -27,8 +30,8 @@ export function cardAndIndex(b: ContentBuilder, card: string[], index: string[],
   });
 }
 
-/** A heading over an index, at the size of a section's. */
-export const indexHeading = (b: ContentBuilder, id: string, words: string, tag: 'h1' | 'h2' = 'h2') => b.text(id, tag, words, { styles: { base: { textStyle: tok(tag === 'h1' ? 'text.h2' : 'text.h3') } } });
+/** A heading over an index: a quiet label, so the entries under it lead. */
+export const indexHeading = (b: ContentBuilder, id: string, words: string, tag: 'h1' | 'h2' = 'h2') => b.text(id, tag, words, { styles: { base: { textStyle: tok(tag === 'h1' ? 'text.h2' : 'text.eyebrow'), ...(tag === 'h2' ? { color: tok('color.brand') } : {}) } } });
 
 /** A letter to write: name, email and the letter itself, straight on the card it stands in. Not connected to any form service until the author connects it. */
 export const letterForm = (b: ContentBuilder, words: { heading: string; lead: string }) =>
@@ -44,4 +47,4 @@ export const letterForm = (b: ContentBuilder, words: { heading: string; lead: st
     submitLabel: 'Send the letter',
     endpoint: '',
     accessKey: ''
-  }, { overrides: { root: { base: { background: 'transparent', border: '0px solid transparent', radius: '0px' } }, inner: { base: { paddingBlock: '0px', paddingInline: '0px' } } } });
+  }, { overrides: OPEN_FORM });

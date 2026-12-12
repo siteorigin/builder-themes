@@ -7,7 +7,7 @@
 
 	let {
 		eyebrow = 'The studio in numbers',
-		heading = 'A small studio with a long record',
+		heading = 'What to expect, in numbers',
 		headingLevel = 'h2',
 		lead = '',
 		items,

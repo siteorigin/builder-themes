@@ -66,7 +66,10 @@
 						<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
 					{/if}
 				</div>
-				<SoImage image={featured?.image} eager={so_eager} sizes="(min-width: 1280px) 793px, (min-width: 1024px) 62vw, 100vw" class={['bento__featured-image', so_o?.featuredImage]} />
+				<!-- On the site, a picture not chosen yet is left out; the editor keeps its empty frame to fill. -->
+				{#if featured?.image?.src || so_text}
+					<SoImage image={featured?.image} eager={so_eager} sizes="(min-width: 1280px) 793px, (min-width: 1024px) 62vw, 100vw" class={['bento__featured-image', so_o?.featuredImage]} />
+				{/if}
 			</li>
 			{#each items as item (item.id)}
 				<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>

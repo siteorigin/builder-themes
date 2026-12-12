@@ -39,6 +39,8 @@
 	const secondaryAppearance = $derived(has(primaryLabel) && has(primaryLink) ? 'secondary' : 'primary');
 	/** A sentence for a heading steps down a size, so it holds to three or four lines beside the picture. */
 	const longHeading = $derived(String(heading ?? '').length > 34);
+	// On the site, a picture not chosen yet is left out and the words take its place; the editor keeps its empty frame to fill.
+	const pictured = $derived(Boolean(image?.src || so_text));
 	const hasContent = $derived(has(eyebrow) || has(heading) || has(lead) || hasActions);
 </script>
 
@@ -48,6 +50,7 @@
 		'so-section',
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
+		!pictured && 'hero--grounded',
 		so_o?.root,
 		className
 	]}
@@ -78,13 +81,15 @@
 				{/if}
 			</div>
 		{/if}
-		<figure class={['hero__figure', so_o?.figure]}>
-			<!-- How wide the picture shows, for the browser to pick its size: seven of the grid's twelve columns from desktop
-			     up (the default split), capped by the 1200px container, and the whole width below. Written out as it
-			     is, so the page's head can ask for the same picture first (the Builder preloads it only from plain sizes);
-			     another split and a picture with no copy beside it show within a column or two of it. -->
-			<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 640px, (min-width: 1024px) 58vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
-		</figure>
+		{#if pictured}
+			<figure class={['hero__figure', so_o?.figure]}>
+				<!-- How wide the picture shows, for the browser to pick its size: seven of the grid's twelve columns from desktop
+				     up (the default split), capped by the 1200px container, and the whole width below. Written out as it
+				     is, so the page's head can ask for the same picture first (the Builder preloads it only from plain sizes);
+				     another split and a picture with no copy beside it show within a column or two of it. -->
+				<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 640px, (min-width: 1024px) 58vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
+			</figure>
+		{/if}
 	</div>
 </section>
 
@@ -347,6 +352,51 @@
 			display: flex;
 			flex-direction: column;
 			align-items: stretch;
+		}
+	}
+
+	/* With no picture the surround's ground is the whole opening's, and from desktop the words spread across it: the
+	   title to the start, what follows it to the end, both resting on one line. */
+	.hero:where(.hero--grounded) {
+		padding-block: var(--so-space-section);
+	}
+	.hero:where(.hero--grounded.hero--tone-default) {
+		background: var(--so-color-mat, var(--so-color-surface-alt));
+	}
+	:where(.hero--grounded.hero--tone-default) .hero__lead {
+		color: color-mix(in srgb, var(--so-color-text) 82%, var(--so-color-mat, var(--so-color-surface-alt)));
+	}
+	:where(.hero--grounded.hero--tone-default .hero__actions) :global(.hero__secondary) {
+		border-color: color-mix(in srgb, currentColor 62%, transparent);
+	}
+	@media (min-width: 1024px) {
+		.hero__inner:where(.hero--grounded *) {
+			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
+		}
+		:where(.hero--grounded) .hero__content {
+			grid-column: 1 / -1;
+			padding-inline: 0;
+		}
+		.hero__content:where(.hero--grounded *):where(:has(> .hero__heading):has(> .hero__lead, > .hero__actions)) {
+			display: grid;
+			grid-template-columns: subgrid;
+			grid-template-rows: auto 1fr auto;
+		}
+		:where(.hero--grounded) .hero__eyebrow {
+			grid-area: 1 / 1 / 2 / -1;
+		}
+		:where(.hero--grounded) .hero__heading {
+			grid-area: 2 / 1 / 4 / var(--hero-line);
+			padding-inline-end: var(--so-space-lg);
+			align-self: end;
+		}
+		:where(.hero--grounded) .hero__lead {
+			grid-area: 2 / var(--hero-line) / 3 / -1;
+			align-self: end;
+		}
+		:where(.hero--grounded) .hero__actions {
+			grid-area: 3 / var(--hero-line) / 4 / -1;
+			margin-block-start: var(--so-space-sm);
 		}
 	}
 </style>

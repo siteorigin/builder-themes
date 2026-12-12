@@ -205,6 +205,10 @@
 		.contact__list {
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
+		/* An odd one out takes the whole last row, so its rule runs the full width. */
+		.contact__method:where(:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+		}
 	}
 	/* From desktop the introduction and the methods share the row, equally to start. */
 	@media (min-width: 1024px) {

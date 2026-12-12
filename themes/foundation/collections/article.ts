@@ -26,7 +26,7 @@ export const ARTICLE_LAYOUT = collectionLayout(
     const band = b.el(
       'header',
       'header',
-      { name: 'Opening', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), color: tok('color.text') } } },
+      { name: 'Opening', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), color: tok('color.text') }, phone: { paddingBlock: tok('space.xl') } } },
       [
         b.el(
           'header-row',
@@ -41,7 +41,8 @@ export const ARTICLE_LAYOUT = collectionLayout(
           },
           [
             b.el('header-column', 'div', { name: 'Words', styles: { base: { layout: 'stack', gap: tok('space.md'), minWidth: '0px' } } }, [
-              b.text('category', 'p', { $entry: 'categories' }, { name: 'Category', when: { $entry: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+              // The category leads to its archive, a fingertip tall.
+              b.rich('category', { $entry: 'categories.links' }, { name: 'Category', when: { $entry: 'categories.links' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand'), customCss: 'line-height: 44px; margin-block-end: -1rem' } }),
               b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } }),
               b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Excerpt', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.muted') } }),
               b.el('meta', 'p', { name: 'Date, author and reading time', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), textStyle: tok('text.small'), color: tok('color.muted') } } }, [
@@ -57,7 +58,7 @@ export const ARTICLE_LAYOUT = collectionLayout(
         )
       ]
     );
-    const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.sm'), paddingInline: tok('container.gutter'), background: tok('color.surface-alt') } } }, [
+    const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlockStart: tok('space.3xl'), paddingBlockEnd: tok('space.sm'), paddingInline: tok('container.gutter'), background: tok('color.surface-alt') }, phone: { paddingBlockStart: tok('space.2xl') } } }, [
       b.el('column', 'div', { name: 'Reading column', styles: { base: column({ gap: tok('space.xl') }) } }, [
         b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } }),
         // The post's tags, each linking to its archive while there is one; nothing for a post without tags.

@@ -27,6 +27,9 @@
 	} = $props();
 
 	const uid = $props.id();
+	// On the site, a picture not chosen yet is left out and the words take its place; the editor keeps its empty frame to fill.
+	const pictured = (step) => Boolean(step.image?.src || so_text);
+	const staged = $derived((steps ?? []).some(pictured));
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 
 	/** The step the visitor chose; until then (or once it is removed) the first is open. */
@@ -89,7 +92,7 @@
 							onclick={(event) => choose(step.id, event.currentTarget)}
 							aria-expanded={open === step.id}
 							aria-disabled={open === step.id ? 'true' : undefined}
-							aria-controls={`${detailsId(step)} ${pictureId(step)}`}
+							aria-controls={pictured(step) ? `${detailsId(step)} ${pictureId(step)}` : detailsId(step)}
 							><span data-so-text={so_text?.('steps.title', step.id)} class="tour__label">{#if has(step.title)}{step.title}{:else}Step {i + 1}{/if}</span><span
 								class="tour__mark"
 								aria-hidden="true"><SoIcon name="chevron-down" class="tour__chevron" /></span
@@ -98,20 +101,26 @@
 						<div class={['tour__details', open !== step.id && 'so-state-off']} id={detailsId(step)}>
 							<p data-so-text={so_text?.('steps.description', step.id)} class={['tour__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
 							<!-- On a phone and in print the step's picture follows its own words; from tablet up it is the stage's. -->
-							<figure class="tour__inline">
-								<SoImage image={step.image} sizes="100vw" class={['tour__picture', so_o?.picture]} />
-							</figure>
+							{#if pictured(step)}
+								<figure class="tour__inline">
+									<SoImage image={step.image} sizes="100vw" class={['tour__picture', so_o?.picture]} />
+								</figure>
+							{/if}
 						</div>
 					</li>
 				{/each}
 			</ol>
-			<div class={['tour__stage', so_o?.stage]}>
-				{#each steps as step (step.id)}
-					<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)}>
-						<SoImage image={step.image} sizes={SIZES} class={['tour__picture', so_o?.picture]} />
-					</figure>
-				{/each}
-			</div>
+			{#if staged}
+				<div class={['tour__stage', so_o?.stage]}>
+					{#each steps as step (step.id)}
+						{#if pictured(step)}
+							<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)}>
+								<SoImage image={step.image} sizes={SIZES} class={['tour__picture', so_o?.picture]} />
+							</figure>
+						{/if}
+					{/each}
+				</div>
+			{/if}
 		</div>
 	</div>
 </section>

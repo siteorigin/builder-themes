@@ -134,7 +134,7 @@
 		"frameTitle": {
 			"type": "string",
 			"label": "Window title",
-			"default": "Sample design pack",
+			"default": "Sample project",
 			"description": "Shown in the window frame’s title bar, such as the page or project name. Leave it empty for a bar with only its dots.",
 			"group": "Picture",
 			"sampleDefault": true
@@ -142,7 +142,7 @@
 		"caption": {
 			"type": "string",
 			"label": "Caption",
-			"default": "Pages from a sample pack. The project shown is illustrative.",
+			"default": "A sample picture. Show your own work here, and say what it is.",
 			"description": "A short line under the picture, such as saying the names and figures in it are samples.",
 			"group": "Picture",
 			"sampleDefault": true

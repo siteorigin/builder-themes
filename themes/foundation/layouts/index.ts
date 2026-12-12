@@ -175,17 +175,21 @@ export const FOUNDATION_LAYOUTS: PageLayout[] = [
     b.place('cta.banner', ctaLinks)
   ]),
   pageLayout({ id: 'legal', name: 'Policy', description: 'A plain page for a privacy policy, terms or another policy: the title and the text in one reading column.', category: 'legal', tags: ['privacy', 'terms', 'policy', 'legal', 'cookies'] }, (b) => [
-    intro(b),
+    intro(b, { lead: 'What we keep when you write to us, why we keep it and how to have it removed.' }),
+    // Topics are Heading 3 marks: a text section reads those, and a "## " line only an article does.
     b.place('content.text', {
       eyebrow: '',
-      heading: '',
+      heading: 'Your information, and what we do with it',
       body: [
-        '## Who we are',
-        'Say who runs this website and how to reach you about this policy.',
-        '## What we collect',
-        'List what the site collects (messages sent through its forms, for example) and why.',
-        '## How long we keep it',
-        'Say how long you keep each kind of information, and how someone can ask you to remove theirs.'
+        '### Who we are',
+        '{siteName} runs this website and looks after the information sent through it. For anything about this policy, write to hello@example.com or call +1 555 0134.',
+        '### What we collect',
+        'When you send us a message we keep your name, your email address and whatever you tell us about your project. We use them to answer you and to plan the work, and for nothing else. We never sell them or pass them to advertisers.',
+        'If a project goes ahead, we share your address and the drawings with the builders and suppliers working on it, and with nobody else.',
+        '### How long we keep it',
+        'Messages that do not lead to a project are deleted after twelve months. Drawings, contracts and invoices stay on file for seven years, in case you need them again.',
+        '### What you can ask for',
+        'You can ask to see what we hold about you, to correct it or to have it removed. Write to us and we will reply within two working days.'
       ].join('\n\n')
     }, { variant: { layout: 'stacked' } })
   ]),

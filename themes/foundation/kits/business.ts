@@ -29,7 +29,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           secondaryLabel: 'See our work',
           secondaryLink: { ...pageLink('home'), anchor: 'work' },
           image: sampleImage('green-kitchen')
-        }),
+        }, { overrides: { media: { base: { objectPosition: '82% 50%' }, tablet: { objectPosition: '50% 50%' }, phone: { objectPosition: '50% 50%' } } } }),
         b.place('features.grid', {
           eyebrow: 'Services',
           heading: 'One room, or the whole house',
@@ -81,17 +81,10 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           lead: 'Today we are three, in a bright workroom on Harbor Lane, still drawing every plan ourselves.',
           image: sampleImage('workroom')
         }, { variant: { layout: 'media-start' }, overrides: { figure: { base: { aspectRatio: '5/4' } } } }),
-        b.place('content.text', {
-          eyebrow: '',
-          heading: 'Three, on purpose',
-          body: [
-            'We started as a two-person practice working on family homes, to make good design straightforward and personal. We have never wanted to be a bigger one.',
-            '**One designer leads each project** from the first visit to the final handover, so you always know who to call.'
-          ]
-        }),
         b.place(
           'team.grid',
           {
+            lead: 'One designer leads each project, from the first visit to the final handover.',
             people: [
               { portrait: sampleImage('person-1'), name: 'Hannah Wells', role: 'Founder & lead designer', bio: 'Designs homes and small workplaces, and leads each first visit.' },
               { portrait: sampleImage('person-2'), name: 'Marcus Lee', role: 'Project manager', bio: 'Keeps every schedule, budget and contractor on track.' },
@@ -100,7 +93,7 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           },
           { variant: { tone: 'muted' } }
         ),
-        b.place('cta.banner', { heading: 'Have a project in mind?', primaryLabel: 'Contact the studio', primaryLink: pageLink('contact'), secondaryLabel: '' })
+        b.place('cta.banner', { eyebrow: '', heading: 'Start with a free call', lead: 'If it suits us both, a two-hour home visit with written recommendations is a fixed $350.', primaryLabel: 'Arrange a call', primaryLink: pageLink('contact'), secondaryLabel: '' })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
         // Where to come, with the place itself in the frame, then every other way to reach it.

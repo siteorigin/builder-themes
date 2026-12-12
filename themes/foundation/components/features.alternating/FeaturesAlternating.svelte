@@ -24,6 +24,8 @@
 		class: className = ''
 	} = $props();
 
+	// On the site, a picture not chosen yet is left out and the words take its place; the editor keeps its empty frame to fill.
+	const pictured = (item) => Boolean(item.image?.src || so_text);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** Each row's title sits one level below the section's heading (Heading 6 at most), so the page's outline skips none. */
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
@@ -56,25 +58,27 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['alternating__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<ul class={['alternating__rows', so_o?.rows]}>
+		<ul class={['alternating__rows', !items.some(pictured) && 'alternating__rows--words', so_o?.rows]}>
 			{#each items as item (item.id)}
-				<li class={['alternating__row', item.side === 'start' && 'alternating__row--frame-start', so_o?.row, so_oi?.[item.id]?.row]}>
+				<li class={['alternating__row', !pictured(item) && 'alternating__row--words', pictured(item) && item.side === 'start' && 'alternating__row--frame-start', so_o?.row, so_oi?.[item.id]?.row]}>
 					<div class={['alternating__copy', so_o?.rowCopy, so_oi?.[item.id]?.rowCopy]}>
 						{#if has(item.eyebrow)}<p data-so-text={so_text?.('items.eyebrow', item.id)} class="alternating__row-eyebrow">{item.eyebrow}</p>{/if}
-						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
-						{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
-						{#if has(item.linkLabel)}
-							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
+							<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['alternating__title', so_o?.rowTitle, so_oi?.[item.id]?.rowTitle]}>{item.title}</svelte:element>
+							{#if has(item.text)}<p data-so-text={so_text?.('items.text', item.id)} class={['alternating__text', so_o?.rowText, so_oi?.[item.id]?.rowText]}>{@render prose(item.text)}</p>{/if}
+							{#if has(item.linkLabel)}
+								<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="alternating__link">{item.linkLabel}</SoLink>
 						{/if}
 					</div>
-					<figure class="alternating__frame">
-						<SoImage
-							image={item.image}
-							sizes="(min-width: 1024px) 700px, (min-width: 768px) 100vw, 100vw"
-							fallbackAlt=""
-							class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]}
-						/>
-					</figure>
+					{#if pictured(item)}
+						<figure class="alternating__frame">
+							<SoImage
+								image={item.image}
+								sizes="(min-width: 1024px) 700px, (min-width: 768px) 100vw, 100vw"
+								fallbackAlt=""
+								class={['alternating__picture', so_o?.rowImage, so_oi?.[item.id]?.rowImage]}
+							/>
+						</figure>
+					{/if}
 				</li>
 			{/each}
 		</ul>
@@ -287,6 +291,37 @@
 		/* The words stand a step further off the picture than a grid gutter. */
 		.alternating__copy:where(.alternating__row--frame-start > *) {
 			padding-inline-start: var(--so-space-xl);
+		}
+	}
+
+	/* A row with no picture is a ruled entry: from desktop its title to the start, its words beside it. */
+	.alternating__row:where(.alternating__row--words) {
+		padding-block-start: var(--so-space-lg);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+	}
+	.alternating__rows:where(.alternating__rows--words) {
+		gap: var(--so-space-2xl);
+	}
+	@media (min-width: 1024px) {
+		.alternating__copy:where(.alternating__row--words > *) {
+			display: grid;
+			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
+			grid-template-rows: auto auto 1fr;
+		}
+		:where(.alternating__row--words) .alternating__row-eyebrow {
+			grid-area: 1 / 1 / 2 / -1;
+		}
+		:where(.alternating__row--words) .alternating__title {
+			grid-area: 2 / 1 / 4 / var(--alternating-line);
+			padding-inline-end: var(--so-space-lg);
+		}
+		:where(.alternating__row--words) .alternating__text {
+			grid-area: 2 / var(--alternating-line) / 3 / -1;
+			margin-block-start: 0;
+		}
+		:where(.alternating__row--words .alternating__copy) :global(.alternating__link) {
+			grid-area: 3 / var(--alternating-line) / 4 / -1;
 		}
 	}
 </style>

@@ -47,7 +47,7 @@ const SURFACES = `:where(
  * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, so it is
  * never taken for a neighbour on the same ground. Nor is a Hero with image, whose surround ends on a line of its own.
  */
-const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta, :has(> .hero__inner > .hero__figure))`;
+const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta, :has(> .hero__inner > .hero__figure), .hero--grounded)`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's
@@ -107,6 +107,8 @@ body {
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
+/* A passage never ends on a word alone, where the browser can help it. */
+:where(p, li, dd, figcaption, blockquote) { text-wrap: pretty; }
 h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
 /* A word too long for its line (a German compound in a display heading) hyphenates where the page's language allows,
    in browsers with a dictionary for it. Only words of 12 letters or more, at least 5 from either end, so a shorter
@@ -168,11 +170,18 @@ ${SURFACES}
 .so-skip-link { position: absolute; inset-inline-start: 12px; top: 12px; transform: translateY(calc(-100% - 24px)); z-index: 100; padding: 10px 16px; border-radius: var(--so-radius-sm); background: var(--so-color-text); color: var(--so-color-background); text-decoration: none; }
 .so-skip-link:focus { transform: none; }
 
+/* An article's category and tags are links a word long: their room above and below takes a finger, and moves nothing. */
+:where(article .so-rich:not(.so-article-body)) a { padding-block: 0.9rem; }
+
 .so-rich > * + * { margin-top: 1em; }
 /* Inline links take the surrounding text colour, so they stay readable on every section tone. */
 .so-rich a { color: inherit; text-decoration: underline; text-decoration-thickness: max(1px, 0.0625em); text-underline-offset: 0.2em; text-decoration-color: color-mix(in srgb, currentColor 45%, transparent); transition: text-decoration-color 150ms cubic-bezier(0.2, 0, 0, 1); }
 .so-rich a:hover { text-decoration-color: currentColor; text-decoration-thickness: max(2px, 0.125em); }
 .so-rich h2 { font-size: calc(var(--so-text-h3-size) * 1.2); line-height: 1.2; }
+/* A heading inside an article marks a passage, so it stays well under the title. The site's own rule for an article's
+   headings gives them a section's size; so it is outweighed here. */
+body .so-rich.so-article-body h2 { margin-top: 1.5em; font-size: calc(var(--so-text-h3-size) * 1.16); line-height: 1.2; letter-spacing: var(--so-text-h3-tracking); }
+@media (min-width: 768px) { body .so-rich.so-article-body h2 { font-size: calc(var(--so-text-h3-size) * 1.36); } }
 .so-rich h3 { font-family: var(--so-text-h3-family); font-size: var(--so-text-h3-size); line-height: var(--so-text-h3-line-height); font-weight: var(--so-text-h3-weight); letter-spacing: var(--so-text-h3-tracking); }
 .so-rich h4 { font-family: var(--so-text-h4-family); font-size: var(--so-text-h4-size); line-height: var(--so-text-h4-line-height); font-weight: var(--so-text-h4-weight); letter-spacing: var(--so-text-h4-tracking); text-transform: var(--so-text-h4-transform); }
 .so-rich blockquote { padding-inline-start: 1em; border-inline-start: 3px solid color-mix(in srgb, currentColor 28%, transparent); }

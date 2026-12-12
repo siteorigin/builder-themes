@@ -20,8 +20,8 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: 'A floor plan laid out with fabric, timber and stone samples for one room' },
-		frameTitle = 'Sample design pack',
-		caption = 'Pages from a sample pack. The project shown is illustrative.',
+		frameTitle = 'Sample project',
+		caption = 'A sample picture. Show your own work here, and say what it is.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		variant_frame = 'window',
@@ -37,6 +37,8 @@
 	const hasTitle = $derived(has(eyebrow) || has(heading));
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
 	const hasCopy = $derived(has(lead) || hasActions);
+	// On the site, a picture not chosen yet is left out and the words take its place; the editor keeps its empty frame to fill.
+	const pictured = $derived(Boolean(image?.src || so_text));
 </script>
 
 <section
@@ -46,6 +48,7 @@
 		`hero--tone-${variant_tone}`,
 		`hero--layout-${variant_layout}`,
 		`hero--frame-${variant_frame}`,
+		!pictured && 'hero--words',
 		so_o?.root,
 		className
 	]}
@@ -84,22 +87,24 @@
 				{/if}
 			</div>
 		{/if}
-		<figure class={['hero__figure', so_o?.figure]}>
-			<div class={['hero__frame', so_o?.frame]}>
-				{#if variant_frame === 'window'}
-					<div class="hero__chrome">
-						<span class="hero__dots">
-							<span class="hero__dot"></span>
-							<span class="hero__dot"></span>
-							<span class="hero__dot"></span>
-						</span>
-						{#if has(frameTitle)}<span data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</span>{/if}
-					</div>
-				{/if}
-				<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 1200px, 100vw" class={['hero__media', so_o?.media]} />
-			</div>
-			{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
-		</figure>
+		{#if pictured}
+			<figure class={['hero__figure', so_o?.figure]}>
+				<div class={['hero__frame', so_o?.frame]}>
+					{#if variant_frame === 'window'}
+						<div class="hero__chrome">
+							<span class="hero__dots">
+								<span class="hero__dot"></span>
+								<span class="hero__dot"></span>
+								<span class="hero__dot"></span>
+							</span>
+							{#if has(frameTitle)}<span data-so-text={so_text?.('frameTitle')} class="hero__frame-title">{frameTitle}</span>{/if}
+						</div>
+					{/if}
+					<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 1200px, 100vw" class={['hero__media', so_o?.media]} />
+				</div>
+				{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['hero__caption', so_o?.caption]}>{caption}</figcaption>{/if}
+			</figure>
+		{/if}
 	</div>
 </section>
 
@@ -320,9 +325,18 @@
 		text-transform: var(--so-text-small-transform, none);
 		color: var(--so-color-muted);
 	}
-	/* A plain picture's caption names the work, so it stands over the picture, where the first screen shows it. */
-	.hero__figure:where(.hero--frame-plain *) {
-		flex-direction: column-reverse;
+	/* A plain picture's caption names the work, so from tablet up it stands over the picture, where the first screen
+	   shows it. On a phone the picture comes first, close under the introduction. */
+	.hero__inner:where(.hero--frame-plain *) {
+		row-gap: var(--so-space-lg);
+	}
+	@media (min-width: 768px) {
+		.hero__inner:where(.hero--frame-plain *) {
+			row-gap: var(--so-space-xl);
+		}
+		.hero__figure:where(.hero--frame-plain *) {
+			flex-direction: column-reverse;
+		}
 	}
 	:where(.hero--frame-plain) .hero__caption {
 		max-width: 76ch;
@@ -417,5 +431,10 @@
 		.hero__copy:where(:only-child) {
 			grid-column: 1 / -1;
 		}
+	}
+
+	/* With no picture the introduction is the whole section, with a section's room above and below it. */
+	.hero:where(.hero--words) {
+		padding-block: var(--so-space-section);
 	}
 </style>

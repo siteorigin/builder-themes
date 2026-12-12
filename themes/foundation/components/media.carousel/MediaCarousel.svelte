@@ -26,6 +26,9 @@
 	} = $props();
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	// On the site, a picture not chosen yet is left out; the editor keeps its empty frame to fill.
+	const shown = $derived((slides ?? []).filter((item) => item.image?.src || so_text));
+	const notes = $derived(shown.length ? [] : (slides ?? []).filter((item) => has(item.caption)));
 </script>
 
 <section class={['carousel', 'so-section', `carousel--tone-${variant_tone}`, `carousel--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
@@ -39,19 +42,25 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['carousel__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		{#if has(slides)}
+		{#if shown.length}
 			<SoCarousel class="carousel__track" aria-label={has(heading) ? heading : undefined}>
 				{#each slides as item (item.id)}
-					<li class="carousel__slide">
-						<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
-							<figure class="carousel__figure">
-								<SoImage image={item.image} fallbackAlt="Slide" sizes={variant_layout === 'one-column' ? '(min-width: 1280px) 1200px, (min-width: 768px) 93vw, 90vw' : variant_layout === 'two-columns' ? '(min-width: 1280px) 588px, (min-width: 768px) 45vw, 77vw' : '(min-width: 1280px) 384px, (min-width: 1024px) 30vw, (min-width: 768px) 45vw, 77vw'} class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
-								{#if has(item.caption)}<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
-							</figure>
-						</SoLink>
-					</li>
+					{#if item.image?.src || so_text}
+						<li class="carousel__slide">
+							<SoLink link={item.link} card="div" class={['carousel__card', so_o?.slide]}>
+								<figure class="carousel__figure">
+									<SoImage image={item.image} fallbackAlt="Slide" sizes={variant_layout === 'one-column' ? '(min-width: 1280px) 1200px, (min-width: 768px) 93vw, 90vw' : variant_layout === 'two-columns' ? '(min-width: 1280px) 588px, (min-width: 768px) 45vw, 77vw' : '(min-width: 1280px) 384px, (min-width: 1024px) 30vw, (min-width: 768px) 45vw, 77vw'} class={['carousel__image', so_o?.image, so_oi?.[item.id]?.image]} />
+									{#if has(item.caption)}<figcaption data-so-text={so_text?.('slides.caption', item.id)} class={['carousel__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+								</figure>
+							</SoLink>
+						</li>
+					{/if}
 				{/each}
 			</SoCarousel>
+		{:else if notes.length}
+			<ul class="carousel__notes">
+				{#each notes as item (item.id)}<li class="carousel__note">{item.caption}</li>{/each}
+			</ul>
 		{/if}
 	</div>
 </section>
@@ -187,5 +196,28 @@
 	:where(.carousel--layout-one-column) .carousel__caption {
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
+	}
+
+	/* With no pictures, what their captions say stands as a ruled list. */
+	.carousel__notes {
+		display: grid;
+		gap: var(--so-space-xl);
+		width: 100%;
+	}
+	.carousel__note {
+		max-width: 44rem;
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+	}
+	@media (min-width: 768px) {
+		.carousel__notes {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+		}
 	}
 </style>

@@ -30,51 +30,62 @@
 
 	const uid = $props.id();
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
+	// On the site, a picture not chosen yet is left out; the editor keeps its empty frame to fill.
+	const shown = $derived((images ?? []).filter((item) => item.image?.src || so_text));
+	const notes = $derived(shown.length ? [] : (images ?? []).filter((item) => has(item.caption)));
 	/** Two or four pictures, which three columns would leave a row short of; they sit two to a row, one wide and one narrow. */
-	const paired = $derived(Array.isArray(images) && (images.length === 2 || images.length === 4));
+	const paired = $derived(shown.length === 2 || shown.length === 4);
 	/** Three pictures, which two columns would leave a row short of: one large beside the other two, one over the other. */
-	const trio = $derived(Array.isArray(images) && images.length === 3);
+	const trio = $derived(shown.length === 3);
 	const sizes = $derived(
 		paired || trio ? '(min-width: 1024px) 700px, (min-width: 768px) 60vw, 100vw' : '(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw'
 	);
 </script>
 
-<section class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['gallery__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['gallery__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="gallery__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['gallery__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['gallery__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if has(images)}
-			<ul class={['gallery__grid', paired && 'gallery__grid--paired', trio && 'gallery__grid--trio', so_o?.grid]}>
-				{#each images as item (item.id)}
-					<li class="gallery__item">
-						<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
-							<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
-								<!-- A picture that opens full size shows a smaller copy here, so the full one loads only when opened. -->
-								<div class="gallery__frame">
-									<SoImage
-										image={item.action === 'image' ? thumbnail(item.image) : item.image}
-										{sizes}
-										class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
-										data-appear={imageEntrance === 'settle' ? 'settle' : undefined}
-										data-appear-stagger={imageEntrance === 'settle' ? `${uid} ${item.id}` : undefined}
-									/>
-								</div>
-								{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
-							</figure>
-						</SoAction>
-					</li>
-				{/each}
-			</ul>
-		{/if}
-	</div>
-</section>
+{#if hasIntro || shown.length || notes.length}
+	<section class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+		<div class={['gallery__inner', so_o?.container]}>
+			{#if hasIntro}
+				<div class={['gallery__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="gallery__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['gallery__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['gallery__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if shown.length}
+				<ul class={['gallery__grid', paired && 'gallery__grid--paired', trio && 'gallery__grid--trio', so_o?.grid]}>
+					{#each images as item (item.id)}
+						{#if item.image?.src || so_text}
+							<li class="gallery__item">
+								<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
+									<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
+										<!-- A picture that opens full size shows a smaller copy here, so the full one loads only when opened. -->
+										<div class="gallery__frame">
+											<SoImage
+												image={item.action === 'image' ? thumbnail(item.image) : item.image}
+												{sizes}
+												class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
+												data-appear={imageEntrance === 'settle' ? 'settle' : undefined}
+												data-appear-stagger={imageEntrance === 'settle' ? `${uid} ${item.id}` : undefined}
+											/>
+										</div>
+										{#if has(item.caption)}<figcaption data-so-text={so_text?.('images.caption', item.id)} class={['gallery__caption', so_o?.caption]}>{item.caption}</figcaption>{/if}
+									</figure>
+								</SoAction>
+							</li>
+						{/if}
+					{/each}
+				</ul>
+			{:else if notes.length}
+				<ul class="gallery__notes">
+					{#each notes as item (item.id)}<li class="gallery__note">{item.caption}</li>{/each}
+				</ul>
+			{/if}
+		</div>
+	</section>
+{/if}
 
 <style>
 	.gallery {
@@ -249,6 +260,29 @@
 			height: 100%;
 			min-height: 0;
 			aspect-ratio: auto;
+		}
+	}
+
+	/* With no pictures, what their captions say stands as a ruled list. */
+	.gallery__notes {
+		display: grid;
+		gap: var(--so-space-xl);
+		width: 100%;
+	}
+	.gallery__note {
+		max-width: 44rem;
+		padding-block-start: var(--so-space-md);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-lead-weight);
+		letter-spacing: var(--so-text-lead-tracking);
+		text-transform: var(--so-text-lead-transform, none);
+	}
+	@media (min-width: 768px) {
+		.gallery__notes {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
 		}
 	}
 </style>

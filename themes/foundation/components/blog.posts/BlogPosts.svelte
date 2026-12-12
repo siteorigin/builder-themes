@@ -542,7 +542,13 @@
 			grid-area: 2 / 8 / 3 / -1;
 			grid-template-columns: minmax(0, 1fr);
 			align-content: start;
+			align-self: start;
 			row-gap: var(--so-space-lg);
+		}
+		/* A last rule closes the index where the story beside it runs on. */
+		:where(.posts--spread) .posts__list:where(:has(> :nth-child(2))) {
+			padding-block-end: var(--so-space-lg);
+			border-block-end: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 		}
 		:where(.posts--spread .posts__list) .posts__item:where(:has(> .posts__card--index)) {
 			grid-column: 1 / -1;
@@ -558,6 +564,15 @@
 		/* The words keep a reading margin of their own where the surround is narrow. */
 		:where(.posts--spread .posts__card--lead) .posts__body {
 			padding-inline: max(0px, calc(var(--so-space-lg) - var(--so-space-mat, var(--so-space-xl))));
+		}
+		/* With no picture the story stands in the middle of its frame, which stays as tall as the index beside it. */
+		.posts__card--lead:where(.posts--spread *):where(:not(:has(.posts__media))) {
+			height: 100%;
+		}
+		:where(.posts--spread .posts__card--lead:not(:has(.posts__media))) .posts__body {
+			flex: 1 1 auto;
+			justify-content: center;
+			padding-block-start: max(0px, calc(var(--so-space-lg) - var(--so-space-mat, var(--so-space-xl))));
 		}
 		:where(.posts--spread .posts__card--lead) :global(.posts__title) {
 			font-size: calc(var(--so-text-h1-size) * 1.1);
@@ -583,45 +598,21 @@
 			align-content: center;
 		}
 	}
-	/*
-	 * Wherever a finger can tap, the whole card follows its title's link, and under a mouse too while it shows Read more
-	 * (a cue only, which the card's one link covers). Otherwise a mouse leaves its picture and text their own.
-	 */
-	.posts__card--more {
+	/* A card's picture and words all lead to one post, so the whole card follows its title's link. */
+	.posts__card {
 		isolation: isolate;
 	}
-	:where(.posts__card--more) :global(a.posts__title:where(.so-stretched-link))::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		z-index: 1;
-	}
-	/* The lead story's picture is the largest thing to click, so under a mouse too the whole card is its link. */
-	.posts__card--lead {
-		isolation: isolate;
-	}
-	:where(.posts__card--lead) :global(a.posts__title:where(.so-stretched-link))::after {
+	:where(.posts__card) :global(a.posts__title:where(.so-stretched-link))::after {
 		content: '';
 		position: absolute;
 		inset: 0;
 		z-index: 1;
 	}
 	@media (hover: hover) {
-		:where(.posts__card--lead:hover) :global(a.posts__title) {
+		:where(.posts__card:hover) :global(a.posts__title) {
 			text-decoration: underline;
 			text-decoration-thickness: 1px;
 			text-underline-offset: 0.12em;
-		}
-	}
-	@media (any-pointer: coarse) {
-		.posts__card {
-			isolation: isolate;
-		}
-		:where(.posts__card) :global(a.posts__title:where(.so-stretched-link))::after {
-			content: '';
-			position: absolute;
-			inset: 0;
-			z-index: 1;
 		}
 	}
 </style>

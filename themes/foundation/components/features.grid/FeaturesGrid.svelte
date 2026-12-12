@@ -216,6 +216,13 @@
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
 	}
+	/* Side by side, photographs of different shapes are cut to one, so the titles under them start on one line. */
+	@media (min-width: 768px) {
+		:where(.features__mark) :global(.features__image--wide) {
+			aspect-ratio: 4 / 3;
+			object-fit: cover;
+		}
+	}
 	.features__title {
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
