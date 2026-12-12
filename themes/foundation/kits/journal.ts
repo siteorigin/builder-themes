@@ -3,11 +3,41 @@
  * with four sample posts on Foundation's article layout, and About and Contact round it off.
  */
 import type { SiteKit } from '@catalogue/content';
-import { cardAndIndex, indexHeading, letterForm, OPEN_FACTS } from '../layouts/parts';
+import { cardAndIndex, indexHeading, OPEN_FACTS, OPEN_FORM } from '../layouts/parts';
 import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 
 const JOURNAL = '@collection:journal';
+
+/** The sheet a letter is written on: wide margins, and no more page than a letter needs. */
+const LETTER_PAPER = { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: '60rem', marginInline: 'auto', background: tok('color.surface'), color: tok('color.text'), radius: tok('radius.frame'), shadow: tok('shadow.frame'), paddingBlock: tok('space.3xl'), paddingInline: '7rem' };
+
+/** What the editors write themselves, in the notebook's blue. */
+const BY_HAND = { textStyle: tok('text.h3'), color: tok('color.brand'), maxWidth: '30em', customCss: 'font-style: italic; font-weight: 400; font-size: 1.25rem; line-height: 1.6' };
+
+/** A small picture stuck in the sheet's top corner, level with the greeting it leaves room for. */
+const STAMP = {
+  base: { width: '8.5rem', aspectRatio: '4/5', objectFit: 'cover', customCss: 'align-self: flex-end; margin-block-end: -13.5rem; rotate: 2.5deg' },
+  tablet: { width: '6rem', customCss: 'align-self: flex-end; margin-block-end: -10.4rem; rotate: 2.5deg' },
+  phone: { width: '5.5rem', customCss: 'align-self: flex-end; margin-block-end: -1rem; rotate: 2.5deg' }
+};
+
+/** The form with no boxes: each answer is written on the paper's own lines. */
+const WRITTEN_ON = {
+  root: OPEN_FORM.root,
+  inner: OPEN_FORM.inner,
+  heading: { base: { textStyle: tok('text.h1') } },
+  field: {
+    base: {
+      textStyle: tok('text.lead'),
+      background: 'transparent',
+      radius: '0px',
+      paddingInline: '0px',
+      paddingBlock: '0px',
+      customCss: 'border-width: 0; line-height: 2.5rem; min-height: 2.5rem; background-image: linear-gradient(to top, color-mix(in srgb, var(--so-color-text) 55%, transparent) 1px, transparent 1px); background-size: 100% 2.5rem'
+    }
+  }
+};
 
 export const JOURNAL_KIT: SiteKit = siteKit(
   {
@@ -80,22 +110,36 @@ export const JOURNAL_KIT: SiteKit = siteKit(
         b.place('blog.posts', { collection: JOURNAL, eyebrow: '', heading: 'Start with one of these', lead: '', count: 3 })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Write to {siteName}.' }, (b) => [
-        // A letter to write, on the card, and the two addresses beside it.
-        cardAndIndex(b, [
-          letterForm(b, { heading: 'Write to the editors', lead: 'Spotted a mistake, or have a room you would like us to write about? We read every letter, and corrections are made in the note itself, with the date beside them.' })
-        ], [
-          // One picture with nothing round it, which is simply not there on a site without it.
-          b.place('media.gallery', { eyebrow: '', heading: '', lead: '', images: [{ image: sampleImage('letters'), caption: '', action: 'none' }] }, {
-            overrides: { root: { base: { paddingBlock: '0px', paddingInline: '0px', background: 'transparent' } }, grid: { base: { gridTemplate: 'minmax(0, 1fr)' } }, image: { base: { aspectRatio: '3/2' } } }
-          }),
-          b.place('block.facts', {
-            heading: 'Or by email',
-            items: [
-              { label: 'Letters and questions', value: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } },
-              { label: 'Corrections', value: 'corrections@example.com', link: { type: 'email', target: 'corrections@example.com' } }
+        // A letter, begun for you: who it is to, the page to write it on, and where to sign.
+        b.place('layout.section', {}, {
+          slots: {
+            content: [
+              b.el('letter', 'div', { name: 'Letter', styles: { base: LETTER_PAPER, tablet: { paddingInline: tok('space.2xl') }, phone: { paddingInline: tok('space.md'), paddingBlock: tok('space.xl') } } }, [
+                // Where the stamp goes.
+                b.image('stamp', sampleImage('letters'), { name: 'Stamp', styles: STAMP }),
+                b.place('block.signup', {
+                  eyebrow: '',
+                  headingLevel: 'h1',
+                  heading: 'Dear Hannah, Sofia and Marcus,',
+                  lead: '',
+                  fields: [
+                    { label: 'Your letter', name: 'message', type: 'textarea', required: true, placeholder: '' },
+                    { label: 'Signed', name: 'name', type: 'text', required: true, placeholder: '' },
+                    { label: 'Write back to me at', name: 'email', type: 'email', required: true, placeholder: '' }
+                  ],
+                  submitLabel: 'Send the letter',
+                  endpoint: '',
+                  accessKey: ''
+                }, { overrides: WRITTEN_ON }),
+                b.el('postscript', 'div', { name: 'Postscript', styles: { base: { layout: 'stack', gap: tok('space.xs'), align: 'start' } } }, [
+                  b.text('postscript-text', 'p', 'P.S. If it is a mistake you have found, Marcus checks every one, and we mend the note itself with the date beside it. Send it to', { name: 'Postscript text', styles: { base: BY_HAND } }),
+                  b.link('postscript-address', { type: 'email', target: 'corrections@example.com' }, 'corrections@example.com', 'link', { name: 'Corrections address', styles: { base: { ...BY_HAND, customCss: `${BY_HAND.customCss}; display: inline-flex; align-items: center; min-height: 44px` } } })
+                ])
+              ])
             ]
-          }, { variant: { layout: 'stacked' }, overrides: OPEN_FACTS })
-        ])
+          },
+          overrides: { root: { base: { paddingBlock: tok('space.2xl') }, phone: { paddingInline: tok('space.sm'), paddingBlock: tok('space.md') } } }
+        })
       ])
     ],
     collections: [
@@ -116,10 +160,16 @@ export const JOURNAL_KIT: SiteKit = siteKit(
               label: 'Tags',
               terms: { kitchens: { label: 'Kitchens' }, lighting: { label: 'Lighting' }, paint: { label: 'Paint' }, reading: { label: 'Reading' } }
             }
+          },
+          // What the notebook keeps in its margin beside a note.
+          fields: {
+            drawing: { type: 'image', label: 'Drawing', default: { assetId: null, alt: '' }, description: 'A sketch made while deciding. It stands in the margin of the note and opens it in the index.' },
+            crossedOut: { type: 'string', label: 'First thought', default: '', description: 'What you were going to do, before you changed your mind. It is shown crossed out.' },
+            changed: { type: 'string', label: 'Changed since', default: '', multiline: true, description: 'What you did instead, or would say differently now, with the date. Left empty, the margin says nothing.' }
           }
         },
-        entryLayout: 'article',
-        archiveLayout: 'index',
+        entryLayout: 'notebook',
+        archiveLayout: 'spread',
         inMenu: true,
         entries: [
           {
@@ -128,16 +178,16 @@ export const JOURNAL_KIT: SiteKit = siteKit(
             publishedAt: '2026-11-18',
             draft: false,
             authors: [{ credit: 'Sofia Alvarez' }],
-            excerpt: 'One chair you love tells you the size, the light and the color of everything around it. The sofa can wait.',
+            excerpt: 'I drew the sofa first. By the time I got to the blue chair, the only place left for it was in the path of the door.',
             featuredImage: sampleRef('cobalt-chair'),
+            values: { drawing: sampleRef('drawn-chair'), crossedOut: 'Against the wall.', changed: 'December 3: a hand’s width out, turned to the light.' },
             body: [
-              'Most living rooms are planned around the largest thing in them. We like to begin with the one that gets used alone, for an hour, by someone who chose to sit there.',
-              '## Find the hour first',
-              'Sit in the empty room at the time you would use it most. The place you drift to, usually near the window and out of the way of the door, is where the chair goes.',
-              '## Let it have the color',
-              'A chair is small enough to be brave with. Give it the strongest color in the room and keep the walls, the rug and the curtains within a few shades of each other.',
-              '## Then measure for the rest',
-              'Leave a hand’s width behind the chair and room to walk past its feet. What remains is the true size of the sofa, and it is often smaller than the one you had in mind.'
+              'So I rubbed out the sofa. On the second plan there was just the window, the swing of the door and a little blue bean for the chair.',
+              '## Where the book goes',
+              'Try this with a book open on your knees. Sit with your back to the window and your head casts a shadow across the page. Turn sideways and the light comes across both pages. That small turn takes rather a lot of room behind the chair.',
+              'I’d allowed a hand’s width at the back. Once I sat down I wanted the same again at the side, for a cup I could reach without looking up.',
+              '## Now draw the sofa',
+              'Leave the book open on the arm and walk in from the hall with a basket of washing. The bit of floor you cross belongs to the door. The bit you can still see along the far wall is how much sofa to buy.'
             ].join('\n\n')
           },
           {
@@ -146,16 +196,17 @@ export const JOURNAL_KIT: SiteKit = siteKit(
             publishedAt: '2026-10-14',
             draft: false,
             authors: [{ credit: 'Hannah Wells' }],
-            excerpt: 'Before choosing a single cabinet, settle how you cook, who else is in the room and where the light falls.',
-            featuredImage: sampleRef('kitchen'),
+            excerpt: 'The dog was missing from my first kitchen plan. So was the child doing spelling at the table.',
+            featuredImage: sampleRef('school-morning'),
+            values: { drawing: sampleRef('drawn-kitchen'), crossedOut: 'Cutlery here.', changed: 'October 20: move it to the stove. The dog sleeps here.' },
             body: [
-              'A kitchen plan starts long before the catalogue. These are the questions we ask first.',
-              '## How do you actually cook?',
-              'Daily meals for one need different space from weekend cooking for ten. Be honest about which it is.',
-              '## Who else is in the room?',
-              'Homework, guests, the dog: a kitchen is rarely just for cooking. Plan where they will be.',
-              '## Where does the light fall?',
-              'Put the work where the daylight is, and plan the lamps for the evenings.'
+              'I’d drawn the room at dinnertime. To find a home for the cutlery drawer I had to start again at breakfast.',
+              '## What did you make this morning?',
+              'Walk me through the toast. Where did you put the bread down to butter it? Where did the crumbs go? I draw the route with a pencil, all the way to the bin.',
+              '## Who else was there?',
+              'Pull the cutlery drawer right out. It takes up roughly the space of a sleeping dog. And a chair pulled back from the table takes up the rest. We moved the drawer next to the stove.',
+              '## Where was the light?',
+              'The brightest patch was at the end of the table. It seemed a pity to give it to the toaster when somebody was trying to tell a b from a d. We left that end free for the schoolbooks.'
             ].join('\n\n')
           },
           {
@@ -164,16 +215,17 @@ export const JOURNAL_KIT: SiteKit = siteKit(
             publishedAt: '2026-09-02',
             draft: false,
             authors: [{ credit: 'Sofia Alvarez' }],
-            excerpt: 'Why the same white looks warm in one room and gray in the next, and how to test it properly.',
-            featuredImage: sampleRef('bedroom'),
+            excerpt: 'I painted the same white on two walls of one room. By lunchtime I could not have told you they came out of the same tin.',
+            featuredImage: sampleRef('test-patches'),
+            values: { drawing: sampleRef('drawn-white'), crossedOut: 'Give it three days.', changed: 'October 9: give it a week. It rained for all three.' },
             body: [
-              'Every white carries a little of another color, and the light in a room brings it out.',
+              'Every white carries a little of another color, and the light in a room brings it out. The name on the tin will not warn you.',
               '## Look at the undertone first',
               'Hold the swatches against a sheet of plain printer paper. Next to it, a warm white leans yellow or pink and a cool one leans blue or green, and that lean is what the room will exaggerate.',
               '## Test large, on two walls',
-              'Paint each sample at least the size of a sheet of newspaper, one on the wall facing the window and one beside it. A small chip reads differently from a whole wall.',
+              'Paint each sample at least the size of a sheet of newspaper, one on the wall facing the window and one beside it. Do not tidy the edges. A small chip reads differently from a whole wall, and a neat one is harder to disbelieve.',
               '## Look morning, evening and under lamps',
-              'North light cools a white and evening lamps warm it. Live with the samples for a week, checking at the hours you use the room most, and only then decide.'
+              'North light cools a white and evening lamps warm it. Live with the squares for a week, checking at the hours you use the room most, and only then decide. The one you stop noticing is the one to buy.'
             ].join('\n\n')
           },
           {
@@ -182,16 +234,16 @@ export const JOURNAL_KIT: SiteKit = siteKit(
             publishedAt: '2026-07-21',
             draft: false,
             authors: [{ credit: 'Hannah Wells' }],
-            excerpt: 'A good chair, a good lamp and somewhere to put the cup down: the rest is optional.',
-            featuredImage: sampleRef('reading'),
+            excerpt: 'There was room on the landing for a chair and a lamp. The trouble was finding somewhere to put a cup of tea.',
+            featuredImage: sampleRef('landing-chair'),
+            values: { drawing: sampleRef('drawn-corner'), crossedOut: 'A smaller chair.', changed: 'August 2: turn it instead. The table fits in the corner.' },
             body: [
-              'You do not need a library. You need a chair you can sit in for an hour, a lamp behind your shoulder and a surface within reach.',
-              '## The chair',
-              'Choose one you can sit in with your feet on the floor and your back supported, about 75 centimeters wide. Angle it a little toward the room rather than square to the wall.',
-              '## The lamp',
-              'Put it behind and to the side of the shoulder you turn the page with, with the shade just above eye level when you sit, so the light falls on the page and not in your eyes.',
-              '## The surface',
-              'A small side table on the other side, at the height of the chair arm, takes a cup and a book. Shelves above it can wait.'
+              'On squared paper the seat looked enormous. I kept shaving a little off each arm until I’d drawn a chair I wouldn’t want to sit in.',
+              '## Cut the chair out',
+              'I traced the original chair at the same scale onto a scrap of paper, cut it out and turned it in the square. Two little triangles of floor appeared, one behind each arm.',
+              'The narrow one took the foot of the lamp. In the other I drew a circle the size of a saucer, then a slightly bigger one for the table.',
+              '## Try it with your eyes on the page',
+              'Sit back, open a book and reach for the cup. If you have to lean forward, pull the table a little closer. That last inch is much easier to find with your hand than with a ruler.'
             ].join('\n\n')
           }
         ]

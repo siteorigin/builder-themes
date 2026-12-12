@@ -93,6 +93,13 @@ describe("Foundation's content", () => {
       ['hours', 'One room, four hours', 'One green dining room in four strips: at dawn, at noon, in late sun and after dark under a lamp', 'CC0-1.0'],
       ['green-door', 'Green door in the rain', 'A dark green shopfront on a wet morning, its door half open and its windows lit', 'CC0-1.0'],
       ['bring', 'Things to bring', 'A floor plan drawn on a napkin, four instant photographs and an old brass lamp on an oak table', 'CC0-1.0'],
+      ['drawn-chair', 'Drawing of a chair', 'Pencil sketch of a round armchair and a lamp, the gap to the wall and the way past marked in blue', 'CC0-1.0'],
+      ['drawn-kitchen', 'Drawing of a kitchen', 'Pencil sketch of a small kitchen with a dog asleep by the counter and daylight on the worktop in blue', 'CC0-1.0'],
+      ['drawn-white', 'Drawing of two walls', 'Pencil sketch of a corner with a test square of paint on each wall, outlined in blue', 'CC0-1.0'],
+      ['drawn-corner', 'Drawing of a reading corner', 'Pencil sketch from above of a chair, a table and a lamp inside a square drawn in blue', 'CC0-1.0'],
+      ['test-patches', 'Test patches', 'Brushed squares of off-white paint on two bare walls, over a dust sheet and an open tin', 'CC0-1.0'],
+      ['school-morning', 'Kitchen on a school morning', 'A man at the stove, a girl doing homework among the cereal bowls and a brown dog lying in the way', 'CC0-1.0'],
+      ['landing-chair', 'Chair on a landing', 'A worn green armchair and a black reading lamp under a sloping ceiling, with rain on the window', 'CC0-1.0'],
       ['person-1', 'Portrait 1', 'Portrait of Hannah Wells', 'CC0-1.0'],
       ['person-2', 'Portrait 2', 'Portrait of Marcus Lee', 'CC0-1.0'],
       ['person-3', 'Portrait 3', 'Portrait of Sofia Alvarez', 'CC0-1.0']
