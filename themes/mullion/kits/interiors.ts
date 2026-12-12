@@ -131,32 +131,43 @@ export const INTERIORS_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'grid' } })
       ]),
       kitPage({ key: 'approach', title: 'Approach', route: '/approach/', description: 'How a Stillform project runs, step by step.' }, (b) => [
-        b.place('hero.split', {
-          eyebrow: 'Approach',
-          heading: 'It starts on the table',
-          lead: 'Four steps, each ending with something to look at and decide.',
-          image: sampleImage('in-materials', 'Material samples laid flat on plaster: oak, cobalt limewash, oxblood linen, stone and a brass offcut'),
-          captionTitle: 'The sample table',
+        // Why everything is chosen in the room: one paint, one morning, two walls.
+        b.place('hero.screenshot', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          primaryLabel: '',
+          secondaryLabel: '',
+          image: sampleImage('in-one-blue', 'One band of cobalt limewash brushed across the corner of a bare plaster room, bright on one wall and nearly navy on the other'),
+          frameTitle: '',
+          captionTitle: '',
           captionLink: NO_LINK,
-          caption: 'Limewash, linen, oak, stone',
-          detail: sampleImage('in-limewash', 'A hand brushing cobalt limewash across bare plaster'),
-          detailCaption: 'The first coat'
-        }, { variant: { layout: 'media-start' } }),
-        b.place('content.steps', {
+          caption: ''
+        }, { variant: { width: 'full' }, overrides: { root: { base: { paddingBlock: '0px' } }, frame: { base: { aspectRatio: '9/4' }, phone: { aspectRatio: '1/1' } }, media: { base: { objectPosition: '50% 60%' }, phone: { objectPosition: '24% 50%' } } } }),
+        b.place('intro.page', { eyebrow: '', heading: 'This is one blue', lead: 'The same paint on two walls of one room. So nothing is chosen from a screen: there are four steps, and each ends with something to look at and decide.' }, { overrides: { content: { base: { borderBlockEnd: 'none', paddingBlockEnd: '0px' } } } }),
+        b.place('features.grid', {
           eyebrow: '',
           heading: '',
           // No section heading: the page title above is its heading, so each step's title is the next level down.
           headingLevel: 'h1',
           lead: '',
-          steps: [
-            { id: 'st-1', title: 'Listen', description: 'A visit and a long conversation about how the room is used, and what you would happily leave behind.' },
-            { id: 'st-2', title: 'Choose materials', description: 'A table of samples and a short palette, so decisions are made with the real thing in your hand.' },
-            { id: 'st-3', title: 'Design the room', description: 'Plans, elevations and a schedule of finishes, with lighting and storage settled on paper.' },
-            { id: 'st-4', title: 'Make it', description: 'We brief the trades, source the pieces and visit during the work, until the room is handed over.' }
-          ],
-          actionLabel: '',
-          actionLink: NO_LINK
-        }, { variant: { layout: 'default' } }),
+          items: [
+            { id: 'st-1', icon: 'compass', image: { assetId: null, alt: '' }, title: 'First we listen', description: 'A visit and a long conversation about how the room is used, and what you would happily leave behind.', linkLabel: '', link: NO_LINK },
+            { id: 'st-2', icon: 'palette', image: { assetId: null, alt: '' }, title: 'Then we choose materials', description: 'A table of samples and a short palette, so decisions are made with the real thing in your hand.', linkLabel: '', link: NO_LINK },
+            { id: 'st-3', icon: 'ruler', image: { assetId: null, alt: '' }, title: 'Then we design the room', description: 'Plans, elevations and a schedule of finishes, with lighting and storage settled on paper.', linkLabel: '', link: NO_LINK },
+            { id: 'st-4', icon: 'hammer', image: { assetId: null, alt: '' }, title: 'And then it is made', description: 'We brief the trades, source the pieces and visit during the work, until the room is handed over.', linkLabel: '', link: NO_LINK }
+          ]
+        }, { variant: { layout: 'two-columns' }, overrides: { cardIcon: { base: { hidden: true } }, root: { base: { paddingBlockStart: '0px' } } } }),
+        // The table the second step happens at, and the first coat of the fourth.
+        b.place('media.gallery', {
+          eyebrow: '',
+          heading: '',
+          lead: '',
+          images: [
+            { id: 'g-1', image: sampleImage('in-materials', 'Material samples laid flat on plaster: oak, cobalt limewash, oxblood linen, stone and a brass offcut'), caption: 'The sample table: limewash, linen, oak, stone.', action: 'image' },
+            { id: 'g-2', image: sampleImage('in-limewash', 'A hand brushing cobalt limewash across bare plaster'), caption: 'The first coat.', action: 'image' }
+          ]
+        }, { variant: { layout: 'sequence' }, overrides: { root: { base: { paddingBlockStart: '0px' } } } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The designer behind Stillform Interiors.' }, (b) => [
         b.place('hero.split', {
@@ -414,11 +425,11 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             publishedAt: '2026-03-03',
             draft: false,
             excerpt: 'Every room designed together: brief, concept, materials, plans, sourcing and site visits, decided a stage at a time.',
-            featuredImage: sampleRef('in-flat-1'),
+            featuredImage: sampleRef('in-trays'),
             values: {
               status: statusValue('Whole home'),
               facts: facts([['Suits', 'A whole home or a floor of one'], ['Includes', 'Brief, concept, materials, plans, sourcing, site visits'], ['Fee', 'A fixed fee for each stage']]),
-              pictures: shots([['in-flat-1', 'Garden Flat: the living room, where a whole-home design would begin.'], ['in-flat-2', 'The table and the lamp, close to.']])
+              pictures: shots([['in-trays', 'One flat, seven rooms, before anything is ordered.'], ['in-flat-1', 'Garden Flat: the living room, where a whole-home design would begin.'], ['in-flat-2', 'The table and the lamp, close to.']])
             },
             body: ['For a home that needs rethinking as a whole. We design every room together, so the materials and the light run through the house.', 'You will be asked to decide a little at a time, at the end of each stage.'].join('\n\n')
           },
@@ -427,11 +438,11 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             publishedAt: '2026-03-02',
             draft: false,
             excerpt: 'One living room, kitchen or study: a plan, a palette and a schedule of what to buy, to carry out yourself or with us.',
-            featuredImage: sampleRef('in-galley-1'),
+            featuredImage: sampleRef('in-elevation'),
             values: {
               status: statusValue('One room'),
               facts: facts([['Suits', 'A single living room, kitchen or study'], ['Includes', 'Brief, materials, plans, sourcing'], ['Fee', 'A fixed fee']]),
-              pictures: shots([['in-galley-1', 'Red Galley: one wall, one colour.']])
+              pictures: shots([['in-elevation', 'What to buy and what to build: the lamp and the doors, on the drawing they belong to.'], ['in-galley-1', 'Red Galley: one wall, one colour.'], ['in-galley-2', 'The same lamp, over the real worktop.']])
             },
             body: 'For the one room that is not working. You receive a plan, a palette and a schedule of what to buy and what to build, and you can carry it out yourself or ask us to.'
           },
@@ -440,11 +451,11 @@ export const INTERIORS_KIT: SiteKit = siteKit(
             publishedAt: '2026-03-01',
             draft: false,
             excerpt: 'A morning at your home with a table of samples, and a short written note on what to do first.',
-            featuredImage: sampleRef('in-table'),
+            featuredImage: sampleRef('in-left-behind'),
             values: {
               status: statusValue('Advice'),
               facts: facts([['Suits', 'Deciding what to do, or what to buy'], ['Includes', 'A home visit and a short written note'], ['Fee', 'A fixed fee for the visit']]),
-              pictures: shots([['in-table', 'Samples on the table, at your home.']])
+              pictures: shots([['in-left-behind', 'The next morning: one sample to live with, and the note.'], ['in-table', 'Samples on the table, at your home.'], ['in-boards', 'The boards they are cut from.']])
             },
             body: 'A morning at your home with a table of samples. You leave with a short written note on what to do first, what to leave alone and where to find it.'
           }
