@@ -1,0 +1,881 @@
+{
+	"componentId": "trip.route",
+	"contractVersion": 1,
+	"name": "Tour route",
+	"description": "An illustrated day out. Follow the stops from the opening view to the pace, access, price and enquiry, then see what to pack.",
+	"category": "content",
+	"tags": [
+		"tour",
+		"route",
+		"itinerary",
+		"guide",
+		"walk",
+		"experience"
+	],
+	"icon": "route",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Tour name",
+			"default": "Headland Walk",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Opening lines",
+			"default": "A day on the clifftop path between two bays, with a guide who knows the geology and the birds.",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"image": {
+			"type": "image",
+			"label": "Opening photograph",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			}
+		},
+		"jumpLabel": {
+			"type": "string",
+			"label": "Link to practical details",
+			"default": ""
+		},
+		"itinerary": {
+			"type": "list",
+			"label": "Steps",
+			"itemLabel": "Step",
+			"fields": {
+				"time": {
+					"type": "string",
+					"label": "Time or day",
+					"default": "",
+					"description": "A time such as “09:30” or a day such as “Day 2”. Shown at the start of the step, exactly as written."
+				},
+				"title": {
+					"type": "string",
+					"label": "Title",
+					"default": "Step title",
+					"required": true,
+					"sampleDefault": true
+				},
+				"place": {
+					"type": "string",
+					"label": "Place",
+					"default": "",
+					"description": "The place is set in large type below the time and activity. Leave it empty to use the title instead."
+				},
+				"text": {
+					"type": "string",
+					"label": "What happens",
+					"default": "",
+					"multiline": true
+				}
+			},
+			"default": [
+				{
+					"id": "r1",
+					"time": "09:30",
+					"title": "Meet the guide",
+					"place": "Harbour car park",
+					"text": "We’ll check your boots and the weather before we set off."
+				},
+				{
+					"id": "r2",
+					"time": "10:00",
+					"title": "The climb",
+					"place": "South headland",
+					"text": "We climb steadily, then the path runs level along the cliff."
+				},
+				{
+					"id": "r3",
+					"time": "12:30",
+					"title": "Lunch",
+					"place": "Pebble bay",
+					"text": "We stop here for a long lunch out of the wind. We’ll bring the hot drink."
+				},
+				{
+					"id": "r4",
+					"time": "14:30",
+					"title": "The way back",
+					"place": "Farm track",
+					"text": "We take the inland track through the fields to the harbour."
+				}
+			],
+			"max": 16,
+			"titleField": "title",
+			"sampleDefault": true,
+			"description": "Stops in order. The line joins them without indicating distance or elevation."
+		},
+		"timing": {
+			"type": "string",
+			"label": "Note about times",
+			"default": ""
+		},
+		"facts": {
+			"type": "list",
+			"label": "Facts",
+			"itemLabel": "Fact",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Label",
+					"required": true,
+					"sampleDefault": true
+				},
+				"value": {
+					"type": "string",
+					"label": "Value",
+					"default": "Value",
+					"required": true,
+					"sampleDefault": true,
+					"description": "Plain words, as supplied by the owner. A fact with no label or no value is left out."
+				}
+			},
+			"default": [
+				{
+					"id": "r5",
+					"label": "Duration and pace",
+					"value": "We walk 11 km at a moderate pace in about 6 hours."
+				},
+				{
+					"id": "r6",
+					"label": "Meeting point",
+					"value": "The harbour car park"
+				},
+				{
+					"id": "r7",
+					"label": "Group size",
+					"value": "Up to 10 guests"
+				},
+				{
+					"id": "r8",
+					"label": "Who it suits",
+					"value": "Ages ten and over. You’ll need to walk for several hours on uneven ground."
+				},
+				{
+					"id": "r9",
+					"label": "Access",
+					"value": "The path isn’t suitable for wheelchairs or pushchairs. Tell us about any health condition that affects your walking."
+				}
+			],
+			"min": 0,
+			"max": 6,
+			"titleField": "label",
+			"group": "Facts",
+			"description": "Give the length and pace in the first row, then where to meet, group size and who can join.",
+			"sampleDefault": true
+		},
+		"status": {
+			"type": "string",
+			"label": "Availability",
+			"default": ""
+		},
+		"statusKind": {
+			"type": "enum",
+			"label": "Status means",
+			"default": "auto",
+			"options": [
+				{
+					"value": "auto",
+					"label": "Read it from the words (no mark unless they say)"
+				},
+				{
+					"value": "open",
+					"label": "Can be had (a solid mark)"
+				},
+				{
+					"value": "pending",
+					"label": "Pending, such as under offer (a half mark)"
+				},
+				{
+					"value": "closed",
+					"label": "Closed, such as sold or let (an outline, the line muted)"
+				},
+				{
+					"value": "stage",
+					"label": "A stage, such as under construction (no mark)"
+				}
+			],
+			"description": "The mark beside the availability text follows the listing cards."
+		},
+		"price": {
+			"type": "string",
+			"label": "Price",
+			"default": ""
+		},
+		"priceNote": {
+			"type": "string",
+			"label": "Price note",
+			"default": ""
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": ""
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Primary button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Actions"
+		},
+		"note": {
+			"type": "string",
+			"label": "Note below the button",
+			"default": ""
+		},
+		"images": {
+			"type": "list",
+			"label": "Detail photographs",
+			"itemLabel": "Image",
+			"fields": {
+				"image": {
+					"type": "image",
+					"label": "Image",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					}
+				},
+				"caption": {
+					"type": "string",
+					"label": "Caption",
+					"default": ""
+				}
+			},
+			"default": [],
+			"max": 24,
+			"titleField": "caption",
+			"description": "The first photograph sits by the packing list. The rest follow the guide’s account. If there is no opening photograph, the first one opens the page."
+		},
+		"items": {
+			"type": "list",
+			"label": "Particulars",
+			"itemLabel": "Item",
+			"titleField": "title",
+			"fields": {
+				"group": {
+					"type": "string",
+					"label": "Group",
+					"default": "",
+					"description": "Rows with the same group name are listed together under it, in the order the names first appear. Leave empty for one list."
+				},
+				"title": {
+					"type": "string",
+					"label": "Label",
+					"default": "Walking boots",
+					"sampleDefault": true
+				},
+				"description": {
+					"type": "string",
+					"label": "Detail",
+					"default": ""
+				}
+			},
+			"default": [],
+			"max": 24
+		},
+		"body": {
+			"type": "richtext",
+			"label": "Guide’s account",
+			"default": [],
+			"codeForm": "blocks"
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead",
+		"image",
+		"jumpLabel",
+		"itinerary.time",
+		"itinerary.title",
+		"itinerary.place",
+		"itinerary.text",
+		"timing",
+		"facts.label",
+		"facts.value",
+		"price",
+		"priceNote",
+		"actionLabel",
+		"note",
+		"images.image",
+		"images.caption",
+		"items.title",
+		"items.description",
+		"body"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "md-stops",
+					"tag": "ol",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-itinerary",
+							"list": "itinerary",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-stop",
+									"tag": "li",
+									"when": {
+										"$item": "title"
+									},
+									"children": [
+										{
+											"kind": "text",
+											"id": "time",
+											"tag": "p",
+											"text": {
+												"$item": "time"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "title",
+											"tag": "h3",
+											"text": {
+												"$item": "title"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "place",
+											"tag": "p",
+											"text": {
+												"$item": "place"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "text",
+											"text": {
+												"$item": "text"
+											},
+											"tag": "p"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "timing",
+					"tag": "p",
+					"text": {
+						"$prop": "timing"
+					},
+					"when": {
+						"$prop": "itinerary"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "summary",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "element",
+							"id": "md-facts-list",
+							"tag": "dl",
+							"children": [
+								{
+									"kind": "repeat",
+									"id": "md-facts",
+									"list": "facts",
+									"children": [
+										{
+											"kind": "element",
+											"id": "md-fact",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "label",
+													"tag": "dt",
+													"text": {
+														"$item": "label"
+													},
+													"when": {
+														"$item": "label"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "value",
+													"tag": "dd",
+													"text": {
+														"$item": "value"
+													},
+													"when": {
+														"$item": "value"
+													}
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"kind": "element",
+							"id": "offer",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "status",
+									"tag": "p",
+									"text": {
+										"$prop": "status"
+									},
+									"when": {
+										"$prop": "status"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "price",
+									"tag": "span",
+									"text": {
+										"$prop": "price"
+									},
+									"when": {
+										"$prop": "price"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "priceNote",
+									"tag": "span",
+									"text": {
+										"$prop": "priceNote"
+									},
+									"when": {
+										"$prop": "price"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "note",
+									"tag": "p",
+									"text": {
+										"$prop": "note"
+									},
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "list",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-items",
+							"list": "items",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-item",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "itemTitle",
+											"tag": "p",
+											"text": {
+												"$item": "title"
+											},
+											"when": {
+												"$item": "title"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "description",
+											"tag": "p",
+											"text": {
+												"$item": "description"
+											},
+											"when": {
+												"$item": "description"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "rich",
+					"id": "body",
+					"text": {
+						"$prop": "body"
+					}
+				},
+				{
+					"kind": "repeat",
+					"id": "md-images",
+					"list": "images",
+					"children": [
+						{
+							"kind": "text",
+							"id": "caption",
+							"tag": "figcaption",
+							"text": {
+								"$item": "caption"
+							},
+							"when": {
+								"$item": "image"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Tour name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Opening lines",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Fact label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "facts"
+		},
+		"value": {
+			"nodeId": "value",
+			"label": "Fact value",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "facts"
+		},
+		"offer": {
+			"nodeId": "offer",
+			"label": "Price and enquiry",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"status": {
+			"nodeId": "status",
+			"label": "Availability",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"price": {
+			"nodeId": "price",
+			"label": "Price",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"priceNote": {
+			"nodeId": "priceNote",
+			"label": "Price note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"background",
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"radius"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Button note",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"group": {
+			"nodeId": "group",
+			"label": "Group heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Particulars",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"itemTitle": {
+			"nodeId": "itemTitle",
+			"label": "Item",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "Detail",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Guide’s account",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"photo": {
+			"nodeId": "photo",
+			"label": "Detail photograph",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"caption": {
+			"nodeId": "caption",
+			"label": "Caption",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"paceLabel": {
+			"nodeId": "paceLabel",
+			"label": "First fact label",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"pace": {
+			"nodeId": "pace",
+			"label": "Length and pace",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"field": {
+			"nodeId": "field",
+			"label": "Route background",
+			"styleControls": [
+				"background",
+				"color"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"image": {
+			"nodeId": "image",
+			"label": "Opening photograph",
+			"styleControls": [
+				"objectPosition"
+			]
+		},
+		"words": {
+			"nodeId": "words",
+			"label": "Stop details",
+			"styleControls": [
+				"color"
+			]
+		},
+		"time": {
+			"nodeId": "time",
+			"label": "Time",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "itinerary"
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Stop name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "itinerary"
+		},
+		"place": {
+			"nodeId": "place",
+			"label": "Place",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"text": {
+			"nodeId": "text",
+			"label": "Description",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"timing": {
+			"nodeId": "timing",
+			"label": "Note about times",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"summary": {
+			"nodeId": "summary",
+			"label": "Practical details",
+			"styleControls": [
+				"paddingBlock"
+			]
+		}
+	}
+}

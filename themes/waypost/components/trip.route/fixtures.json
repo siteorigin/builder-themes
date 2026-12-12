@@ -1,0 +1,1361 @@
+{
+	"headland-walk": {
+		"props": {
+			"heading": "Headland Walk",
+			"lead": "A day on the clifftop path between two bays, with a guide who knows the geology and the birds.",
+			"image": {
+				"assetId": "@media:ot-headland-1",
+				"alt": "Headland Walk"
+			},
+			"jumpLabel": "Pace, access and price",
+			"itinerary": [
+				{
+					"id": "r1",
+					"time": "09:30",
+					"title": "Meet the guide",
+					"place": "Harbour car park",
+					"text": "We’ll check your boots and the weather before we set off."
+				},
+				{
+					"id": "r2",
+					"time": "10:00",
+					"title": "The climb",
+					"place": "South headland",
+					"text": "We climb steadily, then the path runs level along the cliff."
+				},
+				{
+					"id": "r3",
+					"time": "12:30",
+					"title": "Lunch",
+					"place": "Pebble bay",
+					"text": "We stop here for a long lunch out of the wind. We’ll bring the hot drink."
+				},
+				{
+					"id": "r4",
+					"time": "14:30",
+					"title": "The way back",
+					"place": "Farm track",
+					"text": "We take the inland track through the fields to the harbour."
+				}
+			],
+			"timing": "Times are a guide. We adjust them to suit the weather and the group.",
+			"facts": [
+				{
+					"id": "r5",
+					"label": "Duration and pace",
+					"value": "We walk 11 km at a moderate pace in about 6 hours."
+				},
+				{
+					"id": "r6",
+					"label": "Meeting point",
+					"value": "The harbour car park"
+				},
+				{
+					"id": "r7",
+					"label": "Group size",
+					"value": "Up to 10 guests"
+				},
+				{
+					"id": "r8",
+					"label": "Who it suits",
+					"value": "Ages ten and over. You’ll need to walk for several hours on uneven ground."
+				},
+				{
+					"id": "r9",
+					"label": "Access",
+					"value": "The path isn’t suitable for wheelchairs or pushchairs. Tell us about any health condition that affects your walking."
+				}
+			],
+			"price": "From £48 per person",
+			"priceNote": "Illustrative price",
+			"actionLabel": "Ask about this tour",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"note": "An enquiry is not a booking.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:ot-headland-2",
+						"alt": ""
+					}
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:ot-hero",
+						"alt": ""
+					}
+				}
+			],
+			"items": [
+				{
+					"id": "r10",
+					"group": "Included",
+					"title": "A qualified local guide",
+					"description": ""
+				},
+				{
+					"id": "r11",
+					"group": "Included",
+					"title": "A hot drink at lunch",
+					"description": ""
+				},
+				{
+					"id": "r12",
+					"group": "Included",
+					"title": "A printed map to keep",
+					"description": ""
+				},
+				{
+					"id": "r13",
+					"group": "Not included",
+					"title": "Lunch",
+					"description": ""
+				},
+				{
+					"id": "r14",
+					"group": "Bring",
+					"title": "Waterproof jacket",
+					"description": ""
+				},
+				{
+					"id": "r15",
+					"group": "Bring",
+					"title": "Walking boots or sturdy shoes",
+					"description": ""
+				},
+				{
+					"id": "r16",
+					"group": "Bring",
+					"title": "Water and a packed lunch",
+					"description": ""
+				},
+				{
+					"id": "r17",
+					"group": "Bring",
+					"title": "Sun cream and a hat",
+					"description": ""
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We walk the cliff path from the harbour to the next bay and back by the inland track, stopping where there is something to see or somewhere to sit."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll point out the rock layers in the cliffs and the seabirds nesting on them in season."
+						}
+					]
+				}
+			]
+		}
+	},
+	"ridge-day": {
+		"props": {
+			"heading": "Ridge Day",
+			"lead": "The long ridge above the valley, with views to both coasts on a clear day.",
+			"image": {
+				"assetId": "@media:ot-ridge-1",
+				"alt": "Ridge Day"
+			},
+			"jumpLabel": "Pace, access and price",
+			"itinerary": [
+				{
+					"id": "r33",
+					"time": "09:00",
+					"title": "Meet the guide",
+					"place": "Village hall car park",
+					"text": "We’ll check your kit and talk you through the route."
+				},
+				{
+					"id": "r34",
+					"time": "09:30",
+					"title": "The climb",
+					"place": "The ridge path",
+					"text": "The steepest stretch comes first. We’ll take it steadily."
+				},
+				{
+					"id": "r35",
+					"time": "12:30",
+					"title": "Lunch",
+					"place": "Summit shelter",
+					"text": "We’ll stop just below the summit, out of the wind and with a view."
+				},
+				{
+					"id": "r36",
+					"time": "14:00",
+					"title": "On the level",
+					"place": "The ridge",
+					"text": "The path levels out and the views open up."
+				},
+				{
+					"id": "r37",
+					"time": "15:00",
+					"title": "The descent",
+					"place": "Village",
+					"text": "We take the easy descent along the valley track."
+				}
+			],
+			"timing": "Times are a guide. We adjust them to suit the weather and the group.",
+			"facts": [
+				{
+					"id": "r38",
+					"label": "Duration and pace",
+					"value": "We walk 15 km at a brisk pace in about 7 hours, with 600 m of climbing."
+				},
+				{
+					"id": "r39",
+					"label": "Meeting point",
+					"value": "The village hall car park"
+				},
+				{
+					"id": "r40",
+					"label": "Group size",
+					"value": "Up to 8 guests"
+				},
+				{
+					"id": "r41",
+					"label": "Who it suits",
+					"value": "Fit walkers who are used to a full day in the hills."
+				},
+				{
+					"id": "r42",
+					"label": "The climb",
+					"value": "This walk isn’t for young children or anyone who can’t climb steadily for an hour."
+				}
+			],
+			"price": "From £58 per person",
+			"priceNote": "Illustrative price",
+			"actionLabel": "Ask about this tour",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"note": "An enquiry is not a booking.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:ot-ridge-2",
+						"alt": ""
+					}
+				}
+			],
+			"items": [
+				{
+					"id": "r43",
+					"group": "Included",
+					"title": "A qualified mountain-leader guide",
+					"description": ""
+				},
+				{
+					"id": "r44",
+					"group": "Included",
+					"title": "A first-aid kit and a group shelter",
+					"description": ""
+				},
+				{
+					"id": "r45",
+					"group": "Not included",
+					"title": "Lunch",
+					"description": ""
+				},
+				{
+					"id": "r46",
+					"group": "Bring",
+					"title": "Waterproof jacket",
+					"description": ""
+				},
+				{
+					"id": "r47",
+					"group": "Bring",
+					"title": "Walking boots or sturdy shoes",
+					"description": ""
+				},
+				{
+					"id": "r48",
+					"group": "Bring",
+					"title": "Water and a packed lunch",
+					"description": ""
+				},
+				{
+					"id": "r49",
+					"group": "Bring",
+					"title": "Sun cream and a hat",
+					"description": ""
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A full day on the ridge, with the longest climb in the first hour and the views for the rest. We carry the group’s first-aid kit and a shelter."
+						}
+					]
+				}
+			]
+		}
+	},
+	"estuary-paddle": {
+		"props": {
+			"heading": "Estuary Paddle",
+			"lead": "A slow paddle along the estuary on the rising tide, with time ashore on the sandbanks.",
+			"image": {
+				"assetId": "@media:ot-paddle-1",
+				"alt": "Estuary Paddle"
+			},
+			"jumpLabel": "Pace, access and price",
+			"itinerary": [
+				{
+					"id": "r18",
+					"time": "10:00",
+					"title": "Meet and kit up",
+					"place": "Boatyard slipway",
+					"text": "We’ll fit your buoyancy aid, talk through safety and show you how to paddle on dry land."
+				},
+				{
+					"id": "r19",
+					"time": "10:45",
+					"title": "On the water",
+					"place": "The estuary",
+					"text": "We paddle out on the rising tide."
+				},
+				{
+					"id": "r20",
+					"time": "12:00",
+					"title": "A break ashore",
+					"place": "Sandbank",
+					"text": "We’ll stop for a hot drink. There’s time for a wade."
+				},
+				{
+					"id": "r21",
+					"time": "13:30",
+					"title": "The return",
+					"place": "Boatyard slipway",
+					"text": "We return with the tide."
+				}
+			],
+			"timing": "Times are a guide. We adjust them to suit the weather and the group.",
+			"facts": [
+				{
+					"id": "r22",
+					"label": "Duration and pace",
+					"value": "It’s an easy paddle of about 6 km. Allow about 4 hours."
+				},
+				{
+					"id": "r23",
+					"label": "Meeting point",
+					"value": "The slipway at the boatyard"
+				},
+				{
+					"id": "r24",
+					"label": "Group size",
+					"value": "Up to 8 guests"
+				},
+				{
+					"id": "r25",
+					"label": "Who it suits",
+					"value": "Ages ten and over. You must be able to swim and feel confident around water."
+				},
+				{
+					"id": "r26",
+					"label": "Children",
+					"value": "Under sixteens must come with an adult."
+				}
+			],
+			"price": "From £55 per person",
+			"priceNote": "Illustrative price",
+			"actionLabel": "Ask about this tour",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"note": "An enquiry is not a booking.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:ot-paddle-2",
+						"alt": ""
+					}
+				}
+			],
+			"items": [
+				{
+					"id": "r27",
+					"group": "Included",
+					"title": "Kayak, paddle and buoyancy aid",
+					"description": ""
+				},
+				{
+					"id": "r28",
+					"group": "Included",
+					"title": "Two guides",
+					"description": ""
+				},
+				{
+					"id": "r29",
+					"group": "Included",
+					"title": "A hot drink",
+					"description": ""
+				},
+				{
+					"id": "r30",
+					"group": "Not included",
+					"title": "Lunch",
+					"description": "There is a café near the slipway"
+				},
+				{
+					"id": "r31",
+					"group": "Bring",
+					"title": "A waterproof bag for your phone",
+					"description": ""
+				},
+				{
+					"id": "r32",
+					"group": "Bring",
+					"title": "Spare clothes in the car",
+					"description": ""
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Two of us lead the group in sea kayaks. The tide does most of the work, and we stop on the sandbanks for a hot drink."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "You don’t need any experience. We teach you how to paddle before we set off."
+						}
+					]
+				}
+			]
+		}
+	},
+	"long-name": {
+		"props": {
+			"heading": "A morning listening for birds along the boardwalks of the marsh",
+			"lead": "A slow morning on the marsh boardwalks with a guide who can tell you what you are hearing.",
+			"image": {
+				"assetId": "@media:ot-marsh-1",
+				"alt": "Marsh Birds"
+			},
+			"jumpLabel": "Pace, access and price",
+			"itinerary": [
+				{
+					"id": "r50",
+					"time": "07:30",
+					"title": "An early start",
+					"place": "Reserve car park",
+					"text": "We’ll hand out binoculars and tell you what to look for."
+				},
+				{
+					"id": "r51",
+					"time": "08:00",
+					"title": "The first hide",
+					"place": "Reed hide",
+					"text": "We sit and listen before we look."
+				},
+				{
+					"id": "r52",
+					"time": "09:30",
+					"title": "The loop",
+					"place": "Marsh boardwalk",
+					"text": "We take it slowly, pointing out birds as we go."
+				},
+				{
+					"id": "r53",
+					"time": "10:30",
+					"title": "A hot drink",
+					"place": "Reserve car park",
+					"text": "Back at the car park, we’ll check off the birds we saw."
+				}
+			],
+			"timing": "Times are a guide. We adjust them to suit the weather and the group.",
+			"facts": [
+				{
+					"id": "r54",
+					"label": "Duration and pace",
+					"value": "We walk 3 km at a gentle pace along level boardwalks in about 3 hours."
+				},
+				{
+					"id": "r55",
+					"label": "Meeting point",
+					"value": "The reserve visitor car park"
+				},
+				{
+					"id": "r56",
+					"label": "Group size",
+					"value": "Up to 6 guests"
+				},
+				{
+					"id": "r57",
+					"label": "Who it suits",
+					"value": "All ages and most abilities."
+				},
+				{
+					"id": "r58",
+					"label": "Access",
+					"value": "The boardwalk is about 1.2 metres wide and suits wheelchairs in dry weather. Please ask us about access before you come."
+				}
+			],
+			"price": "From £32 per person",
+			"priceNote": "Illustrative price",
+			"actionLabel": "Ask about this tour",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"note": "An enquiry is not a booking.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:ot-marsh-2",
+						"alt": ""
+					}
+				}
+			],
+			"items": [
+				{
+					"id": "r59",
+					"group": "Included",
+					"title": "Binoculars to borrow",
+					"description": ""
+				},
+				{
+					"id": "r60",
+					"group": "Included",
+					"title": "A guide",
+					"description": ""
+				},
+				{
+					"id": "r61",
+					"group": "Included",
+					"title": "A hot drink",
+					"description": ""
+				},
+				{
+					"id": "r62",
+					"group": "Bring",
+					"title": "Warm clothes",
+					"description": "The marsh is cold early on"
+				},
+				{
+					"id": "r63",
+					"group": "Bring",
+					"title": "Waterproof shoes",
+					"description": ""
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We start early, while the marsh is quiet. We’ll lend you binoculars for the morning."
+						}
+					]
+				}
+			]
+		}
+	},
+	"one-picture": {
+		"props": {
+			"heading": "Valley Cycle",
+			"lead": "A gentle ride along the old railway line and quiet lanes, with a long lunch in a village.",
+			"image": {
+				"assetId": "@media:ot-cycle-1",
+				"alt": "Valley Cycle"
+			},
+			"jumpLabel": "Pace, access and price",
+			"itinerary": [
+				{
+					"id": "r64",
+					"time": "10:00",
+					"title": "Getting ready",
+					"place": "Old station",
+					"text": "We’ll fit the bikes and check helmets."
+				},
+				{
+					"id": "r65",
+					"time": "10:30",
+					"title": "Along the old line",
+					"place": "Railway path",
+					"text": "We start on a flat stretch with no traffic."
+				},
+				{
+					"id": "r66",
+					"time": "12:30",
+					"title": "Lunch",
+					"place": "Village green",
+					"text": "We’ll take a long break. You pay for your own lunch."
+				},
+				{
+					"id": "r67",
+					"time": "14:00",
+					"title": "The way back",
+					"place": "Quiet lanes",
+					"text": "There’s a little more climbing on the small roads home."
+				}
+			],
+			"timing": "Times are a guide. We adjust them to suit the weather and the group.",
+			"facts": [
+				{
+					"id": "r68",
+					"label": "Duration and pace",
+					"value": "We ride 25 km at an easy pace in about 5 hours. Most of the route is flat."
+				},
+				{
+					"id": "r69",
+					"label": "Meeting point",
+					"value": "The old station"
+				},
+				{
+					"id": "r70",
+					"label": "Group size",
+					"value": "Up to 10 guests"
+				},
+				{
+					"id": "r71",
+					"label": "Who it suits",
+					"value": "Confident riders who can cycle for several hours."
+				},
+				{
+					"id": "r72",
+					"label": "Children",
+					"value": "Children must come with an adult and feel confident on lanes."
+				}
+			],
+			"price": "From £44 per person",
+			"priceNote": "Illustrative price; bike hire costs extra",
+			"actionLabel": "Ask about this tour",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"note": "An enquiry is not a booking.",
+			"images": [],
+			"items": [
+				{
+					"id": "r73",
+					"group": "Included",
+					"title": "A guide",
+					"description": ""
+				},
+				{
+					"id": "r74",
+					"group": "Included",
+					"title": "A tool kit and a spare inner tube",
+					"description": ""
+				},
+				{
+					"id": "r75",
+					"group": "Not included",
+					"title": "Bike hire",
+					"description": "Ask us about the extra cost when you enquire"
+				},
+				{
+					"id": "r76",
+					"group": "Not included",
+					"title": "Lunch",
+					"description": "At your own cost, in the village"
+				},
+				{
+					"id": "r77",
+					"group": "Bring",
+					"title": "Your own bike",
+					"description": "If you are not hiring one"
+				},
+				{
+					"id": "r78",
+					"group": "Bring",
+					"title": "A helmet",
+					"description": "Unless you hire one"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The route follows a traffic-free railway path and then quiet lanes. It is mostly flat and we stop often."
+						}
+					]
+				}
+			]
+		}
+	},
+	"no-pictures": {
+		"props": {
+			"heading": "Headland Walk",
+			"lead": "A day on the clifftop path between two bays, with a guide who knows the geology and the birds.",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"jumpLabel": "Pace, access and price",
+			"itinerary": [
+				{
+					"id": "r1",
+					"time": "09:30",
+					"title": "Meet the guide",
+					"place": "Harbour car park",
+					"text": "We’ll check your boots and the weather before we set off."
+				},
+				{
+					"id": "r2",
+					"time": "10:00",
+					"title": "The climb",
+					"place": "South headland",
+					"text": "We climb steadily, then the path runs level along the cliff."
+				},
+				{
+					"id": "r3",
+					"time": "12:30",
+					"title": "Lunch",
+					"place": "Pebble bay",
+					"text": "We stop here for a long lunch out of the wind. We’ll bring the hot drink."
+				},
+				{
+					"id": "r4",
+					"time": "14:30",
+					"title": "The way back",
+					"place": "Farm track",
+					"text": "We take the inland track through the fields to the harbour."
+				}
+			],
+			"timing": "Times are a guide. We adjust them to suit the weather and the group.",
+			"facts": [
+				{
+					"id": "r5",
+					"label": "Duration and pace",
+					"value": "We walk 11 km at a moderate pace in about 6 hours."
+				},
+				{
+					"id": "r6",
+					"label": "Meeting point",
+					"value": "The harbour car park"
+				},
+				{
+					"id": "r7",
+					"label": "Group size",
+					"value": "Up to 10 guests"
+				},
+				{
+					"id": "r8",
+					"label": "Who it suits",
+					"value": "Ages ten and over. You’ll need to walk for several hours on uneven ground."
+				},
+				{
+					"id": "r9",
+					"label": "Access",
+					"value": "The path isn’t suitable for wheelchairs or pushchairs. Tell us about any health condition that affects your walking."
+				}
+			],
+			"price": "From £48 per person",
+			"priceNote": "Illustrative price",
+			"actionLabel": "Ask about this tour",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"note": "An enquiry is not a booking.",
+			"images": [],
+			"items": [
+				{
+					"id": "r10",
+					"group": "Included",
+					"title": "A qualified local guide",
+					"description": ""
+				},
+				{
+					"id": "r11",
+					"group": "Included",
+					"title": "A hot drink at lunch",
+					"description": ""
+				},
+				{
+					"id": "r12",
+					"group": "Included",
+					"title": "A printed map to keep",
+					"description": ""
+				},
+				{
+					"id": "r13",
+					"group": "Not included",
+					"title": "Lunch",
+					"description": ""
+				},
+				{
+					"id": "r14",
+					"group": "Bring",
+					"title": "Waterproof jacket",
+					"description": ""
+				},
+				{
+					"id": "r15",
+					"group": "Bring",
+					"title": "Walking boots or sturdy shoes",
+					"description": ""
+				},
+				{
+					"id": "r16",
+					"group": "Bring",
+					"title": "Water and a packed lunch",
+					"description": ""
+				},
+				{
+					"id": "r17",
+					"group": "Bring",
+					"title": "Sun cream and a hat",
+					"description": ""
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We walk the cliff path from the harbour to the next bay and back by the inland track, stopping where there is something to see or somewhere to sit."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll point out the rock layers in the cliffs and the seabirds nesting on them in season."
+						}
+					]
+				}
+			]
+		}
+	},
+	"no-itinerary": {
+		"props": {
+			"heading": "Estuary Paddle",
+			"lead": "A slow paddle along the estuary on the rising tide, with time ashore on the sandbanks.",
+			"image": {
+				"assetId": "@media:ot-paddle-1",
+				"alt": "Estuary Paddle"
+			},
+			"jumpLabel": "Pace, access and price",
+			"itinerary": [],
+			"timing": "Times are a guide. We adjust them to suit the weather and the group.",
+			"facts": [
+				{
+					"id": "r22",
+					"label": "Duration and pace",
+					"value": "It’s an easy paddle of about 6 km. Allow about 4 hours."
+				},
+				{
+					"id": "r23",
+					"label": "Meeting point",
+					"value": "The slipway at the boatyard"
+				},
+				{
+					"id": "r24",
+					"label": "Group size",
+					"value": "Up to 8 guests"
+				},
+				{
+					"id": "r25",
+					"label": "Who it suits",
+					"value": "Ages ten and over. You must be able to swim and feel confident around water."
+				},
+				{
+					"id": "r26",
+					"label": "Children",
+					"value": "Under sixteens must come with an adult."
+				}
+			],
+			"price": "From £55 per person",
+			"priceNote": "Illustrative price",
+			"actionLabel": "Ask about this tour",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"note": "An enquiry is not a booking.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:ot-paddle-2",
+						"alt": ""
+					}
+				}
+			],
+			"items": [
+				{
+					"id": "r27",
+					"group": "Included",
+					"title": "Kayak, paddle and buoyancy aid",
+					"description": ""
+				},
+				{
+					"id": "r28",
+					"group": "Included",
+					"title": "Two guides",
+					"description": ""
+				},
+				{
+					"id": "r29",
+					"group": "Included",
+					"title": "A hot drink",
+					"description": ""
+				},
+				{
+					"id": "r30",
+					"group": "Not included",
+					"title": "Lunch",
+					"description": "There is a café near the slipway"
+				},
+				{
+					"id": "r31",
+					"group": "Bring",
+					"title": "A waterproof bag for your phone",
+					"description": ""
+				},
+				{
+					"id": "r32",
+					"group": "Bring",
+					"title": "Spare clothes in the car",
+					"description": ""
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Two of us lead the group in sea kayaks. The tide does most of the work, and we stop on the sandbanks for a hot drink."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "You don’t need any experience. We teach you how to paddle before we set off."
+						}
+					]
+				}
+			]
+		}
+	},
+	"one-stop": {
+		"props": {
+			"heading": "Headland Walk",
+			"lead": "A day on the clifftop path between two bays, with a guide who knows the geology and the birds.",
+			"image": {
+				"assetId": "@media:ot-headland-1",
+				"alt": "Headland Walk"
+			},
+			"jumpLabel": "Pace, access and price",
+			"itinerary": [
+				{
+					"id": "r1",
+					"time": "09:30",
+					"title": "Meet the guide",
+					"place": "Harbour car park",
+					"text": "We’ll check your boots and the weather before we set off."
+				}
+			],
+			"timing": "Times are a guide. We adjust them to suit the weather and the group.",
+			"facts": [
+				{
+					"id": "r5",
+					"label": "Duration and pace",
+					"value": "We walk 11 km at a moderate pace in about 6 hours."
+				},
+				{
+					"id": "r6",
+					"label": "Meeting point",
+					"value": "The harbour car park"
+				},
+				{
+					"id": "r7",
+					"label": "Group size",
+					"value": "Up to 10 guests"
+				},
+				{
+					"id": "r8",
+					"label": "Who it suits",
+					"value": "Ages ten and over. You’ll need to walk for several hours on uneven ground."
+				},
+				{
+					"id": "r9",
+					"label": "Access",
+					"value": "The path isn’t suitable for wheelchairs or pushchairs. Tell us about any health condition that affects your walking."
+				}
+			],
+			"price": "From £48 per person",
+			"priceNote": "Illustrative price",
+			"actionLabel": "Ask about this tour",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"note": "An enquiry is not a booking.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:ot-headland-2",
+						"alt": ""
+					}
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:ot-hero",
+						"alt": ""
+					}
+				}
+			],
+			"items": [
+				{
+					"id": "r10",
+					"group": "Included",
+					"title": "A qualified local guide",
+					"description": ""
+				},
+				{
+					"id": "r11",
+					"group": "Included",
+					"title": "A hot drink at lunch",
+					"description": ""
+				},
+				{
+					"id": "r12",
+					"group": "Included",
+					"title": "A printed map to keep",
+					"description": ""
+				},
+				{
+					"id": "r13",
+					"group": "Not included",
+					"title": "Lunch",
+					"description": ""
+				},
+				{
+					"id": "r14",
+					"group": "Bring",
+					"title": "Waterproof jacket",
+					"description": ""
+				},
+				{
+					"id": "r15",
+					"group": "Bring",
+					"title": "Walking boots or sturdy shoes",
+					"description": ""
+				},
+				{
+					"id": "r16",
+					"group": "Bring",
+					"title": "Water and a packed lunch",
+					"description": ""
+				},
+				{
+					"id": "r17",
+					"group": "Bring",
+					"title": "Sun cream and a hat",
+					"description": ""
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We walk the cliff path from the harbour to the next bay and back by the inland track, stopping where there is something to see or somewhere to sit."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll point out the rock layers in the cliffs and the seabirds nesting on them in season."
+						}
+					]
+				}
+			]
+		}
+	},
+	"eight-stops": {
+		"props": {
+			"heading": "Headland Walk",
+			"lead": "A day on the clifftop path between two bays, with a guide who knows the geology and the birds.",
+			"image": {
+				"assetId": "@media:ot-headland-1",
+				"alt": "Headland Walk"
+			},
+			"jumpLabel": "Pace, access and price",
+			"itinerary": [
+				{
+					"id": "s0",
+					"time": "09:30",
+					"title": "At the harbour car park",
+					"text": "We’ll meet you here.",
+					"place": ""
+				},
+				{
+					"id": "s1",
+					"time": "",
+					"title": "Before we leave",
+					"text": "We’ll check boots and weather.",
+					"place": ""
+				},
+				{
+					"id": "s2",
+					"time": "10:00",
+					"title": "Up onto the headland",
+					"text": "We climb steadily out of the harbour.",
+					"place": ""
+				},
+				{
+					"id": "s3",
+					"time": "",
+					"title": "The cliff path",
+					"text": "Once we’re up, the path runs level along the cliff.",
+					"place": ""
+				},
+				{
+					"id": "s4",
+					"time": "",
+					"title": "Along the cliff",
+					"text": "We’ll look for the rock layers in the cliffs and the seabirds nesting on them in season.",
+					"place": ""
+				},
+				{
+					"id": "s5",
+					"time": "12:30",
+					"title": "Pebble bay",
+					"text": "We stop for lunch out of the wind. Bring a packed lunch. We’ll bring the hot drink.",
+					"place": ""
+				},
+				{
+					"id": "s6",
+					"time": "14:30",
+					"title": "The inland track",
+					"text": "We head back through the fields.",
+					"place": ""
+				},
+				{
+					"id": "s7",
+					"time": "",
+					"title": "The harbour",
+					"text": "We finish where we started.",
+					"place": ""
+				}
+			],
+			"timing": "Times are a guide. We adjust them to suit the weather and the group.",
+			"facts": [
+				{
+					"id": "r5",
+					"label": "Duration and pace",
+					"value": "We walk 11 km at a moderate pace in about 6 hours."
+				},
+				{
+					"id": "r6",
+					"label": "Meeting point",
+					"value": "The harbour car park"
+				},
+				{
+					"id": "r7",
+					"label": "Group size",
+					"value": "Up to 10 guests"
+				},
+				{
+					"id": "r8",
+					"label": "Who it suits",
+					"value": "Ages ten and over. You’ll need to walk for several hours on uneven ground."
+				},
+				{
+					"id": "r9",
+					"label": "Access",
+					"value": "The path isn’t suitable for wheelchairs or pushchairs. Tell us about any health condition that affects your walking."
+				}
+			],
+			"price": "From £48 per person",
+			"priceNote": "Illustrative price",
+			"actionLabel": "Ask about this tour",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"note": "An enquiry is not a booking.",
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:ot-headland-2",
+						"alt": ""
+					}
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:ot-hero",
+						"alt": ""
+					}
+				}
+			],
+			"items": [
+				{
+					"id": "r10",
+					"group": "Included",
+					"title": "A qualified local guide",
+					"description": ""
+				},
+				{
+					"id": "r11",
+					"group": "Included",
+					"title": "A hot drink at lunch",
+					"description": ""
+				},
+				{
+					"id": "r12",
+					"group": "Included",
+					"title": "A printed map to keep",
+					"description": ""
+				},
+				{
+					"id": "r13",
+					"group": "Not included",
+					"title": "Lunch",
+					"description": ""
+				},
+				{
+					"id": "r14",
+					"group": "Bring",
+					"title": "Waterproof jacket",
+					"description": ""
+				},
+				{
+					"id": "r15",
+					"group": "Bring",
+					"title": "Walking boots or sturdy shoes",
+					"description": ""
+				},
+				{
+					"id": "r16",
+					"group": "Bring",
+					"title": "Water and a packed lunch",
+					"description": ""
+				},
+				{
+					"id": "r17",
+					"group": "Bring",
+					"title": "Sun cream and a hat",
+					"description": ""
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We walk the cliff path from the harbour to the next bay and back by the inland track, stopping where there is something to see or somewhere to sit."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We’ll point out the rock layers in the cliffs and the seabirds nesting on them in season."
+						}
+					]
+				}
+			]
+		}
+	},
+	"rtl": {
+		"lang": "ar",
+		"props": {
+			"heading": "المشي على الساحل",
+			"lead": "نسير على الدرب بين خليجين مع مرشد يعرف الطيور والصخور.",
+			"image": {
+				"assetId": "@media:ot-headland-1",
+				"alt": "Headland Walk"
+			},
+			"jumpLabel": "تفاصيل الرحلة والسعر",
+			"itinerary": [
+				{
+					"id": "s0",
+					"time": "09:30",
+					"title": "اللقاء عند الميناء",
+					"text": "نتحقق من الأحذية والطقس قبل الانطلاق.",
+					"place": ""
+				},
+				{
+					"id": "s1",
+					"time": "10:00",
+					"title": "الصعود",
+					"text": "نصعد تدريجياً ثم نسير على درب مستوٍ بمحاذاة الجرف.",
+					"place": ""
+				},
+				{
+					"id": "s2",
+					"time": "12:30",
+					"title": "الغداء عند الخليج",
+					"text": "نستريح بعيداً عن الرياح.",
+					"place": ""
+				},
+				{
+					"id": "s3",
+					"time": "14:30",
+					"title": "العودة",
+					"text": "نعود عبر الحقول إلى الميناء.",
+					"place": ""
+				}
+			],
+			"facts": [
+				{
+					"id": "a",
+					"label": "المدة والمسافة",
+					"value": "نسير مسافة ١١ كم في نحو ست ساعات."
+				},
+				{
+					"id": "b",
+					"label": "نقطة اللقاء",
+					"value": "موقف السيارات عند الميناء"
+				},
+				{
+					"id": "c",
+					"label": "المجموعة",
+					"value": "عشرة أشخاص على الأكثر"
+				}
+			],
+			"price": "من ٤٨ جنيهاً للشخص",
+			"priceNote": "سعر توضيحي",
+			"actionLabel": "استفسر عن الرحلة",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact/"
+			},
+			"note": "الاستفسار ليس حجزاً."
+		}
+	}
+}

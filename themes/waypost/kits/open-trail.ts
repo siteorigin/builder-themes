@@ -1,7 +1,7 @@
 /**
  * The Open Trail Experiences kit: a small tour operator (fictional) running guided days on a coast and its hills. Home
  * leads with the landscape and the tours; Tours lists the five trips with their duration, meeting point, pace and
- * group size on every card; each tour has a page with a trip summary, an itinerary on a time rail, inclusions and
+ * group size on every card; each tour has a page with a path through the day, the pace, inclusions and
  * exclusions and who it suits; About introduces the guides; FAQs answer the practical questions; Contact and booking
  * is an enquiry that says what happens next, with the tour chosen from a list so the enquiry keeps its context.
  *
@@ -29,7 +29,6 @@ const steps = (items: Step[]) => rows(items.map(([time, title, place, text]) => 
 const IN = 'Included';
 const OUT = 'Not included';
 const BRING = 'Bring';
-const SUITS = 'Who it suits';
 type Row = [string, string] | [string, string, string];
 const BRING_WALK: Row[] = [[OUT, 'Lunch'], [BRING, 'Waterproof jacket'], [BRING, 'Walking boots or sturdy shoes'], [BRING, 'Water and a packed lunch'], [BRING, 'Sun cream and a hat']];
 
@@ -45,24 +44,28 @@ const TOURS = [
       card: ['6 hours', 'Moderate, 11\u00a0km', 'The harbour', 'Ten and over'],
       price: 'From £48 per person',
       priceNote: PRICE_NOTE,
-      facts: [['Duration', 'About 6 hours'], ['Meeting point', 'The harbour car park'], ['Pace', 'Moderate, 11 km'], ['Group size', 'Up to 10 guests'], ['Suits', 'Ages ten and over']],
-      gallery: ['ot-headland-1', 'ot-headland-2', 'ot-hero'],
-      body: ['We walk the cliff path from the harbour to the next bay and back by the inland track, stopping where there is something to see or somewhere to sit.', 'Your guide will point out the rock layers in the cliffs and the seabirds nesting on them in season.'],
+      facts: [
+        ['Duration and pace', 'We walk 11 km at a moderate pace in about 6 hours.'],
+        ['Meeting point', 'The harbour car park'],
+        ['Group size', 'Up to 10 guests'],
+        ['Who it suits', 'Ages ten and over. You’ll need to walk for several hours on uneven ground.'],
+        ['Access', 'The path isn’t suitable for wheelchairs or pushchairs. Tell us about any health condition that affects your walking.']
+      ],
+      gallery: ['ot-headland-1', 'ot-headland-2'],
+      body: ['We walk the cliff path from the harbour to the next bay and back by the inland track, stopping where there is something to see or somewhere to sit.', 'We’ll point out the rock layers in the cliffs and the seabirds nesting on them in season.'],
       extra: {
         itinerary: steps([
-          ['09:30', 'Meet at the harbour car park', 'Harbour car park', 'A short welcome and a check of boots and weather.'],
-          ['10:00', 'Up onto the headland', 'South headland', 'A steady climb, then the path runs level along the cliff.'],
-          ['12:30', 'Lunch in the sheltered bay', 'Pebble bay', 'A long stop out of the wind.'],
-          ['14:30', 'Back by the inland track', 'Farm track', 'The path returns through fields to the harbour.']
+          ['09:30', 'Meet the guide', 'Harbour car park', 'We’ll check your boots and the weather before we set off.'],
+          ['10:00', 'The climb', 'South headland', 'We climb steadily, then the path runs level along the cliff.'],
+          ['12:30', 'Lunch', 'Pebble bay', 'We stop here for a long lunch out of the wind. We’ll bring the hot drink.'],
+          ['14:30', 'The way back', 'Farm track', 'We take the inland track through the fields to the harbour.']
         ]),
       },
       particulars: [
         [IN, 'A qualified local guide'],
         [IN, 'A hot drink at lunch'],
         [IN, 'A printed map to keep'],
-        ...BRING_WALK,
-        [SUITS, 'Ages ten and over', 'Who can walk for several hours on uneven ground'],
-        [SUITS, 'Not for wheelchairs or pushchairs', 'Tell us about any health condition that affects walking']
+        ...BRING_WALK
       ]
     },
     0
@@ -78,15 +81,21 @@ const TOURS = [
       card: ['4 hours', 'Easy, 6\u00a0km', 'The boatyard', 'Swimmers aged 10+'],
       price: 'From £55 per person',
       priceNote: PRICE_NOTE,
-      facts: [['Duration', 'About 4 hours'], ['Meeting point', 'The slipway at the boatyard'], ['Pace', 'Easy, about 6 km'], ['Group size', 'Up to 8 guests'], ['Suits', 'Swimmers, ten and over']],
+      facts: [
+        ['Duration and pace', 'It’s an easy paddle of about 6 km. Allow about 4 hours.'],
+        ['Meeting point', 'The slipway at the boatyard'],
+        ['Group size', 'Up to 8 guests'],
+        ['Who it suits', 'Ages ten and over. You must be able to swim and feel confident around water.'],
+        ['Children', 'Under sixteens must come with an adult.']
+      ],
       gallery: ['ot-paddle-1', 'ot-paddle-2'],
-      body: ['Two guides lead the group in sea kayaks. The tide does most of the work, and we stop on the sandbanks for a hot drink.', 'No experience is needed. We teach you how to paddle before we set off.'],
+      body: ['Two of us lead the group in sea kayaks. The tide does most of the work, and we stop on the sandbanks for a hot drink.', 'You don’t need any experience. We teach you how to paddle before we set off.'],
       extra: {
         itinerary: steps([
-          ['10:00', 'Meet and kit up', 'Boatyard slipway', 'Buoyancy aids, a safety talk and a short lesson on dry land.'],
+          ['10:00', 'Meet and kit up', 'Boatyard slipway', 'We’ll fit your buoyancy aid, talk through safety and show you how to paddle on dry land.'],
           ['10:45', 'On the water', 'The estuary', 'We paddle out on the rising tide.'],
-          ['12:00', 'A stop on the sandbank', 'Sandbank', 'A hot drink and time to wade.'],
-          ['13:30', 'Back to the slipway', 'Boatyard slipway', 'We return with the tide.']
+          ['12:00', 'A break ashore', 'Sandbank', 'We’ll stop for a hot drink. There’s time for a wade.'],
+          ['13:30', 'The return', 'Boatyard slipway', 'We return with the tide.']
         ]),
       },
       particulars: [
@@ -95,9 +104,7 @@ const TOURS = [
         [IN, 'A hot drink'],
         [OUT, 'Lunch', 'There is a café near the slipway'],
         [BRING, 'A waterproof bag for your phone'],
-        [BRING, 'Spare clothes in the car'],
-        [SUITS, 'Ages ten and over', 'Confident around water, and able to swim'],
-        [SUITS, 'Under sixteen', 'With an adult']
+        [BRING, 'Spare clothes in the car']
       ]
     },
     1
@@ -113,24 +120,28 @@ const TOURS = [
       card: ['7 hours', 'Brisk, 15\u00a0km', 'The village hall', 'Fit hill walkers'],
       price: 'From £58 per person',
       priceNote: PRICE_NOTE,
-      facts: [['Duration', 'About 7 hours'], ['Meeting point', 'The village hall car park'], ['Pace', 'Brisk, 15 km with 600 m of climbing'], ['Group size', 'Up to 8 guests'], ['Suits', 'Fit hill walkers']],
+      facts: [
+        ['Duration and pace', 'We walk 15 km at a brisk pace in about 7 hours, with 600 m of climbing.'],
+        ['Meeting point', 'The village hall car park'],
+        ['Group size', 'Up to 8 guests'],
+        ['Who it suits', 'Fit walkers who are used to a full day in the hills.'],
+        ['The climb', 'This walk isn’t for young children or anyone who can’t climb steadily for an hour.']
+      ],
       gallery: ['ot-ridge-1', 'ot-ridge-2'],
       body: ['A full day on the ridge, with the longest climb in the first hour and the views for the rest. We carry the group’s first-aid kit and a shelter.'],
       extra: {
         itinerary: steps([
-          ['09:00', 'Meet at the village hall', 'Village hall car park', 'Kit check and a route briefing.'],
-          ['09:30', 'The climb', 'The ridge path', 'The steepest section is first, at a steady pace.'],
-          ['12:30', 'Lunch below the summit', 'Summit shelter', 'Out of the wind, with the view.'],
-          ['14:00', 'Along the ridge', 'The ridge', 'A level walk with long views.'],
-          ['15:00', 'Down to the village', 'Village', 'An easy descent by the valley track.']
+          ['09:00', 'Meet the guide', 'Village hall car park', 'We’ll check your kit and talk you through the route.'],
+          ['09:30', 'The climb', 'The ridge path', 'The steepest stretch comes first. We’ll take it steadily.'],
+          ['12:30', 'Lunch', 'Summit shelter', 'We’ll stop just below the summit, out of the wind and with a view.'],
+          ['14:00', 'On the level', 'The ridge', 'The path levels out and the views open up.'],
+          ['15:00', 'The descent', 'Village', 'We take the easy descent along the valley track.']
         ]),
       },
       particulars: [
         [IN, 'A qualified mountain-leader guide'],
         [IN, 'A first-aid kit and a group shelter'],
-        ...BRING_WALK,
-        [SUITS, 'Fit walkers', 'Used to a full day on hills'],
-        [SUITS, 'Not for young children', 'Or anyone who cannot climb steadily for an hour']
+        ...BRING_WALK
       ]
     },
     2
@@ -146,15 +157,21 @@ const TOURS = [
       card: ['3 hours', 'Gentle, 3\u00a0km', 'The reserve', 'All ages'],
       price: 'From £32 per person',
       priceNote: PRICE_NOTE,
-      facts: [['Duration', 'About 3 hours'], ['Meeting point', 'The reserve visitor car park'], ['Pace', 'Gentle, 3 km on level boardwalk'], ['Group size', 'Up to 6 guests'], ['Suits', 'All ages']],
+      facts: [
+        ['Duration and pace', 'We walk 3 km at a gentle pace along level boardwalks in about 3 hours.'],
+        ['Meeting point', 'The reserve visitor car park'],
+        ['Group size', 'Up to 6 guests'],
+        ['Who it suits', 'All ages and most abilities.'],
+        ['Access', 'The boardwalk is about 1.2 metres wide and suits wheelchairs in dry weather. Please ask us about access before you come.']
+      ],
       gallery: ['ot-marsh-1', 'ot-marsh-2'],
-      body: ['We start early, while the marsh is quiet. The boardwalk is flat and wide enough for wheelchairs in dry weather. Binoculars are provided.'],
+      body: ['We start early, while the marsh is quiet. We’ll lend you binoculars for the morning.'],
       extra: {
         itinerary: steps([
-          ['07:30', 'Meet at the visitor car park', 'Reserve car park', 'Binoculars and a short briefing.'],
+          ['07:30', 'An early start', 'Reserve car park', 'We’ll hand out binoculars and tell you what to look for.'],
           ['08:00', 'The first hide', 'Reed hide', 'We sit and listen before we look.'],
-          ['09:30', 'The boardwalk loop', 'Marsh boardwalk', 'A slow loop with a guide pointing out what is about.'],
-          ['10:30', 'Back at the car park', 'Reserve car park', 'A hot drink and a checklist of what we saw.']
+          ['09:30', 'The loop', 'Marsh boardwalk', 'We take it slowly, pointing out birds as we go.'],
+          ['10:30', 'A hot drink', 'Reserve car park', 'Back at the car park, we’ll check off the birds we saw.']
         ]),
       },
       particulars: [
@@ -162,9 +179,7 @@ const TOURS = [
         [IN, 'A guide'],
         [IN, 'A hot drink'],
         [BRING, 'Warm clothes', 'The marsh is cold early on'],
-        [BRING, 'Waterproof shoes'],
-        [SUITS, 'All ages and most abilities', 'The boardwalk is level and about 1.2 metres wide'],
-        [SUITS, 'Wheelchair users', 'Please ask about access before you come']
+        [BRING, 'Waterproof shoes']
       ]
     },
     3
@@ -180,26 +195,30 @@ const TOURS = [
       card: ['5 hours', 'Easy, 25\u00a0km', 'The old station', 'Confident riders'],
       price: 'From £44 per person',
       priceNote: 'Illustrative price; bike hire costs extra',
-      facts: [['Duration', 'About 5 hours'], ['Meeting point', 'The old station'], ['Pace', 'Easy, 25 km, mostly flat'], ['Group size', 'Up to 10 guests'], ['Suits', 'Confident riders']],
+      facts: [
+        ['Duration and pace', 'We ride 25 km at an easy pace in about 5 hours. Most of the route is flat.'],
+        ['Meeting point', 'The old station'],
+        ['Group size', 'Up to 10 guests'],
+        ['Who it suits', 'Confident riders who can cycle for several hours.'],
+        ['Children', 'Children must come with an adult and feel confident on lanes.']
+      ],
       gallery: ['ot-cycle-1', 'ot-cycle-2'],
       body: ['The route follows a traffic-free railway path and then quiet lanes. It is mostly flat and we stop often.'],
       extra: {
         itinerary: steps([
-          ['10:00', 'Meet at the old station', 'Old station', 'Bikes fitted, helmets checked.'],
-          ['10:30', 'The railway path', 'Railway path', 'Flat and traffic-free.'],
-          ['12:30', 'Lunch in the village', 'Village green', 'A long break. Lunch is at your own cost.'],
-          ['14:00', 'Back by the lanes', 'Quiet lanes', 'A little more climbing on small roads.']
+          ['10:00', 'Getting ready', 'Old station', 'We’ll fit the bikes and check helmets.'],
+          ['10:30', 'Along the old line', 'Railway path', 'We start on a flat stretch with no traffic.'],
+          ['12:30', 'Lunch', 'Village green', 'We’ll take a long break. You pay for your own lunch.'],
+          ['14:00', 'The way back', 'Quiet lanes', 'There’s a little more climbing on the small roads home.']
         ]),
       },
       particulars: [
         [IN, 'A guide'],
         [IN, 'A tool kit and a spare inner tube'],
-        [OUT, 'Bike hire', 'Extra; ask when you enquire'],
+        [OUT, 'Bike hire', 'Ask us about the extra cost when you enquire'],
         [OUT, 'Lunch', 'At your own cost, in the village'],
         [BRING, 'Your own bike', 'If you are not hiring one'],
-        [BRING, 'A helmet', 'Unless you hire one'],
-        [SUITS, 'Anyone who can ride for several hours'],
-        [SUITS, 'Children', 'With an adult, and confident on lanes']
+        [BRING, 'A helmet', 'Unless you hire one']
       ]
     },
     4

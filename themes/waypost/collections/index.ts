@@ -7,10 +7,9 @@
  *             and particulars alongside the remaining photographs
  *   rental    the cottage beside its title and facts on one joined panel, the decision line, the practical sheet a group plans by (who
  *             sleeps where, what is provided, arriving), the house room by room, then the description
- *   tour      the panorama with its panel joined under it, the trip summary, the decision line, the day on its time
- *             rail, then what is included, what is not, what to bring and who it suits side by side
- *   property  the house beside its title, the facts with the tenure, the decision line with the sale status, the
- *             photographs, the key features, the floorplans, then the description
+ *   tour      the landscape and the day's stops on one path, then pace, access, price, kit and the guide's account
+ *   property  a walk through the house: its name and price on one line, the outside beside the facts and the request, the
+ *             first room across the window, the next beside the description and features, then the floorplans
  *   unit      a ruled title, the facts, the decision line with the build status, then the plan first, the labelled
  *             renderings and the description
  *
@@ -287,30 +286,45 @@ export const RENTAL_LAYOUT = layout(
 export const TOUR_LAYOUT = layout(
   'tour',
   'Tour or experience',
-  'The panorama with the tour’s name joined under it, the trip summary, the price per person and the enquiry together, the day on a time rail, what is and is not included, what to bring and who it suits side by side, the story and pictures of the day, then an enquiry.',
+  'Follow the day from the opening photograph through each stop. Check the pace, access and price, see what to bring and ask the guide about dates.',
   ['tour', 'trip', 'walk', 'experience', 'itinerary'],
   (b) => {
-    const c: Cues = {
-      action: 'Ask about this tour',
-      note: 'An enquiry is not a booking.',
-      bookHeading: 'Plan your day out',
-      bookLead: 'Tell us who is coming and when. We will reply with the dates we run it and what happens next.',
-      next: [['You send', 'The tour, your dates and who is coming'], ['We reply', 'With the dates we run it and the price'], ['Then', 'Your place is held once you confirm']]
-    };
+    const action = 'Ask about this tour';
+    const note = 'An enquiry is not a booking.';
     return [
-      panorama(b, 'panel-below'),
-      facts(b, 'ruled'),
-      decision(b, c),
-      only(
-        b,
-        b.place('trip.itinerary', { eyebrow: '', heading: 'The day, step by step', headingLevel: 'h2', lead: '', items: e('field.itinerary', { time: 'time', title: 'title', place: 'place', text: 'text' }), note: '' }, { variant: { tone: 'muted' } }),
-        'field.itinerary'
-      ),
-      particulars(b, 'Before you go', 'four-columns', 'default'),
-      about(b, 'About this tour', 'muted'),
-      pictures(b, 'On the trail', 'muted'),
-      entryNav(b, 'muted'),
-      closing(b, c)
+      b.place('trip.route', {
+        heading: e('title'),
+        headingLevel: 'h1',
+        lead: e('excerpt'),
+        image: e('featuredImage'),
+        jumpLabel: 'Pace, access and price',
+        itinerary: e('field.itinerary', { time: 'time', title: 'title', place: 'place', text: 'text' }),
+        timing: 'Times are a guide. We adjust them to suit the weather and the group.',
+        facts: FACTS,
+        status: e('field.status'),
+        statusKind: e('field.statusKind'),
+        price: e('field.price'),
+        priceNote: e('field.priceNote'),
+        actionLabel: action,
+        actionLink: pageLink('book'),
+        note,
+        images: PICTURES,
+        items: PARTICULARS,
+        body: e('body')
+      }),
+      entryNav(b),
+      b.place('booking.panel', {
+        eyebrow: '',
+        heading: 'Plan your day out',
+        lead: 'Tell us which tour, when you’d like to come and who’s coming. We’ll reply with dates and a price. We hold your place once you confirm.',
+        primaryLabel: action,
+        primaryLink: pageLink('book'),
+        secondaryLabel: '',
+        details: [],
+        phone: e('field.phone'),
+        email: e('field.email'),
+        note
+      }, { variant: { layout: 'line' } })
     ];
   }
 );
@@ -318,32 +332,50 @@ export const TOUR_LAYOUT = layout(
 export const PROPERTY_LAYOUT = layout(
   'property',
   'Property for sale',
-  'The house beside its address on one joined surface, the facts with the tenure, the sale status, the guide price and the viewing request together, the photographs, its key features, floorplans at their natural ratio, the description, then a viewing request.',
+  'A walk through the house: its name and guide price on one line, the outside beside the facts, the sale status and the viewing request, the first room as wide as the window, the next beside the description and key features, floorplans at their natural ratio, then a viewing request.',
   ['property', 'house', 'for sale', 'agent', 'listing'],
-  (b) => {
-    const c: Cues = {
-      action: e('field.action'),
-      note: 'A request is not an offer. An agent replies by phone or email.',
-      bookHeading: 'Talk to an agent',
-      bookLead: e('field.closeLead'),
-      next: [['You send', 'The property and what you would like'], ['We reply', 'By phone or email, within a working day'], ['Then', 'Nothing is agreed until you decide']]
-    };
-    return [
-      // The decision line says the status with its mark; the picture does not repeat it.
-      panorama(b, 'panel-beside', '', FACTS),
-      decision(b, c),
-      pictures(b, 'Inside and out'),
-      particulars(b, 'Key features', 'two-columns', 'default'),
-      only(
-        b,
-        b.place('floorplan.sheet', { eyebrow: '', heading: 'Floorplans', headingLevel: 'h2', lead: '', items: PLANS, note: 'Plans are for guidance only and are not to scale.' }, { variant: { tone: 'muted' } }),
-        'field.plans'
-      ),
-      about(b, 'About the property'),
-      entryNav(b),
-      closing(b, c)
-    ];
-  }
+  (b) => [
+    b.place('listing.house', {
+      heading: e('title'),
+      headingLevel: 'h1',
+      location: e('field.kicker'),
+      lead: e('excerpt'),
+      images: PICTURES,
+      facts: FACTS,
+      status: e('field.status'),
+      statusKind: e('field.statusKind'),
+      price: e('field.price'),
+      priceNote: e('field.priceNote'),
+      actionLabel: e('field.action'),
+      actionLink: pageLink('book'),
+      note: 'A request is not an offer.',
+      image: e('featuredImage'),
+      body: e('body'),
+      items: PARTICULARS
+    }),
+    only(
+      b,
+      b.place('floorplan.sheet', { eyebrow: '', heading: 'Floorplans', headingLevel: 'h2', lead: '', items: PLANS, note: 'Plans are for guidance only and are not to scale.' }, { variant: { tone: 'muted' } }),
+      'field.plans'
+    ),
+    entryNav(b),
+    b.place(
+      'booking.panel',
+      {
+        eyebrow: '',
+        heading: 'Talk to an agent',
+        lead: e('field.closeLead'),
+        primaryLabel: e('field.action'),
+        primaryLink: pageLink('book'),
+        secondaryLabel: '',
+        details: [],
+        phone: e('field.phone'),
+        email: e('field.email'),
+        note: 'We reply by phone or email, within a working day. Nothing is agreed until you decide.'
+      },
+      { variant: { layout: 'line' } }
+    )
+  ]
 );
 
 export const UNIT_LAYOUT = layout(
