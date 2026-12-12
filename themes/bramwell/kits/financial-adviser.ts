@@ -471,6 +471,16 @@ decideNow: { type: 'string', label: 'To decide now', description: 'The page open
           kind: 'editorial',
           route: '/resources/',
           description: 'Guides from {siteName} to the questions people ask first. General information, not personal advice.',
+          fields: {
+            firstDate: { type: 'string', label: 'The first date', default: '', description: 'The page opens on two dates and the time between them.' },
+            between: { type: 'string', label: 'What happens in between', default: '', multiline: true },
+            secondDate: { type: 'string', label: 'The second date', default: '' },
+            dates: { type: 'list', label: 'Dates to bring', itemLabel: 'Date', titleField: 'what', default: [], fields: { what: { type: 'string', label: 'Which date', required: true } } },
+            firstFigure: { type: 'string', label: 'A figure to find out', default: '', description: 'On the index, each guide shows the figures it helps with and a blank for each.' },
+            firstUnit: { type: 'string', label: 'How often that is', default: '' },
+            secondFigure: { type: 'string', label: 'A second figure', default: '' },
+            secondUnit: { type: 'string', label: 'How often that is', default: '' }
+          },
           taxonomies: {
             categories: {
               label: 'Categories',
@@ -492,6 +502,14 @@ decideNow: { type: 'string', label: 'To decide now', description: 'The page open
             draft: false,
             authors: [{ credit: 'Clara Vance' }],
             excerpt: 'A short list of questions to put to any adviser, including us, before you decide to work together.',
+            values: {
+              firstDate: 'The plan arrives',
+              between: 'You change job. You move house. You cannot find the page about the pension. Before you choose, ask who you would ring, and whether ringing costs anything.',
+              secondDate: 'The next review',
+              dates: [{ what: 'The day you would have the plan in writing' }, { what: 'The first review, and who arranges it' }, { what: 'How much notice you would have to give' }],
+              firstFigure: 'What the plan costs to write', firstUnit: 'once',
+              secondFigure: 'What it costs to look after', secondUnit: 'a year'
+            },
             body: [
               'Choosing an adviser is a decision like any other: better made with some questions ready. These are the ones we would ask.',
               '## How will you work with me?',
@@ -515,6 +533,14 @@ decideNow: { type: 'string', label: 'To decide now', description: 'The page open
             draft: false,
             authors: [{ credit: 'Clara Vance' }],
             excerpt: 'Most people spend years saving for retirement and an afternoon deciding how to draw on it. These are the questions that deserve more time.',
+            values: {
+              firstDate: 'Your last payslip',
+              between: 'The standing orders still go out. Money may be coming from several places, all on different days. This is the stretch that needs a plan of its own.',
+              secondDate: 'Your first pension payment',
+              dates: [{ what: 'Your last day at work' }, { what: 'The day each pension can start' }, { what: 'The last mortgage payment' }, { what: 'The month the car gives up' }],
+              firstFigure: 'What an ordinary month costs at home', firstUnit: 'a month',
+              secondFigure: 'What comes in whatever happens', secondUnit: 'a month'
+            },
             body: [
               'Saving for retirement and drawing on it are different skills. This guide is general information and not personal advice: the right answers depend on your own situation.',
               '## How much do you need, month to month?',
@@ -537,6 +563,14 @@ decideNow: { type: 'string', label: 'To decide now', description: 'The page open
             draft: false,
             authors: [{ credit: 'Daniel Reyes' }],
             excerpt: 'A sale or a step back takes years to prepare. These are the questions worth asking yourself long before you meet a buyer.',
+            values: {
+              firstDate: 'You stop running the business',
+              between: 'Some sales are paid for over years. Somebody else has the keys, and you are still waiting for part of the price. What will the house run on until then?',
+              secondDate: 'The last of the money arrives',
+              dates: [{ what: 'The end of the lease' }, { what: 'The day the accounts are ready' }, { what: 'How long you have agreed to stay on' }, { what: 'When the last payment is due' }],
+              firstFigure: 'What the business pays towards home now', firstUnit: 'a year',
+              secondFigure: 'What you would need without it', secondUnit: 'a year'
+            },
             body: [
               'Many owners think about a sale or a step back only when a buyer or a health scare forces the question. A little earlier thinking gives you more choices. This is general information, not personal advice.',
               '## What do you want from it?',

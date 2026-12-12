@@ -2,12 +2,13 @@
  * Northpoint Technology's collection layouts: the entry and index layouts of its two collections, Services and Projects
  * (themes/bramwell/kits/it-services.ts).
  *
- * Services open with an everyday task and its dependencies. Projects and both indexes use the shared layouts.
+ * Services open with an everyday task and its dependencies. Projects are
+ * told by the folder they leave behind: the questions somebody will ask later and the file that answers each.
  */
 import type { CollectionLayout } from '@catalogue/content';
-import { collectionLink, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
+import { collectionLayout, collectionLink, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
-import { archiveLayout, column, each, entryLayout, OTHERS, type EntryClose } from './entry';
+import { archiveLayout, closingBand, column, each, entryLayout, OTHERS, wayBack, type EntryClose } from './entry';
 
 type B = ContentBuilder;
 
@@ -258,47 +259,112 @@ export const IT_SERVICE_ARCHIVE = archiveLayout({
   close: enquiry('Not sure which one you need?')
 });
 
+/** A folder: its tab in the accent, the folder itself on the dark ground under it. */
+const TAB = { background: tok('color.accent'), color: tok('color.inverse'), paddingBlock: tok('space.xs'), paddingInline: tok('space.lg'), customCss: 'width: fit-content; max-width: 100%; border-start-start-radius: 0.5rem; border-start-end-radius: 0.5rem' };
+const FOLDER = { background: tok('color.inverse'), color: tok('color.on-inverse'), customCss: 'border-width: 6px 0 0; border-style: solid; border-color: var(--so-color-accent)' };
+const asked = 'font-size: clamp(1.625rem, 3.5vw, 2.75rem); line-height: 1.1; letter-spacing: -0.03em; text-wrap: balance';
+
+/** The folder left behind: each question somebody will ask in two years, and the file that answers it. */
+function folderLeftBehind(b: B): string[] {
+  const file = b.el('file', 'div', { name: 'Question and file', styles: { base: { layout: 'stack', gap: tok('space.2xs') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'baseline' } } }, [
+    b.text('file-question', 'dt', { $item: 'question' } as never, { name: 'What somebody will ask', styles: { base: { textStyle: tok('text.h2'), customCss: asked }, desktop: { columnSpan: '8' } } }),
+    b.text('file-name', 'dd', { $item: 'file' } as never, { name: 'The file that answers it', when: { $item: 'file' } as never, styles: { base: { textStyle: tok('text.lead'), color: tok('color.accent'), marginInline: '0', customCss: 'overflow-wrap: anywhere' }, desktop: { columnSpan: '4' } } })
+  ]);
+  return [
+    b.el('header', 'header', { name: 'The folder', styles: { base: { background: tok('color.intro'), color: tok('color.on-intro'), paddingBlockStart: tok('space.md') } } }, [
+      b.el('header-pad', 'div', { name: 'Name', styles: { base: { paddingInline: tok('container.gutter') } } }, [
+        b.el('header-column', 'div', { name: 'Name', styles: { base: column({ gap: tok('space.sm') }) } }, [
+          wayBack(b, 'projects', 'All projects'),
+          b.text('title', 'h1', { $entry: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.h1'), maxWidth: '20em', customCss: 'text-wrap: balance' } }),
+          b.text('excerpt', 'p', { $entry: 'excerpt' } as never, { name: 'Summary', when: { $entry: 'excerpt' } as never, styles: { textStyle: tok('text.lead'), maxWidth: '38em', customCss: 'text-wrap: pretty; padding-block-end: var(--so-space-xl)' } }),
+          b.text('tab', 'p', field('folder') as never, { name: 'Folder name', when: field('folder') as never, styles: { base: { ...TAB, textStyle: tok('text.h3') } } })
+        ])
+      ])
+    ]),
+    b.el('folder', 'section', { name: 'In the folder', ariaLabel: 'In the folder', when: field('files') as never, styles: { base: { ...FOLDER, paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.2xl') } } }, [
+      b.el('folder-column', 'div', { name: 'In the folder', styles: { base: column({ gap: tok('space.xl') }) } }, [
+        b.text('folder-lead', 'h2', 'Two years from now, somebody will ask:', { name: 'Lead', styles: { textStyle: tok('text.lead') } }),
+        b.el('files', 'dl', { name: 'Questions and files', styles: { base: { layout: 'stack', gap: tok('space.lg'), marginBlock: '0' } } }, [each(b, 'files-each', 'Files', { $entry: 'field.files' }, file)]),
+        b.text('folder-note', 'p', 'An example of the folder we hand over with the job. It is yours, and it is written so that another firm could pick it up.', { name: 'What it is', styles: { textStyle: tok('text.body'), maxWidth: '36em', customCss: 'color: color-mix(in srgb, currentColor 82%, transparent); text-wrap: pretty' } })
+      ])
+    ])
+  ];
+}
+
+/** The job that filled the folder, with the place it was done and the terms beside it. */
+function howItWasFilled(b: B): string[] {
+  const line = (name: string, source: unknown, label: string) =>
+    b.el(`job-${name}`, 'div', { name: label, when: source as never, styles: { base: { layout: 'stack', gap: '0' } } }, [
+      b.text(`job-${name}-label`, 'dt', label, { name: 'Label', styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
+      b.text(`job-${name}-value`, 'dd', source as never, { name: label, styles: { textStyle: tok('text.body'), fontWeight: '600', marginInline: '0', customCss: 'text-wrap: pretty' } })
+    ]);
+  return [
+    b.el('main', 'div', { name: 'The job', styles: { base: { background: tok('color.surface'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.3xl') } } }, [
+      b.el('main-grid', 'div', { name: 'Account and terms', styles: { base: column({ gap: tok('space.2xl') }), desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
+        b.el('text', 'div', { name: 'Account', styles: { base: { minWidth: '0' }, desktop: { columnSpan: '7' } } }, [
+          b.rich('body', { $entry: 'body' } as never, { name: 'Account', when: { $entry: 'body' } as never, styles: { maxWidth: '46ch' } })
+        ]),
+        b.el('job', 'aside', { name: 'The job', ariaLabel: 'The job', styles: { base: { layout: 'stack', gap: tok('space.lg'), align: 'start' }, desktop: { columnSpan: '4', columnStart: '9', position: 'sticky', top: '7rem' } } }, [
+          b.image('picture', { $entry: 'featuredImage' } as never, { name: 'Picture', when: { $entry: 'featuredImage' } as never, styles: { base: { width: 'fill', aspectRatio: '4/3', objectFit: 'cover' } } }),
+          b.el('job-lines', 'dl', { name: 'The job', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.md'), marginBlock: '0' } } }, [line('client', field('client'), 'Example client'), line('work', field('work'), 'The work'), line('engagement', field('engagement'), 'Afterwards')]),
+          ...enquire(b)
+        ])
+      ])
+    ])
+  ];
+}
+
+/** One folder of the drawer: its tab, and the question it was made to answer. */
+const folderInDrawer = (b: B): string =>
+  b.el('drawer-folder', 'div', { name: 'Project', link: { $item: 'entryLink' } as never, styles: { base: { color: 'inherit', textDecorationLine: 'none', customCss: 'display: block' }, 'base:hover': { textDecorationLine: 'underline' } } }, [
+    b.text('drawer-tab', 'p', { $item: 'field.folder' } as never, { name: 'Folder name', when: { $item: 'field.folder' } as never, styles: { base: { ...TAB, textStyle: tok('text.lead'), fontWeight: '600' } } }),
+    b.el('drawer-body', 'div', { name: 'In the folder', styles: { base: { ...FOLDER, layout: 'stack', gap: tok('space.md'), paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('space.lg') } } }, [
+      b.text('drawer-question', 'p', { $item: 'field.ask' } as never, { name: 'What somebody will ask', when: { $item: 'field.ask' } as never, styles: { textStyle: tok('text.display'), maxWidth: '20em', customCss: 'font-size: clamp(2rem, 5.2vw, 4.5rem); line-height: 1.04; letter-spacing: -0.04em; text-wrap: balance' } }),
+      b.text('drawer-title', 'h2', { $item: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.lead'), fontWeight: '400', customCss: LINK } })
+    ])
+  ]);
+
+/** The other folders of the drawer. */
+function otherFolders(b: B): string[] {
+  return [
+    b.el('others', 'section', { name: 'Other folders', styles: { base: { background: tok('color.surface-alt'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+      b.el('others-column', 'div', { name: 'Other folders', styles: { base: column({ gap: tok('space.xl') }) } }, [
+        b.text('others-heading', 'h2', 'Other folders', { name: 'Heading', styles: { textStyle: tok('text.h3') } }),
+        b.el('others-row', 'div', { name: 'Folders', styles: { base: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr)' } } }, [each(b, 'others-each', 'Folders', OTHERS(2), folderInDrawer(b))])
+      ])
+    ])
+  ];
+}
+
 export const IT_PROJECT_ENTRY = entryLayout({
   id: 'it-services-project-entry',
-  prose: { as: 'hung' },
   name: 'Project',
-  description: 'A project page in the theme\'s record grammar: the title and summary, who it was for and what we did at a glance beside the lead picture and the account, other projects and the enquiry route at the end.',
+  description: 'A project by the folder it leaves behind: the questions somebody will ask in two years, each with the file that answers it; then the account of the job beside its picture and terms, the other folders and the enquiry route.',
   tags: ['project', 'case study', 'it'],
   kicker: 'Example project',
-  opening: 'masthead',
-  back: { label: 'All projects', collection: 'projects' },
-  rail: {
-    heading: 'The project at a glance',
-    facts: [
-      { label: 'Example client', field: 'field.client' },
-      { label: 'Sector', field: 'categories' },
-      { label: 'The work', field: 'field.work' },
-      { label: 'Engagement', field: 'field.engagement' }
-    ],
-    actions: enquire
-  },
-  picture: true,
-  related: { eyebrow: 'More work', heading: 'Other projects', fields: { title: 'title', tag: 'categories', description: 'excerpt', link: 'entryLink' }, direction: 'desc' },
-  close: { eyebrow: 'Talk to us', heading: 'Facing something similar?', lead: ENQUIRY_LEAD, primaryLabel: 'Discuss your business needs', primaryLink: pageLink('contact') }
+  head: folderLeftBehind,
+  main: howItWasFilled,
+  others: otherFolders,
+  rail: { heading: 'The project at a glance' },
+  close: { eyebrow: '', heading: 'Is there a folder for yours?', lead: ENQUIRY_LEAD, primaryLabel: 'Discuss your business needs', primaryLink: pageLink('contact') }
 });
 
-export const IT_PROJECT_ARCHIVE = archiveLayout({
+/** The projects as the folders left behind, one behind another, each by the question it was made to answer. */
+export const IT_PROJECT_ARCHIVE = collectionLayout({
   id: 'it-services-project-archive',
-  cue: 'Read the project',
   name: 'Projects',
-  description: 'A sentence on what the examples are and a table of the projects: a small picture, the title, the sector, the work and the kind of engagement.',
+  description: 'The projects as folders in a drawer: each a tab with the folder\'s name and, set large, a question somebody will ask that it answers.',
   tags: ['project', 'case study', 'it', 'index'],
-  lead: 'Each project says what the situation was, what we did and what the work produced, without numbers we cannot stand behind.',
-  form: 'table',
-  pictured: true,
-  titleLabel: 'Project',
-  summary: false,
-  facts: [
-    { label: 'Sector', field: 'categories' },
-    { label: 'The work', field: 'field.work' },
-    { label: 'Engagement', field: 'field.engagement' }
-  ],
-  close: enquiry('Facing something similar?')
-});
+  target: 'archive',
+  kind: 'structured'
+}, (b) => [
+  b.el('index', 'section', { name: 'Folders', styles: { base: { background: tok('color.intro'), color: tok('color.on-intro'), paddingBlockEnd: '0', paddingInline: tok('container.gutter') } } }, [
+    b.el('index-column', 'div', { name: 'Folders', styles: { base: column({ gap: tok('space.xl') }) } }, [
+      b.text('lead', 'p', 'When we finish a job we leave a folder. These are three examples of what goes in one, by a question it answers.', { name: 'Lead', styles: { textStyle: tok('text.lead'), maxWidth: '34em', customCss: 'text-wrap: pretty' } }),
+      b.el('drawer', 'div', { name: 'Folders', styles: { base: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr)' } } }, [each(b, 'each', 'Folders', { $archive: true }, folderInDrawer(b))])
+    ])
+  ]),
+  closingBand(b, { ...enquiry('Is there a folder for yours?'), eyebrow: '' }, false, true)
+]);
 
 export const IT_SERVICES_COLLECTION_LAYOUTS: CollectionLayout[] = [IT_SERVICE_ENTRY, IT_SERVICE_ARCHIVE, IT_PROJECT_ENTRY, IT_PROJECT_ARCHIVE];

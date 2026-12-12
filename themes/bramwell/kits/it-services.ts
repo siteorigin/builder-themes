@@ -583,6 +583,16 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             }
           },
           fields: {
+            folder: { type: 'string', label: 'The folder’s name', default: '', description: 'Every project leaves a folder behind. This is the name on its tab.' },
+            ask: { type: 'string', label: 'A question it answers', default: '', description: 'Set large on the index.' },
+            files: {
+              type: 'list',
+              label: 'What is in the folder',
+              itemLabel: 'File',
+              titleField: 'question',
+              default: [],
+              fields: { question: { type: 'string', label: 'What somebody will ask', required: true }, file: { type: 'string', label: 'The file that answers it' } }
+            },
             client: { type: 'string', label: 'Client', default: '' },
             work: { type: 'string', label: 'The work', default: '' },
             engagement: { type: 'string', label: 'Engagement', default: '' }
@@ -603,7 +613,17 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             draft: false,
             featuredImage: sampleRef('network-cabinet'),
             excerpt: 'A practice doubling its treatment rooms needed a network that reached every room and kept patient systems apart from guest Wi-Fi.',
-            values: { client: 'A dental practice moving to larger premises', work: 'Survey, network design, cabling, Wi-Fi, firewall replacement', engagement: 'Project, then ongoing support' },
+            values: { 
+              folder: 'Network handover',
+              ask: 'What does the yellow cable do?',
+              files: [
+                { question: 'What does the yellow cable do?', file: 'Cable labels.pdf' },
+                { question: 'Which socket is the end treatment room on?', file: 'Room connections.pdf' },
+                { question: 'How old is the firewall?', file: 'Equipment register.xlsx' },
+                { question: 'Is it the network, or the dental software?', file: 'Who to ring about what.pdf' },
+                { question: 'Did anybody test the back room?', file: 'Opening day checks.pdf' }
+              ],
+              client: 'A dental practice moving to larger premises', work: 'Survey, network design, cabling, Wi-Fi, firewall replacement', engagement: 'Project, then ongoing support' },
             body: [
               '## The situation',
               'The practice was moving to larger premises with twice the treatment rooms. In the old building the network had been added to over the years: a router in the reception cupboard, a few Wi-Fi extenders and a server under the front desk that everybody had learned not to touch. The back rooms lost their connection regularly, and staff rebooted the router so often that it had become part of the opening routine.',
@@ -622,7 +642,17 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             draft: false,
             featuredImage: sampleRef('rack-technician'),
             excerpt: 'An accountancy with files on an office server and email on old hosting moved both, in stages, while the office kept working.',
-            values: { client: 'A small accountancy with partners and staff working between office and home', work: 'Inventory, migration plan, staged move, access review, staff guidance', engagement: 'Project' },
+            values: { 
+              folder: 'Cloud handover',
+              ask: 'Who said they could open that?',
+              files: [
+                { question: 'Who said they could open that?', file: 'Access agreed by the partners.pdf' },
+                { question: 'Who reads the info@ mailbox?', file: 'Mailboxes and shared addresses.xlsx' },
+                { question: 'How do I get at my files from home?', file: 'Working away from the office.pdf' },
+                { question: 'Whose folder is this?', file: 'Folder owners.xlsx' },
+                { question: 'Can we throw the old server away yet?', file: 'Retiring the server.pdf' }
+              ],
+              client: 'A small accountancy with partners and staff working between office and home', work: 'Inventory, migration plan, staged move, access review, staff guidance', engagement: 'Project' },
             body: [
               '## The situation',
               'The firm kept client files on a server in the office and reached them from home over a connection that was slow and, for some staff, unreliable. Email was on old hosting that the partners had been meaning to move for some time. Access to client folders had grown by habit rather than design, and nobody could say with confidence who could see what.',
@@ -641,7 +671,17 @@ export const IT_SERVICES_KIT: SiteKit = siteKit(
             draft: false,
             featuredImage: sampleRef('device-bench'),
             excerpt: 'A distributor with mixed-age PCs, shared logins on the warehouse floor and a backup nobody had checked replaced all three.',
-            values: { client: 'A regional distribution business with an office and a warehouse floor', work: 'Device setup, individual accounts, backup design, restore testing', engagement: 'Project, then managed support' },
+            values: { 
+              folder: 'Devices and recovery',
+              ask: 'Has anyone ever tried the backup?',
+              files: [
+                { question: 'Has anyone ever tried the backup?', file: 'Restore test.pdf' },
+                { question: 'Where are the copies?', file: 'Backup arrangements.pdf' },
+                { question: 'Somebody has left. What do we switch off?', file: 'Accounts by job.xlsx' },
+                { question: 'This one is dead. How do we set up another?', file: 'Standard build.pdf' },
+                { question: 'Which computer is this?', file: 'Office and warehouse computers.xlsx' }
+              ],
+              client: 'A regional distribution business with an office and a warehouse floor', work: 'Device setup, individual accounts, backup design, restore testing', engagement: 'Project, then managed support' },
             body: [
               '## The situation',
               'The office ran PCs of every age, set up one at a time by whoever was around. The warehouse floor used a few shared PCs with a single login that everyone knew. The business had backups, copied to a drive in a cupboard, but nobody could remember when anyone had last looked at them.',

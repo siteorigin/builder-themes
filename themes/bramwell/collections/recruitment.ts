@@ -14,7 +14,7 @@
 import type { CollectionLayout } from '@catalogue/content';
 import { eq, tok } from '@catalogue/dsl';
 import { pageLink } from '@catalogue/content-dsl';
-import { archiveLayout, column, each, entryLayout, FIELD_GROUND, inFieldInk, OTHERS, wayBack, type B, type EntryClose } from './entry';
+import { archiveLayout, column, each, entryLayout, FIELD_GROUND, inFieldInk, INTRO_GROUND, OTHERS, wayBack, type B, type EntryClose } from './entry';
 
 /** The links the layouts offer: the two enquiry routes on the contact page. */
 const EMPLOYERS_ROUTE = { ...pageLink('contact'), anchor: 'employers' };
@@ -41,26 +41,77 @@ function closeFor(candidatesFirst: boolean): EntryClose {
 const OPEN = eq({ $entry: 'field.status' }, 'open');
 const CLOSED = eq({ $entry: 'field.status' }, 'closed');
 
-/** Specialism pages: a sector's page in the theme's one record grammar, its typical roles in the rail with both routes. */
+const ONE_TITLE = 'font-size: clamp(1.75rem, 9.4vw, 6.25rem); line-height: 0.95; letter-spacing: -0.045em; text-wrap: balance';
+
+/** One job title, set again for every job that hides behind it, each beside what that job really is. */
+function oneTitleManyJobs(b: B): string[] {
+  const job = b.el('job', 'li', { name: 'Job', styles: { base: { layout: 'stack', gap: tok('space.2xs') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'center' } } }, [
+    b.text('job-title', 'p', { $entry: 'field.jobTitle' } as never, { name: 'Job title', when: { $entry: 'field.jobTitle' } as never, styles: { base: { textStyle: tok('text.display'), customCss: ONE_TITLE }, desktop: { columnSpan: '8', customCss: ONE_TITLE.replace('9.4vw', '6.2vw') } } }),
+    b.text('job-brief', 'p', { $item: 'brief' } as never, { name: 'What the job is', styles: { base: { textStyle: tok('text.lead'), maxWidth: '26em', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '4' } } })
+  ]);
+  return [
+    b.el('header', 'header', { name: 'One title, several jobs', styles: { base: { ...INTRO_GROUND, paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockEnd: tok('space.3xl') } } }, [
+      b.el('header-column', 'div', { name: 'One title, several jobs', styles: { base: column({ gap: tok('space.xl') }) } }, [
+        b.el('header-name', 'div', { name: 'Name', styles: { base: { layout: 'row', wrap: true, align: 'center', justify: 'between', columnGap: tok('space.lg') } } }, [
+          b.text('title', 'h1', { $entry: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } }),
+          wayBack(b, 'specialisms', 'All specialisms')
+        ]),
+        b.el('jobs', 'ul', { name: 'Jobs', when: { $entry: 'field.jobs' } as never, styles: { base: { layout: 'stack', gap: tok('space.lg'), marginBlock: '0', customCss: 'list-style-type: none; padding: 0' }, desktop: { gap: tok('space.md') } } }, [each(b, 'jobs-each', 'Jobs', { $entry: 'field.jobs' }, job)]),
+        b.text('excerpt', 'p', { $entry: 'excerpt' } as never, { name: 'Summary', when: { $entry: 'excerpt' } as never, unless: { $entry: 'field.jobs' } as never, styles: { textStyle: tok('text.h2'), maxWidth: '24em', customCss: 'text-wrap: pretty' } })
+      ])
+    ])
+  ];
+}
+
+/** Why the title is not enough, then the account of the sector, with the other roles and both routes beside it. */
+function tellingThemApart(b: B): string[] {
+  return [
+    b.el('main', 'div', { name: 'The specialism', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.3xl') } } }, [
+      b.el('main-column', 'div', { name: 'The specialism', styles: { base: column({ gap: tok('space.2xl') }) } }, [
+        b.text('why', 'p', 'Same title, different people. So we ask about the job before we look for anybody.', { name: 'Why we ask first', when: { $entry: 'field.jobs' } as never, styles: { textStyle: tok('text.h1'), maxWidth: '19em', customCss: 'text-wrap: balance' } }),
+        b.el('main-grid', 'div', { name: 'Text and roles', styles: { base: { layout: 'stack', gap: tok('space.2xl') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
+          b.el('text', 'div', { name: 'Text', styles: { base: { minWidth: '0' }, desktop: { columnSpan: '7' } } }, [
+            b.rich('body', { $entry: 'body' } as never, { name: 'Text', when: { $entry: 'body' } as never, styles: { maxWidth: '46ch' } })
+          ]),
+          b.el('rail', 'aside', { name: 'Roles and routes', ariaLabel: 'Roles and routes', styles: { base: { layout: 'stack', gap: tok('space.md'), ...FIELD_GROUND, paddingBlock: tok('space.xl'), paddingInline: tok('space.lg'), radius: tok('radius.md') }, desktop: { columnSpan: '4', columnStart: '9', position: 'sticky', top: '7rem' } } }, [
+            b.text('roles-heading', 'h2', 'Titles we are asked for', { name: 'Heading', when: { $entry: 'field.roles' } as never, styles: { textStyle: tok('text.small'), fontWeight: '600' } }),
+            b.text('roles', 'p', { $entry: 'field.roles' } as never, { name: 'Roles', when: { $entry: 'field.roles' } as never, styles: { textStyle: tok('text.h3'), customCss: 'text-wrap: pretty' } }),
+            b.text('contracts', 'p', { $entry: 'field.contracts' } as never, { name: 'Hiring types', when: { $entry: 'field.contracts' } as never, styles: { textStyle: tok('text.body') } }),
+            ...inFieldInk(b, [b.link('employers', EMPLOYERS_ROUTE, 'Tell us about the job', 'primary', { name: 'Employers' }), b.link('candidates', CANDIDATES_ROUTE, 'Or tell us about you', 'text', { name: 'Candidates' })])
+          ])
+        ])
+      ])
+    ])
+  ];
+}
+
+/** The other specialisms, each by the title that hides several jobs there. */
+function otherTitles(b: B): string[] {
+  const other = b.el('other', 'div', { name: 'Specialism', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', gap: tok('space.2xs'), color: 'inherit', textDecorationLine: 'none' }, 'base:hover': { textDecorationLine: 'underline' } } }, [
+    b.text('other-job', 'p', { $item: 'field.jobTitle' } as never, { name: 'Job title', when: { $item: 'field.jobTitle' } as never, styles: { textStyle: tok('text.h1'), customCss: 'font-size: clamp(2rem, 3.4vw, 3rem); text-wrap: balance' } }),
+    b.text('other-title', 'h3', { $item: 'title' } as never, { name: 'Specialism', styles: { textStyle: tok('text.lead') } })
+  ]);
+  return [
+    b.el('others', 'section', { name: 'Other specialisms', styles: { base: { background: tok('color.surface-alt'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+      b.el('others-column', 'div', { name: 'Other specialisms', styles: { base: column({ gap: tok('space.xl') }) } }, [
+        b.text('others-heading', 'h2', 'It happens in these too', { name: 'Heading', styles: { textStyle: tok('text.h3') } }),
+        b.el('others-row', 'div', { name: 'Specialisms', styles: { base: { customCss: 'display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--so-space-xl) var(--so-grid-gutter)' } } }, [each(b, 'others-each', 'Specialisms', OTHERS(3), other)])
+      ])
+    ])
+  ];
+}
+
+/** Specialism pages: one job title and the different jobs behind it, then the account of the sector with both routes beside it. */
 export const RECRUITMENT_SPECIALISM_ENTRY = entryLayout({
   id: 'recruitment-specialism-entry',
-  prose: { as: 'sheet', wide: true },
   name: 'Specialism',
-  description: 'A sector page in the theme\'s record grammar: a poster on the strong field with the sector as large as a Home heading, its typical roles, hiring types and both enquiry routes along the foot, then the text, the other specialisms and both routes again at the end.',
+  description: 'A sector opened on one job title set large again and again, each time beside a different job that goes by it; then the account of the sector, the other titles it recruits and both enquiry routes, and the other specialisms.',
   tags: ['specialism', 'sector', 'recruitment'],
   kicker: 'Specialism',
-  opening: 'field',
-  facts: 'across',
-  back: { label: 'All specialisms', collection: 'specialisms' },
-  rail: {
-    heading: 'In this specialism',
-    facts: [
-      { label: 'Typical roles', field: 'field.roles' },
-      { label: 'Hiring types', field: 'field.contracts' }
-    ],
-    actions: (b) => [b.link('employers', EMPLOYERS_ROUTE, 'Register a vacancy', 'primary'), b.link('candidates', CANDIDATES_ROUTE, 'Send your details', 'secondary')]
-  },
-  related: { eyebrow: 'Also', heading: 'Other specialisms', fields: { title: 'title', description: 'excerpt', link: 'entryLink' } },
+  head: oneTitleManyJobs,
+  main: tellingThemApart,
+  others: otherTitles,
+  rail: { heading: 'In this specialism' },
   close: closeFor(false)
 });
 

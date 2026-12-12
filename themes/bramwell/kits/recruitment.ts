@@ -464,6 +464,15 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
           kind: 'structured',
           description: 'The four sectors {siteName} recruits in: finance and operations, technology, engineering and healthcare administration.',
           fields: {
+            jobTitle: { type: 'string', label: 'A job title', default: '', description: 'A title employers here use for several different jobs. The page sets it large beside each of them.' },
+            jobs: {
+              type: 'list',
+              label: 'The jobs behind that title',
+              itemLabel: 'Job',
+              titleField: 'brief',
+              default: [],
+              fields: { brief: { type: 'string', label: 'What the job is', required: true, multiline: true } }
+            },
             roles: { type: 'string', label: 'Typical roles', default: '' },
             contracts: { type: 'string', label: 'Hiring types', default: '' }
           },
@@ -482,6 +491,12 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Finance, accounting and operations roles for growing companies, from the ledger to the leadership of a team.',
             values: {
+              jobTitle: 'Financial controller',
+              jobs: [
+                { brief: 'The books are late every month. Find out where the close gets stuck.' },
+                { brief: 'The owner wants to know which orders are worth taking. Build the costing from nothing.' },
+                { brief: 'We have just bought another company. Get two sets of accounts to agree.' }
+              ],
               roles: 'Financial controller, finance business partner, management accountant, payroll manager, operations manager, office manager',
               contracts: 'Permanent, contract and interim cover'
             },
@@ -502,6 +517,12 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Software, platform and data roles, and the IT roles that keep a company running, found by people who can read the work.',
             values: {
+              jobTitle: 'Platform engineer',
+              jobs: [
+                { brief: 'The developers wait all morning for a build. Find out why.' },
+                { brief: 'Every team releases its own way. Give them one they will use.' },
+                { brief: 'It works beautifully. Only one person understands it, and they are leaving.' }
+              ],
               roles: 'Software engineer, platform engineer, data analyst, IT support lead, systems administrator, product owner',
               contracts: 'Permanent and contract'
             },
@@ -522,6 +543,12 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Engineering and technical operations roles in manufacturing, utilities and construction support.',
             values: {
+              jobTitle: 'Maintenance planner',
+              jobs: [
+                { brief: 'The week goes on breakdowns. Make room for the planned work.' },
+                { brief: 'The shutdown is in August. Get the contractors, the spares and production to agree.' },
+                { brief: 'The system is full of jobs nobody recognises. Walk the plant and start again.' }
+              ],
               roles: 'Maintenance planner, project engineer, quality engineer, production supervisor, design engineer, health and safety advisor',
               contracts: 'Permanent, contract and fixed-term'
             },
@@ -542,6 +569,12 @@ export const RECRUITMENT_KIT: SiteKit = siteKit(
             draft: false,
             excerpt: 'Management and administrative roles in clinics, practices and care organisations: the people who run the place around the care.',
             values: {
+              jobTitle: 'Practice manager',
+              jobs: [
+                { brief: 'We are opening a second site. Decide what the two front desks should share.' },
+                { brief: 'Referrals arrive and nobody books them. Follow them through.' },
+                { brief: 'The partners still do the rota themselves. Take it off them.' }
+              ],
               roles: 'Practice manager, clinic operations coordinator, patient services supervisor, referrals coordinator, medical secretary, records administrator',
               contracts: 'Permanent, contract and interim cover'
             },

@@ -4,10 +4,10 @@
  * a general-information note that makes no promise about investments.
  */
 import type { CollectionLayout } from '@catalogue/content';
-import { pageLink } from '@catalogue/content-dsl';
+import { collectionLayout, pageLink } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
-import { column, each, entryLayout, FIELD_GROUND, inFieldInk, OTHERS, QUIET, wayBack, type B } from './entry';
-import { articleArchiveLayout, articleEntryLayout, recordArchiveLayout } from './law-firm';
+import { closingBand, column, each, entryLayout, FIELD_GROUND, inFieldInk, INTRO_GROUND, OTHERS, QUIET, wayBack, type B } from './entry';
+import { recordArchiveLayout } from './law-firm';
 
 const CLOSE = {
   heading: 'Talk it through before you decide',
@@ -80,6 +80,109 @@ function otherServices(b: B): string[] {
   ];
 }
 
+/** Two dates at either end of an open stretch, and in the stretch what has to be paid for or decided before the second. */
+function betweenTwoDates(b: B): string[] {
+  const end = (id: string, name: string, at: 'start' | 'end') =>
+    b.el(id, 'div', { name, styles: { base: { ...FIELD_GROUND, layout: 'stack', justify: at, paddingBlock: tok('space.lg'), paddingInline: tok('container.gutter'), minWidth: '0' }, desktop: { paddingBlock: tok('space.xl') } } }, [
+      b.text(`${id}-words`, 'p', field(id), { name, styles: { textStyle: tok('text.h1'), customCss: 'font-size: clamp(1.875rem, 3.2vw, 3.25rem); text-wrap: balance' } })
+    ]);
+  return [
+    b.el('between', 'section', { name: 'Between two dates', ariaLabel: 'Between two dates', when: field('firstDate'), styles: { base: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr)' }, desktop: { customCss: 'display: grid; grid-template-columns: minmax(0, 27fr) minmax(0, 46fr) minmax(0, 27fr); min-height: min(34rem, 72vh)' } } }, [
+      end('firstDate', 'The first date', 'start'),
+      b.el('gap', 'div', { name: 'The time between', styles: { base: { background: tok('color.surface-alt'), color: tok('color.text'), layout: 'stack', justify: 'center', gap: tok('space.sm'), paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter') }, desktop: { align: 'center', paddingInline: tok('space.2xl') } } }, [
+        b.text('gap-words', 'p', field('between'), { name: 'What happens in between', when: field('between'), styles: { base: { textStyle: tok('text.h3'), fontWeight: '400', maxWidth: '24em', customCss: 'text-wrap: pretty' } } })
+      ]),
+      end('secondDate', 'The second date', 'end')
+    ])
+  ];
+}
+
+/** The guide: its title under the two dates, who wrote it, the text, and the dates worth bringing to a conversation. */
+function theGuide(b: B): string[] {
+  const date = b.el('date', 'li', { name: 'Date' }, [b.text('date-what', 'span', { $item: 'what' } as never, { name: 'Which date', styles: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } })]);
+  return [
+    b.el('main', 'div', { name: 'The guide', styles: { base: { paddingBlockStart: tok('space.md'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockEnd: tok('space.3xl') } } }, [
+      b.el('main-column', 'div', { name: 'The guide', styles: { base: column({ gap: tok('space.xl') }) } }, [
+        wayBack(b, 'resources', 'All resources'),
+        b.el('header', 'header', { name: 'Title', styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
+          b.text('title', 'h1', { $entry: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.h1'), maxWidth: '20em', customCss: 'text-wrap: balance' } }),
+          b.el('byline', 'div', { name: 'Author and date', styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), textStyle: tok('text.small'), color: tok('color.muted') } } }, [
+            b.text('author', 'span', { $entry: 'author' } as never, { name: 'Written by', when: { $entry: 'author' } as never }),
+            b.text('published', 'span', { $entry: 'publishedAt' } as never, { name: 'Published', when: { $entry: 'publishedAt' } as never })
+          ])
+        ]),
+        b.el('main-grid', 'div', { name: 'Text and dates', styles: { base: { layout: 'stack', gap: tok('space.2xl') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
+          b.el('text', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xl'), minWidth: '0' }, desktop: { columnSpan: '7' } } }, [
+            b.rich('body', { $entry: 'body' } as never, { name: 'Text', when: { $entry: 'body' } as never, styles: { maxWidth: '46ch' } }),
+            b.text('note', 'p', GENERAL_NOTE, { name: 'Note', styles: { textStyle: tok('text.small'), color: tok('color.muted'), maxWidth: '46ch' } })
+          ]),
+          b.el('dates', 'aside', { name: 'Dates to bring', ariaLabel: 'Dates to bring', when: field('dates'), styles: { base: { layout: 'stack', gap: tok('space.md') }, desktop: { columnSpan: '4', columnStart: '9', position: 'sticky', top: '7rem' } } }, [
+            b.text('dates-heading', 'h2', 'Dates to bring with you', { name: 'Heading', styles: { textStyle: tok('text.small'), fontWeight: '600' } }),
+            b.el('dates-list', 'ul', { name: 'Dates', styles: { base: { layout: 'stack', gap: tok('space.md'), marginBlock: '0', customCss: 'list-style-type: none; padding: 0' } } }, [each(b, 'dates-each', 'Dates', { $entry: 'field.dates' }, date)]),
+            b.text('dates-note', 'p', 'Roughly is fine.', { name: 'Reassurance', styles: { textStyle: tok('text.body'), color: tok('color.muted') } })
+          ])
+        ])
+      ])
+    ])
+  ];
+}
+
+/** The other guides, each by its two dates. */
+function otherDates(b: B): string[] {
+  const other = b.el('other', 'div', { name: 'Guide', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', gap: tok('space.sm'), color: 'inherit', textDecorationLine: 'none' }, 'base:hover': { textDecorationLine: 'underline' } } }, [
+    b.el('other-dates', 'div', { name: 'Two dates', when: { $item: 'field.firstDate' } as never, styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
+      b.text('other-first', 'p', { $item: 'field.firstDate' } as never, { name: 'The first date', styles: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' } }),
+      b.el('other-gap', 'div', { name: 'The time between', styles: { base: { customCss: 'width: 2px; height: 3.5rem; background-color: currentColor; margin-inline-start: 0.2rem' } } }, []),
+      b.text('other-second', 'p', { $item: 'field.secondDate' } as never, { name: 'The second date', when: { $item: 'field.secondDate' } as never, styles: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' } })
+    ]),
+    b.text('other-title', 'h3', { $item: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.body'), maxWidth: '26em', customCss: 'text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-wrap: balance' } })
+  ]);
+  return [
+    b.el('others', 'section', { name: 'Other guides', styles: { base: { background: tok('color.surface-alt'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+      b.el('others-column', 'div', { name: 'Other guides', styles: { base: column({ gap: tok('space.xl') }) } }, [
+        b.text('others-heading', 'h2', 'Other stretches to plan for', { name: 'Heading', styles: { textStyle: tok('text.h3') } }),
+        b.el('others-row', 'div', { name: 'Guides', styles: { base: { customCss: 'display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--so-space-2xl) var(--so-grid-gutter)' } } }, [each(b, 'others-each', 'Guides', OTHERS(2), other)])
+      ])
+    ])
+  ];
+}
+
+/** The guides by the figures they help a reader find: a statement whose amounts are still blank. */
+function blankStatement(): CollectionLayout {
+  return collectionLayout({
+    id: 'financial-adviser-resource-archive',
+    name: 'Financial adviser: resources index',
+    description: 'A statement with its amounts still to find: under each guide, the figures it helps with and a blank line for each, then a closing band to arrange an introduction.',
+    tags: ['index', 'articles', 'guides', 'list'],
+    target: 'archive',
+    kind: 'editorial'
+  }, (b) => {
+    const figure = (id: 'first' | 'second') =>
+      b.el(`${id}-figure`, 'div', { name: id === 'first' ? 'First figure' : 'Second figure', when: { $item: `field.${id}Figure` } as never, styles: { base: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--so-space-md); row-gap: var(--so-space-xs); align-items: end' }, desktop: { customCss: 'display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 13rem) 6rem; column-gap: var(--so-space-lg); align-items: end' } } }, [
+        b.text(`${id}-what`, 'p', { $item: `field.${id}Figure` } as never, { name: 'What it is', styles: { base: { textStyle: tok('text.h2'), fontWeight: '400', customCss: 'grid-column: 1 / -1; text-wrap: balance' }, desktop: { customCss: 'grid-column: auto; text-wrap: balance' } } }),
+        b.el(`${id}-blank`, 'div', { name: 'Blank amount', styles: { base: { customCss: 'height: 2.25rem; border-width: 0 0 2px; border-style: solid; border-color: currentColor; margin-block-end: 0.4rem' } } }, []),
+        b.text(`${id}-unit`, 'p', { $item: `field.${id}Unit` } as never, { name: 'How often', when: { $item: `field.${id}Unit` } as never, styles: { textStyle: tok('text.lead') } })
+      ]);
+    const guide = b.el('guide', 'div', { name: 'Guide', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', gap: tok('space.lg'), color: 'inherit', textDecorationLine: 'none' }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
+      b.el('figures', 'div', { name: 'Figures', styles: { base: { layout: 'stack', gap: tok('space.lg'), minWidth: '0' }, desktop: { columnSpan: '8', columnStart: '5', order: '2' } } }, [figure('first'), figure('second')]),
+      b.el('guide-name', 'div', { name: 'Guide', styles: { base: { layout: 'stack', gap: tok('space.2xs'), minWidth: '0' }, desktop: { columnSpan: '3', customCss: 'padding-block-start: 0.5rem' } } }, [
+        b.text('guide-title', 'h2', { $item: 'title' } as never, { name: 'Title', styles: { base: { textStyle: tok('text.lead'), fontWeight: '600', customCss: 'text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-wrap: balance' } } }),
+        b.text('guide-author', 'p', { $item: 'author' } as never, { name: 'Written by', when: { $item: 'author' } as never, styles: { textStyle: tok('text.small'), customCss: QUIET } })
+      ])
+    ]);
+    return [
+      b.el('index', 'section', { name: 'Figures to find', styles: { base: { ...INTRO_GROUND, paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockEnd: tok('space.3xl') } } }, [
+        b.el('index-column', 'div', { name: 'Figures to find', styles: { base: column({ gap: tok('space.2xl') }), desktop: { gap: tok('space.3xl') } } }, [
+          b.text('lead', 'p', 'Figures worth finding out.', { name: 'Lead', styles: { textStyle: tok('text.display'), customCss: 'text-wrap: balance' } }),
+          each(b, 'each', 'Guides', { $archive: true }, guide),
+          b.text('rest', 'p', 'The blanks are yours to think about: nothing is typed or kept here. The guides are general information, not advice on your own circumstances.', { name: 'What the blanks are', styles: { base: { textStyle: tok('text.body'), maxWidth: '34em', customCss: QUIET }, desktop: { customCss: `${QUIET}; margin-inline-start: calc((100% + var(--so-grid-gutter)) / 3)` } } })
+        ])
+      ]),
+      closingBand(b, { heading: CLOSE.heading, lead: CLOSE.lead, primaryLabel: CLOSE.label, primaryLink: pageLink('contact') }, false, true)
+    ];
+  });
+}
+
 export const FINANCIAL_ADVISER_COLLECTION_LAYOUTS: CollectionLayout[] = [
   entryLayout({
     id: 'financial-adviser-service-entry',
@@ -103,27 +206,18 @@ export const FINANCIAL_ADVISER_COLLECTION_LAYOUTS: CollectionLayout[] = [
     cue: 'See the service',
     close: CLOSE
   }),
-  articleEntryLayout({
+  entryLayout({
     id: 'financial-adviser-resource-entry',
-    prose: { as: 'chapters', wide: true },
-    facts: 'across',
-    relatedAs: 'columns',
     name: 'Financial adviser: resource',
-    description: 'A resource in the theme\'s record grammar: the title and summary, its topic, date and author at a glance beside the text, a general note, more resources and a closing band.',
-    note: GENERAL_NOTE,
+    description: 'A guide opened on two dates and the open stretch between them, with what has to be lived on or decided in between; then the title, the text beside the dates to bring to a conversation, a general note, the other guides and a closing band.',
+    tags: ['article', 'guide', 'detail', 'professional services'],
+    kind: 'editorial',
     kicker: 'Resource',
-    back: { label: 'All resources', collection: 'resources' },
-    related: { eyebrow: 'Read next', heading: 'More resources' },
-    close: CLOSE
+    head: betweenTwoDates,
+    main: theGuide,
+    others: otherDates,
+    rail: { heading: 'About this guide' },
+    close: { heading: CLOSE.heading, lead: CLOSE.lead, primaryLabel: CLOSE.label, primaryLink: pageLink('contact') }
   }),
-  articleArchiveLayout({
-    id: 'financial-adviser-resource-archive',
-    form: 'rows',
-    leadAs: 'rail',
-    name: 'Financial adviser: resources index',
-    description: 'The lead and the way to arrange an introduction in the rail beside the guides, each a large ruled row: the topic and date, the title and its lead, then a closing band to arrange an introduction.',
-    lead: 'Guides to questions people often ask before a first conversation. General information, not advice on your own circumstances.',
-    cue: 'Read the guide',
-    close: CLOSE
-  })
+  blankStatement()
 ];
