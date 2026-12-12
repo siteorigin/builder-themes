@@ -6,8 +6,9 @@
 	 * order, with no column headings or contact details. A Signup form in the Newsletter sign-up slot comes before the
 	 * small print. A link to the page being shown is marked as the current page.
 	 *
-	 * The strong move: the footer hangs from the masthead's own strong rule and sits on the page's grid. It is a
-	 * colophon, not a sitemap: square, ruled, in the page's colours. The name and tagline hang in the same start rail
+	 * The strong move: the masthead again, at the foot. The footer hangs from one ink rule and sets the name in the
+	 * nameplate's own cut, three quarters its size, so a page is closed by the name that opened it. It is a
+	 * directory, not a sitemap: square, ruled, in the page's colours. The name and tagline hang in the same start rail
 	 * as every headed band's heading, and the lists begin on the column-4 seam, each on a column line, so the end of a
 	 * long article and its colophon share one edge. The small print follows the same split. Nothing in it is decorated.
 	 *
@@ -260,11 +261,13 @@
 		height: auto;
 	}
 	.footer__name {
-		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
-		line-height: var(--so-text-h3-line-height);
-		font-weight: var(--so-text-h3-weight);
-		letter-spacing: var(--so-text-h3-tracking);
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-display-size) * 0.64);
+		line-height: 1.04;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+		text-wrap: balance;
 		overflow-wrap: anywhere;
 	}
 	.footer__tagline {
@@ -286,7 +289,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform);
-		color: var(--so-color-muted);
+		color: var(--so-color-text);
 		overflow-wrap: anywhere;
 	}
 	/* Light on soft ground: the muted ink is still readable there (the pair is checked), the rule a little firmer. */
@@ -336,6 +339,12 @@
 		text-decoration-thickness: 1px;
 		text-underline-offset: 0.25em;
 		overflow-wrap: anywhere;
+	}
+	/* Under a mouse the lists close up into a directory; under a finger each link keeps its 44px. */
+	@media (hover: hover) and (pointer: fine) {
+		:where(.footer__list) :global(.footer__link) {
+			min-block-size: 2rem;
+		}
 	}
 	@media (hover: hover) {
 		:where(.footer__list) :global(.footer__link:where(:hover)),

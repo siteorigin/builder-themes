@@ -611,6 +611,9 @@
 				"lead": {
 					"label": "Lead story"
 				},
+				"feature": {
+					"label": "Feature and rail"
+				},
 				"rows": {
 					"label": "Story rows"
 				},
@@ -626,7 +629,7 @@
 			}
 		},
 		"thumbnail": {
-			"label": "Row pictures",
+			"label": "Pictures",
 			"prop": "variant_thumbnail",
 			"default": "landscape",
 			"options": {
@@ -635,6 +638,41 @@
 				},
 				"square": {
 					"label": "Square"
+				},
+				"portrait": {
+					"label": "Upright cover"
+				}
+			}
+		},
+		"cover": {
+			"label": "Lead headline panel",
+			"prop": "variant_cover",
+			"default": "first",
+			"options": {
+				"first": {
+					"label": "Cover ink 1"
+				},
+				"second": {
+					"label": "Cover ink 2"
+				},
+				"third": {
+					"label": "Cover ink 3"
+				},
+				"none": {
+					"label": "No panel"
+				}
+			}
+		},
+		"side": {
+			"label": "Large story",
+			"prop": "variant_side",
+			"default": "start",
+			"options": {
+				"start": {
+					"label": "At the start"
+				},
+				"end": {
+					"label": "At the end"
 				}
 			}
 		}

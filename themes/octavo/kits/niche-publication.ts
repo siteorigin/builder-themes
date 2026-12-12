@@ -47,14 +47,14 @@ export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
         b.place('nav.topics', { label: 'Everyday design, by topic', links: topics, allLabel: 'All stories', allLink: collectionLink('articles') }, { variant: { rule: 'none' } }),
         // The lead story's headline is the front page's one Heading 1; the rest sit under it. The rail holds the stories
         // after the lead group, so it is named for what it holds rather than for being newest.
-        b.place('blog.posts', { collection: ARTICLES, heading: '', eyebrow: '', headingLevel: 'h1', railLabel: 'More stories', count: 6 }, { variant: { layout: 'lead' } }),
+        b.place('blog.posts', { collection: ARTICLES, heading: '', eyebrow: '', headingLevel: 'h1', railLabel: 'More stories', count: 7 }, { variant: { layout: 'lead' } }),
         // Topic sections pass over the stories the front page already shows (its lead group and the rail beside it), so a
-        // reader meets each story once.
-        // The two topic sections share one form (rows) and each ends on its topic's archive.
-        b.place('blog.posts', { collection: ARTICLES, category: 'streets', skip: 2, heading: 'Streets', eyebrow: 'Topic', count: 4, hideWhenEmpty: true, actionLabel: 'More in Streets', actionLink: termLink('articles', 'categories', 'streets') }, { variant: { layout: 'rows', tone: 'muted' } }),
-        b.place('blog.posts', { collection: ARTICLES, category: 'rooms', skip: 1, heading: 'Rooms', eyebrow: 'Topic', count: 3, hideWhenEmpty: true, showExcerpt: true, actionLabel: 'More in Rooms', actionLink: termLink('articles', 'categories', 'rooms') }, { variant: { layout: 'rows' } }),
+        // reader meets each story once. Each repeats the front page's two levels, one large story and a rail, the second
+        // the other way round.
+        b.place('blog.posts', { collection: ARTICLES, category: 'streets', skip: 3, heading: 'Streets', eyebrow: '', railLabel: 'Also in Streets', count: 6, hideWhenEmpty: true, actionLabel: 'More in Streets', actionLink: termLink('articles', 'categories', 'streets') }, { variant: { layout: 'feature', tone: 'muted' } }),
+        b.place('blog.posts', { collection: ARTICLES, category: 'rooms', skip: 1, heading: 'Rooms', eyebrow: '', railLabel: 'Also in Rooms', count: 4, hideWhenEmpty: true, actionLabel: 'More in Rooms', actionLink: termLink('articles', 'categories', 'rooms') }, { variant: { layout: 'feature', side: 'end' } }),
         b.place('team.grid', { eyebrow: 'Contributors', heading: 'Who writes here', lead: 'Three writers, each on their own beat.', people: CONTRIBUTORS }, { variant: { tone: 'muted' } }),
-        signupSection(b, { eyebrow: 'Stay in touch', heading: 'New issue updates', lead: 'Add your address and we will write when a new issue is out, and at no other time.', endpoint: '', accessKey: '' }, 'default', 'subscribe')
+        signupSection(b, { eyebrow: '', heading: 'Get the next issue', lead: 'One email when a new issue is out.', endpoint: '', accessKey: '' }, 'inverse', 'subscribe')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'What {siteName} is and who writes it.' }, (b) => [
         b.place('intro.page', { eyebrow: '', heading: 'About', lead: 'A small magazine about everyday design: the objects, streets and rooms people use without noticing.' }),

@@ -221,6 +221,10 @@
 				{
 					"value": "inverse",
 					"label": "Dark"
+				},
+				{
+					"value": "cover",
+					"label": "Cover ink"
 				}
 			]
 		},
