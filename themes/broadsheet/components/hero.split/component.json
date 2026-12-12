@@ -130,7 +130,7 @@
 			"type": "boolean",
 			"label": "Print the picture in the site’s colors",
 			"default": false,
-			"description": "The picture’s darks take the site’s dark ground and its lights the ink on it, as a one-color print. On the dark tone a print on a dark ground has no edge."
+			"description": "Shows the picture in two of the site’s colors: the dark section color and the text color used on it. On the dark tone a print on a dark ground has no edge."
 		}
 	},
 	"copyFields": [

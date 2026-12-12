@@ -91,7 +91,7 @@
 			"type": "boolean",
 			"label": "Print the picture in the site’s colors",
 			"default": true,
-			"description": "The picture’s darks take the site’s dark ground and its lights the ink on it, as a one-color print. Off shows the picture in its own colors."
+			"description": "Shows the picture in two of the site’s colors: the dark section color and the text color used on it. Off shows the picture in its own colors."
 		},
 		"promise": {
 			"type": "string",
@@ -124,7 +124,7 @@
 					"label": "Beside the heading"
 				}
 			],
-			"description": "Centred when the sign-up opens a section of its own (a newsletter’s lead, a closing sign-up): from tablet width its heading and standfirst are centred on the page’s axis, the form under them. Start edge beside other content, as in a column. Beside the heading makes a wide opening of two columns, the heading at the start and the text and form across from it; give it a section at the Content width. On a phone it keeps the start edge every way.",
+			"description": "Centred when the sign-up opens a section of its own (a newsletter’s lead, a closing sign-up): from tablet width its heading and standfirst are centred on the page’s axis, the form under them. Start edge beside other content, as in a column. Beside the heading makes a wide opening of two columns, the heading at the start and the text and form across from it; give it a section at the Content width. With a picture, the words and form share the first column and the picture takes the second. On a phone it keeps the start edge every way.",
 			"group": "Text"
 		},
 		"fields": {

@@ -173,13 +173,13 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Standfirst"
+					"label": "Large description"
 				},
 				"brief": {
-					"label": "Brief"
+					"label": "Plain description"
 				},
 				"across": {
-					"label": "Across the page"
+					"label": "Large title across the page"
 				}
 			}
 		}

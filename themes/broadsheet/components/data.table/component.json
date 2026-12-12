@@ -397,7 +397,7 @@
 			}
 		},
 		"stress": {
-			"label": "Stress",
+			"label": "Emphasis",
 			"prop": "variant_stress",
 			"default": "none",
 			"options": {
@@ -405,7 +405,7 @@
 					"label": "None"
 				},
 				"last": {
-					"label": "Last column"
+					"label": "Last column large, in the brand color"
 				}
 			}
 		}

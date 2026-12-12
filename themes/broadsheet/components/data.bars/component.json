@@ -92,7 +92,7 @@
 					"type": "boolean",
 					"label": "Brand color",
 					"default": false,
-					"description": "Draws this bar in the brand color, for the amount to notice."
+					"description": "Draws this bar in the brand color, for the amount to notice. The Lead amount layout prints the first one marked, or the first bar when none is."
 				}
 			},
 			"default": [
