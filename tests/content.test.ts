@@ -391,7 +391,7 @@ describe("Broadsheet's content", () => {
   it('sends the Institute’s action to the email sign-up on Home', () => {
     const s = createStarterState('institute', 'Harbor Review', false, THEME);
     const home = pageAt(s, '/');
-    expect(header(s).props).toMatchObject({ ctaLabel: 'Get reports by email', ctaLink: { type: 'page', target: home.id, anchor: 'signup' } });
+    expect(header(s).props).toMatchObject({ ctaLabel: 'Get\u00a0reports', ctaLink: { type: 'page', target: home.id, anchor: 'signup' } });
     expect(Object.values(home.nodes).some((n) => (n as { anchor?: string }).anchor === 'signup')).toBe(true);
   });
 

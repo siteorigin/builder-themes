@@ -331,7 +331,8 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
         showSearch: true,
         startLabel: 'Data and sources',
         startLink: pageLink('data'),
-        ctaLabel: 'Get reports by email',
+        // A no-break space: on a phone the label stays on one line beside Menu, and a long site name wraps instead.
+        ctaLabel: 'Get\u00a0reports',
         ctaLink: SIGNUP
       })
     ],

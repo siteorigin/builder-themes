@@ -693,11 +693,13 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
-	/* The one hairline, under the whole masthead, inside the page's measure. */
+	/* The one hairline, under the whole masthead, inside the page's measure. It hangs just below the masthead's edge, over
+	 * the page: a line on paper, and lost in the ink of a page that opens on the dark ground, which draws its own edge. */
 	.so-header__inner::after {
 		content: '';
 		grid-column: 1 / -1;
 		border-block-end: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 22%, transparent));
+		margin-block-end: -1px;
 	}
 
 	/* The nameplate: the site's name in the headline face, as large as a page title on a wide screen. */

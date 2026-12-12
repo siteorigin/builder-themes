@@ -301,7 +301,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
         showSearch: true,
         startLabel: 'Sponsor a letter',
         startLink: pageLink('sponsor'),
-        ctaLabel: 'Subscribe free',
+        ctaLabel: 'Subscribe',
         ctaLink: SIGNUP
       })
     ],
