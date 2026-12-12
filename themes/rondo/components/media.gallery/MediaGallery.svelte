@@ -35,6 +35,15 @@
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	/** The pictures shown: every slot while the owner edits, so an empty one can be filled; only the filled ones otherwise. */
 	const shown = $derived(so_editing === true ? images : images.filter((item) => has(item.image)));
+	/**
+	 * What a picture that opens full size shows here: its smaller copies, so the full one loads only when opened. One
+	 * whose largest copy is still too small for a phone's frame (a 1024px original's is 480px) shows itself instead.
+	 */
+	const preview = (image) => {
+		const small = thumbnail(image);
+		const widest = Math.max(0, ...String(small?.srcset ?? '').split(', ').map((copy) => parseInt(copy.split(' ')[1], 10) || 0));
+		return widest >= 800 ? small : image;
+	};
 </script>
 
 {#if has(shown) || so_editing === true}
@@ -56,9 +65,8 @@
 						<li class="gallery__item">
 							<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
 								<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
-									<!-- A picture that opens full size shows a smaller copy here, so the full one loads only when opened. -->
 									<SoImage
-										image={item.action === 'image' ? thumbnail(item.image) : item.image}
+										image={item.action === 'image' ? preview(item.image) : item.image}
 										sizes="(min-width: 1280px) 720px, (min-width: 1024px) 58vw, (min-width: 768px) 50vw, 100vw"
 										class={['gallery__image', so_o?.image, so_oi?.[item.id]?.image]}
 										data-appear={imageEntrance === 'settle' ? 'settle' : undefined}

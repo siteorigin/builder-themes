@@ -29,9 +29,9 @@ export const FREELANCE_DESIGNER_CASE_LAYOUT = collectionLayout(
       ...extra
     });
 
-    /** One labelled fact of the project: gone when its value is empty. */
-    const fact = (id: string, label: string, field: string) =>
-      b.el(`fact-${id}`, 'div', { name: label, when: { $entry: field }, styles: { base: { layout: 'stack', gap: tok('space.xs') } } }, [
+    /** One labelled fact of the project: gone when its value is empty. A `whole` one takes the line on a phone. */
+    const fact = (id: string, label: string, field: string, whole = false) =>
+      b.el(`fact-${id}`, 'div', { name: label, when: { $entry: field }, styles: { base: { layout: 'stack', gap: tok('space.xs') }, ...(whole ? { phone: { columnSpan: '2' } } : {}) } }, [
         b.text(`fact-${id}-label`, 'p', label, { name: `${label} label`, styles: { textStyle: tok('text.eyebrow'), color: tok('color.muted') } }),
         b.text(`fact-${id}-value`, 'p', { $entry: field }, { name: label, styles: { textStyle: tok('text.body') } })
       ]);
@@ -69,7 +69,7 @@ export const FREELANCE_DESIGNER_CASE_LAYOUT = collectionLayout(
               // One line of facts on a desktop, a column for each fact there is, sized by its words: a short fact (the
               // year, the role) keeps its own width and the long ones (client, scope, collaborators) share the rest,
               // so none is squeezed into a narrow column. On a tablet as many equal columns as fit; two to a line on a
-              // phone.
+              // phone, the collaborators, a sentence, across both.
               styles: {
                 base: {
                   layout: 'grid',
@@ -82,7 +82,7 @@ export const FREELANCE_DESIGNER_CASE_LAYOUT = collectionLayout(
                 phone: { gridTemplate: 'repeat(2, minmax(0, 1fr))' }
               }
             },
-            [fact('client', 'Client', 'field.client'), fact('role', 'Role', 'field.role'), fact('year', 'Year', 'field.year'), fact('scope', 'Scope', 'field.scope'), fact('collaborators', 'Collaborators', 'field.collaborators')]
+            [fact('client', 'Client', 'field.client'), fact('role', 'Role', 'field.role'), fact('year', 'Year', 'field.year'), fact('scope', 'Scope', 'field.scope'), fact('collaborators', 'Collaborators', 'field.collaborators', true)]
           )
         ])
       ]

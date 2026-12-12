@@ -39,7 +39,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
     id: 'freelance-designer',
     name: 'Alex Rowan',
     description:
-      'For a freelance graphic designer’s portfolio: it leads with a text-first introduction and a portrait, with three projects told as case studies, a services page with questions answered, a biography and a short enquiry form.',
+      'For a freelance graphic designer’s portfolio: it leads with a text-first introduction beside a finished piece of work, with three projects told as case studies, a services page with questions answered, a biography with a portrait and a short enquiry form.',
     variation: 'proof',
     siteTypes: ['portfolio', 'personal', 'business'],
     tags: ['freelance', 'graphic designer', 'designer portfolio', 'portfolio', 'identity', 'editorial design', 'packaging', 'case studies'],
@@ -386,7 +386,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
               'Tern & Co. blends and sells tea a few kilos at a time, mostly at markets and to a handful of independent shops. The packaging had been bought off the shelf and labelled by hand. They needed something that could be reproduced cheaply in short runs, that felt like one brand across tins, pouches and inserts, and that left room for new blends without a redesign.',
               '## Decisions',
               'The mark is a stylised tern drawn from a few straight cuts, so it can be debossed, stamped or printed in one colour with no loss. Each blend gets its own colours, with the mark and the name set in the same place every time, so a new flavour means changing an ink and a word.',
-              'I kept each item to a few flat colours because short runs get expensive quickly, and I tested the mark at stamp size before anything else. The tissue and card inserts carry short, plain instructions for brewing rather than copy about the leaf.',
+              'I kept each item to a few flat colours because short runs get expensive quickly, and I tested the mark at stamp size before anything else. The card inserts carry short, plain instructions for brewing rather than copy about the leaf.',
               '## What was made',
               'The bird mark and wordmark, deboss artwork for the tin lids, pouch labels, card inserts and tissue wrap for the first blends, a one-sheet colour and type guide, and print-ready files prepared to each supplier’s specification.'
             ].join('\n\n')

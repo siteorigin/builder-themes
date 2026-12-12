@@ -524,6 +524,12 @@
 			order: 1;
 		}
 	}
+	/* On the narrowest screens half the row is too short for an email address, so the groups stack. */
+	@media (max-width: 359.98px) {
+		.footer__top {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
 
 	@media (min-width: 768px) and (max-width: 1023.98px) {
 		/* Several columns of links take three to a row under the brand: two or four when there are that many groups. */

@@ -1,7 +1,7 @@
 {
 	"componentId": "hero.centered",
 	"contractVersion": 1,
-	"name": "Centered hero",
+	"name": "Text-only hero",
 	"description": "A type-only statement: a display heading across the page, the supporting copy and up to two actions stepped in beneath it, and an optional note. On paper, a soft field, ink or a solid brand field.",
 	"category": "hero",
 	"tags": [
@@ -366,10 +366,10 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Centred"
+					"label": "Text stepped in"
 				},
 				"start": {
-					"label": "Start-aligned"
+					"label": "Text under the heading"
 				}
 			}
 		}

@@ -64,7 +64,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'volt',
     name: 'Volt',
-    description: 'Electric: a lime header and opening with black ink, cobalt bands and buttons on white paper, and the theme’s largest, heaviest Space Grotesk sans-serif headings, for campaigns and marketing teams.',
+    description: 'Electric: a lime header and a lime block in a white opening, black ink, cobalt bands and buttons on white paper, and the theme’s largest, heaviest Space Grotesk sans-serif headings, for campaigns and marketing teams.',
     tags: ['lime', 'cobalt', 'bright', 'campaign', 'marketing'],
     tokens: {
       'color.background': '#ffffff',

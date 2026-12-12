@@ -138,7 +138,8 @@ function close(b: ContentBuilder, id: string, text: string, label: string, link:
     ]);
   }
   if (shape === 'letter') {
-    return b.el(id, 'div', { name: 'Enquire', styles: { base: { marginBlockStart: tok('space.3xl'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), background: tok('color.field'), color: tok('color.on-field') } } }, [
+    // On a phone an index's last row and its list already leave the room the rows leave between them.
+    return b.el(id, 'div', { name: 'Enquire', styles: { base: { marginBlockStart: tok('space.3xl'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), background: tok('color.field'), color: tok('color.on-field') }, ...(id === 'close' ? { phone: { marginBlockStart: '0' } } : {}) } }, [
       b.el(`${id}-row`, 'div', { name: 'Enquire words', styles: { base: { layout: 'stack', align: 'start', gap: tok('space.xl'), ...WIDTH } } }, [
         b.text(`${id}-text`, 'p', text, { name: 'Enquire text', styles: { textStyle: tok('text.h3'), maxWidth: '24em', customCss: 'text-wrap: balance' } }),
         b.link(`${id}-link`, link, label, 'plain', { name: label, styles: { textStyle: tok('text.display'), customCss: 'text-decoration: underline; text-decoration-thickness: max(2px, 0.035em); text-underline-offset: 0.14em; text-align: start' } })

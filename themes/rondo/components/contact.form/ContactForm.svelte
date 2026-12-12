@@ -1661,6 +1661,13 @@
 		position: static;
 	}
 
+	/* On a tablet the sheet's email takes a line of its own, whole, with the other ways in beneath it. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.so-form__route:where(.so-form--layout-sheet *):where(:first-child) {
+			grid-column: 1 / -1;
+		}
+	}
+
 	@media (min-width: 768px) {
 		.so-form__rail:where(.so-form--layout-direct-first *, .so-form--layout-sheet *),
 		.so-form__body:where(.so-form--layout-direct-first *, .so-form--layout-sheet *) {

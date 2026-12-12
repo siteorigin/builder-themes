@@ -89,7 +89,7 @@ export const VIDEO_PRODUCTION_PROJECT_LAYOUT: CollectionLayout = collectionLayou
         b.el(
           'facts',
           'div',
-          { name: 'Facts of the job', collapseEmpty: true, styles: step(1, 4, { layout: 'stack', gap: tok('space.xs'), ...OPENING_RULE }) },
+          { name: 'Facts of the job', collapseEmpty: true, styles: { ...step(1, 4, { layout: 'stack', gap: tok('space.xs'), ...OPENING_RULE }), tablet: { columnSpan: 'full' } } },
           [
             fact('client', 'Client', 'field.client', 'first'),
             // Runtime and year are short: they share one ruled line, side by side.
@@ -110,8 +110,8 @@ export const VIDEO_PRODUCTION_PROJECT_LAYOUT: CollectionLayout = collectionLayou
             name: 'Synopsis',
             when: present('field.synopsis'),
             // The page's one solid field, oversize type on it, as tall as its own words: the label close over the synopsis,
-            // so a long list of facts beside it never pulls the two apart.
-            styles: step(6, 7, { layout: 'stack', gap: tok('space.md'), paddingBlock: tok('space.xl'), paddingInline: tok('space.xl'), background: tok('color.field'), color: tok('color.on-field'), alignSelf: 'start' })
+            // so a long list of facts beside it never pulls the two apart. On a tablet it takes the whole line, under them.
+            styles: { ...step(6, 7, { layout: 'stack', gap: tok('space.md'), paddingBlock: tok('space.xl'), paddingInline: tok('space.xl'), background: tok('color.field'), color: tok('color.on-field'), alignSelf: 'start' }), tablet: { columnSpan: 'full' } }
           },
           [
             b.text('logline-label', 'p', 'Synopsis', { styles: { textStyle: tok('text.eyebrow') } }),

@@ -202,6 +202,9 @@
 			min-width: 0;
 			max-width: none;
 			text-align: start;
+			/* A stacked cell has the whole line: its words go down whole, and only one longer than the line breaks. */
+			hyphens: manual;
+			overflow-wrap: break-word;
 		}
 		:where(.so-table--narrow-stack) .so-table__inner :global(thead) {
 			display: block;

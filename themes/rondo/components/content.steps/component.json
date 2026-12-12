@@ -84,7 +84,7 @@
 					"type": "image",
 					"label": "Image",
 					"default": null,
-					"description": "Shown on the step in place of its icon."
+					"description": "Shown on the step in place of its icon. Heading beside numbered steps shows neither."
 				},
 				"title": {
 					"type": "string",
@@ -386,7 +386,7 @@
 					"label": "Steps in a row"
 				},
 				"split": {
-					"label": "Heading beside steps"
+					"label": "Heading beside numbered steps"
 				}
 			}
 		},
