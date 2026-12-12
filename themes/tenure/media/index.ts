@@ -22,7 +22,7 @@ export const TENURE_MEDIA: PackMediaSource[] = [
   photo('coastal-path', 'Coastal path', 'A wooden boardwalk winding through golden dune grasses towards the sea at dusk'),
   photo('kitchen-table', 'Kitchen table', 'Two people at a kitchen table reading through papers over cups of tea'),
   photo('garden-bench', 'Garden bench', 'A weathered bench under an apple tree in a walled garden in late afternoon light'),
-  photo('harbour-dawn', 'Harbour at dawn', 'Wooden boats moored in a still harbour under a pale dawn sky'),
+  photo('harbour-dawn', 'Harbour at dawn', 'Wooden boats moored in a still harbour under an orange dawn sky'),
   photo('meeting-table', 'Meeting table', 'A round oak table with two chairs, a notebook and a carafe of water by a window onto trees'),
   photo('joinery-workshop', 'Joinery workshop', 'A family joinery workshop with stacked timber, a workbench and a half-finished chair'),
   photo('family-porch', 'Family porch', 'The front porch of a family home with potted plants and children’s bicycles on the path'),

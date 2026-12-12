@@ -359,7 +359,7 @@ export const TENURE_INSIGHT_ENTRY = insightEntry(
 );
 export const TENURE_INSIGHT_LETTER = insightEntry(
   { id: 'tenure-insight-letter', name: 'Letter from the office', description: 'The article as a letter: the whole of it on the light sheet, who wrote it and when at its head, with no picture; then a request for an introduction to a principal.' },
-  ['If this is your family', 'Write to the office and a principal will talk it over with you, with no charge for the first meeting.', 'office'],
+  ['If this is your family', 'Write to the office and a principal will talk it over with you, with no charge for the introductory meetings.', 'office'],
   true
 );
 

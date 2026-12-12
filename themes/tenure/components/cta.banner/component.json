@@ -171,7 +171,7 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "The person a visitor would speak to, shown down the side of the panel. Leave it empty for a panel of words."
+			"description": "The person a visitor would speak to, shown down the side of the panel, or small in A signed letter. Leave it empty for a panel of words."
 		},
 		"signName": {
 			"type": "string",
@@ -442,7 +442,7 @@
 					"css": "--cta-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many twelfths of the available width the copy takes beside the contact ledger.",
+					"description": "How many twelfths of the available width the copy takes beside the contact ledger. Only in Ledger beside the words, with no portrait.",
 					"min": 5,
 					"max": 9,
 					"step": 1,

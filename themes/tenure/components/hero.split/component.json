@@ -311,7 +311,7 @@
 					"css": "--hero-split",
 					"kind": "number",
 					"label": "Panel width",
-					"description": "How many of twelve columns the panel takes on wide screens.",
+					"description": "How many of twelve columns the panel takes on wide screens. Low and wide and Routes as large panels always run the full width.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -487,7 +487,7 @@
 					"label": "Heading above the photograph"
 				},
 				"doors": {
-					"label": "Routes as large panels"
+					"label": "Routes as large panels, on the deep colour (needs routes)"
 				}
 			}
 		}

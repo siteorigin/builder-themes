@@ -476,7 +476,7 @@
 					"css": "--features-split",
 					"kind": "number",
 					"label": "Heading width",
-					"description": "How many of twelve columns the pinned heading takes beside the cards in the sticky-split layout, from tablet up; the cards take the rest.",
+					"description": "How many of twelve columns the pinned heading takes beside the rows in the Heading pinned beside the rows layout, from tablet up; the rows take the rest.",
 					"min": 3,
 					"max": 7,
 					"step": 1,
@@ -637,7 +637,7 @@
 					"label": "Four columns"
 				},
 				"sticky-split": {
-					"label": "Heading pinned beside cards",
+					"label": "Heading pinned beside the rows",
 					"fullListingOnly": true
 				},
 				"ledger": {

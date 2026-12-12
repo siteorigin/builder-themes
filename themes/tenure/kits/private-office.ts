@@ -185,7 +185,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               'Every household we look after has a principal who knows its affairs end to end: the portfolio, the pensions, the trusts and the people involved.',
               'Before a new family joins, we make sure its principal has the time to do the work properly.'
             ],
-            points: [{ text: 'One principal, and a colleague who knows your affairs as well' }, { text: 'The reasons for a decision, in a letter, ahead of it' }, { text: 'A fee you can see, never a commission' }],
+            points: [{ text: 'One principal, and a colleague who knows your affairs as well' }, { text: 'The reasons for every decision, in your next quarterly letter' }, { text: 'A fee you can see, never a commission' }],
             image: sampleImage('reading-corner'),
             actionLabel: '',
             linkLabel: 'Read our philosophy',
@@ -236,7 +236,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           {
             eyebrow: 'An introduction',
             heading: 'Start with a conversation',
-            lead: 'Most families come to us through someone they trust. Call the office, or ask for an introduction and a principal will reply. The first meeting carries no charge, and if another office would serve you better we will name it.',
+            lead: 'Most families come to us through someone they trust. Call the office, or ask for an introduction and a principal will reply. The introductory meetings carry no charge, and if another office would serve you better we will name it.',
             primaryLabel: ACTION,
             primaryLink: pageLink('contact'),
             secondaryLabel: '',
@@ -289,7 +289,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           linkLabel: 'Meet the office',
           link: collectionLink('people')
         }, { variant: { layout: 'plaque' } }),
-        b.place('cta.banner', introduction('If this sounds like the office you want', 'An introductory meeting carries no charge, and we will say honestly whether we are the right fit.'), closing)
+        b.place('cta.banner', introduction('If this sounds like the office you want', 'The introductory meetings carry no charge, and we will say honestly whether we are the right fit.'), closing)
       ]),
 
       kitPage({ key: 'who-we-serve', title: 'Who we are right for', route: '/who-we-serve/', description: 'The families {siteName} works with, the minimums for ongoing service, and when another firm would suit you better.' }, (b) => {
@@ -298,7 +298,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
           items: [
             { label: 'Investable assets', value: 'Example: from £1 million', link: null },
             { label: 'Ongoing fee', value: 'Example: from £12,000 a year', link: null },
-            { label: 'Introductory meeting', value: 'No charge', link: null },
+            { label: 'Introductory meetings', value: 'No charge', link: null },
             { label: 'New families each year', value: 'Only as many as our principals have time for', link: null }
           ]
         });
@@ -396,7 +396,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             stages: [
               { title: 'Plan', timing: 'Each spring', description: 'We revisit what the money is for, the mandate and what you will need from it in the year ahead.' },
               { title: 'Manage', timing: 'All year, within the mandate', description: 'We manage the portfolio within the mandate, and confirm every change to you in writing.' },
-              { title: 'Report', timing: 'Every quarter', description: 'A valuation, the costs as amounts, and a letter from your principal explaining the quarter.' },
+              { title: 'Report', timing: 'Every quarter', description: 'A valuation, the costs as amounts, and a letter from Hugo explaining the quarter.' },
               { title: 'Review', timing: 'Twice a year', description: 'We meet, look at the plan against the life it is for, and change what needs changing.' }
             ],
             returnLabel: 'Then we plan the year ahead again',
@@ -520,7 +520,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             nextSteps: 'A principal replies within one working day to arrange an introductory meeting, at our office or at your home.',
             privacyNotice: PRIVACY_LINE
           }, { variant: { tone: 'sheet', layout: 'wide' }, anchor: 'enquiry', name: 'Enquiry form' }),
-          connect(b, b.place('team.grid', { eyebrow: 'Who will reply', heading: 'Ask for someone by name', rosterLabel: '', lead: '' }, { variant: { layout: 'roster' } }), 'people', 'people', PEOPLE_GRID_FIELDS)
+          connect(b, b.place('team.grid', { eyebrow: 'The office', heading: 'Ask for someone by name', rosterLabel: '', lead: '' }, { variant: { layout: 'roster' } }), 'people', 'people', PEOPLE_GRID_FIELDS)
         ];
       })
     ],
@@ -559,7 +559,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               adviserPortrait: sampleRef('p-fiona-calder'),
               inviteLabel: 'Write to Fiona',
               inviteLink: { type: 'email', target: 'fiona@calderprivate.example' },
-              facts: [row('Begins with', 'Two introductory meetings'), row('You receive', 'A written plan, renewed each spring'), row('Fee', 'Part of the ongoing service')]
+              facts: [row('Begins with', 'Two introductory meetings'), row('You receive', 'A written plan, renewed each spring'), row('Fee', 'A fixed fee for setting up, then part of the ongoing service')]
             },
             body: [
               'Most families who come to us have pensions, investments, property and perhaps a business, each looked after by someone different. Nobody holds the whole picture.',

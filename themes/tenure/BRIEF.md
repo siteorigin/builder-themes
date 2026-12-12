@@ -198,7 +198,7 @@ Adopted:
   disclosure, the registration block), disclosures at 15px and 4.5:1 next to what they qualify.
 - Fee transparency: a ruled fee schedule with what is and is not included.
 - A process map with meeting counts and review cadence, each stage with when it happens; the cycle as the same ledger
-  closed by a return line (a flat arrow and words), and a sequence that ends as the steps.
+  closed by a return line in words, and a sequence that ends as the steps.
 - Profiles: identity and contact first, credentials owner-supplied, areas linking back to the filtered directory,
   portraits 4:5 with a high focal point, regulator lookup links on profiles.
 - Estate: two doors (plan ahead / someone has died), a calm after-a-death page that separates the first week from the

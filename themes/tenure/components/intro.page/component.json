@@ -377,7 +377,7 @@
 					"label": "Standard"
 				},
 				"plaque": {
-					"label": "Deep plaque"
+					"label": "Deep plaque (sets its own colours)"
 				},
 				"statement": {
 					"label": "Large statement"

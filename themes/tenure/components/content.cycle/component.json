@@ -83,7 +83,7 @@
 					"type": "string",
 					"label": "When",
 					"default": "",
-					"description": "A short note of when it happens, such as First meeting or Every year. It is drawn under the title; leave it empty when the stage has no set time."
+					"description": "A short note of when it happens, such as First meeting or Every year. It leads the row, before the title; leave it empty when the stage has no set time."
 				},
 				"description": {
 					"type": "string",
@@ -116,14 +116,14 @@
 			"min": 2,
 			"max": 6,
 			"titleField": "title",
-			"description": "Two to six stages, in order. On wide screens they stand side by side (three across for six), so keep each one short.",
+			"description": "Two to six stages, in order. Each is a ruled row of its own.",
 			"sampleDefault": true
 		},
 		"returnLabel": {
 			"type": "string",
 			"label": "Return words",
 			"default": "Then we meet again at the next review",
-			"description": "The words at the foot of the ledger that say the sequence returns to its first stage, drawn with a flat arrow pointing back. Leave empty for a sequence that ends, which is the same ledger with no return.",
+			"description": "The words under the last stage that say the sequence returns to its first. Leave empty for a sequence that ends.",
 			"group": "Text"
 		},
 		"note": {

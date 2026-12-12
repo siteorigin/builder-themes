@@ -244,6 +244,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           eyebrow: 'Questions',
           heading: 'What people ask before they begin',
+          lead: 'If yours is not here, ring us. A planner will answer it, usually the same day.',
           items: [
             { question: 'Do I need a lot of money to work with you?', answer: 'No. What matters is that there is a decision worth planning for. If we are not the right fit, we will say so in the first conversation and suggest where to go instead.' },
             { question: 'Will I always see the same person?', answer: 'Yes. Your planner leads every meeting and every review, with a colleague who knows your plan when they are away.' },
@@ -256,7 +257,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'investments', title: 'Investment management', route: '/investments/', description: 'How {siteName} invests for clients: five portfolios, chosen by the risk you can live with, reviewed every year.' }, (b) => {
         return [
-          b.place('intro.page', { eyebrow: 'Service', heading: 'Investment management', lead: 'Money invested for a purpose, in a portfolio you understand, at a level of risk you have chosen with your planner.', image: sampleImage('coastal-path') }, { variant: { layout: 'split' } }),
+          b.place('intro.page', { eyebrow: 'How we invest', heading: 'Investment management', lead: 'Money invested for a purpose, in a portfolio you understand, at a level of risk you have chosen with your planner.', image: sampleImage('coastal-path') }, { variant: { layout: 'split' } }),
           b.place('data.table', { eyebrow: 'Portfolios', heading: 'Five portfolios, one way of thinking', lead: 'Each is a mix of the same building blocks in different proportions. Your planner will help you choose.', caption: 'Our portfolios, by what they are for and how much they can move', table: investmentTable(), levelColumn: 'Level of risk', levelWords: 'Lower, Medium, Higher', note: RISK }, { variant: { narrow: 'rows' } }),
           b.place(
             'content.media',
@@ -285,6 +286,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
           b.place('faq.list', {
             eyebrow: 'Questions',
             heading: 'About investing with us',
+            lead: 'If yours is not here, ring us. A planner will answer it, usually the same day.',
             items: [
               { question: 'Who looks after my money day to day?', answer: 'Your investments are held by an independent custodian, in your name, not ours. We manage the portfolio; we never hold your money ourselves.' },
               { question: 'What if markets fall?', answer: 'They will, sometimes sharply. Your plan is built expecting it, and we will be in touch to explain what has happened and whether anything should change.' },
@@ -338,7 +340,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Questions about fees',
-          lead: 'If yours is not here, ring us. A partner will answer it, usually the same day.',
+          lead: 'If yours is not here, ring us. A planner will answer it, usually the same day.',
           items: [
             { question: 'What if I stop ongoing advice?', answer: 'You can stop at any time: a message to your planner is enough. You pay for advice up to that date and nothing after it. Your investments stay in your name, and we will help you move them if you wish.' },
             { question: 'Can I pay from my investments?', answer: 'You can, if you prefer, but it is your choice, and we will show you what it would cost either way.' },
@@ -393,6 +395,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
               { label: 'Anything else we should know?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Please leave out account numbers and other confidential details. Sending this does not make you a client, and we cannot advise you until we have agreed terms.' }
             ],
             submitLabel: 'Send',
+            nextSteps: 'A planner replies within one working day to arrange a first conversation, at our office or by video.',
             privacyNotice: PRIVACY_LINE
           }, { variant: { tone: 'muted', layout: 'plaque' }, anchor: 'enquiry', name: 'Enquiry form' })
         ];
