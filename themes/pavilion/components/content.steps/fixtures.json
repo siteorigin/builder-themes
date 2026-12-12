@@ -310,5 +310,41 @@
 				"target": "https://example.com/volunteer"
 			}
 		}
+	},
+	"large-words": {
+		"props": {
+			"eyebrow": "",
+			"heading": "When you arrive",
+			"lead": "Four moments, and none of them is compulsory.",
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "smile",
+					"title": "Say hello",
+					"description": "A welcomer at the door will greet you and answer any questions."
+				},
+				{
+					"id": "item-2",
+					"icon": "armchair",
+					"title": "Find a seat",
+					"description": "Sit wherever you like."
+				},
+				{
+					"id": "item-3",
+					"icon": "users",
+					"title": "Take part as much or as little as you wish",
+					"description": "Listening is fine."
+				},
+				{
+					"id": "item-4",
+					"icon": "coffee",
+					"title": "Stay for tea",
+					"description": ""
+				}
+			]
+		},
+		"variants": {
+			"layout": "words"
+		}
 	}
 }

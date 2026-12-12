@@ -1,0 +1,86 @@
+{
+	"story": {
+		"props": {
+			"backLabel": "All stories",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/stories"
+			},
+			"lead": "A lamp, a chair and the question we ask about both.",
+			"author": "The repair workshop volunteers",
+			"date": "November 4, 2026",
+			"aboutLabel": "Repair workshop",
+			"aboutLink": {
+				"type": "url",
+				"target": "https://example.com/repair"
+			},
+			"image": {
+				"assetId": "@media:charity-repair",
+				"alt": "Volunteers repairing a lamp at a workbench"
+			}
+		}
+	},
+	"no-picture": {
+		"props": {
+			"backLabel": "All stories",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/stories"
+			},
+			"author": "Amara Okafor",
+			"date": "November 4, 2026"
+		}
+	},
+	"no-author-no-headings": {
+		"props": {
+			"lead": "Notes from the first week of planting.",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "People bring things in because they want to keep them. The first question at the bench is always what has gone wrong, and the second is how long you have had it."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Lamps, chairs, coats and radios. Anything one person can carry can be looked at, and the owner stays to see how it is done."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We say so, and explain why. Useful parts are kept in a labelled drawer for the next repair."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bench is open to anyone who would like to watch or learn."
+						}
+					]
+				}
+			]
+		}
+	},
+	"long-copy": {
+		"props": {
+			"heading": "What we learned from a winter of community gardening behind the Featherstonehaugh Memorial Hall",
+			"lead": "Notes on frost, borrowed tools, shared decisions and the many people who came back each Saturday morning whatever the weather did to the beds.",
+			"author": "The Saturday morning gardening and allotment volunteers",
+			"date": "September 28, 2026",
+			"aboutLabel": "Community garden and growing programme",
+			"aboutLink": {
+				"type": "url",
+				"target": "https://example.com/garden"
+			}
+		}
+	}
+}

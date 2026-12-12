@@ -1,0 +1,446 @@
+{
+	"componentId": "hero.activities",
+	"contractVersion": 1,
+	"name": "Activity board",
+	"description": "A programme opening with activities arranged around a photograph. Each activity can have a drawing. The invitation sits at the end of the board and moves above the picture on a phone.",
+	"category": "hero",
+	"tags": [
+		"programme",
+		"activities",
+		"event",
+		"community",
+		"volunteer",
+		"workshop"
+	],
+	"icon": "panel-right",
+	"properties": {
+		"backLabel": {
+			"type": "string",
+			"label": "Label",
+			"default": "",
+			"group": "Back to list"
+		},
+		"backLink": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Back to list"
+		},
+		"eyebrow": {
+			"type": "string",
+			"label": "Category",
+			"default": "Eating together",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Shared table",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"lead": {
+			"type": "string",
+			"label": "Purpose",
+			"default": "A regular meal where anyone in the neighbourhood can sit down with others.",
+			"group": "Text",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"image": {
+			"type": "image",
+			"label": "Image",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media"
+		},
+		"activities": {
+			"type": "list",
+			"label": "Activities",
+			"itemLabel": "Activity",
+			"titleField": "text",
+			"fields": {
+				"text": {
+					"type": "string",
+					"label": "Activity",
+					"default": "",
+					"multiline": true
+				},
+				"drawing": {
+					"type": "enum",
+					"label": "Drawing",
+					"default": "none",
+					"options": [
+						{
+							"value": "none",
+							"label": "None"
+						},
+						{
+							"value": "pot",
+							"label": "Cooking pot"
+						},
+						{
+							"value": "plate",
+							"label": "Place setting"
+						},
+						{
+							"value": "bread",
+							"label": "Bread"
+						},
+						{
+							"value": "bubbles",
+							"label": "Bubbles"
+						},
+						{
+							"value": "seedling",
+							"label": "Seedling"
+						},
+						{
+							"value": "water",
+							"label": "Water drops"
+						},
+						{
+							"value": "leaves",
+							"label": "Leaves"
+						},
+						{
+							"value": "carrot",
+							"label": "Carrot"
+						},
+						{
+							"value": "lens",
+							"label": "Magnifying glass"
+						},
+						{
+							"value": "plug",
+							"label": "Plug"
+						},
+						{
+							"value": "bicycle",
+							"label": "Bicycle"
+						},
+						{
+							"value": "speech",
+							"label": "Conversation"
+						}
+					]
+				}
+			},
+			"default": [
+				{
+					"id": "item-1",
+					"text": "Cooking together in the morning",
+					"drawing": "pot"
+				},
+				{
+					"id": "item-2",
+					"text": "Setting the tables",
+					"drawing": "plate"
+				},
+				{
+					"id": "item-3",
+					"text": "Eating together",
+					"drawing": "bread"
+				},
+				{
+					"id": "item-4",
+					"text": "Clearing up as a team",
+					"drawing": "bubbles"
+				}
+			],
+			"sampleDefault": true
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Label",
+			"default": "",
+			"group": "Invitation"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Invitation"
+		}
+	},
+	"copyFields": [
+		"backLabel",
+		"eyebrow",
+		"heading",
+		"lead",
+		"image",
+		"activities.text",
+		"actionLabel"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "link",
+							"id": "back",
+							"link": {
+								"$prop": "backLink"
+							},
+							"label": {
+								"$prop": "backLabel"
+							},
+							"appearance": "plain",
+							"when": {
+								"$prop": "backLabel"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							},
+							"when": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "board",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-activities",
+									"tag": "ul",
+									"when": {
+										"$prop": "activities"
+									},
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-row",
+											"list": "activities",
+											"children": [
+												{
+													"kind": "element",
+													"id": "cell",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "activity",
+															"tag": "p",
+															"text": {
+																"$item": "text"
+															}
+														}
+													],
+													"when": {
+														"$item": "text"
+													}
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "plain",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"clippedPictures": [
+		"media"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"minHeight",
+				"background"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"back": {
+			"nodeId": "back",
+			"label": "Back to list",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"eyebrow": {
+			"nodeId": "eyebrow",
+			"label": "Category",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Purpose",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"board": {
+			"nodeId": "board",
+			"label": "Activity board",
+			"styleControls": [
+				"radius"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Image",
+			"styleControls": [
+				"objectFit",
+				"objectPosition",
+				"parallax",
+				"scale",
+				"transition"
+			]
+		},
+		"cell": {
+			"nodeId": "cell",
+			"label": "Activity block",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"background"
+			],
+			"list": "activities"
+		},
+		"activity": {
+			"nodeId": "activity",
+			"label": "Activity",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			],
+			"list": "activities"
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Invitation",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"background",
+				"textStyle",
+				"color"
+			]
+		}
+	},
+	"variantAxes": {},
+	"examples": []
+}

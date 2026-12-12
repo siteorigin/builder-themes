@@ -3,7 +3,9 @@
 	"shell.footer",
 	"hero.centered",
 	"hero.split",
+	"hero.activities",
 	"hero.marked",
+	"hero.notice",
 	"hero.screenshot",
 	"intro.page",
 	"logos.strip",
@@ -16,6 +18,7 @@
 	"content.schedule",
 	"content.steps",
 	"content.worked",
+	"content.story",
 	"content.text",
 	"stats.row",
 	"testimonials.grid",
@@ -64,5 +67,6 @@
 	"shop.price",
 	"shop.purchase",
 	"routes.audience",
+	"routes.doors",
 	"info.panel"
 ]

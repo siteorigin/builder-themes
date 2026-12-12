@@ -2,7 +2,9 @@
 	/**
 	 * Participation steps: the strong move is one hairline that runs through numbered markers (across them on desktop,
 	 * down their side on a phone), so the order reads at a glance. A marker shows the step's number, or its icon when
-	 * Markers is set to Icons. The "split" layout puts the heading in a rail beside a vertical list.
+	 * Markers is set to Icons. The "split" layout puts the heading in a rail beside a vertical list. The "words" layout is
+	 * for moments nobody counts: no markers and no rule, each title as large as the section's heading with its sentence
+	 * beside it.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -75,9 +77,9 @@
 				<ol class={['steps__list', `steps__list--${across}`]}>
 					{#each steps as step, index (step.id)}
 						<li class="steps__step">
-							<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true">
+							{#if variant_layout !== 'words'}<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true">
 								{#if markers === 'icon' && has(step.icon)}<SoIcon name={step.icon} />{:else}{index + 1}{/if}
-							</span>
+							</span>{/if}
 							<div class="steps__content">
 								<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
 								{#if has(step.description)}
@@ -451,6 +453,48 @@
 		}
 		.steps__step:where(.steps--tone-inverse.steps--layout-default .steps__list--row > :nth-child(3):not(:last-child)) {
 			background: color-mix(in srgb, var(--so-color-on-inverse) 16%, var(--so-color-inverse));
+		}
+	}
+
+	/* Large words: the titles carry the section, one under another, each with its sentence on the same line. */
+	.steps__step:where(.steps--layout-words *) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.steps__step:where(.steps--layout-words *)::before {
+		content: none;
+	}
+	.steps__content:where(.steps--layout-words *) {
+		max-width: none;
+		padding-block-start: 0;
+	}
+	.steps__title:where(.steps--layout-words *) {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: 1.05;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		color: var(--so-surface-ink, var(--so-color-brand));
+		text-wrap: balance;
+	}
+	.steps__title:where(.steps--layout-words.steps--tone-inverse *) {
+		color: var(--so-color-accent);
+	}
+	.steps__title:where(.steps--layout-words.steps--tone-opening *) {
+		color: var(--so-color-board-link, inherit);
+	}
+	.steps__text:where(.steps--layout-words *) {
+		max-width: 30em;
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+	}
+	@media (min-width: 1024px) {
+		.steps__content:where(.steps--layout-words *) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: var(--so-space-2xl);
+			align-items: baseline;
+		}
+		.steps__intro:where(.steps--layout-words *) {
+			max-width: none;
 		}
 	}
 </style>

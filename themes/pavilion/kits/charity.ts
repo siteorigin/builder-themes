@@ -34,6 +34,7 @@
  */
 import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
+import board from '../components/hero.activities/component.json' with { type: 'json' };
 import { demoDate } from './dates';
 
 type KitEntry = KitCollection['entries'][number];
@@ -50,14 +51,12 @@ const HALL = 'Millbrook Community Hall\n12 Cedar Lane';
 const EMAIL = 'hello@openhands.example';
 const PHONE = '+1 555 0134';
 /**
- * A fact only the organisation can give (costs, access, office hours, checks). It is left empty, so the panel hides its
- * row and the page reads complete; the kit's description lists what to add at setup.
+ * Only the organisation can confirm costs, access, office hours and checks. Leave them out until setup.
  */
 const NOT_SET = '';
 
-/** The practical rows a programme's information panel shows, each row hidden when its value is empty. */
+/** Visit details shared by programmes and roles. Leave out any that have no value. */
 const rows = (...pairs: Array<[string, string]>) => pairs.filter(([, value]) => value).map(([label, value]) => ({ label, value }));
-const texts = (...values: string[]) => values.map((text) => ({ text }));
 
 const PROGRAMMES: KitCollection = {
   key: 'programmes',
@@ -88,9 +87,19 @@ const PROGRAMMES: KitCollection = {
           { value: 'volunteer', label: 'Volunteer' }
         ]
       },
-      participationLabel: { type: 'string', label: 'Action label', default: '', description: 'The words on the panel’s button. Leave empty for no button.' },
+      participationLabel: { type: 'string', label: 'Action label', default: '', description: 'The invitation on the activity board. Leave empty for no button.' },
       participationLink: { type: 'link', label: 'Action link', default: NO_LINK },
-      activities: { type: 'list', label: 'Activities', itemLabel: 'Activity', titleField: 'text', fields: { text: { type: 'string', label: 'Activity', default: '' } }, default: [] },
+      activities: {
+        type: 'list',
+        label: 'Activities',
+        itemLabel: 'Activity',
+        titleField: 'text',
+        fields: {
+          text: { type: 'string', label: 'Activity', default: '' },
+          drawing: { type: 'enum', label: 'Drawing', default: 'none', options: board.properties.activities.fields.drawing.options }
+        },
+        default: []
+      },
       practical: {
         type: 'list',
         label: 'Practical information',
@@ -127,11 +136,16 @@ const PROGRAMMES: KitCollection = {
         participation: 'drop-in',
         participationLabel: 'Ask us a question',
         participationLink: pageLink('contact'),
-        activities: texts('Sowing and planting', 'Weeding and watering', 'Composting', 'Sharing out the harvest'),
+        activities: [
+          { text: 'Sowing and planting', drawing: 'seedling' },
+          { text: 'Weeding and watering', drawing: 'water' },
+          { text: 'Composting', drawing: 'leaves' },
+          { text: 'Sharing out the harvest', drawing: 'carrot' }
+        ],
         practical: rows(
-          ['Who it is for', 'Neighbours of every age and experience'],
-          ['Where', 'The community garden behind Millbrook Community Hall'],
           ['When', 'Saturdays, 10:00 to 13:00'],
+          ['Where', 'The community garden behind Millbrook Community Hall'],
+          ['Who it is for', 'Neighbours of every age and experience'],
           ['How to take part', 'Drop in. No booking is needed.'],
           ['What to bring', 'Outdoor clothes and shoes. Tools are provided.'],
           ['Cost', NOT_SET],
@@ -161,11 +175,16 @@ const PROGRAMMES: KitCollection = {
         participation: 'register',
         participationLabel: 'Tell us you are coming',
         participationLink: pageLink('contact'),
-        activities: texts('Cooking together in the morning', 'Setting the tables', 'Eating together', 'Clearing up as a team'),
+        activities: [
+          { text: 'Cooking together in the morning', drawing: 'pot' },
+          { text: 'Setting the tables', drawing: 'plate' },
+          { text: 'Eating together', drawing: 'bread' },
+          { text: 'Clearing up as a team', drawing: 'bubbles' }
+        ],
         practical: rows(
-          ['Who it is for', 'Anyone who would like a meal and company'],
-          ['Where', 'Millbrook Community Hall, 12 Cedar Lane'],
           ['When', 'Wednesdays, 12:00 to 14:00. Cooking starts at 10:00.'],
+          ['Where', 'Millbrook Community Hall, 12 Cedar Lane'],
+          ['Who it is for', 'Anyone who would like a meal and company'],
           ['How to take part', 'Tell us you are coming so we can plan the cooking.'],
           ['Cost', NOT_SET],
           ['Food information', NOT_SET],
@@ -195,11 +214,16 @@ const PROGRAMMES: KitCollection = {
         participation: 'drop-in',
         participationLabel: 'Offer to help as a fixer',
         participationLink: { ...pageLink('get-involved'), anchor: 'volunteer-form' },
-        activities: texts('Looking over what people bring', 'Mending small electrical and household items', 'Mending bicycles and furniture', 'Sharing repair skills'),
+        activities: [
+          { text: 'Looking over what people bring', drawing: 'lens' },
+          { text: 'Mending small electrical and household items', drawing: 'plug' },
+          { text: 'Mending bicycles and furniture', drawing: 'bicycle' },
+          { text: 'Sharing repair skills', drawing: 'speech' }
+        ],
         practical: rows(
-          ['Who it is for', 'Anyone with something to mend, and anyone who likes fixing things'],
-          ['Where', 'The workshop room, Millbrook Community Hall, 12 Cedar Lane'],
           ['When', 'Thursdays, 18:00 to 20:30'],
+          ['Where', 'The workshop room, Millbrook Community Hall, 12 Cedar Lane'],
+          ['Who it is for', 'Anyone with something to mend, and anyone who likes fixing things'],
           ['How to take part', 'Drop in with the item. Some things cannot be mended safely, and we will say so.'],
           ['Cost', NOT_SET],
           ['Access', NOT_SET]

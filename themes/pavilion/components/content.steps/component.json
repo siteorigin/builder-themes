@@ -142,7 +142,7 @@
 					"label": "Icons"
 				}
 			],
-			"description": "What the marker beside each step shows: its number, or the icon chosen for it."
+			"description": "What the marker beside each step shows: its number, or the icon chosen for it. The Large words layout shows neither."
 		},
 		"actionLabel": {
 			"type": "string",
@@ -380,6 +380,9 @@
 				},
 				"split": {
 					"label": "Heading beside steps"
+				},
+				"words": {
+					"label": "Large words, no numbers"
 				}
 			}
 		}

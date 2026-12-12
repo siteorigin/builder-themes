@@ -3,11 +3,10 @@
  *
  * Entry layouts, each reading its entry through `{ $entry: field }` so an entry with no picture, no activities or no
  * practical rows still makes a clear page:
- * - `charity-programme`: a programme's page. Title band (category, name, purpose), the picture with the text and the
- *   activities, the practical-information panel (read from the entry's `practical` list) with its participation
- *   action, and the neighbouring programmes as ruled cards.
- * - `charity-story`: a story: the programme it explains, title, summary, date, picture and text, a callout that links
- *   to the programme, and the other stories.
+ * - `charity-programme`: a programme's activities around its picture, with the invitation to take part, then
+ *   the visit details beside the text and the neighbouring programmes.
+ * - `charity-story`: a story told by the people in it: who tells it and the programme it is about beside the title, the
+ *   picture, the text with its headings in the margin, and the other stories.
  * - `charity-role`: a volunteer role: title band, what the role involves, practical information and an Offer to
  *   volunteer action that goes to the volunteer form.
  *
@@ -18,7 +17,7 @@ import { item, tok } from '@catalogue/dsl';
 import { collectionLayout, collectionLink, pageLink } from '@catalogue/content-dsl';
 import type { CollectionLayout, PackNode } from '@catalogue/content';
 import type { ContentBuilder } from '@catalogue/content-dsl';
-import { CARD_ROW, OPENING, OPENING_LINK, STEP_ACROSS_ON_PHONE, TAP_TARGET, agendaIntro, linkedTitle, entryNeighbours, TURNING_CARD, backBar, entryBody, entryListPanel } from './dated';
+import { CARD_ROW, OPENING, OPENING_LINK, STEP_ACROSS_ON_PHONE, TAP_TARGET, agendaIntro, linkedTitle, entryNeighbours, TURNING_CARD, backBar, entryBody } from './dated';
 
 
 /** The page width the index sits in, centred. */
@@ -34,16 +33,34 @@ function neighbours(b: ContentBuilder, labels: { newer: string; older: string })
 
 const NO_LINK = { type: 'none', target: '' } as const;
 
-/** What a session comes down to, beside its text: one ruled row for each thing the entry lists. */
-const doingPanel = (b: ContentBuilder, heading: string, field: string): string =>
-  entryListPanel(b, {
-    key: 'doing',
-    heading,
-    field,
-    row: [b.text('doing-text', 'p', { $item: 'text' }, { name: 'Text', styles: { fontWeight: 650 } })]
-  });
+/** Visit details in a loose column beside the account of the session. Either can stand alone. */
+function programmeVisit(b: ContentBuilder): string {
+  const detail = b.el('detail', 'div', { name: 'Visit detail', when: { $item: 'value' }, styles: { base: { layout: 'stack', gap: tok('space.2xs') } } }, [
+    b.text('label', 'dt', { $item: 'label' }, { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
+    b.text('value', 'dd', { $item: 'value' }, { name: 'Detail', styles: { textStyle: tok('text.h3'), customCss: 'font-variant-numeric: tabular-nums; white-space: pre-line; text-wrap: pretty' } })
+  ]);
+  const details = b.repeat('visit-details', 'unused', [detail], { name: 'Visit details' });
+  (b.nodes[details] as unknown as { list: unknown }).list = { $entry: 'field.practical' };
+  return b.el('visit', 'div', { name: 'Visiting', collapseEmpty: true, styles: { base: { paddingBlock: tok('space.section'), paddingInline: tok('container.gutter') } } }, [
+    b.el('visit-width', 'div', { name: 'Visit and account', collapseEmpty: true, styles: {
+      base: { ...WIDTH, customCss: 'display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--so-space-2xl)' },
+      phone: { customCss: 'flex-direction: column; gap: var(--so-space-xl)' }
+    } }, [
+      b.el('facts', 'dl', { name: 'Visit details', when: { $entry: 'field.practical' } as never, collapseEmpty: true, styles: {
+        base: { layout: 'stack', gap: tok('space.lg'), maxWidth: tok('container.reading'), customCss: 'flex: 5 1 0; min-width: 0' },
+        phone: { customCss: 'flex: auto' }
+      } }, [details]),
+      b.el('account', 'div', { name: 'About the session', when: { $entry: 'body' } as never, styles: {
+        base: { textStyle: tok('text.lead'), customCss: 'flex: 7 1 0; min-width: 0; max-width: 29em' },
+        phone: { customCss: 'flex: auto' }
+      } }, [
+        b.rich('body', { $entry: 'body' }, { name: 'Text' })
+      ])
+    ])
+  ]);
+}
 
-/** What a role asks, beside its text, in the panel a programme's activities have. */
+/** What a role asks, beside its text. */
 const tasksPanel = (b: ContentBuilder): string =>
   b.el('doing', 'section', { name: 'What you would do', when: { $entry: 'field.tasks' } as never, styles: { base: { layout: 'stack', gap: tok('space.md'), customCss: 'grid-column: 2; grid-row: 1; min-width: 0' }, phone: { customCss: 'grid-column: 1; grid-row: auto' } } }, [
     b.text('doing-heading', 'h2', 'What you would do', { name: 'Heading', styles: { textStyle: tok('text.h3') } }),
@@ -96,45 +113,24 @@ export const CHARITY_PROGRAMME_LAYOUT = collectionLayout(
   {
     id: 'charity-programme',
     name: 'Programme',
-    description: 'A programme page: its category, name and purpose, a picture with the text and the activities, the practical-information panel with its participation action, and links to the other programmes.',
+    description: 'A programme’s activities and photograph share a board with an invitation to take part. Visit details, the story of a session and other programmes follow.',
     tags: ['charity', 'programme', 'community', 'nonprofit'],
     target: 'entry',
     kind: 'structured'
   },
   (b) => {
-    const back = backBar(b, 'All programmes', collectionLink('programmes'));
-    const intro = b.place(
-      'hero.split',
-      {
-        eyebrow: { $entry: 'categories' },
-        heading: { $entry: 'title' },
-        lead: { $entry: 'field.purpose' },
-        primaryLabel: '',
-        primaryLink: NO_LINK,
-        secondaryLabel: '',
-        secondaryLink: NO_LINK,
-        dateLabel: '',
-        dateDay: '',
-        dateTime: '',
-        facts: [],
-        note: '',
-        image: { $entry: 'featuredImage' }
-      },
-      { variant: { layout: 'aside', size: 'page' } }
-    );
-    const about = entryBody(b, undefined, doingPanel(b, 'On the day', 'field.activities'));
-    const practical = b.place(
-      'info.panel',
-      {
-        eyebrow: '',
-        heading: 'Practical information',
-        lead: 'Where and when, who it is for and how to take part.',
-        items: { $entry: 'field.practical' },
-        actionLabel: { $entry: 'field.participationLabel' },
-        actionLink: { $entry: 'field.participationLink' }
-      },
-      { variant: { tone: 'muted' }, overrides: STEP_ACROSS_ON_PHONE }
-    );
+    const intro = b.place('hero.activities', {
+      backLabel: 'All programmes',
+      backLink: collectionLink('programmes'),
+      eyebrow: { $entry: 'categories' },
+      heading: { $entry: 'title' },
+      lead: { $entry: 'field.purpose' },
+      image: { $entry: 'featuredImage' },
+      activities: { $entry: 'field.activities' },
+      actionLabel: { $entry: 'field.participationLabel' },
+      actionLink: { $entry: 'field.participationLink' }
+    });
+    const visit = programmeVisit(b);
     const close = b.place(
       'cta.banner',
       {
@@ -149,7 +145,7 @@ export const CHARITY_PROGRAMME_LAYOUT = collectionLayout(
       { variant: { layout: 'band' } }
     );
     // The neighbours come before the closing band, so the band is the last thing above the footer.
-    return [back, intro, practical, about, neighbours(b, { newer: 'Another programme', older: 'Another programme' }), close];
+    return [intro, visit, neighbours(b, { newer: 'Another programme', older: 'Another programme' }), close];
   }
 );
 
@@ -157,54 +153,28 @@ export const CHARITY_STORY_LAYOUT = collectionLayout(
   {
     id: 'charity-story',
     name: 'Story',
-    description: 'A story page: the programme it explains, a title, summary and date, the picture and text, a callout that links to the programme, and the other stories.',
+    description: 'A story told by the people in it: who tells it, the date and the programme it is about on a narrow leaf beside the title and summary, the picture across both, the text with its headings in the margin, and the other stories.',
     tags: ['charity', 'story', 'impact', 'news', 'nonprofit'],
     target: 'entry',
     kind: 'editorial'
   },
-  (b) => {
-    const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.reading'), marginInline: 'auto', ...extra });
-    const band = b.el(
-      'header',
-      'header',
-      { name: 'Header band', styles: { base: { paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), ...OPENING } } },
-      [
-        b.el('header-column', 'div', { name: 'Header column', styles: { base: column({ gap: tok('space.md') }) } }, [
-          b.link('back', collectionLink('stories'), 'All stories', 'plain', {
-            name: 'Back to the stories',
-            icon: 'arrow-left',
-            iconPosition: 'start',
-            styles: { textStyle: tok('text.small'), color: OPENING_LINK, fontWeight: 650, alignSelf: 'start', customCss: TAP_TARGET }
-          }),
-          b.text('programme', 'p', { $entry: 'field.programme' }, { name: 'Programme', when: { $entry: 'field.programme' }, styles: { textStyle: tok('text.eyebrow'), color: OPENING_LINK } }),
-          b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } }),
-          b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.on-opening-muted') } }),
-          b.text('date', 'p', { $entry: 'publishedAt' }, { name: 'Date', datetime: { $entry: 'publishedAt' }, when: { $entry: 'publishedAt' }, styles: { textStyle: tok('text.small'), color: tok('color.on-opening-muted') } })
-        ])
-      ]
-    );
-    const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-      b.el('column', 'div', { name: 'Reading column', styles: { base: column({ gap: tok('space.xl') }) } }, [
-        b.image('image', { $entry: 'featuredImage' }, { name: 'Picture', when: { $entry: 'featuredImage' }, styles: { width: 'fill', radius: tok('radius.md') } }),
-        b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } })
-      ])
-    ]);
-    const callout = b.place(
-      'block.callout',
-      {
-        icon: 'info',
-        eyebrow: { $entry: 'field.programme' },
-        heading: 'About the programme',
-        text: 'See what it is for, when it runs and how to take part.',
-        actionLabel: 'View the programme',
-        actionLink: { $entry: 'field.programmeLink' }
-      },
-      { variant: { tone: 'muted' } }
-    );
-    const calloutSection = b.place('layout.section', {}, { variant: { width: 'reading' }, slots: { content: [callout] } });
-    const more = b.place('blog.posts', { eyebrow: '', heading: 'More stories', count: 2, columns: '2', showAuthor: false, showExcerpt: true }, { variant: { layout: 'text' } });
-    return [band, content, calloutSection, more];
-  }
+  (b) => [
+    b.place('content.story', {
+      backLabel: 'All stories',
+      backLink: collectionLink('stories'),
+      heading: { $entry: 'title' },
+      headingLevel: 'h1',
+      lead: { $entry: 'excerpt' },
+      byLabel: 'Told by',
+      author: { $entry: 'author' },
+      date: { $entry: 'publishedAt' },
+      aboutLabel: { $entry: 'field.programme' },
+      aboutLink: { $entry: 'field.programmeLink' },
+      image: { $entry: 'featuredImage' },
+      body: { $entry: 'body' }
+    }),
+    b.place('blog.posts', { eyebrow: '', heading: 'More stories', count: 2, columns: '2', showAuthor: false, showExcerpt: true }, { variant: { layout: 'text' } })
+  ]
 );
 
 export const CHARITY_ROLE_LAYOUT = collectionLayout(

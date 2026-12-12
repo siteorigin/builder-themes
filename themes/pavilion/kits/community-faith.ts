@@ -441,6 +441,18 @@ function connectContacts(b: ContentBuilder, id: string): string {
   return id;
 }
 
+/** The Gatherings page's doors, read from the gatherings collection, so a time an owner changes on one changes here too. */
+function connectGatherings(b: ContentBuilder, id: string): string {
+  (b.nodes[id] as unknown as { listSources: unknown }).listSources = {
+    items: {
+      query: { collectionId: 'gatherings', sort: [{ field: 'publishedAt', direction: 'desc' }], limit: 4 },
+      fields: { when: 'field.schedule', title: 'title', description: 'field.expect', image: 'featuredImage', link: 'entryLink' },
+      empty: `Call ${PHONE} to ask when we next meet.`
+    }
+  };
+  return id;
+}
+
 function comingUp(b: ContentBuilder): string {
   const upcoming = {
     collectionId: 'events',
@@ -651,25 +663,35 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: 'Still wondering?', heading: 'Ask us anything before you come', lead: 'A friendly volunteer will reply.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'band' } })
       ]),
       kitPage({ key: 'gatherings', title: 'Gatherings', route: '/gatherings/', description: 'When and where {siteName} meets each week, and what to expect on a first visit.' }, (b) => [
+        connectGatherings(
+          b,
+          b.place(
+            'routes.doors',
+            {
+              heading: 'Two open doors, every week',
+              headingLevel: 'h1',
+              lead: 'One in the morning, one in the evening. Nobody needs to book.',
+              items: [
+                { when: 'Every Sunday, 10:30 am to 11:45 am', title: 'Weekly gathering', description: 'A shared time together led by a volunteer, then tea and coffee.', image: sampleImage('community-faith-tea'), link: entryLink(ID.weekly) },
+                { when: 'Every Wednesday, 6:30 pm to 8:00 pm', title: 'Midweek shared meal', description: 'A meal served at long tables, with plenty of time to talk.', image: sampleImage('community-faith-lunch'), link: entryLink(ID.meal) }
+              ]
+            }
+          )
+        ),
         b.place(
-          'blog.posts',
+          'content.steps',
           {
-            eyebrow: 'Gatherings',
-            heading: 'Two gatherings, every week',
-            headingLevel: 'h1',
-            lead: 'Where and when we meet, and what to expect when you arrive. Nobody needs to book.',
-            collection: '@collection:gatherings',
-            count: 4,
-            columns: '2',
-            imageShape: '3/2',
-            showExcerpt: true,
-            showDate: false,
-            showAuthor: false,
-            showCategories: false,
-            showReadMore: true,
-            readMoreLabel: 'Gathering details'
+            eyebrow: '',
+            heading: 'What happens when you arrive',
+            lead: 'Four moments, and none of them is compulsory.',
+            steps: [
+              { icon: 'smile', title: 'Say hello', description: 'A welcomer at the door will greet you and answer any questions.' },
+              { icon: 'armchair', title: 'Find a seat', description: 'Sit wherever you like. The back rows are popular with first-timers.' },
+              { icon: 'users', title: 'Take part as you wish', description: 'Join in as much or as little as feels right. Listening is fine.' },
+              { icon: 'coffee', title: 'Stay for tea', description: 'Most people stay afterwards for a drink and a chat.' }
+            ]
           },
-          { variant: { tone: 'opening', layout: 'grid' } }
+          { anchor: 'what-to-expect', variant: { layout: 'words' } }
         ),
         b.place(
           'info.panel',
@@ -688,21 +710,6 @@ export const COMMUNITY_FAITH_KIT: SiteKit = siteKit(
             actionLink: pageLink('contact')
           },
           { variant: { tone: 'muted', layout: 'stacked' } }
-        ),
-        b.place(
-          'content.steps',
-          {
-            eyebrow: 'What to expect',
-            heading: 'What happens when you arrive',
-            lead: 'Four moments, and none of them is compulsory.',
-            steps: [
-              { icon: 'smile', title: 'Say hello', description: 'A welcomer at the door will greet you and answer any questions.' },
-              { icon: 'armchair', title: 'Find a seat', description: 'Sit wherever you like. The back rows are popular with first-timers.' },
-              { icon: 'users', title: 'Take part as you wish', description: 'Join in as much or as little as feels right. Listening is fine.' },
-              { icon: 'coffee', title: 'Stay for tea', description: 'Most people stay afterwards for a drink and a chat.' }
-            ]
-          },
-          { anchor: 'what-to-expect', variant: { layout: 'split' } }
         ),
         b.place('cta.banner', { eyebrow: 'Not sure yet?', heading: 'Send us your question first', lead: 'Ask about access, children or anything else. A volunteer will reply.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'band' } })
       ]),
