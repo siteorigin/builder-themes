@@ -2,7 +2,7 @@
 	"componentId": "block.signup",
 	"contractVersion": 1,
 	"name": "Signup form",
-	"description": "A compact ruled signup for a newsletter or a waiting list: a heading, a sentence and one email field joined to its button, with the privacy notice under it. It sends to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms) and cannot send until it is connected to one. A block: it goes inside a column, a grid cell or a component’s slot. Further fields can be added (text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from), and the form then stacks above its button. Once sent it can take visitors to a thank-you page.",
+	"description": "A compact ruled signup for a newsletter or a waiting list: a heading, a sentence and one email field joined to its button, with the privacy notice under it. It sends to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms) and cannot send until it is connected to one. A block: it goes inside a column, a grid cell or a component’s slot. Further fields can be added (text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from), and the form then stacks above its button. Once sent it can take visitors to a thank-you page. Set large on its section’s ground, it is a page’s opening: the heading at the display size and one tall control row under it.",
 	"category": "conversion",
 	"tags": [
 		"signup",
@@ -464,6 +464,9 @@
 				},
 				"band": {
 					"label": "On the section's ground"
+				},
+				"poster": {
+					"label": "On the section’s ground, large"
 				}
 			}
 		}

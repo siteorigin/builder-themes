@@ -16,7 +16,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
       kind: 'editorial',
       route: '/articles/',
       pageSize: 9,
-      archivePreset: { layout: 'image-right', show: { excerpt: true, date: true, author: true, categories: true } },
+      archivePreset: { layout: 'featured', columns: 2, show: { excerpt: true, date: true, author: true, categories: true } },
       rss: true,
       taxonomies: {
         categories: { label: 'Topics', terms: { objects: { label: 'Objects' }, streets: { label: 'Streets' }, rooms: { label: 'Rooms' } } },
@@ -215,7 +215,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
       kind: 'structured',
       route: '/contributors/',
       pageSize: 12,
-      archivePreset: { layout: 'image-left', imageShape: '1/1' },
+      archivePreset: { layout: 'grid', columns: 3, imageShape: '3/4' },
       hasBody: true,
       fields: {
         role: { type: 'string', label: 'Role' }
@@ -228,7 +228,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
         title: 'Nell Okafor',
         publishedAt: '2026-01-10',
         draft: false,
-        excerpt: 'Writes about streets and the small things that change how a place feels.',
+        excerpt: 'Writes about streets and the details that change how a place feels.',
         featuredImage: sampleRef('portrait-nell'),
         values: { role: 'Contributing writer' },
         body: md(

@@ -246,5 +246,71 @@
 			"layout": "grid",
 			"thumbnail": "portrait"
 		}
+	},
+	"feature-under-numbered": {
+		"props": {
+			"eyebrow": "",
+			"heading": "",
+			"count": 3,
+			"leadLabel": "Latest episode",
+			"railLabel": "Earlier episodes",
+			"showAuthor": false,
+			"showReadMore": true,
+			"readMoreLabel": "Read the episode notes"
+		},
+		"variants": {
+			"layout": "feature",
+			"side": "end",
+			"thumbnail": "landscape",
+			"rail": "under",
+			"numbers": "title"
+		}
+	},
+	"rows-numbered": {
+		"props": {
+			"heading": "Earlier episodes",
+			"count": 5,
+			"showAuthor": false
+		},
+		"variants": {
+			"layout": "rows",
+			"tone": "muted",
+			"thumbnail": "square",
+			"numbers": "title"
+		}
+	},
+	"ledger-numbered-page": {
+		"props": {
+			"eyebrow": "Useful on Fridays",
+			"heading": "Every edition",
+			"count": 9,
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "ledger",
+			"numbers": "title"
+		}
+	},
+	"text-numbered": {
+		"props": {
+			"count": 9
+		},
+		"variants": {
+			"layout": "text",
+			"numbers": "title"
+		}
+	},
+	"books-three": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Also by the author",
+			"columns": "3",
+			"count": 3,
+			"showAuthor": false
+		},
+		"variants": {
+			"layout": "grid",
+			"thumbnail": "portrait"
+		}
 	}
 }

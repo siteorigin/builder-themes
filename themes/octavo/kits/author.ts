@@ -14,7 +14,12 @@ import { AUTHOR_COLLECTIONS } from './author-data';
 import { colophon, masthead, navLink, termLink, underAbove } from './helpers';
 import { signupSection } from '../sections';
 
-const signup = { endpoint: '', accessKey: '' };
+// Each signup also says where to write, so a reader has a way in before the owner connects a form service.
+const signup = {
+  endpoint: '',
+  accessKey: '',
+  privacyNotice: ['Your address is kept for these letters alone, and each has a link to unsubscribe. To join by email instead, write to [hello@maralinden.example](mailto:hello@maralinden.example).']
+};
 
 // The journal's topics: under Journal in the masthead and in the colophon.
 const journalTopics = [
@@ -39,7 +44,7 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           eyebrow: 'A new novel by Mara Linden',
           heading: 'The Salt Ledger',
           headingLevel: 'h1',
-          subtitle: 'A quiet novel about a family that keeps the tide tables for a small harbour, and the winter one of them stops.',
+          subtitle: 'A quiet novel about a family that keeps the tide tables for a forgotten harbour, and the winter one of them stops.',
           cover: sampleImage('cover-salt-ledger', 'Cover of The Salt Ledger: a tidal flat with a small red boat'),
           // The artwork has no lettering, so the jacket's is typeset over it.
           coverTitle: 'The Salt Ledger',
@@ -48,7 +53,7 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           facts: [
             { id: 'f1', label: 'Format', value: 'Hardback' },
             { id: 'f2', label: 'Length', value: '288 pages' },
-            { id: 'f3', label: 'Imprint', value: 'Fictional Press (sample)' },
+            { id: 'f3', label: 'Imprint', value: 'Quay Row Press' },
             { id: 'f4', label: 'Published', value: 'March 12, 2026' }
           ],
           body: [],
@@ -63,8 +68,7 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           heading: 'From the first chapter',
           body: [
             'The tables came due in October, as they always had. Ines laid the ledger open on the kitchen table and ran her thumb down the margin, where her father had written the same three words for forty years: check it twice.',
-            'She had checked it twice. She had checked it so many times that the numbers had stopped being numbers and become a kind of weather.',
-            '*This is a sample excerpt for a fictional book.*'
+            'She had checked it twice. She had checked it so many times that the numbers had stopped being numbers and become a kind of weather.'
           ]
         }, { anchor: 'excerpt', variant: { tone: 'muted', layout: 'passage' } }),
         b.place('blog.posts', { collection: '@collection:books', heading: 'Also by Mara Linden', eyebrow: '', columns: '2', count: 3, skip: 1, hideWhenEmpty: true, showExcerpt: true, showDate: true, showAuthor: false }, { variant: { layout: 'grid', thumbnail: 'portrait' } }),
@@ -74,54 +78,57 @@ export const AUTHOR_KIT: SiteKit = siteKit(
           image: sampleImage('portrait-mara', 'Portrait of Mara Linden'),
           caption: '',
           credit: '',
-          body: ['Mara Linden writes novels and essays about small places and the people who keep them going. She lives near the sea and writes in the mornings.', 'This is a short sample biography for a fictional author.'],
+          body: ['Mara Linden writes novels and essays about out-of-the-way places and the people who keep them going. She lives near the sea and writes in the mornings, before the post arrives.'],
           points: [],
           linkLabel: 'More about Mara',
           link: pageLink('about')
-        }, { variant: { layout: 'poster-end', tone: 'muted' } }),
+        }, { variant: { layout: 'media-end' } }),
         b.place('content.schedule', {
           eyebrow: 'Readings and talks',
           heading: 'Appearances',
-          lead: 'Readings, talks and festivals. The two below are sample events.',
+          lead: 'Readings, talks and festivals, newest first.',
           items: [
             // The Events collection's two entries, in its words (author-data.ts). A kit cannot link to one entry, so
             // the section's action leads to the Events list, where each has its page.
-            { id: 'e1', day: '', date: '2027-02-18', time: '', title: 'An evening of readings (example event)', details: 'A reading from The Salt Ledger, then questions from the room.', place: 'The Reading Room, Fictional City', status: 'upcoming', linkLabel: '', link: { type: 'none', target: '' } },
-            { id: 'e2', day: '', date: '2026-06-02', time: '', title: 'A morning talk on writing small (example event)', details: 'A short talk on cutting a long draft down to a small book, and what goes first.', place: 'Harbour Library, Fictional City', status: 'past', linkLabel: '', link: { type: 'none', target: '' } }
+            { id: 'e1', day: '', date: '2027-02-18', time: '', title: 'An evening of readings', details: 'A reading from The Salt Ledger, then questions from the room.', place: 'The Reading Room', status: 'upcoming', linkLabel: '', link: { type: 'none', target: '' } },
+            { id: 'e2', day: '', date: '2026-06-02', time: '', title: 'A morning talk on writing small', details: 'A short talk on cutting a long draft down to a short book, and what goes first.', place: 'Harbour Library', status: 'past', linkLabel: '', link: { type: 'none', target: '' } }
           ],
           actionLabel: 'All appearances',
           actionLink: collectionLink('events')
         }),
         b.place('blog.posts', { collection: '@collection:journal', heading: 'From the journal', eyebrow: '', count: 3, hideWhenEmpty: true }, { variant: { layout: 'rows', tone: 'muted' } }),
-        signupSection(b, { eyebrow: 'News', heading: 'New books and readings', lead: 'Occasional news of a new book or a reading: a few emails a year, and no more.', ...signup }, 'inverse')
+        signupSection(b, { eyebrow: 'News', heading: 'New books and readings', lead: 'Occasional news of a new book or a reading: a few emails a year.', ...signup }, 'cover-2')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'About {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'About', heading: 'About Mara Linden', lead: 'Novels and essays about small places and the people who keep them going.' }, { variant: { tone: 'cover-2' } }),
+        // The profile: her name across the page as on a title page, her portrait at the text's shoulder.
         b.place('content.media', {
-          eyebrow: '',
-          heading: 'A writer by the sea',
+          eyebrow: 'Novelist and essayist',
+          heading: 'Mara Linden',
+          headingLevel: 'h1',
           image: sampleImage('portrait-mara', 'Portrait of Mara Linden'),
           caption: '',
           credit: '',
-          body: ['Mara has published three books: a novel, a book of linked stories and a collection of essays.', 'This is a short sample biography for a fictional author.'],
+          body: ['Mara writes novels and essays about places most maps leave out and the people who keep them going: tide tables, stairwells, waiting rooms.', 'She grew up above a chandlery, worked for nine years in a records office, and wrote her first book on the backs of its old forms. She lives near the sea.'],
           points: []
-        }, { variant: { layout: 'poster-end' } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Invite Mara to read', lead: 'For readings, talks and workshops, write with a date and a place.', primaryLabel: 'Get in touch', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { tone: 'cover' } })
+        }, { variant: { layout: 'nameplate', tone: 'muted' } }),
+        // Three books, whole: the same catalogue the Books page lists.
+        b.place('blog.posts', { collection: '@collection:books', heading: 'The books', eyebrow: '', columns: '3', count: 3, hideWhenEmpty: true, showExcerpt: false, showDate: true, showAuthor: false, actionLabel: 'Browse the books', actionLink: collectionLink('books') }, { variant: { layout: 'grid', thumbnail: 'portrait' } }),
+        b.place('cta.banner', { eyebrow: '', heading: 'Ask Mara to read', lead: 'Bookshops, libraries and festivals: send a date and a place.', primaryLabel: 'Write to Mara', primaryLink: pageLink('contact'), secondaryLabel: 'See where she is reading', secondaryLink: collectionLink('events') }, { variant: { tone: 'cover' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Write to {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Contact', lead: 'For readings, talks, interviews and questions about the books.' }, { variant: { tone: 'cover-2' } }),
+        // Two addresses, set as large as a title page: there is nothing else to find here.
         b.place('contact.details', {
           eyebrow: '',
-          heading: 'Write to Mara',
-          lead: 'Email is quickest. For an event, say when and where it is.',
+          heading: 'Letters to Mara',
+          headingLevel: 'h1',
+          lead: 'About a book, or a date you would like her to read on. She answers them herself, usually within a week.',
           items: [
-            { id: 'c1', icon: 'mail', label: 'Email', value: 'hello@maralinden.example', link: { type: 'email', target: 'hello@maralinden.example' } },
-            { id: 'c2', icon: 'mail', label: 'Readings', value: 'events@maralinden.example', link: { type: 'email', target: 'events@maralinden.example' } },
-            { id: 'c3', icon: 'clock', label: 'Replies', value: 'Usually within a week', link: { type: 'none', target: '' } }
+            { id: 'c1', icon: 'mail', label: 'Letters', value: 'hello@maralinden.example', link: { type: 'email', target: 'hello@maralinden.example' } },
+            { id: 'c2', icon: 'mail', label: 'Readings and talks', value: 'events@maralinden.example', link: { type: 'email', target: 'events@maralinden.example' } }
           ]
-        }),
-        // Not connected to any form service until its owner connects one.
-        b.place('contact.form', { eyebrow: '', heading: 'Send a message', lead: 'A question about a book, or an invitation to read or talk. Mara answers her own messages.', endpoint: '', accessKey: '' }, { variant: { tone: 'muted' } })
+        }, { variant: { layout: 'statement' } }),
+        // Not connected to any form service until its owner connects one; the addresses above work meanwhile.
+        b.place('contact.form', { eyebrow: '', heading: 'Or leave a note here', lead: 'For a reading, say where it is and when.', endpoint: '', accessKey: '' }, { variant: { tone: 'inverse' } })
       ])
     ],
     collections: AUTHOR_COLLECTIONS

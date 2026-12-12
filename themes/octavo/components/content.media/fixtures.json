@@ -238,5 +238,152 @@
 			"layout": "poster-end",
 			"tone": "muted"
 		}
+	},
+	"nameplate": {
+		"props": {
+			"image": {
+				"assetId": "@media:bus-shelter",
+				"alt": "An illustration of a red-framed bus shelter on a quiet street at dusk"
+			},
+			"actionLabel": "Read the field report",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/report"
+			},
+			"linkLabel": "See the counts",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/counts"
+			}
+		},
+		"variants": {
+			"layout": "nameplate"
+		}
+	},
+	"nameplate-long": {
+		"props": {
+			"heading": "A much longer headline that runs over two or three lines on a phone, to show how the section holds a title that will not fit",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A subheading inside the text"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A first point in a list"
+							}
+						],
+						[
+							{
+								"text": "A second point, a little longer than the first"
+							}
+						],
+						[
+							{
+								"text": "A third point with "
+							},
+							{
+								"text": "a link",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/"
+								}
+							}
+						]
+					]
+				}
+			],
+			"actionLabel": "An action",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/action"
+			},
+			"linkLabel": "A text link",
+			"link": {
+				"type": "url",
+				"target": "https://example.com/link"
+			},
+			"points": [
+				{
+					"id": "item-1",
+					"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+				},
+				{
+					"id": "item-2",
+					"text": "Second point worth checking off"
+				},
+				{
+					"id": "item-3",
+					"text": "Third point worth checking off"
+				},
+				{
+					"id": "item-4",
+					"text": "Fourth point worth checking off"
+				},
+				{
+					"id": "item-5",
+					"text": "Fifth point worth checking off"
+				},
+				{
+					"id": "item-6",
+					"text": "Sixth point worth checking off"
+				}
+			],
+			"image": {
+				"assetId": "@media:bus-shelter",
+				"alt": "An illustration of a red-framed bus shelter on a quiet street at dusk"
+			},
+			"caption": "A caption that runs to two sentences, to show how it wraps beneath the picture in small type. It should stay readable and never push the figure wider than its column.",
+			"credit": "Photograph: a contributor with a rather long name, for Field Notes Quarterly"
+		},
+		"variants": {
+			"layout": "nameplate"
+		}
+	},
+	"nameplate-rtl": {
+		"lang": "ar",
+		"props": {
+			"image": {
+				"assetId": "@media:bus-shelter",
+				"alt": "An illustration of a red-framed bus shelter on a quiet street at dusk"
+			},
+			"heading": "لماذا تتأخر الحافلة 14 دائمًا أيام الجمعة",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "ركبناها كل جمعة طوال شتاء كامل ومعنا لوح كتابة. الحافلة ليست بطيئة؛ المحطة التي قبل محطتنا هي مكان إقامة السوق."
+						}
+					]
+				}
+			],
+			"caption": "المحطة في شارع المطحنة قبيل الثامنة صباحًا.",
+			"credit": "تصوير: ملاحظات ميدانية"
+		},
+		"variants": {
+			"layout": "nameplate"
+		}
+	},
+	"nameplate-no-picture": {
+		"props": {},
+		"variants": {
+			"layout": "nameplate"
+		}
 	}
 }

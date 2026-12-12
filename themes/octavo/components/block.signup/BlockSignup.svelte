@@ -413,7 +413,7 @@
 	{/if}
 {/snippet}
 
-<div class={['so-form', `so-form--tone-${variant_tone}`, `so-form--frame-${variant_frame}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<div class={['so-form', `so-form--tone-${variant_tone}`, `so-form--frame-${variant_frame}`, variant_frame === 'poster' && 'so-form--frame-band', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', so_o?.inner]}>
 		{#if has(eyebrow) || has(heading)}
 			<div class={['so-form__intro', so_o?.intro]}>
@@ -995,5 +995,64 @@
 			grid-column: calc(var(--signup-rail) + 1) / -1;
 			padding-block-start: calc(var(--so-space-sm) + 1px);
 		}
+	}
+
+	/* Large: the heading at the display size across the section, then the promise and one tall control row under it. */
+	.so-form__intro:where(.so-form--frame-poster .so-form__intro) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.so-form--frame-poster .so-form__intro) > * {
+		max-width: none;
+	}
+	:where(.so-form--frame-poster) .so-form__heading {
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.5), 12cqi);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+		text-wrap: balance;
+	}
+	:where(.so-form--frame-poster) .so-form__lead {
+		color: inherit;
+	}
+	:where(.so-form--frame-poster) :is(.so-form__control, .so-form__send) {
+		min-height: 60px;
+	}
+	:where(.so-form--frame-poster) .so-form__form {
+		max-width: 42em;
+	}
+	@container so-signup (min-width: 56rem) {
+		.so-form__inner:where(.so-form--frame-poster .so-form__inner) {
+			row-gap: var(--so-space-lg);
+		}
+		:where(.so-form--frame-poster .so-form__inner) > .so-form__intro {
+			grid-column: 1 / -1;
+		}
+		/* The promise and the form start on the seam the rest of the page keeps. */
+		:where(.so-form--frame-poster .so-form__inner:has(> .so-form__intro)) > .so-form__well {
+			padding-block-start: 0;
+		}
+	}
+
+	/*
+	 * Not connected yet: a note on a tinted strip over the fields, its mark a small open square, so the state reads as a
+	 * designed part of the form and not as an error. What to do meanwhile is the form's own copy to say.
+	 */
+	.so-form__status:where(.so-form__status--setup:not(:empty)) {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: baseline;
+		column-gap: var(--so-space-xs);
+		padding: var(--so-space-xs) var(--so-space-sm);
+		border-inline-start: 0;
+		background-color: color-mix(in srgb, currentColor 9%, transparent);
+	}
+	.so-form__status:where(.so-form__status--setup:not(:empty))::before {
+		content: '';
+		inline-size: 0.5em;
+		block-size: 0.5em;
+		border: 0.125em solid currentColor;
 	}
 </style>

@@ -57,7 +57,7 @@
 	const masthead = $derived(has(eyebrow) || has(issue) || has(date));
 </script>
 
-<section class={['edition', 'so-section', `edition--tone-${variant_tone}`, `edition--layout-${variant_layout}`, opening && `edition--ink-${variant_ink}`, opening && String(promise ?? '').length > 48 && 'edition--long', so_o?.root, className]} id={so_id}>
+<section class={['edition', 'so-section', `edition--tone-${variant_tone}`, `edition--layout-${variant_layout}`, opening && `edition--ink-${variant_ink} edition--spacing-none`, opening && String(promise ?? '').length > 48 && 'edition--long', so_o?.root, className]} id={so_id}>
 	<div class="edition__inner">
 		{#if opening && (has(promise) || has(promiseLead) || has(promiseLabel))}
 			<header class={['edition__promise', so_o?.promise]}>
@@ -369,18 +369,37 @@
 			inset-block-start: var(--so-space-lg);
 			padding-block-start: var(--so-space-md);
 		}
+		/*
+		 * With a picture the promise runs across the whole field, the picture lies under it on seven columns at its own
+		 * shape (nothing cut off), and the letter is a page laid beside it, under the promise's line and its action.
+		 */
 		.edition__promise:where(:has(> :global(.edition__promise-image))) {
-			position: static;
+			display: contents;
 		}
-		:where(.edition__promise:has(> :global(.edition__promise-image))) .edition__promise-lead {
-			max-width: none;
-			margin-block-start: var(--so-space-sm);
+		.edition__inner:where(:has(> .edition__promise > :global(.edition__promise-image))) {
+			grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+			grid-template-rows: auto auto auto auto auto 1fr;
+			column-gap: var(--so-space-xl);
+			row-gap: 0;
+		}
+		:where(.edition__promise:has(> :global(.edition__promise-image))) > :is(.edition__promise-kicker, .edition__promise-heading) {
+			grid-column: 1 / -1;
+		}
+		:where(.edition__promise:has(> :global(.edition__promise-image))) > :is(.edition__promise-lead, .edition__promise-note) {
+			grid-column: 2;
+		}
+		:where(.edition__promise:has(> :global(.edition__promise-image))) > :global(.edition__promise-action) {
+			grid-column: 2;
+			justify-self: start;
 		}
 		:where(.edition__promise) :global(.edition__promise-image) {
-			--edition-bleed: calc(var(--so-container-gutter) + max(0px, (100cqi - var(--so-container-content)) / 2));
-			inline-size: calc(100% + var(--edition-bleed) + var(--so-space-2xl));
-			margin-inline: calc(-1 * var(--edition-bleed)) 0;
-			margin-block-start: var(--so-space-sm);
+			grid-column: 1;
+			grid-row: 3 / span 4;
+			inline-size: calc(100% + var(--so-space-md));
+			max-block-size: none;
+			margin-inline: calc(-1 * var(--so-space-lg)) 0;
+			margin-block-start: calc(-1 * var(--so-space-xs));
+			object-fit: contain;
 		}
 		/* A short promise fills its columns, three or four lines of it; a longer one keeps the display size. */
 		.edition__promise-heading:where(.edition--layout-opening:not(.edition--long) .edition__promise-heading) {
@@ -393,6 +412,15 @@
 			align-self: start;
 			padding: var(--so-space-lg) var(--so-space-lg) var(--so-space-2xl);
 			min-block-size: 100svh;
+		}
+		.edition__promise-heading:where(.edition__promise:has(> :global(.edition__promise-image)) .edition__promise-heading) {
+			font-size: min(calc(var(--so-text-display-size) * 1.9), 8.7cqi);
+			line-height: 0.96;
+		}
+		.edition__sheet:where(.edition__promise:has(> :global(.edition__promise-image)) + .edition__sheet) {
+			margin-block-start: var(--so-space-xl);
+			padding: var(--so-space-md) var(--so-space-md) var(--so-space-xl);
+			min-block-size: 0;
 		}
 	}
 

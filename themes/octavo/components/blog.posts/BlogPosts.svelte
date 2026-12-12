@@ -52,6 +52,8 @@
 		variant_thumbnail = 'landscape',
 		variant_cover = 'first',
 		variant_side = 'start',
+		variant_rail = 'beside',
+		variant_numbers = 'none',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -97,7 +99,29 @@
 	const opener = $derived(isLead && !headed);
 	const inked = $derived(variant_layout === 'lead' && variant_cover !== 'none');
 	// Rows, Ledger and Text hang the heading in a rail beside the list from desktop up; Lead and Grid keep it above.
-	const hungHead = $derived(headed && ['rows', 'ledger', 'text'].includes(variant_layout));
+	// A list whose heading is the page's own title opens the page: the title runs across it at the display size.
+	const pageHead = $derived(headed && headingLevel === 'h1' && !['lead', 'feature'].includes(variant_layout));
+	const hungHead = $derived(headed && !pageHead && ['rows', 'ledger', 'text'].includes(variant_layout));
+
+	/**
+	 * A numbered series ("6. The notebook that outlived three apps"): the number a title starts with is set apart from
+	 * its words, so a list reads as an index. A title with no number keeps its words, and its place in the column.
+	 */
+	const NUMBERED = /^(?:(?:episode|ep|no)\.?\s*|#)?(\p{Nd}{1,4})\s*[.:·–—]\s+(?=\S)/iu;
+	const numbered = $derived(variant_numbers === 'title');
+	const numberOf = (item) => (numbered ? (NUMBERED.exec(item.title)?.[1] ?? '') : '');
+	const wordsOf = (item) => (numberOf(item) ? item.title.replace(NUMBERED, '') : item.title);
+	/** A drawing of a voice, the same every time for one title. It is an ornament: nothing plays. */
+	const waveform = (title) => {
+		let seed = 7;
+		for (const letter of String(title)) seed = (seed * 31 + letter.codePointAt(0)) % 2147483647;
+		return Array.from({ length: 72 }, (_, i) => {
+			seed = (seed * 48271) % 2147483647;
+			const swell = 0.35 + 0.65 * Math.abs(Math.sin(i / 5.3 + (seed % 7) / 9));
+			const half = Math.max(1.5, 19 * swell * (0.35 + 0.65 * (seed / 2147483647)));
+			return `M${i * 5 + 1.5} ${(20 - half).toFixed(1)}v${(half * 2).toFixed(1)}`;
+		}).join('');
+	};
 
 	// What each kind of card shows. A kind is where the story sits, not the layout: the Lead layout has three.
 	const PICTURED = ['lead', 'support', 'brief', 'row', 'grid'];
@@ -137,14 +161,22 @@
 {#snippet card(item, kind)}
 	{@const show = kinds(kind)}
 	{@const picture = show.picture && has(item.image)}
-	<article class={['posts__card', `posts__card--${kind}`, picture && 'posts__card--pictured', isLead && !railed && 'posts__card--open', so_o?.card]}>
+	{@const number = numberOf(item)}
+	<article class={['posts__card', `posts__card--${kind}`, numbered && kind !== 'lead' && kind !== 'support' && kind !== 'grid' && 'posts__card--numbered', picture && 'posts__card--pictured', isLead && !railed && 'posts__card--open', so_o?.card]}>
 		{#if kind === 'ledger'}{@render meta(item, kind)}{/if}
 		{#if picture}<SoImage image={item.image} sizes={SIZES[kind]} class={['posts__image', so_o?.cardImage]} />{/if}
+		{#if numbered && kind !== 'lead'}<p class="posts__number">{number}</p>{/if}
 		<div class={['posts__body', so_o?.cardBody]}>
 			{#if kind === 'lead' && has(leadLabel)}<p data-so-text={so_text?.('leadLabel')} class="posts__lead-label">{leadLabel}</p>{/if}
 			{#if show.kicker && kickered(item)}<p class={['posts__category', so_o?.cardCategory]}>{item.category}</p>{/if}
+			{#if numbered && kind === 'lead'}
+				<div class="posts__cue">
+					{#if number}<p class="posts__number">{number}</p>{/if}
+					<svg class="posts__wave" viewBox="0 0 360 40" preserveAspectRatio="none" aria-hidden="true"><path d={waveform(item.title)} /></svg>
+				</div>
+			{/if}
 			<svelte:element this={headingFor(kind)} class="posts__headline">
-				<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{item.title}</SoLink>
+				<SoLink link={item.pageLink} appearance="plain" class={['posts__title', so_o?.cardTitle]}>{wordsOf(item)}</SoLink>
 			</svelte:element>
 			{#if kind === 'row'}{@render meta(item, kind)}{/if}
 			{#if show.deck && showExcerpt && has(item.excerpt)}<p class={['posts__text', so_o?.cardText]}>{item.excerpt}</p>{/if}
@@ -168,12 +200,14 @@
 		`posts--thumbnail-${variant_thumbnail}`,
 		`posts--columns-${columns}`,
 		`posts--side-${variant_side}`,
+		variant_rail === 'under' && variant_layout === 'feature' && 'posts--under',
 		inked && `posts--cover-${variant_cover}`,
 		opener && 'posts--opener',
 		isLead && 'posts--group',
 		headed && 'posts--headed',
 		railed && 'posts--railed',
 		hungHead && 'posts--hung',
+		pageHead && 'posts--page',
 		so_o?.root,
 		className
 	]}
@@ -1234,6 +1268,49 @@
 		.posts__body:where(.posts--railed.posts--opener.posts--layout-feature .posts__card--lead > .posts__body) {
 			padding-block-start: var(--so-space-xl);
 		}
+		/*
+		 * The others in a row under the large story: the picture keeps its own wide shape, so nothing at its sides is cut
+		 * off, its words stand beside it, and each of the others is a column with its picture.
+		 */
+		:where(.posts--railed.posts--under.posts--layout-feature) .posts__stories {
+			grid-template-rows: auto auto;
+			min-block-size: 0;
+		}
+		:where(.posts--railed.posts--under.posts--layout-feature .posts__card--lead) :global(.posts__image) {
+			grid-row: 1;
+			block-size: auto;
+			aspect-ratio: 3 / 2;
+		}
+		.posts__body:where(.posts--railed.posts--under.posts--layout-feature .posts__card--lead > .posts__body) {
+			align-self: end;
+			padding-block: var(--so-space-lg);
+		}
+		:where(.posts--under.posts--railed.posts--layout-feature) .posts__headline:where(.posts__card--lead *) {
+			font-size: min(calc(var(--so-text-display-size) * 1.05), 4.3cqi);
+		}
+		.posts__rail:where(.posts--railed.posts--under.posts--layout-feature .posts__rail) {
+			grid-column: 1 / -1;
+			grid-row: 2;
+			align-self: start;
+			padding-block: var(--so-space-md) var(--so-space-lg);
+			border-block-start: 0;
+		}
+		:where(.posts--railed.posts--under.posts--layout-feature .posts__rail) .posts__list {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+			column-gap: var(--so-space-lg);
+		}
+		:where(.posts--under .posts__card--numbered.posts__card--brief.posts__card--pictured) > :global(.posts__image) {
+			display: block;
+			grid-column: 3;
+			grid-row: 1;
+			inline-size: 5.5rem;
+			block-size: auto;
+			aspect-ratio: 1;
+		}
+		.posts__card:where(.posts--under .posts__card--numbered.posts__card--brief.posts__card--pictured) {
+			grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+		}
 		/* Beside art at poster size the headline is one too. */
 		:where(.posts--railed.posts--opener.posts--layout-feature.posts--thumbnail-square .posts__card--lead) .posts__headline {
 			font-size: calc(var(--so-text-display-size) * 1.2);
@@ -1286,6 +1363,166 @@
 			grid-row: 1;
 		}
 		:where(.posts--hung) .posts__action {
+			grid-column: calc(var(--posts-rail) + 1) / -1;
+		}
+	}
+
+	/*
+	 * Numbers: a series' own count, set in the display face. In a list it has a column of its own at the start; over the
+	 * large story it stands beside a drawn waveform, which says this is something to hear.
+	 */
+	.posts__number {
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-h1-size) * 1.1);
+		line-height: 0.9;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		font-variant-numeric: tabular-nums;
+		color: var(--posts-kicker);
+	}
+	.posts__cue {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		column-gap: var(--so-space-md);
+		margin-block: var(--so-space-sm) var(--so-space-2xs);
+		color: var(--posts-kicker);
+	}
+	:where(.posts__cue) .posts__number {
+		font-size: calc(var(--so-text-display-size) * 2.1);
+		line-height: 0.76;
+	}
+	.posts__wave {
+		grid-column: -2 / -1;
+		inline-size: 100%;
+		block-size: calc(var(--so-text-display-size) * 1.45);
+		fill: none;
+		stroke: currentColor;
+		stroke-width: 2.4px;
+	}
+	.posts__card:where(.posts__card--numbered:not(.posts__card--pictured)) {
+		grid-template-columns: clamp(2.75rem, 9cqi, 6.5rem) minmax(0, 1fr);
+		column-gap: var(--so-space-sm);
+	}
+	.posts__card:where(.posts__card--numbered.posts__card--pictured) {
+		grid-template-columns: clamp(2.75rem, 9cqi, 6.5rem) minmax(0, 1fr) clamp(5.5rem, 22cqi, 10rem);
+		column-gap: var(--so-space-sm);
+	}
+	:where(.posts__card--numbered) > .posts__number {
+		grid-column: 1;
+		grid-row: 1;
+	}
+	:where(.posts__card--numbered) > .posts__body {
+		grid-column: 2;
+		grid-row: 1;
+	}
+	:where(.posts__card--numbered.posts__card--pictured) > :global(.posts__image) {
+		grid-column: 3;
+		grid-row: 1;
+	}
+	/* At every width a numbered row keeps its three columns: the number, the words in one block, the picture. */
+	.posts__card:where(.posts__card--numbered.posts__card--row) {
+		grid-template-rows: auto;
+	}
+	.posts__body:where(.posts__card--numbered.posts__card--row > .posts__body) {
+		display: flex;
+		flex-direction: column;
+	}
+	/* In the rail and among headlines the number keeps the headline's size, on its baseline. */
+	:where(.posts__card--brief, .posts__card--text) > .posts__number {
+		align-self: start;
+		font-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2);
+		line-height: var(--so-text-h2-line-height);
+	}
+	.posts__card:where(.posts__card--numbered.posts__card--text) {
+		align-items: baseline;
+	}
+	:where(.posts__card--text) > .posts__number {
+		align-self: baseline;
+	}
+	:where(.posts__card--numbered.posts__card--row) .posts__headline {
+		font-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2);
+	}
+	/* In the rail a numbered story is its number, topic, date and title: the large story has the one picture. */
+	.posts__card:where(.posts__card--numbered.posts__card--brief) {
+		grid-template-columns: 2.25rem minmax(0, 1fr);
+		column-gap: var(--so-space-xs);
+	}
+	:where(.posts__card--numbered.posts__card--brief) > :global(.posts__image) {
+		display: none;
+	}
+	:where(.posts__card--numbered.posts__card--brief) .posts__text {
+		display: none;
+	}
+	/* Three covers or portraits to a row from a tablet up: each whole over its title, as on a shop's table. */
+	@container posts (min-width: 40rem) {
+		.posts__list:where(.posts--layout-grid.posts--thumbnail-portrait.posts--columns-3 .posts__list) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.posts__card:where(.posts--layout-grid.posts--thumbnail-portrait.posts--columns-3 .posts__card--pictured) {
+			grid-template-columns: minmax(0, 1fr);
+			padding-block-start: 0;
+			border-block-start: 0;
+		}
+		:where(.posts--layout-grid.posts--thumbnail-portrait.posts--columns-3 .posts__card--pictured) .posts__body {
+			grid-column: 1;
+			grid-row: 2;
+		}
+	}
+
+	/* The page's own title over its list. */
+	:where(.posts--page) .posts__head {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	.posts__inner:where(.posts--page .posts__inner) {
+		row-gap: var(--so-space-xl);
+	}
+	:where(.posts--page) .posts__heading {
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.35), 13cqi);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+		text-wrap: balance;
+	}
+
+	/* A numbered ledger: the number very large, the words, then the date and the names in the last column. */
+	.posts__card:where(.posts__card--numbered.posts__card--ledger) {
+		grid-template-columns: clamp(3rem, 14cqi, 9rem) minmax(0, 1fr);
+		align-items: start;
+	}
+	:where(.posts__card--numbered.posts__card--ledger) > .posts__number {
+		font-size: calc(var(--so-text-display-size) * 1.2);
+		line-height: 0.82;
+	}
+	.posts__body:where(.posts__card--numbered.posts__card--ledger > .posts__body) {
+		display: flex;
+		flex-direction: column;
+	}
+	:where(.posts__card--numbered.posts__card--ledger) .posts__headline {
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+	}
+	.posts__meta:where(.posts__card--numbered.posts__card--ledger > .posts__meta) {
+		grid-column: 2;
+		grid-row: 2;
+	}
+	@container posts (min-width: 56rem) {
+		.posts__card:where(.posts__card--numbered.posts__card--ledger) {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 7fr) minmax(0, 3fr);
+			column-gap: var(--so-space-lg);
+		}
+		.posts__meta:where(.posts__card--numbered.posts__card--ledger > .posts__meta) {
+			grid-column: 3;
+			grid-row: 1;
+		}
+	}
+
+	/* With nothing to list, the line that says so stands where the list would. */
+	@container posts (min-width: 56rem) {
+		:where(.posts--hung) .posts__empty {
 			grid-column: calc(var(--posts-rail) + 1) / -1;
 		}
 	}

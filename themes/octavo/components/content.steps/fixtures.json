@@ -182,5 +182,33 @@
 				}
 			}
 		}
+	},
+	"numbers-over-icons": {
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "mail",
+					"title": "Pitch",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
+				},
+				{
+					"id": "item-2",
+					"icon": "map-pin",
+					"title": "Go and look",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
+				},
+				{
+					"id": "item-3",
+					"icon": "book-open",
+					"title": "Publish",
+					"description": "A sentence or two about this step, long enough to wrap onto a second line in a narrow column."
+				}
+			]
+		},
+		"variants": {
+			"layout": "split",
+			"marker": "number"
+		}
 	}
 }

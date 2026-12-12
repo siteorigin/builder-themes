@@ -62,6 +62,29 @@
 		color: var(--so-color-on-brand);
 	}
 
+	/* A cover ink: the section printed on one of the theme's cover fields. */
+	.section:where(.section--tone-cover) {
+		--section-field: var(--so-color-cover, var(--so-color-brand));
+		--section-on-field: var(--so-color-on-cover, var(--so-color-on-brand));
+	}
+	.section:where(.section--tone-cover-2) {
+		--section-field: var(--so-color-cover-2, var(--so-color-inverse));
+		--section-on-field: var(--so-color-on-cover-2, var(--so-color-on-inverse));
+	}
+	.section:where(.section--tone-cover-3) {
+		--section-field: var(--so-color-cover-3, var(--so-color-accent));
+		--section-on-field: var(--so-color-on-cover-3, var(--so-color-inverse));
+	}
+	.section:where(.section--tone-cover, .section--tone-cover-2, .section--tone-cover-3) {
+		background-color: var(--section-field);
+		color: var(--section-on-field);
+		--so-surface-ink: var(--section-on-field);
+		--so-surface-ink-text: var(--section-field);
+		--so-surface-ink-hover: color-mix(in srgb, var(--section-on-field) 86%, var(--section-field));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+
 	/* The room above and below: the theme's section rhythm, tighter, looser, or none (a band that sits flush). */
 	.section {
 		display: grid;

@@ -528,6 +528,9 @@
 				},
 				"poster-end": {
 					"label": "Poster, picture last"
+				},
+				"nameplate": {
+					"label": "Name across the page, picture in the text"
 				}
 			}
 		}

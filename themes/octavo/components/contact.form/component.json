@@ -2,7 +2,7 @@
 	"componentId": "contact.form",
 	"contractVersion": 1,
 	"name": "Contact form",
-	"description": "A real contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and clear sent and error messages. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page.",
+	"description": "A real contact form that sends messages to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and clear sent and error messages. It cannot send until it is connected to a service. Its fields can be text, numbers, web addresses, dates and times, single and multiple choices, dropdowns, checkboxes, file uploads, and hidden fields that send the page a message came from. A privacy notice with links can sit above its button, and once sent it can take visitors to a thank-you page. In the Cover ink layout the heading stands large on one half of the page, printed on a cover ink, and the form fills the other.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -486,6 +486,35 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Heading beside the form"
+				},
+				"split": {
+					"label": "Cover ink beside the form"
+				}
+			}
+		},
+		"ink": {
+			"label": "Cover ink",
+			"prop": "variant_ink",
+			"default": "first",
+			"options": {
+				"first": {
+					"label": "Cover ink 1"
+				},
+				"second": {
+					"label": "Cover ink 2"
+				},
+				"third": {
+					"label": "Cover ink 3"
 				}
 			}
 		}

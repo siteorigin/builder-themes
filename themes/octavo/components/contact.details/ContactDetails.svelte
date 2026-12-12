@@ -3,7 +3,8 @@
 	 * Contact details, Octavo's way. The move: a dense ruled list with a strong first column. Each way to get in touch
 	 * is a row held by hairlines under one strong rule: a small icon and a muted label at the start, the value (a link
 	 * where it has one) beside it. On a wide section the heading and its line sit in a rail beside the list; narrower,
-	 * the list runs beneath, and on a phone each value sits under its label.
+	 * the list runs beneath, and on a phone each value sits under its label. Two more layouts drop the rules: Large
+	 * addresses sets every value as a headline under a display heading, and Departments gives each its own tinted block.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -18,6 +19,7 @@
 		actionLabel = '',
 		actionLink = null,
 		variant_tone = 'default',
+		variant_layout = 'list',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -29,10 +31,10 @@
 </script>
 
 <section
-	class={['contact', 'so-section', `contact--tone-${variant_tone}`, so_o?.root, className]}
+	class={['contact', 'so-section', `contact--tone-${variant_tone}`, `contact--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['contact__inner', (has(eyebrow) || has(heading) || has(lead) || has(actionLabel)) && 'contact__inner--rail', so_o?.container]}>
+	<div class={['contact__inner', (has(eyebrow) || has(heading) || has(lead) || has(actionLabel)) && variant_layout !== 'statement' && 'contact__inner--rail', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead) || has(actionLabel)}
 			<div class={['contact__content', so_o?.content]}>
 				{#if has(eyebrow) || has(heading) || has(lead)}
@@ -82,6 +84,7 @@
 	}
 	.contact__inner {
 		--contact-split: 3;
+		--contact-share: var(--contact-split);
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -225,7 +228,7 @@
 	@container (min-width: 56rem) {
 		.contact__inner:where(.contact__inner--rail) {
 			--contact-columns: max(2, var(--so-grid-columns));
-			--contact-rail: round(max(1, min(var(--contact-columns) - 1, var(--contact-columns) * var(--contact-split) / 12)), 1);
+			--contact-rail: round(max(1, min(var(--contact-columns) - 1, var(--contact-columns) * var(--contact-share) / 12)), 1);
 			display: grid;
 			grid-template-columns: repeat(var(--contact-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
@@ -236,6 +239,103 @@
 		}
 		.contact__list {
 			grid-column: calc(var(--contact-rail) + 1) / -1;
+		}
+	}
+
+	/*
+	 * Large addresses and Departments open a page: no rules and no icons, the heading at the display size. Departments'
+	 * heading takes two twelfths more than the rail's share, for the larger words.
+	 */
+	.contact__inner:where(.contact--layout-desks .contact__inner) {
+		--contact-share: calc(var(--contact-split) + 2);
+	}
+	:where(.contact--layout-statement, .contact--layout-desks) .contact__content {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.contact--layout-statement) .contact__intro {
+		max-width: 46rem;
+	}
+	:where(.contact--layout-statement, .contact--layout-desks) .contact__heading {
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1), 11cqi);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+		text-wrap: balance;
+	}
+	:where(.contact--layout-statement, .contact--layout-desks) .contact__lead {
+		color: inherit;
+	}
+	:where(.contact--layout-statement, .contact--layout-desks) .contact__icon {
+		display: none;
+	}
+	:where(.contact--layout-statement, .contact--layout-desks) .contact__list {
+		gap: var(--so-space-lg);
+		border-block-start: 0;
+	}
+	:where(.contact--layout-statement, .contact--layout-desks) .contact__method {
+		grid-template-columns: minmax(0, 1fr);
+		align-content: start;
+		padding-block: 0;
+		border-block-end: 0;
+	}
+	:where(.contact--layout-statement, .contact--layout-desks) .contact__label {
+		grid-column: 1;
+	}
+	:where(:is(.contact--layout-statement, .contact--layout-desks) .contact__method) :global(.contact__value) {
+		grid-column: 1;
+	}
+	:where(.contact--layout-statement) .contact__label {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		color: inherit;
+	}
+	/* Each address is a headline: as large as the section allows a long one to be, and never larger than the display size. */
+	:where(.contact--layout-statement .contact__method) :global(.contact__value) {
+		padding-block: 0;
+		font-family: var(--so-text-display-family);
+		font-size: min(var(--so-text-display-size), 6.8cqi);
+		line-height: 1.1;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	:where(.contact--layout-statement .contact__method) :global(a.contact__value) {
+		text-decoration-thickness: max(1px, 0.035em);
+		text-underline-offset: 0.16em;
+	}
+	/* Departments: a tinted block for each, its name as the headline and the way in at its foot. */
+	.contact__list:where(.contact--layout-desks .contact__list) {
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+		gap: var(--so-space-sm);
+	}
+	.contact__method:where(.contact--layout-desks .contact__method) {
+		align-content: start;
+		row-gap: var(--so-space-2xs);
+		padding: var(--so-space-md);
+		background-color: color-mix(in srgb, currentColor 7%, transparent);
+	}
+	:where(.contact--layout-desks) .contact__label {
+		font-family: var(--so-text-h2-family);
+		font-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		color: inherit;
+	}
+	:where(.contact--layout-desks .contact__method) :global(.contact__value) {
+		font-size: min(var(--so-text-body-size), 4.4cqi);
+	}
+	@container (min-width: 56rem) {
+		/* The heading and its line share the first row, so the addresses have the width to themselves. */
+		.contact__inner:where(.contact--layout-statement .contact__inner) {
+			gap: var(--so-space-2xl);
+		}
+		.contact__list:where(.contact--layout-statement .contact__list) {
+			gap: var(--so-space-xl);
 		}
 	}
 </style>

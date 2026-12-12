@@ -21,6 +21,7 @@
 		items,
 		structuredData = true,
 		variant_tone = 'default',
+		variant_layout = 'rows',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -30,11 +31,14 @@
 		class: className = ''
 	} = $props();
 
+	// With the answers shown, each question is a heading one level under the section's.
+	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
+
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
 <section
-	class={['faq', 'so-section', `faq--tone-${variant_tone}`, so_o?.root, className]}
+	class={['faq', 'so-section', `faq--tone-${variant_tone}`, `faq--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['faq__inner', so_o?.container]}>
@@ -50,6 +54,14 @@
 		{#if has(items)}
 			<div class={['faq__list', so_o?.list]}>
 				{#each items as item (item.id)}
+					{#if variant_layout === 'open'}
+						<div class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
+							<svelte:element this={itemHeading} data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</svelte:element>
+							<div class={['faq__answer', so_o?.answer, so_oi?.[item.id]?.answer]}>
+								<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
+							</div>
+						</div>
+					{:else}
 					<details class={['faq__item', so_o?.item, so_oi?.[item.id]?.item]}>
 						<summary class={['faq__summary', so_o?.summary, so_oi?.[item.id]?.summary]}>
 							<span data-so-text={so_text?.('items.question', item.id)} class={['faq__question', so_o?.question, so_oi?.[item.id]?.question]}>{item.question}</span>
@@ -59,6 +71,7 @@
 							<SoRichText data-so-text={so_text?.('items.answer', item.id)} value={item.answer} />
 						</div>
 					</details>
+					{/if}
 				{/each}
 			</div>
 		{/if}
@@ -137,7 +150,7 @@
 	 * scaled to the site's own column count. The first question's rule runs level with the rail's.
 	 */
 	@container (min-width: 56rem) {
-		.faq__inner {
+		.faq__inner:where(:not(.faq--layout-open .faq__inner)) {
 			--faq-columns: max(2, var(--so-grid-columns));
 			--faq-rail: round(max(1, min(var(--faq-columns) - 1, var(--faq-columns) * var(--faq-split) / 12)), 1);
 			display: grid;
@@ -145,10 +158,10 @@
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		.faq__intro {
+		.faq__intro:where(:not(.faq--layout-open .faq__intro)) {
 			grid-column: 1 / span var(--faq-rail);
 		}
-		.faq__list {
+		.faq__list:where(:not(.faq--layout-open .faq__list)) {
 			grid-column: calc(var(--faq-rail) + 1) / -1;
 		}
 	}
@@ -196,5 +209,40 @@
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);
 		font-weight: var(--so-text-body-weight);
+	}
+
+	/* Answers shown: no rules and nothing to open. The questions are headlines in columns, the heading large above them. */
+	.faq__intro:where(.faq--layout-open .faq__intro) {
+		gap: var(--so-space-sm);
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.faq--layout-open) .faq__heading {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	.faq__list:where(.faq--layout-open .faq__list) {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(max(min(100%, 22rem), calc((100% - var(--so-space-2xl)) / 2)), 1fr));
+		gap: var(--so-space-xl) var(--so-space-2xl);
+	}
+	.faq__item:where(.faq--layout-open .faq__item) {
+		display: grid;
+		align-content: start;
+		row-gap: var(--so-space-xs);
+		border-block: 0;
+	}
+	:where(.faq--layout-open) .faq__question {
+		font-family: var(--so-text-h2-family);
+		font-size: calc((var(--so-text-h2-size) + var(--so-text-h3-size)) / 2);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	:where(.faq--layout-open) .faq__answer {
+		padding-block-end: 0;
 	}
 </style>

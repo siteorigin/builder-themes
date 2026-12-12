@@ -16,6 +16,7 @@
 		body = [],
 		variant_tone = 'default',
 		variant_layout = 'default',
+		variant_ink = 'first',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -26,10 +27,10 @@
 </script>
 
 <section
-	class={['text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`, so_o?.root, className]}
+	class={['text', 'so-section', `text--tone-${variant_tone}`, `text--layout-${variant_layout}`, variant_layout === 'letter' && `text--ink-${variant_ink} text--spacing-none`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['text__inner', so_o?.container]}>
+	<div class={['text__inner', variant_layout === 'letter' && 'so-surface', so_o?.container]}>
 		{#if has(eyebrow) || has(heading)}
 			<div class={['text__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="text__eyebrow">{eyebrow}</p>{/if}
@@ -117,7 +118,7 @@
 	 * scaled to the site's own column count. The text's first line sits level with the kicker under the rail's rule.
 	 */
 	@container (min-width: 56rem) {
-		:where(.text:not(.text--layout-stacked, .text--layout-passage)) .text__inner {
+		:where(.text:not(.text--layout-stacked, .text--layout-passage, .text--layout-letter)) .text__inner {
 			--text-columns: max(2, var(--so-grid-columns));
 			--text-rail: round(max(1, min(var(--text-columns) - 1, var(--text-columns) * var(--text-split) / 12)), 1);
 			display: grid;
@@ -125,13 +126,13 @@
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		:where(.text:not(.text--layout-stacked, .text--layout-passage)) .text__intro {
+		:where(.text:not(.text--layout-stacked, .text--layout-passage, .text--layout-letter)) .text__intro {
 			grid-column: 1 / span var(--text-rail);
 		}
-		:where(.text:not(.text--layout-stacked, .text--layout-passage)) .text__content {
+		:where(.text:not(.text--layout-stacked, .text--layout-passage, .text--layout-letter)) .text__content {
 			grid-column: calc(var(--text-rail) + 1) / -1;
 		}
-		:where(.text:not(.text--layout-stacked, .text--layout-passage) .text__intro + .text__content) {
+		:where(.text:not(.text--layout-stacked, .text--layout-passage, .text--layout-letter) .text__intro + .text__content) {
 			padding-block-start: calc(var(--so-space-sm) + 1px);
 		}
 	}
@@ -146,7 +147,7 @@
 		letter-spacing: var(--so-text-body-tracking);
 	}
 	/* Beside a heading the text is a short passage, not a reading page: a measure of about seventy characters. */
-	:where(.text:not(.text--layout-stacked, .text--layout-passage) .text__content) :global(.text__body) {
+	:where(.text:not(.text--layout-stacked, .text--layout-passage, .text--layout-letter) .text__content) :global(.text__body) {
 		max-inline-size: min(100%, 32em);
 	}
 
@@ -295,5 +296,60 @@
 	}
 	:where(.text--tone-inverse) :global(.so-rich__figure figcaption) {
 		color: inherit;
+	}
+
+	/*
+	 * Letter: one sheet on a field of cover ink, its foot running off the section so it reads as paper laid on the page.
+	 * The sheet is always the page's paper and ink, whatever the section's tone; the heading opens it at the display size.
+	 */
+	.text:where(.text--ink-first) {
+		--text-field: var(--so-color-cover, var(--so-color-brand));
+		--text-on-field: var(--so-color-on-cover, var(--so-color-on-brand));
+	}
+	.text:where(.text--ink-second) {
+		--text-field: var(--so-color-cover-2, var(--so-color-inverse));
+		--text-on-field: var(--so-color-on-cover-2, var(--so-color-on-inverse));
+	}
+	.text:where(.text--ink-third) {
+		--text-field: var(--so-color-cover-3, var(--so-color-accent));
+		--text-on-field: var(--so-color-on-cover-3, var(--so-color-inverse));
+	}
+	.text:where(.text--layout-letter) {
+		padding-block: var(--so-space-xl) 0;
+		background-color: var(--text-field);
+	}
+	.text__inner:where(.text--layout-letter .text__inner) {
+		row-gap: var(--so-space-xl);
+		max-inline-size: 60rem;
+		padding: var(--so-space-lg) var(--so-space-md) var(--so-space-2xl);
+		background-color: var(--so-color-surface);
+		color: var(--so-color-text);
+	}
+	:where(.text--layout-letter) .text__intro {
+		gap: var(--so-space-sm);
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.text--layout-letter) .text__heading {
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.06), 10.5cqi);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+	}
+	:where(.text--layout-letter .text__content) :global(.text__body) {
+		max-inline-size: 33em;
+		font-size: calc(var(--so-text-lead-size) * 1.04);
+		line-height: 1.6;
+	}
+	@container (min-width: 48rem) {
+		.text__inner:where(.text--layout-letter .text__inner) {
+			padding: var(--so-space-2xl) clamp(var(--so-space-xl), 8cqi, 7rem) var(--so-space-section);
+		}
+		/* The text starts a step in from the heading, as a letter's does under its salutation. */
+		:where(.text--layout-letter) .text__content {
+			padding-inline-start: clamp(0px, 9cqi, 8rem);
+		}
 	}
 </style>

@@ -18,6 +18,7 @@
 		lead = 'The people who write, photograph and draw for Field Notes Quarterly.',
 		people,
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -33,7 +34,7 @@
 	const portraits = $derived(Array.isArray(people) && people.some((person) => has(person.portrait)));
 </script>
 
-<section class={['team', 'so-section', `team--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['team', 'so-section', `team--tone-${variant_tone}`, `team--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['team__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 			<div class={['team__intro', so_o?.intro]}>
@@ -49,7 +50,7 @@
 				{#each people as person (person.id)}
 					<li class={['team__member', so_o?.card, so_oi?.[person.id]?.card]}>
 						{#if portraits}
-							<SoImage image={person.portrait} sizes="7rem" class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
+							<SoImage image={person.portrait} sizes={variant_layout === 'portraits' ? '(min-width: 56rem) 33vw, (min-width: 34rem) 50vw, 100vw' : '7rem'} class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
 						{/if}
 						<div class="team__text">
 							<svelte:element this={itemHeading} class={['team__name', so_o?.name, so_oi?.[person.id]?.name]}>
@@ -153,7 +154,7 @@
 		row-gap: var(--so-space-lg);
 	}
 	/* Beside a portrait a cell needs more room, so a long name and role wrap in two or three lines, not five. */
-	.team__grid:where(.team__grid--portraits) {
+	.team__grid:where(.team--layout-default .team__grid--portraits) {
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
 	}
 	.team__member {
@@ -238,27 +239,27 @@
 	 * A portrait sits beside the name and role, and the biography runs the cell's full width under both, so the cell is
 	 * one compact entry under its rule and the biography keeps a readable measure.
 	 */
-	.team__member:where(.team__grid--portraits > .team__member) {
+	.team__member:where(.team--layout-default .team__grid--portraits > .team__member) {
 		grid-template-columns: clamp(4.5rem, 22%, 7rem) minmax(0, 1fr);
 		column-gap: var(--so-space-md);
 		row-gap: var(--so-space-xs);
 	}
-	:where(.team__grid--portraits) .team__text {
+	:where(.team--layout-default .team__grid--portraits) .team__text {
 		display: contents;
 	}
-	:where(.team__grid--portraits .team__member) :global(.team__portrait) {
+	:where(.team--layout-default .team__grid--portraits .team__member) :global(.team__portrait) {
 		grid-column: 1;
 		grid-row: 1 / span 2;
 		width: 100%;
 	}
-	:where(.team__grid--portraits) :is(.team__name, .team__role) {
+	:where(.team--layout-default .team__grid--portraits) :is(.team__name, .team__role) {
 		grid-column: 2;
 		align-self: end;
 	}
-	:where(.team__grid--portraits) .team__role {
+	:where(.team--layout-default .team__grid--portraits) .team__role {
 		align-self: start;
 	}
-	:where(.team__grid--portraits) .team__bio {
+	:where(.team--layout-default .team__grid--portraits) .team__bio {
 		grid-column: 1 / -1;
 		margin-block-start: var(--so-space-xs);
 	}
@@ -283,8 +284,56 @@
 			column-gap: var(--so-grid-gutter);
 		}
 		/* Beside the rail the gap is the gutter, so a portrait cell's 15rem keeps three people to a row on a laptop. */
-		.team__grid:where(.team__inner:has(> .team__intro) > .team__grid--portraits) {
+		.team__grid:where(.team--layout-default .team__inner:has(> .team__intro) > .team__grid--portraits) {
 			grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+		}
+	}
+
+	/*
+	 * Large portraits: no rules; each person is an upright picture with the name under it as a headline, side by side
+	 * across the whole page, the heading over them at the first heading's size.
+	 */
+	:where(.team--layout-portraits) .team__intro {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.team--layout-portraits) .team__heading {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+	}
+	:where(.team--layout-portraits) .team__lead {
+		color: inherit;
+	}
+	.team__grid:where(.team--layout-portraits .team__grid) {
+		grid-column: 1 / -1;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+		gap: var(--so-space-xl) var(--so-grid-gutter);
+	}
+	.team__member:where(.team--layout-portraits .team__member) {
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.team--layout-portraits .team__member) :global(.team__portrait) {
+		width: 100%;
+		aspect-ratio: 4 / 5;
+		border-radius: 0;
+	}
+	:where(.team--layout-portraits) .team__name {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	@container (min-width: 56rem) {
+		:where(.team--layout-portraits .team__inner) > .team__intro {
+			grid-column: 1 / span round(var(--team-columns) * 8 / 12, 1);
+		}
+		:where(.team--layout-portraits .team__inner:has(> .team__intro)) > .team__grid {
+			grid-column: 1 / -1;
 		}
 	}
 </style>

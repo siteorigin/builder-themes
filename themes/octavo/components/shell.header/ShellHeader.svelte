@@ -525,7 +525,7 @@
 				aria-current={ctaLink && leadsHere(ctaLink) ? 'page' : undefined}
 				data-siteorigin-event={ctaLink.event}
 				onclick={chose}
-				class={['so-header__cta', (leadsHere(ctaLink) || inSection(ctaLink)) && 'so-header__cta--current', so_o?.action]}>{ctaLabel}</SoLink
+				class={['so-header__cta', ctaLabel.length > 12 && 'so-header__cta--long', (leadsHere(ctaLink) || inSection(ctaLink)) && 'so-header__cta--current', so_o?.action]}>{ctaLabel}</SoLink
 			>
 		{/if}
 	</div>
@@ -687,7 +687,8 @@
 		letter-spacing: var(--so-text-display-tracking);
 		text-transform: var(--so-text-display-transform);
 		text-wrap: balance;
-		overflow-wrap: anywhere;
+		/* Only a word wider than the line itself may break: `anywhere` would let the line squeeze the name mid-word. */
+		overflow-wrap: break-word;
 	}
 	:where(.so-header__brand) :global(.so-header__logo) {
 		width: auto;
@@ -1077,6 +1078,8 @@
 		}
 		.so-header__menu {
 			display: block;
+			margin-inline-start: auto;
+			white-space: nowrap;
 		}
 		:where(.so-header__inner) :global(.so-header__cta) {
 			order: 3;
@@ -1084,20 +1087,24 @@
 			padding-inline: var(--so-space-md);
 		}
 		.so-header__inner:where(:not(:has(.so-header__name--mid, .so-header__name--long))) {
-			flex-wrap: nowrap;
 			column-gap: var(--so-space-sm);
-		}
-		.so-header__inner:where(:not(:has(.so-header__name--mid, .so-header__name--long)):has(.so-header__menu[open])) {
-			flex-wrap: wrap;
 		}
 		:where(.so-header__inner:not(:has(.so-header__name--mid, .so-header__name--long))) :global(.so-header__cta) {
 			order: 0;
 			margin-block-start: 0;
 			padding-inline: var(--so-space-sm);
-			white-space: nowrap;
 		}
 		:where(.so-header__inner:not(:has(.so-header__name--mid, .so-header__name--long))) .so-header__menu {
 			order: 1;
+		}
+		/* With a short action between them, the two controls sit together at the line's end. */
+		.so-header__menu:where(.so-header__inner:has(> :global(.so-header__cta:not(.so-header__cta--long))):not(:has(.so-header__name--mid, .so-header__name--long)) > *) {
+			margin-inline-start: 0;
+		}
+		/* A long action leaves the name and Menu their line and takes the next. */
+		:where(.so-header__inner:not(:has(.so-header__name--mid, .so-header__name--long))) :global(.so-header__cta--long) {
+			order: 2;
+			margin-block-start: var(--so-space-xs);
 		}
 		.so-header__strap {
 			flex: 1 1 8rem;

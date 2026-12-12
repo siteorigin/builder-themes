@@ -1535,5 +1535,815 @@
 			"layout": "passage",
 			"tone": "muted"
 		}
+	},
+	"letter": {
+		"props": {
+			"eyebrow": "Field notes",
+			"heading": "What the bus shelter taught the town",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer version of this essay",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": " ran in the autumn issue; this is the notebook behind it, with the counting method and the places we got it wrong. A link to "
+						},
+						{
+							"text": "https://example.com/a-very-long-address-that-would-normally-push-a-narrow-column-wide/with-another-segment/and-yet-another-segment-of-the-path?utm_source=notebook&utm_medium=quarterly",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/"
+							}
+						},
+						{
+							"text": " should wrap and never widen the page."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The shelter on Mill Road was built in a hurry, in the week before an election, from a catalogue. It had a bench that sloped forward, a roof that kept off about half the rain, and a panel for a timetable nobody updated. For eleven years it stood there doing very little. Then a woman waiting for the 14 noticed that the panel had been left blank, and wrote the name of the street on it in chalk."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "That small act changed the stop. By the end of the month the panel carried the date of the market, a lost glove and a drawing of a heron. Nobody had asked permission, and nobody took it down. The council later described the shelter as an underused asset; the people who waited in it described it as the place where the town kept its notes."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "Where the notes live"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We came to it by accident. We were looking at how a town says things to itself, and expected to find the usual places: the library noticeboard, the pub window, the lamp-post with its drift of staples. What we found instead was a pattern. The notes that lasted longest were never in the places built for notes. They were in places where people had to stand still for a few minutes with nothing to do."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Waiting, it turns out, is a design material. A stop that makes you wait six minutes gives you six minutes of attention that no advertiser has bought yet. What a town puts in front of that attention says a good deal about it, and what the town lets its own residents put there says more."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "What the stop is made of"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Look at the edges of the shelter and you see the evidence of decisions nobody made on purpose. The bench is angled so that no one can lie down on it, which is also why no one over seventy can sit on it comfortably. The glass is tinted to resist graffiti, which is also why the chalk looks so bright on it. Every constraint produced a second effect, and the second effect is where the life of the place begins."
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A bench that slopes forward, so nobody can lie down on it."
+							}
+						],
+						[
+							{
+								"text": "A tinted roof panel, which keeps off about half the rain."
+							}
+						],
+						[
+							{
+								"text": "A timetable panel that, for eleven years, "
+							},
+							{
+								"text": "nobody updated",
+								"em": true
+							},
+							{
+								"text": " and, "
+							},
+							{
+								"text": "later",
+								"strong": true
+							},
+							{
+								"text": ", "
+							},
+							{
+								"text": "someone wrote on in chalk",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/"
+								}
+							},
+							{
+								"text": "."
+							}
+						],
+						[
+							{
+								"text": "A bin, which became the second noticeboard after the panel was removed."
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Three years on, the shelter has been rebuilt twice. The first rebuild removed the panel entirely, on the grounds that it invited clutter, and the notes moved to the bin next to it. The second restored the panel, a little larger, with a ledge for a pot of chalk. The council still calls it an asset. The pot of chalk is refilled by the woman from the 14, who has never been asked to."
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "A shelter that is given over to whatever people want to put on it soon has nobody standing in it. The freedom is small and the frame around it is firm."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "What we counted"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We spent a winter measuring it. We counted who stopped to read the panel, how long they looked and what they did next. Most people looked for under four seconds. A few looked for a minute or more. The ones who looked longest were nearly always waiting for someone else's bus, which is to say they were waiting for a person, and the panel was the only thing there that felt like company."
+						}
+					]
+				},
+				{
+					"type": "table",
+					"head": true,
+					"rows": [
+						[
+							[
+								{
+									"text": "Reading time"
+								}
+							],
+							[
+								{
+									"text": "Share of passers-by"
+								}
+							],
+							[
+								{
+									"text": "Usually waiting for"
+								}
+							],
+							[
+								{
+									"text": "Notes written"
+								}
+							]
+						],
+						[
+							[
+								{
+									"text": "Under 4 seconds"
+								}
+							],
+							[
+								{
+									"text": "71%"
+								}
+							],
+							[
+								{
+									"text": "their own bus"
+								}
+							],
+							[
+								{
+									"text": "0"
+								}
+							]
+						],
+						[
+							[
+								{
+									"text": "4 to 30 seconds"
+								}
+							],
+							[
+								{
+									"text": "22%"
+								}
+							],
+							[
+								{
+									"text": "their own bus"
+								}
+							],
+							[
+								{
+									"text": "2"
+								}
+							]
+						],
+						[
+							[
+								{
+									"text": "30 seconds to 1 minute"
+								}
+							],
+							[
+								{
+									"text": "5%"
+								}
+							],
+							[
+								{
+									"text": "someone else"
+								}
+							],
+							[
+								{
+									"text": "11"
+								}
+							]
+						],
+						[
+							[
+								{
+									"text": "More than 1 minute"
+								}
+							],
+							[
+								{
+									"text": "2%"
+								}
+							],
+							[
+								{
+									"text": "someone else"
+								}
+							],
+							[
+								{
+									"text": "38"
+								}
+							]
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Figures are from a winter of counting on weekday afternoons, rounded to the nearest whole number, and describe one shelter. They are a field note rather than a study."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "The method, in order"
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "Stand where you can see the panel but cannot be seen reading it."
+							}
+						],
+						[
+							{
+								"text": "Count anyone who turns their head toward the panel for more than a second."
+							}
+						],
+						[
+							{
+								"text": "Note what they do in the minute that follows."
+							}
+						],
+						[
+							{
+								"text": "Compare with the timetable of the bus they were waiting for."
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "It is tempting to turn this into a rule: put a blank surface wherever people wait. The trouble with the rule is that a blank surface in a place nobody waits is only a blank surface. The shelter on Mill Road works because the bus is late often enough to matter and reliable enough that people keep coming back. Take away either half and the notes stop."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "There is a version of this story in which the council learns the lesson and builds a hundred more. We would be wary of that version. A hundred identical panels would be a campaign, and a campaign is the opposite of a note. What spreads is not the object but the permission, and permission cannot be installed; it can only be left alone."
+						}
+					]
+				},
+				{
+					"type": "h4",
+					"spans": [
+						{
+							"text": "A note on the wiping schedule"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The panel is wiped on the first Monday of the month, at about seven in the morning, by a person with a cloth and no particular authority. Notice of the day is written, in chalk, on the panel. The code below is only here to show how a line of preformatted text sits in the column:"
+						}
+					]
+				},
+				{
+					"type": "pre",
+					"spans": [
+						{
+							"text": "first_monday = date.month_start().next_weekday(0)\nannounce(panel, f'Wiped on {first_monday:%A %d %B}, 7am')\nwipe(panel, with_cloth=True)  # a very long line that goes on and on and on to prove the block scrolls inside itself rather than widening the page"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Short names in the running text, like "
+						},
+						{
+							"text": "first_monday",
+							"code": true
+						},
+						{
+							"text": " or "
+						},
+						{
+							"text": "panel",
+							"code": true
+						},
+						{
+							"text": ", get a light tint and no more."
+						}
+					]
+				},
+				{
+					"type": "hr"
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "What to do with it"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The practical advice we can give is modest. Leave one surface unclaimed. Put it where people already stand. Wipe it when it is full, and say when you will. Do not read what is written on it for the first month, and do not tell the neighbourhood that you are not reading. People notice, and they write differently when they know who is looking."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A last observation, from the notebook of the person who did most of the counting: the shelter is at its busiest not in the rush hour but in the grey hour after it, when the buses are half empty and the people on the pavement have nowhere particular to be. That is when the notes are written, and it is also, not by coincidence, when the town is most itself."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "Notes from the second winter"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The shelter on Mill Road was built in a hurry, in the week before an election, from a catalogue. It had a bench that sloped forward, a roof that kept off about half the rain, and a panel for a timetable nobody updated. For eleven years it stood there doing very little. Then a woman waiting for the 14 noticed that the panel had been left blank, and wrote the name of the street on it in chalk."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "That small act changed the stop. By the end of the month the panel carried the date of the market, a lost glove and a drawing of a heron. Nobody had asked permission, and nobody took it down. The council later described the shelter as an underused asset; the people who waited in it described it as the place where the town kept its notes."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We came to it by accident. We were looking at how a town says things to itself, and expected to find the usual places: the library noticeboard, the pub window, the lamp-post with its drift of staples. What we found instead was a pattern. The notes that lasted longest were never in the places built for notes. They were in places where people had to stand still for a few minutes with nothing to do."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "Three small corrections"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "The tinted roof keeps off closer to a third of the rain than a half."
+							}
+						],
+						[
+							{
+								"text": "The bench was replaced in the second year, not the third."
+							}
+						],
+						[
+							{
+								"text": "The woman from the 14 has asked us to say that the chalk is hers."
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Waiting, it turns out, is a design material. A stop that makes you wait six minutes gives you six minutes of attention that no advertiser has bought yet. What a town puts in front of that attention says a good deal about it, and what the town lets its own residents put there says more."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Look at the edges of the shelter and you see the evidence of decisions nobody made on purpose. The bench is angled so that no one can lie down on it, which is also why no one over seventy can sit on it comfortably. The glass is tinted to resist graffiti, which is also why the chalk looks so bright on it. Every constraint produced a second effect, and the second effect is where the life of the place begins."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Three years on, the shelter has been rebuilt twice. The first rebuild removed the panel entirely, on the grounds that it invited clutter, and the notes moved to the bin next to it. The second restored the panel, a little larger, with a ledge for a pot of chalk. The council still calls it an asset. The pot of chalk is refilled by the woman from the 14, who has never been asked to."
+						}
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "A shelter that is given over to whatever people want to put on it soon has nobody standing in it. The freedom is small and the frame around it is firm."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "None of this is an argument for chaos. A shelter that is entirely given over to whatever people want to put on it quickly becomes a shelter nobody wants to stand in. The panel works because it is one panel, at one height, in one place, and because it is wiped on a schedule. The freedom is small and the frame around it is firm. That combination is rarer than it sounds, and it is the one worth copying."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We spent a winter measuring it. We counted who stopped to read the panel, how long they looked and what they did next. Most people looked for under four seconds. A few looked for a minute or more. The ones who looked longest were nearly always waiting for someone else's bus, which is to say they were waiting for a person, and the panel was the only thing there that felt like company."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "It is tempting to turn this into a rule: put a blank surface wherever people wait. The trouble with the rule is that a blank surface in a place nobody waits is only a blank surface. The shelter on Mill Road works because the bus is late often enough to matter and reliable enough that people keep coming back. Take away either half and the notes stop."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "Notes from the third winter"
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We came to it by accident. We were looking at how a town says things to itself, and expected to find the usual places: the library noticeboard, the pub window, the lamp-post with its drift of staples. What we found instead was a pattern. The notes that lasted longest were never in the places built for notes. They were in places where people had to stand still for a few minutes with nothing to do."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Waiting, it turns out, is a design material. A stop that makes you wait six minutes gives you six minutes of attention that no advertiser has bought yet. What a town puts in front of that attention says a good deal about it, and what the town lets its own residents put there says more."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Look at the edges of the shelter and you see the evidence of decisions nobody made on purpose. The bench is angled so that no one can lie down on it, which is also why no one over seventy can sit on it comfortably. The glass is tinted to resist graffiti, which is also why the chalk looks so bright on it. Every constraint produced a second effect, and the second effect is where the life of the place begins."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Three years on, the shelter has been rebuilt twice. The first rebuild removed the panel entirely, on the grounds that it invited clutter, and the notes moved to the bin next to it. The second restored the panel, a little larger, with a ledge for a pot of chalk. The council still calls it an asset. The pot of chalk is refilled by the woman from the 14, who has never been asked to."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "None of this is an argument for chaos. A shelter that is entirely given over to whatever people want to put on it quickly becomes a shelter nobody wants to stand in. The panel works because it is one panel, at one height, in one place, and because it is wiped on a schedule. The freedom is small and the frame around it is firm. That combination is rarer than it sounds, and it is the one worth copying."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We spent a winter measuring it. We counted who stopped to read the panel, how long they looked and what they did next. Most people looked for under four seconds. A few looked for a minute or more. The ones who looked longest were nearly always waiting for someone else's bus, which is to say they were waiting for a person, and the panel was the only thing there that felt like company."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "It is tempting to turn this into a rule: put a blank surface wherever people wait. The trouble with the rule is that a blank surface in a place nobody waits is only a blank surface. The shelter on Mill Road works because the bus is late often enough to matter and reliable enough that people keep coming back. Take away either half and the notes stop."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "There is a version of this story in which the council learns the lesson and builds a hundred more. We would be wary of that version. A hundred identical panels would be a campaign, and a campaign is the opposite of a note. What spreads is not the object but the permission, and permission cannot be installed; it can only be left alone."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The practical advice we can give is modest. Leave one surface unclaimed. Put it where people already stand. Wipe it when it is full, and say when you will. Do not read what is written on it for the first month, and do not tell the neighbourhood that you are not reading. People notice, and they write differently when they know who is looking."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The shelter on Mill Road was built in a hurry, in the week before an election, from a catalogue. It had a bench that sloped forward, a roof that kept off about half the rain, and a panel for a timetable nobody updated. For eleven years it stood there doing very little. Then a woman waiting for the 14 noticed that the panel had been left blank, and wrote the name of the street on it in chalk."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "That small act changed the stop. By the end of the month the panel carried the date of the market, a lost glove and a drawing of a heron. Nobody had asked permission, and nobody took it down. The council later described the shelter as an underused asset; the people who waited in it described it as the place where the town kept its notes."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We came to it by accident. We were looking at how a town says things to itself, and expected to find the usual places: the library noticeboard, the pub window, the lamp-post with its drift of staples. What we found instead was a pattern. The notes that lasted longest were never in the places built for notes. They were in places where people had to stand still for a few minutes with nothing to do."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Waiting, it turns out, is a design material. A stop that makes you wait six minutes gives you six minutes of attention that no advertiser has bought yet. What a town puts in front of that attention says a good deal about it, and what the town lets its own residents put there says more."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Look at the edges of the shelter and you see the evidence of decisions nobody made on purpose. The bench is angled so that no one can lie down on it, which is also why no one over seventy can sit on it comfortably. The glass is tinted to resist graffiti, which is also why the chalk looks so bright on it. Every constraint produced a second effect, and the second effect is where the life of the place begins."
+						}
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "Three years on, the shelter has been rebuilt twice. The first rebuild removed the panel entirely, on the grounds that it invited clutter, and the notes moved to the bin next to it. The second restored the panel, a little larger, with a ledge for a pot of chalk. The council still calls it an asset. The pot of chalk is refilled by the woman from the 14, who has never been asked to."
+						}
+					]
+				},
+				{
+					"type": "h2",
+					"spans": [
+						{
+							"text": "A last list, for the council"
+						}
+					]
+				},
+				{
+					"type": "ol",
+					"items": [
+						[
+							{
+								"text": "Leave one surface unclaimed."
+							}
+						],
+						[
+							{
+								"text": "Put it where people already stand."
+							}
+						],
+						[
+							{
+								"text": "Wipe it when it is full, and say when you will."
+							}
+						],
+						[
+							{
+								"text": "Do not read it for the first month."
+							}
+						]
+					]
+				},
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A last observation, from the notebook of the person who did most of the counting: the shelter is at its busiest not in the rush hour but in the grey hour after it, when the buses are half empty and the people on the pavement have nowhere particular to be. That is when the notes are written, and it is also, not by coincidence, when the town is most itself."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "letter"
+		}
+	},
+	"letter-second-ink": {
+		"props": {
+			"heading": "A much longer headline that runs over two or three lines on a phone, to show how the section holds a title that will not fit",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "A subheading inside the text"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "A first point in a list"
+							}
+						],
+						[
+							{
+								"text": "A second point, a little longer than the first"
+							}
+						],
+						[
+							{
+								"text": "A third point with "
+							},
+							{
+								"text": "a link",
+								"link": {
+									"type": "url",
+									"target": "https://example.com/"
+								}
+							}
+						]
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "letter",
+			"ink": "second"
+		}
+	},
+	"letter-rtl": {
+		"lang": "ar",
+		"props": {
+			"eyebrow": "ملاحظات ميدانية",
+			"heading": "ماذا علّمتنا محطة الحافلات للمدينة",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "كانت محطة شارع المطحنة قد بُنيت على عجل، من كتالوج، بمقعد مائل ولوحة لجدول لم يحدّثه أحد. وبقيت أحد عشر عامًا لا تفعل شيئًا يُذكر، ثم كتب أحدهم اسم الشارع عليها بالطباشير."
+						}
+					]
+				},
+				{
+					"type": "h3",
+					"spans": [
+						{
+							"text": "ما عددناه"
+						}
+					]
+				},
+				{
+					"type": "ul",
+					"items": [
+						[
+							{
+								"text": "معظم الناس نظروا أقل من أربع ثوانٍ."
+							}
+						],
+						[
+							{
+								"text": "قلّة نظروا دقيقة أو أكثر."
+							}
+						]
+					]
+				},
+				{
+					"type": "blockquote",
+					"spans": [
+						{
+							"text": "الحرية صغيرة والإطار من حولها متين."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "letter",
+			"ink": "third"
+		}
 	}
 }

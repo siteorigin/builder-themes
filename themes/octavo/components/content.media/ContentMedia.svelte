@@ -43,7 +43,7 @@
 </script>
 
 <section
-	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, !picture && 'media--text-only', so_o?.root, className]}
+	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, variant_layout.startsWith('poster') && 'media--spacing-none', variant_layout === 'nameplate' && String(heading ?? '').length > 24 && 'media--long', !picture && 'media--text-only', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
@@ -312,11 +312,12 @@
 		border-block-start: 0;
 	}
 	:where(.media--layout-poster, .media--layout-poster-end) .media__heading {
-		font-family: var(--so-text-h1-family);
-		font-size: var(--so-text-h1-size);
-		line-height: var(--so-text-h1-line-height);
-		font-weight: var(--so-text-h1-weight);
-		letter-spacing: var(--so-text-h1-tracking);
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.2), 13cqi);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
 	}
 	@container (min-width: 40rem) {
 		.media__inner:where(:is(.media--layout-poster, .media--layout-poster-end) .media__inner) {
@@ -373,5 +374,67 @@
 			margin-block-start: 0;
 			padding-block-start: calc(var(--so-space-sm) + 1px);
 		}
+	}
+
+	/*
+	 * Nameplate: a page about one person opens as a book's title page does. The heading runs across the whole width, as
+	 * large as the page allows a short name to be; under it the text reads in the middle of the page and the picture
+	 * stands upright at its shoulder.
+	 */
+	:where(.media--layout-nameplate) .media__content {
+		display: contents;
+	}
+	:where(.media--layout-nameplate) .media__title {
+		order: -2;
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.media--layout-nameplate) .media__frame {
+		order: -1;
+	}
+	:where(.media--layout-nameplate .media__frame) :global(.media__image) {
+		aspect-ratio: 4 / 5;
+	}
+	:where(.media--layout-nameplate) .media__heading {
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 2.9), 16cqi);
+		line-height: 0.94;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+	}
+	.media__text:where(.media--layout-nameplate .media__text) {
+		margin-block-start: 0;
+	}
+	:where(.media--layout-nameplate .media__text) :global(.media__body) {
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	@container (min-width: 40rem) {
+		:where(.media--layout-nameplate) .media__title {
+			grid-column: 1 / -1;
+			grid-row: 1;
+		}
+		.media__text:where(.media--layout-nameplate .media__text) {
+			grid-column: 1 / calc(var(--media-columns) - var(--media-span) + 1);
+			grid-row: 2;
+			align-self: start;
+		}
+		:where(.media--layout-nameplate) .media__frame {
+			grid-column: calc(var(--media-columns) - var(--media-span) + 1) / -1;
+			grid-row: 2;
+		}
+	}
+	@container (min-width: 56rem) {
+		.media__text:where(.media--layout-nameplate .media__text) {
+			/* A wide margin before the text, the measure the rest of the author's pages keep. */
+			grid-column: calc(round(var(--media-columns) / 4, 1) + 1) / calc(var(--media-columns) - var(--media-span) + 1);
+		}
+	}
+
+	/* A heading of more words than a name keeps the page's ordinary display size. */
+	.media__heading:where(.media--layout-nameplate.media--long .media__heading) {
+		font-size: min(calc(var(--so-text-display-size) * 1.4), 11cqi);
+		line-height: var(--so-text-display-line-height);
 	}
 </style>

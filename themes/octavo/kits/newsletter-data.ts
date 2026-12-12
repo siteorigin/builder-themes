@@ -18,7 +18,7 @@ export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
       archivePreset: { layout: 'text', show: { categories: true } },
       rss: true,
       taxonomies: {
-        categories: { label: 'Topics', terms: { 'everyday-tools': { label: 'Everyday tools' }, 'small-money': { label: 'Small money' } } }
+        categories: { label: 'Topics', terms: { 'everyday-tools': { label: 'Everyday tools' }, 'small-money': { label: 'Household money' } } }
       },
       fields: { issue: { type: 'string', label: 'Issue' } }
     },
@@ -67,7 +67,7 @@ export const NEWSLETTER_COLLECTIONS: KitCollection[] = [
         publishedAt: '2026-11-20',
         draft: false,
         authors: [{ credit: 'Iris Vane' }],
-        excerpt: 'Five small things that have earned their drawer space, and one I would not.',
+        excerpt: 'Five things that have earned their drawer space, and one I would not.',
         values: { issue: 'No. 29' },
         body: md(
           'This is not a recommendation list. It is what is still in use after a year of moving house twice.',

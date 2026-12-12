@@ -2,7 +2,7 @@
 	"componentId": "content.text",
 	"contractVersion": 1,
 	"name": "Text section",
-	"description": "A heading and rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For longer copy, policies and stories. The Typeset passage layout sets a short extract or a statement large, as a page of a book is shown, with its heading as a small line above.",
+	"description": "A heading and rich text at a comfortable reading width: paragraphs, subheadings, lists, quotes and links. For longer copy, policies and stories. The Typeset passage layout sets a short extract or a statement large, as a page of a book is shown, with its heading as a small line above. As a letter, the text is set on a sheet of paper laid on a field of cover ink.",
 	"category": "content",
 	"tags": [
 		"text",
@@ -281,6 +281,25 @@
 				},
 				"passage": {
 					"label": "Typeset passage"
+				},
+				"letter": {
+					"label": "A letter on cover ink"
+				}
+			}
+		},
+		"ink": {
+			"label": "Letter’s ink",
+			"prop": "variant_ink",
+			"default": "first",
+			"options": {
+				"first": {
+					"label": "Cover ink 1"
+				},
+				"second": {
+					"label": "Cover ink 2"
+				},
+				"third": {
+					"label": "Cover ink 3"
 				}
 			}
 		}

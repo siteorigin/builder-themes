@@ -42,6 +42,8 @@
 		privacyNotice = [],
 		redirect = null,
 		variant_tone = 'default',
+		variant_layout = 'rail',
+		variant_ink = 'first',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -447,7 +449,7 @@
 	{/if}
 {/snippet}
 
-<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, variant_layout === 'split' && `so-form--ink-${variant_ink} so-form--spacing-none`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', (has(eyebrow) || has(heading) || has(lead)) && 'so-form__inner--rail', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
 		<div class={['so-form__intro', so_o?.intro]}>
@@ -920,5 +922,99 @@
 			align-self: stretch;
 			justify-content: flex-end;
 		}
+	}
+
+	/*
+	 * Cover ink: the heading and its line on a field that runs off the page's start edge and the section's whole height,
+	 * the form on the section's own ground beside it. The field takes two twelfths more than the rail's share.
+	 */
+	.so-form:where(.so-form--ink-first) {
+		--form-field: var(--so-color-cover, var(--so-color-brand));
+		--form-on-field: var(--so-color-on-cover, var(--so-color-on-brand));
+	}
+	.so-form:where(.so-form--ink-second) {
+		--form-field: var(--so-color-cover-2, var(--so-color-inverse));
+		--form-on-field: var(--so-color-on-cover-2, var(--so-color-on-inverse));
+	}
+	.so-form:where(.so-form--ink-third) {
+		--form-field: var(--so-color-cover-3, var(--so-color-accent));
+		--form-on-field: var(--so-color-on-cover-3, var(--so-color-inverse));
+	}
+	.so-form:where(.so-form--layout-split) {
+		padding-block: 0;
+	}
+	.so-form__inner:where(.so-form--layout-split .so-form__inner) {
+		gap: 0;
+	}
+	:where(.so-form--layout-split) .so-form__intro {
+		max-width: none;
+		margin-inline: calc(-1 * var(--so-container-gutter));
+		padding: var(--so-space-xl) var(--so-container-gutter);
+		border-block-start: 0;
+		background-color: var(--form-field);
+		color: var(--form-on-field);
+		--so-surface-ink: var(--form-on-field);
+		--so-surface-ink-text: var(--form-field);
+		--so-surface-ink-hover: color-mix(in srgb, var(--form-on-field) 86%, var(--form-field));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+	}
+	:where(.so-form--layout-split) :is(.so-form__eyebrow, .so-form__lead) {
+		color: inherit;
+	}
+	:where(.so-form--layout-split) .so-form__heading {
+		font-family: var(--so-text-display-family);
+		font-size: min(calc(var(--so-text-display-size) * 1.1), 12cqi);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-transform: var(--so-text-display-transform);
+		text-wrap: balance;
+	}
+	:where(.so-form--layout-split) .so-form__lead {
+		max-width: 26em;
+	}
+	:where(.so-form--layout-split) .so-form__main {
+		padding-block: var(--so-space-xl) var(--so-space-section);
+	}
+	@container (min-width: 56rem) {
+		.so-form__inner:where(.so-form--layout-split .so-form__inner--rail) {
+			--form-columns: max(2, var(--so-grid-columns));
+			--form-rail: round(max(1, min(var(--form-columns) - 1, var(--form-columns) * (var(--form-split) + 2) / 12)), 1);
+			--form-bleed: calc(var(--so-container-gutter) + max(0px, (100cqi - var(--so-container-content)) / 2));
+			align-items: stretch;
+			min-block-size: min(46rem, 100svh - 5rem);
+		}
+		:where(.so-form--layout-split) .so-form__intro {
+			justify-content: flex-end;
+			margin-inline: calc(-1 * var(--form-bleed)) 0;
+			padding-block: var(--so-space-2xl);
+			padding-inline: var(--form-bleed) var(--so-space-xl);
+		}
+		:where(.so-form--layout-split .so-form__inner--rail) .so-form__main {
+			justify-content: center;
+			padding-block: var(--so-space-2xl);
+			padding-inline-start: var(--so-space-xl);
+		}
+	}
+
+	/*
+	 * Not connected yet: a note on a tinted strip over the fields, its mark a small open square, so the state reads as a
+	 * designed part of the form and not as an error. What to do meanwhile is the form's own copy to say.
+	 */
+	.so-form__status:where(.so-form__status--setup:not(:empty)) {
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: baseline;
+		column-gap: var(--so-space-xs);
+		padding: var(--so-space-xs) var(--so-space-sm);
+		border-inline-start: 0;
+		background-color: color-mix(in srgb, currentColor 9%, transparent);
+	}
+	.so-form__status:where(.so-form__status--setup:not(:empty))::before {
+		content: '';
+		inline-size: 0.5em;
+		block-size: 0.5em;
+		border: 0.125em solid currentColor;
 	}
 </style>

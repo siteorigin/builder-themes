@@ -2,7 +2,7 @@
 	"componentId": "contact.details",
 	"contractVersion": 1,
 	"name": "Contact details",
-	"description": "A ruled list of the ways to get in touch: an icon, a label and a value for each (the value a link where it has one), under an optional heading, a line of copy and an action.",
+	"description": "A ruled list of the ways to get in touch: an icon, a label and a value for each (the value a link where it has one), under an optional heading, a line of copy and an action. Large addresses sets each one as a headline, for a page that is mostly an invitation to write; Departments gives each way in a block of its own beside a large heading.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -424,6 +424,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "list",
+			"options": {
+				"list": {
+					"label": "Ruled list"
+				},
+				"statement": {
+					"label": "Large addresses"
+				},
+				"desks": {
+					"label": "Departments"
 				}
 			}
 		}

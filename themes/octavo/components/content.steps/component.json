@@ -406,6 +406,19 @@
 					"label": "Heading beside steps"
 				}
 			}
+		},
+		"marker": {
+			"label": "Step marker",
+			"prop": "variant_marker",
+			"default": "auto",
+			"options": {
+				"auto": {
+					"label": "A step’s icon, or its number"
+				},
+				"number": {
+					"label": "Always the number"
+				}
+			}
 		}
 	}
 }

@@ -2,7 +2,7 @@
 	"componentId": "blog.posts",
 	"contractVersion": 1,
 	"name": "Posts",
-	"description": "The newest entries of a collection (the blog unless you choose another), filled in automatically, in the layout you choose: Lead story (one dominant story, two supporting and a ruled “latest” rail), Story rows, Ledger (an archive with the date first), Grid of 3:2 covers or Headlines only. Each entry shows its title (its link) and, as you choose, its category, deck, author, date and picture; every layout is complete with no picture. Choose a category or tag, and how many to show. Use for the home page's latest stories, a topic or blog index, an edition archive or “Related reading”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related reading”.",
+	"description": "The newest entries of a collection (the blog unless you choose another), filled in automatically, in the layout you choose: Lead story (one dominant story, two supporting and a ruled “latest” rail), Story rows, Ledger (an archive with the date first), Grid of 3:2 covers or Headlines only. Each entry shows its title (its link) and, as you choose, its category, deck, author, date and picture; every layout is complete with no picture. Choose a category or tag, and how many to show. Use for the home page's latest stories, a topic or blog index, an edition archive or “Related reading”. Drafts are left out; on a post’s own page that post is left out, so it works as “Related reading”. For a podcast or a numbered series, Numbers takes the number a title starts with (\"6. The notebook\") and sets it large beside the story, with a drawn waveform over the large story.",
 	"category": "content",
 	"tags": [
 		"blog",
@@ -683,6 +683,32 @@
 				},
 				"across": {
 					"label": "Across the page (Feature)"
+				}
+			}
+		},
+		"numbers": {
+			"label": "Numbers",
+			"prop": "variant_numbers",
+			"default": "none",
+			"options": {
+				"none": {
+					"label": "None"
+				},
+				"title": {
+					"label": "From the titles, with a waveform"
+				}
+			}
+		},
+		"rail": {
+			"label": "Other stories",
+			"prop": "variant_rail",
+			"default": "beside",
+			"options": {
+				"beside": {
+					"label": "Beside the large story"
+				},
+				"under": {
+					"label": "In a row under it (Feature)"
 				}
 			}
 		}
