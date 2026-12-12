@@ -14,12 +14,23 @@ lists it.
 /release                     the whole release
 /release --check             preflight and the full checks only: no dispatch
 /release --resume <run-id>   pick up a release run already dispatched, at whatever stage it is
-/release --publish <run-id>  publish a release run already verified (step 6) and check the catalogue (step 7)
+/release --publish <run-id>  publish a release run already verified (step 6), check the catalogue (step 7) and the Builder (step 8)
 ```
 
 Read first: `AGENTS.md` ("Publishing a theme"), and `.github/workflows/sopack.yml` as it stands on `origin/develop`.
 
 ## What a release is, today
+
+One release, however many themes it carries, is three stages, each a GitHub Actions job or set of jobs:
+
+1. **Build**: every theme that needs releasing is built, each in a job of its own, all at once.
+2. **Package**: one signing job gathers every theme's build, signs them together and uploads them as one artifact,
+   `sopack-release`.
+3. **Publish**: the Catalogue workflow puts that artifact's releases, all of them, on the catalogue site in one index.
+
+A theme needs releasing when its version (`version` in `themes/<id>/pack.ts`) is not in the live catalogue yet: a new
+theme, or a published one whose version was raised. Every other published theme is left as the catalogue has it, so a
+release of one changed theme builds one theme, and a wave of new themes builds them side by side.
 
 The Sopack workflow's production run (`gh workflow run sopack.yml --ref develop -f production=true`) releases every
 theme in `PUBLISHED_THEMES` at the version its `pack.ts` gives, less those the live catalogue already lists at that
@@ -28,8 +39,8 @@ version; it takes no per-theme input. Its jobs:
 1. `themes` lists the published themes whose version is new to the catalogue (`scripts/published-themes.ts
    --unreleased`).
 2. `release-build` builds each of them in a job of its own, twice from empty caches, with its kits' covers, unsigned.
-3. `release-key` runs in the `theme-release` environment, which needs no approval: once `release-build` passes, it
-   signs with `SOPACK_RELEASE_KEY` under the environment's `SOPACK_RELEASE_KEY_ID` and uploads `sopack-release`: each
+3. `release-key` runs in the `theme-release` environment, which needs no approval: once every `release-build` job
+   has passed, it downloads all their builds into `.tmp/sopack/`, signs exactly the themes `themes` listed with `SOPACK_RELEASE_KEY` under the environment's `SOPACK_RELEASE_KEY_ID` and uploads `sopack-release`: each
    theme's `.sopack`, its `.sha256`, `release.json`, and the covers and full-length captures beside it with the
    Builder's `covers.json` and `captures.json`.
 
@@ -90,13 +101,16 @@ each. A `note` doesn't stop it: pass it on to the user.
 
 A release is a stabilization point, so the whole suite runs, not a selection: what CI's `Check` runs, and what the
 Sopack workflow's test-key job runs, which catches a static-HTML baseline out of date or a release that does not build
-the same bytes twice before anything is signed.
+the same bytes twice before anything is signed. The test-key build covers only the themes the release will build
+(`--only`, from `scripts/published-themes.ts --unreleased`), as the run does; with nothing to build, there is no
+release to make: say so and stop.
 
 ```bash
 npm run typecheck
 npm test
 npm run build:fast
-npm run sopack -- --reproducible          # signed with the test key; needs Playwright's Chromium
+ids=$(npx tsx --tsconfig tsconfig.json scripts/published-themes.ts --unreleased | tail -n 1)   # e.g. ["octavo","cruet"]
+npm run sopack -- --only "$(jq -r 'join(",")' <<<"$ids")" --reproducible   # test key; needs Playwright's Chromium
 ```
 
 Through spotexec when `spotexec supported -q` prints `true` (the `spotexec` skill: `sx` each, in the background, with a
@@ -141,7 +155,8 @@ It polls until someone has to act, and its last line and exit code say which:
   has approved after an hour, end the turn saying where the run stands and that `/release --resume <run-id>` picks it
   up.
   The build artifact is kept 30 days; past that, the run must be dispatched again.
-- **3, still running.** Run the wait again. `release-build` takes up to half an hour.
+- **3, still running.** Run the wait again. Each theme's `release-build` job takes about 5 to 15 minutes, and they run side by side, so
+  the slowest theme sets the pace; signing takes a minute or two after the last one.
 - **1, failed.** Read why: `gh run view <run-id> -R siteorigin/builder-themes --log-failed | tail -120`. Report the job,
   the step and the lines that say why. "trusts no key" means the pinned Builder does not trust the environment's key ID
   (preflight should have caught it: say what changed). "Only develop is signed" means the run was not on develop. A
@@ -196,9 +211,28 @@ and checks that it lists every release of the run at its digest, with an archive
 signed. A `FAIL` right after publishing can be the edge cache: it asks past it, so run it once more after a minute,
 then report it.
 
-## 8. Report
+## 8. Check it in SiteOrigin Builder
+
+The last check is the app itself: the pinned Builder, started as a person starts it (so it reads the live catalogue,
+which an automated launch never does), in a profile, Documents folder and home of its own, asked through its own API
+for the theme catalogue, then made to install every theme the catalogue offers and to load each.
+
+```bash
+(cd builder && npm ci && npm run build)        # once per Builder pin; builder/ is otherwise never installed
+ids=$(npx tsx --tsconfig tsconfig.json scripts/published-themes.ts | tail -n 1)
+rm -rf .tmp/release/builder-live
+node .claude/skills/release/scripts/builder-live.mjs "$PWD/builder" "$PWD/.tmp/release/builder-live" "$(jq -r 'join(",")' <<<"$ids")"
+```
+
+It passes only when the catalogue is fresh (read and verified), offers every published theme, and every theme installs
+from it and is loaded at the version the catalogue lists. Its window shows while it runs. `report.json` and a
+screenshot are left in `.tmp/release/builder-live/`. A failure here, after publishing, is reported with the theme and
+the Builder's message, never worked around.
+
+## 9. Report
 
 - the release run's and the Catalogue run's URLs, and the commit;
 - per theme: ID, version, archive name, size, SHA-256, manifest digest and key ID, from `verify.mjs`;
 - the live index's sequence and expiry, and each release's archive URL, from `live.ts`;
-- where the signed files are (`.tmp/release/<run-id>/`, and the run's `sopack-release` artifact).
+- where the signed files are (`.tmp/release/<run-id>/`, and the run's `sopack-release` artifact);
+- the Builder check: the catalogue's state, each theme installed and loaded with its version and component count.
