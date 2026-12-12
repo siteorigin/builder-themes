@@ -301,7 +301,8 @@ top-level `handles` entry draws a divider between them on the canvas:
   hero's copy beside its picture, a hero's heading beside its copy) take different IDs. A placement stores it under
   `var:<id>`, like any style of the part, by size (`{ "container": { "base": { "var:copyShare": 8 } } }`), so its
   `css`, the custom property it reaches the stylesheet through (`--<block>-<name>`, never `--so-*` or `--_*`), can be
-  renamed without touching a site. It is a whole number of twelfths for a split, its `min` and `max` the range that
+  renamed without touching a site. For a split it is a whole number of the parts its handle's `of` counts: twelfths, or
+  tenths where the layout's own proportion is tenths (two fifths is 4 of 10). Its `min` and `max` are the range that
   still lays out well (a heading still fits its column), its presets the proportions worth naming, each labelled by
   what it looks like, never in an order a mirrored layout reverses ("Wide picture", "Equal"); it reaches the component
   in the part's class, so it is never a prop.
@@ -316,7 +317,8 @@ top-level `handles` entry draws a divider between them on the canvas:
   the grid's track count, the divider on the gutter at track line `k`. `space`: the two share the part's width after
   the gap between them, `between[0]` taking `value / of` of it exactly, so neither side's padding or content may push
   it off its share (`min-width: 0` on both, and a fixed basis for a side with padding beside one without).
-  Foundation's splits are all `of: 12`.
+  Foundation's splits are `of: 12`, or `of: 10` where the proportion they replaced is tenths: content.steps, whose
+  heading takes two fifths, which no whole number of twelfths is. A `tracks` split is always of 12, as the grid is.
 - **The share is `between[0]`'s**, counted from its outer edge, so the divider reads the same in a mirrored layout and
   right to left. A layout that puts the other part first moves `between[0]`'s columns in CSS, never the declaration.
 - **`between` are two parts the variable's part lays out.** The variable belongs on their nearest enclosing part in
@@ -357,8 +359,8 @@ card's text), its share is no longer exact that way: give the other side a fixed
 Where a grid must keep a column for a missing first part, a first track of
 `calc((100% - <gap>) * var(--text-split) / 12)` beside `minmax(0, 1fr)`. Either way the gap across the split is the
 layout's own: the part offers `rowGap` (the space between the two stacked), never `gap` or `columnGap`, and each side
-drops any reading cap of its own where they sit side by side. A default that is a whole number of twelfths renders
-exactly as the fractions it replaces.
+drops any reading cap of its own where they sit side by side. A default that is a whole number of the parts `of`
+counts renders exactly as the fractions it replaces; with `of: 10`, the calculations above divide by 10.
 
 The divider shows only where the two sit side by side; stacked, the value waits for the next width that sets them
 beside each other. Review fixtures set it through `overrides` (`{ "container": { "base": { "var:copyShare": 8 } } }`),

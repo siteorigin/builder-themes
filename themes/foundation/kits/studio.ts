@@ -8,7 +8,6 @@ import type { InstanceNode, ResponsiveStyles } from '@shared/types';
 import type { ContentBuilder } from '@catalogue/content-dsl';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
 import { REVIEWS } from '../layouts';
-import { OPEN_FACTS, OPEN_FORM } from '../layouts/parts';
 
 /** An invitation with nothing round it, its button under its words: the Home alone has the lit panel. */
 const OPEN_INVITATION = {
@@ -53,8 +52,15 @@ const UNDER_THE_STRIPS = {
   cardTitle: { base: { textStyle: tok('text.h2'), customCss: 'font-size: clamp(1.5rem, 2.9vw, 3.25rem)' }, tablet: { textStyle: tok('text.h3') }, phone: { textStyle: tok('text.h2'), customCss: 'font-size: var(--so-text-h2-size)' } }
 };
 
-/** The fields as sheets of pale paper on the dark page, the lightest thing beside the lit door. */
-const WRITING_PAPER = { base: { background: tok('color.on-inverse'), color: tok('color.inverse') } };
+/** Who sits where at the round table, each beside their own things: ten o'clock, two o'clock and six. */
+const PLACES = [
+  { id: 'hannah', name: 'Hannah Wells', brings: 'Brings the plan and a pencil. Walks the house with you, draws every room and answers for the whole.', at: 'grid-column: 1; grid-row: 1; align-self: start; text-align: end; padding-block-start: 18%' },
+  { id: 'sofia', name: 'Sofia Alvarez', brings: 'Brings cloth, timber and one brass fitting. Chooses and orders every material, lamp and piece of furniture.', at: 'grid-column: 3; grid-row: 1; align-self: start; padding-block-start: 18%' },
+  { id: 'marcus', name: 'Marcus Lee', brings: 'Brings the diary and your keys. Runs the dates and the trades, and writes to you every Friday.', at: 'grid-column: 3; grid-row: 2; align-self: end' }
+];
+
+/** A phone number or an address in a line of its own, as tall as a thumb. */
+const DIRECT_LINK = { base: { customCss: 'display: inline-flex; align-items: center; min-height: 44px' } };
 
 const lit = (b: ContentBuilder, id: string) => {
   (b.nodes[id] as InstanceNode).itemOverrides = {
@@ -181,79 +187,79 @@ export const STUDIO_KIT: SiteKit = siteKit(
       ]),
       // The About layout, telling the studio's own story: who does what on a project.
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The people behind {siteName}.' }, (b) => [
-        // A statement on the lit ground, then the practice at its table.
+        // A round table from above with a place laid for each of the three, and each of them written beside their place.
+        b.el('table', 'section', { name: 'The table', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.xl') } } }, [
+          b.el('table-inner', 'div', { name: 'Content', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+            b.text('title', 'h1', 'There are three of us', { name: 'Title', styles: { base: { textStyle: tok('text.display'), customCss: 'text-align: center; text-wrap: balance' }, phone: { customCss: 'text-align: start; text-wrap: balance' } } }),
+            b.el('places', 'div', { name: 'Around the table', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, 1fr)', gap: tok('space.lg') }, tablet: { gridTemplate: 'repeat(3, minmax(0, 1fr))' }, phone: { layout: 'stack', gap: tok('space.xl') } } }, [
+              b.image('round-table', sampleImage('round-table'), { name: 'The table from above', styles: { base: { width: 'fill', aspectRatio: '1/1', objectFit: 'cover', radius: '50%', columnStart: 2, customCss: 'grid-row: 1 / span 2' }, tablet: { columnStart: 1, columnSpan: 3, customCss: 'grid-row: 1; max-width: 34rem; justify-self: center' }, phone: { customCss: 'grid-row: auto' } } }),
+              ...PLACES.map((p) => b.el(p.id, 'div', { name: p.name, styles: { base: { layout: 'stack', gap: tok('space.xs'), minWidth: '0px', customCss: p.at }, tablet: { customCss: 'grid-column: auto; grid-row: 2; align-self: start; text-align: start; padding-block-start: 0' }, phone: { customCss: 'grid-column: auto; grid-row: auto; text-align: start; padding-block-start: 0' } } }, [
+                b.text(`${p.id}-name`, 'h2', p.name, { name: 'Name', styles: { base: { textStyle: tok('text.h3') } } }),
+                b.text(`${p.id}-brings`, 'p', p.brings, { name: 'What they do', styles: { base: { textStyle: tok('text.body'), color: tok('color.muted'), customCss: 'text-wrap: pretty' } } })
+              ]))
+            ])
+          ])
+        ]),
+        // The one promise, on the lit ground.
         b.place('hero.centered', {
           eyebrow: '',
-          heading: 'Three people. One house at a time.',
+          heading: 'One house at a time',
+          headingLevel: 'h2',
           lead: 'The designer who walks your rooms on the first day is the one who hands them back on the last.',
           note: ''
         }, { variant: { tone: 'brand', layout: 'start' }, overrides: { root: { base: { paddingBlock: '96px' }, phone: { paddingBlock: '56px' } } } }),
-        b.place('hero.screenshot', {
-          eyebrow: '',
-          heading: 'We draw in the evening',
-          headingLevel: 'h2',
-          lead: 'It is when most of our rooms are used, and when a plan shows what it has forgotten.',
-          image: sampleImage('practice'),
-          caption: 'The long table at Harbor Lane, with the cloth for a house in Millbrook.'
-        }, { variant: { frame: 'plain' }, overrides: { heading: { base: { textStyle: tok('text.h2') } }, container: { base: { rowGap: tok('space.xl') } } } }),
-        b.place('content.text', {
-          eyebrow: '',
-          heading: 'Who does what',
-          body: [
-            '**Hannah Wells, lead designer.** Walks the house with you, draws the plans and answers for the whole.',
-            '**Marcus Lee, project manager.** Runs the build: the dates, the trades and the Friday note.',
-            '**Sofia Alvarez, interior designer.** Chooses and orders every material, lamp and piece of furniture.'
-          ]
-        }, { variant: { tone: 'muted' } }),
-        b.place('cta.banner', { eyebrow: '', heading: 'Meet your designer', lead: 'Tell us about the room and when you use it. We reply within two working days.', primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start', tone: 'muted' }, overrides: OPEN_INVITATION })
+        b.place('cta.banner', { eyebrow: '', heading: 'Bring a fourth chair', lead: 'Tell us about the room and when you use it. We reply within two working days.', primaryLabel: 'Start a project', primaryLink: pageLink('contact'), secondaryLabel: '' }, { variant: { layout: 'start', tone: 'muted' }, overrides: OPEN_INVITATION })
       ]),
       // The Contact layout, opening on the visit every other page's button offers.
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Start a project with {siteName}.' }, (b) => [
-        // The question the whole site asks, with both quick ways to answer it under the words and the form beside them.
-        b.place('layout.split', {}, {
-          slots: {
-            primary: [
-              b.text('question', 'h1', 'Which hour is yours?', { styles: { base: { textStyle: tok('text.h1') } } }),
-              b.text('question-lead', 'p', 'Tell us about the room and when you use it most, or just ask.', { styles: { base: { textStyle: tok('text.lead'), color: tok('color.muted') } } }),
-              // The door, with nothing round it, which is simply not there on a site without its picture.
-              b.place('media.gallery', { eyebrow: '', heading: '', lead: '', images: [{ image: sampleImage('door'), caption: '', action: 'none' }] }, {
-                overrides: { root: { base: { paddingBlock: '0px', paddingInline: '0px', background: 'transparent' } }, grid: { base: { gridTemplate: 'minmax(0, 1fr)' } }, image: { base: { aspectRatio: '4/3' }, phone: { aspectRatio: '3/2' } } }
-              }),
-              b.place('block.facts', {
-                heading: '',
-                items: [
-                  { label: 'Call the studio', value: '+1 555 0134', link: { type: 'tel', target: '+15550134' } },
-                  { label: 'Write to us', value: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } }
-                ]
-              }, { variant: { layout: 'stacked' }, overrides: OPEN_FACTS })
-            ],
-            secondary: [
-              b.place('block.signup', {
-                eyebrow: '',
-                heading: '',
-                lead: '',
-                fields: [
-                  { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-                  { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
-                  { label: 'When do you use the room most?', name: 'hour', type: 'choice', options: ['First light', 'Midday', 'Late afternoon', 'After dark'], required: false, placeholder: '' },
-                  { label: 'About the room', name: 'message', type: 'textarea', required: true, placeholder: '' }
-                ],
-                submitLabel: 'Send message',
-                endpoint: '',
-                accessKey: ''
-              }, { overrides: { ...OPEN_FORM, field: WRITING_PAPER } })
-            ]
-          },
+        // One room at its four hours is the first question: each window is an answer, and choosing one leaves it lit.
+        b.place('contact.form', {
+          eyebrow: '',
+          heading: 'Which hour is yours?',
+          headingLevel: 'h1',
+          lead: '',
+          fields: [
+            {
+              label: 'Choose the light you live in. We’ll come to your home at that hour.',
+              name: 'hour', type: 'choice', required: false, placeholder: '',
+              options: ['First light', 'Midday', 'Late afternoon', 'After dark'],
+              choiceImage: sampleImage('four-lights'),
+              hint: 'Our first visit lasts two hours and costs a fixed $350.'
+            },
+            { label: 'What should we notice in your room?', name: 'message', type: 'textarea', required: true, placeholder: 'The table catches the sun, but our chairs are in shadow…' },
+            { label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '' },
+            { label: 'Your email', name: 'email', type: 'email', required: true, placeholder: '' }
+          ],
+          submitLabel: 'Request a visit'
+        }, {
           overrides: {
-            container: { base: { 'var:primaryShare': 6, columnGap: tok('space.2xl') } },
-            primary: { base: { gap: tok('space.lg') } }
+            root: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.xl') }, phone: { paddingBlockStart: tok('space.lg') } },
+            container: { base: { gridTemplate: 'minmax(0, 1fr)', rowGap: tok('space.md'), maxWidth: tok('container.reading') } },
+            heading: { base: { textStyle: tok('text.display'), color: tok('color.brand'), customCss: 'text-align: center; text-wrap: balance' } },
+            // Let the room extend beyond the writing measure, right to the edges on a phone.
+            pictureGroup: {
+              base: { marginInline: 'max(calc((100% - 100vw) / 2 + var(--so-container-gutter)), calc(0px - var(--so-space-3xl) * 2))' },
+              tablet: { marginInline: '0px' },
+              phone: { marginInline: 'calc(0px - var(--so-container-gutter))' }
+            },
+            field: {
+              base: {
+                background: tok('color.surface'), border: '0px solid transparent', radius: '0px',
+                borderBlockEnd: '1px solid color-mix(in srgb, var(--so-color-text) 60%, transparent)',
+                minHeight: 'calc(1lh + var(--so-space-lg))'
+              }
+            }
           }
         }),
-        b.place('content.text', {
-          eyebrow: '',
-          heading: 'Then we come to you',
-          body: ['The first visit is two hours in your home, for a fixed $350. We come at the hour you named, measure and photograph every room, and put a drawing date in your diary before we leave. The notes are yours, whoever you hire.']
-        }, { variant: { tone: 'muted' } })
+        b.el('visit', 'section', { name: 'Talk to the studio', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockEnd: tok('space.3xl') } } }, [
+          b.el('visit-details', 'div', { name: 'Content', styles: { base: { layout: 'stack', gap: tok('space.sm'), maxWidth: tok('container.reading'), marginInline: 'auto' } } }, [
+            b.text('talk', 'p', 'Prefer to talk it through with Hannah, Sofia or Marcus?', { name: 'Words', styles: { base: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } } }),
+            b.el('direct', 'div', { name: 'Phone and email', styles: { base: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.lg') } } }, [
+              b.link('call', { type: 'tel', target: '+15550134' }, '+1 555 0134', 'link', { name: 'Phone', styles: DIRECT_LINK }),
+              b.link('write', { type: 'email', target: 'hello@example.com' }, 'hello@example.com', 'link', { name: 'Email', styles: DIRECT_LINK })
+            ])
+          ])
+        ])
       ])
     ]
   },

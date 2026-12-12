@@ -152,34 +152,14 @@ export const BUSINESS_KIT: SiteKit = siteKit(
         closing(b, 'Bring a sketch. A napkin will do.', 'Tell us a little about the room. We reply within two working days to arrange the free call.', 'Tell us about it')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Meet the team behind {siteName}.' }, (b) => [
-        // The Home's spread the other way round: the room the work is done in, then who does it.
-        b.place('hero.split', {
-          eyebrow: 'About the studio',
-          heading: 'It began at one kitchen table',
-          lead: 'Today we are three, in a bright workroom on Harbor Lane, still drawing every plan ourselves.',
-          image: sampleImage('workroom')
-        }, { variant: { layout: 'media-start' }, overrides: { figure: { base: { aspectRatio: '5/4' } } } }),
-        // The house rules, on the deep ground of the green door.
-        b.place('content.steps', {
-          eyebrow: '',
-          heading: 'What the table taught us',
-          lead: 'It was four feet wide, and everyone had to fit round it. We still work that way.',
-          steps: [
-            { icon: 'ruler', title: 'Cut it out of card', description: 'A plan fools people. A model does not, so every room is cut out before anything is ordered.' },
-            { icon: 'users', title: 'Seat the builder early', description: 'The person who will make it sees the model while the hard parts are still easy to move.' },
-            { icon: 'heart', title: 'Keep one old thing', description: 'A chair, a lamp, a door. Something you already love goes in first, and the room is drawn round it.' }
-          ],
-          actionLabel: ''
-        }, { variant: { tone: 'inverse', layout: 'split' } }),
-        // The people at the table, at work, then who each of them is.
+        // The three of them at work, as wide as the window, under the day it was: the page opens on people, not on a room.
         b.place('hero.screenshot', {
           eyebrow: '',
           heading: 'A wet Tuesday at the table',
-          headingLevel: 'h2',
           lead: '',
           image: sampleImage('team'),
           caption: 'Hannah looks in at the kitchen window. Marcus has the next strip of wall. Sofia has just cut something too short.'
-        }, { variant: { frame: 'plain' }, overrides: { root: { base: { paddingBlockEnd: tok('space.xl') } }, heading: { base: { textStyle: tok('text.h2') } }, container: { base: { rowGap: tok('space.lg') } }, media: { base: { aspectRatio: '2/1' }, phone: { aspectRatio: '3/2' } } } }),
+        }, { variant: { frame: 'plain' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.xl') } }, heading: { base: { maxWidth: 'none' } }, container: { base: { rowGap: tok('space.lg') } }, media: { base: { aspectRatio: '2/1' }, phone: { aspectRatio: '3/2' } } } }),
         b.place(
           'team.grid',
           {
@@ -194,6 +174,24 @@ export const BUSINESS_KIT: SiteKit = siteKit(
           },
           { overrides: { root: { base: { paddingBlockStart: '0px' } } } }
         ),
+        // What a model is for, shown: one kitchen, one table, and the quarter turn that lets people past it.
+        b.place('media.gallery', {
+          eyebrow: '',
+          heading: 'Which way would you put the table?',
+          lead: 'On a plan both looked fine. In card, only one of them let anybody in.',
+          images: [
+            { image: sampleImage('table-long'), caption: 'Along the wall. Six seats, and nobody gets past to the kitchen.', action: 'image' },
+            { image: sampleImage('table-turned'), caption: 'A quarter turn. The same six seats, and a clear way through from the door.', action: 'image' }
+          ]
+        }, { variant: { tone: 'inverse' }, overrides: { heading: { base: { maxWidth: '14em' } }, grid: { base: { 'var:featuredShare': 6 } }, frame: { base: { background: 'transparent', border: '0px solid transparent', shadow: 'none', paddingBlock: '0px', paddingInline: '0px' } }, image: { base: { aspectRatio: '4/3' } }, caption: { base: { textStyle: tok('text.lead') } } } }),
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'It began at one kitchen table',
+          body: [
+            'It was four feet wide, and everyone had to fit round it. Today we are three, in a workroom on Harbor Lane, and we still work that way.',
+            'The builder sits down early, while the hard parts are still easy to move. And one old thing stays, a chair, a lamp or a door. It goes in first, and the room is drawn round it.'
+          ]
+        }, { overrides: { body: { base: { textStyle: tok('text.lead') } } } }),
         closing(b, 'There is a chair free', 'The first call takes fifteen minutes and costs nothing. A two-hour visit is a fixed $350.', 'Arrange a call')
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [

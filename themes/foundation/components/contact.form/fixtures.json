@@ -4,6 +4,30 @@
       "endpoint": "https://formspree.io/f/example"
     }
   },
+  "picture-choices": {
+    "props": {
+      "eyebrow": "",
+      "heading": "",
+      "lead": "",
+      "fields": [
+        {
+          "label": "When would you like us to see the room?",
+          "name": "hour",
+          "type": "choice",
+          "choiceImage": { "assetId": "@media:hours", "alt": "A dining room from first light to after dark" },
+          "options": [
+            { "id": "dawn", "label": "First light through the upstairs window", "value": "First light" },
+            { "id": "noon", "label": "Midday in the kitchen", "value": "Midday" },
+            { "id": "four", "label": "Late afternoon after everyone gets home", "value": "Late afternoon" },
+            { "id": "dark", "label": "After dark with just the table lamp on", "value": "After dark" }
+          ],
+          "hint": "We’ll come to your home at the hour you choose."
+        },
+        { "label": "Your name", "name": "name", "type": "text", "required": true },
+        { "label": "The email address where we can reach you about the visit", "name": "email", "type": "email", "required": true }
+      ]
+    }
+  },
   "clinic-choices": {
     "props": {
       "eyebrow": "Northfield Physiotherapy",

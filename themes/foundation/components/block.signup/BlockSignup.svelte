@@ -510,8 +510,9 @@
 							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
 							<div class="so-form__options">
 								{#each choicesOf(field) as choice, j (choice.key)}
-									<!-- The radio button covers its whole row, so the row is the target; the circle is drawn beside the words. -->
-									<label class="so-form__option">
+									<!-- The radio button covers its whole row, so the row is the target; the circle is drawn beside the words, on their
+									     first line whatever their size. -->
+									<label class={['so-form__option', so_o?.label]}>
 										<!-- A required checkbox would have to be ticked itself, so only a radio button says the group is required. -->
 										<input
 											class="so-form__toggle"
@@ -532,7 +533,7 @@
 												><svg class="so-form__tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 8.25 6.75 11.25 12.25 5" /></svg></span
 											>
 										{/if}
-										<span class={['so-form__option-text', so_o?.label]}>{choice.label}</span>
+										<span class="so-form__option-text">{choice.label}</span>
 									</label>
 								{/each}
 							</div>
@@ -543,7 +544,7 @@
 						<input type="hidden" name={names[i]} value={String(field.value ?? '').trim() || page.url.pathname} />
 					{:else if field.type === 'checkbox'}
 						<div class={['so-form__field', so_o?.fieldRow]}>
-							<label class="so-form__option so-form__check">
+							<label class={['so-form__option', 'so-form__check', so_o?.label]}>
 								<input
 									class="so-form__toggle"
 									id={uid + '-' + i}
@@ -561,7 +562,7 @@
 								<span class="so-form__box" aria-hidden="true"
 									><svg class="so-form__tick" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.75 8.25 6.75 11.25 12.25 5" /></svg></span
 								>
-								<span class={['so-form__option-text', so_o?.label]}>{field.label}{@render required(field)}</span>
+								<span class="so-form__option-text">{field.label}{@render required(field)}</span>
 							</label>
 							{@render fieldError(i)}
 						</div>
@@ -756,6 +757,8 @@
 		margin-inline-start: 0.2em;
 		font-weight: var(--so-text-body-weight);
 		color: var(--so-form-muted);
+		/* A mark, not a word: in a label set large it keeps to the size of a note. */
+		font-size: min(1em, var(--so-text-h3-size));
 	}
 
 	/* Moved to as the first answer to put right, a field or a choice stops far enough under the site header to keep its

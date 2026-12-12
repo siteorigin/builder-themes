@@ -102,6 +102,10 @@ describe("Foundation's content", () => {
       ['landing-chair', 'Chair on a landing', 'A worn green armchair and a black reading lamp under a sloping ceiling, with rain on the window', 'CC0-1.0'],
       ['drawn-wall', 'Drawing of a kitchen wall', 'Pencil drawing of a kitchen wall: a drawer pulled out over a sleeping dog, a blue square of paint by the window and a stool', 'CC0-1.0'],
       ['on-the-table', 'On the table', 'Blue wool, a sketch of a chair, paint tests and a tape measure left lying on a scratched table', 'CC0-1.0'],
+      ['round-table', 'Round table', 'A round walnut table from above, laid with a floor plan, green cloth and brass, and a black diary with house keys', 'CC0-1.0'],
+      ['four-lights', 'Window seat, four hours', 'One green window seat in four strips: at dawn, at midday, in late sun and after dark under a lamp', 'CC0-1.0'],
+      ['table-long', 'Table along the wall', 'A card model of a kitchen from above, its table lengthways and in the way of the door', 'CC0-1.0'],
+      ['table-turned', 'Table turned', 'The same card model from above, its table turned and the way in clear', 'CC0-1.0'],
       ['person-1', 'Portrait 1', 'Portrait of Hannah Wells', 'CC0-1.0'],
       ['person-2', 'Portrait 2', 'Portrait of Marcus Lee', 'CC0-1.0'],
       ['person-3', 'Portrait 3', 'Portrait of Sofia Alvarez', 'CC0-1.0']
@@ -200,7 +204,7 @@ describe('the Business kit', () => {
     const sections = (pageId: string) => instances(s, pageId).filter((n) => s.pages[pageId].rootIds.includes(n.id));
     const ids = (pageId: string) => sections(pageId).map((n) => n.definitionId.replace(/^foundation\./, ''));
     expect(ids(home.id)).toEqual(['hero.split', 'hero.split', 'media.gallery', 'pricing.menu', 'cta.banner']);
-    expect(ids(about.id)).toEqual(['hero.split', 'content.steps', 'hero.screenshot', 'team.grid', 'cta.banner']);
+    expect(ids(about.id)).toEqual(['hero.screenshot', 'team.grid', 'media.gallery', 'content.text', 'cta.banner']);
     expect(ids(contact.id)).toEqual(['hero.screenshot', 'contact.details', 'hero.screenshot', 'features.grid', 'faq.list']);
 
     const [hero, model, gallery, prices, cta] = sections(home.id);
@@ -232,15 +236,8 @@ describe('the Business kit', () => {
     expect(cta.variants).toEqual({ layout: 'start', tone: 'muted' });
     expect(cta.props).toMatchObject({ heading: 'Bring a sketch. A napkin will do.', primaryLabel: 'Tell us about it', primaryLink: { type: 'page', target: contact.id }, secondaryLabel: '' });
 
-    const [opening, rules, table, team, invitation] = sections(about.id);
-    expect(opening.variants).toEqual({ layout: 'media-start' });
-    expect((opening.props.image as ImageValue).assetId).toBe(picture('workroom'));
-    expect(rules.variants).toEqual({ tone: 'inverse', layout: 'split' });
-    expect((rules.props.steps as Array<{ icon: string; title: string }>).map((i) => [i.icon, i.title])).toEqual([
-      ['ruler', 'Cut it out of card'],
-      ['users', 'Seat the builder early'],
-      ['heart', 'Keep one old thing']
-    ]);
+    const [table, team, turned, story, invitation] = sections(about.id);
+    expect(table.props).toMatchObject({ heading: 'A wet Tuesday at the table' });
     // The three of them are pictured together at work, so the list under it is names and roles alone.
     expect((table.props.image as ImageValue).assetId).toBe(picture('team'));
     expect((team.props.people as Array<{ name: string; role: string; portrait: ImageValue | null }>).map((p) => [p.name, p.role, p.portrait?.assetId ?? null])).toEqual([
@@ -248,6 +245,9 @@ describe('the Business kit', () => {
       ['Marcus Lee', 'Project manager', null],
       ['Sofia Alvarez', 'Interior designer', null]
     ]);
+    // One room in card twice, its table turned between them.
+    expect((turned.props.images as Array<{ image: ImageValue }>).map((i) => i.image.assetId)).toEqual([picture('table-long'), picture('table-turned')]);
+    expect(story.props).toMatchObject({ heading: 'It began at one kitchen table' });
     expect(invitation.props).toMatchObject({ primaryLabel: 'Arrange a call', primaryLink: { type: 'page', target: contact.id }, secondaryLabel: '' });
     // Contact is the shop itself: its name for the door across the front, and how to reach it on the same paint.
     const [visit, plate] = sections(contact.id);

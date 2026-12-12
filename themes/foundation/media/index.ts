@@ -43,6 +43,10 @@ export const FOUNDATION_MEDIA: PackMediaSource[] = [
   photo('landing-chair', 'landing-chair.jpg', 'Chair on a landing', 'A worn green armchair and a black reading lamp under a sloping ceiling, with rain on the window'),
   photo('drawn-wall', 'drawn-wall.jpg', 'Drawing of a kitchen wall', 'Pencil drawing of a kitchen wall: a drawer pulled out over a sleeping dog, a blue square of paint by the window and a stool'),
   photo('on-the-table', 'on-the-table.jpg', 'On the table', 'Blue wool, a sketch of a chair, paint tests and a tape measure left lying on a scratched table'),
+  photo('round-table', 'round-table.jpg', 'Round table', 'A round walnut table from above, laid with a floor plan, green cloth and brass, and a black diary with house keys'),
+  photo('four-lights', 'four-lights.jpg', 'Window seat, four hours', 'One green window seat in four strips: at dawn, at midday, in late sun and after dark under a lamp'),
+  photo('table-long', 'table-long.jpg', 'Table along the wall', 'A card model of a kitchen from above, its table lengthways and in the way of the door'),
+  photo('table-turned', 'table-turned.jpg', 'Table turned', 'The same card model from above, its table turned and the way in clear'),
   photo('person-1', 'person-1.jpg', 'Portrait 1', 'Portrait of Hannah Wells'),
   photo('person-2', 'person-2.jpg', 'Portrait 2', 'Portrait of Marcus Lee'),
   photo('person-3', 'person-3.jpg', 'Portrait 3', 'Portrait of Sofia Alvarez')

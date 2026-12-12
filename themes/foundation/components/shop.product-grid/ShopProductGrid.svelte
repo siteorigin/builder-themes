@@ -159,7 +159,11 @@
 	}
 	.product-grid__body {
 		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
+	}
+	.product-grid__filters {
+		max-width: 100%;
 	}
 	@media (min-width: 1024px) {
 		.product-grid__body:where(.product-grid__body--filtered) {
@@ -167,6 +171,7 @@
 		}
 		.product-grid__filters {
 			width: 15rem;
+			min-width: 0;
 		}
 	}
 </style>
