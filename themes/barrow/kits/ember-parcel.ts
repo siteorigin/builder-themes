@@ -28,6 +28,7 @@ import {
   muted,
   para,
   productBody,
+  sampleProductPages,
   productRoute,
   searchKitPage,
   signupBand,
@@ -184,6 +185,7 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
           ]
         })
       ),
+      ...sampleProductPages(EMBER_PARCEL_SHOP, ['lantern-honey']),
       searchKitPage('Search {siteName}.'),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) =>
         contactPage(b, { lead: 'Questions about a coffee, a grind or an order? Write to us and we will reply by email.', email: 'hello@emberparcel.example', extra: [{ icon: 'clock', label: 'Replies', value: 'By email, on working days' }] })

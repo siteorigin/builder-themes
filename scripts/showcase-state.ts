@@ -131,6 +131,7 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
   // reader would first see the theme (REVIEW.md D60), and the shared order below is for a theme with none.
   let kitHome: { page: PageDoc; routes: Map<string, string> } | undefined;
   let kitFooter: Record<string, unknown> | undefined;
+  let cataloguePages: PageDoc[] = [];
   if (kitId && (kit?.collections?.length || kit?.shopSamples)) {
     // With its sample pictures, so the shop's products keep theirs: the site above already has every one of them.
     const made = createStarterState(kitId as StarterId, state.site.name, true, site);
@@ -140,7 +141,10 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
       state.themeLock.components[id] = made.themeLock.components[id];
     }
     state.collections = made.collections;
-    if (made.site.shopSamples !== undefined) state.site.shopSamples = made.site.shopSamples;
+    if (made.site.shopSamples !== undefined) {
+      state.site.shopSamples = made.site.shopSamples;
+      cataloguePages = made.site.pageOrder.map((id) => made.pages[id]).filter((page) => /^\/(products|collections)\//.test(page.route));
+    }
     kitHome = { page: made.pages[made.site.homePageId], routes: new Map(Object.values(made.pages).map((p) => [p.id, p.route])) };
     const footer = Object.values(made.site.shell.footer?.nodes ?? {}).find((n) => n.kind === 'instance');
     if (footer?.kind === 'instance') kitFooter = footer.props;
@@ -196,6 +200,12 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
     // A link to one of the kit's other pages goes to the showcase's page at that route, else to Pricing, where the
     // showcase sells (the kit's Subscribe page is not one of the showcase's).
     const byRoute = new Map(state.site.pageOrder.map((id) => [state.pages[id].route, id]));
+    for (const page of cataloguePages) {
+      if (byRoute.has(page.route)) continue;
+      state.pages[page.id] = { ...page };
+      state.site.pageOrder.push(page.id);
+      byRoute.set(page.route, page.id);
+    }
     const pricing = byRoute.get('/pricing/');
     const relink = (v: unknown): unknown => {
       if (Array.isArray(v)) return v.map(relink);
@@ -203,11 +213,17 @@ export function showcaseState(opts: { site: string; packs: readonly ThemePack[];
       const o = Object.fromEntries(Object.entries(v).map(([k, x]) => [k, relink(x)]));
       if (o.type === 'page' && typeof o.target === 'string' && kitHome!.routes.has(o.target) && !state.pages[o.target]) {
         const to = byRoute.get(kitHome!.routes.get(o.target)!) ?? pricing;
-        return to ? { ...o, target: to } : { type: 'none', target: '' };
+        if (!to) return { type: 'none', target: '' };
+        // The synthesized page has its own sections, so anchors from the kit page do not travel with the link.
+        const { anchor: _anchor, ...link } = o;
+        return { ...link, target: to };
       }
       return o;
     };
-    state.pages[home.id] = { ...state.pages[home.id], rootIds: [...kitHome.page.rootIds], nodes: relink(structuredClone(kitHome.page.nodes)) as PageDoc['nodes'] };
+    state.pages[home.id] = { ...state.pages[home.id], rootIds: [...kitHome.page.rootIds], nodes: relink(kitHome.page.nodes) as PageDoc['nodes'] };
+    for (const page of cataloguePages) {
+      if (state.pages[page.id]) state.pages[page.id].nodes = relink(page.nodes) as PageDoc['nodes'];
+    }
   }
   // The header links every page in a row. The footer is the theme's whole footer, as a site has it: its pages in two
   // headed columns (the site's own pages, then the sections by kind and the rest) beside its contact column, as the

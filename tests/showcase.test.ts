@@ -135,6 +135,23 @@ describe('the showcase', () => {
     expect(sections(showcaseState({ site: 'foundation', packs, fixture }), '/')).toEqual(HOME.map((id) => `foundation/${id}`));
   });
 
+  it('drops kit anchors when a link is retargeted to a different showcase page', () => {
+    const state = showcaseState({ site: 'pavilion', packs, fixture });
+    const home = pageAt(state, '/')!;
+    const pricing = pageAt(state, '/pricing/')!;
+    const props = Object.values(home.nodes).filter((n): n is InstanceNode => n.kind === 'instance').map((n) => n.props);
+    expect(JSON.stringify(props)).toContain(`"target":"${pricing.id}"`);
+    expect(JSON.stringify(props)).not.toContain('volunteer-form');
+  });
+
+  it('keeps the sample catalogue pages that Barrow’s showcase grids link to', () => {
+    const state = showcaseState({ site: 'barrow', packs, fixture });
+    expect(pageAt(state, '/products/field-overshirt/')).toBeDefined();
+    expect(pageAt(state, '/products/linen-shirt/')).toBeDefined();
+    expect(pageAt(state, '/collections/workwear/')).toBeDefined();
+    expect(menuTargets(state.site.shell.header!)).not.toContain(pageAt(state, '/products/linen-shirt/')!.id);
+  });
+
   it('adds a Mixed page of both themes between the site theme’s hero and call to action, linked from the header and footer', () => {
     const state = showcaseState({ site: 'foundation', packs, fixture, mix: ['foundation', 'foundation-alt'] });
     const pages = showcasePages(state);

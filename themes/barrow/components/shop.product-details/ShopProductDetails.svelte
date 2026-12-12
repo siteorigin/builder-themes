@@ -20,6 +20,7 @@
 	import ShopPrice from '../runtime/ShopPrice.svelte';
 	import ShopPurchase from '../runtime/ShopPurchase.svelte';
 	import { productDetails, shopOn } from '../runtime/shop.svelte.js';
+	import { visitorText } from '../runtime/visitor-text.js';
 
 	let {
 		product = null,
@@ -63,6 +64,7 @@
 		class: className = ''
 	} = $props();
 
+	const text = visitorText();
 	const shop = productDetails(() => ({ product }));
 	const steps = $derived((Array.isArray(trail) ? trail : []).filter((step) => has(step?.label)));
 	// The way on when the chosen option cannot be bought: the last step of the trail, the product's own category, and
@@ -81,12 +83,18 @@
 	{/if}
 {/snippet}
 
-<!-- With no store connected and no samples to show (a published site before its store is connected), the section
-     draws nothing: no heading, control or note over an empty space. -->
-{#if shopOn}
+{#if shopOn || has(emptyMessage)}
 <section class={['product-details', 'so-section', `product-details--tone-${variant_tone}`, `product-details--content-${variant_content}`, `product-details--layout-${variant_layout}`, soldOut && 'product-details--sold-out', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['product-details__inner', so_o?.container]}>
-		<ShopNote status={shop.status} sampled={shop.unreached} retry={shop.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
+		{#if shopOn}
+			<ShopNote status={shop.status} sampled={shop.unreached} retry={shop.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
+		{:else}
+			<div class="product-details__head">
+				<svelte:element this={headingLevel} class={['product-details__title', so_o?.title]}>{text().shopUnavailable}</svelte:element>
+				<p data-so-text={so_text?.('emptyMessage')}>{emptyMessage}</p>
+				{#if way}<SoLink link={way.link} appearance="text">{way.label}</SoLink>{/if}
+			</div>
+		{/if}
 		{#if shop.product}
 			<div class={['product-details__columns', so_o?.columns]}>
 				<!-- The product is named, and priced, before its pictures: first in reading order at every width. From tablet

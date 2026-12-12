@@ -24,6 +24,7 @@ import {
   SHOP_LINK,
   collectionKitPage,
   productBody,
+  sampleProductPages,
   collectionRoute,
   productRoute,
   signupBand,
@@ -198,6 +199,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
           ]
         })
       ),
+      ...sampleProductPages(ALDER_THREAD_SHOP, ['field-overshirt']),
       searchKitPage('Search {siteName}.'),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) =>
         contactPage(b, { lead: 'Questions about fit, an order or a repair? Write to us and we will reply by email.', email: 'hello@alderthread.example', extra: [{ icon: 'clock', label: 'Replies', value: 'By email, on working days' }] })
