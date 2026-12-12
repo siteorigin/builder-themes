@@ -73,7 +73,7 @@
 					<audio class={['audio__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
 				{/if}
 				{#if has(transcript) || download}
-					<div class="audio__extras">
+					<div class={['audio__extras', so_o?.extras]}>
 						{#if has(transcript)}
 							<details class="audio__transcript">
 								<summary class={['audio__summary', so_o?.transcriptLabel]}><SoIcon name="plus" class="audio__toggle-icon" /><span data-so-text={so_text?.('transcriptLabel')}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</span></summary>

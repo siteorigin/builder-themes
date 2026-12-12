@@ -43,18 +43,20 @@
 >
 	<div class={['steps__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class={['steps__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
+			<div class={['steps__side', so_o?.introSide]}>
+				<div class={['steps__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
 			</div>
 		{/if}
 		{#if has(steps)}
-			<ol class="steps__list">
+			<ol class={['steps__list', so_o?.list]}>
 				{#each steps as step (step.id)}
-					<li class="steps__step">
+					<li class={['steps__step', so_o?.step, so_oi?.[step.id]?.step]}>
 						<div class="steps__track">
 							<div class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}><SoIcon name={step.icon} /></div>
 						</div>
@@ -91,7 +93,9 @@
 		color: var(--so-color-on-inverse);
 	}
 
+	/* The Container part. Its split is how many of ten columns the heading takes beside the steps in the split layout. */
 	.steps__inner {
+		--steps-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -204,10 +208,12 @@
 
 	/* Down a phone or a tablet the hairline runs from each marker to the next. */
 	@media (max-width: 1023.98px) {
-		:where(.steps--layout-default) .steps__step {
+		:where(.steps--layout-default) .steps__track {
 			position: relative;
+			align-self: stretch;
+			align-items: start;
 		}
-		:where(.steps--layout-default) .steps__step:where(:not(:last-child))::before {
+		:where(.steps--layout-default .steps__step:not(:last-child)) .steps__track::before {
 			content: '';
 			position: absolute;
 			inset-block: calc(40px + var(--so-space-xs)) calc(var(--so-space-xs) - var(--so-space-xl));
@@ -317,7 +323,7 @@
 		/* Split: the heading takes two fifths, the steps run down the rest, the button under the heading. */
 		:where(.steps--layout-split) .steps__inner {
 			display: grid;
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+			grid-template-columns: calc((100% - var(--so-space-3xl)) * var(--steps-split) / 10) minmax(0, 1fr);
 			grid-template-rows: auto 1fr;
 			align-items: start;
 			column-gap: var(--so-space-3xl);

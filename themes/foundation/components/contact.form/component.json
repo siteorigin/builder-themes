@@ -432,6 +432,13 @@
 				"columnGap"
 			]
 		},
+		"fieldRow": {
+			"nodeId": "fieldRow",
+			"label": "Field row",
+			"styleControls": [
+				"marginBlockEnd"
+			]
+		},
 		"label": {
 			"nodeId": "label",
 			"label": "Field labels",
@@ -450,7 +457,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"submit": {

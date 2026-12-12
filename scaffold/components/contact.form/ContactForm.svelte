@@ -487,7 +487,7 @@
 						<!-- Radio buttons are a radio group, so it can say its answer is missing; a group of checkboxes is a group by
 						     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
 						     group is required: a required checkbox would have to be ticked itself. -->
-						<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
+						<fieldset class={['so-form__field', 'so-form__choices', so_o?.fieldRow]} role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
 							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
 							{#each choicesOf(field) as choice, j (choice.key)}
 								<label class="so-form__option">
@@ -513,7 +513,7 @@
 						<!-- Never shown: its value, else the page it is sent from, as the router has it now. -->
 						<input type="hidden" name={names[i]} value={String(field.value ?? '').trim() || page.url.pathname} />
 					{:else if field.type === 'checkbox'}
-						<div class="so-form__field">
+						<div class={['so-form__field', so_o?.fieldRow]}>
 							<label class="so-form__option">
 								<input
 									class="so-form__toggle"
@@ -535,7 +535,7 @@
 							{@render fieldError(i)}
 						</div>
 					{:else}
-						<div class="so-form__field">
+						<div class={['so-form__field', so_o?.fieldRow]}>
 							<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
 							{@render control(field, i)}
 							{@render hint(field, i)}

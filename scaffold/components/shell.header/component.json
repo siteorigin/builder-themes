@@ -196,7 +196,17 @@
 				"border",
 				"shadow",
 				"backdropBlur",
-				"hidden"
+				"hidden",
+				"minHeight"
+			]
+		},
+		"noticeInner": {
+			"nodeId": "noticeInner",
+			"label": "Notice",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"maxWidth"
 			]
 		},
 		"container": {
@@ -205,7 +215,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"minHeight"
+				"minHeight",
+				"maxWidth"
 			]
 		},
 		"brand": {
@@ -219,6 +230,21 @@
 				"textTransform",
 				"letterSpacing",
 				"color"
+			]
+		},
+		"navList": {
+			"nodeId": "navList",
+			"label": "Menu links",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
 			]
 		},
 		"link": {

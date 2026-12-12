@@ -167,5 +167,113 @@
     "overrides": {
       "content": { "base": { "var:headingShare": 6 } }
     }
+  },
+  "every-handle": {
+    "props": {
+      "eyebrow": "The design pack",
+      "heading": "Every room drawn, specified and priced before work begins",
+      "lead": "One pack gives you and your builder the floor plans, elevations, a finishes schedule and a priced shopping list, so everyone agrees before work starts.",
+      "primaryLabel": "Book a consultation",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "See a sample pack",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/sample"
+      },
+      "image": {
+        "assetId": "@media:studio",
+        "alt": "A floor plan laid out with fabric, timber and stone samples for one room"
+      },
+      "frameTitle": "Sample design pack · Living room",
+      "caption": "Pages from a sample pack. The project shown is illustrative."
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "paddingBlock": "4rem",
+          "minHeight": "34rem"
+        }
+      },
+      "container": {
+        "base": {
+          "maxWidth": "62rem",
+          "rowGap": "1.75rem"
+        }
+      },
+      "content": {
+        "base": {
+          "maxWidth": "56rem",
+          "rowGap": "1.75rem",
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem"
+        }
+      },
+      "title": {
+        "base": {
+          "gap": "1.75rem"
+        }
+      },
+      "copy": {
+        "base": {
+          "gap": "1.75rem"
+        }
+      },
+      "heading": {
+        "base": {
+          "maxWidth": "36rem"
+        }
+      },
+      "lead": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "actions": {
+        "base": {
+          "gap": "1.75rem"
+        }
+      },
+      "action": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem",
+          "minHeight": "3.5rem"
+        }
+      },
+      "secondaryAction": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem",
+          "minHeight": "3.5rem"
+        }
+      },
+      "figure": {
+        "base": {
+          "width": "20rem",
+          "maxWidth": "26rem",
+          "aspectRatio": "4/3",
+          "rowGap": "1.75rem"
+        }
+      },
+      "chrome": {
+        "base": {
+          "paddingInline": "1.25rem",
+          "minHeight": "3.5rem"
+        }
+      },
+      "media": {
+        "base": {
+          "aspectRatio": "4/3"
+        }
+      },
+      "caption": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      }
+    }
   }
 }

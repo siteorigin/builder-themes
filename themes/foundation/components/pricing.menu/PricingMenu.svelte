@@ -55,47 +55,51 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['menu__inner', so_o?.container]}>
-		{#if hasIntro}
-			<div class={['menu__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="menu__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['menu__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['menu__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if has(groups)}
-			<div class={['menu__groups', groups.length === 1 && 'menu__groups--single']}>
-				{#each groups as group (group.key)}
-					<div class="menu__group">
-						{#if has(group.label)}
-							<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
+		<div class={['menu__ledger', so_o?.ledger]}>
+			{#if hasIntro}
+				<div class={['menu__side', so_o?.introSide]}>
+					<div class={['menu__intro', so_o?.intro]}>
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="menu__eyebrow">{eyebrow}</p>{/if}
+						{#if has(heading)}
+							<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['menu__heading', so_o?.heading]}>{heading}</svelte:element>
 						{/if}
-						<ul class="menu__items">
-							{#each group.items as item (item.id)}
-								<li class={['menu__item', so_o?.item]}>
-									<div class="menu__row">
-										{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
-										{#if has(item.price)}
-											<span class="menu__leader" aria-hidden="true"></span>
-											<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
-											<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>
-										{/if}
-									</div>
-									{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p>{/if}
-									{#if has(badges(item.tags))}
-										<ul class="menu__badges">
-											{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
-										</ul>
-									{/if}
-								</li>
-							{/each}
-						</ul>
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['menu__lead', so_o?.lead]}>{lead}</p>{/if}
 					</div>
-				{/each}
-			</div>
-		{/if}
-		{#if has(note)}<p data-so-text={so_text?.('note')} class={['menu__note', so_o?.note]}>{note}</p>{/if}
+				</div>
+			{/if}
+			{#if has(groups)}
+				<div class={['menu__groups', so_o?.rates, groups.length === 1 && 'menu__groups--single']}>
+					{#each groups as group (group.key)}
+						<div class="menu__group">
+							{#if has(group.label)}
+								<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
+							{/if}
+							<ul class="menu__items">
+								{#each group.items as item (item.id)}
+									<li class={['menu__item', so_o?.item]}>
+										<div class="menu__row">
+											{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
+											{#if has(item.price)}
+												<span class="menu__leader" aria-hidden="true"></span>
+												<!-- A price reads in its own direction, so "$12–$15" never runs backwards in right-to-left text. -->
+												<p class={['menu__price', so_o?.price]}><bdi data-so-text={so_text?.('items.price', item.id)}>{item.price}</bdi></p>
+											{/if}
+										</div>
+										{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['menu__description', so_o?.description]}>{item.description}</p>{/if}
+										{#if has(badges(item.tags))}
+											<ul class="menu__badges">
+												{#each badges(item.tags) as badge, i (i)}<li class="menu__badge"><bdi>{badge}</bdi></li>{/each}
+											</ul>
+										{/if}
+									</li>
+								{/each}
+							</ul>
+						</div>
+					{/each}
+				</div>
+			{/if}
+			{#if has(note)}<p data-so-text={so_text?.('note')} class={['menu__note', so_o?.note]}>{note}</p>{/if}
+		</div>
 	</div>
 </section>
 
@@ -125,6 +129,14 @@
 		margin-inline: auto;
 	}
 
+	/* The introduction, the prices and the note, spaced as the container spaces them. The split is how many of twelve
+	   columns the introduction takes beside one list with no category. */
+	.menu__ledger {
+		--menu-split: 5;
+		display: flex;
+		flex-direction: column;
+		row-gap: inherit;
+	}
 	.menu__intro {
 		display: flex;
 		flex-direction: column;
@@ -167,6 +179,7 @@
 
 	/* A category over its items on a phone. */
 	.menu__groups {
+		--menu-category-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -278,7 +291,7 @@
 		/* Each category in a rail at the start, its items beside it: a price is never a page's width from its name. */
 		:where(.menu--layout-default) .menu__group {
 			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--menu-category-split) / 12) minmax(0, 1fr);
 			gap: var(--so-space-2xl);
 		}
 		:where(.menu--layout-default) .menu__items {
@@ -323,20 +336,20 @@
 	/* From desktop a list in one part stands beside its introduction rather than under it at half the page's width, each
 	   item under a rule, so a short list is a ledger. */
 	@media screen and (min-width: 1024px) {
-		.menu__inner:where(.menu--layout-default *):where(:has(> .menu__intro + .menu__groups--single > .menu__group > .menu__items:only-child)) {
+		.menu__ledger:where(.menu--layout-default *):where(:has(> .menu__side + .menu__groups--single > .menu__group > .menu__items:only-child)) {
 			display: grid;
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: calc((100% - var(--so-space-3xl)) * var(--menu-split) / 12) minmax(0, 1fr);
 			align-items: start;
 			column-gap: var(--so-space-3xl);
 		}
-		:where(.menu--layout-default .menu__intro + .menu__groups--single) .menu__group:where(:has(> .menu__items:only-child)) {
+		:where(.menu--layout-default .menu__side + .menu__groups--single) .menu__group:where(:has(> .menu__items:only-child)) {
 			max-width: none;
 		}
-		:where(.menu--layout-default .menu__intro + .menu__groups--single) .menu__item:where(.menu__items:only-child > *) {
+		:where(.menu--layout-default .menu__side + .menu__groups--single) .menu__item:where(.menu__items:only-child > *) {
 			padding-block: var(--so-space-md) var(--so-space-lg);
 			border-block-start: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 		}
-		:where(.menu--layout-default .menu__intro + .menu__groups--single + *) {
+		:where(.menu--layout-default .menu__side + .menu__groups--single + *) {
 			grid-column: 2;
 		}
 	}

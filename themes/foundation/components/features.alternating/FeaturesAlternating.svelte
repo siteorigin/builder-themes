@@ -70,7 +70,7 @@
 						{/if}
 					</div>
 					{#if pictured(item)}
-						<figure class="alternating__frame">
+						<figure class={['alternating__frame', so_o?.rowFrame, so_oi?.[item.id]?.rowFrame]}>
 							<SoImage
 								image={item.image}
 								sizes="(min-width: 1024px) 700px, (min-width: 768px) 100vw, 100vw"

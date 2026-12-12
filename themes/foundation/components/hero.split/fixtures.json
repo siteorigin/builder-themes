@@ -363,5 +363,82 @@
         }
       }
     }
+  },
+  "every-handle": {
+    "props": {
+      "eyebrow": "Interior design studio",
+      "heading": "Calm, considered spaces for everyday life",
+      "lead": "We design homes and small workplaces that feel good to live and work in, with clear plans, honest materials and no surprises.",
+      "primaryLabel": "Start a project",
+      "primaryLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      },
+      "secondaryLabel": "About the studio",
+      "secondaryLink": {
+        "type": "url",
+        "target": "https://example.com/about"
+      },
+      "image": {
+        "assetId": "@media:hero",
+        "alt": "A bright living room with oak furniture and linen curtains"
+      }
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "paddingBlock": "4rem",
+          "minHeight": "34rem"
+        }
+      },
+      "container": {
+        "base": {
+          "maxWidth": "62rem",
+          "rowGap": "1.75rem"
+        }
+      },
+      "content": {
+        "base": {
+          "gap": "1.75rem",
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem"
+        }
+      },
+      "heading": {
+        "base": {
+          "maxWidth": "36rem"
+        }
+      },
+      "lead": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "actions": {
+        "base": {
+          "gap": "1.75rem"
+        }
+      },
+      "action": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem",
+          "minHeight": "3.5rem"
+        }
+      },
+      "secondaryAction": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem",
+          "minHeight": "3.5rem"
+        }
+      },
+      "figure": {
+        "base": {
+          "aspectRatio": "4/3",
+          "marginBlockStart": "0.75rem"
+        }
+      }
+    }
   }
 }

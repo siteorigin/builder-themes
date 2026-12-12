@@ -93,7 +93,7 @@
 			<figure class={['hero__figure', so_o?.figure]}>
 				<div class={['hero__frame', so_o?.frame]}>
 					{#if variant_frame === 'window'}
-						<div class="hero__chrome">
+						<div class={['hero__chrome', so_o?.chrome]}>
 							<span class="hero__dots">
 								<span class="hero__dot"></span>
 								<span class="hero__dot"></span>

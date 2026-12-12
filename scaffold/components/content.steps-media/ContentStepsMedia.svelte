@@ -50,7 +50,7 @@
 {#snippet pictures()}
 	<div class={['tour__stage', so_o?.stage]}>
 		{#each steps as step (step.id)}
-			<figure class={['tour__figure', open !== step.id && 'so-state-off']} id={pictureId(step)}>
+			<figure class={['tour__figure', so_o?.inlinePicture, open !== step.id && 'so-state-off']} id={pictureId(step)}>
 				<SoImage image={step.image} sizes="auto, 100vw" class={['tour__picture', so_o?.picture]} />
 			</figure>
 		{/each}
@@ -87,11 +87,9 @@
 								aria-controls={controls(step)}
 							>{step.title}</SoLink>
 							{#if has(step.description)}
-								<p
-									data-so-text={so_text?.('steps.description', step.id)}
-									id={detailsId(step)}
-									class={['tour__text', so_o?.stepText, so_oi?.[step.id]?.stepText, open !== step.id && 'so-state-off']}
-								>{@render prose(step.description)}</p>
+								<div class={['tour__details', so_o?.stepDetails, open !== step.id && 'so-state-off']} id={detailsId(step)}>
+									<p data-so-text={so_text?.('steps.description', step.id)} class={['tour__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
+								</div>
 							{/if}
 						</li>
 					{/each}

@@ -287,7 +287,9 @@
 				"maxWidth",
 				"rowGap",
 				"align",
-				"columnSpan"
+				"columnSpan",
+				"paddingBlock",
+				"paddingInline"
 			],
 			"variables": {
 				"headingShare": {
@@ -413,7 +415,8 @@
 				"width",
 				"maxWidth",
 				"aspectRatio",
-				"columnSpan"
+				"columnSpan",
+				"rowGap"
 			]
 		},
 		"frame": {
@@ -424,6 +427,14 @@
 				"shadow",
 				"border",
 				"background"
+			]
+		},
+		"chrome": {
+			"nodeId": "chrome",
+			"label": "Window bar",
+			"styleControls": [
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"media": {
@@ -439,7 +450,8 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},

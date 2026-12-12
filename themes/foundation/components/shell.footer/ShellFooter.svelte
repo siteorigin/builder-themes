@@ -71,7 +71,7 @@
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, columns.length > 1 && ['footer--columns', `footer--groups-${groups}`], so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__top', so_o?.columns]}>
-			<div class="footer__brand">
+			<div class={['footer__brand', so_o?.brandStack]}>
 				{#if logoShown}
 					<div class={['footer__lockup', nameHidden && 'footer__lockup--alone']}>
 						<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="220px" />
@@ -80,7 +80,7 @@
 				{:else}
 					<p data-so-text={so_text?.('siteName')} class={['footer__name', so_o?.brand]}>{siteName}</p>
 				{/if}
-				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
+				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
 				{#if has(social)}
 					<ul class="footer__social">
 						{#each social as item (item.id)}
@@ -96,7 +96,7 @@
 				{/if}
 			</div>
 			{#each columns as column (column.key)}
-				<nav class="footer__group footer__explore" aria-label={has(column.heading) ? column.heading : column.name}>
+				<nav class={['footer__group', 'footer__explore', variant_layout !== 'minimal' && so_o?.linkGroup]} aria-label={has(column.heading) ? column.heading : column.name}>
 					{#if has(column.heading)}
 						{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
 						{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
@@ -111,7 +111,7 @@
 				</nav>
 			{/each}
 			{#if has(contact)}
-				<div class="footer__group footer__contact">
+				<div class={['footer__group', 'footer__contact', variant_layout !== 'minimal' && so_o?.linkGroup]}>
 					{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
 					<ul class="footer__list">
 						{#each contact as item (item.id)}
@@ -125,7 +125,7 @@
 		<div class="footer__bottom">
 			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
 			{#if has(legal)}
-				<ul class="footer__legal">
+				<ul class={['footer__legal', so_o?.legal]}>
 					{#each legal as item (item.id)}
 						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 					{/each}
@@ -147,6 +147,8 @@
 		padding-inline: var(--so-container-gutter);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 	}
 	.footer:where(.footer--tone-light) {
 		--so-surface-ink: initial;

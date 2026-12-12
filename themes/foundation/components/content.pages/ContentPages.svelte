@@ -74,7 +74,7 @@
 		{/if}
 		{#if cards.length > 0}
 			{#if filtering}
-				<div class="so-filter page-list__filter" role="group" aria-label={text().filterLabel} {@attach remember}>
+				<div class={['page-list__filter', 'so-filter', so_o?.filters]} role="group" aria-label={text().filterLabel} {@attach remember}>
 					<button type="button" class="so-filter__pill" aria-pressed={active === null} disabled={!ready} onclick={() => (chosen = null)}>{text().filterAll}</button>
 					{#each categories as category (category.key)}
 						<button type="button" class="so-filter__pill" aria-pressed={active === category.key} disabled={!ready} onclick={() => (chosen = category.key)}>{category.label}</button>
@@ -246,5 +246,8 @@
 			inset: 0;
 			z-index: 1;
 		}
+	}
+	.page-list__filter {
+		display: flex;
 	}
 </style>

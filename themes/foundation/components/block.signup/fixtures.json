@@ -72,5 +72,75 @@
       "fields": [{ "label": "メールアドレス", "name": "email", "type": "email", "required": true, "placeholder": "" }],
       "submitLabel": "登録する"
     }
+  },
+  "every-handle": {
+    "props": {
+      "eyebrow": "Studio notes",
+      "heading": "A letter from the studio, four times a year",
+      "lead": "Finished projects, the materials we keep coming back to, and the odd sample sale. We use your address for this and nothing else.",
+      "endpoint": "https://formspree.io/f/example"
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "inner": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem",
+          "gap": "1.75rem",
+          "minHeight": "30rem"
+        }
+      },
+      "intro": {
+        "base": {
+          "gap": "1.75rem",
+          "maxWidth": "40rem"
+        }
+      },
+      "heading": {
+        "base": {
+          "maxWidth": "36rem"
+        }
+      },
+      "lead": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "body": {
+        "base": {
+          "width": "20rem"
+        }
+      },
+      "fieldRow": {
+        "base": {
+          "marginBlockEnd": "1.5rem"
+        }
+      },
+      "oneRow": {
+        "base": {
+          "gap": "1.75rem",
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem"
+        }
+      },
+      "field": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem",
+          "minHeight": "3.5rem"
+        }
+      },
+      "submit": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem",
+          "minHeight": "3.5rem"
+        }
+      }
+    }
   }
 }

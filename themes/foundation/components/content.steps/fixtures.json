@@ -266,5 +266,180 @@
         "target": "https://example.com/visit"
       }
     }
+  },
+  "split-least": {
+    "props": {
+      "eyebrow": "Riverside Physiotherapy",
+      "heading": "Vergleichsmöglichkeiten und Verwaltungsvorschriften",
+      "lead": "What happens from the day you book to the day you are discharged.",
+      "steps": [
+        {
+          "icon": "calendar",
+          "title": "Book a first visit",
+          "description": "Online or by phone. No referral needed."
+        },
+        {
+          "icon": "mail",
+          "title": "Fill in a short form",
+          "description": "We email it the day before so your visit starts with you, not paperwork."
+        },
+        {
+          "icon": "stethoscope",
+          "title": "Assessment",
+          "description": "Forty-five minutes to find the cause and agree a plan with you."
+        },
+        {
+          "icon": "dumbbell",
+          "title": "Treatment sessions",
+          "description": "Usually four to six, each with exercises to do at home between them."
+        },
+        {
+          "icon": "circle-check",
+          "title": "Discharge",
+          "description": "A written summary for you and, if you want one, for your GP."
+        }
+      ],
+      "actionLabel": "Book a first visit",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/book"
+      }
+    },
+    "variants": {
+      "layout": "split",
+      "tone": "muted"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 3
+        }
+      }
+    }
+  },
+  "split-most": {
+    "props": {
+      "eyebrow": "Riverside Physiotherapy",
+      "heading": "What happens when you come to us for the first time",
+      "lead": "What happens from the day you book to the day you are discharged.",
+      "steps": [
+        {
+          "icon": "calendar",
+          "title": "Book a first visit",
+          "description": "Online or by phone. No referral needed."
+        },
+        {
+          "icon": "mail",
+          "title": "Fill in a short form",
+          "description": "We email it the day before so your visit starts with you, not paperwork."
+        },
+        {
+          "icon": "stethoscope",
+          "title": "Assessment",
+          "description": "Forty-five minutes to find the cause and agree a plan with you."
+        },
+        {
+          "icon": "dumbbell",
+          "title": "Treatment sessions",
+          "description": "Usually four to six, each with exercises to do at home between them."
+        },
+        {
+          "icon": "circle-check",
+          "title": "Discharge",
+          "description": "A written summary for you and, if you want one, for your GP."
+        }
+      ],
+      "actionLabel": "Book a first visit",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/book"
+      }
+    },
+    "variants": {
+      "layout": "split",
+      "tone": "muted"
+    },
+    "overrides": {
+      "container": {
+        "base": {
+          "var:headingShare": 5
+        }
+      }
+    }
+  },
+  "every-handle": {
+    "props": {
+      "eyebrow": "Harbor Plumbing",
+      "heading": "From a leak to a fixed price, the same day",
+      "lead": "Call before noon and most quotes are with you by teatime.",
+      "steps": [
+        {
+          "icon": "phone",
+          "title": "Call or send a photo",
+          "description": "Tell us what has gone wrong. A photo of the boiler label or the leak saves a trip."
+        },
+        {
+          "icon": "wrench",
+          "title": "We come and look",
+          "description": "An engineer visits within the day, finds the cause and makes it safe."
+        },
+        {
+          "icon": "circle-check",
+          "title": "A fixed price, in writing",
+          "description": "No hourly surprises: the price we quote is the price on the invoice."
+        }
+      ],
+      "actionLabel": "Book a visit",
+      "actionLink": {
+        "type": "url",
+        "target": "https://example.com/book"
+      }
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "paddingBlock": "4rem",
+          "minHeight": "34rem"
+        }
+      },
+      "container": {
+        "base": {
+          "maxWidth": "62rem"
+        }
+      },
+      "intro": {
+        "base": {
+          "maxWidth": "40rem",
+          "gap": "1.75rem"
+        }
+      },
+      "heading": {
+        "base": {
+          "maxWidth": "36rem"
+        }
+      },
+      "lead": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "step": {
+        "base": {
+          "paddingBlock": "1.25rem"
+        }
+      },
+      "stepText": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "action": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem",
+          "minHeight": "3.5rem"
+        }
+      }
+    }
   }
 }

@@ -21,7 +21,7 @@ const EDGE_TO_EDGE = {
   root: { base: { paddingInline: '0px', paddingBlockEnd: '0px' } },
   container: { base: { maxWidth: 'none', rowGap: '0px' } },
   heading: { base: { textStyle: tok('text.h1'), maxWidth: 'none' } },
-  content: { base: { 'var:split': 8, paddingBlockEnd: tok('space.xl'), maxWidth: 'calc(var(--so-container-content) + 2 * var(--so-container-gutter))', marginInline: 'auto', paddingInline: tok('container.gutter') } },
+  content: { base: { 'var:headingShare': 7, paddingBlockEnd: tok('space.xl'), maxWidth: 'calc(var(--so-container-content) + 2 * var(--so-container-gutter))', marginInline: 'auto', paddingInline: tok('container.gutter') } },
   frame: { base: { border: '0px solid transparent', radius: '0px', shadow: 'none' } },
   media: { base: { aspectRatio: '5/2' }, tablet: { aspectRatio: '2/1' }, phone: { aspectRatio: '2/1' } }
 };

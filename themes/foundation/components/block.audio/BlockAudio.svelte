@@ -47,7 +47,7 @@
 		<audio class={['so-audio-block__player', so_o?.player]} controls preload="metadata" {src} aria-label={has(title) ? title : undefined}></audio>
 	{/if}
 	{#if has(transcript) || download}
-		<div class="so-audio-block__extras">
+		<div class={['so-audio-block__extras', so_o?.extras]}>
 			{#if has(transcript)}
 				<details class="so-audio-block__transcript">
 					<summary class={['so-audio-block__summary', so_o?.transcriptLabel]}><SoIcon name="plus" class="so-audio-block__toggle-icon" /><span data-so-text={so_text?.('transcriptLabel')}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</span></summary>

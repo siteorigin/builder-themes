@@ -227,16 +227,16 @@
 			</form>
 			<p class="so-search__status" id={uid + '-status'} role="status">{#if status === 'empty'}{emptyMessage || text().searchEmpty}{:else if status === 'searching'}{text().searchSearching}{:else if status === 'failed'}{text().searchFailed}{:else if status === 'done' && found}{#each outcome as part}{#if part.name === 'query'}<bdi>{part.text}</bdi>{:else}{part.text}{/if}{/each}{#if found.total === 0}{' '}{noResultsMessage || text().searchAdvice}{/if}{/if}</p>
 			{#if status === 'done' && found && shown}
-				<ol class="so-search__results" aria-label={fill(text().searchResults, { query: found.words })}>
+				<ol class={['so-search__results', so_o?.results]} aria-label={fill(text().searchResults, { query: found.words })}>
 					{#each found.results as result (result.route)}
-						<li class="so-search__result">
+						<li class={['so-search__result', so_o?.result]}>
 							<!-- A result found by a search service can open its page at the words found, which takes a fresh load. -->
 							<a class="so-search__link" href={resolve(result.route) + (result.hash || '')} data-sveltekit-reload={result.reload ? '' : undefined}>
 								<!-- One span, so the title's words and its marks flow as one line of text inside the link. -->
 								<span lang={result.lang} dir={result.dir}>{#each result.title as part}{#if part.mark}<mark class="so-search__mark">{part.text}</mark>{:else}{part.text}{/if}{/each}</span>
 							</a>
 							{#if result.excerpt.length}
-								<p class="so-search__excerpt" lang={result.lang} dir={result.dir}>
+								<p class={['so-search__excerpt', so_o?.excerpt]} lang={result.lang} dir={result.dir}>
 									{#each result.excerpt as part}{#if part.mark}<mark class="so-search__mark">{part.text}</mark>{:else}{part.text}{/if}{/each}
 								</p>
 							{/if}

@@ -64,7 +64,7 @@
 								<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
 									<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
 										<!-- A picture that opens full size shows a smaller copy here, so the full one loads only when opened. -->
-										<div class="gallery__frame">
+										<div class={['gallery__frame', so_o?.frame]}>
 											<SoImage
 												image={item.action === 'image' ? thumbnail(item.image) : item.image}
 												sizes={trio && item === shown[0] ? leadSizes : sizes}
@@ -155,7 +155,9 @@
 	}
 
 	/* One column on phones, two on tablets, three from desktop; three pictures are a row of three from tablets, and two or four stay in two columns. */
+	/* Its split is how many of twelve columns the large picture takes beside the smaller ones, in a set of two to four. */
 	.gallery__grid {
+		--gallery-split: 7;
 		display: grid;
 		grid-template-columns: repeat(1, minmax(0, 1fr));
 		gap: var(--so-space-lg);
@@ -165,7 +167,12 @@
 		flex-direction: column;
 		gap: var(--so-space-md);
 	}
+	/* The box around each picture: one made taller than its picture's shape is filled by it. */
+	.gallery__frame {
+		display: grid;
+	}
 	:where(.gallery__figure) :global(.gallery__image) {
+		min-height: 100%;
 		aspect-ratio: 4/3;
 		object-fit: cover;
 		border-radius: var(--so-radius-picture, var(--so-radius-sm));
@@ -208,7 +215,7 @@
 	/* From tablets three pictures hang as one large and two small: the large one the height of the other two together. */
 	@media (min-width: 768px) {
 		.gallery__grid:where(.gallery__grid--trio) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc((100% - var(--so-space-lg)) * var(--gallery-split) / 12) minmax(0, 1fr);
 			grid-template-rows: auto auto;
 		}
 		:where(.gallery__grid--trio) .gallery__item:where(:first-child) {
@@ -225,8 +232,7 @@
 		}
 		/* The large picture fills the height the small ones set, and sets none itself. */
 		:where(.gallery__grid--trio .gallery__item:first-child .gallery__frame) :global(.gallery__image) {
-			height: 100%;
-			min-height: 0;
+			min-height: 100%;
 			aspect-ratio: auto;
 			contain: size;
 		}
@@ -242,26 +248,26 @@
 			gap: var(--so-space-xl);
 		}
 		.gallery__grid:where(.gallery__grid--trio) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc((100% - var(--so-space-xl)) * var(--gallery-split) / 12) minmax(0, 1fr);
 		}
 		/* Two or four pictures: a wide and a narrow to a row, the rows turned about, every picture in a row one height. */
 		.gallery__grid:where(.gallery__grid--paired) {
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 		}
 		:where(.gallery__grid--paired) .gallery__item {
-			grid-column: span 5;
+			grid-column: span calc(12 - var(--gallery-split));
 		}
 		:where(.gallery__grid--paired) .gallery__item:where(:first-child, :nth-child(4)) {
-			grid-column: span 7;
+			grid-column: span var(--gallery-split);
 		}
 		:where(.gallery__grid--paired) .gallery__frame {
 			display: grid;
-			height: clamp(22rem, 37vw, 30rem);
+			min-height: clamp(22rem, 37vw, 30rem);
 		}
 		:where(.gallery__grid--paired .gallery__frame) :global(.gallery__image) {
-			height: 100%;
-			min-height: 0;
+			min-height: 100%;
 			aspect-ratio: auto;
+			contain: size;
 		}
 	}
 

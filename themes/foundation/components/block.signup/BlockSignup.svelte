@@ -481,7 +481,7 @@
 				{#if lead}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class="so-form__body">
+		<div class={['so-form__body', so_o?.body]}>
 			<form
 				class="so-form__form"
 				method="POST"
@@ -506,7 +506,7 @@
 						<!-- Disabled while a message sends, as the text fields are read-only: its answers were already taken. -->
 						<!-- Radio buttons are a radio group, so it can say its answer is missing; each button is read with the group's
 						     problem. A group of checkboxes is a group by its legend. -->
-						<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
+						<fieldset class={['so-form__field', 'so-form__choices', so_o?.fieldRow]} role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
 							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
 							<div class="so-form__options">
 								{#each choicesOf(field) as choice, j (choice.key)}
@@ -542,7 +542,7 @@
 						<!-- Never shown, so it has no row: its value, else the page it is sent from, as the router has it now. -->
 						<input type="hidden" name={names[i]} value={String(field.value ?? '').trim() || page.url.pathname} />
 					{:else if field.type === 'checkbox'}
-						<div class="so-form__field">
+						<div class={['so-form__field', so_o?.fieldRow]}>
 							<label class="so-form__option so-form__check">
 								<input
 									class="so-form__toggle"
@@ -566,10 +566,10 @@
 							{@render fieldError(i)}
 						</div>
 					{:else}
-						<div class={['so-form__field', paired[i] && 'so-form__field--paired']}>
+						<div class={['so-form__field', so_o?.fieldRow, paired[i] && 'so-form__field--paired']}>
 							<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
 							{#if oneRow}
-								<div class="so-form__row">
+								<div class={['so-form__row', so_o?.oneRow]}>
 									{@render control(field, i)}
 									{@render send()}
 								</div>
@@ -665,6 +665,7 @@
 	/* One column; wide, as in a full-width row of a page, the offer at the start and the form beside it. */
 	.so-form__inner {
 		display: grid;
+		align-content: center;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-lg);
 		padding: var(--so-space-lg);
@@ -1303,9 +1304,19 @@
 			padding: var(--so-space-2xl);
 		}
 		.so-form__inner:where(.so-form__inner--split) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+			display: flex;
 			align-items: center;
 			column-gap: var(--so-space-2xl);
+		}
+		:where(.so-form__inner--split) .so-form__intro {
+			flex: 1 1 0;
+			min-width: 0;
+		}
+		:where(.so-form__inner--split) .so-form__body {
+			flex: none;
+			width: 26rem;
+			max-width: min(34rem, 100%);
+			margin-inline-start: auto;
 		}
 		/* A block this wide is a band across the page, so its heading takes a section title's size. */
 		.so-form__heading {

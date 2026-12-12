@@ -593,5 +593,142 @@
         }
       }
     }
+  },
+  "intro-least": {
+    "props": {
+      "heading": "Vergleichsmöglichkeiten und Verwaltungsvorschriften",
+      "lead": "Each one is done by the same small team, in the same building, at a time that suits you."
+    },
+    "overrides": {
+      "introSplit": {
+        "base": {
+          "var:introHeadingShare": 4
+        }
+      }
+    }
+  },
+  "intro-most": {
+    "props": {
+      "heading": "Everything the practice looks after, from a first visit to a lifetime of them",
+      "lead": "Each one is done by the same small team, in the same building, at a time that suits you."
+    },
+    "overrides": {
+      "introSplit": {
+        "base": {
+          "var:introHeadingShare": 8
+        }
+      }
+    }
+  },
+  "every-handle": {
+    "props": {
+      "eyebrow": "Our rooms",
+      "heading": "Pictures in place of icons",
+      "lead": "A card can show its own picture: a wide one runs across the card, any other stands as a mark beside the cards that keep their icons.",
+      "items": [
+        {
+          "id": "c1",
+          "icon": "compass",
+          "image": {
+            "assetId": "@media:studio",
+            "alt": "Material samples on a studio table"
+          },
+          "title": "Design consultation",
+          "description": "A two-hour visit to your home, with a written list of priorities.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "id": "c2",
+          "icon": "ruler",
+          "image": {
+            "assetId": "@media:kitchen",
+            "alt": "A kitchen with timber cabinets"
+          },
+          "title": "Kitchens",
+          "description": "Joinery, tiling and fittings drawn to the millimetre.",
+          "linkLabel": "See kitchens",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/kitchens"
+          }
+        },
+        {
+          "id": "c3",
+          "icon": "pen-tool",
+          "title": "Interior design",
+          "description": "Materials, colour and lighting chosen with you over focused reviews.",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "paddingBlock": "4rem",
+          "minHeight": "34rem"
+        }
+      },
+      "container": {
+        "base": {
+          "maxWidth": "62rem",
+          "rowGap": "1.75rem"
+        }
+      },
+      "intro": {
+        "base": {
+          "gap": "1.75rem"
+        }
+      },
+      "introSplit": {
+        "base": {
+          "rowGap": "1.75rem"
+        }
+      },
+      "heading": {
+        "base": {
+          "maxWidth": "36rem"
+        }
+      },
+      "lead": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "grid": {
+        "base": {
+          "columnGap": "2.5rem"
+        }
+      },
+      "card": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem"
+        }
+      },
+      "cardText": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "cardImage": {
+        "base": {
+          "height": "12rem"
+        }
+      },
+      "cardIcon": {
+        "base": {
+          "width": "3rem",
+          "height": "3.5rem"
+        }
+      }
+    }
   }
 }

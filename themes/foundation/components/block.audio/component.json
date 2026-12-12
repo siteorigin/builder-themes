@@ -118,6 +118,13 @@
 				"maxWidth"
 			]
 		},
+		"extras": {
+			"nodeId": "extras",
+			"label": "Transcript and download",
+			"styleControls": [
+				"gap"
+			]
+		},
 		"transcriptLabel": {
 			"nodeId": "transcriptLabel",
 			"label": "Transcript label",

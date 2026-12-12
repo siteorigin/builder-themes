@@ -308,7 +308,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"gap"
+				"gap",
+				"minHeight"
 			]
 		},
 		"intro": {
@@ -343,6 +344,29 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Form side",
+			"styleControls": [
+				"width"
+			]
+		},
+		"fieldRow": {
+			"nodeId": "fieldRow",
+			"label": "Field row",
+			"styleControls": [
+				"marginBlockEnd"
+			]
+		},
+		"oneRow": {
+			"nodeId": "oneRow",
+			"label": "Field and button",
+			"styleControls": [
+				"gap",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"label": {

@@ -185,43 +185,50 @@
 											},
 											"children": [
 												{
-													"kind": "text",
-													"id": "title",
-													"tag": "p",
-													"text": {
-														"$item": "title"
-													}
-												},
-												{
 													"kind": "element",
-													"id": "tile",
-													"tag": "p",
+													"id": "fileRow",
+													"tag": "div",
 													"children": [
 														{
 															"kind": "text",
-															"id": "md-format",
-															"tag": "span",
+															"id": "title",
+															"tag": "p",
 															"text": {
-																"$item": "format"
+																"$item": "title"
+															}
+														},
+														{
+															"kind": "element",
+															"id": "tile",
+															"tag": "p",
+															"children": [
+																{
+																	"kind": "text",
+																	"id": "md-format",
+																	"tag": "span",
+																	"text": {
+																		"$item": "format"
+																	}
+																}
+															]
+														},
+														{
+															"kind": "text",
+															"id": "md-size",
+															"tag": "p",
+															"text": {
+																"$item": "size"
+															}
+														},
+														{
+															"kind": "text",
+															"id": "description",
+															"tag": "p",
+															"text": {
+																"$item": "description"
 															}
 														}
 													]
-												},
-												{
-													"kind": "text",
-													"id": "md-size",
-													"tag": "p",
-													"text": {
-														"$item": "size"
-													}
-												},
-												{
-													"kind": "text",
-													"id": "md-description",
-													"tag": "p",
-													"text": {
-														"$item": "description"
-													}
 												}
 											]
 										}
@@ -272,6 +279,16 @@
 				"gap"
 			]
 		},
+		"fileRow": {
+			"nodeId": "fileRow",
+			"label": "File",
+			"styleControls": [
+				"paddingBlock",
+				"minHeight",
+				"maxWidth",
+				"columnGap"
+			]
+		},
 		"tile": {
 			"nodeId": "tile",
 			"label": "File tile",
@@ -296,6 +313,14 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"description": {
+			"nodeId": "description",
+			"label": "File description",
+			"styleControls": [
+				"color",
+				"maxWidth"
 			]
 		}
 	},

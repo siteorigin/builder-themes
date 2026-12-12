@@ -178,5 +178,63 @@
         }
       }
     }
+  },
+  "every-handle": {
+    "props": {
+      "endpoint": "https://formspree.io/f/example"
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "paddingBlock": "4rem",
+          "minHeight": "34rem"
+        }
+      },
+      "container": {
+        "base": {
+          "maxWidth": "62rem",
+          "rowGap": "1.75rem"
+        }
+      },
+      "intro": {
+        "base": {
+          "rowGap": "1.75rem"
+        }
+      },
+      "heading": {
+        "base": {
+          "maxWidth": "36rem"
+        }
+      },
+      "lead": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "form": {
+        "base": {
+          "columnGap": "2.5rem"
+        }
+      },
+      "fieldRow": {
+        "base": {
+          "marginBlockEnd": "1.5rem"
+        }
+      },
+      "field": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem",
+          "minHeight": "3.5rem"
+        }
+      },
+      "submit": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem",
+          "minHeight": "3.5rem"
+        }
+      }
+    }
   }
 }

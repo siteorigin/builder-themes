@@ -254,7 +254,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"color"
+				"color",
+				"minHeight"
 			]
 		},
 		"container": {
@@ -267,6 +268,13 @@
 		"columns": {
 			"nodeId": "columns",
 			"label": "Columns",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"brandStack": {
+			"nodeId": "brandStack",
+			"label": "Site name and description",
 			"styleControls": [
 				"gap"
 			]
@@ -287,12 +295,35 @@
 				"color"
 			]
 		},
+		"tagline": {
+			"nodeId": "tagline",
+			"label": "Description",
+			"styleControls": [
+				"color",
+				"maxWidth"
+			]
+		},
+		"linkGroup": {
+			"nodeId": "linkGroup",
+			"label": "Link group",
+			"styleControls": [
+				"gap",
+				"paddingBlock"
+			]
+		},
 		"copyright": {
 			"nodeId": "copyright",
 			"label": "Copyright",
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"legal": {
+			"nodeId": "legal",
+			"label": "Legal links",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"link": {
@@ -321,7 +352,9 @@
 		"newsletter": {
 			"label": "Newsletter sign-up",
 			"description": "One Signup form, above the footer's small print.",
-			"componentIds": ["block.signup"],
+			"componentIds": [
+				"block.signup"
+			],
 			"max": 1
 		}
 	},

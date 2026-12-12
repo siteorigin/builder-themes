@@ -57,49 +57,51 @@
 		{/if}
 		<!-- With no tabs there is no tab list to name, only the section's own words. -->
 		{#if has(tabs)}
-			<div class={['tabs__list', 'so-tablist', so_o?.list]} role="tablist" aria-label={has(heading) ? heading : 'Tabs'}>
-				{#each tabs as tab, i (tab.id)}
-					<SoLink
-						appearance="plain"
-						so_control
-						class="tabs__tab"
-						role="tab"
-						id={tabId(tab)}
-						aria-selected={open === tab.id}
-						aria-controls={panelId(tab)}
-						tabindex={open === tab.id ? 0 : -1}
-						onclick={() => (chosen = tab.id)}
-						onkeydown={tabKey}
-					>
-						{#if tabIcons && has(tab.icon)}<SoIcon name={tab.icon} class="so-link__icon so-link__icon--start" />{/if}{label(tab, i)}
-					</SoLink>
-				{/each}
-			</div>
-			<div class={['tabs__panels', so_o?.panels]}>
-				{#each tabs as tab, i (tab.id)}
-					<!-- data-tab-label names the panel where every panel shows at once (in print). -->
-					<div
-						class={['tabs__panel', open !== tab.id && 'so-state-off']}
-						id={panelId(tab)}
-						role="tabpanel"
-						aria-labelledby={tabId(tab)}
-						tabindex="0"
-						data-tab-label={label(tab, i)}
-					>
-						<div class="tabs__content">
-							{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
-							{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class="tabs__copy" />{/if}
-							{#if has(tab.actionLabel)}
-								<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
+			<div class={['tabs__showcase', so_o?.showcase]}>
+				<div class={['tabs__list', 'so-tablist', so_o?.list]} role="tablist" aria-label={has(heading) ? heading : 'Tabs'}>
+					{#each tabs as tab, i (tab.id)}
+						<SoLink
+							appearance="plain"
+							so_control
+							class={['tabs__tab', so_o?.tab]}
+							role="tab"
+							id={tabId(tab)}
+							aria-selected={open === tab.id}
+							aria-controls={panelId(tab)}
+							tabindex={open === tab.id ? 0 : -1}
+							onclick={() => (chosen = tab.id)}
+							onkeydown={tabKey}
+						>
+							{#if tabIcons && has(tab.icon)}<SoIcon name={tab.icon} class="so-link__icon so-link__icon--start" />{/if}{label(tab, i)}
+						</SoLink>
+					{/each}
+				</div>
+				<div class={['tabs__panels', so_o?.panels]}>
+					{#each tabs as tab, i (tab.id)}
+						<!-- data-tab-label names the panel where every panel shows at once (in print). -->
+						<div
+							class={['tabs__panel', so_o?.panel, open !== tab.id && 'so-state-off']}
+							id={panelId(tab)}
+							role="tabpanel"
+							aria-labelledby={tabId(tab)}
+							tabindex="0"
+							data-tab-label={label(tab, i)}
+						>
+							<div class="tabs__content">
+								{#if has(tab.heading)}<svelte:element this={itemHeading} data-so-text={so_text?.('tabs.heading', tab.id)} class="tabs__title">{tab.heading}</svelte:element>{/if}
+								{#if has(tab.copy)}<SoRichText data-so-text={so_text?.('tabs.copy', tab.id)} value={tab.copy} class={['tabs__copy', so_o?.panelCopy]} />{/if}
+								{#if has(tab.actionLabel)}
+									<SoLink data-so-text={so_text?.('tabs.actionLabel', tab.id)} link={tab.actionLink} appearance="text" class="tabs__action">{tab.actionLabel}</SoLink>
+								{/if}
+							</div>
+							{#if has(tab.image)}
+								<figure class={['tabs__frame', so_o?.frame]}>
+									<SoImage image={tab.image} eager={so_eager} sizes="100vw" class={['tabs__image', so_o?.image]} />
+								</figure>
 							{/if}
 						</div>
-						{#if has(tab.image)}
-							<figure class={['tabs__frame', so_o?.frame]}>
-								<SoImage image={tab.image} eager={so_eager} sizes="100vw" class={['tabs__image', so_o?.image]} />
-							</figure>
-						{/if}
-					</div>
-				{/each}
+					{/each}
+				</div>
 			</div>
 		{/if}
 	</div>

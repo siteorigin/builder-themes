@@ -549,7 +549,7 @@
 <header class={['so-header', `so-header--surface-${surface}`, sticky && 'so-header--sticky', compact && 'so-header--compact', fits === null && !compact && 'so-header--unmeasured', fits === null && !compact && tight && 'so-header--tight', fits === null && !compact && long && 'so-header--long', !live && 'so-header--plain', so_o?.root, className]} id={so_id} data-search-ignore bind:this={header}>
 	{#if noticeText}
 		<div class="so-header__notice">
-			<div class="so-header__notice-inner">
+			<div class={['so-header__notice-inner', so_o?.noticeInner]}>
 				<p class={['so-header__notice-text', noticeLong && 'so-header__notice-text--long']}>
 					<span>{noticeWords.head}<span class={noticeWords.keep ? 'so-header__notice-last' : undefined}
 							>{noticeWords.last}{#if noticeLinkText}<span class="so-header__notice-dot" aria-hidden="true">·</span>{/if}</span
@@ -576,7 +576,7 @@
 		<!-- The logo and the name are one lockup, the mark level with the name's first line. -->
 		<a class={['so-header__brand', 'so-action', `so-header__brand--${logoBox}`, logo?.src && nameShown && 'so-header__brand--lockup']} href={resolve(home())} aria-label={nameShown || logoAlt ? undefined : name || text().home} lang={nameShown || logoAlt || name ? undefined : textLang('home')}>
 			{#if logo?.src}
-				<SoImage image={nameShown ? { ...logo, decorative: true } : logo} class={`so-header__logo so-header__logo--${logoBox}`} sizes={logoSizes} eager />
+				<SoImage image={nameShown ? { ...logo, decorative: true } : logo} class={['so-header__logo', `so-header__logo--${logoBox}`, so_o?.logo]} sizes={logoSizes} eager />
 			{/if}
 			{#if nameShown}
 				<span class={['so-header__name', String(name).trim().length <= 14 && 'so-header__name--short', so_o?.brand]}>{name}</span>
@@ -613,7 +613,7 @@
 		<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
 		<nav id="so-site-nav" class="so-header__nav" aria-labelledby={navNameId} bind:this={nav}>
 			<span id={navNameId} hidden lang={textLang('mainNav')}>{text().mainNav}</span>
-			<ul class="so-header__list">
+			<ul class={['so-header__list', so_o?.navList]}>
 				{#each groups as { item, children } (item.id)}
 					{#if children.length}
 						<li class={['so-header__item', 'so-header__group', (isCurrent(item.link) || children.some((c) => isCurrent(c.link))) && 'so-header__group--current']} onfocusout={(e) => onGroupFocusout(e, item.id)}>
@@ -679,6 +679,8 @@
 
 <style>
 	.so-header {
+		/* With a minimum height taller than the content, the content sits in the middle. */
+		align-content: center;
 		/* The submenu button: small beside a link under a mouse, a whole 44 px target under a finger. */
 		--so-header-sub-toggle: 28px;
 		/* A bar link's inline padding: the room each pill takes beside its words, narrower on a tablet's shorter row. */
@@ -1267,7 +1269,7 @@
 	/* For a moment, while the script measures it (measureFit): the row as wide as everything in it needs, on one line. */
 	:where(.so-header--measure) > .so-header__inner {
 		width: max-content;
-		max-width: none;
+		max-width: none !important;
 	}
 	:where(.so-header--measure) .so-header__brand,
 	:where(.so-header--measure) .so-header__name {

@@ -108,5 +108,45 @@
       "initials": "佐",
       "disclosure": "これは見本の推薦文です。お客様ご本人の言葉に、許可を得て差し替えてください。"
     }
+  },
+  "every-handle": {
+    "props": {
+      "portrait": {
+        "assetId": "@media:person-1",
+        "alt": ""
+      },
+      "sourceLabel": "Read the project story",
+      "sourceLink": {
+        "type": "url",
+        "target": "https://example.com/projects/ashford-kitchen"
+      }
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "paddingBlock": "4rem",
+          "paddingInline": "2rem",
+          "gap": "1.75rem",
+          "maxWidth": "26rem",
+          "minHeight": "34rem"
+        }
+      },
+      "quote": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "attribution": {
+        "base": {
+          "gap": "1.75rem"
+        }
+      },
+      "portrait": {
+        "base": {
+          "width": "6rem",
+          "aspectRatio": "4/3"
+        }
+      }
+    }
   }
 }

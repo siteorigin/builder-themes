@@ -55,11 +55,21 @@
 	<div class={['features__inner', so_o?.container]}>
 		{#if hasIntro}
 			<div class={['features__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="features__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['features__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['features__lead', so_o?.lead]}>{lead}</p>{/if}
+				<div class={['features__intro-split', so_o?.introSplit]}>
+					{#if has(eyebrow) || has(heading)}
+						<div class={['features__intro-title', so_o?.introHeading]}>
+							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="features__eyebrow">{eyebrow}</p>{/if}
+							{#if has(heading)}
+								<svelte:element data-so-text={so_text?.('heading')} this={headingLevel} class={['features__heading', so_o?.heading]}>{heading}</svelte:element>
+							{/if}
+						</div>
+					{/if}
+					{#if has(lead)}
+						<div class={['features__intro-copy', so_o?.introCopy]}>
+							<p data-so-text={so_text?.('lead')} class={['features__lead', so_o?.lead]}>{lead}</p>
+						</div>
+					{/if}
+				</div>
 			</div>
 		{/if}
 		{#if has(items)}
@@ -122,6 +132,23 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
+	}
+	/* The heading and the supporting text, stacked as the intro spaces them. Above a row of cards on a desktop they sit
+	   side by side: the split is how many of twelve columns the heading takes. */
+	.features__intro-split {
+		--features-intro-split: 7;
+		display: flex;
+		flex-direction: column;
+		row-gap: inherit;
+	}
+	.features__intro-title {
+		display: flex;
+		flex-direction: column;
+		row-gap: inherit;
+		min-width: 0;
+	}
+	.features__intro-copy {
+		min-width: 0;
 	}
 	.features__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -311,22 +338,20 @@
 		}
 		/* The title and its lead share one line of the page, the title at the start and the lead over the last columns,
 		   resting on the title's foot. */
-		:where(.features:not(.features--layout-sticky-split)) .features__intro {
+		:where(.features:not(.features--layout-sticky-split)) .features__intro-split {
 			display: grid;
-			grid-template-columns: 7fr 5fr;
-			grid-template-rows: 1fr auto;
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--features-intro-split) / 12) minmax(0, 1fr);
 			align-items: end;
 			column-gap: var(--so-space-2xl);
 		}
-		:where(.features:not(.features--layout-sticky-split)) :is(.features__eyebrow, .features__heading) {
-			grid-column: 1;
-			min-width: 0;
-		}
-		/* The lead spans the label's row as well, so a long one never pushes the label off its title. */
-		:where(.features:not(.features--layout-sticky-split)) .features__lead {
+		:where(.features:not(.features--layout-sticky-split)) .features__intro-copy {
 			grid-column: 2;
-			min-width: 0;
-			grid-row: 1 / span 2;
+		}
+		/* Alone, the heading keeps a little more room over the cards. */
+		:where(.features:not(.features--layout-sticky-split)) .features__intro-title:where(:only-child:has(> :only-child)) {
+			padding-block-end: var(--so-space-xs);
+		}
+		:where(.features:not(.features--layout-sticky-split)) .features__lead {
 			margin-block: 0 0.4em;
 		}
 		:where(.features--layout-sticky-split) .features__lead {

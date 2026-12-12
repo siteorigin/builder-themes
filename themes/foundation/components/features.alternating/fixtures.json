@@ -503,5 +503,124 @@
         }
       }
     }
+  },
+  "every-handle": {
+    "props": {
+      "items": [
+        {
+          "eyebrow": "First visit",
+          "title": "Two hours in your home, at a fixed fee",
+          "text": "We measure every room, photograph what is there and talk through how you use the space. Within the week you get a written summary and honest budget guidance, for $350.",
+          "image": {
+            "assetId": "@media:studio",
+            "alt": "Fabric and tile samples spread across the studio table"
+          },
+          "side": "end",
+          "linkLabel": "What the visit covers",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/visit"
+          }
+        },
+        {
+          "eyebrow": "Design",
+          "title": "Drawings any builder can price",
+          "text": "Measured plans, elevations and a schedule of finishes, revised with you until they are right. They are yours to keep, whether or not we manage the build.",
+          "image": {
+            "assetId": "@media:kitchen",
+            "alt": "A finished kitchen with pale oak units"
+          },
+          "side": "start",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        },
+        {
+          "eyebrow": "The build",
+          "title": "Samples at home, and a note every Friday",
+          "text": "Take fabrics, tiles and timber home for a week and choose them in your own light. Once work starts, a short note each Friday says what was done and what comes next.",
+          "image": {
+            "assetId": "@media:bedroom",
+            "alt": "A bedroom with linen curtains and a low oak bed"
+          },
+          "side": "end",
+          "linkLabel": "",
+          "link": {
+            "type": "none",
+            "target": ""
+          }
+        }
+      ]
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "paddingBlock": "4rem",
+          "minHeight": "34rem"
+        }
+      },
+      "container": {
+        "base": {
+          "maxWidth": "62rem",
+          "gap": "1.75rem"
+        }
+      },
+      "intro": {
+        "base": {
+          "maxWidth": "40rem",
+          "gap": "1.75rem"
+        }
+      },
+      "heading": {
+        "base": {
+          "maxWidth": "36rem"
+        }
+      },
+      "lead": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "rows": {
+        "base": {
+          "gap": "1.75rem"
+        }
+      },
+      "row": {
+        "base": {
+          "rowGap": "1.75rem",
+          "paddingBlock": "1.25rem"
+        }
+      },
+      "rowCopy": {
+        "base": {
+          "maxWidth": "26rem",
+          "paddingInline": "1.25rem"
+        }
+      },
+      "rowTitle": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "rowText": {
+        "base": {
+          "maxWidth": "26rem"
+        }
+      },
+      "rowFrame": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem"
+        }
+      },
+      "rowImage": {
+        "base": {
+          "aspectRatio": "4/3"
+        }
+      }
+    }
   }
 }

@@ -762,5 +762,131 @@
         }
       ]
     }
+  },
+  "every-handle": {
+    "props": {
+      "siteName": "Studio",
+      "links": [
+        {
+          "id": "n1",
+          "label": "Services",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services"
+          }
+        },
+        {
+          "id": "n2",
+          "label": "Residential",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services/residential"
+          },
+          "sub": true
+        },
+        {
+          "id": "n3",
+          "label": "Small workplaces",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services/workplaces"
+          },
+          "sub": true
+        },
+        {
+          "id": "n4",
+          "label": "Consultations",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/services/consultations"
+          },
+          "sub": true
+        },
+        {
+          "id": "n5",
+          "label": "Projects",
+          "link": {
+            "type": "page",
+            "target": "pg_capture1"
+          }
+        },
+        {
+          "id": "n6",
+          "label": "About",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/about"
+          }
+        },
+        {
+          "id": "n7",
+          "label": "Journal",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/journal"
+          }
+        },
+        {
+          "id": "n8",
+          "label": "Contact",
+          "link": {
+            "type": "url",
+            "target": "https://example.com/contact"
+          }
+        }
+      ],
+      "ctaLabel": "Book a consultation",
+      "ctaLink": {
+        "type": "url",
+        "target": "https://example.com/contact"
+      }
+    },
+    "overrides": {
+      "root": {
+        "base": {
+          "paddingBlock": "4rem",
+          "minHeight": "34rem"
+        }
+      },
+      "noticeInner": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem",
+          "maxWidth": "26rem"
+        }
+      },
+      "container": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem",
+          "minHeight": "3.5rem",
+          "maxWidth": "62rem"
+        }
+      },
+      "navList": {
+        "base": {
+          "gap": "0.75rem"
+        }
+      },
+      "logo": {
+        "base": {
+          "height": "3.5rem",
+          "maxWidth": "26rem"
+        }
+      },
+      "link": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem"
+        }
+      },
+      "action": {
+        "base": {
+          "paddingBlock": "1.25rem",
+          "paddingInline": "1.25rem",
+          "minHeight": "3.5rem"
+        }
+      }
+    }
   }
 }
