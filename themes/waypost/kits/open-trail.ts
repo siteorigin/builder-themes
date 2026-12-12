@@ -334,20 +334,23 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'media-end', tone: 'muted' } })
       ]),
       kitPage({ key: 'faqs', title: 'FAQs', route: '/faqs/', description: 'Practical answers about the tours at {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'FAQs', heading: 'Boots, weather and pace', headingLevel: 'h1', lead: 'Where we meet, what to bring and who each day suits. Anything else, ask Maren or Idris.', showBreadcrumbs: false }, { variant: { tone: 'default', layout: 'key' } }),
+        // Two heights at one window: who the marsh walk suits, before a word is read.
+        b.place('hero.panorama', {
+          eyebrow: '', heading: 'Can children come?', headingLevel: 'h1', lead: 'Marsh Birds is for all ages. Most other tours take children from about ten, and each tour’s page says who it suits.',
+          image: sampleImage('ot-hide'), primaryLabel: '', secondaryLabel: '', note: ''
+        }, { variant: { layout: 'inside' } }),
         b.place('faq.list', {
           eyebrow: '', heading: '', headingLevel: 'h2', lead: '',
           items: [
-            { id: 'q1', question: 'How do I book a tour?', answer: ['Send an enquiry from the Contact and booking page with the tour, the date you would like and the number of people. We reply with dates and the price, and confirm once we have agreed them.'] },
             { id: 'q2', question: 'What happens if the weather is bad?', answer: ['We go out in most weather and say what to wear. If it is unsafe we change the route or the day and tell you as early as we can.'] },
             { id: 'q3', question: 'How fit do I need to be?', answer: ['Each tour page says its pace and distance. If you are unsure, ask us.'] },
-            { id: 'q4', question: 'Can children come?', answer: ['On most tours, from about ten. Each page says who it suits.'] },
             { id: 'q5', question: 'Can I bring a dog?', answer: ['Dogs are welcome on the Headland Walk and the Ridge Day if kept on a lead. Please tell us when you ask.'] },
             { id: 'q6', question: 'Is food included?', answer: ['Each page lists what is included. Most tours include a hot drink; lunch is your own unless the page says otherwise.'] },
-            { id: 'q7', question: 'Can you run a private tour?', answer: ['Yes. Tell us who is coming and what you would like to do, and we will plan a day to suit.'] }
+            { id: 'q7', question: 'Can you run a private tour?', answer: ['Yes. Tell us who is coming and what you would like to do, and we will plan a day to suit.'] },
+            { id: 'q1', question: 'How do I book a tour?', answer: ['Send an enquiry from the Contact and booking page with the tour, the date you would like and the number of people. We reply with dates and the price, and confirm once we have agreed them.'] }
           ],
           structuredData: true
-        }),
+        }, { variant: { layout: 'beside' } }),
         b.place('booking.panel', { eyebrow: '', heading: 'Tell us which tour and when', lead: 'Tell us the tour, the dates you have in mind and who is coming.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: 'See the tours', secondaryLink: pageLink('tours'), details: [], phone: '', email: '', note: 'An enquiry is not a booking.' }, { variant: { layout: 'line' } })
       ]),
       kitPage({ key: 'book', title: 'Contact and booking', route: '/contact/', description: 'Ask {siteName} about a tour.' }, (b) => [

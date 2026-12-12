@@ -208,21 +208,24 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
         b.place('booking.panel', { eyebrow: '', heading: 'Tell the owner your dates', lead: 'Write with the dates you have in mind, who is coming and any dogs. The owner replies with what is free and the price.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: '', details: [], phone: '', email: '', note: 'An enquiry is not a reservation.' })
       ]),
       kitPage({ key: 'faqs', title: 'FAQs', route: '/faqs/', description: 'Answers about arriving, dogs, bedding and what to bring at {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'FAQs', heading: 'What guests ask the owner', headingLevel: 'h1', lead: 'Short answers to what guests usually want to know.', showBreadcrumbs: false }),
+        // The one answer that decides a stay for some guests, said first and shown in the bay's own pebbles.
+        b.place('hero.panorama', {
+          eyebrow: '', heading: 'Will my phone work?', headingLevel: 'h1', lead: 'The signal is patchy. There is Wi-Fi throughout the cottage.',
+          image: sampleImage('sw-signal'), primaryLabel: '', secondaryLabel: '', note: ''
+        }, { variant: { layout: 'inside' } }),
         b.place('faq.list', {
-          eyebrow: '', heading: '', headingLevel: 'h2', lead: '',
+          eyebrow: '', heading: 'What else guests ask', headingLevel: 'h2', lead: '',
           items: [
             { id: 'q1', question: 'When can we arrive and leave?', answer: ['Check-in is from 4pm and check-out is by 10am. The key is in a key safe and the owner sends you the code before you travel.'] },
             { id: 'q2', question: 'Are bed linen and towels provided?', answer: ['Yes. The beds are made for you and each guest has a bath towel. Please bring beach towels.'] },
             { id: 'q3', question: 'Are dogs welcome?', answer: ['Up to two well-behaved dogs are welcome. They are not allowed upstairs or on the furniture.'] },
             { id: 'q4', question: 'Is there parking?', answer: ['There is room for one car beside the cottage and more in the lane.'] },
-            { id: 'q5', question: 'Is there a signal for phones?', answer: ['The signal is patchy. Wi-Fi is available throughout the cottage.'] },
             { id: 'q6', question: 'Can the cottage take a cot or a high chair?', answer: ['Yes. Ask when you enquire and the owner will put them in place.'] },
             { id: 'q7', question: 'Is the cottage suitable for people who cannot manage steps?', answer: ['Not really. There are steps at the front door and a steep stair to the attic.'] },
             { id: 'q8', question: 'How do I book?', answer: ['Send an enquiry from the Ask about dates page. The owner replies with dates and the price, and confirms the booking once you agree the terms.'] }
           ],
           structuredData: true
-        }),
+        }, { variant: { layout: 'pairs' } }),
         b.place('booking.panel', { eyebrow: '', heading: 'Tell the owner your dates', lead: 'Write with the dates you have in mind, who is coming and any dogs. The owner replies with what is free and the price.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: '', details: [], phone: '', email: '', note: 'An enquiry is not a reservation.' })
       ]),
       kitPage({ key: 'book', title: 'Ask about dates', route: '/book/', description: 'Ask the owner of {siteName} about dates.' }, (b) => [

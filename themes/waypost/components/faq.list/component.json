@@ -408,6 +408,22 @@
 		}
 	],
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rows",
+			"options": {
+				"rows": {
+					"label": "Rows that open"
+				},
+				"pairs": {
+					"label": "Answers showing, two to a row"
+				},
+				"beside": {
+					"label": "Answers showing, beside large questions"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
