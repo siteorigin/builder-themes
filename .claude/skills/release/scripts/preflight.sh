@@ -87,7 +87,7 @@ else
           # The index lists each theme's current release alone, and versions only rise (shared/catalogue.ts).
           listed=$(jq -r --arg t "${row%@*}" '[keys[] | select(startswith($t + "@")) | ltrimstr($t + "@")] | join(", ")' "$out/catalogue-digests.json")
           if [ -n "$digest" ]; then
-            note "${row/@/ } is already published (manifest ${digest:0:12}): this release must build to that digest, or the theme needs a new version"
+            note "${row/@/ } is already published (manifest ${digest:0:12}): the release run skips it; if it has changed since, it needs a new version"
           elif ! newer=$(npx --no-install tsx --tsconfig tsconfig.json .claude/skills/release/scripts/listed-newer.ts "$out/catalogue-digests.json" "${row%@*}" "${row#*@}"); then
             bad "${row/@/ }: could not compare it with the versions the catalogue lists"
           elif [ -n "$newer" ]; then

@@ -280,7 +280,10 @@ holds both files to the code it ships now.
 `--reproducible` builds each release twice from empty caches and fails unless the archives are the same bytes. The
 covers and captures, which no archive holds, are drawn by the first build alone.
 `.github/workflows/sopack.yml` runs it on every pull request and push to `develop`, and keeps the output as artifacts. Each published theme builds in a job of its own (`scripts/published-themes.ts` lists them), so a release takes about
-as long as its slowest theme however many are published, and the signing job gathers the builds and signs them together.
+as long as its slowest theme however many are published, and the signing job gathers the builds and signs them together. A
+release run builds only the published themes whose version the live catalogue does not list yet
+(`scripts/published-themes.ts --unreleased`): a version is published once, so an unchanged theme is not built again,
+and a changed one needs a new version.
 Foundation is always published, so the whole path always runs: its release installs back under its own ID. It signs with
 this repository's public test key, which no released Builder trusts: that output says `"publishable": false` and is
 never published. Only its `release-key` job, dispatched by hand with `production` ticked, signs with SiteOrigin's

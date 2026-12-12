@@ -22,10 +22,13 @@ Read first: `AGENTS.md` ("Publishing a theme"), and `.github/workflows/sopack.ym
 ## What a release is, today
 
 The Sopack workflow's production run (`gh workflow run sopack.yml --ref develop -f production=true`) releases every
-theme in `PUBLISHED_THEMES` at the version its `pack.ts` gives; it takes no per-theme input. Its jobs:
+theme in `PUBLISHED_THEMES` at the version its `pack.ts` gives, less those the live catalogue already lists at that
+version; it takes no per-theme input. Its jobs:
 
-1. `release-build` builds each release twice from empty caches, with its kits' covers, unsigned.
-2. `release-key` runs in the `theme-release` environment, which needs no approval: once `release-build` passes, it
+1. `themes` lists the published themes whose version is new to the catalogue (`scripts/published-themes.ts
+   --unreleased`).
+2. `release-build` builds each of them in a job of its own, twice from empty caches, with its kits' covers, unsigned.
+3. `release-key` runs in the `theme-release` environment, which needs no approval: once `release-build` passes, it
    signs with `SOPACK_RELEASE_KEY` under the environment's `SOPACK_RELEASE_KEY_ID` and uploads `sopack-release`: each
    theme's `.sopack`, its `.sha256`, `release.json`, and the covers and full-length captures beside it with the
    Builder's `covers.json` and `captures.json`.
@@ -73,8 +76,9 @@ Read-only. It checks, each on a line of its own:
   fail after the whole build;
 - no release run is already going (`--resume` it instead);
 - which published themes' versions the live catalogue index already lists, read from its signed file's base64
-  `payload`. The run releases every published theme, so a version already listed is fine as long as it builds to the
-  digest the catalogue lists: a `note` says so, and step 5 checks it. A theme that changed since its last release needs
+  `payload`. The run builds only the published themes whose version the catalogue does not list yet (the Sopack
+  workflow's `themes` job, `scripts/published-themes.ts --unreleased`), so a version already listed is skipped: a
+  `note` says so. A theme that changed since its last release needs
   a new version (`version` in `themes/<id>/pack.ts`), through a pull request: ask the user what the new version is,
   never guess one. While the catalogue has no index (404), nothing is published, and every version is new.
 
@@ -158,7 +162,8 @@ node .claude/skills/release/scripts/verify.mjs ".tmp/release/$run" "$(cat .tmp/r
   .tmp/release/catalogue-digests.json
 ```
 
-It holds every release to the plan: every published theme and no other, each at its version, `publishable`, signed
+It holds every release to the plan: every published theme and no other (less those the catalogue already lists at
+their version, which the run skips), each at its version, `publishable`, signed
 under the environment's key ID, built twice to the same bytes, from the checked commit and the pinned Builder, with an
 archive matching its recorded size and SHA-256, a site kit listed, a cover of every kit page on both screens, each
 present beside the archive with its recorded size and SHA-256 (checked against `covers.json`), its content counts and a full-length capture of every kit page on both screens

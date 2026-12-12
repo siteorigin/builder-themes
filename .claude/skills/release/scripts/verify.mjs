@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Check a downloaded `sopack-release` artifact against what was meant to be released: every published theme at its
- * version, signed with the release key under the expected ID, built twice to the same bytes, from the dispatched
+ * version (less any the live catalogue already lists at that version, which a release run does not build again), signed with the release key under the expected ID, built twice to the same bytes, from the dispatched
  * commit and the pinned Builder, with archives that match their recorded SHA-256, the site kits and covers each release
  * record lists (a cover of every kit page on both screens, each beside the archive with its recorded size and SHA-256,
  * and listed by the Builder's covers.json for this release), and any
@@ -33,7 +33,12 @@ const fail = (msg) => {
 const found = readdirSync(dir, { withFileTypes: true })
   .filter((e) => e.isDirectory() && existsSync(join(dir, e.name, 'release.json')))
   .map((e) => e.name);
-for (const { id } of themes) if (!found.includes(id)) fail(`${id}: no release in the artifact`);
+for (const { id, version } of themes) {
+  if (found.includes(id)) continue;
+  // A version is published once: the release run builds only the themes whose version the catalogue does not list.
+  if (catalogue[`${id}@${version}`]) console.log(`skip  ${id} ${version}: already in the catalogue, not built again`);
+  else fail(`${id}: no release in the artifact`);
+}
 for (const id of found) if (!themes.some((t) => t.id === id)) fail(`${id}: released, but not a published theme`);
 
 for (const { id, version } of themes.filter((t) => found.includes(t.id))) {

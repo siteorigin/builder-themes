@@ -54,8 +54,12 @@ const out = join(root, 'dist', 'sopack');
 const github = !!process.env.GITHUB_ACTIONS;
 const requireProduction = flag('require-production');
 
-const themes: AuthoredPack[] = PUBLISHED_THEMES.filter((t) => !only || t.id === only);
-if (only && !themes.length) throw new Error(`No published theme has the ID "${only}" (PUBLISHED_THEMES, themes/index.ts).`);
+// `--only` names one theme, or several separated by commas (the Sopack workflow signs the themes it built that way).
+const onlyIds = only?.split(',').map((id) => id.trim()).filter(Boolean);
+if (only !== undefined && !onlyIds?.length) throw new Error('--only names no theme.');
+const unknown = onlyIds?.filter((id) => !PUBLISHED_THEMES.some((t) => t.id === id)) ?? [];
+if (unknown.length) throw new Error(`No published theme has the ID ${unknown.map((id) => `"${id}"`).join(', ')} (PUBLISHED_THEMES, themes/index.ts).`);
+const themes: AuthoredPack[] = PUBLISHED_THEMES.filter((t) => !onlyIds || onlyIds.includes(t.id));
 // Foundation is always published, so a run that would pack nothing is a mistake, never a success.
 if (!themes.length) throw new Error('No theme is published (PUBLISHED_THEMES in themes/index.ts is empty): there is nothing to pack.');
 

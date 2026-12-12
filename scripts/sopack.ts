@@ -15,7 +15,7 @@
  *                                  (shared/release-offers.ts)
  *
  *   npm run sopack                           every published theme
- *   npm run sopack -- --only <id>            one of them
+ *   npm run sopack -- --only <id>[,<id>…]    one of them, or several
  *   npm run sopack -- --reproducible         build each release twice, from empty thumbnail caches, and fail unless the
  *                                            two archives are the same bytes
  *   npm run sopack -- --build-only           build the releases and their covers into .tmp/sopack/ and stop: no key is
