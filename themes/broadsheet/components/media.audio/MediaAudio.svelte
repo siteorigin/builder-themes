@@ -120,12 +120,12 @@
 					<div class={['audio__extras', so_o?.extras]}>
 						{#if has(transcript)}
 							<details class="audio__transcript">
-								<summary class="audio__summary"><SoIcon name="plus" class="audio__toggle-icon" /><span data-so-text={so_text?.('transcriptLabel')}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</span></summary>
-								<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class="audio__transcript-text" />
+								<summary class={['audio__summary', so_o?.transcriptLabel]}><SoIcon name="plus" class="audio__toggle-icon" /><span data-so-text={so_text?.('transcriptLabel')}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</span></summary>
+								<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio__transcript-text', so_o?.transcript]} />
 							</details>
 						{/if}
 						{#if download}
-							<SoLink link={download} class="audio__download"><span data-so-text={so_text?.('downloadLabel')}>{has(downloadLabel) ? downloadLabel : 'Download'}</span></SoLink>
+							<SoLink link={download} class={['audio__download', so_o?.download]}><span data-so-text={so_text?.('downloadLabel')}>{has(downloadLabel) ? downloadLabel : 'Download'}</span></SoLink>
 						{/if}
 					</div>
 				{/if}

@@ -42,7 +42,7 @@
 		<div class={['video__inner', so_o?.container]}>
 			{#if hasIntro}
 				<div class={['video__intro', so_o?.intro]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="video__eyebrow">{eyebrow}</p>{/if}
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['video__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 					{#if has(heading)}
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['video__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}

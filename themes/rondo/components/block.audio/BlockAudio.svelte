@@ -41,7 +41,7 @@
 	{#if has(title) || has(artist)}
 		<figcaption class="so-audio-block__caption">
 			{#if has(title)}<p data-so-text={so_text?.('title')} class={['so-audio-block__title', so_o?.title]}>{title}</p>{/if}
-			{#if has(artist)}<p data-so-text={so_text?.('artist')} class="so-audio-block__artist">{artist}</p>{/if}
+			{#if has(artist)}<p data-so-text={so_text?.('artist')} class={['so-audio-block__artist', so_o?.artist]}>{artist}</p>{/if}
 		</figcaption>
 	{/if}
 	{#if src}
@@ -51,12 +51,12 @@
 		<div class="so-audio-block__extras">
 			{#if has(transcript)}
 				<details class="so-audio-block__transcript">
-					<summary class="so-audio-block__summary"><SoIcon name="plus" class="so-audio-block__toggle-icon" /><span data-so-text={so_text?.('transcriptLabel')}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</span></summary>
-					<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class="so-audio-block__transcript-text" />
+					<summary class={['so-audio-block__summary', so_o?.transcriptLabel]}><SoIcon name="plus" class="so-audio-block__toggle-icon" /><span data-so-text={so_text?.('transcriptLabel')}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</span></summary>
+					<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['so-audio-block__transcript-text', so_o?.transcript]} />
 				</details>
 			{/if}
 			{#if download}
-				<SoLink link={download} class="so-audio-block__download"><span data-so-text={so_text?.('downloadLabel')}>{has(downloadLabel) ? downloadLabel : 'Download'}</span></SoLink>
+				<SoLink link={download} class={['so-audio-block__download', so_o?.download]}><span data-so-text={so_text?.('downloadLabel')}>{has(downloadLabel) ? downloadLabel : 'Download'}</span></SoLink>
 			{/if}
 		</div>
 	{/if}

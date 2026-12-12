@@ -161,13 +161,13 @@
 	},
 	"media.audio": {
 		"check": "static",
-		"shipped": "ae9bae0469891480a1da7344ac76d5697771112caf601997bebfb1ca37ff6b36",
-		"unmarked": "41bd39abb980622c7970d650f61e38096ddc93a79f60fed5bc94141a2d984b45"
+		"shipped": "97362177673721fa8e13847b0b03debe94a0bfed6e08a4a8a7edf4f01369b5f8",
+		"unmarked": "5bd97f3559fec148352a6252d2a1ff5ac5f288b649fe87b6e5ae59e211900ba8"
 	},
 	"block.audio": {
 		"check": "static",
-		"shipped": "e8c5d3484ec799698209a594b5344894b200275a6bb144966a4b002ec8a2c2d0",
-		"unmarked": "490430ce0b65faa70ddcaffa0d4ee804f960a6fce4e45c641b5540992a2c998e"
+		"shipped": "d7b646a282fda77a12d73b5b56b7d09647719113adeaed86ca36c806acb7b176",
+		"unmarked": "f8db2e7c0f6104761c7cabaf5e2773082106e197f6a65f618976e780bf39323a"
 	},
 	"shell.footer": {
 		"check": "static",

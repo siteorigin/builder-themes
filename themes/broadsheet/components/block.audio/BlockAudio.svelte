@@ -147,13 +147,13 @@
 	{/if}
 	{#if has(transcript)}
 		<details class="audio-block__transcript">
-			<summary data-so-text={so_text?.('transcriptLabel')} class="audio-block__summary" bind:this={summary}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
-			<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class="audio-block__transcript-text" />
+			<summary data-so-text={so_text?.('transcriptLabel')} class={['audio-block__summary', so_o?.transcriptLabel]} bind:this={summary}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</summary>
+			<SoRichText data-so-text={so_text?.('transcript')} value={transcript} class={['audio-block__transcript-text', so_o?.transcript]} />
 		</details>
 	{/if}
 	<p class="so-visually-hidden" role="status">{announced}</p>
 	{#if download}
-		<SoLink data-so-text={so_text?.('downloadLabel')} link={download} class="audio-block__download">{has(downloadLabel) ? downloadLabel : 'Download'}</SoLink>
+		<SoLink data-so-text={so_text?.('downloadLabel')} link={download} class={['audio-block__download', so_o?.download]}>{has(downloadLabel) ? downloadLabel : 'Download'}</SoLink>
 	{/if}
 </div>
 
