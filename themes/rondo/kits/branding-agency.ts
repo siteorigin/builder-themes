@@ -492,7 +492,11 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             scope: { type: 'string', label: 'Scope', default: '', multiline: true, description: 'What the service covers, in a sentence or two.' },
             deliverables: { type: 'richtext', label: 'What you receive', default: [], description: 'A short list of what the client receives at the end.' },
             bestFor: { type: 'string', label: 'Best for', default: '', multiline: true },
-            timescale: { type: 'string', label: 'Timescale', default: '' }
+            timescale: { type: 'string', label: 'Timescale', default: '' },
+            sampleHeading: { type: 'string', label: 'Example: its headline', default: '', description: 'A line from something this service made, set large on a sheet.' },
+            sampleText: { type: 'richtext', label: 'Example: its text', default: [] },
+            sampleImage: { type: 'image', label: 'Example: its picture', default: { assetId: null, alt: '' } },
+            sampleCredit: { type: 'string', label: 'Example: whose it is', default: '', description: 'Shown under the example. With none, the page shows the service’s picture instead.' }
           },
           authorArchives: false,
           rss: false,
@@ -510,6 +514,9 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             excerpt: 'Who you are for, what you offer and how you sound, on one page you can agree before anything is drawn.',
             featuredImage: sampleRef('fs-process'),
             values: {
+              sampleHeading: 'Bread for the neighbourhood.',
+              sampleText: ['For people who buy their bread on the way home.', 'We sound warm, quick and a little messy. We say what came out of the oven this morning. We never say “artisan”.'].join('\n\n'),
+              sampleCredit: 'Made for Kettle & Fold, a fictional bakery. It is the example on all three services.',
               scope: 'Interviews with your team and, where you can arrange it, your customers; a review of what exists; a positioning workshop; and one written page of positioning and voice.',
               deliverables: [
                 '- A one-page positioning: audience, offer and difference',
@@ -535,6 +542,8 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             excerpt: 'A mark, type, colour and a first set of applications, drawn together and tested on real things.',
             featuredImage: sampleRef('fs-wall'),
             values: {
+              sampleImage: sampleImage('fs-kettle-cover'),
+              sampleCredit: 'Made for Kettle & Fold, a fictional bakery. It is the example on all three services.',
               scope: 'Marks and wordmarks, typefaces, colour, layout rules and a first set of applications on the things you will use most: signs, packaging, print or screens.',
               deliverables: [
                 '- A mark and wordmark in every format you need',
@@ -561,6 +570,10 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
             excerpt: 'Rules short enough to be read, files organised for whoever inherits them, and a session to get your team using them.',
             featuredImage: sampleRef('fs-orchard-cover'),
             values: {
+              sampleHeading: 'One quarter circle on each bag.',
+              sampleText: ['Violet on paper bags, lime on boxes. Always in a bottom corner.', 'Print the mark in brown, and keep it clear of the fold.'].join('\n\n'),
+              sampleImage: sampleImage('fs-kettle-detail'),
+              sampleCredit: 'Made for Kettle & Fold, a fictional bakery. It is the example on all three services.',
               scope: 'A guidelines document sized to your organisation, templates for the things you make every week, and a working session with the people who will use them.',
               deliverables: [
                 '- Guidelines in a form your team will open, not a hundred-page PDF',

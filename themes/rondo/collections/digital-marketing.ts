@@ -93,11 +93,98 @@ const move = (b: ContentBuilder, id: string, label: string, field: string) =>
 /** The enquiry row every page of the kit ends on. */
 const enquiry = (b: ContentBuilder, text: string, label: string) => enquiryRow(b, text, label, pageLink('contact'), 'strip', CALL_NOTE);
 
+/** Holds while a service's example is in this format. */
+const format = (kind: string): Condition => ({ ref: entry('field.exampleFormat'), eq: kind });
+
+const MONO = 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace';
+
+/**
+ * The work in its own format: a search result, an advert, an email or a measured event, set large on a white sheet on the
+ * kit's blue. The four formats share their fields, and each draws them as the thing itself is drawn.
+ */
+const example = (b: ContentBuilder) => {
+  const line = (id: string, extra: StyleProps = {}) => b.text(id, 'p', entry('field.exampleLine'), { name: 'Line above', when: entry('field.exampleLine'), styles: { textStyle: tok('text.small'), ...extra } });
+  const title = (id: string, styles: { base: StyleProps; phone?: StyleProps }) => b.text(id, 'p', entry('field.exampleTitle'), { name: 'Title', when: entry('field.exampleTitle'), styles: { ...styles, base: { overflowWrap: 'break-word', textWrap: 'balance', ...styles.base } } });
+  const text = (id: string, extra: StyleProps = {}) => b.text(id, 'p', entry('field.exampleText'), { name: 'Text', when: entry('field.exampleText'), styles: { textStyle: tok('text.lead'), maxWidth: '36em', ...extra } });
+  const PAD = { base: { layout: 'stack', gap: tok('space.md'), paddingBlock: tok('space.xl'), paddingInline: tok('space.xl') } as StyleProps, phone: { paddingBlock: tok('space.md'), paddingInline: tok('space.md') } as StyleProps };
+
+  const search = b.el('search', 'div', { name: 'Search result', when: format('search'), styles: { base: { layout: 'stack' } } }, [
+    b.el('search-result', 'div', { name: 'Result', styles: PAD }, [
+      line('search-address'),
+      title('search-title', { base: { textStyle: tok('text.h1'), fontSize: 'min(var(--so-text-h1-size), 11.5cqi)', color: tok('color.brand') } }),
+      text('search-text')
+    ]),
+    b.el('search-page', 'div', { name: 'The page it opens', when: entry('field.exampleFoot'), styles: { ...PAD, base: { ...PAD.base, borderBlockStart: tok('border.strong') } } }, [
+      b.text('search-page-text', 'p', entry('field.exampleFoot'), { name: 'The page it opens', styles: { base: { textStyle: tok('text.h2'), maxWidth: '24em' }, phone: { textStyle: tok('text.h3') } } })
+    ])
+  ]);
+
+  const advert = b.el('advert', 'div', { name: 'Advert', when: format('advert'), styles: { base: { layout: 'row', align: 'stretch' }, tablet: { layout: 'stack' }, phone: { layout: 'stack' } } }, [
+    b.el('advert-words', 'div', { name: 'Advert', styles: { ...PAD, base: { ...PAD.base, justify: 'space-between', gap: tok('space.xl'), customCss: 'flex: 1 1 0' }, phone: { ...PAD.phone, gap: tok('space.lg') } } }, [
+      line('advert-line'),
+      title('advert-title', { base: { textStyle: tok('text.display'), fontSize: 'min(var(--so-text-display-size), 12.5cqi)', maxWidth: '7em' } }),
+      text('advert-text')
+    ]),
+    b.el('advert-picture', 'div', { name: 'Picture', when: entry('field.exampleImage'), styles: { base: { width: '42%', flexShrink: 0 }, tablet: { width: 'fill' }, phone: { width: 'fill' } } }, [
+      b.image('advert-image', entry('field.exampleImage'), { name: 'Picture', styles: { base: { width: 'fill', height: '100%', objectFit: 'cover' }, tablet: { height: 'auto', aspectRatio: '16 / 9' }, phone: { height: 'auto', aspectRatio: '4 / 3' } } })
+    ])
+  ]);
+
+  const email = b.el('email', 'div', { name: 'Email', when: format('email'), styles: { base: { layout: 'stack' } } }, [
+    b.el('email-head', 'div', { name: 'Sender and subject', styles: { ...PAD, base: { ...PAD.base, gap: tok('space.xs'), borderBlockEnd: tok('border.strong') } } }, [
+      line('email-from'),
+      title('email-subject', { base: { textStyle: tok('text.h1') }, phone: { textStyle: tok('text.h2') } })
+    ]),
+    b.el('email-letter', 'div', { name: 'Letter', styles: { base: { layout: 'row', align: 'stretch' }, phone: { layout: 'stack' } } }, [
+      b.el('email-picture', 'div', { name: 'Picture', when: entry('field.exampleImage'), styles: { base: { width: '50%', flexShrink: 0 }, phone: { width: 'fill' } } }, [
+        b.image('email-image', entry('field.exampleImage'), { name: 'Picture', styles: { width: 'fill', height: '100%', aspectRatio: '4 / 3', objectFit: 'cover' } })
+      ]),
+      b.el('email-words', 'div', { name: 'Words', styles: { ...PAD, base: { ...PAD.base, justify: 'space-between', minWidth: '0', customCss: 'flex: 1 1 0' } } }, [
+        text('email-text'),
+        b.text('email-foot', 'p', entry('field.exampleFoot'), { name: 'Sign-off', when: entry('field.exampleFoot'), styles: { textStyle: tok('text.small') } })
+      ])
+    ])
+  ]);
+
+  // An event is written as it is sent: its name and what goes with it, in the type of the thing itself.
+  const detail = b.el('event-detail', 'div', { name: 'What is sent', styles: { base: { layout: 'grid', gridTemplate: '2fr 3fr', columnGap: tok('space.lg'), paddingBlock: tok('space.sm'), borderBlockStart: tok('border.default') }, phone: { gridTemplate: '1fr', rowGap: tok('space.2xs') } } }, [
+    b.text('event-detail-name', 'dt', { $item: 'name' }, { name: 'Name', styles: { textStyle: tok('text.body'), overflowWrap: 'anywhere', fontFamily: MONO } }),
+    b.text('event-detail-what', 'dd', { $item: 'what' }, { name: 'What it says', styles: { textStyle: tok('text.body'), customCss: 'margin: 0' } })
+  ]);
+  (b.nodes as Record<string, unknown>)['event-each'] = { id: 'event-each', kind: 'repeat', name: 'Each thing sent', list: entry('field.exampleItems'), children: [detail] };
+  const event = b.el('event', 'div', { name: 'Measured event', when: format('event'), styles: PAD }, [
+    line('event-line'),
+    title('event-name', { base: { textStyle: tok('text.h1'), fontSize: 'min(var(--so-text-h1-size), 7.5cqi)', overflowWrap: 'anywhere', textWrap: 'wrap', fontFamily: MONO, letterSpacing: '-0.05em' } }),
+    text('event-text'),
+    b.el('event-list', 'dl', { name: 'What is sent with it', when: entry('field.exampleItems'), styles: { base: { layout: 'stack', customCss: 'margin: 0' } } }, ['event-each']),
+    b.text('event-foot', 'p', entry('field.exampleFoot'), { name: 'Rule', when: entry('field.exampleFoot'), styles: { textStyle: tok('text.h3'), maxWidth: '28em' } })
+  ]);
+
+  return b.el('example', 'section', { name: 'An example of the work', when: { ref: entry('field.exampleFormat'), ne: 'none' }, styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.2xl'), background: tok('color.brand'), color: tok('color.on-brand') }, phone: { paddingBlock: tok('space.lg') } } }, [
+    b.el('example-inner', 'div', { name: 'Example (content)', styles: { base: { ...WIDTH, layout: 'stack', gap: tok('space.md') } } }, [
+      b.el('example-sheet', 'div', { name: 'Sheet', styles: { base: { width: '84%', background: tok('color.surface'), color: tok('color.text'), containerType: 'inline-size' }, tablet: { width: 'fill' }, phone: { width: 'fill' } } }, [search, advert, email, event]),
+      b.text('example-credit', 'p', entry('field.exampleCredit'), { name: 'Whose it is', when: entry('field.exampleCredit'), styles: { textStyle: tok('text.small') } })
+    ])
+  ]);
+};
+
+/** Under an example: who the service is for, large, beside what it covers and what happens next. */
+const terms = (b: ContentBuilder) =>
+  b.el('terms', 'div', { name: 'Who and what', when: { ref: entry('field.exampleFormat'), ne: 'none' }, collapseEmpty: true, styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.3xl') } } }, [
+    b.el('terms-inner', 'div', { name: 'Who and what (content)', collapseEmpty: true, styles: { base: { ...WIDTH, layout: 'grid', gridTemplate: '7fr 5fr', columnGap: tok('space.2xl'), rowGap: tok('space.lg') }, phone: { gridTemplate: '1fr' } } }, [
+      b.text('terms-audience', 'p', entry('field.audience'), { name: 'Who it is for', when: entry('field.audience'), styles: { base: { textStyle: tok('text.h2'), textWrap: 'balance' } } }),
+      b.el('terms-rest', 'div', { name: 'What it covers', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.md') } } }, [
+        b.text('terms-scope', 'p', entry('field.scope'), { name: 'What it covers', when: entry('field.scope'), styles: { textStyle: tok('text.body') } }),
+        b.text('terms-next', 'p', entry('field.nextStep'), { name: 'Next step', when: entry('field.nextStep'), styles: { textStyle: tok('text.body') } })
+      ])
+    ])
+  ]);
+
 const SERVICE_LAYOUT = collectionLayout(
   {
     id: 'digital-marketing-service',
     name: 'Good Measure: service',
-    description: 'A service page: the discipline across the page, then its picture beside who it is for, what it covers and the next step, the text, and an enquiry link.',
+    description: 'A service page: the discipline across the page, then an example of the work in its own format (a search result, an advert, an email or a measured event), who it is for, what it covers, the text, and an enquiry link. With no example, its picture and facts stand there.',
     tags: ['service', 'agency', 'marketing', 'creative'],
     target: 'entry',
     kind: 'structured'
@@ -105,11 +192,13 @@ const SERVICE_LAYOUT = collectionLayout(
   (b) => [
     b.el('service', 'article', { name: 'Service' }, [
       opening(b, 'Service', 'field.channel'),
-      sheet(b, [
+      example(b),
+      terms(b),
+      b.el('plain', 'div', { name: 'With no example', when: format('none') }, [sheet(b, [
         fact(b, 'fact-audience', 'Who it is for', 'field.audience'),
         fact(b, 'fact-scope', 'What it covers', 'field.scope'),
         fact(b, 'fact-next', 'Next step', 'field.nextStep')
-      ]),
+      ])]),
       bodyBand(b),
       enquiry(b, 'What would it cost, and what would it earn?', 'Request a discovery call'),
       entryNav(b, 'Next service', 'Previous service', { label: 'All services', link: collectionLink('services') })

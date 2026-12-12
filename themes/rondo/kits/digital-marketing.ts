@@ -291,7 +291,33 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             channel: { type: 'string', label: 'Channel', default: '' },
             audience: { type: 'string', label: 'Who it is for', default: '' },
             scope: { type: 'string', label: 'What it covers', default: '' },
-            nextStep: { type: 'string', label: 'Next step', default: '' }
+            nextStep: { type: 'string', label: 'Next step', default: '' },
+            exampleFormat: {
+              type: 'enum',
+              label: 'Example: what it is',
+              default: 'none',
+              options: [
+                { value: 'none', label: 'No example (show the picture)' },
+                { value: 'search', label: 'A search result' },
+                { value: 'advert', label: 'An advert' },
+                { value: 'email', label: 'An email' },
+                { value: 'event', label: 'A measured event' }
+              ]
+            },
+            exampleLine: { type: 'string', label: 'Example: the line above', default: '', description: 'A web address, “Sponsored”, or who an email is from.' },
+            exampleTitle: { type: 'string', label: 'Example: its title', default: '', description: 'The result’s title, the advert’s headline, the subject or the event’s name.' },
+            exampleText: { type: 'string', label: 'Example: its text', default: '', multiline: true },
+            exampleImage: { type: 'image', label: 'Example: its picture', default: { assetId: null, alt: '' }, description: 'For an advert or an email.' },
+            exampleItems: {
+              type: 'list',
+              label: 'Example: what an event sends',
+              itemLabel: 'Detail',
+              titleField: 'name',
+              default: [],
+              fields: { name: { type: 'string', label: 'Name', default: '' }, what: { type: 'string', label: 'What it says', default: '' } }
+            },
+            exampleFoot: { type: 'string', label: 'Example: the last line', default: '', multiline: true, description: 'How the page opens, how the email ends, or the rule for an event.' },
+            exampleCredit: { type: 'string', label: 'Example: whose it is', default: '' }
           },
           cardFields: ['channel', 'audience']
         },
@@ -309,7 +335,13 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               channel: 'Organic search',
               audience: 'Businesses whose customers already search for what they sell and cannot find them.',
               scope: 'A search audit, a page and keyword plan, briefs for what gets written, and editing of what goes live.',
-              nextStep: 'A discovery call, then a written audit scope you can say yes or no to.'
+              nextStep: 'A discovery call, then a written audit scope you can say yes or no to.',
+              exampleFormat: 'search',
+              exampleLine: 'ledgerandlamp.example › guides › first-meeting',
+              exampleTitle: 'What should I bring to a first meeting with a bookkeeper?',
+              exampleText: 'Bank statements, the shoebox of receipts and last year’s return, if you can find it. What each one is for, and what can wait.',
+              exampleFoot: 'Bring the shoebox. Nobody sorts it first, and sorting it is our job.',
+              exampleCredit: 'Made for Ledger & Lamp, a fictional bookkeeping practice.'
             },
             body: [
               '## What you get',
@@ -328,7 +360,13 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               channel: 'Paid search and paid social',
               audience: 'Teams with something to sell now and a budget they would like to stop guessing about.',
               scope: 'Account set-up or a rebuild, campaign structure, advert copy and landing page briefs, and weekly care of the account.',
-              nextStep: 'A discovery call, then a review of any existing accounts with you in the room.'
+              nextStep: 'A discovery call, then a review of any existing accounts with you in the room.',
+              exampleFormat: 'advert',
+              exampleLine: 'Sponsored · parcelunion.example',
+              exampleTitle: 'Six parcels. One van.',
+              exampleText: 'Send them together before noon and they travel together.',
+              exampleImage: sampleImage('gm-case-parcelunion'),
+              exampleCredit: 'Made for Parcel Union, a fictional parcel service.'
             },
             body: [
               '## What you get',
@@ -347,7 +385,14 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               channel: 'Email, newsletter and automation',
               audience: 'Businesses with customers they could be writing to and a list kept in more than one place.',
               scope: 'List clean-up and consent, a sending calendar, templates, a welcome sequence, and the first few campaigns written with you.',
-              nextStep: 'A discovery call, then a look at the lists and tools you already have.'
+              nextStep: 'A discovery call, then a look at the lists and tools you already have.',
+              exampleFormat: 'email',
+              exampleLine: 'Fieldstone Garden Centre',
+              exampleTitle: 'Your tulips can go in now',
+              exampleText: 'You bought bulbs from us in September. The ground has cooled, so this is the week. Plant them three times as deep as they are tall, pointed end up, and leave them alone until spring.',
+              exampleImage: sampleImage('gm-case-fieldstone'),
+              exampleFoot: 'You get this because you asked us to remind you. One click stops it.',
+              exampleCredit: 'Made for Fieldstone, a fictional garden centre.'
             },
             body: [
               '## What you get',
@@ -366,7 +411,17 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               channel: 'Measurement',
               audience: 'Anyone who has analytics installed and could not explain what it is telling them.',
               scope: 'A tracking plan, consent-aware set-up, a short list of questions the business needs answered, and a reporting page built around them.',
-              nextStep: 'A discovery call, then an account walk-through in which you stay logged in and we look over your shoulder.'
+              nextStep: 'A discovery call, then an account walk-through in which you stay logged in and we look over your shoulder.',
+              exampleFormat: 'event',
+              exampleLine: 'When somebody asks for a first meeting',
+              exampleTitle: 'meeting_requested',
+              exampleItems: [
+                { id: 'item_1', name: 'guide_read', what: 'The guide they came from' },
+                { id: 'item_2', name: 'partner', what: 'Which of the two partners they asked for' },
+                { id: 'item_3', name: 'consent', what: 'Whether they agreed to be counted' }
+              ],
+              exampleFoot: 'Counted once, when the form says it was sent. No consent, no count.',
+              exampleCredit: 'Made for Ledger & Lamp, a fictional bookkeeping practice.'
             },
             body: [
               '## What you get',
