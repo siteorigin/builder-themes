@@ -82,9 +82,10 @@
 			<ol class="intro__crumbs">
 				{#each steps as step, i (i)}
 					<li class="intro__crumb">
-						{#if i > 0}<span class="intro__crumb-mark" aria-hidden="true">/</span>{/if}
 						{#if i < steps.length - 1}
 							<a class="intro__crumb-link" href={resolve(step.route)} lang={step.name ? undefined : textLang('home')}>{step.name || text().home}</a>
+							<!-- After its step, so a trail that wraps never starts a line with the mark. -->
+							<span class="intro__crumb-mark" aria-hidden="true">/</span>
 						{:else}
 							<span aria-current="page">{step.name}</span>
 						{/if}

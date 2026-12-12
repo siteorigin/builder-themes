@@ -61,11 +61,11 @@
 	};
 </script>
 
-<!-- An email address may break after its @ and before each dot, never mid-word, and a range of times ("10 am–2 pm") stays
+<!-- An email address may break after its @ and nowhere else, and a range of times ("10 am–2 pm") stays
      on one line while the words around it wrap; unlinked hours for several days take a line a day. The words stay the
      same to copy or hear. -->
 {#snippet ranges(parts)}{#each parts as part, i (i)}{#if i % 2}<span class="facts__range">{part}</span>{:else}{part}{/if}{/each}{/snippet}
-{#snippet address(value, link)}{#if emailish(value, link)}{#each String(value).split(/(?<=@)|(?=\.)/) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else if !has(link) && hoursLines(value)}{#each hoursLines(value) as line, i (i)}<span class="facts__line">{@render ranges(line)}</span>{/each}{:else}{@render ranges(String(value).split(CLOCK_RANGE))}{/if}{/snippet}
+{#snippet address(value, link)}{#if emailish(value, link)}{#each String(value).split(/(?<=@)/) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else if !has(link) && hoursLines(value)}{#each hoursLines(value) as line, i (i)}<span class="facts__line">{@render ranges(line)}</span>{/each}{:else}{@render ranges(String(value).split(CLOCK_RANGE))}{/if}{/snippet}
 
 <!-- With no fact to show the block is left out, heading and frame too; in Edit it stays to be filled. -->
 {#if shown.length || so_editing}

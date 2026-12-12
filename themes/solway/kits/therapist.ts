@@ -444,7 +444,7 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           facts: [
             { icon: 'clock', label: CALL_TIME.charAt(0).toUpperCase() + CALL_TIME.slice(1) },
             { icon: 'banknote', label: 'It is free' },
-            { icon: 'mail', label: 'I reply within two days' }
+            { icon: 'mail', label: 'I reply within two working days' }
           ],
           image: sampleImage('therapist-room-detail')
         }),

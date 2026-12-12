@@ -499,7 +499,7 @@
 				{#if phoneLink || emailLink}
 					<ul class="so-form__ways">
 						{#if phoneLink}<li class="so-form__way"><SoIcon name="phone" class="so-form__way-icon" /><SoLink link={phoneLink} appearance="link" class="so-form__way-link"><bdi>{phone}</bdi></SoLink></li>{/if}
-						{#if emailLink}<li class="so-form__way"><SoIcon name="mail" class="so-form__way-icon" /><SoLink link={emailLink} appearance="link" class="so-form__way-link"><!-- It may break after its @ and before a dot, never inside a word. --><span>{#each String(email).split(/(?<=@)|(?=\.)/) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}</span></SoLink></li>{/if}
+						{#if emailLink}<li class="so-form__way"><SoIcon name="mail" class="so-form__way-icon" /><SoLink link={emailLink} appearance="link" class="so-form__way-link"><!-- It may break after its @ and nowhere else. --><span>{#each String(email).split(/(?<=@)/) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}</span></SoLink></li>{/if}
 					</ul>
 				{/if}
 				<p data-so-text={connected ? undefined : so_text?.('offlineMessage')} class="so-form__offline-text">{offlineText}</p>
@@ -908,6 +908,13 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
+	}
+	/* Reading size on a phone, so a long address needs no break but the one after its @. */
+	@media (max-width: 479.98px) {
+		.so-form__ways {
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
+		}
 	}
 	.so-form__way {
 		display: flex;

@@ -82,7 +82,7 @@ export const SERVICE_ARCHIVE_LAYOUT = serviceArchive({
   name: 'Services index',
   description: 'The services on one long visit card, hairlines between: a small picture, the linked title and summary and the facts to compare (how long, format, fee) as aligned pairs, then the next step.',
   compare: true,
-  next: { heading: 'Not sure which you need?', text: 'Tell us what you have noticed, in your own words. We will say which appointment to ask for.', label: 'Ask the practice' }
+  next: { heading: 'Not sure which you need?', text: 'Tell us who the appointment is for and what kind of visit you have in mind. We will say which appointment to ask for.', label: 'Ask the practice' }
 });
 /** Services that share their arrangements (a counsellor's areas of support): larger titles, and who each one suits beside them. */
 export const SERVICE_LIST_LAYOUT = serviceArchive({

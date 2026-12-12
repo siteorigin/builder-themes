@@ -93,7 +93,7 @@ const PEOPLE = [
   {
     id: ID.helen,
     slug: 'helen-marsh',
-    days: 'Monday to Thursday, in the clinic',
+    days: 'Monday to Thursday, and online after a first visit',
     name: 'Helen Marsh',
     role: 'Principal physiotherapist',
     specialisms: 'Back, neck and persistent pain',
@@ -104,7 +104,7 @@ const PEOPLE = [
       '## How Helen works',
       'She begins with your account of what has been happening and what you would like to be able to do. She shows you what she finds on a model, and she writes your exercises down so that you are not trying to remember them.',
       '## Seeing Helen',
-      'Helen sees people from Monday to Thursday, in the clinic. If you would like to see her, say so when you ask for an appointment.'
+      'Helen sees people from Monday to Thursday, in the clinic and online for follow-ups. If you would like to see her, say so when you ask for an appointment.'
     ].join('\n\n')
   },
   {

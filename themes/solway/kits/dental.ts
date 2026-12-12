@@ -69,7 +69,7 @@ const PEOPLE = [
     slug: 'helen-park',
     days: 'Monday to Thursday',
     how: 'She explains what she sees as she goes and keeps you in charge of the decisions about your own teeth.',
-    name: 'Dr Helen Park',
+    name: 'Dr\u00a0Helen Park',
     role: 'Principal dentist',
     specialisms: 'Adults: check-ups, fillings and longer treatment plans',
     image: 'dental-1',
@@ -87,7 +87,7 @@ const PEOPLE = [
     slug: 'samuel-adeyemi',
     days: 'Tuesday to Friday',
     how: 'He talks to children as well as to their parents, and lets nervous patients set the pace.',
-    name: 'Dr Samuel Adeyemi',
+    name: 'Dr\u00a0Samuel Adeyemi',
     role: 'Dentist',
     specialisms: 'Children, families and anyone taking a first visit slowly',
     image: 'dental-2',
@@ -207,7 +207,7 @@ const TREATMENT_LIST = [
   {
     id: ID.fillings,
     slug: 'fillings',
-    image: 'dental-surgery',
+    image: 'dental-consult',
     title: 'Fillings',
     group: 'repairs',
     icon: 'clipboard-list',
@@ -232,7 +232,7 @@ const TREATMENT_LIST = [
   {
     id: ID.rootCanal,
     slug: 'root-canal',
-    image: 'dental-consult',
+    image: 'dental-surgery',
     title: 'Root canal treatment',
     group: 'repairs',
     icon: 'clipboard-check',
@@ -417,7 +417,7 @@ export const DENTAL_KIT: SiteKit = siteKit(
           lead: 'Three people look after most visits. You will usually see the same faces each time.',
           focusLabel: 'Sees people for',
           daysLabel: 'In the practice',
-          people: PEOPLE.map((p) => ({ id: `person-${p.slug}`, portrait: sampleImage(p.image, `${p.name}, ${p.role.toLowerCase()}, at the practice`), name: p.name, role: p.role, bio: p.how, focus: p.specialisms, days: p.days, credentials: '', linkLabel: `About ${p.name.replace(/^Dr /, '').split(' ')[0]}`, link: entryLink(p.id) }))
+          people: PEOPLE.map((p) => ({ id: `person-${p.slug}`, portrait: sampleImage(p.image, `${p.name}, ${p.role.toLowerCase()}, at the practice`), name: p.name, role: p.role, bio: p.how, focus: p.specialisms, days: p.days, credentials: '', linkLabel: `About ${p.name.replace(/^Dr\s/, '').split(' ')[0]}`, link: entryLink(p.id) }))
         }, { variant: { tone: 'muted' } }),
         // 3. Treatment navigation: the six treatments, each to its own page.
         b.place(

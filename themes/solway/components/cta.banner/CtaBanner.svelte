@@ -57,8 +57,8 @@
 	const emailish = (value, link) => String(link?.href ?? '').startsWith('mailto:') || /^[^\s@]+@[^\s@]+$/.test(String(value ?? '').trim());
 </script>
 
-<!-- An email address may break after its @ and before each dot, never mid-word; the text stays the same to copy or hear. -->
-{#snippet address(value, link)}{#if emailish(value, link)}{#each String(value).split(/(?<=@)|(?=\.)/) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else}{value}{/if}{/snippet}
+<!-- An email address may break after its @ and nowhere else; the text stays the same to copy or hear. -->
+{#snippet address(value, link)}{#if emailish(value, link)}{#each String(value).split(/(?<=@)/) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else}{value}{/if}{/snippet}
 
 {#snippet buttons()}
 	{#if hasActions}
