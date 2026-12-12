@@ -635,6 +635,14 @@
 		border: 0;
 		background: var(--so-color-surface-alt);
 	}
+	/* On the picture surround, a deeper ground than the other light ones: quiet words are the text's own ink, let back
+	   a little, and what is wrong is drawn darker, so both still read on it. */
+	.so-form:where(.so-form--tone-mat) {
+		--so-form-muted: color-mix(in srgb, var(--so-color-text) 82%, var(--so-color-mat, var(--so-color-surface-alt)));
+		--so-form-error: color-mix(in srgb, var(--so-color-error) 80%, var(--so-color-text));
+		border: 0;
+		background: var(--so-color-mat, var(--so-color-surface-alt));
+	}
 	/* A dark card: the fields are a step above the ground rather than white holes in it, the browser draws its own
 	   parts of them (the caret, autofill) for a dark page, and a lit top edge stands in for a shadow, which would
 	   vanish on the dark ground. */

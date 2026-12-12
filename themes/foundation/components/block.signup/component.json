@@ -395,6 +395,9 @@
 				"muted": {
 					"label": "Soft background"
 				},
+				"mat": {
+					"label": "Picture surround"
+				},
 				"inverse": {
 					"label": "Dark"
 				}

@@ -217,9 +217,10 @@
 	}
 	.tour__step:where(.tour__step--open) {
 		padding-block-end: var(--so-space-lg);
-		box-shadow:
-			inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand) 30%, transparent),
-			var(--so-shadow-sm);
+		/* Its edge is an outline, apart from the shadow: a theme whose shadow is "none" would void a list of both. */
+		outline: 1px solid color-mix(in srgb, var(--so-color-brand) 30%, transparent);
+		outline-offset: -1px;
+		box-shadow: var(--so-shadow-sm);
 	}
 	/* The whole title row is the button, at least 44px tall however small the theme's h3 runs: the title, then its mark. */
 	:where(.tour__step) :global(.tour__trigger) {

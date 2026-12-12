@@ -125,6 +125,8 @@ const GROUNDS: Record<string, [string, string]> = {
   card: ['surface', 'text'],
   light: ['surface-alt', 'text'],
   muted: ['surface-alt', 'text'],
+  // Foundation's picture surround is a colour of its own; a plain template paints it as the soft ground.
+  mat: ['surface-alt', 'text'],
   inverse: ['inverse', 'on-inverse'],
   brand: ['brand', 'on-brand']
 };

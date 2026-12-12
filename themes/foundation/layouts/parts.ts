@@ -47,4 +47,4 @@ export const letterForm = (b: ContentBuilder, words: { heading: string; lead: st
     submitLabel: 'Send the letter',
     endpoint: '',
     accessKey: ''
-  }, { overrides: OPEN_FORM });
+  }, { variant: { tone: 'mat' }, overrides: OPEN_FORM });

@@ -540,6 +540,10 @@
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
+	:where(.so-form--tone-mat) {
+		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+	}
 	:where(.so-form--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
