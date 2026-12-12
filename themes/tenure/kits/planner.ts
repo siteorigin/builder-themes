@@ -124,12 +124,12 @@ export const PLANNER_KIT: SiteKit = siteKit(
           eyebrow: 'Independent financial planning',
           heading: 'Advice from people you will know by name',
           lead: 'We help families and business owners plan for retirement, protect what they own and pass it on.',
-          image: sampleImage('planner-welcome'),
+          image: sampleImage('planner-consultation'),
           primaryLabel: 'Arrange a first conversation',
           primaryLink: pageLink('contact'),
           secondaryLabel: 'How we work',
           secondaryLink: pageLink('approach')
-        }, { overrides: { media: { base: { objectPosition: '68% 8%' } } } });
+        }, { overrides: { container: { base: { 'var:copyShare': 5 } }, media: { base: { objectPosition: '55% 6%' } } } });
         const figures = b.place(
           'stats.row',
           {

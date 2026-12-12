@@ -358,6 +358,9 @@
 				},
 				"reading": {
 					"label": "The reading width, for a short table"
+				},
+				"facing": {
+					"label": "Two facing sheets, for a comparison of two"
 				}
 			}
 		}

@@ -552,6 +552,10 @@
 		.hero__figure:where(.hero:not(.hero--stance-statement) .hero__figure) {
 			aspect-ratio: 16 / 9;
 		}
+		/* Standing, the panel covers the picture's foot: a little more height shows what the people are doing. */
+		.hero__figure:where(.hero--photo.hero--stance-standing .hero__figure) {
+			aspect-ratio: 3 / 2;
+		}
 		/* A column's photograph has its people on the far side: drawn closer, so they fill a phone's band. */
 		:where(.hero--stance-column .hero__figure) :global(.hero__media) {
 			transform: scale(1.3);

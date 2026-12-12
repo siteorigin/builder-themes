@@ -8,7 +8,8 @@
 	 * section's foot, under the trail. Statement: the title at display size in the brand colour.
 	 *
 	 * Picture-led layouts, each the standard one until it has a picture. Photo: a panel in the section's tone stands on
-	 * the photograph's foot, at either side. Band: the photograph whole, the panel low and wide across its foot. Split:
+	 * the photograph's foot, at either side. Band: the words large on the section's
+	 * own solid colour, the photograph rising out of it beside them (above them on phones), never under them. Split:
 	 * the words on the page, the photograph to the page's edge beside them. Panorama: a statement over a wide picture.
 	 *
 	 * A page can also open on a short ruled list of routes: beside the words, or inside the panel.
@@ -411,20 +412,20 @@
 	}
 
 	/* A panel on a photograph: the words in the section's own tone, standing on the picture with the page's linen under it. */
-	.intro:where(.intro--layout-photo, .intro--layout-photo-end, .intro--layout-band) {
+	.intro:where(.intro--layout-photo, .intro--layout-photo-end) {
 		--intro-panel: var(--so-color-background);
 		--intro-panel-ink: var(--so-color-text);
 		background-color: var(--so-color-surface-alt);
 	}
-	.intro:where(.intro--tone-muted):where(.intro--layout-photo, .intro--layout-photo-end, .intro--layout-band) {
+	.intro:where(.intro--tone-muted):where(.intro--layout-photo, .intro--layout-photo-end) {
 		--intro-panel: var(--so-color-surface-alt);
 		background-color: var(--so-color-background);
 	}
-	.intro:where(.intro--tone-inverse):where(.intro--layout-photo, .intro--layout-photo-end, .intro--layout-band) {
+	.intro:where(.intro--tone-inverse):where(.intro--layout-photo, .intro--layout-photo-end) {
 		--intro-panel: var(--so-color-inverse);
 		--intro-panel-ink: var(--so-color-on-inverse);
 	}
-	.intro__content:where(.intro--layout-photo .intro__content, .intro--layout-photo-end .intro__content, .intro--layout-band .intro__content) {
+	.intro__content:where(.intro--layout-photo .intro__content, .intro--layout-photo-end .intro__content) {
 		position: relative;
 		z-index: 1;
 		margin-block-start: calc(-1 * var(--so-space-xl));
@@ -444,6 +445,25 @@
 	.intro__inner:where(.intro--layout-panorama .intro__inner) {
 		padding-block: var(--so-space-xl);
 	}
+	/* Band: the photograph fades into the section's own colour, which carries the words, so any picture keeps them readable. */
+	.intro__inner:where(.intro--layout-band .intro__inner) {
+		position: relative;
+		z-index: 1;
+		margin-block-start: calc(-1 * var(--so-space-lg));
+		padding-block-end: var(--so-space-2xl);
+	}
+	.intro__figure:where(.intro--layout-band .intro__figure) {
+		aspect-ratio: 1 / 1;
+		mask-image: linear-gradient(to bottom, black 62%, transparent 97%);
+	}
+	.intro__heading:where(.intro--layout-band .intro__heading) {
+		color: var(--intro-title, var(--so-color-brand));
+		font-size: calc(var(--so-text-display-size) * 1.12);
+		line-height: var(--so-text-display-line-height);
+	}
+	:where(.intro--layout-band.intro--tone-inverse) {
+		--intro-title: var(--so-color-on-inverse);
+	}
 	.intro__heading:where(.intro--layout-panorama .intro__heading) {
 		max-width: 20em;
 		color: var(--intro-title, var(--so-color-brand));
@@ -461,7 +481,7 @@
 		.intro__inner:where(.intro--layout-panorama .intro__inner) {
 			padding-block: var(--so-space-2xl);
 		}
-		.intro__content:where(.intro--layout-photo .intro__content, .intro--layout-photo-end .intro__content, .intro--layout-band .intro__content) {
+		.intro__content:where(.intro--layout-photo .intro__content, .intro--layout-photo-end .intro__content) {
 			margin-block-start: calc(-1 * var(--so-space-3xl));
 			margin-inline: 0;
 		}
@@ -524,27 +544,32 @@
 			margin-inline-start: auto;
 		}
 
-		/* Band: the picture whole, the panel low across its foot, the title beside what the page covers. */
+		/* Band: the words keep to the start half, on solid colour; the photograph has faded out before it reaches them. */
+		.intro:where(.intro--layout-band) {
+			--intro-fade: right;
+			position: relative;
+			min-height: clamp(34rem, 80svh, 46rem);
+		}
+		.intro:where(.intro--layout-band:dir(rtl)) {
+			--intro-fade: left;
+		}
 		.intro__figure:where(.intro--layout-band .intro__figure) {
-			height: clamp(20rem, 48svh, 31rem);
+			position: absolute;
+			inset-block: 0;
+			inset-inline: 34% 0;
 			aspect-ratio: auto;
+			mask-image: linear-gradient(to var(--intro-fade), transparent 15%, black 48%);
 		}
-		.intro__words:where(.intro--layout-band .intro__words:has(.intro__heading):has(.intro__lead)) {
-			display: grid;
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-			column-gap: calc(2 * var(--so-grid-gutter));
-			align-items: end;
-			align-self: stretch;
-			justify-items: start;
+		.intro__inner:where(.intro--layout-band .intro__inner) {
+			margin-block-start: 0;
+			padding-block: var(--so-space-2xl);
 		}
-		.intro__eyebrow:where(.intro--layout-band .intro__eyebrow) {
-			grid-column: 1 / -1;
+		.intro__content:where(.intro--layout-band .intro__content) {
+			width: 44%;
 		}
-		.intro__lead:where(.intro--layout-band .intro__lead) {
-			margin-block: 0 0.4em;
-		}
-		:where(.intro--layout-band .intro__words) :global(.intro__action) {
-			grid-column: 2;
+		.intro__heading:where(.intro--layout-band .intro__heading) {
+			max-width: none;
+			font-size: calc(var(--so-text-display-size) * 1.36);
 		}
 
 		/* Split: the words on the page, the picture to the page's edge. */

@@ -15,6 +15,10 @@
 	 * column is aligned to the end (an amount), its value stands at the end of the title's line, as on a printed bill. Only one of the
 	 * two is shown at a time, so a screen reader meets the table once.
 	 *
+	 * A comparison of two (a name and two columns) can be drawn as two facing sheets, a pale one and a taller deep one,
+	 * the same point answered on each, the first answer in display type since it is the one that decides. The sheets
+	 * stay side by side on a phone, with each point's name over its pair.
+	 *
 	 * A short table (a worked example of a fee, a few rows and an amount) can keep to the reading width, so each amount
 	 * sits a glance from its row's name rather than across the page. A group heading ("In all") stands over the rows
 	 * after it on an ink rule, like the column headings, so a bill's totals read apart from its lines. With no caption,
@@ -49,6 +53,10 @@
 
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const asRows = $derived(variant_narrow === 'rows');
+	/** A word or two, which the facing sheets can set very large. */
+	const isShort = (cell) => Array.isArray(cell) && cell.map((part) => part?.text ?? '').join('').trim().length <= 10;
+	/** Two facing sheets: only for a comparison of two, so a table of any other shape stays a table. */
+	const facing = $derived(variant_measure === 'facing' && columns.length === 3 && rowList.length > 0 && !rowList.some((row) => row?.groupColumnId));
 	/** The table's name for a screen reader: its caption, else the section's heading (then not shown twice). */
 	const captionFromHeading = $derived(!has(caption) && has(heading));
 
@@ -145,7 +153,7 @@
 		'so-section',
 		`data-table--tone-${variant_tone}`,
 		`data-table--narrow-${asRows && columns.length && rowList.length ? 'rows' : 'scroll'}`,
-		`data-table--measure-${variant_measure}`,
+		`data-table--measure-${variant_measure === 'facing' && !facing ? 'full' : variant_measure}`,
 		captionFromHeading && 'data-table--caption-from-heading',
 		totalsFrom >= 0 && 'data-table--totals',
 		levelAt > 0 && levelAt <= 8 && `data-table--level-${levelAt}`,
@@ -167,7 +175,7 @@
 			</div>
 		{/if}
 		<div class="data-table__body">
-			<div class="data-table__table">
+			{#if !facing}<div class="data-table__table">
 				<SoTable
 					table={shown}
 					caption={captionFromHeading ? heading.trim() : caption}
@@ -178,8 +186,32 @@
 					rowHeadClass={so_o?.rowHead}
 					cellClass={so_o?.cell}
 				/>
-			</div>
-			{#if asRows && columns.length && rowList.length}
+			</div>{/if}
+			{#if facing}
+				<div class="data-table__facing">
+					{#if has(caption)}<p class="data-table__rows-caption">{caption}</p>{/if}
+					<!-- The sheets' titles: each value's own term says the same to a screen reader, so they are drawn only. -->
+					<div class="data-table__sides" aria-hidden="true">
+						<p class="data-table__side">{labelOf(columns[1])}</p>
+						<p class="data-table__side data-table__side--deep">{labelOf(columns[2])}</p>
+					</div>
+					<ul class="data-table__matches" role="list">
+						{#each rowList as row (row.id)}
+							<li class="data-table__match">
+								<p class="data-table__match-name">{@render spans(row.cells?.[columns[0].id])}</p>
+								<dl class="data-table__match-pair">
+									{#each columns.slice(1) as column, c (column.id)}
+										<div class={['data-table__answer', c === 1 && 'data-table__answer--deep', c === 1 && isShort(row.cells?.[column.id]) && 'data-table__answer--short']}>
+											<dt class="so-visually-hidden">{labelOf(column)}</dt>
+											<dd class="data-table__answer-words">{@render spans(row.cells?.[column.id])}</dd>
+										</div>
+									{/each}
+								</dl>
+							</li>
+						{/each}
+					</ul>
+				</div>
+			{:else if asRows && columns.length && rowList.length}
 				<div class="data-table__rows">
 					{#if has(caption)}<p class="data-table__rows-caption">{caption}</p>{/if}
 					<ul class="data-table__entries" role="list">
@@ -599,5 +631,166 @@
 			var(--data-table-bar-3) 72% 100%
 		);
 		vertical-align: -0.05em;
+	}
+
+	/* Facing: a pale sheet and a taller deep one, side by side at every width, each point answered on both. */
+	:where(.data-table--measure-facing) {
+		--facing-pale: var(--so-color-surface-alt);
+		--facing-pale-ink: var(--so-color-text);
+		--facing-deep: var(--so-color-brand);
+		--facing-deep-ink: var(--so-color-on-brand);
+		--facing-step: var(--so-space-lg);
+	}
+	:where(.data-table--measure-facing.data-table--tone-muted) {
+		--facing-pale: var(--so-color-background);
+	}
+	:where(.data-table--measure-facing.data-table--tone-inverse) {
+		--facing-pale: color-mix(in srgb, var(--so-color-on-inverse) 12%, var(--so-color-inverse));
+		--facing-pale-ink: var(--so-color-on-inverse);
+		--facing-deep: var(--so-color-on-inverse);
+		--facing-deep-ink: var(--so-color-inverse);
+	}
+	.data-table__facing {
+		display: grid;
+		gap: var(--so-space-md);
+	}
+	.data-table__sides,
+	.data-table__match-pair {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+		margin: 0;
+	}
+	.data-table__side {
+		margin-block-start: var(--facing-step);
+		padding: var(--so-space-md);
+		background-color: var(--facing-pale);
+		color: var(--facing-pale-ink);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+	}
+	.data-table__side:where(.data-table__side--deep) {
+		margin-block-start: 0;
+		padding-block-start: calc(var(--so-space-md) + var(--facing-step));
+		background-color: var(--facing-deep);
+		color: var(--facing-deep-ink);
+	}
+	.data-table__match-name {
+		padding-block: var(--so-space-md) var(--so-space-xs);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-eyebrow-weight);
+		line-height: var(--so-text-small-line-height);
+		letter-spacing: var(--so-text-small-tracking);
+	}
+	.data-table__answer {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: center;
+		min-width: 0;
+		padding: var(--so-space-md);
+		background-color: var(--facing-pale);
+		color: var(--facing-pale-ink);
+	}
+	.data-table__answer:where(.data-table__answer--deep) {
+		background-color: var(--facing-deep);
+		color: var(--facing-deep-ink);
+	}
+	.data-table__answer-words {
+		margin: 0;
+		text-wrap: balance;
+		hyphens: auto;
+		overflow-wrap: anywhere;
+	}
+	/* The answer that decides, in display type. */
+	.data-table__answer-words:where(.data-table__match:first-child .data-table__answer-words) {
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-h2-size) * var(--facing-answer, 0.9));
+		font-weight: var(--so-text-display-weight);
+		line-height: var(--so-text-display-line-height);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	/* A word or two can be very large; a longer answer keeps the pale sheet's size. */
+	.data-table__answer--short {
+		--facing-answer: 1.5;
+	}
+	/* Two sizes of type on one line: each box ends at its letters' foot, so they share a baseline. */
+	.data-table__answer:where(.data-table__match:first-child .data-table__answer) {
+		align-items: end;
+	}
+	:where(.data-table__match:first-child .data-table__answer) > .data-table__answer-words {
+		text-box: trim-end cap alphabetic;
+		padding-block-end: var(--so-space-xs);
+	}
+	@media (min-width: 768px) {
+		.data-table__answer--short {
+			--facing-answer: 1.9;
+		}
+		:where(.data-table--measure-facing) {
+			--facing-step: var(--so-space-2xl);
+			--facing-columns: minmax(0, 4fr) minmax(0, 5fr);
+		}
+		.data-table__facing {
+			gap: 0;
+		}
+		.data-table__sides {
+			grid-template-columns: var(--facing-columns);
+			margin-inline-start: 25%;
+		}
+		.data-table__side {
+			padding: var(--so-space-lg) var(--so-space-xl);
+			font-size: calc(var(--so-text-h3-size) * 1.15);
+		}
+		.data-table__side:where(.data-table__side--deep) {
+			padding-block-start: calc(var(--so-space-lg) + var(--facing-step));
+		}
+		/* From tablets up the rows meet, so the answers make two whole sheets and the names stand beside them. */
+		.data-table__match {
+			display: grid;
+			grid-template-columns: 25% minmax(0, 1fr);
+		}
+		.data-table__match-name {
+			display: grid;
+			align-content: center;
+			padding-block: var(--so-space-md);
+			padding-inline-end: var(--so-space-md);
+			border-block-start: 1px solid var(--data-table-rule);
+			font-size: var(--so-text-body-size);
+		}
+		.data-table__match-pair {
+			grid-template-columns: var(--facing-columns);
+		}
+		.data-table__answer {
+			padding: var(--so-space-md) var(--so-space-xl);
+			background-image: linear-gradient(color-mix(in srgb, currentColor 24%, transparent) 0 100%);
+			background-position: 50% 0;
+			background-size: calc(100% - 2 * var(--so-space-xl)) 1px;
+			background-repeat: no-repeat;
+			font-size: calc(var(--so-text-body-size) * 1.1);
+		}
+		.data-table__answer-words:where(.data-table__match:first-child .data-table__answer-words) {
+			padding-block: var(--so-space-lg);
+			font-size: calc(var(--so-text-display-size) * var(--facing-answer, 0.9));
+		}
+		:where(.data-table__match:last-child) > .data-table__match-name,
+		.data-table__answer:where(.data-table__match:last-child .data-table__answer) {
+			padding-block-end: var(--so-space-xl);
+		}
+		.data-table__answer:where(.data-table__match:last-child .data-table__answer--deep) {
+			margin-block-end: calc(-1 * var(--facing-step));
+			padding-block-end: calc(var(--so-space-xl) + var(--facing-step));
+		}
+		.data-table__facing:where(:not(:only-child)) {
+			margin-block-end: var(--facing-step);
+		}
+	}
+	/* Printed without grounds, and in forced colours, each sheet keeps an edge. */
+	@media (forced-colors: active) {
+		.data-table__side,
+		.data-table__answer {
+			border: 1px solid;
+		}
 	}
 </style>

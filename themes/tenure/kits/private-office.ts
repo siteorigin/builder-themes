@@ -254,7 +254,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
       }),
 
       kitPage({ key: 'philosophy', title: 'Philosophy', route: '/philosophy/', description: 'What {siteName} believes about looking after a family’s money: patience, letters you can follow and a fee you can see.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Looking after money is mostly looking after people', lead: 'The decisions that matter most are rarely about markets. They are about what the money is for, who it is for, and how much worry it is worth.', image: sampleImage('principal-at-window') }, { variant: { tone: 'inverse', layout: 'band' }, overrides: { media: { base: { objectPosition: '50% 12%' } } } }),
+        b.place('intro.page', { eyebrow: '', heading: 'Looking after money is mostly looking after people', lead: 'The decisions that matter most are rarely about markets. They are about what the money is for, who it is for, and how much worry it is worth.', image: sampleImage('principal-at-window') }, { variant: { tone: 'inverse', layout: 'band' }, overrides: { media: { base: { objectPosition: '72% 8%' } } } }),
         b.place(
           'content.text',
           {
@@ -346,7 +346,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
                 'Every change we make is explained in the next quarterly letter, with the reason for it.'
               ],
               points: [{ text: 'Held in your name by an independent custodian' }, { text: 'A written mandate you can change at any review' }, { text: 'Costs shown as amounts, not only percentages' }],
-              image: sampleImage('records-room'),
+              image: sampleImage('four-mandates'),
               actionLabel: '',
               linkLabel: 'What we report, and when',
               link: pageLink('reporting')

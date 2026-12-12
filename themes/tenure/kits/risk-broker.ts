@@ -340,7 +340,30 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
           link: pageLink('disclosures')
         });
         return [
-          b.place('intro.page', { eyebrow: '', heading: 'Why use a broker at all?', lead: 'You can buy most cover straight from an insurer. Here is what a broker does differently, and what it costs you.' }, { variant: { layout: 'statement' } }),
+          b.place('intro.page', { eyebrow: '', heading: 'Why use a broker at all?', lead: 'You can buy most cover straight from an insurer. Here is what a broker does differently, and what it costs you.', image: sampleImage('one-or-many') }, { variant: { layout: 'panorama' } }),
+          b.place('data.table', {
+            eyebrow: '',
+            heading: 'Going direct, or through us',
+            lead: '',
+            caption: '',
+            levelColumn: '',
+            rowHeaders: true,
+            table: table(
+              [{ label: 'Compared' }, { label: 'Straight to an insurer' }, { label: 'Through a broker' }],
+              [
+                ['Who they act for', 'The insurer', 'You'],
+                ['Policies you see', 'That insurer’s own', 'A range from across the market'],
+                ['Help with the small print', 'On that policy', 'On every policy compared'],
+                ['Help with a claim', 'From the insurer’s claims team', 'From your broker, alongside the insurer'],
+                ['Reviews of your cover', 'Rarely', 'At least once a year']
+              ]
+            ),
+            note: ''
+          }, { variant: { measure: 'facing' } }),
+          // How the firm is paid comes straight after the comparison it qualifies, before the questions: at content width so
+          // the note hangs from the page's edge like the sections around it (it caps its own measure), and at the standard
+          // spacing so it joins the table's band on the same ground, one section's room below it.
+          b.place('layout.section', {}, { slots: { content: [paid] }, name: 'How we are paid' }),
           b.place(
             'content.text',
             {
@@ -354,29 +377,6 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             },
             muted
           ),
-          b.place('data.table', {
-            eyebrow: 'Side by side',
-            heading: 'Going direct, or through us',
-            lead: '',
-            caption: 'Buying cover from an insurer and through a broker compared',
-            levelColumn: '',
-            rowHeaders: true,
-            table: table(
-              [{ label: 'Compared' }, { label: 'Straight to an insurer' }, { label: 'Through a broker' }],
-              [
-                ['Policies you see', 'That insurer’s own', 'A range from across the market'],
-                ['Who they act for', 'The insurer', 'You'],
-                ['Help with the small print', 'On that policy', 'On every policy compared'],
-                ['Help with a claim', 'From the insurer’s claims team', 'From your broker, alongside the insurer'],
-                ['Reviews of your cover', 'Rarely', 'At least once a year']
-              ]
-            ),
-            note: ''
-          }, { variant: { narrow: 'rows' } }),
-          // How the firm is paid comes straight after the comparison it qualifies, before the questions: at content width so
-          // the note hangs from the page's edge like the sections around it (it caps its own measure), and at the standard
-          // spacing so it joins the table's band on the same ground, one section's room below it.
-          b.place('layout.section', {}, { slots: { content: [paid] }, name: 'How we are paid' }),
           b.place(
             'faq.list',
             {
@@ -388,8 +388,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
                 { question: 'Do you look at every insurer?', answer: 'Example: we compare policies from a wide range of insurers, but not every one. We name every insurer we looked at in our written recommendation.' },
                 { question: 'Can you look at cover I already have?', answer: 'Yes, and that is where we usually start. Sometimes the best advice is to keep what you have.' }
               ]
-            },
-            muted
+            }
           ),
           b.place('cta.banner', review('See what your cover really does', 'Bring the policies you have. We will read them with you before suggesting anything.'), closing)
         ];
