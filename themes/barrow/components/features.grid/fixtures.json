@@ -266,8 +266,80 @@
 		}
 	},
 	"pictures": {
-		"variant": {
+		"variants": {
 			"cards": "pictures"
+		}
+	},
+	"frames": {
+		"props": {
+			"heading": "",
+			"lead": "",
+			"items": [
+				{
+					"id": "item-1",
+					"icon": "package",
+					"image": {
+						"assetId": "@media:form-story",
+						"alt": "A sample picture"
+					},
+					"title": "First moment",
+					"description": "A sentence or two about the first moment.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"icon": "package",
+					"image": {
+						"assetId": "@media:form-story",
+						"alt": "A sample picture"
+					},
+					"title": "Second moment",
+					"description": "A sentence or two about the second moment.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"icon": "package",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"title": "A moment with a longer name",
+					"description": "A longer passage about the third moment, to show how the words under one picture sit beside shorter ones.",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"icon": "package",
+					"image": {
+						"assetId": "@media:form-story",
+						"alt": "A sample picture"
+					},
+					"title": "Fourth moment",
+					"description": "A sentence or two about the fourth moment.",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "four-columns",
+			"cards": "frames"
 		}
 	}
 }

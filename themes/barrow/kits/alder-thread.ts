@@ -108,8 +108,8 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
           primaryLink: collectionRoute('workwear'),
           secondaryLabel: '',
           secondaryLink: NO_LINK,
-          image: sampleImage('alder-hero', 'A dark-haired person turned away, fastening the cuff of an olive field overshirt worn over an oat merino crew neck, against a charcoal wall')
-        }, { variant: { tone: 'inverse', layout: 'stage' }, overrides: { figure: { phone: { aspectRatio: '4/3' } }, media: { base: { objectPosition: '50% 11%' }, phone: { objectPosition: '84% 0%' } } } }),
+          image: sampleImage('alder-campaign', 'Two people seen from the shoulders down: one in an olive field overshirt over an oat sweater, the other in an oat sweater with a rust lambswool scarf')
+        }, { variant: { tone: 'inverse', layout: 'stage' }, overrides: { figure: { phone: { aspectRatio: '1/1' } }, media: { base: { objectPosition: '50% 30%' }, phone: { objectPosition: '88% 20%' } } } }),
         shelf(b, 6),
         b.place('shop.collection-grid', { heading: 'Departments', lead: '' }, { variant: { layout: 'board' } }),
         // The cloth, close enough to see the weave, edge to edge: the shop's second campaign.
@@ -201,19 +201,19 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'delivery-and-returns', title: 'Delivery and returns', route: '/delivery-and-returns/', description: 'How delivery and returns work at {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Help', heading: 'Delivery and returns', lead: 'What happens after you order, and how to send back something that does not fit.', image: sampleImage('alder-parcel', 'A folded olive overshirt on white tissue in an open kraft box') }, { variant: { layout: 'cover' } }),
-        b.place('content.steps', {
+        // One overshirt, followed from the rail to the door and back: the shop's own edge-to-edge shelf, telling a story.
+        b.place('intro.page', { eyebrow: '', heading: 'Delivery and returns', lead: 'One overshirt, from our rail to your door, and back again if it does not fit.' }, { variant: { layout: 'wide', tone: 'inverse' } }),
+        b.place('features.grid', {
           eyebrow: '',
-          heading: 'From the rail to your door',
+          heading: '',
           lead: '',
-          steps: [
-            { icon: 'shopping-bag', title: 'You order', description: 'Delivery options and their cost for your address are shown at checkout, before you pay.' },
-            { icon: 'package', title: 'We pack it', description: 'Folded in tissue, in a box you can use again for a return.' },
-            { icon: 'truck', title: 'It travels', description: 'The store emails you the carrier’s tracking link when the order ships.' },
-            { icon: 'refresh-cw', title: 'It comes back, if it must', description: 'Email us your order number and what you would like to send back, and we will reply with how.', linkLabel: 'Start a return', link: pageLink('contact') }
-          ],
-          actionLabel: ''
-        }),
+          items: [
+            { icon: 'shopping-bag', image: sampleImage('alder-overshirt', 'An olive field overshirt laid flat'), title: 'You order', description: 'Delivery options and their cost for your address are shown at checkout, before you pay.', linkLabel: '', link: NO_LINK },
+            { icon: 'layers', image: sampleImage('alder-folded', 'The overshirt folded on a sheet of white tissue'), title: 'We fold it', description: 'In tissue, in a box you can use again for a return.', linkLabel: '', link: NO_LINK },
+            { icon: 'package', image: sampleImage('alder-boxed', 'A closed kraft box, taped, with a blank label'), title: 'It travels', description: 'The store emails you the carrier’s tracking link when the order ships.', linkLabel: '', link: NO_LINK },
+            { icon: 'refresh-cw', image: sampleImage('alder-back', 'The overshirt back in its open box beside a roll of paper tape'), title: 'It comes back', description: 'Only if it must. Email us your order number and we will reply with how.', linkLabel: 'Start a return', link: pageLink('contact') }
+          ]
+        }, { variant: { layout: 'four-columns', cards: 'frames' }, overrides: { cardTitle: { base: { textStyle: { token: 'text.h2' } }, tablet: { textStyle: { token: 'text.h3' } }, phone: { textStyle: { token: 'text.h2' } } } } }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Before you send it back',
@@ -296,7 +296,8 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
       searchKitPage('Search {siteName}.', { heading: 'Looking for something?', lead: 'Search by garment, such as shirt or scarf.', browse: { tone: 'inverse' }, after: HELP }),
       // A clothes shop is written to about a size, an order or a repair: the answers come first, then the form.
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'How can we help?', lead: 'Most questions are about a size or a return, and the answer is one click away.' }, { variant: { layout: 'wide', tone: 'inverse' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),
+        // A repair at full width, then the three questions on the same dark ground, so they read as one opening.
+        b.place('intro.page', { eyebrow: 'Contact', heading: 'Wrong size? Loose button?', lead: 'Start here. Most answers are one click away, and a person reads everything else.', image: sampleImage('alder-mend', 'Hands sewing a button back onto the pocket of an olive overshirt') }, { variant: { layout: 'cover', size: 'tall' }, overrides: { heading: { base: { textStyle: { token: 'text.display' }, maxWidth: '10em' } } } }),
         b.place('features.grid', {
           eyebrow: '',
           heading: '',
@@ -306,7 +307,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
             { icon: 'refresh-cw', image: { assetId: null, alt: '' }, title: 'It does not fit', description: 'How to send something back, step by step.', linkLabel: 'Delivery and returns', link: pageLink('delivery-and-returns') },
             { icon: 'scissors', image: { assetId: null, alt: '' }, title: 'It needs a repair', description: 'Send us a photograph of the seam or the button, with your order number.', linkLabel: 'Email us', link: email('hello@alderthread.example') }
           ]
-        }, { variant: { layout: 'routes' } }),
+        }, { variant: { layout: 'routes', tone: 'inverse' }, overrides: { root: { base: { paddingBlock: { token: 'space.lg' } } } } }),
         messageForm(b, { direct: 'hello@alderthread.example', heading: 'Something else?', lead: 'Write to us and we will reply by email, on working days.' }, { tone: 'muted' })
       ])
     ]

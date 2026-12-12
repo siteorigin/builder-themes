@@ -2,7 +2,7 @@
 	"componentId": "features.grid",
 	"contractVersion": 1,
 	"name": "Services grid",
-	"description": "A heading followed by repeatable cards, each with an icon or its own picture (a full-colour logo, app icon or thumbnail), a title, description and optional link. Use for services, features, benefits or products. Ruled routes lays them out as a ruled index of routes with no boxes, each linked card one target: use it for buying help (sizing, care, delivery) or ways into the shop.",
+	"description": "A heading followed by repeatable cards, each with an icon or its own picture (a full-colour logo, app icon or thumbnail), a title, description and optional link. Use for services, features, benefits or products. Ruled routes lays them out as a ruled index of routes with no boxes, each linked card one target: use it for buying help (sizing, care, delivery) or ways into the shop. Tall pictures, edge to edge, stand two to four portrait pictures side by side across the screen with their words under them: one thing at several moments, such as an order packed, sent and returned.",
 	"category": "content",
 	"tags": [
 		"services",
@@ -521,6 +521,9 @@
 				},
 				"pictures": {
 					"label": "Pictures, no panel"
+				},
+				"frames": {
+					"label": "Tall pictures, edge to edge"
 				}
 			}
 		}

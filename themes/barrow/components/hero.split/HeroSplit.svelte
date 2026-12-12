@@ -101,7 +101,8 @@
 		background: var(--hero-ground);
 		color: var(--so-color-text);
 		/* A site whose campaigns stand in from the screen's edges: the band is cut to a panel on the page's ground. */
-		clip-path: inset(var(--so-space-campaign-inset, 0px) var(--so-space-campaign-inset, 0px) 0);
+		/* A pixel past the foot, so a band that ends between two pixels shows no hairline there. */
+		clip-path: inset(var(--so-space-campaign-inset, 0px) var(--so-space-campaign-inset, 0px) -1px);
 	}
 	.hero:where(.hero--tone-muted) {
 		--hero-ground: var(--so-color-campaign, var(--so-color-surface-alt));

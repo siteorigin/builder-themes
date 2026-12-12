@@ -5,6 +5,8 @@
 	 * single column of cards as they scroll past. A card's own picture (a logo, an app icon or a thumbnail) takes the
 	 * icon's place in its own colours. Ruled routes drops the panel for Barrow's index of routes (the category directory's
 	 * language): cards between two hairlines, each linked card one target, its link at the foot of every card's text.
+	 * Frames sets tall pictures side by side from one edge of the screen to the other, as the product shelf does, each
+	 * with its words under it: for one thing seen at several moments (an order packed, sent and returned).
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -46,15 +48,17 @@
 	/** One treatment for the whole grid: pictures across their cards when at least half of those shown are wide, else marks. */
 	const pictured = $derived.by(() => {
 		const shown = items.filter((item) => has(item.image));
-		if (variant_cards === 'pictures') return shown.length > 0;
+		if (variant_cards !== 'default') return shown.length > 0;
 		return shown.filter((item) => wide(item.image)).length * 2 >= shown.length;
 	});
+	/** Frames needs a picture to frame: with none, the cards stand as they do in Pictures. */
+	const cards = $derived(variant_cards === 'frames' && !pictured ? 'pictures' : variant_cards);
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
 
 <section
-	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--cards-${variant_cards}`, so_o?.root, className]}
+	class={['features', 'so-section', `features--tone-${variant_tone}`, `features--layout-${variant_layout}`, `features--cards-${cards}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['features__inner', so_o?.container]}>
@@ -70,7 +74,7 @@
 		{#if has(items)}
 			<ul class={['features__grid', so_o?.grid]}>
 				{#each items as item (item.id)}
-					<li class={['features__card', variant_layout !== 'routes' && variant_cards !== 'pictures' && 'so-surface', has(item.linkLabel) && 'features__card--linked', so_o?.card, so_oi?.[item.id]?.card]}>
+					<li class={['features__card', variant_layout !== 'routes' && variant_cards === 'default' && 'so-surface', has(item.linkLabel) && 'features__card--linked', so_o?.card, so_oi?.[item.id]?.card]}>
 						<div class="features__mark">
 							{#if has(item.image)}
 								{#if pictured}
@@ -456,7 +460,6 @@
 		}
 	}
 
-	/* Printed, the pinned heading takes its place above the cards. */
 	/* Pictures, no panel: each card is its picture, with its words on the section's own ground. */
 	.features__grid:where(.features--cards-pictures:not(.features--layout-routes) *) {
 		gap: var(--so-space-xl) var(--so-space-product-gap, var(--so-space-lg));
@@ -479,6 +482,67 @@
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
 	}
+
+	/* Frames: the section runs to the screen's edges and the pictures touch, so a row shot on one ground reads as one long
+	   picture. Two side by side on a phone, the whole row from a tablet up; the words keep the page's gutter. */
+	.features:where(.features--cards-frames:not(.features--layout-routes)) {
+		padding-block-start: 0;
+		padding-inline: var(--so-space-campaign-inset, 0px);
+	}
+	.features__inner:where(.features--cards-frames:not(.features--layout-routes) *) {
+		max-width: none;
+		gap: var(--so-space-xl);
+	}
+	.features__intro:where(.features--cards-frames:not(.features--layout-routes) *) {
+		padding-block-start: var(--so-space-section);
+		padding-inline: var(--so-container-gutter);
+	}
+	.features__grid:where(.features--cards-frames:not(.features--layout-routes) *) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		row-gap: var(--so-space-xl);
+		border: 0;
+		border-radius: 0;
+		background: none;
+	}
+	.features__card:where(.features--cards-frames:not(.features--layout-routes) *) {
+		row-gap: 0;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		color: inherit;
+	}
+	.features__mark:where(.features--cards-frames:not(.features--layout-routes) *) {
+		justify-content: center;
+		aspect-ratio: 4 / 5;
+		margin-block-end: var(--so-space-md);
+		background: var(--so-color-surface-alt);
+	}
+	:where(.features--cards-frames:not(.features--layout-routes) .features__mark) :global(.features__image--wide) {
+		height: 100%;
+		aspect-ratio: auto;
+		border-radius: 0;
+	}
+	:where(.features--cards-frames:not(.features--layout-routes) .features__card) > :global(:not(.features__mark)) {
+		margin-inline: var(--so-container-gutter) var(--so-space-sm);
+	}
+	:where(.features--cards-frames:not(.features--layout-routes) .features__card:nth-child(even)) > :global(:not(.features__mark)) {
+		margin-inline: var(--so-space-sm) var(--so-container-gutter);
+	}
+	@media (min-width: 768px) {
+		.features__grid:where(.features--cards-frames:not(.features--layout-routes) *) {
+			grid-template-columns: repeat(auto-fit, minmax(22%, 1fr));
+		}
+		:where(.features--cards-frames:not(.features--layout-routes) .features__card) > :global(:not(.features__mark)),
+		:where(.features--cards-frames:not(.features--layout-routes) .features__card:nth-child(even)) > :global(:not(.features__mark)) {
+			margin-inline: var(--so-container-gutter) var(--so-space-sm);
+		}
+	}
+	:where(.features--tone-inverse.features--cards-frames) .features__text {
+		color: var(--so-color-on-inverse);
+		opacity: 0.78;
+	}
+
+	/* Printed, the pinned heading takes its place above the cards. */
 	@media print {
 		:where(.features--layout-sticky-split) .features__inner {
 			grid-template-columns: minmax(0, 1fr);

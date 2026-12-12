@@ -345,7 +345,8 @@
 	   the words read on any picture; without one the band is dark. */
 	.intro:where(.intro--pictured, .intro--layout-wide:where(.intro--tone-campaign, .intro--tone-inverse)) {
 		/* A site whose campaigns stand in from the screen's edges: the band is cut to a panel on the page's ground. */
-		clip-path: inset(var(--so-space-campaign-inset, 0px) var(--so-space-campaign-inset, 0px) 0);
+		/* A pixel past the foot, so a band that ends between two pixels shows no hairline there. */
+		clip-path: inset(var(--so-space-campaign-inset, 0px) var(--so-space-campaign-inset, 0px) -1px);
 	}
 	.intro:where(.intro--layout-cover) {
 		--so-surface-ink: var(--so-color-on-inverse);
@@ -496,6 +497,10 @@
 		}
 	}
 
+	/* Beside a column that runs on, a picture ends inside the band, not on its edge. */
+	.intro:where(.intro--pictured.intro--layout-rail) {
+		padding-block-end: clamp(2rem, 1.35rem + 2.4vw, 3.5rem);
+	}
 	/* The title in a column of its own, in view while what the page is for runs past it. What is put there keeps its own
 	   ground when it has one; a plain section gives up its padding, since it stands in this one. */
 	.intro__under {

@@ -23,6 +23,7 @@ import {
   NO_LINK,
   SHOP_LINK,
   collectionKitPage,
+  toolListing,
   wallListing,
   messageForm,
   email,
@@ -126,7 +127,8 @@ export const EMBER_PARCEL_KIT: SiteKit = siteKit(
       kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every coffee and tool at {siteName}.' }, (b) => wallListing(b, { title: 'The whole shelf', lead: 'Six coffees, and the three things to brew them with.', all: true, after: HELP })),
       collectionKitPage('single-origin', 'Single origin', 'Single-origin coffee from {siteName}.', (b) => wallListing(b, { title: 'Single origin', lead: 'One farm or region, roasted to show it. Origin, process and notes are on every page.', after: HELP })),
       collectionKitPage('blends-and-decaf', 'Blends and decaf', 'Blends and decaf from {siteName}.', (b) => wallListing(b, { title: 'Blends and decaf', lead: 'Everyday coffees for the espresso machine and the filter, and one for the evening.', after: HELP })),
-      collectionKitPage('brewing-gear', 'Brewing gear', 'Brewing gear from {siteName}.', (b) => wallListing(b, { title: 'Brewing gear', lead: 'A dripper, a grinder and a mug: the few things worth having.', after: HELP })),
+// The tools open their own page, in use and at full size, where the coffees open on their name.
+      collectionKitPage('brewing-gear', 'Brewing gear', 'Brewing gear from {siteName}.', (b) => toolListing(b, { title: 'Brewing gear', lead: 'A dripper, a grinder and a mug: the few things worth having.', image: sampleImage('ember-grind', 'Two hands turning a steel and walnut coffee grinder against burnt orange'), after: HELP })),
       kitPage({ key: 'product-lantern-honey', title: 'Lantern, honey process', route: '/products/lantern-honey/', description: 'Lantern, a Colombian honey-process coffee from {siteName}.', inMenu: false }, (b) =>
         productBody(b, {
           product: EMBER_PARCEL_SHOP.products.find((p) => p.handle === 'lantern-honey')!,

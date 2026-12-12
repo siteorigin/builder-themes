@@ -83,7 +83,7 @@ export const FORM_AND_GRAIN_SHOP = {
   ]
 };
 
-const STOOL_ROOM = sampleImage('form-hero', 'A turned oak stool seen close, the foot of a speckled stoneware vase on its seat, against a burnt-orange wall with a shaft of late light across it');
+const STOOL_ROOM = sampleImage('form-hero', 'A turned oak stool seen close, a low speckled stoneware bowl on its seat, against a burnt-orange wall with a shaft of late light across it');
 
 export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
   {
@@ -193,7 +193,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           lead: '',
           items: [
             { eyebrow: 'Bedroom', title: 'Something to fold, something to lean on', text: 'A heavy throw at the foot of the bed and one cushion in a colour. That is the whole room.', image: sampleImage('form-bedroom', 'An oat wool throw and a sage linen cushion on a low oak bench at the foot of a bed'), side: 'end', linkLabel: 'See the textiles', link: collectionRoute('textiles') },
-            { eyebrow: 'Hallway', title: 'Small pieces that earn their place', text: 'A stool, a vase and a round mirror give a hall somewhere to put things down and a place to look up.', image: sampleImage('form-hero', 'A turned oak stool seen close, the foot of a speckled stoneware vase on its seat'), side: 'start', linkLabel: 'See the oak stool', link: productRoute('oak-stool') }
+            { eyebrow: 'Hallway', title: 'Small pieces that earn their place', text: 'A stool, a vase and a round mirror give a hall somewhere to put things down and a place to look up.', image: sampleImage('form-hero', 'A turned oak stool seen close, a low speckled stoneware bowl on its seat'), side: 'start', linkLabel: 'See the oak stool', link: productRoute('oak-stool') }
           ]
         }),
         b.place('shop.product-grid', { heading: 'From the shop', lead: '', linkLabel: 'Shop all', link: SHOP_LINK, source: 'manual', pageSize: 6, showBadge: true }, { variant: { layout: 'three-columns', tone: 'muted' } })
@@ -235,7 +235,7 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
           primaryLink: productRoute('oak-stool'),
           secondaryLabel: '',
           secondaryLink: NO_LINK,
-          image: sampleImage('form-hero', 'A turned oak stool seen close, the foot of a speckled stoneware vase on its seat, against a burnt-orange wall with a shaft of late light across it')
+          image: sampleImage('form-hero', 'A turned oak stool seen close, a low speckled stoneware bowl on its seat, against a burnt-orange wall with a shaft of late light across it')
         }, { variant: { tone: 'muted', layout: 'media-start', height: 'story' }, overrides: { media: { base: { objectPosition: '80% 50%' } }, container: { base: { 'var:copyShare': 4 } } } })
       ]),
       // Two kinds of parcel, so the page answers for each.

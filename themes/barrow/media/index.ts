@@ -17,9 +17,16 @@ const photo = (id: string, file: string, name: string, alt: string): PackMediaSo
 
 export const BARROW_MEDIA: PackMediaSource[] = [
   photo("alder-hero", "alder-hero.jpg", "Overshirt on figure", "A dark-haired person turned away, fastening the cuff of an olive cotton-twill field overshirt worn over an oat merino crew neck, against a charcoal wall"),
+  photo("alder-campaign", "alder-campaign.jpg", "Two outfits", "Two people seen from the shoulders down, one in an olive field overshirt over an oat sweater, the other in an oat sweater with a rust lambswool scarf"),
+  photo("ember-grind", "ember-grind.jpg", "Grinding by hand", "Two hands turning a steel and walnut hand coffee grinder against burnt orange, with roasted beans beside it"),
   photo("alder-parcel", "alder-parcel.jpg", "Packed overshirt", "A folded olive overshirt on white tissue in an open kraft box on a dark table"),
+  photo("alder-folded", "alder-folded.jpg", "Folded overshirt", "An olive overshirt folded on a sheet of white tissue, seen from above"),
+  photo("alder-boxed", "alder-boxed.jpg", "Closed shirt box", "A closed kraft box with a strip of paper tape and a blank label, seen from above"),
+  photo("alder-back", "alder-back.jpg", "Overshirt back in its box", "An olive overshirt on white tissue in an open kraft box, with a roll of paper tape beside it, seen from above"),
+  photo("alder-mend", "alder-mend.jpg", "Button being sewn on", "Two hands sewing a dark button back onto the pocket of an olive overshirt"),
+  photo("kindred-parcel", "kindred-parcel.jpg", "Opened skin care parcel", "A cleanser, a moisturiser jar and a lip balm in white tissue in an open kraft box, in clear sunlight"),
   photo("alder-story", "alder-story.jpg", "Alder studio table", "A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread"),
-  photo("form-hero", "form-hero.jpg", "Oak stool, close", "A turned oak stool seen close, the foot of a speckled stoneware vase on its seat, against a burnt-orange wall with a shaft of late light across it"),
+  photo("form-hero", "form-hero.jpg", "Oak stool, close", "A turned oak stool seen close, a low speckled stoneware bowl on its seat, against a burnt-orange wall with a shaft of late light across it"),
   photo("form-story", "form-story.jpg", "Workbench", "A woodworking bench with oak boards, a hand plane and curled wood shavings in soft light"),
   photo("form-material", "form-material.jpg", "Materials", "Oak grain, a speckled stoneware tile and a linen weave swatch arranged together on a pale surface"),
   photo("form-bedroom", "form-bedroom.jpg", "Bench with throw and cushion", "An oat wool throw and a sage linen cushion on a low oak bench at the foot of a bed, in late light"),

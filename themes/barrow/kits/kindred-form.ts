@@ -234,24 +234,22 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted', shape: 'square' } })
       ]),
       kitPage({ key: 'delivery-and-returns', title: 'Delivery and returns', route: '/delivery-and-returns/', description: 'How delivery and returns work at {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Delivery and returns', lead: 'Find what you have, and do this first. Delivery options and prices are shown at checkout, before you pay.' }, {
-          variant: { layout: 'rail', tone: 'default' },
+        // The parcel as it arrives, and the four ways one can be wrong, each at the size of the question it is.
+        b.place('intro.page', { eyebrow: 'Delivery and returns', heading: 'Open the parcel first', lead: 'Then find what you have. Delivery options and prices are shown at checkout, before you pay.', image: sampleImage('kindred-parcel', 'A cleanser, a moisturiser and a lip balm in white tissue in an open kraft box, in clear sunlight') }, {
+          variant: { layout: 'rail' },
+          overrides: { figure: { tablet: { aspectRatio: '16/9' }, phone: { aspectRatio: '1/1' } } },
           slots: {
-            under: [b.place('contact.details', { eyebrow: '', heading: '', lead: '', items: [{ icon: 'mail', label: 'Write to us about an order', value: 'hello@kindredform.example', link: email('hello@kindredform.example') }], actionLabel: '', actionLink: NO_LINK }, { variant: { layout: 'rows' } })],
             beside: [
-              b.place('data.table', {
-                eyebrow: '',
+              b.place('block.facts', {
                 heading: '',
-                lead: '',
-                caption: 'What to do with an order that is not right',
-                table: table(['What you have', 'What to do'], [
-                  ['A sealed product you do not want', 'Keep it sealed and email us your order number. The returns policy, shown at checkout, gives the window.'],
-                  ['Something damaged or leaking', 'Photograph it in its parcel before you move it, and email us the picture. We will reply with what to do.'],
-                  ['An opened product that does not suit you', 'Stop using it and write to us. The returns policy says whether opened skin care can come back.'],
-                  ['A reaction on your skin', 'Rinse it off. We can send the full ingredient list; if it does not settle, see a pharmacist or a doctor.']
-                ]),
-                rowHeaders: true
-              })
+                items: [
+                  { label: 'Sealed, and not wanted', value: 'Keep it sealed and email us your order number. The returns policy, shown at checkout, gives the window.', link: NO_LINK },
+                  { label: 'Damaged or leaking', value: 'Photograph it in its parcel before you move it, and email us the picture. We will reply with what to do.', link: NO_LINK },
+                  { label: 'Opened, and it does not suit you', value: 'Stop using it and write to us. The returns policy says whether opened skin care can come back.', link: NO_LINK },
+                  { label: 'A reaction on your skin', value: 'Rinse it off. We can send the full ingredient list; if it does not settle, see a pharmacist or a doctor.', link: NO_LINK }
+                ]
+              }, { variant: { layout: 'stacked' }, overrides: { root: { base: { background: 'transparent', border: 'none', paddingBlock: '0px', paddingInline: '0px' } }, label: { base: { textStyle: { token: 'text.h2' }, color: { token: 'color.text' } } }, value: { base: { textStyle: { token: 'text.lead' } } }, row: { base: { paddingBlock: { token: 'space.lg' } } } } }),
+              b.place('contact.details', { eyebrow: '', heading: '', lead: '', items: [{ icon: 'mail', label: 'Write to us about an order', value: 'hello@kindredform.example', link: email('hello@kindredform.example') }], actionLabel: '', actionLink: NO_LINK }, { variant: { layout: 'rows' } })
             ]
           }
         }),
@@ -265,7 +263,7 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
           secondaryLabel: '',
           secondaryLink: NO_LINK,
           image: DROP
-        }, { variant: { tone: 'muted', layout: 'default', height: 'story' }, overrides: { container: { base: { 'var:copyShare': 4 } } } })
+        }, { variant: { tone: 'default', layout: 'default', height: 'story' }, overrides: { container: { base: { 'var:copyShare': 4 } } } })
       ]),
       ...sampleProductPages(KINDRED_FORM_SHOP, ['daily-serum'], {
         'gel-cleanser': {
