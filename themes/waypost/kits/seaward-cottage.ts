@@ -158,10 +158,11 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
         b.place('booking.panel', { eyebrow: '', heading: 'Tell the owner your dates', lead: 'Write with the dates you have in mind. The owner replies with what is free and the price.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: 'See every photograph', secondaryLink: pageLink('gallery'), details: [], phone: '', email: '', note: 'An enquiry is not a reservation.' })
       ]),
       kitPage({ key: 'gallery', title: 'Gallery', route: '/gallery/', description: 'Pictures of {siteName}, inside and out.' }, (b) => [
-        // The sea-glass panel beside the front door, then every room, and the headland last.
+        // The sea-glass panel beside the front door, then through the house a row at a time: the rooms downstairs, the three
+        // bedrooms, and the bathroom, the garden and the headland. One picture of each, so no view comes twice.
         b.place('media.gallery', {
           eyebrow: 'Gallery', heading: 'Inside and out', headingLevel: 'h1', lead: 'The front door, every room, the garden and the headland.',
-          images: [g('sw-exterior', 'The front door'), g('sw-living', 'The living room'), g('sw-kitchen', 'The kitchen'), g('sw-dining', 'The dining table'), g('sw-bedroom-main', 'Main bedroom'), g('sw-bedroom-twin', 'Twin bedroom'), g('sw-bedroom-attic', 'Attic bedroom'), g('sw-bathroom', 'The bathroom'), g('sw-garden', 'The garden'), g('sw-view', 'The headland path'), g('sw-hero', 'The cottage from the headland')]
+          images: [g('sw-exterior', 'The front door'), g('sw-living', 'The living room'), g('sw-kitchen', 'The kitchen'), g('sw-dining', 'The dining table'), g('sw-bedroom-main', 'Main bedroom'), g('sw-bedroom-twin', 'Twin bedroom'), g('sw-bedroom-attic', 'Attic bedroom'), g('sw-bathroom', 'The bathroom'), g('sw-garden', 'The garden'), g('sw-view', 'The path to the headland')]
         }, { variant: { layout: 'panel' } }),
         b.place('booking.panel', { eyebrow: '', heading: 'Tell the owner your dates', lead: 'Write with the dates you have in mind, who is coming and any dogs. The owner replies with what is free and the price.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: 'See every room', secondaryLink: pageLink('accommodation'), details: [], phone: '', email: '', note: 'An enquiry is not a reservation.' })
       ]),

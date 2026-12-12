@@ -1772,9 +1772,47 @@
 			grid-row: 1;
 			padding-block: var(--so-space-2xl) var(--so-space-lg);
 		}
+		/* What happens next is a route down the rest of the colour: its stages are spaced over the form's whole height,
+		   large numbers joined by a line, so a long form never leaves the column empty beneath them. */
 		.so-form__next:where(.so-form--layout-key *) {
+			display: flex;
+			flex-direction: column;
 			grid-row: 2;
-			padding-block-start: 0;
+			padding-block: 0 var(--so-space-2xl);
+		}
+		.so-form__steps:where(.so-form--layout-key *) {
+			flex: 1;
+			grid-auto-rows: 1fr;
+			gap: 0;
+		}
+		.so-form__step:where(.so-form--layout-key *) {
+			position: relative;
+			grid-template-columns: 3.5rem minmax(0, 1fr);
+			grid-template-rows: auto 1fr;
+			row-gap: var(--so-space-xs);
+			padding-block-end: var(--so-space-lg);
+		}
+		.so-form__step:where(.so-form--layout-key *)::before {
+			font-size: var(--so-text-h1-size);
+			line-height: 1;
+		}
+		.so-form__step:where(.so-form--layout-key *):where(:not(:last-child))::after {
+			content: '';
+			position: absolute;
+			inset-block: calc(var(--so-text-h1-size) + var(--so-space-sm)) var(--so-space-sm);
+			inset-inline-start: 0.75rem;
+			border-inline-start: 2px solid currentColor;
+		}
+		.so-form__step-title:where(.so-form--layout-key *) {
+			font-family: var(--so-text-h3-family);
+			font-size: var(--so-text-h3-size);
+			line-height: var(--so-text-h3-line-height);
+			font-weight: var(--so-text-h3-weight);
+			letter-spacing: var(--so-text-h3-tracking);
+		}
+		.so-form__step-text:where(.so-form--layout-key *) {
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
 		}
 
 		/* Direct: the heading with its lead beside it, the ways in as one ruled row, then the form beside what follows. */

@@ -138,8 +138,9 @@ export const STONEWATER_KIT: SiteKit = siteKit(
             { id: 'a3', label: 'Sizes', value: '54 to 117 m²' },
             { id: 'a4', label: 'Prices', value: 'On request' }
           ]
-        // A drawing sheet: the stage and sizes ruled down the start of the rendering, the title block across its foot.
-        }, { variant: { layout: 'sheet' } }),
+        // The elevation leads: all four buildings and their reflection, the window's whole width, so the page still says what
+        // it sells as a small card. The title and the specification are ruled beneath it.
+        }, { variant: { layout: 'panel-flush' } }),
         listFrom(
           b,
           b.place('listing.cards', { eyebrow: 'Homes', heading: 'Four types of home', headingLevel: 'h2', lead: 'Apartments over the water, a townhouse with a garden terrace and a penthouse with a roof terrace. Pictures are illustrative renderings.', columns: '2', cardCue: 'See the home and plan', imageLabel: 'Illustrative rendering', factLabel1: 'Bedrooms', factLabel2: 'Size', factLabel3: 'Outside' }, { variant: { tone: 'muted', layout: 'rows' } }),
@@ -218,7 +219,12 @@ export const STONEWATER_KIT: SiteKit = siteKit(
         b.place('booking.panel', { eyebrow: '', heading: 'Ask about a home, or for the brochure', lead: 'Tell us which home interests you and we will send its current price and plans, or the brochure.', primaryLabel: 'Send an enquiry', primaryLink: pageLink('book'), secondaryLabel: 'See the homes', secondaryLink: pageLink('homes'), details: [], phone: '', email: '', note: 'An enquiry is not a reservation.' }, { variant: { tone: 'default' } })
       ]),
       kitPage({ key: 'homes', title: 'Homes', route: '/homes/', description: 'The four types of home at {siteName}, with size, bedrooms and outdoor space.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Homes', heading: 'Four types of home', headingLevel: 'h1', lead: 'Prices are available on request. Floorplans are illustrative and not to scale.', showBreadcrumbs: false }, { variant: { layout: 'sheet' } }),
+        // The four homes on one drawing, at one scale: what 54 m² is beside 117 m², before any of them is read about. The
+        // drawing is on the page's own ground and is always shown whole, so no edge of it is cut and no home is resized.
+        b.place('hero.split', {
+          eyebrow: 'Homes', heading: 'Four homes, one scale', headingLevel: 'h1', lead: 'Side by side, so you can see what each size means. Drawings are illustrative and prices are on request.',
+          image: sampleImage('sr-homes-scale'), primaryLabel: 'Ask about a home', primaryLink: pageLink('book'), secondaryLabel: ''
+        }, { overrides: { container: { base: { 'var:copyShare': 4 } }, figure: { base: { aspectRatio: '7/5' } }, media: { base: { objectFit: 'contain' } } } }),
         listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', columns: '2', cardCue: 'See the home and plan', imageLabel: 'Illustrative rendering', factLabel1: 'Bedrooms', factLabel2: 'Size', factLabel3: 'Outside', leadWith: 'plan' }, { variant: { layout: 'rows' } }), 'homes', { fields: PLAN_CARD_FIELDS }),
         b.place('booking.panel', { eyebrow: '', heading: 'Ask about a home, or for the brochure', lead: 'Tell us which home interests you and we will send its current price and plans, or the brochure.', primaryLabel: 'Send an enquiry', primaryLink: pageLink('book'), secondaryLabel: '', details: [], phone: '', email: '', note: 'An enquiry is not a reservation.' }, { variant: { tone: 'default' } })
       ]),

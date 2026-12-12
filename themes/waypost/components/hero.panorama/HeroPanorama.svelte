@@ -690,7 +690,6 @@
 		column-gap: var(--so-space-sm);
 	}
 	.hero__route-text:where(.hero--layout-homes .hero__route:not(:first-child) *) {
-		font-size: var(--so-text-small-size);
 		text-align: end;
 	}
 	.hero__route-text:where(.hero--layout-homes .hero__route:has(> .hero__route-media) *) {
@@ -1265,7 +1264,7 @@
 			aspect-ratio: auto;
 		}
 		.hero:where(.hero--layout-homes.hero--has-routes) {
-			--hero-home-column: calc(var(--hero-edge) + 22rem);
+			--hero-home-column: calc(var(--hero-edge) + min(26.5rem, 34cqi));
 		}
 		.hero__inner:where(.hero--layout-homes.hero--has-routes *) {
 			grid-template-columns: var(--hero-home-column) minmax(0, 1fr);
@@ -1292,9 +1291,20 @@
 			max-width: 60%;
 			padding: var(--so-space-lg);
 		}
-		/* The index keeps each name on one line beside its price in the narrow column. */
+		/* Each home in the index is its name over its price, both in the display face: they are what the window is for. */
+		.hero__route:where(.hero--layout-homes *):where(:not(:first-child):not(:has(> .hero__route-media))) {
+			grid-template-columns: minmax(0, 1fr);
+			row-gap: 2px;
+		}
 		.hero__route-label:where(.hero--layout-homes *) {
-			font-size: calc(var(--so-text-h3-size) * 0.84);
+			font-size: calc(var(--so-text-h3-size) * 1.2);
+		}
+		.hero__route-text:where(.hero--layout-homes .hero__route:not(:first-child) *) {
+			font-family: var(--so-text-h3-family);
+			font-size: calc(var(--so-text-h3-size) * 0.9);
+			line-height: var(--so-text-h3-line-height);
+			font-weight: var(--so-text-h3-weight);
+			text-align: start;
 		}
 		.hero__route-label:where(.hero--layout-homes .hero__route:first-child *) {
 			font-size: calc(var(--so-text-h2-size) * 1.1);

@@ -210,6 +210,12 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           },
           { variant: { layout: 'homes' } }
         ),
+        // Through the door of the house in the opening: its one great room, as large as the page allows.
+        b.place('hero.split', {
+          eyebrow: 'Inside Mill House', heading: 'One room, two floors high', headingLevel: 'h2',
+          lead: 'The mill keeps its beams and its tall windows. Below them are a stone fireplace and a stove; above, a gallery of books.',
+          image: sampleImage('hh-p4-2'), primaryLabel: 'See Mill House', primaryLink: entryLink(ID.millHouse), secondaryLabel: ''
+        }, { variant: { tone: 'inverse', layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 4 } }, figure: { base: { aspectRatio: '4/3' } } } }),
         // The areas stand as large as the homes: where a house is matters as much as what it is.
         b.place('listing.cards', {
           eyebrow: 'The areas', heading: 'Know the street before you view it', headingLevel: 'h2', lead: 'Each property page says which area it is in.', columns: '3', cardCue: '',
@@ -230,20 +236,13 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
             { id: 'p2', portrait: sampleImage('hh-agent-2'), name: 'Callum Ashdown', role: 'Agent, village and valuations', bio: 'Callum looks after the village and visits new sellers to value their homes.', link: NONE }
           ]
         }, { variant: { tone: 'muted' } }),
-        b.place('content.steps', {
-          eyebrow: 'Selling with us',
-          heading: 'How a sale runs',
-          headingLevel: 'h2',
-          lead: 'Four steps, in order, from the first conversation to the keys.',
-          steps: [
-            { id: 's1', icon: 'phone', title: 'A conversation', description: 'We talk about your home and what you hope to do. There is no cost to ask.' },
-            { id: 's2', icon: 'ruler', title: 'A valuation', description: 'An agent visits, measures and gives you a written guide price with the reasons.' },
-            { id: 's3', icon: 'camera', title: 'Marketing', description: 'We photograph the home, draw the floorplan and agree the wording with you.' },
-            { id: 's4', icon: 'key', title: 'Viewings to completion', description: 'We show the home, pass on offers and stay with the sale until it completes.' }
-          ],
-          actionLabel: 'How selling with us works',
-          actionLink: pageLink('sell')
-        }),
+        // For sellers, the street itself; the four steps of a sale are the Sell page's.
+        b.place('hero.panorama', {
+          eyebrow: 'Selling with us', heading: 'Is yours one of these doors?', headingLevel: 'h2',
+          lead: 'An agent visits, measures and gives you a written guide price with the reasons. The first conversation costs nothing.',
+          image: sampleImage('hh-hero'), primaryLabel: 'How selling with us works', primaryLink: pageLink('sell'), secondaryLabel: 'Ask for a valuation', secondaryLink: pageLink('book'),
+          note: '', factsLabel: '', facts: [], routes: []
+        }, { variant: { layout: 'panel-overlap' } }),
         b.place('booking.panel', {
           eyebrow: 'Viewings',
           heading: 'See a home in person',
