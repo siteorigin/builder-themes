@@ -5,7 +5,7 @@
  * through `{ $entry: field }` (an index repeats over `{ $archive: true }`, reading `{ $item: field }`), and a field an
  * entry lacks makes its element disappear, so no empty wrapper or label is left behind.
  */
-import { archiveLayout, closingBand, column, each, entryLayout, OTHERS, wayBack, type ArchiveOptions, type B, type EntryOptions } from './entry';
+import { archiveLayout, closingBand, column, each, entryLayout, INTRO_GROUND, OTHERS, wayBack, type ArchiveOptions, type B, type EntryOptions } from './entry';
 import type { CollectionLayout } from '@catalogue/content';
 import { collectionLayout, type ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
@@ -27,6 +27,7 @@ export interface Close {
   label: string;
 }
 
+const GENERAL_NOTE = 'This page is general information, not legal advice. Sending a message to the firm does not create a lawyer-client relationship.';
 const CONTACT = { type: 'page', target: '@page:contact' } as const;
 
 /**
@@ -202,6 +203,118 @@ function meeting(b: B, roleField: string, size: string, picture = false): string
   ]);
 }
 
+const entryField = (name: string) => ({ $entry: `field.${name}` }) as never;
+
+/** Words as somebody would say them: regular weight, large, close set. */
+const SPOKEN = 'letter-spacing: -0.03em; text-wrap: pretty';
+
+/** The article's title, then something its reader could say to a solicitor just as it is, then the first thing to know. */
+function somethingToSay(b: B): string[] {
+  return [
+    b.el('header', 'header', { name: 'Opening', styles: { base: { ...INTRO_GROUND, paddingBlock: tok('space.md'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockEnd: tok('space.2xl') } } }, [
+      b.el('header-column', 'div', { name: 'Title and words to say', styles: { base: column({ gap: tok('space.lg') }), desktop: { gap: tok('space.2xl') } } }, [
+        b.el('header-name', 'div', { name: 'Title', styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start' } } }, [
+          wayBack(b, 'insights', 'All insights'),
+          b.text('title', 'h1', { $entry: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.h3'), maxWidth: '24em', customCss: 'text-wrap: balance' } })
+        ]),
+        b.el('say', 'div', { name: 'Words to say', when: entryField('sayThis'), styles: { base: { layout: 'stack', gap: tok('space.xs') }, desktop: { customCss: 'margin-inline-start: 25%' } } }, [
+          b.text('say-lead', 'p', entryField('sayLead'), { name: 'Before the words', when: entryField('sayLead'), styles: { textStyle: tok('text.lead') } }),
+          b.text('say-words', 'p', entryField('sayThis'), { name: 'The words', styles: { textStyle: tok('text.h1'), fontWeight: '400', maxWidth: '17em', customCss: `font-size: clamp(2rem, 4.6vw, 4.25rem); line-height: 1.1; ${SPOKEN}` } })
+        ])
+      ])
+    ])
+  ];
+}
+
+/** The article as a column to read, its first paragraph level with the words above it, who wrote it and when beside it. */
+function readingColumn(b: B): string[] {
+  return [
+    b.el('main', 'div', { name: 'The article', styles: { base: { paddingBlock: tok('space.xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlock: tok('space.2xl'), paddingBlockEnd: tok('space.3xl') } } }, [
+      b.el('main-column', 'div', { name: 'Text', styles: { base: column({ gap: tok('space.xl') }), desktop: { customCss: 'padding-inline-start: calc(min(100%, var(--so-container-content)) / 4)' } } }, [
+        b.el('opening', 'div', { name: 'First words', styles: { base: { layout: 'stack', gap: tok('space.sm'), maxWidth: '34rem' } } }, [
+          b.text('excerpt', 'p', { $entry: 'excerpt' } as never, { name: 'Summary', when: { $entry: 'excerpt' } as never, styles: { textStyle: tok('text.lead'), customCss: 'text-wrap: pretty' } }),
+          b.el('byline', 'p', { name: 'Who and when', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.sm'), textStyle: tok('text.small'), color: tok('color.muted') } } }, [
+            b.text('author', 'span', { $entry: 'author' } as never, { name: 'Written by', when: { $entry: 'author' } as never }),
+            b.text('date', 'span', { $entry: 'publishedAt' } as never, { name: 'Published', datetime: { $entry: 'publishedAt' } as never, when: { $entry: 'publishedAt' } as never })
+          ])
+        ]),
+        b.rich('body', { $entry: 'body' } as never, { name: 'Text', when: { $entry: 'body' } as never, styles: { maxWidth: '34rem' } }),
+        b.el('take', 'div', { name: 'Words to take with you', when: entryField('takeThis'), styles: { base: { layout: 'stack', gap: tok('space.xs'), maxWidth: '44rem', paddingBlockStart: tok('space.md') } } }, [
+          b.text('take-lead', 'p', 'And something to say when you ring', { name: 'Before the words', styles: { textStyle: tok('text.body') } }),
+          b.text('take-words', 'p', entryField('takeThis'), { name: 'The words', styles: { textStyle: tok('text.h2'), fontWeight: '400', customCss: `font-size: clamp(1.625rem, 2.8vw, 2.5rem); line-height: 1.2; ${SPOKEN}` } }),
+          b.link('contact', CONTACT, 'Contact the firm', 'primary', { name: 'Contact action', styles: { marginBlockStart: tok('space.md') } })
+        ]),
+        b.text('note', 'p', GENERAL_NOTE, { name: 'General information', styles: { textStyle: tok('text.small'), color: tok('color.muted'), maxWidth: '34rem' } })
+      ])
+    ])
+  ];
+}
+
+/** The other articles, each by what its reader could say. */
+function otherThingsToSay(b: B): string[] {
+  const other = b.el('other', 'div', { name: 'Article', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', gap: tok('space.sm'), color: 'inherit', textDecorationLine: 'none', minWidth: '0' }, 'base:hover': { color: tok('color.brand') } } }, [
+    b.text('other-words', 'p', { $item: 'field.sayThis' } as never, { name: 'The words', when: { $item: 'field.sayThis' } as never, styles: { textStyle: tok('text.h3'), fontWeight: '400', customCss: 'text-wrap: pretty' } }),
+    b.text('other-title', 'h3', { $item: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.body'), fontWeight: '600', customCss: 'text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-wrap: balance' } })
+  ]);
+  return [
+    b.el('others', 'section', { name: 'More insights', styles: { base: { background: tok('color.surface-alt'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
+      b.el('others-column', 'div', { name: 'More insights', styles: { base: column({ gap: tok('space.xl') }), desktop: { customCss: 'padding-inline-start: calc(min(100%, var(--so-container-content)) / 4)' } } }, [
+        b.text('others-heading', 'h2', 'Or perhaps it is one of these', { name: 'Heading', styles: { textStyle: tok('text.h2') } }),
+        b.el('others-row', 'div', { name: 'Articles', styles: { base: { customCss: 'display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--so-space-xl) var(--so-space-2xl)' } } }, [each(b, 'others-each', 'Articles', OTHERS(2, { sort: [{ field: 'publishedAt', direction: 'desc' }] }), other)])
+      ])
+    ])
+  ];
+}
+
+/** One sentence with as many endings as there are practice areas: the part people say first, and where each ending leads. */
+function oneSentenceManyEndings(o: { id: string; name: string; description: string; start: string; after: string; also: string; close: Close }): CollectionLayout {
+  return collectionLayout({ id: o.id, name: o.name, description: o.description, tags: ['index', 'services', 'practice areas', 'list'], target: 'archive', kind: 'structured' }, (b) => {
+    const large = 'font-size: clamp(2.75rem, 7vw, 6.5rem); line-height: 1.02; letter-spacing: -0.045em';
+    const ending = b.el('ending', 'div', { name: 'Practice area', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', gap: tok('space.2xs'), color: 'inherit', textDecorationLine: 'none' }, 'base:hover': { color: tok('color.brand') } } }, [
+      b.text('ending-words', 'p', { $item: 'field.ending' } as never, { name: 'How the sentence ends', when: { $item: 'field.ending' } as never, styles: { textStyle: tok('text.display'), fontWeight: '400', color: tok('color.brand'), customCss: `${large}; text-wrap: balance` } }),
+      b.text('ending-title', 'h2', { $item: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.lead'), fontWeight: '600', customCss: 'text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-wrap: balance' } })
+    ]);
+    return [
+      b.el('index', 'section', { name: 'One sentence', styles: { base: { paddingBlock: tok('space.lg'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockEnd: tok('space.3xl') } } }, [
+        b.el('index-column', 'div', { name: 'One sentence', styles: { base: column({ gap: tok('space.2xl') }) } }, [
+          b.el('sentence', 'div', { name: 'One sentence', styles: { base: { layout: 'stack', gap: tok('space.sm') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
+            b.text('start', 'p', o.start, { name: 'How it starts', styles: { base: { textStyle: tok('text.display'), customCss: large }, desktop: { columnSpan: '5', position: 'sticky', top: '7rem', customCss: `${large}; white-space: nowrap` } } }),
+            b.el('endings', 'div', { name: 'How it ends', styles: { base: { layout: 'stack', gap: tok('space.xl'), customCss: 'padding-inline-start: 1.5rem' }, desktop: { columnSpan: '7', gap: tok('space.2xl'), customCss: 'padding-inline-start: 0' } } }, [each(b, 'each', 'Practice areas', { $archive: true }, ending)])
+          ]),
+          b.el('also', 'div', { name: 'And the rest', styles: { base: { layout: 'stack', gap: tok('space.xs') }, desktop: { customCss: 'margin-inline-start: calc((100% + var(--so-grid-gutter)) * 5 / 12)' } } }, [
+            b.text('after', 'p', o.after, { name: 'After the sentence', styles: { textStyle: tok('text.lead'), fontWeight: '600' } }),
+            b.text('also-words', 'p', o.also, { name: 'What else', styles: { textStyle: tok('text.lead'), maxWidth: '32em', customCss: 'text-wrap: pretty' } })
+          ])
+        ])
+      ]),
+      closingBand(b, { heading: o.close.heading, lead: o.close.lead, primaryLabel: o.close.label, primaryLink: CONTACT, note: 'We reply by email.' }, false, true)
+    ];
+  });
+}
+
+/** The articles by the one paragraph of each worth having: the passage itself, then whose it is and where the rest is. */
+function oneParagraphEach(o: { id: string; name: string; description: string; lead: string; rest: string; close: Close }): CollectionLayout {
+  return collectionLayout({ id: o.id, name: o.name, description: o.description, tags: ['index', 'articles', 'insights', 'list'], target: 'archive', kind: 'editorial' }, (b) => {
+    const passage = b.el('passage', 'div', { name: 'Article', link: { $item: 'entryLink' } as never, styles: { base: { layout: 'stack', gap: tok('space.sm'), color: 'inherit', textDecorationLine: 'none' }, 'base:hover': { color: tok('color.brand') }, desktop: { layout: 'grid', gridTemplate: 'site', columnGap: tok('grid.gutter'), align: 'start' } } }, [
+      b.text('passage-words', 'p', { $item: 'field.passage' } as never, { name: 'One paragraph', when: { $item: 'field.passage' } as never, styles: { base: { textStyle: tok('text.h2'), fontWeight: '400', customCss: 'text-wrap: pretty' }, desktop: { columnSpan: '8', columnStart: '5', order: '2' } } }),
+      b.el('passage-from', 'div', { name: 'Where it is from', styles: { base: { layout: 'stack', gap: tok('space.2xs'), minWidth: '0' }, desktop: { columnSpan: '3', customCss: 'padding-block-start: 0.5rem' } } }, [
+        b.text('passage-title', 'h2', { $item: 'title' } as never, { name: 'Title', styles: { textStyle: tok('text.body'), fontWeight: '600', customCss: 'text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-wrap: balance' } }),
+        b.text('passage-author', 'p', { $item: 'author' } as never, { name: 'Written by', when: { $item: 'author' } as never, styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
+      ])
+    ]);
+    return [
+      b.el('index', 'section', { name: 'Articles', styles: { base: { paddingBlock: tok('space.lg'), paddingBlockEnd: tok('space.2xl'), paddingInline: tok('container.gutter') }, desktop: { paddingBlockEnd: tok('space.3xl') } } }, [
+        b.el('index-column', 'div', { name: 'Articles', styles: { base: column({ gap: tok('space.2xl') }), desktop: { gap: tok('space.3xl') } } }, [
+          b.text('lead', 'p', o.lead, { name: 'Lead', styles: { textStyle: tok('text.display'), maxWidth: '14em', customCss: 'letter-spacing: -0.04em; text-wrap: balance' } }),
+          each(b, 'each', 'Articles', { $archive: true }, passage),
+          b.text('rest', 'p', o.rest, { name: 'What these are', styles: { base: { textStyle: tok('text.small'), color: tok('color.muted'), maxWidth: '34rem' }, desktop: { customCss: 'margin-inline-start: calc((100% + var(--so-grid-gutter)) / 3)' } } })
+        ])
+      ]),
+      closingBand(b, { heading: o.close.heading, lead: o.close.lead, primaryLabel: o.close.label, primaryLink: CONTACT, note: 'We reply by email.' }, false, true)
+    ];
+  });
+}
+
 /** An article, in the record grammar: its date, author, reading time and topic in the rail, the text at reading measure. */
 export function articleEntryLayout(o: {
   id: string;
@@ -299,7 +412,6 @@ export function articleArchiveLayout(o: { id: string; name: string; description:
 
 /* ---------------------------------------------------------------------------------------------------------------- */
 
-const GENERAL_NOTE = 'This page is general information, not legal advice. Sending a message to the firm does not create a lawyer-client relationship.';
 
 /** The article a new blog starts with, on any site: the same record, with no profession's words in it. */
 export const ARTICLE_ENTRY = articleEntryLayout({
@@ -326,15 +438,14 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
     related: { heading: 'Something else?' },
     close: { heading: 'Tell us what has happened', lead: 'Describe the matter in general terms and say which area it concerns. The firm replies by email and says plainly whether it can act.', label: 'Contact the firm' }
   }),
-  recordArchiveLayout({
+  oneSentenceManyEndings({
     id: 'law-firm-practice-archive',
-    form: 'cells',
     name: 'Law firm: practice areas index',
-    description: 'Practice areas two across between hairlines, each opening its page: the name, a summary and who the firm acts for, then a closing band to contact the firm.',
-    lead: 'Each practice area has its own page: what we do, who we act for and how a matter usually begins.',
-    facts: [{ field: 'forWhom', label: 'Who we act for' }],
-    cue: 'See the practice area',
-    close: { heading: 'Not sure which area your matter falls under?', lead: 'Describe it in general terms. The firm replies by email and says plainly whether it can act, and who would handle it.', label: 'Contact the firm' }
+    description: 'One sentence people say, as large as the page allows, with an ending for each practice area: the ending in the firm’s colour over the name of the area, the whole of it a link; then what else the firm helps with and a closing band.',
+    start: 'I’m leaving',
+    after: 'Much depends on the end of the sentence.',
+    also: 'People arrive as well. We help them buy a first home, take on staff, start a business together and make arrangements for somebody who depends on them.',
+    close: { heading: 'Still somewhere between the four?', lead: 'Tell us what has happened in your own words. We will work out who you need to speak to, and say plainly whether we can act.', label: 'Contact the firm' }
   }),
   personEntryLayout({
     id: 'law-firm-person-entry',
@@ -357,27 +468,25 @@ export const LAW_FIRM_COLLECTION_LAYOUTS: CollectionLayout[] = [
     roleField: 'role',
     closing: { heading: 'Not sure who to ask for?', lead: 'Describe the matter in your message and the firm will pass it to the right person.', label: 'Contact the firm' }
   }),
-  articleEntryLayout({
+  entryLayout({
     id: 'law-firm-insight-entry',
-    prose: { as: 'hung' },
-    opening: 'statement',
-    facts: 'across',
-    ask: { heading: 'What to tell us', text: 'Say which part applies to you, any dates that cannot move, and what you would like to happen. Leave out confidential detail.' },
-    askLabel: 'Contact the firm',
     name: 'Law firm: insight',
-    description: 'An article in the theme\'s record grammar: the title and summary, its topic, date and author at a glance beside the text, more insights and a closing band to contact the firm.',
-    note: GENERAL_NOTE,
+    description: 'An article that opens on something its reader could say to a solicitor just as it is, in words as large as a heading, then the text as one column to read and a second thing to say when they ring; more insights and a closing band to contact the firm.',
+    tags: ['article', 'insight', 'resource', 'blog', 'professional services'],
+    kind: 'editorial',
     kicker: 'Insight',
-    back: { label: 'All insights', collection: 'insights' },
-    related: { eyebrow: 'Read next', heading: 'More insights' },
-    close: { heading: 'Questions about your own situation?', lead: 'An article can only explain the general position. Tell the firm what has happened and it will say whether it can help.', label: 'Contact the firm' }
+    head: somethingToSay,
+    main: readingColumn,
+    others: otherThingsToSay,
+    rail: { heading: 'About this article' },
+    close: { heading: 'Questions about your own situation?', lead: 'An article can only explain the general position. Tell the firm what has happened and it will say whether it can help.', primaryLabel: 'Contact the firm', primaryLink: CONTACT }
   }),
-  articleArchiveLayout({
+  oneParagraphEach({
     id: 'law-firm-insight-archive',
     name: 'Law firm: insights index',
-    description: 'Articles as ruled rows that open each article: the title with its category and date beside its lead, then a closing band to contact the firm.',
-    lead: 'Answers to questions people bring to us. General information, not advice on your own matter.',
-    cue: 'Read the article',
+    description: 'The one paragraph of each article worth having, set large, with the article’s title and author beside it and the whole of it a link, then a closing band to contact the firm.',
+    lead: 'If you only read one paragraph of each.',
+    rest: 'These are general points, not advice on your own matter. Your own paperwork may have something quite different to say.',
     close: { heading: 'Questions about your own situation?', lead: 'An article can only explain the general position. Tell the firm what has happened and it will say whether it can help.', label: 'Contact the firm' }
   })
 ];

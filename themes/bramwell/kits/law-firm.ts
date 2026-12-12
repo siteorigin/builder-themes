@@ -297,6 +297,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
           route: '/practice-areas/',
           description: 'The practice areas of {siteName}: property and tenancy, employment, wills and estates, and business agreements.',
           fields: {
+            ending: { type: 'string', label: 'How the sentence ends', description: 'On the practice areas page, the end of “I’m leaving …”: “the flat.”' },
             sight: { type: 'string', label: 'What the picture shows', multiline: true, description: 'A sentence or two under the picture: an ordinary thing, and why it ends up on a solicitor’s desk.' },
             forWhom: { type: 'string', label: 'Who we act for' },
             typicalMatters: { type: 'string', label: 'Typical matters' },
@@ -316,6 +317,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             excerpt: 'Help with buying or selling a home, taking or granting a lease, and disagreements between landlords and tenants.',
             featuredImage: sampleRef('side-gate'),
             values: {
+              ending: 'the flat.',
               sight: 'There is one gate into the gardens. Both houses have always had a key. One of them is now for sale.',
               forWhom: 'Home owners, landlords, tenants and small businesses that rent premises',
               typicalMatters: 'Purchases and sales, residential and commercial leases, deposits, repairs, rent and service charge disagreements',
@@ -341,6 +343,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             excerpt: 'Advice for employees and for owners of small businesses on contracts, changes to terms, and disagreements at work.',
             featuredImage: sampleRef('factory-bus-stop'),
             values: {
+              ending: 'my job.',
               sight: 'The new shift starts at six. The first bus gets in at ten past.',
               forWhom: 'Employees, and owners of small businesses who employ staff',
               typicalMatters: 'Employment contracts and handbooks, changes to terms, redundancy and settlement agreements, disciplinary and grievance processes',
@@ -366,6 +369,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             excerpt: 'Planning ahead with a will or a power of attorney, and practical help when you are dealing with the estate of someone who has died.',
             featuredImage: sampleRef('landing-piano'),
             values: {
+              ending: 'the piano to Jo.',
               sight: 'The piano goes to Jo. Nobody has said who gets it down the stairs.',
               forWhom: 'Individuals and families planning ahead, and people dealing with the estate of someone who has died',
               typicalMatters: 'Wills, powers of attorney, trusts, applying for authority to deal with an estate, collecting and distributing what is left',
@@ -391,6 +395,7 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             excerpt: 'Setting up a business, agreeing terms between owners, and the contracts a small business signs with its customers and suppliers.',
             featuredImage: sampleRef('shared-van'),
             values: {
+              ending: 'the business.',
               sight: 'The van belongs to both of you. One of you is leaving.',
               forWhom: 'Founders, partners and owners of small and medium-sized businesses',
               typicalMatters: 'Choosing a structure, founder and shareholder agreements, customer and supplier terms, buying into, selling or leaving a business',
@@ -485,6 +490,12 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
               terms: { preparing: { label: 'Preparing' }, property: { label: 'Property' }, estates: { label: 'Wills and estates' } }
             }
           },
+          fields: {
+            passage: { type: 'string', label: 'One paragraph', multiline: true, description: 'The paragraph worth having if they read no further. Set large on the insights page.' },
+            sayLead: { type: 'string', label: 'Before the words', description: 'The line that introduces them: “You can begin with this.”' },
+            sayThis: { type: 'string', label: 'Something to say', multiline: true, description: 'What a reader could say to a solicitor, just as it is. Set large at the top of the article.' },
+            takeThis: { type: 'string', label: 'Something to say when they ring', multiline: true, description: 'At the end of the article.' }
+          },
           // Topics are labels on each row and page, not pages of their own: nothing on the site links to a topic's list.
           termArchives: false
         },
@@ -499,8 +510,14 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             publishedAt: '2026-11-18',
             draft: false,
             authors: [{ credit: 'Helen Marsh' }],
-            excerpt: 'A short list of the papers, dates and questions that make a first conversation with any law firm more useful.',
+            excerpt: 'Start with the agreement and the most recent email. If something has to happen by a particular date, have that to hand too.',
             featuredImage: sampleRef('consultation-room'),
+            values: {
+              passage: 'If you are not sure when something happened, say so. A rough date is useful. A precise one you have had to guess can be rather unhelpful.',
+              sayLead: 'You can begin with this.',
+              sayThis: '“I’ve got the agreement. I’ve got most of the emails. I’m a bit hazy about which came first.”',
+              takeThis: '“The date I’m worried about is this one.”'
+            },
             body: [
               'A first conversation goes further when both sides start from the same facts. You do not need to be organised or to know the law. These are the things that help most.',
               '## Gather the papers',
@@ -526,7 +543,13 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             publishedAt: '2026-10-07',
             draft: false,
             authors: [{ credit: 'Helen Marsh' }],
-            excerpt: 'A lease sets the cost and the freedom of a business premises for years. These are the clauses we suggest tenants read twice.',
+            excerpt: 'The rent is usually easy to find. The cost of looking after the building can take a little longer. Here are five places worth a second read.',
+            values: {
+              passage: 'The rent may be perfectly clear. Find out what else you are being asked to pay towards the building, and how that amount is worked out.',
+              sayLead: 'You can put it this plainly.',
+              sayThis: '“I know what the rent is. I don’t know what I’m paying towards the roof.”',
+              takeThis: '“What could I be asked to pay for, besides the rent?”'
+            },
             body: [
               'A lease can run for years and is hard to change once signed. Whatever its length, there are a few clauses that deserve a slow read. This is general information: the right answers depend on your lease and where you are.',
               '## The term and any break',
@@ -549,7 +572,13 @@ export const LAW_FIRM_KIT: SiteKit = siteKit(
             publishedAt: '2026-09-02',
             draft: false,
             authors: [{ credit: 'Ingrid Solberg' }],
-            excerpt: 'The paperwork of a will is short. The thinking behind it is what takes the time, and is worth doing before you sit down with anyone.',
+            excerpt: 'Choosing somebody to carry out a will is a decision of its own. It is worth having the conversation before you put their name down.',
+            values: {
+              passage: 'Someone may be very happy to receive your piano and rather less keen to sort out your affairs. You can ask different people to do those two things.',
+              sayLead: 'It is quite all right to say this.',
+              sayThis: '“I know who I’d like to leave things to. I haven’t the faintest idea who’d be willing to sort it all out.”',
+              takeThis: '“Who could do it, if my first choice couldn’t?”'
+            },
             body: [
               'Most of the time in making a will goes on deciding, not on drafting. If you have thought about the questions below before you meet a firm, the meeting is shorter and the will fits you better.',
               '## Who looks after it',

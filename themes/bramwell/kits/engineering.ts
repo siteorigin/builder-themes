@@ -152,49 +152,56 @@ const CAPABILITIES = [
 
 const PROJECTS = [
   {
-    title: 'A pump manifold, reworked for the machine rather than the drawing',
+    title: 'A pump manifold for repeat machining',
     slug: 'pump-manifold',
     date: '2026-04-06',
     image: 'precision-parts',
-    sector: 'Test and measurement equipment',
+    supplied: 'By the block.',
+    line: 'An aluminum block full of crossing passages, the same one every time it is ordered.',
+    stop: 'Before we cut another block, get the designer to the machine.',
+    again: 'Quote the drawing revision and the agreed inspection plan. We set up from those two, not from the last part we made.',
+    sector: 'An instrument maker',
     capabilitiesUsed: 'CNC machining, Inspection and finishing',
     scope: 'A prototype batch, then repeat orders',
-    excerpt: 'A manifold block that needed several set-ups, redrawn with its maker so it could be machined in fewer and checked the same way every time.',
+    excerpt: 'The block has to fit the existing instrument. The ports, the fittings and the sealing faces are already decided. Getting at the internal passages takes several set-ups, and each one is paid for on every block.',
     body: [
-      '## Context',
-      'An instrument maker needed a fluid manifold block in aluminum. The drawing had come from the design team and had been quoted elsewhere as it stood. The first prototypes worked, but each one took several set-ups and the cost of repeat orders worried the customer.',
-      '## The challenge',
-      'The part had to keep the same ports, the same fittings and the same sealing faces so that the instrument it went into did not change. At the same time the customer wanted a supply they could plan around. Nothing on the drawing could be moved without a design review on their side.',
-      '## Decisions',
-      'We read the drawing with the customer\'s designer before cutting. Two decisions came out of that review.',
-      'First, the faces that carried the seals stayed exactly as drawn, and we proposed changes only to the faces that did not seal: the way internal passages entered the block, and where the part was held while it was cut. Second, we agreed the inspection plan with the customer before the batch, so the same features were measured on every part and on every repeat order.',
-      '## What the work produced',
-      'A reworked drawing, issued by the customer as a new revision, that the part can be made from in fewer set-ups. An agreed inspection plan, so every batch ships with the same record and the records of one order line up with the next.',
-      '## What we took from it',
-      'Most of the improvement came from a conversation before quotation, not from the machine. We now ask for the designer on the first call when a drawing carries seals or sliding fits.'
+      '## Why stop here',
+      'The prototypes work, so nothing on the drawing is wrong. It is drawn for the instrument, though, and not for the vice. Each time the block is turned over and gripped again, there is another chance for one face to drift from the last, and another hour on the order.',
+      'We can see which passages force the extra set-ups. We cannot see which faces may move. Only the designer knows that.',
+      '## Where the jaws can go',
+      'With the designer beside the machine, the first thing to settle is what must not be touched. The faces that carry the seals stay exactly as drawn. So do the ports and the fittings, or the instrument changes too.',
+      'That leaves the faces nobody seals against. Two of them can take the jaws, if a chamfer moves.',
+      '## Getting to the passages',
+      'Then the passages. Two that entered from opposite ends can come in from one side and meet in the middle, with a plug where the drill broke through. The fluid takes the same path. The block is turned over fewer times.',
+      'The designer issues the change as a new revision. We do not work from a conversation.',
+      '## Checking the next batch',
+      'Before the batch, we agree which features are measured on every block and where the probe touches. A repeat order then carries the same record as the first, line for line, and the two can be laid side by side.'
     ].join('\n\n')
   },
   {
-    title: 'Guarding and frames for a packaging line',
+    title: 'Guards and frames for a packaging line',
     slug: 'packaging-line-guarding',
     date: '2026-04-07',
     image: 'fabrication-bay',
-    sector: 'Food and packaging equipment',
+    supplied: 'By the section.',
+    line: 'Stainless guards and frames, packed in the order the line goes together.',
+    stop: 'Before we pack anything, find out where the fitters start.',
+    again: 'Give us the line section and the part revision, both on the label inside the guard. One guard can then be replaced without measuring the line.',
+    sector: 'A packaging line builder',
     capabilitiesUsed: 'Sheet-metal fabrication, Assembly',
-    scope: 'A line of guards and frames, supplied as kits',
-    excerpt: 'Stainless guards and frames for a packaging line, made as kits labeled by line section, so the line builder can fit them in order.',
+    scope: 'Guards and frames, supplied as kits',
+    excerpt: 'There are guards, covers and welded frames for the whole length of the line, all in stainless steel. A perfectly good guard can still be a nuisance if it arrives at the wrong end.',
     body: [
-      '## Context',
-      'A line builder was assembling a packaging line and needed guards, covers and frames in stainless steel. Their previous supplier delivered parts one at a time, in different batches, and the site team spent time matching them on installation.',
-      '## The challenge',
-      'The parts had to be cleanable, so the welds and edges mattered as much as the dimensions. They also had to arrive as sets, because the installers worked line section by line section and could not wait for a missing cover.',
-      '## Decisions',
-      'We agreed a numbering scheme with the customer so that every part was labeled with the line section it belonged to. Frames were welded in fixtures so that identical frames were interchangeable, and guards were cut and formed from the same flat patterns as the frames they covered.',
-      'We also agreed that stainless parts would be handled apart from carbon steel throughout, and that welded areas would be finished smooth on the sides that faced the product.',
-      '## What the work produced',
-      'Parts packed by line section, labeled and ready to fit, so an installation team can work through the sections in order. Flat patterns and labels kept together, so when one guard changes revision, both change at once and the new part cannot be mixed with the old.',
-      '## What we took from it',
-      'Kitting by the order of use turned out to matter as much as the fabrication itself. We now offer it on every fabricated assembly.'
+      '## Why stop here',
+      'The obvious way to pack is the way the parts come off the brake: all the covers together, then all the side guards. It fills the crates neatly. It also means the fitters open every crate on the first morning to find one frame.',
+      'So the question goes to the people on site before the crates are ordered. Which end do you start at, and what has to be standing before the next piece can go on?',
+      '## Which guard goes where',
+      'The answer becomes the numbering. Each part carries the section it belongs to and its place in that section, and the first one needed is the last one into the crate.',
+      'The order works its way back into fabrication as well. Frames that look alike are welded in the same fixture, so any of them fits any bay and nobody has to find the right one.',
+      '## The side facing the product',
+      'Welds that face the product are ground smooth, so they can be washed down. The outside is left as welded where nobody needs it otherwise. That is worth agreeing too, because grinding the side nobody cleans is time on the invoice.',
+      '## One guard, two years on',
+      'A guard will be hit by a pallet truck sooner or later. Its flat pattern is kept with its label, under the same revision, so the replacement matches the one that came off.'
     ].join('\n\n')
   },
   {
@@ -202,22 +209,24 @@ const PROJECTS = [
     slug: 'service-kits',
     date: '2026-04-08',
     image: 'shopfloor-team',
-    sector: 'Industrial machinery',
+    supplied: 'By the visit.',
+    line: 'Machined spares, seals and fasteners for one job on site, in one box.',
+    stop: 'Before we close the lid, agree what counts as a complete visit.',
+    again: 'Give us the visit type and the kit revision. If one part in it has changed, tell us once and every kit that uses it follows.',
+    sector: 'A machine builder with engineers on the road',
     capabilitiesUsed: 'CNC machining, Assembly',
-    scope: 'Repeat kits of machined spares and fasteners',
-    excerpt: 'Machined spares, seals and fasteners packed into one kit per service visit, so an engineer opens a box and finds what the job needs.',
+    scope: 'Repeat kits, one for each kind of visit',
+    excerpt: 'The machined spares are on the bench. The seals and the fasteners have come in. There is enough here for several different kinds of service visit, and an engineer two hours from the stores will only have one box.',
     body: [
-      '## Context',
-      'A machine builder sent engineers to service equipment at customer sites. Spares came from several suppliers and were picked and packed by hand before each visit. Visits were delayed when a part was missing or the wrong revision was packed.',
-      '## The challenge',
-      'The kits had to contain machined parts, purchased seals and standard fasteners, each at the right revision, and they had to be repeatable: the same kit for the same visit, every time. The customer did not want to hold more stock than they had to.',
-      '## Decisions',
-      'We agreed one kit definition for each type of service visit, with a bill of materials and a revision for each. The machined parts were made to the customer\'s drawings. The seals and fasteners were bought to the customer\'s list and held by us against a forecast the customer agreed.',
-      'Each kit is packed in the order the engineer will use it, with part numbers and revisions on the labels and a copy of the bill of materials inside the lid.',
-      '## What the work produced',
-      'A kit for each kind of visit, built to a bill of materials. When a part changes revision the bill of materials changes with it, and old stock is kept apart from new.',
-      '## What we took from it',
-      'The kit definition, not the part list, is the thing we maintain. A customer who changes a revision tells us once, and every kit that uses the part follows.'
+      '## Why stop here',
+      'A parts list says what the machine is made of. It does not say what an engineer does on a wet Thursday with the cover off. If the visit is to change a seal, the box needs the seal, the two screws that never come out in one piece, and the spacer that falls behind the housing.',
+      'So we stop and go through the visit with somebody who has done it.',
+      '## What goes in the case',
+      'Each kind of visit becomes a kit with its own list and its own revision. The machined parts are made to your drawings. The seals and fasteners are bought to your list, and we hold them against a forecast you agree, so that you do not have to.',
+      '## What goes inside the lid',
+      'The parts are packed in the order they are used, top layer first. A copy of the list goes inside the lid, with part numbers and revisions, where it can be read with gloves on.',
+      '## When one part changes',
+      'A new revision of one spacer can touch four kits. The kit list is the thing we keep up to date, so the change is made there, and the old spacers are put aside where nobody can pack them by mistake.'
     ].join('\n\n')
   }
 ];
@@ -228,19 +237,24 @@ const RESOURCES = [
     slug: 'drawing-and-file-requirements',
     date: '2026-05-04',
     format: 'PDF on request',
-    specSummary: 'How to supply drawings, models and revisions so a quotation can start without a round of questions: the file types we work from, what the title block needs to say, and how to mark the features that matter most.',
+    image: 'roller-lifted',
+    where: 'On the drawing',
+    example: 'Roller, 40 mm long.\nClear opening in bracket, 42 mm.\nMark the opening as critical.',
+    specSummary: 'The file types we work from, what the title block needs to say, and how to mark the features that matter most.',
     // No file yet: the owner attaches their own; until then the record offers the quotation request.
     file: NO_LINK,
     body: [
-      'This note sets out what we need to quote and to make from your drawing. It is the same list we use ourselves when we check a drawing before we cut.',
-      '## Files',
-      'Send a PDF drawing and a STEP model where there is one. For sheet-metal parts, a DXF of the flat pattern helps if you have it; if not, we build one from the drawing and send it back for approval.',
-      '## The title block',
-      'The title block should give the part number, the revision, the material, the finish and the units. If a general tolerance applies, state it on the drawing.',
+      'The roller has to turn, so the opening matters more than anything else on this part. Nobody in the shop can tell that from the shape. It has to be on the drawing.',
+      '## The drawing we quote from',
+      'Send a PDF. The title block should give the part number, the revision, the material, the finish and the units. If a general tolerance applies, state it there too.',
+      '## When a model helps',
+      'A STEP model saves us drawing the part again. We still quote from the PDF, so if the two disagree, say which one is right before we find out.',
+      '## The flat pattern',
+      'For a folded part like the bracket, a DXF of the flat helps if you have it. If not, we work one out from the drawing and send it back for you to approve.',
       '## Marking what matters',
-      'Mark the features that are critical to how the part works, so we plan the inspection around them. If a feature is not critical, leaving it unmarked saves time and cost on both sides.',
-      '## Revisions',
-      'Tell us when a drawing changes. We quote and build against the revision you name, and the inspection record carries the same revision.'
+      'Mark the features the part depends on. Here it is the opening, and not the width of the base. Leaving the rest unmarked saves time and cost on both sides.',
+      '## Sending a new revision',
+      'Tell us when a drawing changes, even by a note. We make against the revision you name, and the inspection record carries the same one.'
     ].join('\n\n')
   },
   {
@@ -248,17 +262,22 @@ const RESOURCES = [
     slug: 'materials-and-finishes',
     date: '2026-05-05',
     format: 'PDF on request',
-    specSummary: 'The material families we machine and fabricate, the finishes we arrange with partners, and what to put on a drawing when you need one of them.',
+    image: 'coated-fold',
+    where: 'Beside the finish',
+    example: 'Bracket: mild steel, 2 mm. Powder coat all over.\nRoller and pin: leave bare.',
+    specSummary: 'The material families we machine and fabricate, the finishes we arrange with partners, and how to call one out on a drawing.',
     // No file yet: the owner attaches their own; until then the record offers the quotation request.
     file: NO_LINK,
     body: [
-      'A list of the materials and finishes we run most often, and how to call them out so there is no doubt what you want.',
-      '## Materials',
-      'Aluminum alloys, carbon and stainless steels, brass, copper and engineering plastics. If the material you need is not on the list, ask: we will say whether we can source it and what the lead time depends on.',
-      '## Finishes',
-      'Deburring and edge breaking are done in the shop. Anodizing, plating, painting and powder coating are arranged with finishing partners and appear as their own line in the quotation.',
-      '## Calling out a finish',
-      'Name the finish and the specification you want it to meet on the drawing, and say which surfaces it applies to. Where a surface must stay bare, say so.'
+      'Coat the bracket and it will not rust. Coat the roller as well and it will not turn. One line on the drawing is the difference.',
+      '## Naming the material',
+      'We run aluminum alloys, carbon and stainless steels, brass, copper and engineering plastics. Give the grade where it matters. If what you need is not on the list, ask: we will say whether we can source it and what the lead time depends on.',
+      '## Work we do in the shop',
+      'Deburring and edge breaking are done here, and are part of making the part rather than a line on the invoice.',
+      '## Work we send to a finisher',
+      'Anodizing, plating, painting and powder coating are arranged with finishing partners and appear as their own line in the quotation.',
+      '## Surfaces to leave bare',
+      'A coating has a thickness. On the inside of the bracket it goes on twice, once on each cheek, so the opening closes up. Say whether the size on the drawing is before coating or after it.'
     ].join('\n\n')
   },
   {
@@ -266,15 +285,22 @@ const RESOURCES = [
     slug: 'inspection-report-contents',
     date: '2026-05-06',
     format: 'PDF on request',
-    specSummary: 'What an inspection report from us records: the drawing and revision, the features measured, what was found, and who signed it off.',
+    image: 'gap-measured',
+    where: 'On the order',
+    example: 'Check the opening after coating.\n42 mm, 0.2 mm either way.\nRecord what you measured.',
+    specSummary: 'What a report from us records: the drawing and revision, the features measured, what was found, and who signed it off.',
     // No file: the record shows its "no file attached yet" state and offers the quotation request instead.
     file: NO_LINK,
     body: [
-      'This note describes the report that can accompany a batch.',
-      '## What the report records',
-      'The drawing number and revision, the features measured and the method, what was found against the drawing, and the date and the person who signed it off.',
-      '## First-article and repeat orders',
-      'A first-article report covers every feature on the drawing. For repeat orders, the scope is what you agreed the first time unless you change it.',
+      'A tick says that somebody looked. A number says what they saw. Ask for the number.',
+      '## Identifying the part',
+      'The report opens with the drawing number and the revision the part was made to, so it can still be matched to the part when both are in a drawer two years from now.',
+      '## Recording a measurement',
+      'For each feature you marked, it gives the size on the drawing, the size we found and how it was measured. The opening in this bracket is taken with a caliper, between the coated faces.',
+      '## First articles and repeat batches',
+      'A first-article report covers every feature on the drawing. For a repeat order we measure what you agreed the first time, unless you change it.',
+      '## Who signs it',
+      'The person who measured the part puts their name and the date on it.',
       '## Asking for one',
       'Say in the quotation request which report you need and in what format. We will confirm it in the quotation.'
     ].join('\n\n')
@@ -682,8 +708,12 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           singularName: 'Project',
           route: '/projects/',
           kind: 'structured',
-          description: 'Illustrative projects, each told as the situation, the problem, the decisions made and what the work produced.',
+          description: 'Example projects, each told from the point where the shop would stop and agree something before going on.',
           fields: {
+            supplied: text('How it is supplied', { description: 'The unit the customer needs it in: “By the block.” Set large on the projects index.' }),
+            line: text('In a sentence', { multiline: true, description: 'Beside it on the projects index.' }),
+            stop: text('Where we stop', { multiline: true, description: 'The sentence that stops the job until something is agreed. Set large across its page.' }),
+            again: text('Ordering it again', { multiline: true, description: 'What the customer should quote next time.' }),
             sector: text('Sector'),
             capabilitiesUsed: text('Capabilities used'),
             scope: text('Scope')
@@ -701,7 +731,7 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           draft: false,
           excerpt: p.excerpt,
           featuredImage: sampleRef(p.image),
-          values: { sector: p.sector, capabilitiesUsed: p.capabilitiesUsed, scope: p.scope },
+          values: { supplied: p.supplied, line: p.line, stop: p.stop, again: p.again, sector: p.sector, capabilitiesUsed: p.capabilitiesUsed, scope: p.scope },
           body: p.body
         }))
       },
@@ -715,6 +745,8 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           description: 'Specifications and technical notes that make a drawing easier to quote.',
           fields: {
             format: text('Format'),
+            where: text('Where it is written', { description: '“On the drawing”. Over the words themselves.' }),
+            example: text('What you would write', { multiline: true, description: 'The words about the part in the picture, a line to each. Set large under it.' }),
             specSummary: text('Specification summary', { multiline: true }),
             // The document itself. Empty: the entry page and the list row leave the download out.
             file: { type: 'link', label: 'File', description: 'Where the document is. Leave empty until there is one: the download button is left out while it is.', default: NO_LINK }
@@ -731,7 +763,8 @@ export const ENGINEERING_KIT: SiteKit = siteKit(
           publishedAt: r.date,
           draft: false,
           excerpt: r.specSummary,
-          values: { format: r.format, specSummary: r.specSummary, file: r.file },
+          featuredImage: sampleRef(r.image),
+          values: { where: r.where, example: r.example, format: r.format, specSummary: r.specSummary, file: r.file },
           body: r.body
         }))
       }
