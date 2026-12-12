@@ -403,4 +403,68 @@
 			border-inline-start: var(--so-border-column, 1px solid color-mix(in srgb, currentColor 20%, transparent));
 		}
 	}
+
+	/* Large addresses: the heading runs along the start edge over its standfirst, then one ruled row a way to write, its
+	   name at the start and its address beside it as large as a section's heading. The first is where to write when in
+	   doubt, so it takes the brand color. */
+	.contact__intro:where(.contact--layout-lines.contact--layout-lines *) {
+		max-width: none;
+	}
+	.contact__lead:where(.contact--layout-lines *) {
+		max-width: var(--so-container-reading);
+	}
+	.contact__list:where(.contact--layout-lines *:not(.contact__list--styled)) {
+		display: block;
+		padding-block-start: 0;
+	}
+	.contact__method:where(.contact--layout-lines .contact__list:not(.contact__list--styled) > *) {
+		padding-block: var(--so-space-lg);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+	}
+	.contact__method:where(.contact--layout-lines .contact__list:not(.contact__list--styled) > :first-child) {
+		border-block-start-color: currentColor;
+	}
+	.contact__method:where(.contact--layout-lines .contact__list:not(.contact__list--styled) > :last-child) {
+		border-block-end: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+	}
+	:where(.contact--layout-lines .contact__method) :global(.contact__value) {
+		max-inline-size: none;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-wrap: balance;
+	}
+	:where(.contact--layout-lines .contact__method:first-child) :global(a.contact__value) {
+		color: var(--so-color-brand);
+	}
+	:where(.contact--layout-lines.contact--tone-inverse .contact__method:first-child) :global(a.contact__value) {
+		color: var(--so-color-accent);
+	}
+	@media (min-width: 768px) {
+		.contact__method:where(.contact--layout-lines .contact__list:not(.contact__list--styled) > *) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: var(--so-grid-gutter);
+			align-items: baseline;
+		}
+		.contact__label:where(.contact--layout-lines *) {
+			padding-block-start: 0;
+		}
+		:where(.contact--layout-lines .contact__method) :global(.contact__value) {
+			font-size: var(--so-text-h2-size);
+		}
+		.contact__arrow:where(.contact--layout-lines *) svg {
+			inline-size: 0.6em;
+			block-size: 0.6em;
+		}
+	}
+	@media (min-width: 1024px) {
+		.contact__inner:where(.contact--layout-lines.contact--paired *) {
+			display: block;
+		}
+		.contact__intro:where(.contact--layout-lines.contact--paired *) {
+			margin-block-end: var(--so-space-2xl);
+		}
+	}
 </style>

@@ -231,10 +231,10 @@
 			letter-spacing: var(--so-text-display-tracking);
 			initial-letter: 2;
 		}
-		/* Tall, under the story on a phone: four lines deep in the brand color (six beside the story, below). */
+		/* Tall, under the story on a phone: three lines deep in the brand color (four beside the story, below). */
 		.featured__lead:where(.featured--type.featured--initial-tall *:not(:lang(ja), :lang(zh), :lang(ko)))::first-letter {
 			color: var(--so-color-brand);
-			initial-letter: 4;
+			initial-letter: 3;
 		}
 		.featured__lead:where(.featured--type.featured--initial-tall.featured--wide-letter *:not(:lang(ja), :lang(zh), :lang(ko)))::first-letter {
 			initial-letter: 3;
@@ -423,12 +423,12 @@
 			.featured__lead:where(.featured--type *:not(:lang(ja), :lang(zh), :lang(ko)))::first-letter {
 				initial-letter: 3;
 			}
-			/* Tall: the letter is the front page's one picture, as deep as the note beside it can carry (six
-			   lines in a full-width spread), in the brand color with the note set around it, as a printed review opens an issue. */
+			/* Tall: the letter is the front page's one picture, four lines
+			   deep in the brand color, with room for several words on each line beside it, as a printed review opens an issue. */
 			.featured__lead:where(.featured--type.featured--initial-tall *:not(:lang(ja), :lang(zh), :lang(ko)))::first-letter {
 				margin-block-start: var(--so-space-xs);
 				margin-inline-end: var(--so-space-sm);
-				initial-letter: 5;
+				initial-letter: 4;
 			}
 			.featured__lead:where(.featured--type.featured--initial-tall.featured--wide-letter *:not(:lang(ja), :lang(zh), :lang(ko)))::first-letter {
 				initial-letter: 3;
@@ -442,16 +442,7 @@
 			border-inline-start: var(--featured-rule);
 		}
 	}
-	@container featured (min-width: 1120px) {
-		@supports (initial-letter: 3) {
-			.featured__lead:where(.featured--type.featured--initial-tall *:not(:lang(ja), :lang(zh), :lang(ko)))::first-letter {
-				initial-letter: 6;
-			}
-			.featured__lead:where(.featured--type.featured--initial-tall.featured--wide-letter *:not(:lang(ja), :lang(zh), :lang(ko)))::first-letter {
-				initial-letter: 4;
-			}
-		}
-	}
+
 
 	/* The headline is a fingertip tall however short it is, and the whole story follows it, where a finger is likely. */
 	:where(.featured__title) :global(.featured__title-link) {

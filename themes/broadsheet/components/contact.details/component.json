@@ -430,6 +430,9 @@
 				},
 				"desks": {
 					"label": "Desks in columns"
+				},
+				"lines": {
+					"label": "Large addresses"
 				}
 			}
 		}

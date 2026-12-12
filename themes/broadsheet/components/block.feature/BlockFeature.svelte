@@ -72,9 +72,11 @@
 	}
 
 	/* The picture leads at 3:2, square-cornered; the mark in its place is small and red, labelling the brief. */
-	:where(.feature) > :global(.feature__image) {
+	:where(.feature) :global(.feature__image) {
 		display: block;
 		width: 100%;
+		/* In a column wider than the words take, the picture stays with them. */
+		max-inline-size: calc(var(--so-container-reading) * 1.2);
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
 		margin-block-end: var(--so-space-lg);

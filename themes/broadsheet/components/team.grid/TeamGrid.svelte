@@ -385,11 +385,11 @@
 		.team__bio:where(.team--layout-directory .team__member:not(.team__member--portrait) *) {
 			margin-block-start: 0;
 		}
-		/* The names are what the page is read by: a story's headline. */
+		/* The names are what the page is read by, so they are its largest type under the title. */
 		.team__name:where(.team--layout-directory *) {
-			font-size: var(--so-text-story-size, var(--so-text-h3-size));
-			line-height: var(--so-text-story-line-height, var(--so-text-h3-line-height));
-			letter-spacing: var(--so-text-story-tracking, var(--so-text-h3-tracking));
+			font-size: var(--so-text-h2-size);
+			line-height: var(--so-text-h2-line-height);
+			letter-spacing: var(--so-text-h2-tracking);
 		}
 	}
 </style>

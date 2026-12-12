@@ -977,6 +977,39 @@
 		line-height: var(--so-text-small-line-height);
 		text-wrap: balance;
 	}
+	/* In a narrow column a pictured sign-up fits one screen of a phone: the greeting, the picture cropped to its upper
+	 * half, then what comes and the field. The invitation and the name follow, as a letter's own words do. */
+	@container so-form (max-width: 57.99rem) {
+		.so-form__inner:where(.so-form--align-spread.so-form--pictured *) {
+			display: flex;
+			flex-direction: column;
+			gap: 0;
+		}
+		.so-form__intro:where(.so-form--align-spread.so-form--pictured *) {
+			display: contents;
+		}
+		.so-form__heading:where(.so-form--align-spread.so-form--pictured *) {
+			order: -3;
+		}
+		.so-form__figure:where(.so-form--align-spread *) {
+			order: -2;
+			margin-block: var(--so-space-md);
+		}
+		:where(.so-form--align-spread .so-form__print) :global(.so-form__image) {
+			aspect-ratio: 2;
+			object-position: 50% 0%;
+		}
+		/* Cropped, a print fades into the ground it is printed on, so no stem ends on a cut. */
+		.so-form__print--inked:where(.so-form--align-spread *) {
+			mask-image: linear-gradient(to bottom, currentColor 78%, transparent);
+		}
+		.so-form__body:where(.so-form--align-spread.so-form--pictured *) {
+			order: -1;
+		}
+		.so-form__lead:where(.so-form--align-spread.so-form--pictured *) {
+			margin-block-start: var(--so-space-xl);
+		}
+	}
 	/* Beside the heading, with a picture: the letter, from its greeting to the field, runs down the start column, and the
 	 * picture stands the height of it at the end, reaching a step past it above and below. */
 	@container so-form (min-width: 58rem) {

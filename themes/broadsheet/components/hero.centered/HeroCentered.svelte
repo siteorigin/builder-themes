@@ -5,8 +5,8 @@
 	 * centred on a phone too (REVIEW.md D26); start-aligned, it stands on the page's start edge. In both the
 	 * standfirst and byline take the reading measure and the headline is a balanced block no wider than 1.2 times it
 	 * (D4, D5). On a front page it carries no kicker, since the masthead already names the publication (D12); an
-	 * optional red kicker stays for other pages. Banner sets
-	 * the headline in a start column and the standfirst and actions level with it. No picture: the type does the work.
+	 * optional red kicker stays for other pages. Banner runs
+	 * the headline across the page, the standfirst and actions side by side under it. No picture: the type does the work.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoLink from '../runtime/Link.svelte';
@@ -50,6 +50,7 @@
 				data-so-text={so_text?.('heading')}
 				data-appear={headingEntrance === 'words' ? 'words' : undefined}
 				class={['hero__heading', so_o?.heading]}
+				style:--hero-chars={variant_layout === 'banner' ? String(heading).length : undefined}
 			>{heading}</svelte:element>
 		{/if}
 		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
@@ -250,17 +251,21 @@
 		text-wrap: balance;
 	}
 
-	/* Banner: the headline in its start column and, level with it across the gutter, the standfirst over the actions and
-	 * their note, so a figure or an index can follow inside the same screen. Set side by side, the stacked opening's cap
-	 * does not apply (REVIEW.md D5). Below desktop, or with nothing beside the headline, the parts stack on the start edge. */
+	/* Banner: the headline across the page on one line where its length allows, as a paper runs its largest, then the
+	 * standfirst and the actions side by side under it, so a figure or an index follows inside the same screen. It runs the
+	 * page's width, so the stacked opening's cap does not apply (REVIEW.md D5); one too long for a line at four fifths of
+	 * the display size wraps into even lines. Below desktop the parts stack on the start edge. */
 	@media (min-width: 1024px) {
+		.hero__container:where(.hero--layout-banner *) {
+			container-type: inline-size;
+		}
 		.hero__heading:where(.hero--layout-banner *) {
-			max-width: 14em;
+			max-width: none;
+			font-size: clamp(calc(var(--so-text-display-size) * 0.8), calc(100cqi / (var(--hero-chars, 36) * 0.46)), var(--so-text-display-size));
 		}
 		.hero__container:where(.hero--columned *) {
 			display: grid;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
-			grid-template-rows: repeat(3, auto) 1fr;
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
@@ -268,11 +273,12 @@
 			grid-area: 1 / 1 / auto / -1;
 		}
 		.hero__heading:where(.hero--columned *) {
-			grid-area: 2 / 1 / span 3;
+			grid-area: 2 / 1 / auto / -1;
 		}
 		.hero__lead:where(.hero--columned *) {
-			grid-area: 2 / 2;
-			margin-block-start: var(--so-space-2xs);
+			grid-column: 1;
+			grid-row: 3 / span 2;
+			margin-block-start: var(--so-space-lg);
 		}
 		.hero__actions:where(.hero--columned *) {
 			grid-area: 3 / 2;

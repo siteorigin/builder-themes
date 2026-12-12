@@ -3,17 +3,29 @@
  * (Harbour Policy Lab in the theme's brief). Home is a front page: a statement hero with no kicker over the
  * rent figures it speaks of, then the recent reports as an index (each entry no larger than the section's heading, its
  * subject in its meta line), how the work is done on the soft ground, and a sign-up (REVIEW.md D11, D12). Reports is a
- * collection whose entries carry their tables in the text; People is a ruled directory; Data sets the tables behind the
- * reports with their sources in the margin; Contact gives the addresses and a form.
+ * collection whose entries carry their tables in the text; People is a ruled directory over the figures of who decides and who pays; Data sets the tables behind the
+ * reports with their sources in the margin; Contact sets its addresses as large as headlines over a form,
+ * and Search starts from a word or from a figure.
  */
 import type { SiteKit } from '@catalogue/content';
 import type { LinkValue } from '@shared/types';
 import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, siteKit } from '@catalogue/content-dsl';
+import type { ContentBuilder } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
 import { signupSection } from '../layouts';
 
 const REPORTS = '@collection:reports';
+/** Fill a figures section from the reports: each one's own figure, what it means, and a link to the report. */
+function reportFigures(b: ContentBuilder, id: string): string {
+  (b.nodes[id] as unknown as { listSources: unknown }).listSources = {
+    items: {
+      query: { collectionId: 'reports', sort: [{ field: 'publishedAt', direction: 'desc' }], limit: 4 },
+      fields: { value: 'field.figure', unit: 'field.figureUnit', label: 'field.figureMeaning', context: 'title', link: 'entryLink' }
+    }
+  };
+  return id;
+}
 const NO_LINK = { type: 'none', target: '' };
 /** The email sign-up on Home, where the masthead's action leads. */
 const SIGNUP: LinkValue = { ...pageLink('home'), anchor: 'signup' };
@@ -38,6 +50,14 @@ const RENTS = [
   ['The rest of the city', '$1,240', '$1,430', '$1,580']
 ];
 
+const RIDERS_HEAD = ['Reason for the trip', 'N1', 'N4', 'N7', 'N9'];
+const RIDERS = [
+  ['Going to or from work', '71%', '64%', '58%', '69%'],
+  ['Visiting family or friends', '14%', '19%', '22%', '12%'],
+  ['A hospital or pharmacy', '6%', '5%', '8%', '9%'],
+  ['Something else', '9%', '12%', '12%', '10%']
+];
+
 export const INSTITUTE_KIT: SiteKit = siteKit(
   {
     id: 'institute',
@@ -60,16 +80,16 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             secondaryLabel: 'See the data',
             secondaryLink: pageLink('data')
           },
-          { variant: { layout: 'banner' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.xl') } }, heading: { base: { maxWidth: '7.5em' } } } }
+          { variant: { layout: 'banner' }, overrides: { root: { base: { paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.xl') } } } }
         ),
-        // The answer to the headline, drawn from the Data page's own table: the page's one picture is its figures.
+        // The answer to the headline, drawn from the Data page's own table and whole inside the first screen: the page's one picture is its figures.
         b.place('data.bars', {
           heading: 'Asking rent for a one-bedroom apartment, January 2026',
           lead: '',
           items: RENTS.map(([label, , , rent], i) => ({ label, value: Number(rent.replace(/\D/g, '')), display: rent, highlight: i === 0 })),
-          chiefLabel: 'a month, within half a mile of the container terminal',
-          note: 'Median asking rent a month, by distance from the container terminal.'
-        }, { variant: { layout: 'lead' } }),
+          chiefLabel: 'a month for a one-bedroom within half a mile of the terminal',
+          note: 'Source: median of listings on three rental sites.'
+        }, { variant: { layout: 'lead' }, overrides: { root: { base: { paddingBlockStart: tok('space.xl') } } } }),
         // The index the hero promises: the newest reports with their datelines, none set larger than the heading.
         b.place('blog.posts', { collection: REPORTS, heading: 'Recently published', lead: '', count: 4, showExcerpt: false }, { variant: { layout: 'standard' } }),
         // How the work is done: a section of another kind, on the soft ground. Each item's number is its one mark
@@ -115,14 +135,18 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             { portrait: { assetId: null, alt: '' }, name: 'Mira Chen', role: 'Editor', bio: 'Turns drafts into reports people finish reading, and looks after the email list.', link: NO_LINK }
           ]
         }, { variant: { layout: 'directory' } }),
-        b.place('content.text', {
-          eyebrow: '',
+        // Who decides and who pays, as figures: the Institute's own way of saying anything.
+        b.place('stats.row', {
           heading: 'The staff choose what we study',
-          body: [
-            'The staff choose the subjects, in a meeting each January that sets the year’s reports. A board of five volunteers from the city meets four times a year to check the money and the plan, and does not see a report before it is published.',
-            'We take no money from developers, landlords, the port authority or the transport companies we study. Ask who paid for any report, and the director will tell you.'
-          ]
-        }, { variant: { tone: 'muted', layout: 'default' } })
+          lead: '',
+          items: [
+            { value: '$0', unit: '', label: 'From developers, landlords, the port authority or the transport companies we study', context: 'Ask who paid for any report, and the director will tell you.', link: NO_LINK },
+            { value: '2', unit: 'readers', label: 'On every report: its lead author, and a second who checks the method and the figures', context: '', link: NO_LINK },
+            { value: '1', unit: 'meeting', label: 'Each January, when the staff settle the year’s subjects', context: '', link: NO_LINK },
+            { value: '5', unit: 'volunteers', label: 'On the board, who check the money and the plan four times a year', context: 'They do not see a report before it is published.', link: NO_LINK }
+          ],
+          note: ''
+        }, { variant: { tone: 'muted', layout: 'index' } })
       ]),
       kitPage({ key: 'data', title: 'Data', route: '/data/', description: 'The tables behind the reports of {siteName}, with their sources.' }, (b) => [
         b.place('intro.page', {
@@ -143,15 +167,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           heading: 'Who rides the night buses',
           lead: 'Source: {siteName}’s rider survey on four night routes, October 2026, described in the report, Who rides the night buses. Each rider gave one main reason, so every route adds up to 100 percent.',
           caption: 'The main reason riders gave for traveling after midnight, by route',
-          table: table(
-            ['Reason for the trip', 'N1', 'N4', 'N7', 'N9'],
-            [
-              ['Going to or from work', '71%', '64%', '58%', '69%'],
-              ['Visiting family or friends', '14%', '19%', '22%', '12%'],
-              ['A hospital or pharmacy', '6%', '5%', '8%', '9%'],
-              ['Something else', '9%', '12%', '12%', '10%']
-            ]
-          ),
+          table: table(RIDERS_HEAD, RIDERS),
           rowHeaders: true
         }, { variant: { layout: 'margin' } }),
         b.place('content.text', {
@@ -164,7 +180,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'default', tone: 'muted' }, anchor: 'method' })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
-        // The page is its desks: the title in the start column, the addresses beside it.
+        // The page is its desks: the title across the page, then each address as large as a headline.
         b.place('contact.details', {
           eyebrow: 'Contact',
           heading: 'Ask about a report, a table or a date',
@@ -176,7 +192,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             { icon: 'megaphone', label: 'Press', value: 'press@example.com', link: { type: 'email', target: 'press@example.com' } },
             { icon: 'map', label: 'Office', value: 'Third floor, 40 Quay Street, Harbor City', link: NO_LINK }
           ]
-        }, { variant: { layout: 'default' } }),
+        }, { variant: { layout: 'lines' } }),
         // Not connected to any form service until the author connects it.
         b.place('contact.form', {
           eyebrow: '',
@@ -192,7 +208,9 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
       // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
       kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [
         b.place('site.search', { eyebrow: '', heading: 'Search the reports', headingLevel: 'h1', lead: 'Every report, data note and method the Lab has published. Search by title, by a place or by a figure you remember.', placeholder: 'A title, a place or a figure' }),
-        b.place('blog.posts', { collection: REPORTS, heading: 'The latest reports', lead: '', count: 3, showExcerpt: false }, { variant: { layout: 'grid', tone: 'muted' } })
+        // A figure is what people remember of a report, so each opens the report it was found in: the collection's own,
+        // newest first. The section's one row of its own shows only if that connection is ever removed.
+        reportFigures(b, b.place('stats.row', { heading: 'Or start from a figure', lead: '', note: '', items: [{ value: 'All', unit: 'reports', label: 'Every one we have published, newest first', context: '', link: collectionLink('reports') }] }, { variant: { layout: 'index', tone: 'muted' } }))
       ])
     ],
     collections: [
@@ -206,6 +224,12 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           taxonomies: {
             categories: { label: 'Subjects', terms: { housing: { label: 'Housing' }, transport: { label: 'Transport' }, work: { label: 'Work' } } },
             tags: { label: 'Tags', terms: { rents: { label: 'Rents' }, buses: { label: 'Buses' }, ferries: { label: 'Ferries' }, shifts: { label: 'Shift work' } } }
+          },
+          // The one figure each report is remembered by, which the Search page lists.
+          fields: {
+            figure: { type: 'string', label: 'Key figure', default: '' },
+            figureUnit: { type: 'string', label: 'Key figure’s unit', default: '' },
+            figureMeaning: { type: 'string', label: 'What the figure is', default: '', multiline: true }
           }
         },
         entryLayout: 'article',
@@ -219,6 +243,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Lena Ortiz' }, { credit: 'Sam Adeyemi' }],
             excerpt: 'Asking rents within half a mile of the container terminal rose by more than three quarters, the most of any distance band we measured. Ten years of listings, matched to the streets they came from.',
+            values: { figure: '$1,860', figureUnit: 'a month', figureMeaning: 'The asking rent for a one-bedroom apartment within half a mile of the terminal' },
             body: [
               'In 2016 the streets closest to the container terminal were the cheapest place to rent a one-bedroom apartment in Harbor City. Ten years later they are the most expensive.',
               '## What we did',
@@ -238,10 +263,16 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Ruth Kimani' }],
             excerpt: 'Most riders after midnight are going to or from work. A survey on four night routes, and what it says about where the next cuts should not fall.',
+            values: { figure: '69%', figureUnit: 'of riders', figureMeaning: 'On the N9 night bus are going to or from work' },
             body: [
               'Night buses are the first thing a transit budget looks at when it needs to save money, because so few people seem to ride them.',
               'We spent October on four night routes and asked every rider who would talk to us why they were traveling. Most were going to work or coming home from it.',
-              'The full table is on the Data page, with its source and how it was counted.'
+              '## What we found',
+              markdownTable(RIDERS_HEAD, RIDERS),
+              'Work is the first reason on all four routes, from 58 percent of riders on the N7 to 71 percent on the N1. Visiting family or friends comes second on each.',
+              '## What it means',
+              'A night bus looks empty from the curb, and it is carrying the people who open the city in the morning. Counting riders alone misses that, so a cut made by headcount falls on them first.',
+              'The table is on the Data page too, with its source and how it was counted.'
             ].join('\n\n')
           },
           {
@@ -251,9 +282,15 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Tom Bell' }],
             excerpt: 'Twelve-hour shifts, rotas posted four days ahead, and what that does to childcare, second jobs and sleep.',
+            values: { figure: '4', figureUnit: 'days', figureMeaning: 'Between the rota going up at the terminal and the first shift on it' },
             body: [
               'The terminal runs around the clock, and so do the people who work there. We interviewed forty of them over the summer about how their shifts are set.',
-              'The rota is posted four days ahead. Almost everyone we spoke to said that was the hardest part of the job: harder than the hours, harder than the weather.'
+              'The rota is posted four days ahead. Almost everyone we spoke to said that was the hardest part of the job: harder than the hours, harder than the weather.',
+              '## What four days does',
+              'A shift is twelve hours. With four days’ notice there is no telling a childminder which nights to keep, and no promising a second employer anything at all.',
+              'Most people had an arrangement: a sister, a neighbor, a swap with someone on the other crew. The rota works because of arrangements it never mentions.',
+              '## What it means',
+              'Nobody we spoke to asked for shorter shifts first. They asked to know sooner.'
             ].join('\n\n')
           },
           {
@@ -263,9 +300,15 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             draft: false,
             authors: [{ credit: 'Ruth Kimani' }],
             excerpt: 'The ferry is the fastest way across the harbor and the most expensive. Who pays the fare, who takes the long way round, and what a single fare would change.',
+            values: { figure: '11', figureUnit: 'minutes', figureMeaning: 'To cross the harbor by ferry. The bus takes forty' },
             body: [
               'For people on the east side of the harbor the ferry takes eleven minutes to reach the city center. The bus takes forty, and costs a third as much.',
-              'We followed a hundred commuters for a week to see which they chose, and why.'
+              'We followed a hundred commuters for a week to see which they chose, and why.',
+              '## What we found',
+              markdownTable(['Way across', 'Time', 'Fare'], [['Ferry', '11 minutes', '$4.50'], ['Bus', '40 minutes', '$1.50']]),
+              'The choice was made by the fare and not by the clock. People who could pay took the ferry both ways; many of the rest took it one way only, in the morning, when being late costs the most.',
+              '## What a single fare would change',
+              'One fare for either crossing would not make the ferry faster. It would let the people with the longest days choose the shorter one.'
             ].join('\n\n')
           }
         ]

@@ -89,6 +89,15 @@
 					"type": "string",
 					"label": "Context",
 					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					},
+					"description": "Where the figure comes from: its table, or the report that found it."
 				}
 			},
 			"default": [
@@ -97,28 +106,44 @@
 					"value": "14",
 					"unit": "issues",
 					"label": "Four a year since the autumn of 2023",
-					"context": ""
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-2",
 					"value": "6",
 					"unit": "essays",
 					"label": "In every issue, each between 4,000 and 9,000 words",
-					"context": ""
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-3",
 					"value": "84",
 					"unit": "essays",
 					"label": "In the archive, every one of them free to read for subscribers",
-					"context": ""
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				},
 				{
 					"id": "item-4",
 					"value": "12",
 					"unit": "pages",
 					"label": "Of drawings or photographs in the middle of every issue",
-					"context": ""
+					"context": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
 				}
 			],
 			"max": 8,
@@ -416,6 +441,9 @@
 				},
 				"split": {
 					"label": "Heading beside figures"
+				},
+				"index": {
+					"label": "Index of figures"
 				}
 			}
 		}

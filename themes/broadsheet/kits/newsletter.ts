@@ -50,7 +50,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             // A sun print needs the sun and this garden, so it is the letter's own letterhead.
             image: { assetId: sampleRef('print-fennel'), alt: 'A sun print of a tall fennel stem gone to seed, ivory on navy' },
             imageCaption: 'Sun print: fennel, gone to seed',
-            promise: 'Every Friday at seven',
+            promise: 'Free, every Friday at seven',
             promiseNote: 'In the morning, Eastern time',
             submitLabel: 'Sign up',
             ...BY_EMAIL,
@@ -67,7 +67,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
           eyebrow: 'About',
           heading: 'One garden, one writer, every Friday',
           lead: 'A letter about what grows, what does not and what the weather had to do with it.',
-          image: { assetId: sampleRef('print-tools'), alt: 'A sun print of a worn trowel, string, a snapped plant label and a sprig of rosemary, ivory on navy' },
+          image: { assetId: sampleRef('print-sea-holly'), alt: 'A sun print of two stems of sea holly, spiny heads and jagged leaves, ivory on navy' },
           printed: true
         }, { variant: { tone: 'inverse' }, overrides: PRINT }),
         b.place('layout.split', {}, {
