@@ -383,7 +383,7 @@
 					"min": 5,
 					"max": 9,
 					"step": 1,
-					"default": 8,
+					"default": 7,
 					"presets": [
 						{
 							"value": 5,
@@ -511,13 +511,13 @@
 			"default": "muted",
 			"options": {
 				"default": {
-					"label": "Claret"
+					"label": "Brand"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"inverse": {
-					"label": "Deep claret"
+					"label": "Deep plaque"
 				}
 			}
 		},

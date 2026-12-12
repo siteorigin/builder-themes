@@ -38,7 +38,7 @@ import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { table } from '../defaults';
 import { clientDocument, disclosures } from '../layouts/index';
-import {
+import { personId, personLink, EXAMPLE_NOTICE,
   connect,
   contactItems,
   footer,
@@ -81,6 +81,7 @@ const WORK: Record<string, [string, LinkValue]> = {
 function person(o: { name: string; slug: string; date: string; principal: boolean; role: string; focus: string; motto: string; areas: string; email: string; photo: string; bio: string[] ; registered?: boolean }) {
   const first = o.name.split(' ')[0];
   return {
+    entryId: personId(o.slug),
     title: o.name,
     slug: o.slug,
     draft: false,
@@ -108,10 +109,10 @@ function person(o: { name: string; slug: string; date: string; principal: boolea
 
 /** The families the office works with, each with the principal they usually start with: on Home and Who we are right for. */
 const FAMILIES = [
-  { title: 'After the sale of a business', description: 'A lifetime’s work turned into money in a single day, and the decisions that follow it.', advisers: 'Fiona Calder', advisersLink: collectionLink('people'), linkLabel: '', link: null },
-  { title: 'Wealth across generations', description: 'Parents who want to help children and grandchildren without taking away their own security.', advisers: 'Inès Moreau', advisersLink: collectionLink('people'), linkLabel: '', link: null },
-  { title: 'Professionals near retirement', description: 'Several pensions, a portfolio and property to be turned into an income that lasts.', advisers: 'Hugo Ferreira', advisersLink: collectionLink('people'), linkLabel: '', link: null },
-  { title: 'Trustees', description: 'Family trusts that need their investments looked after and their decisions recorded.', advisers: 'Inès Moreau', advisersLink: collectionLink('people'), linkLabel: '', link: null }
+  { title: 'After the sale of a business', description: 'A lifetime’s work turned into money in a single day, and the decisions that follow it.', advisers: 'Fiona Calder', advisersLink: personLink('fiona-calder'), linkLabel: '', link: null },
+  { title: 'Wealth across generations', description: 'Parents who want to help children and grandchildren without taking away their own security.', advisers: 'Inès Moreau', advisersLink: personLink('ines-moreau'), linkLabel: '', link: null },
+  { title: 'Professionals near retirement', description: 'Several pensions, a portfolio and property to be turned into an income that lasts.', advisers: 'Hugo Ferreira', advisersLink: personLink('hugo-ferreira'), linkLabel: '', link: null },
+  { title: 'Trustees', description: 'Family trusts that need their investments looked after and their decisions recorded.', advisers: 'Inès Moreau', advisersLink: personLink('ines-moreau'), linkLabel: '', link: null }
 ];
 
 /** The office's ending on most pages: an introduction, never a sale. */
@@ -131,15 +132,14 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: a private office for families whose affairs have grown more than one person can keep track of.' }, (b) => {
         const hero = b.place('hero.split', {
           eyebrow: 'A private office',
-          heading: 'A small office for families whose affairs have outgrown a single adviser',
-          lead: 'For families after the sale of a business, and for wealth passing between generations: investments, planning and the paperwork in between, with one principal who knows the whole picture.',
-          image: sampleImage('harbour-dawn'),
-          moreImages: [{ image: sampleImage('reading-corner') }],
+          heading: 'For families whose affairs have outgrown a single adviser',
+          lead: 'Investments, planning and the paperwork in between, with one principal who knows the whole picture.',
+          image: sampleImage('inlet-house'),
           primaryLabel: ACTION,
           primaryLink: pageLink('contact'),
           secondaryLabel: 'Our philosophy',
           secondaryLink: pageLink('philosophy')
-        });
+        }, { variant: { stance: 'column' }, overrides: { container: { base: { 'var:copyShare': 5 } } } });
         const figures = b.place(
           'stats.row',
           {
@@ -183,7 +183,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         });
         const people = connect(
           b,
-          b.place('team.grid', { eyebrow: 'The office', heading: 'Four people, and you will meet them all', lead: 'Your principal leads; the others know your affairs well enough to help when they are away.' }, muted),
+          b.place('team.grid', { eyebrow: 'The office', heading: 'Four people, and you will meet them all', rosterLabel: '', lead: 'Your principal leads; the others know your affairs well enough to help when they are away.' }, muted),
           'people',
           'people',
           PEOPLE_GRID_FIELDS
@@ -222,7 +222,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
             secondaryLink: null,
             contacts: CONTACTS
           },
-          muted
+          { variant: { tone: 'inverse' } }
         );
         // The office's own order: who it is for, the people who would look after them, the year they would have, then why
         // it works this way. The services are in the menu; the families are what the office is built around.
@@ -629,12 +629,14 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         ],
         ctaLabel: ACTION,
         phone: PHONE,
-        email: EMAIL
+        email: EMAIL,
+        info: `${OFFICE}. Monday to Friday, 8.30am to 6pm`,
+        surface: 'inverse'
       }),
     footer: (b) =>
       footer(b, {
         tagline: 'A private office for families whose affairs have outgrown a single adviser.',
-        disclosure: '[Firm legal name] is authorised and regulated by [regulator]. The value of investments can fall as well as rise, and you may get back less than you invest. The information on this site is general information, not personal advice. [Replace with the wording your regulator requires.]',
+        disclosure: `${EXAMPLE_NOTICE} The value of investments can fall as well as rise, and you may get back less than you invest. The information on this site is general information, not personal advice.`,
         columns: [
           ['The office', [{ label: 'Philosophy', link: pageLink('philosophy') }, { label: 'Who we are right for', link: pageLink('who-we-serve') }, { label: 'People', link: collectionLink('people') }, { label: 'Contact', link: pageLink('contact') }]],
           ['Our work', [{ label: 'Services', link: collectionLink('services') }, { label: 'Investment approach', link: pageLink('investments') }, { label: 'Reporting and reviews', link: pageLink('reporting') }, { label: 'How we are paid', link: pageLink('fees') }, { label: 'Insights', link: collectionLink('insights') }]]

@@ -1,18 +1,21 @@
 <script>
 	/**
-	 * The plaque: a photograph of a place or a moment, full-bleed, with a solid panel standing on it that carries the
-	 * eyebrow, heading, supporting text, one primary action and an arrow link. On phones the photograph becomes a short
-	 * band above the panel; with no photograph the panel stands alone on its own ground. Never text over a darkened
-	 * photograph, never a split.
+	 * The plaque: a photograph of a place or a moment, with a solid panel standing on its foot that carries the eyebrow
+	 * over an engraved line, the heading, supporting text, an optional ledger of routes, one primary action and an arrow
+	 * link. The panel's words never depend on the picture: never text over a darkened photograph, never a split.
+	 *
+	 * Three stances. Standing: the panel stands on the photograph's foot, with the picture above and beside it. Column:
+	 * it runs the photograph's whole height, the words in the middle of its height. Statement: the heading
+	 * crosses the page above the photograph, and the panel below it holds the rest. On phones the photograph is a band
+	 * and the panel stands forward of its foot; with no photograph the panel's words stand alone on its own ground.
 	 *
 	 * Up to two more photographs can crossfade slowly behind the panel (one every ten seconds, over two). They wait
 	 * until the first has loaded, stand still in the editor, for visitors who ask for less motion and without scripts,
 	 * and a visible button pauses them (WCAG 2.2.2). Keyboard focus moving into the panel, the button included, stops
 	 * them too; only the button starts them again, and its name says what it will do (Pause or Play).
 	 *
-	 * The tone is the plaque's own ground: deep (the theme's dark ground), sand or paper. The panel takes that ground's
-	 * colours for its links and buttons from the theme (it carries the tone class itself), so the section's root carries
-	 * the same tone and its band reads as that ground on phones and with no photograph.
+	 * The tone is the plaque's own material: deep (the theme's dark ground), linen or ivory. The panel carries the tone
+	 * class itself, so its links and buttons take that ground's colours from the theme.
 	 */
 	import { onMount } from 'svelte';
 	import { has } from '../runtime/util.js';
@@ -30,11 +33,13 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: '' },
+		routes = [],
 		moreImages = [],
 		pauseLabel = 'Pause the photographs',
 		playLabel = 'Play the photographs',
 		variant_tone = 'inverse',
 		variant_layout = 'default',
+		variant_stance = 'standing',
 		so_text,
 		so_editing,
 		so_o = undefined,
@@ -50,6 +55,8 @@
 	/** How long a photograph takes to fade in (the transition below). */
 	const FADE = 2000;
 	const tone = $derived(['inverse', 'muted', 'default'].includes(variant_tone) ? variant_tone : 'inverse');
+	const stance = $derived(['standing', 'column', 'statement'].includes(variant_stance) ? variant_stance : 'standing');
+	const ways = $derived((Array.isArray(routes) ? routes : []).filter((route) => has(route?.label)));
 	const hasPhoto = $derived(has(image));
 	/** The photographs that take turns: the first, then the others that have a picture. */
 	const slides = $derived(hasPhoto ? [image, ...moreImages.filter((item) => has(item?.image)).map((item) => item.image)] : []);
@@ -110,12 +117,27 @@
 	}
 </script>
 
+{#snippet words()}
+	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+{/snippet}
+{#snippet title()}
+	{#if has(heading)}
+		<svelte:element
+			this={headingLevel}
+			data-so-text={so_text?.('heading')}
+			data-appear={headingEntrance === 'words' ? 'words' : undefined}
+			class={['hero__heading', so_o?.heading]}
+		>{heading}</svelte:element>
+	{/if}
+{/snippet}
+
 <section
 	class={[
 		'hero',
 		'so-section',
 		`hero--tone-${tone}`,
 		`hero--layout-${variant_layout}`,
+		`hero--stance-${stance}`,
 		hasPhoto && 'hero--photo',
 		so_o?.root,
 		className
@@ -125,67 +147,80 @@
 	data-appear-stagger={so_stagger}
 	onfocusin={onFocusIn}
 >
-	{#if hasPhoto}
-		<figure class={['hero__figure', so_o?.figure]} aria-hidden={slides.length > 1 ? 'true' : undefined}>
-			{#each slides as slide, index (index)}
-				{#if index === 0 || (rotates && started)}
-					<SoImage
-						image={slide}
-						eager={index === 0 && so_eager}
-						sizes="100vw"
-						frame={index === 0 ? so_px?.media : undefined}
-						class={[
-							'hero__media',
-							index === current && 'hero__media--current',
-							index === previous && index !== current && 'hero__media--previous',
-							so_o?.media
-						]}
-					/>
-				{/if}
-			{/each}
-		</figure>
+	{#if stance === 'statement' && (has(eyebrow) || has(heading))}
+		<div class="hero__statement">
+			{@render words()}
+			{@render title()}
+		</div>
 	{/if}
-	<div class={['hero__container', so_o?.container]}>
-		<div class={['hero__panel', `hero__panel--tone-${tone}`, so_o?.content]}>
-			{#if has(eyebrow) || gallery}
-				<div class={['hero__top', gallery && 'hero__top--gallery', rotates && 'hero__top--control']}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-					{#if rotates}
-						<button
-							type="button"
-							class="hero__control"
-							data-hero-control
-							aria-label={playing ? pauseLabel : playLabel}
-							onclick={() => (playing = !playing)}
-						>
-							{#if playing}
-								<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" /></svg>
-							{:else}
-								<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 3.5l7 4.5-7 4.5z" /></svg>
+	<div class="hero__stage">
+		{#if hasPhoto}
+			<figure class={['hero__figure', so_o?.figure]} aria-hidden={slides.length > 1 ? 'true' : undefined}>
+				{#each slides as slide, index (index)}
+					{#if index === 0 || (rotates && started)}
+						<SoImage
+							image={slide}
+							eager={index === 0 && so_eager}
+							sizes="100vw"
+							frame={index === 0 ? so_px?.media : undefined}
+							class={[
+								'hero__media',
+								index === current && 'hero__media--current',
+								index === previous && index !== current && 'hero__media--previous',
+								so_o?.media
+							]}
+						/>
+					{/if}
+				{/each}
+			</figure>
+		{/if}
+		<div class={['hero__container', so_o?.container]}>
+			<div class={['hero__panel', `hero__panel--tone-${tone}`, so_o?.content]}>
+				{#if (stance !== 'statement' && has(eyebrow)) || gallery}
+					<div class={['hero__top', gallery && 'hero__top--gallery', rotates && 'hero__top--control']}>
+						{#if stance !== 'statement'}{@render words()}{/if}
+						{#if rotates}
+							<button
+								type="button"
+								class="hero__control"
+								data-hero-control
+								aria-label={playing ? pauseLabel : playLabel}
+								onclick={() => (playing = !playing)}
+							>
+								{#if playing}
+									<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" /></svg>
+								{:else}
+									<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M5.5 3.5l7 4.5-7 4.5z" /></svg>
+								{/if}
+							</button>
+						{/if}
+					</div>
+				{/if}
+				{#if stance !== 'statement'}{@render title()}{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if ways.length}
+					<ul role="list" class={['hero__routes', so_o?.routes]}>
+						{#each routes as route (route.id)}
+							{#if has(route.label)}
+								<li class="hero__route">
+									<SoLink link={route.link} appearance="plain" class="hero__route-link"><span data-so-text={so_text?.('routes.label', route.id)}>{route.label}</span></SoLink>
+									{#if has(route.text)}<p data-so-text={so_text?.('routes.text', route.id)} class="hero__route-text">{route.text}</p>{/if}
+								</li>
 							{/if}
-						</button>
-					{/if}
-				</div>
-			{/if}
-			{#if has(heading)}
-				<svelte:element
-					this={headingLevel}
-					data-so-text={so_text?.('heading')}
-					data-appear={headingEntrance === 'words' ? 'words' : undefined}
-					class={['hero__heading', so_o?.heading]}
-				>{heading}</svelte:element>
-			{/if}
-			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-			{#if has(primaryLabel) || has(secondaryLabel)}
-				<div class={['hero__actions', so_o?.actions]}>
-					{#if has(primaryLabel)}
-						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
-					{/if}
-					{#if has(secondaryLabel)}
-						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-					{/if}
-				</div>
-			{/if}
+						{/each}
+					</ul>
+				{/if}
+				{#if has(primaryLabel) || has(secondaryLabel)}
+					<div class={['hero__actions', so_o?.actions]}>
+						{#if has(primaryLabel)}
+							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__action', so_o?.action]}>{primaryLabel}</SoLink>
+						{/if}
+						{#if has(secondaryLabel)}
+							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="text" class={['hero__action', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+						{/if}
+					</div>
+				{/if}
+			</div>
 		</div>
 	</div>
 </section>
@@ -209,12 +244,23 @@
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
+	/* Standing on a photograph, or under a statement, the plaque is an object on the page's linen rather than the ground
+	   of the whole section. */
+	.hero:where(.hero--photo, .hero--stance-statement) {
+		background-color: var(--so-color-surface-alt);
+		color: var(--so-color-text);
+	}
+	.hero__stage {
+		position: relative;
+		display: grid;
+		min-width: 0;
+	}
 
 	/* The photograph: a band above the panel on phones, the whole section behind it from tablet up. */
 	.hero__figure {
 		position: relative;
 		margin: 0;
-		aspect-ratio: 16 / 7;
+		aspect-ratio: 4 / 3;
 		overflow: hidden;
 	}
 	:where(.hero__figure) :global(.hero__media) {
@@ -223,8 +269,12 @@
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		object-position: 50% 40%;
+		/* The picture's subject is taken to stand clear of the plaque, on the other side from it. */
+		object-position: 85% 55%;
 		opacity: 0;
+	}
+	:where(.hero--layout-plaque-end .hero__figure) :global(.hero__media) {
+		object-position: 15% 45%;
 	}
 	:where(.hero__figure) :global(.hero__media:where(.hero__media--current, .hero__media--previous)) {
 		opacity: 1;
@@ -255,9 +305,12 @@
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
-		padding-block: var(--so-space-2xl);
+		padding: var(--so-space-plaque, var(--so-space-2xl));
 		background-color: var(--hero-ground);
 		color: var(--hero-ink);
+		/* The line engraved just inside the plaque's edge, where the theme's look has one. */
+		outline: var(--so-border-plaque, 0 solid transparent);
+		outline-offset: calc(-1 * var(--so-space-sm));
 	}
 	:where(.hero__panel--tone-inverse) {
 		--hero-ground: var(--so-color-inverse);
@@ -275,14 +328,17 @@
 		--hero-mark: var(--so-color-brand);
 	}
 
-	/* The eyebrow sits on the row's foot, close over the heading as everywhere else; the control rises above it. */
+	/* The label stands over an engraved line the width of the plaque, as a name over its particulars; the control, where
+	   there is one, sits at the line's end. */
 	.hero__top {
 		display: flex;
 		align-items: flex-end;
 		justify-content: space-between;
 		gap: var(--so-space-md);
 		align-self: stretch;
-		margin-block-end: var(--so-space-sm);
+		margin-block-end: var(--so-space-lg);
+		padding-block-end: var(--so-space-sm);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 34%, transparent);
 	}
 	/* Room for the pause control only where there is one, so a still plaque's eyebrow sits as close under its top edge as the
 	   actions sit over its foot. */
@@ -355,13 +411,97 @@
 	}
 	.hero__lead {
 		max-width: 32em;
-		margin-block-start: var(--so-space-md);
+		margin-block-start: var(--so-space-lg);
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		font-weight: var(--so-text-lead-weight);
 		line-height: var(--so-text-lead-line-height);
 		letter-spacing: var(--so-text-lead-tracking);
 	}
+	/* The routes: a ledger inside the plaque, each a serif line that leads somewhere, the whole row its target. */
+	.hero__routes {
+		align-self: stretch;
+		margin: var(--so-space-lg) 0 0;
+		padding: 0;
+		list-style: none;
+		border-block-start: 1px solid currentColor;
+	}
+	.hero__routes:where(:first-child) {
+		margin-block-start: 0;
+		border-block-start: 0;
+	}
+	.hero__route {
+		position: relative;
+		padding-block: var(--so-space-sm);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+	}
+	:where(.hero__route) :global(.hero__route-link) {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: var(--so-space-md);
+		color: inherit;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-decoration: none;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.18em;
+	}
+	:where(.hero__route) :global(.hero__route-link::before) {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+	:where(.hero__route) :global(.hero__route-link::after) {
+		content: '\2192';
+		content: '\2192' / '';
+		flex: none;
+		color: var(--hero-mark);
+		font-family: var(--so-font-body);
+		font-size: 0.8em;
+	}
+	:where(.hero__route:dir(rtl)) :global(.hero__route-link::after) {
+		content: '\2190';
+		content: '\2190' / '';
+	}
+	:where(.hero__route) :global(.hero__route-link:where(:focus-visible)) {
+		outline: none;
+	}
+	.hero__route:where(:has(:global(:focus-visible))) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: var(--so-space-2xs);
+		border-radius: var(--so-radius-sm);
+	}
+	@media (hover: hover) {
+		:where(.hero__route:hover) :global(.hero__route-link) {
+			text-decoration-line: underline;
+		}
+	}
+	.hero__route-text {
+		margin-block-start: var(--so-space-2xs);
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+	}
+
+	/* The statement: the heading across the page's own ground, above the photograph. */
+	.hero__statement {
+		--hero-mark: var(--so-color-brand);
+		width: 100%;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding: var(--so-space-2xl) var(--so-container-gutter) var(--so-space-xl);
+	}
+	.hero__heading:where(.hero__statement .hero__heading) {
+		max-width: 20em;
+		margin-block-start: var(--so-space-sm);
+		color: var(--so-color-brand);
+		font-size: calc(var(--so-text-display-size) * 1.16);
+	}
+
 	.hero__actions {
 		display: flex;
 		flex-wrap: wrap;
@@ -370,13 +510,16 @@
 		margin-block-start: var(--so-space-xl);
 	}
 
-	/* Phones: the panel runs to the screen's edges under the band, its words on the page's start edge. */
+	/* Phones: the plaque stands forward of the photograph's foot, on the linen under it. */
 	@media (max-width: 767.98px) {
 		.hero__container {
-			padding-inline: 0;
+			padding-inline: var(--so-space-sm);
 		}
-		.hero__panel {
-			padding-inline: var(--so-container-gutter);
+		.hero__panel:where(.hero--photo .hero__panel) {
+			margin-block-start: calc(-1 * var(--so-space-xl));
+		}
+		.hero__container:where(.hero:not(.hero--photo, .hero--stance-statement) .hero__container) {
+			padding-inline: 0;
 		}
 		.hero__actions {
 			align-self: stretch;
@@ -388,50 +531,126 @@
 		}
 	}
 
-	/* Tablet up: the photograph fills the section and the panel stands on it, a share of twelve columns wide. */
+	@media (max-width: 479.98px) {
+		/* A shallower band on the narrowest phones, so the first action is on the first screen. */
+		.hero__figure:where(.hero:not(.hero--stance-statement) .hero__figure) {
+			aspect-ratio: 16 / 9;
+		}
+	}
+
+	/* Tablet up: the photograph fills the stage and the plaque stands on its foot, a share of twelve columns wide. */
 	@media (min-width: 768px) {
-		:where(.hero--photo) {
-			min-height: clamp(34rem, 74svh, 44rem);
-			padding-block: var(--so-space-3xl);
-		}
-		:where(.hero--photo) .hero__figure {
-			position: absolute;
-			inset: 0;
-			z-index: 0;
-			aspect-ratio: auto;
-		}
 		.hero__container {
 			display: grid;
 			grid-template-columns: repeat(12, minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 		.hero__panel {
-			grid-column: 1 / span 9;
-			padding: var(--so-space-2xl) var(--so-space-2xl) var(--so-space-2xl);
+			grid-column: 1 / span 7;
+			align-self: end;
 		}
 		:where(.hero--layout-plaque-end) .hero__panel {
-			grid-column: 4 / -1;
+			grid-column: 6 / -1;
+		}
+		/* The stage ends on a laptop's first screen under the theme's header, and grows with a taller one; a long heading
+		   makes it taller still, never tighter. */
+		.hero__stage:where(.hero--photo .hero__stage) {
+			min-height: clamp(42.75rem, 100svh - 13.5rem, 54rem);
+			padding-block-start: var(--so-space-3xl);
+		}
+		.hero__figure {
+			position: absolute;
+			inset: 0;
+			z-index: 0;
+			aspect-ratio: auto;
+		}
+		/* The column: the photograph's whole height, the words in the middle of it. */
+		.hero__stage:where(.hero--photo.hero--stance-column .hero__stage) {
+			padding-block-start: 0;
+		}
+		.hero__panel:where(.hero--stance-column .hero__panel) {
+			align-self: stretch;
+		}
+		/* The column's ground runs out to the page's edge on its own side, so no strip of the picture is left beyond it. */
+		.hero__stage:where(.hero--stance-column .hero__stage) {
+			overflow: clip;
+		}
+		.hero__panel:where(.hero--photo.hero--stance-column .hero__panel) {
+			position: relative;
+		}
+		.hero__panel:where(.hero--photo.hero--stance-column .hero__panel)::before {
+			content: '';
+			position: absolute;
+			z-index: -1;
+			inset-block: 0;
+			inset-inline-end: 100%;
+			width: 100vw;
+			background-color: var(--hero-ground);
+		}
+		.hero__panel:where(.hero--photo.hero--stance-column.hero--layout-plaque-end .hero__panel)::before {
+			inset-inline: 100% auto;
+		}
+		.hero__panel:where(.hero--stance-column .hero__panel) {
+			justify-content: center;
+		}
+		.hero__top:where(.hero--stance-column .hero__top) {
+			margin-block-end: var(--so-space-2xl);
+		}
+		/* Under a statement the stage is a panorama, and the plaque a narrower one. */
+		.hero__statement {
+			padding-block: var(--so-space-3xl) var(--so-space-2xl);
+		}
+		.hero__stage:where(.hero--photo.hero--stance-statement .hero__stage) {
+			min-height: 26rem;
+			padding-block-start: var(--so-space-2xl);
+		}
+		.hero:where(.hero--photo.hero--stance-statement) {
+			grid-template-rows: auto minmax(0, 1fr);
+			align-content: stretch;
+			min-height: clamp(42.75rem, 100svh - 13.5rem, 54rem);
+		}
+		.hero__heading:where(.hero__statement .hero__heading) {
+			font-size: calc(var(--so-text-display-size) * 1.36);
+		}
+		/* A panorama keeps the upper part of its picture, where the faces are. */
+		:where(.hero--stance-statement .hero__figure) :global(.hero__media) {
+			object-position: 15% 18%;
 		}
 		/* With no photograph the plaque is the section: its words start on the page's edge, with the usual air. */
-		:where(.hero:where(:not(.hero--photo))) {
+		.hero:where(:not(.hero--photo, .hero--stance-statement)) {
 			padding-block: var(--so-space-section);
 		}
-		:where(.hero:where(:not(.hero--photo))) .hero__panel {
+		.hero__panel:where(.hero:not(.hero--photo, .hero--stance-statement) .hero__panel) {
 			padding: 0;
+			outline: 0;
+		}
+	}
+	/* A tablet is too narrow to stand a plaque beside a panorama's faces: the picture keeps a band of its own, and the
+	   plaque overlaps its foot. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.hero:where(.hero--photo.hero--stance-statement) {
+			grid-template-rows: none;
+			min-height: 0;
+		}
+		.hero__stage:where(.hero--photo.hero--stance-statement .hero__stage) {
+			min-height: 0;
+			padding-block-start: 0;
+		}
+		.hero__figure:where(.hero--stance-statement .hero__figure) {
+			position: relative;
+			aspect-ratio: 2 / 1;
+		}
+		.hero__panel:where(.hero--photo.hero--stance-statement .hero__panel) {
+			grid-column: 4 / -1;
+			margin-block-start: calc(-1 * var(--so-space-2xl));
 		}
 	}
 	@media (min-width: 1024px) {
 		.hero__panel {
 			grid-column: 1 / calc(var(--hero-split) + 1);
-			/* Room enough to feel set, not so much that a long heading runs to five lines and the action leaves the laptop's first screen. */
-			padding: var(--so-space-2xl);
 		}
 		:where(.hero--layout-plaque-end) .hero__panel {
 			grid-column: calc(13 - var(--hero-split)) / -1;
-		}
-		/* Still none with no photograph: the words start on the page's edge, in line with the wordmark and the figures. */
-		:where(.hero:where(:not(.hero--photo))) .hero__panel {
-			padding: 0;
 		}
 	}
 </style>

@@ -21,6 +21,7 @@ const SURFACES = `:where(
 ) {
   --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; --so-table-pin-fill: initial;
   --so-surface-ink-secondary: initial; --so-surface-ink-secondary-edge: initial;
+  --so-surface-action: initial; --so-surface-action-text: initial; --so-surface-action-hover: initial;
 }
 :where(${ends('--tone-muted')}) { --so-table-pin-fill: var(--so-color-surface-alt); }
 :where(${ends('--tone-inverse')}) {
@@ -28,6 +29,9 @@ const SURFACES = `:where(
   --so-surface-ink-text: var(--so-color-inverse);
   --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
   --so-table-pin-fill: var(--so-color-inverse);
+  --so-surface-action: var(--so-color-button-inverse);
+  --so-surface-action-text: var(--so-color-on-button-inverse);
+  --so-surface-action-hover: var(--so-color-button-inverse-hover);
   --so-surface-ink-secondary: currentColor;
   --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 }
@@ -298,8 +302,8 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* Pressing answers with its colour, a little quicker than the hover; nothing moves (Tenure's only motion is colour). */
 :is(a, button).so-btn:active { transition-duration: 80ms; }
 .so-btn--primary {
-  --so-btn-bg: var(--so-surface-ink, var(--so-color-brand)); --so-btn-fg: var(--so-surface-ink-text, var(--so-color-on-brand));
-  --so-btn-bg-hover: var(--so-surface-ink-hover, var(--so-color-brand-strong)); box-shadow: var(--so-shadow-sm);
+  --so-btn-bg: var(--so-surface-action, var(--so-surface-ink, var(--so-color-brand))); --so-btn-fg: var(--so-surface-action-text, var(--so-surface-ink-text, var(--so-color-on-brand)));
+  --so-btn-bg-hover: var(--so-surface-action-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong))); box-shadow: var(--so-shadow-sm);
 }
 :is(a, button).so-btn--primary:hover { background: var(--so-btn-bg-hover, color-mix(in srgb, var(--so-btn-bg) 84%, #000)); }
 /* Site styles > Buttons: the secondary button's text, edge and edge width. Untouched, its text is the text around it and
@@ -481,7 +485,7 @@ ${SAME_TONE} { padding-block-start: 0; scroll-margin-top: calc(var(--so-header-o
 const TENURE_CSS = `
 body { font-variant-numeric: proportional-nums; }
 ::selection { background: color-mix(in srgb, var(--so-color-brand) 14%, var(--so-color-background)); color: var(--so-color-text); }
-.so-btn:where(:not(.so-btn--text)) { min-height: 48px; }
+.so-btn:where(:not(.so-btn--text)) { min-height: 50px; }
 /* A standalone arrow link is a whole action on a phone: its touch target reaches 44px without changing how it reads. */
 @media (any-pointer: coarse), (max-width: 767.98px) { .so-btn--text { min-height: 44px; min-width: 44px; padding-block: max(0.2em, calc((2.75rem - 1lh) / 2)); } }
 .so-btn--primary { box-shadow: none; }

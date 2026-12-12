@@ -26,8 +26,8 @@
 		logo = null,
 		showSiteName = true,
 		tagline = 'Independent financial planning for families and business owners.',
-		disclosure = '[Firm legal name] is authorised and regulated by [regulator]. The value of investments can fall as well as rise, and you may get back less than you invest. [Replace with the wording your regulator requires.]',
-		registration = 'Registered in [country], company number [number]. Registered office: [address].',
+		disclosure = 'Example notice. Your firm’s legal name, its regulator and its registration number go here, in the wording the regulator asks for. The value of investments can fall as well as rise, and you may get back less than you invest.',
+		registration = 'Example: where the company is registered, its number and its registered office.',
 		linksHeading = 'Explore',
 		links2Heading = '',
 		links3Heading = '',
@@ -202,21 +202,21 @@
 	}
 	.footer__name {
 		font-family: var(--so-font-display);
-		font-size: calc(var(--so-text-h3-size) * 1.15);
-		font-weight: var(--so-text-h3-weight);
-		line-height: 1.1;
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: 1;
+		letter-spacing: var(--so-text-h2-tracking);
 	}
 	.footer__tagline {
 		max-width: 22em;
 		color: var(--footer-quiet);
 	}
 	.footer__disclosure {
-		/* A reading measure in the serif (about seventy characters), however long the regulator's wording. */
-		max-width: 32em;
-		font-family: var(--so-font-display);
-		font-size: var(--so-text-lead-size);
-		font-weight: var(--so-text-lead-weight);
-		line-height: 1.45;
+		/* A reading measure, however long the regulator's wording: plain text, so the practice's name leads. */
+		max-width: 65ch;
+		font-family: var(--so-font-body);
+		font-size: var(--so-text-body-size);
+		line-height: 1.55;
 	}
 
 	/* The columns share each line, wrapping when they no longer fit. The contact column starts as wide as its longest
@@ -338,7 +338,7 @@
 
 	@media (min-width: 900px) {
 		.footer__lead {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 			gap: var(--so-grid-gutter);
 		}
 		.footer__column {

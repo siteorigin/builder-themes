@@ -458,6 +458,12 @@
 				},
 				"media-end": {
 					"label": "Image last"
+				},
+				"plaque": {
+					"label": "Plaque on the image, at the start"
+				},
+				"plaque-end": {
+					"label": "Plaque on the image, at the end"
 				}
 			}
 		}

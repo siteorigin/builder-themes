@@ -133,7 +133,7 @@
 	}
 
 	.steps__intro {
-		max-width: 44rem;
+		max-width: 48rem;
 	}
 	.steps__eyebrow {
 		color: var(--steps-mark);
@@ -363,5 +363,22 @@
 	/* Plain: the rows without their numeral column, at every width and in either layout. */
 	.steps__step:where(.steps--numbering-plain .steps__step) {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* Wide screens: the heading leads from the start edge and the paragraph answers it from the end, level with its first line. */
+	@media (min-width: 1024px) {
+		.steps__intro:where(:has(.steps__heading):has(.steps__lead)) {
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+			max-width: none;
+		}
+		.steps__eyebrow:where(.steps__intro:has(.steps__heading):has(.steps__lead) .steps__eyebrow) {
+			grid-column: 1 / -1;
+		}
+		.steps__lead:where(.steps__intro:has(.steps__heading) .steps__lead) {
+			margin-block-start: 0.5em;
+		}
 	}
 </style>

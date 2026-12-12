@@ -150,7 +150,7 @@
 	}
 
 	.features__intro {
-		max-width: 44rem;
+		max-width: 48rem;
 	}
 	.features__eyebrow {
 		color: var(--features-mark);
@@ -423,6 +423,64 @@
 		:where(.features:not(.features--layout-sticky-split)) .features__grid:where(.features__grid--one) {
 			grid-template-columns: minmax(0, 1fr);
 			max-width: 32rem;
+		}
+	}
+
+	/* Wide screens: the heading leads from the start edge and the paragraph answers it from the end, level with its first line. */
+	@media (min-width: 1024px) {
+		.features__intro:where(:has(.features__heading):has(.features__lead):not(.features--layout-sticky-split .features__intro)) {
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+			max-width: none;
+		}
+		.features__eyebrow:where(.features__intro:has(.features__heading):has(.features__lead):not(.features--layout-sticky-split .features__intro) .features__eyebrow) {
+			grid-column: 1 / -1;
+		}
+		.features__lead:where(.features__intro:has(.features__heading):not(.features--layout-sticky-split .features__intro) .features__lead) {
+			margin-block-start: 0.5em;
+		}
+	}
+	/* The ledger: one service to a row the width of the page, its title at a reading distance, then the sentence, then
+	   who advises on it, each in a column of its own. */
+	@media (min-width: 768px) {
+		.features__grid:where(.features--layout-ledger .features__grid) {
+			grid-template-columns: minmax(0, 1fr);
+			max-width: none;
+		}
+		.features__card:where(.features--layout-ledger .features__card) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: var(--so-grid-gutter);
+			align-items: baseline;
+		}
+		.features__title:where(.features--layout-ledger .features__title) {
+			font-size: calc(var(--so-text-h2-size) * 0.72);
+			line-height: var(--so-text-h2-line-height);
+		}
+		.features__text:where(.features--layout-ledger .features__text) {
+			margin-block-start: 0;
+		}
+		.features__advisers:where(.features--layout-ledger .features__advisers) {
+			grid-column: 2;
+		}
+		:where(.features--layout-ledger .features__card) :global(.features__image) {
+			grid-column: 1 / -1;
+		}
+		:where(.features--layout-ledger .features__card) :global(.features__link) {
+			grid-column: 2;
+			justify-self: start;
+		}
+	}
+	@media (min-width: 1024px) {
+		.features__card:where(.features--layout-ledger .features__card:has(.features__advisers)) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+		}
+		.features__advisers:where(.features--layout-ledger .features__advisers) {
+			grid-column: 3;
+			flex-direction: column;
+			margin-block-start: 0;
 		}
 	}
 </style>

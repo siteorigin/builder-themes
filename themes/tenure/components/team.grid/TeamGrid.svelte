@@ -2,13 +2,14 @@
 	/**
 	 * People as the proposition: the principals first, each with a 4:5 portrait (focal point high), a serif name, the
 	 * role, what they work on and an optional line in their own voice (set in italic: a person speaking); everyone else
-	 * as a ruled roster under a small label, each row a round face beside the name and role.
+	 * as a ruled roster under a small label, each row a small square portrait beside the name and role.
 	 *
 	 * The principals stand large, three across, from 1024px when every one of them has a portrait. Below that width,
 	 * and at any width when a principal has no portrait, each principal is a ruled entry: a small 4:5 plate (the
 	 * portrait, or the person's initials on a quiet mat) beside the name and role, with the rest beneath. So a phone
 	 * reads every name within a screen or two, and a firm with no photographs yet reads as finished, never as a row of
-	 * empty frames.
+	 * empty frames. Large, a principal's name and role stand on the foot of the portrait on a nameplate, the theme's
+	 * plaque at a person's scale.
 	 *
 	 * Who is a principal is each person's own switch. With nobody marked, everyone is a principal, as a plain team.
 	 * The roster layout shows everyone as a row, for a short list of colleagues beside a page that is about one person.
@@ -216,7 +217,7 @@
 	}
 
 	.team__intro {
-		max-width: 44rem;
+		max-width: 48rem;
 	}
 	.team__eyebrow {
 		color: var(--team-mark);
@@ -258,7 +259,7 @@
 	.team__member {
 		position: relative;
 		display: grid;
-		grid-template-columns: 5rem minmax(0, 1fr);
+		grid-template-columns: 6.5rem minmax(0, 1fr);
 		grid-template-areas:
 			'plate head'
 			'more more';
@@ -382,7 +383,7 @@
 		aspect-ratio: 1;
 		object-fit: cover;
 		object-position: 50% 20%;
-		border-radius: var(--so-radius-pill);
+		border-radius: var(--so-radius-sm);
 	}
 	.team__face--initials {
 		background-color: var(--team-mat);
@@ -557,7 +558,7 @@
 		:where(.team__grid--plates) .team__more {
 			grid-template-columns: minmax(0, 1fr);
 		}
-		/* With a portrait for every principal: the brief's signature, three across, each 4:5 portrait over the words. */
+		/* With a portrait for every principal: the brief's signature, three across, each 4:5 portrait with its nameplate, over the words. */
 		.team__grid:where(.team__grid--pictured) {
 			grid-template-columns: repeat(3, minmax(0, 1fr));
 			row-gap: var(--so-space-2xl);
@@ -566,18 +567,17 @@
 		.team__grid:where(.team__grid--pictured.team__grid--four) {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 		}
-		/* Each person takes four rows of the list (portrait, name and role, area, own line), shared across the row of
+		/* Each person takes three rows of the list (portrait and nameplate, area, own line), shared across the row of
 		   principals, so their own lines start level however long the area above them runs. */
 		:where(.team__grid--pictured) .team__member {
-			grid-row: span 4;
+			grid-row: span 3;
 			grid-template-rows: subgrid;
 			grid-template-columns: minmax(0, 1fr);
 			grid-template-areas:
 				'plate'
-				'head'
 				'bio'
 				'motto';
-			row-gap: var(--so-space-xs);
+			row-gap: var(--so-space-sm);
 			padding-block: 0;
 			border-block-end: 0;
 		}
@@ -590,9 +590,23 @@
 		:where(.team__grid--pictured) .team__motto {
 			grid-area: motto;
 		}
-		:where(.team__grid--pictured) .team__head {
-			align-self: start;
-			margin-block-start: var(--so-space-md);
+		/* The nameplate: the plaque again, standing on the foot of each portrait with the person's name and role. */
+		.team__head:where(.team__grid--pictured .team__head) {
+			--team-mark: var(--so-color-accent);
+			z-index: 1;
+			grid-area: plate;
+			align-self: end;
+			justify-self: start;
+			width: calc(100% - var(--so-space-2xl));
+			margin: 0;
+			padding: var(--so-space-md) var(--so-space-lg);
+			background-color: var(--so-color-inverse);
+			color: var(--so-color-on-inverse);
+			outline: var(--so-border-plaque, 0 solid transparent);
+			outline-offset: calc(-1 * var(--so-space-2xs) - 1px);
+		}
+		:where(.team__grid--pictured) .team__bio {
+			margin-block-start: var(--so-space-2xs);
 		}
 		/* One principal: the portrait a third of the width, the words beside it. */
 		.team__grid:where(.team__grid--pictured.team__grid--one) {
@@ -601,15 +615,11 @@
 		:where(.team__grid--pictured.team__grid--one) .team__member {
 			grid-row: auto;
 			grid-template-rows: none;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 			grid-template-areas:
-				'plate head'
 				'plate more';
-			column-gap: var(--so-grid-gutter);
-			align-content: end;
-		}
-		:where(.team__grid--pictured.team__grid--one) .team__head {
-			align-self: end;
+			column-gap: calc(2 * var(--so-grid-gutter));
+			align-items: end;
 		}
 		:where(.team__grid--pictured.team__grid--one) .team__more {
 			display: grid;
@@ -625,11 +635,42 @@
 		:where(.team__roster) .team__row:where(:last-child:nth-child(odd)) {
 			grid-column: auto;
 		}
-		/* One colleague sits in the first of the principals' columns, under the roster's full-width rule, as a second
-		   or third would. */
+		/* One colleague alone takes the whole row: a larger face, the name and role, and what they do beside them. */
 		.team__roster:where(.team__roster--one) {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: minmax(0, 1fr);
 			max-width: none;
+		}
+		:where(.team__roster--one .team__row) :global(.team__face) {
+			width: 5.5rem;
+			height: 5.5rem;
+		}
+		.team__row-text:where(.team__roster--one .team__row-text:has(.team__row-bio):not(:has(.team__row-motto))) {
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			column-gap: var(--so-grid-gutter);
+		}
+		.team__row-bio:where(.team__roster--one .team__row-text:not(:has(.team__row-motto)) .team__row-bio) {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+			align-self: center;
+			margin-block-start: 0;
+			font-size: var(--so-text-body-size);
+		}
+	}
+
+	/* Wide screens: the heading leads from the start edge and the paragraph answers it from the end, level with its first line. */
+	@media (min-width: 1024px) {
+		.team__intro:where(:has(.team__heading):has(.team__lead)) {
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+			max-width: none;
+		}
+		.team__eyebrow:where(.team__intro:has(.team__heading):has(.team__lead) .team__eyebrow) {
+			grid-column: 1 / -1;
+		}
+		.team__lead:where(.team__intro:has(.team__heading) .team__lead) {
+			margin-block-start: 0.5em;
 		}
 	}
 </style>

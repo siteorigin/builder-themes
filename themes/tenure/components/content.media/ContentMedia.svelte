@@ -2,7 +2,8 @@
 	/**
 	 * A standfirst beside its evidence: the picture mounted in a sand mat inside a hairline, square-cornered, and beside
 	 * it the eyebrow, the heading, the text and a short ledger of points (an ink rule at its head, hairlines between,
-	 * each point marked with a small check in the brand colour), then the actions. The picture comes first or last.
+	 * each point marked with a small check in the brand colour), then the actions. The picture comes first or last, or runs
+	 * the width of the page with the words standing on its foot on a plaque of the section's ground.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -92,6 +93,7 @@
 		--media-mark: var(--so-color-brand);
 		--media-mat: var(--so-color-surface-alt);
 		--media-rule: var(--so-color-border);
+		--media-plaque: var(--so-color-background);
 	}
 	:where(.media--tone-default) {
 		background-color: var(--so-color-background);
@@ -101,12 +103,14 @@
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 		--media-mat: var(--so-color-background);
+		--media-plaque: var(--so-color-surface-alt);
 	}
 	:where(.media--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 		--media-mark: var(--so-color-accent);
 		--media-mat: color-mix(in srgb, currentColor 8%, transparent);
+		--media-plaque: var(--so-color-inverse);
 		--media-rule: color-mix(in srgb, currentColor 22%, transparent);
 	}
 
@@ -274,6 +278,68 @@
 		}
 		:where(.media--bare) .media__actions {
 			grid-area: actions;
+		}
+	}
+	/* The plaque: the picture runs the width of the page and the words stand on its foot, on a panel of the section's
+	   own ground. On phones the panel stands forward of the picture. */
+	.media:where(.media--layout-plaque, .media--layout-plaque-end) {
+		padding-block: 0;
+	}
+	.media__inner:where(:is(.media--layout-plaque, .media--layout-plaque-end) .media__inner) {
+		row-gap: 0;
+	}
+	.media__frame:where(:is(.media--layout-plaque, .media--layout-plaque-end) .media__frame) {
+		margin-inline: calc(-1 * var(--so-container-gutter));
+		padding: 0;
+		border-radius: 0;
+		background: none;
+	}
+	:where(:is(.media--layout-plaque, .media--layout-plaque-end) .media__frame) :global(.media__image) {
+		aspect-ratio: 3 / 2;
+	}
+	.media__content:where(:is(.media--layout-plaque, .media--layout-plaque-end) .media__content) {
+		position: relative;
+		padding: var(--so-space-plaque, var(--so-space-2xl)) 0 var(--so-space-section);
+	}
+	@media (min-width: 768px) {
+		.media:where(:is(.media--layout-plaque, .media--layout-plaque-end):not(.media--bare)) {
+			position: relative;
+			isolation: isolate;
+			align-content: end;
+			min-height: clamp(38rem, 52vw, 54rem);
+			padding-block-start: var(--so-space-section);
+		}
+		.media__frame:where(:is(.media--layout-plaque, .media--layout-plaque-end) .media__frame) {
+			position: absolute;
+			z-index: -1;
+			inset: 0;
+			/* Laid on the section, which is a grid itself: no row or column of it holds the picture. */
+			grid-area: auto;
+			margin: 0;
+		}
+		:where(:is(.media--layout-plaque, .media--layout-plaque-end) .media__frame) :global(.media__image) {
+			height: 100%;
+			aspect-ratio: auto;
+		}
+		.media__content:where(:is(.media--layout-plaque, .media--layout-plaque-end):not(.media--bare) .media__content) {
+			width: min(100%, 38rem);
+			padding: var(--so-space-plaque, var(--so-space-2xl));
+			background-color: var(--media-plaque);
+			outline: var(--so-border-plaque, 0 solid transparent);
+			outline-offset: calc(-1 * var(--so-space-sm));
+		}
+		.media__content:where(.media--layout-plaque-end:not(.media--bare) .media__content) {
+			justify-self: end;
+		}
+	}
+	@media (min-width: 1024px) {
+		.media__content:where(.media--layout-plaque:not(.media--bare) .media__content) {
+			grid-column: 1 / calc(var(--media-columns) / 2 + 1);
+			width: auto;
+		}
+		.media__content:where(.media--layout-plaque-end:not(.media--bare) .media__content) {
+			grid-column: calc(var(--media-columns) / 2 + 1) / -1;
+			width: auto;
 		}
 	}
 </style>

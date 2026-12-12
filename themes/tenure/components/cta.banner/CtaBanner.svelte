@@ -1,7 +1,7 @@
 <script>
 	/**
-	 * Start with a conversation: a closing band on sand, deep claret or claret, the whole width of the page (no box on
-	 * it), with an eyebrow, the heading, a line on what happens next and the actions, and beside them a contact ledger:
+	 * Start with a conversation: a closing band on linen or the brand colour, the whole width of the page, or a deep
+	 * plaque standing on the section's foot, with an eyebrow, the heading, a line on what happens next and the actions, and beside them a contact ledger:
 	 * an ink rule at its head, each row a small label above a large serif value (the telephone number, the email
 	 * address, the hours), hairlines between. A visitor who would rather call sees the number at once.
 	 *
@@ -88,7 +88,7 @@
 </section>
 
 <style>
-	/* The tone paints the whole band: in this theme a closing section is a ground, never a box on one. */
+	/* Linen and the brand colour paint the whole band. */
 	.cta {
 		display: grid;
 		align-content: center;
@@ -102,8 +102,11 @@
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
-	:where(.cta--tone-inverse) {
-		background-color: var(--so-color-inverse);
+	/* Deep, the panel is the plaque: it stands on the section's foot, on linen. Last on a page, it meets the footer, which
+	   is the same material, and the two read as one piece rising out of the page's end. */
+	.cta:where(.cta--tone-inverse) {
+		padding-block-end: 0;
+		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-on-inverse);
 	}
 
@@ -115,7 +118,7 @@
 	}
 
 	.cta__panel {
-		--cta-split: 8;
+		--cta-split: 7;
 		position: relative;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -133,6 +136,20 @@
 	:where(.cta__panel--tone-brand, .cta__panel--tone-inverse) {
 		--cta-mark: var(--so-color-accent);
 		--cta-rule: color-mix(in srgb, currentColor 22%, transparent);
+	}
+
+	.cta__panel:where(.cta__panel--tone-inverse) {
+		margin-inline: calc(-1 * (var(--so-container-gutter) - var(--so-space-sm)));
+		padding: var(--so-space-plaque, var(--so-space-2xl));
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+		border-block-end: 1px solid var(--cta-rule);
+	}
+	@media (min-width: 768px) {
+		.cta__panel:where(.cta__panel--tone-inverse) {
+			margin-inline: 0;
+			padding-block: var(--so-space-3xl);
+		}
 	}
 
 	.cta__copy {
@@ -242,7 +259,7 @@
 		}
 	}
 
-	/* The ledger beside the words: the words start at eight of twelve columns, the ledger takes the rest. */
+	/* The ledger beside the words: the words start at seven of twelve columns, the ledger takes the rest. */
 	@media (min-width: 1024px) {
 		:where(.cta--layout-default) .cta__panel--ledger {
 			--cta-columns: max(2, var(--so-grid-columns));

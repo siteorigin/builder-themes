@@ -603,6 +603,9 @@
 				"sticky-split": {
 					"label": "Heading pinned beside cards",
 					"fullListingOnly": true
+				},
+				"ledger": {
+					"label": "Ledger, one to a row"
 				}
 			}
 		}

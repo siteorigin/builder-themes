@@ -14,6 +14,10 @@ const photo = (id: string, name: string, alt: string): PackMediaSource => ({ id,
 
 export const TENURE_MEDIA: PackMediaSource[] = [
   photo('private-office', 'Private office', 'A quiet townhouse office with a sash window, an oak desk with papers and a cup of tea, and two armchairs'),
+  photo('two-chairs', 'Two chairs', 'A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows'),
+  photo('inlet-house', 'House on the inlet', 'A low stone house with lamps lit in two rooms, above a still wooded inlet at dusk'),
+  photo('family-hallway', 'Family hallway', 'Coats, boots and a school bag in a green panelled hall, with a sunlit kitchen through the open door'),
+  photo('family-photographs', 'Family photographs', 'A mother and her grown-up daughter looking through a box of family photographs at an oak table'),
   photo('morning-street', 'Morning street', 'A tree-lined street of brick terraced houses in early morning autumn light'),
   photo('coastal-path', 'Coastal path', 'A wooden boardwalk winding through golden dune grasses towards the sea at dusk'),
   photo('kitchen-table', 'Kitchen table', 'Two people at a kitchen table reading through papers over cups of tea'),

@@ -256,18 +256,29 @@
 		font-weight: var(--so-text-h3-weight);
 		line-height: var(--so-text-h3-line-height);
 		letter-spacing: var(--so-text-h3-tracking);
-		/* A faint rule at rest, as the people's names have, so the title reads as the way in before any hover. */
-		text-decoration: underline;
+		text-decoration: none;
 		text-decoration-thickness: 1px;
-		text-decoration-color: color-mix(in srgb, currentColor 70%, transparent);
 		text-underline-offset: 0.18em;
+	}
+	/* The title closes on an arrow at rest, as a person's name and a service do, so it reads as the way in before any
+	   hover; joined to the last word, it never wraps alone. */
+	:where(.posts__body) :global(.posts__title::after) {
+		content: '\00a0\2192';
+		display: inline-block;
+		color: var(--posts-mark);
+		font-family: var(--so-font-body);
+		font-size: 0.8em;
+		text-decoration: none;
+	}
+	:where(.posts__body:dir(rtl)) :global(.posts__title::after) {
+		content: '\00a0\2190';
 	}
 	@media (prefers-reduced-motion: no-preference) {
 		:where(.posts__body) :global(.posts__title) {
 			transition: color 150ms cubic-bezier(0.2, 0, 0, 1);
 		}
 	}
-	:where(.posts__body) :global(.posts__title)::after {
+	:where(.posts__body) :global(.posts__title::before) {
 		content: '';
 		position: absolute;
 		inset: 0;
@@ -275,7 +286,7 @@
 	@media (hover: hover) {
 		:where(.posts__card:hover) :global(.posts__title) {
 			color: var(--posts-hover);
-			text-decoration-color: currentColor;
+			text-decoration-line: underline;
 		}
 	}
 	.posts__meta {

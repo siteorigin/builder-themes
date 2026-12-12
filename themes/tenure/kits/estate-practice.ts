@@ -33,7 +33,7 @@
 import type { SiteKit } from '@catalogue/content';
 import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion, PRIVACY_LINE } from './shared';
+import { personId, personLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion, PRIVACY_LINE } from './shared';
 import { table } from '../defaults';
 import { clientDocument, disclosures } from '../layouts/index';
 
@@ -65,6 +65,7 @@ const WORK: Record<string, [string, LinkValue]> = {
 function person(o: { name: string; slug: string; date: string; principal?: boolean; role: string; focus: string; motto: string; areas: string; email: string; photo: string; bio: string[] ; registered?: boolean }) {
   const first = o.name.split(' ')[0];
   return {
+    entryId: personId(o.slug),
     title: o.name,
     slug: o.slug,
     draft: false,
@@ -106,14 +107,18 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: wills, lasting powers of attorney, trusts and estate administration, at fixed fees agreed first.' }, (b) => {
         const hero = b.place('hero.split', {
           eyebrow: 'Wills, trusts and estates',
-          heading: 'Your wishes set down clearly, and help for your family when it matters',
-          lead: 'We help people plan ahead with wills, lasting powers of attorney and trusts, and we help families settle an estate after someone has died, one step at a time.',
-          image: sampleImage('garden-bench'),
+          heading: 'Your wishes, set down clearly',
+          lead: '',
+          image: sampleImage('family-photographs'),
+          routes: [
+            { label: 'I want to plan ahead', text: 'Wills, lasting powers of attorney and trusts', link: collectionLink('services') },
+            { label: 'Someone has died', text: 'What needs doing first, and what can wait', link: pageLink('after-a-death') }
+          ],
           primaryLabel: ACTION,
           primaryLink: pageLink('contact'),
-          secondaryLabel: 'Someone has died',
-          secondaryLink: pageLink('after-a-death')
-        });
+          secondaryLabel: '',
+          secondaryLink: null
+        }, { variant: { stance: 'statement', layout: 'plaque-end' } });
         const figures = b.place(
           'stats.row',
           {
@@ -132,19 +137,19 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
         const doors = b.place(
           'content.pages',
           {
-            eyebrow: 'Where to begin',
-            heading: 'What brings you here?',
+            eyebrow: 'Before we meet',
+            heading: 'Two things worth reading first',
             lead: '',
             items: [
-              { pageLink: collectionLink('services'), title: 'I want to plan ahead', description: 'Wills, lasting powers of attorney and trusts, written so the people you leave know what you wanted.', image: sampleImage('valley-oak'), group: '' },
-              { pageLink: pageLink('after-a-death'), title: 'Someone has died', description: 'What needs doing in the first days, what can wait, and how we can help the executors.', image: sampleImage('coastal-path'), group: '' }
+              { pageLink: pageLink('documents'), title: 'What to bring', description: 'The papers that help for a will, a power of attorney or an estate, and what to do if you cannot find them.', image: sampleImage('valley-oak'), group: '' },
+              { pageLink: pageLink('executors'), title: 'How much help an executor needs', description: 'Guidance by the hour, the grant alone, or the whole estate: what each covers and who it suits.', image: sampleImage('coastal-path'), group: '' }
             ]
           },
-          { variant: { layout: 'two-columns' } }
+          { variant: { layout: 'two-columns', tone: 'muted' } }
         );
         const services = connect(
           b,
-          b.place('features.grid', { eyebrow: 'What we do', heading: 'Four kinds of work, each at a fixed fee', lead: '', advisersLink: collectionLink('people') }),
+          b.place('features.grid', { eyebrow: 'What we do', heading: 'Four kinds of work, each at a fixed fee', lead: '' }),
           'items',
           'services',
           SERVICE_FIELDS,
@@ -165,7 +170,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
         }, muted);
         const people = connect(
           b,
-          b.place('team.grid', { eyebrow: 'The practice', heading: 'The people who will help you', lead: 'You will deal with one of us throughout, and meet the others if you need them.' }, muted),
+          b.place('team.grid', { eyebrow: 'The practice', heading: 'The people who will help you', lead: 'You will deal with one of us throughout, and meet the others if you need them.' }),
           'people',
           'people',
           PEOPLE_GRID_FIELDS
@@ -198,10 +203,10 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             secondaryLink: null,
             contacts: CONTACTS
           },
-          muted
+          { variant: { tone: 'inverse' } }
         );
-        // After the two doors, the people: who will help is the practice's next answer.
-        return [hero, figures, doors, people, services, will, fees, begin];
+        // Who will help is the first answer after the two routes in the hero; then what to read before a meeting.
+        return [hero, figures, people, doors, services, will, fees, begin];
       }),
 
       kitPage({ key: 'after-a-death', title: 'When someone has died', route: '/after-a-death/', description: 'What to do in the first days after a death, what can wait, and how {siteName} helps families settle an estate.' }, (b) => [
@@ -285,9 +290,9 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           lead: 'Each at a fixed fee, agreed in writing once we understand the estate.',
           advisedByLabel: 'Led by',
           items: [
-            { title: 'Guidance', description: 'You do the work; we meet when you need us and answer your questions as they come.', advisers: 'Hannah Lowe', advisersLink: collectionLink('people'), linkLabel: '', link: null },
-            { title: 'The grant only', description: 'We value the estate, prepare any tax account and apply for the grant. You do the rest.', advisers: 'Hannah Lowe', advisersLink: collectionLink('people'), linkLabel: '', link: null },
-            { title: 'Full administration', description: 'We do everything from the first letters to the final accounts, and keep you told at every stage.', advisers: 'Catherine Ashby and Hannah Lowe', advisersLink: collectionLink('people'), linkLabel: 'See the fees', link: pageLink('fees') }
+            { title: 'Guidance', description: 'You do the work; we meet when you need us and answer your questions as they come.', advisers: 'Hannah Lowe', advisersLink: personLink('hannah-lowe'), linkLabel: '', link: null },
+            { title: 'The grant only', description: 'We value the estate, prepare any tax account and apply for the grant. You do the rest.', advisers: 'Hannah Lowe', advisersLink: personLink('hannah-lowe'), linkLabel: '', link: null },
+            { title: 'Full administration', description: 'We do everything from the first letters to the final accounts, and keep you told at every stage.', advisers: 'Catherine Ashby and Hannah Lowe', linkLabel: 'See the fees', link: pageLink('fees') }
           ]
         }),
         b.place(
@@ -584,12 +589,13 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
         ],
         ctaLabel: ACTION,
         phone: PHONE,
-        email: EMAIL
+        email: EMAIL,
+        info: `${OFFICE}. Monday to Friday, 9am to 5pm`
       }),
     footer: (b) =>
       footer(b, {
         tagline: 'Wills, lasting powers of attorney, trusts and estate administration, at fixed fees.',
-        disclosure: '[Firm legal name] is [authorised and regulated] by [regulator]. The information on this site is general information, not legal advice. [Replace with the wording your regulator requires.]',
+        disclosure: `${EXAMPLE_NOTICE} The information on this site is general information, not legal advice.`,
         columns: [
           ['Planning ahead', [{ label: 'Services', link: collectionLink('services') }, { label: 'Documents to gather', link: pageLink('documents') }, { label: 'Fixed fees', link: pageLink('fees') }]],
           ['After a death', [{ label: 'When someone has died', link: pageLink('after-a-death') }, { label: 'Executor services', link: pageLink('executors') }, { label: 'People', link: collectionLink('people') }, { label: 'Contact', link: pageLink('contact') }]]

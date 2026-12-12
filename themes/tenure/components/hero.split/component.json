@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Plaque hero",
-	"description": "The opening plaque: a photograph of a place full-bleed, with a solid panel standing on it that carries the eyebrow, heading, supporting text and actions. Up to two more photographs can crossfade slowly behind it, with a pause button. On phones the photograph is a band above the panel; with none, the panel stands alone.",
+	"description": "The opening plaque: a photograph of a place with a solid panel standing on its foot that carries the eyebrow, heading, supporting text, an optional list of routes and the actions. The panel can stand at the start or the end, run the photograph's whole height as a column, or hold everything under a heading set across the page. Up to two more photographs can crossfade slowly behind it, with a pause button. With no photograph, the words stand alone on the panel's ground.",
 	"category": "hero",
 	"tags": [
 		"banner",
@@ -89,6 +89,35 @@
 			"multiline": true,
 			"group": "Text",
 			"sampleDefault": true
+		},
+		"routes": {
+			"type": "list",
+			"label": "Routes",
+			"itemLabel": "Route",
+			"description": "A short list of places to go, inside the panel: the situations a visitor recognises, or the two or three things they came to do. Leave empty for none.",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Label",
+					"default": "Plan ahead"
+				},
+				"text": {
+					"type": "string",
+					"label": "Detail",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [],
+			"max": 5,
+			"group": "Actions"
 		},
 		"primaryLabel": {
 			"type": "string",
@@ -401,6 +430,13 @@
 				"objectPosition",
 				"parallax"
 			]
+		},
+		"routes": {
+			"nodeId": "routes",
+			"label": "Routes",
+			"styleControls": [
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
@@ -413,10 +449,10 @@
 					"label": "Deep"
 				},
 				"muted": {
-					"label": "Sand"
+					"label": "Linen"
 				},
 				"default": {
-					"label": "Paper"
+					"label": "Ivory"
 				}
 			}
 		},
@@ -430,6 +466,22 @@
 				},
 				"plaque-end": {
 					"label": "Plaque at the end"
+				}
+			}
+		},
+		"stance": {
+			"label": "Stance",
+			"prop": "variant_stance",
+			"default": "standing",
+			"options": {
+				"standing": {
+					"label": "Standing on the photograph"
+				},
+				"column": {
+					"label": "Full-height column"
+				},
+				"statement": {
+					"label": "Heading above the photograph"
 				}
 			}
 		}

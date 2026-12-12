@@ -4,7 +4,7 @@
  * regulated fact starts as. Each kit gives its own firm's words.
  *
  * Every firm is fictional, every phone number and address is a reserved example, and every regulated fact (licence
- * wording, registration and reference numbers, the regulator's name) is a bracketed placeholder the owner replaces.
+ * wording, registration and reference numbers, the regulator's name) is left for the owner, in words that say so.
  */
 import type { KitCollection, PackNode } from '@catalogue/content';
 
@@ -14,11 +14,16 @@ import { collectionLink, pageLink } from '@catalogue/content-dsl';
 
 export const NO_LINK = { type: 'none', target: '' };
 
-/** The regulated facts every kit starts with, for the owner to replace. */
-export const REGULATORY = {
-  bar: '[Firm legal name] is authorised and regulated by [regulator]. Registration number [number].',
-  registration: 'Registered in [country], company number [number]. Registered office: [address].'
-};
+/**
+ * What every kit says where a regulated fact belongs: an example, named as one, that says what goes there. Never a
+ * made-up regulator, number or licence, and never a half-filled sentence that reads as a live firm's own.
+ */
+export const EXAMPLE_NOTICE = 'Example notice. Your firm’s legal name, its regulator and its registration number go here, in the wording the regulator asks for.';
+export const REGISTRATION = 'Example: where the company is registered, its number and its registered office.';
+
+/** A person's entry, by the slug of their profile, and a link to it: a name that is a link leads to that person. */
+export const personId = (slug: string) => `en_${slug.replace(/[^a-z0-9]/g, '')}`;
+export const personLink = (slug: string) => ({ type: 'entry', target: personId(slug) });
 
 /** Connects one of a placement's lists to a collection: the entries it finds, each read into the item's fields. */
 export function connect(b: ContentBuilder, id: string, prop: string, collectionId: string, fields: Record<string, string>, direction: 'asc' | 'desc' = 'desc'): string {
@@ -150,10 +155,10 @@ export const SERVICE_FIELDS = { title: 'title', description: 'excerpt', advisers
 type Link = { label: string; link: unknown; sub?: boolean };
 
 /**
- * The header: the regulatory bar, the wordmark, four or five links and one action. No kit sets the quiet client login:
+ * The header: the information row (the office and its hours), the practice's name, four or five links and one action. No kit sets the quiet client login:
  * a starter cannot know the portal's address, so the owner gives its words and address together in the header.
  */
-export function header(b: ContentBuilder, o: { links: Link[]; ctaLabel: string; ctaLink?: unknown; phone: string; email: string }) {
+export function header(b: ContentBuilder, o: { links: Link[]; ctaLabel: string; ctaLink?: unknown; phone: string; email: string; info: string; surface?: 'background' | 'inverse' }) {
   return [
     b.place('shell.header', {
       siteName: '{siteName}',
@@ -161,7 +166,8 @@ export function header(b: ContentBuilder, o: { links: Link[]; ctaLabel: string; 
       ctaLabel: o.ctaLabel,
       ctaLink: o.ctaLink ?? pageLink('contact'),
       ctaStyle: 'secondary',
-      regulatory: REGULATORY.bar,
+      regulatory: o.info,
+      surface: o.surface ?? 'background',
       phone: o.phone,
       email: o.email
     })
@@ -188,7 +194,7 @@ export function footer(
         { label: o.office, link: NO_LINK }
       ],
       copyright: '© {year} {siteName}.',
-      registration: REGULATORY.registration,
+      registration: REGISTRATION,
       legal: o.legal
     })
   ];

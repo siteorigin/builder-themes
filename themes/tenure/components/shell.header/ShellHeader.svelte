@@ -1,7 +1,7 @@
 <script>
 	/**
-	 * Tenure's header: a regulatory bar on the deep ground (the firm's legal and registration wording at the start, its
-	 * phone and email at the end), then an optional notice, then a quiet paper row: the wordmark in the serif leading
+	 * Tenure's header: an information row (where the firm is and when it opens, or the wording its regulator asks for, at
+	 * the start; its phone and email at the end), then an optional notice, then the main row: the practice's name large in the serif, leading
 	 * home, four or five links, an optional quiet client-login link and one outlined action. On phones the bar folds
 	 * into the menu, under its links, so the wording is never lost; the bar and the notice scroll away while the row
 	 * stays at the top.
@@ -43,7 +43,7 @@
 		noticeEndDate: _noticeEndDate = '',
 		surface = 'background',
 		sticky = true,
-		regulatory = '[Firm legal name] is authorised and regulated by [regulator]. Registration number [number].',
+		regulatory = '14 Kestrel Row, Ambridge. Monday to Friday, 9am to 5.30pm',
 		phone = '',
 		email = '',
 		callLabel = 'Call',
@@ -504,13 +504,13 @@
 		color: var(--hdr-ink);
 		border-block-end: 1px solid var(--so-color-border);
 	}
-	:where(.so-header--surface-surface) {
+	.so-header:where(.so-header--surface-surface) {
 		--hdr-ground: var(--so-color-surface);
 	}
-	:where(.so-header--surface-subtle) {
+	.so-header:where(.so-header--surface-subtle) {
 		--hdr-ground: var(--so-color-surface-alt);
 	}
-	:where(.so-header--surface-inverse) {
+	.so-header:where(.so-header--surface-inverse) {
 		--hdr-ground: var(--so-color-inverse);
 		--hdr-ink: var(--so-color-on-inverse);
 		--hdr-quiet: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
@@ -532,16 +532,12 @@
 		inset-block-start: 0;
 	}
 
-	/* The regulatory bar: the deep ground, small, one line, desktop only (phones carry it in the menu's fold). */
+	/* The information row: the header's own ground and a hairline, small, one line, desktop only (phones carry it in the
+	   menu's fold), so the plaque under it is the first deep thing on the page. */
 	.hdr__bar {
 		display: none;
-		/* What is drawn on the deep bar takes its text colour, as on any dark section: focus rings, and a secondary button's
-		   ink and edge. */
-		--so-surface-ink: var(--so-color-on-inverse);
-		--so-surface-ink-secondary: currentColor;
-		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
-		background-color: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+		color: var(--hdr-ink);
 		font-family: var(--so-font-body);
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
@@ -553,17 +549,16 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
-	/* A long regulatory line that wraps keeps air above and below it. */
+	/* A long line that wraps keeps air above and below it. */
 	.hdr__bar-inner {
-		padding-block: var(--so-space-2xs);
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
 		gap: var(--so-space-xl);
-		min-height: 2.75rem;
+		min-height: 2.5rem;
 	}
 	.hdr__regulatory {
-		color: var(--so-color-on-inverse);
+		color: var(--hdr-quiet);
 	}
 	.hdr__reach {
 		display: flex;
@@ -574,8 +569,8 @@
 	.hdr__reach-link {
 		display: inline-flex;
 		align-items: center;
-		min-height: 2.75rem;
-		color: var(--so-color-on-inverse);
+		min-height: 2.5rem;
+		color: inherit;
 		font-weight: var(--so-text-button-weight);
 	}
 	@media (hover: hover) {
@@ -630,7 +625,7 @@
 		display: flex;
 		align-items: center;
 		gap: var(--so-space-md);
-		min-height: 4.5rem;
+		min-height: 4.6875rem;
 		padding-block: var(--so-space-xs);
 	}
 	.so-header__brand {
@@ -646,11 +641,12 @@
 	/* A long firm name wraps to a balanced second line; it is the name that gives way, never the actions beside it. */
 	.so-header__name {
 		font-family: var(--so-font-display);
-		font-size: var(--so-text-h3-size);
+		font-size: calc(var(--so-text-h3-size) * 1.2);
 		font-weight: var(--so-text-h3-weight);
-		line-height: 1.1;
+		line-height: 1;
+		letter-spacing: var(--so-text-h3-tracking);
 		text-wrap: balance;
-			}
+	}
 	:where(.so-header__brand) :global(.so-header__logo) {
 		width: auto;
 		height: 2.25rem;

@@ -222,7 +222,7 @@
 	.stats__grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--so-space-xl) var(--so-space-lg);
+		gap: var(--so-space-xl) var(--so-space-md);
 		margin: 0;
 	}
 	.stats__figure {
@@ -243,7 +243,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: baseline;
-		column-gap: var(--so-space-xs);
+		column-gap: 0.4rem;
 		margin: 0 0 var(--so-space-xs);
 		color: var(--stats-figure);
 	}

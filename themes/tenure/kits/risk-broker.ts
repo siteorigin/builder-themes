@@ -31,7 +31,7 @@ import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { table } from '../defaults';
 import { clientDocument, disclosures } from '../layouts/index';
-import { connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion, PRIVACY_LINE } from './shared';
+import { personId, personLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion, PRIVACY_LINE } from './shared';
 
 const PHONE = '+44 20 7946 0587';
 const EMAIL = 'cover@fairwater.example';
@@ -61,6 +61,7 @@ const WORK: Record<string, [string, LinkValue]> = {
 function person(o: { name: string; slug: string; date: string; principal?: boolean; role: string; focus: string; motto: string; areas: string; email: string; photo: string; bio: string[] ; registered?: boolean }) {
   const first = o.name.split(' ')[0];
   return {
+    entryId: personId(o.slug),
     title: o.name,
     slug: o.slug,
     draft: false,
@@ -102,15 +103,19 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: protection for families and businesses, arranged and explained by a broker you can call.' }, (b) => {
         const hero = b.place('hero.split', {
           eyebrow: 'Independent insurance broker',
-          heading: 'Cover that fits the life you have now, and help when you need to use it',
-          lead: 'We look at the protection you already have, find what is missing, and arrange cover across the market. If you ever need to claim, the same broker helps you through it.',
-          image: sampleImage('family-porch'),
-          moreImages: [{ image: sampleImage('joinery-workshop') }],
+          heading: 'Cover for the life you have now',
+          lead: '',
+          routes: [
+            { label: 'Starting a family', text: '', link: collectionLink('cover') },
+            { label: 'Running a business', text: '', link: pageLink('business-protection') },
+            { label: 'Making a claim', text: '', link: pageLink('claims') }
+          ],
+          image: sampleImage('family-hallway'),
           primaryLabel: ACTION,
           primaryLink: pageLink('contact'),
-          secondaryLabel: 'When you claim',
-          secondaryLink: pageLink('claims')
-        });
+          secondaryLabel: '',
+          secondaryLink: null
+        }, { variant: { tone: 'default', layout: 'plaque-end' } });
         const figures = b.place(
           'stats.row',
           {
@@ -132,10 +137,10 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
           lead: 'Most people buy cover once and forget it. The right cover changes as life does.',
           advisedByLabel: 'Talk to',
           items: [
-            { title: 'Starting a family', description: 'If one income stopped, would the household manage? Life cover and income protection, sized to the years the children depend on you.', advisers: 'Joanna Wright', advisersLink: collectionLink('people'), linkLabel: '', link: null },
-            { title: 'Buying a home', description: 'Cover that would clear or keep paying the mortgage, written so the money goes where it is needed quickly.', advisers: 'Joanna Wright', advisersLink: collectionLink('people'), linkLabel: '', link: null },
-            { title: 'Running a business', description: 'What happens to the business if a key person or an owner dies or is seriously ill.', advisers: 'Luis Ortega', advisersLink: collectionLink('people'), linkLabel: 'Business protection', link: pageLink('business-protection') },
-            { title: 'Later life', description: 'Looking again at old policies: what is still needed, what can stop, and how cover fits your will.', advisers: 'Kwame Mensah', advisersLink: collectionLink('people'), linkLabel: '', link: null }
+            { title: 'Starting a family', description: 'If one income stopped, would the household manage? Life cover and income protection, sized to the years the children depend on you.', advisers: 'Joanna Wright', advisersLink: personLink('joanna-wright'), linkLabel: '', link: null },
+            { title: 'Buying a home', description: 'Cover that would clear or keep paying the mortgage, written so the money goes where it is needed quickly.', advisers: 'Joanna Wright', advisersLink: personLink('joanna-wright'), linkLabel: '', link: null },
+            { title: 'Running a business', description: 'What happens to the business if a key person or an owner dies or is seriously ill.', advisers: 'Luis Ortega', advisersLink: personLink('luis-ortega'), linkLabel: 'Business protection', link: pageLink('business-protection') },
+            { title: 'Later life', description: 'Looking again at old policies: what is still needed, what can stop, and how cover fits your will.', advisers: 'Kwame Mensah', advisersLink: personLink('kwame-mensah'), linkLabel: '', link: null }
           ]
         });
         // A claim ends: the last stage is the review of the cover afterwards, not a return to the first.
@@ -159,7 +164,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
         );
         const cover = connect(
           b,
-          b.place('features.grid', { eyebrow: 'Cover we arrange', heading: 'The kinds of cover, explained one at a time', lead: '', advisersLink: collectionLink('people') }, { variant: { layout: 'default' } }),
+          b.place('features.grid', { eyebrow: 'Cover we arrange', heading: 'The kinds of cover, explained one at a time', lead: '' }, { variant: { layout: 'default' } }),
           'items',
           'cover',
           SERVICE_FIELDS,
@@ -201,7 +206,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
             secondaryLink: null,
             contacts: CONTACTS
           },
-          muted
+          { variant: { tone: 'inverse' } }
         );
         // The brokers named in the life stages come next, so the visitor meets them before the detail.
         return [hero, figures, stages, people, cover, claims, broker, begin];
@@ -517,12 +522,14 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
         ],
         ctaLabel: ACTION,
         phone: PHONE,
-        email: EMAIL
+        email: EMAIL,
+        info: `${OFFICE}. Monday to Friday, 9am to 5.30pm`,
+        surface: 'inverse'
       }),
     footer: (b) =>
       footer(b, {
         tagline: 'An independent insurance broker for families and owner-managed businesses.',
-        disclosure: '[Firm legal name] is authorised and regulated by [regulator] as an insurance broker. The information on this site is general information, not personal advice. [Replace with the wording your regulator requires.]',
+        disclosure: `${EXAMPLE_NOTICE} The information on this site is general information, not personal advice.`,
         columns: [
           ['Cover', [{ label: 'Kinds of cover', link: collectionLink('cover') }, { label: 'Business protection', link: pageLink('business-protection') }, { label: 'When you claim', link: pageLink('claims') }]],
           ['The firm', [{ label: 'Broker or insurer?', link: pageLink('broker-or-insurer') }, { label: 'People', link: collectionLink('people') }, { label: 'Contact', link: pageLink('contact') }]]

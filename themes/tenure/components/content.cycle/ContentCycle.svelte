@@ -2,10 +2,9 @@
 	/**
 	 * The cycle: stages that come round again, such as plan, put in place and review. It is the steps' ledger (an ink
 	 * rule over each stage, a serif numeral, the title, when it happens, a sentence) with one more line at its foot that
-	 * says the sequence returns: a flat arrow pointing back to the start and the words "Then we begin again…", in the
-	 * serif, on the ledger's own start edge. The return is said in words and drawn with one hairline, never a loop or a
-	 * box. On wide screens the stages stand side by side (three across for six); on phones and tablets they are ruled
-	 * rows, and the arrow stands in the numeral column pointing up the page. It is an ordered list either way, so it
+	 * says the sequence returns: the words "Then we begin again…", in the
+	 * reading text under a hairline. The return is said in words, never drawn as a loop or a box. On wide screens the stages stand side by side (three across for six); on phones and tablets they are ruled
+	 * rows. It is an ordered list either way, so it
 	 * reads in order without the drawing. A sequence that ends is `content.steps`; leave the return words empty and this
 	 * is the same ledger.
 	 */
@@ -78,7 +77,6 @@
 				</ol>
 				{#if has(returnLabel)}
 					<p class={['cycle__return', so_o?.returnLabel]}>
-						<svg class="cycle__arrow" viewBox="0 0 24 16" width="24" height="16" aria-hidden="true"><path d="M22 8H2m5-5L2 8l5 5" /></svg>
 						<span data-so-text={so_text?.('returnLabel')} class="cycle__return-words">{returnLabel}</span>
 					</p>
 				{/if}
@@ -125,7 +123,7 @@
 	}
 
 	.cycle__intro {
-		max-width: var(--so-container-reading);
+		max-width: 48rem;
 		margin-block-end: var(--so-space-xl);
 	}
 	.cycle__eyebrow {
@@ -206,32 +204,12 @@
 		color: inherit;
 	}
 
-	/* The return: the arrow stands in the numeral column, pointing up the page, and the words run on from the stages. */
+	/* The return: a plain sentence that closes the ledger, in the reading text so it is never taken for a link. */
 	.cycle__return {
-		display: grid;
-		grid-template-columns: var(--cycle-marker) minmax(0, 1fr);
-		align-items: center;
-		gap: var(--so-space-md);
-		padding-block: var(--so-space-lg);
-		color: var(--cycle-mark);
-		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
-		font-weight: var(--so-text-h3-weight);
-		font-style: normal;
-		line-height: var(--so-text-h3-line-height);
-	}
-	.cycle__arrow {
-		flex: none;
-		width: 1.5rem;
-		fill: none;
-		stroke: currentColor;
-		stroke-width: 1.25;
-		stroke-linecap: round;
-		stroke-linejoin: round;
-		transform: rotate(90deg);
-	}
-	.cycle__arrow:where(:dir(rtl)) {
-		transform: rotate(-90deg) scaleX(-1);
+		padding-block: var(--so-space-md);
+		color: var(--cycle-quiet);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
 	}
 	/* A button straight after the return stands close under it. */
 	:where(.cycle__loop:has(+ .cycle__actions)) .cycle__return {
@@ -274,25 +252,11 @@
 			border-block-start: 1px solid currentColor;
 			border-block-end: 0;
 		}
-		/* The return sits under the columns, on the start edge: the arrow points back along the page and a hairline runs on
-		   from the words to the end edge, so it reads as the way from the last stage round to the first. */
+		/* The return sits under the columns, under a hairline the width of the ledger. */
 		.cycle__return {
-			display: flex;
-			align-items: center;
-			gap: var(--so-space-sm);
 			margin-block-start: var(--so-space-xl);
-			padding-block: 0;
-		}
-		.cycle__return::after {
-			content: '';
-			flex: 1 1 2rem;
+			padding-block: var(--so-space-md) 0;
 			border-block-start: 1px solid var(--cycle-rule);
-		}
-		.cycle__arrow {
-			transform: none;
-		}
-		.cycle__arrow:where(:dir(rtl)) {
-			transform: scaleX(-1);
 		}
 	}
 
@@ -346,6 +310,23 @@
 		}
 		.cycle__text:where(.cycle__stages:not(.cycle__stages--timed) .cycle__text) {
 			grid-row: 3;
+		}
+	}
+
+	/* Wide screens: the heading leads from the start edge and the paragraph answers it from the end, level with its first line. */
+	@media (min-width: 1024px) {
+		.cycle__intro:where(:has(.cycle__heading):has(.cycle__lead)) {
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			column-gap: var(--so-grid-gutter);
+			align-items: start;
+			max-width: none;
+		}
+		.cycle__eyebrow:where(.cycle__intro:has(.cycle__heading):has(.cycle__lead) .cycle__eyebrow) {
+			grid-column: 1 / -1;
+		}
+		.cycle__lead:where(.cycle__intro:has(.cycle__heading) .cycle__lead) {
+			margin-block-start: 0.5em;
 		}
 	}
 </style>

@@ -32,7 +32,8 @@ import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { investmentTable, table } from '../defaults';
 import { clientDocument, disclosures } from '../layouts/index';
-import {
+import { personId,
+  EXAMPLE_NOTICE,
   connect,
   contactItems,
   footer,
@@ -70,6 +71,7 @@ const WORK: Record<string, [string, LinkValue]> = {
 function person(o: { name: string; slug: string; date: string; role: string; focus: string; motto: string; areas: string; email: string; photo: string; bio: string[]; principal?: boolean ; registered?: boolean }) {
   const first = o.name.split(' ')[0];
   return {
+    entryId: personId(o.slug),
     title: o.name,
     slug: o.slug,
     draft: false,
@@ -103,8 +105,9 @@ export const PLANNER_KIT: SiteKit = siteKit(
     id: 'planner',
     name: 'Financial planner',
     description:
-      'An independent financial planner or financial adviser firm for families, retirement and business owners. Leads with a photo hero, figures that link to the process and fees, the planners by name, services with who advises on each, and the yearly review; then how we work, investment portfolios with a risk notice, a fee schedule with a worked bill, an adviser directory with profiles, an insights blog, disclosures and an enquiry form.',
+      'An independent financial planner or financial adviser firm for families, retirement and business owners. Leads with a photo hero, figures that link to the process and fees, the planners by name, services with who advises on each, and what happens in the first meeting; then how we work, investment portfolios with a risk notice, a fee schedule with a worked bill, an adviser directory with profiles, an insights blog, disclosures and an enquiry form.',
     siteTypes: ['business'],
+    variation: 'claret',
     tags: ['financial planner', 'financial adviser', 'financial advisor', 'retirement planning', 'pensions', 'investments', 'independent advice', 'fee schedule', 'adviser profiles', 'blog'],
     siteDescription: '{siteName} is an independent financial planning firm for families, people approaching retirement and business owners.',
     pages: [
@@ -112,9 +115,8 @@ export const PLANNER_KIT: SiteKit = siteKit(
         const hero = b.place('hero.split', {
           eyebrow: 'Independent financial planning',
           heading: 'Advice for the decades ahead, from people you will know by name',
-          lead: 'We help families and business owners plan for retirement, protect what they have built and pass it on, with a planner who stays with them from the first conversation onwards.',
-          image: sampleImage('private-office'),
-          moreImages: [{ image: sampleImage('morning-street') }, { image: sampleImage('valley-oak') }],
+          lead: 'We help families and business owners plan for retirement, protect what they own and pass it on.',
+          image: sampleImage('two-chairs'),
           primaryLabel: 'Arrange a first conversation',
           primaryLink: pageLink('contact'),
           secondaryLabel: 'How we work',
@@ -146,12 +148,12 @@ export const PLANNER_KIT: SiteKit = siteKit(
               'You will always know how we are paid, in writing, before we begin.'
             ],
             points: [{ text: 'A written plan, with the reasoning for every recommendation' }, { text: 'Fees agreed in advance, never taken from a product' }, { text: 'The same planner at every review' }],
-            image: sampleImage('kitchen-table'),
+            image: sampleImage('morning-street'),
             actionLabel: '',
             linkLabel: 'Read about our fees',
             link: pageLink('fees')
           },
-          { variant: { layout: 'media-end' } }
+          { variant: { layout: 'plaque-end' } }
         );
         // The people come straight after the figures: who the visitor would sit with is the first answer.
         const people = connect(
@@ -163,13 +165,27 @@ export const PLANNER_KIT: SiteKit = siteKit(
         );
         const services = connect(
           b,
-          b.place('features.grid', { eyebrow: 'How we help', heading: 'Three things we do, and do thoroughly', lead: '', advisersLink: collectionLink('people') }, { variant: { tone: 'muted', layout: 'default' } }),
+          b.place('features.grid', { eyebrow: 'How we help', heading: 'Three things we do, and do thoroughly', lead: 'Most people come to us with one question and find the others follow. You will meet the planner named beside each.' }, { variant: { tone: 'muted', layout: 'ledger' } }),
           'items',
           'services',
           SERVICE_FIELDS,
           'asc'
         );
-        const cycle = b.place('content.cycle', { lead: 'The first conversation carries no charge, and nothing is done until you say so. Once the plan is in place we come back to it every year, so it keeps fitting the life it is for.', actionLabel: 'How we work, from the first meeting', actionLink: pageLink('approach') }, muted);
+        // The second deep moment of the page: what the first meeting is, as particulars, with the one action beside them.
+        const firstHour = b.place('cta.banner', {
+          eyebrow: 'The first conversation',
+          heading: 'What happens in the first hour',
+          lead: 'We ask what matters to you, explain how we work and how we are paid, and say plainly whether we can help. Nothing is decided in it.',
+          primaryLabel: 'Arrange a first conversation',
+          primaryLink: pageLink('contact'),
+          secondaryLabel: 'How we work',
+          secondaryLink: pageLink('approach'),
+          contacts: [
+            { label: 'Your time', value: 'One hour', link: NO_LINK },
+            { label: 'Where we meet', value: 'At our office, or by video', link: NO_LINK },
+            { label: 'What it costs', value: 'No charge', link: NO_LINK }
+          ]
+        }, { name: 'The first conversation', variant: { tone: 'default' } });
         const insights = b.place(
           'blog.posts',
           { eyebrow: 'Insights', heading: 'Plain answers to the questions people ask first', lead: '', collection: '@collection:insights', count: 3, showExcerpt: true, showReadMore: false },
@@ -180,15 +196,15 @@ export const PLANNER_KIT: SiteKit = siteKit(
           {
             eyebrow: 'Start with a conversation',
             heading: 'Tell us what is on your mind',
-            lead: 'The first meeting is about you, not about products. It carries no charge and no obligation, and we will say plainly whether we can help.',
-            primaryLabel: 'Arrange a first conversation',
+            lead: 'Call, write or use the form. One of our planners will reply.',
+            primaryLabel: 'Send us a message',
             primaryLink: pageLink('contact'),
-            secondaryLabel: `Call ${PHONE}`,
-            secondaryLink: { type: 'tel', target: PHONE.replace(/[^\d+]/g, '') }
+            secondaryLabel: '',
+            secondaryLink: null
           },
-          muted
+          { variant: { tone: 'inverse' } }
         );
-        return [hero, figures, people, services, independent, cycle, insights, begin];
+        return [hero, figures, people, services, independent, firstHour, insights, begin];
       }),
 
       kitPage({ key: 'approach', title: 'How we work', route: '/approach/', description: 'How {siteName} works: a first conversation with no charge, a written plan at the second meeting, and a review at least once a year.' }, (b) => [
@@ -515,12 +531,13 @@ export const PLANNER_KIT: SiteKit = siteKit(
         ],
         ctaLabel: 'Arrange a conversation',
         phone: PHONE,
-        email: EMAIL
+        email: EMAIL,
+        info: `${OFFICE}. Monday to Friday, 9am to 5.30pm`
       }),
     footer: (b) =>
       footer(b, {
         tagline: 'Independent financial planning for families, people approaching retirement and business owners.',
-        disclosure: '[Firm legal name] is authorised and regulated by [regulator]. The value of investments can fall as well as rise, and you may get back less than you invest. The information on this site is general information, not personal advice. [Replace with the wording your regulator requires.]',
+        disclosure: `${EXAMPLE_NOTICE} The value of investments can fall as well as rise, and you may get back less than you invest. The information on this site is general information, not personal advice.`,
         columns: [
           ['The firm', [{ label: 'How we work', link: pageLink('approach') }, { label: 'People', link: collectionLink('people') }, { label: 'Fees', link: pageLink('fees') }, { label: 'Contact', link: pageLink('contact') }]],
           ['Advice', [{ label: 'Services', link: collectionLink('services') }, { label: 'Investment management', link: pageLink('investments') }, { label: 'Insights', link: collectionLink('insights') }]]
