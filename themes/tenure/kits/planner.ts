@@ -380,28 +380,34 @@ export const PLANNER_KIT: SiteKit = siteKit(
       }),
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Arrange a first conversation with {siteName}.' }, (b) => {
+        // The first conversation starts with the visitor's own question, so the form does too.
         return [
           b.place('contact.form', {
-            eyebrow: 'Contact',
+            eyebrow: '',
             heading: 'Arrange a first conversation',
             headingLevel: 'h1',
-            contacts: contactItems({ phone: PHONE, email: EMAIL, office: OFFICE, hours: 'Monday to Friday, 9am to 5.30pm' }).map(({ icon: _icon, ...item }) => item),
-            image: sampleImage('two-chairs'),
-            lead: 'An hour, with no charge. A sentence or two is plenty, and we reply within one working day.',
+            contacts: contactItems({ phone: PHONE, email: EMAIL }).map(({ icon: _icon, ...item }) => item),
+            lead: 'An hour with a planner, at our office or by video, with no charge.',
             endpoint: '',
             accessKey: '',
             fields: [
-              adviserQuestion(['Eleanor Harrow', 'Samuel Lane', 'Mira Desai', 'Owen Price', 'Grace Adeyemi', 'Tomasz Nowak']),
+              { label: 'What would you like to start with?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Please leave out account numbers and other confidential details. Sending this does not make you a client, and we cannot advise you until we have agreed terms.' },
               { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
               { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
               { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '' },
-              { label: 'What would you like to talk about?', name: 'topic', type: 'select', required: false, placeholder: '', options: ['Retirement', 'Investments', 'Family and protection', 'My business', 'Something else'] },
-              { label: 'Anything else we should know?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Please leave out account numbers and other confidential details. Sending this does not make you a client, and we cannot advise you until we have agreed terms.' }
+              adviserQuestion(['Eleanor Harrow', 'Samuel Lane', 'Mira Desai', 'Owen Price', 'Grace Adeyemi', 'Tomasz Nowak'])
             ],
             submitLabel: 'Send',
             nextSteps: 'A planner replies within one working day to arrange a first conversation, at our office or by video.',
             privacyNotice: PRIVACY_LINE
-          }, { variant: { tone: 'muted', layout: 'plaque' }, anchor: 'enquiry', name: 'Enquiry form' })
+          }, { variant: { tone: 'inverse', layout: 'question' }, anchor: 'enquiry', name: 'Enquiry form' }),
+          b.place('layout.section', {}, { name: 'The office', slots: { content: [
+            b.el('office', 'div', { name: 'The office', styles: { layout: 'stack', gap: tok('space.md') } }, [
+              b.image('office-picture', sampleImage('two-chairs'), { name: 'The two chairs', styles: { base: { width: 'fill', aspectRatio: '5/2', objectFit: 'cover', objectPosition: '50% 62%' }, phone: { aspectRatio: '4/3' } } }),
+              b.text('office-title', 'h2', '14 Kestrel Row, Ambridge', { styles: { textStyle: tok('text.h1') } }),
+              b.text('office-hours', 'p', 'Monday to Friday, 9am to 5.30pm. One of these chairs is yours.', { styles: { textStyle: tok('text.lead') } })
+            ])
+          ] } })
         ];
       })
     ],

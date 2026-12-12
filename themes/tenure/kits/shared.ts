@@ -82,12 +82,12 @@ export const PRIVACY_LINE = [
 ];
 
 /** Contact details as contact.details reads them. */
-export function contactItems(o: { email: string; phone: string; office: string; hours: string }) {
+export function contactItems(o: { email: string; phone: string; office?: string; hours?: string }) {
   return [
     { icon: 'phone', label: 'Phone', value: o.phone, link: { type: 'tel', target: o.phone.replace(/[^\d+]/g, '') } },
     { icon: 'mail', label: 'Email', value: o.email, link: { type: 'email', target: o.email } },
-    { icon: 'map-pin', label: 'Office', value: o.office, link: NO_LINK },
-    { icon: 'clock', label: 'Hours', value: o.hours, link: NO_LINK }
+    ...(o.office ? [{ icon: 'map-pin', label: 'Office', value: o.office, link: NO_LINK }] : []),
+    ...(o.hours ? [{ icon: 'clock', label: 'Hours', value: o.hours, link: NO_LINK }] : [])
   ];
 }
 
@@ -145,7 +145,13 @@ export function servicesSettings(description: string): CollectionSettings {
       inviteLabel: { type: 'string', label: 'Invitation button', description: 'Words that name the person, such as Write to Samuel.' },
       inviteLink: { type: 'link', label: 'Invitation link', default: NO_LINK, description: 'That person’s own email address, or their booking page.' },
       invitationText: { type: 'string', label: 'Invitation text', description: 'A sentence about that person and this work.' },
-      facts: { ...LIST, label: 'At a glance', itemLabel: 'Fact' }
+      facts: { ...LIST, label: 'At a glance', itemLabel: 'Fact' },
+      holdings: {
+        type: 'list', label: 'What it looks after', itemLabel: 'Thing', titleField: 'text',
+        description: 'Everything a client has to keep track of, each in a few words, with the ones this service looks after marked bright. The page opens on them in the layout on a light sheet.',
+        fields: { text: { type: 'string', label: 'Words', required: true }, bright: { type: 'boolean', label: 'Bright' } }
+      },
+      question: { type: 'string', label: 'The question it answers', description: 'What the service settles, as a person would ask it, such as Who gets what? The statement layout sets it across the page.' }
     },
     cardFields: ['suitedTo']
   };

@@ -213,6 +213,51 @@ export const TENURE_PEOPLE_PRACTICE = peopleDirectory(
   ['Whoever you call will find the right person', 'Tell us whether you are planning ahead or settling an estate, and we will book you in with one of the three.', 'estate']
 );
 
+type Closing = { others?: Record<string, string>; ask?: Ask; letter?: boolean };
+
+/** The close of a service's page: the person who does this work, and an invitation in their name. */
+const invitation = (b: ContentBuilder, o: Closing) =>
+  put(
+    b,
+    'cta.banner',
+    { eyebrow: 'Who you would speak to', heading: { $entry: 'field.invitation' }, lead: { $entry: 'field.invitationText' }, portrait: { $entry: 'field.adviserPortrait' }, primaryLabel: { $entry: 'field.inviteLabel' }, primaryLink: { $entry: 'field.inviteLink' }, secondaryLabel: ASKS[o.ask ?? 'planner'].action, secondaryLink: { ...pageLink('contact'), anchor: 'enquiry' }, contacts: o.letter ? askFacts(o.ask ?? 'planner') : [] },
+    // After services on the same linen, the panel keeps one section's air above it rather than two.
+    { variant: o.letter ? LETTER : { tone: 'inverse' }, name: 'Next step', ...(o.others?.tone === 'muted' && !o.letter ? { overrides: { root: { base: { paddingBlockStart: '0px' } } } } : {}) }
+  );
+
+/** A service opens on the question it answers, across the page, under its own name: the words a person would use first. */
+const questionOpening = (b: ContentBuilder) => [
+  put(b, 'intro.page', { eyebrow: '', heading: { $entry: 'title' }, lead: '', showBreadcrumbs: true }, { variant: { tone: 'muted' }, name: 'Title', overrides: { root: { base: { paddingBlockEnd: '0px' } }, heading: { base: { textStyle: tok('text.h2') } } } }),
+  b.place('layout.section', {}, { name: 'The question', variant: { tone: 'muted', spacing: 'none' }, slots: { content: [
+    b.el('asked', 'div', { name: 'The question', styles: { base: { layout: 'stack', gap: tok('space.md'), paddingBlockStart: tok('space.sm'), paddingBlockEnd: tok('space.2xl') } } }, [
+      b.text('question', 'p', { $entry: 'field.question' }, { name: 'The question', when: { $entry: 'field.question' }, styles: {
+        base: { textStyle: tok('text.display'), color: tok('color.brand'), customCss: 'font-size: calc(var(--so-text-display-size) * 1.9); line-height: 1.04; text-wrap: balance; padding-block-end: 0.12em' },
+        phone: { customCss: 'font-size: calc(var(--so-text-display-size) * 1.45); line-height: 1.02; text-wrap: balance' }
+      } }),
+      b.text('answer', 'p', { $entry: 'excerpt' }, { name: 'In a sentence', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), maxWidth: '34em' } })
+    ])
+  ] } })
+];
+
+/** The questions the other services answer, each beside the service that settles it. */
+const otherQuestions = (b: ContentBuilder) => {
+  const row = b.el('other', 'li', { name: 'Service', styles: {
+    base: { layout: 'grid', columns: 2, paddingBlock: tok('space.md'), borderBlockStart: tok('border.default'), customCss: 'column-gap: var(--so-grid-gutter); align-items: baseline; grid-template-columns: 2fr 1fr' },
+    phone: { layout: 'stack', gap: tok('space.2xs') }
+  } }, [
+    b.text('other-question', 'p', { $item: 'field.question' }, { name: 'Question', when: { $item: 'field.question' }, styles: { textStyle: tok('text.h1') } }),
+    linkedText(b, 'other-name', 'h3', { $item: 'title' }, { $item: 'entryLink' }, { name: 'Service', styles: { textStyle: tok('text.h3'), color: tok('color.brand'), customCss: 'min-height: 44px; display: flex; align-items: center' } })
+  ]);
+  const loop = b.repeat('others', 'items', [row], { name: 'Other services' });
+  Object.assign(b.nodes[loop], { list: { $query: { collectionId: '$current', sort: [{ field: 'publishedAt', direction: 'asc' }], excludeCurrent: true } } });
+  return b.place('layout.section', {}, { name: 'Other questions', variant: { spacing: 'compact' }, slots: { content: [
+    b.el('other-services', 'div', { name: 'Other questions', styles: { layout: 'stack', gap: tok('space.lg') } }, [
+      b.text('others-title', 'h2', 'You may also be asking', { styles: { textStyle: tok('text.h3') } }),
+      b.el('others-list', 'ul', { name: 'Services', styles: { layout: 'stack', gap: '0px', customCss: 'list-style-type: none; padding: 0; margin: 0' } }, [loop])
+    ])
+  ] } });
+};
+
 /**
  * One service's page, in the arrangement a practice opens its other pages in: how it opens (in type, or led by the
  * service's own picture), the ground its description is read on, which side the facts stand, and how the other
@@ -220,7 +265,7 @@ export const TENURE_PEOPLE_PRACTICE = peopleDirectory(
  */
 const serviceEntry = (
   about: { id: string; name: string; description: string },
-  o: { opening?: Record<string, string>; picture?: boolean; ground?: Record<string, string>; others?: Record<string, string>; factsFirst?: boolean; facts?: Record<string, string>; ask?: Ask; letter?: boolean } = {}
+  o: { opening?: Record<string, string>; picture?: boolean; ground?: Record<string, string>; others?: Record<string, string>; factsFirst?: boolean; facts?: Record<string, string>; ask?: Ask; letter?: boolean; holdings?: boolean; question?: boolean } = {}
 ) => collectionLayout(
   { ...about, tags: ['service', 'advice', 'detail'], target: 'entry', kind: 'structured' },
   (b) => {
@@ -246,9 +291,17 @@ const serviceEntry = (
         ])
       ]
     );
-    const side = b.el('side', 'div', { name: 'Adviser and facts', styles: { base: { layout: 'stack', gap: tok('space.xl') } } }, [advisedBy, facts]);
+    // Where the opening leaves it out: who the service suits, over the facts.
+    const suits = o.holdings || o.question ? b.text('suited-to', 'p', { $entry: 'field.suitedTo' }, { name: 'Who it suits', when: { $entry: 'field.suitedTo' }, styles: { textStyle: tok('text.lead') } }) : '';
+    const side = b.el('side', 'div', { name: 'Adviser and facts', styles: { base: { layout: 'stack', gap: tok('space.xl') } } }, [advisedBy, ...(o.holdings || o.question ? [suits] : []), facts]);
+    if (o.question) return [...questionOpening(b), b.place('layout.split', {}, { slots: { primary: [body], secondary: [side] }, name: 'Description and facts' }), otherQuestions(b), invitation(b, o)];
     return [
-      put(b, 'intro.page', { eyebrow: { $entry: 'field.suitedTo' }, heading: { $entry: 'title' }, lead: { $entry: 'excerpt' }, showBreadcrumbs: true, ...(o.picture ? { image: { $entry: 'featuredImage' } } : {}) }, { variant: o.opening ?? {}, name: 'Title' }),
+      o.holdings ? put(
+        b,
+        'hero.holdings',
+        { showBreadcrumbs: true, eyebrow: '', items: { $entry: 'field.holdings', fields: { text: 'text', bright: 'bright' } }, heading: { $entry: 'title' }, lead: { $entry: 'excerpt' }, primaryLabel: '', secondaryLabel: '' },
+        { variant: { layout: 'page' }, name: 'What it looks after' }
+      ) : put(b, 'intro.page', { eyebrow: { $entry: 'field.suitedTo' }, heading: { $entry: 'title' }, lead: { $entry: 'excerpt' }, showBreadcrumbs: true, ...(o.picture ? { image: { $entry: 'featuredImage' } } : {}) }, { variant: o.opening ?? {}, name: 'Title' }),
       // After an opening on the same paper, a phone keeps the opening's own air above the adviser rather than two sections'.
       b.place('layout.split', {}, { variant: o.ground ?? {}, slots: o.factsFirst ? { primary: [side], secondary: [body] } : { primary: [body], secondary: [side] }, name: 'Description and facts', ...(o.opening?.layout === 'split' ? { overrides: { root: { phone: { paddingBlockStart: '0px' } } } } : {}) }),
       // On paper, so the conversation that closes the page stands alone on linen before the footer.
@@ -260,33 +313,26 @@ const serviceEntry = (
         { listSources: fromCollection('items', SERVICE_LIST_FIELDS, { excludeCurrent: true, direction: 'asc' }) }
       ),
       // The page ends with the person who does this work, and an invitation in their name.
-      put(
-        b,
-        'cta.banner',
-        { eyebrow: 'Who you would speak to', heading: { $entry: 'field.invitation' }, lead: { $entry: 'field.invitationText' }, portrait: { $entry: 'field.adviserPortrait' }, primaryLabel: { $entry: 'field.inviteLabel' }, primaryLink: { $entry: 'field.inviteLink' }, secondaryLabel: ASKS[o.ask ?? 'planner'].action, secondaryLink: { ...pageLink('contact'), anchor: 'enquiry' }, contacts: o.letter ? askFacts(o.ask ?? 'planner') : [] },
-        // After services on the same linen, the panel keeps one section's air above it rather than two.
-        { variant: o.letter ? LETTER : { tone: 'inverse' }, name: 'Next step', ...(o.others?.tone === 'muted' && !o.letter ? { overrides: { root: { base: { paddingBlockStart: '0px' } } } } : {}) }
-      )
+      invitation(b, o)
     ];
   }
 );
-
 export const TENURE_SERVICE_ENTRY = serviceEntry({ id: 'tenure-service-entry', name: 'Service', description: 'One service: what it is and who it suits, the full description beside a ledger of facts and who advises on it, the other services, and a way to begin.' });
 export const TENURE_SERVICE_PHOTO = serviceEntry(
   { id: 'tenure-service-photo', name: 'Service, on its photograph', description: 'One service opening on the deep plaque, standing on the service’s own picture; then its description beside the facts, and the other services with a portrait of who advises on each.' },
   { picture: true, opening: { tone: 'inverse', layout: 'photo' }, others: { tone: 'muted', layout: 'ledger' } }
 );
 export const TENURE_SERVICE_SHEET = serviceEntry(
-  { id: 'tenure-service-sheet', name: 'Service, on a light sheet', description: 'One service: a large title on the page’s ground, then its description and facts on the light sheet, the other services two across, and a letter from the person who does this work. For a site in a dark style.' },
-  { opening: { layout: 'statement' }, ground: { tone: 'sheet' }, others: { layout: 'two-columns' }, ask: 'office', letter: true }
+  { id: 'tenure-service-sheet', name: 'Service, on a light sheet', description: 'One service: everything a client has to keep track of, with what this service looks after in the bright tone, over its title; then its description and facts on the light sheet, the other services two across, and a letter from the person who does this work. For a site in a dark style.' },
+  { opening: { layout: 'statement' }, ground: { tone: 'sheet' }, others: { layout: 'two-columns' }, ask: 'office', letter: true, holdings: true }
 );
 export const TENURE_SERVICE_SPLIT = serviceEntry(
   { id: 'tenure-service-split', name: 'Service, beside its photograph', description: 'One service opening beside its own picture; the facts first, then the description, then the other services.' },
   { picture: true, opening: { layout: 'split' }, facts: { tone: 'muted' }, others: { tone: 'muted' }, factsFirst: true, ask: 'broker' }
 );
 export const TENURE_SERVICE_STATEMENT = serviceEntry(
-  { id: 'tenure-service-statement', name: 'Service, as a statement', description: 'One service opening as a large statement on tinted paper; its description beside the facts; then the other services with a portrait of who advises on each.' },
-  { opening: { tone: 'muted', layout: 'statement' }, others: { layout: 'ledger' }, ask: 'estate' }
+  { id: 'tenure-service-statement', name: 'Service, as a statement', description: 'One service opening on the question it answers, across the page on tinted paper; its description beside the facts; then the questions the other services answer, and the person who does this work.' },
+  { opening: { tone: 'muted', layout: 'statement' }, question: true, ask: 'estate' }
 );
 
 export const TENURE_SERVICE_INDEX = collectionLayout(

@@ -594,6 +594,12 @@
 				},
 				"wide": {
 					"label": "Form across the page"
+				},
+				"question": {
+					"label": "First question across the page"
+				},
+				"letter": {
+					"label": "A letter to fill in"
 				}
 			}
 		}

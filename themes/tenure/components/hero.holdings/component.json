@@ -32,6 +32,12 @@
 					"type": "string",
 					"label": "Words",
 					"default": "The company."
+				},
+				"bright": {
+					"type": "boolean",
+					"label": "Bright",
+					"default": false,
+					"description": "Set in the bright tone, as a thing this page is about. The others step back."
 				}
 			},
 			"default": [
@@ -146,6 +152,12 @@
 				"target": ""
 			},
 			"group": "Actions"
+		},
+		"showBreadcrumbs": {
+			"type": "boolean",
+			"label": "Show breadcrumb",
+			"default": false,
+			"description": "Links back up to Home above the words, from the pages this one sits under. Nothing shows on Home."
 		}
 	},
 	"copyFields": [
@@ -398,6 +410,19 @@
 				},
 				"inverse": {
 					"label": "Deep"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Opening screen"
+				},
+				"page": {
+					"label": "Inner page"
 				}
 			}
 		}

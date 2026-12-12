@@ -568,17 +568,18 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Book a consultation with {siteName}, or call to talk through what you need.' }, (b) => {
+        // Where to meet comes before anything about the visitor: it can be their own home.
         return [
-          b.place('intro.page', { eyebrow: '', heading: 'Come and see us, or we will come to you', lead: 'A consultation can be at our office, by telephone or at your own kitchen table. We reply within one working day.', image: sampleImage('family-photographs') }, { variant: { tone: 'muted', layout: 'panorama' } }),
           b.place('contact.form', {
             eyebrow: '',
-            heading: 'Tell us how we can help',
-            contacts: contactItems({ phone: PHONE, email: EMAIL, office: OFFICE, hours: 'Monday to Friday, 9am to 5pm; home visits by arrangement' }).map(({ icon: _icon, ...item }) => item),
-            lead: 'A sentence or two is plenty. We will reply within one working day to arrange a time.',
+            heading: 'Book a consultation',
+            headingLevel: 'h1',
+            contacts: contactItems({ phone: PHONE, email: EMAIL }).map(({ icon: _icon, ...item }) => item),
+            lead: 'We reply within one working day to arrange a time.',
             endpoint: '',
             accessKey: '',
             fields: [
-              adviserQuestion(['Catherine Ashby', 'Benedict Oyelaran', 'Hannah Lowe']),
+              { label: 'Where shall we meet?', name: 'meeting', type: 'choice', required: false, placeholder: '', options: ['At your home', 'At our office', 'By telephone', 'I will decide later'], hint: 'Our office is at 9 Chapel Walk, Linfield, open Monday to Friday, 9am to 5pm. We visit homes by arrangement.' },
               { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
               { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
               { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '' },
@@ -588,7 +589,8 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
             submitLabel: 'Send',
             nextSteps: 'We reply within one working day to arrange a consultation, at our office, by telephone or at your home.',
             privacyNotice: PRIVACY_LINE
-          }, { variant: { layout: 'plaque-end' }, anchor: 'enquiry', name: 'Enquiry form' })
+          }, { variant: { tone: 'muted', layout: 'question' }, anchor: 'enquiry', name: 'Enquiry form' }),
+          connect(b, b.place('team.grid', { eyebrow: '', heading: 'Who you will meet', rosterLabel: '', lead: '' }), 'people', 'people', PEOPLE_GRID_FIELDS)
         ];
       })
     ],
@@ -627,12 +629,15 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
               inviteLabel: 'Write to Catherine',
               inviteLink: { type: 'email', target: 'catherine@ashbyestates.example' },
               adviserLink: personLink('catherine-ashby'),
+              question: 'Who gets what?',
               facts: [row('Usually takes', 'Two meetings over a few weeks'), row('You receive', 'Your will and a letter explaining it'), row('Fee', 'Fixed, agreed first')]
             },
             body: [
               'A will says who receives what, who looks after it, and who would care for children if needed. Without one, the law decides.',
               '## What we talk about',
               'Your family, what you own, and what you want to happen. Second marriages, a business or property abroad all need care, and we will take it.',
+              '## Read the draft at home',
+              'It comes with a letter that explains it. Take your time, and ask us to change anything that does not say quite what you mean.',
               '## Keeping it current',
               'A will should be looked at after a marriage, a divorce, a birth or a death. We will remind you.'
             ].join('\n\n')
@@ -651,6 +656,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
               adviserPortrait: sampleRef('p-hannah-lowe'),
               inviteLabel: 'Write to Hannah',
               inviteLink: { type: 'email', target: 'hannah@ashbyestates.example' },
+              question: 'Who decides if I cannot?',
               facts: [row('Two kinds', 'Property and finance; health and welfare'), row('Registration', 'Handled for you'), row('Fee', 'Fixed, for each one')]
             },
             body: [
@@ -673,6 +679,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
               inviteLabel: 'Write to Benedict',
               inviteLink: { type: 'email', target: 'benedict@ashbyestates.example' },
               adviserLink: personLink('benedict-oyelaran'),
+              question: 'Who looks after it until they are ready?',
               facts: [row('Covers', 'Setting up, running and closing trusts'), row('Works with', 'Your accountant and financial adviser'), row('Fee', 'Fixed for setting up; agreed for running')]
             },
             body: [
@@ -694,6 +701,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
               adviserPortrait: sampleRef('p-hannah-lowe'),
               inviteLabel: 'Write to Hannah',
               inviteLink: { type: 'email', target: 'hannah@ashbyestates.example' },
+              question: 'Who does all the paperwork?',
               facts: [row('Usually takes', 'Six months to a year'), row('Levels', 'Guidance, the grant only, or everything'), row('Fee', 'By the hour for guidance, or an agreed fixed fee')]
             },
             body: [

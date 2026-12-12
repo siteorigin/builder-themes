@@ -28,5 +28,52 @@
 		"props": {
 			"items": []
 		}
+	},
+	"page": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Investment management",
+			"lead": "Your portfolio managed within a written mandate, held in your name and reported on every quarter.",
+			"items": [
+				{
+					"id": "item-1",
+					"text": "The company.",
+					"bright": false
+				},
+				{
+					"id": "item-2",
+					"text": "Two pensions.",
+					"bright": true
+				},
+				{
+					"id": "item-3",
+					"text": "The house.",
+					"bright": false
+				},
+				{
+					"id": "item-4",
+					"text": "A trust your father set up.",
+					"bright": false
+				},
+				{
+					"id": "item-5",
+					"text": "Shares nobody has looked at since 1998.",
+					"bright": true
+				},
+				{
+					"id": "item-6",
+					"text": "School fees for three.",
+					"bright": false
+				},
+				{
+					"id": "item-7",
+					"text": "The flat in Lisbon.",
+					"bright": false
+				}
+			]
+		},
+		"variants": {
+			"layout": "page"
+		}
 	}
 }

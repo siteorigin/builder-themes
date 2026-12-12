@@ -133,6 +133,11 @@ const INES = { name: 'Inès Moreau', role: 'Principal, family and succession', p
 /** The office's ending on most pages: an introduction, never a sale. */
 const introduction = (heading: string, lead: string, by = SIGNED) => ({ eyebrow: '', heading, lead, primaryLabel: ACTION, primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null, contacts: CONTACTS, portrait: sampleImage(by.portrait), signName: by.name, signRole: by.role });
 
+/** What one family has to keep track of, in the order the home page says it. */
+const HELD = ['The company.', 'Two pensions.', 'The house.', 'A trust your father set up.', 'Shares nobody has looked at since 1998.', 'School fees for three.', 'The flat in Lisbon.'];
+/** The same list on a service's page, with the things that service looks after marked. */
+const looksAfter = (...marked: string[]) => HELD.map((text) => ({ text, bright: marked.some((words) => text.startsWith(words)) }));
+
 export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
   {
     id: 'private-office',
@@ -148,7 +153,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         // What one family has to keep track of, then the office that would: gold on black, and nothing else.
         const hero = b.place('hero.holdings', {
           eyebrow: 'Private wealth management',
-          items: ['The company.', 'Two pensions.', 'The house.', 'A trust your father set up.', 'Shares nobody has looked at since 1998.', 'School fees for three.', 'The flat in Lisbon.'].map((text) => ({ text })),
+          items: HELD.map((text) => ({ text })),
           heading: 'One office for all of it.',
           lead: 'One principal looks after your investments, pensions and family plans together.',
           primaryLabel: ACTION,
@@ -559,28 +564,29 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Request an introduction to {siteName}.' }, (b) => {
+        // The office writes letters, so a visitor writes one to it: a greeting, a few lines and a name at the foot.
         return [
-          b.place('intro.page', { eyebrow: '', heading: 'Request an introduction', lead: 'Call, write or use the form. A principal will reply within one working day to arrange a first meeting.', image: sampleImage('meeting-table') }, { variant: { layout: 'split' } }),
           b.place('contact.form', {
             eyebrow: '',
-            heading: 'Tell us a little about your family',
-            contacts: contactItems({ phone: PHONE, email: EMAIL, office: OFFICE, hours: 'Monday to Friday, 8.30am to 6pm' }).map(({ icon: _icon, ...item }) => item),
-            lead: 'A few lines is plenty. If someone referred you, you are welcome to say who.',
+            heading: 'Request an introduction',
+            headingLevel: 'h1',
+            contacts: contactItems({ phone: PHONE, email: EMAIL }).map(({ icon: _icon, ...item }) => item),
+            lead: 'A principal replies within one working day. If someone referred you, you are welcome to say who.',
             endpoint: '',
             accessKey: '',
             fields: [
-              adviserQuestion(['Fiona Calder', 'Hugo Ferreira', 'Inès Moreau', 'David Chen']),
-              { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
-              { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
-              { label: 'Phone', name: 'phone', type: 'tel', required: false, placeholder: '' },
-              { label: 'What would you like to talk about?', name: 'topic', type: 'select', required: false, placeholder: '', options: ['Investments', 'Planning for the family', 'After a business sale', 'A family trust', 'Something else'] },
-              { label: 'Anything else we should know?', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Please leave out account numbers and other confidential details. Sending this does not make you a client, and we cannot advise you until we have agreed terms.' }
+              { label: 'Dear', name: 'adviser', type: 'select', required: false, placeholder: 'all', options: ['Fiona', 'Hugo', 'Inès', 'David'] },
+              { label: 'I am writing about', name: 'topic', type: 'select', required: false, placeholder: '', options: ['Investments', 'Planning for the family', 'After a business sale', 'A family trust', 'Something else'] },
+              { label: 'In a few lines', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Please leave out account numbers and other confidential details. Sending this does not make you a client, and we cannot advise you until we have agreed terms.' },
+              { label: 'Yours,', name: 'name', type: 'text', required: true, placeholder: 'Your name' },
+              { label: 'Please write back to', name: 'email', type: 'email', required: true, placeholder: 'Your email address' },
+              { label: 'or ring me on', name: 'phone', type: 'tel', required: false, placeholder: 'Your number' }
             ],
-            submitLabel: 'Send',
+            submitLabel: 'Send the letter',
             nextSteps: 'A principal replies within one working day to arrange an introductory meeting, at our office or at your home.',
             privacyNotice: PRIVACY_LINE
-          }, { variant: { tone: 'sheet', layout: 'wide' }, anchor: 'enquiry', name: 'Enquiry form' }),
-          connect(b, b.place('team.grid', { eyebrow: 'The office', heading: 'Ask for someone by name', rosterLabel: '', lead: '' }, { variant: { layout: 'roster' } }), 'people', 'people', PEOPLE_GRID_FIELDS)
+          }, { variant: { tone: 'sheet', layout: 'letter' }, anchor: 'enquiry', name: 'Enquiry form' }),
+          connect(b, b.place('team.grid', { eyebrow: '', heading: 'Who will read it', rosterLabel: '', lead: 'The office is at 3 Wharf Lane, Port Elstow, open Monday to Friday, 8.30am to 6pm.' }, { variant: { layout: 'roster' } }), 'people', 'people', PEOPLE_GRID_FIELDS)
         ];
       })
     ],
@@ -619,12 +625,15 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               adviserPortrait: sampleRef('p-fiona-calder'),
               inviteLabel: 'Write to Fiona',
               inviteLink: { type: 'email', target: 'fiona@calderprivate.example' },
+              holdings: looksAfter('The company', 'The house', 'The flat'),
               facts: [row('Begins with', 'Two introductory meetings'), row('You receive', 'A written plan, renewed each spring'), row('Fee', 'A fixed fee for setting up, then part of the ongoing service')]
             },
             body: [
               'Most families who come to us have pensions, investments, property and perhaps a business, each looked after by someone different. Nobody holds the whole picture.',
-              '## What we look at',
-              'Everything together: what you own, what it costs, what you will need, and what you want to happen to it. We work alongside your accountant and solicitor.',
+              '## The company',
+              'If it may be sold one day, we plan for the years on both sides of the sale: what it has to pay for, and what you would live on until then. Your accountant and solicitor are in the room.',
+              '## The house, and the flat in Lisbon',
+              'What each costs to keep, who uses it, and whether it may have to pay for something later. A home abroad needs an adviser there as well, and we work with them.',
               '## What you receive',
               'A written plan in plain words, with the reasoning behind each recommendation, reviewed every spring.'
             ].join('\n\n')
@@ -644,9 +653,15 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               inviteLabel: 'Write to Hugo',
               inviteLink: { type: 'email', target: 'hugo@calderprivate.example' },
               adviserLink: personLink('hugo-ferreira'),
+              holdings: looksAfter('Two pensions', 'Shares'),
               facts: [row('Held with', 'An independent custodian, in your name'), row('Reports', 'Every quarter'), row('Fee', 'A yearly percentage, shown as an amount')]
             },
             body: [
+              '## Two pensions',
+              'We find out what each is invested in, what it costs and what it is for. Sometimes the right answer is to leave one where it is.',
+              '## Shares nobody has looked at since 1998',
+              'We find out what they are, and what tax a sale might bring. If a family wants to keep some because a parent chose them, that can go in the mandate.',
+              '## How we manage it',
               'We manage the portfolio ourselves, within a mandate agreed in writing: what the money is for, how much it may move, and anything you would rather not own.',
               'Every change is explained in the next quarterly letter. The value of investments can fall as well as rise.',
               'The mandates we offer, with the level of risk each takes, are set out in [our investment approach](/investments/), and what you receive each quarter and each year in [reporting and reviews](/reporting/).'
@@ -667,10 +682,15 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
               inviteLabel: 'Write to Inès',
               inviteLink: { type: 'email', target: 'ines@calderprivate.example' },
               adviserLink: personLink('ines-moreau'),
+              holdings: looksAfter('A trust', 'School fees'),
               facts: [row('Covers', 'Gifts, trusts, family meetings, wills alongside your solicitor'), row('Works with', 'Your solicitor and accountant'), row('Fee', 'Part of the ongoing service')]
             },
             body: [
               'Passing wealth on well is as much about conversations as documents. We help families decide what to give, when, and how to explain it.',
+              '## A trust your father set up',
+              'We read the deed with your solicitor, find out who the trustees are now and what they have to do, and keep their records.',
+              '## School fees for three',
+              'We work out what each year will cost, who would like to help, and how much they can give without going short themselves.',
               '## Meeting the next generation',
               'With your agreement, we will meet your children too, so that when the time comes they know who we are and how things are arranged.'
             ].join('\n\n')

@@ -741,8 +741,9 @@
 		color: var(--hdr-quiet);
 		cursor: pointer;
 	}
+	/* Until the script starts the button keeps its place unseen, so the menu never shifts sideways when it arrives. */
 	.so-header__sub-toggle:where([hidden]) {
-		display: none;
+		visibility: hidden;
 	}
 	/* Where touch is available, at any width, the submenu's button is a full fingertip wide. */
 	@media (any-pointer: coarse) {
@@ -830,6 +831,10 @@
 		/* A submenu's chevron sits against its own label, not half-way to the next one. */
 		.so-header__sub-toggle {
 			margin-inline-start: calc(-1 * var(--so-space-xs));
+		}
+		/* Before the script, pointing at the link opens its list, so the arrow already shows; the button waits. */
+		:where(.so-header__sub-toggle:where([hidden])) .hdr__chevron {
+			visibility: visible;
 		}
 		.so-header__sub {
 			position: absolute;

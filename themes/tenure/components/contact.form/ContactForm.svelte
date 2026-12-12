@@ -1171,4 +1171,191 @@
 			margin-block-start: 0;
 		}
 	}
+
+	/* The question first: a short line of introduction, with the note of a form not yet connected quiet at its end; then
+	   the first field at display size across the page, and the rest of the answers small beneath it. */
+	.so-form__heading:where(.so-form--layout-question .so-form__heading, .so-form--layout-letter .so-form__heading) {
+		max-width: none;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: var(--so-text-h3-line-height);
+	}
+	.so-form__lead:where(.so-form--layout-question .so-form__lead, .so-form--layout-letter .so-form__lead) {
+		margin-block-start: var(--so-space-2xs);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	:is(.so-form__form, .so-form__messages):where(.so-form--layout-question *, .so-form--layout-letter *) {
+		max-width: none;
+	}
+	.so-form__form:where(.so-form--layout-question .so-form__form) {
+		margin-block-start: var(--so-space-lg);
+	}
+	.so-form__label:where(.so-form--layout-question .so-form__field:nth-child(1 of .so-form__field) > .so-form__label) {
+		margin-block-end: var(--so-space-sm);
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-display-size) * 1.12);
+		font-weight: var(--so-text-display-weight);
+		line-height: 1.04;
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+	}
+	.so-form__control:where(.so-form--layout-question .so-form__field:nth-child(1 of .so-form__field) > .so-form__control) {
+		padding: var(--so-space-md);
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+	}
+	/* On the deep ground the first answer is written on a bright sheet. */
+	.so-form__control:where(.so-form--layout-question.so-form--tone-inverse .so-form__field:nth-child(1 of .so-form__field) > .so-form__control) {
+		--form-field: var(--so-color-on-inverse);
+		--form-ink: var(--so-color-inverse);
+		color: var(--form-ink);
+	}
+	/* A choice asked first: its answers are the page, each a line in the serif beside its circle. */
+	.so-form__option:where(.so-form--layout-question .so-form__field:nth-child(1 of .so-form__field) > .so-form__option) {
+		align-items: baseline;
+		padding-block: var(--so-space-sm);
+		border-block-end: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		font-weight: var(--so-text-h2-weight);
+		line-height: 1.15;
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.so-form__option-text:where(.so-form--layout-question .so-form__field:nth-child(1 of .so-form__field) > .so-form__option > .so-form__option-text) {
+		font: inherit;
+		letter-spacing: inherit;
+	}
+	.so-form__toggle:where(.so-form--layout-question .so-form__field:nth-child(1 of .so-form__field) > .so-form__option > .so-form__toggle) {
+		margin: 0;
+		transform: translateY(0.1em);
+	}
+	.so-form__option:where(.so-form--layout-question .so-form__field:nth-child(1 of .so-form__field) > .so-form__option:has(:checked)) {
+		color: var(--form-mark);
+	}
+	.so-form__hint:where(.so-form--layout-question .so-form__choices > .so-form__hint) {
+		margin-block-start: var(--so-space-sm);
+	}
+
+	/* A letter: no boxes. Each question runs into its answer on one line, in the serif, written on a rule; the long
+	   answer is the letter's body on ruled paper. */
+	.so-form__form:where(.so-form--layout-letter .so-form__form) {
+		gap: var(--so-space-md);
+		margin-block-start: var(--so-space-xl);
+	}
+	.so-form__field:where(.so-form--layout-letter .so-form__field:not(.so-form__choices)) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: var(--so-space-2xs) var(--so-space-sm);
+	}
+	.so-form__label:where(.so-form--layout-letter .so-form__field > .so-form__label) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: 1.3;
+	}
+	.so-form__control:where(.so-form--layout-letter .so-form__control) {
+		flex: 1 1 12rem;
+		width: auto;
+		min-width: 0;
+		padding-block: var(--so-space-2xs);
+		padding-inline-start: 0;
+		border-width: 0 0 1px;
+		border-radius: 0;
+		background-color: transparent;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: 1.3;
+	}
+	.so-form__control:where(.so-form--layout-letter textarea) {
+		--form-line: calc(var(--so-text-h3-size) * 1.7);
+		flex-basis: 100%;
+		min-height: calc(5 * var(--form-line));
+		padding-block: 0;
+		border: 0;
+		background-image: linear-gradient(to bottom, transparent calc(100% - 1px), var(--form-edge) calc(100% - 1px));
+		background-attachment: local;
+		background-size: 100% var(--form-line);
+		line-height: var(--form-line);
+	}
+	.so-form__control:where(.so-form--layout-letter .so-form__control[aria-invalid='true']) {
+		border-color: var(--form-error);
+	}
+	:is(.so-form__hint, .so-form__error):where(.so-form--layout-letter *) {
+		flex-basis: 100%;
+	}
+	/* The greeting opens the letter at display size. */
+	:is(.so-form__label, .so-form__control):where(.so-form--layout-letter .so-form__field:nth-child(1 of .so-form__field) > *) {
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-display-size) * 1.12);
+		font-weight: var(--so-text-display-weight);
+		line-height: 1.15;
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	@media (max-width: 767.98px) {
+		.so-form:where(.so-form--layout-question, .so-form--layout-letter) {
+			padding-block-start: var(--so-space-xl);
+		}
+	}
+	@media (max-width: 1023.98px) {
+		.so-form__messages:where(.so-form--layout-question .so-form__messages--setup, .so-form--layout-letter .so-form__messages--setup) {
+			margin-block: var(--so-space-sm) 0;
+		}
+	}
+	@media (min-width: 768px) {
+		.so-form__form:where(.so-form--layout-question .so-form__form) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		.so-form__form:where(.so-form--layout-question .so-form__form) > :where(:not(.so-form__field), :nth-child(1 of .so-form__field), :has(textarea)) {
+			grid-column: 1 / -1;
+		}
+		.so-form__label:where(.so-form--layout-question .so-form__field:nth-child(1 of .so-form__field) > .so-form__label) {
+			font-size: calc(var(--so-text-display-size) * 1.3);
+		}
+		.so-form__choices:where(.so-form--layout-question .so-form__field:nth-child(1 of .so-form__field)) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: var(--so-grid-gutter);
+		}
+		:is(.so-form__label, .so-form__hint, .so-form__error):where(.so-form--layout-question .so-form__choices > *) {
+			grid-column: 1 / -1;
+		}
+	}
+	@media (min-width: 1024px) {
+		.so-form__inner:where(.so-form--layout-question .so-form__inner, .so-form--layout-letter .so-form__inner) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-rows: none;
+		}
+		.so-form__intro:where(.so-form--layout-question .so-form__intro, .so-form--layout-letter .so-form__intro) {
+			grid-column: 1;
+			grid-row: 1;
+		}
+		.so-form__messages:where(.so-form--layout-question .so-form__messages--setup, .so-form--layout-letter .so-form__messages--setup) {
+			grid-column: 2;
+			grid-row: 1;
+			display: grid;
+			justify-items: end;
+			margin: 0;
+			text-align: end;
+		}
+		:is(.so-form__form, .so-form__foot):where(.so-form--layout-question *, .so-form--layout-letter *) {
+			grid-column: 1 / -1;
+			grid-row: auto;
+		}
+		.so-form__form:where(.so-form--layout-question .so-form__form) {
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			margin-block-start: var(--so-space-xl);
+		}
+		/* The letter keeps a letter's measure. */
+		.so-form__form:where(.so-form--layout-letter .so-form__form) {
+			width: 100%;
+			max-width: 54rem;
+			margin-block-start: var(--so-space-xl);
+		}
+	}
 </style>
