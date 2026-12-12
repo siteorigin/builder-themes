@@ -1232,6 +1232,10 @@
 		:where(.so-header--tight:not(.so-header--measure)) .so-header__inner {
 			flex-wrap: wrap;
 		}
+		/* The row wraps for the opened links alone: a long name gives way inside its own room, beside the button. */
+		:where(.so-header--tight:not(.so-header--measure)) .so-header__brand {
+			flex: 1 1 0;
+		}
 		:where(.so-header--tight:not(.so-header--measure) .so-header__menu[open] ~ .so-header__nav) .so-header__list {
 			flex-wrap: wrap;
 		}
@@ -1251,6 +1255,9 @@
 		}
 		:where(.so-header--long:not(.so-header--measure)) .so-header__inner {
 			flex-wrap: wrap;
+		}
+		:where(.so-header--long:not(.so-header--measure)) .so-header__brand {
+			flex: 1 1 0;
 		}
 		:where(.so-header--long:not(.so-header--measure) .so-header__menu[open] ~ .so-header__nav) .so-header__list {
 			flex-wrap: wrap;

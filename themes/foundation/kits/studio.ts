@@ -26,14 +26,17 @@ const EDGE_TO_EDGE = {
   media: { base: { aspectRatio: '5/2' }, tablet: { aspectRatio: '2/1' }, phone: { aspectRatio: '2/1' } }
 };
 
-/** The light of each strip carried down into its column: the ground, and the ink that reads on it. */
-const HOURS: Record<string, [ground: string, ink: string]> = {
-  dawn: ['color.surface-alt', 'color.text'],
-  noon: ['color.on-inverse', 'color.inverse'],
-  four: ['color.accent', 'color.inverse'],
-  dark: ['color.inverse', 'color.on-inverse']
+/**
+ * The light of each strip carried down into its column: the ground, and the ink that reads on it. Dawn is a shade under
+ * the look's alternate ground and noon most of the way to white, so the two stay apart where a look's pale grounds are close.
+ */
+const HOURS: Record<string, [ground: string | ReturnType<typeof tok>, ink: string]> = {
+  dawn: ['color-mix(in srgb, var(--so-color-surface-alt) 92%, var(--so-color-inverse))', 'color.text'],
+  noon: ['color-mix(in srgb, var(--so-color-on-inverse) 30%, white)', 'color.inverse'],
+  four: [tok('color.accent'), 'color.inverse'],
+  dark: [tok('color.inverse'), 'color.on-inverse']
 };
-const hourStyles = (style: (hour: [string, string]) => ResponsiveStyles) => ({ list: 'items', items: Object.fromEntries(Object.entries(HOURS).map(([id, hour]) => [id, style(hour)])) });
+const hourStyles = (style: (hour: [string | ReturnType<typeof tok>, string]) => ResponsiveStyles) => ({ list: 'items', items: Object.fromEntries(Object.entries(HOURS).map(([id, hour]) => [id, style(hour)])) });
 
 /** Four columns as wide as the picture's four strips, each on the light of its own hour; on a phone, four bands down the page. */
 const UNDER_THE_STRIPS = {
@@ -55,7 +58,7 @@ const WRITING_PAPER = { base: { background: tok('color.on-inverse'), color: tok(
 
 const lit = (b: ContentBuilder, id: string) => {
   (b.nodes[id] as InstanceNode).itemOverrides = {
-    card: hourStyles(([ground, ink]) => ({ base: { background: tok(ground), color: tok(ink) } })),
+    card: hourStyles(([ground, ink]) => ({ base: { background: ground, color: tok(ink) } })),
     cardText: hourStyles(([, ink]) => ({ base: { color: tok(ink) } }))
   };
   return id;
