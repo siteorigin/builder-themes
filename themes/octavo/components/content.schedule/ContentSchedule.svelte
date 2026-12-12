@@ -95,7 +95,7 @@
 			</div>
 		{/if}
 		{#if has(days) || has(actionLabel)}
-			<div class="schedule__body">
+			<div class={['schedule__body', so_o?.body]}>
 				{#each days as day (day.id)}
 					<div class="schedule__day">
 						{#if has(day.label)}
@@ -167,6 +167,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.schedule__inner {
+		--schedule-split: 3;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -428,13 +429,13 @@
 	}
 	/*
 	 * The section grid every headed band shares, from a section 56 rem wide inside its gutters: the site's columns and
-	 * gutter, the heading in the rail (a quarter of the columns) and the rows from the next column line, the seam the
+	 * gutter, the heading in the rail (a quarter of the columns by default) and the rows from the next column line, the seam the
 	 * story lists, text, questions and forms start on too.
 	 */
 	@container (min-width: 56rem) {
 		.schedule__inner:where(.schedule__inner--rail) {
 			--schedule-columns: max(2, var(--so-grid-columns));
-			--schedule-rail: round(max(1, var(--schedule-columns) / 4), 1);
+			--schedule-rail: round(max(1, min(var(--schedule-columns) - 1, var(--schedule-columns) * var(--schedule-split) / 12)), 1);
 			display: grid;
 			grid-template-columns: repeat(var(--schedule-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);

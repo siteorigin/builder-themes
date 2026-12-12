@@ -49,7 +49,7 @@
 				</div>
 			{/if}
 			{#if has(lead) || hasActions}
-			<div class="cta__body">
+			<div class={['cta__body', so_o?.body]}>
 			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
 			{#if hasActions}
 				<div class={['cta__actions', so_o?.actions]}>
@@ -90,6 +90,7 @@
 	}
 
 	.cta__panel {
+		--cta-split: 3;
 		position: relative;
 		display: flex;
 		flex-direction: column;
@@ -162,13 +163,13 @@
 
 	/*
 	 * The section grid every headed band shares, from a band 56 rem wide inside its gutters: the site's columns and
-	 * gutter, the kicker and heading in the rail (a quarter of the columns), the lead and actions from the next column
+	 * gutter, the kicker and heading in the rail (a quarter of the columns by default), the lead and actions from the next column
 	 * line, with the lead's first line level with the kicker. The row layout sets the actions at the lead's far end.
 	 */
 	@container (min-width: 56rem) {
 		.cta__panel {
 			--cta-columns: max(2, var(--so-grid-columns));
-			--cta-rail: round(max(1, var(--cta-columns) / 4), 1);
+			--cta-rail: round(max(1, min(var(--cta-columns) - 1, var(--cta-columns) * var(--cta-split) / 12)), 1);
 			display: grid;
 			grid-template-columns: repeat(var(--cta-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
@@ -176,6 +177,7 @@
 		}
 		.cta__copy {
 			grid-column: 1 / span var(--cta-rail);
+			max-width: none;
 		}
 		.cta__body {
 			grid-column: calc(var(--cta-rail) + 1) / -1;

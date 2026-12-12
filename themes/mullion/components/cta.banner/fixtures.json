@@ -153,5 +153,47 @@
 			"eyebrow": "",
 			"lead": ""
 		}
+	},
+	"narrow-intro": {
+		"props": {
+			"primaryLabel": "Start an enquiry",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See recent work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:introShare": 5
+				}
+			}
+		}
+	},
+	"wide-intro": {
+		"props": {
+			"primaryLabel": "Start an enquiry",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See recent work",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/work"
+			}
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:introShare": 8
+				}
+			}
+		}
 	}
 }

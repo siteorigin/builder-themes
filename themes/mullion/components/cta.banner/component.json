@@ -212,13 +212,38 @@
 				"paddingInline",
 				"minHeight",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"introShare": {
+					"css": "--cta-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many twelfths of the available width the introduction takes beside the actions.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide actions"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide introduction"
+						}
+					]
+				}
+			}
 		},
 		"content": {
 			"nodeId": "content",
 			"label": "Copy",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},
@@ -279,6 +304,31 @@
 			]
 		}
 	},
+	"examples": [
+		{
+			"description": "A closing band for an interior designer's services page",
+			"props": {
+				"eyebrow": "Consultations",
+				"heading": "Not sure where to begin with a room?",
+				"lead": "A first conversation is free, and a good place to talk through the brief.",
+				"primaryLabel": "Arrange a conversation"
+			}
+		}
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and actions",
+			"part": "panel",
+			"variable": "introShare",
+			"between": [
+				"content",
+				"actions"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -309,16 +359,5 @@
 				}
 			}
 		}
-	},
-	"examples": [
-		{
-			"description": "A closing band for an interior designer's services page",
-			"props": {
-				"eyebrow": "Consultations",
-				"heading": "Not sure where to begin with a room?",
-				"lead": "A first conversation is free, and a good place to talk through the brief.",
-				"primaryLabel": "Arrange a conversation"
-			}
-		}
-	]
+	}
 }

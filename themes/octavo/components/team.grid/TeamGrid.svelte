@@ -100,6 +100,7 @@
 	}
 
 	.team__inner {
+		--team-split: 3;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-lg);
@@ -264,12 +265,12 @@
 
 	/*
 	 * The section grid every headed band shares, from a section 56 rem wide inside its gutters: the site's columns and
-	 * gutter, the heading in the rail (a quarter of the columns) and the people from the next column line.
+	 * gutter, the heading in the rail (a quarter of the columns by default) and the people from the next column line.
 	 */
 	@container (min-width: 56rem) {
 		.team__inner:where(:has(> .team__intro)) {
 			--team-columns: max(2, var(--so-grid-columns));
-			--team-rail: round(max(1, var(--team-columns) / 4), 1);
+			--team-rail: round(max(1, min(var(--team-columns) - 1, var(--team-columns) * var(--team-split) / 12)), 1);
 			grid-template-columns: repeat(var(--team-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;

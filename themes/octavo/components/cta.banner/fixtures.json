@@ -102,5 +102,47 @@
 			}
 		},
 		"lang": "ar"
+	},
+	"narrow-intro": {
+		"props": {
+			"primaryLabel": "Read the current issue",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/issues/current"
+			},
+			"secondaryLabel": "Browse the archive",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			}
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"wide-intro": {
+		"props": {
+			"primaryLabel": "Read the current issue",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/issues/current"
+			},
+			"secondaryLabel": "Browse the archive",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			}
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:introShare": 5
+				}
+			}
+		}
 	}
 }

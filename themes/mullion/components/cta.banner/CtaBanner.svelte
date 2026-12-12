@@ -89,6 +89,7 @@
 
 	/* The Panel part: the band between two hairlines, a column on a phone and the site grid from tablet up. */
 	.cta__panel {
+		--cta-split: 7;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
@@ -145,7 +146,7 @@
 	@media (min-width: 768px) {
 		.cta__panel {
 			--cta-columns: max(2, var(--so-grid-columns));
-			--cta-span: round(max(1, min(var(--cta-columns) - 1, var(--cta-columns) * 7 / 12)), 1);
+			--cta-span: round(max(1, min(var(--cta-columns) - 1, var(--cta-columns) * var(--cta-split) / 12)), 1);
 			--cta-line: calc(var(--cta-span) + 1);
 		}
 		:where(.cta:not(.cta--layout-start)) .cta__panel {

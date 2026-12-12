@@ -564,5 +564,23 @@
 			"lead": "",
 			"items": []
 		}
+	},
+	"narrow-intro": {
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"wide-intro": {
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 5
+				}
+			}
+		}
 	}
 }
