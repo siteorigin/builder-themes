@@ -419,7 +419,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"columnGap"
 			],
 			"list": "items"
 		},
@@ -448,7 +449,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"columnGap"
 			],
 			"list": "items"
 		},
@@ -461,6 +463,13 @@
 				"maxWidth"
 			],
 			"list": "items"
+		},
+		"quoteBlock": {
+			"nodeId": "quoteBlock",
+			"label": "Quotation",
+			"styleControls": [
+				"marginBlockEnd"
+			]
 		},
 		"portrait": {
 			"nodeId": "portrait",

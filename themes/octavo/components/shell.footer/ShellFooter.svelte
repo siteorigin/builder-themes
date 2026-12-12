@@ -115,10 +115,10 @@
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__columns', so_o?.columns]} style={count ? `--footer-columns: ${count}; --footer-tracks: ${Math.max(3, count)}` : undefined}>
-			<div class="footer__identity">
+			<div class={['footer__identity', so_o?.identity]}>
 				{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
 				<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
-				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
+				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
 				{#if has(social)}
 					<ul class="footer__social">
 						{#each social as item (item.id)}
@@ -133,42 +133,46 @@
 					</ul>
 				{/if}
 			</div>
-			{#each columns as column (column.key)}
-				<nav class="footer__column" aria-label={has(column.heading) ? column.heading : column.name}>
-					{#if has(column.heading) && !oneRow}
-						{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
-						{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
-						{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
-						{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
-					{/if}
-					<ul class="footer__list">
-						{#each column.items as item (item.id)}
-							<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent('links', item) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent('links', item) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+			{#if columns.length || contactShown}
+			<div class={['footer__links', so_o?.linkGroups]}>
+				{#each columns as column (column.key)}
+					<nav class="footer__column" aria-label={has(column.heading) ? column.heading : column.name}>
+						{#if has(column.heading) && !oneRow}
+							{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
+							{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
+							{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
+							{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
+						{/if}
+						<ul class="footer__list">
+							{#each column.items as item (item.id)}
+								<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent('links', item) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent('links', item) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+							{/each}
+						</ul>
+					</nav>
+				{/each}
+				{#if contactShown}
+					<div class="footer__column footer__column--contact">
+						{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
+						<ul class="footer__list footer__contact">
+							{#each contact as item (item.id)}
+								<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent('contact', item) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent('contact', item) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+							{/each}
+						</ul>
+					</div>
+				{/if}
+			</div>
+			{/if}
+			{#if slot_newsletter}<div class="footer__newsletter">{@render slot_newsletter()}</div>{/if}
+			<div class="footer__small">
+				<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
+				{#if has(legal)}
+					<ul class="footer__legal">
+						{#each legal as item (item.id)}
+							<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent('legal', item) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent('legal', item) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 						{/each}
 					</ul>
-				</nav>
-			{/each}
-			{#if contactShown}
-				<div class="footer__column footer__column--contact">
-					{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
-					<ul class="footer__list footer__contact">
-						{#each contact as item (item.id)}
-							<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent('contact', item) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent('contact', item) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-						{/each}
-					</ul>
-				</div>
-			{/if}
-		</div>
-		{#if slot_newsletter}<div class="footer__newsletter">{@render slot_newsletter()}</div>{/if}
-		<div class="footer__small">
-			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
-			{#if has(legal)}
-				<ul class="footer__legal">
-					{#each legal as item (item.id)}
-						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent('legal', item) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent('legal', item) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-					{/each}
-				</ul>
-			{/if}
+				{/if}
+			</div>
 		</div>
 	</div>
 </footer>
@@ -176,6 +180,7 @@
 <style>
 	/* Both tones are light and sit on the page's own ground or the soft one; the strong rule above them is the masthead's. */
 	.footer {
+		align-content: center;
 		container-type: inline-size;
 		padding-block: var(--so-space-lg) var(--so-space-md);
 		padding-inline: var(--so-container-gutter);
@@ -188,32 +193,40 @@
 	}
 
 	.footer__inner {
-		display: flex;
-		flex-direction: column;
-		gap: var(--so-space-xl);
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
 
-	/* The colophon grid: the name and tagline first, then a column for each list, two to a row on a phone. */
+	/*
+	 * The colophon grid: the name and tagline, the lists, then the newsletter and the small print. The name and the lists
+	 * stand closer to each other than the rows after them do.
+	 */
 	.footer__columns {
+		--footer-brand-split: 3;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		row-gap: var(--so-space-xl);
+	}
+	/* A column for each list, two to a row on a phone. */
+	.footer__links {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: var(--so-space-lg) var(--so-space-lg);
+		gap: var(--so-space-lg);
+		min-width: 0;
+		margin-block-start: calc(var(--so-space-lg) - var(--so-space-xl));
 	}
 	.footer__identity {
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
 		gap: var(--so-space-xs);
-		grid-column: 1 / -1;
 		min-width: 0;
 	}
 	.footer__column {
 		min-width: 0;
 	}
 	@media (min-width: 768px) {
-		.footer__columns {
+		.footer__links {
 			grid-template-columns: repeat(var(--footer-columns, 3), minmax(0, 1fr));
 		}
 		/*
@@ -234,24 +247,31 @@
 		}
 	}
 	/*
-	 * Wide enough for the page's grid: the name and tagline hang in the start rail (three of twelve columns), as every
-	 * headed band's heading does, and the lists begin on the column-4 seam. The lists divide what is left into at least
-	 * three equal tracks, so one, two or three lists each start on a column line (the 4th, 7th and 10th of twelve) and
-	 * a short colophon keeps its columns rather than stretching one list across the page.
+	 * Wide enough for the page's grid: the name and tagline hang in the start rail (three of twelve columns to begin
+	 * with), as every headed band's heading does, and the lists begin on the next column line. The lists divide what is
+	 * left into at least three equal tracks, so one, two or three lists each start on a column line (the 4th, 7th and
+	 * 10th of twelve) and a short colophon keeps its columns rather than stretching one list across the page.
 	 */
 	@container (min-width: 56rem) {
 		.footer__columns {
 			--footer-cols: max(2, var(--so-grid-columns));
-			--footer-rail-span: round(max(1, min(var(--footer-cols) - 1, var(--footer-cols) * 3 / 12)), 1);
-			--footer-rail: calc((100% - (var(--footer-cols) - 1) * var(--so-grid-gutter)) / var(--footer-cols) * var(--footer-rail-span) + (var(--footer-rail-span) - 1) * var(--so-grid-gutter));
-			grid-template-columns: var(--footer-rail) repeat(var(--footer-tracks, 3), minmax(0, 1fr));
-			/* The headings' row is only as tall as the tallest heading; the name and tagline's extra height goes to the lists' row. */
-			grid-template-rows: auto 1fr;
+			--footer-rail: round(max(1, min(var(--footer-cols) - 1, var(--footer-cols) * var(--footer-brand-split) / 12)), 1);
+			grid-template-columns: repeat(var(--footer-cols), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 		}
 		.footer__identity {
-			grid-column: 1;
-			grid-row: span 2;
+			grid-column: 1 / span var(--footer-rail);
+		}
+		.footer__links {
+			grid-column: calc(var(--footer-rail) + 1) / -1;
+			grid-template-columns: repeat(var(--footer-tracks, 3), minmax(0, 1fr));
+			/* The headings' row is only as tall as the tallest heading; the name and tagline's extra height goes to the lists' row. */
+			grid-template-rows: auto 1fr;
+			column-gap: var(--so-grid-gutter);
+			margin-block-start: 0;
+		}
+		.footer__newsletter {
+			grid-column: 1 / -1;
 		}
 	}
 
@@ -387,18 +407,27 @@
 		column-gap: var(--so-space-md);
 	}
 
-	/* One row: the identity at the start, one list of links beside it, wrapping as it must. */
+	/* One row: the identity at the start, one list of links beside it, wrapping as it must; the small print close under. */
+	.footer__columns:where(.footer--layout-minimal *) {
+		row-gap: var(--so-space-md);
+	}
+	.footer__links:where(.footer--layout-minimal *) {
+		margin-block-start: calc(var(--so-space-lg) - var(--so-space-md));
+	}
 	@media (min-width: 768px) {
 		.footer__columns:where(.footer--layout-minimal *) {
 			display: flex;
 			flex-wrap: wrap;
 			align-items: center;
 			justify-content: space-between;
-			gap: var(--so-space-md) var(--so-space-xl);
+			column-gap: var(--so-space-xl);
 		}
-	}
-	:where(.footer--layout-minimal) .footer__inner {
-		gap: var(--so-space-md);
+		.footer__links:where(.footer--layout-minimal *) {
+			display: contents;
+		}
+		:where(.footer--layout-minimal) :is(.footer__newsletter, .footer__small) {
+			flex: 1 0 100%;
+		}
 	}
 	:where(.footer--layout-minimal) .footer__list {
 		display: flex;
@@ -411,25 +440,29 @@
 	/* Wide enough for the page's grid, the small print follows it too: the copyright in the rail, the policies on the seam. */
 	@container (min-width: 56rem) {
 		.footer__small {
+			grid-column: 1 / -1;
 			display: grid;
-			grid-template-columns: var(--footer-rail) minmax(0, 1fr);
-			column-gap: var(--so-grid-gutter);
-			--footer-cols: max(2, var(--so-grid-columns));
-			--footer-rail-span: round(max(1, min(var(--footer-cols) - 1, var(--footer-cols) * 3 / 12)), 1);
-			--footer-rail: calc((100% - (var(--footer-cols) - 1) * var(--so-grid-gutter)) / var(--footer-cols) * var(--footer-rail-span) + (var(--footer-rail-span) - 1) * var(--so-grid-gutter));
+			grid-template-columns: subgrid;
+		}
+		.footer__copyright {
+			grid-column: 1 / span var(--footer-rail);
 		}
 		.footer__legal {
-			grid-column: 2;
+			grid-column: calc(var(--footer-rail) + 1) / -1;
 		}
-		/* One row keeps the seam as well: the identity in the rail, the one list of links wrapping from column 4. */
+		/* One row keeps the seam as well: the identity in the rail, the one list of links wrapping from the next column. */
 		.footer__columns:where(.footer--layout-minimal *) {
 			display: grid;
-			grid-template-columns: var(--footer-rail) minmax(0, 1fr);
 			align-items: center;
-			gap: var(--so-space-md) var(--so-grid-gutter);
+			column-gap: var(--so-grid-gutter);
 		}
-		:where(.footer--layout-minimal) .footer__column {
-			grid-column: 2;
+		.footer__links:where(.footer--layout-minimal *) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: none;
+			align-self: start;
+			row-gap: var(--so-space-md);
+			margin-block-start: 0;
 		}
 	}
 </style>

@@ -195,7 +195,15 @@
         "scale",
         "transition",
         "transitionDuration",
-        "transitionEasing"
+        "transitionEasing",
+        "aspectRatio"
+      ]
+    },
+    "initials": {
+      "nodeId": "initials",
+      "label": "Initials",
+      "styleControls": [
+        "width"
       ]
     },
     "source": {

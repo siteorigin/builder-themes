@@ -325,6 +325,34 @@
               "label": "Equal"
             }
           ]
+        },
+        "pictureShare": {
+          "css": "--faq-picture-split",
+          "kind": "number",
+          "label": "Picture width",
+          "description": "How many elevenths of the width the picture takes beside the answers, from tablet up.",
+          "min": 3,
+          "max": 6,
+          "step": 1,
+          "default": 5,
+          "presets": [
+            {
+              "value": 3,
+              "label": "Small picture"
+            },
+            {
+              "value": 4,
+              "label": "Wide answers"
+            },
+            {
+              "value": 5,
+              "label": "Standard"
+            },
+            {
+              "value": 6,
+              "label": "Wide picture"
+            }
+          ]
         }
       }
     },
@@ -356,7 +384,9 @@
     "list": {
       "nodeId": "list",
       "label": "List",
-      "styleControls": []
+      "styleControls": [
+        "gap"
+      ]
     },
     "item": {
       "nodeId": "item",
@@ -374,7 +404,8 @@
       "nodeId": "summary",
       "label": "Question row",
       "styleControls": [
-        "paddingBlock"
+        "paddingBlock",
+        "minHeight"
       ],
       "list": "items"
     },
@@ -402,7 +433,8 @@
       "label": "Illustration",
       "styleControls": [
         "objectFit",
-        "objectPosition"
+        "objectPosition",
+        "marginBlockStart"
       ]
     }
   },
@@ -418,6 +450,18 @@
       ],
       "of": 12,
       "sizing": "tracks"
+    },
+    {
+      "kind": "split",
+      "label": "Picture and answers",
+      "part": "container",
+      "variable": "pictureShare",
+      "between": [
+        "image",
+        "list"
+      ],
+      "of": 11,
+      "sizing": "space"
     }
   ],
   "variantAxes": {
@@ -448,9 +492,9 @@
         "open": {
           "label": "Answers shown"
         },
-				"answers": {
-					"label": "Answers large"
-				}
+        "answers": {
+          "label": "Answers large"
+        }
       }
     }
   }

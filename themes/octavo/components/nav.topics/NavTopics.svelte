@@ -71,7 +71,7 @@
 
 <section class={['topics', 'so-section', `topics--tone-${variant_tone}`, variant_rule === 'none' && 'topics--unruled', so_o?.root, className]} id={so_id}>
 	{#if items.length || allShown}
-		<nav class="topics__inner" aria-labelledby={has(label) ? labelId : undefined} aria-label={has(label) ? undefined : 'Topics'}>
+		<nav class={['topics__inner', so_o?.container]} aria-labelledby={has(label) ? labelId : undefined} aria-label={has(label) ? undefined : 'Topics'}>
 			{#if has(label)}<p id={labelId} data-so-text={so_text?.('label')} class={['topics__label', so_o?.label]}>{label}</p>{/if}
 			<ul class={['topics__list', so_o?.list]}>
 				{#each items as item, at (item.id)}

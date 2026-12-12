@@ -61,7 +61,7 @@
 								{/if}
 							</svelte:element>
 							{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class="team__role">{person.role}</p>{/if}
-							{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class="team__bio">{person.bio}</p>{/if}
+							{#if has(person.bio)}<p data-so-text={so_text?.('people.bio', person.id)} class={['team__bio', so_o?.bio, so_oi?.[person.id]?.bio]}>{person.bio}</p>{/if}
 						</div>
 					</li>
 				{/each}
@@ -240,7 +240,7 @@
 	 * one compact entry under its rule and the biography keeps a readable measure.
 	 */
 	.team__member:where(.team--layout-default .team__grid--portraits > .team__member) {
-		grid-template-columns: clamp(4.5rem, 22%, 7rem) minmax(0, 1fr);
+		grid-template-columns: minmax(clamp(4.5rem, 22%, 7rem), min-content) minmax(0, 1fr);
 		column-gap: var(--so-space-md);
 		row-gap: var(--so-space-xs);
 	}
@@ -251,6 +251,10 @@
 		grid-column: 1;
 		grid-row: 1 / span 2;
 		width: 100%;
+	}
+	/* A portrait still to come keeps the same track as the pictures beside it. */
+	.team__member:where(.team--layout-default .team__grid--portraits > .team__member:has(> :global(.so-img--placeholder))) {
+		grid-template-columns: clamp(4.5rem, 22%, 7rem) minmax(0, 1fr);
 	}
 	:where(.team--layout-default .team__grid--portraits) :is(.team__name, .team__role) {
 		grid-column: 2;

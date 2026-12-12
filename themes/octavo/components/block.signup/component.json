@@ -310,7 +310,9 @@
 				"border",
 				"radius",
 				"shadow",
-				"maxWidth"
+				"maxWidth",
+				"paddingBlock",
+				"minHeight"
 			]
 		},
 		"inner": {
@@ -383,7 +385,18 @@
 		},
 		"body": {
 			"nodeId": "body",
-			"label": "Form"
+			"label": "Form",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"form": {
+			"nodeId": "form",
+			"label": "Form",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			]
 		},
 		"label": {
 			"nodeId": "label",

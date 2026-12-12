@@ -40,29 +40,37 @@
 
 	// A site shows no empty frame where an owner has chosen no picture; the editor does, so there is one to choose.
 	const picture = $derived(has(image) || !!so_text);
+	const poster = $derived(variant_layout.startsWith('poster'));
+	const nameplate = $derived(variant_layout === 'nameplate');
+	const words = $derived(has(body) || has(points) || has(actionLabel) || has(linkLabel));
 </script>
 
+{#snippet titleBlock()}
+	{#if has(eyebrow) || has(heading)}
+		<div class="media__title">
+			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
+			{#if has(heading)}
+				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
+			{/if}
+		</div>
+	{/if}
+{/snippet}
+
 <section
-	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, variant_layout.startsWith('poster') && 'media--spacing-none', variant_layout === 'nameplate' && String(heading ?? '').length > 24 && 'media--long', !picture && 'media--text-only', so_o?.root, className]}
+	class={['media', 'so-section', `media--tone-${variant_tone}`, `media--layout-${variant_layout}`, poster && 'media--spacing-none', nameplate && String(heading ?? '').length > 24 && 'media--long', !picture && 'media--text-only', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
-		<div class={['media__content', so_o?.content]}>
-			{#if has(eyebrow) || has(heading)}
-				<div class="media__title">
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-				</div>
-			{/if}
-			{#if has(body) || has(points) || has(actionLabel) || has(linkLabel)}
-				<div class="media__text">
+		{#if nameplate}{@render titleBlock()}{/if}
+		{#if words || !nameplate}<div class={['media__content', poster ? so_o?.posterContent : so_o?.content]}>
+			{#if !nameplate}{@render titleBlock()}{/if}
+			{#if words}
+				<div class={['media__text', so_o?.copyText]}>
 					{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
 					{#if has(points)}
 						<ul class={['media__points', so_o?.points]}>
 							{#each points as point (point.id)}
-								<li class="media__point">
+								<li class={['media__point', so_o?.point, so_oi?.[point.id]?.point]}>
 									<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
 									<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
 								</li>
@@ -81,10 +89,10 @@
 					{/if}
 				</div>
 			{/if}
-		</div>
+		</div>{/if}
 		{#if picture}
 			<figure class={['media__frame', so_o?.frame]}>
-				<SoImage {image} eager={so_eager} sizes="(min-width: 64rem) 34vw, 100vw" class={['media__image', so_o?.media]} />
+				<SoImage {image} eager={so_eager} sizes="(min-width: 64rem) 34vw, 100vw" class={['media__image', so_o?.media, poster && so_o?.posterMedia]} />
 				{#if has(caption) || has(credit)}
 					<figcaption class={['media__caption', so_o?.caption]}>
 						{#if has(caption)}<span data-so-text={so_text?.('caption')} class="media__note">{caption}</span>{/if}
@@ -120,6 +128,7 @@
 	}
 	.media__inner {
 		--media-split: 4;
+		--media-poster-split: 5;
 		display: flex;
 		flex-direction: column;
 		row-gap: var(--so-space-xl);
@@ -321,8 +330,8 @@
 	}
 	@container (min-width: 40rem) {
 		.media__inner:where(:is(.media--layout-poster, .media--layout-poster-end) .media__inner) {
-			/* The picture takes one twelfth more than its share, so it stands as a poster beside the words. */
-			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * (var(--media-split) + 1) / 12)), 1);
+			/* The poster has a share of its own, five twelfths to begin with. */
+			--media-span: round(max(1, min(var(--media-columns) - 1, var(--media-columns) * var(--media-poster-split) / 12)), 1);
 			--media-bleed: calc(var(--so-container-gutter) + max(0px, (100cqi - var(--so-container-content)) / 2));
 			align-items: stretch;
 		}
@@ -381,9 +390,6 @@
 	 * large as the page allows a short name to be; under it the text reads in the middle of the page and the picture
 	 * stands upright at its shoulder.
 	 */
-	:where(.media--layout-nameplate) .media__content {
-		display: contents;
-	}
 	:where(.media--layout-nameplate) .media__title {
 		order: -2;
 		padding-block-start: 0;
@@ -415,10 +421,9 @@
 			grid-column: 1 / -1;
 			grid-row: 1;
 		}
-		.media__text:where(.media--layout-nameplate .media__text) {
+		:where(.media--layout-nameplate) .media__content {
 			grid-column: 1 / calc(var(--media-columns) - var(--media-span) + 1);
 			grid-row: 2;
-			align-self: start;
 		}
 		:where(.media--layout-nameplate) .media__frame {
 			grid-column: calc(var(--media-columns) - var(--media-span) + 1) / -1;
@@ -426,9 +431,16 @@
 		}
 	}
 	@container (min-width: 56rem) {
+		/* A wide margin before the text, the measure the rest of the author's pages keep. */
+		:where(.media--layout-nameplate) .media__content {
+			display: grid;
+			grid-template-columns: subgrid;
+		}
 		.media__text:where(.media--layout-nameplate .media__text) {
-			/* A wide margin before the text, the measure the rest of the author's pages keep. */
-			grid-column: calc(round(var(--media-columns) / 4, 1) + 1) / calc(var(--media-columns) - var(--media-span) + 1);
+			grid-column: calc(round(var(--media-columns) / 4, 1) + 1) / -1;
+		}
+		.media__text:where(.media--layout-nameplate.media--text-only .media__text) {
+			padding-block-start: calc(var(--so-space-sm) + 1px);
 		}
 	}
 

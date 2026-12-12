@@ -638,6 +638,30 @@
 							"label": "Wide cover"
 						}
 					]
+				},
+				"jacketCoverShare": {
+					"css": "--book-jacket-split",
+					"kind": "number",
+					"label": "Cover field width",
+					"description": "In the jacket layout, how many elevenths of the width the cover’s field takes beside the words.",
+					"min": 4,
+					"max": 6,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide words"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Wide cover"
+						}
+					]
 				}
 			}
 		},
@@ -645,6 +669,22 @@
 			"nodeId": "figure",
 			"label": "Cover container",
 			"styleControls": []
+		},
+		"jacketField": {
+			"nodeId": "jacketField",
+			"label": "Cover field",
+			"styleControls": [
+				"minHeight",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"jacket": {
+			"nodeId": "jacket",
+			"label": "Book cover and shadow",
+			"styleControls": [
+				"maxWidth"
+			]
 		},
 		"cover": {
 			"nodeId": "cover",
@@ -658,7 +698,9 @@
 			"nodeId": "content",
 			"label": "Text",
 			"styleControls": [
-				"rowGap"
+				"rowGap",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"eyebrow": {
@@ -772,6 +814,18 @@
 			],
 			"of": 12,
 			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Cover field and words",
+			"part": "container",
+			"variable": "jacketCoverShare",
+			"between": [
+				"jacketField",
+				"content"
+			],
+			"of": 11,
+			"sizing": "space"
 		}
 	],
 	"variantAxes": {

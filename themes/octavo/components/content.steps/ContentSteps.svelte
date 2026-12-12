@@ -57,9 +57,9 @@
 		{#if has(steps) || has(actionLabel)}
 			<div class={['steps__body', so_o?.body]}>
 				{#if has(steps)}
-					<ol class="steps__list">
+					<ol class={['steps__list', so_o?.list]}>
 						{#each steps as step (step.id)}
-							<li class={['steps__step', iconOf(step) && 'steps__step--icon']}>
+							<li class={['steps__step', iconOf(step) && 'steps__step--icon', so_o?.step, so_oi?.[step.id]?.step]}>
 								<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}>{#if iconOf(step)}<SoIcon name={step.icon} />{/if}</span>
 								<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
 								{#if has(step.description)}

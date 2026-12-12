@@ -255,7 +255,24 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"minHeight"
+				"minHeight",
+				"maxWidth"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
+			]
+		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Notice",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"brand": {
@@ -285,6 +302,13 @@
 				"background",
 				"paddingBlock",
 				"paddingInline"
+			]
+		},
+		"navigationList": {
+			"nodeId": "navigationList",
+			"label": "Menu links",
+			"styleControls": [
+				"columnGap"
 			]
 		},
 		"linkCurrent": {

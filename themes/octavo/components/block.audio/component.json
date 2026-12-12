@@ -138,6 +138,14 @@
 				"maxWidth"
 			]
 		},
+		"recordingCaption": {
+			"nodeId": "recordingCaption",
+			"label": "Recording title",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			]
+		},
 		"transcriptLabel": {
 			"nodeId": "transcriptLabel",
 			"label": "Transcript label",
@@ -160,7 +168,10 @@
 			"label": "Download link",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	},

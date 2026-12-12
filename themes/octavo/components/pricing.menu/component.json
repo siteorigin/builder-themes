@@ -190,7 +190,33 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"categoryShare": {
+					"css": "--menu-category-share",
+					"kind": "number",
+					"label": "Category width",
+					"description": "How many of twelve columns each category’s name takes beside its rows, in one column from tablet up.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide menu"
+						},
+						{
+							"value": 4,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -224,6 +250,13 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"items": {
+			"nodeId": "items",
+			"label": "Rows",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"item": {

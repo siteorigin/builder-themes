@@ -434,7 +434,7 @@
 		<div class={['so-form__well', so_o?.body]}>
 			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 			<form
-				class={['so-form__form', oneRow && 'so-form__form--row']}
+				class={['so-form__form', oneRow && 'so-form__form--row', so_o?.form]}
 				method="POST"
 				action={nativeAction}
 				enctype={sendsFiles ? 'multipart/form-data' : undefined}
@@ -559,6 +559,7 @@
 		--so-form-on-tick: var(--so-color-on-brand);
 		--so-form-error: var(--so-color-error);
 		container: so-signup / inline-size;
+		align-content: center;
 		padding-block: var(--so-space-lg);
 		padding-inline: 0;
 		background-color: var(--so-color-background);

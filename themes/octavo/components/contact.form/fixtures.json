@@ -629,5 +629,35 @@
 		"variants": {
 			"layout": "letter"
 		}
+	},
+	"split-intro-narrow": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:panelIntroShare": 4
+				}
+			}
+		}
+	},
+	"split-intro-wide": {
+		"props": {
+			"endpoint": "https://forms.example.com/f/sample"
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:panelIntroShare": 7
+				}
+			}
+		}
 	}
 }

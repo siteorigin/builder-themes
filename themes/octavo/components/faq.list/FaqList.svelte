@@ -112,6 +112,7 @@
 	}
 	.faq__inner {
 		--faq-split: 3;
+		--faq-picture-split: 5;
 		display: flex;
 		flex-direction: column;
 		row-gap: var(--so-space-xl);
@@ -177,6 +178,8 @@
 	}
 
 	.faq__list {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
 		min-inline-size: 0;
 	}
 	.faq__item {
@@ -271,7 +274,7 @@
 	@container (min-width: 40rem) {
 		.faq__inner:where(.faq--pictured .faq__inner) {
 			display: grid;
-			grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+			grid-template-columns: minmax(0, 1fr) calc((100% - var(--so-space-xl)) * var(--faq-picture-split) / 11);
 			grid-template-rows: auto 1fr;
 			column-gap: var(--so-space-xl);
 		}

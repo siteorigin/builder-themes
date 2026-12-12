@@ -49,7 +49,7 @@
 				</div>
 			{/if}
 			{#if has(lead) || hasActions}
-			<div class={['cta__body', so_o?.body]}>
+			<div class={['cta__body', variant_tone.startsWith('cover') ? so_o?.coverBody : so_o?.body]}>
 			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['cta__lead', so_o?.lead]}>{lead}</p>{/if}
 			{#if hasActions}
 				<div class={['cta__actions', so_o?.actions]}>
@@ -116,6 +116,7 @@
 
 	.cta__panel {
 		--cta-split: 3;
+		--cta-cover-split: 7;
 		position: relative;
 		display: flex;
 		flex-direction: column;
@@ -226,7 +227,7 @@
 			grid-column: calc(var(--cta-rail) + 1) / -1;
 		}
 		.cta__panel:where(:is(.cta--tone-cover, .cta--tone-cover-2, .cta--tone-cover-3) .cta__panel) {
-			--cta-rail: round(max(1, min(var(--cta-columns) - 1, var(--cta-columns) * (var(--cta-split) + 4) / 12)), 1);
+			--cta-rail: round(max(1, min(var(--cta-columns) - 1, var(--cta-columns) * var(--cta-cover-split) / 12)), 1);
 			align-items: end;
 		}
 		:where(.cta__copy) + .cta__body {

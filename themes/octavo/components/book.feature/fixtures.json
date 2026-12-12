@@ -532,5 +532,49 @@
 		"variants": {
 			"layout": "jacket"
 		}
+	},
+	"jacket-cover-narrow": {
+		"props": {
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			},
+			"coverTitle": "The Salt Ledger",
+			"coverAuthor": "Mara Linden",
+			"body": [],
+			"retailers": []
+		},
+		"variants": {
+			"layout": "jacket"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:jacketCoverShare": 4
+				}
+			}
+		}
+	},
+	"jacket-cover-wide": {
+		"props": {
+			"cover": {
+				"assetId": "@media:cover-salt-ledger",
+				"alt": "Cover of The Salt Ledger"
+			},
+			"coverTitle": "The Salt Ledger",
+			"coverAuthor": "Mara Linden",
+			"body": [],
+			"retailers": []
+		},
+		"variants": {
+			"layout": "jacket"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:jacketCoverShare": 6
+				}
+			}
+		}
 	}
 }

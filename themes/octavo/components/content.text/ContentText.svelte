@@ -108,6 +108,7 @@
 		text-wrap: balance;
 	}
 	.text__content {
+		--text-letter-inset: 9;
 		min-inline-size: 0;
 	}
 
@@ -349,7 +350,7 @@
 		}
 		/* The text starts a step in from the heading, as a letter's does under its salutation. */
 		:where(.text--layout-letter) .text__content {
-			padding-inline-start: clamp(0px, 9cqi, 8rem);
+			padding-inline-start: clamp(0px, calc(var(--text-letter-inset) * 1cqi), 8rem);
 		}
 	}
 

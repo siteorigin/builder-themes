@@ -97,7 +97,7 @@
 		{#if has(days) || has(actionLabel)}
 			<div class={['schedule__body', so_o?.body]}>
 				{#each days as day (day.id)}
-					<div class="schedule__day">
+					<div class={['schedule__day', so_o?.dayGroup]}>
 						{#if has(day.label)}
 							<svelte:element this={dayHeading} class={['schedule__day-heading', so_o?.day]}>{day.label}</svelte:element>
 						{/if}
@@ -126,7 +126,7 @@
 												{#if when && has(words(item.time))}<span class={['schedule__time', 'schedule__time--meta', so_o?.time]}><bdi data-so-text={so_text?.('items.time', item.id)}>{item.time}</bdi></span>{/if}
 											</p>
 										{/if}
-										{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class="schedule__details">{item.details}</p>{/if}
+										{#if has(words(item.details))}<p data-so-text={so_text?.('items.details', item.id)} class={['schedule__details', so_o?.itemDetails]}>{item.details}</p>{/if}
 									</div>
 									{#if has(status) || has(words(item.linkLabel))}
 										<div class="schedule__aside">

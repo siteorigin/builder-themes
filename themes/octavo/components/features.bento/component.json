@@ -449,7 +449,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowSpan"
 			]
 		},
 		"featuredBody": {
@@ -457,7 +458,8 @@
 			"label": "Large cell text",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"rowGap"
 			]
 		},
 		"featuredImage": {
@@ -468,7 +470,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"minHeight"
 			]
 		},
 		"card": {
@@ -492,7 +495,8 @@
 			"label": "Cell text",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"rowGap"
 			],
 			"list": "items"
 		},

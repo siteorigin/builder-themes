@@ -454,7 +454,7 @@
 <section class={['so-form', 'so-section', variant_layout === 'letter' ? `so-form--desk-${variant_tone}` : `so-form--tone-${variant_tone}`, `so-form--layout-${variant_layout}`, variant_layout === 'split' && `so-form--ink-${variant_ink} so-form--spacing-none`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', (has(eyebrow) || has(heading) || has(lead)) && 'so-form__inner--rail', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
-		<div class={['so-form__intro', so_o?.intro]}>
+		<div class={['so-form__intro', variant_layout === 'split' ? so_o?.panelIntro : so_o?.intro]}>
 		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 		<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
 		{#if has(heading)}
@@ -614,6 +614,7 @@
 	}
 	.so-form__inner {
 		--form-split: 3;
+		--form-panel-split: 5;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -991,7 +992,7 @@
 
 	/*
 	 * Cover ink: the heading and its line on a field that runs off the page's start edge and the section's whole height,
-	 * the form on the section's own ground beside it. The field takes two twelfths more than the rail's share.
+	 * the form on the section's own ground beside it. The field has a share of its own, five twelfths to begin with.
 	 */
 	.so-form:where(.so-form--ink-first) {
 		--form-field: var(--so-color-cover, var(--so-color-brand));
@@ -1060,7 +1061,7 @@
 	@container (min-width: 56rem) {
 		.so-form__inner:where(.so-form--layout-split .so-form__inner--rail) {
 			--form-columns: max(2, var(--so-grid-columns));
-			--form-rail: round(max(1, min(var(--form-columns) - 1, var(--form-columns) * (var(--form-split) + 2) / 12)), 1);
+			--form-rail: round(max(1, min(var(--form-columns) - 1, var(--form-columns) * var(--form-panel-split) / 12)), 1);
 			--form-bleed: calc(var(--so-container-gutter) + max(0px, (100cqi - var(--so-container-content)) / 2));
 			align-items: stretch;
 			min-block-size: min(46rem, 100svh - 5rem);

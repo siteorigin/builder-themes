@@ -356,7 +356,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"color"
+				"color",
+				"minHeight"
 			]
 		},
 		"container": {
@@ -369,7 +370,46 @@
 		"columns": {
 			"nodeId": "columns",
 			"label": "Columns",
-			"styleControls": []
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"brandShare": {
+					"css": "--footer-brand-split",
+					"kind": "number",
+					"label": "Brand width",
+					"description": "How many of twelve columns the name and tagline take beside the links.",
+					"min": 3,
+					"max": 5,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 3,
+							"label": "One quarter"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 5,
+							"label": "Wide brand"
+						}
+					]
+				}
+			}
+		},
+		"identity": {
+			"nodeId": "identity",
+			"label": "Name and tagline",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"linkGroups": {
+			"nodeId": "linkGroups",
+			"label": "Links"
 		},
 		"logo": {
 			"nodeId": "logo",
@@ -385,6 +425,13 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"tagline": {
+			"nodeId": "tagline",
+			"label": "Tagline",
+			"styleControls": [
+				"maxWidth"
 			]
 		},
 		"copyright": {
@@ -699,6 +746,20 @@
 				"copyright": "© {year} The Open Notebook",
 				"legal": []
 			}
+		}
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Brand and links",
+			"part": "columns",
+			"variable": "brandShare",
+			"between": [
+				"identity",
+				"linkGroups"
+			],
+			"of": 12,
+			"sizing": "tracks"
 		}
 	]
 }

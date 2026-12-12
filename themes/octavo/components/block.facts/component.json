@@ -266,6 +266,35 @@
         "maxWidth"
       ]
     },
+    "list": {
+      "nodeId": "list",
+      "label": "Facts",
+      "styleControls": [
+        "gap"
+      ],
+      "variables": {
+        "labelShare": {
+          "css": "--facts-label-share",
+          "kind": "number",
+          "label": "Label width",
+          "description": "How many fifths of each row its label takes, with the labels beside their values.",
+          "min": 1,
+          "max": 4,
+          "step": 1,
+          "default": 2,
+          "presets": [
+            {
+              "value": 2,
+              "label": "Standard"
+            },
+            {
+              "value": 3,
+              "label": "Wide labels"
+            }
+          ]
+        }
+      }
+    },
     "row": {
       "nodeId": "row",
       "label": "Fact",

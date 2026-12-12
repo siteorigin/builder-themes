@@ -325,12 +325,71 @@
 							"label": "Wide introduction"
 						}
 					]
+				},
+				"desksIntroShare": {
+					"css": "--contact-desks-split",
+					"kind": "number",
+					"label": "Departments heading width",
+					"description": "In the departments layout, how many of twelve columns the introduction takes beside the departments.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide departments"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide introduction"
+						}
+					]
+				},
+				"picturePercent": {
+					"css": "--contact-picture-percent",
+					"kind": "number",
+					"label": "Picture width (%)",
+					"description": "In the invitation layout, how much of the page’s width the picture takes beside the words, from tablet up.",
+					"min": 32,
+					"max": 50,
+					"step": 1,
+					"default": 42,
+					"presets": [
+						{
+							"value": 36,
+							"label": "Narrow picture"
+						},
+						{
+							"value": 42,
+							"label": "Standard"
+						},
+						{
+							"value": 48,
+							"label": "Wide picture"
+						}
+					]
 				}
 			}
 		},
 		"content": {
 			"nodeId": "content",
 			"label": "Introduction",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"desksContent": {
+			"nodeId": "desksContent",
+			"label": "Departments introduction",
 			"styleControls": [
 				"gap"
 			]
@@ -423,6 +482,18 @@
 			"variable": "introShare",
 			"between": [
 				"content",
+				"list"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Departments introduction and list",
+			"part": "container",
+			"variable": "desksIntroShare",
+			"between": [
+				"desksContent",
 				"list"
 			],
 			"of": 12,

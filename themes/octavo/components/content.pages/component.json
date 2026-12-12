@@ -291,7 +291,33 @@
 				"gridAutoRows",
 				"gridAutoColumns",
 				"gap"
-			]
+			],
+			"variables": {
+				"thumbnailScale": {
+					"css": "--pages-thumbnail-scale",
+					"kind": "number",
+					"label": "Thumbnail size (%)",
+					"description": "How large the thumbnails are beside the titles, as a percentage of their usual size.",
+					"min": 75,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 85,
+							"label": "Compact"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 115,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -307,6 +333,13 @@
 				"transition",
 				"transitionDuration",
 				"transitionEasing"
+			]
+		},
+		"cardCopy": {
+			"nodeId": "cardCopy",
+			"label": "Title and description",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"cardImage": {
@@ -335,7 +368,8 @@
 			"label": "Description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},

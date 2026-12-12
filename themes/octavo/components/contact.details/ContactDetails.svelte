@@ -41,10 +41,10 @@
 	class={['contact', 'so-section', `contact--tone-${variant_tone}`, `contact--layout-${variant_layout}`, pictured && 'contact--pictured', headingLevel === 'h1' && 'contact--page', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if pictured}<SoImage {image} eager={so_eager} sizes="(min-width: 44rem) 42vw, 100vw" class={['contact__image', so_o?.image]} />{/if}
 	<div class={['contact__inner', (has(eyebrow) || has(heading) || has(lead) || has(actionLabel)) && variant_layout !== 'statement' && 'contact__inner--rail', so_o?.container]}>
+		{#if pictured}<SoImage {image} eager={so_eager} sizes="(min-width: 44rem) 42vw, 100vw" class={['contact__image', so_o?.image]} />{/if}
 		{#if has(eyebrow) || has(heading) || has(lead) || has(actionLabel)}
-			<div class={['contact__content', so_o?.content]}>
+			<div class={['contact__content', variant_layout === 'desks' ? so_o?.desksContent : so_o?.content]}>
 				{#if has(eyebrow) || has(heading) || has(lead)}
 					<div class={['contact__intro', so_o?.intro]}>
 						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="contact__eyebrow">{eyebrow}</p>{/if}
@@ -92,7 +92,8 @@
 	}
 	.contact__inner {
 		--contact-split: 3;
-		--contact-share: var(--contact-split);
+		--contact-desks-split: 5;
+		--contact-picture-percent: 42;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -236,7 +237,7 @@
 	@container (min-width: 56rem) {
 		.contact__inner:where(.contact__inner--rail) {
 			--contact-columns: max(2, var(--so-grid-columns));
-			--contact-rail: round(max(1, min(var(--contact-columns) - 1, var(--contact-columns) * var(--contact-share) / 12)), 1);
+			--contact-rail: round(max(1, min(var(--contact-columns) - 1, var(--contact-columns) * var(--contact-split) / 12)), 1);
 			display: grid;
 			grid-template-columns: repeat(var(--contact-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
@@ -252,10 +253,12 @@
 
 	/*
 	 * Invitation and Departments open a page: no rules and no icons, the heading at the display size. Departments'
-	 * heading takes two twelfths more than the rail's share, for the larger words.
+	 * heading has a share of its own, wider than the rail's, for the larger words.
 	 */
-	.contact__inner:where(.contact--layout-desks .contact__inner) {
-		--contact-share: calc(var(--contact-split) + 2);
+	@container (min-width: 56rem) {
+		.contact__inner:where(.contact--layout-desks .contact__inner--rail) {
+			--contact-rail: round(max(1, min(var(--contact-columns) - 1, var(--contact-columns) * var(--contact-desks-split) / 12)), 1);
+		}
 	}
 	:where(.contact--layout-statement, .contact--layout-desks) .contact__content {
 		padding-block-start: 0;
@@ -353,7 +356,7 @@
 		display: block;
 		inline-size: calc(100% + 2 * var(--so-container-gutter));
 		max-inline-size: none;
-		margin-block: calc(-1 * var(--so-space-section)) var(--so-space-lg);
+		margin-block: calc(-1 * var(--so-space-section)) calc(var(--so-space-lg) - var(--so-space-xl));
 		margin-inline: calc(-1 * var(--so-container-gutter));
 		aspect-ratio: 5 / 6;
 		object-fit: cover;
@@ -394,7 +397,7 @@
 			position: absolute;
 			inset-block: 0;
 			inset-inline-start: 0;
-			inline-size: 42%;
+			inline-size: calc(var(--contact-picture-percent) * 1%);
 			block-size: 100%;
 			margin: 0;
 			aspect-ratio: auto;
@@ -403,7 +406,7 @@
 		.contact__inner:where(.contact--pictured .contact__inner) {
 			justify-content: center;
 			min-block-size: 34rem;
-			padding-inline-start: calc(0.42 * (100cqi + 2 * var(--so-container-gutter)) + var(--so-space-xl) - var(--so-container-gutter) - max(0px, (100cqi - var(--so-container-content)) / 2));
+			padding-inline-start: calc(var(--contact-picture-percent) / 100 * (100cqi + 2 * var(--so-container-gutter)) + var(--so-space-xl) - var(--so-container-gutter) - max(0px, (100cqi - var(--so-container-content)) / 2));
 		}
 		:where(.contact--pictured.contact--page) .contact__heading {
 			font-size: min(calc(var(--so-text-display-size) * 1.9), 9.4cqi);

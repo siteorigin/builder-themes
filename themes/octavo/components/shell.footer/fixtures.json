@@ -761,5 +761,250 @@
 			"legal": [],
 			"social": []
 		}
+	},
+	"brand-wide": {
+		"props": {
+			"siteName": "Field Notes Quarterly",
+			"tagline": "A small quarterly about everyday design and the places we share.",
+			"linksHeading": "Topics",
+			"links2Heading": "The publication",
+			"links": [
+				{
+					"id": "l0",
+					"label": "Objects",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/objects"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l1",
+					"label": "Streets",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/streets"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "Interiors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/interiors"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l3",
+					"label": "Materials",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/materials"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "Maps",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/maps"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l5",
+					"label": "Essays",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/essays"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l10",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l11",
+					"label": "Contributors",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contributors"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l12",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/archive"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l13",
+					"label": "Subscribe",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/subscribe"
+					},
+					"column": "2"
+				}
+			],
+			"contact": [
+				{
+					"id": "c1",
+					"label": "editors@example.com",
+					"link": {
+						"type": "email",
+						"target": "editors@example.com"
+					}
+				},
+				{
+					"id": "c2",
+					"label": "We reply within two working days",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"legal": [
+				{
+					"id": "p0",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p1",
+					"label": "Corrections",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/corrections"
+					}
+				},
+				{
+					"id": "p2",
+					"label": "Terms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/terms"
+					}
+				}
+			],
+			"social": [
+				{
+					"id": "s1",
+					"icon": "instagram",
+					"label": "Field Notes Quarterly on Instagram",
+					"link": {
+						"type": "url",
+						"target": "https://www.instagram.com/"
+					}
+				},
+				{
+					"id": "s2",
+					"icon": "linkedin",
+					"label": "Field Notes Quarterly on LinkedIn",
+					"link": {
+						"type": "url",
+						"target": "https://www.linkedin.com/"
+					}
+				}
+			],
+			"copyright": "© {year} Field Notes Quarterly"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:brandShare": 5
+				}
+			}
+		}
+	},
+	"one-row-brand-wide": {
+		"variants": {
+			"layout": "minimal"
+		},
+		"props": {
+			"siteName": "Useful on Fridays",
+			"tagline": "One short email, every Friday.",
+			"links": [
+				{
+					"id": "l1",
+					"label": "Archive",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/archive"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l2",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					},
+					"column": "2"
+				},
+				{
+					"id": "l3",
+					"label": "Subscribe",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/subscribe"
+					},
+					"column": "1"
+				},
+				{
+					"id": "l4",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					},
+					"column": "2"
+				}
+			],
+			"legal": [
+				{
+					"id": "p0",
+					"label": "Privacy",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/privacy"
+					}
+				},
+				{
+					"id": "p1",
+					"label": "Corrections",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/corrections"
+					}
+				}
+			],
+			"copyright": "© {year} Useful on Fridays"
+		},
+		"overrides": {
+			"columns": {
+				"base": {
+					"var:brandShare": 5
+				}
+			}
+		}
 	}
 }

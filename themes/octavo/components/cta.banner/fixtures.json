@@ -161,5 +161,53 @@
 		"variants": {
 			"tone": "cover"
 		}
+	},
+	"cover-intro-narrow": {
+		"props": {
+			"primaryLabel": "Read the current issue",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/issues/current"
+			},
+			"secondaryLabel": "Browse the archive",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			}
+		},
+		"variants": {
+			"tone": "cover"
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:coverIntroShare": 6
+				}
+			}
+		}
+	},
+	"cover-intro-wide": {
+		"props": {
+			"primaryLabel": "Read the current issue",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/issues/current"
+			},
+			"secondaryLabel": "Browse the archive",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/archive"
+			}
+		},
+		"variants": {
+			"tone": "cover"
+		},
+		"overrides": {
+			"panel": {
+				"base": {
+					"var:coverIntroShare": 9
+				}
+			}
+		}
 	}
 }

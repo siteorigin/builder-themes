@@ -170,7 +170,9 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"rowGap"
+				"rowGap",
+				"paddingBlock",
+				"paddingInline"
 			],
 			"variables": {
 				"headingShare": {
@@ -225,7 +227,37 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline"
-			]
+			],
+			"variables": {
+				"letterInset": {
+					"css": "--text-letter-inset",
+					"kind": "number",
+					"label": "Letter text inset",
+					"description": "In the letter layout, how far the text starts in from the heading, as a percentage of the section’s width.",
+					"min": 0,
+					"max": 12,
+					"step": 1,
+					"default": 9,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 6,
+							"label": "Small step"
+						},
+						{
+							"value": 9,
+							"label": "Standard"
+						},
+						{
+							"value": 12,
+							"label": "Deep step"
+						}
+					]
+				}
+			}
 		},
 		"body": {
 			"nodeId": "body",

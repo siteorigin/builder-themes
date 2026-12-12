@@ -67,5 +67,53 @@
 				"target": "https://example.com/issues"
 			}
 		}
+	},
+	"deck-heading-narrow": {
+		"props": {
+			"primaryLabel": "Read the lead story",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/lead"
+			},
+			"secondaryLabel": "See all issues",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issues"
+			}
+		},
+		"variants": {
+			"layout": "start"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
+	},
+	"deck-heading-wide": {
+		"props": {
+			"primaryLabel": "Read the lead story",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/lead"
+			},
+			"secondaryLabel": "See all issues",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/issues"
+			}
+		},
+		"variants": {
+			"layout": "start"
+		},
+		"overrides": {
+			"content": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
 	}
 }

@@ -724,6 +724,68 @@
 				"minHeight"
 			]
 		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"promiseShare": {
+					"css": "--edition-promise-split",
+					"kind": "number",
+					"label": "Opening words width",
+					"description": "In the opening layout, how many of twelve columns the words take beside the letter.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide letter"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Standard"
+						}
+					]
+				},
+				"pictureShare": {
+					"css": "--edition-picture-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "In the opening layout with a picture, how many thirteenths of the width the picture takes beside the letter.",
+					"min": 6,
+					"max": 9,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 7,
+							"label": "Wide letter"
+						},
+						{
+							"value": 8,
+							"label": "Standard"
+						},
+						{
+							"value": 9,
+							"label": "Wide picture"
+						}
+					]
+				}
+			}
+		},
+		"letterColumn": {
+			"nodeId": "letterColumn",
+			"label": "Letter"
+		},
 		"sheet": {
 			"nodeId": "sheet",
 			"label": "Sheet",
@@ -734,16 +796,49 @@
 				"paddingBlock",
 				"paddingInline",
 				"maxWidth",
-				"rowGap"
-			]
+				"rowGap",
+				"minHeight",
+				"marginBlockStart"
+			],
+			"variables": {
+				"folioShare": {
+					"css": "--edition-folio-split",
+					"kind": "number",
+					"label": "Issue details width",
+					"description": "In the open layout, how many of twelve columns the issue’s details take beside the page.",
+					"min": 2,
+					"max": 5,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 2,
+							"label": "Wide page"
+						},
+						{
+							"value": 3,
+							"label": "One quarter"
+						},
+						{
+							"value": 5,
+							"label": "Wide details"
+						}
+					]
+				}
+			}
 		},
 		"masthead": {
 			"nodeId": "masthead",
 			"label": "Masthead line",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"gap"
 			]
+		},
+		"sheetCopy": {
+			"nodeId": "sheetCopy",
+			"label": "Page text"
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -837,7 +932,9 @@
 		"promiseImage": {
 			"nodeId": "promiseImage",
 			"label": "Illustration",
-			"styleControls": []
+			"styleControls": [
+				"marginBlockStart"
+			]
 		}
 	},
 	"variantAxes": {
@@ -971,6 +1068,44 @@
 				"actionLabel": "Read the whole edition",
 				"note": ""
 			}
+		}
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Opening words and letter",
+			"part": "container",
+			"variable": "promiseShare",
+			"between": [
+				"promise",
+				"letterColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Picture and letter",
+			"part": "container",
+			"variable": "pictureShare",
+			"between": [
+				"promiseImage",
+				"letterColumn"
+			],
+			"of": 13,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Issue details and page",
+			"part": "sheet",
+			"variable": "folioShare",
+			"between": [
+				"masthead",
+				"sheetCopy"
+			],
+			"of": 12,
+			"sizing": "tracks"
 		}
 	]
 }

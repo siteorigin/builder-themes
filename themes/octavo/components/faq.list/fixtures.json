@@ -566,5 +566,129 @@
 			"layout": "answers",
 			"tone": "inverse"
 		}
+	},
+	"open-picture-narrow": {
+		"props": {
+			"image": {
+				"assetId": "@media:envelope",
+				"alt": "An open envelope, a map and keys"
+			}
+		},
+		"variants": {
+			"layout": "open"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 3
+				}
+			}
+		}
+	},
+	"open-picture-wide": {
+		"props": {
+			"image": {
+				"assetId": "@media:envelope",
+				"alt": "An open envelope, a map and keys"
+			}
+		},
+		"variants": {
+			"layout": "open"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 6
+				}
+			}
+		}
+	},
+	"answers-picture-share-narrow": {
+		"props": {
+			"items": [
+				{
+					"id": "q1",
+					"question": "How often does it come out?",
+					"answer": [
+						"Four times a year.",
+						"In March, June, September and December."
+					]
+				},
+				{
+					"id": "q2",
+					"question": "Can I send you a piece I have already published somewhere else?",
+					"answer": [
+						"Only if it was published some while ago and in another country."
+					]
+				},
+				{
+					"id": "q3",
+					"question": "What does it cost?",
+					"answer": [
+						"Nothing.",
+						"It is free to read, and there is no paid edition."
+					]
+				}
+			],
+			"image": {
+				"assetId": "@media:envelope",
+				"alt": "An open envelope, a map and keys"
+			}
+		},
+		"variants": {
+			"layout": "answers",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 3
+				}
+			}
+		}
+	},
+	"answers-picture-share-wide": {
+		"props": {
+			"items": [
+				{
+					"id": "q1",
+					"question": "How often does it come out?",
+					"answer": [
+						"Four times a year.",
+						"In March, June, September and December."
+					]
+				},
+				{
+					"id": "q2",
+					"question": "Can I send you a piece I have already published somewhere else?",
+					"answer": [
+						"Only if it was published some while ago and in another country."
+					]
+				},
+				{
+					"id": "q3",
+					"question": "What does it cost?",
+					"answer": [
+						"Nothing.",
+						"It is free to read, and there is no paid edition."
+					]
+				}
+			],
+			"image": {
+				"assetId": "@media:envelope",
+				"alt": "An open envelope, a map and keys"
+			}
+		},
+		"variants": {
+			"layout": "answers",
+			"tone": "inverse"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:pictureShare": 6
+				}
+			}
+		}
 	}
 }

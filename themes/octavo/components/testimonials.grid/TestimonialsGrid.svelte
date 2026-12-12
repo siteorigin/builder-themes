@@ -49,7 +49,7 @@
 							item.featured ? so_oi?.[item.id]?.featuredCard : so_oi?.[item.id]?.card
 						]}
 					>
-						<blockquote class="testimonials__blockquote">
+						<blockquote class={['testimonials__blockquote', so_o?.quoteBlock]}>
 							<p
 								data-so-text={so_text?.('items.quote', item.id)}
 								class={[

@@ -54,12 +54,14 @@
 	} = $props();
 
 	const opening = $derived(variant_layout === 'opening');
+	const promised = $derived(opening && (has(promise) || has(promiseLead) || has(promiseLabel)));
+	const illustrated = $derived(promised && has(promiseImage));
 	const masthead = $derived(has(eyebrow) || has(issue) || has(date));
 </script>
 
-<section class={['edition', 'so-section', `edition--tone-${variant_tone}`, `edition--layout-${variant_layout}`, opening && `edition--ink-${variant_ink} edition--spacing-none`, opening && String(promise ?? '').length > 48 && 'edition--long', so_o?.root, className]} id={so_id}>
-	<div class="edition__inner">
-		{#if opening && (has(promise) || has(promiseLead) || has(promiseLabel))}
+<section class={['edition', 'so-section', `edition--tone-${variant_tone}`, `edition--layout-${variant_layout}`, opening && `edition--ink-${variant_ink} edition--spacing-none`, opening && String(promise ?? '').length > 48 && 'edition--long', illustrated && 'edition--illustrated', so_o?.root, className]} id={so_id}>
+	<div class={['edition__inner', so_o?.container]}>
+		{#if promised}
 			<header class={['edition__promise', so_o?.promise]}>
 				{#if has(promiseKicker)}<p data-so-text={so_text?.('promiseKicker')} class="edition__promise-kicker">{promiseKicker}</p>{/if}
 				{#if has(promise)}<h1 data-so-text={so_text?.('promise')} class={['edition__promise-heading', so_o?.promiseHeading]}>{promise}</h1>{/if}
@@ -68,35 +70,41 @@
 					<SoLink data-so-text={so_text?.('promiseLabel')} link={promiseLink} appearance="primary" class={['edition__promise-action', so_o?.promiseAction]}>{promiseLabel}</SoLink>
 				{/if}
 				{#if has(promiseNote)}<p data-so-text={so_text?.('promiseNote')} class="edition__promise-note">{promiseNote}</p>{/if}
-				{#if has(promiseImage)}<SoImage image={promiseImage} eager={so_eager} sizes="(min-width: 64rem) 58vw, 100vw" class={['edition__promise-image', so_o?.promiseImage]} />{/if}
 			</header>
+			{#if has(promiseImage)}<SoImage image={promiseImage} eager={so_eager} sizes="(min-width: 64rem) 58vw, 100vw" class={['edition__promise-image', so_o?.promiseImage]} />{/if}
 		{/if}
-		<article class={['edition__sheet', variant_layout !== 'open' && 'so-surface', so_o?.sheet]}>
-			{#if masthead}
-				<header class={['edition__masthead', so_o?.masthead]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="edition__eyebrow">{eyebrow}</p>{/if}
-					{#if has(issue) || has(date)}
-						<p class="edition__issue">
-							{#if has(issue)}<span data-so-text={so_text?.('issue')} class="edition__number">{issue}</span>{/if}
-							{#if has(date)}<span data-so-text={so_text?.('date')} class="edition__date">{date}</span>{/if}
-						</p>
+		<div class={['edition__letter', opening && so_o?.letterColumn]}>
+			<article class={['edition__sheet', variant_layout !== 'open' && 'so-surface', so_o?.sheet]}>
+				{#if masthead}
+					<header class={['edition__masthead', so_o?.masthead]}>
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="edition__eyebrow">{eyebrow}</p>{/if}
+						{#if has(issue) || has(date)}
+							<p class="edition__issue">
+								{#if has(issue)}<span data-so-text={so_text?.('issue')} class="edition__number">{issue}</span>{/if}
+								{#if has(date)}<span data-so-text={so_text?.('date')} class="edition__date">{date}</span>{/if}
+							</p>
+						{/if}
+					</header>
+				{/if}
+				{#if has(heading) || has(lead) || has(body) || has(actionLabel) || has(note)}
+				<div class={['edition__copy', so_o?.sheetCopy]}>
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['edition__heading', so_o?.heading]}>{heading}</svelte:element>
 					{/if}
-				</header>
-			{/if}
-			{#if has(heading)}
-				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['edition__heading', so_o?.heading]}>{heading}</svelte:element>
-			{/if}
-			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['edition__lead', so_o?.lead]}>{lead}</p>{/if}
-			{#if has(body)}
-				<div class="edition__excerpt">
-					<SoRichText data-so-text={so_text?.('body')} value={body} class={['edition__body', so_o?.body]} />
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['edition__lead', so_o?.lead]}>{lead}</p>{/if}
+					{#if has(body)}
+						<div class="edition__excerpt">
+							<SoRichText data-so-text={so_text?.('body')} value={body} class={['edition__body', so_o?.body]} />
+						</div>
+					{/if}
+					{#if has(actionLabel)}
+						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="secondary" class={['edition__action', so_o?.action]}>{actionLabel}</SoLink>
+					{/if}
+					{#if has(note)}<p data-so-text={so_text?.('note')} class={['edition__note', so_o?.note]}>{note}</p>{/if}
 				</div>
-			{/if}
-			{#if has(actionLabel)}
-				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="secondary" class={['edition__action', so_o?.action]}>{actionLabel}</SoLink>
-			{/if}
-			{#if has(note)}<p data-so-text={so_text?.('note')} class={['edition__note', so_o?.note]}>{note}</p>{/if}
-		</article>
+				{/if}
+			</article>
+		</div>
 	</div>
 </section>
 
@@ -134,17 +142,28 @@
 	}
 
 	.edition__inner {
+		--edition-promise-split: 7;
+		--edition-picture-split: 8;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 	}
 
+	.edition__letter {
+		min-width: 0;
+	}
 	.edition__sheet {
+		--edition-folio-split: 3;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		justify-items: start;
 		row-gap: var(--so-space-md);
 	}
-	.edition__sheet > * {
+	/* The page's words, one run with the folio above them until the open page sets the two side by side. */
+	.edition__copy {
+		display: contents;
+	}
+	.edition__sheet > *,
+	.edition__copy > * {
 		min-width: 0;
 		max-width: 100%;
 	}
@@ -247,10 +266,10 @@
 		letter-spacing: var(--so-text-small-tracking);
 	}
 	/* The promise's illustration, drawn for the field it lies on, so it has no frame and runs off the page's edge. */
-	:where(.edition__promise) :global(.edition__promise-image) {
+	:where(.edition__inner) :global(.edition__promise-image) {
 		inline-size: calc(100% + 2 * var(--so-container-gutter));
 		max-inline-size: none;
-		margin-block-start: var(--so-space-md);
+		margin-block-start: calc(var(--so-space-md) - var(--so-space-xl));
 		margin-inline: calc(-1 * var(--so-container-gutter));
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
@@ -360,7 +379,7 @@
 	/* Opening, on a wide page: the promise on seven columns, held in view; the letter on five, starting under the masthead. */
 	@container edition (min-width: 56rem) {
 		.edition__inner:where(.edition--layout-opening .edition__inner) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc((100% - var(--so-space-xl)) * var(--edition-promise-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 			align-items: start;
 		}
@@ -373,26 +392,26 @@
 		 * With a picture the promise runs across the whole field, the picture lies under it on seven columns at its own
 		 * shape (nothing cut off), and the letter is a page laid beside it, under the promise's line and its action.
 		 */
-		.edition__promise:where(:has(:global(.edition__promise-image))) {
+		.edition__promise:where(.edition--illustrated .edition__promise) {
 			display: contents;
 		}
-		.edition__inner:where(:has(> .edition__promise :global(.edition__promise-image))) {
-			grid-template-columns: minmax(0, 8fr) minmax(0, 5fr);
+		.edition__inner:where(.edition--illustrated .edition__inner) {
+			grid-template-columns: calc((100% - var(--so-space-xl)) * var(--edition-picture-split) / 13) minmax(0, 1fr);
 			grid-template-rows: auto auto auto auto auto 1fr;
 			column-gap: var(--so-space-xl);
 			row-gap: 0;
 		}
-		:where(.edition__promise:has(:global(.edition__promise-image))) > :is(.edition__promise-kicker, .edition__promise-heading) {
+		:where(.edition--illustrated .edition__promise) > :is(.edition__promise-kicker, .edition__promise-heading) {
 			grid-column: 1 / -1;
 		}
-		:where(.edition__promise:has(:global(.edition__promise-image))) > :is(.edition__promise-lead, .edition__promise-note) {
+		:where(.edition--illustrated .edition__promise) > :is(.edition__promise-lead, .edition__promise-note) {
 			grid-column: 2;
 		}
-		:where(.edition__promise:has(:global(.edition__promise-image))) > :global(.edition__promise-action) {
+		:where(.edition--illustrated .edition__promise) > :global(.edition__promise-action) {
 			grid-column: 2;
 			justify-self: start;
 		}
-		:where(.edition__promise) :global(.edition__promise-image) {
+		:where(.edition__inner) :global(.edition__promise-image) {
 			grid-column: 1;
 			grid-row: 3 / span 4;
 			inline-size: calc(100% - var(--so-space-lg));
@@ -406,18 +425,20 @@
 			font-size: min(calc(var(--so-text-display-size) * 1.5), 6.6cqi);
 			line-height: 0.98;
 		}
-		.edition__sheet:where(.edition--layout-opening .edition__sheet) {
-			position: relative;
+		:where(.edition--layout-opening) .edition__letter {
 			grid-column: 2;
 			align-self: start;
+		}
+		.edition__sheet:where(.edition--layout-opening .edition__sheet) {
+			position: relative;
 			padding: var(--so-space-lg) var(--so-space-lg) var(--so-space-2xl);
 			min-block-size: 100svh;
 		}
-		.edition__promise-heading:where(.edition__promise:has(:global(.edition__promise-image)) .edition__promise-heading) {
+		.edition__promise-heading:where(.edition--illustrated .edition__promise-heading) {
 			font-size: min(calc(var(--so-text-display-size) * 1.9), 8.7cqi);
 			line-height: 0.96;
 		}
-		.edition__sheet:where(.edition__promise:has(:global(.edition__promise-image)) + .edition__sheet) {
+		.edition__sheet:where(.edition--illustrated .edition__sheet) {
 			margin-block-start: var(--so-space-lg);
 			padding: var(--so-space-md);
 			row-gap: var(--so-space-sm);
@@ -427,13 +448,13 @@
 
 	/*
 	 * Open, from a section 56 rem wide: the site's columns and gutter, the folio stacked in the start rail (a quarter of
-	 * the columns) and the page from the next column line, its headline level with the kicker. The folio spans the
-	 * page's rows; the page's parts are spaced by their own margins, so rows a short specimen leaves empty take no room.
+	 * the columns to begin with) and the page from the next column line, its headline level with the kicker. The page's
+	 * parts are spaced by their own margins.
 	 */
 	@container edition (min-width: 56rem) {
 		.edition__sheet:where(.edition--layout-open .edition__sheet) {
 			--edition-columns: max(2, var(--so-grid-columns));
-			--edition-rail: round(max(1, var(--edition-columns) / 4), 1);
+			--edition-rail: round(max(1, min(var(--edition-columns) - 1, var(--edition-columns) * var(--edition-folio-split) / 12)), 1);
 			grid-template-columns: repeat(var(--edition-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			row-gap: 0;
@@ -441,7 +462,6 @@
 		}
 		:where(.edition--layout-open) .edition__masthead {
 			grid-column: 1 / span var(--edition-rail);
-			grid-row: 1 / span 5;
 			flex-direction: column;
 			align-items: flex-start;
 			justify-content: flex-start;
@@ -450,36 +470,40 @@
 			flex-direction: column;
 			row-gap: var(--so-space-2xs);
 		}
-		:where(.edition--layout-open) :is(.edition__heading, .edition__lead, .edition__excerpt, .edition__note) {
+		:where(.edition--layout-open) .edition__copy {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
 			grid-column: calc(var(--edition-rail) + 1) / -1;
+			justify-items: start;
+			row-gap: inherit;
+		}
+		:where(.edition--layout-open) :is(.edition__heading, .edition__lead, .edition__excerpt, .edition__note) {
 			margin-block-start: var(--so-space-md);
 		}
 		:where(.edition--layout-open) .edition__excerpt {
 			margin-block-start: var(--so-space-lg);
 		}
-		:where(.edition--layout-open .edition__sheet) > :global(.edition__action) {
-			grid-column: calc(var(--edition-rail) + 1) / -1;
+		:where(.edition--layout-open .edition__copy) > :global(.edition__action) {
 			margin-block-start: var(--so-space-lg);
 		}
 		/* With no folio (no kicker, number or date) there is no rail to keep: the page starts on the section's own edge,
 		   as a band with no heading does. */
-		:where(.edition--layout-open .edition__sheet:not(:has(> .edition__masthead))) > :is(.edition__heading, .edition__lead, .edition__excerpt, .edition__note),
-		:where(.edition--layout-open .edition__sheet:not(:has(> .edition__masthead))) > :global(.edition__action) {
+		:where(.edition--layout-open .edition__sheet:not(:has(> .edition__masthead))) > .edition__copy {
 			grid-column: 1 / -1;
 		}
 		/* The page's first part sits level with the kicker. */
-		:where(.edition--layout-open) :is(.edition__heading, .edition__lead, .edition__excerpt, .edition__note):where(.edition__masthead + *, :first-child) {
+		:where(.edition--layout-open) :is(.edition__heading, .edition__lead, .edition__excerpt, .edition__note):where(:first-child) {
 			margin-block-start: 0;
 		}
 	}
 
 	/* With no picture the promise is larger in its own columns and the letter is as long as its words. */
 	@container edition (min-width: 56rem) {
-		.edition__sheet:where(.edition--layout-opening .edition__inner:not(:has(> .edition__promise :global(.edition__promise-image))) > .edition__sheet) {
+		.edition__sheet:where(.edition--layout-opening:not(.edition--illustrated) .edition__sheet) {
 			min-block-size: 0;
 			padding-block-end: var(--so-space-xl);
 		}
-		.edition__promise-heading:where(.edition--layout-opening:not(.edition--long) .edition__promise:not(:has(:global(.edition__promise-image))) .edition__promise-heading) {
+		.edition__promise-heading:where(.edition--layout-opening:not(.edition--long, .edition--illustrated) .edition__promise-heading) {
 			font-size: min(calc(var(--so-text-display-size) * 1.7), 7.6cqi);
 		}
 	}

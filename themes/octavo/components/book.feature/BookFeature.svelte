@@ -67,8 +67,8 @@
 >
 	<div class={['book__inner', so_o?.container]}>
 		{#if covered}
-			<figure class={['book__figure', so_o?.figure]}>
-				<div class="book__jacket">
+			<figure class={['book__figure', jacket ? so_o?.jacketField : so_o?.figure]}>
+				<div class={['book__jacket', so_o?.jacket]}>
 					<SoImage image={cover} fallbackAlt={heading} eager={jacket && so_eager} sizes={jacket ? '(min-width: 768px) 32vw, 60vw' : '(min-width: 768px) 25vw, 240px'} class={['book__cover', so_o?.cover]} />
 					{#if has(coverTitle) || has(coverAuthor)}
 						<!-- The lettering on the jacket: part of the picture, so the title beside it is the one that is read out. -->
@@ -90,35 +90,39 @@
 					{#if has(subtitle)}<p data-so-text={so_text?.('subtitle')} class={['book__subtitle', so_o?.subtitle]}>{subtitle}</p>{/if}
 				</div>
 			{/if}
-			{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['book__body', so_o?.body]} />{/if}
-			{#if factList.length}
-				<dl class={['book__facts', so_o?.facts]}>
-					{#each factList as fact (fact.id)}
-						<div class="book__fact">
-							<dt data-so-text={so_text?.('facts.label', fact.id)} class="book__fact-label">{fact.label}</dt>
-							<dd data-so-text={so_text?.('facts.value', fact.id)} class="book__fact-value">{fact.value}</dd>
-						</div>
-					{/each}
-				</dl>
-			{/if}
-			{#if has(actionLabel) || retailerList.length}
-				<div class="book__buy">
-					{#if has(actionLabel)}
-						<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['book__action', so_o?.action]}>{actionLabel}</SoLink>
-					{/if}
-					{#if retailerList.length}
-						<div class="book__retail" role="group" aria-labelledby={has(retailerHeading) ? uid + '-retail' : undefined}>
-							{#if has(retailerHeading)}<p data-so-text={so_text?.('retailerHeading')} class={['book__retail-heading', so_o?.retailHeading]} id={uid + '-retail'}>{retailerHeading}</p>{/if}
-							<ul class={['book__retailers', so_o?.retailers]} role="list">
-								{#each retailerList as retailer (retailer.id)}
-									<li class="book__retailer-item">
-										<SoLink data-so-text={so_text?.('retailers.label', retailer.id)} link={retailer.link} appearance="secondary" class={['book__retailer', so_o?.retailer]}>{retailer.label}</SoLink>
-									</li>
-								{/each}
-							</ul>
-						</div>
-					{/if}
-				</div>
+			{#if has(body) || factList.length || has(actionLabel) || retailerList.length}
+			<div class="book__reading">
+				{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['book__body', so_o?.body]} />{/if}
+				{#if factList.length}
+					<dl class={['book__facts', so_o?.facts]}>
+						{#each factList as fact (fact.id)}
+							<div class="book__fact">
+								<dt data-so-text={so_text?.('facts.label', fact.id)} class="book__fact-label">{fact.label}</dt>
+								<dd data-so-text={so_text?.('facts.value', fact.id)} class="book__fact-value">{fact.value}</dd>
+							</div>
+						{/each}
+					</dl>
+				{/if}
+				{#if has(actionLabel) || retailerList.length}
+					<div class="book__buy">
+						{#if has(actionLabel)}
+							<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['book__action', so_o?.action]}>{actionLabel}</SoLink>
+						{/if}
+						{#if retailerList.length}
+							<div class="book__retail" role="group" aria-labelledby={has(retailerHeading) ? uid + '-retail' : undefined}>
+								{#if has(retailerHeading)}<p data-so-text={so_text?.('retailerHeading')} class={['book__retail-heading', so_o?.retailHeading]} id={uid + '-retail'}>{retailerHeading}</p>{/if}
+								<ul class={['book__retailers', so_o?.retailers]} role="list">
+									{#each retailerList as retailer (retailer.id)}
+										<li class="book__retailer-item">
+											<SoLink data-so-text={so_text?.('retailers.label', retailer.id)} link={retailer.link} appearance="secondary" class={['book__retailer', so_o?.retailer]}>{retailer.label}</SoLink>
+										</li>
+									{/each}
+								</ul>
+							</div>
+						{/if}
+					</div>
+				{/if}
+			</div>
 			{/if}
 		</div>
 	</div>
@@ -144,6 +148,7 @@
 	/* The cover comes first and stacks above the text; the cover's share of the site grid is the part's own variable. */
 	.book__inner {
 		--book-split: 3;
+		--book-jacket-split: 5;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xl);
@@ -200,6 +205,10 @@
 		align-items: flex-start;
 		gap: var(--so-space-xl);
 		min-width: 0;
+	}
+	/* The description, facts and ways to buy: one run with the title, and on a phone a box of its own under it. */
+	.book__reading {
+		display: contents;
 	}
 	.book__head {
 		display: flex;
@@ -369,7 +378,8 @@
 	}
 	/* Flat, as everything here is: the book lifts off its field by one hard-edged shadow of the field's own ink. */
 	:where(.book--layout-jacket) .book__jacket {
-		inline-size: min(100%, 13.5rem);
+		width: 100%;
+		max-width: 13.5rem;
 		box-shadow: 0.75rem 0.75rem 0 color-mix(in srgb, var(--so-color-on-cover-3, var(--so-color-inverse)) 45%, var(--book-field));
 	}
 	:where(.book--layout-jacket) .book__inner {
@@ -388,8 +398,9 @@
 	@container (min-width: 42rem) {
 		:where(.book--layout-jacket.book--covered) .book__inner {
 			display: grid;
-			grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-			column-gap: clamp(var(--so-space-lg), 4cqi, var(--so-space-2xl));
+			--book-gap: clamp(var(--so-space-lg), 4cqi, var(--so-space-2xl));
+			grid-template-columns: calc((100% - var(--book-gap)) * var(--book-jacket-split) / 11) minmax(0, 1fr);
+			column-gap: var(--book-gap);
 			align-items: stretch;
 		}
 		:where(.book--layout-jacket) .book__figure {
@@ -400,7 +411,7 @@
 			min-block-size: clamp(34rem, 100svh - 6rem, 45rem);
 		}
 		:where(.book--layout-jacket) .book__jacket {
-			inline-size: min(100%, 24rem);
+			max-width: 24rem;
 			box-shadow: 1.125rem 1.125rem 0 color-mix(in srgb, var(--so-color-on-cover-3, var(--so-color-inverse)) 45%, var(--book-field));
 		}
 		:where(.book--layout-jacket) .book__content {
@@ -471,10 +482,19 @@
 			grid-row: 3;
 			margin-block-start: var(--so-space-lg);
 		}
-		:where(.book--covered:not(.book--layout-jacket)) :is(.book__facts, .book__buy),
-		:where(.book--covered:not(.book--layout-jacket) .book__content) > :global(.book__body) {
+		/* The Content's own gap and padding are the reading's here, where the two share no box. */
+		:where(.book--covered:not(.book--layout-jacket)) .book__content {
+			gap: var(--so-space-lg);
+		}
+		:where(.book--covered:not(.book--layout-jacket)) .book__reading {
 			grid-column: 1 / -1;
+			display: flex;
+			flex-direction: column;
+			align-items: flex-start;
+			gap: inherit;
+			min-width: 0;
 			margin-block-start: var(--so-space-lg);
+			padding: inherit;
 		}
 		:where(.book:not(.book--layout-jacket)) .book__facts {
 			width: 100%;
@@ -520,7 +540,7 @@
 	 * page's width instead of stopping two thirds across.
 	 */
 	@media (min-width: 72rem) {
-		:where(.book--covered:not(.book--layout-cover-end, .book--layout-jacket)) .book__content:where(:has(> .book__facts)) {
+		:where(.book--covered:not(.book--layout-cover-end, .book--layout-jacket)) .book__content:where(:has(> .book__reading > .book__facts)) {
 			/* The facts' columns: one more than the cover's share, but never so many that the title has under five. */
 			--book-facts-span: max(2, min(var(--book-span) + 1, var(--book-columns) - var(--book-span) - 5));
 			display: grid;
@@ -530,16 +550,17 @@
 			row-gap: var(--so-space-xl);
 		}
 		/* Every part but the facts, the description (the rich-text runtime's element) among them, keeps the middle columns. */
-		:where(.book--covered:not(.book--layout-cover-end, .book--layout-jacket) .book__content:has(> .book__facts)) > :global(*) {
+		:where(.book--covered:not(.book--layout-cover-end, .book--layout-jacket) .book__content:has(> .book__reading > .book__facts)) > .book__head,
+		:where(.book--covered:not(.book--layout-cover-end, .book--layout-jacket) .book__content:has(> .book__reading > .book__facts) > .book__reading) > :global(*) {
 			grid-column: 1 / calc(-1 - var(--book-facts-span));
 		}
-		:where(.book--covered:not(.book--layout-cover-end, .book--layout-jacket) .book__content) > .book__facts {
+		:where(.book--covered:not(.book--layout-cover-end, .book--layout-jacket) .book__reading) > .book__facts {
 			grid-column: calc(-1 - var(--book-facts-span)) / -1;
 			grid-row: 1 / span 3;
 			max-width: none;
 		}
 		/* With no cover, the same placement on the whole width: the facts in the last third, level with the kicker. */
-		:where(.book:not(.book--covered)) .book__content:where(:has(> .book__facts)) {
+		:where(.book:not(.book--covered)) .book__content:where(:has(> .book__reading > .book__facts)) {
 			--book-facts: round(max(1, max(2, var(--so-grid-columns)) / 3), 1);
 			display: grid;
 			grid-template-columns: repeat(max(2, var(--so-grid-columns)), minmax(0, 1fr));
@@ -548,10 +569,11 @@
 			align-items: start;
 			row-gap: var(--so-space-xl);
 		}
-		:where(.book:not(.book--covered) .book__content:has(> .book__facts)) > :global(*) {
+		:where(.book:not(.book--covered) .book__content:has(> .book__reading > .book__facts)) > .book__head,
+		:where(.book:not(.book--covered) .book__content:has(> .book__reading > .book__facts) > .book__reading) > :global(*) {
 			grid-column: 1 / calc(-1 - var(--book-facts));
 		}
-		:where(.book:not(.book--covered) .book__content) > .book__facts {
+		:where(.book:not(.book--covered) .book__reading) > .book__facts {
 			grid-column: calc(-1 - var(--book-facts)) / -1;
 			grid-row: 1 / span 3;
 			max-width: none;

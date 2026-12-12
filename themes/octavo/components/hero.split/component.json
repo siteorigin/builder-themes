@@ -266,7 +266,8 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap",
-				"align"
+				"align",
+				"minHeight"
 			],
 			"variables": {
 				"copyShare": {
@@ -304,7 +305,9 @@
 			"label": "Copy",
 			"styleControls": [
 				"gap",
-				"align"
+				"align",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"eyebrow": {
@@ -397,6 +400,14 @@
 				"parallax",
 				"radius",
 				"shadow"
+			]
+		},
+		"coverMedia": {
+			"nodeId": "coverMedia",
+			"label": "Cover picture",
+			"styleControls": [
+				"objectFit",
+				"objectPosition"
 			]
 		},
 		"caption": {

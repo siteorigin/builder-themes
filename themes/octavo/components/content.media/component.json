@@ -339,7 +339,8 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"rowGap"
+				"rowGap",
+				"minHeight"
 			],
 			"variables": {
 				"pictureShare": {
@@ -369,13 +370,59 @@
 							"label": "Equal"
 						}
 					]
+				},
+				"posterPictureShare": {
+					"css": "--media-poster-split",
+					"kind": "number",
+					"label": "Poster width",
+					"description": "In the poster layouts, how many of twelve columns the picture takes beside the words.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide words"
+						},
+						{
+							"value": 5,
+							"label": "Standard"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide poster"
+						}
+					]
 				}
 			}
 		},
 		"content": {
 			"nodeId": "content",
 			"label": "Copy column",
-			"styleControls": []
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"posterContent": {
+			"nodeId": "posterContent",
+			"label": "Poster text",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"copyText": {
+			"nodeId": "copyText",
+			"label": "Text",
+			"styleControls": [
+				"rowGap"
+			]
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -404,6 +451,15 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"point": {
+			"nodeId": "point",
+			"label": "Point",
+			"styleControls": [
+				"paddingBlock",
+				"columnGap"
+			],
+			"list": "points"
 		},
 		"mark": {
 			"nodeId": "mark",
@@ -437,6 +493,13 @@
 			"label": "Image",
 			"styleControls": [
 				"aspectRatio",
+				"radius"
+			]
+		},
+		"posterMedia": {
+			"nodeId": "posterMedia",
+			"label": "Poster picture",
+			"styleControls": [
 				"radius"
 			]
 		},
@@ -490,6 +553,18 @@
 			"between": [
 				"frame",
 				"content"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Poster and words",
+			"part": "container",
+			"variable": "posterPictureShare",
+			"between": [
+				"frame",
+				"posterContent"
 			],
 			"of": 12,
 			"sizing": "tracks"
