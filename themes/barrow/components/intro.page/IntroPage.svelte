@@ -2,11 +2,14 @@
 	/**
 	 * Page introduction: the title of an inner page with an eyebrow and a line of copy, set against the start edge on a
 	 * soft band, shorter than a hero, with an optional breadcrumb above it that leads back up to Home.
+	 * On the campaign panel it continues the opening's ground on every page after Home; with a picture, the picture fills
+	 * the band's far side to the screen's edge, and stands under the copy on a phone.
 	 * The Listing size heads a category page: a smaller title and a shorter band, so the products start sooner and the
 	 * category links under it read as part of the same heading.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
+	import SoImage from '../runtime/Image.svelte';
 	import { has } from '../runtime/util.js';
 	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
@@ -15,10 +18,13 @@
 		heading = 'A title for this page',
 		headingLevel = 'h1',
 		lead = 'A sentence that says what this page covers.',
-		variant_tone = 'muted',
+		image = { assetId: null, alt: '' },
+		variant_tone = 'campaign',
 		variant_size = 'page',
 		showBreadcrumbs = false,
 		so_text,
+		so_px = undefined,
+		so_eager = false,
 		so_o = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -37,7 +43,7 @@
 	const nameId = `so-crumbs:${uid}`;
 </script>
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--size-${variant_size}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--size-${variant_size}`, has(image) && 'intro--pictured', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['intro__inner', so_o?.container]}>
 		<div class={['intro__content', so_o?.content]}>
 			{#if steps.length}
@@ -63,6 +69,11 @@
 			{/if}
 			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 		</div>
+		{#if has(image)}
+			<figure class={['intro__figure', so_o?.figure]}>
+				<SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 58vw, 100vw" frame={so_px?.media} class={['intro__media', so_o?.media]} />
+			</figure>
+		{/if}
 	</div>
 </section>
 
@@ -81,6 +92,10 @@
 	.intro:where(.intro--tone-inverse) {
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	.intro:where(.intro--tone-campaign) {
+		background: var(--so-color-campaign, var(--so-color-surface-alt));
 	}
 
 	.intro__inner {
@@ -176,6 +191,11 @@
 		text-transform: var(--so-text-lead-transform, none);
 		color: var(--so-color-muted);
 	}
+	:where(.intro--tone-campaign) .intro__lead,
+	:where(.intro--tone-campaign) .intro__crumb-link,
+	:where(.intro--tone-campaign) .intro__crumb-sep {
+		color: color-mix(in srgb, currentColor 86%, transparent);
+	}
 	:where(.intro--tone-inverse) .intro__lead {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;
@@ -223,5 +243,50 @@
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 		text-transform: none;
+	}
+
+	/* With a picture: the copy over it on a phone and a tablet, beside it from desktop, where the picture runs from the
+	   middle of the band to the screen's edge at the band's whole height. */
+	.intro:where(.intro--pictured) {
+		padding-block-end: 0;
+	}
+	.intro__figure {
+		margin-block-start: var(--so-space-xl);
+		margin-inline: calc(-1 * var(--so-container-gutter));
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+	}
+	:where(.intro__figure) :global(.intro__media) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.intro__figure {
+			aspect-ratio: 5 / 2;
+		}
+	}
+	@media (min-width: 1024px) {
+		.intro:where(.intro--pictured) {
+			padding-block: 0;
+		}
+		.intro__inner:where(.intro--pictured *) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			align-items: center;
+			min-height: clamp(24rem, 34vw, 34rem);
+		}
+		.intro__content:where(.intro--pictured *) {
+			padding-block: var(--so-space-2xl);
+			padding-inline-end: var(--so-space-2xl);
+		}
+		.intro__figure {
+			align-self: stretch;
+			margin-block: 0;
+			margin-inline: 0 calc(-1 * max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2));
+			aspect-ratio: auto;
+			contain: size;
+		}
 	}
 </style>

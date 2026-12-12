@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A compact title and description for the top of inner pages, with an optional breadcrumb that leads back up to Home from the pages above it.",
+	"description": "A compact title and description for the top of inner pages, with an optional breadcrumb that leads back up to Home from the pages above it, and an optional picture that runs to the screen's edge.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -70,6 +70,15 @@
 			"label": "Show breadcrumb",
 			"default": false,
 			"description": "Links back up to Home above the eyebrow (Home / Systems / Flight control), from the pages this one sits under. Nothing shows on Home."
+		},
+		"image": {
+			"type": "image",
+			"label": "Image",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"description": "Fills the far side of the band to the screen's edge. Without one the band is the title alone."
 		}
 	},
 	"copyFields": [
@@ -179,19 +188,36 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Image container",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Image",
+			"styleControls": [
+				"objectPosition"
+			]
 		}
 	},
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "muted",
+			"default": "campaign",
 			"options": {
 				"default": {
 					"label": "Default"
 				},
 				"muted": {
 					"label": "Soft background"
+				},
+				"campaign": {
+					"label": "Campaign panel"
 				},
 				"inverse": {
 					"label": "Dark"

@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split hero",
-	"description": "The shop front: a heading, supporting copy and one way into the shop with a picture that runs to the screen's edge. The picture sits last or first, carries the copy on its calm side, or sits under the copy beside a wall of products. Add a product grid (Shelf or Price tags) to its Products area to sell from the first screen.",
+	"description": "The shop front: a heading, supporting copy and one way into the shop with a picture that runs to the screen's edge. The picture sits last or first, carries the copy on its calm side, or sits under the copy beside a wall of products. Add a product grid (Shelf or On the picture) to its Products area to sell from the first screen.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -288,7 +288,7 @@
 	"slots": {
 		"products": {
 			"label": "Products",
-			"description": "Products in the opening itself: a Product grid as a Shelf under the copy or as the wall, or as Price tags on the picture.",
+			"description": "Products in the opening itself: a Product grid as a Shelf under the copy or as the wall, or one or two On the picture.",
 			"componentIds": [
 				"shop.product-grid"
 			]
@@ -312,7 +312,7 @@
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "default",
+			"default": "muted",
 			"options": {
 				"default": {
 					"label": "Default"

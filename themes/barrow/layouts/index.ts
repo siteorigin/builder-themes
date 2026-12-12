@@ -13,9 +13,11 @@ import type { ContentBuilder } from '@catalogue/content-dsl';
 import { defaultItems } from '../defaults';
 
 /** A page's own title over its introduction, with nothing else said yet. */
-const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props });
+const intro = (b: ContentBuilder, props: Record<string, unknown> = {}) => b.place('intro.page', { eyebrow: '', heading: '{pageTitle}', lead: '', ...props }, campaign);
 
 const muted = { variant: { tone: 'muted' } };
+/** The campaign panel heads a shop's own pages, as it does in the kits. */
+const campaign = { variant: { tone: 'campaign' } };
 const dark = { variant: { tone: 'inverse' } };
 
 const ctaLinks = { primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: { type: 'none', target: '' } };
@@ -49,10 +51,10 @@ export const BARROW_LAYOUTS: PageLayout[] = [
   pageLayout({ id: 'faq', name: 'Questions', description: 'An introduction and a list of questions with their answers.', category: 'faq', tags: ['faq', 'questions', 'answers', 'help'] }, (b) => [intro(b), b.place('faq.list', { eyebrow: '' })]),
 
   // Shop pages.
-  pageLayout({ id: 'shop-home', name: 'Home: shop', description: 'A merchandising opening, the categories, the products, a short story and a newsletter.', category: 'home', tags: ['home', 'shop', 'store', 'retail', 'ecommerce'] }, (b) => [
-    b.place('hero.split', { primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', secondaryLink: { type: 'none', target: '' }, image: sampleImage('alder-hero') }, muted),
-    b.place('shop.collection-grid', { heading: 'Shop by category' }),
-    b.place('shop.product-grid', { heading: 'From the shop', linkLabel: 'Shop all', link: pageLink('shop'), pageSize: 4, fullRows: true }),
+  pageLayout({ id: 'shop-home', name: 'Home: shop', description: 'A campaign joined to a shelf of products, the departments, a short story and a newsletter.', category: 'home', tags: ['home', 'shop', 'store', 'retail', 'ecommerce'] }, (b) => [
+    b.place('hero.split', { primaryLabel: 'Shop now', primaryLink: pageLink('shop'), secondaryLabel: '', secondaryLink: { type: 'none', target: '' }, image: sampleImage('alder-hero') }, { variant: { tone: 'inverse', layout: 'stage' }, overrides: { media: { base: { objectPosition: '50% 24%' } } } }),
+    b.place('shop.product-grid', { heading: '', lead: '', linkLabel: '', source: 'manual', pageSize: 6, showBadge: true }, { variant: { layout: 'shelf' } }),
+    b.place('shop.collection-grid', { heading: 'Departments', lead: '' }, { variant: { layout: 'board' } }),
     b.place('content.media', { image: sampleImage('alder-fabric'), actionLabel: 'Shop now', actionLink: pageLink('shop'), linkLabel: 'About us', link: pageLink('about') }),
     b.place('layout.section', {}, { variant: { spacing: 'compact', tone: 'muted' }, slots: { content: [b.place('block.signup', { endpoint: '', accessKey: '', headingLevel: 'h2' }, { variant: { tone: 'muted' }, overrides: { inner: { base: { paddingBlock: '0px', paddingInline: '0px' } } } })] } })
   ]),
@@ -62,7 +64,7 @@ export const BARROW_LAYOUTS: PageLayout[] = [
     b.place('shop.product-grid', { heading: 'All products', pageSize: 12 }, { slots: { filters: [b.place('shop.collection-filters')] } })
   ]),
   pageLayout({ id: 'shop-collection', name: 'Shop: category', description: 'A category page: the title, with filters and sorting beside the products. Place it at /collections/<handle>/ to show that collection.', category: 'other', tags: ['collection', 'category', 'products', 'filters'] }, (b) => [
-    b.place('intro.page', { eyebrow: 'Collection', heading: '{pageTitle}', lead: '', showBreadcrumbs: true }),
+    b.place('intro.page', { eyebrow: 'Collection', heading: '{pageTitle}', lead: '', showBreadcrumbs: true }, campaign),
     b.place('shop.product-grid', { heading: '', pageSize: 12 }, { slots: { filters: [b.place('shop.collection-filters')] } })
   ]),
   pageLayout({ id: 'shop-product', name: 'Shop: product', description: 'A product page: gallery, price, options and purchase with the delivery line under it, the facts, delivery and returns as rows that open, and the categories to keep browsing. Place it at /products/<handle>/ to show that product.', category: 'other', tags: ['product', 'details', 'purchase', 'buy'] }, (b) => {
@@ -125,7 +127,7 @@ export const BARROW_LAYOUTS: PageLayout[] = [
     }, { variant: { layout: 'stacked' } })
   ]),
   pageLayout({ id: 'landing', name: 'Landing page', description: 'A focused page for one product or offer: an opening, the steps, the products, questions and one call to action. No shared menu.', category: 'landing', tags: ['landing', 'campaign', 'offer', 'launch'], showHeader: false }, (b) => [
-    b.place('hero.split', { primaryLabel: 'See the products', primaryLink: { type: 'anchor', target: 'products' }, secondaryLabel: '', image: sampleImage('alder-hero') }, muted),
+    b.place('hero.split', { primaryLabel: 'See the products', primaryLink: { type: 'anchor', target: 'products' }, secondaryLabel: '', image: sampleImage('alder-hero') }, { variant: { tone: 'inverse', layout: 'stage' }, overrides: { media: { base: { objectPosition: '50% 24%' } } } }),
     b.place('content.steps'),
     b.place('shop.product-grid', { heading: 'The products', pageSize: 4 }, { anchor: 'products' }),
     b.place('faq.list', {}, muted),

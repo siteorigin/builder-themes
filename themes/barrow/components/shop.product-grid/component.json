@@ -2,7 +2,7 @@
 	"componentId": "shop.product-grid",
 	"contractVersion": 1,
 	"name": "Product grid",
-	"description": "Products from your Shopify store as cards: a collection, or ones you choose. Visitors can show more, and sort and filter a collection with the Collection filters block. On a collection’s own page it shows that collection. A link beside the heading can lead to the rest of the shop, and as a preview it shows one page in whole rows. As a Shelf it runs one continuous row of products edge to edge, for right under an opening or inside one; as Price tags, small cards that name a product shown in a picture.",
+	"description": "Products from your Shopify store as cards: a collection, or ones you choose. Visitors can show more, and sort and filter a collection with the Collection filters block. On a collection’s own page it shows that collection. A link beside the heading can lead to the rest of the shop, and as a preview it shows one page in whole rows. As a Shelf it runs one continuous row of products edge to edge, for right under an opening or inside one; On the picture, one or two products priced inside an opening that shows them.",
 	"category": "commerce",
 	"tags": [
 		"shop",
@@ -452,7 +452,7 @@
 					"label": "Shelf"
 				},
 				"tag": {
-					"label": "Price tags"
+					"label": "On the picture"
 				}
 			}
 		}

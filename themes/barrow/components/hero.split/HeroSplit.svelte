@@ -21,7 +21,7 @@
 		secondaryLabel = '',
 		secondaryLink = null,
 		image = { src: null, alt: '' },
-		variant_tone = 'default',
+		variant_tone = 'muted',
 		variant_layout = 'default',
 		variant_height = 'default',
 		slot_products = undefined,
@@ -275,6 +275,13 @@
 			inset-inline-start: 25%;
 			width: 75%;
 		}
+		/* At a whole screen it stands a little in from the copy's edge and on the band's foot, with air over its subject. */
+		.hero__figure:where(.hero--layout-stage.hero--height-screen:has(.hero__content) *) {
+			inset-inline-start: auto;
+			inset-inline-end: 0;
+			width: 94.5%;
+			justify-self: end;
+		}
 		.hero__figure:where(.hero--layout-stage:has(.hero__content) *)::after {
 			--hero-fade: to right;
 			content: '';
@@ -282,7 +289,8 @@
 			inset: 0;
 			background: linear-gradient(
 				var(--hero-fade),
-				color-mix(in srgb, var(--hero-ground) 92%, transparent) 0%,
+				var(--hero-ground) 0%,
+				color-mix(in srgb, var(--hero-ground) 90%, transparent) 8%,
 				color-mix(in srgb, var(--hero-ground) 84%, transparent) 30%,
 				color-mix(in srgb, var(--hero-ground) 52%, transparent) 46%,
 				transparent 66%
@@ -295,7 +303,7 @@
 		.hero__figure:where(.hero--layout-stage:has(.hero__content) *):where(:dir(rtl))::after {
 			--hero-fade: to left;
 		}
-		/* A tag follows the copy here; from desktop it sits on the picture's foot. */
+		/* The products follow the copy here; from desktop they sit on the picture's foot. */
 		.hero__products:where(.hero--layout-stage *) {
 			position: relative;
 			z-index: 1;
@@ -309,6 +317,9 @@
 	@media (min-width: 768px) and (max-width: 1023.98px) {
 		.hero__content:where(.hero--layout-stage *) {
 			width: 39%;
+		}
+		.hero__heading:where(.hero--layout-stage *) {
+			font-size: calc(var(--so-text-h1-size) * 0.9);
 		}
 		.hero__figure:where(.hero--layout-stage.hero--height-default:has(.hero__content) *)::after {
 			background: linear-gradient(var(--hero-fade), var(--hero-ground) 0%, color-mix(in srgb, var(--hero-ground) 80%, transparent) 26%, transparent 54%);
@@ -365,6 +376,10 @@
 		.hero__figure:where(.hero--layout-media-start *) {
 			grid-column: 1 / var(--hero-line);
 		}
+		/* Over a shelf the copy starts where the first product's name does. */
+		.hero__content:where(.hero--layout-media-start .hero__inner:has(.hero__products > :global(*)) *) {
+			padding-inline-start: var(--so-container-gutter);
+		}
 
 		/* Products beside the picture: the copy above them, the shelf on the band's foot, the picture as tall as both. */
 		.hero__inner:where(:has(.hero__products > :global(*))) {
@@ -403,7 +418,7 @@
 			grid-column: 1 / var(--hero-line);
 		}
 
-		/* A price tag keeps a row of its own at the picture's foot, however far the copy above it runs. */
+		/* The products on stage keep a row of their own at the picture's foot, however far the copy above it runs. */
 		.hero__products:where(.hero--layout-stage *) {
 			grid-column: 1 / -1;
 			margin-block: 0 var(--so-space-2xl);
@@ -421,6 +436,62 @@
 		}
 		.hero__figure:where(.hero--layout-stage *) {
 			grid-column: 1 / -1;
+		}
+	}
+
+	/* A whole first screen with products keeps its halves on a tablet: the copy over the products, the picture beside both. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.hero__inner:where(:is(.hero--layout-default, .hero--layout-media-start).hero--height-screen *):where(:has(.hero__products > :global(*))) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-rows: minmax(0, 1fr) auto;
+			align-items: center;
+			gap: 0;
+			min-height: 38rem;
+		}
+		.hero__content:where(:is(.hero--layout-default, .hero--layout-media-start).hero--height-screen .hero__inner:has(.hero__products > :global(*)) *) {
+			padding-block: var(--so-space-xl);
+			padding-inline: var(--hero-edge) var(--so-space-lg);
+		}
+		.hero__figure:where(:is(.hero--layout-default, .hero--layout-media-start).hero--height-screen .hero__inner:has(.hero__products > :global(*)) *) {
+			order: 0;
+			grid-row: 1 / 3;
+			grid-column: 2;
+			align-self: stretch;
+			aspect-ratio: auto;
+			height: 100%;
+			contain: size;
+		}
+		/* Picture first: the halves change places. */
+		.hero__figure:where(.hero--layout-media-start.hero--height-screen .hero__inner:has(.hero__products > :global(*)) *) {
+			grid-column: 1;
+		}
+		.hero__content:where(.hero--layout-media-start.hero--height-screen .hero__inner:has(.hero__products > :global(*)) *),
+		.hero__products:where(.hero--layout-media-start.hero--height-screen *) {
+			grid-column: 2;
+		}
+
+		/* The wall on a tablet: the copy and the picture share a row, the shelf runs the full width under both. */
+		.hero__inner:where(.hero--layout-wall *):where(:has(.hero__content):has(.hero__products > :global(*))) {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-rows: minmax(21rem, auto) auto;
+			gap: 0;
+		}
+		.hero__content:where(.hero--layout-wall *) {
+			align-self: center;
+			padding-block: var(--so-space-xl);
+			padding-inline: var(--hero-edge) var(--so-space-lg);
+		}
+		.hero__figure:where(.hero--layout-wall .hero__inner:has(.hero__content):has(.hero__products > :global(*)) *) {
+			align-self: stretch;
+			aspect-ratio: auto;
+			height: 100%;
+			contain: size;
+		}
+		.hero__products:where(.hero--layout-wall *) {
+			grid-column: 1 / -1;
+			margin: 0;
 		}
 	}
 

@@ -104,6 +104,9 @@
 	.collection-grid:where(.collection-grid--tone-muted) {
 		background: var(--so-color-surface-alt);
 	}
+	.collection-grid:where(.collection-grid--tone-campaign) {
+		background: var(--so-color-campaign, var(--so-color-surface-alt));
+	}
 	.collection-grid:where(.collection-grid--tone-inverse) {
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
@@ -275,6 +278,9 @@
 		letter-spacing: var(--so-text-small-tracking);
 		color: var(--so-color-muted);
 		max-width: 44ch;
+	}
+	:where(.collection-grid--tone-campaign) :is(.collection-grid__lead, .collection-grid__about, .collection-grid__arrow) {
+		color: color-mix(in srgb, var(--so-color-text) 86%, transparent);
 	}
 	:where(.collection-grid--tone-inverse) .collection-grid__about {
 		color: var(--so-color-on-inverse);
@@ -520,6 +526,12 @@
 	.collection-grid__link:where(:focus-visible) {
 		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
 		outline-offset: 2px;
+	}
+	:where(.collection-grid--tone-campaign) .collection-grid__link {
+		color: color-mix(in srgb, var(--so-color-text) 86%, transparent);
+	}
+	:where(.collection-grid--tone-campaign) .collection-grid__link:where([aria-current='page']) {
+		color: var(--so-color-text);
 	}
 	:where(.collection-grid--tone-inverse) .collection-grid__link {
 		color: var(--so-color-on-inverse);

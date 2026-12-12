@@ -552,4 +552,23 @@
 			grid-column: 1 / -1;
 		}
 	}
+
+	/* On a phone the footer stays in proportion to a short page: closer rows, and a third group under the first two lays
+	   its links across the width. */
+	@media (max-width: 767.98px) {
+		.footer {
+			padding-block: var(--so-space-xl) var(--so-space-lg);
+		}
+		.footer__top:where(:not(.footer--layout-minimal *)) {
+			row-gap: var(--so-space-lg);
+		}
+		.footer__group:where(:nth-child(4):last-child) {
+			grid-column: 1 / -1;
+		}
+		.footer__list:where(.footer__group:nth-child(4):last-child *) {
+			flex-direction: row;
+			flex-wrap: wrap;
+			column-gap: var(--so-space-lg);
+		}
+	}
 </style>

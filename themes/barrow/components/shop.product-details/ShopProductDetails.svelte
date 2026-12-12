@@ -71,6 +71,8 @@
 	// only while it links somewhere (an earlier step would lead somewhere the label doesn't name).
 	const way = $derived(has(steps.at(-1)?.link) ? steps.at(-1) : undefined);
 	const soldOut = $derived(shop.state === 'sold-out');
+	// Nothing of it can be bought: one line says so, with the way on, in place of choices that would each say it again.
+	const gone = $derived(shop.product?.availableForSale === false && !!way && has(soldOutLabel));
 	const built = $derived(variant_content !== 'blocks');
 </script>
 
@@ -120,7 +122,12 @@
 					{#if variant_content === 'built-in'}<ShopGallery {showThumbnails} beside={thumbnails === 'beside'} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />{:else}{@render slot_gallery?.()}{/if}
 				</div>
 				<div class={['product-details__column', 'product-details__column--details', so_o?.details]}>
-					{#if built}
+					{#if built && gone}
+						<div class="product-details__gone">
+							<p class="product-details__gone-note" role="status">{text().shopSoldOut}</p>
+							<SoLink data-so-text={so_text?.('soldOutLabel')} link={way.link} appearance="primary">{soldOutLabel}</SoLink>
+						</div>
+					{:else if built}
 						{#if choicePlacement === 'before'}{@render help()}{/if}
 						<ShopOptions presentation={optionStyle} rootClass={so_o?.options} optionClass={so_o?.option} />
 						{#if choicePlacement !== 'before'}{@render help()}{/if}
@@ -380,11 +387,11 @@
 	}
 	:where(.product-details__help, .product-details__assure) :global(.product-details__help-link),
 	:where(.product-details__help, .product-details__assure) :global(.product-details__assure-link) {
-		/* A link inside a sentence, beside the controls: its target reaches 4 px past the words, which stays clear of
-		   the button and options around it (their gap is wider) while keeping it 24 px tall. */
+		/* A link inside a sentence, beside the controls: its target reaches past the words to 44 px tall, the
+		   room given back around it so the line keeps its height. */
 		display: inline-block;
-		padding-block: 4px;
-		margin-block: -4px;
+		padding-block: calc((44px - 1lh) / 2);
+		margin-block: calc((1lh - 44px) / 2);
 		color: var(--so-color-text);
 		font-weight: var(--so-text-h3-weight);
 	}
@@ -531,5 +538,16 @@
 			max-width: 40rem;
 			padding-inline-start: 0;
 		}
+	}
+	.product-details__gone {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-sm);
+		padding-block: var(--so-space-md);
+		border-block: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+	}
+	.product-details__gone-note {
+		font-weight: var(--so-text-h3-weight);
 	}
 </style>

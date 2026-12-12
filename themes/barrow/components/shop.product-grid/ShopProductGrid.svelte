@@ -6,7 +6,7 @@
 	 * shows one page with no Show more, the heading's link leading on, in full rows at every width, leaving out the
 	 * products a last row would strand.
 	 * As a Shelf it is Barrow's shop window: one continuous row of products, edge to edge with barely a gap, right under
-	 * a campaign or in its Products area; it scrolls sideways below desktop. As Price tags, small cards for a picture.
+	 * a campaign or in its Products area; it scrolls sideways below desktop. On the picture, the one or two products a campaign shows.
 	 * With filters, Barrow's listing is a toolbar over the whole width, then a line that says how many products match;
 	 * when the filters match nothing, that line says so and holds the way back, Clear all, in the same place.
 	 */
@@ -75,11 +75,14 @@
 		return grid.hasMore ? Infinity : count;
 	});
 	const few = $derived(!preview && (whole === 2 || whole === 3));
+	// Four products or fewer are all in view at once. With stock the only thing to filter by, the published page leaves
+	// the controls and the count out, unless a link opened it filtered; the editor keeps them, to be selected.
+	const small = $derived(filtered && !narrowed && whole > 0 && whole <= 4 && !grid.filters?.some((f) => f?.id !== 'filter.v.availability'));
 	// A settled list with nothing more to load: a product left alone on its last row (the third of three in two
 	// columns, the fifth of five in four) lies across the row instead, as a single product always does. Which one is
 	// alone depends on the columns at that width, so each count of columns marks its own, and the styles pick one.
 	const complete = $derived(!preview && grid.status === 'ready' && !grid.hasMore && count > 1);
-	const alone = (i, across) => complete && i === count - 1 && count % across === 1;
+	const alone = (i, across) => complete && i === count - 1 && count % across === 1 && !(whole === 4 && across === 3);
 	const summary = $derived(!settled ? '' : count === 0 ? (narrowed ? emptyMessage || text().browseNone : '') : count === 1 && !grid.hasMore ? text().browseOne : fill(text().browseMany, { count: grid.hasMore ? `${count}+` : count }));
 	let body;
 	/** Clear all through the filters' own button, which also forgets a price range it refused. */
@@ -110,7 +113,7 @@
 				{#if has(linkLabel)}<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class="product-grid__link">{linkLabel}</SoLink>{/if}
 			</div>
 		{/if}
-		<div class={['product-grid__body', filtered && 'product-grid__body--filtered']} bind:this={body}>
+		<div class={['product-grid__body', !!slot_filters && 'product-grid__body--listing', filtered && 'product-grid__body--filtered', small && 'product-grid__body--small']} bind:this={body}>
 			{#if filtered}<div class="product-grid__filters">{@render slot_filters()}</div>{/if}
 			<div class="product-grid__main">
 				{#if filtered}
@@ -121,7 +124,7 @@
 				{/if}
 				<ShopNote status={grid.status} empty={!grid.products.length && !narrowed} sampled={grid.unreached} retry={grid.retry} {loadingMessage} {emptyMessage} {errorMessage} {retryLabel} />
 				{#if grid.products.length}
-					<ul class={['product-grid__grid', preview && !shelf && 'product-grid__grid--full-rows', few && 'product-grid__grid--few', so_o?.grid]} aria-busy={grid.status === 'loading'}>
+					<ul class={['product-grid__grid', preview && !shelf && 'product-grid__grid--full-rows', few && 'product-grid__grid--few', !preview && whole === 2 && 'product-grid__grid--pair', !preview && whole === 4 && 'product-grid__grid--four', so_o?.grid]} aria-busy={grid.status === 'loading'}>
 						{#each grid.products as product, i (product.id)}
 							<li class={['product-grid__item', alone(i, 2) && 'product-grid__item--alone-2', alone(i, 3) && 'product-grid__item--alone-3', alone(i, 4) && 'product-grid__item--alone-4']}><ShopCard {product} heading={cardLevel} sample={grid.sampled} {showVendor} {showBadge} quickAddOn={quickAdd} {quickAddLabel} cardClass={so_o?.card} imageClass={so_o?.cardImage} titleClass={so_o?.cardTitle} vendorClass={so_o?.cardVendor} priceClass={so_o?.cardPrice} badgeClass={so_o?.cardBadge} actionClass={so_o?.cardAction} /></li>
 						{/each}
@@ -148,7 +151,7 @@
 	}
 	/* A listing with no heading of its own follows the band that titles it: the toolbar starts close under that band's
 	   edge, so the first row of products is not a section's padding further down. */
-	.product-grid:where(:not(:has(.product-grid__head)):has(.product-grid__body--filtered)) {
+	.product-grid:where(:not(:has(.product-grid__head)):has(.product-grid__body--listing)) {
 		padding-block-start: var(--so-space-xl);
 	}
 	.product-grid:where(.product-grid--tone-muted) {
@@ -335,44 +338,32 @@
 		}
 	}
 
-	/* Price tags: one small raised card naming the products a picture shows, each with its own picture, name and price.
-	   One or two stand side by side on a phone and from desktop up, and one under the other between. */
+	/* On the picture: the one or two products a campaign shows, each with its own picture, name and price, standing
+	   straight on the panel's ground. On a phone each is a line of its own, the price at its far end, so the shop's own grid keeps the large pictures; from tablet up each has a width of its own. */
 	.product-grid:where(.product-grid--layout-tag) {
 		padding: 0 var(--so-container-gutter) var(--so-space-lg);
 		background: none;
+		color: inherit;
 	}
 	.product-grid__grid:where(.product-grid--layout-tag *) {
-		grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+		grid-template-columns: minmax(0, 1fr);
 		gap: 0;
-		overflow: hidden;
-		border-radius: var(--so-radius-md);
-		background: var(--so-color-surface);
-		color: var(--so-color-text);
 	}
-	.product-grid__item:where(.product-grid--layout-tag .product-grid__item + .product-grid__item) {
-		border-inline-start: 1px solid var(--so-color-border);
+	.product-grid__item:where(.product-grid--layout-tag *) {
+		border-block-start: 1px solid color-mix(in srgb, currentColor 20%, transparent);
 	}
 	@media (min-width: 768px) {
+		.product-grid__item:where(.product-grid--layout-tag *) {
+			border-block-start: 0;
+		}
 		.product-grid:where(.product-grid--layout-tag) {
 			padding: 0;
 		}
 		.product-grid__grid:where(.product-grid--layout-tag *) {
-			grid-template-columns: minmax(17rem, max-content);
-		}
-		.product-grid__item:where(.product-grid--layout-tag .product-grid__item + .product-grid__item) {
-			border-inline-start: 0;
-			border-block-start: 1px solid var(--so-color-border);
-		}
-	}
-	@media (min-width: 1024px) {
-		.product-grid__grid:where(.product-grid--layout-tag *) {
 			grid-template-columns: none;
 			grid-auto-flow: column;
-			grid-auto-columns: minmax(15.5rem, 1fr);
-		}
-		.product-grid__item:where(.product-grid--layout-tag .product-grid__item + .product-grid__item) {
-			border-block-start: 0;
-			border-inline-start: 1px solid var(--so-color-border);
+			gap: var(--so-space-sm);
+			grid-auto-columns: clamp(8rem, 14.5vw, 13rem);
 		}
 	}
 
@@ -463,5 +454,21 @@
 	}
 	:where(.product-grid--tone-inverse) .product-grid__count {
 		color: var(--so-color-on-inverse);
+	}
+
+	/* Two products in all stand as a pair across the width, and four as two rows of two on a tablet. */
+	@media (min-width: 768px) {
+		.product-grid__grid:where(.product-grid__grid--pair:not(.product-grid--layout-shelf *, .product-grid--layout-tag *)) {
+			--product-picture: 1 / 1;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	@media (min-width: 768px) and (max-width: 1099.98px) {
+		.product-grid__grid:where(.product-grid__grid--four:not(.product-grid--layout-shelf *, .product-grid--layout-tag *)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+	:global(:where(html:not([data-so-editing]))) :where(.product-grid__body--small) :is(.product-grid__filters, .product-grid__summary) {
+		display: none;
 	}
 </style>

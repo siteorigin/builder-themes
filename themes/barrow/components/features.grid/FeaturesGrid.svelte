@@ -42,6 +42,11 @@
 	 * banner far wider than tall, or one whose size is unknown.
 	 */
 	const wide = (image) => Number(image?.width) >= Number(image?.height) * 1.3 && Number(image?.width) <= Number(image?.height) * 2.5;
+	/** One treatment for the whole grid: pictures across their cards when at least half of those shown are wide, else marks. */
+	const pictured = $derived.by(() => {
+		const shown = items.filter((item) => has(item.image));
+		return shown.filter((item) => wide(item.image)).length * 2 >= shown.length;
+	});
 </script>
 
 {#snippet prose(copy)}{#if CLOCK_RANGE.test(copy)}{#each String(copy).split(CLOCK_RANGE) as part, i (i)}{#if i % 2}<bdo dir="ltr">{part}</bdo>{:else}{part}{/if}{/each}{:else}{copy}{/if}{/snippet}
@@ -66,7 +71,7 @@
 					<li class={['features__card', variant_layout !== 'routes' && 'so-surface', has(item.linkLabel) && 'features__card--linked', so_o?.card, so_oi?.[item.id]?.card]}>
 						<div class="features__mark">
 							{#if has(item.image)}
-								{#if wide(item.image)}
+								{#if pictured}
 									<SoImage image={item.image} sizes="auto, (min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw" class={['features__image', 'features__image--wide', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
 								{:else}
 									<SoImage image={item.image} sizes="auto, 4rem" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
@@ -200,6 +205,8 @@
 	:where(.features__mark) :global(.features__image--wide) {
 		width: 100%;
 		height: auto;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
 		border-radius: var(--so-radius-md);
 	}
 	.features__title {
@@ -229,6 +236,13 @@
 		}
 		.features__card {
 			padding: var(--so-space-xl);
+		}
+		/* Three cards are one row from a tablet up, never two and an empty corner. */
+		:where(.features--layout-default) .features__grid:where(:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.features__card:where(.features--layout-default .features__grid:has(> :nth-child(3):last-child) > *) {
+			padding: var(--so-space-lg);
 		}
 
 		/* Pinned: the heading stays in view beside one column of cards while they scroll past. They lie on the site's

@@ -4,39 +4,62 @@ Gates A1 (brief), A2 (foundations) and B (showcase and kits) are **approved by s
 
 ## Intent
 
-Barrow is the theme for a connected Shopify storefront. Its signature is merchandise-first browsing: the pictures, the
-price, the options, availability and the purchase action come before the brand story, and the practical facts
-(dimensions, ingredients, origin, care, delivery) sit beside the buy button. It is calm and neutral on purpose so that
-any product, in any industry, looks like itself.
+Barrow is the contemporary independent shop: the theme for a small retailer with a connected Shopify store. What people
+remember is a large product photograph with the beginning of the actual shop joined to it, prices and all. Products,
+prices and the way to buy them organise every page; the story comes after.
 
-- **Audience:** small shops selling fashion and accessories, homeware, beauty and skin care, and coffee and packaged
-  goods, through a connected Shopify store.
-- **Mood:** clean, practical, current. A neutral canvas, brand green `#1c4c43`, one sans family.
-- **Materials:** Inter only (weights 400, 500, 600), tabular figures for prices, flat surfaces, 4 to 8 px radii, soft
-  shadows only on overlays.
-- **The move in each family:**
-  - Heroes: one edge-to-edge picture beside the copy, picture first on phones, one route into the shop. No carousel.
-  - Product grids: 2 columns on phones, 3 from 768, 4 from 1100; uniform 4:5 pictures, name and price, stretched
-    title link, text badges.
-  - Product page: gallery with a visible thumbnail strip beside a sticky buy column; exposed option buttons; facts
-    block in the details slot; accordions for delivery, returns and care.
-  - Filters: hairline-separated groups with counts, in a sidebar from 768.
-- **Differentiation from Foundation:** Foundation is a warm, serif, editorial theme. Barrow is sans-only, flat, cool-neutral,
-  and leads with merchandise. Overlap check against Gallery (images lead to product decisions with visible price and
-  options, not quiet captions), Launch (no software hero or plan rhythm), Haven (beauty is a goods store with
-  ingredient lists, not appointments), Table (coffee centres on products and the cart, not menus or hours) and Vista
-  (room imagery supports a purchase, no property listing).
+- **Audience:** small shops selling clothing and accessories, furniture and homeware, skin care, and coffee and packaged
+  goods.
+- **Mood:** direct, confident, current. The photography is large and the interface around it is flat and quiet.
+- **The signature:** a campaign photograph joined, edge to edge, to a shelf of priced merchandise in the first screen. The
+  picture shows something the shelf sells. Every other page opens on the same campaign ground as Home.
+- **Type:** Manrope throughout (650 for headings, close tracking), tabular figures for prices. Warm goods is set in DM
+  Sans. The other looks keep Manrope and change its weight: 400, 750 and 800.
+- **Shape:** flat. Pictures 0 to 4 px at the corners (6 px in Warm goods), no resting shadows, product pictures 4:5 on one
+  tonal family of grounds. Nothing on a shelf is boxed: each picture meets the next.
+- **Shell:** a 64 px header with the categories beside, after or around the shop's name and a search box that looks like
+  one. The footer leads with the name set large, then help with orders, the shop and the company.
+
+## The move in each family
+
+- **Openings** (`hero.split`): beside the picture, on it (Stage) or around a wall of products (Wall), at a band's, a whole
+  screen's or a story's height, with an area for products that sits flush in the composition. One headline, one action.
+- **Products** (`shop.product-grid`): columns, a Shelf that runs edge to edge, or a pair On the picture. Two products in
+  all stand as a pair across the width; a collection of four or fewer drops filters nobody needs.
+- **Categories** (`shop.collection-grid`): tabs, a ruled index, or a store board of large names.
+- **Page titles** (`intro.page`): the campaign panel, with a picture to the screen's edge on the pages that have one to show.
+- **Product page:** gallery beside a buying column; the fact that decides an option right under the options; facts, then
+  delivery, returns and care as rows that open. A product that cannot be bought says so once and leads back to its category.
+- **Reference** (`data.table`, `block.facts`): sizes, materials, ratios and ingredients as plain sheets that fit a phone.
+
+## Keep clear of
+
+Quiet gallery captions, domestic softness, raised interface frames, and a wide picture with a sheet of copy over it.
+Those belong to other themes. If a Barrow page has no product, price or way to buy in view, it needs a reason.
+
+## Looks
+
+| Look | Ground and accent | Character |
+|---|---|---|
+| Neutral | white, charcoal, mineral green `#154C42` | 650, 4 px actions, a 2 px shelf |
+| Warm goods | sand `#E9D2B9`, brown `#55301D` | DM Sans 550, 8 px controls, wider gutters |
+| Fresh goods | mineral blue `#BCDBE4`, deep petrol | weight 400, pill actions |
+| Bright goods | roast orange `#F4692B`, espresso | weight 800, square |
+| Cool goods | midnight navy `#142944`, ice blue `#B2E5FF` | dark, weight 750, square, 12 px gaps |
 
 ## Kits
 
-| Kit | Variation | Pages |
-|---|---|---|
-| Alder Thread (fashion) | neutral | Home, Shop, 3 collections, product, About, Size and care, Delivery and returns, Search, Contact |
-| Form & Grain (homeware) | warm-goods | Home, Shop, 3 collections, 2 products (wide and tall, one unavailable), Rooms, Materials and care, About, Delivery, Search, Contact; Guides collection |
-| Kindred Form (beauty) | neutral | Home, Shop, 3 collections, product, Routine, Ingredients, About, Delivery, Search, Contact; Guides collection |
-| Ember Parcel Coffee (coffee) | warm-goods | Home, Shop, 3 collections, product, Brewing, About, Delivery, Search, Contact; Brew guides and Producers collections |
+Each is a different shop front in a colour scheme of its own, so that side by side they read as four shops.
 
-Variations: Neutral, Warm goods and Cool goods (every one keeps every contrast pair).
+| Kit | Look | First screen | Pages |
+|---|---|---|---|
+| Alder Thread (clothing) | Neutral | An overshirt worn, on a charcoal stage, over six garments across the whole width | Home, Shop, 3 collections, 9 products, About, Size and care, Delivery and returns, Search, Contact |
+| Form & Grain (furniture) | Warm goods | One oak stool fills the screen; it and the vase on it stand priced at the foot | Home, Shop, 3 collections, 10 products, Rooms, Materials and care, About, Delivery and returns, Search, Contact; Guides |
+| Kindred Form (skin care) | Fresh goods | A close-up of three containers fills the near half; the copy stands over the same three, priced, in the far half | Home, Shop, 3 collections, 8 products, Routine, Ingredients, About, Delivery and returns, Search, Contact; Guides |
+| Ember Parcel (coffee) | Bright goods | Orange over a dark brewing picture, beside a wall of six bags | Home, Shop, 3 collections, 9 products, Brewing, About, Delivery and returns, Search, Contact; Brew guides and Producers |
+
+Every product page carries its own facts. Every figure in a kit is a sample for the owner to replace, and no kit claims a
+rating, a review, a delivery time or a certification.
 
 ## Research: adopted and rejected
 
@@ -52,7 +75,7 @@ Ask Google research (generic queries only) and the supplied trends package (`.tm
 | Thumbnail strip on desktop; swipe plus visible controls on phones | Adopt (native gallery) |
 | Delivery and returns near the buy button, accordions not tabs | Adopt |
 | Dimensions, material, ingredients, origin, roast and grind by brew method shown as plain text | Adopt (`block.facts` on each product page) |
-| Expressive campaign near the opening, then a predictable grid (trends 2.1) | Adopt in moderation: one split campaign hero |
+| Expressive campaign near the opening, then a predictable grid (trends 2.1) | Adopt: a campaign joined to the shelf, then a predictable grid |
 | Editorial leading to merchandise (trends 2.2) | Adopt: story then product grid patterns, guides collections |
 | Product images as evidence, fictional demo media kept replaceable (trends 2.3) | Adopt: all pictures are fictional CC0 and say so in NOTICE.md |
 | Honest category structure and removable filters (trends 2.6) | Adopt |
@@ -63,9 +86,8 @@ Ask Google research (generic queries only) and the supplied trends package (`.tm
 | Fake urgency, countdowns, popups, invented ratings or counts | Reject |
 | Mobile compact thumbnail row | Experiment: kept as the native gallery's behaviour; recorded as an assessment, not built |
 
-## Progress
+## State
 
-- Foundations, 62 components, shop skin, three variations: done.
-- Four kits, layouts (6 required plus shop pages), 13 patterns, 12 assistant examples: done.
-- 48 original fictional CC0 sample pictures: done (fork notes in the report).
-- `builder:check`: skipped, no Builder checkout.
+- 62 components, five looks, four kits, the page layouts and patterns, and the assistant's examples.
+- 50 original, fictional CC0 pictures, declared in `media/index.ts`.
+- Cool goods is nobody's default yet; its shelf and controls have the least of their own structure.

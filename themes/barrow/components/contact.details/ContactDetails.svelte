@@ -223,4 +223,16 @@
 			min-height: 44px;
 		}
 	}
+	/* With no heading of its own the methods stand side by side across the width. */
+	@media (min-width: 768px) {
+		.contact__list:where(:only-child) {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+		}
+	}
+	@media (max-width: 479.98px) {
+		.contact__method {
+			gap: var(--so-space-xs);
+			padding: var(--so-space-sm);
+		}
+	}
 </style>

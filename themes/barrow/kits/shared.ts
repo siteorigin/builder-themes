@@ -29,6 +29,8 @@ export const email = (address: string): LinkValue => ({ type: 'email', target: a
 
 export const muted = { variant: { tone: 'muted' } };
 export const dark = { variant: { tone: 'inverse' } };
+/** The campaign panel: the ground of Home's opening, which heads every other page as well. */
+export const campaign = { variant: { tone: 'campaign' } };
 
 /** A rich-text answer in the form a list's richtext field takes. */
 export const para = (text: string) => [{ type: 'p', spans: [{ text }] }];
@@ -75,16 +77,17 @@ export function shopFooter(b: ContentBuilder, spec: FooterSpec): string[] {
 /** Delivery and returns: the page's structure, with the merchant's own policy to be written in. Nothing is promised for them. */
 export function deliveryPage(b: ContentBuilder, what: { intro: string; items: Array<{ question: string; answer: string }> }): string[] {
   return [
-    b.place('intro.page', { eyebrow: 'Help', heading: 'Delivery and returns', lead: what.intro }),
-    b.place('content.text', {
+    b.place('intro.page', { eyebrow: 'Help', heading: 'Delivery and returns', lead: what.intro }, campaign),
+    b.place('faq.list', {
       eyebrow: '',
-      heading: 'How delivery and returns work',
-      body: [
-        'Delivery options and prices for your address are shown at checkout, before you pay, so the cost you see there is the one that applies to your order.',
-        '**Returns** are handled by email: tell us the order and what you would like to send back, and we will reply with what to do next. Our returns policy, shown at checkout, says how long you have.'
+      heading: 'Before and after you order',
+      lead: '',
+      items: [
+        { question: 'What will delivery cost?', answer: para('Delivery options and prices for your address are shown at checkout, before you pay, so the cost you see there is the one that applies to your order.') },
+        ...what.items.map((i) => ({ question: i.question, answer: para(i.answer) }))
       ]
     }),
-    b.place('faq.list', { eyebrow: '', heading: 'Delivery, returns and orders', lead: '', items: what.items.map((i) => ({ question: i.question, answer: para(i.answer) })) }, muted)
+    b.place('cta.banner', { eyebrow: '', heading: 'Something to send back?', lead: 'Email us with your order number and we will reply with what to do next.', primaryLabel: 'Contact us', primaryLink: pageLink('contact'), secondaryLabel: '' }, muted)
   ];
 }
 
@@ -96,10 +99,10 @@ export interface ContactSpec {
 
 export function contactPage(b: ContentBuilder, spec: ContactSpec): string[] {
   return [
-    b.place('intro.page', { eyebrow: 'Contact', heading: 'Write to us', lead: spec.lead }),
+    b.place('intro.page', { eyebrow: 'Contact', heading: 'Write to us', lead: spec.lead }, campaign),
     b.place('contact.details', {
       eyebrow: '',
-      heading: 'Email us',
+      heading: '',
       lead: '',
       items: [{ icon: 'mail', label: 'Email', value: spec.email, link: email(spec.email) }, ...spec.extra.map((e) => ({ ...e, link: NO_LINK }))],
       actionLabel: '',
@@ -107,7 +110,7 @@ export function contactPage(b: ContentBuilder, spec: ContactSpec): string[] {
     }),
     // Not connected to any form service until the merchant connects one. On the same ground as the details above, so
     // the page reads as one set of ways to reach the shop.
-    b.place('contact.form', { eyebrow: '', heading: 'Or send a message', lead: 'Include your order number if you have one, and we will reply by email.', endpoint: '', accessKey: '' })
+    b.place('contact.form', { eyebrow: '', heading: 'Send a message', lead: 'Include your order number if you have one, and we will reply by email.', endpoint: '', accessKey: '' })
   ];
 }
 
@@ -118,8 +121,8 @@ export function contactPage(b: ContentBuilder, spec: ContactSpec): string[] {
 export function collectionBody(b: ContentBuilder, what: { eyebrow: string; title: string; lead: string; pageSize?: number }): string[] {
   const filters = b.place('shop.collection-filters');
   return [
-    b.place('intro.page', { eyebrow: what.eyebrow, heading: what.title, lead: what.lead, showBreadcrumbs: true }, { variant: { size: 'listing' } }),
-    b.place('shop.collection-grid', { heading: '', lead: '', navLabel: 'Categories' }, { variant: { layout: 'links', tone: 'muted' } }),
+    b.place('intro.page', { eyebrow: what.eyebrow, heading: what.title, lead: what.lead, showBreadcrumbs: true }, { variant: { size: 'listing', tone: 'campaign' } }),
+    b.place('shop.collection-grid', { heading: '', lead: '', navLabel: 'Categories' }, { variant: { layout: 'links', tone: 'campaign' } }),
     b.place('shop.product-grid', { heading: '', lead: '', pageSize: what.pageSize ?? 12, showBadge: true }, { slots: { filters: [filters] } })
   ];
 }
@@ -208,10 +211,19 @@ export function collectionKitPage(handle: string, title: string, lead: string, d
   return kitPage({ key: `collection-${handle}`, title, route: `/collections/${handle}/`, description, inMenu: false }, (b) => collectionBody(b, { eyebrow: '', title, lead }));
 }
 
-/** Pages for the rest of a kit's sample catalogue, reached from its grids and search. */
-export function sampleProductPages(samples: ShopSamples, featured: readonly string[]): KitPage[] {
+/** What a product's own page says beyond the store's description: its facts and how to look after it. */
+export interface ProductNotes {
+  note: string;
+  facts: Array<{ label: string; value: string; link?: LinkValue }>;
+  care?: string;
+  careTitle?: string;
+}
+
+/** Pages for the rest of a kit's sample catalogue, reached from its grids and search, with their own facts where `notes` has them. */
+export function sampleProductPages(samples: ShopSamples, featured: readonly string[], notes: Record<string, ProductNotes> = {}): KitPage[] {
   return (samples.products ?? []).filter((product) => !featured.includes(product.handle)).map((product) => {
     const category = samples.collections?.find((collection) => collection.products?.includes(product.handle));
+    const more = notes[product.handle];
     const trail: Nav[] = [{ label: 'Shop', link: SHOP_LINK }];
     if (category) trail.push({ label: category.title, link: collectionRoute(category.handle) });
     return kitPage(
@@ -222,16 +234,31 @@ export function sampleProductPages(samples: ShopSamples, featured: readonly stri
         description: product.description?.split('\n', 1)[0],
         inMenu: false
       },
-      (b) => [b.place('shop.product-details', { trail, emptyMessage: SHOP_UNAVAILABLE })]
+      (b) =>
+        more && category
+          ? productBody(b, { category: { title: category.title, handle: category.handle }, choice: { note: more.note }, facts: more.facts, care: more.care, careTitle: more.careTitle, moreHeading: 'Keep browsing' })
+          : [b.place('shop.product-details', { trail, emptyMessage: SHOP_UNAVAILABLE }), b.place('shop.collection-grid', { heading: 'Keep browsing', lead: '' })]
     );
   });
+}
+
+/**
+ * The shop page: its title and the categories as links on the campaign panel, then everything the shop sells, `layout`
+ * across so the rows end full. Its filters show once the owner points it at a collection of the store.
+ */
+export function shopPage(b: ContentBuilder, what: { lead: string; layout?: string }): string[] {
+  return [
+    b.place('intro.page', { eyebrow: '', heading: 'Shop', lead: what.lead }, { variant: { tone: 'campaign', size: 'listing' }, overrides: { heading: { base: { textStyle: { token: 'text.h1' } } } } }),
+    b.place('shop.collection-grid', { heading: '', lead: '', navLabel: 'Categories' }, { variant: { layout: 'links', tone: 'campaign' } }),
+    b.place('shop.product-grid', { heading: '', lead: '', source: 'manual', pageSize: 12, showBadge: true }, { ...(what.layout ? { variant: { layout: what.layout } } : {}), slots: { filters: [b.place('shop.collection-filters')] } })
+  ];
 }
 
 /** The product search page, at the storefront's own address for it. */
 export const searchKitPage = (description: string): KitPage =>
   kitPage({ key: 'search', title: 'Search', route: '/search/', description, inMenu: false }, (b) => [
     b.place('shop.search', { heading: 'Search the shop', headingLevel: 'h1', lead: 'Search the catalogue by a product’s name.', unavailableMessage: SHOP_UNAVAILABLE, pageSize: 12, showBadge: true }),
-    b.place('shop.collection-grid', { heading: 'Or browse by category', lead: '' }, { variant: { tone: 'muted' } })
+    b.place('shop.collection-grid', { heading: 'Or browse by category', lead: '' }, campaign)
   ]);
 
 /**
@@ -246,7 +273,7 @@ export function shelf(b: ContentBuilder, across: number, pageSize = across, { to
   );
 }
 
-/** One small card naming the products a campaign picture shows, with their prices, for the opening's Products area: the
+/** The products a campaign picture shows, with their prices, for the opening's Products area: the
  *  store's first ones until the owner chooses. */
 export function priceTag(b: ContentBuilder, count: number): string {
   return b.place('shop.product-grid', { heading: '', lead: '', linkLabel: '', link: NO_LINK, source: 'manual', pageSize: count, showBadge: false }, { variant: { layout: 'tag' } });

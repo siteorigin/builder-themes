@@ -170,4 +170,19 @@
 	.so-table__inner:where(:has(:global(.so-table__column-head:nth-child(5)))) {
 		grid-template-columns: minmax(0, 1fr);
 	}
+	/* On a phone a sheet of four columns or fewer fits the screen: smaller, closer, its words wrapping whole, so the last
+	   column (a care note, a time) is read without scrolling. A wider comparison still scrolls. */
+	@media screen and (max-width: 767.98px) {
+		.so-table__region {
+			--so-table-cell-padding-block: 0.6rem;
+			--so-table-cell-padding-inline: 0.35rem;
+			font-size: var(--so-text-small-size);
+			line-height: var(--so-text-small-line-height);
+		}
+		.so-table__region :global(:is(th, td):where(table:not(:has(th:nth-child(5))) *)) {
+			width: auto;
+			min-width: 0;
+			overflow-wrap: break-word;
+		}
+	}
 </style>

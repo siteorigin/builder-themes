@@ -33,6 +33,8 @@ import {
   muted,
   para,
   shelf,
+  campaign,
+  shopPage,
   shopFooter,
   searchKitPage,
   shopHeader,
@@ -110,11 +112,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'routes' } }),
         signupBand(b, { heading: 'New arrivals, by email', lead: 'A short note when something new is in the shop. No more than that.' })
       ]),
-      kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every category at {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Shop', lead: 'Workwear, knitwear and accessories.' }),
-        b.place('shop.collection-grid', { heading: '', lead: '' }),
-        b.place('shop.product-grid', { heading: 'Products', lead: '', pageSize: 12, showBadge: true }, { slots: { filters: [b.place('shop.collection-filters')] } })
-      ]),
+      kitPage({ key: 'shop', title: 'Shop', route: '/shop/', description: 'Every category at {siteName}.' }, (b) => shopPage(b, { lead: 'Workwear, knitwear and accessories.', layout: 'three-columns' })),
       collectionKitPage('workwear', 'Workwear', 'Shirts, trousers and tees for working in. Cotton and linen, cut with room to move.', 'Workwear from {siteName}.'),
       collectionKitPage('knitwear', 'Knitwear', 'Merino and lambswool, knitted to layer and made to be worn for years.', 'Knitwear from {siteName}.'),
       collectionKitPage('accessories', 'Accessories', 'A tote, a belt, a scarf and a hat: the small things that finish an outfit.', 'Accessories from {siteName}.'),
@@ -132,7 +130,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
         })
       ),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'How {siteName} makes its clothes.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'About', heading: 'A small label that makes few things', lead: '{siteName} designs clothes for working days and weekends, and makes them in small runs.' }),
+        b.place('intro.page', { eyebrow: 'About', heading: 'A small label that makes few things', lead: '{siteName} designs clothes for working days and weekends, and makes them in small runs.', image: sampleImage('alder-story', 'A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread') }, campaign),
         b.place('content.media', {
           eyebrow: 'How we work',
           heading: 'We start with the cloth and work out',
@@ -141,7 +139,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
             'Because we make in small runs, we can fix a pocket or a cuff between one run and the next.'
           ],
           points: [{ text: 'Designed and fitted in one small studio' }, { text: 'Natural fibres: cotton, wool, linen and leather' }, { text: 'Few pieces, made again when they sell out' }],
-          image: sampleImage('alder-story', 'A tidy cutting table with wool cloth, shears, chalk, pins and spools of thread'),
+          image: sampleImage('alder-fabric', 'Close view of olive herringbone cotton twill beside oat merino knit'),
           actionLabel: 'See the clothes',
           actionLink: SHOP_LINK,
           linkLabel: ''
@@ -159,7 +157,7 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
         b.place('cta.banner', { eyebrow: '', heading: 'See what is in the shop', lead: '', primaryLabel: 'Shop all', primaryLink: SHOP_LINK, secondaryLabel: '' })
       ]),
       kitPage({ key: 'size-and-care', title: 'Size and care', route: '/size-and-care/', description: 'Sizing and care for {siteName} clothes.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Help', heading: 'Size and care', lead: 'Measure a garment you already like, compare it with the chart, and wash everything the way it asks.' }),
+        b.place('intro.page', { eyebrow: 'Help', heading: 'Size and care', lead: 'Measure a garment you already like, compare it with the chart, and wash everything the way it asks.', image: sampleImage('alder-fabric', 'Close view of olive herringbone cotton twill beside oat merino knit') }, campaign),
         b.place('data.table', {
           eyebrow: '',
           heading: 'Overshirts and shirts, in centimetres',
@@ -193,14 +191,81 @@ export const ALDER_THREAD_KIT: SiteKit = siteKit(
         deliveryPage(b, {
           intro: 'What happens after you order, and how to send something back.',
           items: [
-            { question: 'Where do you deliver?', answer: 'Every place we deliver to is listed at checkout: enter your address there to see the options and what they cost.' },
+            { question: 'Where do you deliver?', answer: 'Every place we deliver to is listed at checkout: enter your address there to see the options.' },
             { question: 'How do I track my order?', answer: 'When an order ships, the store sends a confirmation email with the carrier’s tracking link.' },
             { question: 'How do I return something?', answer: 'Email us with your order number and what you would like to send back, and we will reply with what to do next.' },
             { question: 'Who pays for returns?', answer: 'Our returns policy says, and it is shown at checkout. If you are unsure, ask us before you send anything.' }
           ]
         })
       ),
-      ...sampleProductPages(ALDER_THREAD_SHOP, ['field-overshirt']),
+      ...sampleProductPages(ALDER_THREAD_SHOP, ['field-overshirt'], {
+        'linen-shirt': {
+          note: 'Cut straight, to wear open or buttoned.',
+          facts: [
+            { label: 'Fabric', value: 'Washed linen' },
+            { label: 'Fit', value: 'Straight through the body' },
+            { label: 'Sizes', value: 'Chest, length and sleeve in the size guide', link: pageLink('size-and-care') }
+          ],
+          care: 'Machine wash cool with similar colours and hang to dry. Iron while slightly damp, or leave the creases.'
+        },
+        'lambswool-scarf': {
+          note: 'One size, wide enough to wrap twice.',
+          facts: [
+            { label: 'Fabric', value: 'Lambswool, with fringed ends' },
+            { label: 'Colour', value: 'Rust' }
+          ],
+          care: 'Hand wash cool in wool soap, reshape and dry flat. Store it folded.'
+        },
+        'merino-crew': {
+          note: 'Close enough to sit under the overshirt.',
+          facts: [
+            { label: 'Fabric', value: 'Fine merino wool' },
+            { label: 'Fit', value: 'Regular, with ribbed cuffs and hem' },
+            { label: 'Sizes', value: 'How to measure a garment you own', link: pageLink('size-and-care') }
+          ],
+          care: 'Wash on a wool cycle or by hand, reshape and dry flat.'
+        },
+        'ribbed-beanie': {
+          note: 'One size, in a rib that stretches.',
+          facts: [
+            { label: 'Fabric', value: 'Ribbed wool' },
+            { label: 'Cuff', value: 'Deep, to wear turned up or down' }
+          ],
+          care: 'Hand wash cool and dry flat.'
+        },
+        'straight-chino': {
+          note: 'Waist sizes in inches.',
+          facts: [
+            { label: 'Fabric', value: 'Cotton twill' },
+            { label: 'Fit', value: 'Straight leg, mid rise, room through the thigh' }
+          ],
+          care: 'Machine wash warm, inside out. Hang to dry.'
+        },
+        'canvas-tote': {
+          note: 'Big enough for a laptop and a lunch.',
+          facts: [
+            { label: 'Body', value: 'Heavy natural cotton canvas' },
+            { label: 'Handles', value: 'Tan leather, stitched and riveted' }
+          ],
+          care: 'Spot clean the canvas with cold water. Wipe the leather with a dry cloth.'
+        },
+        'heavyweight-tee': {
+          note: 'A straight, boxy cut.',
+          facts: [
+            { label: 'Fabric', value: 'Dense cotton jersey' },
+            { label: 'Fit', value: 'Straight, with a close ribbed neck' }
+          ],
+          care: 'Machine wash with similar colours. Tumble on low, or hang to dry.'
+        },
+        'leather-belt': {
+          note: 'Measure a belt you wear, from the buckle to the hole you use.',
+          facts: [
+            { label: 'Strap', value: 'Plain brown leather' },
+            { label: 'Buckle', value: 'Brushed metal' }
+          ],
+          care: 'Wipe with a dry cloth. Feed the leather once or twice a year.'
+        }
+      }),
       searchKitPage('Search {siteName}.'),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) =>
         contactPage(b, { lead: 'Questions about fit, an order or a repair? Write to us and we will reply by email.', email: 'hello@alderthread.example', extra: [{ icon: 'clock', label: 'Replies', value: 'By email, on working days' }] })
