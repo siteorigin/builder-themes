@@ -554,7 +554,7 @@
 					"label": "Full-width headline"
 				},
 				"plate": {
-					"label": "Words on the card, over a wide picture"
+					"label": "Words on the visit card, over a wide picture (needs the visit card and a fact)"
 				},
 				"curve": {
 					"label": "Picture first, cut to a curve"

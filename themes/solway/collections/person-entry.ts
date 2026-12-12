@@ -14,6 +14,7 @@ import { entry, nextStep, plainFact, READING, WIDTH } from './parts';
 interface Look {
   id: string;
   name: string;
+  description: string;
   opening: 'default' | 'media-start' | 'split' | 'centered';
   portrait: 'opening' | 'beside' | 'round';
   /** Whether it shows languages and where they work as well as areas of focus and qualifications. */
@@ -26,7 +27,7 @@ const personEntry = (look: Look) => collectionLayout(
   {
     id: look.id,
     name: look.name,
-    description: 'One person on their own page: their role, name and introduction in the soft inner-page panel with a way back to the index, then a 4:5 portrait beside their areas of focus, any supplied qualifications, biography and one next step.',
+    description: look.description,
     tags: ['person', 'practitioner', 'team', 'instructor', 'stylist', 'trainer', 'profile', 'biography'],
     target: 'entry',
     kind: 'structured'
@@ -92,10 +93,10 @@ const personEntry = (look: Look) => collectionLayout(
 );
 
 /** The theme's own: the opening's words, then the portrait beside the biography. */
-export const PERSON_ENTRY_LAYOUT = personEntry({ id: 'person-entry', name: 'Person', opening: 'default', portrait: 'beside', full: true, others: { heading: 'Also in the salon', layout: 'roster' } });
+export const PERSON_ENTRY_LAYOUT = personEntry({ id: 'person-entry', name: 'Person', description: 'One person on their own page: their role, name and introduction on the opening colour with a way back to the index, then a 4:5 portrait beside their areas of focus, days, any supplied qualifications, biography and one next step, and the rest of the team.', opening: 'default', portrait: 'beside', full: true, others: { heading: 'Also in the salon', layout: 'roster' } });
 /** The portrait first in the opening, running off the page's edge. */
-export const PERSON_ENTRY_MEDIA_LAYOUT = personEntry({ id: 'person-entry-picture-first', name: 'Person, portrait first', opening: 'media-start', portrait: 'opening', others: { heading: 'The rest of the team', layout: 'roster' } });
+export const PERSON_ENTRY_MEDIA_LAYOUT = personEntry({ id: 'person-entry-picture-first', name: 'Person, portrait first', description: 'One person on their own page: the portrait opens the page beside the name and introduction, then their areas of focus, days and any supplied qualifications beside the biography, one next step and the rest of the team.', opening: 'media-start', portrait: 'opening', others: { heading: 'The rest of the team', layout: 'roster' } });
 /** The portrait framed by the opening ground, the words on the page's own. */
-export const PERSON_ENTRY_SPLIT_LAYOUT = personEntry({ id: 'person-entry-framed', name: 'Person, framed portrait', opening: 'split', portrait: 'opening', others: { heading: 'Who else you may see', layout: 'roster' } });
+export const PERSON_ENTRY_SPLIT_LAYOUT = personEntry({ id: 'person-entry-framed', name: 'Person, framed portrait', description: 'One person on their own page: the name and introduction beside a portrait framed in colour, then their areas of focus, days and any supplied qualifications beside the biography, one next step and the rest of the team.', opening: 'split', portrait: 'opening', others: { heading: 'Who else you may see', layout: 'roster' } });
 /** Centred, a round portrait crossing the opening's foot. */
-export const PERSON_ENTRY_CENTERED_LAYOUT = personEntry({ id: 'person-entry-centered', name: 'Person, centred', opening: 'centered', portrait: 'round', others: { heading: 'Also teaching here', layout: 'centered' } });
+export const PERSON_ENTRY_CENTERED_LAYOUT = personEntry({ id: 'person-entry-centered', name: 'Person, centred', description: 'One person on their own page: a centred name and introduction over a round portrait, then their areas of focus, days and any supplied qualifications above the biography, one next step and the rest of the team.', opening: 'centered', portrait: 'round', others: { heading: 'Also teaching here', layout: 'centered' } });
