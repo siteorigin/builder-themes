@@ -543,6 +543,22 @@
 			margin-inline: var(--so-container-gutter) var(--so-space-sm);
 		}
 	}
+	/* Four tall pictures: the first and last can stand wider than the two between them, a main thing at each end and the
+	   optional ones inside, all at one height. */
+	.features__grid {
+		--features-ends: 25;
+	}
+	@media (min-width: 768px) {
+		.features__grid:where(.features--cards-frames.features--layout-four-columns *):where(:has(> .features__card:nth-child(4):last-child)) {
+			grid-template-columns: calc(var(--features-ends) * 1%) repeat(2, minmax(0, 1fr)) calc(var(--features-ends) * 1%);
+		}
+		.features__mark:where(.features--cards-frames.features--layout-four-columns .features__card:nth-child(4):last-child *, .features--cards-frames.features--layout-four-columns .features__card:first-child:nth-last-child(4) *) {
+			aspect-ratio: calc(var(--features-ends) * 4 / 25) / 5;
+		}
+		.features__mark:where(.features--cards-frames.features--layout-four-columns .features__card:nth-child(2):nth-last-child(3) *, .features--cards-frames.features--layout-four-columns .features__card:nth-child(3):nth-last-child(2) *) {
+			aspect-ratio: calc((50 - var(--features-ends)) * 4 / 25) / 5;
+		}
+	}
 	:where(.features--tone-inverse.features--cards-frames) .features__text {
 		color: var(--so-color-on-inverse);
 		opacity: 0.78;

@@ -490,6 +490,40 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"choices": {
+			"nodeId": "choices",
+			"label": "Choices",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"variables": {
+				"wordScale": {
+					"css": "--form-words",
+					"kind": "number",
+					"label": "Words to pick from: size",
+					"description": "How large the words stand, as a percentage of the size they are drawn at.",
+					"min": 55,
+					"max": 140,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 70,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Standard"
+						},
+						{
+							"value": 130,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		}
 	},
 	"handles": [
@@ -520,6 +554,22 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"campaign": {
+					"label": "Campaign panel"
+				}
+			}
+		},
+		"choices": {
+			"label": "Choices",
+			"prop": "variant_choices",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "A list"
+				},
+				"words": {
+					"label": "Words to pick from"
 				}
 			}
 		}

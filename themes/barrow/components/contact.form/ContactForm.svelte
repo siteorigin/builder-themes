@@ -69,6 +69,7 @@
 		privacyNotice = [],
 		redirect = null,
 		variant_tone = 'default',
+		variant_choices = 'default',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -507,7 +508,7 @@
 {/snippet}
 
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['so-form__inner', intro && 'so-form__inner--split', so_o?.container]}>
+	<div class={['so-form__inner', intro && variant_choices !== 'words' && 'so-form__inner--split', variant_choices === 'words' && 'so-form__inner--words', so_o?.container]}>
 		{#if intro}
 			<div class={['so-form__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -551,7 +552,7 @@
 						     problem. A group of checkboxes is a group by its legend. -->
 						<fieldset class={['so-form__field', 'so-form__choices', so_o?.fieldGroup]} role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
 							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
-							<div class="so-form__options">
+							<div class={['so-form__options', variant_choices === 'words' && 'so-form__options--words', so_o?.choices]}>
 								{#each choicesOf(field) as choice, j (choice.key)}
 									<!-- The radio button covers its whole row, so the row is the target; the circle is drawn beside the words. -->
 									<label class="so-form__option">
@@ -671,6 +672,11 @@
 	}
 	.so-form:where(.so-form--tone-muted) {
 		background: var(--so-color-surface-alt);
+	}
+	.so-form:where(.so-form--tone-campaign) {
+		--so-form-muted: color-mix(in srgb, var(--so-color-text) 84%, transparent);
+		--so-form-raised: var(--so-color-surface);
+		background: var(--so-color-campaign, var(--so-color-surface-alt));
 	}
 	/* On a dark section the fields are a step above the ground rather than white holes in it, and the browser draws
 	   its own parts of them (the caret, autofill) for a dark page. */
@@ -1133,6 +1139,82 @@
 				border-color 150ms cubic-bezier(0.2, 0, 0, 1),
 				box-shadow 150ms cubic-bezier(0.2, 0, 0, 1),
 				background-color 150ms cubic-bezier(0.2, 0, 0, 1);
+		}
+	}
+
+	/* Words to pick from: the answers run on like a sentence, at a headline's size, each one a box to tick without its
+	   box. Picked, a word is marked as a pen would mark it, in the tick's colour, and its comma goes. */
+	.so-form__inner:where(.so-form__inner--words) {
+		max-width: var(--so-container-content);
+		gap: var(--so-space-xl);
+	}
+	.so-form__heading:where(.so-form__inner--words *) {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.so-form__options {
+		--form-words: 100;
+	}
+	.so-form__options:where(.so-form__options--words) {
+		flex-flow: row wrap;
+		align-items: baseline;
+		gap: 0 0.34em;
+		margin-block: var(--so-space-sm) var(--so-space-xl);
+		font-family: var(--so-text-h1-family);
+		font-size: calc(var(--so-text-h1-size) * var(--form-words) / 100);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		line-height: 1.15;
+	}
+	.so-form__option:where(.so-form__options--words *) {
+		display: block;
+		min-width: 0;
+		max-width: 100%;
+		padding-block: 0.16em;
+	}
+	.so-form__option:where(.so-form__options--words *):where(:not(:last-child))::after {
+		content: ',';
+	}
+	.so-form__option:where(.so-form__options--words *):where(:has(.so-form__toggle:checked))::after {
+		visibility: hidden;
+	}
+	.so-form__box:where(.so-form__options--words *) {
+		display: none;
+	}
+	.so-form__option-text:where(.so-form__options--words *) {
+		padding-inline: 0.1em;
+		margin-inline: -0.1em;
+		border-radius: var(--so-radius-sm);
+		box-decoration-break: clone;
+		overflow-wrap: anywhere;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-decoration-color: color-mix(in srgb, currentColor 32%, transparent);
+		text-underline-offset: 0.18em;
+	}
+	.so-form__option-text:where(.so-form__options--words .so-form__toggle:checked ~ *) {
+		background: var(--so-form-tick);
+		color: var(--so-form-on-tick);
+		text-decoration-color: transparent;
+	}
+	.so-form__option-text:where(.so-form__options--words .so-form__toggle:focus-visible ~ *) {
+		outline: 2px solid var(--so-surface-ink, var(--so-color-focus));
+		outline-offset: 2px;
+	}
+	@media (hover: hover) {
+		.so-form__option-text:where(.so-form__options--words .so-form__option:hover .so-form__toggle:not(:checked, :disabled) ~ *) {
+			text-decoration-color: currentColor;
+			text-decoration-thickness: 2px;
+		}
+	}
+	@media (forced-colors: active) {
+		.so-form__option-text:where(.so-form__options--words .so-form__toggle:checked ~ *) {
+			forced-color-adjust: none;
+			background: Highlight;
+			color: HighlightText;
 		}
 	}
 

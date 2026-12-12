@@ -103,4 +103,13 @@ export const BARROW_MEDIA: PackMediaSource[] = [
   photo("form-lead-vase", "form-lead-vase.jpg", "Vase and branch", "The tall speckled stoneware vase on bare boards with one crooked branch reaching across a clay wall"),
   photo("form-lead-throw", "form-lead-throw.jpg", "Throw on a bench", "The oat wool throw spilling over an oak bench in front of a clay wall"),
   photo("alder-shirt-worn", "alder-shirt-worn.jpg", "Linen shirt worn", "The pale blue linen shirt worn with its sleeves rolled, tucked into sand chinos, against an olive green wall"),
+  photo("form-pattern", "form-pattern.jpg", "Paper table in a hallway", "Two people turning a sheet of brown paper, cut to the size of the coffee table, round the corner of a narrow hallway, seen from above"),
+  photo("form-door-table", "form-door-table.jpg", "Coffee table beside a doorway", "A line drawing of the low oak coffee table standing in front of a doorway"),
+  photo("form-door-shelf", "form-door-shelf.jpg", "Shelving beside a doorway", "A line drawing of the tall, narrow oak shelving standing in front of a doorway, a little lower than it"),
+  photo("form-door-lamp", "form-door-lamp.jpg", "Lamp beside a doorway", "A line drawing of the oak floor lamp standing in front of a doorway"),
+  photo("kindred-formula-gel", "kindred-formula-gel.jpg", "Cleansing gel", "A ridge of clear pale green cleansing gel in an S on pale blue glass"),
+  photo("kindred-formula-toner", "kindred-formula-toner.jpg", "Toner", "A thin clear pool of toner on pale blue glass"),
+  photo("kindred-formula-serum", "kindred-formula-serum.jpg", "Serum", "Seven round drops of clear serum in a line on pale blue glass"),
+  photo("kindred-formula-cream", "kindred-formula-cream.jpg", "Moisturiser", "One broad stroke of white cream, folded over at its end, on pale blue glass"),
+  photo("kindred-formula-clay", "kindred-formula-clay.jpg", "Clay mask", "A wide smear of terracotta clay mask, wet at one end and cracked dry at the other, on pale blue glass"),
 ];

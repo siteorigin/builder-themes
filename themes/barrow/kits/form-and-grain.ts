@@ -27,7 +27,6 @@ import {
   messageForm,
   email,
   para,
-  DELIVERY_COST,
   collectionRoute,
   muted,
   productBody,
@@ -251,57 +250,37 @@ export const FORM_AND_GRAIN_KIT: SiteKit = siteKit(
       ]),
       // Two kinds of parcel, so the page answers for each.
       kitPage({ key: 'delivery-and-returns', title: 'Delivery and returns', route: '/delivery-and-returns/', description: 'How delivery and returns work at {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Delivery and returns', lead: 'A bowl comes by parcel. A table needs two people and a clear hallway.' }, { variant: { layout: 'panorama' }, overrides: { root: { base: { paddingBlock: { token: 'space.3xl' } }, phone: { paddingBlock: { token: 'space.2xl' } } } } }),
-        // The two ways an order travels, side by side: what the page is opened for. One picture beside it, for the one
-        // thing to do at home first.
-        b.place('layout.split', {}, {
-          variant: { divider: 'none', sticky: 'flow', side: 'start' },
-          overrides: { container: { base: { 'var:primaryShare': 8 } } },
-          slots: {
-            primary: [b.place('data.table', {
-              eyebrow: '',
-              heading: 'How your order travels',
-              lead: '',
-              caption: 'Delivery for small pieces and for furniture',
-              table: table(['Delivery', 'Small pieces', 'Furniture'], [
-                ['What', 'Ceramics, trays, textiles and cushions', 'Tables, stools, shelving and lamps'],
-                ['How', 'By parcel', 'Its own delivery options, for your address'],
-                ['Cost', 'Shown at checkout, before you pay', 'Shown at checkout, before you pay'],
-                ['Follow it', 'The store emails you the tracking link', 'The store emails you when it ships'],
-                ['At the door', 'Nothing to prepare', 'Two people and a clear way in']
-              ]),
-              rowHeaders: true
-            }, { overrides: { root: { base: { paddingInline: '0px', paddingBlock: '0px' } } } }), b.place('block.facts', {
-              heading: 'Sizes to get through the door',
-              headingLevel: 'h2',
-              items: [
-                { label: 'Oak coffee table', value: '120\u00a0cm wide, 60\u00a0cm deep, 32\u00a0cm high', link: productRoute('oak-coffee-table') },
-                { label: 'Tall shelving unit', value: '40\u00a0cm wide, 30\u00a0cm deep, 190\u00a0cm high', link: productRoute('tall-shelving') },
-                { label: 'Floor lamp', value: '155\u00a0cm high, with a 38\u00a0cm shade', link: productRoute('floor-lamp') }
-              ]
-            })],
-            secondary: [b.place('block.feature', {
-              icon: 'ruler',
-              image: sampleImage('form-table', 'A wide, low oak coffee table'),
-              title: 'Measure the way in',
-              headingLevel: 'h2',
-              badge: '',
-              description: 'The door, the hall and the turn of the stairs, then compare them with the sizes here.',
-              linkLabel: 'Ask about your doorway',
-              link: pageLink('contact')
-            }, { overrides: { image: { base: { aspectRatio: '16/9' } } } })]
-          }
-        }),
+        // The one thing to settle before a table is ordered, done on the floor with paper the size of it.
+        b.place('intro.page', { eyebrow: 'Delivery and returns', heading: 'Will it go round the corner?', lead: 'Cut paper to the size of the table, 120\u00a0cm by 60\u00a0cm, and walk it in from the door.', image: sampleImage('form-pattern', 'Two people turning a sheet of brown paper, cut to the size of the coffee table, round the corner of a narrow hallway, seen from above') }, { variant: { layout: 'panorama' }, overrides: { figure: { base: { aspectRatio: '2/1' }, phone: { aspectRatio: '3/2' } }, media: { base: { objectPosition: '45% 55%' } } } }),
+        // The three large pieces drawn at one scale against one doorway.
+        b.place('features.grid', {
+          eyebrow: '',
+          heading: 'Against the same doorway',
+          headingLevel: 'h2',
+          lead: 'The door drawn here is 76\u00a0cm wide and 198\u00a0cm high. Measure yours, and the turn of the stairs.',
+          items: [
+            { image: sampleImage('form-door-table', 'A line drawing of the low oak coffee table standing in front of a doorway'), title: 'Oak coffee table', description: '120 × 60 × 32\u00a0cm high', linkLabel: 'See the table', link: productRoute('oak-coffee-table') },
+            { image: sampleImage('form-door-shelf', 'A line drawing of the tall, narrow oak shelving standing in front of a doorway, a little lower than it'), title: 'Tall shelving', description: '40 × 30 × 190\u00a0cm high', linkLabel: 'See the shelving', link: productRoute('tall-shelving') },
+            { image: sampleImage('form-door-lamp', 'A line drawing of the oak floor lamp standing in front of a doorway'), title: 'Floor lamp', description: '155\u00a0cm high, with a 38\u00a0cm shade', linkLabel: 'See the lamp', link: productRoute('floor-lamp') }
+          ]
+        }, { variant: { cards: 'frames' }, overrides: { grid: { phone: { columns: 3 } } } }),
+        b.place('layout.section', {}, { variant: { tone: 'muted' }, slots: { content: [b.place('block.facts', {
+          heading: '',
+          items: [
+            { label: 'Small pieces', value: 'By parcel. The store emails you the tracking link.', link: NO_LINK },
+            { label: 'Furniture', value: 'Its own delivery options, for your address. Have two people and a clear way in.', link: NO_LINK },
+            { label: 'What it costs', value: 'Shown at checkout, before you pay.', link: NO_LINK }
+          ]
+        }, { overrides: { label: { base: { textStyle: { token: 'text.h2' }, color: { token: 'color.text' } } }, value: { base: { textStyle: { token: 'text.lead' } } }, row: { base: { gridTemplate: '7fr 5fr', paddingBlock: { token: 'space.xl' } }, phone: { gridTemplate: '1fr', paddingBlock: { token: 'space.lg' }, gap: { token: 'space.xs' } } } } })] } }),
         b.place('faq.list', {
           eyebrow: '',
-          heading: 'Good to know',
+          heading: 'If it has to go back',
           lead: '',
           items: [
-            DELIVERY_COST,
             { question: 'Can I return furniture?', answer: para('Yes: email us with your order number. Our returns policy, shown at checkout, gives the window and any conditions for furniture.') },
             { question: 'What if something arrives damaged?', answer: para('Photograph the packaging and the damage and email us, and we will reply with what to do next.') }
           ]
-        }, muted)
+        })
       ]),
       ...sampleProductPages(FORM_AND_GRAIN_SHOP, ['oak-coffee-table', 'tall-shelving'], {
         'oak-stool': {

@@ -167,29 +167,23 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
         })
       ),
       kitPage({ key: 'routine', title: 'Routine', route: '/routine/', description: 'A simple skin care routine from {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Two minutes, morning and evening', lead: 'Cleanse and moisturise. Put a serum between them if you want one.', image: DROP }, { variant: { layout: 'media-start', size: 'tall' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }),
-        b.place('content.steps', {
+        // The routine as what is in your hand: the two steps everyone needs wide at each end, the two to add between them.
+        b.place('intro.page', { eyebrow: '', heading: 'Start with two', lead: 'A cleanser and a moisturiser, morning and evening. Add what is between them if you want it.' }, { variant: { layout: 'wide' } }),
+        b.place('features.grid', {
           eyebrow: '',
-          heading: 'In order',
-          lead: 'A toner after cleansing is optional too, and the clay mask once a week.',
-          steps: [
-            { icon: 'droplet', title: 'Cleanse', description: 'Gel cleanser on damp skin. Massage, then rinse with water. If you use toner, a little now, with clean hands or a cotton pad.' },
-            { icon: 'sparkles', title: 'Treat', description: 'Optional: a few drops of serum, pressed in.' },
-            { icon: 'sun', title: 'Moisturise', description: 'A layer of daily moisturiser to finish.' }
-          ],
-          actionLabel: 'Shop the routine',
-          actionLink: SHOP_LINK
-        }, { variant: { layout: 'split' } }),
+          heading: '',
+          headingLevel: 'h2',
+          lead: '',
+          items: [
+            { image: sampleImage('kindred-formula-gel', 'A ridge of clear pale green cleansing gel in an S on pale blue glass'), title: 'Cleanse', description: 'Gel cleanser on damp skin. Massage, then rinse with water.', linkLabel: '', link: NO_LINK },
+            { image: sampleImage('kindred-formula-toner', 'A thin clear pool of toner on pale blue glass'), title: 'Add toner', description: 'A little, with clean hands or a cotton pad.', linkLabel: '', link: NO_LINK },
+            { image: sampleImage('kindred-formula-serum', 'Seven round drops of clear serum in a line on pale blue glass'), title: 'Add serum', description: 'A few drops, pressed in.', linkLabel: '', link: NO_LINK },
+            { image: sampleImage('kindred-formula-cream', 'One broad stroke of white cream, folded over at its end, on pale blue glass'), title: 'Moisturise', description: 'A layer of daily moisturiser to finish.', linkLabel: '', link: NO_LINK }
+          ]
+        }, { variant: { cards: 'frames', layout: 'four-columns' }, overrides: { grid: { base: { 'var:frameEnds': 32 }, tablet: { 'var:frameEnds': 28 } }, cardFrame: { phone: { aspectRatio: '1/1' } }, cardTitle: { base: { textStyle: { token: 'text.h2' } }, tablet: { textStyle: { token: 'text.h3' } }, phone: { textStyle: { token: 'text.h2' } } } } }),
         // The three products the steps name, to buy where they are read about.
         shelf(b, 3, 3),
-        b.place('data.table', {
-          eyebrow: '',
-          heading: 'Compare the products',
-          lead: 'What each one is, how big it comes and when to use it.',
-          caption: 'Products compared by step, size and use',
-          table: table(['Product', 'Step', 'Sizes', 'Use'], [['Gel cleanser', 'Cleanse', '100 ml, 200 ml', 'Morning and evening'], ['Balancing toner', 'Cleanse (optional)', '100 ml, 200 ml', 'After cleansing'], ['Daily serum', 'Treat (optional)', '15 ml, 30 ml', 'Before moisturiser'], ['Daily moisturiser', 'Moisturise', '50 ml, 100 ml', 'Morning and evening'], ['Clay mask', 'Weekly', '75 ml', 'Ten minutes, then rinse']]),
-          rowHeaders: true
-        }, muted),
+        b.place('intro.page', { eyebrow: '', heading: 'Clay, once a week', headingLevel: 'h2', lead: 'Leave it on for ten minutes, then rinse.', image: sampleImage('kindred-formula-clay', 'A wide smear of terracotta clay mask, wet at one end and cracked dry at the other, on pale blue glass') }, { variant: { layout: 'panorama' }, overrides: { figure: { base: { aspectRatio: '5/2' }, phone: { aspectRatio: '3/2' } } } }),
         b.place('faq.list', {
           eyebrow: '',
           heading: 'Using the routine',
@@ -345,12 +339,35 @@ export const KINDRED_FORM_KIT: SiteKit = siteKit(
       searchKitPage('Search {siteName}.', { heading: 'Find a product', lead: 'Search by name, such as serum or balm.', search: { tone: 'campaign', arrangement: 'centred' }, browse: { tone: 'default' }, after: HELP }),
       // Skin care is asked about by ingredient: the picture and the address in halves, then a form that names the product.
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: '', heading: 'Ask us what is in it', lead: 'An ingredient, a size, a routine or an order: a person reads every message.', image: STORY }, {
-          variant: { layout: 'media-start' },
-          overrides: { container: { base: { 'var:copyShare': 6 } } },
-          slots: { under: [b.place('contact.details', { eyebrow: '', heading: '', lead: '', items: [{ icon: 'mail', label: 'Email', value: 'hello@kindredform.example', link: email('hello@kindredform.example') }, { icon: 'clock', label: 'Replies', value: 'On working days', link: NO_LINK }], actionLabel: '', actionLink: NO_LINK }, { variant: { layout: 'rows' } })] }
-        }),
-        messageForm(b, { direct: 'hello@kindredform.example', heading: 'Write to us', lead: 'For a concern about your skin, speak to a pharmacist or a doctor first.', topic: { label: 'Which product?', options: ['Cleanser or toner', 'Serum', 'Moisturiser', 'Body, hands or lips', 'Not sure yet'] }, message: 'Your question' })
+        // The label is the form's first question: its words, to be touched rather than spelled.
+        b.place('contact.form', {
+          eyebrow: '',
+          heading: 'Which word on the label?',
+          headingLevel: 'h1',
+          lead: 'Touch the ones you want to ask about. A person reads every message.',
+          submitLabel: 'Send message',
+          directLabel: 'Email hello@kindredform.example',
+          directLink: email('hello@kindredform.example'),
+          endpoint: '',
+          accessKey: '',
+          fields: [
+            { label: 'Ingredients', name: 'ingredients', type: 'checkboxes', required: false, placeholder: '', options: ['Aqua', 'Glycerin', 'Panthenol', 'Niacinamide', 'Sodium Hyaluronate', 'Tocopherol', 'Xanthan Gum', 'Citric Acid', 'Phenoxyethanol', 'something else'].map((o) => ({ value: o, label: o })) },
+            { label: 'Name', name: 'name', type: 'text', required: true, placeholder: '' },
+            { label: 'Email', name: 'email', type: 'email', required: true, placeholder: '' },
+            { label: 'Which product?', name: 'topic', type: 'select', required: false, placeholder: '', options: ['Cleanser or toner', 'Serum', 'Moisturiser', 'Body, hands or lips', 'Not sure yet'].map((o) => ({ value: o, label: o })) },
+            { label: 'Order number, if you have one', name: 'order', type: 'text', required: false, placeholder: '' },
+            { label: 'Your question', name: 'message', type: 'textarea', required: true, placeholder: '' }
+          ]
+        }, { variant: { tone: 'campaign', choices: 'words' } }),
+        // What the form is not for, or not needed for.
+        b.place('layout.section', {}, { slots: { content: [b.place('block.facts', {
+          heading: '',
+          items: [
+            { label: 'A concern about your skin', value: 'Speak to a pharmacist or a doctor first.', link: NO_LINK },
+            { label: 'A parcel that is not right', value: 'See what to do', link: pageLink('delivery-and-returns') },
+            { label: 'Where to start', value: 'Two steps, morning and evening', link: pageLink('routine') }
+          ]
+        }, { overrides: { label: { base: { textStyle: { token: 'text.h2' }, color: { token: 'color.text' } } }, value: { base: { textStyle: { token: 'text.lead' } } }, row: { base: { gridTemplate: '7fr 5fr', paddingBlock: { token: 'space.xl' } }, phone: { gridTemplate: '1fr', paddingBlock: { token: 'space.lg' }, gap: { token: 'space.xs' } } } } })] } })
       ])
     ],
     collections: [
