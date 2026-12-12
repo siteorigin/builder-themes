@@ -346,6 +346,13 @@
 				"maxWidth"
 			]
 		},
+		"form": {
+			"nodeId": "form",
+			"label": "Form fields",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"label": {
 			"nodeId": "label",
 			"label": "Field labels",

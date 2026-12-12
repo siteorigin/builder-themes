@@ -468,5 +468,414 @@
 				"alt": "A counsellor sitting in a daylit consulting room"
 			}
 		}
+	},
+	"scene": {
+		"props": {
+			"eyebrow": "Independent dental practice",
+			"heading": "Dental care for adults and children in Linden Green",
+			"lead": "A small independent clinic, a treatment room of its own for each appointment, and a first visit long enough to listen properly. Step-free from the street.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"image": {
+				"assetId": "@media:dental-mirror",
+				"alt": "A dentist and a patient laughing as they look into a hand mirror"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Whiteladies Road, Bristol"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "First visit: 45 minutes"
+				},
+				{
+					"id": "fact-3",
+					"icon": "accessibility",
+					"label": "Step-free entrance"
+				}
+			]
+		},
+		"variants": {
+			"layout": "scene",
+			"tone": "default",
+			"facts": "plain"
+		}
+	},
+	"scene-dark": {
+		"props": {
+			"eyebrow": "Yoga and Pilates",
+			"heading": "A much longer heading for a studio, one that runs over several lines beside the picture",
+			"lead": "A small independent clinic, a treatment room of its own for each appointment, and a first visit long enough to listen properly. Step-free from the street.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"image": {
+				"assetId": "@media:studio-reach",
+				"alt": "A yoga teacher holding extended side angle pose"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Whiteladies Road, Bristol"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "First visit: 45 minutes"
+				},
+				{
+					"id": "fact-3",
+					"icon": "accessibility",
+					"label": "Step-free entrance"
+				}
+			]
+		},
+		"variants": {
+			"layout": "scene",
+			"tone": "inverse",
+			"facts": "card"
+		}
+	},
+	"scene-no-picture": {
+		"props": {
+			"eyebrow": "Physiotherapy in Clifton",
+			"heading": "Physiotherapy for back, joint and sports injuries",
+			"lead": "A small independent clinic, a treatment room of its own for each appointment, and a first visit long enough to listen properly. Step-free from the street.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"image": {
+				"src": null,
+				"alt": ""
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Whiteladies Road, Bristol"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "First visit: 45 minutes"
+				},
+				{
+					"id": "fact-3",
+					"icon": "accessibility",
+					"label": "Step-free entrance"
+				}
+			]
+		},
+		"variants": {
+			"layout": "scene",
+			"tone": "default",
+			"facts": "plain"
+		}
+	},
+	"headline-copy-least": {
+		"props": {
+			"eyebrow": "Independent dental practice",
+			"heading": "Dental care for adults and children in Linden Green",
+			"lead": "A small independent clinic, a treatment room of its own for each appointment, and a first visit long enough to listen properly. Step-free from the street.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"image": {
+				"assetId": "@media:dental-mirror",
+				"alt": "A dentist and a patient laughing as they look into a hand mirror"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Whiteladies Road, Bristol"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "First visit: 45 minutes"
+				},
+				{
+					"id": "fact-3",
+					"icon": "accessibility",
+					"label": "Step-free entrance"
+				}
+			]
+		},
+		"variants": {
+			"layout": "headline",
+			"tone": "default",
+			"facts": "plain"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headlineCopyShare": 3
+				}
+			}
+		}
+	},
+	"headline-copy-most": {
+		"props": {
+			"eyebrow": "Independent dental practice",
+			"heading": "Dental care for adults and children in Linden Green",
+			"lead": "A small independent clinic, a treatment room of its own for each appointment, and a first visit long enough to listen properly. Step-free from the street.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"image": {
+				"assetId": "@media:dental-mirror",
+				"alt": "A dentist and a patient laughing as they look into a hand mirror"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Whiteladies Road, Bristol"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "First visit: 45 minutes"
+				},
+				{
+					"id": "fact-3",
+					"icon": "accessibility",
+					"label": "Step-free entrance"
+				}
+			]
+		},
+		"variants": {
+			"layout": "headline",
+			"tone": "default",
+			"facts": "plain"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headlineCopyShare": 6
+				}
+			}
+		}
+	},
+	"scene-fade-least": {
+		"props": {
+			"eyebrow": "Independent dental practice",
+			"heading": "Dental care for adults and children in Linden Green",
+			"lead": "A small independent clinic, a treatment room of its own for each appointment, and a first visit long enough to listen properly. Step-free from the street.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"image": {
+				"assetId": "@media:dental-mirror",
+				"alt": "A dentist and a patient laughing as they look into a hand mirror"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Whiteladies Road, Bristol"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "First visit: 45 minutes"
+				},
+				{
+					"id": "fact-3",
+					"icon": "accessibility",
+					"label": "Step-free entrance"
+				}
+			]
+		},
+		"variants": {
+			"layout": "scene",
+			"tone": "default",
+			"facts": "plain"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:sceneFade": 12
+				}
+			}
+		}
+	},
+	"scene-fade-most": {
+		"props": {
+			"eyebrow": "Independent dental practice",
+			"heading": "Dental care for adults and children in Linden Green",
+			"lead": "A small independent clinic, a treatment room of its own for each appointment, and a first visit long enough to listen properly. Step-free from the street.",
+			"primaryLabel": "Request an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "See what to expect",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/first-appointment"
+			},
+			"image": {
+				"assetId": "@media:dental-mirror",
+				"alt": "A dentist and a patient laughing as they look into a hand mirror"
+			},
+			"facts": [
+				{
+					"id": "fact-1",
+					"icon": "map-pin",
+					"label": "Whiteladies Road, Bristol"
+				},
+				{
+					"id": "fact-2",
+					"icon": "clock",
+					"label": "First visit: 45 minutes"
+				},
+				{
+					"id": "fact-3",
+					"icon": "accessibility",
+					"label": "Step-free entrance"
+				}
+			]
+		},
+		"variants": {
+			"layout": "scene",
+			"tone": "default",
+			"facts": "plain"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:sceneFade": 30
+				}
+			}
+		}
+	},
+	"overlap-least": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:overlapScale": 0
+				}
+			}
+		}
+	},
+	"overlap-most": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:overlapScale": 1.5
+				}
+			}
+		}
+	},
+	"every-spacing": {
+		"props": {
+			"primaryLabel": "Request an introductory call",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"secondaryLabel": "Call 0117 496 0123",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+44 117 496 0123"
+			},
+			"image": {
+				"assetId": "@media:therapist-practitioner",
+				"alt": "A counsellor sitting in a daylit consulting room"
+			}
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"minHeight": "20rem"
+				}
+			},
+			"figure": {
+				"base": {
+					"minHeight": "56rem"
+				}
+			}
+		}
 	}
 }

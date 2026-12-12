@@ -2,7 +2,7 @@
 	"componentId": "team.grid",
 	"contractVersion": 1,
 	"name": "Practitioners",
-	"description": "The people a client will meet, each a small visit card: a 4:5 portrait, the name and role, a short bio and any credentials the owner supplies, then a tinted foot with what the person sees people for, the days they are in and a named link to them. Up to four to a row (then three, two and one; in a narrow place a small square portrait beside the name), or a profile with the portrait beside the name, the same practical details as a framed panel, then the full biography, for a solo practice or a lead practitioner. Use for the team page or a practitioner's introduction.",
+	"description": "The people a client will meet, each a small visit card: a 4:5 portrait, the name and role, a short bio and any credentials the owner supplies, then a tinted foot with what the person sees people for, the days they are in and a named link to them. Up to four to a row (then three, two and one; in a narrow place a small square portrait beside the name), or a profile with the portrait beside the name, the same practical details as a framed panel, then the full biography, for a solo practice or a lead practitioner; or a compact roster read across, tall open portraits at different heights, or round portraits with centred words. Use for the team page or a practitioner's introduction.",
 	"category": "social-proof",
 	"tags": [
 		"team",
@@ -455,13 +455,64 @@
 			"label": "People",
 			"styleControls": [
 				"columnGap"
-			]
+			],
+			"variables": {
+				"soloPortraitShare": {
+					"css": "--team-solo-split",
+					"kind": "number",
+					"label": "Solo portrait width",
+					"description": "How many of twelve columns one person’s portrait takes beside their profile, where there is room.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide biography"
+						},
+						{
+							"value": 5,
+							"label": "Original"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				},
+				"visitOverlapScale": {
+					"css": "--team-visit-overlap-scale",
+					"kind": "number",
+					"label": "Visit card overlap",
+					"description": "How far one person’s visit card crosses onto their portrait, against the original.",
+					"min": 0,
+					"max": 1.5,
+					"step": 0.1,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 0.5,
+							"label": "Shallow"
+						},
+						{
+							"value": 1,
+							"label": "Original"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
 			"label": "Person",
 			"styleControls": [
-				"columnGap"
+				"columnGap",
+				"marginBlockStart"
 			],
 			"list": "people"
 		},
@@ -472,6 +523,14 @@
 				"aspectRatio",
 				"radius",
 				"objectPosition"
+			],
+			"list": "people"
+		},
+		"portraitFrame": {
+			"nodeId": "portraitFrame",
+			"label": "Portrait (Centred)",
+			"styleControls": [
+				"maxWidth"
 			],
 			"list": "people"
 		},
@@ -517,7 +576,10 @@
 			"nodeId": "visit",
 			"label": "Visit details",
 			"styleControls": [
-				"gap"
+				"gap",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			],
 			"list": "people"
 		}
@@ -549,6 +611,15 @@
 				},
 				"profile": {
 					"label": "Profile: portrait beside the biography"
+				},
+				"roster": {
+					"label": "Roster: a compact directory read across"
+				},
+				"open": {
+					"label": "Open: tall portraits at different heights"
+				},
+				"centered": {
+					"label": "Centred: round portraits"
 				}
 			}
 		}

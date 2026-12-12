@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Appointment panel",
-	"description": "The closing step of a page as one calm panel: a heading, a lead, one primary action and a quiet link, with the practical details and a call or email alternative beside them. Soft, tinted, brand and dark tones; the soft panel is the only surface that rests on a shadow.",
+	"description": "The closing step of a page as the appointment invitation: a heading and lead on a panel in the opening ground, and the visit card crossing its foot with the practical details, one primary action, and a call or email alternative. Tinted, white, brand and dark panels; two layouts keep everything on the panel instead. Four more drop the panel, each for a different practice: Quiet (the link is a sentence on the page), Strip (the action fills a band), Phone (the number itself, large) and Question (a question at full size with one button). Keep to one of them across a site.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -339,7 +339,81 @@
 				"paddingInline",
 				"minHeight",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"phoneShare": {
+					"css": "--cta-phone-split",
+					"kind": "number",
+					"label": "Phone column width",
+					"description": "How many of twelve columns the phone number takes beside the invitation, in the phone layout from desktop up.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide invitation"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide number"
+						}
+					]
+				},
+				"cardDropScale": {
+					"css": "--cta-card-drop-scale",
+					"kind": "number",
+					"label": "Card drop",
+					"description": "How far the visit card hangs below the panel, against the original.",
+					"min": 0,
+					"max": 1.5,
+					"step": 0.1,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 0.5,
+							"label": "Shallow"
+						},
+						{
+							"value": 1,
+							"label": "Original"
+						}
+					]
+				},
+				"copyTrackShift": {
+					"css": "--cta-copy-track-shift",
+					"kind": "number",
+					"label": "Copy width adjustment",
+					"description": "Gives the words more or fewer columns beside the visit card, from desktop up.",
+					"min": -2,
+					"max": 1,
+					"step": 1,
+					"default": 0,
+					"presets": [
+						{
+							"value": -1,
+							"label": "Wider details"
+						},
+						{
+							"value": 0,
+							"label": "Original"
+						},
+						{
+							"value": 1,
+							"label": "Wider copy"
+						}
+					]
+				}
+			}
 		},
 		"content": {
 			"nodeId": "content",
@@ -411,8 +485,19 @@
 			"styleControls": [
 				"gap",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
+		},
+		"phoneDetails": {
+			"nodeId": "phoneDetails",
+			"label": "Phone number column",
+			"styleControls": []
+		},
+		"phoneCopy": {
+			"nodeId": "phoneCopy",
+			"label": "Invitation column",
+			"styleControls": []
 		},
 		"facts": {
 			"nodeId": "facts",
@@ -448,14 +533,31 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Phone number and invitation",
+			"part": "panel",
+			"variable": "phoneShare",
+			"between": [
+				"phoneDetails",
+				"phoneCopy"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "default",
+			"default": "opening",
 			"options": {
+				"opening": {
+					"label": "Opening ground"
+				},
 				"default": {
-					"label": "Soft panel (white, lifted)"
+					"label": "White panel"
 				},
 				"muted": {
 					"label": "Tinted panel"
@@ -474,13 +576,25 @@
 			"default": "default",
 			"options": {
 				"default": {
-					"label": "Words, then details beside them"
+					"label": "Words, with the visit card across the foot"
 				},
 				"start": {
 					"label": "Words, then details beneath"
 				},
 				"centered": {
 					"label": "Centred"
+				},
+				"quiet": {
+					"label": "Quiet, a sentence to press"
+				},
+				"strip": {
+					"label": "The action as a band"
+				},
+				"phone": {
+					"label": "The phone number, large"
+				},
+				"question": {
+					"label": "A question at full size"
 				}
 			}
 		}

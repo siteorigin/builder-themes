@@ -93,7 +93,7 @@ const PEOPLE = [
   {
     id: ID.helen,
     slug: 'helen-marsh',
-    days: 'Monday to Thursday, in the clinic',
+    days: 'Monday to Thursday, and online after a first visit',
     name: 'Helen Marsh',
     role: 'Principal physiotherapist',
     specialisms: 'Back, neck and persistent pain',
@@ -102,9 +102,9 @@ const PEOPLE = [
     body: [
       'Helen started the practice so that appointments could be long enough to listen properly. She sees people with back and neck pain, and people whose pain has been around for a long time and who want to understand it better.',
       '## How Helen works',
-      'She begins with your account of what has been happening and what you would like to be able to do. She explains what she finds in plain words, and she writes your exercises down so that you are not trying to remember them.',
+      'She begins with your account of what has been happening and what you would like to be able to do. She shows you what she finds on a model, and she writes your exercises down so that you are not trying to remember them.',
       '## Seeing Helen',
-      'Helen sees people from Monday to Thursday, in the clinic. If you would like to see her, say so when you ask for an appointment.'
+      'Helen sees people from Monday to Thursday, in the clinic and online for follow-ups. If you would like to see her, say so when you ask for an appointment.'
     ].join('\n\n')
   },
   {
@@ -159,9 +159,9 @@ const SERVICES = [
     description: 'Physiotherapy for back and neck pain and stiffness at {siteName}, with the same physiotherapist each visit.',
     body: [
       'Back and neck pain are among the most common reasons people come to see us. This service is for pain or stiffness in the back or neck, including pain that builds up through a working day.',
-      '## What happens in an appointment',
+      '### What happens in an appointment',
       'We ask what has been happening and what it stops you doing, then watch how you move and test the area. We explain what we think is going on, and agree what to try: hands-on treatment, exercises, or changes to how you sit, lift or sleep.',
-      '## Before you come',
+      '### Before you come',
       'Wear comfortable clothes that let us see your back and neck, and bring any scan reports or referral letters you have. If sitting for long is hard, tell us and we will plan the appointment around it.'
     ].join('\n\n')
   },
@@ -180,9 +180,9 @@ const SERVICES = [
     description: 'Physiotherapy for joint and muscle injuries at {siteName}: assessment, treatment and exercises.',
     body: [
       'This service is for a joint or muscle that has become painful or stiff: a shoulder that will not lift, a knee that complains on stairs, an ankle that has not settled since a twist.',
-      '## What happens in an appointment',
+      '### What happens in an appointment',
       'We look at the sore area and at the joints and muscles around it, and ask you to move it in the ways that matter to you. We then talk through what we found, show you exercises to try, and agree how often to come back.',
-      '## Before you come',
+      '### Before you come',
       'Wear clothes that let us see the area, for example shorts for a knee or a vest for a shoulder. There is a private space to change, and you are welcome to bring any scan reports.'
     ].join('\n\n')
   },
@@ -201,9 +201,9 @@ const SERVICES = [
     description: 'Strength, balance and mobility physiotherapy at {siteName}: practical exercise guidance one to one.',
     body: [
       'This service is for people who want to feel stronger and steadier in everyday life: getting up from a chair, managing stairs, walking further. You do not need an injury to come.',
-      '## What happens in an appointment',
+      '### What happens in an appointment',
       'We talk about what you would like to find easier and watch how you do a few ordinary movements. Together we choose a short exercise routine, and you practise it with us, using a wall rail, a chair or a resistance band, until it feels clear.',
-      '## Before you come',
+      '### Before you come',
       'Wear shoes and clothes you can move in. The exercise corner has a wall rail and chairs, and all the rooms are on the ground floor with no steps.'
     ].join('\n\n')
   },
@@ -213,7 +213,7 @@ const SERVICES = [
     icon: 'footprints',
     title: 'Rehabilitation after surgery or illness',
     who: ID.meera,
-    image: 'physio-treatment',
+    image: 'physio-reception',
     suits: 'Adults who are getting moving again after an operation, a hospital stay or a long spell of being unwell.',
     duration: '45 min first visit, 30 or 45 min follow-ups',
     followUps: [1, 2],
@@ -222,9 +222,9 @@ const SERVICES = [
     description: 'Rehabilitation physiotherapy after surgery or illness at {siteName}, with a plan built around daily life.',
     body: [
       'After an operation or a long illness, the next step is often to build movement and strength back up gradually. This service gives you a physiotherapist who goes through that with you at a pace that suits you.',
-      '## What happens in an appointment',
+      '### What happens in an appointment',
       'We start with what your surgeon, nurse or doctor has told you and what you need to be able to do at home. We then agree a small set of exercises, show you each one, and adjust them as you go.',
-      '## Before you come',
+      '### Before you come',
       'Please bring your discharge letter or any instructions you were given, and a list of your medicines. Follow-ups are 30 or 45 minutes, depending on how much there is to cover.'
     ].join('\n\n')
   },
@@ -234,7 +234,7 @@ const SERVICES = [
     icon: 'hand-heart',
     title: 'Persistent pain and long-term conditions',
     who: ID.helen,
-    image: 'physio-hero',
+    image: 'physio-conversation',
     suits: 'Adults living with pain that has lasted for months, or with a long-term condition that affects movement.',
     duration: '45 min first visit, 45 min follow-ups',
     followUps: [2],
@@ -243,9 +243,9 @@ const SERVICES = [
     description: 'Physiotherapy for persistent pain and long-term conditions at {siteName}: unhurried appointments and a plan you can keep up.',
     body: [
       'Pain that lasts for months is tiring, and it rarely has a single, simple cause. This service is for people living with persistent pain, or with a long-term condition that makes movement harder.',
-      '## What happens in an appointment',
+      '### What happens in an appointment',
       'We start with your story, because it matters. We then look at how you move, explain what we find, and agree a plan of gentle, gradual activity that you can keep up on better and worse days.',
-      '## Before you come',
+      '### Before you come',
       'Bring a list of your medicines and anything you have been given about your condition. Follow-ups are usually 45 minutes, so there is time to talk as well as to move.'
     ].join('\n\n')
   }
@@ -275,8 +275,8 @@ const practitioners: KitCollection = {
       bookingLabel: { type: 'string', label: 'Next step label', default: '' }
     }
   },
-  entryLayout: 'person-entry',
-  archiveLayout: 'person-archive',
+  entryLayout: 'person-entry-picture-first',
+  archiveLayout: 'person-roster',
   inMenu: true,
   entries: PEOPLE.map((p, i) =>
     entry(p.id, {
@@ -323,8 +323,8 @@ const services: KitCollection = {
       bookingLabel: { type: 'string', label: 'Next step label', default: '' }
     }
   },
-  entryLayout: 'service-entry',
-  archiveLayout: 'service-archive',
+  entryLayout: 'service-entry-picture-first',
+  archiveLayout: 'service-cards',
   inMenu: true,
   entries: SERVICES.map((s, i) =>
     entry(s.id, {
@@ -352,45 +352,54 @@ const services: KitCollection = {
   )
 };
 
-/** The first-appointment sequence, shared by Home and the First appointment page. */
+/** Where it hurts, in the order of the body, and the service that treats it. */
+const PLACES: [name: string, detail: string, service: string][] = [
+  ['Neck', 'Stiff from a desk, or hard to turn', ID.back],
+  ['Shoulder', 'Sore to lift or to lie on', ID.joint],
+  ['Elbow', 'It aches when you grip or carry', ID.joint],
+  ['Lower back', 'Sudden, or there for a while', ID.back],
+  ['Hip', 'Stiff first thing, sore on the stairs', ID.joint],
+  ['Knee', 'After a twist, a run or a fall', ID.joint],
+  ['Ankle', 'A sprain that has not settled', ID.joint]
+];
+
+/** The reasons people come that are not one place. */
+const REASONS: [name: string, detail: string, service: string][] = [
+  ['After an operation', 'Building back up, or after an illness', ID.rehab],
+  ['Pain that has lasted', 'For months, or with a long-term condition', ID.pain],
+  ['Not as steady as before', 'Strength and balance, at any age', ID.strength]
+];
+
+/** The first appointment as an assessment sheet: what the physiotherapist does, and the patient's own part beside it. */
 const STEPS = [
   {
-    icon: 'calendar-check',
     when: 'Before you come',
-    title: 'Ask for an appointment',
-    description: 'Send a short request or call. We reply to agree a time and tell you who you will see.',
-    note: 'Have referral letters, scan reports and a list of your medicines ready to bring. Tell us about any access needs when you ask.'
+    title: 'Ask for a time',
+    description: 'We reply to agree a time with you and tell you who you will see.',
+    note: 'Gather any referral letters, scan reports and a list of your medicines. Tell us if you have access needs.'
   },
   {
-    icon: 'door-open',
     when: 'When you arrive',
-    title: 'Arrive and settle in',
-    description: 'Come a few minutes early. Reception has a bench, and there is a private space to change if you need one.',
-    note: 'Wear clothes you can move in comfortably.'
+    title: 'Settle in',
+    description: 'Reception has a bench, and there is a private space to change if you need one.',
+    note: 'Come a few minutes early, in clothes you can move in.'
   },
   {
-    icon: 'messages-square',
     when: 'During the appointment',
-    title: 'Talk, then look at how you move',
-    description: 'Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step first.',
+    title: 'Talk, then move',
+    description: 'Your physiotherapist asks what has been happening and what you want to be able to do. Then they watch and test how the area moves, explaining each test before they do it.',
     note: 'Say if anything is uncomfortable. You can stop or ask a question at any point.'
   },
   {
-    icon: 'clipboard-check',
     when: 'Before you leave',
-    title: 'Agree what comes next',
-    description: 'We explain what we found in plain words, talk through your options and agree a plan with you, with any exercises written down to take home.',
-    note: 'You choose what to go ahead with. Ask as many questions as you like.'
+    title: 'Agree a plan',
+    description: 'We show you what we found, talk through your options and write down any exercises for you to take home.',
+    note: 'Choose what to go ahead with, and ask as many questions as you like.'
   }
 ];
 
-/** The same four stages in a sentence each, for Home; the first-appointment page has them in full. */
-const HOME_STEPS = [
-  { ...STEPS[0], description: 'Send a short request or call. We reply to agree a time and tell you who you will see.', note: 'Bring referral letters, scan reports and a list of your medicines, if you have them.' },
-  { ...STEPS[1], description: 'Come a few minutes early. There is a private space to change.' },
-  { ...STEPS[2], description: 'Your physiotherapist listens first, then looks at how you move, explaining each step.' },
-  { ...STEPS[3], description: 'We explain what we found and agree a plan, with exercises written down.' }
-];
+/** The two stages people ask about most, for Home; the first-appointment page has the whole sheet. */
+const HOME_STEPS = STEPS.slice(2);
 
 /** The practical facts beside the first-appointment sequence and on Home. */
 const FACTS = [
@@ -469,7 +478,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
     description:
       'For an independent physiotherapy clinic: leads with appointment facts and a service guide, with a page for each service and physiotherapist, a first-appointment guide, a fees page and a location and appointment-request page.',
     siteTypes: ['business'],
-    variation: 'clear-clinic',
+    variation: 'morning-light',
     tags: ['physiotherapy', 'physio', 'physiotherapist', 'rehabilitation', 'injury', 'back pain', 'clinic', 'practitioners', 'fees'],
     siteDescription:
       '{siteName} is an independent physiotherapy practice in Brookfield: assessment, treatment and exercise guidance for adults, in the clinic or online.',
@@ -480,37 +489,27 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
         return [
         b.place('hero.split', {
           eyebrow: 'Physiotherapy in Brookfield',
-          heading: 'Physiotherapy for adults with pain, injury or limited movement',
-          lead: '{siteName} is a small independent clinic. You see the same physiotherapist each time, in unhurried appointments, and leave with a plan you understand.',
+          heading: 'Physiotherapy for pain and injury',
+          lead: 'For adults with pain, an injury or limited movement. You see the same physiotherapist each time, in unhurried appointments, and leave with a plan you understand.',
           primaryLabel: REQUEST,
           primaryLink: REQUEST_LINK,
-          secondaryLabel: 'What a first appointment involves',
+          secondaryLabel: 'What to expect',
           secondaryLink: pageLink('first-appointment'),
           facts: [
             { icon: 'map-pin', label: 'Mill Lane, Brookfield' },
-            { icon: 'clock', label: '45-minute first appointment' },
-            { icon: 'accessibility', label: 'Step-free, ground floor' }
+            { icon: 'clock', label: '45-minute first visit' },
+            { icon: 'accessibility', label: 'Step-free access' }
           ],
-          image: sampleImage('physio-hero')
-        }, { variant: { frame: 'space', layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 6 } }, figure: { desktop: { aspectRatio: '4/3' } } } }),
-        b.place('features.grid', {
-          eyebrow: 'Services',
-          heading: 'Find the kind of help you need',
-          lead: 'First appointments take 45 minutes, in the clinic. Follow-ups can be in the clinic or online.',
-          items: SERVICES.map((s) => ({
-            icon: s.icon,
-            title: s.title,
-            description: s.excerpt,
-            suits: s.suits,
-            // The physiotherapist who usually sees it, so the visitor meets a person before the team section.
-            person: PEOPLE.find((p) => p.id === s.who)?.name ?? '',
-            personImage: sampleImage(PEOPLE.find((p) => p.id === s.who)?.portrait ?? ''),
-            duration: '',
-            format: '',
-            linkLabel: 'About this service',
-            link: entryLink(s.id)
-          }))
-        }, { variant: { tone: 'muted', layout: 'two-columns' } }),
+          image: sampleImage('physio-movement')
+        }, { variant: { frame: 'space', layout: 'curve', facts: 'plain' }, overrides: { container: { base: { 'var:copyShare': 5 } } } }),
+        // The services by where it hurts, down the body: each place opens the service that treats it.
+        b.place('features.places', {
+          heading: 'Where does it hurt?',
+          lead: 'Choose the nearest place. You will see what helps and who you would see.',
+          places: PLACES.map(([name, detail, service]) => ({ name, detail, link: entryLink(service) })),
+          othersLabel: 'Or it is not one place',
+          others: REASONS.map(([name, detail, service]) => ({ name, detail, link: entryLink(service) }))
+        }),
         b.place('team.grid', {
           eyebrow: 'Practitioners',
           heading: 'The people you will see',
@@ -526,16 +525,16 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
             linkLabel: `About ${p.name.split(' ')[0]}`,
             link: entryLink(p.id)
           }))
-        }),
-        b.place('content.steps', {
-          eyebrow: 'Your first appointment',
-          heading: 'What to expect at your first appointment',
-          lead: 'It can help to know what happens before you come. This is how it goes, step by step.',
+        }, { variant: { layout: 'roster' } }),
+        b.place('content.visit', {
+          heading: 'Your first 45 minutes',
+          lead: 'Half of it is ours to do, and half is yours.',
           steps: HOME_STEPS,
-          actionLabel: 'Read the full guide',
+          textLabel: 'What we do',
+          noteLabel: 'What you can do',
+          actionLabel: 'See the whole appointment',
           actionLink: pageLink('first-appointment')
-        }, { variant: { tone: 'muted', layout: 'row' } }),
-        b.place('layout.split', {}, { slots: { primary: [homeFacts], secondary: [homeMap] } }),
+        }, { variant: { tone: 'muted', layout: 'sheet' } }),
         b.place('pricing.menu', {
           eyebrow: 'Fees',
           heading: 'Fees, stated up front',
@@ -550,23 +549,18 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           heading: 'Questions people ask before they book',
           items: FAQ
         }),
+        b.place('layout.split', {}, { slots: { primary: [homeFacts], secondary: [homeMap] } }),
         b.place('cta.banner', {
-          eyebrow: REQUEST,
-          heading: 'Tell us what is going on and we will find a time',
-          lead: 'Send a short request, or call the clinic. We do not need your medical history yet, just a way to reach you.',
+          eyebrow: '',
+          heading: `${FEE_ROWS[0].price} for the first 45 minutes. You do not need a referral.`,
+          lead: 'We do not need your medical history yet, just a way to reach you.',
           primaryLabel: REQUEST,
           primaryLink: REQUEST_LINK,
-          secondaryLabel: 'How our fees work',
-          secondaryLink: pageLink('fees'),
-          facts: [
-            { icon: 'clock', label: 'Open Monday to Saturday' },
-            { icon: 'map-pin', label: 'Mill Lane, Brookfield' },
-            { icon: 'accessibility', label: 'Step-free access' }
-          ],
-          altNote: 'Prefer to talk?',
+          facts: [{ icon: 'clock', label: 'Open Monday to Saturday' }, { icon: 'accessibility', label: 'Step-free access' }],
+          altNote: 'Or call reception',
           altLabel: `Call ${PHONE}`,
           altLink: PHONE_LINK
-        }, { variant: { tone: 'brand' } })
+        }, { variant: { tone: 'inverse', layout: 'strip' } })
         ];
       }),
       kitPage({ key: 'first-appointment', title: 'First appointment', route: '/first-appointment/', description: 'What happens at a first physiotherapy appointment at {siteName}, what to bring and what to wear.' }, (b) => {
@@ -589,13 +583,16 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
             { icon: 'accessibility', label: 'Step-free, ground floor' }
           ],
           actionLabel: REQUEST,
-          actionLink: REQUEST_LINK
-        }),
-        b.place('content.steps', {
-          heading: 'Four steps, from asking to a plan',
+          actionLink: REQUEST_LINK,
+          image: sampleImage('physio-hero')
+        }, { variant: { layout: 'media-start', facts: 'plain' } }),
+        b.place('content.visit', {
+          heading: 'Our part, and yours',
           lead: 'Nothing is done to you without being explained first, and you can stop at any time.',
-          steps: STEPS
-        }),
+          steps: STEPS,
+          textLabel: 'What we do',
+          noteLabel: 'What you can do'
+        }, { variant: { layout: 'sheet' } }),
         b.place('layout.split', {}, { slots: { primary: [prepareFacts], secondary: [supportCallout] }, variant: { tone: 'muted' } }),
         b.place('content.media', {
           eyebrow: 'In the room',
@@ -612,40 +609,27 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           image: sampleImage('physio-treatment')
         }, { variant: { layout: 'media-end' } }),
         b.place('cta.banner', {
-          eyebrow: 'Ready when you are',
-          heading: 'Ask for your first appointment',
-          lead: 'Send a short request and we will get back to you to agree a time. You do not need a referral.',
+          eyebrow: '',
+          heading: 'You do not need a referral, or to know what is wrong.',
+          lead: 'Send a short request and we will get back to you to agree a time.',
           primaryLabel: REQUEST,
           primaryLink: REQUEST_LINK,
-          facts: [
-            { icon: 'clock', label: 'Open Monday to Saturday' },
-            { icon: 'map-pin', label: 'Mill Lane, Brookfield' }
-          ],
-          altNote: 'Prefer to talk?',
+          facts: [{ icon: 'clock', label: 'Open Monday to Saturday' }, { icon: 'map-pin', label: 'Mill Lane, Brookfield' }],
+          altNote: 'Or call reception',
           altLabel: `Call ${PHONE}`,
           altLink: PHONE_LINK
-        })
+        }, { variant: { tone: 'inverse', layout: 'strip' } })
         ];
       }),
       kitPage({ key: 'fees', title: 'Fees', route: '/fees/', description: 'Appointment fees at {siteName}, with cancellation, payment and insurance information.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Fees',
-          heading: 'Fees and practical information',
-          lead: 'What each appointment costs and how long it lasts. You are told the fee before you book.',
-          facts: [
-            { icon: 'pound-sterling', label: `${FEE_ROWS[0].name} ${FEE_ROWS[0].price}, ${FEE_ROWS[0].duration}` },
-            { icon: 'credit-card', label: 'Paid on the day, by card or cash' },
-            { icon: 'calendar', label: '24 hours’ notice to change a time' }
-          ],
-          actionLabel: 'Cancellations, insurance and receipts',
-          actionLink: { ...pageLink('fees'), anchor: 'good-to-know' }
-        }),
+        // The fees are the page's opening: each price in large figures on the kit's own gold.
         b.place('pricing.menu', {
-          heading: 'Appointment fees',
-          lead: 'The fee is the same whichever physiotherapist you see.',
+          heading: 'What an appointment costs',
+          headingLevel: 'h1',
+          lead: 'The fee is the same whichever physiotherapist you see, and you are told it before you book.',
           items: FEE_ROWS.map(fee),
-          note: 'Fees are per appointment and payable on the day by card or cash.'
-        }),
+          note: 'Paid on the day, by card or cash. Please give 24 hours’ notice to change a time.'
+        }, { variant: { tone: 'opening', layout: 'figures' } }),
         b.place('content.text', {
           eyebrow: 'Good to know',
           heading: 'Cancellations, insurance and receipts',
@@ -656,40 +640,32 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           ]
         }, { variant: { tone: 'muted' }, anchor: 'good-to-know' }),
         b.place('cta.banner', {
-          eyebrow: 'Next step',
-          heading: 'Ask for an appointment',
+          eyebrow: '',
+          heading: 'The same fee whichever physiotherapist you see.',
           lead: 'Tell us what you would like help with and we will reply to agree a time.',
           primaryLabel: REQUEST,
           primaryLink: REQUEST_LINK,
           secondaryLabel: 'What a first appointment involves',
           secondaryLink: pageLink('first-appointment'),
-          facts: [
-            { icon: 'clock', label: 'Open Monday to Saturday' },
-            { icon: 'map-pin', label: 'Mill Lane, Brookfield' }
-          ],
-          altNote: 'Prefer to talk?',
+          facts: [],
+          altNote: 'Or call reception',
           altLabel: `Call ${PHONE}`,
           altLink: PHONE_LINK
-        })
+        }, { variant: { tone: 'inverse', layout: 'strip' } })
       ]),
       kitPage({ key: 'location', title: 'Location and booking', route: '/location/', description: 'Where {siteName} is, how to get here, opening hours, and how to request an appointment.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'Location and booking',
-          heading: 'Find us, and ask for an appointment',
-          lead: 'Send a request below, call, or call in. The practical details, hours and directions are underneath.',
-          actionLabel: 'See opening hours and contact details',
-          actionLink: { ...pageLink('location'), anchor: 'contact' }
-        }),
-        b.place('contact.form', {
-          offlinePhone: PHONE,
-          offlineEmail: EMAIL,
-          eyebrow: REQUEST,
-          heading: 'Ask for an appointment',
-          lead: 'Tell us who you would like to see, or what you need help with, and how to reach you. We reply by the next working day to agree a time.',
-          fields: FORM_FIELDS,
-          submitLabel: 'Send request',
-          note: 'Please do not send your medical history here. Your physiotherapist will go through it with you at your first appointment. This form is a request, not a booking: we confirm a time when we reply.'
-        }, { anchor: 'request' }),
+          heading: 'Find us in the Mill Yard',
+          lead: 'Off Mill Lane, behind the old corn exchange. Come in through the side gate; there are no steps.',
+          facts: [
+            { icon: 'accessibility', label: 'Step-free from the street' },
+            { icon: 'car', label: 'Three spaces in the yard' }
+          ],
+          actionLabel: 'Ask for an appointment',
+          actionLink: REQUEST_LINK,
+          image: sampleImage('physio-mill')
+        }, { variant: { layout: 'media-start', facts: 'plain' } }),
         b.place('contact.details', {
           eyebrow: 'Contact',
           heading: 'Phone, email and opening hours',
@@ -700,7 +676,7 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
             { icon: 'map-pin', label: 'Address', value: ADDRESS, link: NONE }
           ],
           hours: HOURS
-        }, { variant: { tone: 'muted' }, anchor: 'contact' }),
+        }, { variant: { layout: 'columns' }, anchor: 'contact' }),
         b.place('media.map', {
           heading: 'Where we are',
           lead: 'In The Mill Yard, off Mill Lane, behind the old corn exchange.',
@@ -718,7 +694,18 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
           ],
           points: [],
           image: sampleImage('physio-reception')
-        }, { variant: { tone: 'muted', layout: 'media-end' } })
+        }, { variant: { tone: 'muted', layout: 'media-end' } }),
+        b.place('contact.form', {
+          offlinePhone: PHONE,
+          offlineEmail: EMAIL,
+          offlineMessage: 'Online requests are not connected yet, so please call reception or write.',
+          eyebrow: REQUEST,
+          heading: 'Ask for an appointment',
+          lead: 'Tell us who you would like to see, or what you need help with, and how to reach you. We reply by the next working day to agree a time.',
+          fields: FORM_FIELDS,
+          submitLabel: 'Send request',
+          note: 'Please do not send your medical history here. Your physiotherapist will go through it with you at your first appointment. This form is a request, not a booking: we confirm a time when we reply.'
+        }, { anchor: 'request' })
       ])
     ],
     collections: [practitioners, services]
@@ -726,6 +713,8 @@ export const PHYSIOTHERAPIST_KIT: SiteKit = siteKit(
   {
     header: (b) => [
       b.place('shell.header', {
+        surface: 'opening',
+        arrangement: 'end',
         siteName: '{siteName}',
         links: [
           { label: 'Services', link: collectionLink('services'), sub: false },

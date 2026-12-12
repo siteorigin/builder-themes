@@ -589,5 +589,88 @@
 			"heading": "",
 			"items": []
 		}
+	},
+	"every-spacing": {
+		"props": {
+			"heading": "Guides for new clients",
+			"lead": "Short, plain guides to the things people ask us most.",
+			"items": [
+				{
+					"id": "item-1",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-1"
+					},
+					"title": "Page 1",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-2",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-2"
+					},
+					"title": "Page 2",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-3",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-3"
+					},
+					"title": "Page 3",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-reception",
+						"alt": "A bright, quiet reception area"
+					},
+					"group": ""
+				},
+				{
+					"id": "item-4",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/page-4"
+					},
+					"title": "Page 4",
+					"description": "A sentence or two about this page, and what the reader finds there.",
+					"image": {
+						"assetId": "@media:physio-hero",
+						"alt": "A physiotherapist talking with a patient"
+					},
+					"group": ""
+				}
+			]
+		},
+		"overrides": {
+			"cardBody": {
+				"base": {
+					"paddingBlock": "40px",
+					"paddingInline": "40px",
+					"rowGap": "20px"
+				}
+			},
+			"cardText": {
+				"base": {
+					"maxWidth": "14rem"
+				}
+			},
+			"filters": {
+				"base": {
+					"gap": "20px"
+				}
+			}
+		}
 	}
 }

@@ -5,8 +5,13 @@
 	 * wants to know before they ask: what this person sees people for, the days they are in, and the way to them (a
 	 * named link whose target covers the card). In a row of cards the names, the tinted feet and the links each start on
 	 * one line. In a narrow place, or where only some people have portraits, each card opens with a small square portrait
-	 * beside the name, so three people are not three screens and no name sits a portrait's height below another's. The profile layout sets one person's portrait beside their name, then the same
-	 * practical details as one framed panel, then the full biography, for a solo practice or a lead practitioner. Every
+	 * beside the name, so three people are not three screens and no name sits a portrait's height below another's.
+	 *
+	 * The other layouts have no cards. The roster is a compact directory read across, a hairline between people. Open
+	 * hangs tall portraits at different heights, the words beneath. Centred has round portraits with the words down the
+	 * middle. The profile layout sets one person's portrait beside
+	 * their name, then the same practical details as one framed panel, then the full biography, for a solo practice or a lead practitioner; one
+	 * person alone has the details on the visit card, crossing the portrait's foot as in the page's opening. Every
 	 * detail leaves cleanly when it is empty; a person without a portrait starts with their name, with no empty frame.
 	 * A person with nothing to show is left out, and a team with no one is left out of the page; the editor's Edit
 	 * (so_editing) keeps them, to be filled.
@@ -53,6 +58,10 @@
 	/** Portraits for everyone, for no one, or for some: only cards alike share their rows. */
 	const portraits = $derived(pictured === 0 ? 'none' : pictured === shown.length ? 'all' : 'some');
 	const profile = $derived(variant_layout === 'profile');
+	/** Only the grid's people are cards, each on paper of its own; the other layouts stand on the section's ground. */
+	const framed = $derived(variant_layout === 'default');
+	/** One person's profile with a portrait and details to give: the visit card crosses the portrait's foot. */
+	const solo = $derived(profile && shown.length === 1 && pictures(shown[0]) && (has(shown[0].focus) || has(shown[0].days)));
 </script>
 
 {#snippet visit(person, facts, named)}
@@ -81,7 +90,7 @@
 <!-- A team with no one to show is left out of the page, introduction and all; in Edit it stays to be filled. -->
 {#if shown.length || so_editing}
 <section
-	class={['team', 'so-section', `team--tone-${variant_tone}`, `team--layout-${variant_layout}`, `team--count-${count}`, `team--portraits-${portraits}`, so_o?.root, className]}
+	class={['team', 'so-section', `team--tone-${variant_tone}`, `team--layout-${variant_layout}`, `team--count-${count}`, `team--portraits-${portraits}`, solo && 'team--solo', so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['team__inner', so_o?.container]}>
@@ -103,9 +112,9 @@
 						{@const nameLinked = has(person.link) && !has(person.linkLabel) && has(person.name)}
 						{@const facts = has(person.focus) || has(person.days)}
 						{@const footed = facts || named}
-						<li class={['team__member', !profile && 'so-surface', pictures(person) ? 'team__member--pictured' : 'team__member--unpictured', (named || nameLinked) && !profile && 'team__member--linked', so_o?.card, so_oi?.[person.id]?.card]}>
+						<li class={['team__member', framed && 'so-surface', pictures(person) ? 'team__member--pictured' : 'team__member--unpictured', (named || nameLinked) && !profile && 'team__member--linked', so_o?.card, so_oi?.[person.id]?.card]}>
 							{#if pictures(person)}
-								<div class="team__figure">
+								<div class={['team__figure', variant_layout === 'centered' && so_o?.portraitFrame, so_oi?.[person.id]?.portraitFrame]}>
 									<!-- A portrait with no description of its own is named by the person's name. -->
 									<SoImage image={has(person.portrait?.alt) || !has(person.name) ? person.portrait : { ...person.portrait, alt: person.name }} sizes={profile ? 'auto, (min-width: 768px) 24rem, 9rem' : 'auto, (min-width: 768px) 24rem, 100vw'} class={['team__portrait', so_o?.portrait, so_oi?.[person.id]?.portrait]} />
 								</div>
@@ -124,7 +133,7 @@
 								{/if}
 								{#if has(person.role)}<p data-so-text={so_text?.('people.role', person.id)} class={['team__role', so_o?.role, so_oi?.[person.id]?.role]}>{person.role}</p>{/if}
 							</div>
-							{#if profile && footed}
+							{#if profile && footed && !solo}
 								<div class={['team__visit', profile && facts && 'so-surface', so_o?.visit, so_oi?.[person.id]?.visit]}>
 									{@render visit(person, facts, named)}
 								</div>
@@ -136,7 +145,7 @@
 								</div>
 							{/if}
 							</div>
-							{#if !profile && footed}
+							{#if footed && (!profile || solo)}
 								<div class={['team__visit', profile && facts && 'so-surface', so_o?.visit, so_oi?.[person.id]?.visit]}>
 									{@render visit(person, facts, named)}
 								</div>
@@ -202,7 +211,14 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
+	}	.team__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
 	}
+
 	.team__lead {
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
@@ -282,6 +298,8 @@
 	   words, the foot's details, its link), so in a row each of them starts on one line. The cards' own
 	   end margin is the gap between rows; the grid gives the last one back, so the section ends on its own rhythm. */
 	.team__grid {
+		--team-solo-split: 5;
+		--team-visit-overlap-scale: 1;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		column-gap: var(--so-space-lg);
@@ -724,9 +742,239 @@
 			align-self: start;
 			padding-block-start: var(--so-space-sm);
 		}
-		.team__member:where(.team--layout-profile .team__member--unpictured) {
-			grid-template-columns: minmax(0, 1fr);
+		/* With no portrait the name stands in the portrait's column, the words beside it. */
+		.team__head:where(.team--layout-profile .team__member--unpictured *) {
+			grid-row: 1;
+			grid-column: 1;
+			padding-block-start: 0;
 		}
+	}
+
+	/* One person alone: the opening's arrangement again. Stacked, the name, the portrait, the visit card across its foot,
+	   then the biography; beside each other, a large portrait with the card crossing onto it from the words' side. */
+	.team__member:where(.team--solo *) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.team__head:where(.team--solo *) {
+		grid-column: 1;
+		grid-row: 1;
+	}
+	.team__figure:where(.team--solo *) {
+		grid-row: 2;
+	}
+	:where(.team--solo .team__figure) :global(.team__portrait) {
+		width: 100%;
+		aspect-ratio: 1;
+		object-position: 50% 20%;
+		border-radius: var(--so-radius-lg);
+	}
+	.team__visit:where(.team--solo *) {
+		position: relative;
+		grid-row: 3;
+		max-inline-size: none;
+		margin-block-start: calc(-1 * var(--so-space-md) - var(--so-space-2xl) * var(--team-visit-overlap-scale));
+		margin-inline: var(--so-space-md);
+		padding: var(--so-space-card-inset, var(--so-space-lg));
+		border: var(--so-border-card, var(--so-border-default));
+		border-radius: var(--so-radius-lg);
+		background: var(--so-color-card, var(--so-color-surface));
+		box-shadow: var(--so-shadow-card, var(--so-shadow-md));
+	}
+	/* The card says one or two things about one person, so it says them at reading size. */
+	.team__fact:where(.team--solo *) {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
+	.team__body:where(.team--solo *) {
+		grid-row: 4;
+	}
+	@container team (min-width: 44rem) {
+		.team__member:where(.team--solo *) {
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--team-solo-split) / 12) minmax(0, 1fr);
+			grid-template-rows: auto 1fr auto;
+		}
+		.team__head:where(.team--solo *) {
+			grid-column: 2;
+			align-self: start;
+		}
+		.team__figure:where(.team--solo *) {
+			grid-column: 1;
+			grid-row: 1 / -1;
+			height: 100%;
+			padding-block-end: var(--so-space-xl);
+		}
+		:where(.team--solo .team__figure) :global(.team__portrait) {
+			height: 100%;
+			aspect-ratio: 4 / 5;
+			object-fit: cover;
+		}
+		.team__body:where(.team--solo *) {
+			grid-column: 2;
+			grid-row: 2;
+		}
+		.team__visit:where(.team--solo *) {
+			grid-column: 2;
+			grid-row: 3;
+			margin-block-start: var(--so-space-sm);
+			margin-inline: calc(-1 * var(--so-space-2xl) - var(--so-space-3xl) * var(--team-visit-overlap-scale)) 0;
+		}
+	}
+
+	/* The roster and the open gallery have no cards: people stand on the section's own ground. */
+	.team__member:where(.team--layout-roster *, .team--layout-open *, .team--layout-centered *) {
+		grid-row: auto;
+		grid-template-rows: none;
+		margin: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+		color: inherit;
+	}
+	.team__grid:where(.team--layout-roster *, .team--layout-open *, .team--layout-centered *) {
+		margin-block-end: 0;
+	}
+	:where(.team--layout-roster, .team--layout-open, .team--layout-centered) :is(.team__copy, .team__visit) {
+		grid-row: auto;
+	}
+	:where(.team--layout-roster, .team--layout-open, .team--layout-centered) :is(.team__head, .team__body, .team__visit) {
+		padding: 0;
+	}
+	.team__body:where(.team--layout-roster *, .team--layout-open *, .team--layout-centered *) {
+		padding-block-start: var(--so-space-sm);
+	}
+	.team__visit:where(.team--layout-roster *, .team--layout-open *, .team--layout-centered *) {
+		grid-template-rows: none;
+		border: 0;
+		border-radius: 0;
+		background: none;
+	}
+
+	/* The roster: a compact directory read across. A small portrait, the name and the words, then the practical details
+	   and the way in, a hairline between people. In a narrow place the details come under the words. */
+	.team__member:where(.team--layout-roster *) {
+		grid-template-columns: 5.5rem minmax(0, 1fr);
+		gap: var(--so-space-md) var(--so-space-lg);
+		align-items: start;
+		padding-block: var(--so-space-lg);
+		border-block-start: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+	}
+	.team__member:where(.team--layout-roster .team__member:last-child) {
+		border-block-end: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+	}
+	.team__member:where(.team--layout-roster.team--portraits-none *) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.team__figure:where(.team--layout-roster *) {
+		grid-column: 1;
+	}
+	:where(.team--layout-roster .team__figure) :global(.team__portrait) {
+		aspect-ratio: 1;
+		object-position: 50% 22%;
+		border-radius: var(--so-radius-md);
+	}
+	:where(.team--layout-roster) :is(.team__copy, .team__visit) {
+		grid-column: -2;
+	}
+	.team__bio:where(.team--layout-roster *, .team--layout-open *, .team--layout-centered *) {
+		max-inline-size: 34em;
+	}
+	@container team (min-width: 54rem) {
+		.team__member:where(.team--layout-roster *) {
+			grid-template-columns: 9rem minmax(0, 1fr) minmax(0, 18rem);
+			column-gap: var(--so-space-xl);
+		}
+		.team__member:where(.team--layout-roster.team--portraits-none *) {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+		}
+		.team__copy:where(.team--layout-roster *) {
+			grid-column: -3;
+		}
+	}
+
+	/* The open gallery: tall portraits hung at different heights like pictures on a wall, the words beneath them. In a
+	   narrow place they follow one another down the page. */
+	.team__grid:where(.team--layout-open *) {
+		row-gap: var(--so-space-2xl);
+	}
+	.team__member:where(.team--layout-open *) {
+		align-content: start;
+		row-gap: var(--so-space-md);
+	}
+	:where(.team--layout-open .team__figure) :global(.team__portrait) {
+		aspect-ratio: 4 / 5;
+		object-position: 50% 22%;
+		border-radius: var(--so-radius-lg);
+	}
+	@container team (min-width: 34rem) {
+		:where(.team--layout-open) .team__grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			align-items: start;
+		}
+	}
+	@container team (min-width: 34rem) and (max-inline-size: 53.99rem) {
+		/* A lone last person lies across the row, the portrait beside the words. */
+		.team__member:where(.team--layout-open:not(.team--count-1) .team__member--pictured:last-child:nth-child(odd)) {
+			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
+			grid-template-rows: auto 1fr;
+		}
+		.team__figure:where(.team--layout-open:not(.team--count-1) .team__member:last-child:nth-child(odd) > *) {
+			grid-row: 1 / -1;
+		}
+		.team__copy:where(.team--layout-open:not(.team--count-1) .team__member--pictured:last-child:nth-child(odd) > *),
+		.team__visit:where(.team--layout-open:not(.team--count-1) .team__member--pictured:last-child:nth-child(odd) > *) {
+			grid-column: 2;
+		}
+	}
+	@container team (min-width: 54rem) {
+		:where(.team--layout-open:not(.team--count-2, .team--count-1)) .team__grid {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			column-gap: var(--so-space-xl);
+		}
+		.team__member:where(.team--layout-open .team__member--pictured:nth-child(3n + 2)) {
+			margin-block-start: var(--so-space-3xl);
+		}
+		:where(.team--layout-open .team__member:nth-child(3n + 2) .team__figure) :global(.team__portrait) {
+			aspect-ratio: 5 / 7;
+		}
+	}
+	/* Centred: round portraits, everything about a person set down the middle beneath, up to three across. */
+	.team__intro:where(.team--layout-centered *) {
+		margin-inline: auto;
+		text-align: center;
+	}
+	.team__grid:where(.team--layout-centered *) {
+		gap: var(--so-space-2xl) var(--so-space-xl);
+	}
+	.team__member:where(.team--layout-centered *) {
+		align-content: start;
+		justify-items: center;
+		row-gap: var(--so-space-md);
+		text-align: center;
+	}
+	.team__figure:where(.team--layout-centered *) {
+		inline-size: 100%;
+		max-width: 16rem;
+	}
+	:where(.team--layout-centered .team__figure) :global(.team__portrait) {
+		aspect-ratio: 1;
+		object-position: 50% 18%;
+		border-radius: var(--so-radius-pill);
+	}
+	:where(.team--layout-centered) :is(.team__head, .team__body, .team__visit, .team__fact) {
+		justify-items: center;
+	}
+	:where(.team--layout-centered .team__visit) :global(.team__link--way) {
+		justify-self: center;
+	}
+	@container team (min-width: 40rem) {
+		:where(.team--layout-centered:not(.team--count-1)) .team__grid {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+			align-items: start;
+		}
+	}
+	:where(.team--tone-inverse:is(.team--layout-roster, .team--layout-open, .team--layout-centered)) :is(.team__role, .team__bio, .team__credentials, .team__fact-label) {
+		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 	}
 
 	/* On a dark ground the cards and the profile's panel stay white; the open profile keeps the section's own ink. */

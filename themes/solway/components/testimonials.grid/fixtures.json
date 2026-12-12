@@ -939,5 +939,75 @@
 				}
 			]
 		}
+	},
+	"every-spacing": {
+		"props": {
+			"eyebrow": "Words from clients",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 1",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 2",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a client, in their own words, of a sentence or two.",
+					"name": "Client 3",
+					"role": "Came for back pain",
+					"source": "A thank-you card",
+					"sourceLink": {
+						"type": "none",
+						"target": ""
+					},
+					"date": "March 2025",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"maxWidth": "60rem"
+				}
+			},
+			"quoteBody": {
+				"base": {
+					"rowGap": "56px"
+				}
+			}
+		}
 	}
 }

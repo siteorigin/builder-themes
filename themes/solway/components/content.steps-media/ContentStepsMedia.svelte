@@ -89,7 +89,7 @@
 										<p data-so-text={so_text?.('steps.description', step.id)} class={['tour__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
 									{/if}
 									{#if has(step.note)}
-										<p data-so-text={so_text?.('steps.note', step.id)} class="tour__note">{@render prose(step.note)}</p>
+										<p data-so-text={so_text?.('steps.note', step.id)} class={['tour__note', so_o?.stepNote, so_oi?.[step.id]?.stepNote]}>{@render prose(step.note)}</p>
 									{/if}
 								</div>
 							{/if}
@@ -316,6 +316,7 @@
 		width: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
+		object-position: 50% 25%;
 		border-radius: calc(var(--so-radius-lg) - var(--so-space-xs) - 1px);
 	}
 	/* A step with no picture keeps the frame, quietly: the same 3:2, in the theme's tint. */

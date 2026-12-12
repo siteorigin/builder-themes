@@ -444,6 +444,37 @@
 				"gap"
 			]
 		},
+		"pair": {
+			"nodeId": "pair",
+			"label": "Featured panel and list",
+			"styleControls": [],
+			"variables": {
+				"featuredShare": {
+					"css": "--bento-split",
+					"kind": "number",
+					"label": "Featured width",
+					"description": "How many of twelve columns the featured panel takes beside the list, from desktop up.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide list"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide feature"
+						}
+					]
+				}
+			}
+		},
 		"featured": {
 			"nodeId": "featured",
 			"label": "Featured panel",
@@ -459,7 +490,15 @@
 			"label": "Featured text",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"rowGap"
+			]
+		},
+		"featuredText": {
+			"nodeId": "featuredText",
+			"label": "Featured text",
+			"styleControls": [
+				"maxWidth"
 			]
 		},
 		"featuredImage": {
@@ -469,6 +508,11 @@
 				"objectPosition",
 				"aspectRatio"
 			]
+		},
+		"rows": {
+			"nodeId": "rows",
+			"label": "List",
+			"styleControls": []
 		},
 		"card": {
 			"nodeId": "card",
@@ -496,6 +540,14 @@
 			],
 			"list": "items"
 		},
+		"cardText": {
+			"nodeId": "cardText",
+			"label": "Item text",
+			"styleControls": [
+				"maxWidth"
+			],
+			"list": "items"
+		},
 		"cardImage": {
 			"nodeId": "cardImage",
 			"label": "Row picture",
@@ -507,6 +559,20 @@
 			"list": "items"
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Featured panel and list",
+			"part": "pair",
+			"variable": "featuredShare",
+			"between": [
+				"featured",
+				"rows"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

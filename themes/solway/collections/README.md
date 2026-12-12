@@ -11,15 +11,19 @@ archive's loop the Builder drops a condition on a field the collection lacks, so
 value. A collection using `service-archive` or `person-archive` declares every field that archive's card reads (listed
 below), even one it leaves empty.
 
-The three entry layouts open with the theme's `intro.page` (the soft inset panel of every static inner page), its
-breadcrumb on, so a detail page leads back to its collection's index (Home / Treatments / Fillings).
+The entry layouts open with the theme's `intro.page` in one of its layouts, its breadcrumb on, so a detail page leads back to its collection's index (Home / Treatments / Fillings).
 
 | Layout id | Target | Use it for |
 | --- | --- | --- |
 | `service-entry` | entry | an area of support, service, treatment, class or programme |
-| `service-archive` | archive | the index of those |
+| `service-entry-framed`, `service-entry-picture-first`, `service-entry-centered`, `service-entry-headline` | entry | the same page with another opening and its own way to set the practical facts: a ruled record beside the words, the visit card crossing the opening, down the middle, or large on a dark band (`service-entry` sets them along one line). Each ends on the collection's other entries |
+| `service-archive` | archive | the index of those, rows on one long card |
+| `service-list` | archive | the same card, words first: large titles and who each suits, for services that share their length and fee |
+| `service-cards`, `service-centered`, `service-rows` | archive | the same index as cards two across, centred cards, or wide rows with a slanted picture |
 | `person-entry` | entry | a practitioner, instructor, stylist or trainer |
-| `person-archive` | archive | the index of people |
+| `person-entry-picture-first`, `person-entry-framed`, `person-entry-centered` | entry | the same page with the portrait leading, framed by the opening ground, or round and centred |
+| `person-archive` | archive | the index of people, as cards |
+| `person-roster`, `person-centered`, `person-portraits` | archive | the same index as a directory, round portraits, or tall portraits |
 | `article` | entry | a blog or news post (`kind: 'editorial'`); it is the theme's default entry layout |
 
 ## Built-in entry fields they read
@@ -27,6 +31,12 @@ breadcrumb on, so a detail page leads back to its collection's index (Home / Tre
 `title`, `excerpt` (the one-line summary: use `excerpt`, there is no `summary` field), `featuredImage`, `body`
 (rich text: the longer explanation or biography), `categories`, and for `article` also `publishedAt`, `author`,
 `readingTime`, `tags.links`, `prevEntry`, `nextEntry`, `entryNavLabel`.
+
+Each layout shows only fields its collections have, so a new site starts with nothing to put right. `service-entry`
+leaves out Level, With and the fees link; `service-entry-framed` and `service-entry-picture-first` leave out Level;
+`service-entry-headline` leaves out With; `service-entry-centered` shows every field. Of the person layouts only
+`person-entry` shows Languages and Where they work. A kit whose collection adds one of these fields takes a layout that
+shows it, or adds it to the layout's look (`without`, `full`).
 
 ## Custom fields: service layouts (`service-entry`, `service-archive`)
 
@@ -44,7 +54,7 @@ breadcrumb on, so a detail page leads back to its collection's index (Home / Tre
 | `field.bookingLink` | link | the one next step. Absent: a link to the kit's Contact page |
 | `field.bookingLabel` | string | its words (only shown with `bookingLink`): "Book this class", "Request an appointment" |
 
-The archive row shows `featuredImage`, `title` (the row's one link), `excerpt`, `field.suits`, `field.duration`,
+Every service index shows `featuredImage`, `title` (the row's one link), `excerpt`, `field.suits`, `field.duration`,
 `field.format` and `field.fee`: declare all four of those fields.
 
 ## Custom fields: person layouts (`person-entry`, `person-archive`)
@@ -54,12 +64,12 @@ The archive row shows `featuredImage`, `title` (the row's one link), `excerpt`, 
 | `field.role` | string | the line under the name: "Physiotherapist" |
 | `field.credentials` | string | "Qualifications": owner-supplied, absent by default |
 | `field.specialisms` | string | "Areas of focus" |
-| `field.days` | string | "Days" (archive card only): "Monday to Thursday" |
+| `field.days` | string | "Days": "Monday to Thursday" |
 | `field.languages` | string | "Languages" |
 | `field.location` | string | "Where they work" |
 | `field.bookingLink` / `field.bookingLabel` | link / string | the one next step. Absent: a link to the kit's Contact page |
 
-`featuredImage` is the 4:5 portrait. `body` is the biography. The archive card shows `featuredImage`, `title` (the
+`featuredImage` is the 4:5 portrait. `body` is the biography. Every people index shows `featuredImage`, `title` (the
 card's one link), `field.role`, `excerpt`, `field.specialisms` and `field.days`: declare all four of those fields. The person page also lists the services that name them
 in `field.practitioner` only when the kit shows that with its own query; the layout itself does not query.
 

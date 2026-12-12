@@ -81,10 +81,12 @@
 						{@const footed = facts || has(item.person) || linked}
 						<li class={['features__card', panels && 'so-surface', pictured && 'features__card--pictured', linked && 'features__card--linked', !footed && 'features__card--footless', so_o?.card, so_oi?.[item.id]?.card]}>
 							{#if pictured}
-								<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+								<span class="features__frame">
+									<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+								</span>
 							{/if}
 							{#if has(item.title) || has(item.description) || has(item.suits) || (!pictured && showIcons && panels && has(item.icon))}
-							<div class="features__body">
+							<div class={['features__body', so_o?.cardBody]}>
 								{#if !pictured && showIcons && panels && has(item.icon)}
 									<SoIcon name={item.icon} class={['features__icon', so_o?.cardIcon]} />
 								{/if}
@@ -101,8 +103,8 @@
 								<div class={['features__details', so_o?.cardDetails]}>
 									{#if facts}
 										<ul role="list" class="features__facts">
-											{#if has(item.duration)}<li class="features__fact"><SoIcon name="clock" class="features__fact-icon" /><span data-so-text={so_text?.('items.duration', item.id)} class="features__fact-label">{@render prose(item.duration)}</span></li>{/if}
-											{#if has(item.format)}<li class="features__fact"><SoIcon name="layers" class="features__fact-icon" /><span data-so-text={so_text?.('items.format', item.id)} class="features__fact-label">{@render prose(item.format)}</span></li>{/if}
+											{#if has(item.duration)}<li class="features__fact"><SoIcon name="clock" class="features__fact-icon" /><span data-so-text={so_text?.('items.duration', item.id)} class="features__fact-label"><bdi>{@render prose(item.duration)}</bdi></span></li>{/if}
+											{#if has(item.format)}<li class="features__fact"><SoIcon name="layers" class="features__fact-icon" /><span data-so-text={so_text?.('items.format', item.id)} class="features__fact-label"><bdi>{@render prose(item.format)}</bdi></span></li>{/if}
 										</ul>
 									{/if}
 									{#if has(item.person) || linked}
@@ -226,6 +228,7 @@
 	   (picture, words, foot) and takes them as a subgrid, so the feet in a row of panels start on one line whatever
 	   each one holds. */
 	.features__grid {
+		--features-lone-picture-share: 6;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		column-gap: var(--so-space-lg);
@@ -271,12 +274,20 @@
 			margin-block-end: var(--so-space-lg);
 		}
 	}
+	/* The picture's own box takes the shared row: without one, Firefox sizes the row by the photograph's natural height.
+	   Where a panel places the picture itself (below), the box steps aside. */
+	.features__frame {
+		display: block;
+		grid-row: 1;
+		min-width: 0;
+	}
 	:where(.features__card) :global(.features__image) {
 		grid-row: 1;
 		display: block;
 		width: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
+		object-position: 50% 25%;
 		border-start-start-radius: calc(var(--so-radius-md) - 1px);
 		border-start-end-radius: calc(var(--so-radius-md) - 1px);
 	}
@@ -310,17 +321,12 @@
 	.features__body:where(.features__card:not(.features__card--pictured) > *) {
 		grid-row: 1 / span 2;
 	}
-	/* An icon, when the panel shows one, on the same accent-washed tile as the practical facts. */
+	/* An icon, when the panel shows one, a plain line mark in the brand colour as the practical facts have. */
 	:where(.features__body) :global(.features__icon) {
-		box-sizing: content-box;
-		width: 1.25em;
-		height: 1.25em;
-		padding: 0.5em;
-		margin-block-end: var(--so-space-xs);
-		border-radius: var(--so-radius-sm);
-		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand-strong) 12%, transparent);
-		color: var(--so-color-brand-strong);
+		width: 1.75em;
+		height: 1.75em;
+		margin-block-end: var(--so-space-sm);
+		color: var(--so-color-brand);
 	}
 	.features__title {
 		font-family: var(--so-text-h3-family);
@@ -390,18 +396,13 @@
 		min-width: 0;
 	}
 	.features__fact-label {
-		padding-block-start: max(0px, calc((1.85em - 1lh) / 2));
+		min-width: 0;
 	}
 	:where(.features__fact) :global(.features__fact-icon) {
 		flex: none;
-		box-sizing: content-box;
-		width: 1.05em;
-		height: 1.05em;
-		padding: 0.4em;
-		border-radius: var(--so-radius-sm);
-		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand-strong) 12%, transparent);
-		color: var(--so-color-brand-strong);
+		width: 1.25em;
+		height: 1lh;
+		color: var(--so-color-brand);
 	}
 	/* The way in: who you would see (a small square portrait, the theme's 1:1 for a small team entry, beside "Usually
 	   with" and a name) at the start, the link at the end, both a fingertip tall; they wrap onto two lines when the
@@ -502,6 +503,9 @@
 			grid-template-columns: var(--so-space-lg) 4.5rem minmax(0, 1fr) var(--so-space-lg);
 			grid-template-rows: var(--so-space-lg) auto auto auto minmax(var(--so-space-lg), 1fr) auto;
 		}
+		:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured) .features__frame {
+			display: contents;
+		}
 		:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured) :global(.features__image) {
 			grid-column: 2;
 			grid-row: 2;
@@ -581,7 +585,10 @@
 			display: grid;
 			grid-row: span 1;
 			grid-template-rows: 1fr auto;
-			grid-template-columns: calc(50% - var(--so-space-lg) / 2) minmax(0, 1fr);
+			grid-template-columns: calc((100% - var(--so-space-lg)) * var(--features-lone-picture-share) / 12) minmax(0, 1fr);
+		}
+		:where(:is(.features:not(.features--layout-list) .features__card:only-child, :is(.features--layout-two-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd)).features__card--pictured) .features__frame {
+			display: contents;
 		}
 		:where(:is(.features:not(.features--layout-list) .features__card:only-child, :is(.features--layout-two-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd)).features__card--pictured) :global(.features__image) {
 			grid-row: 1 / -1;
@@ -655,7 +662,10 @@
 			display: grid;
 			grid-row: span 1;
 			grid-template-rows: 1fr auto;
-			grid-template-columns: calc(50% - var(--so-space-lg) / 2) minmax(0, 1fr);
+			grid-template-columns: calc((100% - var(--so-space-lg)) * var(--features-lone-picture-share) / 12) minmax(0, 1fr);
+		}
+		:where(:is(.features--layout-default .features__card:last-child:nth-child(odd)).features__card--pictured) .features__frame {
+			display: contents;
 		}
 		:where(:is(.features--layout-default .features__card:last-child:nth-child(odd)).features__card--pictured) :global(.features__image) {
 			grid-row: 1 / -1;
@@ -778,6 +788,26 @@
 		/* Stacked, so a column of rows lines its lengths and formats up. */
 		:where(.features--layout-list) .features__facts {
 			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+	/* From desktop a row reads across: the name, what it is and who it suits, the details and the way in. */
+	@media (min-width: 1024px) {
+		:where(.features--layout-list) .features__body:where(:has(> .features__title):has(> :is(.features__text, .features__suits))) {
+			display: grid;
+			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-auto-flow: dense;
+			align-content: start;
+			column-gap: var(--so-space-xl);
+		}
+		:where(.features--layout-list) .features__title {
+			grid-column: 1;
+			grid-row: 1 / span 2;
+		}
+		:where(.features--layout-list) :is(.features__text, .features__suits) {
+			grid-column: 2;
+		}
+		:where(.features--layout-list .features__body) :global(.features__icon) {
+			grid-column: 1;
 		}
 	}
 	@media (max-width: 767.98px) {

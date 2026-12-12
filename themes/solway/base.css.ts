@@ -14,7 +14,7 @@ const ends = (suffix: string) => `:is([class$='${suffix}'], [class*='${suffix} '
  * A Call to action, whose tone paints its panel rather than its band, sets these on its own panel.
  * The ground's colour itself is the fill of a runtime table's pinned row headings (--so-table-pin-fill), which must
  * hide the values scrolling under them: a soft, dark or brand ground's own colour, and the page's elsewhere.
- * All four lists match with no specificity, in this order: light, soft, dark, brand.
+ * All five lists match with no specificity, in this order: light, soft, opening, dark, brand.
  */
 const SURFACES = `:where(
   [class*='--tone-'], .so-surface,
@@ -39,6 +39,14 @@ const SURFACES = `:where(
   --so-table-pin-fill: var(--so-color-brand);
   --so-surface-ink-secondary: currentColor;
   --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+}
+:where(${ends('--tone-opening')}) {
+  --so-surface-ink: var(--so-color-on-opening);
+  --so-surface-ink-text: var(--so-color-opening);
+  --so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-opening) 88%, var(--so-color-opening));
+  --so-table-pin-fill: var(--so-color-opening);
+  --so-surface-ink-secondary: currentColor;
+  --so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
 }`;
 
 
@@ -64,7 +72,7 @@ const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
  * panel), so the two would otherwise spend two section gaps between the last line above and the panel. The panel joins
  * the band above, as a same-tone neighbour does, under the same rule for an author's own spacing.
  */
-const CTA_JOIN = `${SECTION_ROOT}${ends('--tone-default')}:not(${ends('--spacing-none')}) + section.so-section.cta:not([class*='so-o-'], ${EXPLICIT_SPACING})`;
+const CTA_JOIN = `${SECTION_ROOT}${ends('--tone-default')}:not(${ends('--spacing-none')}) + section.so-section.cta:not([class*='so-o-'], .cta--layout-strip, .cta--layout-phone, .cta--layout-question, ${EXPLICIT_SPACING})`;
 
 /**
  * Every tab's panel shown at once, each under its tab's label, without the row of tabs: in print, and on screen inside
@@ -107,9 +115,9 @@ body {
 }
 h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd { margin: 0; }
 /* A word too long for its line (a German compound in a display heading) hyphenates where the page's language allows,
-   in browsers with a dictionary for it. Only words of 12 letters or more, at least 5 from either end, so a shorter
+   in browsers with a dictionary for it. Only words of 15 letters or more, at least 5 from either end, so a shorter
    word still moves to the next line whole; the body's overflow-wrap stays the last resort. */
-h1, h2, h3, h4, h5, h6 { font-weight: inherit; font-size: inherit; text-wrap: balance; hyphens: auto; hyphenate-limit-chars: 12 5 5; }
+h1, h2, h3, h4, h5, h6 { font-weight: inherit; font-size: inherit; text-wrap: balance; hyphens: auto; hyphenate-limit-chars: 15 6 5; }
 /* Narrow boxes that hold a word or two, a submenu link or a table cell, hyphenate long words on the same terms. */
 nav, th, td { hyphens: auto; hyphenate-limit-chars: 12 5 5; }
 /* WebKit (the only engine with the prefixed hyphenation limits) breaks at a word's first hyphenation point even when
@@ -469,6 +477,20 @@ ${ALL_PANELS()}
     content: ''; position: absolute; inset-inline: 25%; inset-block-end: 4px; border-block-end: 2px solid ButtonText; pointer-events: none;
   }
 }
+
+/* A collection's index opens on the opening ground when the theme's own index layout follows its heading, with room
+   at the foot for the first of the cards to cross it. An index the theme has no layout for stays on the page's ground. */
+.so-archive.so-archive.so-archive:has(+ *) {
+  --so-surface-ink: var(--so-color-on-opening);
+  padding-block: var(--so-space-2xl) calc(var(--so-space-2xl) + var(--so-space-3xl));
+  background: var(--so-color-opening);
+  color: var(--so-color-on-opening);
+}
+.so-archive:has(+ *) .so-archive__inner .so-archive__header { color: inherit; margin: 0; }
+/* Its items have no ground of their own, so without pictures to cross the foot of the opening they begin below it. */
+.so-archive.so-archive.so-archive + div:not(:has(img)) { padding-block-start: calc(var(--so-space-3xl) + var(--so-space-2xl)); }
+/* The centred indexes are a div, the others a section: the heading follows them to the middle. */
+.so-archive:has(+ div) .so-archive__inner .so-archive__header { justify-items: center; align-items: center; margin-inline: auto; text-align: center; }
 
 /* Two neighbouring sections on the same tone read as one band (from PageSugar's section wrapper, with the Section
    component): the second drops its top padding, so the space between their content is one section's padding rather

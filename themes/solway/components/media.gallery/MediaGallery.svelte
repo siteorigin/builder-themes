@@ -42,7 +42,8 @@
 </script>
 
 <!-- A gallery with no picture to show is left out of the page, introduction and all; in Edit it stays to be filled. -->
-{#if shown.length || so_editing}
+<!-- A gallery with no pictures yet is left out, unless its heading is the page's own title. -->
+{#if shown.length || so_editing || (headingLevel === 'h1' && has(heading))}
 <section
 	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
@@ -133,7 +134,14 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform);
+	}	.gallery__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
 	}
+
 	.gallery__lead {
 		max-width: 34em;
 		color: var(--sx-quiet);
@@ -188,6 +196,12 @@
 		:where(.gallery--layout-tight) .gallery__grid {
 			grid-template-columns: repeat(4, minmax(0, 1fr));
 			gap: var(--so-space-xs);
+		}
+	}
+	/* Four on a tablet are two by two, so no picture is left alone on a row. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.gallery__grid:where(.gallery--layout-default .gallery__grid:has(> :nth-child(4):last-child)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 	}
 	@media (min-width: 1024px) {

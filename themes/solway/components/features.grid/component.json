@@ -502,7 +502,33 @@
 				"gridAutoRows",
 				"gridAutoColumns",
 				"columnGap"
-			]
+			],
+			"variables": {
+				"lonePictureShare": {
+					"css": "--features-lone-picture-share",
+					"kind": "number",
+					"label": "Wide card picture width",
+					"description": "How many of twelve columns the picture takes in a card that has a row to itself.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide text"
+						},
+						{
+							"value": 6,
+							"label": "Original"
+						},
+						{
+							"value": 8,
+							"label": "Wide picture"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -544,6 +570,15 @@
 			],
 			"list": "items"
 		},
+		"cardBody": {
+			"nodeId": "cardBody",
+			"label": "Card text area",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"rowGap"
+			]
+		},
 		"cardIcon": {
 			"nodeId": "cardIcon",
 			"label": "Service icon",
@@ -557,7 +592,9 @@
 			"nodeId": "cardDetails",
 			"label": "Practical details",
 			"styleControls": [
-				"gap"
+				"gap",
+				"paddingBlock",
+				"paddingInline"
 			]
 		}
 	},

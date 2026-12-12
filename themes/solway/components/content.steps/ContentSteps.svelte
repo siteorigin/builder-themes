@@ -79,7 +79,7 @@
 						{#each steps ?? [] as step (step.id)}
 							{#if shown.includes(step)}
 								{@const i = shown.indexOf(step)}
-								<li class={['steps__step', has(step.note) && 'steps__step--noted']}>
+								<li class={['steps__step', has(step.note) && 'steps__step--noted', so_o?.step, so_oi?.[step.id]?.step]}>
 									<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}>
 										{#if showIcons && has(step.icon)}<SoIcon name={step.icon} />{:else}<span class="steps__number" aria-hidden="true">{i + 1}</span>{/if}
 									</span>
@@ -231,11 +231,9 @@
 		place-items: center;
 		width: var(--steps-marker);
 		height: var(--steps-marker);
-		/* The same accent wash as the hero's fact tiles: the steps and the practical strip read as one family. */
-		color: var(--so-color-brand-strong);
-		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand-strong) 12%, transparent);
-		border: 1px solid color-mix(in srgb, var(--so-color-brand) 30%, transparent);
+		/* The opening ground again: the numbers and the page's first colour read as one family. */
+		color: var(--so-color-on-opening, var(--so-color-brand-strong));
+		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
 		border-radius: calc(var(--so-radius-lg) * 4);
 		font-size: var(--so-text-lead-size);
 	}

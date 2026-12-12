@@ -552,5 +552,64 @@
 				}
 			}
 		}
+	},
+	"layout-card-opening": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "card",
+			"tone": "opening"
+		}
+	},
+	"layout-centered-opening": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "opening"
+		}
+	},
+	"layout-card-default": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "card",
+			"tone": "default"
+		}
+	},
+	"every-spacing": {
+		"props": {
+			"headingLevel": "h1"
+		},
+		"variants": {
+			"layout": "centered",
+			"tone": "opening"
+		},
+		"overrides": {
+			"body": {
+				"base": {
+					"paddingBlock": "64px",
+					"paddingInline": "64px"
+				}
+			},
+			"form": {
+				"base": {
+					"rowGap": "40px"
+				}
+			},
+			"field": {
+				"base": {
+					"minHeight": "64px"
+				}
+			},
+			"centeredForm": {
+				"base": {
+					"maxWidth": "34rem"
+				}
+			}
+		}
 	}
 }

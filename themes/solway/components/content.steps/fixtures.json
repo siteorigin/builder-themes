@@ -632,5 +632,69 @@
 				}
 			]
 		}
+	},
+	"every-spacing": {
+		"props": {
+			"actionLabel": "Book a first appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"icon": "",
+					"when": "Before you come",
+					"title": "Ask for an appointment",
+					"description": "Send a short request or call. We reply within a working day to agree a time and tell you who you will see.",
+					"note": "Bring referral letters, scan reports and a list of your medicines. Tell us about any access needs when you ask."
+				},
+				{
+					"id": "item-2",
+					"icon": "",
+					"when": "On the day",
+					"title": "Arrive and settle in",
+					"description": "Come a few minutes early. There is a quiet waiting area and a private space to change if you need one.",
+					"note": "Wear clothes you can move in comfortably."
+				},
+				{
+					"id": "item-3",
+					"icon": "",
+					"when": "In the room",
+					"title": "Talk, then a gentle look",
+					"description": "We ask what has been happening and what you would like to be able to do, then look at how you move, explaining each step first.",
+					"note": "You can stop or ask a question at any point."
+				},
+				{
+					"id": "item-4",
+					"icon": "",
+					"when": "Before you leave",
+					"title": "Agree what comes next",
+					"description": "We explain what we found in plain words and agree a plan with you, with any exercises written down to take home.",
+					"note": ""
+				}
+			],
+			"actionStyle": "primary"
+		},
+		"overrides": {
+			"step": {
+				"base": {
+					"paddingBlockEnd": "96px"
+				}
+			},
+			"stepText": {
+				"base": {
+					"maxWidth": "22rem"
+				}
+			},
+			"stepNote": {
+				"base": {
+					"paddingBlock": "28px",
+					"paddingInline": "32px",
+					"maxWidth": "20rem",
+					"rowGap": "16px"
+				}
+			}
+		}
 	}
 }

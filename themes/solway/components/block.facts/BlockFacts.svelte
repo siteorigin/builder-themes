@@ -61,11 +61,11 @@
 	};
 </script>
 
-<!-- An email address may break after its @ and before each dot, never mid-word, and a range of times ("10 am–2 pm") stays
+<!-- An email address may break after its @ and nowhere else, and a range of times ("10 am–2 pm") stays
      on one line while the words around it wrap; unlinked hours for several days take a line a day. The words stay the
      same to copy or hear. -->
 {#snippet ranges(parts)}{#each parts as part, i (i)}{#if i % 2}<span class="facts__range">{part}</span>{:else}{part}{/if}{/each}{/snippet}
-{#snippet address(value, link)}{#if emailish(value, link)}{#each String(value).split(/(?<=@)|(?=\.)/) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else if !has(link) && hoursLines(value)}{#each hoursLines(value) as line, i (i)}<span class="facts__line">{@render ranges(line)}</span>{/each}{:else}{@render ranges(String(value).split(CLOCK_RANGE))}{/if}{/snippet}
+{#snippet address(value, link)}{#if emailish(value, link)}{#each String(value).split(/(?<=@)/) as part, i (i)}{#if i}<wbr />{/if}{part}{/each}{:else if !has(link) && hoursLines(value)}{#each hoursLines(value) as line, i (i)}<span class="facts__line">{@render ranges(line)}</span>{/each}{:else}{@render ranges(String(value).split(CLOCK_RANGE))}{/if}{/snippet}
 
 <!-- With no fact to show the block is left out, heading and frame too; in Edit it stays to be filled. -->
 {#if shown.length || so_editing}
@@ -74,7 +74,7 @@
 		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
 	{#if shown.length}
-		<dl class="facts__list">
+		<dl class={['facts__list', variant_layout === 'grid' && so_o?.list]}>
 			{#each items ?? [] as item (item.id)}
 				{#if shown.includes(item)}
 					<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
@@ -112,20 +112,20 @@
 		padding: var(--so-space-lg);
 		background: var(--so-color-surface);
 		border: 1px solid var(--so-color-border);
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-lg);
 	}
 	.facts:where(.facts--tone-muted) {
 		padding: var(--so-space-lg);
 		background: var(--so-color-surface-alt);
 		border: 1px solid transparent;
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-lg);
 	}
 	.facts:where(.facts--tone-inverse) {
 		padding: var(--so-space-lg);
 		color: var(--so-color-on-inverse);
 		background: var(--so-color-inverse);
 		border: 1px solid transparent;
-		border-radius: var(--so-radius-md);
+		border-radius: var(--so-radius-lg);
 	}
 	.facts__heading {
 		font-family: var(--so-text-h3-family);
@@ -157,27 +157,22 @@
 	.facts__row:where(:last-child) {
 		padding-block-end: 0;
 	}
-	/* The icon on the theme's accent-washed tile, as in the hero's practical strip: the same mark wherever practical
-	   facts are listed. */
+	/* A line icon in the brand colour, the same mark wherever practical facts are listed. */
 	.facts__icon {
 		display: flex;
 		flex: none;
 		align-items: center;
 		justify-content: center;
-		width: 2.25rem;
-		height: 2.25rem;
-		border-radius: var(--so-radius-sm);
-		background: color-mix(in srgb, var(--so-color-accent) 45%, var(--so-color-surface));
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--so-color-brand-strong) 12%, transparent);
-		color: var(--so-color-brand-strong);
+		width: 1.5rem;
+		height: 1.5rem;
+		color: var(--so-color-brand);
 	}
 	/* The mark a little over the text's size, sized on its own box rather than the tile's type. */
 	:where(.facts__icon) :global(.facts__glyph) {
-		inline-size: 1.375em;
-		block-size: 1.375em;
+		inline-size: 1.5rem;
+		block-size: 1.5rem;
 	}
 	:where(.facts--tone-inverse) .facts__icon {
-		background: color-mix(in srgb, var(--so-color-on-inverse) 12%, transparent);
 		color: var(--so-color-accent);
 	}
 	.facts__text {
@@ -228,10 +223,11 @@
 		}
 	}
 
-	/* The Grid layout: from tablet the facts sit two across with no rules between them, each its own cell. */
+	/* The Grid layout: the facts sit two across with no rules between them, each its own cell, wherever the panel gives
+	   each the room; three stand side by side in a wide one. */
 	@media (min-width: 768px) {
 		:where(.facts--layout-grid) .facts__list {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, max(14rem, 50% - var(--so-space-lg))), 1fr));
 			gap: var(--so-space-lg);
 		}
 		:where(.facts--layout-grid) .facts__row {
@@ -239,8 +235,11 @@
 			border-block-start: 0;
 		}
 		/* An odd last fact takes the whole row rather than leaving half of it empty. */
-		:where(.facts--layout-grid) .facts__row:where(:last-child:nth-child(odd)) {
+		:where(.facts--layout-grid) .facts__row:where(:last-child:nth-child(odd):not(:nth-child(3))) {
 			grid-column: 1 / -1;
+		}
+		.facts__list:where(.facts--layout-grid .facts__list:has(> :nth-child(3):last-child)) {
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 		}
 	}
 </style>

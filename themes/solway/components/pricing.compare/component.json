@@ -618,7 +618,33 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"featureWidth": {
+					"css": "--compare-feature-width",
+					"kind": "number",
+					"label": "Features column width (%)",
+					"description": "How much of the table’s width the features column takes; the plans share the rest.",
+					"min": 22,
+					"max": 36,
+					"step": 2,
+					"default": 30,
+					"presets": [
+						{
+							"value": 24,
+							"label": "Wide plans"
+						},
+						{
+							"value": 30,
+							"label": "Original"
+						},
+						{
+							"value": 36,
+							"label": "Wide features"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",

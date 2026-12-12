@@ -140,5 +140,44 @@
 				}
 			]
 		}
+	},
+	"every-spacing": {
+		"props": {
+			"eyebrow": "Short label",
+			"heading": "A much longer heading that runs over two or three lines on a phone, to show how the section holds it",
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give. Long words and short ones, a figure such as 1,250 and a second clause all wrap as they should. Nothing here is about any one business.",
+			"items": [
+				{
+					"id": "e",
+					"pageLink": {
+						"type": "url",
+						"target": "https://example.com/journal/e"
+					},
+					"title": "A title long enough to wrap over two or three lines on a narrow phone to show the card holds it",
+					"category": "A rather long category name",
+					"date": "2026-01-05",
+					"dateLabel": "5 January 2026",
+					"byline": "A byline that is long too",
+					"excerpt": "An excerpt that runs a little longer than the others, to show how the card holds a longer passage of text without breaking out of its column or running into the picture beside it.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"maxWidth": "30rem",
+					"rowGap": "24px"
+				}
+			},
+			"card": {
+				"base": {
+					"rowGap": "48px"
+				}
+			}
+		}
 	}
 }

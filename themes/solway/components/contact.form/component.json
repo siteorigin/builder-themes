@@ -2,7 +2,7 @@
 	"componentId": "contact.form",
 	"contractVersion": 1,
 	"name": "Enquiry form",
-	"description": "An enquiry form that sends to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and honest sending, sent and error messages. It cannot send until it is connected to a service: until then a notice above the fields tells visitors so, with a phone number and email address to use instead, and the send button is drawn as unavailable. It never says it has sent when it has not. One column, labels above fields, errors read with their field, answers kept after an error. An optional note sits above the fields (such as a request not to send medical details), and a privacy notice with links above the button. Its fields can be text, numbers, web addresses, dates and times, choices, dropdowns, checkboxes, file uploads and hidden values; once sent it can take visitors to a thank-you page.",
+	"description": "An enquiry form that sends to an external form service (a Formspree-style HTTPS endpoint, Web3Forms or Netlify Forms), with spam protection and honest sending, sent and error messages. It cannot send until it is connected to a service: until then a notice above the fields tells visitors so, with a phone number and email address to use instead, and the send button is drawn as unavailable. It never says it has sent when it has not. One column, labels above fields, errors read with their field, answers kept after an error. An optional note sits above the fields (such as a request not to send medical details), and a privacy notice with links above the button. Its fields can be text, numbers, web addresses, dates and times, choices, dropdowns, checkboxes, file uploads and hidden values; once sent it can take visitors to a thank-you page. Two layouts set the form on the visit card, for a page that opens on its enquiry: use them with the opening ground and Heading 1.",
 	"category": "conversion",
 	"tags": [
 		"contact",
@@ -462,7 +462,16 @@
 			"nodeId": "body",
 			"label": "Form fields",
 			"styleControls": [
-				"rowGap"
+				"rowGap",
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"centeredForm": {
+			"nodeId": "centeredForm",
+			"label": "Form card (Centred)",
+			"styleControls": [
+				"maxWidth"
 			]
 		},
 		"eyebrow": {
@@ -495,7 +504,17 @@
 			"nodeId": "form",
 			"label": "Form",
 			"styleControls": [
-				"columnGap"
+				"columnGap",
+				"rowGap"
+			]
+		},
+		"offline": {
+			"nodeId": "offline",
+			"label": "Ways to get in touch (form not connected)",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"rowGap"
 			]
 		},
 		"label": {
@@ -516,7 +535,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"submit": {
@@ -582,6 +602,25 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"opening": {
+					"label": "Opening ground"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Introduction beside the form"
+				},
+				"card": {
+					"label": "Form on the visit card"
+				},
+				"centered": {
+					"label": "Centred, on the visit card"
 				}
 			}
 		}

@@ -424,7 +424,7 @@
 			</div>
 		{/if}
 		<form
-			class="so-form__form"
+			class={['so-form__form', so_o?.form]}
 			method="POST"
 			action={nativeAction}
 			enctype={sendsFiles ? 'multipart/form-data' : undefined}
@@ -619,6 +619,8 @@
 		color: var(--so-color-text);
 		font: inherit;
 		line-height: 1.4;
+		/* The first wrong field, jumped to, keeps its label in view under the pinned header. */
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
 	}
 	.so-form__control:where(textarea) {
 		min-height: 7.5em;
@@ -667,12 +669,56 @@
 		padding-block: 0.4em;
 		cursor: pointer;
 	}
+	/* A tick box or a radio button is drawn in the ink of the ground it sits on, a page's, a dark band's or a card's: the
+	   browser's own is a solid white box on a dark ground. Chosen, it fills with that ink, and the tick is cut out of it. */
 	.so-form__toggle {
+		appearance: none;
+		display: grid;
+		place-content: center;
 		flex: none;
+		box-sizing: border-box;
 		width: 1.25rem;
 		height: 1.25rem;
-		margin-block-start: 0.2em;
-		accent-color: var(--so-color-brand);
+		margin: 0.2em 0 0;
+		border: 1px solid color-mix(in srgb, currentColor 72%, transparent);
+		border-radius: min(var(--so-radius-sm), 0.3rem);
+		background-color: transparent;
+		color: inherit;
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
+	}
+	.so-form__toggle:where([type='radio']) {
+		border-radius: 50%;
+	}
+	.so-form__toggle:where(:checked) {
+		border-color: currentColor;
+	}
+	.so-form__toggle:where(:checked)::before {
+		content: '';
+		width: 1.25rem;
+		height: 1.25rem;
+		border-radius: inherit;
+		background-color: currentColor;
+		mask:
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 0.875rem no-repeat,
+			linear-gradient(black, black);
+		mask-composite: exclude;
+	}
+	.so-form__toggle:where([type='radio']:checked)::before {
+		mask: radial-gradient(circle, transparent 0.2rem, black 0.25rem);
+	}
+	.so-form__toggle:where([aria-invalid='true']) {
+		border-color: var(--so-color-error);
+	}
+	:where(.so-form--tone-inverse) .so-form__toggle:where([aria-invalid='true']) {
+		border-color: var(--so-color-error-on-inverse);
+	}
+	@media (forced-colors: active) {
+		.so-form__toggle {
+			appearance: auto;
+		}
+		.so-form__toggle:where(:checked)::before {
+			content: none;
+		}
 	}
 
 	/* The fields stack with a steady gap, the labels above them (the base stylesheet's form primitives). */

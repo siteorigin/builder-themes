@@ -488,5 +488,226 @@
 				}
 			]
 		}
+	},
+	"overlap-least": {
+		"props": {
+			"eyebrow": "Our approach",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Treatment",
+					"title": "Service 1",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"side": "end",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Treatment",
+					"title": "Service 2",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"side": "start",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Treatment",
+					"title": "Service 3",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:therapist-room",
+						"alt": "A quiet counselling room"
+					},
+					"side": "end",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"rows": {
+				"base": {
+					"var:cardOverlapScale": 0
+				}
+			}
+		}
+	},
+	"overlap-most": {
+		"props": {
+			"eyebrow": "Our approach",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Treatment",
+					"title": "Service 1",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"side": "end",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Treatment",
+					"title": "Service 2",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"side": "start",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Treatment",
+					"title": "Service 3",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:therapist-room",
+						"alt": "A quiet counselling room"
+					},
+					"side": "end",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"rows": {
+				"base": {
+					"var:cardOverlapScale": 1.5
+				}
+			}
+		}
+	},
+	"every-spacing": {
+		"props": {
+			"eyebrow": "Our approach",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Treatment",
+					"title": "Service 1",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-treatment",
+						"alt": "A physiotherapist gently supporting a patient’s elbow"
+					},
+					"side": "end",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Treatment",
+					"title": "Service 2",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:physio-exercise",
+						"alt": "A patient doing a supported leg exercise"
+					},
+					"side": "start",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Treatment",
+					"title": "Service 3",
+					"text": "Say plainly what this involves and what it is like, in two or three sentences.",
+					"suits": "Who this is for, in a sentence.",
+					"duration": "45 minutes",
+					"format": "In person",
+					"image": {
+						"assetId": "@media:therapist-room",
+						"alt": "A quiet counselling room"
+					},
+					"side": "end",
+					"linkLabel": "Read more",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/service"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"rowCard": {
+				"base": {
+					"paddingBlock": "56px",
+					"paddingInline": "48px",
+					"rowGap": "32px"
+				}
+			},
+			"rowDetails": {
+				"base": {
+					"rowGap": "32px",
+					"maxWidth": "20rem"
+				}
+			}
+		}
 	}
 }

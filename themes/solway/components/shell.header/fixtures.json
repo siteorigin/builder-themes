@@ -843,5 +843,85 @@
 				"target": "+44 117 496 0123"
 			}
 		}
+	},
+	"every-spacing": {
+		"props": {
+			"links": [
+				{
+					"id": "n1",
+					"label": "Counselling",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/counselling"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Individual",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/individual"
+					},
+					"sub": true
+				},
+				{
+					"id": "n3",
+					"label": "Couples",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/couples"
+					},
+					"sub": true
+				},
+				{
+					"id": "n4",
+					"label": "Fees",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/fees"
+					}
+				},
+				{
+					"id": "n5",
+					"label": "About",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/about"
+					}
+				},
+				{
+					"id": "n6",
+					"label": "Contact",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/contact"
+					}
+				}
+			],
+			"ctaLabel": "Book a session",
+			"ctaLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "60rem",
+					"columnGap": "48px"
+				}
+			},
+			"navigation": {
+				"base": {
+					"columnGap": "40px"
+				}
+			},
+			"logo": {
+				"base": {
+					"height": "56px",
+					"maxWidth": "14rem"
+				}
+			}
+		}
 	}
 }

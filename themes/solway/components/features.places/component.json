@@ -1,0 +1,566 @@
+{
+	"componentId": "features.places",
+	"contractVersion": 1,
+	"name": "Where it hurts",
+	"description": "The places a practice treats, set large down a drawn spine in the order of the body, neck to ankle, each a link to the help for it; beside them the reasons that are not one place, such as after an operation. For a physiotherapist, osteopath, chiropractor or sports clinic whose visitors know where it hurts before they know what the service is called. Four to eight short names work best.",
+	"category": "content",
+	"tags": [
+		"where does it hurt",
+		"body",
+		"spine",
+		"physiotherapy",
+		"osteopath",
+		"pain",
+		"services",
+		"conditions",
+		"injury",
+		"index"
+	],
+	"icon": "bone",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Where does it hurt?",
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h2",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Supporting text",
+			"default": "Choose the nearest place. You will see what helps, and who you would see.",
+			"multiline": true,
+			"sampleDefault": true,
+			"group": "Text"
+		},
+		"places": {
+			"type": "list",
+			"label": "Places",
+			"itemLabel": "Place",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Place",
+					"sampleDefault": true
+				},
+				"detail": {
+					"type": "string",
+					"label": "Detail",
+					"default": "",
+					"description": "Optional. A few words on how it feels, or what it stops people doing."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "place-1",
+					"name": "Neck",
+					"detail": "Stiff from a desk, or hard to turn",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "place-2",
+					"name": "Shoulder",
+					"detail": "Sore to lift or to lie on",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "place-3",
+					"name": "Lower back",
+					"detail": "Sudden, or there for a while",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "place-4",
+					"name": "Hip",
+					"detail": "Stiff first thing, sore on stairs",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "place-5",
+					"name": "Knee",
+					"detail": "After a twist, a run or a fall",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "place-6",
+					"name": "Ankle",
+					"detail": "A sprain that has not settled",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 8,
+			"min": 0,
+			"titleField": "name",
+			"sampleDefault": true
+		},
+		"othersLabel": {
+			"type": "string",
+			"label": "Label for the other reasons",
+			"default": "Or it is not one place",
+			"description": "The line over the reasons that are not one place. Clear it to show them alone.",
+			"group": "Text"
+		},
+		"others": {
+			"type": "list",
+			"label": "Other reasons",
+			"itemLabel": "Reason",
+			"fields": {
+				"name": {
+					"type": "string",
+					"label": "Name",
+					"default": "Place",
+					"sampleDefault": true
+				},
+				"detail": {
+					"type": "string",
+					"label": "Detail",
+					"default": "",
+					"description": "Optional. A few words more."
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": [
+				{
+					"id": "other-1",
+					"name": "After an operation",
+					"detail": "Building back up, step by step",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "other-2",
+					"name": "Pain that has lasted",
+					"detail": "For months, or on and off for years",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"max": 5,
+			"min": 0,
+			"titleField": "name",
+			"sampleDefault": true
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead",
+		"places.name",
+		"places.detail",
+		"othersLabel",
+		"others.name",
+		"others.detail"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "text",
+					"id": "heading",
+					"tag": {
+						"$prop": "headingLevel"
+					},
+					"text": {
+						"$prop": "heading"
+					},
+					"when": {
+						"$prop": "heading"
+					}
+				},
+				{
+					"kind": "text",
+					"id": "lead",
+					"tag": "p",
+					"text": {
+						"$prop": "lead"
+					},
+					"when": {
+						"$prop": "lead"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "md-places",
+					"tag": "ul",
+					"when": {
+						"$prop": "places"
+					},
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-places-repeat",
+							"list": "places",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-places-item",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "link",
+											"id": "md-places-link",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "name"
+											},
+											"appearance": "plain",
+											"when": {
+												"$item": "name"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-place-detail",
+											"tag": "p",
+											"text": {
+												"$item": "detail"
+											},
+											"when": {
+												"$item": "detail"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "md-others-label",
+					"tag": "p",
+					"text": {
+						"$prop": "othersLabel"
+					},
+					"when": {
+						"$prop": "othersLabel"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "md-others",
+					"tag": "ul",
+					"when": {
+						"$prop": "others"
+					},
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-others-repeat",
+							"list": "others",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-others-item",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "link",
+											"id": "md-others-link",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "name"
+											},
+											"appearance": "plain",
+											"when": {
+												"$item": "name"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "md-other-detail",
+											"tag": "p",
+											"text": {
+												"$item": "detail"
+											},
+											"when": {
+												"$item": "detail"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--places-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the question takes beside the spine, from desktop up.",
+					"min": 3,
+					"max": 5,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide spine"
+						},
+						{
+							"value": 4,
+							"label": "Original"
+						},
+						{
+							"value": 5,
+							"label": "Wide question"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Intro",
+			"styleControls": [
+				"gap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Supporting text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"spine": {
+			"nodeId": "spine",
+			"label": "Spine",
+			"styleControls": [],
+			"variables": {
+				"swayScale": {
+					"css": "--places-sway-scale",
+					"kind": "number",
+					"label": "Spine sway",
+					"description": "How far the spine curves from side to side, against the original.",
+					"min": 0,
+					"max": 1.5,
+					"step": 0.1,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Straight"
+						},
+						{
+							"value": 0.5,
+							"label": "Subtle"
+						},
+						{
+							"value": 1,
+							"label": "Original"
+						}
+					]
+				}
+			}
+		},
+		"placeRow": {
+			"nodeId": "placeRow",
+			"label": "Place row",
+			"styleControls": [
+				"minHeight"
+			],
+			"list": "places"
+		},
+		"placeName": {
+			"nodeId": "placeName",
+			"label": "Place",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "places"
+		},
+		"placeDetail": {
+			"nodeId": "placeDetail",
+			"label": "Detail",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"otherRow": {
+			"nodeId": "otherRow",
+			"label": "Other reason row",
+			"styleControls": [
+				"paddingBlock"
+			],
+			"list": "others"
+		},
+		"otherName": {
+			"nodeId": "otherName",
+			"label": "Other reason",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "others"
+		}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and spine",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"intro",
+				"spine"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	},
+	"examples": [
+		{
+			"description": "Where a physiotherapy practice can help",
+			"props": {
+				"heading": "Where does it hurt?",
+				"places": [
+					{
+						"name": "Neck",
+						"detail": "Stiff from a desk, or hard to turn"
+					},
+					{
+						"name": "Shoulder",
+						"detail": "Sore to lift or to lie on"
+					},
+					{
+						"name": "Lower back",
+						"detail": "Sudden, or there for a while"
+					},
+					{
+						"name": "Hip",
+						"detail": "Stiff first thing, sore on stairs"
+					}
+				]
+			}
+		}
+	]
+}

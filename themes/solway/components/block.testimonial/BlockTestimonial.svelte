@@ -98,10 +98,10 @@
 		align-items: center;
 		margin-block-start: auto;
 	}
-	:where(.testimonial__attribution) > :global(*:not(.testimonial__portrait, .testimonial__initials, .testimonial__name, .testimonial__role)) {
+	:where(.testimonial__attribution) > :global(*:not(picture, .testimonial__portrait, .testimonial__initials, .testimonial__name, .testimonial__role)) {
 		grid-column: 1 / -1;
 	}
-	:where(.testimonial__attribution) > :global(.testimonial__portrait) {
+	:where(.testimonial__attribution) :global(.testimonial__portrait) {
 		grid-row: span 2;
 		inline-size: 3rem;
 		block-size: 3rem;

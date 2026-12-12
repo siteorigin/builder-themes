@@ -259,6 +259,13 @@
 				"maxWidth"
 			]
 		},
+		"list": {
+			"nodeId": "list",
+			"label": "Details (Grid)",
+			"styleControls": [
+				"gap"
+			]
+		},
 		"row": {
 			"nodeId": "row",
 			"label": "Fact",

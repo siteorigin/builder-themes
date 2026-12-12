@@ -14,8 +14,6 @@ import type { ContrastPair } from '@shared/contrast';
  */
 /** The Callout box's tinted ground: a few percent of the brand colour in the card surface (components/block.callout). */
 const calloutTint = { mix: ['color.brand', 6, 'color.surface'] as [string, number, string] };
-/** The soft inset panel of a page's opening and a picture-free hero: a little brand in the alternate-section colour (components/intro.page, hero.split). */
-const insetTint = { mix: ['color.brand', 7, 'color.surface-alt'] as [string, number, string] };
 
 const grounds: Array<[token: string, label: string]> = [
   ['color.background', 'the page'],
@@ -49,16 +47,23 @@ export const SOLWAY_CONTRAST_PAIRS: ContrastPair[] = [
   { id: 'dark-button', use: 'Button text in dark sections', fg: 'color.inverse', bg: 'color.on-inverse', state: 'rest', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-button-hover', use: 'Button text in dark sections on hover', fg: 'color.inverse', bg: { mix: ['color.on-inverse', 88, 'color.inverse'] }, state: 'hover', group: 'dark-button', fixable: false, varyingGround: true },
   { id: 'dark-accent', use: 'Accent labels in dark sections', fg: 'color.accent', bg: 'color.inverse', state: 'rest', group: 'dark-accent', fixable: false },
+  // The brightest rib under the words on the yoga mat combines an 8% wash and a 4% highlight.
+  { id: 'mat-text', use: 'Steps on the yoga mat', fg: 'color.on-brand', bg: { mix: ['color.on-brand', 12, 'color.brand'] }, state: 'rest', group: 'text', fixable: false },
   // The warm detail (a peach surface) only ever carries the page's own dark text.
   { id: 'text-accent', use: 'Text on warm detail surfaces', fg: 'color.text', bg: 'color.accent', state: 'rest', group: 'text' },
   { id: 'callout-text', use: 'Text in callout boxes', fg: 'color.text', bg: calloutTint, state: 'rest', group: 'text' },
   { id: 'callout-muted', use: 'Muted text in callout boxes', fg: 'color.muted', bg: calloutTint, state: 'rest', group: 'muted' },
   { id: 'callout-brand', use: 'Brand-colored icons and eyebrows in callout boxes', fg: 'color.brand', bg: calloutTint, state: 'rest', group: 'brand-text', fixable: false },
   { id: 'callout-focus', use: 'Keyboard focus outline in callout boxes', fg: 'color.focus', bg: calloutTint, state: 'rest', group: 'focus', fixable: false, min: 3 },
-  { id: 'inset-text', use: 'Headings in the soft opening panels', fg: 'color.text', bg: insetTint, state: 'rest', group: 'text' },
-  { id: 'inset-muted', use: 'Lead text in the soft opening panels', fg: 'color.muted', bg: insetTint, state: 'rest', group: 'muted' },
-  { id: 'inset-brand', use: 'Brand-colored eyebrows and links in the soft opening panels', fg: 'color.brand', bg: insetTint, state: 'rest', group: 'brand-text', fixable: false },
-  { id: 'inset-focus', use: 'Keyboard focus outline in the soft opening panels', fg: 'color.focus', bg: insetTint, state: 'rest', group: 'focus', fixable: false, min: 3 },
+  // The opening: the ground a page begins on and the closing appointment panel, with the ink set on it; focus rings,
+  // links and the primary button there take its text colour. The visit card's paper carries the theme's light-ground inks.
+  { id: 'opening-text', use: 'Headings on the opening ground', fg: 'color.on-opening', bg: 'color.opening', state: 'rest', group: 'opening-text' },
+  { id: 'opening-muted', use: 'Supporting text on the opening ground', fg: 'color.on-opening-muted', bg: 'color.opening', state: 'rest', group: 'opening-muted' },
+  { id: 'opening-label', use: 'Labels on the opening ground', fg: 'color.opening-label', bg: 'color.opening', state: 'rest', group: 'opening-label' },
+  { id: 'card-text', use: 'Facts on the visit card', fg: 'color.text', bg: 'color.card', state: 'rest', group: 'text' },
+  { id: 'card-muted', use: 'Quiet text on the visit card', fg: 'color.muted', bg: 'color.card', state: 'rest', group: 'muted' },
+  { id: 'card-brand', use: 'Links and icons on the visit card', fg: 'color.brand', bg: 'color.card', state: 'rest', group: 'brand-text', fixable: false },
+  { id: 'card-focus', use: 'Keyboard focus outline on the visit card', fg: 'color.focus', bg: 'color.card', state: 'rest', group: 'focus', fixable: false, min: 3 },
   // A form field's edge: the text colour at 66% (components/contact.form), against the field's white and the grounds
   // the form sits on. An edge needs 3:1.
   ...grounds.map(([bg, label]): ContrastPair => ({ id: `field-edge-${bg.slice(6)}`, use: `Form field edges on ${label}`, fg: 'color.text', bg, state: 'rest', group: 'field-edge', fixable: false, min: 3, opacity: 0.66 }))

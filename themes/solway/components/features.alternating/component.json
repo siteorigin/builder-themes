@@ -453,6 +453,30 @@
 							"label": "Equal"
 						}
 					]
+				},
+				"cardOverlapScale": {
+					"css": "--alternating-overlap-scale",
+					"kind": "number",
+					"label": "Card overlap",
+					"description": "How far each visit card crosses onto its picture, against the original.",
+					"min": 0,
+					"max": 1.5,
+					"step": 0.1,
+					"default": 1,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 0.5,
+							"label": "Shallow"
+						},
+						{
+							"value": 1,
+							"label": "Original"
+						}
+					]
 				}
 			}
 		},
@@ -489,6 +513,24 @@
 				"textStyle",
 				"color",
 				"maxWidth"
+			],
+			"list": "items"
+		},
+		"rowDetails": {
+			"nodeId": "rowDetails",
+			"label": "Details",
+			"styleControls": [
+				"rowGap",
+				"maxWidth"
+			]
+		},
+		"rowCard": {
+			"nodeId": "rowCard",
+			"label": "Visit card",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"rowGap"
 			],
 			"list": "items"
 		},
