@@ -410,7 +410,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
               '## The brief',
               'The kitchen worked, but the units were worn and the floor was tired. The owners wanted a brighter room without moving walls.',
               '## What we did',
-              '- Removed the old units, worktop and floor covering\n- Made good the walls and levelled the floor\n- Fitted new oak units, a pale worktop and tiled flooring\n- Arranged the plumber and electrician for the new layout',
+              '- Removed the old units, worktop and floor covering\n- Made good the walls and levelled the floor\n- Fitted new oak units, a pale worktop and tiled flooring\n- Arranged the plumber and electrician for the new units',
               '## Scope',
               'A small refurbishment: one room, no structural work. The scale here is illustrative; every project is quoted after we have seen it.'
             ].join('\n\n')

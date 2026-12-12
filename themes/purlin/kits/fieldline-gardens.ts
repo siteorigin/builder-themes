@@ -311,16 +311,16 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
             terms: { categories: ['patios'] },
             publishedAt: '2026-09-18',
             draft: false,
-            excerpt: 'A worn concrete yard in Meadowvale became a sandstone patio with raised timber beds.',
+            excerpt: 'A worn concrete yard in Meadowvale became a sandstone patio with a bench and planted borders.',
             featuredImage: sampleRef('fieldline-patio'),
-            values: { facts: jobFacts([['Where', 'Meadowvale'], ['Size', 'One back yard: a patio and two beds'], ['Work', 'New base, sandstone paving, two raised timber beds'], ['Before', 'Cracked concrete that held water by the door']]) },
+            values: { facts: jobFacts([['Where', 'Meadowvale'], ['Size', 'One back yard: a patio and its borders'], ['Work', 'New base, sandstone paving, planted borders'], ['Before', 'Cracked concrete that held water by the door']]) },
             body: [
               '## The problem',
               'The yard was cracked concrete that held water against the back door. There was nowhere to sit and nothing growing.',
               '## The work',
-              'We lifted the concrete, rebuilt the base so the surface falls away from the house, and laid sandstone paving. Two raised timber beds went in along the fence, planted with grasses.',
+              'We lifted the concrete, rebuilt the base so the surface falls away from the house, and laid sandstone paving. Borders went in along the wall and the lawn, planted with hydrangea and lavender.',
               '## How it came out',
-              'The patio drains, the door stays dry and the beds give the yard some height.'
+              'The patio drains, the door stays dry and the borders give the yard some colour.'
             ].join('\n\n')
           },
           {

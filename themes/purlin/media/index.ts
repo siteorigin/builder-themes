@@ -19,7 +19,7 @@ export const PURLIN_MEDIA: PackMediaSource[] = [
   photo('circuit-downlight', 'Fitting a downlight', 'An electrician on a low stepladder fitting a round downlight into the ceiling of a half-finished kitchen at dusk'),
   photo('circuit-panel', 'Distribution board', 'A new consumer unit on a cupboard wall, its cover open, the cables entering from the top and dressed in tidy rows to labelled breakers'),
   photo('circuit-lighting', 'Lighting', 'Warm recessed ceiling downlights in a plain kitchen at dusk, clean installation'),
-  photo('circuit-kitchen', 'Kitchen sockets', 'A kitchen worktop with white double sockets set into a tiled splashback, a kettle and plant beside'),
+  photo('circuit-kitchen', 'Kitchen sockets', 'A kitchen worktop with a white double socket set into a tiled splashback, a kettle and plant beside'),
   photo('circuit-garden', 'Garden lighting', 'Low path lights along a garden path at dusk, lawn and shrubs, soft warm glow'),
   photo('circuit-ceiling', 'Office lighting', 'An electrician on a step raising a square LED panel into a suspended office ceiling'),
   photo('circuit-office', 'Office cabling', 'A small office ceiling with neat cable tray and LED panel lights, empty desks below'),
@@ -68,7 +68,7 @@ export const PURLIN_MEDIA: PackMediaSource[] = [
   photo('paw-small', 'Small dog', 'A small fluffy white dog freshly groomed sitting on a pale rug, looking at the camera'),
   photo('paw-large', 'Large dog', 'A large golden retriever freshly brushed standing on a grooming table, calm, soft light'),
   photo('paw-finished', 'Finished groom', 'A tidy curly-coated dog with a neat trim sitting on a wooden stool in a bright room'),
-  photo('paw-tools', 'Tools', 'Combs, scissors and a slicker brush on a towel, close detail,'),
+  photo('paw-tools', 'Tools', 'A comb, scissors and a slicker brush on a towel, close detail,'),
   photo('paw-reception', 'Reception', 'A bright small grooming shop front desk with a basket of towels and a plant,'),
   photo('paw-trim', 'Trimming a cockapoo', 'A groomer in a terracotta apron trimming the face of a calm cream cockapoo on a grooming table, against a warm sandstone wall')
 ];

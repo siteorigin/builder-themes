@@ -236,7 +236,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             {
               eyebrow: 'The space',
               heading: 'Where your car is looked after',
-              body: ['The workshop is one lift, a second clear bay and a reception desk with the keys behind it. It is small enough that the person who looks at your car is the person you spoke to.'],
+              body: ['The workshop is one lift, a second clear bay and a reception desk with the keys behind it. It is small enough that the person who looks at your car first is the one who explains the work to you.'],
               points: [{ text: 'Cars are looked at on the lift, in daylight.' }, { text: 'Old parts are kept so you can see them.' }, { text: 'Keys are logged in and out at the desk.' }],
               image: sampleImage('westside-lift'),
               actionLabel: '',

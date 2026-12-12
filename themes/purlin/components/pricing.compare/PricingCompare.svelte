@@ -230,11 +230,18 @@
 	:where(.compare__action-cell) :global(.compare__action) { width: 100%; padding-inline: var(--so-space-xs); }
 	.compare__note { max-width: 44em; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: var(--so-color-muted); }
 	:where(.compare--tone-inverse) .compare__note { color: color-mix(in srgb, currentColor 78%, transparent); }
+	@media (max-width: 1023.98px) {
+		/* The label is wider than a narrow column, so it stands over the table, above the plan it marks, with the width of
+		   the plans after it to run into; over the last plan it ends with the table. */
+		.compare__table:where(:has(.compare__flag)) { margin-block-start: var(--so-space-md); }
+		.compare__plan--highlight { position: relative; }
+		.compare__flag { position: absolute; inset-block-end: 100%; inset-inline-start: 0; width: max-content; max-width: 200%; overflow-wrap: break-word; }
+		.compare__flag:where(:nth-last-child(3) > *) { max-width: 300%; }
+		.compare__flag:where(:last-child > *) { inset-inline: auto 0; max-width: 300%; }
+	}
 	@media (max-width: 599.98px) {
 		.compare__plan, .compare__cell, .compare__action-cell { padding-inline: var(--so-space-2xs); }
 		.compare__corner { width: 34%; }
-		/* A narrow column keeps the flag's words, free to wrap under the marker, so the marked plan still says why. */
-		.compare__flag { flex-wrap: wrap; gap: var(--so-space-2xs); overflow-wrap: anywhere; }
 		.compare__plan-name { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); font-weight: var(--so-text-stat-weight); }
 		.compare__price { font-size: var(--so-text-body-size); }
 		.compare__period { font-size: 0.85em; }
@@ -242,9 +249,15 @@
 	}
 	@media (min-width: 768px) {
 		.compare__plan, .compare__cell, .compare__action-cell { padding-inline: var(--so-space-md); }
-		.compare__price { font-size: var(--so-text-h2-size); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); }
 		.compare__cell { font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); }
 		.compare__corner { width: 30%; }
+	}
+	/* A price in words, such as Custom, stays whole: the large figures wait for columns wide enough to hold it. */
+	@media (max-width: 359.98px) {
+		.compare__price { font-size: var(--so-text-small-size); }
+	}
+	@media (min-width: 1024px) {
+		.compare__price { font-size: var(--so-text-h2-size); line-height: var(--so-text-h2-line-height); letter-spacing: var(--so-text-h2-tracking); }
 	}
 	@media (forced-colors: active) {
 		.compare__eyebrow::before, .compare__flag::before { background: Highlight; }

@@ -139,7 +139,7 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
           b.place('media.gallery', {
             eyebrow: 'The salon',
             heading: 'Where the grooming happens',
-            images: [photo('paw-tub', 'Bath time'), photo('paw-reception', 'The front desk'), photo('paw-table', 'Tools laid out for a groom'), photo('paw-tools', 'Combs and scissors')]
+            images: [photo('paw-tub', 'Bath time'), photo('paw-reception', 'The front desk'), photo('paw-table', 'Tools laid out for a groom'), photo('paw-tools', 'Comb and scissors')]
           }, { variant: { tone: 'muted', layout: 'lead' } }),
           b.place('faq.list', {
             eyebrow: 'Questions',
@@ -148,7 +148,7 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
             items: [
               question('Is the form a confirmed appointment?', 'No. It is a request. We reply to agree a time, and the appointment is confirmed when we have agreed it with you.'),
               question('What if I am not sure which groom to choose?', 'Choose “Not sure” on the form and tell us about the coat. We suggest a groom when we reply.'),
-              question('How is the price set?', 'By your dog’s size and coat, and what the groom involves. We agree it with you at the table.'),
+              question('How is the price set?', 'By your dog’s size and coat, and what the groom involves. We agree it with you before the groom.'),
               question('What counts as a small, medium or large dog?', 'Small dogs are up to about 10 kg, medium about 10 to 25 kg and large over about 25 kg. A long, curly coat takes longer than a short, smooth one, whatever the size.'),
               question('Do I need to share health details?', 'No. The form does not ask for them. Tell us only what we need to know to handle your dog.')
             ]
@@ -244,7 +244,7 @@ export const PAW_AND_COMB_KIT: SiteKit = siteKit(
           b.place('intro.page', {
             eyebrow: 'Packages',
             heading: 'Grooming packages', image: sampleImage('paw-finished'),
-            lead: 'Your dog’s size, coat and its condition set the price. We agree it with you at the table.'
+            lead: 'Your dog’s size, coat and its condition set the price. We agree it with you before the groom.'
           }, { variant: { layout: 'framed' }, overrides: { image: { base: { objectPosition: '50% 18%' } } } }),
           b.place('pricing.plans', {
             eyebrow: '',

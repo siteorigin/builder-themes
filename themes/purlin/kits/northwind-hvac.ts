@@ -1,7 +1,7 @@
 /**
  * Northwind Heating & Cooling: a Purlin site kit for a local heating and cooling business (fictional, in the fictional
  * town of Northfield). Home, Installation, Repairs and maintenance, Systems (a page that lists the system types, each
- * with a detail page of its own), Service areas and Request a quote.
+ * with a detail page of its own), Service areas and Request an estimate.
  *
  * Everything the business "says about itself" here is sample data for the owner to replace: the phone number is a 555
  * number, the hours and address are invented, and there are no prices, licences, response times or guarantees.
@@ -208,7 +208,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
             { category: 'Yearly visits', name: 'Cooling check', price: '', description: 'We clean and inspect the indoor and outdoor units and test the system before summer.', tags: 'Before summer' },
             { category: 'Yearly visits', name: 'Heating and cooling together', price: '', description: 'Both of the above in one visit, for a house with both systems.', tags: 'One visit' }
           ],
-          note: 'We quote each job after we have seen the system. Ask what a visit costs for yours.'
+          note: 'Each visit is quoted for your system before we book it. Ask what one costs for yours.'
         }, { variant: { tone: 'muted' } }),
         b.place('content.media', {
           eyebrow: 'Repair or replace',
@@ -296,7 +296,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
         ]
       ),
 
-      kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Ask Northwind for an installation estimate or a repair visit.', inMenu: false }, (b) =>
+      kitPage({ key: 'contact', title: 'Request an estimate', route: '/request-a-quote/', description: 'Ask Northwind for an installation estimate or a repair visit.', inMenu: false }, (b) =>
         [
         ...requestPage(b, {
           intro: {
@@ -516,7 +516,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
     footer: (b) => [
       b.place('shell.footer', {
         siteName: '{siteName}',
-        tagline: 'Heating and cooling, installed, repaired and serviced in Northfield and the towns around it.',
+        tagline: 'Heating and cooling, installed, repaired and serviced in Northfield and the areas around it.',
         copyright: '© {year} {siteName}.',
         contact: [
           { label: PHONE, link: PHONE_LINK },
