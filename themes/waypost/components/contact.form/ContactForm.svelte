@@ -590,7 +590,7 @@
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${desk ? 'desk' : 'ledger'}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', intro && !desk && 'so-form__inner--split', desk && 'so-form__inner--desk', so_o?.container]}>
 		{#if intro}
-			<div class="so-form__intro">
+			<div class={['so-form__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 				{#if has(heading)}
@@ -630,7 +630,7 @@
 				</ul>
 			</div>
 		{/if}
-		<div class={['so-form__body', desk && so_o?.panel]}>
+		<div class={['so-form__body', so_o?.panel]}>
 			<!-- Not connected: said first, where the visitor starts, with the way in that does work. A static line, so it is not announced twice. -->
 			{#if desk && !ready}
 				<p class="so-form__setup" id={uid + '-setup'}>{@render mark('setup')}<span>{notice}{#if !connected && has(setupNote)}{' '}{setupNote}{/if}</span></p>
@@ -817,6 +817,7 @@
 	}
 
 	.so-form__inner {
+		--form-split: 4;
 		display: grid;
 		gap: var(--so-space-2xl);
 		max-width: var(--so-container-reading);
@@ -829,7 +830,7 @@
 	}
 	@media (min-width: 1024px) {
 		.so-form__inner:where(.so-form__inner--split) {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			grid-template-columns: calc((100% - var(--so-space-3xl)) * var(--form-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-3xl);
 			align-items: start;
 		}
@@ -841,6 +842,7 @@
 
 	/* The eyebrow sits on the heading; the lead takes a step of its own. */
 	.so-form__intro {
+		min-width: 0;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
@@ -1569,7 +1571,7 @@
 	}
 	@media (min-width: 1024px) {
 		.so-form__inner:where(.so-form__inner--desk) {
-			grid-template-columns: minmax(0, 9fr) minmax(0, 15fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--form-split) / 12) minmax(0, 1fr);
 			grid-template-rows: auto auto 1fr;
 			column-gap: var(--so-space-2xl);
 			row-gap: var(--so-space-xl);

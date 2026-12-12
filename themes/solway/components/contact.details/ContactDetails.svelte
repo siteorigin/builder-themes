@@ -75,7 +75,7 @@
 			</div>
 		{/if}
 		{#if methods.length || rows.length || directions}
-			<div class="contact__details">
+			<div class={['contact__details', so_o?.details]}>
 				{#if methods.length}
 					<ul class={['contact__list', so_o?.list]}>
 						{#each items ?? [] as item (item.id)}
@@ -171,10 +171,12 @@
 		letter-spacing: var(--so-text-lead-tracking);
 	}
 	.contact__inner {
+		--contact-split: 5;
 		display: grid;
 		gap: var(--so-space-xl);
 	}
 	.contact__content {
+		min-width: 0;
 		display: grid;
 		align-content: start;
 		justify-items: start;
@@ -306,8 +308,8 @@
 	}
 
 	@media (min-width: 1024px) {
-		.contact__inner {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		.contact__inner:where(:has(> .contact__content + .contact__details)) {
+			grid-template-columns: calc((100% - var(--so-space-xl)) * var(--contact-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 			align-items: start;
 		}

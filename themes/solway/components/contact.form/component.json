@@ -422,7 +422,47 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--form-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many twelfths of the available width the introduction takes beside the form.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide form"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide introduction"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Form fields",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"eyebrow": {
@@ -503,6 +543,31 @@
 			]
 		}
 	},
+	"examples": [
+		{
+			"description": "A physiotherapy clinic’s appointment enquiry, with a request not to send clinical details.",
+			"props": {
+				"heading": "Request an appointment",
+				"lead": "We will reply to book a time that suits you.",
+				"note": "Please do not send your medical history here. Your physiotherapist will go through it with you at your first visit.",
+				"submitLabel": "Send request"
+			}
+		}
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and form",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"body"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -520,16 +585,5 @@
 				}
 			}
 		}
-	},
-	"examples": [
-		{
-			"description": "A physiotherapy clinic’s appointment enquiry, with a request not to send clinical details.",
-			"props": {
-				"heading": "Request an appointment",
-				"lead": "We will reply to book a time that suits you.",
-				"note": "Please do not send your medical history here. Your physiotherapist will go through it with you at your first visit.",
-				"submitLabel": "Send request"
-			}
-		}
-	]
+	}
 }

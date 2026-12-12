@@ -103,6 +103,7 @@
 	}
 
 	.contact__inner {
+		--contact-split: 5;
 		display: grid;
 		gap: var(--so-space-2xl);
 		max-width: var(--so-container-content);
@@ -231,7 +232,7 @@
 	/* Desktop: the introduction in a start rail, the ledger beside it. */
 	@media (min-width: 1024px) {
 		.contact__inner {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--contact-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}

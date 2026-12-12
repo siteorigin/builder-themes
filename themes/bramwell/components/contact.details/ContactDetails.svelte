@@ -53,7 +53,7 @@
 			</div>
 		{/if}
 		{#if has(items) || has(note)}
-			<div class="contact__body">
+			<div class={['contact__body', so_o?.body]}>
 				{#if has(items)}
 					<dl class={['contact__list', so_o?.list]}>
 						{#each items as item (item.id)}
@@ -97,6 +97,7 @@
 		align-content: center;
 	}
 	.contact__inner {
+		--contact-split: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xl);
@@ -107,6 +108,7 @@
 
 	/* The rail: the intro and its action, flush to the start edge. */
 	.contact__content {
+		min-width: 0;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
@@ -239,10 +241,10 @@
 			align-items: baseline;
 		}
 	}
-	/* From desktop the rail takes four of twelve columns and the list the wide column beside it. */
+	/* From desktop the rail starts at four of twelve columns, with the list beside it. */
 	@media (min-width: 1024px) {
 		.contact__inner {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--contact-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}

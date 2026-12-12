@@ -446,121 +446,127 @@
 
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', so_o?.container]}>
-		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-		<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
-		{#if has(heading)}
-			{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
-			{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
-			{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
-			{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
-			{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
-			{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
-			{/if}
+		{#if has(eyebrow) || has(heading) || has(lead)}
+			<div class={['so-form__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
+				{#if has(heading)}
+					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
+					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
+					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
+					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
+					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
+					{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
+					{/if}
+				{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+			</div>
 		{/if}
-		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
-		<form
-			class={['so-form__form', so_o?.form]}
-			method="POST"
-			action={nativeAction}
-			enctype={sendsFiles ? 'multipart/form-data' : undefined}
-			data-project-endpoint={provider === 'endpoint' && action && !/^https:/i.test(action) ? '' : undefined}
-			name={provider === 'netlify' ? netlifyName : undefined}
-			data-netlify={provider === 'netlify' ? 'true' : undefined}
-			netlify-honeypot={provider === 'netlify' ? honeypot : undefined}
-			aria-labelledby={has(heading) ? uid + '-heading' : undefined}
-			aria-busy={status === 'sending'}
-			novalidate={live || undefined}
-			data-keep-draft
-			ondraftsendstate={(event) => (status = event.detail === 'sending' ? 'sending' : 'idle')}
-			onsubmit={submit}
-		>
-			{#if provider === 'netlify'}<input type="hidden" name="form-name" value={netlifyName} />{/if}
-			{#if provider === 'web3forms'}<input type="hidden" name="access_key" value={key} />{/if}
-			{#if nativeRedirect}<input type="hidden" name="redirect" value={nativeRedirect} />{/if}
-			{#each fields as field, i (field.id)}
-				{#if field.type === 'choice' || field.type === 'checkboxes'}
-					<!-- Radio buttons are a radio group, so it can say its answer is missing; a group of checkboxes is a group by
-					     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
-					     group is required: a required checkbox would have to be ticked itself. -->
-					<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
-						<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
-						{#each choicesOf(field) as choice, j (choice.key)}
+		<div class={['so-form__body', so_o?.body]}>
+			<form
+				class={['so-form__form', so_o?.form]}
+				method="POST"
+				action={nativeAction}
+				enctype={sendsFiles ? 'multipart/form-data' : undefined}
+				data-project-endpoint={provider === 'endpoint' && action && !/^https:/i.test(action) ? '' : undefined}
+				name={provider === 'netlify' ? netlifyName : undefined}
+				data-netlify={provider === 'netlify' ? 'true' : undefined}
+				netlify-honeypot={provider === 'netlify' ? honeypot : undefined}
+				aria-labelledby={has(heading) ? uid + '-heading' : undefined}
+				aria-busy={status === 'sending'}
+				novalidate={live || undefined}
+				data-keep-draft
+				ondraftsendstate={(event) => (status = event.detail === 'sending' ? 'sending' : 'idle')}
+				onsubmit={submit}
+			>
+				{#if provider === 'netlify'}<input type="hidden" name="form-name" value={netlifyName} />{/if}
+				{#if provider === 'web3forms'}<input type="hidden" name="access_key" value={key} />{/if}
+				{#if nativeRedirect}<input type="hidden" name="redirect" value={nativeRedirect} />{/if}
+				{#each fields as field, i (field.id)}
+					{#if field.type === 'choice' || field.type === 'checkboxes'}
+						<!-- Radio buttons are a radio group, so it can say its answer is missing; a group of checkboxes is a group by
+						     its legend. Disabled while a message sends: its answers were already taken. Only a radio button says the
+						     group is required: a required checkbox would have to be ticked itself. -->
+						<fieldset class="so-form__field so-form__choices" role={field.type === 'choice' ? 'radiogroup' : undefined} aria-invalid={problems[i] ? 'true' : undefined} disabled={status === 'sending'}>
+							<legend class={['so-form__label', so_o?.label]}>{field.label}{@render required(field)}</legend>
+							{#each choicesOf(field) as choice, j (choice.key)}
+								<label class="so-form__option">
+									<input
+										class="so-form__toggle"
+										type={field.type === 'choice' ? 'radio' : 'checkbox'}
+										name={names[i]}
+										value={choice.value}
+										data-field={j === 0 ? i : undefined}
+										data-draft-field={field.id ?? i}
+										data-draft-choice={choice.id || undefined}
+										required={field.type === 'choice' && field.required}
+										aria-describedby={describedBy(field, i)}
+										oninput={(event) => edited(i, event)}
+									/>
+									<span class={['so-form__option-text', so_o?.label]}>{choice.label}</span>
+								</label>
+							{/each}
+							{@render hint(field, i)}
+							{@render fieldError(i)}
+						</fieldset>
+					{:else if isHidden(field)}
+						<!-- Never shown: its value, else the page it is sent from, as the router has it now. -->
+						<input type="hidden" name={names[i]} value={String(field.value ?? '').trim() || page.url.pathname} />
+					{:else if field.type === 'checkbox'}
+						<div class="so-form__field">
 							<label class="so-form__option">
 								<input
 									class="so-form__toggle"
-									type={field.type === 'choice' ? 'radio' : 'checkbox'}
+									id={uid + '-' + i}
+									type="checkbox"
 									name={names[i]}
-									value={choice.value}
-									data-field={j === 0 ? i : undefined}
+									value="yes"
+									data-field={i}
 									data-draft-field={field.id ?? i}
-									data-draft-choice={choice.id || undefined}
-									required={field.type === 'choice' && field.required}
+									required={field.required}
+									disabled={status === 'sending'}
+									aria-invalid={problems[i] ? 'true' : undefined}
 									aria-describedby={describedBy(field, i)}
 									oninput={(event) => edited(i, event)}
 								/>
-								<span class={['so-form__option-text', so_o?.label]}>{choice.label}</span>
+								<span class={['so-form__option-text', so_o?.label]}>{field.label}{@render required(field)}</span>
 							</label>
-						{/each}
-						{@render hint(field, i)}
-						{@render fieldError(i)}
-					</fieldset>
-				{:else if isHidden(field)}
-					<!-- Never shown: its value, else the page it is sent from, as the router has it now. -->
-					<input type="hidden" name={names[i]} value={String(field.value ?? '').trim() || page.url.pathname} />
-				{:else if field.type === 'checkbox'}
-					<div class="so-form__field">
-						<label class="so-form__option">
-							<input
-								class="so-form__toggle"
-								id={uid + '-' + i}
-								type="checkbox"
-								name={names[i]}
-								value="yes"
-								data-field={i}
-								data-draft-field={field.id ?? i}
-								required={field.required}
-								disabled={status === 'sending'}
-								aria-invalid={problems[i] ? 'true' : undefined}
-								aria-describedby={describedBy(field, i)}
-								oninput={(event) => edited(i, event)}
-							/>
-							<span class={['so-form__option-text', so_o?.label]}>{field.label}{@render required(field)}</span>
-						</label>
-						{@render hint(field, i)}
-						{@render fieldError(i)}
-					</div>
-				{:else}
-					<div class="so-form__field">
-						<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
-						{@render control(field, i)}
-						{@render hint(field, i)}
-						{@render fieldError(i)}
-					</div>
-				{/if}
-			{/each}
-			<!-- The spam trap: hidden from people and their screen readers, filled in by bots. Web3Forms' is a checkbox, which
-			     is only sent when ticked. -->
-			<div class="so-form__trap so-visually-hidden" aria-hidden="true">
-				{#if provider === 'web3forms'}
-					<input type="checkbox" name={honeypot} tabindex="-1" autocomplete="off" />
-				{:else}
-					<label>{text().formHoneypot} <input type="text" name={honeypot} tabindex="-1" autocomplete="off" /></label>
-				{/if}
+							{@render hint(field, i)}
+							{@render fieldError(i)}
+						</div>
+					{:else}
+						<div class="so-form__field">
+							<label class={['so-form__label', so_o?.label]} for={uid + '-' + i}>{field.label}{@render required(field)}</label>
+							{@render control(field, i)}
+							{@render hint(field, i)}
+							{@render fieldError(i)}
+						</div>
+					{/if}
+				{/each}
+				<!-- The spam trap: hidden from people and their screen readers, filled in by bots. Web3Forms' is a checkbox, which
+				     is only sent when ticked. -->
+				<div class="so-form__trap so-visually-hidden" aria-hidden="true">
+					{#if provider === 'web3forms'}
+						<input type="checkbox" name={honeypot} tabindex="-1" autocomplete="off" />
+					{:else}
+						<label>{text().formHoneypot} <input type="text" name={honeypot} tabindex="-1" autocomplete="off" /></label>
+					{/if}
+				</div>
+				{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
+				{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
+				<!-- While a message sends the button keeps its focus and says so; it cannot send again until the reply. -->
+				<div class="so-form__actions">
+					<button class={['so-btn', 'so-btn--primary', 'so-form__send', so_o?.submit]} type="submit" disabled={!ready || unchecked} aria-disabled={status === 'sending' ? 'true' : undefined}>
+						{status === 'sending' ? text().formSending : submitLabel || text().formSubmit}
+					</button>
+				</div>
+			</form>
+			<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
+			     yet or how sending goes, and an error. Empty, they show nothing. -->
+			<div class="so-form__messages">
+				<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
+				<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
 			</div>
-			{#if has(privacyNotice)}<SoRichText data-so-text={so_text?.('privacyNotice')} value={privacyNotice} class="so-form__privacy" />{/if}
-			{#if siteKey}<SoTurnstile bind:this={check} {siteKey} />{/if}
-			<!-- While a message sends the button keeps its focus and says so; it cannot send again until the reply. -->
-			<div class="so-form__actions">
-				<button class={['so-btn', 'so-btn--primary', 'so-form__send', so_o?.submit]} type="submit" disabled={!ready || unchecked} aria-disabled={status === 'sending' ? 'true' : undefined}>
-					{status === 'sending' ? text().formSending : submitLabel || text().formSubmit}
-				</button>
-			</div>
-		</form>
-		<!-- Live regions stay in the page, outside the busy form, so their changes are announced: why the form cannot send
-		     yet or how sending goes, and an error. Empty, they show nothing. -->
-		<div class="so-form__messages">
-			<p class={['so-form__status', `so-form__status--${noticeKind}`]} role="status">{notice}</p>
-			<p class="so-form__status so-form__status--error" role="alert">{#if status === 'error'}{errorMessage || text().formFailed}{/if}</p>
 		</div>
 	</div>
 </section>
@@ -583,5 +589,22 @@
 	:where(.so-form--tone-inverse) {
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
+	}
+
+	:where(.so-form__inner) {
+		--form-split: 5;
+	}
+	@media (min-width: 768px) {
+		:where(.so-form__inner) {
+			display: flex;
+		}
+		:where(.so-form__inner > .so-form__intro) {
+			flex: var(--form-split) 1 0;
+			min-width: 0;
+		}
+		:where(.so-form__inner > .so-form__body) {
+			flex: calc(12 - var(--form-split)) 1 0;
+			min-width: 0;
+		}
 	}
 </style>

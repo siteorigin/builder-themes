@@ -504,7 +504,7 @@
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', intro && 'so-form__inner--split', so_o?.container]}>
 		{#if intro}
-			<div class="so-form__intro">
+			<div class={['so-form__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 				{#if has(heading)}
@@ -519,7 +519,7 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class="so-form__body">
+		<div class={['so-form__body', so_o?.body]}>
 			<form
 				class={['so-form__form', so_o?.form]}
 				method="POST"
@@ -681,6 +681,7 @@
 	}
 
 	.so-form__inner {
+		--form-split: 5;
 		display: grid;
 		gap: var(--so-space-2xl);
 		max-width: var(--so-container-reading);
@@ -692,7 +693,7 @@
 	}
 	@media (min-width: 1024px) {
 		.so-form__inner:where(.so-form__inner--split) {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--form-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}
@@ -700,6 +701,7 @@
 
 	/* The eyebrow sits on the heading; the lead takes a step of its own, larger from desktop. */
 	.so-form__intro {
+		min-width: 0;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);

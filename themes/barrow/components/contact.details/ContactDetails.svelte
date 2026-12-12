@@ -90,6 +90,7 @@
 	}
 
 	.contact__inner {
+		--contact-split: 5;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-2xl);
@@ -99,6 +100,7 @@
 	}
 
 	.contact__content {
+		min-width: 0;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
@@ -147,6 +149,7 @@
 	}
 
 	.contact__list {
+		min-width: 0;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-md);
@@ -204,8 +207,8 @@
 	/* From desktop the heading and its action take five twelfths, the methods the rest: the contact form's column lines,
 	   so the two sections a contact page stacks share one inner edge. */
 	@media (min-width: 1024px) {
-		.contact__inner {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		.contact__inner:where(:has(> .contact__content + .contact__list)) {
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--contact-split) / 12) minmax(0, 1fr);
 			gap: var(--so-space-2xl);
 		}
 		.contact__lead {

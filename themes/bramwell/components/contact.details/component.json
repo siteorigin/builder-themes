@@ -319,14 +319,39 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
-			]
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--contact-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many twelfths of the available width the introduction takes beside the contact details.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide contact details"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide introduction"
+						}
+					]
+				}
+			}
 		},
 		"content": {
 			"nodeId": "content",
 			"label": "Introduction",
 			"styleControls": [
-				"maxWidth",
 				"gap"
 			]
 		},
@@ -407,24 +432,10 @@
 				"color",
 				"maxWidth"
 			]
-		}
-	},
-	"variantAxes": {
-		"tone": {
-			"label": "Tone",
-			"prop": "variant_tone",
-			"default": "default",
-			"options": {
-				"default": {
-					"label": "Default"
-				},
-				"muted": {
-					"label": "Soft background"
-				},
-				"inverse": {
-					"label": "Dark"
-				}
-			}
+		},
+		"body": {
+			"nodeId": "body",
+			"label": "Contact details"
 		}
 	},
 	"examples": [
@@ -513,5 +524,37 @@
 				"note": "Please do not send confidential detail by email. Contacting the firm does not create a client relationship."
 			}
 		}
-	]
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and contact details",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"content",
+				"body"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
+	"variantAxes": {
+		"tone": {
+			"label": "Tone",
+			"prop": "variant_tone",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Default"
+				},
+				"muted": {
+					"label": "Soft background"
+				},
+				"inverse": {
+					"label": "Dark"
+				}
+			}
+		}
+	}
 }

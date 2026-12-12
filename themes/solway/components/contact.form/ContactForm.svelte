@@ -474,7 +474,7 @@
 <section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['so-form__inner', 'so-container', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class="so-form__intro">
+			<div class={['so-form__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- A literal tag for each heading level, as the assistant's code check requires of a copy of the form; it names the form. -->
 				{#if has(heading)}
@@ -489,7 +489,7 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<div class="so-form__body">
+		<div class={['so-form__body', so_o?.body]}>
 		{#if !connected || fallback}
 			<!-- Said before the fields, so nobody writes out a message first; on the published site, in their place. -->
 			<div class="so-form__offline" id={uid + '-offline'}>
@@ -675,6 +675,7 @@
 		letter-spacing: var(--so-text-lead-tracking);
 	}
 	.so-form__inner {
+		--form-split: 4;
 		display: grid;
 		gap: var(--so-space-xl);
 	}
@@ -890,9 +891,13 @@
 
 	@media (min-width: 1024px) {
 		.so-form__inner {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+			grid-template-columns: calc((100% - var(--so-space-xl)) * var(--form-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 			align-items: start;
+		}
+		.so-form__intro,
+		.so-form__body {
+			max-width: none;
 		}
 		.so-form__intro {
 			position: sticky;

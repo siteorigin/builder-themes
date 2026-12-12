@@ -81,4 +81,21 @@
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
+
+	:where(.contact__inner) {
+		--contact-split: 6;
+	}
+	@media (min-width: 768px) {
+		:where(.contact__inner) {
+			display: flex;
+		}
+		:where(.contact__inner > .contact__content) {
+			flex: var(--contact-split) 1 0;
+			min-width: 0;
+		}
+		:where(.contact__inner > .contact__list) {
+			flex: calc(12 - var(--contact-split)) 1 0;
+			min-width: 0;
+		}
+	}
 </style>

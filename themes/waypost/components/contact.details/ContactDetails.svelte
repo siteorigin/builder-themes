@@ -85,6 +85,7 @@
 	}
 
 	.contact__inner {
+		--contact-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -95,6 +96,7 @@
 
 	/* The rail: heading, a line on how to reach us and the one action. */
 	.contact__content {
+		min-width: 0;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
@@ -142,6 +144,7 @@
 
 	/* The methods: label over value on a phone, each row ruled off below the strong rule the list hangs from. */
 	.contact__list {
+		min-width: 0;
 		display: flex;
 		flex-direction: column;
 		margin: 0;
@@ -217,11 +220,11 @@
 		.contact__content {
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
-			flex: 4 1 0;
+			flex: var(--contact-split) 1 0;
 			min-width: 0;
 		}
 		.contact__list {
-			flex: 8 1 0;
+			flex: calc(12 - var(--contact-split)) 1 0;
 			min-width: 0;
 		}
 	}

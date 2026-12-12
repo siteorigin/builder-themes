@@ -480,7 +480,40 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"rowGap"
+			],
+			"variables": {
+				"introShare": {
+					"css": "--form-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many twelfths of the available width the introduction takes beside the form.",
+					"min": 3,
+					"max": 7,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide form"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide introduction"
+						}
+					]
+				}
+			}
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap"
 			]
 		},
 		"eyebrow": {
@@ -594,6 +627,40 @@
 			"list": "next"
 		}
 	},
+	"examples": [
+		{
+			"description": "A holiday cottage asking for dates",
+			"props": {
+				"eyebrow": "Seaward Cottage",
+				"heading": "Ask about your dates",
+				"lead": "Tell us the nights you would like. We reply to confirm they are free. Nothing is held until we have agreed the details.",
+				"successMessage": "Thank you. Your dates have been sent to the owners, who will reply to confirm or suggest others."
+			}
+		},
+		{
+			"description": "An estate agent asking for a viewing",
+			"props": {
+				"eyebrow": "Harbour & Hill Property",
+				"heading": "Ask to view Quay Cottage",
+				"lead": "Give us a time that suits you and a way to reach you. We will confirm the viewing by phone.",
+				"submitLabel": "Request a viewing"
+			}
+		}
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and form",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"intro",
+				"panel"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
@@ -624,25 +691,5 @@
 				}
 			}
 		}
-	},
-	"examples": [
-		{
-			"description": "A holiday cottage asking for dates",
-			"props": {
-				"eyebrow": "Seaward Cottage",
-				"heading": "Ask about your dates",
-				"lead": "Tell us the nights you would like. We reply to confirm they are free. Nothing is held until we have agreed the details.",
-				"successMessage": "Thank you. Your dates have been sent to the owners, who will reply to confirm or suggest others."
-			}
-		},
-		{
-			"description": "An estate agent asking for a viewing",
-			"props": {
-				"eyebrow": "Harbour & Hill Property",
-				"heading": "Ask to view Quay Cottage",
-				"lead": "Give us a time that suits you and a way to reach you. We will confirm the viewing by phone.",
-				"submitLabel": "Request a viewing"
-			}
-		}
-	]
+	}
 }
