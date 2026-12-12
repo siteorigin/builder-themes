@@ -86,7 +86,8 @@ export const RECRUITMENT_OPPORTUNITY_ENTRY = entryLayout({
   kicker: 'Opportunity',
   opening: 'statement',
   facts: 'across',
-  ask: { heading: 'Sounds like you?', text: 'Send your details and name the role. A consultant rings you before anything goes to the employer.', first: true },
+  // The invitation is for an open role only; a closed one has its own note in this place.
+  ask: { heading: 'Sounds like you?', text: 'Send your details and name the role. A consultant rings you before anything goes to the employer.', first: true, when: OPEN, label: 'Applying for this role' },
   shortFacts: true,
   back: { label: 'All opportunities', collection: 'opportunities' },
   // The role's summary is its opening: what the work is, read before the facts and the apply action.
@@ -117,7 +118,7 @@ export const RECRUITMENT_OPPORTUNITY_ENTRY = entryLayout({
       ]),
       // Closed: no apply action, a plain note and the way to send details for the next one.
       b.el('closed', 'div', { name: 'Closed', when: CLOSED, styles: { base: { layout: 'stack', gap: tok('space.sm'), align: 'start' } } }, [
-        b.text('closed-note', 'p', 'This role no longer takes applications. Send your details and a consultant will tell you when a similar one opens.', { styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
+        b.text('closed-note', 'p', 'This role no longer takes applications. Send your details and a consultant will tell you when a similar one opens.', { styles: { textStyle: tok('text.body'), customCss: 'text-wrap: pretty' } }),
         b.link('closed-link', CANDIDATES_ROUTE, 'Send your details', 'secondary')
       ])
     ]

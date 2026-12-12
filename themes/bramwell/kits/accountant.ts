@@ -270,7 +270,7 @@ export const ACCOUNTANT_KIT: SiteKit = siteKit(
           ],
           fields: [
             {
-              label: 'Tick what you want to hand over',
+              label: 'Tick what you want to hand\u00a0over',
               name: 'services',
               type: 'checkboxes',
               required: true,

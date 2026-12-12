@@ -142,7 +142,16 @@ export interface EntryOptions {
     actions?: (b: B) => string[];
   };
   /** With the facts across the page: what stands beside the text, over the record's action. */
-  ask?: { heading: string; text: string; /** Before the text on a phone: a role to apply for. */ first?: boolean };
+  ask?: {
+    heading: string;
+    text: string;
+    /** Before the text on a phone: a role to apply for. */
+    first?: boolean;
+    /** When the heading and text show: the actions under them follow conditions of their own. */
+    when?: unknown;
+    /** The region's name for a screen reader, where the heading may not show. */
+    label?: string;
+  };
   /**
    * How the text's own sections are set, in the Text section's forms: `hung` (headings beside the text), `sheet` (ruled
    * rows), `columns` (two columns), `stages` (numbered), `chapters` (large headings). Left out, the text runs down one
@@ -497,21 +506,22 @@ function prose(b: B, as: NonNullable<EntryOptions['prose']>['as']): string {
 
 /** Beside a text whose facts run across the page: the question it leaves open and the record's action, in reach as the text scrolls. */
 function askBeside(b: B, o: EntryOptions): string {
+  const when = o.ask!.when ? { when: o.ask!.when as never } : {};
   if (o.prose?.wide)
-    return b.el('ask', 'aside', { name: 'After the text', ariaLabel: o.ask!.heading, styles: { base: { layout: 'stack', gap: tok('space.md'), align: 'start', paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.strong') }, desktop: { layout: 'grid', gridTemplate: 'site', columnSpan: '12', columnGap: tok('grid.gutter') } } }, [
-      b.text('ask-heading', 'h2', o.ask!.heading, { name: 'Heading', styles: { base: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '4' } } }),
+    return b.el('ask', 'aside', { name: 'After the text', ariaLabel: o.ask!.label ?? o.ask!.heading, styles: { base: { layout: 'stack', gap: tok('space.md'), align: 'start', paddingBlockStart: tok('space.lg'), borderBlockStart: tok('border.strong') }, desktop: { layout: 'grid', gridTemplate: 'site', columnSpan: '12', columnGap: tok('grid.gutter') } } }, [
+      b.text('ask-heading', 'h2', o.ask!.heading, { name: 'Heading', ...when, styles: { base: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' }, desktop: { columnSpan: '4' } } }),
       b.el('ask-words', 'div', { name: 'Text and action', styles: { base: { layout: 'stack', gap: tok('space.md'), align: 'start' }, desktop: { columnSpan: '8' } } }, [
-        b.text('ask-text', 'p', o.ask!.text, { name: 'Text', styles: { textStyle: tok('text.lead'), maxWidth: '30em', customCss: 'text-wrap: pretty' } }),
+        b.text('ask-text', 'p', o.ask!.text, { name: 'Text', ...when, styles: { textStyle: tok('text.lead'), maxWidth: '30em', customCss: 'text-wrap: pretty' } }),
         ...(o.rail.actions ? o.rail.actions(b) : [])
       ])
     ]);
   return b.el(
     'ask',
     'aside',
-    { name: 'Beside the text', ariaLabel: o.ask!.heading, styles: cell({ layout: 'stack', gap: tok('space.md'), align: 'start', paddingBlockStart: tok('space.md'), borderBlockStart: tok('border.strong') }, RAIL_SPAN, { desktop: { position: 'sticky', top: '7rem', ...(o.ask!.first ? { order: '2' } : {}) } }) },
+    { name: 'Beside the text', ariaLabel: o.ask!.label ?? o.ask!.heading, styles: cell({ layout: 'stack', gap: tok('space.md'), align: 'start', paddingBlockStart: tok('space.md'), borderBlockStart: tok('border.strong') }, RAIL_SPAN, { desktop: { position: 'sticky', top: '7rem', ...(o.ask!.first ? { order: '2' } : {}) } }) },
     [
-      b.text('ask-heading', 'h2', o.ask!.heading, { name: 'Heading', styles: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } }),
-      b.text('ask-text', 'p', o.ask!.text, { name: 'Text', styles: { textStyle: tok('text.body'), color: tok('color.muted'), customCss: 'text-wrap: pretty' } }),
+      b.text('ask-heading', 'h2', o.ask!.heading, { name: 'Heading', ...when, styles: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } }),
+      b.text('ask-text', 'p', o.ask!.text, { name: 'Text', ...when, styles: { textStyle: tok('text.body'), color: tok('color.muted'), customCss: 'text-wrap: pretty' } }),
       ...(o.rail.actions ? o.rail.actions(b) : [])
     ]
   );
