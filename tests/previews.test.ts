@@ -1,8 +1,10 @@
 /** The build's thumbnails are drawn with the theme's sample pictures, as the Builder's `npm run build:packs` draws them. */
 import { join } from 'node:path';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { previewFile } from '@catalogue/pack';
 import { FOUNDATION_PACK } from '@themes/index';
-import { releaseOf } from '../shared/release';
+import { SOLWAY_PACK } from '@themes/solway';
+import { packOf, releaseOf } from '../shared/release';
 import { releasePreviews } from '../shared/previews';
 
 const renderPreviews = vi.hoisted(() => vi.fn(async () => ({ previews: {}, bytes: new Map<string, Buffer>(), drawn: 0 })));
@@ -20,6 +22,24 @@ describe('thumbnails', () => {
     expect(require).toBe(true);
     expect([...media.keys()]).toEqual(FOUNDATION_PACK.media!.map((m) => `media/${m.id}.webp`));
     for (const [file, bytes] of release.bytes) expect(media.get(file), file).toBe(bytes);
+  });
+
+  it('uses the current pass’s default thumbnail for a kit style with exactly the theme’s tokens', async () => {
+    const { pack, files } = packOf(SOLWAY_PACK, process.cwd());
+    const bytes = new Map((pack.media ?? []).map((m) => [m.file, Buffer.from(m.id)]));
+    const file = (style?: string) => previewFile('features.grid', 'layout', 'sticky-split', style);
+    const sage = file('sage-practice');
+    const clinic = file('clear-clinic');
+    for (const pass of ['first', 'second']) {
+      const base = Buffer.from(pass);
+      const other = Buffer.from('different palette');
+      const pictures = new Map([[file(), base], [sage, Buffer.from('separate draw')], [clinic, other]]);
+      renderPreviews.mockResolvedValueOnce({ previews: {}, bytes: pictures, drawn: pictures.size });
+      const result = await releasePreviews({ pack, files, bytes }, '/cache/' + pass);
+      expect(result.bytes.get(sage)).toBe(base);
+      expect(result.bytes.get(clinic)).toBe(other);
+      expect(result.bytes.size).toBe(3);
+    }
   });
 
   it.each(['studio', 'person-2'])('are never drawn for a theme whose %s picture is missing: the build fails naming it', async (id) => {
