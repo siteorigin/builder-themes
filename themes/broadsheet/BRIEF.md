@@ -249,7 +249,8 @@ poster size and its bar figure. Inside, a page opens on its own business instead
   Contact its desks.
 
 The Review's search page has the issue's index by subject under the field, and the Newsletter's lists its letters by their
-weather; the Review's Essays are a contents page by page number. Until a sign-up form is connected, it offers an email address that works.
+weather; the Review's Essays are a contents page by page number, the Newsletter's Archive an
+exhibition of its sun prints, and the Institute's Reports a list of what they found, each figure over the report it comes from. Until a sign-up form is connected, it offers an email address that works.
 
 - `review` (base): The Lantern Review, a fictional quarterly of long essays about cities. Pages: home (the current issue's
   lead essay as the page's lead, then the rest of the issue's contents grouped by department, then a subscription

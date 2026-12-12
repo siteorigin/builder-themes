@@ -440,6 +440,20 @@
 	:where(.contact--layout-lines.contact--tone-inverse .contact__method:first-child) :global(a.contact__value) {
 		color: var(--so-color-accent);
 	}
+	/* As a switchboard lists its desks: each name as large as its address, in the plain weight, with no mark before it. */
+	:where(.contact--layout-lines .contact__label) :global(.contact__icon) {
+		display: none;
+	}
+	.contact__label:where(.contact--layout-lines *) {
+		padding-block-start: 0;
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: none;
+		color: inherit;
+	}
 	@media (min-width: 768px) {
 		.contact__method:where(.contact--layout-lines .contact__list > *) {
 			display: grid;
@@ -448,7 +462,7 @@
 			align-items: baseline;
 		}
 		.contact__label:where(.contact--layout-lines *) {
-			padding-block-start: 0;
+			font-size: var(--so-text-h2-size);
 		}
 		:where(.contact--layout-lines .contact__method) :global(.contact__value) {
 			font-size: var(--so-text-h2-size);

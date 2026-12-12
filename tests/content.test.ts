@@ -312,7 +312,7 @@ describe("Broadsheet's content", () => {
     const elsewhere = JSON.stringify([rest, pages.filter((p) => !['home', 'letters', 'subscribe'].includes(p.key)), newsletterRest, BROADSHEET_PACK.siteKits!.filter((k) => k.id !== 'review' && k.id !== 'newsletter'), BROADSHEET_PACK.pageLayouts, BROADSHEET_PACK.patterns, BROADSHEET_PACK.collectionLayouts]);
     expect(elsewhere).not.toContain('@media:');
     expect(startersFor(THEME)[0]).toMatchObject({ id: 'review', kit: true });
-    expect(BROADSHEET_PACK.collectionLayouts!.map((l) => [l.id, l.target])).toEqual([['article', 'entry'], ['essay', 'entry'], ['print-letter', 'entry'], ['report', 'entry'], ['index', 'archive'], ['prints', 'archive'], ['contents', 'archive']]);
+    expect(BROADSHEET_PACK.collectionLayouts!.map((l) => [l.id, l.target])).toEqual([['article', 'entry'], ['essay', 'entry'], ['print-letter', 'entry'], ['report', 'entry'], ['index', 'archive'], ['prints', 'archive'], ['contents', 'archive'], ['findings', 'archive']]);
   });
 
   it('has the page layouts the Builder asks for by name, and one of every kind', () => {

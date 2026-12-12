@@ -225,7 +225,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             categories: { label: 'Subjects', terms: { housing: { label: 'Housing' }, transport: { label: 'Transport' }, work: { label: 'Work' } } },
             tags: { label: 'Tags', terms: { rents: { label: 'Rents' }, buses: { label: 'Buses' }, ferries: { label: 'Ferries' }, shifts: { label: 'Shift work' } } }
           },
-          // The one figure each report is remembered by, which the Search page lists.
+          // The one figure each report is remembered by, which the Search page lists and the Reports page leads with.
           fields: {
             figure: { type: 'string', label: 'Key figure', default: '' },
             figureUnit: { type: 'string', label: 'Key figure’s unit', default: '' },
@@ -237,7 +237,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           }
         },
         entryLayout: 'report',
-        archiveLayout: 'index',
+        archiveLayout: 'findings',
         inMenu: true,
         entries: [
           {

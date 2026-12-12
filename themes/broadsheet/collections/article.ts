@@ -247,9 +247,12 @@ export const REPORT_LAYOUT = collectionLayout(
   }
 );
 
-const indexLayout = (card: { id: string; name: string; description: string; tags: string[] }, pictured: boolean) => collectionLayout(
+export const INDEX_LAYOUT = collectionLayout(
   {
-    ...card,
+    id: 'index',
+    name: 'Index',
+    description: 'The entries as a newspaper index: a dateline column, then each entry’s department, headline, standfirst and byline on the reading measure, rows parted by space.',
+    tags: ['blog', 'archive', 'index', 'contents', 'list'],
     target: 'archive',
     kind: 'editorial'
   },
@@ -264,23 +267,19 @@ const indexLayout = (card: { id: string; name: string; description: string; tags
     // label every row repeats (D32) and plain words as there, the standfirst in the reading face, and the writer's name under it in plain small
     // type in the headline's ink. Nothing in the row is red.
     const department = b.text('categories', 'p', { $item: 'categories' }, { name: 'Department', when: { $item: 'categories' }, styles: { ...label, color: tok('color.muted') } });
-    // The entry's own picture under its date, square, as wide as the date column; nothing for an entry without one.
-    const print = pictured
-      ? b.image('print', { $item: 'featuredImage' }, { name: 'Picture', when: { $item: 'featuredImage' }, styles: { width: 'fill', maxWidth: '12rem', aspectRatio: '1/1', objectFit: 'cover' } })
-      : undefined;
-    const byline = pictured ? '' : b.text('author', 'p', { $item: 'author' }, { name: 'Byline', when: { $item: 'author' }, styles: { textStyle: tok('text.small') } });
+    const byline = b.text('author', 'p', { $item: 'author' }, { name: 'Byline', when: { $item: 'author' }, styles: { textStyle: tok('text.small') } });
     const words = b.el('words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.xs'), maxWidth: '40rem', minWidth: '0' } } }, [
       department,
       b.el('headline', 'div', { name: 'Headline', styles: { base: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } } }, [
         b.link('title', { $item: 'entryLink' }, { $item: 'title' }, 'plain', { name: 'Title', styles: { customCss: headlineTarget } })
       ]),
       b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Standfirst', when: { $item: 'excerpt' }, styles: { textStyle: tok('text.body') } }),
-      ...(pictured ? [] : [byline])
+      byline
     ]);
     // A dateline column at the start from tablet up, as wide as blog.posts gives its dates, so the longest month's date
     // keeps one line; on a phone the date sits over the headline.
     const row = b.el('entry', 'article', { name: 'Entry', styles: { base: { layout: 'grid', gridTemplate: '12rem minmax(0, 1fr)', columnGap: tok('space.xl'), rowGap: tok('space.xs'), align: 'start' }, phone: { layout: 'stack', gap: tok('space.xs') } } }, [
-      pictured ? b.el('margin', 'div', { name: 'Picture and date', styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [date, print!]) : date,
+      date,
       words
     ]);
     // The dateline column and the measure together stand in the middle of the page, as a Home's index does; the
@@ -303,25 +302,87 @@ const indexLayout = (card: { id: string; name: string; description: string; tags
   }
 );
 
-export const INDEX_LAYOUT = indexLayout(
-  {
-    id: 'index',
-    name: 'Index',
-    description: 'The entries as a newspaper index: a dateline column, then each entry’s department, headline, standfirst and byline on the reading measure, rows parted by space.',
-    tags: ['blog', 'archive', 'index', 'contents', 'list']
-  },
-  false
-);
+/** A headline's link, a fingertip tall however short the title is, giving back the space it takes. */
+const HEADLINE_LINK = 'display: inline-block; padding-block: max(0px, calc((44px - 1lh) / 2)); margin-block: min(0px, calc((1lh - 44px) / 2)); outline-offset: 0';
 
-/** The Index with each entry's own picture under its date: a margin of prints beside the list. */
-export const PRINTS_LAYOUT = indexLayout(
+/** The rows of an archive page, then the words for a collection with nothing in it. Only a query's loop can carry such
+ *  words, so a second one looks for a single entry and draws nothing when it finds one. */
+function archiveRows(b: ContentBuilder, row: string): string[] {
+  const nodes = b.nodes as Record<string, GraphNode>;
+  nodes.loop = { id: 'loop', kind: 'repeat', name: 'Entries on this page', list: { $archive: true }, children: [row] } as GraphNode;
+  const blank = b.el('blank', 'span', { name: 'Nothing', unless: { $item: 'entryLink' } }, []);
+  nodes.none = {
+    id: 'none',
+    kind: 'repeat',
+    name: 'When there are no entries',
+    list: { $query: { collectionId: '$current', limit: 1 }, empty: 'Nothing has been published here yet. The first piece will appear on this page.' },
+    children: [blank]
+  } as GraphNode;
+  return ['loop', 'none'];
+}
+
+/** The letters as an exhibition: each print large beside its letter, and a letter sent without one across the width. */
+export const PRINTS_LAYOUT = collectionLayout(
   {
     id: 'prints',
     name: 'Index with pictures',
-    description: 'The newspaper index with each entry’s picture, square, under its date in the start column, for a publication by one writer: no byline. An entry without a picture keeps its date there.',
-    tags: ['newsletter', 'archive', 'index', 'pictures', 'list']
+    description: 'The entries as an exhibition: each entry’s picture, large and square, opposite its headline, standfirst and date. An entry without a picture takes the whole width. For a publication by one writer: no byline.',
+    tags: ['newsletter', 'archive', 'index', 'pictures', 'list'],
+    target: 'archive',
+    kind: 'editorial'
   },
-  true
+  (b) => {
+    const words = b.el('words', 'div', { name: 'Text', styles: { base: { layout: 'stack', gap: tok('space.sm'), minWidth: '0', maxWidth: '45rem', customCss: 'flex: 1 1 0' }, phone: { customCss: 'flex: none' } } }, [
+      b.el('headline', 'div', { name: 'Headline', styles: { base: { textStyle: tok('text.h2'), customCss: 'text-wrap: balance' } } }, [
+        b.link('title', { $item: 'entryLink' }, { $item: 'title' }, 'plain', { name: 'Title', styles: { customCss: HEADLINE_LINK } })
+      ]),
+      b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Standfirst', when: { $item: 'excerpt' }, styles: { base: { textStyle: tok('text.lead'), customCss: 'text-wrap: pretty' } } }),
+      b.el('filed', 'div', { name: 'Date and season', styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), rowGap: '0' } } }, [
+        b.text('date', 'p', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' }, styles: SMALL }),
+        b.text('categories', 'p', { $item: 'categories' }, { name: 'Department', when: { $item: 'categories' }, styles: SMALL })
+      ])
+    ]);
+    const print = b.image('print', { $item: 'featuredImage' }, { name: 'Picture', when: { $item: 'featuredImage' }, styles: { base: { width: '17.5rem', aspectRatio: '1/1', objectFit: 'cover', customCss: 'flex: none' }, tablet: { width: '14rem' }, phone: { width: '9.5rem', customCss: 'flex: none; order: -1' } } });
+    const row = b.el('entry', 'article', { name: 'Entry', styles: { base: { layout: 'row', align: 'center', justify: 'space-between', gap: tok('space.2xl') }, phone: { layout: 'stack', align: 'start', gap: tok('space.md') } } }, [words, print]);
+    const column = b.el('index-column', 'div', { name: 'Column', styles: { base: { ...COLUMN, maxWidth: 'calc(52rem + var(--so-space-xl))', gap: tok('space.3xl') }, phone: { gap: tok('space.2xl') } } }, archiveRows(b, row));
+    return [b.el('index', 'section', { name: 'Index', styles: { base: { ...PAGE, paddingBlockEnd: tok('space.section') } } }, [column])];
+  }
+);
+
+/** The reports by what they found: the finding is the headline and the report is where it comes from. */
+export const FINDINGS_LAYOUT = collectionLayout(
+  {
+    id: 'findings',
+    name: 'Findings',
+    description: 'Each entry opens on its key figure, large in the brand color, and what the figure is, with the report it comes from beside it: its title, standfirst, writers and date. Reads the collection’s Key figure, Key figure’s unit and What the figure is fields; an entry without a figure opens on its title.',
+    tags: ['reports', 'research', 'archive', 'index', 'figures'],
+    target: 'archive',
+    kind: 'editorial'
+  },
+  (b) => {
+    const numerals = 'font-variant-numeric: lining-nums; line-height: 0.95';
+    const finding = b.el('finding', 'div', { name: 'Finding', when: { $item: 'field.figure' }, styles: { base: { layout: 'stack', gap: tok('space.sm'), minWidth: '0' } } }, [
+      b.el('figure-line', 'p', { name: 'Key figure', styles: { base: { layout: 'row', wrap: true, align: 'baseline', columnGap: tok('space.sm'), rowGap: '0', color: tok('color.brand') } } }, [
+        b.text('figure', 'span', { $item: 'field.figure' }, { name: 'Figure', styles: { base: { textStyle: tok('text.display'), customCss: `font-size: calc(var(--so-text-display-size) * 1.6); ${numerals}; margin-inline-start: -0.03em` } } }),
+        b.text('unit', 'span', { $item: 'field.figureUnit' }, { name: 'Unit', when: { $item: 'field.figureUnit' }, styles: { textStyle: tok('text.h3') } })
+      ]),
+      b.text('meaning', 'p', { $item: 'field.figureMeaning' }, { name: 'What the figure is', when: { $item: 'field.figureMeaning' }, styles: { base: { textStyle: tok('text.h3'), maxWidth: '26rem', customCss: 'font-weight: 400; text-wrap: balance' } } })
+    ]);
+    const words = b.el('words', 'div', { name: 'Report', styles: { base: { layout: 'stack', gap: tok('space.xs'), minWidth: '0', customCss: 'grid-column: 2' }, phone: { customCss: 'grid-column: 1' } } }, [
+      b.el('headline', 'div', { name: 'Headline', styles: { base: { textStyle: tok('text.h3'), customCss: 'text-wrap: balance' } } }, [
+        b.link('title', { $item: 'entryLink' }, { $item: 'title' }, 'plain', { name: 'Title', styles: { customCss: HEADLINE_LINK } })
+      ]),
+      b.text('excerpt', 'p', { $item: 'excerpt' }, { name: 'Standfirst', when: { $item: 'excerpt' }, styles: { base: { textStyle: tok('text.body'), customCss: 'text-wrap: pretty' } } }),
+      b.el('filed', 'div', { name: 'Writers and date', styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), rowGap: '0', paddingBlockStart: tok('space.2xs') } } }, [
+        b.text('author', 'p', { $item: 'author' }, { name: 'Byline', when: { $item: 'author' }, styles: { textStyle: tok('text.small') } }),
+        b.text('categories', 'p', { $item: 'categories' }, { name: 'Department', when: { $item: 'categories' }, styles: SMALL }),
+        b.text('date', 'p', { $item: 'publishedAt' }, { name: 'Date', datetime: { $item: 'publishedAt' }, when: { $item: 'publishedAt' }, styles: SMALL })
+      ])
+    ]);
+    const row = b.el('entry', 'article', { name: 'Entry', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 7fr) minmax(0, 5fr)', columnGap: tok('space.lg'), align: 'start' }, phone: { layout: 'stack', gap: tok('space.md') } } }, [finding, words]);
+    const column = b.el('index-column', 'div', { name: 'Column', styles: { base: { ...COLUMN, maxWidth: 'calc(52rem + var(--so-space-xl))', gap: tok('space.3xl') }, phone: { gap: tok('space.2xl') } } }, archiveRows(b, row));
+    return [b.el('index', 'section', { name: 'Findings', styles: { base: { ...PAGE, paddingBlockEnd: tok('space.section') } } }, [column])];
+  }
 );
 
 /** The contents page of a printed issue: each piece by the page it starts on. */
