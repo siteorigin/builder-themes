@@ -297,7 +297,6 @@
 		--so-search-edge: var(--so-color-on-inverse);
 		--so-search-edge-hover: var(--so-color-accent);
 		background: var(--so-color-inverse);
-		color-scheme: dark;
 	}
 	/* The Container part: hung from a heavy rule, the intro over the search on a phone and a tablet, the heading in a start
 	   rail beside it from desktop (see below). */
