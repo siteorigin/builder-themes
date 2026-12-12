@@ -177,7 +177,7 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		counter-reset: features;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	/* On a phone the index, the title and the mark share the row's first line (the index and the mark centred on the
 	   title's first line of type), and the description runs the full width beneath, so a long index reads title first;
@@ -354,7 +354,7 @@
 				'title title'
 				'text text'
 				'link link';
-			border-block-start: 2px solid currentColor;
+			border-block-start: var(--so-space-rule, 2px) solid currentColor;
 			border-block-end: 0;
 			padding-block: var(--so-space-md) var(--so-space-xl);
 		}

@@ -219,7 +219,7 @@
 		display: flex;
 		flex-direction: column;
 		counter-reset: page-list;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.page-list__item {
 		counter-increment: page-list;

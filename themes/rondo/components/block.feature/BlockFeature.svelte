@@ -70,7 +70,7 @@
 		gap: var(--so-space-sm);
 		width: 100%;
 		padding-block: var(--so-space-md) var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		border-radius: 0;
 		background: none;
 		color: var(--so-color-text);

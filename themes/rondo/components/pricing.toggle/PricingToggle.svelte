@@ -244,7 +244,7 @@
 		gap: var(--so-space-xl);
 		min-width: 0;
 		padding-block: var(--so-space-xl);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		color: inherit;
 		background: none;
 	}

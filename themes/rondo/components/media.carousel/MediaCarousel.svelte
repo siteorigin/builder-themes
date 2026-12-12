@@ -174,7 +174,7 @@
 		display: flex;
 		flex-direction: column;
 		padding-block-start: var(--so-space-xs);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.carousel__figure {
 		display: flex;

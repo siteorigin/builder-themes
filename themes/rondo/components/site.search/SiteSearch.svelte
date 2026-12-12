@@ -309,7 +309,7 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 		padding-block-start: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	/* The eyebrow sits on the heading; the lead takes a step of its own, larger from desktop. */
 	.so-search__intro {
@@ -557,7 +557,7 @@
 		flex-direction: column;
 		margin-block-start: var(--so-space-md);
 		counter-reset: so-search;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.so-search__result {
 		display: grid;

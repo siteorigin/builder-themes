@@ -235,7 +235,7 @@
 		grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
 		gap: 0 var(--so-space-lg);
 		counter-reset: logos;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.logos__item {
 		display: flex;

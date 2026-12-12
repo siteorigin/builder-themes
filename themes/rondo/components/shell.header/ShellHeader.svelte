@@ -697,17 +697,22 @@
 		/* A bar link's inline padding: the room each pill takes beside its words, narrower on a tablet's shorter row. */
 		--so-header-link-x: var(--so-space-sm);
 		/* Its own light ground: the theme's colours for what is drawn straight on it. */
-		--so-surface-ink: initial;
-		--so-surface-ink-text: initial;
+		--so-header-ground: var(--so-color-header, var(--so-color-background));
+		--so-header-ink: var(--so-color-on-header, var(--so-color-text));
+		--so-surface-ink: var(--so-header-ink);
+		--so-surface-ink-text: var(--so-header-ground);
 		--so-surface-ink-hover: initial;
-		--so-surface-ink-secondary: initial;
-		--so-surface-ink-secondary-edge: initial;
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-action: var(--so-color-header-action, var(--so-color-brand));
+		--so-surface-action-text: var(--so-color-on-header-action, var(--so-color-on-brand));
+		--so-surface-action-hover: color-mix(in srgb, var(--so-surface-action) 88%, var(--so-header-ink));
 		position: relative;
 		z-index: 50;
-		border-block-end: 1px solid currentColor;
-		background: var(--so-color-background);
+		/* No rule under the bar: the opening's field or ground is its edge. */
+		background: var(--so-header-ground);
 		/* Everything inside takes its colour from here, so one colour change reaches the whole header. */
-		color: var(--so-color-text);
+		color: var(--so-header-ink);
 	}
 	.so-header:where(.so-header--sticky) {
 		position: sticky;
@@ -726,10 +731,16 @@
 	   the header reaches the menu too. A submenu's panel, which hangs over the page on wider screens, takes the
 	   header's surface (see .so-header__sub). */
 	.so-header:where(.so-header--surface-surface) {
-		background: var(--so-color-surface);
+		--so-header-ground: var(--so-color-surface);
+		--so-header-ink: var(--so-color-text);
+		--so-surface-action: var(--so-color-brand);
+		--so-surface-action-text: var(--so-color-on-brand);
 	}
 	.so-header:where(.so-header--surface-subtle) {
-		background: var(--so-color-surface-alt);
+		--so-header-ground: var(--so-color-surface-alt);
+		--so-header-ink: var(--so-color-text);
+		--so-surface-action: var(--so-color-brand);
+		--so-surface-action-text: var(--so-color-on-brand);
 	}
 	/* Dark: what is drawn straight on it (focus rings, the action) takes its light ink. */
 	.so-header:where(.so-header--surface-inverse) {
@@ -738,7 +749,10 @@
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
-		border-color: transparent;
+		--so-header-ground: var(--so-color-inverse);
+		--so-header-ink: var(--so-color-on-inverse);
+		--so-surface-action: var(--so-color-on-inverse);
+		--so-surface-action-text: var(--so-color-inverse);
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -859,9 +873,9 @@
 		color: inherit;
 		/* The wordmark is set as a third-level heading: the display face, at a size that steps down on phones. */
 		font-family: var(--so-text-h3-family);
-		font-size: var(--so-text-h3-size);
+		font-size: calc(var(--so-text-h3-size) * 1.2);
 		font-weight: var(--so-text-h3-weight);
-		line-height: var(--so-text-h3-line-height);
+		line-height: 1.1;
 		/* A heading's tracking, which the theme resets for right-to-left and East Asian scripts. */
 		letter-spacing: var(--so-text-h3-tracking);
 		text-decoration: none;
@@ -1314,7 +1328,7 @@
 			gap: 0;
 			margin-inline: 0;
 			counter-reset: so-nav;
-			border-block-start: 2px solid currentColor;
+			border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		}
 		.so-header__item {
 			display: block;
@@ -1445,7 +1459,7 @@
 		gap: 0;
 		margin-inline: 0;
 		counter-reset: so-nav;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	:where(.so-header--compact) .so-header__item {
 		display: block;

@@ -101,7 +101,7 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 		padding-block-start: var(--so-space-md);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.product-grid__intro > * {
 		max-width: 760px;

@@ -121,7 +121,7 @@ export function archiveList(b: ContentBuilder, name: string, row: string, listSt
  */
 export function archiveClose(b: ContentBuilder, text: string, label: string, link: LinkValue): string {
   return b.el('close', 'div', { name: 'Close', styles: { base: { paddingBlockStart: tok('space.lg'), paddingBlockEnd: tok('space.3xl'), paddingInline: tok('container.gutter') }, phone: { paddingBlockEnd: tok('space.2xl') } } }, [
-    b.el('close-panel', 'div', { name: 'Enquire panel', styles: { base: { layout: 'row', wrap: true, align: 'end', justify: 'space-between', gap: tok('space.xl'), paddingBlock: tok('space.3xl'), paddingInline: tok('space.2xl'), background: tok('color.field'), color: tok('color.on-brand'), ...WIDTH }, phone: { paddingBlock: tok('space.2xl'), paddingInline: tok('space.lg') } } }, [
+    b.el('close-panel', 'div', { name: 'Enquire panel', styles: { base: { layout: 'row', wrap: true, align: 'end', justify: 'space-between', gap: tok('space.xl'), paddingBlock: tok('space.3xl'), paddingInline: tok('space.2xl'), background: tok('color.field'), color: tok('color.on-field'), ...WIDTH }, phone: { paddingBlock: tok('space.2xl'), paddingInline: tok('space.lg') } } }, [
       b.text('close-text', 'p', text, { name: 'Enquire text', styles: { textStyle: tok('text.h2'), maxWidth: '16ch' } }),
       b.link('close-link', link, label, 'light', { name: label, icon: 'arrow-right', iconPosition: 'end' })
     ])
@@ -135,7 +135,7 @@ export function enquiryRow(b: ContentBuilder, text: string, label: string, link:
   // it (space.3xl), so the part before it ends without padding of its own.
   if (solid) {
     return b.el('enquire', 'div', { name: 'Enquire', styles: { base: { paddingBlockStart: tok('space.3xl'), paddingInline: tok('container.gutter') } } }, [
-      b.el('enquire-row', 'div', { name: 'Enquire panel', styles: { base: { layout: 'row', wrap: true, align: 'end', justify: 'space-between', gap: tok('space.xl'), paddingBlock: tok('space.3xl'), paddingInline: tok('space.2xl'), background: tok('color.field'), color: tok('color.on-brand'), ...WIDTH }, phone: { paddingBlock: tok('space.2xl'), paddingInline: tok('space.lg') } } }, [
+      b.el('enquire-row', 'div', { name: 'Enquire panel', styles: { base: { layout: 'row', wrap: true, align: 'end', justify: 'space-between', gap: tok('space.xl'), paddingBlock: tok('space.3xl'), paddingInline: tok('space.2xl'), background: tok('color.field'), color: tok('color.on-field'), ...WIDTH }, phone: { paddingBlock: tok('space.2xl'), paddingInline: tok('space.lg') } } }, [
         b.text('enquire-text', 'p', text, { name: 'Enquire text', styles: { textStyle: tok('text.h2'), maxWidth: '16ch' } }),
         b.link('enquire-link', link, label, 'light', { name: label, icon: 'arrow-right', iconPosition: 'end' })
       ])

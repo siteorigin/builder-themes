@@ -22,7 +22,7 @@ import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
 /** A secondary section (process, team, what you receive): its head a step down, so the work stays the page's lead. */
-const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.h3') } } };
+const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.subhead') } } };
 /** The same for a section with a lead: the lead drops to body size, so the head still leads it. */
 const SECONDARY_SECTION = { ...SECONDARY_HEAD, lead: { base: { textStyle: tok('text.body') } } };
 
@@ -71,6 +71,7 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
     name: 'Frame Current',
     description:
       'For a film or video production company: it leads with the reel poster and selected films, with project pages carrying credits and stills, services with delivery formats, the production process, a team page and a production brief form.',
+    variation: 'mono',
     siteTypes: ['business', 'portfolio'],
     tags: ['video production', 'film production', 'production company', 'videographer', 'documentary', 'brand film', 'showreel', 'commercials'],
     siteDescription:
@@ -79,22 +80,22 @@ export const VIDEO_PRODUCTION_KIT: SiteKit = siteKit(
       kitPage(
         { key: 'home', title: 'Home', route: '/', description: '{siteName}: documentary, brand and commercial films, planned in the open and delivered in every shape you need.' },
         (b) => [
-          // The statement first, with the reel as a poster beneath it: the proposition reads before anything plays.
+          // Opens on the footage: one still edge to edge, the black page stepping up into it with the statement.
           b.place(
             'hero.screenshot',
             {
               eyebrow: 'Film production studio',
-              heading: 'Films about real places and the people in them.',
-              lead: '{siteName} is a small production studio. We take commercial, documentary and brand-film briefs, say what each stage needs from you, and deliver the cut in every shape it will be shown in.',
+              heading: 'Films about real places and people.',
+              lead: 'Commercial, documentary and brand films, planned with you and cut for every screen.',
               primaryLabel: 'Send a production brief',
               primaryLink: pageLink('contact'),
               secondaryLabel: 'About the reel',
               secondaryLink: pageLink('reel'),
-              image: sampleImage('fc-reel', 'Film crew silhouettes setting up a camera on a shingle beach at blue hour'),
+              image: sampleImage('fc-cabin'),
               frameTitle: '',
-              caption: 'Reel poster: a crew setting up on a shingle beach at blue hour. The reel itself is not published in this demo.'
+              caption: ''
             },
-            { variant: { frame: 'plain' } }
+            { variant: { frame: 'full' }, overrides: { content: { base: { 'var:headingShare': 8 } } } }
           ),
           b.place('blog.posts', {
             eyebrow: 'Selected projects',

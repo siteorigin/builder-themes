@@ -245,7 +245,7 @@
 		border-radius: 0;
 	}
 	.tour__step:where(.tour__step--open) {
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	/* A step the owner styled is a card of their own making, on its own ground. */
 	.tour__step:where(.tour__step--card) {

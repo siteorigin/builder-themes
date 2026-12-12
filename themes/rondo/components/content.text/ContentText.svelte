@@ -72,7 +72,7 @@
 		max-width: var(--so-container-content);
 		margin-inline: auto;
 		padding-block-start: var(--so-space-md);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	:where(.text--layout-stacked) .text__inner {
 		max-width: var(--so-container-reading);

@@ -70,8 +70,7 @@
 		--so-surface-ink-hover: initial;
 		--so-surface-ink-secondary: initial;
 		--so-surface-ink-secondary-edge: initial;
-		padding-block: var(--so-space-section);
-		padding-inline: var(--so-container-gutter);
+		padding-block: var(--so-space-section) 0;
 		/* A minimum height taller than the panel centres it in the band; with none set, this does nothing. */
 		align-content: center;
 		background: var(--so-color-background);
@@ -80,32 +79,43 @@
 
 	.cta__inner {
 		width: 100%;
-		max-width: var(--so-container-content);
-		margin-inline: auto;
 	}
 
 	/* The panel carries the tone, and the colours drawn on its ground (focus rings, the text link's ink). */
 	.cta__panel {
-		--so-surface-ink: var(--so-color-on-brand);
-		--so-surface-ink-text: var(--so-color-brand-strong);
-		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-brand) 88%, var(--so-color-brand));
+		--so-surface-ink: var(--so-color-on-field, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-field, var(--so-color-brand));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-field, var(--so-color-on-brand)) 88%, var(--so-color-field, var(--so-color-brand)));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-action: var(--so-color-field-action, var(--so-color-on-brand));
+		--so-surface-action-text: var(--so-color-on-field-action, var(--so-color-brand-strong));
+		--so-surface-action-hover: color-mix(in srgb, var(--so-surface-action) 88%, var(--so-color-field, var(--so-color-brand)));
 		display: flex;
 		flex-direction: column;
 		align-items: stretch;
 		/* A minimum height taller than the copy and actions centres them in the panel. */
 		justify-content: center;
 		gap: var(--so-space-xl);
-		padding-block: var(--so-space-2xl);
-		padding-inline: var(--so-space-lg);
+		/* The field runs off both edges of the page; what stands on it keeps the page's own column. Its first step is cut
+		   from its top corner, the opening's stair again. */
+		--cta-step: var(--so-space-2xl);
+		padding-block: calc(var(--cta-step) + var(--so-space-2xl)) var(--so-space-3xl);
+		padding-inline: max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2);
 		border-radius: 0;
+		clip-path: polygon(50% 0, 100% 0, 100% 100%, 0 100%, 0 var(--cta-step), 50% var(--cta-step));
 		/* The page's one solid field: the theme's field colour where it has one (violet, ink or plum), else the brand's. */
 		background: var(--so-color-field, var(--so-color-brand));
-		color: var(--so-color-on-brand);
+		color: var(--so-color-on-field, var(--so-color-on-brand));
 		text-align: start;
 	}
+	.cta__panel:where(:dir(rtl)) {
+		clip-path: polygon(0 0, 50% 0, 50% var(--cta-step), 100% var(--cta-step), 100% 100%, 0 100%);
+	}
 	:where(.cta--tone-muted) .cta__panel {
+		--so-surface-action: initial;
+		--so-surface-action-text: initial;
+		--so-surface-action-hover: initial;
 		--so-surface-ink: initial;
 		--so-surface-ink-text: initial;
 		--so-surface-ink-hover: initial;
@@ -115,6 +125,9 @@
 		color: var(--so-color-text);
 	}
 	:where(.cta--tone-inverse) .cta__panel {
+		--so-surface-action: initial;
+		--so-surface-action-text: initial;
+		--so-surface-action-hover: initial;
 		--so-surface-ink: var(--so-color-on-inverse);
 		--so-surface-ink-text: var(--so-color-inverse);
 		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
@@ -148,6 +161,9 @@
 		width: 0.85em;
 		height: 0.85em;
 		margin-block-start: calc((1lh - 0.85em) / 2);
+		background: var(--so-color-field-accent, var(--so-color-accent));
+	}
+	:where(.cta--tone-inverse) .cta__eyebrow::before {
 		background: var(--so-color-accent);
 	}
 	:where(.cta--tone-muted) .cta__eyebrow::before {
@@ -155,9 +171,9 @@
 	}
 
 	.cta__heading {
-		max-width: 14em;
+		max-width: 11em;
 		font-family: var(--so-text-display-family);
-		font-size: var(--so-text-h1-size);
+		font-size: var(--so-text-display-size);
 		line-height: var(--so-text-display-line-height);
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
@@ -214,8 +230,7 @@
 	   in a row under it. */
 	@media (min-width: 768px) {
 		.cta__panel {
-			padding-block: var(--so-space-3xl);
-			padding-inline: var(--so-space-2xl);
+			--cta-step: var(--so-space-3xl);
 		}
 		.cta__actions {
 			flex-direction: row;
@@ -240,8 +255,9 @@
 			grid-template-columns: minmax(0, 1fr) fit-content(50%);
 			grid-template-rows: auto auto auto;
 			align-content: center;
+			--cta-step: calc(var(--so-space-3xl) + var(--so-space-xl));
+			padding-block: calc(var(--cta-step) + var(--so-space-2xl)) var(--so-space-section);
 			gap: var(--so-space-xs) var(--so-space-3xl);
-			padding-inline: var(--so-space-3xl);
 		}
 		.cta__panel:where(:not(:has(.cta__eyebrow)), :not(:has(.cta__heading))) {
 			grid-template-rows: auto auto;

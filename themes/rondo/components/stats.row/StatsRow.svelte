@@ -168,7 +168,7 @@
 	.stats__grid {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.stats__figure {
 		display: grid;

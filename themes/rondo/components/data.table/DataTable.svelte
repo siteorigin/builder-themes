@@ -159,7 +159,7 @@
 	   and every figure on tabular numerals. These rules outweigh the runtime Table's own scoped ones. */
 	/* design-lint-allow selector-weight: the runtime Table styles itself with scoped classes; Rondo draws it over them */
 	.so-table__inner :global(.so-table__scroll) {
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		font-variant-numeric: tabular-nums;
 	}
 	/* design-lint-allow selector-weight: outweighs the runtime's cell */

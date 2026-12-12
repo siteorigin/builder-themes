@@ -179,10 +179,10 @@
 			},
 			"tone-brand": {
 				"background": {
-					"token": "color.brand"
+					"token": "color.field"
 				},
 				"color": {
-					"token": "color.on-brand"
+					"token": "color.on-field"
 				}
 			}
 		},

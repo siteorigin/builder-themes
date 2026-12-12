@@ -172,15 +172,15 @@
 <style>
 	/* Dark by default: what is drawn straight on it (focus rings, links) takes its light ink. */
 	.footer {
-		--so-surface-ink: var(--so-color-on-inverse);
-		--so-surface-ink-text: var(--so-color-inverse);
-		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink: var(--so-color-on-footer, var(--so-color-on-inverse));
+		--so-surface-ink-text: var(--so-color-footer, var(--so-color-inverse));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-footer, var(--so-color-on-inverse)) 88%, var(--so-color-footer, var(--so-color-inverse)));
 		--so-surface-ink-secondary: currentColor;
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
 		padding-block: var(--so-space-section) var(--so-space-xl);
 		padding-inline: var(--so-container-gutter);
-		background: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+		background: var(--so-color-footer, var(--so-color-inverse));
+		color: var(--so-color-on-footer, var(--so-color-on-inverse));
 	}
 	.footer:where(.footer--tone-light) {
 		--so-surface-ink: initial;
@@ -232,7 +232,7 @@
 		justify-content: space-between;
 		gap: var(--so-space-xl) var(--so-space-2xl);
 		padding-block-start: var(--so-space-md);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 
 	.footer__brand {
@@ -242,7 +242,7 @@
 		grid-column: 1 / -1;
 		min-width: 0;
 		padding-block-start: var(--so-space-md);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	:where(.footer--layout-minimal) .footer__brand {
 		max-width: 28em;
@@ -307,7 +307,7 @@
 		gap: var(--so-space-md);
 		min-width: 0;
 		padding-block-start: var(--so-space-md);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	:where(.footer--layout-minimal) .footer__group {
 		padding-block-start: 0;
@@ -389,7 +389,7 @@
 	 * The name across the foot, in display type fitted to the footer's width from the name's estimated width in ems
 	 * (--footer-name-em, worked out above). A short name is the poster sign-off: one line spanning the foot, never
 	 * smaller than a row title (so a name of fifteen or more characters still fits one line of a narrow phone) nor
-	 * more than twice the display size, so a four-letter name signs off strongly without taking half the screen. A long name is set at about the display size, small enough to take two balanced lines
+	 * more than about three and a half times the display size, so a six-letter name runs the whole foot and a shorter one stops short of it. A long name is set at about the display size, small enough to take two balanced lines
 	 * at most. Names break only between words: a single word wider than the footer is the one thing broken inside, as a
 	 * last resort. CJK names break by phrase (Japanese and Chinese) or keep their words whole (Korean).
 	 */
@@ -397,9 +397,11 @@
 		--footer-name-em: 4;
 		margin-block-start: var(--so-space-2xl);
 		font-family: var(--so-text-display-family);
-		font-size: clamp(var(--so-text-h3-size), calc(96cqi / var(--footer-name-em)), calc(var(--so-text-display-size) * 2));
-		line-height: 1;
-		padding-block-end: 0.08em;
+		font-size: clamp(var(--so-text-h3-size), calc(96cqi / var(--footer-name-em)), calc(var(--so-text-display-size) * 3.6));
+		line-height: 0.86;
+		padding-block-end: 0.06em;
+		/* The letters' side bearing, large at this size, is taken back so the name starts on the page's edge line. */
+		margin-inline-start: -0.05em;
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
 		text-transform: var(--so-text-display-transform, none);

@@ -1,8 +1,9 @@
 <script>
 	/**
-	 * Page introduction: the title of an inner page across eight of the site grid's twelve columns, its lead stepped in
-	 * to the far columns beneath, and a heavy rule closing the group, with mono breadcrumbs above that lead back up to
-	 * Home. Shorter than a hero.
+	 * Page introduction: the title of an inner page at the opening's size across nine of the site grid's twelve columns
+	 * and its lead stepped in to the far columns beneath, with mono breadcrumbs above that lead back up to Home. On a
+	 * ground of its own the band's foot drops a step under the lead, the home page's stair again; on the page's ground a
+	 * heavy rule closes the group instead. Shorter than a hero.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -73,21 +74,44 @@
 		background: var(--so-color-background);
 		color: var(--so-color-text);
 	}
+	/* A band with a ground of its own ends in a step: its far half, under the lead, runs lower than the near one. The cut
+	   corner shows the page. */
+	.intro:where(:not(.intro--tone-default)) {
+		--intro-drop: var(--so-space-xl);
+		padding-block-end: calc(var(--so-space-2xl) + var(--intro-drop));
+		clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 50% calc(100% - var(--intro-drop)), 0 calc(100% - var(--intro-drop)));
+	}
+	.intro:where(:dir(rtl)):where(:not(.intro--tone-default)) {
+		clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--intro-drop)), 50% calc(100% - var(--intro-drop)), 50% 100%, 0 100%);
+	}
 	.intro:where(.intro--tone-muted) {
 		background: var(--so-color-surface-alt);
+	}
+	/* The solid field, as the home page's opening. */
+	.intro:where(.intro--tone-brand) {
+		--so-surface-ink: var(--so-color-on-field, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-field, var(--so-color-brand));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-field, var(--so-color-on-brand)) 88%, var(--so-color-field, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		background: var(--so-color-field, var(--so-color-brand));
+		color: var(--so-color-on-field, var(--so-color-on-brand));
 	}
 	.intro:where(.intro--tone-inverse) {
 		background: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
 
-	/* The Container part: the introduction's group, closed by a heavy rule that runs the container's width. */
+	/* The Container part: the introduction's group, closed on the page's own ground by a heavy rule as wide as it. */
 	.intro__inner {
+		position: relative;
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+	}
+	.intro__inner:where(.intro--tone-default *) {
 		padding-block-end: var(--so-space-xl);
-		border-block-end: 2px solid currentColor;
+		border-block-end: var(--so-space-rule, 2px) solid currentColor;
 	}
 
 	.intro__content {
@@ -136,6 +160,10 @@
 	:where(.intro--tone-inverse) .intro__crumb-sep {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
 	}
+	:where(.intro--tone-brand) .intro__crumb-link,
+	:where(.intro--tone-brand) .intro__crumb-sep {
+		color: inherit;
+	}
 	@media (hover: hover) {
 		.intro__crumb-link:where(:hover) {
 			color: inherit;
@@ -168,6 +196,10 @@
 		background: var(--so-color-accent);
 	}
 
+	:where(.intro--tone-brand) .intro__eyebrow::before {
+		background: var(--so-color-field-accent, var(--so-color-accent));
+	}
+
 	.intro__heading {
 		max-width: 100%;
 		font-family: var(--so-text-h1-family);
@@ -191,6 +223,9 @@
 		text-transform: var(--so-text-lead-transform, none);
 		color: var(--so-color-muted);
 	}
+	:where(.intro--tone-brand) .intro__lead {
+		color: inherit;
+	}
 	:where(.intro--tone-inverse) .intro__lead {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 78%, transparent);
 	}
@@ -209,6 +244,9 @@
 	   tablet), the lead stepped in under it from the line every Rondo opening shares (column 5 on a tablet, 7 from a
 	   desktop). */
 	@media (min-width: 768px) {
+		.intro:where(:not(.intro--tone-default)) {
+			--intro-drop: var(--so-space-3xl);
+		}
 		.intro__content {
 			--intro-tracks: max(2, var(--so-grid-columns));
 			--intro-step: calc(round(down, var(--intro-tracks) / 3, 1) + 1);

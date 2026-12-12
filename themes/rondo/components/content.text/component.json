@@ -182,7 +182,7 @@
 					"label": "Heading width",
 					"description": "How many of twelve columns the heading takes beside the text, from desktop up; the text takes the rest.",
 					"min": 3,
-					"max": 6,
+					"max": 8,
 					"step": 1,
 					"default": 6,
 					"presets": [

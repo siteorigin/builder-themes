@@ -175,7 +175,7 @@
 		gap: var(--so-space-sm);
 		min-width: 0;
 		padding-block-start: var(--so-space-sm);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.steps__track {
 		display: flex;
@@ -312,7 +312,7 @@
 	   stage is its count in the marker face beside its title, the description under the title. */
 	:where(.steps--layout-split) .steps__list {
 		gap: 0;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	:where(.steps--layout-split) .steps__step {
 		display: grid;

@@ -355,7 +355,7 @@
 									"token": "color.field"
 								},
 								"color": {
-									"token": "color.on-brand"
+									"token": "color.on-field"
 								}
 							},
 							"tone-muted": {

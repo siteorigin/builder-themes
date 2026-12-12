@@ -275,7 +275,7 @@
 	}
 	:where(.posts:not(.posts--layout-text, .posts--layout-featured)) .posts__list {
 		padding-block-start: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	:where(.posts--layout-standard) .posts__list {
 		max-width: var(--so-container-reading);
@@ -520,7 +520,7 @@
 	 */
 	:where(.posts--layout-text) .posts__list {
 		gap: 0;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	:where(.posts--layout-text) .posts__card {
 		display: grid;
@@ -743,7 +743,7 @@
 		grid-column: 1 / -1;
 		margin-block-end: var(--so-space-2xl);
 		padding-block-start: var(--so-space-lg);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.posts__card--lead {
 		gap: var(--so-space-lg);
@@ -797,6 +797,47 @@
 		:where(.posts--layout-image-right .posts__card--side:dir(ltr)) .posts__body,
 		:where(.posts--layout-image-left .posts__card--side:dir(rtl)) .posts__body {
 			grid-area: 1 / 1;
+		}
+		/* Alternating is the theme's wide project spreads: the picture two thirds of the page and the words on the third
+		   beside it, a step lower each time the side changes, with a short bar of the field's colour stepping off the
+		   picture's foot toward the next one. No rule between them; the space and the change of side part them. */
+		.posts__list:where(.posts--layout-alternating *) {
+			gap: var(--so-space-section);
+		}
+		.posts__item:where(.posts--layout-alternating *):where(:not(:first-child)) {
+			padding-block-start: 0;
+			border-block-start: 0;
+		}
+		.posts__card--side:where(.posts--layout-alternating *) {
+			grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+			column-gap: var(--so-space-2xl);
+		}
+		.posts__card--flip:where(.posts--layout-alternating *) {
+			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+		}
+		.posts__body:where(.posts--layout-alternating .posts__card--side *) {
+			align-self: end;
+		}
+		.posts__body:where(.posts--layout-alternating .posts__card--flip *) {
+			align-self: start;
+			padding-block-start: var(--so-space-3xl);
+		}
+		.posts__media:where(.posts--layout-alternating *) {
+			position: relative;
+		}
+		.posts__media:where(.posts--layout-alternating *)::after {
+			content: '';
+			position: absolute;
+			inset-block-start: 100%;
+			inset-inline: 50% 0;
+			block-size: var(--so-space-xl);
+			background: var(--so-color-field, var(--so-color-brand));
+		}
+		.posts__media:where(.posts--layout-alternating .posts__card--flip *)::after {
+			inset-inline: 0 50%;
+		}
+		:where(.posts--layout-alternating .posts__card) :global(.posts__title) {
+			font-size: var(--so-text-h2-size);
 		}
 		/* Featured first: the picture takes seven columns of twelve and the words start level with its top, one step in. */
 		.posts__card--split {

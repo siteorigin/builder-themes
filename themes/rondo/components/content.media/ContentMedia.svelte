@@ -181,7 +181,7 @@
 		flex-direction: column;
 		width: 100%;
 		max-width: 34em;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		counter-reset: media-point;
 	}
 	.media__point {
@@ -250,8 +250,8 @@
 		text-align: start;
 	}
 
-	/* The picture on a solid field it steps off, like a print laid on a board: the theme's field colour on paper (else the
-	   brand's), violet on a dark ground. */
+	/* The picture stands on a low step of the theme's field colour, which shows past its outer edge and under half its
+	   foot: the opening's stair, small. */
 	.media__frame {
 		position: relative;
 		min-width: 0;
@@ -260,14 +260,10 @@
 	.media__frame::before {
 		content: '';
 		position: absolute;
-		inset-block: var(--so-space-md) calc(var(--so-space-md) * -1);
-		inset-inline: calc(var(--so-space-md) * -1) var(--so-space-md);
+		inset-block: 50% calc(var(--so-space-xl) * -1);
+		inset-inline: calc(var(--so-space-md) * -1) 50%;
 		z-index: -1;
-		/* Ink, not the field colour: the page's one solid field is its hero or its call to action. */
-		background: var(--so-color-text);
-	}
-	:where(.media--tone-inverse) .media__frame::before {
-		background: var(--so-color-brand);
+		background: var(--so-color-field, var(--so-color-brand));
 	}
 	/* A picture that is still its placeholder keeps its own tint: the field behind would only repeat it. */
 	.media__frame:where(:has(.so-img--placeholder))::before {

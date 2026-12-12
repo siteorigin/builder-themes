@@ -1,12 +1,13 @@
 <script>
 	/**
-	 * Split hero, Rondo's graphic statement: the heading runs across the page, then the picture (on a solid field it
-	 * steps off) and the copy sit side by side beneath it, across whole columns of the site's grid (the copy five of
-	 * twelve by default, or the split the owner drags), with the copy one step lower than the picture's top edge.
-	 * Stacked on smaller screens with the picture last. The media-start layout puts the picture at the start.
-	 * With no picture the published hero keeps the board the picture would have stepped off, bare: the copy rises to
-	 * a step under the statement, stepped in, and a solid bar follows on the next step on the copy's own columns, with
-	 * one small mark stepped off its start (the sequence the work-first hero keeps with no picture). The editor still shows the empty picture slot in Edit so it can be chosen.
+	 * Split hero, Rondo's signature: a statement set at poster scale, then a solid colour field that runs off the page
+	 * and steps down behind the picture. The copy stands on the high step, the picture on the low one.
+	 * The default layout puts the picture at the end and media-start at the start. Cover turns the poster over: the
+	 * copy's field and the picture fill the top and the statement runs beneath them. Column stands the picture the
+	 * hero's whole height at the page's end edge, the statement and the copy's field beside it.
+	 * The brand tone floods the hero with the field's colour, and the step behind the picture becomes the page's ground.
+	 * With no picture the copy's field steps in from the half-way column and runs off the page. The editor still shows
+	 * the empty picture slot in Edit so it can be chosen.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -102,47 +103,68 @@
 			     another split and a picture with no copy beside it show within a column or two of it. -->
 			<SoImage {image} eager={so_eager} sizes="(min-width: 1280px) 690px, (min-width: 1024px) 58vw, 100vw" frame={so_px?.media} class={['hero__media', so_o?.media]} />
 		</figure>
-		{:else if hasContent}
-			<!-- The bare board: decoration only, after the words in reading order. -->
-			<div class="hero__board" aria-hidden="true"></div>
 		{/if}
 	</div>
 </section>
 
 <style>
+	/* The hero's four colours, chosen by its tone: its ground and ink, and the stepped field and the ink on it. A theme
+	   may give its openings colours of their own (color.opening and the rest); without them they are the page's. */
 	.hero {
-		padding-block: var(--so-space-section);
+		--hero-ground: var(--so-color-opening, var(--so-color-background));
+		--hero-ink: var(--so-color-on-opening, var(--so-color-text));
+		--hero-field: var(--so-color-opening-field, var(--so-color-field, var(--so-color-brand)));
+		--hero-field-ink: var(--so-color-on-opening-field, var(--so-color-on-field, var(--so-color-on-brand)));
+		/* One step of the field, and the edge it bleeds over: everything else in the section keeps to the page's grid. */
+		--hero-step: var(--so-space-xl);
+		--hero-bleed-start: 0 0 0 100vmax;
+		--hero-bleed-end: 0 100vmax 0 0;
+		padding-block: var(--so-space-2xl) var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
-		background: var(--so-color-background);
-		color: var(--so-color-text);
+		background: var(--hero-ground);
+		color: var(--hero-ink);
+	}
+	/* An opening ground of its own stops behind the picture's foot, so the picture hangs out of it onto the page. */
+	.hero:where(.hero--tone-default:not(.hero--bare, .hero--layout-cover, .hero--layout-column)) {
+		background: linear-gradient(var(--hero-ground) 0 0) 0 0 / 100% calc(100% - var(--so-space-section) - 2 * var(--so-space-step, var(--so-space-2xl))) no-repeat var(--so-color-background);
+	}
+	.hero:where(:dir(rtl)) {
+		--hero-bleed-start: 0 100vmax 0 0;
+		--hero-bleed-end: 0 0 0 100vmax;
 	}
 	.hero:where(.hero--tone-muted) {
-		background: var(--so-color-surface-alt);
+		--hero-ground: var(--so-color-surface-alt);
+		--hero-ink: var(--so-color-text);
 	}
 	.hero:where(.hero--tone-inverse) {
-		background: var(--so-color-inverse);
-		color: var(--so-color-on-inverse);
+		--hero-ground: var(--so-color-inverse);
+		--hero-ink: var(--so-color-on-inverse);
+	}
+	/* Flooded: the field is the ground, and the step behind the picture is cut out of it in the page's own colour. */
+	.hero:where(.hero--tone-brand) {
+		--hero-ground: var(--so-color-field, var(--so-color-brand));
+		--hero-ink: var(--so-color-on-field, var(--so-color-on-brand));
+		--hero-field: var(--so-color-background);
 	}
 
-	/* The Container part: a statement, then a picture stepped to one side. Its row gap spaces them stacked at every
-	   size. Its split is how many of twelve columns the standfirst and buttons take, from desktop up. */
+	/* The Container part: the statement over the copy and the picture. Its split is how many of twelve columns the copy
+	   takes, from desktop up. */
 	.hero__inner {
 		--hero-split: 5;
 		display: flex;
 		flex-direction: column;
-		gap: var(--so-space-2xl);
 		width: 100%;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+		isolation: isolate;
 	}
 
 	.hero__content {
 		display: flex;
 		flex-direction: column;
 		align-items: start;
-		gap: var(--so-space-sm);
 		width: 100%;
 	}
 
@@ -165,45 +187,73 @@
 		width: 0.85em;
 		height: 0.85em;
 		margin-block-start: calc((var(--so-text-eyebrow-line-height) * 1em - 0.85em) / 2);
+		background: var(--so-color-opening-accent, var(--so-color-brand));
+	}
+	:where(.hero--tone-muted) .hero__eyebrow::before {
 		background: var(--so-color-brand);
 	}
-	:where(.hero--tone-inverse) .hero__eyebrow::before {
-		background: var(--so-color-accent);
+	:where(.hero--tone-inverse, .hero--tone-brand) .hero__eyebrow::before {
+		background: var(--so-color-field-accent, var(--so-color-accent));
 	}
 
 	.hero__heading {
+		margin-block-start: var(--so-space-sm);
 		font-family: var(--so-text-display-family);
 		font-size: var(--so-text-display-size);
 		line-height: var(--so-text-display-line-height);
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
 		text-transform: var(--so-text-display-transform, none);
-		/* Pretty, not balanced: the lines run long across the span, as the signature line should. */
-		text-wrap: pretty;
+		/* Balanced, so a short statement never ends on a word by itself. */
+		text-wrap: balance;
 		overflow-wrap: break-word;
 	}
-	.hero__heading:where(.hero__heading--long) {
+	/* A long statement, and one sharing its row with a standing picture, steps down to the first heading's size. */
+	.hero__heading:where(.hero__heading--long, .hero--layout-column *) {
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
 		line-height: var(--so-text-h1-line-height);
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
 	}
-	/* On a phone the display line runs three to five short lines, where pretty still leaves one word alone on the
-	   last; balanced, every line carries its share. */
-	@media (max-width: 767.98px) {
-		.hero__heading {
-			text-wrap: balance;
-		}
-	}
 
+	/* The copy stands on the field, which runs off both edges of a phone or a tablet and down behind the picture. What is
+	   drawn on it (the buttons, links and focus rings) takes the field's ink. */
 	.hero__copy {
+		--so-surface-ink: var(--so-color-on-field, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-field, var(--so-color-brand));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-field, var(--so-color-on-brand)) 88%, var(--so-color-field, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
+		--so-surface-action: var(--so-color-field-action, var(--so-color-on-brand));
+		--so-surface-action-text: var(--so-color-on-field-action, var(--so-color-brand-strong));
+		--so-surface-action-hover: color-mix(in srgb, var(--so-color-field-action, var(--so-color-on-brand)) 88%, var(--so-color-field, var(--so-color-brand)));
+		position: relative;
+		z-index: 0;
 		display: flex;
 		flex-direction: column;
 		align-items: start;
-		gap: var(--so-space-md);
+		gap: var(--so-space-lg);
 		width: 100%;
-		margin-block-start: var(--so-space-md);
+		margin-block-start: var(--so-space-xl);
+		padding-block: var(--so-space-xl) var(--so-space-2xl);
+		color: var(--hero-field-ink);
+	}
+	.hero__copy::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--hero-field);
+		border-image: linear-gradient(var(--hero-field) 0 0) fill 0 / 0 / var(--hero-bleed, 0 100vmax);
+			}
+	/* Flooded, the copy is already on the colour. */
+	.hero__copy:where(.hero--tone-brand *) {
+		padding-block-start: 0;
+		margin-block-start: var(--so-space-lg);
+	}
+	.hero__copy:where(.hero--tone-brand *)::before {
+		display: none;
 	}
 
 	.hero__lead {
@@ -214,11 +264,6 @@
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
-		color: var(--so-color-muted);
-	}
-	:where(.hero--tone-inverse) .hero__lead {
-		color: var(--so-color-on-inverse);
-		opacity: 0.8;
 	}
 
 	.hero__actions {
@@ -227,37 +272,20 @@
 		align-items: stretch;
 		gap: var(--so-space-sm);
 		width: 100%;
-		margin-block-start: var(--so-space-xs);
 	}
 	:where(.hero__actions) :global(.hero__primary),
 	:where(.hero__actions) :global(.hero__secondary) {
 		width: 100%;
 	}
 
-	/* The Image container part: the picture on a solid field it steps off, like a print laid on a coloured board. */
+	/* The Image container part: the picture, standing on the field's low step. */
 	.hero__figure {
-		/* How far the solid field steps off the picture: a little on a phone, where the page's gutter is narrow. */
-		--hero-offset: var(--so-space-xs);
 		position: relative;
+		z-index: 1;
 		width: 100%;
 		max-width: 100%;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
-		isolation: isolate;
-	}
-	.hero__figure::before {
-		content: '';
-		position: absolute;
-		inset-block: var(--hero-offset) calc(var(--hero-offset) * -1);
-		inset-inline: calc(var(--hero-offset) * -1) var(--hero-offset);
-		z-index: -1;
-		background: var(--so-color-field, var(--so-color-brand));
-	}
-	:where(.hero--tone-inverse) .hero__figure::before {
-		background: var(--so-color-accent);
-	}
-	:where(.hero--layout-media-start) .hero__figure::before {
-		inset-inline: var(--hero-offset) calc(var(--hero-offset) * -1);
 	}
 	:where(.hero__figure) :global(.hero__media) {
 		width: 100%;
@@ -266,117 +294,73 @@
 		aspect-ratio: inherit;
 		object-fit: inherit;
 		object-position: inherit;
-		border-radius: 0;
+		border-radius: var(--so-radius-media, 0);
 	}
 	:where(.hero__figure) :global(.hero__media:where(:not(.so-img--placeholder))) {
 		background: var(--so-color-surface-alt);
 	}
-	/* Below desktop the field steps off inside the column, so the page's edge stays a straight line: the picture gives
-	   up the offset at its end and foot, and the field fills from the offset to the corner. */
-	@media (max-width: 1023.98px) {
-		.hero__figure {
-			padding-block-end: var(--hero-offset);
-			padding-inline-end: var(--hero-offset);
-		}
-		.hero__figure::before,
-		:where(.hero--layout-media-start) .hero__figure::before {
-			inset-block: var(--hero-offset) 0;
-			inset-inline: var(--hero-offset) 0;
-		}
-	}
-	/* A picture that is still its placeholder keeps its own tint: the field behind would only repeat it. */
-	.hero__figure:where(:has(.so-img--placeholder))::before {
-		display: none;
-	}
 
-	/* The bare board, with no picture published: the solid field the picture would have stepped off, as a bar on the
-	   copy's own columns, ending where the content does (never running off the page, so it leads the eye back to the
-	   words, not away from them), with one small square in the accent stepped down off its start. On a phone it is a
-	   thin rule under the buttons rather than a block that could pass for a third one. Decoration only. */
-	.hero__board {
-		--hero-field: var(--so-color-field, var(--so-color-brand));
-		position: relative;
-		block-size: var(--so-space-xs);
-		/* A step under the actions rather than the picture's whole gap, so it reads as the foot of the copy. */
-		margin-block-start: calc(var(--so-space-lg) - var(--so-space-2xl));
-		/* The square hangs below the bar; this keeps it inside the section rather than in the gap after it. */
-		margin-block-end: var(--so-space-sm);
-		background: var(--hero-field);
-	}
-	.hero__board::after {
-		content: '';
-		position: absolute;
-		inset-block-start: 100%;
-		inset-inline-start: 0;
-		inline-size: var(--so-space-sm);
-		block-size: var(--so-space-sm);
-		background: var(--so-color-accent);
-	}
-	:where(.hero--tone-inverse) .hero__board {
-		--hero-field: var(--so-color-accent);
-	}
-	:where(.hero--tone-inverse) .hero__board::after {
-		background: var(--so-color-on-inverse);
+	/* Below desktop the field carries on behind the picture's upper part, which steps in from the start edge and out of
+	   the field's foot. */
+	@media (max-width: 1023.98px) {
+		.hero__copy:where(:not(.hero--bare *, .hero--layout-cover *)) {
+			padding-block-end: calc(var(--so-space-xl) + 6rem);
+		}
+		.hero__figure:where(:not(.hero--layout-cover *)) {
+			margin-block-start: -6rem;
+			padding-inline-start: var(--hero-step);
+		}
+		.hero__figure:where(:only-child) {
+			margin-block-start: 0;
+		}
+		.hero__figure:where(.hero--tone-brand *)::before {
+			content: '';
+			position: absolute;
+			inset-block: 50% calc(var(--so-space-section) * -1);
+			inset-inline: 0;
+			z-index: -1;
+			background: var(--hero-field);
+			border-image: linear-gradient(var(--hero-field) 0 0) fill 0 / 0 / var(--hero-bleed, 0 100vmax);
+					}
+		.hero__copy:where(.hero--tone-brand:not(.hero--bare) *) {
+			padding-block-end: calc(var(--so-space-xl) + 6rem);
+		}
+		/* Cover leads with its picture, then the statement, then the field. */
+		.hero__figure:where(.hero--layout-cover *) {
+			order: -1;
+			width: calc(100% + 2 * var(--so-container-gutter));
+			max-width: none;
+			margin-block-end: var(--so-space-xl);
+			margin-inline: calc(-1 * var(--so-container-gutter));
+		}
+		.hero:where(.hero--layout-cover:not(.hero--bare)) {
+			padding-block-start: 0;
+		}
+		/* Column: the picture runs edge to edge between the statement and the copy, whose field rises into its foot. */
+		.hero__content:where(.hero--layout-column:not(.hero--bare) *) {
+			display: contents;
+		}
+		.hero__figure:where(.hero--layout-column *) {
+			order: 1;
+			width: calc(100% + 2 * var(--so-container-gutter));
+			max-width: none;
+			aspect-ratio: 3 / 2;
+			margin-block-start: var(--so-space-xl);
+			margin-inline: calc(-1 * var(--so-container-gutter));
+			padding: 0;
+		}
+		.hero__copy:where(.hero--layout-column:not(.hero--bare) *) {
+			order: 2;
+			z-index: 2;
+			width: calc(100% - var(--so-space-xl));
+			margin-block-start: calc(-1 * var(--so-space-2xl));
+			padding-block-end: var(--so-space-xl);
+			padding-inline-end: var(--so-space-lg);
+			--hero-bleed: var(--hero-bleed-start);
+		}
 	}
 
 	@media (min-width: 768px) {
-		.hero__inner {
-			/* The copy's line on a tablet: the half-way column, worked out from the site's own grid (the sixth of twelve). */
-			--hero-tablet-step: round(down, max(2, var(--so-grid-columns)) / 2, 1);
-			display: grid;
-			grid-template-columns: repeat(max(2, var(--so-grid-columns)), minmax(0, 1fr));
-			align-items: start;
-			column-gap: var(--so-grid-gutter);
-			row-gap: var(--so-space-2xl);
-		}
-		.hero__content {
-			grid-row: 1;
-			grid-column: 1 / -1;
-			display: grid;
-			grid-template-columns: subgrid;
-			align-items: start;
-			row-gap: var(--so-space-sm);
-		}
-		/* With no picture on a tablet, the content takes the container's own gutter, so the copy starts on exactly the
-		   line the bare board does. */
-		.hero__content:where(.hero--bare *) {
-			column-gap: normal;
-		}
-		.hero__eyebrow,
-		.hero__heading {
-			grid-column: 1 / -1;
-		}
-		/* The standfirst and buttons step in from the edge. */
-		.hero__copy {
-			grid-column: var(--hero-tablet-step) / -1;
-		}
-		.hero__figure {
-			grid-row: 2;
-			grid-column: 2 / -1;
-		}
-		.hero__figure:where(:only-child) {
-			grid-row: 1;
-		}
-		/* The default layout keeps the desktop's sides on a tablet too: the copy hangs from the start edge, seven columns
-		   wide, and the picture below it steps in from the end, so the two layouts no longer open the same way. */
-		.hero__copy:where(.hero--layout-default:not(.hero--bare) *) {
-			grid-column: 1 / calc(var(--hero-tablet-step) + 2);
-		}
-		.hero__figure:where(.hero--layout-default *) {
-			grid-column: 1 / -2;
-		}
-		/* Under the copy, from its line. */
-		.hero__board {
-			grid-row: 2;
-			grid-column: var(--hero-tablet-step) / -1;
-			align-self: start;
-			block-size: var(--so-space-xl);
-			margin-block-end: var(--so-space-lg);
-		}
-		.hero__board::after {
-			inline-size: var(--so-space-lg);
-			block-size: var(--so-space-lg);
-		}
 		.hero__actions {
 			flex-direction: row;
 			flex-wrap: wrap;
@@ -387,88 +371,197 @@
 			width: fit-content;
 		}
 	}
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.hero {
+			--hero-step: 16.667%;
+		}
+	}
 
-	/* From desktop the statement runs across the page, then the picture and the copy share the row beneath it: the
-	   copy takes its share of the twelve columns (five by default) and starts one step below the picture's top edge,
-	   so the page descends heading, picture, copy. The default layout puts the picture at the end, media-start at the
-	   start; either way its solid field steps toward the copy, inside the page's edges. The content subgrids the
-	   rows too, so the copy can sit in the picture's row. */
+	/* From desktop the statement runs across the page and the field steps down under it: high behind the copy, running off
+	   the page on the copy's side, then two steps lower behind the picture, running off the other, and one step further
+	   down at the foot. */
 	@media (min-width: 1024px) {
+		.hero {
+			--hero-step: var(--so-space-step, var(--so-space-2xl));
+			padding-block-start: var(--so-space-2xl);
+		}
+		.hero:where(:has(.hero__figure)) {
+			padding-block-end: calc(var(--so-space-section) + var(--hero-step));
+		}
 		.hero__inner {
 			--hero-columns: max(2, var(--so-grid-columns));
 			--hero-span: round(max(1, min(var(--hero-columns) - 1, var(--hero-columns) * var(--hero-split) / 12)), 1);
-			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
+			--hero-line: calc(var(--hero-span) + 1);
+			display: grid;
 			grid-template-columns: repeat(var(--hero-columns), minmax(0, 1fr));
 			grid-template-rows: auto auto auto;
-			row-gap: 0;
+			column-gap: var(--so-grid-gutter);
 		}
-		/* The header sits right above: a shorter lead-in, so the picture and the actions reach the first screen. */
-		.hero {
-			padding-block-start: var(--so-space-3xl);
+		.hero__inner:where(.hero--layout-media-start *) {
+			--hero-line: calc(var(--hero-columns) - var(--hero-span) + 1);
 		}
-		/* The copy and the picture share the same gutter, so their edges meet the split on the site grid. */
 		.hero__content {
 			grid-row: 1 / -1;
+			grid-column: 1 / -1;
+			display: grid;
+			grid-template-columns: subgrid;
 			grid-template-rows: subgrid;
 			column-gap: normal;
-			row-gap: 0;
 		}
 		.hero__eyebrow {
 			grid-row: 1;
+			grid-column: 1 / -1;
+			justify-self: start;
 		}
 		.hero__heading {
 			grid-row: 2;
 			grid-column: 1 / -2;
-			margin-block-start: var(--so-space-sm);
 		}
+		.hero__heading:where(.hero__heading--long) {
+			grid-column: 1 / -1;
+		}
+
+		/* The high step. */
 		.hero__copy {
 			grid-row: 3;
-			grid-column: 1 / calc(var(--hero-span) + 1);
-			margin-block-start: calc(var(--so-space-xl) + var(--so-space-2xl));
-		}
-		.hero__figure {
-			--hero-offset: var(--so-space-md);
-			grid-row: 3;
-			grid-column: calc(var(--hero-span) + 1) / -1;
+			grid-column: 1 / var(--hero-line);
+			justify-content: center;
 			margin-block-start: var(--so-space-xl);
-			/* The field behind steps toward the copy: out past the start edge, short of the end. */
+			padding-block: var(--so-space-2xl);
+			padding-inline-end: var(--so-space-xl);
 		}
-		/* Clear of the field that steps off the picture toward the copy. */
-		.hero__copy {
-			padding-inline-end: var(--so-space-md);
+		.hero__copy::before {
+			/* Over the gutter to the picture, so the two steps are one field. */
+			inset-inline-end: calc(var(--so-grid-gutter) * -1);
+			--hero-bleed: var(--hero-bleed-start);
 		}
-		:where(.hero--layout-media-start) .hero__copy {
+		.hero__copy:where(.hero--layout-media-start *) {
 			grid-column: var(--hero-line) / -1;
-			padding-inline: var(--so-space-md) 0;
+			padding-inline: var(--so-space-xl) 0;
 		}
-		:where(.hero--layout-media-start) .hero__figure {
+		.hero__copy:where(.hero--layout-media-start *)::before {
+			inset-inline: calc(var(--so-grid-gutter) * -1) 0;
+			--hero-bleed: var(--hero-bleed-end);
+		}
+		.hero__copy:where(.hero--tone-brand *) {
+			margin-block-start: var(--so-space-xl);
+			padding-block: var(--so-space-sm) var(--so-space-2xl);
+			justify-content: start;
+		}
+
+		/* The low step, and the picture on it. */
+		.hero__figure {
+			grid-row: 3;
+			grid-column: var(--hero-line) / -1;
+			align-self: start;
+			/* One step below the copy's field. */
+			margin-block-start: calc(var(--so-space-xl) + var(--hero-step));
+			aspect-ratio: 3 / 2;
+		}
+		.hero__figure::before {
+			content: '';
+			position: absolute;
+			inset-block: var(--hero-step) calc(var(--hero-step) * -1);
+			inset-inline: 0;
+			z-index: -1;
+			background: var(--hero-field);
+			border-image: linear-gradient(var(--hero-field) 0 0) fill 0 / 0 / var(--hero-bleed, 0 100vmax);
+			--hero-bleed: var(--hero-bleed-end);
+		}
+		.hero__figure:where(.hero--layout-media-start *) {
 			grid-column: 1 / var(--hero-line);
 		}
-		/* With no picture there is no picture's side to hold: the copy rises to a step under the statement, stepped in
-		   to the columns a five-column standfirst leaves, and the bar takes the next step on the copy's own columns,
-		   whichever layout, so the page still descends heading, copy, field with nothing waiting beside it. */
+		.hero__figure:where(.hero--layout-media-start *)::before {
+			--hero-bleed: var(--hero-bleed-start);
+		}
+
+		/* Cover: the field and the picture hang from the header, the picture one step longer, and the statement runs
+		   beneath. */
+		.hero:where(.hero--layout-cover:not(.hero--bare)) {
+			padding-block: 0 var(--so-space-section);
+		}
+		.hero__copy:where(.hero--layout-cover:not(.hero--bare) *) {
+			grid-row: 1;
+			margin-block: 0 var(--hero-step);
+			padding-block: var(--so-space-2xl);
+		}
+		.hero__figure:where(.hero--layout-cover *) {
+			grid-row: 1;
+			align-self: stretch;
+			margin-block-start: 0;
+			aspect-ratio: auto;
+			min-height: 26rem;
+		}
+		:where(.hero--layout-cover .hero__figure) :global(.hero__media) {
+			position: absolute;
+			inset: 0;
+			/* Off the page's end edge, as a poster is trimmed. */
+			width: calc(100% + max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2));
+			max-width: none;
+		}
+		.hero__figure:where(.hero--layout-cover *)::before {
+			display: none;
+		}
+		.hero__eyebrow:where(.hero--layout-cover:not(.hero--bare) *) {
+			grid-row: 2;
+			margin-block-start: var(--so-space-xl);
+		}
+		.hero__heading:where(.hero--layout-cover:not(.hero--bare) *) {
+			grid-row: 3;
+			grid-column: 1 / -1;
+		}
+
+		/* Column: the picture stands at the page's end edge for the hero's whole height and a step beyond it; the statement
+		   and then the copy on its field fill the rest. */
+		.hero:where(.hero--layout-column:not(.hero--bare)) {
+			padding-block-start: 0;
+		}
+		.hero__content:where(.hero--layout-column:not(.hero--bare) *) {
+			grid-column: 1 / var(--hero-line);
+		}
+		.hero__eyebrow:where(.hero--layout-column:not(.hero--bare) *) {
+			margin-block-start: var(--so-space-2xl);
+		}
+		.hero__heading:where(.hero--layout-column:not(.hero--bare) *) {
+			grid-column: 1 / -1;
+			padding-inline-end: var(--so-space-lg);
+		}
+		.hero__copy:where(.hero--layout-column:not(.hero--bare) *) {
+			grid-column: 1 / -1;
+			margin-block-start: var(--so-space-2xl);
+		}
+		.hero__figure:where(.hero--layout-column *) {
+			grid-row: 1 / -1;
+			align-self: stretch;
+			margin-block: 0 calc(var(--hero-step) * -1);
+			aspect-ratio: auto;
+			min-height: 45.5rem;
+		}
+		:where(.hero--layout-column .hero__figure) :global(.hero__media) {
+			position: absolute;
+			inset: 0;
+			width: calc(100% + max(var(--so-container-gutter), (100vw - var(--so-container-content)) / 2));
+			max-width: none;
+		}
+		.hero__figure:where(.hero--layout-column *)::before {
+			display: none;
+		}
+
+		/* No picture: the field steps in from the half-way column and runs off the page. */
 		.hero__copy:where(.hero--bare *) {
 			grid-column: calc(round(var(--hero-columns) * 5 / 12, 1) + 1) / -1;
-			margin-block-start: var(--so-space-xl);
-			padding-inline: 0;
+			padding-block: var(--so-space-2xl);
+			padding-inline: var(--so-space-2xl) 0;
 		}
-		.hero__board {
-			grid-row: 4;
-			grid-column: calc(round(var(--hero-columns) * 5 / 12, 1) + 1) / -1;
-			align-self: start;
-			block-size: var(--so-space-2xl);
-			/* A step under the actions, close enough to read as the foot of the copy, not a frame left waiting. */
-			margin-block-start: var(--so-space-lg);
+		.hero__copy:where(.hero--bare *)::before {
+			inset-inline: 0;
+			--hero-bleed: var(--hero-bleed-end);
 		}
-		.hero__board::after {
-			inset-inline: 0 auto;
-		}
+
 		.hero__figure:where(:only-child) {
 			grid-row: 1 / -1;
 			grid-column: 1 / -1;
 			margin-block-start: 0;
-			justify-self: center;
-			width: min(100%, var(--so-container-reading));
 		}
 	}
 

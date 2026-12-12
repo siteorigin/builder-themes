@@ -105,7 +105,7 @@ export const VIDEO_PRODUCTION_PROJECT_LAYOUT: CollectionLayout = collectionLayou
             when: present('field.synopsis'),
             // The page's one solid field, oversize type on it, as tall as its own words: the label close over the synopsis,
             // so a long list of facts beside it never pulls the two apart.
-            styles: step(6, 7, { layout: 'stack', gap: tok('space.md'), paddingBlock: tok('space.xl'), paddingInline: tok('space.xl'), background: tok('color.field'), color: tok('color.on-brand'), alignSelf: 'start' })
+            styles: step(6, 7, { layout: 'stack', gap: tok('space.md'), paddingBlock: tok('space.xl'), paddingInline: tok('space.xl'), background: tok('color.field'), color: tok('color.on-field'), alignSelf: 'start' })
           },
           [
             b.text('logline-label', 'p', 'Synopsis', { styles: { textStyle: tok('text.eyebrow') } }),

@@ -195,6 +195,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Brand color"
 				}
 			}
 		}

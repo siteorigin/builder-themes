@@ -21,7 +21,7 @@ import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } fr
 import { tok } from '@catalogue/dsl';
 
 /** A secondary section (process, team, what you receive): its head a step down, so the work stays the page's lead. */
-const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.h3') } } };
+const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.subhead') } } };
 /** The same for a section with a lead: the lead drops to body size, so the head still leads it. */
 const SECONDARY_SECTION = { ...SECONDARY_HEAD, lead: { base: { textStyle: tok('text.body') } } };
 
@@ -38,20 +38,20 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
     name: 'Good Measure',
     description:
       'For a digital marketing agency (SEO, paid ads, email and analytics): it leads with the services and the process, with case studies that describe the work before any figures, an industries index, an about page and a discovery-call form.',
+    variation: 'volt',
     siteTypes: ['business'],
     tags: ['digital marketing', 'marketing agency', 'seo', 'ppc', 'paid ads', 'email marketing', 'analytics', 'case studies'],
     siteDescription: '{siteName} is a small digital marketing agency: search and content, paid media, email and lifecycle, and the reporting that ties them together.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: search, paid media, email and measurement, planned together and reported plainly.' }, (b) => [
-        // 1. The outcome proposition: the graphic statement, in type alone on the page's one solid field (the other kits
-        // open on a picture; this one's first picture is the workshop, two sections down, where it shows the work).
+        // 1. The proposition in type alone, at the largest size in the theme, with the ask on a block of the accent.
         b.place('hero.centered', {
           eyebrow: 'Digital marketing agency',
-          heading: 'Marketing you can explain to your finance director',
-          lead: '{siteName} plans and runs search, paid media and email for businesses that would like to know what is working. We write down where you start, say what we would change and why, and report on it in plain words.',
+          heading: 'Marketing your finance director can follow',
+          lead: '{siteName} plans and runs search, paid media and email, and reports on all three in plain words.',
           primaryLabel: 'Request a discovery call',
           primaryLink: pageLink('contact'),
-          secondaryLabel: 'See the four services',
+          secondaryLabel: 'See the services',
           secondaryLink: collectionLink('services'),
           note: ''
         }, { variant: { tone: 'brand' } }),
@@ -75,10 +75,10 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
         b.place(
           'content.media',
           {
-            eyebrow: 'An example engagement',
-            heading: 'How a first workshop decides what to fix',
+            eyebrow: 'How a campaign is made',
+            heading: 'One idea, from the street to the letterbox',
             body: [
-              'An engagement starts at a table, not in an ad account. We map every way a customer finds the business, write down where each one stands today, and only then choose what to change.',
+              'A campaign starts at a table, not in an ad account. We map every way a customer finds the business, write down where each one stands today, and only then choose the one idea worth repeating everywhere.',
               'The rule is **three things to fix, in order**, and the rest left alone until those are steady. Each case study below says what was chosen first, and why.'
             ],
             points: [
@@ -86,13 +86,13 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
               { text: 'Three fixes, chosen in order, with the reason for each' },
               { text: 'A first month someone in the business can run without us' }
             ],
-            image: sampleImage('gm-board'),
+            image: sampleImage('gm-campaign'),
             actionLabel: 'Read the case studies',
             actionLink: collectionLink('cases'),
             linkLabel: ''
           },
           // The page's first picture, at the start of its row, after the hero's type.
-          { variant: { tone: 'muted', layout: 'default' } }
+          { variant: { layout: 'default' } }
         ),
         // 4. Contextual evidence: the cases, then the panel of how evidence is kept.
         b.place(
@@ -186,7 +186,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           primaryLink: pageLink('contact'),
           secondaryLabel: 'Email us instead',
           secondaryLink: EMAIL
-        }, { variant: { tone: 'muted' } })
+        })
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'How {siteName} works, and the three people who do it.' }, (b) => [
@@ -194,7 +194,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
           eyebrow: 'About',
           heading: 'A small agency that writes things down',
           lead: '{siteName} started because too many owner-run businesses were paying for marketing nobody could explain to them. We keep it small, so the people you meet are the people doing the work.'
-        }),
+        }, { variant: { tone: 'brand' } }),
         b.place(
           'content.media',
           {
@@ -281,7 +281,7 @@ export const DIGITAL_MARKETING_KIT: SiteKit = siteKit(
             eyebrow: 'Contact',
             heading: 'Request a discovery call',
             lead: 'Thirty minutes to describe the business and the problem. We will say whether we can help and what we would look at first.'
-          }),
+          }, { variant: { tone: 'brand' } }),
           form,
           b.place(
             'faq.list',

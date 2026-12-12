@@ -181,7 +181,7 @@
 		min-width: 0;
 		margin: 0;
 		padding-block-start: var(--so-space-md);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		color: inherit;
 	}
 	.audio__caption {

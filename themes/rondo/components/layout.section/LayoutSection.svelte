@@ -58,8 +58,17 @@
 	}
 	/* A solid field: the theme's field colour where it has one (violet, ink or plum), else the brand's. */
 	.section:where(.section--tone-brand) {
+		--so-surface-ink: var(--so-color-on-field, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-field, var(--so-color-brand));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-surface-ink) 88%, var(--so-color-field, var(--so-color-brand)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-table-pin-fill: var(--so-color-field, var(--so-color-brand));
+		--so-surface-action: var(--so-color-field-action, var(--so-color-on-field, var(--so-color-on-brand)));
+		--so-surface-action-text: var(--so-color-on-field-action, var(--so-color-field, var(--so-color-brand)));
+		--so-surface-action-hover: color-mix(in srgb, var(--so-surface-action) 88%, var(--so-color-field, var(--so-color-brand)));
 		background: var(--so-color-field, var(--so-color-brand));
-		color: var(--so-color-on-brand);
+		color: var(--so-color-on-field, var(--so-color-on-brand));
 	}
 
 	.section:where(.section--spacing-compact) {

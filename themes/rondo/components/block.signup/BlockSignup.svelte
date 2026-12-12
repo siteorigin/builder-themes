@@ -630,7 +630,7 @@
 		width: 100%;
 		min-width: 0;
 		border: 0;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		border-radius: 0;
 		background: none;
 		color: var(--so-form-ink);

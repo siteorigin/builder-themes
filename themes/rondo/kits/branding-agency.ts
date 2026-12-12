@@ -24,7 +24,7 @@ import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } fr
 import { tok } from '@catalogue/dsl';
 
 /** A secondary section (process, team, what you receive): its head a step down, so the work stays the page's lead. */
-const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.h3') } } };
+const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.subhead') } } };
 /** The same for a section with a lead: the lead drops to body size, so the head still leads it. */
 const SECONDARY_SECTION = { ...SECONDARY_HEAD, lead: { base: { textStyle: tok('text.body') } } };
 
@@ -69,31 +69,31 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
         b.place('hero.split', {
           eyebrow: 'Brand strategy and identity',
           heading: 'We make small organisations look like what they are.',
-          lead: '{siteName} is a small studio. We work out what you stand for, then draw the mark, the voice and the system that say it, in that order.',
+          lead: 'We work out what you stand for, then draw the mark, the voice and the system that say it, in that order.',
           primaryLabel: 'Start a project',
           primaryLink: pageLink('start'),
           secondaryLabel: 'See the work',
           secondaryLink: collectionLink('projects'),
           image: sampleImage('fs-wall')
-        }, { variant: { layout: 'media-start' } }),
+        }, { variant: { layout: 'media-start' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }),
         // 2. Three selected projects, from the collection.
         b.place(
           'blog.posts',
           {
             eyebrow: 'Selected work',
-            heading: 'Three projects, three different starting points',
+            heading: 'Three projects, three starting points',
             lead: 'Demonstration projects for fictional clients, shown the way we show real ones: what was asked, what we decided, what was made.',
             collection: PROJECTS,
             count: 3,
             columns: '3',
-            imageShape: '4/3',
+            imageShape: '3/2',
             showExcerpt: true,
             showDate: false,
             showAuthor: false,
             showCategories: true,
             showReadMore: false
           },
-          { variant: { layout: 'grid' } }
+          { variant: { layout: 'alternating' } }
         ),
         // 3. The positioning statement.
         b.place(
@@ -106,7 +106,8 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
               'So we start with questions, not sketches. Who is this for? What do you do that nobody else does? What is the current look getting in the way of? The drawing follows from the answers, and every choice can be traced back to one.'
             ]
           },
-          { variant: { tone: 'muted' } }
+          // The middle of the page in one dark field, its line at the page's largest size after the opening's.
+          { variant: { tone: 'inverse' }, overrides: { heading: { base: { textStyle: tok('text.h1') } }, body: { base: { textStyle: tok('text.lead') } }, container: { base: { 'var:headingShare': 7 } } } }
         ),
         // 4. The three services, as the collection's own ruled index, each row going to its page.
         b.place(
@@ -188,7 +189,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
           eyebrow: 'Studio',
           heading: 'A small studio that argues with the brief first.',
           lead: 'We would rather spend a week on the right question than a month on the wrong answer. That is most of what we do differently.'
-        }),
+        }, { variant: { tone: 'brand' } }),
         b.place(
           'content.media',
           {
@@ -243,7 +244,7 @@ export const BRANDING_AGENCY_KIT: SiteKit = siteKit(
           eyebrow: 'Start a project',
           heading: 'Tell us what you are making.',
           lead: 'A page is plenty. Say who you are, what you need and when you would like it done.'
-        }),
+        }, { variant: { tone: 'brand' } }),
         b.place(
           'contact.form',
           {

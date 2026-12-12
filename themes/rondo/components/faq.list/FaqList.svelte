@@ -145,7 +145,7 @@
 		display: flex;
 		flex-direction: column;
 		counter-reset: faq;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.faq__item {
 		border-block-end: 1px solid color-mix(in srgb, currentColor 25%, transparent);

@@ -259,7 +259,7 @@
 		flex-direction: column;
 		padding-block: var(--so-space-md);
 		padding-inline: 0;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		font-weight: inherit;
 		text-align: start;
 	}

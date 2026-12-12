@@ -166,7 +166,7 @@
 	.contact__list {
 		display: flex;
 		flex-direction: column;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.contact__method {
 		display: grid;

@@ -24,7 +24,7 @@ import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } fr
 import { tok } from '@catalogue/dsl';
 
 /** A secondary section (process, team, what you receive): its head a step down, so the work stays the page's lead. */
-const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.h3') } } };
+const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.subhead') } } };
 /** The same for a section with a lead: the lead drops to body size, so the head still leads it. */
 const SECONDARY_SECTION = { ...SECONDARY_HEAD, lead: { base: { textStyle: tok('text.body') } } };
 
@@ -41,6 +41,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
     name: 'Alex Rowan',
     description:
       'For a freelance graphic designer’s portfolio: it leads with a text-first introduction and a portrait, with three projects told as case studies, a services page with questions answered, a biography and a short enquiry form.',
+    variation: 'proof',
     siteTypes: ['portfolio', 'personal', 'business'],
     tags: ['freelance', 'graphic designer', 'designer portfolio', 'portfolio', 'identity', 'editorial design', 'packaging', 'case studies'],
     siteDescription: '{siteName} is an independent designer working on identity, editorial and product design for small publishers, food and drink brands and community projects.',
@@ -51,17 +52,16 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           'hero.split',
           {
             eyebrow: '{siteName}, independent designer',
-            heading: 'Identity, editorial and product design for small teams',
+            heading: 'Books, brands and screens, by one designer.',
             lead: 'I work with small publishers, food and drink brands and community projects, from the first sketch to the files your printer or developer needs.',
             primaryLabel: 'Discuss a project',
             primaryLink: pageLink('contact'),
             secondaryLabel: 'See selected work',
             secondaryLink: collectionLink('projects'),
-            image: sampleImage('ar-portrait')
+            image: sampleImage('ar-editorial')
           },
-          // The portrait is cropped to its face: the picture's focus sits in its upper fifth. It follows the words (the
-          // studio kit leads with its picture), so a person's site opens on what they do, then who they are.
-          { overrides: { media: { base: { objectPosition: '50% 15%' } } } }
+          // One finished design stands the hero's whole height beside the statement; the person follows further down.
+          { variant: { layout: 'column' }, overrides: { container: { base: { 'var:copyShare': 7 } } } }
         ),
         b.place('blog.posts', {
           eyebrow: 'Selected work',
@@ -163,7 +163,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           eyebrow: 'Services',
           heading: 'Three kinds of work, each with a clear shape',
           lead: 'Pick the one closest to what you need, or tell me about the project and I will tell you which fits. I quote a fixed fee in writing before any work starts.'
-        }),
+        }, { variant: { tone: 'default' } }),
         b.place('features.grid', {
           eyebrow: '',
           heading: 'What I offer',
@@ -258,7 +258,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           eyebrow: 'About',
           heading: 'I design the things people read, hold and tap',
           lead: 'A designer working alone, with a small circle of printers, developers and writers I trust.'
-        }),
+        }, { variant: { tone: 'default' } }),
         b.place('content.media', {
           eyebrow: 'Biography',
           heading: 'The designer behind {siteName}',
@@ -333,7 +333,7 @@ export const FREELANCE_DESIGNER_KIT: SiteKit = siteKit(
           eyebrow: 'Contact',
           heading: 'Tell me about the project',
           lead: 'A few lines are plenty: what you are making, who it is for, and roughly when you would like to start.'
-        }),
+        }, { variant: { tone: 'default' } }),
         // Not connected to any form service until the owner connects one.
         b.place('contact.form', {
           eyebrow: '',

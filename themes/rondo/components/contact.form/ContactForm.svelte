@@ -869,7 +869,7 @@
 		margin: 0;
 		padding: 0;
 		list-style: none;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.so-form__route {
 		display: flex;
@@ -1046,7 +1046,7 @@
 	.so-form__form {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		padding-block-start: var(--so-space-lg);
 	}
 	/*
@@ -1525,7 +1525,7 @@
 	.so-form__status:where(.so-form__status--sent) {
 		align-items: center;
 		padding-inline: 0;
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		color: var(--so-form-ink);
 	}
 	.so-form__tile {

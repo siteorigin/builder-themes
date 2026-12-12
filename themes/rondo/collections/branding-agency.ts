@@ -155,7 +155,7 @@ export const CASE_LAYOUT = collectionLayout(
       b.el(
         'outcome-panel',
         'div',
-        { name: 'Outcome panel', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...COLUMNS, paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.field'), color: tok('color.on-brand') }, phone: RAILED_COLUMN } },
+        { name: 'Outcome panel', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...COLUMNS, paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.field'), color: tok('color.on-field') }, phone: RAILED_COLUMN } },
         [
           b.text('outcome-label', 'p', 'Where it landed', { name: 'Outcome label', styles: { base: at(1, 3, { textStyle: tok('text.eyebrow') }) } }),
           b.text('outcome-text', 'p', { $entry: 'field.outcome' }, { name: 'Outcome', styles: { base: at(4, 8, { textStyle: tok('text.h2') }) } })
@@ -247,7 +247,7 @@ export const SERVICE_LAYOUT = collectionLayout(
       b.el(
         'cta-panel',
         'div',
-        { name: 'Next step panel', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...COLUMNS, paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.field'), color: tok('color.on-brand') }, phone: ONE_COLUMN } },
+        { name: 'Next step panel', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...COLUMNS, paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), background: tok('color.field'), color: tok('color.on-field') }, phone: ONE_COLUMN } },
         [
           b.text('cta-label', 'p', 'Next step', { name: 'Next step label', styles: { base: at(1, 3, { textStyle: tok('text.eyebrow') }) } }),
           b.text('cta-text', 'p', 'Tell us what you are making and what is in the way. A short brief is enough.', { name: 'Next step text', styles: { base: at(4, 8, { textStyle: tok('text.h2') }) } }),

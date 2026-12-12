@@ -171,7 +171,7 @@ const ENQUIRY_SERVICES = [
 
 /** A secondary section (planner, process, questions, the quick enquiry): its head a step down, so the celebrations and
  * packages stay the page's lead, as on the other kits' homes. */
-const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.h3') } } };
+const SECONDARY_HEAD = { heading: { base: { textStyle: tok('text.subhead') } } };
 /** The same for a section with a lead: the lead drops to body size, so the head still leads it. */
 const SECONDARY_SECTION = { ...SECONDARY_HEAD, lead: { base: { textStyle: tok('text.body') } } };
 
@@ -191,13 +191,14 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
         b.place('hero.split', {
           eyebrow: 'Wedding planner',
           heading: 'Weddings with a point of view.',
-          lead: '{siteName} plans and designs weddings, suppers and small elopements around Aldermere and the Saltings coast: one planner, one timeline and a very good spreadsheet, with the fee in writing before anything is booked.',
+          lead: 'Weddings, suppers and small elopements around Aldermere and the Saltings coast, with one planner and the fee in writing.',
           primaryLabel: 'Enquire about your date',
           primaryLink: pageLink('enquire'),
           secondaryLabel: 'See recent celebrations',
           secondaryLink: collectionLink('celebrations'),
-          image: sampleImage('gd-townhall-portrait')
-        }),
+          image: sampleImage('gd-courtyard')
+        // The occasion itself first, then the statement beneath it.
+        }, { variant: { layout: 'cover' }, overrides: { container: { base: { 'var:copyShare': 4 } } } }),
         b.place('blog.posts', {
           eyebrow: 'Selected celebrations',
           heading: 'Three days, written up',
@@ -307,7 +308,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           eyebrow: 'Packages',
           heading: 'Three packages, priced after we talk',
           lead: 'Each one says who it is for and what it includes. The prices are samples, shown as “from” amounts; the fee you receive is written for your day.'
-        }),
+        }, { variant: { tone: 'brand' } }),
         b.place('pricing.plans', {
           eyebrow: 'What is included',
           heading: 'Choose how much of the day we hold',
@@ -346,7 +347,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           eyebrow: 'The planning process',
           heading: 'From the first call to the morning after',
           lead: 'Four stages, in order. Each one ends with something you can read, and nothing moves on until you say so.'
-        }),
+        }, { variant: { tone: 'brand' } }),
         b.place('content.steps', {
           eyebrow: 'Four stages',
           heading: 'What happens, and what we need from you',
@@ -403,7 +404,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           eyebrow: 'About',
           heading: 'Elodie Marsh plans the day, and is there for it',
           lead: 'A planner, a designer of tables and paper, and the person who answers when you write.'
-        }),
+        }, { variant: { tone: 'brand' } }),
         b.place('content.media', {
           eyebrow: 'The planner',
           heading: 'A small practice, on purpose',
@@ -458,7 +459,7 @@ export const WEDDING_PLANNER_KIT: SiteKit = siteKit(
           eyebrow: 'Enquire',
           heading: 'Enquire about your date',
           lead: 'Tell us when and where, or tell us you do not know yet. A date here is a request, not a booking, and we do not hold dates until a package is agreed.'
-        }),
+        }, { variant: { tone: 'brand' } }),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Your enquiry',

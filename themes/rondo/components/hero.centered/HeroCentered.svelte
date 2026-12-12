@@ -56,18 +56,23 @@
 						data-appear={headingEntrance === 'words' ? 'words' : undefined}
 					>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if hasActions}
-					<div class={['hero__actions', so_o?.actions]}>
-						{#if has(primaryLabel)}
-							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__primary', so_o?.action]}>{primaryLabel}</SoLink>
+				{#if has(lead) || hasActions || has(note)}
+					<!-- The ask, on a step of its own. -->
+					<div class="hero__ask">
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+						{#if hasActions}
+							<div class={['hero__actions', so_o?.actions]}>
+								{#if has(primaryLabel)}
+									<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['hero__primary', so_o?.action]}>{primaryLabel}</SoLink>
+								{/if}
+								{#if has(secondaryLabel)}
+									<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+								{/if}
+							</div>
 						{/if}
-						{#if has(secondaryLabel)}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="secondary" class={['hero__secondary', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-						{/if}
+						{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
 					</div>
 				{/if}
-				{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
 			</div>
 		{/if}
 	</div>
@@ -80,11 +85,23 @@
 		padding-inline: var(--so-container-gutter);
 		/* A minimum height taller than the content centres it in the band; with none set, this does nothing. */
 		align-content: center;
-		background: var(--so-color-background);
-		color: var(--so-color-text);
+		/* The opening's own ground where the theme has one, else the page's. */
+		background: var(--so-color-opening, var(--so-color-background));
+		color: var(--so-color-on-opening, var(--so-color-text));
+	}
+	.hero:where(.hero--tone-default) {
+		--so-surface-ink: var(--so-color-on-opening, var(--so-color-text));
+		--so-surface-ink-text: var(--so-color-opening, var(--so-color-background));
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-opening, var(--so-color-text)) 88%, var(--so-color-opening, var(--so-color-background)));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-action: var(--so-color-opening-action, var(--so-color-brand));
+		--so-surface-action-text: var(--so-color-on-opening-action, var(--so-color-on-brand));
+		--so-surface-action-hover: color-mix(in srgb, var(--so-surface-action) 88%, var(--so-color-on-opening, var(--so-color-text)));
 	}
 	.hero:where(.hero--tone-muted) {
 		background: var(--so-color-surface-alt);
+		color: var(--so-color-text);
 	}
 	.hero:where(.hero--tone-inverse) {
 		background: var(--so-color-inverse);
@@ -94,7 +111,7 @@
 	   brand's, with a lime marker the only second colour on it. */
 	.hero:where(.hero--tone-brand) {
 		background: var(--so-color-field, var(--so-color-brand));
-		color: var(--so-color-on-brand);
+		color: var(--so-color-on-field, var(--so-color-on-brand));
 	}
 
 	/* The Container part: a flex column, so its alignment still places the copy; the statement fills its width. */
@@ -137,10 +154,16 @@
 		width: 0.85em;
 		height: 0.85em;
 		margin-block-start: calc((1lh - 0.85em) / 2);
+		background: var(--so-color-opening-accent, var(--so-color-brand));
+	}
+	:where(.hero--tone-muted) .hero__eyebrow::before {
 		background: var(--so-color-brand);
 	}
-	:where(.hero--tone-inverse, .hero--tone-brand) .hero__eyebrow::before {
+	:where(.hero--tone-inverse) .hero__eyebrow::before {
 		background: var(--so-color-accent);
+	}
+	:where(.hero--tone-brand) .hero__eyebrow::before {
+		background: var(--so-color-field-accent, var(--so-color-accent));
 	}
 
 	.hero__heading {
@@ -150,7 +173,8 @@
 		font-weight: var(--so-text-display-weight);
 		letter-spacing: var(--so-text-display-tracking);
 		text-transform: var(--so-text-display-transform, none);
-		text-wrap: pretty;
+		/* Balanced, so a short statement never ends on a word by itself. */
+		text-wrap: balance;
 		overflow-wrap: anywhere;
 		max-width: 100%;
 	}
@@ -161,11 +185,31 @@
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
 	}
-	/* On a phone the lines are a few words each, so they are balanced, as the other heroes' are. */
-	@media (max-width: 767.98px) {
-		.hero__heading {
-			text-wrap: balance;
-		}
+
+	/* The standfirst, buttons and note, one step under the statement. On the solid field they stand on a block of the
+	   dark ground that runs off the page's end and sits on the band's foot. */
+	.hero__ask {
+		display: flex;
+		flex-direction: column;
+		align-items: start;
+		gap: var(--so-space-sm);
+		width: 100%;
+	}
+	.hero:where(.hero--tone-brand) {
+		padding-block: var(--so-space-2xl) 0;
+	}
+	.hero__ask:where(.hero--tone-brand *) {
+		--so-surface-ink: var(--so-color-on-inverse);
+		--so-surface-ink-text: var(--so-color-inverse);
+		--so-surface-ink-hover: color-mix(in srgb, var(--so-color-on-inverse) 88%, var(--so-color-inverse));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 52%, transparent);
+		--so-surface-action: initial;
+		margin-block-start: var(--so-space-xl);
+		padding-block: var(--so-space-xl) var(--so-space-2xl);
+		padding-inline-start: 0;
+		color: var(--so-color-on-inverse);
+		border-image: linear-gradient(var(--so-color-inverse) 0 0) fill 0 / 0 / 0 100vmax;
 	}
 
 	.hero__lead {
@@ -177,7 +221,7 @@
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
-		color: var(--so-color-muted);
+		color: color-mix(in srgb, currentColor 80%, transparent);
 	}
 
 	/* Stacked full width on a phone; from tablet up, a row at the start of its columns. */
@@ -204,7 +248,7 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--so-color-muted);
+		color: color-mix(in srgb, currentColor 80%, transparent);
 	}
 
 	/* On a dark ground the quiet text keeps the ground's colour, softened; on brand it takes the brand's own. */
@@ -214,7 +258,7 @@
 	}
 	:where(.hero--tone-brand) .hero__lead,
 	:where(.hero--tone-brand) .hero__note {
-		color: var(--so-color-on-brand);
+		color: inherit;
 	}
 
 	/* From tablet up the statement runs across the grid and the rest steps in: the standfirst, buttons and note take the
@@ -235,9 +279,7 @@
 		.hero__heading {
 			grid-column: 1 / -1;
 		}
-		.hero__lead,
-		.hero__actions,
-		.hero__note {
+		.hero__ask {
 			grid-column: var(--hero-half) / -1;
 		}
 		.hero__lead {
@@ -253,13 +295,21 @@
 			width: fit-content;
 		}
 		/* Start-aligned: the copy hangs from the start edge, six columns wide, under the heading. */
-		:where(.hero--layout-start) .hero__lead,
-		:where(.hero--layout-start) .hero__actions,
-		:where(.hero--layout-start) .hero__note {
+		:where(.hero--layout-start) .hero__ask {
 			grid-column: 1 / calc(var(--hero-half) + 2);
 		}
 	}
 
+	@media (min-width: 768px) {
+		.hero__ask:where(.hero--tone-brand *) {
+			margin-block-start: var(--so-space-2xl);
+			padding-inline-start: var(--so-space-xl);
+			border-image-outset: 0 100vmax 0 0;
+		}
+		.hero__ask:where(:dir(rtl)):where(.hero--tone-brand *) {
+			border-image-outset: 0 0 0 100vmax;
+		}
+	}
 	@media (min-width: 1024px) {
 		.hero__heading {
 			grid-column: 1 / max(2, calc(var(--hero-tracks) - 1));
@@ -267,14 +317,10 @@
 		:where(.hero--layout-start) .hero__heading {
 			grid-column: 1 / -1;
 		}
-		.hero__lead,
-		.hero__actions,
-		.hero__note {
+		.hero__ask {
 			grid-column: calc(var(--hero-half) + 1) / -1;
 		}
-		:where(.hero--layout-start) .hero__lead,
-		:where(.hero--layout-start) .hero__actions,
-		:where(.hero--layout-start) .hero__note {
+		:where(.hero--layout-start) .hero__ask {
 			grid-column: 1 / calc(var(--hero-half) + 1);
 		}
 	}

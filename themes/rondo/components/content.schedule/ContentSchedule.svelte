@@ -214,7 +214,7 @@
 		gap: var(--so-space-sm);
 		min-width: 0;
 		padding-block-start: var(--so-space-sm);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.schedule__day-heading {
 		font-family: var(--so-text-h3-family);

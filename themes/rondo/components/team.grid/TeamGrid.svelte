@@ -301,7 +301,7 @@
 		.team__grid {
 			grid-template-columns: minmax(0, 1fr);
 			row-gap: 0;
-			border-block-start: 2px solid currentColor;
+			border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		}
 		.team__member {
 			display: grid;
@@ -412,7 +412,7 @@
 		.team__name:where(.team__grid--pair *) {
 			grid-row: 2;
 			padding-block-start: var(--so-space-sm);
-			border-block-start: 2px solid currentColor;
+			border-block-start: var(--so-space-rule, 2px) solid currentColor;
 		}
 		.team__role:where(.team__grid--pair *) {
 			grid-row: 3;

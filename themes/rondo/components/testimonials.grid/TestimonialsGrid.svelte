@@ -164,7 +164,7 @@
 		gap: var(--so-space-md);
 		min-width: 0;
 		padding-block-start: var(--so-space-md);
-		border-block-start: 2px solid currentColor;
+		border-block-start: var(--so-space-rule, 2px) solid currentColor;
 	}
 	.testimonials__quote-block {
 		display: flex;
