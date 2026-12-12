@@ -35,8 +35,8 @@
 </script>
 
 <figure class={['video-block', `video-block--tone-${variant_tone}`, empty && `video-block--empty`, so_editing && 'video-block--editing', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<VideoPlayer {url} {title} {poster} {playback} />
-	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class="video-block__caption">{caption}</figcaption>{/if}
+	<VideoPlayer {url} {title} {poster} {playback} class={so_o?.player} />
+	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['video-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 </figure>
 
 <style>

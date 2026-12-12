@@ -71,21 +71,21 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	style:--data-table-columns={columns || undefined}
 >
-	<div class="data-table__inner">
+	<div class={['data-table__inner', so_o?.container]}>
 		{#if has(eyebrow) || headingText}
-			<div class="data-table__intro">
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="data-table__eyebrow">{eyebrow}</p>{/if}
+			<div class={['data-table__intro', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['data-table__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if headingText}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class="data-table__heading">{heading}</svelte:element>
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['data-table__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 			</div>
 		{/if}
 		<div class="data-table__body">
 			<div class={['data-table__frame', more && 'data-table__frame--more', !overflows && 'data-table__frame--fits']} bind:this={frame}>
 				<span class="data-table__more" role="img" aria-label="More columns"><SoIcon name="arrow-right" class="data-table__more-icon" /></span>
-				<SoTable {table} {caption} label={headingText} {rowHeaders} class="data-table__region" />
+				<SoTable {table} {caption} label={headingText} {rowHeaders} columnHeadClass={so_o?.columnHead} rowHeadClass={so_o?.rowHead} cellClass={so_o?.cell} class="data-table__region" />
 			</div>
-			{#if has(lead)}<p data-so-text={so_text?.('lead')} class="data-table__source">{lead}</p>{/if}
+			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['data-table__source', so_o?.lead]}>{lead}</p>{/if}
 		</div>
 	</div>
 </section>

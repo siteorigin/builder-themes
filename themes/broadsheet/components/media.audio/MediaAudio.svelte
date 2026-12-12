@@ -76,27 +76,27 @@
 </script>
 
 <section
-	class={['audio', 'so-section', `audio--tone-${variant_tone}`, src && 'audio--player', so_o?.root, className]}
+	class={['audio', 'so-section', `audio--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class="audio__inner">
+	<div class={['audio__inner', so_o?.container]}>
 		{#if hasHead}
-			<div class="audio__head">
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="audio__eyebrow">{eyebrow}</p>{/if}
+			<div class={['audio__head', so_o?.intro]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['audio__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class="audio__heading">{heading}</svelte:element>
+					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['audio__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class="audio__lead">{lead}</p>{/if}
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['audio__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if hasBody}
-			<div class="audio__body">
+			<div class={['audio__body', so_o?.body]}>
 				{#if hasRecording}
-					<figure class="audio__recording">
+					<figure class={['audio__recording', so_o?.player]}>
 						{#if has(title) || has(artist)}
 							<figcaption class="audio__caption">
-								{#if has(title)}<p data-so-text={so_text?.('title')} class="audio__title">{title}</p>{/if}
-								{#if has(artist)}<p data-so-text={so_text?.('artist')} class="audio__artist">{artist}</p>{/if}
+								{#if has(title)}<p data-so-text={so_text?.('title')} class={['audio__title', so_o?.title]}>{title}</p>{/if}
+								{#if has(artist)}<p data-so-text={so_text?.('artist')} class={['audio__artist', so_o?.artist]}>{artist}</p>{/if}
 							</figcaption>
 						{/if}
 						{#if src}
@@ -117,7 +117,7 @@
 					</figure>
 				{/if}
 				{#if has(transcript) || download}
-					<div class="audio__extras">
+					<div class={['audio__extras', so_o?.extras]}>
 						{#if has(transcript)}
 							<details class="audio__transcript">
 								<summary class="audio__summary"><SoIcon name="plus" class="audio__toggle-icon" /><span data-so-text={so_text?.('transcriptLabel')}>{has(transcriptLabel) ? transcriptLabel : 'Transcript'}</span></summary>
@@ -153,6 +153,7 @@
 	/* One column on a phone and tablet: the heading group, then the recording,
 	   `space.xl` apart: under the item tier (`space.2xl`), so the heading reads as its recording's own (REVIEW.md D1). */
 	.audio__inner {
+		--audio-split: 5;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		align-items: start;
@@ -426,20 +427,13 @@
 		text-transform: var(--so-text-eyebrow-transform, none);
 	}
 
-	/*
-	 * From desktop, the spread: the heading group in a start rail of two parts, the player across three, tops level. With no
-	 * recording to play, the column holds only words (the title, byline and transcript), so the two take equal tracks and
-	 * the words keep to the reading measure.
-	 */
+	/* Keep the transcript on a reading measure inside its share, even with no player. */
 	@media (min-width: 1024px) {
 		.audio__inner:where(:has(> .audio__head):has(> .audio__body)) {
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--audio-split) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 		}
-		.audio__inner:where(.audio--player *):where(:has(> .audio__head):has(> .audio__body)) {
-			grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-		}
-		.audio__body:where(:not(.audio--player *)) {
+		.audio__extras {
 			max-width: var(--so-container-reading);
 		}
 	}

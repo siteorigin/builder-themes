@@ -305,7 +305,93 @@
 	"parts": {
 		"root": {
 			"nodeId": "root",
-			"label": "Form card"
+			"label": "Form card",
+			"styleControls": [
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"maxWidth"
+			]
+		},
+		"inner": {
+			"nodeId": "inner",
+			"label": "Panel",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"rowGap",
+				"maxWidth"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Introduction text",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"form": {
+			"nodeId": "form",
+			"label": "Form",
+			"styleControls": [
+				"columnGap"
+			]
+		},
+		"label": {
+			"nodeId": "label",
+			"label": "Field labels",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"field": {
+			"nodeId": "field",
+			"label": "Fields",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"submit": {
+			"nodeId": "submit",
+			"label": "Submit button",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
 		}
 	},
 	"variantAxes": {

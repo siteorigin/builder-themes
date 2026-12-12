@@ -891,5 +891,39 @@
 			"eyebrow": "By department",
 			"heading": ""
 		}
+	},
+	"roomy-cells": {
+		"overrides": {
+			"columnHead": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.lg"
+					},
+					"paddingInline": {
+						"token": "space.md"
+					}
+				}
+			},
+			"rowHead": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.lg"
+					},
+					"paddingInline": {
+						"token": "space.md"
+					}
+				}
+			},
+			"cell": {
+				"base": {
+					"paddingBlock": {
+						"token": "space.lg"
+					},
+					"paddingInline": {
+						"token": "space.md"
+					}
+				}
+			}
+		}
 	}
 }

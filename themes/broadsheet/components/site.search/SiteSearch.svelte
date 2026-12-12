@@ -201,41 +201,41 @@
 	class={['site-search', 'so-section', `site-search--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="site-search__eyebrow">{eyebrow}</p>{/if}
+	{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['site-search__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 	<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 	{#if has(heading)}
-		{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} id={uid + '-heading'} class="site-search__heading">{heading}</h1>
-		{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} id={uid + '-heading'} class="site-search__heading">{heading}</h3>
-		{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} id={uid + '-heading'} class="site-search__heading">{heading}</h4>
-		{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} id={uid + '-heading'} class="site-search__heading">{heading}</h5>
-		{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} id={uid + '-heading'} class="site-search__heading">{heading}</h6>
-		{:else}<h2 data-so-text={so_text?.('heading')} id={uid + '-heading'} class="site-search__heading">{heading}</h2>
+		{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h1>
+		{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h3>
+		{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h4>
+		{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h5>
+		{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h6>
+		{:else}<h2 data-so-text={so_text?.('heading')} id={uid + '-heading'} class={['site-search__heading', so_o?.heading]}>{heading}</h2>
 		{/if}
 	{/if}
-	{#if has(lead)}<p data-so-text={so_text?.('lead')} class="site-search__lead">{lead}</p>{/if}
+	{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['site-search__lead', so_o?.lead]}>{lead}</p>{/if}
 	<!-- Shown where the page's scripts never run, and gone once they start, so it never prints from a working page. -->
 	{#if !live}
 		<p class={['site-search__unavailable', 'so-state-off']} data-search-ignore lang={textLang('searchUnavailable')}>{text().searchUnavailable}</p>
 	{/if}
 	<form
-		class="site-search__form"
+		class={['site-search__form', so_o?.form]}
 		role="search"
 		aria-labelledby={has(heading) ? uid + '-heading' : undefined}
 		aria-label={has(heading) ? undefined : text().searchLandmark}
 		data-search-ignore
 		onsubmit={submit}
 	>
-		<label class="site-search__label" for={uid + '-q'}>{words(label) || text().searchLabel}</label>
+		<label class={['site-search__label', so_o?.label]} for={uid + '-q'}>{words(label) || text().searchLabel}</label>
 		<!-- A long example, said in full between the label and the box, so it is read before the box is reached. -->
 		{#if hint}<p class="site-search__hint" id={uid + '-hint'}>{hint}</p>{/if}
 		<!-- The box, the clear button and the submit button are one shape. -->
-		<div class="site-search__row">
+		<div class={['site-search__row', so_o?.field]}>
 			<!-- The query keeps a fingertip's room at its end for Clear, there or not, so the words never move under it. -->
 			<div class="site-search__query">
 			<input
 				bind:this={input}
 				id={uid + '-q'}
-				class="site-search__input"
+				class={['site-search__input', so_o?.query]}
 				type="search"
 				name="q"
 				autocomplete="off"
@@ -253,7 +253,7 @@
 				</button>
 			{/if}
 			</div>
-			<button class="so-btn so-btn--primary site-search__button" type="submit">{words(buttonLabel) || text().searchButton}</button>
+			<button class={['so-btn', 'so-btn--primary', 'site-search__button', so_o?.submit]} type="submit">{words(buttonLabel) || text().searchButton}</button>
 		</div>
 	</form>
 	<!-- Stays in the page while it is empty, so screen readers announce what it says next. -->

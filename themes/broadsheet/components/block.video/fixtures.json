@@ -31,5 +31,27 @@
 			"title": "Night crossing on the Eastside ferry",
 			"caption": "Filmed on the last night crossing of the Eastside ferry, for the lead essay of Issue 13."
 		}
+	},
+	"narrow-frame": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
+			},
+			"title": "Big Buck Bunny"
+		},
+		"overrides": {
+			"player": {
+				"base": {
+					"maxWidth": "26rem"
+				}
+			},
+			"root": {
+				"base": {
+					"rowGap": {
+						"token": "space.md"
+					}
+				}
+			}
+		}
 	}
 }

@@ -88,5 +88,35 @@
 			"eyebrow": "Visit",
 			"heading": ""
 		}
+	},
+	"narrow-intro": {
+		"props": {
+			"address": "41 Mercer Street, second floor, above Hollis Hardware",
+			"latitude": "51.4545",
+			"longitude": "-2.5879",
+			"title": "The Lantern Review office on Mercer Street"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 3
+				}
+			}
+		}
+	},
+	"wide-intro": {
+		"props": {
+			"address": "41 Mercer Street, second floor, above Hollis Hardware",
+			"latitude": "51.4545",
+			"longitude": "-2.5879",
+			"title": "The Lantern Review office on Mercer Street"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 7
+				}
+			}
+		}
 	}
 }

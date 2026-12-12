@@ -91,5 +91,33 @@
 			"eyebrow": "Film",
 			"heading": ""
 		}
+	},
+	"narrow-intro": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=M7lc1UVf-VE"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 4
+				}
+			}
+		}
+	},
+	"wide-intro": {
+		"props": {
+			"url": {
+				"url": "https://www.youtube.com/watch?v=M7lc1UVf-VE"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 7
+				}
+			}
+		}
 	}
 }

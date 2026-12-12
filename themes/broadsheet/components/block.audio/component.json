@@ -91,7 +91,33 @@
 				"background",
 				"color",
 				"radius",
-				"hidden"
+				"hidden",
+				"rowGap",
+				"maxWidth"
+			]
+		},
+		"player": {
+			"nodeId": "player",
+			"label": "Player",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Title",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"artist": {
+			"nodeId": "artist",
+			"label": "Artist",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},
