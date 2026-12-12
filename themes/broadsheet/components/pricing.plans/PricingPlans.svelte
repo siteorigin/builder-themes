@@ -477,7 +477,7 @@
 	}
 	.pricing__plans:where(.pricing--layout-lines .pricing__inner > *) {
 		grid-template-columns: minmax(0, 1fr);
-		row-gap: var(--so-space-3xl);
+		row-gap: var(--so-space-2xl);
 	}
 	.pricing__plan:where(.pricing--layout-lines .pricing__plans > *) {
 		display: flex;
@@ -551,14 +551,25 @@
 		font-style: italic;
 		color: inherit;
 	}
-	/* From desktop the sentence, the list and the button share the row under the line. */
+	/* What a plan includes runs on as one line, so the three lines stay near enough to read as one sentence. */
+	:where(.pricing--layout-lines .pricing__terms) :global(.pricing__features) {
+		margin-block-start: var(--so-space-2xs);
+	}
+	:where(.pricing--layout-lines .pricing__terms) :global(:where(.pricing__features) > .so-rich--check) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 var(--so-space-lg);
+	}
+	.pricing__description:where(.pricing--layout-lines *) {
+		margin-block-start: var(--so-space-2xs);
+	}
+	/* From desktop the words and the button share the row under the line. */
 	@media (min-width: 1024px) {
+		.pricing__plans:where(.pricing--layout-lines .pricing__inner > *) {
+			row-gap: var(--so-space-lg);
+		}
 		.pricing__terms:where(.pricing--layout-lines *) {
 			flex: 1 1 0;
-			display: grid;
-			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-			column-gap: var(--so-space-2xl);
-			align-items: baseline;
 		}
 		.pricing__actions:where(.pricing--layout-lines *) {
 			flex: 0 0 18rem;

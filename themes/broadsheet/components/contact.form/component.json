@@ -258,6 +258,12 @@
 			"max": 12,
 			"titleField": "label"
 		},
+		"allRequiredNote": {
+			"type": "string",
+			"label": "Note when every field is required",
+			"default": "Every blank is needed.",
+			"description": "In Sentence, said once over the form in place of a star on each label, when every field is required. Empty: each required field keeps its star."
+		},
 		"provider": {
 			"type": "enum",
 			"label": "Form service",

@@ -37,6 +37,7 @@
 		turnstileSiteKey = '',
 		formName = 'contact',
 		fields,
+		allRequiredNote = 'Every blank is needed.',
 		submitLabel = '',
 		successMessage = '',
 		errorMessage = '',
@@ -118,6 +119,9 @@
 	const ready = $derived(connected && !ambiguous && !unchoosable && !unstated);
 	// A hidden field is sent with the answers and never shown.
 	const isHidden = (field) => field?.type === 'hidden';
+	// Where every field is required the sentence says so once, rather than starring the words before each blank.
+	const asked = $derived((fields ?? []).filter((field) => !isHidden(field)));
+	const saidOnce = $derived(sentence && has(allRequiredNote) && asked.length > 0 && asked.every((field) => field.required));
 	// What a field is called: its label, else its placeholder, else the name it is sent under in words ("phone-number"
 	// reads "Phone number"), else, for a name that has no words ("__"), its place in the form in the page's language
 	// ("Question 3"), so no control is ever left without a name. The name it is sent under stays as it is.
@@ -445,7 +449,7 @@
 <!-- In Edit only: a question or consent box that needs words of its own before it can be published. -->
 {#snippet setupFlag(field)}{#if so_editing && unlabelled(field)}<p class="so-form__flag">{field.type === 'checkbox' ? 'Give this checkbox a label: it is what the visitor agrees to.' : 'Give this question a label: it is what the visitor answers.'}</p>{/if}{/snippet}
 
-{#snippet required(field)}{#if field.required}<span class="so-form__required" aria-hidden="true">*</span>{/if}{/snippet}
+{#snippet required(field)}{#if field.required && !saidOnce}<span class="so-form__required" aria-hidden="true">*</span>{/if}{/snippet}
 
 <!-- Read with its control. The browser's words claim no language; a group of checkboxes says what is missing in the
      page's own. -->
@@ -614,6 +618,9 @@
 	{:else if ready && waiting}<p class={['so-form__setup', 'so-state-off']} id={uid + '-script'} lang={scriptLang}><svg class="so-form__mark" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.25" /><path d="M8 7.5v3.75" /><circle cx="8" cy="4.9" r="0.9" fill="currentColor" stroke="none" /></svg><span>{NEEDS_SCRIPT[tableLanguage(NEEDS_SCRIPT)]}</span></p>{/if}
 {/snippet}
 
+<!-- Said once for the whole sentence, before its first blank. -->
+{#snippet allRequired()}{#if saidOnce}<p data-so-text={so_text?.('allRequiredNote')} class="so-form__all">{allRequiredNote}</p>{/if}{/snippet}
+
 <!-- What closes the form: the spam trap, the privacy notice and the button. -->
 {#snippet closing()}
 	<!-- The spam trap: hidden from people and their screen readers, filled in by bots. Web3Forms' is a checkbox, which
@@ -700,6 +707,7 @@
 				</div>
 			{:else}
 				{@render whyNot()}
+				{@render allRequired()}
 				{#each fields as field, i (field.id)}{@render entry(field, i)}{/each}
 				{@render closing()}
 			{/if}
@@ -1522,6 +1530,14 @@
 	.so-form__control:where(.so-form__field--blank > [aria-invalid='true'], .so-form__field--long > [aria-invalid='true']) {
 		border-color: var(--so-form-error);
 	}
+	.so-form__all {
+		margin-block-end: var(--so-space-sm);
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-style: italic;
+		color: var(--so-form-quiet);
+	}
 	/* The words stop a word's space before their blank, and a star is small enough to read past. */
 	.so-form__label:where(.so-form__field--blank > *) {
 		margin-inline-end: 0.2em;
@@ -1540,7 +1556,7 @@
 			--form-sentence-size: calc(var(--so-text-h2-size) * var(--form-sentence-scale) / 100);
 		}
 		.so-form__control:where(.so-form__field--blank > *) {
-			min-width: min(8em, 100%);
+			min-width: min(6em, 100%);
 		}
 	}
 	.so-form__setup:where(.so-form--sentence *) {

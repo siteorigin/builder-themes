@@ -202,20 +202,23 @@ export const REPORT_LAYOUT = collectionLayout(
   {
     id: 'report',
     name: 'Report',
-    description: 'The figure to remember, as large as the page allows, with what it means and the title under it; then the findings beside a margin that says who wrote the report, who checked it and where its figures come from. Reads the collection’s Key figure, Checked by, Source and Tables fields, and leaves out those an entry has none of.',
+    description: 'The figure to remember, as large as the page allows, with what it means beside it and the title under them; then the findings beside a margin that says who wrote the report, who checked it and where its figures come from. Reads the collection’s Key figure, Checked by, Source and Tables fields, and leaves out those an entry has none of.',
     tags: ['report', 'research', 'data', 'findings', 'policy'],
     target: 'entry',
     kind: 'editorial'
   },
   (b) => {
     const figure = b.el('finding', 'p', { name: 'Key figure', when: { $entry: 'field.figure' }, styles: { base: { layout: 'row', wrap: true, align: 'baseline', gap: tok('space.md'), color: tok('color.brand') } } }, [
-      b.text('figure', 'span', { $entry: 'field.figure' }, { name: 'Figure', styles: { base: { textStyle: tok('text.display'), customCss: 'font-size: calc(var(--so-text-display-size) * 3); line-height: 1; font-variant-numeric: lining-nums; margin-inline-start: -0.03em' }, phone: { customCss: 'font-size: calc(var(--so-text-display-size) * 2.2); line-height: 1; font-variant-numeric: lining-nums; margin-inline-start: -0.03em' } } }),
+      b.text('figure', 'span', { $entry: 'field.figure' }, { name: 'Figure', styles: { base: { textStyle: tok('text.display'), customCss: 'font-size: calc(var(--so-text-display-size) * 3); line-height: 1; font-variant-numeric: lining-nums; margin-inline-start: -0.03em' }, phone: { customCss: 'font-size: min(calc(var(--so-text-display-size) * 2.2), 21vw); line-height: 1; font-variant-numeric: lining-nums; margin-inline-start: -0.03em' } } }),
       b.text('unit', 'span', { $entry: 'field.figureUnit' }, { name: 'Unit', when: { $entry: 'field.figureUnit' }, styles: { textStyle: tok('text.h2') } })
     ]);
     const opening = b.el('opening', 'header', { name: 'Finding', styles: { base: { ...PAGE, paddingBlockStart: tok('space.2xl'), paddingBlockEnd: tok('space.2xl') } } }, [
       b.el('opening-column', 'div', { name: 'Column', styles: { base: { ...COLUMN, gap: tok('space.xs') } } }, [
-        figure,
-        b.text('meaning', 'p', { $entry: 'field.figureMeaning' }, { name: 'What the figure is', when: { $entry: 'field.figureMeaning' }, styles: { base: { textStyle: tok('text.lead'), maxWidth: '34rem', customCss: 'text-wrap: pretty' } } }),
+        // The figure and what it is are one statement across the page, so a short figure leaves no half of it empty; a long one has its meaning under it.
+        b.el('statement', 'div', { name: 'Figure and meaning', styles: { base: { layout: 'row', wrap: true, align: 'end', rowGap: tok('space.xs'), columnGap: tok('space.2xl') }, phone: { layout: 'stack', align: 'start', gap: tok('space.sm') } } }, [
+          figure,
+          b.text('meaning', 'p', { $entry: 'field.figureMeaning' }, { name: 'What the figure is', when: { $entry: 'field.figureMeaning' }, styles: { base: { textStyle: tok('text.h1'), minWidth: '0', paddingBlockEnd: tok('space.md'), customCss: 'flex: 1 1 26rem; font-weight: 400; font-style: italic; text-wrap: balance' }, tablet: { textStyle: tok('text.h2'), customCss: 'flex: 1 1 26rem; font-weight: 400; font-style: italic; text-wrap: balance' }, phone: { textStyle: tok('text.h2'), paddingBlockEnd: '0', customCss: 'flex: none; font-weight: 400; font-style: italic; text-wrap: balance' } } })
+        ]),
         b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { base: { textStyle: tok('text.h1'), paddingBlockStart: tok('space.xl'), maxWidth: '56rem', customCss: 'text-wrap: balance' } } })
       ])
     ]);

@@ -52,7 +52,6 @@ const SIGNUP: LinkValue = { ...pageLink('home'), anchor: 'signup' };
 const WRITER = 'Ada Whitlock';
 /** A sun print is square, on every screen. */
 const PRINT = { media: { base: { aspectRatio: '1/1' } } };
-const NO_LINK: LinkValue = { type: 'none', target: '' };
 /** What works until a mailing service is connected. */
 const BY_EMAIL = { alternativeLabel: 'Or write to letters@example.com', alternativeLink: { type: 'email', target: 'letters@example.com' } };
 /**
@@ -60,6 +59,27 @@ const BY_EMAIL = { alternativeLabel: 'Or write to letters@example.com', alternat
  * page's other sections, beside the note and its field, as on Home.
  */
 const SIGNUP_COPY = { ...BY_EMAIL, heading: 'Get the letter on Friday', headingLevel: 'h2', lead: 'One email a week and nothing else. Every letter ends with a link to stop them, and it works the first time.', submitLabel: 'Sign up', align: 'spread' };
+
+/** The letter About is: its first sentence, which is the whole garden, as large as a headline; then the rest, signed. */
+function gardenSection(b: ContentBuilder): string {
+  return b.el('garden', 'section', { name: 'The garden and the letter', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.section') } } }, [
+    b.el('garden-column', 'div', { name: 'Column', styles: { base: { layout: 'stack', gap: tok('space.3xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, phone: { gap: tok('space.xl') } } }, [
+      b.text('garden-sentence', 'p', 'I garden a third of an acre on a hill that faces the sea wind, on clay that is wet for half the year and baked hard for the rest.', { name: 'First sentence', styles: { base: { textStyle: tok('text.display'), customCss: 'font-weight: 400; line-height: 1.12; text-wrap: pretty' }, phone: { textStyle: tok('text.h1'), customCss: 'font-weight: 400; line-height: 1.15; text-wrap: pretty' } } }),
+      b.el('garden-letter', 'div', { name: 'Letter and signature', styles: { base: { layout: 'grid', gridTemplate: 'minmax(0, 5fr) minmax(0, 7fr)', columnGap: tok('space.2xl'), align: 'end' }, tablet: { gridTemplate: 'minmax(0, 4fr) minmax(0, 8fr)' }, phone: { layout: 'stack', align: 'stretch', gap: tok('space.xl') } } }, [
+        b.rich('letter', [
+          'I have kept a weather notebook here every morning for eleven years. The letter began as notes to a neighbor who had just moved in and asked what would grow. It turned out that a lot of people wanted to know what would grow, and why it had not.',
+          'I write about my own garden and nobody else’s. When I am wrong about something, the next letter says so.',
+          'Most weeks I lay something from the garden on blue paper and leave it in the sun, and the print goes at the top of the letter. When there has been no sun, there is no print.',
+          'There is no shop and no course, and there never will be. The letter is free. Most weeks it carries a short paragraph from a sponsor, marked as theirs, and that pays for the mailing service.'
+        ], { name: 'Letter', styles: { base: { textStyle: tok('text.lead'), customCss: 'grid-column: 2; grid-row: 1' }, phone: { customCss: 'grid-column: auto; grid-row: auto' } } }),
+        b.el('garden-sign', 'div', { name: 'Signature', styles: { base: { layout: 'stack', gap: tok('space.xs'), customCss: 'grid-column: 1; grid-row: 1' }, phone: { customCss: 'grid-column: auto; grid-row: auto' } } }, [
+          b.text('signature', 'p', WRITER, { name: 'Name', styles: { textStyle: tok('text.h1'), customCss: 'font-style: italic; font-weight: 400' } }),
+          b.link('garden-address', { type: 'email', target: 'letters@example.com' }, 'letters@example.com', 'link', { name: 'Address', styles: { textStyle: tok('text.lead'), customCss: 'display: inline-block; padding-block: max(0px, calc((44px - 1lh) / 2))' } })
+        ])
+      ])
+    ])
+  ]);
+}
 
 /**
  * What goes into a letter, told by last Friday's: from the top of the garden to the fence at the bottom, each passage a
@@ -173,7 +193,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
         jobsSection(b)
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Who writes {siteName}, and from where.' }, (b) => [
-        // Home's navy again, as the head of a letter: the title on it, then the letter itself beside the garden's facts.
+        // Home's navy again, as the head of a letter: the title on it, then the letter itself.
         b.place('hero.split', {
           eyebrow: 'About',
           heading: 'One garden, one writer, every Friday',
@@ -181,35 +201,7 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
           image: { assetId: sampleRef('print-sea-holly'), alt: 'A sun print of a forked stem of sea holly, two spiny heads and jagged leaves, ivory on navy' },
           printed: true
         }, { variant: { tone: 'inverse' }, overrides: PRINT }),
-        b.place('layout.split', {}, {
-          overrides: { container: { base: { 'var:primaryShare': 7 } } },
-          slots: {
-            primary: [
-              b.rich('letter', [
-                'I garden a third of an acre on a hill that faces the sea wind, on clay that is wet for half the year and baked hard for the rest. I have kept a weather notebook here every morning for eleven years.',
-                'The letter began as notes to a neighbor who had just moved in and asked what would grow. It turned out that a lot of people wanted to know what would grow, and why it had not.',
-                'I write about my own garden and nobody else’s. When I am wrong about something, the next letter says so.',
-                'Most weeks I lay something from the garden on blue paper and leave it in the sun, and the print goes at the top of the letter. When there has been no sun, there is no print.',
-                'There is no shop and no course, and there never will be. The letter is free. Most weeks it carries a short paragraph from a sponsor, marked as theirs, and that pays for the mailing service.'
-              ], { name: 'Letter', styles: { textStyle: tok('text.lead') } }),
-              b.text('signature', 'p', WRITER, { name: 'Signature', styles: { textStyle: tok('text.story'), paddingBlockStart: tok('space.md') } })
-            ],
-            secondary: [
-              b.place('block.facts', {
-                heading: 'The garden',
-                headingLevel: 'h2',
-                items: [
-                  { label: 'Size', value: 'A third of an acre', link: NO_LINK },
-                  { label: 'Where', value: 'A windy hill, a mile from the sea', link: NO_LINK },
-                  { label: 'Soil', value: 'Heavy clay: wet until April, hard by July', link: NO_LINK },
-                  { label: 'Zone', value: 'USDA zone 7', link: NO_LINK },
-                  { label: 'Notebook', value: 'Every morning for eleven years', link: NO_LINK },
-                  { label: 'Letters', value: 'letters@example.com', link: { type: 'email', target: 'letters@example.com' } }
-                ]
-              }, { variant: { tone: 'muted', layout: 'stacked' } })
-            ]
-          }
-        }),
+        gardenSection(b),
         slopeSection(b),
         signupSection(b, SIGNUP_COPY, { tone: 'muted', width: 'default' })
       ]),

@@ -264,24 +264,12 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'default', tone: 'muted' }, anchor: 'method' })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Contact {siteName}.' }, (b) => [
-        // The page is its desks: the title across the page, then each address as large as a headline.
-        b.place('contact.details', {
-          eyebrow: 'Contact',
-          heading: 'Ask about a report, a table or a date',
-          headingLevel: 'h1',
-          lead: 'Four desks, each with its own address. If you are not sure which, write to General.',
-          items: [
-            { icon: 'mail', label: 'General', value: 'lab@example.com', link: { type: 'email', target: 'lab@example.com' } },
-            { icon: 'file-text', label: 'Data', value: 'data@example.com', link: { type: 'email', target: 'data@example.com' } },
-            { icon: 'megaphone', label: 'Press', value: 'press@example.com', link: { type: 'email', target: 'press@example.com' } },
-            { icon: 'map', label: 'Office', value: 'Third floor, 40 Quay Street, Harbor City', link: NO_LINK }
-          ]
-        }, { variant: { layout: 'lines' } }),
         // What people write to a research group about: a correction, as a sentence to finish. Not connected to any form
         // service until the author connects it.
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Did we get something wrong?',
+          headingLevel: 'h1',
           lead: 'We correct mistakes in the open: a corrected table says so in its source line, with the date and what changed.',
           endpoint: '',
           accessKey: '',
@@ -289,11 +277,24 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
             { label: 'In', name: 'report', type: 'text', required: true, placeholder: 'a report or a table' },
             { label: 'you say', name: 'quote', type: 'text', required: true, placeholder: 'the words or the figure' },
             { label: 'My name is', name: 'name', type: 'text', required: true, placeholder: '' },
-            { label: 'and you can answer me at', name: 'email', type: 'email', required: true, placeholder: '' },
+            { label: 'Answer me at', name: 'email', type: 'email', required: true, placeholder: '' },
             { label: 'What it should say, and how I know:', name: 'message', type: 'textarea', required: true, placeholder: '' }
           ],
           submitLabel: 'Send the correction'
-        }, { variant: { tone: 'muted', layout: 'sentence' } })
+        }, { variant: { layout: 'sentence' }, overrides: { root: { base: { paddingBlockStart: tok('space.2xl') } }, form: { base: { 'var:sentenceScale': 120 }, phone: { 'var:sentenceScale': 100 } } } }),
+        // For everything else, its desks.
+        b.place('contact.details', {
+          eyebrow: '',
+          heading: 'For anything else, ask a desk',
+          headingLevel: 'h2',
+          lead: 'Four desks, each with its own address. If you are not sure which, write to General.',
+          items: [
+            { icon: 'mail', label: 'General', value: 'lab@example.com', link: { type: 'email', target: 'lab@example.com' } },
+            { icon: 'file-text', label: 'Data', value: 'data@example.com', link: { type: 'email', target: 'data@example.com' } },
+            { icon: 'megaphone', label: 'Press', value: 'press@example.com', link: { type: 'email', target: 'press@example.com' } },
+            { icon: 'map', label: 'Office', value: 'Third floor, 40 Quay Street, Harbor City', link: NO_LINK }
+          ]
+        }, { variant: { layout: 'lines' } })
       ]),
       // The search page the masthead's start side links to (REVIEW.md D13); it is not in the menu.
       kitPage({ key: 'search', title: 'Search', route: '/search/', description: 'Search {siteName}.' }, (b) => [
