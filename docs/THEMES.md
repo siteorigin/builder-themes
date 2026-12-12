@@ -452,9 +452,10 @@ Published, MIT-0. Brief: `themes/solway/BRIEF.md`.
 - **Audience:** appointment-led care and wellbeing: counsellors, physiotherapy and dental practices, yoga and Pilates
   studios, personal trainers, hair salons.
 - **Mood:** human, calm, capable and welcoming; never a spa, never a medical portal.
-- **Signature:** the visit card. One sheet of paper holds the practical facts (place, length, fee or format) and the
-  first step, and crosses the edge of an approachable picture and the foot of a large coloured ground. It returns on
-  services, profiles and the closing invitation.
+- **Signature:** the practical facts and the first step, in the first screen. Place, length, fee or format stand
+  beside an approachable picture on a large coloured ground, set each practice's own way; the theme's mark is the
+  **visit card**, one sheet of paper that holds them and crosses the picture's edge. It returns on services, profiles
+  and the closing invitation.
 - **Fonts:** Lora for headings, Source Sans 3 for reading. Clear Clinic and Morning Light set headings in Source Serif
   4; Track Day and Charcoal Room in heavy Source Sans 3.
 - **Colour:** one opening ground to a look, then a light page: sage, ivory and deep green in Sage Practice.
@@ -462,12 +463,15 @@ Published, MIT-0. Brief: `themes/solway/BRIEF.md`.
   card is the one raised object.
 - **Motion:** a short, brisk lift on entrance.
 - **Kits:**
-  - Willow Counselling (therapist, the default; Sage Practice): words first, the portrait hung from the header.
-  - Move Well Practice (physiotherapist; Morning Light): the picture first, off the page's edge, on marigold.
-  - Parkside Dental (Clear Clinic): the card across a full-height picture, on aqua.
-  - Open Form Studio (yoga and Pilates; First Light): centred words over a panorama, on lilac.
-  - Steady Strength (personal trainer; Track Day): a heavy headline across the page and an outdoor picture cut on a
-    slant.
+  - Willow Counselling (therapist, the default; Sage Practice): words first, the portrait hung from the header, the
+    facts on the visit card.
+  - Move Well Practice (physiotherapist; Morning Light): the picture first, cut to one large curve on marigold, the
+    facts stepping along it.
+  - Parkside Dental (Clear Clinic): a full-height picture on aqua, the facts as a ruled list.
+  - Open Form Studio (yoga and Pilates; First Light): one figure off centre with room around it, on lilac, the facts
+    as a caption.
+  - Steady Strength (personal trainer; Track Day): a heavy headline across the page, an outdoor picture cut on a slant
+    and the facts in heavy type.
   - Kindred Salon (Warm Studio): the words on the card itself, over a wide picture.
 - **Looks:** Sage Practice (the theme's own values), Clear Clinic, Warm Studio (burnt sienna), Morning Light, First
   Light, Track Day (flamingo pink) and Charcoal Room (charcoal and coral), which is no kit's.
@@ -477,13 +481,15 @@ Published, MIT-0. Brief: `themes/solway/BRIEF.md`.
 - **Moves by family:**
   - `shell`: a telephone route and one action, which hangs from the page's top as a small card; a dark practice
     directory.
-  - `hero`, `intro`: six arrangements of words, picture and card; inner pages echo their Home at a quieter scale.
+  - `hero`, `intro`: eight arrangements of words and picture, and five ways to set the facts besides the card; inner
+    pages echo their Home at a quieter scale.
   - `features`: the service guide: what it is, who it suits, how long it takes and its format.
   - `content`: first-visit steps on a timeline with what to prepare; a weekly timetable that becomes a list on a
     phone.
   - `team`: practitioners as cards, a roster read across, tall portraits at different heights or round ones.
   - `pricing`: fees and a service menu on dotted leaders, the unit kept beside the price; passes as plain panels.
-  - `cta`, `contact`: the coloured panel with the card across its foot; hours on the card, a form on it or beside it.
+  - `cta`, `contact`: the coloured panel, with the card across its foot or the details on the panel itself; hours on
+    the card, a form on it or beside it.
 
 ## Pavilion (`pavilion`)
 
