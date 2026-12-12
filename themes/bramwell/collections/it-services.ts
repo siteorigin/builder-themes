@@ -135,7 +135,7 @@ function dependencies(b: B): string[] {
           b.text('title', 'h1', { $entry: 'title' }, { name: 'Service name', styles: { base: { textStyle: tok('text.h1'), color: tok('color.brand'), fontWeight: '500', minWidth: '0' }, phone: { customCss: 'font-size: clamp(1.875rem, 6vw, 2.375rem)' } } }),
           b.el('back', 'div', { name: 'Index', link: collectionLink('services'), styles: {
             base: { textStyle: tok('text.small'), fontWeight: '600', customCss: `display: flex; align-items: center; min-height: 44px; ${LINK}` },
-            'base:hover': { customCss: 'text-decoration-thickness: 2px' }
+            'base:hover': { textDecorationThickness: '2px' }
           } }, [b.text('back-name', 'span', 'All services')])
         ]),
         b.el('drawing', 'section', { name: 'What depends on what', ariaLabel: 'What depends on what', when: field('event'), styles: {
