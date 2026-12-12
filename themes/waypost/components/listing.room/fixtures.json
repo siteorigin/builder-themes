@@ -1,0 +1,457 @@
+{
+	"window-seat": {
+		"props": {
+			"price": "From £165 a night",
+			"priceNote": "Illustrative rate",
+			"actionLabel": "Request availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book/"
+			},
+			"note": "Nothing is booked until you confirm.",
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Sleeps",
+					"value": "2 adults"
+				},
+				{
+					"id": "f1",
+					"label": "Bed",
+					"value": "King, 180 cm"
+				},
+				{
+					"id": "f2",
+					"label": "Size",
+					"value": "28 m²"
+				},
+				{
+					"id": "f3",
+					"label": "Outlook",
+					"value": "River valley"
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The bed beside the window"
+			},
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": ""
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "The bath under the window"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bed is right by the window. There’s a deep bath as well as a walk-in shower."
+						}
+					]
+				}
+			],
+			"items": [
+				{
+					"id": "i1",
+					"group": "In the room",
+					"title": "King bed",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i2",
+					"group": "Around the house",
+					"title": "Breakfast downstairs",
+					"description": "From half past seven"
+				}
+			]
+		}
+	},
+	"one-detail": {
+		"props": {
+			"price": "From £135 a night",
+			"priceNote": "Illustrative rate",
+			"actionLabel": "Request availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book/"
+			},
+			"note": "Nothing is booked until you confirm.",
+			"heading": "Gatehouse Room",
+			"location": "Separate building",
+			"lead": "The courtyard is just outside your door.",
+			"image": {
+				"assetId": "@media:alder-gatehouse-1",
+				"alt": "The small double in the gatehouse"
+			},
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:alder-gatehouse-2",
+						"alt": "Door to the courtyard"
+					},
+					"caption": ""
+				}
+			]
+		},
+		"overrides": {
+			"opening": {
+				"base": {
+					"var:viewShare": 6
+				}
+			}
+		}
+	},
+	"long-name": {
+		"props": {
+			"price": "From £165 a night",
+			"priceNote": "Illustrative rate",
+			"actionLabel": "Request availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book/"
+			},
+			"note": "Nothing is booked until you confirm.",
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Sleeps",
+					"value": "2 adults"
+				},
+				{
+					"id": "f1",
+					"label": "Bed",
+					"value": "King, 180 cm"
+				},
+				{
+					"id": "f2",
+					"label": "Size",
+					"value": "28 m²"
+				},
+				{
+					"id": "f3",
+					"label": "Outlook",
+					"value": "River valley"
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The bed beside the window"
+			},
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": ""
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "The bath under the window"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bed is right by the window. There’s a deep bath as well as a walk-in shower."
+						}
+					]
+				}
+			],
+			"items": [
+				{
+					"id": "i1",
+					"group": "In the room",
+					"title": "King bed",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i2",
+					"group": "Around the house",
+					"title": "Breakfast downstairs",
+					"description": "From half past seven"
+				}
+			],
+			"heading": "The River Keeper’s Room at the Far End of the East Wing",
+			"status": "Fully booked"
+		},
+		"overrides": {
+			"opening": {
+				"base": {
+					"var:viewShare": 8
+				}
+			}
+		}
+	},
+	"without-pictures": {
+		"props": {
+			"price": "From £165 a night",
+			"priceNote": "Illustrative rate",
+			"actionLabel": "Request availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book/"
+			},
+			"note": "Nothing is booked until you confirm.",
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Sleeps",
+					"value": "2 adults"
+				},
+				{
+					"id": "f1",
+					"label": "Bed",
+					"value": "King, 180 cm"
+				},
+				{
+					"id": "f2",
+					"label": "Size",
+					"value": "28 m²"
+				},
+				{
+					"id": "f3",
+					"label": "Outlook",
+					"value": "River valley"
+				}
+			],
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"images": [
+				{
+					"id": "empty",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"caption": "Unshown"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bed is right by the window. There’s a deep bath as well as a walk-in shower."
+						}
+					]
+				}
+			],
+			"items": [
+				{
+					"id": "i1",
+					"group": "In the room",
+					"title": "King bed",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i2",
+					"group": "Around the house",
+					"title": "Breakfast downstairs",
+					"description": "From half past seven"
+				}
+			]
+		}
+	},
+	"bedroom-only": {
+		"props": {
+			"price": "",
+			"priceNote": "Illustrative rate",
+			"actionLabel": "",
+			"actionLink": {
+				"type": "none",
+				"target": ""
+			},
+			"note": "Nothing is booked until you confirm.",
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Sleeps",
+					"value": "2 adults"
+				},
+				{
+					"id": "f1",
+					"label": "Bed",
+					"value": "King, 180 cm"
+				},
+				{
+					"id": "f2",
+					"label": "Size",
+					"value": "28 m²"
+				},
+				{
+					"id": "f3",
+					"label": "Outlook",
+					"value": "River valley"
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The bed beside the window"
+			},
+			"images": [],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bed is right by the window. There’s a deep bath as well as a walk-in shower."
+						}
+					]
+				}
+			],
+			"items": [
+				{
+					"id": "i1",
+					"group": "In the room",
+					"title": "King bed",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i2",
+					"group": "Around the house",
+					"title": "Breakfast downstairs",
+					"description": "From half past seven"
+				}
+			],
+			"status": "Unavailable"
+		}
+	},
+	"all-handles": {
+		"props": {
+			"price": "From £165 a night",
+			"priceNote": "Illustrative rate",
+			"actionLabel": "Request availability",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book/"
+			},
+			"note": "Nothing is booked until you confirm.",
+			"facts": [
+				{
+					"id": "f0",
+					"label": "Sleeps",
+					"value": "2 adults"
+				},
+				{
+					"id": "f1",
+					"label": "Bed",
+					"value": "King, 180 cm"
+				},
+				{
+					"id": "f2",
+					"label": "Size",
+					"value": "28 m²"
+				},
+				{
+					"id": "f3",
+					"label": "Outlook",
+					"value": "River valley"
+				}
+			],
+			"image": {
+				"assetId": "@media:alder-valley-1",
+				"alt": "The bed beside the window"
+			},
+			"images": [
+				{
+					"id": "p1",
+					"image": {
+						"assetId": "@media:alder-valley-2",
+						"alt": "The window seat looking down the valley"
+					},
+					"caption": ""
+				},
+				{
+					"id": "p2",
+					"image": {
+						"assetId": "@media:alder-valley-3",
+						"alt": "The bathroom"
+					},
+					"caption": "The bath under the window"
+				}
+			],
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "The bed is right by the window. There’s a deep bath as well as a walk-in shower."
+						}
+					]
+				}
+			],
+			"items": [
+				{
+					"id": "i1",
+					"group": "In the room",
+					"title": "King bed",
+					"description": "Linen from a local mill"
+				},
+				{
+					"id": "i2",
+					"group": "Around the house",
+					"title": "Breakfast downstairs",
+					"description": "From half past seven"
+				}
+			]
+		},
+		"overrides": {
+			"title": {
+				"base": {
+					"maxWidth": "42rem"
+				}
+			},
+			"opening": {
+				"base": {
+					"maxWidth": "54rem"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "17ch"
+				}
+			},
+			"details": {
+				"base": {
+					"maxWidth": "54rem",
+					"marginBlockStart": "52px",
+					"var:detailCopyWidth": 50
+				}
+			},
+			"panorama": {
+				"base": {
+					"marginBlockStart": "52px"
+				}
+			},
+			"body": {
+				"base": {
+					"maxWidth": "24ch"
+				}
+			}
+		}
+	}
+}

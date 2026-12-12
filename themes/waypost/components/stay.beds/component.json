@@ -1,0 +1,420 @@
+{
+	"componentId": "stay.beds",
+	"contractVersion": 1,
+	"name": "Who sleeps where",
+	"description": "The beds in each room, drawn at one scale along one floor line, with the room’s name, its beds and what to know under each, then its photograph. For a cottage, a villa or an apartment let as a whole. Without drawings the photographs stand in their place.",
+	"category": "content",
+	"tags": [
+		"beds",
+		"bedrooms",
+		"sleeps",
+		"cottage",
+		"holiday let",
+		"accommodation",
+		"rooms",
+		"illustration"
+	],
+	"icon": "bed-double",
+	"properties": {
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Who’s sleeping where?",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks."
+		},
+		"lead": {
+			"type": "string",
+			"label": "Opening line",
+			"default": "Five people, in three bedrooms.",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"rooms": {
+			"type": "list",
+			"label": "Rooms",
+			"itemLabel": "Room",
+			"fields": {
+				"title": {
+					"type": "string",
+					"label": "Room name",
+					"default": "Bedroom",
+					"required": true,
+					"sampleDefault": true
+				},
+				"beds": {
+					"type": "string",
+					"label": "Beds",
+					"default": "One double bed",
+					"sampleDefault": true,
+					"description": "Each bed in the room, in plain words."
+				},
+				"text": {
+					"type": "string",
+					"label": "What to know",
+					"default": "",
+					"multiline": true,
+					"description": "A steep stair, a low ceiling, the way to the bathroom."
+				},
+				"drawing": {
+					"type": "image",
+					"label": "Drawing of the beds",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Seen from the foot of the bed, on a transparent ground, trimmed to the bed on all four sides. Every room’s drawing should be at the same scale."
+				},
+				"size": {
+					"type": "number",
+					"label": "Width of the drawing",
+					"default": 150,
+					"min": 40,
+					"max": 500,
+					"step": 1,
+					"description": "How wide the beds are, in centimetres or any unit you keep to for every room. The rooms take their places from it, so a double stays wider than a single."
+				},
+				"photo": {
+					"type": "image",
+					"label": "Photograph of the room",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Opens full size."
+				}
+			},
+			"default": [
+				{
+					"id": "r1",
+					"title": "Main bedroom",
+					"beds": "One double bed",
+					"text": "The window looks out to sea.",
+					"size": 145
+				},
+				{
+					"id": "r2",
+					"title": "Twin bedroom",
+					"beds": "Two single beds",
+					"text": "They share a bedside table.",
+					"size": 200
+				},
+				{
+					"id": "r3",
+					"title": "Attic bedroom",
+					"beds": "One single bed",
+					"text": "It is under the eaves, up a steep stair.",
+					"size": 103
+				}
+			],
+			"max": 9,
+			"titleField": "title",
+			"sampleDefault": true,
+			"description": "Up to four rooms stand side by side on one floor. More than four stand three to a row."
+		},
+		"note": {
+			"type": "string",
+			"label": "Closing note",
+			"default": "",
+			"multiline": true,
+			"description": "What everyone shares, such as the bathroom and the towels."
+		}
+	},
+	"copyFields": [
+		"heading",
+		"lead",
+		"rooms.title",
+		"rooms.beds",
+		"rooms.text",
+		"rooms.drawing",
+		"rooms.photo",
+		"note"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "intro",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							},
+							"when": {
+								"$prop": "lead"
+							}
+						}
+					]
+				},
+				{
+					"kind": "element",
+					"id": "rooms",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-rooms",
+							"list": "rooms",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-room",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "text",
+											"id": "title",
+											"tag": "h2",
+											"text": {
+												"$item": "title"
+											},
+											"when": {
+												"$item": "title"
+											},
+											"itemHeading": true
+										},
+										{
+											"kind": "text",
+											"id": "beds",
+											"tag": "p",
+											"text": {
+												"$item": "beds"
+											},
+											"when": {
+												"$item": "beds"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "detail",
+											"tag": "p",
+											"text": {
+												"$item": "text"
+											},
+											"when": {
+												"$item": "text"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"kind": "text",
+					"id": "note",
+					"tag": "p",
+					"text": {
+						"$prop": "note"
+					},
+					"when": {
+						"$prop": "note"
+					}
+				}
+			]
+		}
+	},
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"background",
+				"minHeight"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Wall behind the heading",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"lead": {
+			"nodeId": "lead",
+			"label": "Opening line",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"rooms": {
+			"nodeId": "rooms",
+			"label": "Rooms",
+			"styleControls": [
+				"maxWidth",
+				"columnGap"
+			],
+			"variables": {
+				"floorDepth": {
+					"css": "--beds-floor-depth",
+					"kind": "number",
+					"label": "Floor in front of the beds",
+					"description": "How far the beds stand in front of the wall, as a percentage of the usual depth.",
+					"min": 50,
+					"max": 150,
+					"step": 10,
+					"default": 100,
+					"presets": [
+						{
+							"value": 50,
+							"label": "Shallow"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 150,
+							"label": "Deep"
+						}
+					]
+				},
+				"photoHeight": {
+					"css": "--beds-photo-height",
+					"kind": "number",
+					"label": "Photograph height",
+					"description": "The height of every room’s photograph, as a percentage of its usual height.",
+					"min": 60,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Lower"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 130,
+							"label": "Taller"
+						}
+					]
+				}
+			}
+		},
+		"drawing": {
+			"nodeId": "drawing",
+			"label": "Drawing",
+			"styleControls": [
+				"opacity"
+			]
+		},
+		"text": {
+			"nodeId": "text",
+			"label": "Room words",
+			"styleControls": [
+				"paddingBlock"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Room name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			],
+			"list": "rooms"
+		},
+		"beds": {
+			"nodeId": "beds",
+			"label": "Beds",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"detail": {
+			"nodeId": "detail",
+			"label": "Detail",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"photo": {
+			"nodeId": "photo",
+			"label": "Photograph",
+			"styleControls": [
+				"objectPosition"
+			]
+		},
+		"note": {
+			"nodeId": "note",
+			"label": "Closing note",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		}
+	}
+}

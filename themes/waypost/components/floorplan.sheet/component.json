@@ -318,7 +318,10 @@
 			"label": "Tab",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"panel": {
@@ -349,7 +352,9 @@
 			"label": "Caption",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"download": {
@@ -357,7 +362,10 @@
 			"label": "Download link",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"note": {
@@ -368,6 +376,59 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
+		"plate": {
+			"nodeId": "plate",
+			"label": "Plan paper",
+			"list": "items",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Heading column",
+			"styleControls": []
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Lead column",
+			"styleControls": []
+		},
+		"introLayout": {
+			"nodeId": "introLayout",
+			"label": "Introduction layout",
+			"variables": {
+				"headingShare": {
+					"css": "--floorplan-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "Share of twelve taken by the heading beside the lead on desktop.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
 		}
 	},
 	"variantAxes": {
@@ -426,6 +487,20 @@
 				],
 				"note": "Plans are a guide to the layout and not to scale."
 			}
+		}
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and lead",
+			"part": "introLayout",
+			"variable": "headingShare",
+			"between": [
+				"titleColumn",
+				"leadColumn"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	]
 }

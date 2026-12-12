@@ -582,5 +582,64 @@
 				}
 			}
 		}
+	},
+	"all-handles": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote from a guest, in their own words.",
+					"name": "Maren H.",
+					"role": "Walked the headland path",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "A smiling guest in a green fleece"
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote from a guest, in their own words.",
+					"name": "Idris V.",
+					"role": "Cycled the lanes",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "A guest in a navy jacket"
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote from a guest, in their own words.",
+					"name": "A guest",
+					"role": "",
+					"source": "Where and when it was given",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"rowGap": "42px"
+				}
+			},
+			"featuredCard": {
+				"base": {
+					"rowGap": "48px"
+				}
+			},
+			"person": {
+				"base": {
+					"columnGap": "25px"
+				}
+			}
+		}
 	}
 }

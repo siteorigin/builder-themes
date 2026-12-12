@@ -443,7 +443,33 @@
 			"styleControls": [
 				"gap",
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"pictureWidthScale": {
+					"css": "--posts-picture-scale",
+					"kind": "number",
+					"label": "Post picture width",
+					"description": "The width of pictures in side-by-side rows, as a percentage of their usual width.",
+					"min": 75,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Narrower"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 120,
+							"label": "Wider"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -486,7 +512,9 @@
 			"label": "Card title",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock",
+				"minHeight"
 			]
 		},
 		"cardMeta": {
@@ -511,6 +539,14 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
 			]
 		}
 	},
@@ -559,6 +595,9 @@
 				},
 				"latest": {
 					"label": "Latest pictured, earlier as rows"
+				},
+				"log": {
+					"label": "Log: newest large, earlier as dated rows"
 				},
 				"text": {
 					"label": "Text only"

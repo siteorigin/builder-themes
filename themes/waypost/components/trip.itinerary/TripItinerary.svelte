@@ -67,8 +67,8 @@
 								{#if steps.includes(step)}
 									<li class={['trip__step', has(step.time) && !fitsRail(step.time) && 'trip__step--time-above', so_o?.step, so_oi?.[step.id]?.step]}>
 										{#if has(step.time)}<p data-so-text={so_text?.('items.time', step.id)} class={['trip__time', so_o?.time, so_oi?.[step.id]?.time]}>{#if CLOCK.test(step.time)}<bdo dir="ltr">{step.time}</bdo>{:else}{step.time}{/if}</p>{/if}
-										<span class={['trip__node', so_o?.node]} aria-hidden="true"></span>
-										<div class="trip__content">
+										<span class="trip__rail" aria-hidden="true"><span class={['trip__node', so_o?.node]}></span></span>
+										<div class={['trip__content', so_o?.stepContent, so_oi?.[step.id]?.stepContent]}>
 											<svelte:element this={stepHeading} data-so-text={so_text?.('items.title', step.id)} class={['trip__title', so_o?.title, so_oi?.[step.id]?.title]}>{step.title}</svelte:element>
 											{#if has(step.place)}<p data-so-text={so_text?.('items.place', step.id)} class={['trip__place', so_o?.place]}>{step.place}</p>{/if}
 											{#if has(step.text)}<SoRichText data-so-text={so_text?.('items.text', step.id)} value={step.text} class={['trip__text', so_o?.text]} />{/if}
@@ -204,11 +204,22 @@
 		font-variant-numeric: tabular-nums;
 		color: var(--trip-accent);
 	}
-	.trip__node {
+	.trip__rail {
 		position: relative;
 		grid-area: node;
+		display: flex;
 	}
-	.trip__node::before {
+	.trip__node {
+		position: relative;
+		align-self: start;
+		flex: none;
+		inline-size: 0.6rem;
+		block-size: 0.6rem;
+		margin-block-start: 0.75rem;
+		margin-inline: auto;
+		background: var(--trip-accent);
+	}
+	.trip__rail::before {
 		content: '';
 		position: absolute;
 		inset-block: 0;
@@ -216,24 +227,15 @@
 		width: 1px;
 		background: var(--trip-rule);
 	}
-	.trip__node::after {
-		content: '';
-		position: absolute;
-		inset-block-start: 0.75rem;
-		inset-inline-start: calc(50% - 0.3rem);
-		width: 0.6rem;
-		height: 0.6rem;
-		background: var(--trip-accent);
-	}
 	/* The rail starts at the first node and ends at the last, and a lone step draws no line. */
-	:where(.trip__step:first-child) .trip__node::before {
+	:where(.trip__step:first-child) .trip__rail::before {
 		inset-block-start: 1.05rem;
 	}
-	:where(.trip__step:last-child) .trip__node::before {
+	:where(.trip__step:last-child) .trip__rail::before {
 		inset-block-end: auto;
 		height: 1.05rem;
 	}
-	:where(.trip__step:first-child:last-child) .trip__node::before {
+	:where(.trip__step:first-child:last-child) .trip__rail::before {
 		display: none;
 	}
 

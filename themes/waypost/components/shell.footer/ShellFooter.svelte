@@ -26,7 +26,7 @@
 		showLogo = false,
 		logo = null,
 		showSiteName = true,
-		tagline = 'A line about what this site is for.',
+		tagline = 'A quiet place to stay, beside the river.',
 		linksHeading = 'Explore',
 		links2Heading = '',
 		links3Heading = '',
@@ -69,6 +69,7 @@
 		const columnOf = (item) => (all.some((c) => c.key === item.column) ? item.column : '1');
 		return all.map((c) => ({ ...c, items: items.filter((item) => columnOf(item) === c.key) })).filter((c) => c.items.length);
 	});
+	const hasLinks = $derived(columns.length > 0 || (has(contact) && !oneRow));
 	const logoShown = $derived(!!showLogo && !!logo?.src);
 	const named = $derived(has(siteName));
 </script>
@@ -76,59 +77,63 @@
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__columns', so_o?.columns]}>
-			<div class="footer__brand">
-				{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
-				<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
-				{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
-			</div>
-			{#if has(social)}
-				<ul class="footer__social">
-					{#each social as item (item.id)}
-						{#if has(item.link)}
-							<li>
-								<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
-									<SoIcon name={item.icon} />
-								</SoLink>
-							</li>
-						{/if}
-					{/each}
-				</ul>
-			{/if}
-			{#if columns.length || (has(contact) && !oneRow)}
-				<div class="footer__links">
-					{#if has(contact) && !oneRow}
-						<div class="footer__column">
-							{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
-							<ul class="footer__list footer__contact">
-								{#each contact as item (item.id)}
-									<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-								{/each}
-							</ul>
-						</div>
+			<div class={['footer__brand-layout', so_o?.brandLayout]}>
+				<div class={['footer__brand-column', hasLinks && so_o?.brandColumn]}>
+					<div class="footer__brand">
+						{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
+						<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
+						{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class={['footer__tagline', so_o?.tagline]}>{tagline}</p>{/if}
+					</div>
+					{#if has(social)}
+						<ul class="footer__social">
+							{#each social as item (item.id)}
+								{#if has(item.link)}
+									<li>
+										<SoLink link={item.link} card="span" class="footer__social-link" aria-label={has(item.label) ? item.label : undefined}>
+											<SoIcon name={item.icon} />
+										</SoLink>
+									</li>
+								{/if}
+							{/each}
+						</ul>
 					{/if}
-					{#each columns as column (column.key)}
-						<nav class="footer__column" aria-label={has(column.heading) ? column.heading : column.name}>
-							{#if has(column.heading) && !oneRow}
-								{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
-								{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
-								{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
-								{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
-							{/if}
-							<ul class="footer__list">
-								{#each column.items as item (item.id)}
-									<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
-								{/each}
-							</ul>
-						</nav>
-					{/each}
 				</div>
-			{/if}
+				{#if hasLinks}
+					<div class={['footer__links', so_o?.links]}>
+						{#if has(contact) && !oneRow}
+							<div class="footer__column">
+								{#if has(contactHeading)}<h2 data-so-text={so_text?.('contactHeading')} class="footer__heading">{contactHeading}</h2>{/if}
+								<ul class="footer__list footer__contact">
+									{#each contact as item (item.id)}
+										<li><SoLink data-so-text={so_text?.('contact.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+									{/each}
+								</ul>
+							</div>
+						{/if}
+						{#each columns as column (column.key)}
+							<nav class="footer__column" aria-label={has(column.heading) ? column.heading : column.name}>
+								{#if has(column.heading) && !oneRow}
+									{#if column.key === '1'}<h2 data-so-text={so_text?.('linksHeading')} class="footer__heading">{linksHeading}</h2>
+									{:else if column.key === '2'}<h2 data-so-text={so_text?.('links2Heading')} class="footer__heading">{links2Heading}</h2>
+									{:else if column.key === '3'}<h2 data-so-text={so_text?.('links3Heading')} class="footer__heading">{links3Heading}</h2>
+									{:else}<h2 data-so-text={so_text?.('links4Heading')} class="footer__heading">{links4Heading}</h2>{/if}
+								{/if}
+								<ul class="footer__list">
+									{#each column.items as item (item.id)}
+										<li><SoLink data-so-text={so_text?.('links.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
+									{/each}
+								</ul>
+							</nav>
+						{/each}
+					</div>
+				{/if}
+			</div>
 		</div>
 		{@render slot_newsletter?.()}
 		<div class="footer__small">
 			<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
 			{#if has(legal)}
-				<ul class="footer__legal">
+				<ul class={['footer__legal', so_o?.legal]}>
 					{#each legal as item (item.id)}
 						<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 					{/each}
@@ -142,8 +147,9 @@
 	/* The ground is dark teal. What is drawn straight on it (links, focus, buttons in the sign-up form) takes the dark
 	   ground's ink, and the hairlines are the text colour at a low strength. */
 	.footer {
+		align-content: center;
 		--footer-line: color-mix(in srgb, currentColor 22%, transparent);
-		padding-block: var(--so-space-3xl) var(--so-space-xl);
+		padding-block: var(--so-space-2xl) var(--so-space-lg);
 		padding-inline: var(--so-container-gutter);
 		font-family: var(--so-text-small-family);
 		font-size: var(--so-text-small-size);
@@ -177,13 +183,22 @@
 
 	/* The head of the footer: the name and tagline at the start, the social marks at the end; the columns hang from a rule under it. */
 	.footer__columns {
+		--footer-brand-width: 40;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
 	}
+	.footer__brand-layout {
+		--footer-split: 6;
+		display: contents;
+	}
+	.footer__brand-column {
+		display: contents;
+	}
 	.footer__brand {
-		display: grid;
-		justify-items: start;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
 		gap: var(--so-space-sm);
 	}
 	:where(.footer__brand) :global(.footer__logo) {
@@ -322,7 +337,54 @@
 			grid-column: 1 / -1;
 		}
 	}
+	/* From a desktop up the destination's name stands large at the start, the social marks under it, and the columns
+	   hang beside it from one line, so the whole foot is one block. */
 	@media (min-width: 1024px) {
+		.footer {
+			padding-block: max(var(--so-space-section) * 0.9, 4.5rem) var(--so-space-xl);
+		}
+		.footer__columns:where(:has(.footer__links)) {
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--footer-brand-width) / 100)) minmax(0, 1fr);
+			grid-template-rows: auto 1fr;
+			column-gap: var(--so-space-2xl);
+			align-items: start;
+		}
+		.footer__links {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+			column-gap: var(--so-space-lg);
+			padding-block-start: var(--so-space-sm);
+			border-block-start: 0;
+		}
+		.footer__name {
+			font-family: var(--so-text-display-family);
+			font-size: calc(var(--so-text-display-size) * 0.8);
+			line-height: var(--so-text-display-line-height);
+			letter-spacing: var(--so-text-display-tracking);
+		}
+		.footer__tagline {
+			max-width: 24em;
+		}
+	}
+	@media (min-width: 1280px) {
+		.footer__columns:where(:has(.footer__links)) {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: auto;
+		}
+		.footer__brand-layout:where(:has(.footer__links)) {
+			display: grid;
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--footer-split) / 12)) minmax(0, 1fr);
+			grid-template-rows: auto 1fr;
+			gap: inherit;
+			align-items: start;
+		}
+		.footer__brand-column:where(.footer__brand-layout:has(.footer__links) > *) {
+			display: grid;
+			grid-row: 1 / span 2;
+			grid-template-rows: subgrid;
+			align-self: stretch;
+			align-items: start;
+		}
 		.footer__links {
 			column-gap: var(--so-space-2xl);
 		}

@@ -635,5 +635,427 @@
 			"items": [],
 			"note": ""
 		}
+	},
+	"distances": {
+		"props": {
+			"eyebrow": "Seaward Cottage",
+			"heading": "On the doorstep",
+			"lead": "",
+			"note": "Distances are supplied by the owner and measured on foot.",
+			"items": [
+				{
+					"name": "Portreath Beach",
+					"kind": "Beach",
+					"distance": "8 min walk",
+					"text": "A pebble bay with a small cafe at the top of the slipway.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/beach"
+					},
+					"id": "item-1"
+				},
+				{
+					"name": "The Harbour Inn",
+					"kind": "Food",
+					"distance": "12 min walk",
+					"text": "Fish and chips, local ale and a fire on cold evenings.",
+					"id": "item-2"
+				},
+				{
+					"name": "Headland coast path",
+					"kind": "Walk",
+					"distance": "Starts at the gate",
+					"text": "The path west along the cliffs begins at the end of the lane.",
+					"id": "item-3"
+				}
+			]
+		},
+		"variants": {
+			"layout": "distances"
+		}
+	},
+	"distances-long": {
+		"props": {
+			"eyebrow": "Alder House in the river valley, Aldermoor",
+			"heading": "A great many places worth walking, cycling or driving to from the house",
+			"lead": "We have collected the places guests ask about most, with distances written by the family who run the house, who have walked every one of them.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "The long riverside path to the old stone bridge and the weir pool beyond the water meadows",
+					"kind": "Walk, riverside and suitable for most abilities",
+					"distance": "About 25 minutes on foot, or ten minutes by bicycle if the path is dry",
+					"text": "A flat and mostly shaded path beside the water, with benches every few hundred metres and a place to leave a bicycle at the bridge. It can be wet after heavy rain, so wear boots.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/path"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Aldermoor village market",
+					"kind": "Food",
+					"distance": "15 min walk",
+					"text": "Bread, cheese and coffee on Saturday mornings.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "Distances are supplied by the owner, were measured on foot or by bicycle in dry weather and are approximate. Please check conditions before you set out."
+		},
+		"variants": {
+			"layout": "distances"
+		}
+	},
+	"distances-none": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"name": "The river path",
+					"kind": "Walk",
+					"distance": "",
+					"text": "A flat riverside path to the old stone bridge.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "The village market",
+					"kind": "Food",
+					"distance": "",
+					"text": "Saturday mornings in the square.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "Heron Hill",
+					"kind": "",
+					"distance": "",
+					"text": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "distances"
+		}
+	},
+	"distances-inverse": {
+		"props": {},
+		"variants": {
+			"tone": "inverse",
+			"layout": "distances"
+		}
+	},
+	"distances-linked": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"name": "The river path",
+					"kind": "Walk",
+					"distance": "10 min walk",
+					"text": "A flat riverside path to the old stone bridge and back, with benches along the way.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-1"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Aldermoor village market",
+					"kind": "Food",
+					"distance": "15 min walk",
+					"text": "Bread, cheese and coffee on Saturday mornings, in the square beside the church.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-2"
+					}
+				},
+				{
+					"id": "item-3",
+					"name": "The old schoolhouse pottery",
+					"kind": "Workshop",
+					"distance": "5 min drive",
+					"text": "Short wheel-throwing sessions for beginners, and a small shop.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-3"
+					}
+				},
+				{
+					"id": "item-4",
+					"name": "Heron Hill viewpoint",
+					"kind": "Walk",
+					"distance": "30 min walk",
+					"text": "A steady climb with a wide view back over the valley and the river.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-4"
+					}
+				},
+				{
+					"id": "item-5",
+					"name": "The market town and station",
+					"kind": "Travel",
+					"distance": "12 min drive",
+					"text": "Shops, a pharmacy and trains to the city.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/p/item-5"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "distances"
+		}
+	},
+	"heading-width-min": {
+		"props": {
+			"eyebrow": "Alder House in the river valley, Aldermoor",
+			"heading": "A great many places worth walking, cycling or driving to from the house",
+			"lead": "We have collected the places guests ask about most, with distances written by the family who run the house, who have walked every one of them.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "The long riverside path to the old stone bridge and the weir pool beyond the water meadows",
+					"kind": "Walk, riverside and suitable for most abilities",
+					"distance": "About 25 minutes on foot, or ten minutes by bicycle if the path is dry",
+					"text": "A flat and mostly shaded path beside the water, with benches every few hundred metres and a place to leave a bicycle at the bridge. It can be wet after heavy rain, so wear boots.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/path"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Aldermoor village market",
+					"kind": "Food",
+					"distance": "15 min walk",
+					"text": "Bread, cheese and coffee on Saturday mornings.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "Distances are supplied by the owner, were measured on foot or by bicycle in dry weather and are approximate. Please check conditions before you set out."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"heading-width-max": {
+		"props": {
+			"eyebrow": "Alder House in the river valley, Aldermoor",
+			"heading": "A great many places worth walking, cycling or driving to from the house",
+			"lead": "We have collected the places guests ask about most, with distances written by the family who run the house, who have walked every one of them.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "The long riverside path to the old stone bridge and the weir pool beyond the water meadows",
+					"kind": "Walk, riverside and suitable for most abilities",
+					"distance": "About 25 minutes on foot, or ten minutes by bicycle if the path is dry",
+					"text": "A flat and mostly shaded path beside the water, with benches every few hundred metres and a place to leave a bicycle at the bridge. It can be wet after heavy rain, so wear boots.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/path"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Aldermoor village market",
+					"kind": "Food",
+					"distance": "15 min walk",
+					"text": "Bread, cheese and coffee on Saturday mornings.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "Distances are supplied by the owner, were measured on foot or by bicycle in dry weather and are approximate. Please check conditions before you set out."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"all-handles": {
+		"props": {
+			"eyebrow": "Alder House in the river valley, Aldermoor",
+			"heading": "A great many places worth walking, cycling or driving to from the house",
+			"lead": "We have collected the places guests ask about most, with distances written by the family who run the house, who have walked every one of them.",
+			"items": [
+				{
+					"id": "item-1",
+					"name": "The long riverside path to the old stone bridge and the weir pool beyond the water meadows",
+					"kind": "Walk, riverside and suitable for most abilities",
+					"distance": "About 25 minutes on foot, or ten minutes by bicycle if the path is dry",
+					"text": "A flat and mostly shaded path beside the water, with benches every few hundred metres and a place to leave a bicycle at the bridge. It can be wet after heavy rain, so wear boots.",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/path"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Aldermoor village market",
+					"kind": "Food",
+					"distance": "15 min walk",
+					"text": "Bread, cheese and coffee on Saturday mornings.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			],
+			"note": "Distances are supplied by the owner, were measured on foot or by bicycle in dry weather and are approximate. Please check conditions before you set out."
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"maxWidth": "58rem",
+					"rowGap": "3rem",
+					"var:headingShare": 5
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "18rem"
+				}
+			},
+			"item": {
+				"base": {
+					"gap": "1rem"
+				}
+			},
+			"text": {
+				"base": {
+					"maxWidth": "14em"
+				}
+			}
+		},
+		"after": [
+			{
+				"component": "area.guide",
+				"props": {
+					"eyebrow": "Stonewater Residences",
+					"heading": "The neighbourhood",
+					"lead": "",
+					"note": "Distances are supplied by the developer and are approximate.",
+					"items": [
+						{
+							"name": "Quay Road promenade",
+							"kind": "Outdoors",
+							"distance": "1 min walk",
+							"text": "A paved waterfront walk along the front of the development.",
+							"id": "item-1"
+						},
+						{
+							"name": "Harbourside station",
+							"kind": "Travel",
+							"distance": "6 min walk",
+							"text": "Trains to the city and the airport.",
+							"id": "item-2"
+						},
+						{
+							"name": "Fish Quay market",
+							"kind": "Food",
+							"distance": "9 min walk",
+							"text": "Weekend stalls and a daily bakery.",
+							"id": "item-3"
+						},
+						{
+							"name": "Stonewater Primary",
+							"kind": "School",
+							"distance": "11 min walk",
+							"text": "A local primary school with its own playing field.",
+							"id": "item-4"
+						}
+					]
+				},
+				"variants": {
+					"layout": "columns"
+				},
+				"overrides": {
+					"columns": {
+						"base": {
+							"columnGap": "4rem"
+						}
+					}
+				}
+			},
+			{
+				"component": "area.guide",
+				"props": {
+					"eyebrow": "Seaward Cottage",
+					"heading": "On the doorstep",
+					"lead": "",
+					"note": "Distances are supplied by the owner and measured on foot.",
+					"items": [
+						{
+							"name": "Portreath Beach",
+							"kind": "Beach",
+							"distance": "8 min walk",
+							"text": "A pebble bay with a small cafe at the top of the slipway.",
+							"link": {
+								"type": "url",
+								"target": "https://example.com/beach"
+							},
+							"id": "item-1"
+						},
+						{
+							"name": "The Harbour Inn",
+							"kind": "Food",
+							"distance": "12 min walk",
+							"text": "Fish and chips, local ale and a fire on cold evenings.",
+							"id": "item-2"
+						},
+						{
+							"name": "Headland coast path",
+							"kind": "Walk",
+							"distance": "Starts at the gate",
+							"text": "The path west along the cliffs begins at the end of the lane.",
+							"id": "item-3"
+						}
+					]
+				},
+				"variants": {
+					"layout": "distances"
+				},
+				"overrides": {
+					"distances": {
+						"base": {
+							"rowGap": "4rem"
+						}
+					},
+					"list": {
+						"base": {
+							"var:distanceShare": 5
+						}
+					}
+				}
+			}
+		]
 	}
 }

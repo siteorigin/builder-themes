@@ -287,7 +287,8 @@
 			"nodeId": "item",
 			"label": "Items",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"gap"
 			]
 		},
 		"time": {
@@ -323,6 +324,46 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight"
+			]
+		},
+		"days": {
+			"nodeId": "days",
+			"label": "Schedule",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"dayHeadingShare": {
+					"css": "--schedule-day-split",
+					"kind": "number",
+					"label": "Day heading width",
+					"description": "How many of twelve columns each day heading takes beside its schedule, from desktop up.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide schedule"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
+		"dayGroup": {
+			"nodeId": "dayGroup",
+			"label": "Day group",
+			"styleControls": [
+				"rowGap"
 			]
 		}
 	},

@@ -18,7 +18,7 @@
 		initials = 'CN',
 		sourceLabel = '',
 		sourceLink = null,
-		disclosure = 'A sample quote: replace it with a client’s own words, used with their permission.',
+		disclosure = 'A sample quote, not a client’s own words.',
 		variant_size = 'default',
 		variant_tone = 'default',
 		so_text,
@@ -43,7 +43,9 @@
 	{#if has(portrait) || has(initials) || has(name) || has(role) || has(sourceLabel) || has(disclosure)}
 		<figcaption class={['testimonial__attribution', so_o?.attribution]}>
 			{#if has(portrait)}
-				<SoImage image={portrait} eager={so_eager} sizes="auto, 100vw" class={['testimonial__portrait', so_o?.portrait]} />
+				<div class="testimonial__portrait-frame">
+					<SoImage image={portrait} eager={so_eager} sizes="auto, 100vw" class={['testimonial__portrait', so_o?.portrait]} />
+				</div>
 			{:else if has(initials)}
 				<span data-so-text={so_text?.('initials')} class="testimonial__initials">{initials}</span>
 			{/if}
@@ -128,10 +130,13 @@
 		padding-block-start: var(--so-space-sm);
 		border-block-start: 1px solid var(--testimonial-rule);
 	}
-	:global(.testimonial__portrait) {
+	.testimonial__portrait-frame {
 		grid-row: span 3;
-		width: 3.5rem;
-		height: 4.375rem;
+	}
+	:where(.testimonial__portrait-frame) :global(.testimonial__portrait) {
+		inline-size: 3.5rem;
+		block-size: auto;
+		aspect-ratio: 4 / 5;
 		object-fit: cover;
 		border-radius: var(--so-radius-sm);
 	}
@@ -151,10 +156,10 @@
 		letter-spacing: var(--so-text-small-tracking);
 		font-weight: var(--so-text-button-weight);
 	}
-	.testimonial__attribution > :where(:not(.testimonial__portrait, .testimonial__initials)) {
+	.testimonial__attribution > :where(:not(.testimonial__portrait-frame, .testimonial__initials)) {
 		grid-column: 2;
 	}
-	.testimonial__attribution > :where(:first-child:not(.testimonial__portrait, .testimonial__initials)) {
+	.testimonial__attribution > :where(:first-child:not(.testimonial__portrait-frame, .testimonial__initials)) {
 		grid-column: 1 / -1;
 	}
 	.testimonial__name {

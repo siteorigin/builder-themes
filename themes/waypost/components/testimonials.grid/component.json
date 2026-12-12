@@ -62,7 +62,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Sample quotes: replace them with your guests’ own words, used with their permission.",
+			"default": "Sample quotes, not from real guests.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -422,7 +422,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -451,7 +452,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -473,6 +475,14 @@
 				"aspectRatio"
 			],
 			"list": "items"
+		},
+		"person": {
+			"nodeId": "person",
+			"label": "Attribution",
+			"list": "items",
+			"styleControls": [
+				"columnGap"
+			]
 		}
 	},
 	"examples": [

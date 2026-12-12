@@ -102,5 +102,28 @@
 				"target": "https://example.com/request"
 			}
 		}
+	},
+	"all-handles": {
+		"props": {
+			"primaryLabel": "Request availability",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/request"
+			},
+			"secondaryLabel": "Call reception",
+			"secondaryLink": {
+				"type": "tel",
+				"target": "+441632960018"
+			}
+		},
+		"overrides": {
+			"link": {
+				"base": {
+					"paddingBlock": "1.25rem",
+					"paddingInline": "2rem",
+					"minHeight": "4rem"
+				}
+			}
+		}
 	}
 }

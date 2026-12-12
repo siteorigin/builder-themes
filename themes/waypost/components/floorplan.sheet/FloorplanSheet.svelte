@@ -66,17 +66,29 @@
 
 {#if has(plans) || so_editing}
 	<section
-		class={['floorplan', 'so-section', `floorplan--tone-${variant_tone}`, so_o?.root, className]}
+		class={['floorplan', !hasIntro && 'floorplan--bare', 'so-section', `floorplan--tone-${variant_tone}`, so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	>
-		<div class="floorplan__inner">
+		<div class={['floorplan__inner', so_o?.container]}>
 			{#if hasIntro}
 				<div class={['floorplan__intro', so_o?.intro]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="floorplan__eyebrow">{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['floorplan__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['floorplan__lead', so_o?.lead]}>{lead}</p>{/if}
+					<div class={['floorplan__intro-layout', so_o?.introLayout]}>
+						{#if has(eyebrow) || has(heading)}
+							<div class={['floorplan__heading-column', has(heading) && has(lead) && so_o?.titleColumn]}>
+								{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="floorplan__eyebrow">{eyebrow}</p>{/if}
+								{#if has(heading)}
+									<div class="floorplan__heading-cell">
+										<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['floorplan__heading', so_o?.heading]}>{heading}</svelte:element>
+									</div>
+								{/if}
+							</div>
+						{/if}
+						{#if has(lead)}
+							<div class={['floorplan__lead-column', has(heading) && so_o?.leadColumn]}>
+								<p data-so-text={so_text?.('lead')} class={['floorplan__lead', so_o?.lead]}>{lead}</p>
+							</div>
+						{/if}
+					</div>
 				</div>
 			{/if}
 			{#if has(plans)}
@@ -116,7 +128,7 @@
 							<figure class={['floorplan__figure', so_o?.figure, so_oi?.[plan.id]?.figure]}>
 								{#if has(plan.image)}
 									<SoAction mode="image" image={plan.image} group={[uid, 'plans']}>
-										<div class="floorplan__plate">
+										<div class={['floorplan__plate', so_o?.plate, so_oi?.[plan.id]?.plate]}>
 											<SoImage
 												image={plan.image}
 												fallbackAlt={`Floorplan: ${label(plan, i)}`}
@@ -178,6 +190,10 @@
 		color: var(--so-color-text);
 		align-content: center;
 	}
+	/* Straight under a page's title the plan is the title's own subject, so it starts close beneath it. */
+	.floorplan:where(.floorplan--bare) {
+		padding-block-start: var(--so-space-xl);
+	}
 	.floorplan:where(.floorplan--tone-muted) {
 		background-color: var(--so-color-surface-alt);
 	}
@@ -201,6 +217,23 @@
 		flex-direction: column;
 		gap: var(--so-space-sm);
 		max-width: 44rem;
+	}
+
+	.floorplan__intro-layout {
+		--floorplan-split: 7;
+		display: flex;
+		flex-direction: column;
+		gap: inherit;
+	}
+	.floorplan__heading-column {
+		display: flex;
+		flex-direction: column;
+		row-gap: inherit;
+		min-inline-size: 0;
+	}
+	.floorplan__heading-cell,
+	.floorplan__lead-column {
+		min-inline-size: 0;
 	}
 	.floorplan__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -278,21 +311,22 @@
 	.floorplan__figure {
 		margin: 0;
 	}
-	/* White under the plan: the drawing is the plan's own ink on paper, at whatever shape it was drawn. */
+	/* Paper under the plan in every look, light or dark: a drawing is dark ink on white, so the sheet is one surface with
+	   it and the plan runs to the sheet's edges, its room names as large as the page allows. On a phone the paper's head
+	   holds the button that opens it, clear of the drawing. */
 	.floorplan__plate {
 		display: flex;
 		justify-content: center;
-		padding: var(--so-space-md);
-		background-color: var(--so-color-surface);
+		padding: var(--so-space-xs);
+		padding-block-start: var(--so-space-2xl);
+		background-color: white;
 	}
-	/* Never cropped: the plan keeps its own ratio, as wide as the sheet allows but never taller than the screen, so a
-	   tall plan scrolls with the page rather than trapping it. */
+	/* Never cropped: the plan keeps its own ratio, as wide as the sheet allows; only a very tall one is held back. */
 	:where(.floorplan__plate) :global(.floorplan__image) {
 		display: block;
-		width: auto;
-		max-width: 100%;
+		width: 100%;
 		height: auto;
-		max-height: min(85vh, 60rem);
+		max-height: 60rem;
 		object-fit: contain;
 	}
 
@@ -387,7 +421,7 @@
 			pointer-events: none;
 		}
 		.floorplan__plate {
-			padding: var(--so-space-xl);
+			padding: var(--so-space-md);
 		}
 		.floorplan__plaque {
 			display: grid;
@@ -417,6 +451,25 @@
 		}
 	}
 	@media (min-width: 1024px) {
+		/* The heading and its lead share a line, so the plan follows close. */
+		.floorplan__intro:where(:has(.floorplan__heading):has(.floorplan__lead)) {
+			max-width: none;
+			column-gap: var(--so-space-xl);
+		}
+		.floorplan__intro-layout:where(:has(.floorplan__heading):has(.floorplan__lead)) {
+			flex-direction: row;
+		}
+		.floorplan__heading-column:where(.floorplan__intro-layout:has(.floorplan__heading):has(.floorplan__lead) > *) {
+			display: grid;
+			flex: var(--floorplan-split) 1 0;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: auto auto;
+			align-items: end;
+		}
+		.floorplan__lead-column:where(.floorplan__intro-layout:has(.floorplan__heading):has(.floorplan__lead) > *) {
+			flex: calc(12 - var(--floorplan-split)) 1 0;
+			align-self: end;
+		}
 		.floorplan__plaque {
 			grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr) auto;
 		}

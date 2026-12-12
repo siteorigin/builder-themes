@@ -257,6 +257,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and steps",
+			"part": "container",
+			"variable": "headingShare",
+			"between": [
+				"introColumn",
+				"stepsColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"parts": {
 		"root": {
 			"nodeId": "root",
@@ -272,7 +286,33 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--steps-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the sticky introduction takes beside the steps in Split, from desktop up.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide steps"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -324,7 +364,8 @@
 			"label": "Step description",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			],
 			"list": "steps"
 		},
@@ -346,6 +387,33 @@
 				"paddingInline",
 				"minHeight"
 			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Steps",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"step": {
+			"nodeId": "step",
+			"label": "Step",
+			"list": "steps",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"gap"
+			]
+		},
+		"introColumn": {
+			"nodeId": "introColumn",
+			"label": "Heading column",
+			"styleControls": []
+		},
+		"stepsColumn": {
+			"nodeId": "stepsColumn",
+			"label": "Steps column",
+			"styleControls": []
 		}
 	},
 	"variantAxes": {

@@ -65,7 +65,7 @@
 		"lead": {
 			"type": "string",
 			"label": "Supporting text",
-			"default": "Illustrative rates for a stay at Alder House. Replace them with your own rooms, tours or packages.",
+			"default": "Illustrative rates for a stay at Alder House.",
 			"multiline": true,
 			"sampleDefault": true
 		},
@@ -155,7 +155,7 @@
 					"id": "item-1",
 					"name": "Garden room",
 					"pricePrefix": "From",
-					"price": "£165",
+					"price": "£145",
 					"period": "a night",
 					"priceNote": "Illustrative rate",
 					"description": "A quiet room on the ground floor, opening onto the walled garden.",
@@ -171,7 +171,7 @@
 								],
 								[
 									{
-										"text": "King bed"
+										"text": "Twin or super-king bed"
 									}
 								],
 								[
@@ -190,9 +190,9 @@
 				},
 				{
 					"id": "item-2",
-					"name": "River suite",
+					"name": "Loft suite",
 					"pricePrefix": "From",
-					"price": "£240",
+					"price": "£245",
 					"period": "a night",
 					"priceNote": "Illustrative rate",
 					"description": "A first-floor suite with a sitting room and a view along the valley.",
@@ -482,7 +482,9 @@
 			"styleControls": [
 				"background",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"rowGap",
+				"columnGap"
 			],
 			"list": "plans"
 		},
@@ -504,6 +506,22 @@
 				"minHeight"
 			],
 			"list": "plans"
+		},
+		"planHeader": {
+			"nodeId": "planHeader",
+			"label": "Plan heading",
+			"list": "plans",
+			"styleControls": [
+				"rowGap"
+			]
+		},
+		"purchaseStack": {
+			"nodeId": "purchaseStack",
+			"label": "Price and action",
+			"list": "plans",
+			"styleControls": [
+				"rowGap"
+			]
 		}
 	},
 	"variantAxes": {

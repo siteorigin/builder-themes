@@ -1510,5 +1510,72 @@
 				"target": "https://example.com/request"
 			}
 		}
+	},
+	"all-handles": {
+		"props": {
+			"siteName": "Alder House",
+			"descriptor": "Country house hotel",
+			"links": [
+				{
+					"id": "n1",
+					"label": "Rooms",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/rooms"
+					}
+				},
+				{
+					"id": "n2",
+					"label": "Eat and drink",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/dining"
+					}
+				},
+				{
+					"id": "n3",
+					"label": "This page",
+					"link": {
+						"type": "page",
+						"target": "pg_capture25"
+					}
+				}
+			],
+			"notice": "The garden terrace is closed for resurfacing until 20 December.",
+			"noticeLabel": "Read the details",
+			"noticeLink": {
+				"type": "url",
+				"target": "https://example.com/terrace"
+			},
+			"logo": {
+				"assetId": "@media:alder-hero",
+				"alt": "Alder House exterior"
+			}
+		},
+		"overrides": {
+			"logo": {
+				"base": {
+					"height": "3.75rem",
+					"maxWidth": "5rem"
+				}
+			},
+			"navList": {
+				"base": {
+					"columnGap": "2.25rem"
+				}
+			},
+			"notice": {
+				"base": {
+					"paddingBlock": "1rem",
+					"paddingInline": "2.5rem"
+				}
+			},
+			"linkCurrent": {
+				"base": {
+					"paddingBlock": "0.75rem",
+					"paddingInline": "1rem"
+				}
+			}
+		}
 	}
 }

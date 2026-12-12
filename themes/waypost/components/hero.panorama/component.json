@@ -2,7 +2,7 @@
 	"componentId": "hero.panorama",
 	"contractVersion": 1,
 	"name": "Panorama hero",
-	"description": "A location-led opening: a wide picture of the place with a solid title panel, so the title never sits on the photograph. It can carry the facts that decide a visit and a few routes in (buying and selling, or the tours on offer), so the place, the facts and the next step share the first screen. Six layouts: the panel over the picture's corner, joined under it, beside two pictures, beside the picture, with the routes as a rail, or as a drawing sheet with the facts in a column. For hotels, rentals, tours, estate agents and developments. With no picture it shows quiet contour lines.",
+	"description": "A location-led opening: a wide picture of the place meeting a solid title panel that steps up over its edge, so the title never sits on the photograph. It can carry the facts that decide a visit and a few routes in (tours on offer, homes for sale), so the place, the facts and the next step share the first screen. Eight layouts: the panel stepped onto the picture's foot, under the whole picture, standing on it, beside it, with the routes as a full-height column, with one home pictured large beside an index of the others, as a drawing sheet, or with a second picture. For hotels, rentals, tours, estate agents and developments. With no picture it shows quiet contour lines.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -118,7 +118,7 @@
 				"alt": "Alder House, a long stone house beside the river at dusk"
 			},
 			"group": "Media",
-			"description": "A wide picture of the place. It shows at 2:1 on tablet and desktop and at 16:10 on a phone. With none, quiet contour lines show instead."
+			"description": "A wide picture of the place, with its subject clear of the lower start corner, where the title panel steps over it. With none, quiet contour lines show instead."
 		},
 		"image2": {
 			"type": "image",
@@ -128,7 +128,7 @@
 				"alt": ""
 			},
 			"group": "Media",
-			"description": "A smaller picture beside the first, shown by the Sequence layout only."
+			"description": "A smaller picture beside the first. Shown only in Two pictures over the title."
 		},
 		"caption": {
 			"type": "string",
@@ -190,7 +190,7 @@
 					"default": "Route",
 					"required": true,
 					"sampleDefault": true,
-					"description": "What the route is, such as Buying, Selling or the name of a tour."
+					"description": "What the route is, such as the name of a tour or of a home for sale."
 				},
 				"text": {
 					"type": "string",
@@ -210,7 +210,17 @@
 					"default": {
 						"type": "none",
 						"target": ""
-					}
+					},
+					"description": "Where it leads. With no link label, the route's own name and picture are the link."
+				},
+				"image": {
+					"type": "image",
+					"label": "Picture",
+					"default": {
+						"assetId": null,
+						"alt": ""
+					},
+					"description": "Optional. Shown over the route's name. In One home large beside an index of the others, the first home uses the Panorama picture instead."
 				}
 			},
 			"default": [],
@@ -218,7 +228,7 @@
 			"max": 6,
 			"titleField": "label",
 			"group": "Routes",
-			"description": "A few ways in, each with a label, a line of detail and an optional link: buying and selling, or the tours on offer. With none, nothing is drawn."
+			"description": "A few ways in, each with a label, a line of detail and an optional link and picture: the tours on offer, or homes for sale. With none, nothing is drawn. In One home large beside an index of the others, the first is the home in the picture, and the rest are the index beside it."
 		}
 	},
 	"copyFields": [
@@ -235,6 +245,7 @@
 		"facts.value",
 		"routesLabel",
 		"routes.label",
+		"routes.image",
 		"routes.text",
 		"routes.linkLabel"
 	],
@@ -498,14 +509,126 @@
 				"paddingBlock",
 				"background",
 				"minHeight"
-			]
+			],
+			"variables": {
+				"overlapDepth": {
+					"css": "--hero-overlap-depth",
+					"kind": "number",
+					"label": "Panel overlap",
+					"description": "The depth of the Overlap panel over the picture, as a percentage of its usual step.",
+					"min": 0,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 50,
+							"label": "Shallow"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						}
+					]
+				}
+			}
 		},
 		"container": {
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"besidePictureWidth": {
+					"css": "--hero-beside-picture-width",
+					"kind": "number",
+					"label": "Beside photograph width",
+					"description": "How many of twenty-four parts the photograph takes in the Beside layout on desktop.",
+					"min": 11,
+					"max": 15,
+					"step": 1,
+					"default": 13,
+					"presets": [
+						{
+							"value": 12,
+							"label": "Equal"
+						},
+						{
+							"value": 13,
+							"label": "Original"
+						},
+						{
+							"value": 15,
+							"label": "Wide photograph"
+						}
+					]
+				},
+				"pictureShare": {
+					"css": "--hero-index-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns the Index picture takes beside the routes on desktop.",
+					"min": 7,
+					"max": 9,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 7,
+							"label": "Wide routes"
+						},
+						{
+							"value": 8,
+							"label": "Wide picture"
+						}
+					]
+				},
+				"sequencePictureShare": {
+					"css": "--hero-sequence-split",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns the first Sequence picture takes beside the second on desktop.",
+					"min": 7,
+					"max": 10,
+					"step": 1,
+					"default": 9,
+					"presets": [
+						{
+							"value": 8,
+							"label": "Wide second picture"
+						},
+						{
+							"value": 9,
+							"label": "Three quarters"
+						}
+					]
+				},
+				"copyShare": {
+					"css": "--hero-homes-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the Homes copy takes beside the picture on desktop when there are no routes.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				}
+			}
 		},
 		"media": {
 			"nodeId": "media",
@@ -548,7 +671,33 @@
 				"color",
 				"gap",
 				"shadow"
-			]
+			],
+			"variables": {
+				"panelStep": {
+					"css": "--hero-panel-step",
+					"kind": "number",
+					"label": "Sideways title step",
+					"description": "The sideways step of the Beside title over the picture, as a percentage of its usual step.",
+					"min": 0,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 50,
+							"label": "Shallow"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						}
+					]
+				}
+			}
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -646,7 +795,8 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"border"
+				"border",
+				"gap"
 			],
 			"list": "facts"
 		},
@@ -725,16 +875,54 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"indexPicture": {
+			"nodeId": "indexPicture",
+			"label": "Index picture",
+			"styleControls": []
+		},
+		"indexRoutes": {
+			"nodeId": "indexRoutes",
+			"label": "Index routes",
+			"styleControls": []
+		},
+		"firstPicture": {
+			"nodeId": "firstPicture",
+			"label": "First picture",
+			"styleControls": []
+		},
+		"secondPicture": {
+			"nodeId": "secondPicture",
+			"label": "Second picture",
+			"styleControls": []
+		},
+		"homesCopy": {
+			"nodeId": "homesCopy",
+			"label": "Homes copy",
+			"styleControls": []
+		},
+		"homesPicture": {
+			"nodeId": "homesPicture",
+			"label": "Homes picture",
+			"styleControls": []
+		},
+		"routeImage": {
+			"nodeId": "routeImage",
+			"label": "Route picture",
+			"styleControls": [
+				"aspectRatio"
+			],
+			"list": "routes"
 		}
 	},
 	"variantAxes": {
 		"tone": {
 			"label": "Panel",
 			"prop": "variant_tone",
-			"default": "default",
+			"default": "panel",
 			"options": {
-				"default": {
-					"label": "White"
+				"panel": {
+					"label": "Title panel"
 				},
 				"muted": {
 					"label": "Soft"
@@ -753,22 +941,28 @@
 			"default": "panel-overlap",
 			"options": {
 				"panel-overlap": {
-					"label": "Panel over the picture's corner"
+					"label": "Panel standing on the picture"
 				},
 				"panel-below": {
-					"label": "Panel joined under the picture"
+					"label": "Title stepped onto the picture"
 				},
-				"sequence": {
-					"label": "Two pictures beside the title"
+				"panel-flush": {
+					"label": "Title under the whole picture"
 				},
 				"panel-beside": {
-					"label": "Panel beside the picture"
+					"label": "Title beside the picture"
 				},
 				"index": {
-					"label": "Routes as a rail beside the picture"
+					"label": "Routes as a column beside the picture"
+				},
+				"homes": {
+					"label": "One home large beside an index of the others"
 				},
 				"sheet": {
-					"label": "Title strip over the picture, facts beside it"
+					"label": "Facts beside the picture, title at its foot"
+				},
+				"sequence": {
+					"label": "Two pictures over the title"
 				}
 			}
 		},
@@ -778,10 +972,13 @@
 			"default": "panorama",
 			"options": {
 				"panorama": {
-					"label": "Panorama (2:1)"
+					"label": "Panorama (5:2)"
 				},
 				"wide": {
 					"label": "Wide strip (3:1)"
+				},
+				"strip": {
+					"label": "Shallow strip (4:1)"
 				}
 			}
 		}
@@ -1231,6 +1428,44 @@
 				"primaryLabel": "Register your interest",
 				"caption": "Illustrative rendering"
 			}
+		}
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Picture and routes",
+			"part": "container",
+			"variable": "pictureShare",
+			"between": [
+				"indexPicture",
+				"indexRoutes"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "First and second pictures",
+			"part": "container",
+			"variable": "sequencePictureShare",
+			"between": [
+				"firstPicture",
+				"secondPicture"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Copy and picture",
+			"part": "container",
+			"variable": "copyShare",
+			"between": [
+				"homesCopy",
+				"homesPicture"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	]
 }

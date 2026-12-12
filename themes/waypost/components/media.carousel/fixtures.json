@@ -715,5 +715,284 @@
 				}
 			]
 		}
+	},
+	"all-handles": {
+		"props": {
+			"eyebrow": "Rooms",
+			"heading": "Every room at Alder House",
+			"lead": "Fourteen rooms in the house, the garden wing and the old gatehouse. Use the arrows or swipe to see more.",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "Valley Room"
+					},
+					"caption": "Valley Room, with a window onto the river",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "Loft Suite"
+					},
+					"caption": "Loft Suite, under the old roof timbers",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:alder-garden-room-1",
+						"alt": "Garden Room"
+					},
+					"caption": "Garden Room, with doors to its own terrace",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:alder-gatehouse-1",
+						"alt": "Gatehouse Room"
+					},
+					"caption": "Gatehouse Room, in the converted lodge",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge"
+					},
+					"caption": "The lounge",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "Breakfast room"
+					},
+					"caption": "The breakfast room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 5
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "13ch"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "21ch"
+				}
+			},
+			"figure": {
+				"base": {
+					"rowGap": "32px"
+				}
+			}
+		}
+	},
+	"headingShare-min": {
+		"props": {
+			"eyebrow": "Rooms",
+			"heading": "Every room at Alder House",
+			"lead": "Fourteen rooms in the house, the garden wing and the old gatehouse. Use the arrows or swipe to see more.",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "Valley Room"
+					},
+					"caption": "Valley Room, with a window onto the river",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "Loft Suite"
+					},
+					"caption": "Loft Suite, under the old roof timbers",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:alder-garden-room-1",
+						"alt": "Garden Room"
+					},
+					"caption": "Garden Room, with doors to its own terrace",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:alder-gatehouse-1",
+						"alt": "Gatehouse Room"
+					},
+					"caption": "Gatehouse Room, in the converted lodge",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge"
+					},
+					"caption": "The lounge",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "Breakfast room"
+					},
+					"caption": "The breakfast room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"headingShare-max": {
+		"props": {
+			"eyebrow": "Rooms",
+			"heading": "Every room at Alder House",
+			"lead": "Fourteen rooms in the house, the garden wing and the old gatehouse. Use the arrows or swipe to see more.",
+			"slides": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "Valley Room"
+					},
+					"caption": "Valley Room, with a window onto the river",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "Loft Suite"
+					},
+					"caption": "Loft Suite, under the old roof timbers",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:alder-garden-room-1",
+						"alt": "Garden Room"
+					},
+					"caption": "Garden Room, with doors to its own terrace",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:alder-gatehouse-1",
+						"alt": "Gatehouse Room"
+					},
+					"caption": "Gatehouse Room, in the converted lodge",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge"
+					},
+					"caption": "The lounge",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "Breakfast room"
+					},
+					"caption": "The breakfast room",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 8
+				}
+			}
+		}
 	}
 }

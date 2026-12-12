@@ -64,7 +64,7 @@
 			<div class={['product-details__columns', so_o?.columns]}>
 				<div class={['product-details__column', 'product-details__gallery-column', so_o?.galleryColumn]}>
 					{#if variant_content === 'built-in'}
-						<ShopGallery {showThumbnails} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />
+						<ShopGallery {showThumbnails} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailsClass={so_o?.thumbnails} thumbnailClass={so_o?.thumbnail} />
 					{:else}
 						{@render slot_gallery?.()}
 					{/if}
@@ -190,8 +190,13 @@
 		--product-split: 6;
 	}
 	@media (min-width: 768px) {
-		:where(.product-details--layout-split .product-details__columns) {
+		.product-details__columns {
 			display: flex;
+		}
+		.product-details__columns:where(.product-details--layout-stacked *) {
+			flex-direction: column;
+			align-items: stretch;
+			row-gap: 0;
 		}
 		:where(.product-details--layout-split .product-details__columns > .product-details__gallery-column) {
 			flex: var(--product-split) 1 0;

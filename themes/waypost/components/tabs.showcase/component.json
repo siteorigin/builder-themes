@@ -474,6 +474,41 @@
 				"paddingBlock",
 				"paddingInline"
 			]
+		},
+		"tab": {
+			"nodeId": "tab",
+			"label": "Tab",
+			"list": "tabs",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Panel action",
+			"list": "tabs",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"title": {
+			"nodeId": "title",
+			"label": "Panel title",
+			"list": "tabs",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"copy": {
+			"nodeId": "copy",
+			"label": "Panel copy",
+			"styleControls": [
+				"maxWidth"
+			]
 		}
 	},
 	"variantAxes": {

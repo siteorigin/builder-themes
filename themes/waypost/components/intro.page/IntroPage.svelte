@@ -1,9 +1,12 @@
 <script>
 	/**
-	 * Page introduction: a short title at the start with its location as the eyebrow, and the page's one-line summary
-	 * set in a rail beside it from desktop, all above a hairline. With Breadcrumbs on, the trail from Home to the page
-	 * sits small above the title. Compact on purpose: an inner page opens on its title and moves on to the content, with
-	 * no repeated scenery.
+	 * Page introduction: a large title at the start with its location as the eyebrow, and the page's one-line summary
+	 * set in a rail beside it from desktop, on a band of the site's own introduction colour, so an inner page opens as
+	 * plainly in the site's character as Home does. With Breadcrumbs on, the trail from Home to the page sits small above
+	 * the title. Compact on purpose: the page moves on to its content, with no repeated scenery.
+	 *
+	 * Layouts: rail sets the summary beside the title; key stands it on a column of the site's key colour at the end of
+	 * the window; sheet puts the location and the summary in a ruled line over a title the size of Home's.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -16,7 +19,8 @@
 		headingLevel = 'h1',
 		lead = 'Fourteen rooms in a country house above the river, each with a view of the garden or the valley.',
 		showBreadcrumbs = false,
-		variant_tone = 'muted',
+		variant_tone = 'panel',
+		variant_layout = 'rail',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -30,6 +34,8 @@
 	const trail = getContext('siteorigin:breadcrumb');
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
 	const hasTitle = $derived(has(eyebrow) || has(heading));
+	const rail = $derived(variant_layout === 'rail' && hasTitle && has(lead));
+	const key = $derived(variant_layout === 'key' && hasTitle && has(lead));
 	const hasContent = $derived(steps.length > 0 || hasTitle || has(lead));
 	// The breadcrumb's name and Home's, in the language of the page.
 	const text = visitorText();
@@ -38,15 +44,15 @@
 	const nameId = `so-crumbs:${uid}`;
 </script>
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['intro__inner', so_o?.container]}>
 		{#if hasContent}
-			<div class={['intro__content', hasTitle && has(lead) && 'intro__content--rail', so_o?.content]}>
+			<div class={['intro__content', rail && 'intro__content--rail', so_o?.content]}>
 				{#if steps.length}
 					<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
 					<nav class="intro__breadcrumb" aria-labelledby={nameId}>
 						<span id={nameId} hidden lang={textLang('breadcrumb')}>{text().breadcrumb}</span>
-						<ol class="intro__crumbs">
+						<ol class={['intro__crumbs', so_o?.breadcrumbs]}>
 							{#each steps as step, i (i)}
 								<li class="intro__crumb">
 									{#if i < steps.length - 1}
@@ -59,15 +65,23 @@
 						</ol>
 					</nav>
 				{/if}
-				{#if hasTitle}
-					<div class="intro__title">
-						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-						{#if has(heading)}
-							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
-						{/if}
-					</div>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
+				<div class={['intro__layout', rail && 'intro__layout--rail', key && 'intro__layout--key', so_o?.titleLayout]}>
+					{#if hasTitle}
+						<div class={['intro__title-side', rail && so_o?.railTitle, key && so_o?.keyTitle]}>
+							<div class="intro__title">
+								{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+								{#if has(heading)}
+									<div class="intro__heading-cell"><svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element></div>
+								{/if}
+							</div>
+						</div>
+					{/if}
+					{#if has(lead)}
+						<div class={['intro__lead-side', rail && so_o?.railLead, key && so_o?.keyLead]}>
+							<div class="intro__lead-cell"><p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p></div>
+						</div>
+					{/if}
+				</div>
 			</div>
 		{/if}
 	</div>
@@ -77,12 +91,19 @@
 	/* The grounds: each tone paints its own, from the core tokens. */
 	.intro {
 		--intro-rule: var(--so-color-border);
-		padding-block: var(--so-space-2xl) var(--so-space-lg);
+		padding-block: var(--so-space-2xl) var(--so-space-xl);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 		/* A minimum height set on the section leaves room; the content sits in the middle of it. */
 		align-content: center;
+	}
+	.intro:where(.intro--tone-panel) {
+		background-color: var(--so-color-intro, var(--so-color-surface-alt));
+		color: var(--so-color-intro-text, var(--so-color-text));
+		--intro-label: currentColor;
+		--intro-crumb: currentColor;
+		--intro-lead: currentColor;
 	}
 	.intro:where(.intro--tone-muted) {
 		background-color: var(--so-color-surface-alt);
@@ -100,13 +121,27 @@
 		margin-inline: auto;
 	}
 
-	/* The content is one block ruled off below: breadcrumb, then the title, then (from desktop) the summary in a rail
+	/* The content is one block: breadcrumb, then the title, then (from desktop) the summary in a rail
 	   beside it. */
 	.intro__content {
 		display: grid;
 		gap: var(--so-space-md);
+	}
+	/* On the page's own grounds it is ruled off below; a band of its own colour ends by itself. */
+	.intro__content:where(.intro:not(.intro--tone-panel) *) {
 		padding-block-end: var(--so-space-lg);
 		border-block-end: 1px solid var(--intro-rule);
+	}
+
+	.intro__layout {
+		--intro-rail-split: 7;
+		--intro-key-split: 8;
+		display: contents;
+	}
+
+	.intro__title-side,
+	.intro__lead-side {
+		display: contents;
 	}
 
 	.intro__breadcrumb {
@@ -176,18 +211,23 @@
 		font-weight: var(--so-text-eyebrow-weight);
 		letter-spacing: var(--so-text-eyebrow-tracking);
 		text-transform: var(--so-text-eyebrow-transform, none);
-		color: var(--so-color-brand);
+		color: var(--intro-label, var(--so-color-brand));
 	}
 	:where(.intro--tone-inverse) .intro__eyebrow {
 		color: var(--so-color-accent);
 	}
 	.intro__heading {
 		font-family: var(--so-text-h1-family);
-		font-size: var(--so-text-h1-size);
+		font-size: calc(var(--so-text-h1-size) * 1.12);
+		text-wrap: balance;
 		line-height: var(--so-text-h1-line-height);
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h1-transform, none);
+	}
+	.intro__heading-cell,
+	.intro__lead-cell {
+		min-inline-size: 0;
 	}
 	.intro__lead {
 		max-width: 34em;
@@ -196,20 +236,128 @@
 		line-height: var(--so-text-lead-line-height);
 		font-weight: var(--so-text-lead-weight);
 		letter-spacing: var(--so-text-lead-tracking);
-		color: var(--so-color-muted);
+		color: var(--intro-lead, var(--so-color-muted));
 	}
 	:where(.intro--tone-inverse) .intro__lead {
 		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 	}
 
+	/* Key: the summary is set on the site's key colour, a band under the title that becomes a column down the window's
+	   end from a desktop up, as Home's routes are. */
+	.intro:where(.intro--layout-key) {
+		--intro-edge: max(var(--so-container-gutter), calc((100cqw - var(--so-container-content)) / 2));
+		padding: 0;
+	}
+	.intro__inner:where(.intro--layout-key > *) {
+		container-type: inline-size;
+		max-width: none;
+	}
+	.intro__content:where(.intro--layout-key *):where(:nth-child(n)) {
+		gap: 0;
+		padding: 0;
+		border: 0;
+	}
+	.intro__breadcrumb:where(.intro--layout-key *) {
+		padding: var(--so-space-lg) var(--intro-edge) 0;
+	}
+	.intro__title:where(.intro--layout-key *) {
+		align-content: end;
+		padding: var(--so-space-2xl) var(--intro-edge) var(--so-space-xl);
+	}
+	.intro__lead-cell:where(.intro--layout-key *) {
+		padding: var(--so-space-lg) var(--intro-edge);
+		background: var(--so-color-key, var(--so-color-surface-alt));
+		color: var(--so-color-key-text, var(--so-color-text));
+	}
+	.intro__lead:where(.intro--layout-key *) {
+		max-width: none;
+		color: inherit;
+	}
+	.intro__lead:where(.intro--layout-key.intro--tone-inverse *) {
+		color: var(--so-color-key-text, var(--so-color-text));
+	}
+
 	@media (min-width: 1024px) {
-		.intro {
-			padding-block: var(--so-space-3xl) var(--so-space-lg);
+		.intro__layout:where(.intro__layout--rail, .intro__layout--key) {
+			display: flex;
+			column-gap: inherit;
 		}
-		.intro__content--rail {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		.intro__layout:where(.intro__layout--rail) {
+			--intro-heading-share: var(--intro-rail-split);
+			align-items: flex-end;
+		}
+		.intro__layout:where(.intro__layout--key) {
+			--intro-heading-share: var(--intro-key-split);
+		}
+		:is(.intro__title-side, .intro__lead-side):where(:is(.intro__layout--rail, .intro__layout--key) > *) {
+			display: flex;
+			flex-direction: column;
+			min-inline-size: 0;
+			overflow-wrap: break-word;
+		}
+		.intro__title-side:where(:is(.intro__layout--rail, .intro__layout--key) > *) {
+			flex: var(--intro-heading-share) 1 0px;
+		}
+		.intro__lead-side:where(:is(.intro__layout--rail, .intro__layout--key) > *) {
+			flex: calc(12 - var(--intro-heading-share)) 1 0px;
+		}
+		:is(.intro__title, .intro__lead-cell):where(.intro__layout--key *) {
+			flex: 1;
+		}
+		.intro__lead-cell:where(.intro--layout-key *) {
+			display: flex;
+			flex-direction: column;
+			justify-content: flex-end;
+			padding-block: var(--so-space-3xl) var(--so-space-xl);
+			padding-inline: var(--so-space-xl) var(--intro-edge);
+		}
+		.intro__title:where(.intro--layout-key *) {
+			padding-block: var(--so-space-3xl) var(--so-space-xl);
+		}
+		.intro {
+			padding-block: var(--so-space-3xl) var(--so-space-2xl);
+		}
+		.intro:where(.intro--layout-key) {
+			padding: 0;
+		}
+		/* A drawing sheet's title block is tight to its rule, and what it heads starts close under it. */
+		.intro:where(.intro--layout-sheet) {
+			padding-block: var(--so-space-2xl) var(--so-space-md);
+		}
+		.intro__content--rail,
+		.intro__content:where(.intro--layout-sheet *):where(:has(.intro__title):has(.intro__lead)) {
 			column-gap: var(--so-space-3xl);
-			align-items: end;
+		}
+		/* Sheet: the location and the summary share one ruled line, and the title stands under it at Home's size. */
+		.intro__content:where(.intro--layout-sheet *) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			align-items: start;
+			row-gap: var(--so-space-lg);
+		}
+		.intro__title:where(.intro--layout-sheet *) {
+			display: contents;
+		}
+		.intro__eyebrow:where(.intro--layout-sheet *) {
+			grid-column: 1;
+		}
+		.intro__lead-cell:where(.intro--layout-sheet *) {
+			grid-column: 2;
+			grid-row: 1;
+		}
+		.intro__lead-cell:where(.intro--layout-sheet .intro__breadcrumb ~ .intro__layout *) {
+			grid-row: 2;
+		}
+		.intro__heading-cell:where(.intro--layout-sheet *) {
+			grid-column: 1 / -1;
+		}
+		.intro__heading:where(.intro--layout-sheet *) {
+			padding-block-start: var(--so-space-lg);
+			border-block-start: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+			font-family: var(--so-text-display-family);
+			font-size: var(--so-text-display-size);
+			line-height: var(--so-text-display-line-height);
+			font-weight: var(--so-text-display-weight);
+			letter-spacing: var(--so-text-display-tracking);
 		}
 		/* The breadcrumb takes the row above both. */
 		.intro__breadcrumb {

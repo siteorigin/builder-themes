@@ -61,5 +61,30 @@
 			"heading": "",
 			"files": []
 		}
+	},
+	"all-handles": {
+		"props": {
+			"files": [
+				{
+					"id": "item-1",
+					"title": "The only file",
+					"format": "",
+					"size": "",
+					"description": "",
+					"file": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"row": {
+				"base": {
+					"paddingBlock": "1.25rem",
+					"minHeight": "5.5rem"
+				}
+			}
+		}
 	}
 }

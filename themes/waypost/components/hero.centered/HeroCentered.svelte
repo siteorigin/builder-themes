@@ -44,14 +44,16 @@
 			<div class={['hero__content', so_o?.content]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
-					<svelte:element
-						this={headingLevel}
-						data-so-text={so_text?.('heading')}
-						data-appear={headingEntrance === 'words' ? 'words' : undefined}
-						class={['hero__heading', so_o?.heading]}
-					>{heading}</svelte:element>
+					<div class="hero__heading-cell">
+						<svelte:element
+							this={headingLevel}
+							data-so-text={so_text?.('heading')}
+							data-appear={headingEntrance === 'words' ? 'words' : undefined}
+							class={['hero__heading', so_o?.heading]}
+						>{heading}</svelte:element>
+					</div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(lead)}<div class="hero__lead-cell"><p data-so-text={so_text?.('lead')} class={['hero__lead', so_o?.lead]}>{lead}</p></div>{/if}
 				{#if hasActions}
 					<div class={['hero__actions', so_o?.actions]}>
 						{#if has(primaryLabel)}
@@ -62,7 +64,7 @@
 						{/if}
 					</div>
 				{/if}
-				{#if has(note)}<p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p>{/if}
+				{#if has(note)}<div class="hero__note-cell"><p data-so-text={so_text?.('note')} class={['hero__note', so_o?.note]}>{note}</p></div>{/if}
 			</div>
 		{/if}
 	</div>
@@ -120,6 +122,11 @@
 		gap: var(--so-space-md);
 		padding-block-start: var(--so-space-md);
 		border-block-start: 1px solid var(--hero-rule);
+	}
+	.hero__heading-cell,
+	.hero__lead-cell,
+	.hero__note-cell {
+		display: contents;
 	}
 	.hero__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -187,10 +194,17 @@
 			align-items: start;
 		}
 		:where(.hero--layout-default) .hero__eyebrow { grid-column: 1 / -1; }
-		:where(.hero--layout-default) .hero__heading { grid-column: 1 / -1; margin-block-end: var(--so-space-xl); }
-		:where(.hero--layout-default) .hero__lead {
+		:where(.hero--layout-default) :is(.hero__heading-cell, .hero__lead-cell, .hero__note-cell) {
+			display: flow-root;
+			min-inline-size: 0;
+		}
+		:where(.hero--layout-default) .hero__heading-cell { grid-column: 1 / -1; }
+		:where(.hero--layout-default) .hero__heading { margin-block-end: var(--so-space-xl); }
+		:where(.hero--layout-default) .hero__lead-cell {
 			grid-column: 1 / span round(down, var(--hero-columns) * 6 / 12, 1);
 			grid-row: 3 / span 2;
+		}
+		:where(.hero--layout-default) .hero__lead {
 			padding-block-start: var(--so-space-md);
 			border-block-start: 1px solid var(--hero-hair);
 			max-width: none;
@@ -203,7 +217,7 @@
 			border-block-start: 1px solid var(--hero-hair);
 			align-self: stretch;
 		}
-		:where(.hero--layout-default) .hero__note {
+		:where(.hero--layout-default) .hero__note-cell {
 			grid-column: calc(var(--hero-columns) - var(--hero-actions) + 1) / -1;
 			grid-row: 4;
 		}

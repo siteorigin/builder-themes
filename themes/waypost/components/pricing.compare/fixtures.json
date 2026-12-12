@@ -369,5 +369,51 @@
 		"variants": {
 			"highlight": "two"
 		}
+	},
+	"all-handles": {
+		"props": {
+			"planOne": {
+				"name": "Garden room",
+				"price": "From £165",
+				"period": "a night, illustrative",
+				"actionLabel": "Request availability",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/1"
+				}
+			},
+			"planTwo": {
+				"name": "River suite",
+				"price": "From £240",
+				"period": "a night, illustrative",
+				"actionLabel": "Request availability",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/2"
+				}
+			},
+			"planThree": {
+				"name": "The gatehouse",
+				"price": "From £390",
+				"period": "a night, illustrative",
+				"actionLabel": "Request availability",
+				"actionLink": {
+					"type": "url",
+					"target": "https://example.com/3"
+				}
+			},
+			"highlightLabel": "Our pick"
+		},
+		"variants": {
+			"highlight": "two"
+		},
+		"overrides": {
+			"featureCell": {
+				"base": {
+					"paddingBlock": "30px",
+					"paddingInline": "23px"
+				}
+			}
+		}
 	}
 }

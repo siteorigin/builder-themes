@@ -166,7 +166,8 @@
 				"paddingBlock",
 				"background",
 				"color",
-				"minHeight"
+				"minHeight",
+				"marginBlockStart"
 			]
 		},
 		"inner": {
@@ -177,7 +178,8 @@
 				"paddingBlock",
 				"paddingInline",
 				"background",
-				"shadow"
+				"shadow",
+				"rowGap"
 			]
 		},
 		"list": {

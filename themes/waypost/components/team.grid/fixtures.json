@@ -746,5 +746,166 @@
 				}
 			]
 		}
+	},
+	"all-handles": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Your guides",
+			"lead": "Every walk and paddle is led by someone who works these paths all year.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "Maren Holt",
+					"role": "Lead guide, coast and headland",
+					"bio": "Maren has walked the coast path in every season and leads the headland days.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 5
+				}
+			},
+			"grid": {
+				"base": {
+					"var:portraitWidthScale": 85
+				}
+			},
+			"portrait": {
+				"base": {
+					"width": "80%"
+				}
+			},
+			"bio": {
+				"base": {
+					"maxWidth": "20ch"
+				}
+			}
+		}
+	},
+	"headingShare-min": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Your guides",
+			"lead": "Every walk and paddle is led by someone who works these paths all year.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "Maren Holt",
+					"role": "Lead guide, coast and headland",
+					"bio": "Maren has walked the coast path in every season and leads the headland days.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "Portrait of Idris Vane"
+					},
+					"name": "Idris Vane",
+					"role": "Estuary paddle guide",
+					"bio": "Idris runs the estuary paddles and knows the tides.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Rhys Pryce",
+					"role": "Boat handler",
+					"bio": "Rhys sets up the boats and the safety briefing at each paddle.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 3
+				}
+			}
+		}
+	},
+	"headingShare-max": {
+		"props": {
+			"eyebrow": "Open Trail Experiences",
+			"heading": "Your guides",
+			"lead": "Every walk and paddle is led by someone who works these paths all year.",
+			"people": [
+				{
+					"id": "item-1",
+					"portrait": {
+						"assetId": "@media:ot-guide-1",
+						"alt": "Portrait of Maren Holt"
+					},
+					"name": "Maren Holt",
+					"role": "Lead guide, coast and headland",
+					"bio": "Maren has walked the coast path in every season and leads the headland days.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"portrait": {
+						"assetId": "@media:ot-guide-2",
+						"alt": "Portrait of Idris Vane"
+					},
+					"name": "Idris Vane",
+					"role": "Estuary paddle guide",
+					"bio": "Idris runs the estuary paddles and knows the tides.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"portrait": {
+						"assetId": null,
+						"alt": ""
+					},
+					"name": "Rhys Pryce",
+					"role": "Boat handler",
+					"bio": "Rhys sets up the boats and the safety briefing at each paddle.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
 	}
 }

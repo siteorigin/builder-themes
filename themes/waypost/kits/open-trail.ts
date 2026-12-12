@@ -1,7 +1,7 @@
 /**
  * The Open Trail Experiences kit: a small tour operator (fictional) running guided days on a coast and its hills. Home
  * leads with the landscape and the tours; Tours lists the five trips with their duration, meeting point, pace and
- * group size on every card; each tour has a page with a trip summary, an itinerary on a time rail, inclusions and
+ * group size on every card; each tour has a page with a path through the day, the pace, inclusions and
  * exclusions and who it suits; About introduces the guides; FAQs answer the practical questions; Contact and booking
  * is an enquiry that says what happens next, with the tour chosen from a list so the enquiry keeps its context.
  *
@@ -10,9 +10,17 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { kitPage, pageLink, sampleImage, siteKit } from '@catalogue/content-dsl';
-import { listFrom, listing, listingFields, rows, contactFields } from './shared';
+import { entryLink, listFrom, listing, listingFields, rows, contactFields } from './shared';
 
 const NONE = { type: 'none', target: '' };
+/** The tours, named so the opening's column leads to each one's page. */
+const ID = {
+  headlandWalk: 'en_otheadlandwalk',
+  estuaryPaddle: 'en_otestuarypaddle',
+  ridgeDay: 'en_otridgeday',
+  marshBirds: 'en_otmarshbirds',
+  valleyCycle: 'en_otvalleycycle'
+};
 const PRICE_NOTE = 'Illustrative price';
 
 type Step = [time: string, title: string, place: string, text: string];
@@ -21,39 +29,43 @@ const steps = (items: Step[]) => rows(items.map(([time, title, place, text]) => 
 const IN = 'Included';
 const OUT = 'Not included';
 const BRING = 'Bring';
-const SUITS = 'Who it suits';
 type Row = [string, string] | [string, string, string];
-const BRING_WALK: Row[] = [[OUT, 'Lunch', 'Bring a packed lunch'], [BRING, 'Waterproof jacket'], [BRING, 'Walking boots or sturdy shoes'], [BRING, 'Water and a packed lunch'], [BRING, 'Sun cream and a hat']];
+const BRING_WALK: Row[] = [[OUT, 'Lunch'], [BRING, 'Waterproof jacket'], [BRING, 'Walking boots or sturdy shoes'], [BRING, 'Water and a packed lunch'], [BRING, 'Sun cream and a hat']];
 
 const TOURS = [
   listing(
     {
       title: 'Headland Walk',
       slug: 'headland-walk',
+      entryId: ID.headlandWalk,
       kicker: 'Coast walk',
       excerpt: 'A day on the clifftop path between two bays, with a guide who knows the geology and the birds.',
       image: 'ot-headland-1',
       card: ['6 hours', 'Moderate, 11\u00a0km', 'The harbour', 'Ten and over'],
       price: 'From £48 per person',
       priceNote: PRICE_NOTE,
-      facts: [['Duration', 'About 6 hours'], ['Meeting point', 'The harbour car park'], ['Pace', 'Moderate, 11 km'], ['Group size', 'Up to 10 guests'], ['Suits', 'Ages ten and over']],
-      gallery: ['ot-headland-1', 'ot-headland-2', 'ot-hero'],
-      body: ['We walk the cliff path from the harbour to the next bay and back by the inland track, stopping where there is something to see or somewhere to sit.', 'Your guide will point out the rock layers in the cliffs and the seabirds nesting on them in season.'],
+      facts: [
+        ['Duration and pace', 'We walk 11 km at a moderate pace in about 6 hours.'],
+        ['Meeting point', 'The harbour car park'],
+        ['Group size', 'Up to 10 guests'],
+        ['Who it suits', 'Ages ten and over. You’ll need to walk for several hours on uneven ground.'],
+        ['Access', 'The path isn’t suitable for wheelchairs or pushchairs. Tell us about any health condition that affects your walking.']
+      ],
+      gallery: ['ot-headland-1', 'ot-headland-2'],
+      body: ['We walk the cliff path from the harbour to the next bay and back by the inland track, stopping where there is something to see or somewhere to sit.', 'We’ll point out the rock layers in the cliffs and the seabirds nesting on them in season.'],
       extra: {
         itinerary: steps([
-          ['09:30', 'Meet at the harbour car park', 'Harbour car park', 'A short welcome and a check of boots and weather.'],
-          ['10:00', 'Up onto the headland', 'South headland', 'A steady climb, then the path runs level along the cliff.'],
-          ['12:30', 'Lunch in the sheltered bay', 'Pebble bay', 'A long stop out of the wind.'],
-          ['15:30', 'Back by the inland track', 'Farm track', 'The path returns through fields to the harbour.']
+          ['09:30', 'Meet the guide', 'Harbour car park', 'We’ll check your boots and the weather before we set off.'],
+          ['10:00', 'The climb', 'South headland', 'We climb steadily, then the path runs level along the cliff.'],
+          ['12:30', 'Lunch', 'Pebble bay', 'We stop here for a long lunch out of the wind. We’ll bring the hot drink.'],
+          ['14:30', 'The way back', 'Farm track', 'We take the inland track through the fields to the harbour.']
         ]),
       },
       particulars: [
         [IN, 'A qualified local guide'],
         [IN, 'A hot drink at lunch'],
         [IN, 'A printed map to keep'],
-        ...BRING_WALK,
-        [SUITS, 'Ages ten and over', 'Who can walk for several hours on uneven ground'],
-        [SUITS, 'Not for wheelchairs or pushchairs', 'Tell us about any health condition that affects walking']
+        ...BRING_WALK
       ]
     },
     0
@@ -62,21 +74,28 @@ const TOURS = [
     {
       title: 'Estuary Paddle',
       slug: 'estuary-paddle',
+      entryId: ID.estuaryPaddle,
       kicker: 'Sea kayak',
       excerpt: 'A slow paddle along the estuary on the rising tide, with time ashore on the sandbanks.',
       image: 'ot-paddle-1',
       card: ['4 hours', 'Easy, 6\u00a0km', 'The boatyard', 'Swimmers aged 10+'],
       price: 'From £55 per person',
       priceNote: PRICE_NOTE,
-      facts: [['Duration', 'About 4 hours'], ['Meeting point', 'The slipway at the boatyard'], ['Pace', 'Easy, about 6 km'], ['Group size', 'Up to 8 guests'], ['Suits', 'Swimmers, ten and over']],
+      facts: [
+        ['Duration and pace', 'It’s an easy paddle of about 6 km. Allow about 4 hours.'],
+        ['Meeting point', 'The slipway at the boatyard'],
+        ['Group size', 'Up to 8 guests'],
+        ['Who it suits', 'Ages ten and over. You must be able to swim and feel confident around water.'],
+        ['Children', 'Under sixteens must come with an adult.']
+      ],
       gallery: ['ot-paddle-1', 'ot-paddle-2'],
-      body: ['Two guides lead the group in sea kayaks. The tide does most of the work, and we stop on the sandbanks for a hot drink.', 'No experience is needed. We teach you how to paddle before we set off.'],
+      body: ['Two of us lead the group in sea kayaks. The tide does most of the work, and we stop on the sandbanks for a hot drink.', 'You don’t need any experience. We teach you how to paddle before we set off.'],
       extra: {
         itinerary: steps([
-          ['10:00', 'Meet and kit up', 'Boatyard slipway', 'Buoyancy aids, a safety talk and a short lesson on dry land.'],
+          ['10:00', 'Meet and kit up', 'Boatyard slipway', 'We’ll fit your buoyancy aid, talk through safety and show you how to paddle on dry land.'],
           ['10:45', 'On the water', 'The estuary', 'We paddle out on the rising tide.'],
-          ['12:00', 'A stop on the sandbank', 'Sandbank', 'A hot drink and time to wade.'],
-          ['13:30', 'Back to the slipway', 'Boatyard slipway', 'We return with the tide.']
+          ['12:00', 'A break ashore', 'Sandbank', 'We’ll stop for a hot drink. There’s time for a wade.'],
+          ['13:30', 'The return', 'Boatyard slipway', 'We return with the tide.']
         ]),
       },
       particulars: [
@@ -85,9 +104,7 @@ const TOURS = [
         [IN, 'A hot drink'],
         [OUT, 'Lunch', 'There is a café near the slipway'],
         [BRING, 'A waterproof bag for your phone'],
-        [BRING, 'Spare clothes in the car'],
-        [SUITS, 'Ages ten and over', 'Confident around water, and able to swim'],
-        [SUITS, 'Under sixteen', 'With an adult']
+        [BRING, 'Spare clothes in the car']
       ]
     },
     1
@@ -96,30 +113,35 @@ const TOURS = [
     {
       title: 'Ridge Day',
       slug: 'ridge-day',
+      entryId: ID.ridgeDay,
       kicker: 'Hill walk',
       excerpt: 'The long ridge above the valley, with views to both coasts on a clear day.',
       image: 'ot-ridge-1',
       card: ['7 hours', 'Brisk, 15\u00a0km', 'The village hall', 'Fit hill walkers'],
       price: 'From £58 per person',
       priceNote: PRICE_NOTE,
-      facts: [['Duration', 'About 7 hours'], ['Meeting point', 'The village hall car park'], ['Pace', 'Brisk, 15 km with 600 m of climbing'], ['Group size', 'Up to 8 guests'], ['Suits', 'Fit hill walkers']],
+      facts: [
+        ['Duration and pace', 'We walk 15 km at a brisk pace in about 7 hours, with 600 m of climbing.'],
+        ['Meeting point', 'The village hall car park'],
+        ['Group size', 'Up to 8 guests'],
+        ['Who it suits', 'Fit walkers who are used to a full day in the hills.'],
+        ['The climb', 'This walk isn’t for young children or anyone who can’t climb steadily for an hour.']
+      ],
       gallery: ['ot-ridge-1', 'ot-ridge-2'],
       body: ['A full day on the ridge, with the longest climb in the first hour and the views for the rest. We carry the group’s first-aid kit and a shelter.'],
       extra: {
         itinerary: steps([
-          ['09:00', 'Meet at the village hall', 'Village hall car park', 'Kit check and a route briefing.'],
-          ['09:30', 'The climb', 'The ridge path', 'The steepest section is first, at a steady pace.'],
-          ['12:30', 'Lunch below the summit', 'Summit shelter', 'Out of the wind, with the view.'],
-          ['14:00', 'Along the ridge', 'The ridge', 'A level walk with long views.'],
-          ['16:00', 'Down to the village', 'Village', 'An easy descent by the valley track.']
+          ['09:00', 'Meet the guide', 'Village hall car park', 'We’ll check your kit and talk you through the route.'],
+          ['09:30', 'The climb', 'The ridge path', 'The steepest stretch comes first. We’ll take it steadily.'],
+          ['12:30', 'Lunch', 'Summit shelter', 'We’ll stop just below the summit, out of the wind and with a view.'],
+          ['14:00', 'On the level', 'The ridge', 'The path levels out and the views open up.'],
+          ['15:00', 'The descent', 'Village', 'We take the easy descent along the valley track.']
         ]),
       },
       particulars: [
         [IN, 'A qualified mountain-leader guide'],
         [IN, 'A first-aid kit and a group shelter'],
-        ...BRING_WALK,
-        [SUITS, 'Fit walkers', 'Used to a full day on hills'],
-        [SUITS, 'Not for young children', 'Or anyone who cannot climb steadily for an hour']
+        ...BRING_WALK
       ]
     },
     2
@@ -128,21 +150,28 @@ const TOURS = [
     {
       title: 'Marsh Birds',
       slug: 'marsh-birds',
+      entryId: ID.marshBirds,
       kicker: 'Wildlife walk',
       excerpt: 'A slow morning on the marsh boardwalks with a guide who can tell you what you are hearing.',
       image: 'ot-marsh-1',
       card: ['3 hours', 'Gentle, 3\u00a0km', 'The reserve', 'All ages'],
       price: 'From £32 per person',
       priceNote: PRICE_NOTE,
-      facts: [['Duration', 'About 3 hours'], ['Meeting point', 'The reserve visitor car park'], ['Pace', 'Gentle, 3 km on level boardwalk'], ['Group size', 'Up to 6 guests'], ['Suits', 'All ages']],
+      facts: [
+        ['Duration and pace', 'We walk 3 km at a gentle pace along level boardwalks in about 3 hours.'],
+        ['Meeting point', 'The reserve visitor car park'],
+        ['Group size', 'Up to 6 guests'],
+        ['Who it suits', 'All ages and most abilities.'],
+        ['Access', 'The boardwalk is about 1.2 metres wide and suits wheelchairs in dry weather. Please ask us about access before you come.']
+      ],
       gallery: ['ot-marsh-1', 'ot-marsh-2'],
-      body: ['We start early, while the marsh is quiet. The boardwalk is flat and wide enough for wheelchairs in dry weather. Binoculars are provided.'],
+      body: ['We start early, while the marsh is quiet. We’ll lend you binoculars for the morning.'],
       extra: {
         itinerary: steps([
-          ['07:30', 'Meet at the visitor car park', 'Reserve car park', 'Binoculars and a short briefing.'],
+          ['07:30', 'An early start', 'Reserve car park', 'We’ll hand out binoculars and tell you what to look for.'],
           ['08:00', 'The first hide', 'Reed hide', 'We sit and listen before we look.'],
-          ['09:30', 'The boardwalk loop', 'Marsh boardwalk', 'A slow loop with a guide pointing out what is about.'],
-          ['10:30', 'Back at the car park', 'Reserve car park', 'A hot drink and a checklist of what we saw.']
+          ['09:30', 'The loop', 'Marsh boardwalk', 'We take it slowly, pointing out birds as we go.'],
+          ['10:30', 'A hot drink', 'Reserve car park', 'Back at the car park, we’ll check off the birds we saw.']
         ]),
       },
       particulars: [
@@ -150,9 +179,7 @@ const TOURS = [
         [IN, 'A guide'],
         [IN, 'A hot drink'],
         [BRING, 'Warm clothes', 'The marsh is cold early on'],
-        [BRING, 'Waterproof shoes'],
-        [SUITS, 'All ages and most abilities', 'The boardwalk is level and about 1.2 metres wide'],
-        [SUITS, 'Wheelchair users', 'Please ask about access before you come']
+        [BRING, 'Waterproof shoes']
       ]
     },
     3
@@ -161,32 +188,37 @@ const TOURS = [
     {
       title: 'Valley Cycle',
       slug: 'valley-cycle',
+      entryId: ID.valleyCycle,
       kicker: 'Cycle ride',
       excerpt: 'A gentle ride along the old railway line and quiet lanes, with a long lunch in a village.',
       image: 'ot-cycle-1',
       card: ['5 hours', 'Easy, 25\u00a0km', 'The old station', 'Confident riders'],
       price: 'From £44 per person',
       priceNote: 'Illustrative price; bike hire costs extra',
-      facts: [['Duration', 'About 5 hours'], ['Meeting point', 'The old station'], ['Pace', 'Easy, 25 km, mostly flat'], ['Group size', 'Up to 10 guests'], ['Suits', 'Confident riders']],
+      facts: [
+        ['Duration and pace', 'We ride 25 km at an easy pace in about 5 hours. Most of the route is flat.'],
+        ['Meeting point', 'The old station'],
+        ['Group size', 'Up to 10 guests'],
+        ['Who it suits', 'Confident riders who can cycle for several hours.'],
+        ['Children', 'Children must come with an adult and feel confident on lanes.']
+      ],
       gallery: ['ot-cycle-1', 'ot-cycle-2'],
       body: ['The route follows a traffic-free railway path and then quiet lanes. It is mostly flat and we stop often.'],
       extra: {
         itinerary: steps([
-          ['10:00', 'Meet at the old station', 'Old station', 'Bikes fitted, helmets checked.'],
-          ['10:30', 'The railway path', 'Railway path', 'Flat and traffic-free.'],
-          ['12:30', 'Lunch in the village', 'Village green', 'A long break. Lunch is at your own cost.'],
-          ['14:00', 'Back by the lanes', 'Quiet lanes', 'A little more climbing on small roads.']
+          ['10:00', 'Getting ready', 'Old station', 'We’ll fit the bikes and check helmets.'],
+          ['10:30', 'Along the old line', 'Railway path', 'We start on a flat stretch with no traffic.'],
+          ['12:30', 'Lunch', 'Village green', 'We’ll take a long break. You pay for your own lunch.'],
+          ['14:00', 'The way back', 'Quiet lanes', 'There’s a little more climbing on the small roads home.']
         ]),
       },
       particulars: [
         [IN, 'A guide'],
         [IN, 'A tool kit and a spare inner tube'],
-        [OUT, 'Bike hire', 'Extra; ask when you enquire'],
+        [OUT, 'Bike hire', 'Ask us about the extra cost when you enquire'],
         [OUT, 'Lunch', 'At your own cost, in the village'],
         [BRING, 'Your own bike', 'If you are not hiring one'],
-        [BRING, 'A helmet', 'Unless you hire one'],
-        [SUITS, 'Anyone who can ride for several hours'],
-        [SUITS, 'Children', 'With an adult, and confident on lanes']
+        [BRING, 'A helmet', 'Unless you hire one']
       ]
     },
     4
@@ -201,7 +233,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
     siteTypes: ['hospitality', 'business'],
     tags: ['tour operator', 'guided tours', 'walking tours', 'outdoor activities', 'adventure', 'kayaking', 'cycling tours', 'itinerary', 'travel'],
     siteDescription: '{siteName} runs guided walks, paddles and rides on the coast and in the hills. See each tour and ask about dates.',
-    variation: 'coastal',
+    variation: 'headland',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
         b.place('hero.panorama', {
@@ -210,7 +242,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
           headingLevel: 'h1',
           lead: 'A local guide leads every day out.',
           image: sampleImage('ot-hero'),
-          primaryLabel: 'See all five tours',
+          primaryLabel: 'Compare prices and routes',
           primaryLink: pageLink('tours'),
           // The header's own action asks about dates on every page, so the opening does not repeat it.
           secondaryLabel: '',
@@ -223,22 +255,25 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
           ],
           routesLabel: 'The five tours',
           routes: [
-            { id: 'r1', label: 'Headland Walk', text: 'Coast walk · 6 hours · moderate', linkLabel: '', link: NONE },
-            { id: 'r2', label: 'Estuary Paddle', text: 'Sea kayak · 4 hours · easy', linkLabel: '', link: NONE },
-            { id: 'r3', label: 'Ridge Day', text: 'Hill walk · 7 hours · brisk', linkLabel: '', link: NONE },
-            { id: 'r4', label: 'Marsh Birds', text: 'Wildlife walk · 3 hours · gentle', linkLabel: '', link: NONE },
-            { id: 'r5', label: 'Valley Cycle', text: 'Cycle · 5 hours · easy', linkLabel: '', link: NONE }
+            { id: 'r1', label: 'Headland Walk', text: 'Coast walk · 6 hours · moderate', linkLabel: '', link: entryLink(ID.headlandWalk) },
+            { id: 'r2', label: 'Estuary Paddle', text: 'Sea kayak · 4 hours · easy', linkLabel: '', link: entryLink(ID.estuaryPaddle) },
+            { id: 'r3', label: 'Ridge Day', text: 'Hill walk · 7 hours · brisk', linkLabel: '', link: entryLink(ID.ridgeDay) },
+            { id: 'r4', label: 'Marsh Birds', text: 'Wildlife walk · 3 hours · gentle', linkLabel: '', link: entryLink(ID.marshBirds) },
+            { id: 'r5', label: 'Valley Cycle', text: 'Cycle · 5 hours · easy', linkLabel: '', link: entryLink(ID.valleyCycle) }
           ]
         // The path is the rail: the five days out run down it beside the picture and the title.
         }, { variant: { layout: 'index', shape: 'wide' } }),
-        listFrom(b, b.place('listing.cards', { eyebrow: 'The tours', heading: 'Five days out', headingLevel: 'h2', lead: 'On foot, by bike and on the water, for half a day or a whole one, with a local guide. Prices are illustrative.', columns: '3', cardCue: 'See the itinerary', factLabel1: 'Length', factLabel2: 'Pace', factLabel3: 'Start', factLabel4: 'Suits' }), 'tours'),
-        b.place('content.media', {
+        b.place('team.grid', {
           eyebrow: 'Who leads the day',
           heading: 'Two local guides, ten guests at most',
-          body: ['Maren leads the coast and the water; Idris leads the hills, the marsh and the ride. Both know these routes well, and keep the group small enough to talk to everyone.'],
-          points: [],
-          image: sampleImage('ot-meeting'), actionLabel: '', actionLink: NONE, linkLabel: 'About the guides', link: pageLink('about')
-        }, { variant: { layout: 'media-end' } }),
+          headingLevel: 'h2',
+          lead: 'Both know these routes well, and keep the group small enough to talk to everyone.',
+          people: [
+            { id: 'p1', portrait: sampleImage('ot-guide-1'), name: 'Maren Holt', role: 'Coast and water', bio: 'Maren leads the headland walk and the estuary paddle.', link: pageLink('about') },
+            { id: 'p2', portrait: sampleImage('ot-guide-2'), name: 'Idris Vane', role: 'Hills and cycling', bio: 'Idris leads the ridge, the marsh walk and the cycle ride.', link: pageLink('about') }
+          ]
+        }),
+        listFrom(b, b.place('listing.cards', { eyebrow: 'The tours', heading: 'Three to start with', headingLevel: 'h2', lead: 'A cliff walk, a sea kayak and a day on the ridge, each with a local guide. Prices are illustrative.', columns: '3', cardCue: 'See the itinerary', factLabel1: 'Length', factLabel2: 'Pace', factLabel3: 'Start', factLabel4: 'Suits', actionLabel: '', actionLink: NONE }), 'tours', { limit: 3 }),
         b.place('trip.itinerary', {
           eyebrow: 'A day out, step by step', heading: 'The Headland Walk', headingLevel: 'h2',
           lead: 'About six hours and 11 km on uneven ground, for ages ten and over, from the harbour car park and back.',
@@ -246,7 +281,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
             { id: 'h1', time: '09:30', title: 'Meet at the harbour car park', place: 'Harbour car park', text: 'A short welcome and a check of boots and weather.' },
             { id: 'h2', time: '10:00', title: 'Up onto the headland', place: 'South headland', text: 'A steady climb, then the path runs level along the cliff.' },
             { id: 'h3', time: '12:30', title: 'Lunch in the sheltered bay', place: 'Pebble bay', text: 'A long stop out of the wind.' },
-            { id: 'h4', time: '15:30', title: 'Back by the inland track', place: 'Farm track', text: 'The path returns through fields to the harbour.' }
+            { id: 'h4', time: '14:30', title: 'Back by the inland track', place: 'Farm track', text: 'The path returns through fields to the harbour.' }
           ],
           note: 'Times are a guide and change with the weather and the group.'
         }, { variant: { tone: 'muted' } }),
@@ -269,14 +304,24 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'tours', title: 'Tours', route: '/tours/', description: 'Every tour from {siteName}, with its duration, meeting point, pace and group size.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Tours', heading: 'The tours', headingLevel: 'h1', lead: 'Dates are by enquiry: tell us the tour and when you would like to come, and we reply with the dates we can run it. Prices are illustrative.', showBreadcrumbs: false }),
-        listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', columns: '2', cardCue: 'See the itinerary', factLabel1: 'Length', factLabel2: 'Pace', factLabel3: 'Start', factLabel4: 'Suits' }, { variant: { layout: 'rows' } }), 'tours'),
-        b.place('booking.panel', { eyebrow: '', heading: 'Not sure which?', lead: 'Write to us and we will suggest the tours that suit you.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'You tell us', value: 'What you like doing and how long you would like to be out' }, { id: 'd2', label: 'We reply', value: 'With the tours that suit, and their dates' }], phone: '+44 1632 960371', email: 'hello@opentrail.example', note: 'An enquiry is not a booking.' })
+        b.place('intro.page', { eyebrow: 'Tours', heading: 'Five days out', headingLevel: 'h1', lead: 'Dates are by enquiry: tell us the tour and when you would like to come, and we reply with the dates we can run it. Prices are illustrative.', showBreadcrumbs: false }, { variant: { tone: 'default', layout: 'key' } }),
+        listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', columns: '2', cardCue: 'See the itinerary', factLabel1: 'Length', factLabel2: 'Pace', factLabel3: 'Start', factLabel4: 'Suits' }, { variant: { layout: 'column' } }), 'tours'),
+        b.place('booking.panel', { eyebrow: '', heading: 'Not sure which?', lead: 'Write to us and we will suggest the tours that suit you.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'You tell us', value: 'What you like doing and how long you would like to be out' }, { id: 'd2', label: 'We reply', value: 'With the tours that suit, and their dates' }], phone: '+44 1632 960371', email: 'hello@opentrail.example', note: 'An enquiry is not a booking.' }, { variant: { layout: 'line' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The guides who lead the tours at {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'About', heading: 'The people who lead the days', headingLevel: 'h1', lead: 'Two guides, both local, who lead every tour themselves.', showBreadcrumbs: false }),
+        b.place('hero.panorama', {
+          eyebrow: 'About', heading: 'The people who lead the days', headingLevel: 'h1', lead: 'Two guides, both local, who lead every tour themselves.',
+          image: sampleImage('ot-ridge-1'), primaryLabel: '', secondaryLabel: '', note: '',
+          // Home's column of tours becomes how the two of them lead a day.
+          routesLabel: 'How they lead',
+          routes: [
+            { id: 'r1', label: 'Ten people at most', text: 'So the guide can talk to everyone.', linkLabel: '', link: NONE },
+            { id: 'r2', label: 'Your pace', text: 'The stops fit the people who come.', linkLabel: '', link: NONE },
+            { id: 'r3', label: 'A change of route', text: 'If the weather turns, we say so and tell you why.', linkLabel: '', link: NONE }
+          ]
+        }, { variant: { layout: 'index', shape: 'wide' } }),
         b.place('team.grid', {
-          eyebrow: '', heading: 'Your guides', headingLevel: 'h2', lead: '',
+          eyebrow: '', heading: '', headingLevel: 'h2', lead: '',
           people: [
             { id: 'p1', portrait: sampleImage('ot-guide-1'), name: 'Maren Holt', role: 'Lead guide, coast and water', bio: 'Maren grew up on the estuary and leads the headland and paddle tours.', link: NONE },
             { id: 'p2', portrait: sampleImage('ot-guide-2'), name: 'Idris Vane', role: 'Guide, hills and cycling', bio: 'Idris leads the ridge, the marsh walk and the cycle ride.', link: NONE }
@@ -289,7 +334,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'media-end', tone: 'muted' } })
       ]),
       kitPage({ key: 'faqs', title: 'FAQs', route: '/faqs/', description: 'Practical answers about the tours at {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'FAQs', heading: 'Before you come', headingLevel: 'h1', lead: '', showBreadcrumbs: false }),
+        b.place('intro.page', { eyebrow: 'FAQs', heading: 'Boots, weather and pace', headingLevel: 'h1', lead: 'Where we meet, what to bring and who each day suits. Anything else, ask Maren or Idris.', showBreadcrumbs: false }, { variant: { tone: 'default', layout: 'key' } }),
         b.place('faq.list', {
           eyebrow: '', heading: '', headingLevel: 'h2', lead: '',
           items: [
@@ -303,7 +348,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
           ],
           structuredData: true
         }),
-        b.place('booking.panel', { eyebrow: '', heading: 'Tell us which tour and when', lead: 'Tell us the tour, the dates you have in mind and who is coming.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: 'See the tours', secondaryLink: pageLink('tours'), details: [{ id: 'd1', label: 'We reply', value: 'With the dates we run it and the price for your group' }, { id: 'd2', label: 'Once agreed', value: 'The guide writes with the meeting point and what to bring' }], phone: '+44 1632 960371', email: 'hello@opentrail.example', note: 'An enquiry is not a booking.' })
+        b.place('booking.panel', { eyebrow: '', heading: 'Tell us which tour and when', lead: 'Tell us the tour, the dates you have in mind and who is coming.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: 'See the tours', secondaryLink: pageLink('tours'), details: [], phone: '', email: '', note: 'An enquiry is not a booking.' }, { variant: { layout: 'line' } })
       ]),
       kitPage({ key: 'book', title: 'Contact and booking', route: '/contact/', description: 'Ask {siteName} about a tour.' }, (b) => [
         b.place('contact.form', {
@@ -311,19 +356,19 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
           heading: 'Ask about a tour',
           headingLevel: 'h1',
           lead: 'Choose a tour and tell us who is coming. This is an enquiry, not a booking: we reply with dates and the price, and confirm once we agree.',
-          routesHeading: 'Or reach a guide directly',
+          routesHeading: 'Talk to a guide',
           routes: [
             { id: 'r1', icon: 'phone', label: 'Phone', value: '+44 1632 960371', link: { type: 'tel', target: '+441632960371' } },
             { id: 'r2', icon: 'mail', label: 'Email, usually same day', value: 'hello@opentrail.example', link: { type: 'email', target: 'hello@opentrail.example' } }
           ],
-          nextHeading: 'What happens next',
+          nextHeading: 'How a date is fixed',
           next: [
             { id: 'n1', title: 'We reply', text: 'Usually the same day, with the dates we run the tour and the price for your group.' },
             { id: 'n2', title: 'You decide', text: 'Take your time. Nothing is booked until you say so.' },
-            { id: 'n3', title: 'We confirm', text: 'In writing, with the meeting point and what to bring.' }
+            { id: 'n3', title: 'We confirm', text: 'By email, with the meeting point and what to bring.' }
           ],
           optionalLabel: 'optional',
-          setupNote: 'Until it is, please call or email instead.',
+          setupNote: 'Until it is, please call or email:',
           fields: [
             { id: 'f1', label: 'Tour', name: 'tour', type: 'select', required: true, placeholder: 'Choose a tour', hint: '', options: [{ id: 'o1', label: 'Headland Walk' }, { id: 'o2', label: 'Estuary Paddle' }, { id: 'o3', label: 'Ridge Day' }, { id: 'o4', label: 'Marsh Birds' }, { id: 'o5', label: 'Valley Cycle' }, { id: 'o6', label: 'A private tour' }] },
             { id: 'f2', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
@@ -333,7 +378,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
             { id: 'f6', label: 'Anything we should know', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Fitness, access needs or a dog' }
           ],
           endpoint: '', accessKey: '', submitLabel: 'Send enquiry', successMessage: 'Thank you. We will reply with dates and the price. This is not yet a booking.', errorMessage: 'Sorry, your enquiry was not sent. Please try again.'
-        }, { variant: { tone: 'muted', layout: 'desk' } })
+        }, { variant: { layout: 'key' } })
       ])
     ],
     collections: [

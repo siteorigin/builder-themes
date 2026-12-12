@@ -365,7 +365,9 @@
 			"nodeId": "summary",
 			"label": "Question row",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
 			],
 			"list": "items"
 		},
@@ -384,7 +386,9 @@
 			"styleControls": [
 				"textStyle",
 				"color",
-				"maxWidth"
+				"maxWidth",
+				"paddingBlock",
+				"paddingInline"
 			],
 			"list": "items"
 		}

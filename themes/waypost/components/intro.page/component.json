@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A compact title for the top of an inner page: the location as a small eyebrow, the title at the start and a one-line summary in a rail beside it, ruled off below. An optional breadcrumb leads back up to Home.",
+	"description": "A compact title for the top of an inner page, on a band of the site's introduction colour: the location as a small eyebrow, a large title at the start and a one-line summary in a rail beside it. An optional breadcrumb leads back up to Home.",
 	"category": "hero",
 	"tags": [
 		"breadcrumb",
@@ -170,22 +170,115 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"breadcrumbs": {
+			"nodeId": "breadcrumbs",
+			"label": "Breadcrumbs",
+			"styleControls": [
+				"columnGap"
+			]
+		},
+		"titleLayout": {
+			"nodeId": "titleLayout",
+			"label": "Title and summary",
+			"styleControls": [],
+			"variables": {
+				"headingShare": {
+					"css": "--intro-rail-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the summary in Rail on desktop.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
+				},
+				"keyHeadingShare": {
+					"css": "--intro-key-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the summary in Key on desktop.",
+					"min": 7,
+					"max": 8,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 7,
+							"label": "Wide summary"
+						},
+						{
+							"value": 8,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"railTitle": {
+			"nodeId": "railTitle",
+			"label": "Rail title",
+			"styleControls": []
+		},
+		"railLead": {
+			"nodeId": "railLead",
+			"label": "Rail summary",
+			"styleControls": []
+		},
+		"keyTitle": {
+			"nodeId": "keyTitle",
+			"label": "Key title",
+			"styleControls": []
+		},
+		"keyLead": {
+			"nodeId": "keyLead",
+			"label": "Key summary",
+			"styleControls": []
 		}
 	},
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",
-			"default": "muted",
+			"default": "panel",
 			"options": {
+				"panel": {
+					"label": "Introduction colour"
+				},
 				"default": {
-					"label": "Default"
+					"label": "Page"
 				},
 				"muted": {
 					"label": "Soft background"
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Summary beside the title"
+				},
+				"key": {
+					"label": "Summary on a column of colour"
+				},
+				"sheet": {
+					"label": "Ruled line over a large title"
 				}
 			}
 		}
@@ -206,6 +299,32 @@
 				"heading": "Coastal walking, planned for you",
 				"lead": "Small-group routes on marked paths, with luggage carried and a guide on each day."
 			}
+		}
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Rail heading and summary",
+			"part": "titleLayout",
+			"variable": "headingShare",
+			"between": [
+				"railTitle",
+				"railLead"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Key heading and summary",
+			"part": "titleLayout",
+			"variable": "keyHeadingShare",
+			"between": [
+				"keyTitle",
+				"keyLead"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	]
 }

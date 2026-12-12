@@ -20,7 +20,7 @@
 		"heading": {
 			"type": "string",
 			"label": "Heading",
-			"default": "Downloads"
+			"default": "To read before you come"
 		},
 		"headingLevel": {
 			"type": "enum",
@@ -97,10 +97,10 @@
 			"default": [
 				{
 					"id": "item-1",
-					"title": "First file",
+					"title": "Room guide",
 					"format": "PDF",
 					"size": "180 KB",
-					"description": "A sentence or two about the first file.",
+					"description": "Sizes, beds and steps for each room.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -108,10 +108,10 @@
 				},
 				{
 					"id": "item-2",
-					"title": "Second file",
+					"title": "Arrival directions",
 					"format": "DOCX",
 					"size": "64 KB",
-					"description": "A sentence or two about the second file.",
+					"description": "By road, by train and on foot, with the lane marked.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -119,10 +119,10 @@
 				},
 				{
 					"id": "item-3",
-					"title": "Third file",
+					"title": "Access information",
 					"format": "PDF",
 					"size": "2.4 MB",
-					"description": "",
+					"description": "Doors, steps and the step-free room.",
 					"file": {
 						"type": "none",
 						"target": ""
@@ -295,6 +295,15 @@
 				"textStyle",
 				"color"
 			]
+		},
+		"row": {
+			"nodeId": "row",
+			"label": "File row",
+			"styleControls": [
+				"paddingBlock",
+				"minHeight"
+			],
+			"list": "files"
 		}
 	},
 	"variantAxes": {

@@ -457,7 +457,33 @@
 			"styleControls": [
 				"columns",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"groupTitleShare": {
+					"css": "--feature-group-split",
+					"kind": "number",
+					"label": "Group title width",
+					"description": "How many of twelve columns each group title takes beside its feature list in Sticky split, from desktop up.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide features"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -466,7 +492,8 @@
 				"background",
 				"border",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"columnGap"
 			]
 		},
 		"cardTitle": {
@@ -497,6 +524,20 @@
 			"label": "Row icon",
 			"styleControls": [
 				"color"
+			]
+		},
+		"list": {
+			"nodeId": "list",
+			"label": "Cards",
+			"styleControls": [
+				"columnGap"
+			]
+		},
+		"cardBody": {
+			"nodeId": "cardBody",
+			"label": "Card copy",
+			"styleControls": [
+				"rowGap"
 			]
 		}
 	},

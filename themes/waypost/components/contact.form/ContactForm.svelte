@@ -144,13 +144,18 @@
 	const intro = $derived(has(eyebrow) || has(heading) || has(lead));
 	// The desk layout: the page's one enquiry, as the heading, the direct ways to reach the place (a call or an email
 	// that works whether or not this form is connected), the form in a panel, and what happens once it is sent.
-	const desk = $derived(variant_layout === 'desk');
+	const layout = $derived(['desk', 'panel', 'key', 'direct', 'sheet'].includes(variant_layout) ? variant_layout : 'ledger');
+	const desk = $derived(layout !== 'ledger');
 	const hasRoutes = $derived(desk && Array.isArray(routes) && routes.length > 0);
 	// A link that goes somewhere: the editor holds its type and target, the built site its address.
 	const linked = (link) => !!link && (typeof link.href === 'string' ? link.href.trim() !== '' : !!link.type && link.type !== 'none' && String(link.target ?? '').trim() !== '');
 	// A telephone number, which reads left to right on a page in any direction.
 	const dialled = (link) => link?.type === 'tel' || (typeof link?.href === 'string' && link.href.startsWith('tel:'));
+	// While the form sends nowhere, the ways in that do work (a call, an email) stand in the form's own place.
+	const ways = $derived(hasRoutes && !ready ? routes.filter((route) => linked(route.link)) : []);
 	const hasNext = $derived(desk && Array.isArray(next) && next.length > 0);
+	const formBesideAside = $derived(hasNext && (layout === 'key' || (layout === 'direct' && intro && hasRoutes)));
+	const headingBesideLead = $derived((layout === 'direct' || layout === 'sheet') && has(heading) && has(lead));
 
 	// Short answers (a name, an email address, a phone number) pair up side by side on a wide form. In a run of an odd
 	// number of them the first takes the whole row, so no field is left alone in half of one.
@@ -587,22 +592,28 @@
 	</button>
 {/snippet}
 
-<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${desk ? 'desk' : 'ledger'}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['so-form__inner', intro && !desk && 'so-form__inner--split', desk && 'so-form__inner--desk', so_o?.container]}>
+<section class={['so-form', 'so-section', `so-form--tone-${variant_tone}`, `so-form--layout-${layout}`, desk && 'so-form--enquiry', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<div class={['so-form__inner', intro && !desk && 'so-form__inner--split', desk && 'so-form__inner--enquiry', layout === 'desk' && 'so-form__inner--desk', so_o?.container]}>
 		{#if intro}
-			<div class={['so-form__intro', so_o?.intro]}>
+			<div class={['so-form__intro', so_o?.intro, (layout === 'ledger' || layout === 'desk') && so_o?.introColumn]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['so-form__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				<!-- The heading's level is the placement's choice; a literal tag for each, as the assistant's code check requires. -->
 				{#if has(heading)}
-					{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
-					{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
-					{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
-					{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
-					{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
-					{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
-					{/if}
+					<div class={['so-form__heading-cell', headingBesideLead && so_o?.headingColumn]}>
+						{#if headingLevel === 'h1'}<h1 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h1>
+						{:else if headingLevel === 'h3'}<h3 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h3>
+						{:else if headingLevel === 'h4'}<h4 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h4>
+						{:else if headingLevel === 'h5'}<h5 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h5>
+						{:else if headingLevel === 'h6'}<h6 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h6>
+						{:else}<h2 data-so-text={so_text?.('heading')} class={['so-form__heading', so_o?.heading]} id={uid + '-heading'}>{heading}</h2>
+						{/if}
+					</div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(lead)}
+					<div class={['so-form__lead-cell', headingBesideLead && so_o?.leadColumn]}>
+						<p data-so-text={so_text?.('lead')} class={['so-form__lead', so_o?.lead]}>{lead}</p>
+					</div>
+				{/if}
 			</div>
 		{/if}
 		{#if hasRoutes}
@@ -630,10 +641,17 @@
 				</ul>
 			</div>
 		{/if}
-		<div class={['so-form__body', so_o?.panel]}>
+		<div class={['so-form__body', so_o?.panel, intro && (layout === 'ledger' || layout === 'desk') && so_o?.formPanelColumn, formBesideAside && so_o?.formColumn]}>
 			<!-- Not connected: said first, where the visitor starts, with the way in that does work. A static line, so it is not announced twice. -->
 			{#if desk && !ready}
-				<p class="so-form__setup" id={uid + '-setup'}>{@render mark('setup')}<span>{notice}{#if !connected && has(setupNote)}{' '}{setupNote}{/if}</span></p>
+				<div class="so-form__setup" id={uid + '-setup'}>
+					<p class="so-form__setup-text">{@render mark('setup')}<span>{notice}{#if !connected && has(setupNote)}{' '}{setupNote}{/if}</span></p>
+					{#if ways.length}
+						<ul class="so-form__ways" role="list">
+							{#each ways as way (way.id)}<li><SoLink link={way.link} appearance="plain" class="so-form__way"><bdi>{way.value}</bdi></SoLink></li>{/each}
+						</ul>
+					{/if}
+				</div>
 			{/if}
 			<form
 				class={['so-form__form', so_o?.form]}
@@ -753,7 +771,7 @@
 			</div>
 		</div>
 		{#if hasNext}
-			<div class="so-form__next">
+			<div class={['so-form__next', so_o?.nextPanel, formBesideAside && so_o?.asideColumn]}>
 				{#if has(nextHeading)}<p data-so-text={so_text?.('nextHeading')} class="so-form__aside-label">{nextHeading}</p>{/if}
 				<ol class={['so-form__steps', so_o?.steps]} role="list">
 					{#each next as step (step.id)}
@@ -800,7 +818,7 @@
 		background: var(--so-color-surface-alt);
 	}
 	/* On a dark section the fields are a step above the ground rather than white holes in it, and the browser draws
-	   its own parts of them (the caret, autofill) for a dark page. */
+	   what is left to it (a file chooser, a list that opens) for a dark page. */
 	.so-form:where(.so-form--tone-inverse) {
 		--so-form-ink: var(--so-color-on-inverse);
 		--so-form-muted: color-mix(in srgb, var(--so-color-on-inverse) 78%, var(--so-color-inverse));
@@ -818,6 +836,9 @@
 
 	.so-form__inner {
 		--form-split: 4;
+		--form-panel-intro-width: 11;
+		--form-sheet-share: 6;
+		--form-aside-split: 8;
 		display: grid;
 		gap: var(--so-space-2xl);
 		max-width: var(--so-container-reading);
@@ -842,12 +863,17 @@
 
 	/* The eyebrow sits on the heading; the lead takes a step of its own. */
 	.so-form__intro {
+		--form-heading-split: 7;
 		min-width: 0;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
 		padding-block-start: var(--so-space-lg);
 		border-block-start: 1px solid var(--so-form-strong);
+	}
+	.so-form__heading-cell,
+	.so-form__lead-cell {
+		display: contents;
 	}
 	.so-form__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -947,6 +973,11 @@
 		color: var(--so-form-ink);
 		font: inherit;
 	}
+	/* The first field to put right is scrolled to with its label in view, not under the header. */
+	.so-form__control,
+	.so-form__toggle {
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
+	}
 	/* The muted tone at full strength: it is already the faintest ink that stays readable on the field. */
 	.so-form__control::placeholder {
 		color: var(--so-form-muted);
@@ -1026,6 +1057,17 @@
 	.so-form__control:where(:autofill) {
 		-webkit-text-fill-color: var(--so-form-ink);
 		box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--so-form-tick) 6%, var(--so-form-field));
+	}
+	/* The browser's calendar and clock buttons, drawn in the field's own ink: its own icons follow the page's colour
+	   scheme, not the field's, so they all but vanish on a dark look's field. */
+	.so-form__control::-webkit-calendar-picker-indicator {
+		background: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4M16 2v4M3 10h18'/%3E%3Cpath d='M3 4h18v18H3z'/%3E%3C/svg%3E") center / 1.125em no-repeat;
+		forced-color-adjust: none;
+		cursor: pointer;
+	}
+	.so-form__control:where([type='time'])::-webkit-calendar-picker-indicator {
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
 	}
 	/* Email addresses and phone numbers are typed left to right, whichever way the page runs, and start at the side
 	   the page's text does. */
@@ -1355,12 +1397,12 @@
 	 * first screen.
 	 */
 	/* Stacked (a phone, a tablet): the source order is the reading order, so there is nothing to place. */
-	.so-form__inner:where(.so-form__inner--desk) {
+	.so-form__inner:where(.so-form__inner--enquiry) {
 		max-width: var(--so-container-content);
 		gap: var(--so-space-xl);
 	}
 	/* The heading of a page, not of a band: the theme's page-title size. */
-	:where(.so-form--layout-desk) .so-form__heading:where(h1) {
+	:where(.so-form--enquiry) .so-form__heading:where(h1) {
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
 		line-height: var(--so-text-h1-line-height);
@@ -1368,7 +1410,7 @@
 		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h1-transform, none);
 	}
-	:where(.so-form--layout-desk) .so-form__lead {
+	:where(.so-form--enquiry) .so-form__lead {
 		margin-block-start: var(--so-space-sm);
 	}
 
@@ -1445,7 +1487,7 @@
 		inline-size: 1.5rem;
 		block-size: 1.5rem;
 		margin-block-start: 2px;
-		color: var(--so-color-brand);
+		color: var(--so-form-mark, var(--so-color-brand));
 	}
 	:where(.so-form--tone-inverse) .so-form__route-icon {
 		color: var(--so-color-accent);
@@ -1530,7 +1572,7 @@
 		font-family: var(--so-text-h3-family);
 		font-size: var(--so-text-h3-size);
 		line-height: 1;
-		color: var(--so-color-brand);
+		color: var(--so-form-mark, var(--so-color-brand));
 	}
 	:where(.so-form--tone-inverse) .so-form__step::before {
 		color: var(--so-color-accent);
@@ -1545,17 +1587,41 @@
 		line-height: var(--so-text-small-line-height);
 	}
 
-	/* Not connected: the first thing in the panel, quiet, over the fields it explains. */
+	/* Not connected: the first thing over the fields it explains, with the ways in that do work at a size to press. */
 	.so-form__setup {
+		display: grid;
+		gap: var(--so-space-xs);
+		margin: 0 0 var(--so-space-lg);
+		padding-block: var(--so-space-md);
+		border-block: 1px solid color-mix(in srgb, var(--so-form-ink) 22%, transparent);
+	}
+	.so-form__setup-text {
 		display: flex;
 		align-items: flex-start;
 		gap: var(--so-space-xs);
-		margin: 0 0 var(--so-space-lg);
-		padding-block-end: var(--so-space-md);
-		border-block-end: 1px solid color-mix(in srgb, var(--so-form-ink) 18%, transparent);
+		margin: 0;
 		font-size: var(--so-text-small-size);
 		line-height: var(--so-text-small-line-height);
 		color: var(--so-form-muted);
+	}
+	.so-form__ways {
+		display: flex;
+		flex-wrap: wrap;
+		column-gap: var(--so-space-lg);
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	:where(.so-form__ways) :global(.so-form__way) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-weight: var(--so-text-button-weight);
+		color: var(--so-form-ink);
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+		overflow-wrap: anywhere;
 	}
 	.so-form__optional {
 		margin-inline-start: 0.35em;
@@ -1594,6 +1660,292 @@
 	@media (min-width: 1280px) {
 		:where(.so-form--layout-desk > .so-form__inner) > .so-form__body {
 			padding: var(--so-space-xl);
+		}
+	}
+
+	/* An address is one word: in a narrow column, or on a small phone, it is set small enough to keep its line. */
+	@media (max-width: 399.98px) {
+		.so-form__route-value:where(.so-form__route-value--link):where(:not([dir='ltr'])) {
+			font-size: var(--so-text-small-size);
+			line-height: var(--so-text-body-line-height);
+		}
+	}
+
+	/*
+	 * The other enquiry pages, each the same parts in another arrangement: a panel of colour beside the form (panel), the
+	 * form first with a tall key column at its end (key), the telephone and the office large over the form (direct), and
+	 * three ruled columns like a drawing sheet (sheet). On a phone each is the heading, the ways in, the form, then what
+	 * follows it. The grounds run to the window's edge and the words keep to the content edge.
+	 */
+	.so-form:where(.so-form--layout-panel, .so-form--layout-key, .so-form--layout-direct) {
+		--form-edge: max(var(--so-container-gutter), calc((100cqw - var(--so-container-content)) / 2));
+		padding: 0;
+		background: var(--so-color-background);
+	}
+	.so-form:where(.so-form--tone-muted):where(.so-form--layout-panel, .so-form--layout-key, .so-form--layout-direct) {
+		background: var(--so-color-surface-alt);
+	}
+	.so-form:where(.so-form--tone-inverse):where(.so-form--layout-panel, .so-form--layout-key, .so-form--layout-direct) {
+		background: var(--so-color-inverse);
+	}
+	.so-form__inner:where(.so-form--layout-panel > *, .so-form--layout-key > *, .so-form--layout-direct > *) {
+		container-type: inline-size;
+		max-width: none;
+		gap: 0;
+	}
+	:is(.so-form__intro, .so-form__routes, .so-form__body, .so-form__next):where(.so-form--layout-panel *, .so-form--layout-key *, .so-form--layout-direct *) {
+		padding-block: var(--so-space-xl);
+		padding-inline: var(--form-edge);
+		border-block-start: 0;
+	}
+	/* The parts that stand on a ground of their own take its ink, and so do their icons, rules and focus rings. */
+	:is(.so-form__intro, .so-form__routes):where(.so-form--layout-panel *, .so-form--layout-direct *),
+	.so-form__next:where(.so-form--layout-panel *) {
+		--so-form-ink: var(--so-color-intro-text, var(--so-color-text));
+		--so-form-muted: var(--so-color-intro-text, var(--so-color-text));
+		--so-form-mark: var(--so-color-intro-text, var(--so-color-brand));
+		--so-surface-ink: var(--so-form-ink);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
+		background: var(--so-color-intro, var(--so-color-surface-alt));
+		color: var(--so-form-ink);
+	}
+	:is(.so-form__routes, .so-form__next):where(.so-form--layout-key *) {
+		--so-form-ink: var(--so-color-key-text, var(--so-color-text));
+		--so-form-muted: var(--so-color-key-text, var(--so-color-text));
+		--so-form-mark: var(--so-color-key-text, var(--so-color-brand));
+		--so-surface-ink: var(--so-form-ink);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 64%, transparent);
+		background: var(--so-color-key, var(--so-color-surface-alt));
+		color: var(--so-form-ink);
+	}
+	.so-form__routes:where(.so-form--layout-panel *, .so-form--layout-direct *) {
+		padding-block-start: 0;
+	}
+	/* The telephone leads this page, so its number is in the display face. */
+	:where(.so-form--layout-direct) .so-form__route-value:where([dir='ltr']) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+	.so-form__eyebrow:where(.so-form--layout-panel *, .so-form--layout-direct *) {
+		color: currentColor;
+	}
+	.so-form__steps:where(.so-form--layout-sheet *) {
+		gap: 0;
+	}
+	.so-form__step:where(.so-form--layout-sheet *) {
+		padding-block: var(--so-space-md);
+		border-block-start: 1px solid color-mix(in srgb, var(--so-form-ink) 22%, transparent);
+	}
+
+	@media (min-width: 1024px) {
+		/* Panel: the colour takes the start of the window from top to bottom; the form is on the page beside it. */
+		.so-form__inner:where(.so-form--layout-panel > *) {
+			grid-template-columns: minmax(0, calc(100% * var(--form-panel-intro-width) / 24)) minmax(0, 1fr);
+			grid-template-rows: auto auto 1fr;
+		}
+		:is(.so-form__intro, .so-form__routes, .so-form__next):where(.so-form--layout-panel *) {
+			grid-column: 1;
+			padding-inline: var(--form-edge) var(--so-space-2xl);
+		}
+		.so-form__intro:where(.so-form--layout-panel *) {
+			padding-block-start: var(--so-space-3xl);
+		}
+		.so-form__next:where(.so-form--layout-panel *) {
+			padding-block-start: 0;
+		}
+		.so-form__body:where(.so-form--layout-panel *) {
+			grid-column: 2;
+			grid-row: 1 / span 3;
+			padding-block: var(--so-space-3xl);
+			padding-inline: var(--so-space-2xl) var(--form-edge);
+		}
+
+		.so-form__inner:where(.so-form--layout-key > *, .so-form--layout-direct > *) {
+			grid-template-columns: minmax(0, calc(100% * var(--form-aside-split) / 12)) minmax(0, 1fr);
+			/* A wider form borrows some of the aside's outer inset so its text still has room. */
+			--form-aside-edge: max(var(--so-container-gutter), calc(var(--form-edge) - max(0, var(--form-aside-split) - 8) * 100cqw / 12));
+		}
+
+		/* Key: the heading and the form at the start, the key colour down the end. */
+		.so-form__inner:where(.so-form--layout-key > *) {
+			grid-template-rows: auto 1fr;
+		}
+		.so-form__intro:where(.so-form--layout-key *) {
+			padding-block: var(--so-space-2xl) var(--so-space-lg);
+			padding-inline: var(--form-edge) var(--so-space-2xl);
+		}
+		.so-form__body:where(.so-form--layout-key *) {
+			grid-column: 1;
+			grid-row: 2;
+			padding-block: 0 var(--so-space-3xl);
+			padding-inline: var(--form-edge) var(--so-space-2xl);
+		}
+		:is(.so-form__routes, .so-form__next):where(.so-form--layout-key *) {
+			grid-column: 2;
+			padding-inline: var(--so-space-xl) var(--form-aside-edge);
+		}
+		.so-form__routes:where(.so-form--layout-key *) {
+			grid-row: 1;
+			padding-block: var(--so-space-2xl) var(--so-space-lg);
+		}
+		/* What happens next is a route down the rest of the colour: its stages are spaced over the form's whole height,
+		   large numbers joined by a line, so a long form never leaves the column empty beneath them. */
+		.so-form__next:where(.so-form--layout-key *) {
+			display: flex;
+			flex-direction: column;
+			grid-row: 2;
+			padding-block: 0 var(--so-space-2xl);
+		}
+		.so-form__steps:where(.so-form--layout-key *) {
+			flex: 1;
+			grid-auto-rows: 1fr;
+			gap: 0;
+		}
+		.so-form__step:where(.so-form--layout-key *) {
+			position: relative;
+			grid-template-columns: 3.5rem minmax(0, 1fr);
+			grid-template-rows: auto 1fr;
+			row-gap: var(--so-space-xs);
+			padding-block-end: var(--so-space-lg);
+		}
+		.so-form__step:where(.so-form--layout-key *)::before {
+			font-size: var(--so-text-h1-size);
+			line-height: 1;
+		}
+		.so-form__step:where(.so-form--layout-key *):where(:not(:last-child))::after {
+			content: '';
+			position: absolute;
+			inset-block: calc(var(--so-text-h1-size) + var(--so-space-sm)) var(--so-space-sm);
+			inset-inline-start: 0.75rem;
+			border-inline-start: 2px solid currentColor;
+		}
+		.so-form__step-title:where(.so-form--layout-key *) {
+			font-family: var(--so-text-h3-family);
+			font-size: var(--so-text-h3-size);
+			line-height: var(--so-text-h3-line-height);
+			font-weight: var(--so-text-h3-weight);
+			letter-spacing: var(--so-text-h3-tracking);
+		}
+		.so-form__step-text:where(.so-form--layout-key *) {
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
+		}
+
+		/* Direct: the heading with its lead beside it, the ways in as one ruled row, then the form beside what follows. */
+		:is(.so-form__intro, .so-form__routes):where(.so-form--layout-direct *) {
+			grid-column: 1 / -1;
+		}
+		.so-form__intro:where(.so-form--layout-direct *) {
+			display: grid;
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--form-heading-split) / 12)) minmax(0, 1fr);
+			column-gap: var(--so-space-2xl);
+			align-items: end;
+			padding-block: var(--so-space-2xl) var(--so-space-xl);
+		}
+		:is(.so-form__eyebrow, .so-form__heading-cell):where(.so-form--layout-direct .so-form__intro > *) {
+			grid-column: 1;
+		}
+		:is(.so-form__heading-cell, .so-form__lead-cell):where(.so-form--layout-direct *, .so-form--layout-sheet *) {
+			display: flow-root;
+			min-inline-size: 0;
+		}
+		.so-form__lead-cell:where(.so-form--layout-direct *, .so-form--layout-sheet *) {
+			grid-column: 2;
+		}
+		.so-form__lead:where(.so-form--layout-direct *) {
+			max-width: 26em;
+			margin: 0;
+		}
+		.so-form__route-list:where(.so-form--layout-direct *) {
+			grid-auto-flow: column;
+			grid-auto-columns: auto;
+			justify-content: space-between;
+			column-gap: var(--so-space-lg);
+			border-block-start: 1px solid color-mix(in srgb, var(--so-form-ink) 40%, transparent);
+		}
+		.so-form__route:where(.so-form--layout-direct *):where(:nth-child(n)) {
+			border: 0;
+			max-inline-size: 19rem;
+		}
+		.so-form__route-value:where(.so-form--layout-direct *):where(:not([dir='ltr'])) {
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
+		}
+		.so-form__route-row:where(.so-form--layout-direct *),
+		:where(.so-form--layout-direct .so-form__route) :global(.so-form__route-row:where(:nth-child(n))) {
+			align-items: start;
+			padding-block: var(--so-space-md) 0;
+		}
+		/* The row reads as the office's card: its arrows would stand between the facts. */
+		.so-form__route-go:where(.so-form--layout-direct *, .so-form--layout-sheet *) {
+			display: none;
+		}
+		:where(:is(.so-form--layout-direct, .so-form--layout-sheet) .so-form__route) :global(.so-form__route-row--icon:where(:nth-child(n))) {
+			grid-template-columns: 1.5rem minmax(0, 1fr);
+			column-gap: var(--so-space-sm);
+		}
+		.so-form__route-value:where(.so-form--layout-direct *, .so-form--layout-sheet *):where(.so-form__route-value--link):where(:not([dir='ltr'])):where(:nth-child(n)) {
+			font-size: var(--so-text-small-size);
+			line-height: var(--so-text-body-line-height);
+		}
+		.so-form__body:where(.so-form--layout-direct *) {
+			grid-column: 1;
+			padding-block: var(--so-space-2xl) var(--so-space-3xl);
+			padding-inline: var(--form-edge) var(--so-space-2xl);
+		}
+		.so-form__next:where(.so-form--layout-direct *) {
+			grid-column: 2;
+			grid-row: 3;
+			padding-block: var(--so-space-2xl);
+			padding-inline: 0 var(--form-aside-edge);
+		}
+
+		/* Sheet: the title block across the top, and under it the ways in, the form and what follows in ruled columns. */
+		.so-form__inner:where(.so-form--layout-sheet > *) {
+			--form-sheet-wing: calc(100% * (12 - var(--form-sheet-share)) / 24);
+			grid-template-columns: minmax(0, var(--form-sheet-wing)) minmax(0, 1fr) minmax(0, var(--form-sheet-wing));
+			gap: 0;
+		}
+		.so-form__intro:where(.so-form--layout-sheet *) {
+			grid-column: 1 / -1;
+			display: grid;
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--form-heading-split) / 12)) minmax(0, 1fr);
+			column-gap: var(--so-space-2xl);
+			align-items: end;
+			padding-block: 0 var(--so-space-xl);
+			border-block-start: 0;
+		}
+		.so-form__eyebrow:where(.so-form--layout-sheet *),
+		.so-form__heading-cell:where(.so-form--layout-sheet *) {
+			grid-column: 1;
+		}
+		.so-form__lead-cell:where(.so-form--layout-sheet *) {
+			grid-row: 1 / span 2;
+		}
+		:is(.so-form__routes, .so-form__body, .so-form__next):where(.so-form--layout-sheet *) {
+			padding-block: var(--so-space-lg) 0;
+			border-block-start: 1px solid var(--so-form-strong);
+		}
+		.so-form__routes:where(.so-form--layout-sheet *) {
+			padding-inline-end: var(--so-space-lg);
+		}
+		.so-form__body:where(.so-form--layout-sheet *) {
+			grid-column: 2;
+			padding-inline: var(--so-space-xl);
+			border-inline: 1px solid color-mix(in srgb, var(--so-form-ink) 22%, transparent);
+		}
+		.so-form__next:where(.so-form--layout-sheet *) {
+			grid-column: 3;
+			padding-inline-start: var(--so-space-lg);
+		}
+		.so-form__route-value:where(.so-form--layout-sheet *):where(:nth-child(n)) {
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
 		}
 	}
 

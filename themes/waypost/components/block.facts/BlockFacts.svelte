@@ -9,7 +9,7 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
-		heading = 'Key facts',
+		heading = 'Good to know',
 		headingLevel = 'h3',
 		items,
 		variant_tone = 'default',
@@ -29,7 +29,7 @@
 		<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['facts__heading', so_o?.heading]}>{heading}</svelte:element>
 	{/if}
 	{#if has(items)}
-		<dl class="facts__list">
+		<dl class={['facts__list', variant_layout === 'grid' && so_o?.list]}>
 			{#each items as item (item.id)}
 				<div class={['facts__row', so_o?.row, so_oi?.[item.id]?.row]}>
 					<dt data-so-text={so_text?.('items.label', item.id)} class={['facts__label', so_o?.label, so_oi?.[item.id]?.label]}>{item.label}</dt>
@@ -100,6 +100,10 @@
 		margin: 0;
 		border-block-start: 1px solid var(--facts-rule);
 	}
+	.facts__list:where(.facts--layout-grid *) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
 	.facts__row {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -145,7 +149,6 @@
 		}
 		/* A grid of pairs: label over value, as many columns as fit, each hung from the list's rule. */
 		:where(.facts--layout-grid) .facts__list {
-			display: grid;
 			grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
 			column-gap: var(--so-space-lg);
 			border-block-start: 0;

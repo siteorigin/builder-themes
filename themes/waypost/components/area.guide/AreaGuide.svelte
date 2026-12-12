@@ -45,20 +45,22 @@
 		class={['guide', 'so-section', `guide--tone-${variant_tone}`, `guide--layout-${variant_layout}`, !hasIntro && 'guide--bare', so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	>
-		<div class="guide__inner">
+		<div class={['guide__inner', so_o?.container]}>
 			{#if hasIntro}
-				<div class={['guide__intro', so_o?.intro]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['guide__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['guide__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['guide__lead', so_o?.lead]}>{lead}</p>{/if}
+				<div class={['guide__rail', variant_layout === 'rows' && so_o?.headingRail]}>
+					<div class={['guide__intro', so_o?.intro]}>
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['guide__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+						{#if has(heading)}
+							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['guide__heading', so_o?.heading]}>{heading}</svelte:element>
+						{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['guide__lead', so_o?.lead]}>{lead}</p>{/if}
+					</div>
 				</div>
 			{/if}
 			{#if hasMain}
-				<div class="guide__main">
+				<div class={['guide__main', variant_layout === 'rows' && so_o?.main]}>
 					{#if places.length > 0}
-						<ul class={['guide__list', so_o?.list]}>
+						<ul class={['guide__list', so_o?.list, variant_layout === 'columns' && so_o?.columns, variant_layout === 'distances' && so_o?.distances]}>
 							{#each items ?? [] as place (place.id)}
 								{#if places.includes(place)}
 									<li class={['guide__item', so_o?.item, so_oi?.[place.id]?.item]}>
@@ -71,7 +73,7 @@
 											{/if}
 										</svelte:element>
 										{#if has(place.distance)}<p data-so-text={so_text?.('items.distance', place.id)} class={['guide__distance', so_o?.distance, so_oi?.[place.id]?.distance]}>{place.distance}</p>{/if}
-										{#if has(place.text)}<p data-so-text={so_text?.('items.text', place.id)} class={['guide__text', so_o?.text]}>{place.text}</p>{/if}
+										{#if has(place.text)}<div class="guide__text-cell"><p data-so-text={so_text?.('items.text', place.id)} class={['guide__text', so_o?.text]}>{place.text}</p></div>{/if}
 									</li>
 								{/if}
 							{/each}
@@ -123,6 +125,7 @@
 	}
 
 	.guide__inner {
+		--guide-split: 4;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -172,6 +175,7 @@
 		min-width: 0;
 	}
 	.guide__list {
+		--guide-distance-share: 7;
 		margin: 0;
 		padding: 0;
 		list-style: none;
@@ -254,8 +258,11 @@
 		font-variant-numeric: tabular-nums;
 		color: var(--guide-accent);
 	}
-	.guide__text {
+	.guide__text-cell {
 		grid-area: text;
+		min-inline-size: 0;
+	}
+	.guide__text {
 		max-width: 34em;
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
@@ -306,18 +313,60 @@
 	@media (min-width: 1024px) {
 		:where(.guide--layout-rows) .guide__inner {
 			display: grid;
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--guide-split) / 12)) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}
 		/* A long list scrolls past its rail, so the heading stays in view beside it, under the header. */
-		:where(.guide--layout-rows) .guide__intro {
+		:where(.guide--layout-rows) .guide__rail {
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg));
 		}
 		/* With no heading in the rail, the list takes the whole row rather than the rail's narrow track. */
 		:where(.guide--layout-rows.guide--bare) .guide__main {
 			grid-column: 1 / -1;
+		}
+	}
+
+	/* Distances: how far it is comes first, in the display face, and the place reads on from it like the rest of the
+	   sentence. The words need no rules between them. */
+	.guide__list:where(.guide--layout-distances *) {
+		display: grid;
+		row-gap: var(--so-space-xl);
+		border-block-start: 0;
+	}
+	.guide__item:where(.guide--layout-distances *) {
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-areas: 'distance' 'name' 'text' 'kind';
+		row-gap: var(--so-space-2xs);
+		padding-block: 0;
+		border-block-end: 0;
+	}
+	.guide__distance:where(.guide--layout-distances *) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		line-height: var(--so-text-h1-line-height);
+		font-weight: var(--so-text-h1-weight);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-align: start;
+		text-wrap: balance;
+	}
+	@media (min-width: 768px) {
+		.guide__item:where(.guide--layout-distances *):where(:nth-child(n)) {
+			grid-template-columns: minmax(0, calc((100% - var(--so-space-2xl)) * var(--guide-distance-share) / 12)) minmax(0, 1fr);
+			grid-template-areas: 'distance name' 'distance text' 'distance kind';
+			grid-template-rows: auto auto 1fr;
+			column-gap: var(--so-space-2xl);
+		}
+		/* A place with no distance given reads from the start, its name where the distance would be. */
+		.guide__item:where(.guide--layout-distances *):where(:nth-child(n)):where(:not(:has(.guide__distance))) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-areas: 'name text' 'name kind';
+			grid-template-rows: auto 1fr;
+			align-items: baseline;
+		}
+		.guide__name:where(.guide--layout-distances *) {
+			padding-block-start: 0.45em;
 		}
 	}
 </style>

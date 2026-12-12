@@ -24,6 +24,7 @@
 		images = [],
 		imageEntrance = 'none',
 		variant_tone = 'default',
+		variant_layout = 'rail',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -40,6 +41,9 @@
 
 	/** Only pictures that have an image: an empty frame is never drawn. */
 	const shown = $derived((images ?? []).filter((item) => has(item.image)));
+
+	// With no picture to show, a heading over nothing is left out too, unless it is the page's own title.
+	const standing = $derived(has(shown) || so_editing || (hasIntro && headingLevel === 'h1'));
 
 	/**
 	 * The mosaic's shape from the picture count: `solo` (one panorama), `pair` (two at one shape, side by side) or
@@ -61,25 +65,26 @@
 	const oddEnd = $derived((shown.length - 1) % 2 === 1);
 
 	const itemClass = (i) => [
-		'gallery__item',
 		i === 0 ? 'gallery__item--lead' : shape === 'pair' ? 'gallery__item--side' : `gallery__item--span-${spans[i - 1]}`,
 		shape === 'many' && i === shown.length - 1 && oddEnd && 'gallery__item--odd-end'
 	];
 </script>
 
-{#if has(shown) || hasIntro || so_editing}
+{#if standing}
 	<section
-		class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--shape-${shape}`, hasIntro && 'gallery--intro', so_o?.root, className]}
+		class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--layout-${variant_layout}`, `gallery--shape-${shape}`, !has(shown) && 'gallery--bare', hasIntro && 'gallery--intro', so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	>
 		<div class={['gallery__inner', so_o?.container]}>
 			{#if hasIntro}
-				<div class={['gallery__intro', so_o?.intro]}>
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="gallery__eyebrow">{eyebrow}</p>{/if}
-					{#if has(heading)}
-						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['gallery__heading', so_o?.heading]}>{heading}</svelte:element>
-					{/if}
-					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['gallery__lead', so_o?.lead]}>{lead}</p>{/if}
+				<div class="gallery__intro-cell">
+					<div class={['gallery__intro', so_o?.intro]}>
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="gallery__eyebrow">{eyebrow}</p>{/if}
+						{#if has(heading)}
+							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['gallery__heading', so_o?.heading]}>{heading}</svelte:element>
+						{/if}
+						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['gallery__lead', so_o?.lead]}>{lead}</p>{/if}
+					</div>
 				</div>
 			{/if}
 			{#if has(shown)}
@@ -87,7 +92,7 @@
 					{#each images ?? [] as item (item.id)}
 						{#if shown.includes(item)}
 							{@const i = shown.indexOf(item)}
-							<li class={itemClass(i)}>
+							<li class={['gallery__item', ...itemClass(i), so_o?.tile, so_oi?.[item.id]?.tile]}>
 								<SoAction mode={item.action} link={item.link} image={item.image} group={[uid, 'photos']}>
 									<figure class={['gallery__figure', so_o?.item, so_oi?.[item.id]?.item]}>
 										<SoImage
@@ -142,6 +147,7 @@
 	}
 
 	.gallery__inner {
+		--gallery-rail-share: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
@@ -150,6 +156,11 @@
 		margin-inline: auto;
 	}
 
+	.gallery__intro-cell {
+		display: flex;
+		flex-direction: column;
+		min-inline-size: 0;
+	}
 	.gallery__intro {
 		display: flex;
 		flex-direction: column;
@@ -287,12 +298,14 @@
 				grid-template-columns: repeat(12, minmax(0, 1fr));
 				column-gap: var(--so-grid-gutter);
 			}
-			:where(.gallery--shape-many.gallery--intro) .gallery__intro {
-				grid-column: 1 / span 4;
+			:where(.gallery--shape-many.gallery--intro) .gallery__intro-cell {
+				grid-column: 1 / span var(--gallery-rail-share);
 				grid-row: 1;
 				position: relative;
 				z-index: 1;
 				align-self: start;
+			}
+			:where(.gallery--shape-many.gallery--intro) .gallery__intro {
 				padding-inline-end: var(--so-space-lg);
 			}
 			:where(.gallery--shape-many.gallery--intro) .gallery__grid {
@@ -301,13 +314,80 @@
 				grid-template-rows: subgrid;
 			}
 			:where(.gallery--shape-many.gallery--intro) .gallery__item--lead {
-				grid-column: 5 / -1;
+				grid-column: calc(var(--gallery-rail-share) + 1) / -1;
 			}
 		}
 	}
 	@media (min-width: 1024px) {
 		:where(.gallery--shape-many:not(.gallery--intro) .gallery__item--lead) :global(.gallery__image) {
 			aspect-ratio: 2 / 1;
+		}
+	}
+
+	/* Panel: the heading stands on the site's introduction colour, out to the window's edge, joined to the large picture:
+	   above it on a phone, beside it from a desktop up. The rest of the pictures follow on the page. */
+	.gallery:where(.gallery--layout-panel.gallery--intro) {
+		container-type: inline-size;
+		--gallery-bleed: calc(var(--so-container-gutter) + max(0px, (100cqw - var(--so-container-content)) / 2));
+		padding-block-start: 0;
+	}
+	.gallery__inner:where(.gallery--layout-panel.gallery--intro *) {
+		row-gap: 0;
+	}
+	.gallery__intro-cell:where(.gallery--layout-panel *) {
+		margin-inline: calc(-1 * var(--gallery-bleed));
+	}
+	.gallery__intro:where(.gallery--layout-panel *) {
+		max-width: none;
+		padding-block: var(--so-space-2xl) var(--so-space-xl);
+		padding-inline: var(--gallery-bleed);
+		background: var(--so-color-intro, var(--so-color-surface-alt));
+		color: var(--so-color-intro-text, var(--so-color-text));
+		--gallery-muted: currentColor;
+	}
+	/* A title with no pictures under it is the whole band, so nothing of the page's ground is left hanging below it. */
+	.gallery:where(.gallery--layout-panel.gallery--intro.gallery--bare) {
+		padding-block-end: 0;
+	}
+	.gallery__eyebrow:where(.gallery--layout-panel *) {
+		color: currentColor;
+	}
+	.gallery__heading:where(.gallery--layout-panel *) {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.gallery__item:where(.gallery--layout-panel.gallery--intro .gallery__item--lead) {
+		margin-inline: calc(-1 * var(--gallery-bleed));
+	}
+	:where(.gallery--layout-panel.gallery--intro .gallery__item--lead) .gallery__caption {
+		padding-inline: var(--gallery-bleed);
+	}
+	:where(.gallery--layout-panel.gallery--intro .gallery__item--lead) :global(.gallery__image) {
+		border-radius: 0;
+	}
+	@media (min-width: 1024px) {
+		@supports (grid-template-rows: subgrid) {
+			:where(.gallery--layout-panel.gallery--shape-many.gallery--intro) .gallery__intro-cell {
+				align-self: stretch;
+				margin-inline: calc(-1 * var(--gallery-bleed)) 0;
+			}
+			:where(.gallery--layout-panel.gallery--shape-many.gallery--intro) .gallery__intro {
+				flex: auto;
+				padding-block: var(--so-space-3xl);
+				padding-inline: var(--gallery-bleed) var(--so-space-lg);
+			}
+			:where(.gallery--layout-panel.gallery--shape-many.gallery--intro) .gallery__item--lead {
+				margin-inline: calc(-1 * var(--so-grid-gutter)) calc(-1 * var(--gallery-bleed));
+			}
+			:where(.gallery--layout-panel.gallery--intro .gallery__item--lead) .gallery__caption {
+				padding-inline: var(--so-space-lg);
+			}
+			.gallery__heading:where(.gallery--layout-panel *) {
+				font-size: calc(var(--so-text-display-size) * 0.82);
+			}
 		}
 	}
 </style>

@@ -2,7 +2,7 @@
 	"componentId": "booking.panel",
 	"contractVersion": 1,
 	"name": "Booking panel",
-	"description": "The deliberate end of a journey, on a dark band a step lighter than the footer: a heading, a lead and one primary action with an honest note under them and the direct telephone and email right below, and a ruled list of practical details beside them. The contact links stay when the booking link is missing. For hotels, rentals, tours and agents.",
+	"description": "The deliberate end of a journey, on a dark band a step lighter than the footer: a heading, with a lead, one primary action and an honest note beside it, and one ruled row across the foot with the practical details and the direct telephone and email. The contact links stay when the booking link is missing. For hotels, rentals, tours and agents.",
 	"category": "conversion",
 	"tags": [
 		"booking",
@@ -371,7 +371,8 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"gap",
+				"paddingBlock"
 			]
 		},
 		"copy": {
@@ -457,7 +458,8 @@
 			"label": "Detail",
 			"styleControls": [
 				"paddingBlock",
-				"border"
+				"border",
+				"paddingInline"
 			],
 			"list": "details"
 		},
@@ -500,6 +502,47 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"copyLayout": {
+			"nodeId": "copyLayout",
+			"label": "Heading and request",
+			"styleControls": [],
+			"variables": {
+				"headingShare": {
+					"css": "--booking-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the request in the two-column layouts on desktop.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						},
+						{
+							"value": 8,
+							"label": "Widest heading"
+						}
+					]
+				}
+			}
+		},
+		"titleColumn": {
+			"nodeId": "titleColumn",
+			"label": "Heading column",
+			"styleControls": []
+		},
+		"requestColumn": {
+			"nodeId": "requestColumn",
+			"label": "Request column",
+			"styleControls": []
 		}
 	},
 	"variantAxes": {
@@ -525,10 +568,13 @@
 			"default": "split",
 			"options": {
 				"split": {
-					"label": "Copy beside the details"
+					"label": "Heading beside the text and button"
 				},
 				"stacked": {
-					"label": "Details under the copy"
+					"label": "Heading above the text and button"
+				},
+				"line": {
+					"label": "Smaller, joined to the footer (best in Dark)"
 				}
 			}
 		}
@@ -554,6 +600,20 @@
 				"primaryLabel": "Check dates",
 				"note": "Bookings are made on our booking provider's site."
 			}
+		}
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and request",
+			"part": "copyLayout",
+			"variable": "headingShare",
+			"between": [
+				"titleColumn",
+				"requestColumn"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	]
 }

@@ -4,10 +4,13 @@
 	 * beside copy that stands on the picture's lower edge under a hairline, rather than centred against it. The copy
 	 * is a heading, reading-width text, a ruled list of points and up to two actions; the picture sits first or last.
 	 * With no picture the copy stands alone at reading width, and from desktop a list of points takes the picture's
-	 * place beside it, in two ruled columns. The Programme layout draws no picture: its points are a short programme,
+	 * place beside it, as one ruled list. The Programme layout draws no picture: its points are a short programme,
 	 * each hung from a square node, running across one ruled row under the heading and its text from desktop. From
 	 * desktop the picture and copy share the site's grid; below it they stack, the picture first (or last with Image
-	 * last).
+	 * last). In the Wording layout the heading crosses the page at its largest with the text under it, and the points are
+	 * lines of the owner's own writing, set large beside the picture they describe, each with a word on why it is there.
+	 * In the Portrait layout a tall picture of a person stands beside an account told in short titled paragraphs, two to a
+	 * row. Neither rules nor ticks its points.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoIcon from '../runtime/Icon.svelte';
@@ -41,6 +44,7 @@
 
 	// The Programme layout is words only, so it draws no picture even when one is set.
 	const pictured = $derived(has(image) && variant_layout !== 'programme');
+	const pictureLast = $derived(variant_layout === 'media-end' || variant_layout === 'wording');
 </script>
 
 {#snippet picture()}
@@ -55,8 +59,8 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['media__inner', so_o?.container]}>
-		{#if pictured && variant_layout !== 'media-end'}{@render picture()}{/if}
-		<div class={['media__content', so_o?.content]}>
+		{#if pictured && !pictureLast}{@render picture()}{/if}
+		<div class={['media__content', (variant_layout !== 'wording' || !pictured) && so_o?.content]}>
 			{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
 			{#if has(heading)}
 				<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -67,7 +71,10 @@
 					{#each points as point (point.id)}
 						<li class="media__point">
 							<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]}><SoIcon name="check" /></span>
-							<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
+							<span class="media__point-copy">
+								<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
+								{#if has(point.detail)}<span data-so-text={so_text?.('points.detail', point.id)} class="media__point-detail">{point.detail}</span>{/if}
+							</span>
 						</li>
 					{/each}
 				</ul>
@@ -83,7 +90,7 @@
 				</div>
 			{/if}
 		</div>
-		{#if pictured && variant_layout === 'media-end'}{@render picture()}{/if}
+		{#if pictured && pictureLast}{@render picture()}{/if}
 	</div>
 </section>
 
@@ -146,6 +153,7 @@
 	}
 
 	.media__content {
+		--media-points-split: 5;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-md);
@@ -186,6 +194,21 @@
 		letter-spacing: var(--so-text-body-tracking);
 	}
 
+	/* A point's own line of detail, under its words. */
+	.media__point-copy {
+		display: grid;
+		gap: var(--so-space-2xs);
+		min-width: 0;
+	}
+	.media__point-detail {
+		font-family: var(--so-text-small-family);
+		font-size: var(--so-text-small-size);
+		line-height: var(--so-text-small-line-height);
+		font-weight: var(--so-text-small-weight);
+		letter-spacing: var(--so-text-small-tracking);
+		opacity: 0.84;
+		text-wrap: pretty;
+	}
 	/* The points: a ruled list, a check hung from the first line of each. */
 	.media__points {
 		display: flex;
@@ -250,6 +273,67 @@
 		min-height: 2.75rem;
 	}
 
+	/* Wording and Portrait: the points are paragraphs, so neither a tick nor a rule goes with them. */
+	:where(.media--layout-wording, .media--layout-portrait) .media__mark {
+		display: none;
+	}
+	:where(.media--layout-wording, .media--layout-portrait) .media__points {
+		gap: var(--so-space-lg);
+		max-width: none;
+	}
+	.media__point:where(.media--layout-wording *, .media--layout-portrait *) {
+		padding-block: 0;
+		border-block: 0;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		letter-spacing: var(--so-text-h3-tracking);
+		text-wrap: pretty;
+	}
+	.media__point-detail:where(.media--layout-wording *, .media--layout-portrait *) {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-body-weight);
+		letter-spacing: var(--so-text-body-tracking);
+	}
+	:where(.media--layout-portrait .media__frame) :global(.media__image) {
+		inline-size: 100%;
+		max-block-size: 40rem;
+		aspect-ratio: 4 / 5;
+		object-fit: cover;
+	}
+	/* The heading, its text and the picture are read in that order, so the copy's parts take places of their own. */
+	:where(.media--layout-wording:not(.media--plain)) .media__inner {
+		gap: var(--so-space-lg);
+	}
+	:where(.media--layout-wording:not(.media--plain)) .media__content {
+		display: contents;
+	}
+	.media__heading:where(.media--layout-wording *) {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	:where(.media--layout-wording .media__content) :global(.media__body) {
+		max-width: 42em;
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+	}
+	:where(.media--layout-wording .media__frame) :global(.media__image) {
+		aspect-ratio: 3 / 2;
+	}
+	:where(.media--layout-wording:not(.media--plain)) .media__points {
+		order: 1;
+	}
+	:where(.media--layout-wording:not(.media--plain)) .media__actions {
+		order: 2;
+	}
+
 	/* Stacked, the copy runs the picture's width: the text to a reading measure, the points and their rules across. */
 	@media (max-width: 1023px) {
 		:where(.media__content) :global(.media__body) {
@@ -291,16 +375,55 @@
 		:where(.media--layout-media-end) .media__frame {
 			grid-column: var(--media-line) / -1;
 		}
+		/* The wording: the heading and its text across the page, then the picture with the lines beside it. */
+		:where(.media--layout-wording:not(.media--plain)) .media__inner {
+			align-items: start;
+		}
+		:where(.media--layout-wording:not(.media--plain) .media__content) > :is(.media__eyebrow, .media__heading, :global(.media__body)) {
+			grid-column: 1 / -1;
+		}
+		:where(.media--layout-wording:not(.media--plain)) .media__frame {
+			grid-row: auto / span 2;
+			grid-column: 1 / var(--media-line);
+			margin-block-start: var(--so-space-md);
+		}
+		:where(.media--layout-wording:not(.media--plain)) .media__points {
+			grid-column: var(--media-line) / -1;
+			margin-block-start: var(--so-space-md);
+		}
+		:where(.media--layout-wording:not(.media--plain)) .media__actions {
+			grid-column: var(--media-line) / -1;
+			align-self: end;
+		}
+		/* The portrait: a third of the row, and the account in two columns beside it. */
+		:where(.media--layout-portrait) .media__inner {
+			align-items: center;
+		}
+		:where(.media--layout-portrait) .media__content {
+			gap: var(--so-space-lg);
+			padding-block-start: 0;
+			padding-inline-start: var(--so-space-xl);
+			border-block-start: 0;
+		}
+		:where(.media--layout-portrait) .media__points {
+			display: grid;
+			grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+			align-items: start;
+			gap: var(--so-space-lg) var(--so-space-xl);
+		}
 		/* With no picture the copy takes the start columns at reading width. */
 		:where(.media--plain) .media__content {
 			grid-column: 1 / -1;
 			padding-block-start: 0;
 			border-block-start: 0;
 		}
-		/* With no picture but a list of points, the points take the picture's place beside the copy, in two ruled columns. */
+		/* With no picture but a list of points, the points take the picture's place beside the copy: one ruled list
+		   at the size of the page's text, so it holds the column; five or more run in two. */
 		:where(.media--plain) .media__content:where(:has(> .media__points)) {
 			display: grid;
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			grid-template-columns:
+				minmax(0, calc((100% - var(--so-space-3xl)) * var(--media-points-split) / 12))
+				minmax(0, 1fr);
 			grid-template-rows: auto auto auto 1fr;
 			column-gap: var(--so-space-3xl);
 			row-gap: var(--so-space-md);
@@ -313,10 +436,15 @@
 			grid-column: 2;
 			grid-row: 1 / span 4;
 			display: grid;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
+			grid-template-columns: minmax(0, 1fr);
 			column-gap: var(--so-space-xl);
 			align-self: start;
 			max-width: none;
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
+		}
+		:where(.media--plain .media__content) > .media__points:where(:has(> :nth-child(5))) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		:where(.media--plain .media__points) .media__point {
 			padding-block: var(--so-space-sm);
@@ -354,6 +482,16 @@
 			font-weight: var(--so-text-h3-weight);
 			letter-spacing: var(--so-text-h3-tracking);
 			text-wrap: pretty;
+		}
+		.media__point-copy:where(.media--layout-programme *) {
+			gap: var(--so-space-sm);
+		}
+		.media__point-detail:where(.media--layout-programme *) {
+			font-family: var(--so-text-body-family);
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
+			font-weight: var(--so-text-body-weight);
+			letter-spacing: var(--so-text-body-tracking);
 		}
 		:where(.media--layout-programme .media__point) .media__mark {
 			position: absolute;

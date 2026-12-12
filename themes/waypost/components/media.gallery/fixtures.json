@@ -1028,5 +1028,116 @@
 				"props": {}
 			}
 		]
+	},
+	"all-handles": {
+		"props": {
+			"eyebrow": "The house",
+			"heading": "Rooms, garden and the long table",
+			"lead": "A short sequence of the places guests spend their time. Select a picture to see it full size.",
+			"images": [
+				{
+					"id": "item-1",
+					"image": {
+						"assetId": "@media:alder-lounge",
+						"alt": "The lounge with a wood stove and tall windows"
+					},
+					"caption": "The lounge, with the wood stove lit from October",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-2",
+					"image": {
+						"assetId": "@media:alder-dining",
+						"alt": "The breakfast room with a long oak table"
+					},
+					"caption": "Breakfast is served at the long oak table",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"image": {
+						"assetId": "@media:alder-garden",
+						"alt": "The walled garden"
+					},
+					"caption": "The walled garden, behind the house",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"image": {
+						"assetId": "@media:alder-valley-1",
+						"alt": "The Valley Room bed"
+					},
+					"caption": "Valley Room",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"image": {
+						"assetId": "@media:alder-loft-1",
+						"alt": "The Loft Suite under exposed beams"
+					},
+					"caption": "Loft Suite",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-6",
+					"image": {
+						"assetId": "@media:alder-garden-room-2",
+						"alt": "A small terrace outside the Garden Room"
+					},
+					"caption": "Garden Room terrace",
+					"action": "image",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "28rem",
+					"paddingBlock": "27px",
+					"paddingInline": "18px"
+				}
+			},
+			"tile": {
+				"base": {
+					"paddingBlock": "24px"
+				}
+			},
+			"caption": {
+				"base": {
+					"maxWidth": "16ch"
+				}
+			}
+		}
 	}
 }

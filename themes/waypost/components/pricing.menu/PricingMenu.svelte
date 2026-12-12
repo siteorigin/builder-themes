@@ -17,7 +17,7 @@
 		headingLevel = 'h2',
 		lead = 'Illustrative prices for things guests add to a stay at Alder House.',
 		items,
-		note = 'Prices are illustrative and may change. Replace them with your own.',
+		note = 'Prices are illustrative and may change.',
 		variant_tone = 'default',
 		variant_layout = 'default',
 		so_text,
@@ -69,11 +69,11 @@
 			</div>
 		{/if}
 		{#each groups as group (group.key)}
-			<div class={['menu__group', !has(group.label) && 'menu__group--plain']}>
+			<div class={['menu__group', !has(group.label) && 'menu__group--plain', so_o?.group]}>
 				{#if has(group.label)}
 					<svelte:element this={itemHeading} class={['menu__category', so_o?.category]}>{group.label}</svelte:element>
 				{/if}
-				<ul class="menu__items">
+				<ul class={['menu__items', variant_layout === 'columns' && so_o?.items]}>
 					{#each group.items as item (item.id)}
 						<li class={['menu__item', so_o?.item]}>
 							{#if has(item.name)}<p data-so-text={so_text?.('items.name', item.id)} class={['menu__name', so_o?.name]}>{item.name}</p>{/if}
@@ -120,6 +120,7 @@
 	}
 
 	.menu__inner {
+		--menu-category-split: 3;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-2xl);
@@ -253,10 +254,14 @@
 		color: var(--menu-muted);
 	}
 
+	:where(.menu--layout-columns) .menu__items {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+	}
+
 	@media (min-width: 768px) {
 		/* Two columns: the rows in two columns under the heading, each ruled across the top. */
 		:where(.menu--layout-columns) .menu__items {
-			display: grid;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
 			column-gap: var(--so-space-2xl);
 			border-block-start: 0;
@@ -269,7 +274,9 @@
 		/* Categories beside: the heading in a rail at the start, the rows in the wide column. */
 		:where(.menu--layout-default) .menu__group {
 			display: grid;
-			grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+			grid-template-columns:
+				minmax(0, calc((100% - var(--so-space-2xl)) * var(--menu-category-split) / 12))
+				minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}

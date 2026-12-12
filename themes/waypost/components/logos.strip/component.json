@@ -161,7 +161,33 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"labelShare": {
+					"css": "--logos-split",
+					"kind": "number",
+					"label": "Label width",
+					"description": "Share of twelve taken by the label beside the logos on desktop.",
+					"min": 2,
+					"max": 5,
+					"step": 1,
+					"default": 3,
+					"presets": [
+						{
+							"value": 2,
+							"label": "Wide logos"
+						},
+						{
+							"value": 3,
+							"label": "One quarter"
+						},
+						{
+							"value": 4,
+							"label": "One third"
+						}
+					]
+				}
+			}
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -198,6 +224,21 @@
 				"fontFamily"
 			],
 			"list": "logos"
+		},
+		"cell": {
+			"nodeId": "cell",
+			"label": "Logo cell",
+			"list": "logos",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"labelColumn": {
+			"nodeId": "labelColumn",
+			"label": "Label column",
+			"styleControls": []
 		}
 	},
 	"variantAxes": {
@@ -274,6 +315,20 @@
 					}
 				]
 			}
+		}
+	],
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Label and logos",
+			"part": "container",
+			"variable": "labelShare",
+			"between": [
+				"labelColumn",
+				"row"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	]
 }

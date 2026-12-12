@@ -36,5 +36,22 @@
 				"url": ""
 			}
 		}
+	},
+	"all-handles": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"title": "A short video",
+			"url": {
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+			}
+		},
+		"overrides": {
+			"player": {
+				"base": {
+					"minHeight": "42rem"
+				}
+			}
+		}
 	}
 }
