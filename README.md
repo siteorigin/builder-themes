@@ -9,7 +9,7 @@ available now.
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/foundation-business-night.webp">
   <source media="(prefers-color-scheme: light)" srcset="docs/images/foundation-business.webp">
-  <img src="docs/images/foundation-business.webp" width="100%" alt="The Home page of Foundation's Business site kit: the headline “Calm, considered spaces for everyday life” beside a photograph of a sunlit living room.">
+  <img src="docs/images/foundation-business.webp" width="100%" alt="The Home page of Foundation's Business site kit: the headline “Try the room before we build it” beside a photograph of a green kitchen, with a hand placing a stool in its card model in front.">
 </picture>
 
 <sub>The Business site kit from Foundation, the first theme, set up for a sample interior design studio. GitHub's dark
