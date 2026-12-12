@@ -377,6 +377,34 @@ const TREATMENTS: KitCollection = {
   )
 };
 
+/** The first visit in two accounts: a sentence to read aloud to a child, and the fuller words for the adult. */
+const ALOUD = rows('step', [
+    {
+      when: 'Before you come',
+      title: 'We choose a day to visit the dentist.',
+      description: 'Use the form on the Location and booking page, or call the practice. The team gets back to you to agree a time, and nothing is booked until you have heard from us.',
+      note: 'There is no need to describe symptoms in the form.'
+    },
+    {
+      when: 'When you arrive',
+      title: 'Someone says hello and shows you where to sit.',
+      description: 'Arrive five minutes early so reception can check your details.',
+      note: ''
+    },
+    {
+      when: 'In the chair',
+      title: 'The chair tips back, and the dentist counts your teeth.',
+      description: 'Your dentist asks about your general health and anything you would like help with, then examines your teeth, gums and mouth. Allow about 40 minutes, or 20 for a child.',
+      note: 'Raise a hand at any time and we stop.'
+    },
+    {
+      when: 'Before you leave',
+      title: 'They tell you what they saw, and you can ask anything.',
+      description: 'What was found, what the options are and what each would involve. Any treatment is explained in writing, with an estimate, before it starts.',
+      note: ''
+    }
+]);
+
 export const DENTAL_KIT: SiteKit = siteKit(
   {
     id: 'solway-dental',
@@ -441,47 +469,18 @@ export const DENTAL_KIT: SiteKit = siteKit(
           },
           { variant: { layout: 'list' } }
         ),
-        // 4. The new-patient route, as steps, with the facts that go with it.
+        // 4. The first visit, to read aloud to a child and to read for yourself.
         b.place(
-          'content.steps',
+          'content.visit',
           {
-            eyebrow: 'New patients',
-            heading: 'What to expect at your first appointment',
-            lead: 'Knowing what happens makes the first visit easier. This is how it works here.',
-            steps: rows('step', [
-              {
-                icon: 'send',
-                when: 'Before your visit',
-                title: 'Send a request',
-                description: 'Tell us who the appointment is for and what kind of visit you would like. You do not need to describe symptoms.',
-                note: 'Prefer to talk? Call the team.'
-              },
-              {
-                icon: 'calendar-check',
-                when: 'When we reply',
-                title: 'We agree a time with you',
-                description: 'The team gets back to you to agree a time. Nothing is booked until you have heard from us.',
-                note: ''
-              },
-              {
-                icon: 'door-open',
-                when: 'On the day',
-                title: 'Your first visit',
-                description: 'You meet your dentist, talk through your teeth and your general health, and have your examination. It is a little longer than a regular check-up.',
-                note: 'Allow about 40 minutes, or 20 for a child, and arrive five minutes early.'
-              },
-              {
-                icon: 'clipboard-list',
-                when: 'Before you leave',
-                title: 'Your plan, explained',
-                description: 'Your dentist explains what they found and what the options are, and gives you a written estimate before any treatment starts.',
-                note: ''
-              }
-            ]),
+            heading: 'What to tell them on the way here',
+            lead: 'The large words are for reading aloud to a child. The small ones are for you.',
+            textLabel: 'For you',
+            steps: ALOUD.slice(1),
             actionLabel: 'Read the new patient guide',
             actionLink: pageLink('new-patients')
           },
-          { variant: { tone: 'muted' } }
+          { variant: { layout: 'aloud' } }
         ),
         // 5. The environment: a quiet look at the rooms.
         b.place(
@@ -577,40 +576,12 @@ export const DENTAL_KIT: SiteKit = siteKit(
           actionLink: pageLink('location'),
           image: sampleImage('dental-consult')
         }, { variant: { layout: 'split', facts: 'plain' } }),
-        b.place('content.steps', {
-          heading: 'How your first visit works',
-          lead: 'Four steps, from your request to your plan.',
-          steps: rows('step', [
-            {
-              icon: 'send',
-              when: 'Before your visit',
-              title: 'Send a request',
-              description: 'Use the form on the Location and booking page, or call the practice. Say who the appointment is for and which kind of visit you would like.',
-              note: 'There is no need to describe symptoms in the form.'
-            },
-            {
-              icon: 'calendar-check',
-              when: 'When we reply',
-              title: 'We agree a time with you',
-              description: 'The team gets back to you by phone or email. Nothing is booked until you have a confirmed time.',
-              note: ''
-            },
-            {
-              icon: 'door-open',
-              when: 'On the day',
-              title: 'Your first visit',
-              description: 'Your dentist asks about your teeth, your general health and anything you would like help with, then examines your teeth, gums and mouth.',
-              note: 'Allow about 40 minutes, or 20 for a child. Arrive five minutes early to say hello.'
-            },
-            {
-              icon: 'clipboard-list',
-              when: 'Before you leave',
-              title: 'Your plan, explained',
-              description: 'You are told what was found, what the options are and what each would involve. Any treatment is explained in writing, with an estimate, before it starts.',
-              note: ''
-            }
-          ])
-        }),
+        b.place('content.visit', {
+          heading: 'Two ways to read your first visit',
+          lead: 'The large words are for reading aloud to a child. The small ones are for you.',
+          textLabel: 'For you',
+          steps: ALOUD
+        }, { variant: { layout: 'aloud' } }),
         b.place(
           'content.media',
           {
@@ -658,18 +629,16 @@ export const DENTAL_KIT: SiteKit = siteKit(
           })
         ),
         b.place('cta.banner', {
-          eyebrow: 'Ready when you are',
-          heading: 'Ask for your first appointment',
-          lead: 'Choose the kind of visit you would like and how to reach you. We will get back to you to agree a time.',
+          eyebrow: '',
+          heading: 'Rather write it down?',
+          lead: 'Choose the kind of visit and how to reach you. We reply to agree a time.',
           primaryLabel: REQUEST,
           primaryLink: pageLink('location'),
-          secondaryLabel: 'See treatments',
-          secondaryLink: collectionLink('treatments'),
-          facts: rows('fact', [{ icon: 'clock', label: 'Open Monday to Friday' }]),
-          altNote: 'Or telephone',
-          altLabel: `Call ${PHONE}`,
+          facts: [{ icon: 'clock', label: 'Open Monday to Friday' }],
+          altNote: 'Tell reception if somebody is nervous. They will take their time.',
+          altLabel: PHONE,
           altLink: PHONE_LINK
-        }, { variant: { layout: 'start' } })
+        }, { variant: { tone: 'muted', layout: 'phone' } })
       ]),
 
       kitPage({ key: 'location', title: 'Location and booking', route: '/location/', description: 'Where to find {siteName}, how to get here and how to request an appointment.' }, (b) => [

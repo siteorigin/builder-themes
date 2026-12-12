@@ -476,21 +476,21 @@ export const SALON_KIT: SiteKit = siteKit(
           { variant: { layout: 'columns' } }
         ),
         b.place(
-          'content.steps',
+          'content.visit',
           {
-            eyebrow: 'Your first visit',
-            heading: 'How we fix your time',
-            lead: 'From asking to leaving, so there are no surprises on the day.',
+            heading: 'From your message to the mirror',
+            lead: '',
             steps: [
-              { id: 's-1', when: 'Before your visit', icon: 'send', title: 'You send a request', description: 'Tell us what you would like and which days suit you. A rough idea is enough.', note: 'A picture of the look you like helps.' },
-              { id: 's-2', when: 'Within one working day', icon: 'calendar-check', title: 'We reply to confirm a time', description: 'We write back with a time and a stylist, and say if we need to know anything first, such as a patch test for colour.', note: 'Nothing is booked until you have our reply.' },
-              { id: 's-3', when: 'When you arrive', icon: 'message-circle', title: 'We start with a conversation', description: 'Your stylist asks about your hair and what you want, and agrees the price with you before they begin.', note: 'Arrive five minutes early if you can.' },
-              { id: 's-4', when: 'At the end', icon: 'credit-card', title: 'You pay and leave', description: 'You pay at the end by card or cash, and we are happy to tell you how to look after the result at home.', note: '' }
+              { id: 's-1', when: 'Before you come', title: 'You tell us what you would like', description: 'And which days suit you. A rough idea is enough.', note: 'A picture of the look you like helps.' },
+              { id: 's-2', when: 'Before you come', title: 'We write back with a time and a stylist', description: 'Within one working day, and we say if you need anything first, such as a patch test for colour.', note: 'Nothing is booked until you have our reply.' },
+              { id: 's-3', when: 'At the mirror', title: 'We talk before anything is cut', description: 'Your stylist asks about your hair and what you want, and agrees the price with you before they begin.', note: 'Arrive five minutes early if you can.' },
+              { id: 's-4', when: 'When you are happy with it', title: 'You pay and leave', description: 'By card or cash, at the end. Ask how to look after it at home and we will happily tell you.', note: '' }
             ],
             actionLabel: 'Back to your request',
             actionLink: { ...pageLink('book'), anchor: 'request' },
-            actionStyle: 'primary'
-          }
+            actionStyle: 'secondary'
+          },
+          { variant: { layout: 'mirror', tone: 'muted' } }
         )
       ])
     ],

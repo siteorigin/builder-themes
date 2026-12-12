@@ -105,48 +105,43 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           },
           { variant: { layout: 'list', tone: 'muted' } }
         ),
-        // 4. The first session, step by step.
+        // 4. The first session, as the things nobody has to do.
         b.place(
-          'content.steps',
+          'content.visit',
           {
-            eyebrow: 'Your first session',
-            heading: 'What happens when you get in touch',
-            lead: 'Not knowing what to expect is a common reason for putting it off. Here is how it goes, from the first message to the end of the first session.',
+            heading: 'You do not have to',
+            lead: '',
             steps: [
               {
-                icon: 'phone',
                 when: '',
-                title: 'A short introductory call',
-                description: `You send an enquiry and I reply to arrange a ${CALL_LENGTH} call. It is a chance to say what you are looking for, ask me anything and see whether it feels right.`,
-                note: 'There is no charge and no obligation to book.'
-              },
-              {
-                icon: 'calendar',
-                when: '',
-                title: 'Choose how and when we meet',
-                description: 'We agree whether you would rather come to the room or meet by video, and find a regular time that works for you.',
+                title: 'know where to begin.',
+                description: `You send a line or two, and we have a ${CALL_LENGTH} call. I will ask the first question, and there is no charge.`,
                 note: ''
               },
               {
-                icon: 'message-circle',
                 when: '',
-                title: 'The first session',
-                description: `We spend ${SESSION_LENGTH} talking about what brought you here, at whatever level of detail you choose. I explain how confidentiality and notes work and answer any questions.`,
-                note: 'There is nothing to prepare, and you choose how much to say.'
+                title: 'come to the room.',
+                description: 'Some people do, and others would rather talk by video from home. We find a time that can be yours each week.',
+                note: ''
               },
               {
-                icon: 'door-open',
                 when: '',
-                title: 'Decide what comes next',
-                description: 'At the end we talk about whether and how to carry on. You can book another session, take some time to think, or leave it there.',
+                title: 'tell me everything.',
+                description: `In the first ${SESSION_LENGTH} I explain how confidentiality and my notes work. Then we talk about what brought you here, in as much or as little detail as you like.`,
+                note: ''
+              },
+              {
+                when: '',
+                title: 'decide today.',
+                description: 'Book another session, take some time to think, or leave it there. Any of those is fine.',
                 note: ''
               }
             ],
-            actionLabel: 'Request an introductory call',
+            actionLabel: 'Arrange a first call with me',
             actionLink: pageLink('contact'),
-            actionStyle: 'primary'
+            actionStyle: 'text'
           },
-          { variant: { layout: 'split' } }
+          { variant: { layout: 'phrase' } }
         ),
         // 5. Two ways to meet, each keeping its own practical details.
         b.place('features.alternating', {
@@ -188,19 +183,16 @@ export const THERAPIST_KIT: SiteKit = siteKit(
         }),
         // 7. The one action, with the call and email beside it.
         b.place('cta.banner', {
-          eyebrow: 'Getting started',
-          heading: 'Shall we talk?',
-          lead: 'Tell me a little about what brings you here, or ask me anything you would like to know first.',
-          primaryLabel: 'Request a call',
+          eyebrow: '',
+          heading: 'Whenever you are ready',
+          lead: 'Tell me a little about what brings you here, or ask me anything first.',
+          primaryLabel: 'Would you like to arrange a first call?',
           primaryLink: pageLink('contact'),
-          facts: [
-            { icon: 'clock', label: `A call takes ${CALL_TIME}` },
-            { icon: 'banknote', label: 'It is free, with no obligation' }
-          ],
+          facts: [],
           altNote: 'You can also ring',
           altLabel: `Call ${PHONE_TEXT}`,
           altLink: PHONE_LINK
-        })
+        }, { variant: { tone: 'default', layout: 'quiet' } })
       ]),
 
       kitPage({ key: 'approach', title: 'Approach', route: '/approach/', description: 'How counselling with {siteName} works: conversation first, at your pace, with practical ideas when you want them.' }, (b) => [
@@ -249,21 +241,18 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           { variant: { tone: 'muted' } }
         ),
         b.place('cta.banner', {
-          eyebrow: 'Next step',
+          eyebrow: '',
           heading: 'If this sounds like a good fit',
-          lead: `The best way to find out is to talk. A ${CALL_LENGTH} introductory call costs nothing and commits you to nothing.`,
-          primaryLabel: 'Request an introductory call',
+          lead: `A ${CALL_LENGTH} call costs nothing and commits you to nothing.`,
+          primaryLabel: 'Shall we find a time to talk?',
           primaryLink: pageLink('contact'),
           secondaryLabel: 'See the fees',
           secondaryLink: pageLink('fees'),
-          facts: [
-            { icon: 'clock', label: `Sessions last ${SESSION_LENGTH}` },
-            { icon: 'video', label: 'In person in Redland, or online' }
-          ],
+          facts: [],
           altNote: 'You can also ring',
           altLabel: `Call ${PHONE_TEXT}`,
           altLink: PHONE_LINK
-        })
+        }, { variant: { tone: 'default', layout: 'quiet' } })
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: `About ${PRACTITIONER}, the counsellor at {siteName}, and the room in Redland where sessions take place.` }, (b) => [
@@ -306,19 +295,16 @@ export const THERAPIST_KIT: SiteKit = siteKit(
           { variant: { tone: 'muted', layout: 'media-end' } }
         ),
         b.place('cta.banner', {
-          eyebrow: 'Introductory call',
-          heading: 'Say hello',
-          lead: `If you would like to talk it over, the first step is a ${CALL_LENGTH} introductory call. You can ask me anything, including whether I am the right person for you.`,
-          primaryLabel: 'Request an introductory call',
+          eyebrow: '',
+          heading: 'You can ask me anything',
+          lead: 'Including whether I am the right person for you.',
+          primaryLabel: 'Would you like to say hello?',
           primaryLink: pageLink('contact'),
-          facts: [
-            { icon: 'clock', label: `A call takes ${CALL_TIME}` },
-            { icon: 'map-pin', label: 'Redland, Bristol, or online' }
-          ],
+          facts: [],
           altNote: 'You can also ring',
           altLabel: `Call ${PHONE_TEXT}`,
           altLink: PHONE_LINK
-        })
+        }, { variant: { tone: 'default', layout: 'quiet' } })
       ]),
 
       kitPage(
@@ -420,19 +406,16 @@ export const THERAPIST_KIT: SiteKit = siteKit(
             }
           ),
           b.place('cta.banner', {
-            eyebrow: 'Introductory call',
-            heading: 'Ready to talk it over?',
-            lead: `The first step is a free ${CALL_LENGTH} call. Tell me what you are looking for and we will find a time.`,
-            primaryLabel: 'Request an introductory call',
+            eyebrow: '',
+            heading: 'Before any fee at all',
+            lead: `The first step is a free ${CALL_LENGTH} call.`,
+            primaryLabel: 'Shall we talk it over first?',
             primaryLink: pageLink('contact'),
-            facts: [
-              { icon: 'clock', label: `A call takes ${CALL_TIME}` },
-              { icon: 'banknote', label: 'It is free, with no obligation' }
-            ],
+            facts: [],
             altNote: 'You can also ring',
             altLabel: `Call ${PHONE_TEXT}`,
             altLink: PHONE_LINK
-          })
+          }, { variant: { tone: 'default', layout: 'quiet' } })
         ]
       ),
 

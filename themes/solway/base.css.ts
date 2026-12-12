@@ -72,7 +72,7 @@ const SAME_TONE = ['default', 'muted', 'inverse', 'brand']
  * panel), so the two would otherwise spend two section gaps between the last line above and the panel. The panel joins
  * the band above, as a same-tone neighbour does, under the same rule for an author's own spacing.
  */
-const CTA_JOIN = `${SECTION_ROOT}${ends('--tone-default')}:not(${ends('--spacing-none')}) + section.so-section.cta:not([class*='so-o-'], ${EXPLICIT_SPACING})`;
+const CTA_JOIN = `${SECTION_ROOT}${ends('--tone-default')}:not(${ends('--spacing-none')}) + section.so-section.cta:not([class*='so-o-'], .cta--layout-strip, .cta--layout-phone, .cta--layout-question, ${EXPLICIT_SPACING})`;
 
 /**
  * Every tab's panel shown at once, each under its tab's label, without the row of tabs: in print, and on screen inside

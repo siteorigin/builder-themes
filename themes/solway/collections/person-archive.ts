@@ -29,12 +29,18 @@ export const PERSON_ARCHIVE_LAYOUT = collectionLayout(
     // foot full width under them. Tablet: the portrait down the card's side, the words beside it. Desktop: the portrait
     // across the top, then the words and the foot, the card taking four rows of the list's grid (a subgrid), so in a row
     // of cards the names, the introductions and the tinted feet each start on one line, as team.grid's do.
-    const portrait = b.image('card-portrait', item('cardImage'), { name: 'Portrait', when: item('cardImage'), styles: {
-      base: { objectFit: 'cover', customCss: 'object-position: 50% 30%' },
-      phone: { width: '4.5rem', aspectRatio: '1/1', radius: tok('radius.sm'), customCss: 'object-position: 50% 30%; grid-column: 1; grid-row: 1; align-self: center; margin-inline-start: var(--so-space-lg)' },
-      tablet: { width: '13rem', customCss: 'object-position: 50% 30%; grid-column: 1; grid-row: 1 / -1; height: 100%; min-height: 16.25rem' },
-      desktop: { width: 'fill', aspectRatio: '4/5', customCss: 'object-position: 50% 30%; grid-column: 1; grid-row: 1' }
-    } });
+    // The portrait's box takes its place in the grid and the photograph fills the box, so a row is as tall as the box in
+    // every browser and never as tall as the photograph.
+    const portrait = b.el('card-portrait-box', 'div', { name: 'Portrait box', when: item('cardImage'), styles: {
+      base: { customCss: 'overflow: hidden' },
+      phone: { width: '4.5rem', aspectRatio: '1/1', radius: tok('radius.sm'), customCss: 'overflow: hidden; grid-column: 1; grid-row: 1; align-self: center; margin-inline-start: var(--so-space-lg)' },
+      tablet: { width: '13rem', customCss: 'overflow: hidden; grid-column: 1; grid-row: 1 / -1; height: 100%; min-height: 16.25rem' },
+      desktop: { width: 'fill', aspectRatio: '4/5', customCss: 'overflow: hidden; grid-column: 1; grid-row: 1' }
+    } }, [
+      b.image('card-portrait', item('cardImage'), { name: 'Portrait', styles: {
+        base: { width: 'fill', objectFit: 'cover', customCss: 'object-position: 50% 30%; height: 100%' }
+      } })
+    ]);
     // The name and role, then the short introduction. With a portrait they take the card's second and third rows, under
     // it; without one (an owner who has pictures for only some people) they start at the top of the card instead, so a
     // row that mixes the two never leaves a portrait-tall gap above a name: the white card takes the slack above the

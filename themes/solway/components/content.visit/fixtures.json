@@ -1,0 +1,744 @@
+{
+	"phrase": {
+		"variants": {
+			"layout": "phrase"
+		},
+		"props": {
+			"heading": "You do not have to",
+			"lead": "",
+			"actionLabel": "Arrange a short call",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"actionStyle": "text",
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "",
+					"title": "know where to begin.",
+					"description": "We start with a 15-minute call, and I will ask the first question.",
+					"note": ""
+				},
+				{
+					"id": "item-2",
+					"when": "",
+					"title": "tell me everything.",
+					"description": "You choose how much to say, in the first session and in every one after it.",
+					"note": ""
+				},
+				{
+					"id": "item-3",
+					"when": "",
+					"title": "decide today.",
+					"description": "Book another session, take time to think, or leave it there.",
+					"note": ""
+				}
+			]
+		}
+	},
+	"sheet": {
+		"variants": {
+			"layout": "sheet"
+		},
+		"props": {
+			"heading": "Forty-five minutes, shared",
+			"lead": "",
+			"textLabel": "What we do",
+			"noteLabel": "What you can do",
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "Before you come",
+					"title": "Ask",
+					"description": "We reply to agree a time and tell you who you will see.",
+					"note": "Say if you have any access needs."
+				},
+				{
+					"id": "item-2",
+					"when": "When you arrive",
+					"title": "Settle in",
+					"description": "There is a private space to change if you need one.",
+					"note": "Come a few minutes early, in clothes you can move in."
+				},
+				{
+					"id": "item-3",
+					"when": "In the room",
+					"title": "Talk and move",
+					"description": "Your physiotherapist asks what has been happening, then looks at how you move, explaining each step first.",
+					"note": "Stop or ask a question at any point."
+				},
+				{
+					"id": "item-4",
+					"when": "Before you leave",
+					"title": "Agree a plan",
+					"description": "We explain what we found and write down any exercises.",
+					"note": "Choose what to go ahead with."
+				}
+			]
+		}
+	},
+	"aloud": {
+		"variants": {
+			"layout": "aloud"
+		},
+		"props": {
+			"heading": "Two ways to read this",
+			"lead": "Read the large words to a child. The small ones are for you.",
+			"textLabel": "For you",
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "When you arrive",
+					"title": "We say hello and find you a seat.",
+					"description": "Come five minutes early. Reception checks your details.",
+					"note": ""
+				},
+				{
+					"id": "item-2",
+					"when": "In the chair",
+					"title": "The dentist counts your teeth.",
+					"description": "They examine teeth, gums and mouth, and tell you what they see.",
+					"note": "Raise a hand and we stop."
+				},
+				{
+					"id": "item-3",
+					"when": "Before you go",
+					"title": "Then it is time to go home.",
+					"description": "You have the options explained, and an estimate in writing before any treatment.",
+					"note": ""
+				}
+			]
+		}
+	},
+	"mirror": {
+		"variants": {
+			"layout": "mirror",
+			"tone": "muted"
+		},
+		"props": {
+			"heading": "How an appointment goes",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "Before you come",
+					"title": "You ask",
+					"description": "Tell us what you would like and which days suit.",
+					"note": "A picture helps."
+				},
+				{
+					"id": "item-2",
+					"when": "Before you come",
+					"title": "We write back",
+					"description": "With a time and a stylist.",
+					"note": "Nothing is booked until then."
+				},
+				{
+					"id": "item-3",
+					"when": "In the chair",
+					"title": "We talk first",
+					"description": "About your hair, and the price, before we begin.",
+					"note": ""
+				},
+				{
+					"id": "item-4",
+					"when": "In the chair",
+					"title": "You pay at the end",
+					"description": "By card or cash.",
+					"note": ""
+				}
+			]
+		}
+	},
+	"mat": {
+		"variants": {
+			"layout": "mat",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "An hour on the mat",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "Ten minutes before",
+					"title": "Come in",
+					"description": "Shoes off. Mats are ready.",
+					"note": ""
+				},
+				{
+					"id": "item-2",
+					"when": "To begin",
+					"title": "Breathe",
+					"description": "We start slowly.",
+					"note": "Tell me about any injuries."
+				},
+				{
+					"id": "item-3",
+					"when": "The middle",
+					"title": "Move",
+					"description": "Every pose has an easier version.",
+					"note": ""
+				},
+				{
+					"id": "item-4",
+					"when": "The end",
+					"title": "Lie down",
+					"description": "Nothing to do for a few minutes.",
+					"note": ""
+				}
+			]
+		}
+	},
+	"questions": {
+		"variants": {
+			"layout": "questions"
+		},
+		"props": {
+			"heading": "What I will ask you",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "On the call",
+					"title": "What do you want to be able to do?",
+					"description": "Lift a suitcase, run for a bus, sleep better. Any answer is a good one.",
+					"note": "About 20 minutes."
+				},
+				{
+					"id": "item-2",
+					"when": "First session",
+					"title": "What worries you?",
+					"description": "We go through old injuries and try a few simple movements.",
+					"note": "Allow an hour."
+				}
+			]
+		}
+	},
+	"phrase-long": {
+		"variants": {
+			"layout": "phrase",
+			"tone": "muted"
+		},
+		"props": {
+			"textLabel": "What we do",
+			"noteLabel": "What you can do",
+			"actionLabel": "Ask for a first appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (1)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-2",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (2)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-3",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (3)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-4",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (4)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-5",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (5)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-6",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (6)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-7",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (7)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				}
+			]
+		}
+	},
+	"sheet-long": {
+		"variants": {
+			"layout": "sheet",
+			"tone": "muted"
+		},
+		"props": {
+			"textLabel": "What we do",
+			"noteLabel": "What you can do",
+			"actionLabel": "Ask for a first appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (1)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-2",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (2)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-3",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (3)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-4",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (4)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-5",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (5)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-6",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (6)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-7",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (7)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				}
+			]
+		}
+	},
+	"aloud-long": {
+		"variants": {
+			"layout": "aloud",
+			"tone": "muted"
+		},
+		"props": {
+			"textLabel": "What we do",
+			"noteLabel": "What you can do",
+			"actionLabel": "Ask for a first appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (1)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-2",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (2)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-3",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (3)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-4",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (4)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-5",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (5)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-6",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (6)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-7",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (7)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				}
+			]
+		}
+	},
+	"mirror-long": {
+		"variants": {
+			"layout": "mirror",
+			"tone": "muted"
+		},
+		"props": {
+			"textLabel": "What we do",
+			"noteLabel": "What you can do",
+			"actionLabel": "Ask for a first appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (1)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-2",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (2)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-3",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (3)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-4",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (4)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-5",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (5)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-6",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (6)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-7",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (7)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				}
+			]
+		}
+	},
+	"mat-long": {
+		"variants": {
+			"layout": "mat",
+			"tone": "inverse"
+		},
+		"props": {
+			"textLabel": "What we do",
+			"noteLabel": "What you can do",
+			"actionLabel": "Ask for a first appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (1)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-2",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (2)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-3",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (3)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-4",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (4)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-5",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (5)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-6",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (6)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-7",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (7)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				}
+			]
+		}
+	},
+	"questions-long": {
+		"variants": {
+			"layout": "questions",
+			"tone": "muted"
+		},
+		"props": {
+			"textLabel": "What we do",
+			"noteLabel": "What you can do",
+			"actionLabel": "Ask for a first appointment",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (1)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-2",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (2)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-3",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (3)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-4",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (4)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-5",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (5)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-6",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (6)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				},
+				{
+					"id": "item-7",
+					"when": "During the appointment",
+					"title": "Talk about what has been happening and the everyday movements you would like back (7)",
+					"description": "Your physiotherapist asks what has been happening and what you want to be able to do, then watches and tests movement in the area, explaining each step before it is done and waiting for you to say that is all right.",
+					"note": "Say if anything is uncomfortable. You can stop, change your mind or ask a question at any point, and bring somebody with you."
+				}
+			]
+		}
+	},
+	"sheet-dark": {
+		"variants": {
+			"layout": "sheet",
+			"tone": "inverse"
+		},
+		"props": {
+			"textLabel": "What we do",
+			"noteLabel": "What you can do",
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "Before you come",
+					"title": "Ask",
+					"description": "We reply to agree a time and tell you who you will see.",
+					"note": "Say if you have any access needs."
+				},
+				{
+					"id": "item-2",
+					"when": "When you arrive",
+					"title": "Settle in",
+					"description": "There is a private space to change if you need one.",
+					"note": "Come a few minutes early, in clothes you can move in."
+				},
+				{
+					"id": "item-3",
+					"when": "In the room",
+					"title": "Talk and move",
+					"description": "Your physiotherapist asks what has been happening, then looks at how you move, explaining each step first.",
+					"note": "Stop or ask a question at any point."
+				},
+				{
+					"id": "item-4",
+					"when": "Before you leave",
+					"title": "Agree a plan",
+					"description": "We explain what we found and write down any exercises.",
+					"note": "Choose what to go ahead with."
+				}
+			]
+		}
+	},
+	"sheet-opening": {
+		"variants": {
+			"layout": "sheet",
+			"tone": "opening"
+		},
+		"props": {
+			"textLabel": "What we do",
+			"noteLabel": "What you can do",
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "Before you come",
+					"title": "Ask",
+					"description": "We reply to agree a time and tell you who you will see.",
+					"note": "Say if you have any access needs."
+				},
+				{
+					"id": "item-2",
+					"when": "When you arrive",
+					"title": "Settle in",
+					"description": "There is a private space to change if you need one.",
+					"note": "Come a few minutes early, in clothes you can move in."
+				},
+				{
+					"id": "item-3",
+					"when": "In the room",
+					"title": "Talk and move",
+					"description": "Your physiotherapist asks what has been happening, then looks at how you move, explaining each step first.",
+					"note": "Stop or ask a question at any point."
+				},
+				{
+					"id": "item-4",
+					"when": "Before you leave",
+					"title": "Agree a plan",
+					"description": "We explain what we found and write down any exercises.",
+					"note": "Choose what to go ahead with."
+				}
+			]
+		}
+	},
+	"questions-dark": {
+		"variants": {
+			"layout": "questions",
+			"tone": "inverse"
+		},
+		"props": {
+			"heading": "What I will ask you",
+			"lead": "",
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "On the call",
+					"title": "What do you want to be able to do?",
+					"description": "Lift a suitcase, run for a bus, sleep better. Any answer is a good one.",
+					"note": "About 20 minutes."
+				},
+				{
+					"id": "item-2",
+					"when": "First session",
+					"title": "What worries you?",
+					"description": "We go through old injuries and try a few simple movements.",
+					"note": "Allow an hour."
+				}
+			]
+		}
+	},
+	"two-stages": {
+		"variants": {
+			"layout": "mat"
+		},
+		"props": {
+			"steps": [
+				{
+					"id": "item-1",
+					"when": "Before you come",
+					"title": "Ask",
+					"description": "We reply to agree a time and tell you who you will see.",
+					"note": "Say if you have any access needs."
+				},
+				{
+					"id": "item-2",
+					"when": "When you arrive",
+					"title": "Settle in",
+					"description": "There is a private space to change if you need one.",
+					"note": "Come a few minutes early, in clothes you can move in."
+				}
+			]
+		}
+	}
+}

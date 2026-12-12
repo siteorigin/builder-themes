@@ -279,5 +279,297 @@
 				"target": "+44 117 496 0123"
 			}
 		}
+	},
+	"quiet": {
+		"variants": {
+			"layout": "quiet",
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "What would you like to get stronger for?",
+			"lead": "Send a short message or arrange a call.",
+			"primaryLabel": "Ask for an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"altNote": "Reception answers from 8:00",
+			"altLabel": "Call 01632 960 412",
+			"altLink": {
+				"type": "phone",
+				"target": "01632960412"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "",
+					"label": "£65, paid on the day"
+				}
+			]
+		}
+	},
+	"quiet-long": {
+		"variants": {
+			"layout": "quiet",
+			"tone": "opening"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Tell us what has been happening and what you would like to be able to do again",
+			"lead": "Send a short message or arrange a call.",
+			"primaryLabel": "Ask for a first appointment with a physiotherapist",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"altNote": "Reception answers from 8:00",
+			"altLabel": "reception.brookfield@longpracticename.example.com",
+			"altLink": {
+				"type": "email",
+				"target": "a@example.com"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "",
+					"label": "£65, paid on the day"
+				}
+			],
+			"secondaryLabel": "Read about our fees",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			}
+		}
+	},
+	"strip": {
+		"variants": {
+			"layout": "strip",
+			"tone": "inverse"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "What would you like to get stronger for?",
+			"lead": "Send a short message or arrange a call.",
+			"primaryLabel": "Ask for an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"altNote": "Reception answers from 8:00",
+			"altLabel": "Call 01632 960 412",
+			"altLink": {
+				"type": "phone",
+				"target": "01632960412"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "",
+					"label": "£65, paid on the day"
+				}
+			]
+		}
+	},
+	"strip-long": {
+		"variants": {
+			"layout": "strip",
+			"tone": "opening"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Tell us what has been happening and what you would like to be able to do again",
+			"lead": "Send a short message or arrange a call.",
+			"primaryLabel": "Ask for a first appointment with a physiotherapist",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"altNote": "Reception answers from 8:00",
+			"altLabel": "reception.brookfield@longpracticename.example.com",
+			"altLink": {
+				"type": "email",
+				"target": "a@example.com"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "",
+					"label": "£65, paid on the day"
+				}
+			],
+			"secondaryLabel": "Read about our fees",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			}
+		}
+	},
+	"phone": {
+		"variants": {
+			"layout": "phone",
+			"tone": "default"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "What would you like to get stronger for?",
+			"lead": "Send a short message or arrange a call.",
+			"primaryLabel": "Ask for an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"altNote": "Reception answers from 8:00",
+			"altLabel": "Call 01632 960 412",
+			"altLink": {
+				"type": "phone",
+				"target": "01632960412"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "",
+					"label": "£65, paid on the day"
+				}
+			]
+		}
+	},
+	"phone-long": {
+		"variants": {
+			"layout": "phone",
+			"tone": "opening"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Tell us what has been happening and what you would like to be able to do again",
+			"lead": "Send a short message or arrange a call.",
+			"primaryLabel": "Ask for a first appointment with a physiotherapist",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"altNote": "Reception answers from 8:00",
+			"altLabel": "reception.brookfield@longpracticename.example.com",
+			"altLink": {
+				"type": "email",
+				"target": "a@example.com"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "",
+					"label": "£65, paid on the day"
+				}
+			],
+			"secondaryLabel": "Read about our fees",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			}
+		}
+	},
+	"question": {
+		"variants": {
+			"layout": "question",
+			"tone": "brand"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "What would you like to get stronger for?",
+			"lead": "Send a short message or arrange a call.",
+			"primaryLabel": "Ask for an appointment",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"altNote": "Reception answers from 8:00",
+			"altLabel": "Call 01632 960 412",
+			"altLink": {
+				"type": "phone",
+				"target": "01632960412"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "",
+					"label": "£65, paid on the day"
+				}
+			]
+		}
+	},
+	"question-long": {
+		"variants": {
+			"layout": "question",
+			"tone": "opening"
+		},
+		"props": {
+			"eyebrow": "",
+			"heading": "Tell us what has been happening and what you would like to be able to do again",
+			"lead": "Send a short message or arrange a call.",
+			"primaryLabel": "Ask for a first appointment with a physiotherapist",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/book"
+			},
+			"altNote": "Reception answers from 8:00",
+			"altLabel": "reception.brookfield@longpracticename.example.com",
+			"altLink": {
+				"type": "email",
+				"target": "a@example.com"
+			},
+			"facts": [
+				{
+					"id": "f1",
+					"icon": "",
+					"label": "45 minutes"
+				},
+				{
+					"id": "f2",
+					"icon": "",
+					"label": "£65, paid on the day"
+				}
+			],
+			"secondaryLabel": "Read about our fees",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/fees"
+			}
+		}
 	}
 }

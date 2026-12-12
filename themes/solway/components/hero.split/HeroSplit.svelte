@@ -723,8 +723,10 @@
 			grid-column: span round(max(1, var(--hero-columns) * 9 / 12), 1) / -1;
 			width: calc(100% + var(--hero-edge) - var(--so-space-xl));
 			aspect-ratio: auto;
-			height: 0;
-			min-height: max(clamp(25rem, 34cqw, 38rem), 100% - var(--hero-step));
+			/* Its rows' height less the step, never the photograph's own: the same in every browser. */
+			align-self: stretch;
+			contain: size;
+			min-height: clamp(25rem, 34cqw, 38rem);
 			margin-inline: var(--so-space-xl) calc(-1 * var(--hero-edge));
 			margin-block-end: var(--hero-step);
 			border-radius: 0;

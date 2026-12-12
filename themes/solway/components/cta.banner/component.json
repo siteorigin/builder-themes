@@ -2,7 +2,7 @@
 	"componentId": "cta.banner",
 	"contractVersion": 1,
 	"name": "Appointment panel",
-	"description": "The closing step of a page as the appointment invitation: a heading and lead on a panel in the opening ground, and the visit card crossing its foot with the practical details, one primary action, and a call or email alternative. Tinted, white, brand and dark panels; two layouts keep everything on the panel instead.",
+	"description": "The closing step of a page as the appointment invitation: a heading and lead on a panel in the opening ground, and the visit card crossing its foot with the practical details, one primary action, and a call or email alternative. Tinted, white, brand and dark panels; two layouts keep everything on the panel instead. Four more drop the panel, each for a different practice: Quiet (the link is a sentence on the page), Strip (the action fills a band), Phone (the number itself, large) and Question (a question at full size with one button). Keep to one of them across a site.",
 	"category": "conversion",
 	"tags": [
 		"cta",
@@ -484,6 +484,18 @@
 				},
 				"centered": {
 					"label": "Centred"
+				},
+				"quiet": {
+					"label": "Quiet, a sentence to press"
+				},
+				"strip": {
+					"label": "The action as a band"
+				},
+				"phone": {
+					"label": "The phone number, large"
+				},
+				"question": {
+					"label": "A question at full size"
 				}
 			}
 		}

@@ -81,7 +81,9 @@
 						{@const footed = facts || has(item.person) || linked}
 						<li class={['features__card', panels && 'so-surface', pictured && 'features__card--pictured', linked && 'features__card--linked', !footed && 'features__card--footless', so_o?.card, so_oi?.[item.id]?.card]}>
 							{#if pictured}
-								<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+								<span class="features__frame">
+									<SoImage image={item.image} sizes="auto, 100vw" class={['features__image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+								</span>
 							{/if}
 							{#if has(item.title) || has(item.description) || has(item.suits) || (!pictured && showIcons && panels && has(item.icon))}
 							<div class="features__body">
@@ -270,6 +272,13 @@
 		.features__card {
 			margin-block-end: var(--so-space-lg);
 		}
+	}
+	/* The picture's own box takes the shared row: without one, Firefox sizes the row by the photograph's natural height.
+	   Where a panel places the picture itself (below), the box steps aside. */
+	.features__frame {
+		display: block;
+		grid-row: 1;
+		min-width: 0;
 	}
 	:where(.features__card) :global(.features__image) {
 		grid-row: 1;
@@ -493,6 +502,9 @@
 			grid-template-columns: var(--so-space-lg) 4.5rem minmax(0, 1fr) var(--so-space-lg);
 			grid-template-rows: var(--so-space-lg) auto auto auto minmax(var(--so-space-lg), 1fr) auto;
 		}
+		:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured) .features__frame {
+			display: contents;
+		}
 		:where(.features__grid:has(> .features__card--pictured):has(> .features__card:not(.features__card--pictured)) > .features__card--pictured) :global(.features__image) {
 			grid-column: 2;
 			grid-row: 2;
@@ -574,6 +586,9 @@
 			grid-template-rows: 1fr auto;
 			grid-template-columns: calc(50% - var(--so-space-lg) / 2) minmax(0, 1fr);
 		}
+		:where(:is(.features:not(.features--layout-list) .features__card:only-child, :is(.features--layout-two-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd)).features__card--pictured) .features__frame {
+			display: contents;
+		}
 		:where(:is(.features:not(.features--layout-list) .features__card:only-child, :is(.features--layout-two-columns, .features--layout-sticky-split) .features__card:last-child:nth-child(odd)).features__card--pictured) :global(.features__image) {
 			grid-row: 1 / -1;
 			grid-column: 1;
@@ -647,6 +662,9 @@
 			grid-row: span 1;
 			grid-template-rows: 1fr auto;
 			grid-template-columns: calc(50% - var(--so-space-lg) / 2) minmax(0, 1fr);
+		}
+		:where(:is(.features--layout-default .features__card:last-child:nth-child(odd)).features__card--pictured) .features__frame {
+			display: contents;
 		}
 		:where(:is(.features--layout-default .features__card:last-child:nth-child(odd)).features__card--pictured) :global(.features__image) {
 			grid-row: 1 / -1;

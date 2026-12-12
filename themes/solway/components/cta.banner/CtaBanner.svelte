@@ -3,8 +3,9 @@
 	 * Call to action, Solway's closing appointment invitation: the page's opening again, smaller. One panel in the opening
 	 * ground holds the words, and the visit card, the practical details, the one primary action and the honest alternative
 	 * (a phone number or an email address, so someone who would rather talk is not sent through a form), crosses its foot
-	 * onto the page. The other tones repaint the panel; the card stays paper. The two other layouts keep everything on the
-	 * panel, the details in a row beneath the words. The panel is as plain as it needs to be: with no details it is a
+	 * onto the page. The other tones repaint the panel; the card stays paper. Words, then details and Centred keep everything
+	 * on the panel. Four more have no panel: Quiet (the link is a sentence), Strip (the action runs the width of a band),
+	 * Phone (the number itself, large) and Question (a question at full size and one button). The panel is as plain as it needs to be: with no details it is a
 	 * single column of words and a button, and with only details they take the whole panel. An action waits for both its
 	 * words and its link, and a panel with nothing to show is left out of the page; the editor's Edit (so_editing) keeps
 	 * it, to be filled.
@@ -423,6 +424,217 @@
 		}
 		.cta__fact:where(.cta--layout-centered .cta__fact + .cta__fact) {
 			border-block-start: 0;
+		}
+	}
+
+	/* The four plain-spoken layouts have no panel: the invitation is set on the page or on a band as wide as the window, and
+	   the one thing this practice wants pressed is set large. The details follow in a line of plain words. */
+	.cta__panel:where(:is(.cta--layout-quiet, .cta--layout-strip, .cta--layout-phone, .cta--layout-question) .cta__panel) {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		padding: 0;
+		border: 0;
+		border-radius: 0;
+		background: none;
+	}
+	.cta__details:where(:is(.cta--layout-quiet, .cta--layout-strip, .cta--layout-phone, .cta--layout-question) .cta__details) {
+		padding: 0;
+		border: 0;
+	}
+	.cta__fact:where(:is(.cta--layout-quiet, .cta--layout-strip, .cta--layout-phone, .cta--layout-question) .cta__fact) {
+		padding-block: var(--so-space-2xs);
+		border: 0;
+	}
+	@media (min-width: 640px) {
+		.cta__facts:where(:is(.cta--layout-quiet, .cta--layout-strip, .cta--layout-phone, .cta--layout-question) .cta__facts) {
+			flex-flow: row wrap;
+			column-gap: var(--so-space-xl);
+		}
+	}
+	/* Their grounds: the tone is the whole band's, and quiet keeps the page's own. */
+	.cta:where(:is(.cta--layout-strip, .cta--layout-phone, .cta--layout-question).cta--tone-opening) {
+		background: var(--so-color-opening, color-mix(in srgb, var(--so-color-brand) 16%, var(--so-color-surface-alt)));
+	}
+	.cta:where(:is(.cta--layout-strip, .cta--layout-phone, .cta--layout-question).cta--tone-muted) {
+		background: var(--so-color-surface-alt);
+	}
+	.cta:where(:is(.cta--layout-strip, .cta--layout-phone, .cta--layout-question).cta--tone-brand) {
+		background: var(--so-color-brand);
+	}
+	.cta:where(:is(.cta--layout-strip, .cta--layout-phone, .cta--layout-question).cta--tone-inverse) {
+		background: var(--so-color-inverse);
+	}
+
+	/* Quiet: no button. The invitation is one line of the heading's face, and the link is a sentence of the same size. */
+	.cta__main:where(.cta--layout-quiet .cta__main) {
+		gap: var(--so-space-md);
+	}
+	:is(.cta__eyebrow, .cta__lead):where(.cta--layout-quiet *) {
+		color: var(--so-color-muted);
+	}
+	:where(.cta--layout-quiet .cta__actions) :global(.cta__action) {
+		display: inline;
+		width: auto;
+		min-height: 0;
+		padding: 0;
+		border: 0;
+		background: none;
+		box-shadow: none;
+		color: var(--so-color-brand);
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: 1.4;
+		font-style: italic;
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-align: start;
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 0.2em;
+		white-space: normal;
+	}
+	@media (hover: hover) {
+		:where(.cta--layout-quiet .cta__actions) :global(.cta__action:where(:hover)) {
+			background: none;
+			text-decoration-thickness: 2px;
+		}
+	}
+
+	/* Strip: the action is the band. Its words run the width at the headline's size, an arrow at the far edge. */
+	.cta__heading:where(.cta--layout-strip *) {
+		font-family: var(--so-text-lead-family);
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: 0;
+	}
+	.cta__lead:where(.cta--layout-strip *) {
+		max-width: 44em;
+		margin-block-start: var(--so-space-2xs);
+	}
+	:where(.cta--layout-strip .cta__actions) :global(.cta__action) {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: var(--so-space-lg);
+		width: 100%;
+		padding: var(--so-space-lg) 0;
+		border: 0;
+		border-block: 2px solid currentColor;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		color: inherit;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: 1.1;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-align: start;
+		white-space: normal;
+	}
+	:where(.cta--layout-strip.cta--tone-inverse .cta__actions) :global(.cta__action) {
+		color: var(--so-color-opening, var(--so-color-accent));
+	}
+	:where(.cta--layout-strip .cta__actions) :global(.cta__action)::after {
+		content: '';
+		flex: none;
+		width: 0.62em;
+		height: 0.62em;
+		margin-inline-end: 0.15em;
+		border-block-start: 0.09em solid currentColor;
+		border-inline-end: 0.09em solid currentColor;
+		rotate: 45deg;
+		transition: translate 200ms ease;
+	}
+	:where(.cta--layout-strip .cta__actions) :global(.cta__action:where(:dir(rtl)))::after {
+		rotate: -45deg;
+	}
+	@media (hover: hover) {
+		:where(.cta--layout-strip .cta__actions) :global(.cta__action:where(:hover))::after {
+			translate: 0.12em 0;
+		}
+	}
+
+	/* Phone: the number is the invitation, as large as a shopfront's; the form is the way in for those who would rather write. */
+	.cta__details:where(.cta--layout-phone .cta__details) {
+		order: -1;
+		flex-direction: column-reverse;
+		gap: var(--so-space-md);
+	}
+	.cta__alt:where(.cta--layout-phone .cta__alt) {
+		flex-direction: column;
+		align-items: start;
+		padding: 0;
+	}
+	:where(.cta--layout-phone .cta__alt) :global(.cta__alt-link) {
+		gap: 0.3em;
+		padding: 0;
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-display-size) * 1.25);
+		line-height: 1.15;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		font-variant-numeric: lining-nums;
+		text-decoration: underline transparent;
+		text-decoration-thickness: 3px;
+		text-underline-offset: 0.14em;
+	}
+	@media (hover: hover) {
+		:where(.cta--layout-phone .cta__alt) :global(.cta__alt-link:where(:hover)) {
+			text-decoration-color: currentColor;
+		}
+	}
+	:where(.cta--layout-phone .cta__alt) :global(.cta__alt-icon) {
+		width: 0.7em;
+	}
+	.cta__alt-note:where(.cta--layout-phone *) {
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
+	}
+	@media (min-width: 1024px) {
+		.cta__panel:where(.cta--layout-phone .cta__panel) {
+			display: grid;
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			align-items: end;
+		}
+		.cta__details:where(.cta--layout-phone .cta__details) {
+			grid-column: 1;
+		}
+		.cta__main:where(.cta--layout-phone .cta__main) {
+			grid-column: 2;
+		}
+	}
+
+	/* Question: asked at the top of the page's voice, the answer one press away. */
+	.cta__heading:where(.cta--layout-question *) {
+		max-width: none;
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-display-size) * 1.4);
+		line-height: 1;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		overflow-wrap: break-word;
+		text-wrap: balance;
+	}
+	.cta__main:where(.cta--layout-question .cta__main) {
+		gap: var(--so-space-xl);
+	}
+	.cta__details:where(.cta--layout-question .cta__details) {
+		flex-flow: row wrap;
+		align-items: center;
+		column-gap: var(--so-space-xl);
+	}
+	@media (max-width: 639.98px) {
+		.cta__heading:where(.cta--layout-question *),
+		:where(.cta--layout-phone .cta__alt) :global(.cta__alt-link) {
+			font-size: calc(var(--so-text-display-size) * 1.1);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		:where(.cta--layout-strip .cta__actions) :global(.cta__action)::after {
+			transition: none;
 		}
 	}
 

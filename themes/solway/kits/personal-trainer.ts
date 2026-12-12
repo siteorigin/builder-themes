@@ -533,21 +533,16 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             }
           ),
           b.place('cta.banner', {
-            eyebrow: 'Consultation',
-            heading: 'Ask about the format that suits you',
-            lead: 'Tell me whether you are thinking of the studio, outdoors or online, and when in the week works best.',
-            primaryLabel: 'Request a consultation',
+            eyebrow: '',
+            heading: 'Studio, outdoors or your living room?',
+            lead: 'Tell me which appeals, and when in the week works best.',
+            primaryLabel: 'Ask for a 20-minute call',
             primaryLink: pageLink('contact'),
-            secondaryLabel: '',
-            secondaryLink: NO_LINK,
-            facts: [
-              { icon: 'clock', label: 'Calls take about 20 minutes' },
-              { icon: 'mail', label: EMAIL }
-            ],
+            facts: [],
             altNote: 'Or ring me',
             altLabel: `Call ${PHONE}`,
             altLink: PHONE_LINK
-          }, { variant: { tone: 'brand', layout: 'start' } })
+          }, { variant: { tone: 'brand', layout: 'question' } })
         ]
       ),
       kitPage(
@@ -612,21 +607,18 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
             { variant: { layout: 'media-end' } }
           ),
           b.place('cta.banner', {
-            eyebrow: 'Say hello',
-            heading: 'Come and talk it through',
-            lead: 'A 20-minute call is a good way to find out whether we would work well together.',
-            primaryLabel: 'Request a consultation',
+            eyebrow: '',
+            heading: 'What would you like to get stronger for?',
+            lead: 'It is the first thing I will ask. Any answer is a good one.',
+            primaryLabel: 'Ask for a 20-minute call',
             primaryLink: pageLink('contact'),
             secondaryLabel: 'Read the questions people ask',
             secondaryLink: pageLink('faqs'),
-            facts: [
-              { icon: 'clock', label: 'Calls take about 20 minutes' },
-              { icon: 'map-pin', label: 'Calder Bridge, or online' }
-            ],
+            facts: [],
             altNote: 'Or ring me',
             altLabel: `Call ${PHONE}`,
             altLink: PHONE_LINK
-          }, { variant: { tone: 'brand', layout: 'start' } })
+          }, { variant: { tone: 'brand', layout: 'question' } })
         ]
       ),
       kitPage(
@@ -715,21 +707,16 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           // Empty until the owner adds real quotes with permission: an empty section shows nothing at all.
           b.place('testimonials.grid', { eyebrow: '', heading: 'In their own words', lead: '', items: [] }, { variant: { tone: 'default' } }),
           b.place('cta.banner', {
-            eyebrow: 'Consultation',
-            heading: 'Wondering whether this would suit you?',
-            lead: 'A short call is the easiest way to find out. You can ask me anything, and there is no commitment to train.',
-            primaryLabel: 'Request a consultation',
+            eyebrow: '',
+            heading: 'What would your first week look like?',
+            lead: 'Ring me and we will sketch it out. There is no commitment to train.',
+            primaryLabel: 'Ask for a 20-minute call',
             primaryLink: pageLink('contact'),
-            secondaryLabel: '',
-            secondaryLink: NO_LINK,
-            facts: [
-              { icon: 'clock', label: 'Calls take about 20 minutes' },
-              { icon: 'map-pin', label: 'Calder Bridge, or online' }
-            ],
+            facts: [],
             altNote: 'Or ring me',
             altLabel: `Call ${PHONE}`,
             altLink: PHONE_LINK
-          }, { variant: { tone: 'brand', layout: 'start' } })
+          }, { variant: { tone: 'brand', layout: 'question' } })
         ]
       ),
       kitPage({ key: 'faqs', title: 'FAQs', route: '/faqs/', description: 'Answers to the questions people ask before they start training.' }, (b) => [
@@ -798,21 +785,16 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           { variant: { tone: 'muted' } }
         ),
         b.place('cta.banner', {
-          eyebrow: 'Still wondering?',
-          heading: 'Ask me anything',
-          lead: 'Send a short message or arrange a call. I will give you a straight answer, and there is no pressure to book.',
-          primaryLabel: 'Request a consultation',
+          eyebrow: '',
+          heading: 'What have I not answered?',
+          lead: 'Ask me. You will get a straight answer, and no pressure to book.',
+          primaryLabel: 'Ask for a 20-minute call',
           primaryLink: pageLink('contact'),
-          secondaryLabel: '',
-          secondaryLink: NO_LINK,
-          facts: [
-            { icon: 'clock', label: 'Calls take about 20 minutes' },
-            { icon: 'mail', label: EMAIL }
-          ],
+          facts: [],
           altNote: 'Or ring me',
           altLabel: `Call ${PHONE}`,
           altLink: PHONE_LINK
-        }, { variant: { tone: 'brand', layout: 'start' } })
+        }, { variant: { tone: 'brand', layout: 'question' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Ask about a consultation, or call or email {siteName}.' }, (b) => [
         b.place(
@@ -870,47 +852,32 @@ export const PERSONAL_TRAINER_KIT: SiteKit = siteKit(
           note: 'Please do not include health history or other sensitive details here. We can talk about them on the call.'
         }),
         b.place(
-          'content.steps',
+          'content.visit',
           {
-            eyebrow: 'How training works',
-            heading: 'From your first message to your first session',
-            lead: 'Most people are a little nervous before they start. This is what happens, in order, so there are no surprises.',
+            heading: 'What I will ask you',
+            lead: 'You do not need good answers ready. These are the questions I start with, and why.',
             steps: [
               {
-                icon: 'phone',
-                when: 'Before you start',
-                title: 'A short call or message',
-                description:
-                  'Tell me what you would like to do, what you have tried and anything I should know about. We work out together whether this suits you.',
+                when: 'On the call',
+                title: 'What do you want to be able to do?',
+                description: 'Carry the shopping up three flights, get off the floor easily, lift something heavy for the first time. We work out together whether I am the right person to help.',
                 note: 'About 20 minutes, with no obligation.'
               },
               {
-                icon: 'footprints',
-                when: 'Your first session',
-                title: 'A first session to find your starting point',
-                description:
-                  'We try some basic movements, talk through any injuries or worries and choose the first few exercises. You leave with a plan for the week.',
-                note: 'Wear what you normally move in. Allow an hour.'
+                when: 'In your first session',
+                title: 'What worries you about starting?',
+                description: 'We talk through old injuries and anything you are dreading, try some basic movements and choose the first few exercises.',
+                note: 'Allow an hour, and wear what you normally move in.'
               },
               {
-                icon: 'clipboard-list',
-                when: 'From week one',
-                title: 'A programme written for you',
-                description:
-                  'Your plan fits your week, the equipment you have and what you enjoy, and it sits in a simple shared document you can open on your phone.',
-                note: 'Sessions are weekly or twice weekly, as you choose.'
-              },
-              {
-                icon: 'refresh-cw',
-                when: 'Every four to six weeks',
-                title: 'Regular check-ins',
-                description:
-                  'We look back over what has been working, and change the plan if it needs it.',
-                note: 'You can pause or change format at any time.'
+                when: 'Before you go home',
+                title: 'What does your week really look like?',
+                description: 'Your plan has to fit it. I write yours around the days, the equipment and the energy you have, in a shared document you can open on your phone.',
+                note: 'We look back over it every four to six weeks.'
               }
             ]
           },
-          { variant: { layout: 'split', tone: 'muted' }, anchor: 'how-it-works' }
+          { variant: { layout: 'questions', tone: 'muted' }, anchor: 'how-it-works' }
         ),
       ])
     ],
