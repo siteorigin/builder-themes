@@ -133,7 +133,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
       pageSize: 12,
       archivePreset: { layout: 'image-right', imageShape: '1/1' },
       hasBody: true,
-      fields: { role: { type: 'string', label: 'Keeps' } }
+      fields: { role: { type: 'string', label: 'What they keep' } }
     },
     entryLayout: 'guest',
     inMenu: true,
@@ -142,9 +142,9 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         title: 'Ada Renner',
         publishedAt: '2026-10-22',
         draft: false,
-        excerpt: 'Keeps one paper notebook at a time, and has outlasted three apps with it.',
+        excerpt: 'The same paper notebook has outlasted three apps.',
         featuredImage: sampleRef('guest-ada'),
-        values: { role: 'One paper notebook' },
+        values: { role: 'keeps one paper notebook' },
         body: md('Ellis asks every guest the same first question: what is the first thing you write in a new notebook?', '> The date, and a sentence about why I started it. Not a plan, just a sentence.')
       },
       {
@@ -153,7 +153,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'Believes in boring systems, index cards and a bin within reach.',
         featuredImage: sampleRef('guest-joaquim'),
-        values: { role: 'A box of index cards' },
+        values: { role: 'keeps a box of index cards' },
         body: md('Ellis asks every guest the same first question: what is the first thing you write in a new notebook?', '> Nothing. A card has no first page, so there is nothing to be nervous about.')
       },
       {
@@ -162,7 +162,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'Reads ten-year-old notes aloud and finds out what they were about.',
         featuredImage: sampleRef('guest-suri'),
-        values: { role: 'Ten years of old notes' },
+        values: { role: 'keeps ten years of old notes' },
         body: md('Ellis asks every guest the same first question: what is the first thing you write in a new notebook?', '> Nothing, for about a week. Then something I am sure I will not need.')
       }
     ]

@@ -780,6 +780,29 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
   .so-archive .so-archive__inner > ul.so-archive__list:not(.so-archive__list--narrow):not(:has(:is(.so-archive__card--flip, .so-archive__facts time))):has(.so-archive__card--side):has(.so-archive__facts > div:nth-child(2)) .so-archive__card { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
 }
 
+/*
+ * People by one thing about them: records with a portrait at the row's end and a single fact. The name and the fact are
+ * one large sentence in two inks, "Ada Renner keeps one paper notebook", and the summary is small beneath. The fact's
+ * label is still there for screen readers.
+ */
+.so-archive:has(.so-archive__list .so-archive__card--flip):has(.so-archive__facts > div:only-child):not(:has(.so-archive__facts time)) .so-archive__inner > .so-archive__header { grid-column: 1 / -1; padding-block-start: 0; border-block-start: 0; }
+.so-archive:has(.so-archive__list .so-archive__card--flip):has(.so-archive__facts > div:only-child):not(:has(.so-archive__facts time)) .so-archive__inner > .so-archive__header ~ * { grid-column: 1 / -1; grid-row: auto; }
+.so-archive .so-archive__inner > ul.so-archive__list:has(.so-archive__card--flip):has(.so-archive__facts > div:only-child):not(:has(.so-archive__facts time)) { border-block: 0; }
+.so-archive .so-archive__inner > ul.so-archive__list:has(.so-archive__card--flip):has(.so-archive__facts > div:only-child):not(:has(.so-archive__facts time)) > li { padding-block: 0; border-block: 0; }
+.so-archive .so-archive__inner > ul.so-archive__list:has(.so-archive__card--flip):has(.so-archive__facts > div:only-child):not(:has(.so-archive__facts time)) > li + li { margin-block-start: var(--so-space-lg); }
+.so-archive .so-archive__inner > ul.so-archive__list:has(.so-archive__card--flip):has(.so-archive__facts > div:only-child):not(:has(.so-archive__facts time)) .so-archive__card { grid-template-columns: minmax(0, 9fr) minmax(0, 4fr); grid-template-rows: auto; column-gap: var(--so-space-md); align-items: center; }
+.so-archive .so-archive__inner > ul.so-archive__list:has(.so-archive__card--flip):has(.so-archive__facts > div:only-child):not(:has(.so-archive__facts time)) .so-archive__card > .so-archive__media { grid-area: 1 / 2; }
+.so-archive .so-archive__inner > ul.so-archive__list:has(.so-archive__card--flip):has(.so-archive__facts > div:only-child):not(:has(.so-archive__facts time)) .so-archive__card > .so-archive__text { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+.so-archive .so-archive__inner > ul.so-archive__list:has(.so-archive__card--flip):has(.so-archive__facts > div:only-child):not(:has(.so-archive__facts time)) :is(.so-archive__title, .so-archive__facts dd) { align-self: flex-start; font-family: var(--so-text-display-family); font-size: clamp(1.5rem, 0.5rem + 4.4vw, 4.75rem); font-weight: var(--so-text-display-weight); line-height: 1.02; letter-spacing: var(--so-text-display-tracking); text-wrap: balance; }
+.so-archive .so-archive__inner > ul.so-archive__list:has(.so-archive__card--flip):has(.so-archive__facts > div:only-child):not(:has(.so-archive__facts time)) .so-archive__facts { display: block; }
+.so-archive .so-archive__inner > ul.so-archive__list:has(.so-archive__card--flip):has(.so-archive__facts > div:only-child):not(:has(.so-archive__facts time)) .so-archive__facts dt { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.so-archive .so-archive__inner > ul.so-archive__list:has(.so-archive__card--flip):has(.so-archive__facts > div:only-child):not(:has(.so-archive__facts time)) .so-archive__facts dd { color: var(--so-color-brand); }
+.so-archive .so-archive__inner > ul.so-archive__list:has(.so-archive__card--flip):has(.so-archive__facts > div:only-child):not(:has(.so-archive__facts time)) .so-archive__excerpt { margin-block-start: var(--so-space-sm); }
+@media (min-width: 768px) {
+  .so-archive .so-archive__inner > ul.so-archive__list:has(.so-archive__card--flip):has(.so-archive__facts > div:only-child):not(:has(.so-archive__facts time)) > li + li { margin-block-start: 0; }
+  .so-archive .so-archive__inner > ul.so-archive__list:has(.so-archive__card--flip):has(.so-archive__facts > div:only-child):not(:has(.so-archive__facts time)) .so-archive__card { grid-template-columns: minmax(0, 9fr) minmax(0, 3fr); column-gap: var(--so-space-xl); }
+}
+
 /* Dated entries with their pictures at the row's start (episodes, each with its art) are a run of sleeves: the pictures
    stand one on the next in a single strip down the page, and each title is large beside its own. The collection's name
    goes over the whole width. Art is shown whole, so a wide picture among the squares keeps both its ends. */

@@ -5,7 +5,8 @@
 	 * The strong move: the copy and the figure each hang from their own strong rule on the site grid, so the page opens
 	 * as two ruled columns of a spread rather than a picture banner. The copy takes the share of twelve its split sets;
 	 * with no picture the statement stands alone across the first eight columns, still on the grid. Below desktop the
-	 * columns stack, the picture first with Image first.
+	 * columns stack, the picture first with Image first. In the scene a wide picture stands on the section's foot from edge
+	 * to edge and the words are printed in its sky.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -211,6 +212,7 @@
 	}
 	/* A 3:2 cover: the figure's own box is the shape, the picture fills it. */
 	.hero__figure {
+		--hero-focus: 50;
 		display: grid;
 		align-content: start;
 		row-gap: var(--so-space-sm);
@@ -321,5 +323,105 @@
 	.hero__figure:where(:not(:has(> .hero__caption))) {
 		row-gap: 0;
 		grid-template-rows: minmax(0, 1fr);
+	}
+
+	/*
+	 * Scene: the picture from edge to edge on the section's foot, the words in the sky above and beside it. Placed twice
+	 * with the same scene, the two stand in the same place, a screen apart.
+	 */
+	.hero:where(.hero--layout-scene) {
+		padding-block: 0;
+	}
+	.hero__container:where(.hero--layout-scene .hero__container) {
+		grid-template-columns: minmax(0, 1fr);
+		min-block-size: 0;
+		row-gap: 0;
+	}
+	.hero__content:where(.hero--layout-scene .hero__content) {
+		z-index: 1;
+		grid-area: auto;
+		align-content: start;
+		padding: var(--so-space-lg) 0 var(--so-space-md);
+		border-block-start: 0;
+	}
+	.hero__heading:where(.hero--layout-scene .hero__heading) {
+		max-width: none;
+		font-size: min(calc(var(--so-text-display-size) * 1.9), 14cqi);
+		line-height: 0.95;
+	}
+	.hero__figure:where(.hero--layout-scene .hero__figure) {
+		position: relative;
+		order: 1;
+		grid-area: auto;
+		row-gap: 0;
+		margin-inline: calc(50% - 50cqi);
+		padding-block-start: 0;
+		border-block-start: 0;
+	}
+	:where(.hero--layout-scene .hero__figure) :global(.hero__media) {
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+		object-position: calc(var(--hero-focus) * 1%) 0;
+		border-radius: 0;
+	}
+	.hero__caption:where(.hero--layout-scene .hero__caption) {
+		position: absolute;
+		inset-block-end: 35%;
+		inset-inline-start: max(var(--so-container-gutter), (100cqi - var(--so-container-content)) / 2);
+		max-width: 18cqi;
+		padding-inline: 0;
+		font-family: var(--so-text-body-family);
+		font-style: italic;
+		color: inherit;
+	}
+	@container (min-width: 56rem) {
+		/* The words and the picture share one cell: the heading has the line above the roof, the rest the sky beside it. */
+		.hero__content:where(.hero--layout-scene .hero__content) {
+			grid-area: 1 / 1;
+			padding-block: var(--so-space-lg) 0;
+		}
+		.hero__heading:where(.hero--layout-scene .hero__heading) {
+			font-size: min(calc(var(--so-text-display-size) * 1.9), 9cqi);
+		}
+		.hero__lead:where(.hero--layout-scene .hero__lead) {
+			max-width: 21cqi;
+			margin-block-start: var(--so-space-lg);
+		}
+		.hero__figure:where(.hero--layout-scene .hero__figure) {
+			grid-area: 1 / 1;
+			align-self: end;
+			padding-block-start: calc(min(var(--so-text-display-size) * 1.9, 9cqi) + var(--so-space-md));
+		}
+		:where(.hero--layout-scene .hero__figure) :global(.hero__media) {
+			aspect-ratio: 20 / 9;
+			max-height: 50rem;
+		}
+		.hero__caption:where(.hero--layout-scene .hero__caption) {
+			inset-block-end: 33%;
+			font-size: var(--so-text-lead-size);
+		}
+	}
+	/* On a very wide page the words start further in than the sky is clear, so they stand beside the heading, over the roof. */
+	@container (min-width: 96rem) {
+		.hero__content:where(.hero--layout-scene .hero__content) {
+			grid-template-columns: auto minmax(0, 1fr);
+			column-gap: var(--so-space-xl);
+		}
+		.hero__heading:where(.hero--layout-scene .hero__heading) {
+			grid-column: 1;
+			grid-row: 1 / span 3;
+		}
+		.hero__eyebrow:where(.hero--layout-scene .hero__eyebrow),
+		.hero__lead:where(.hero--layout-scene .hero__lead),
+		.hero__actions:where(.hero--layout-scene .hero__actions) {
+			grid-column: 2;
+		}
+		.hero__lead:where(.hero--layout-scene .hero__lead) {
+			max-width: 34em;
+			margin-block-start: var(--so-space-xs);
+		}
+		.hero__actions:where(.hero--layout-scene .hero__actions) {
+			margin-block-start: var(--so-space-sm);
+		}
 	}
 </style>

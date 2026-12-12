@@ -2,7 +2,7 @@
 	"componentId": "hero.split",
 	"contractVersion": 1,
 	"name": "Split opening statement",
-	"description": "An opening statement beside a 3:2 cover with its caption, each hung from a strong rule on the site grid. Works with no picture: the statement then stands alone.",
+	"description": "An opening statement beside a 3:2 cover with its caption, each hung from a strong rule on the site grid. Works with no picture: the statement then stands alone. In the scene layout a wide picture stands on the section’s foot from edge to edge, best a cut-out with an empty sky, and the words are printed in the sky: two of them with the same scene, one after the other, show a thing changing.",
 	"category": "hero",
 	"tags": [
 		"hero",
@@ -131,7 +131,7 @@
 			"type": "string",
 			"label": "Caption",
 			"default": "",
-			"description": "A line under the cover: what it shows, and who made it. Shown only with a cover.",
+			"description": "A line under the cover: what it shows, and who made it. Shown only with a cover. In the layout with the picture across the page it stands in the picture, at its start, like a note in the margin.",
 			"group": "Media"
 		}
 	},
@@ -388,7 +388,33 @@
 			"label": "Image container",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"variables": {
+				"pictureFocus": {
+					"css": "--hero-focus",
+					"kind": "number",
+					"label": "Picture focus",
+					"description": "In the layout with the picture across the page, which part of its width a phone keeps in view, as a percentage from the start.",
+					"min": 0,
+					"max": 100,
+					"step": 1,
+					"default": 50,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Start"
+						},
+						{
+							"value": 50,
+							"label": "Middle"
+						},
+						{
+							"value": 100,
+							"label": "End"
+						}
+					]
+				}
+			}
 		},
 		"media": {
 			"nodeId": "media",
@@ -469,6 +495,9 @@
 				},
 				"media-start": {
 					"label": "Cover first on wide screens"
+				},
+				"scene": {
+					"label": "Picture across the page, words above it"
 				}
 			}
 		}

@@ -12,12 +12,15 @@
  */
 import type { SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, siteKit } from '@catalogue/content-dsl';
-import { PUBLICATION_COLLECTIONS } from './publication-data';
+import { PUBLICATION_COLLECTIONS, SHELTER_STORY } from './publication-data';
 import { colophon, homeSection, masthead, navLink, termLink, underAbove } from './helpers';
 import { signupSection } from '../sections';
 import { sampleImage } from '@catalogue/content-dsl';
 
 const ARTICLES = '@collection:articles';
+
+// Both pictures of the shelter keep the bench and the dog in view on a phone.
+const SHELTER_FOCUS = { figure: { base: { 'var:pictureFocus': 68 } } };
 
 const topics = [
   navLink('topic-objects', 'Objects', termLink('articles', 'categories', 'objects')),
@@ -58,26 +61,36 @@ export const NICHE_PUBLICATION_KIT: SiteKit = siteKit(
         signupSection(b, { eyebrow: '', heading: 'The next issue, in your inbox', lead: 'One email on the day each quarterly issue comes out.', endpoint: '', accessKey: '', privacyNotice: ['Your address is used only to announce new issues, and every email has a link to unsubscribe. To join by email instead, write to [subscribe@fieldnotes.example](mailto:subscribe@fieldnotes.example).'] }, 'cover-3', 'subscribe', 'poster')
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'What {siteName} is and who writes it.' }, (b) => [
-        // A spread: the market before it opens, and what the magazine is for beside it.
+        // The magazine's promise, kept on the page: one shelter as it was drawn, then the same one as it is used, in the
+        // same place. The details are those of "What the bus shelter taught the town" (publication-data.ts).
         b.place('hero.split', {
-          eyebrow: 'About the magazine',
-          heading: 'We look twice at ordinary things',
-          lead: 'Field Notes Quarterly is about the objects, streets and rooms people use every day without noticing.',
-          image: sampleImage('market-morning', 'An illustration of an empty market square at dawn'),
-          caption: '',
-          primaryLabel: 'Read the stories',
-          primaryLink: collectionLink('articles'),
+          eyebrow: '',
+          heading: 'Look once.',
+          lead: 'A roof, two panes of glass and a post for the timetable.',
+          image: sampleImage('shelter-plan', 'An architect’s line drawing of a bus shelter, with a bench dotted in'),
+          caption: 'Seat if budget allows',
+          primaryLabel: '',
           secondaryLabel: ''
-        }, { variant: { tone: 'cover-2', layout: 'media-start' } }),
+        }, { variant: { layout: 'scene' }, overrides: SHELTER_FOCUS }),
+        b.place('hero.split', {
+          eyebrow: '',
+          heading: 'Look again.',
+          headingLevel: 'h2',
+          lead: 'The budget allowed, just. Nobody drew the neighbours, the homework or the dog.',
+          image: sampleImage('shelter-life', 'The same bus shelter at dusk: two neighbours talking on the bench, a boy doing his homework on its arm and a dog waiting for a bus'),
+          caption: '',
+          primaryLabel: 'Read the story',
+          primaryLink: { type: 'entry', target: SHELTER_STORY },
+          secondaryLabel: ''
+        }, { variant: { tone: 'cover-3', layout: 'scene' }, overrides: SHELTER_FOCUS }),
         b.place('content.text', {
           eyebrow: '',
-          heading: 'What we cover',
+          heading: 'That is the whole magazine',
           body: [
-            'Why a bench is the height it is. How a bus stop works on a market day. What collects on a kitchen shelf, and who moves it. We go and look, we measure, and we ask the people who were there first.',
-            'Each issue gathers a handful of careful pieces under three topics: objects, streets and rooms.'
+            'We look twice at ordinary things: once at what was planned, and again at what people made of it. Objects, streets and rooms, in short pieces, four times a year.',
+            { type: 'p', spans: [{ text: 'Meet the three people who do the looking', link: collectionLink('contributors') }] }
           ]
-        }, { variant: { layout: 'passage' } }),
-        b.place('team.grid', { eyebrow: '', heading: 'The people who write it', lead: 'Three writers, each on their own beat.', people: CONTRIBUTORS }, { variant: { tone: 'muted', layout: 'portraits' } })
+        }, { variant: { layout: 'passage' } })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Write to {siteName}.' }, (b) => [
         // The letterbox stands on its own marigold wall, so the field and the picture are one.

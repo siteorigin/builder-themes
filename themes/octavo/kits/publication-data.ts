@@ -7,6 +7,12 @@ import { sampleRef } from '@catalogue/content-dsl';
 
 const md = (...blocks: string[]) => blocks.join('\n\n');
 
+type KitEntry = KitCollection['entries'][number];
+
+/** The lead story's own ID, so the About page can open it. The kit type leaves an entry's ID out. */
+export const SHELTER_STORY = 'en_octavoshelterstory';
+const entry = (entryId: string, e: KitEntry): KitEntry => ({ ...e, entryId }) as KitEntry;
+
 export const PUBLICATION_COLLECTIONS: KitCollection[] = [
   {
     key: 'articles',
@@ -26,7 +32,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
     entryLayout: 'contributed-article',
     inMenu: true,
     entries: [
-      {
+      entry(SHELTER_STORY, {
         title: 'What the bus shelter taught the town',
         terms: { categories: ['streets'], tags: ['nell-okafor'] },
         publishedAt: '2026-11-20',
@@ -51,7 +57,7 @@ export const PUBLICATION_COLLECTIONS: KitCollection[] = [
           'A bench is the same argument at a smaller scale: it asks nothing of you, which is why it is rare. [More from Streets](/articles/category/streets/) looks at benches, markets and window frames.',
           'This is not an argument for more furniture. It is an argument for noticing which small additions carry the most weight, and for asking the people who stand there before taking them away.'
         )
-      },
+      }),
       {
         title: 'Door handles, ranked by how they feel at the end of a long day',
         terms: { categories: ['objects'], tags: ['tomas-reyes'] },

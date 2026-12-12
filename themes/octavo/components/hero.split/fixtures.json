@@ -157,5 +157,17 @@
 			"tone": "cover-2",
 			"layout": "media-start"
 		}
+	},
+	"scene": {
+		"props": {
+			"eyebrow": "",
+			"heading": "Look at it first.",
+			"lead": "Then say what you saw.",
+			"caption": "A note in the margin"
+		},
+		"variants": {
+			"layout": "scene",
+			"tone": "cover-3"
+		}
 	}
 }

@@ -283,8 +283,9 @@ const person = (b: ContentBuilder, name: string, after: string[] = [], said = fa
       b.image('portrait', { $entry: 'featuredImage' }, { name: 'Portrait', when: { $entry: 'featuredImage' }, styles: { base: { aspectRatio: '1 / 1', customCss: 'flex: 1 1 min(100%, 24rem); min-width: 0; max-width: 36rem; height: auto; object-fit: cover' }, phone: { customCss: 'flex: 1 1 100%; min-width: 0; max-width: 100%; height: auto; object-fit: cover' } } }),
       startEdge(b),
       b.el('person-text', 'div', { name: 'Name and role', styles: { base: { layout: 'stack', gap: tok('space.sm'), justify: 'end', paddingBlock: tok('space.2xl'), customCss: 'flex: 1 1 24rem; min-width: 0; padding-inline: var(--so-space-xl) var(--so-container-gutter)' }, phone: { paddingBlock: tok('space.lg'), customCss: 'flex: 1 1 100%; min-width: 0; padding-inline: var(--so-container-gutter)' } } }, [
-        b.text('role', 'p', { $entry: 'field.role' }, { name: 'Role', when: { $entry: 'field.role' }, styles: { textStyle: tok('text.eyebrow'), color: tok('color.brand') } }),
         b.text('title', 'h1', { $entry: 'title' }, { name: 'Name', styles: { textStyle: tok('text.display'), customCss: 'font-size: min(calc(var(--so-text-display-size) * 1.4), 13vw); line-height: 0.98' } }),
+        // Read on from the name: "Ada Renner keeps one paper notebook".
+        b.text('role', 'p', { $entry: 'field.role' }, { name: 'Role', when: { $entry: 'field.role' }, styles: { textStyle: tok('text.h2'), color: tok('color.brand'), customCss: 'font-size: min(calc(var(--so-text-display-size) * 0.8), 8vw); line-height: 1.05; text-wrap: balance' } }),
         b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), customCss: 'max-width: 32em; text-wrap: pretty' } })
       ])
     ]),
