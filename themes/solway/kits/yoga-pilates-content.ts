@@ -104,6 +104,8 @@ export interface StudioClass {
   format: Format;
   level: Level;
   duration: string;
+  /** What nobody has to worry about in this class, in one sentence, set large on its page. */
+  reassurance: string;
   suits: string;
   excerpt: string;
   room: string;
@@ -125,6 +127,7 @@ export const CLASS_LIST: StudioClass[] = [
     format: 'Mat',
     level: 'Beginner',
     duration: '60 minutes',
+    reassurance: 'There is no need to join in with everything.',
     suits: 'People who have never tried yoga, or who would like to go back to the basics.',
     excerpt: 'An introduction to yoga on the mat: a few shapes taught slowly, with breathing, options and time to ask questions.',
     room: 'Main studio',
@@ -152,6 +155,7 @@ export const CLASS_LIST: StudioClass[] = [
     format: 'Mat',
     level: 'Beginner',
     duration: '55 minutes',
+    reassurance: 'There is always a smaller version of a movement.',
     suits: 'People new to Pilates who would like the basics explained one at a time.',
     excerpt: 'The basics of mat Pilates, taught in order: breathing, posture and a handful of steady movements, with plenty of cues.',
     room: 'Main studio',
@@ -179,6 +183,7 @@ export const CLASS_LIST: StudioClass[] = [
     format: 'Reformer',
     level: 'Beginner',
     duration: '55 minutes',
+    reassurance: 'The springs are set for you, and changed as you go.',
     suits: 'People who would like to try Pilates on a reformer, with the equipment set up and explained for them.',
     excerpt: 'A first class on the reformer: the equipment explained, the springs set for you, and a gentle sequence in a small group.',
     room: 'Reformer room',
@@ -206,6 +211,7 @@ export const CLASS_LIST: StudioClass[] = [
     format: 'Mat',
     level: 'All levels',
     duration: '60 minutes',
+    reassurance: 'The last ten minutes are for resting.',
     suits: 'Anyone who likes a slower, supported class, whether you are new or have practised for years.',
     excerpt: 'A steady yoga class where shapes flow into each other slowly, with props offered throughout and time to rest.',
     room: 'Main studio',
@@ -233,6 +239,7 @@ export const CLASS_LIST: StudioClass[] = [
     format: 'Mat',
     level: 'Some experience',
     duration: '50 minutes',
+    reassurance: 'Take the lighter weights whenever you like.',
     suits: 'People who have done some Pilates and would like a steadier, stronger class.',
     excerpt: 'A mat class at a steadier pace, with light weights and resistance bands added to the Pilates movements you already know.',
     room: 'Main studio',

@@ -71,6 +71,8 @@ const FEE_ROWS = [
     tags: 'Video call'
   }
 ];
+const ONLINE = FEE_ROWS.find((row) => row.category === 'Online')!;
+const minutesOf = (row: (typeof FEE_ROWS)[number]): string => row.duration.replace(' min', '');
 const fee = (row: (typeof FEE_ROWS)[number]) => ({ ...row, linkLabel: '', link: NONE });
 
 /** Entry IDs are fixed so a service can name its practitioner and a page can link to an entry. */
@@ -315,6 +317,12 @@ const services: KitCollection = {
         collection: 'practitioners',
         default: ''
       },
+      firstMinutes: { type: 'string', label: 'First visit, in minutes', default: '45', description: 'A number, drawn to length on the service’s page. Empty leaves it out.' },
+      firstFee: { type: 'string', label: 'First visit fee', default: '' },
+      firstNote: { type: 'string', label: 'About the first visit', default: '' },
+      nextMinutes: { type: 'string', label: 'Later visits, in minutes', default: '30', description: 'A number, drawn to length beside the first. Empty leaves it out.' },
+      nextFee: { type: 'string', label: 'Later visits fee', default: '' },
+      nextNote: { type: 'string', label: 'About later visits', default: '' },
       fee: { type: 'string', label: 'Fee', default: '' },
       feeNote: { type: 'string', label: 'Fee note', default: '' },
       feeLink: { type: 'link', label: 'Fees link', default: { type: 'none', target: '' } },
@@ -340,6 +348,12 @@ const services: KitCollection = {
         format: s.format,
         location: CLINIC,
         practitioner: s.who,
+        firstMinutes: minutesOf(FEE_ROWS[0]),
+        firstFee: FEE_ROWS[0].price,
+        firstNote: `In the clinic, with ${PEOPLE.find((p) => p.id === s.who)?.name}.`,
+        nextMinutes: minutesOf(FEE_ROWS[s.followUps[0]]),
+        nextFee: FEE_ROWS[s.followUps[0]].price,
+        nextNote: `With ${PEOPLE.find((p) => p.id === s.who)?.name.split(' ')[0]} again.${s.followUps[1] ? ` Or ${minutesOf(FEE_ROWS[s.followUps[1]])} minutes for ${FEE_ROWS[s.followUps[1]].price}, when there is more to cover.` : ''} By video, ${minutesOf(ONLINE)} minutes is ${ONLINE.price}.`,
         fee: `${FEE_ROWS[0].price} first appointment`,
         feeNote: `Then ${s.followUps.map((r) => `${FEE_ROWS[r].price} for a ${FEE_ROWS[r].duration.replace(' min', '-minute')}`).join(' or ')} follow-up, paid on the day. Fees are the same whichever physiotherapist you see.`,
         feeLink: pageLink('fees'),

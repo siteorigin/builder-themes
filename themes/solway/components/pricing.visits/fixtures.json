@@ -1,0 +1,86 @@
+{
+	"two-visits": {
+		"props": {}
+	},
+	"equal": {
+		"props": {
+			"nextTitle": "Each one after",
+			"nextMinutes": "45",
+			"nextPrice": "£65",
+			"nextNote": "With Helen again."
+		}
+	},
+	"far-apart": {
+		"props": {
+			"firstTitle": "Assessment with a longer name",
+			"firstMinutes": "120",
+			"firstPrice": "£180",
+			"firstNote": "A line about it that runs on for a while, to show how the block holds it.",
+			"nextTitle": "Check",
+			"nextMinutes": "15",
+			"nextPrice": "£25",
+			"nextNote": ""
+		}
+	},
+	"one": {
+		"props": {
+			"firstTitle": "Consultation",
+			"firstMinutes": "30",
+			"firstPrice": "Free",
+			"firstNote": "",
+			"nextTitle": "",
+			"nextMinutes": "",
+			"nextPrice": "",
+			"nextNote": ""
+		}
+	},
+	"cleared": {
+		"props": {
+			"heading": "",
+			"firstTitle": "",
+			"firstMinutes": "30",
+			"firstPrice": "",
+			"firstNote": "",
+			"nextTitle": "",
+			"nextMinutes": "",
+			"nextPrice": "",
+			"nextNote": ""
+		}
+	},
+	"every-spacing": {
+		"props": {},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "8rem"
+				}
+			},
+			"container": {
+				"base": {
+					"rowGap": "4rem"
+				}
+			},
+			"list": {
+				"base": {
+					"columnGap": "2rem",
+					"rowGap": "2rem"
+				}
+			},
+			"visit": {
+				"base": {
+					"paddingBlock": "3rem",
+					"paddingInline": "3rem",
+					"minHeight": "26rem"
+				}
+			}
+		}
+	},
+	"words": {
+		"props": {
+			"firstMinutes": "60 min",
+			"nextMinutes": "30 min",
+			"heading": "A longer heading that runs over a couple of lines on a phone",
+			"lead": "A line under it."
+		}
+	}
+}

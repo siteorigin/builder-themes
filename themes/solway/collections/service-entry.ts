@@ -18,11 +18,11 @@ interface Look {
   opening: 'default' | 'media-start' | 'split' | 'centered' | 'headline';
   /**
    * How the practical facts are set, each kit its own way, so the visit card is not the one idea on every inner page:
-   * `card` on the visit card crossing the opening (a clinic); `line` along one ruled line, who it suits leading the
+   * `visits` as the appointments drawn to their length (a clinic); `card` on the visit card crossing the opening; `line` along one ruled line, who it suits leading the
    * words (a counsellor); `record` as a ruled record beside the words (a dental practice); `centred` down the middle
    * (a studio); `band` large on a dark band across the page (a trainer).
    */
-  facts: 'card' | 'line' | 'record' | 'centred' | 'band';
+  facts: 'visits' | 'card' | 'line' | 'record' | 'centred' | 'band';
   /** The heading over the collection's other entries. */
   others: string;
   /** Facts the collections it is made for do not have: a layout shows only fields its entries carry. */
@@ -82,6 +82,17 @@ const serviceEntry = (look: Look) => collectionLayout(
 
     const arranged = (): string[] => {
       switch (look.facts) {
+        case 'visits': {
+          const visit = (at: 'first' | 'next') => ({ [`${at}Minutes`]: entry(`field.${at}Minutes`), [`${at}Price`]: entry(`field.${at}Fee`), [`${at}Note`]: entry(`field.${at}Note`) });
+          const visits = b.place('pricing.visits', { heading: '', firstTitle: 'First visit', ...visit('first'), nextTitle: 'Each one after', ...visit('next') }, { id: 'visits', name: 'Appointments' });
+          const side = b.el('side', 'div', { name: 'Who it suits and the next step', styles: { base: { layout: 'stack', gap: tok('space.lg'), flexShrink: 0 }, desktop: { width: '24rem' } } }, [
+            suits(),
+            list([...practitioner(), plainFact(b, 'where', 'Where', 'field.location')], { base: { layout: 'stack', gap: tok('space.md'), customCss: LIST } }),
+            action(),
+            ...feeLink()
+          ]);
+          return [visits, content([columns([side, main([body])])], { paddingBlockStart: tok('space.lg') })];
+        }
         case 'line': {
           const line = list([plainFact(b, 'duration', 'How long', 'field.duration'), plainFact(b, 'format', 'Format', 'field.format'), plainFact(b, 'where', 'Where', 'field.location'), feeFact()], {
             base: { ...WIDTH, paddingBlockEnd: tok('space.xl'), borderBlockEnd: tok('border.default'), customCss: grid('repeat(auto-fit, minmax(min(100%, 13rem), 1fr))') }
@@ -108,6 +119,8 @@ const serviceEntry = (look: Look) => collectionLayout(
           return [content([columns([record, main([body, close()])])])];
         }
         case 'centred': {
+          // What nobody has to worry about, in the class's own words, before anything practical.
+          const ease = b.text('reassurance', 'p', entry('field.reassurance'), { name: 'Reassurance', when: entry('field.reassurance'), styles: { base: { textStyle: tok('text.display'), color: tok('color.brand'), textAlign: 'center', maxWidth: '22ch', marginInline: 'auto', customCss: 'text-wrap: balance' } } });
           const middle = b.el('middle', 'div', { name: 'Facts and next step', styles: { base: { layout: 'stack', align: 'center', gap: tok('space.xl'), textAlign: 'center', ...WIDTH, maxWidth: '56rem' } } }, [
             list([...practitioner(), plainFact(b, 'duration', 'How long', 'field.duration'), plainFact(b, 'format', 'Format', 'field.format'), plainFact(b, 'where', 'Where', 'field.location'), ...level(), feeFact()], {
               base: { width: 'fill', customCss: grid('repeat(3, minmax(0, 1fr))') },
@@ -116,7 +129,7 @@ const serviceEntry = (look: Look) => collectionLayout(
             suits(),
             b.el('steps', 'div', { name: 'Next steps', styles: { base: { layout: 'row', wrap: true, align: 'center', justify: 'center', gap: tok('space.lg') } } }, [action('center'), ...feeLink()])
           ]);
-          return [content([b.el('stack', 'div', { name: 'Facts and explanation', styles: { base: { layout: 'stack', gap: tok('space.2xl') } } }, [middle, main([body, close()], { ...READING, marginInline: 'auto', paddingBlockStart: tok('space.2xl'), borderBlockStart: tok('border.default') })])])];
+          return [content([b.el('stack', 'div', { name: 'Facts and explanation', styles: { base: { layout: 'stack', gap: tok('space.2xl') } } }, [ease, middle, main([body, close()], { ...READING, marginInline: 'auto', paddingBlockStart: tok('space.2xl'), borderBlockStart: tok('border.default') })])])];
         }
         case 'band': {
           const band = b.el('band', 'div', { name: 'Facts band', styles: { base: { background: tok('color.inverse'), color: tok('color.on-inverse'), paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter'), marginBlockStart: '0' }, phone: { paddingBlock: tok('space.xl') } } }, [
@@ -166,8 +179,8 @@ const serviceEntry = (look: Look) => collectionLayout(
 export const SERVICE_ENTRY_LAYOUT = serviceEntry({ id: 'service-entry', name: 'Service', opening: 'default', facts: 'line', others: 'Other things people bring', without: ['practitioner', 'level', 'feeLink'] });
 /** A split ground, the appointment as a ruled record beside the words: a dental practice's. */
 export const SERVICE_ENTRY_SPLIT_LAYOUT = serviceEntry({ id: 'service-entry-framed', name: 'Service, ruled record', opening: 'split', facts: 'record', others: 'Other treatments', without: ['level'] });
-/** Picture first, the visit card before the explanation: a clinic's. */
-export const SERVICE_ENTRY_MEDIA_LAYOUT = serviceEntry({ id: 'service-entry-picture-first', name: 'Service, picture first', opening: 'media-start', facts: 'card', others: 'Other services', without: ['level'] });
+/** Picture first, then the appointments drawn to their length: a clinic's. */
+export const SERVICE_ENTRY_MEDIA_LAYOUT = serviceEntry({ id: 'service-entry-picture-first', name: 'Service, picture first', opening: 'media-start', facts: 'visits', others: 'Other services', without: ['level'] });
 /** Centred, the facts set down the middle: a class's. */
 export const SERVICE_ENTRY_CENTERED_LAYOUT = serviceEntry({ id: 'service-entry-centered', name: 'Service, centred', opening: 'centered', facts: 'centred', others: 'Other classes', without: [] });
 /** A full-width headline over the picture, the facts large on a dark band: a programme's. */
