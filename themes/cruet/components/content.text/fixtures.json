@@ -458,5 +458,24 @@
 				}
 			}
 		}
+	},
+	"statement-venue": {
+		"props": {
+			"eyebrow": "",
+			"heading": "About seven metres of level ground",
+			"body": [
+				{
+					"type": "p",
+					"spans": [
+						{
+							"text": "We need a clear way in and out, and we bring our own generator."
+						}
+					]
+				}
+			]
+		},
+		"variants": {
+			"layout": "statement"
+		}
 	}
 }

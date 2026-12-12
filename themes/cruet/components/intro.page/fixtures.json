@@ -1243,5 +1243,40 @@
 			"layout": "rear",
 			"tone": "inverse"
 		}
+	},
+	"mirror-party": {
+		"props": {
+			"eyebrow": "",
+			"heading": "The truck, at your place",
+			"lead": "Birthdays, weddings after the speeches, a works lunch. We park, light the grill and serve your guests from the hatch.",
+			"facts": [],
+			"links": [],
+			"image": {
+				"assetId": "@media:wing-mirror",
+				"alt": "A party seen in the truck's wing mirror"
+			}
+		},
+		"variants": {
+			"layout": "mirror"
+		}
+	},
+	"mirror-long-no-picture": {
+		"props": {
+			"heading": "Bring the whole kitchen on wheels to an extraordinarily large celebration",
+			"links": [
+				{
+					"id": "a",
+					"label": "Ask about an event",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/a"
+					}
+				}
+			]
+		},
+		"variants": {
+			"layout": "mirror",
+			"tone": "inverse"
+		}
 	}
 }

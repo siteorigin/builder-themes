@@ -57,7 +57,7 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
   {
     id: 'juniper-table',
     name: 'Juniper Table',
-    description: 'For an independent restaurant or bistro: opens on what the kitchen cooks and a table request, then dishes and prices from the menus, the hours and location, private dining and questions. Includes dinner and weekend lunch menus as text, a visit page with a map, a reservation request form and a private-room enquiry.',
+    description: 'For an independent restaurant or bistro: opens on what the kitchen cooks and a table request, then dishes and prices from the menus, and a place laid for the visitor: the hours, how to ask for a table and the address on the table linen. Includes dinner and weekend lunch menus as text, a visit page with a map, a reservation request form and a private-room enquiry.',
     siteTypes: ['hospitality', 'business'],
     tags: ['restaurant', 'bistro', 'dinner', 'lunch', 'menu', 'reservations', 'private dining', 'neighbourhood restaurant'],
     siteDescription: '{siteName} is a neighbourhood restaurant. See the menus, find us and ask for a table.',
@@ -102,63 +102,39 @@ export const RESTAURANT_KIT: SiteKit = siteKit(
           note: 'Prices are in dollars. Please tell your server about any allergy before you order.',
           image: sampleImage('dish-fish', 'A crisp-skinned white fish fillet on braised greens with a lemon wedge')
         }, { variant: { layout: 'excerpt', tone: 'muted' }, overrides: { container: { base: { 'var:menuShare': 5 } } } }),
-        // 3. The story, short: the heading in a rail, the text and the way to the rest of it beside it.
-        b.place('content.media', {
-          eyebrow: 'Our kitchen',
-          heading: 'The pass is open, so you can watch',
-          note: '',
-          body: ['The pasta is rolled here each morning. We cook what the market has and change the menu when it changes, and when something is not good that week it comes off the list.'],
-          points: [],
-          image: sampleImage('kitchen-pass', 'Plated dishes on the kitchen pass under a warm lamp as a cook adds herbs'),
-          actionLabel: '',
-          actionLink: { type: 'none', target: '' },
-          linkLabel: 'Read about the kitchen',
-          link: pageLink('about')
-        }),
-        // 4. Private dining: who it is for and how to ask first, the room beside it (after it on a phone); without the
-        //    picture, the heading in a rail and the text beside it.
-        b.place('content.media', {
-          eyebrow: 'Private dining',
-          heading: 'The room at the back, for up to twelve',
-          note: '',
-          body: ['One long table in its own room, with a door from the side street. We plan the menu with you beforehand, around anyone with an allergy, and cook it in the same kitchen.'],
-          points: [],
-          image: sampleImage('private-room', 'A long wooden table laid for ten in a small private room'),
-          actionLabel: '',
-          actionLink: { type: 'none', target: '' },
-          linkLabel: 'Ask about the private room',
-          link: pageLink('private-dining')
-        }, { variant: { layout: 'rail', tone: 'inverse' } }),
-        // 5. Questions.
+        // 3. A place laid for you: the linen hangs over the edge of the table and the invitation is read on it: the week,
+        //    how to ask, the private room for a larger party, and the door. The masthead's "Hours and directions" jumps here.
+        b.place('visit.strip', {
+          eyebrow: '',
+          heading: 'A plate or four courses',
+          image: sampleImage('laid-linen', 'A hand setting down a fork on an ivory linen runner that hangs over the near edge of a dark table'),
+          hoursHeading: '',
+          hours: WEEK_SHORT,
+          hoursNote: HOURS_NOTE,
+          contactHeading: '',
+          contactText: 'Walk in when there is room; we hold a table for 15 minutes. At weekends it is wise to ask ahead, and for tonight, ring us.',
+          ...PHONE,
+          primaryLabel: 'Request a table',
+          primaryLink: pageLink('reservations'),
+          secondaryLabel: 'Seven to twelve? The private room',
+          secondaryLink: pageLink('private-dining'),
+          addressHeading: '',
+          address: ADDRESS,
+          addressNote: 'The entrance on the side street is step-free from the pavement.',
+          addressLabel: 'Directions and the map',
+          addressLink: pageLink('visit')
+        }, { variant: { layout: 'linen', tone: 'inverse' }, anchor: 'hours' }),
+        // 4. The three questions the invitation has not answered.
         b.place('faq.list', {
-          eyebrow: 'Before you come',
-          heading: 'Questions guests ask',
-          lead: `If yours is not here, ring us on ${PHONE.phone.replaceAll(' ', '\u00a0')} during opening hours.`,
+          eyebrow: '',
+          heading: 'Before you come',
+          lead: '',
           items: faqs(
-            ['Do I need to reserve?', 'Walk-ins are welcome when there is a table. At weekends it is wise to ask for one ahead of time; send a request from the reservations page and we reply to confirm.'],
             ['Can you cook for allergies and dietary needs?', 'Tell us when you ask for a table and again when you sit down. The kitchen will tell you honestly what it can and cannot do; we will not guess.'],
-            ['Is there step-free access?', 'The entrance on the side street is step-free from the pavement. Tell us if you need anything else.'],
-            ['Do you take large groups?', 'Groups of up to twelve can use the private room. For larger parties, send us the date and numbers and we will see what is possible.'],
             ['Can children come?', 'Yes. We have two high chairs, and the kitchen will make a small plate of pasta on request.'],
             ['Do you do takeaway?', 'Not at the moment. Please ask us in the restaurant if that changes.']
           )
-        }),
-        // 6. Last, as a menu ends: hours and location, which the masthead's "Hours and directions" jumps to.
-        b.place('visit.strip', {
-          eyebrow: 'Hours and location',
-          heading: 'Find us on Juniper Lane',
-          address: ADDRESS,
-          addressNote: 'Entrance on the side street. Step-free from the pavement.',
-          addressLabel: 'Full details and the map',
-          addressLink: pageLink('visit'),
-          hours: WEEK_SHORT,
-          hoursNote: HOURS_NOTE,
-          contactHeading: 'Ask for a table',
-          contactText: 'Walk-ins are welcome when there is room. We hold a table for 15 minutes.',
-          ...PHONE,
-          primaryLabel: 'Request a table',
-          primaryLink: pageLink('reservations')
-        }, { variant: { tone: 'muted' }, anchor: 'hours' })
+        })
       ]),
       kitPage({ key: 'menus', title: 'Menus', route: '/menus/', description: 'The dinner and weekend lunch menus at {siteName}, with prices.' }, (b) => [
         intro(b, {

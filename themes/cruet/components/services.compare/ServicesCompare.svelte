@@ -62,6 +62,8 @@
 	);
 	const rows = $derived(shown.length > 0);
 	/** A value that already says its label ("40 to 200 guests" under Guests) needs no label beside it on a plate. */
+	/** A hyphenated word stays whole ("Family-style"): word joiners round its hyphen, which nobody sees or hears. The editor has the plain words. */
+	const whole = (value) => (so_editing ? value : String(value).replace(/([\p{L}\p{N}])-(?=[\p{L}\p{N}])/gu, '$1\u2060-\u2060'));
 	const said = (value, label) => String(value ?? '').toLowerCase().includes(String(label).toLowerCase());
 </script>
 
@@ -114,7 +116,7 @@
 												<div class={['compare__fact', said(item[fact.key], fact.label) && 'compare__fact--said']}>
 													<dt class="compare__label">{fact.label}</dt>
 													<dd class="compare__value">
-														{#if has(item[fact.key])}<span data-so-text={so_text?.(`items.${fact.key}`, item.id)} dir="auto">{item[fact.key]}</span>{:else}—{/if}
+														{#if has(item[fact.key])}<span data-so-text={so_text?.(`items.${fact.key}`, item.id)} dir="auto">{whole(item[fact.key])}</span>{:else}—{/if}
 													</dd>
 												</div>
 											{/each}

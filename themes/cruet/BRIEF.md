@@ -101,12 +101,13 @@ owner has not supplied.
 - **visit** (new, `visit.strip`): address, hours and the next action in three columns divided by dotted rules, further down
   the page, where the full week belongs; a `stop` layout makes the date and place the headline for a truck, and a `bag` layout
   prints a bakery's orders on a paper bag, a loaf in its window and the address on its fold, and a `counter` layout writes the
-  address and hours on the front of a bakery counter whose low end carries the way in.
+  address and hours on the front of a bakery counter whose low end carries the way in, and a `linen` layout lets the cloth of a place being
+  laid run on down the page with a restaurant's hours and invitation on it.
 - **intro**: a page title in eight layouts: ruled (eyebrow, title, double rule), a centred title page, beside a picture
   at either side, a wide picture over a title band or with the title stepped into it, a poster with its facts in the
   strip, and a counter board with the facts ruled off at the end. Facts are set in menu type.
   Its `hatch` layout frames the picture as a truck's opening: the lifted door over it, the counter along its foot. Its `rear`
-  layout is the truck from behind: the phone and email painted on it, the links its two doors.
+  layout is the truck from behind: the phone and email painted on it, the links its two doors, and its `mirror` layout shows the occasion in the truck's wing mirror.
 - **features / content**: dishes and products as open columns on dotted verticals, no cards (in a pictured set, an
   entry without a picture keeps its place with a paper panel and an olive diamond); alternating rows with 4:3
   pictures on mats, which without a picture become ruled steps (the numeral and title at the start, the text

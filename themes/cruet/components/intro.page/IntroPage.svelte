@@ -12,6 +12,8 @@
 	 * - Poster: the title as large as its words allow, the facts in the theme's service band under it.
 	 * - Open hatch: the title as large as its words allow, and under it the picture as what is seen through a truck's
 	 *   hatch: the lifted door over it, a frame round it, the counter along its foot. The words follow below.
+	 * - Wing mirror: the picture is what a truck's wing mirror shows, held in from the window's edge on its arms, the title
+	 *   above it and the words beside it. Without a picture there is no mirror.
 	 * - Back of the truck: the title and the facts painted on the rear of a truck standing on the service colour, the links
 	 *   its two doors, over the bumper and the wheels. A picture, if it has one, follows below.
 	 * - Board: the title at the start, the facts ruled off one under another at the end, as a counter board lists them.
@@ -167,6 +169,21 @@
 			</div>
 			{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
 			{#if pictured}{@render picture()}{/if}
+		</div>
+	{:else if variant_layout === 'mirror'}
+		<div class={['intro__inner', so_o?.container]}>
+			<div class={['intro__content', so_o?.content]}>
+				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+				{#if has(heading)}
+					<svelte:element this={headingLevel} id={headingId} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
+				{/if}
+			</div>
+			{#if pictured}<div class="intro__mirror">{@render picture()}</div>{/if}
+			<div class="intro__beside">
+				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if shown.length}{@render details()}{/if}
+				{@render ways()}
+			</div>
 		</div>
 	{:else if paired}
 		<div class={['intro__pair', so_o?.picturePair]}>
@@ -1041,6 +1058,83 @@
 		margin: var(--so-space-lg) auto 0;
 		color: var(--so-color-on-service, var(--so-color-on-brand));
 		text-align: center;
+	}
+
+	/*
+	 * The wing mirror: the picture is its glass, in a dark housing with a heavy rim, on two arms that come in from the
+	 * window's edge. The words stand in the paint beside it, under the title.
+	 */
+	.intro:where(.intro--layout-mirror) {
+		overflow: clip;
+		padding-block: var(--so-space-xl) var(--so-space-2xl);
+	}
+	:where(.intro--layout-mirror) .intro__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--so-space-xl);
+	}
+	:where(.intro--layout-mirror) .intro__heading::after {
+		display: none;
+	}
+	:where(.intro--layout-mirror) .intro__heading {
+		font-size: min(calc(var(--so-text-display-size) * 1.25), 100cqi / (var(--intro-word) * 0.6));
+		line-height: 0.95;
+		text-wrap: balance;
+	}
+	.intro__mirror {
+		--mirror-rim: clamp(0.75rem, 1.4vw, 1.1rem);
+		--mirror-arm: clamp(0.8rem, 1.3vw, 1.1rem);
+		position: relative;
+		justify-self: end;
+		inline-size: min(17rem, 74%);
+		margin-inline-end: clamp(1rem, 4vw, 3rem);
+	}
+	/* The arms, running out past the window's edge behind the housing. */
+	.intro__mirror::before {
+		content: '';
+		position: absolute;
+		inset-block: 20%;
+		inset-inline: 60% -100vw;
+		border-block: var(--mirror-arm) solid color-mix(in srgb, var(--so-color-on-inverse) 14%, var(--so-color-inverse));
+	}
+	:where(.intro__mirror) .intro__figure {
+		position: relative;
+		aspect-ratio: 4 / 5;
+		margin: 0;
+		padding: 0;
+		border: var(--mirror-rim) solid var(--so-color-inverse);
+		border-radius: clamp(1.6rem, 3vw, 2.5rem);
+		background-color: var(--so-color-inverse);
+		box-shadow: 0 0 0 2px color-mix(in srgb, var(--so-color-on-inverse) 30%, var(--so-color-inverse));
+	}
+	:where(.intro__mirror .intro__figure) :global(.intro__image) {
+		border-radius: clamp(0.8rem, 1.6vw, 1.4rem);
+	}
+	:where(.intro__beside) .intro__lead {
+		max-inline-size: 22em;
+		margin: 0;
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		line-height: var(--so-text-h3-line-height);
+		font-weight: var(--so-text-h3-weight);
+		text-wrap: pretty;
+	}
+	@media (min-width: 900px) {
+		:where(.intro--layout-mirror) .intro__inner {
+			grid-template-columns: minmax(0, 1fr) auto;
+			column-gap: var(--so-space-3xl);
+		}
+		:where(.intro--layout-mirror) .intro__content {
+			grid-column: 1;
+		}
+		:where(.intro--layout-mirror) .intro__mirror {
+			grid-column: 2;
+			grid-row: 1 / span 2;
+			inline-size: clamp(20rem, 29vw, 25rem);
+		}
+		:where(.intro--layout-mirror) .intro__beside {
+			align-self: end;
+		}
 	}
 
 	/* Board: the title at the start; the facts hang from an ink rule at the end. */

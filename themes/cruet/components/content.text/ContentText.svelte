@@ -2,7 +2,8 @@
 	/**
 	 * Text section, Cruet's way: a printed column. The head (eyebrow and heading) sits in a rail, the
 	 * text beside it in a reading column on a dotted rule, its first paragraph set as a standfirst. The stacked layout
-	 * puts the head above a single column. The move: the ruled rail and the standfirst.
+	 * puts the head above a single column. The `statement` layout says one thing as large as the page allows, on the
+	 * service colour, and the rest under it. The move: the ruled rail and the standfirst.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoRichText from '../runtime/RichText.svelte';
@@ -101,20 +102,20 @@
 		min-width: 0;
 	}
 	@media (min-width: 768px) {
-		:where(.text:not(.text--layout-stacked)) .text__inner {
+		:where(.text:not(.text--layout-stacked, .text--layout-statement)) .text__inner {
 			display: flex;
 			gap: var(--so-space-2xl);
 		}
-		:where(.text:not(.text--layout-stacked)) .text__inner > :where(.text__intro) {
+		:where(.text:not(.text--layout-stacked, .text--layout-statement)) .text__inner > :where(.text__intro) {
 			flex: 0 0 calc((100% - var(--so-space-2xl)) * var(--text-split) / 12);
 			min-width: 0;
 		}
-		:where(.text:not(.text--layout-stacked)) .text__inner > :where(.text__content) {
+		:where(.text:not(.text--layout-stacked, .text--layout-statement)) .text__inner > :where(.text__content) {
 			flex: 1 1 0;
 			min-width: 0;
 		}
 		/* The text's own column hangs from a dotted rule, like a column in a printed menu. */
-		:where(.text:not(.text--layout-stacked)) .text__content {
+		:where(.text:not(.text--layout-stacked, .text--layout-statement)) .text__content {
 			padding-inline-start: var(--so-space-xl);
 			border-inline-start: 1px dotted color-mix(in srgb, currentColor 40%, transparent);
 		}
@@ -145,5 +146,41 @@
 	}
 	:where(.text--tone-inverse .text__body) :global(blockquote) {
 		border-color: var(--so-color-accent);
+	}
+
+	.text:where(.text--layout-statement) {
+		background-color: var(--so-color-service, var(--so-color-brand));
+		color: var(--so-color-on-service, var(--so-color-on-brand));
+		--so-surface-ink: currentColor;
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
+	}
+	:where(.text--layout-statement) .text__inner {
+		display: flex;
+		flex-direction: column;
+		gap: var(--so-space-lg);
+	}
+	:where(.text--layout-statement) .text__eyebrow {
+		color: inherit;
+	}
+	:where(.text--layout-statement) .text__heading {
+		max-inline-size: 13em;
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+	}
+	:where(.text--layout-statement) .text__content {
+		max-inline-size: 40rem;
+		padding: 0;
+		border: 0;
+	}
+	:where(.text--layout-statement .text__content) > :global(.text__body),
+	:where(.text--layout-statement .text__content) > :global(.text__body > p) {
+		color: inherit;
+		font-size: var(--so-text-lead-size);
+		line-height: var(--so-text-lead-line-height);
 	}
 </style>

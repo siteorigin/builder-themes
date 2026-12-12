@@ -368,5 +368,51 @@
 		"variants": {
 			"layout": "counter"
 		}
+	},
+	"linen-laid": {
+		"props": {
+			"eyebrow": "",
+			"heading": "A plate or four courses",
+			"hoursHeading": "",
+			"addressHeading": "",
+			"contactHeading": "",
+			"contactText": "Walk in when there is room. We hold a table for 15 minutes.",
+			"phone": "+1 555 0142",
+			"phoneLink": {
+				"type": "tel",
+				"target": "+15550142"
+			},
+			"primaryLabel": "Request a table",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/t"
+			},
+			"secondaryLabel": "Seven to twelve of you? Ask for the private room",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/p"
+			},
+			"addressLabel": "Directions and the map",
+			"addressLink": {
+				"type": "url",
+				"target": "https://example.com/m"
+			},
+			"image": {
+				"assetId": "@media:laid-linen",
+				"alt": "A hand setting down a fork on an ivory runner"
+			}
+		},
+		"variants": {
+			"layout": "linen"
+		}
+	},
+	"linen-no-picture-long": {
+		"props": {
+			"heading": "Come for a plate at the window, or stay for all four courses and coffee",
+			"address": "The old granary behind the covered market, 114 Cooper Street, Old Market"
+		},
+		"variants": {
+			"layout": "linen"
+		}
 	}
 }

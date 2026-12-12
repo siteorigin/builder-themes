@@ -10,6 +10,9 @@
 	 * The `counter` layout is a bakery's counter with a low end: the picture stands on it, its worktop steps down towards the
 	 * end of the page, and the address, the hours and the way in are written on its front, the way in at the low end. The
 	 * picture is one taken straight on of a counter that steps down at five eighths of its width; with none, the step is drawn.
+	 * The `linen` layout is a place laid for the visitor: the cloth in the picture hangs over the edge of the table and runs
+	 * on down the page, its woven stripes with it, and the invitation, the hours and the address are read on it. Its picture
+	 * is one whose foot is plain ivory cloth from side to side; with none, the cloth begins at its own hem.
 	 * Without a heading of its own (on a visit page, under the page's title and its double rule) the columns open on a
 	 * single hairline, so two masthead rules never stack, and their titles can step up a level (labelLevel).
 	 */
@@ -36,6 +39,8 @@
 		phoneLink = { type: 'none', target: '' },
 		primaryLabel = '',
 		primaryLink = { type: 'none', target: '' },
+		secondaryLabel = '',
+		secondaryLink = { type: 'none', target: '' },
 		image = { assetId: null, alt: '' },
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -181,7 +186,64 @@
 		</div>
 	</div>
 </section>
-{:else if variant_layout !== 'bag' && variant_layout !== 'counter' && (count || so_editing)}
+{:else if variant_layout === 'linen' && (count || has(heading) || so_editing)}
+<section class={['visit', 'so-section', `visit--tone-${variant_tone}`, 'visit--layout-linen', so_o?.root, className]} id={so_id}>
+	<div class={['visit__container', so_o?.container]}>
+		<div class={['visit__grid', 'visit__cloth', !has(image) && 'visit__cloth--bare', so_o?.grid]}>
+			{#if has(image)}<SoImage {image} sizes="(min-width: 768px) 42rem, 100vw" class={['visit__picture', so_o?.picture]} />{/if}
+			{#if has(eyebrow) || has(heading)}
+				<div class={['visit__head', so_o?.head]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['visit__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['visit__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+				</div>
+			{/if}
+			{#if showWhen}
+				<div class={['visit__when', so_o?.when]}>
+					{#if has(hoursHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('hoursHeading')} class="visit__label">{hoursHeading}</svelte:element>{/if}
+					<dl class="visit__hours">
+						{#each hours ?? [] as item (item.id)}
+							{#if rows.includes(item)}
+								<div class={['visit__hours-row', so_o?.['hours-row'], so_oi?.[item.id]?.['hours-row']]}>
+									<dt data-so-text={so_text?.('hours.days', item.id)}>{item.days}</dt>
+									<dd data-so-text={so_text?.('hours.time', item.id)}>{item.time}</dd>
+								</div>
+							{/if}
+						{/each}
+					</dl>
+					{#if has(hoursNote)}<p data-so-text={so_text?.('hoursNote')} class="visit__note">{hoursNote}</p>{/if}
+				</div>
+			{/if}
+			{#if showNext || (has(secondaryLink) && has(secondaryLabel))}
+				<div class={['visit__next', so_o?.next]}>
+					{#if has(contactHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('contactHeading')} class="visit__label">{contactHeading}</svelte:element>{/if}
+					{#if has(primaryLink) && has(primaryLabel)}
+						<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['visit__action', so_o?.action]}>{primaryLabel}</SoLink>
+					{/if}
+					{#if has(contactText)}<p data-so-text={so_text?.('contactText')} class={['visit__text', so_o?.contactText]}>{contactText}</p>{/if}
+					{#if has(phoneLink) && has(phone)}
+						<SoLink data-so-text={so_text?.('phone')} link={phoneLink} appearance="link" class="visit__link visit__phone">{phone}</SoLink>
+					{/if}
+					{#if has(secondaryLink) && has(secondaryLabel)}
+						<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="link" class="visit__link">{secondaryLabel}</SoLink>
+					{/if}
+				</div>
+			{/if}
+			{#if showWhere}
+				<div class={['visit__where', so_o?.where]}>
+					{#if has(addressHeading)}<svelte:element this={labelLevel} data-so-text={so_text?.('addressHeading')} class="visit__label">{addressHeading}</svelte:element>{/if}
+					{#if has(address)}<address data-so-text={so_text?.('address')} class={['visit__address', so_o?.address]}>{address}</address>{/if}
+					{#if has(addressNote)}<p data-so-text={so_text?.('addressNote')} class="visit__text">{addressNote}</p>{/if}
+					{#if has(addressLink) && has(addressLabel)}
+						<SoLink data-so-text={so_text?.('addressLabel')} link={addressLink} appearance="link" class="visit__link">{addressLabel}</SoLink>
+					{/if}
+				</div>
+			{/if}
+		</div>
+	</div>
+</section>
+{:else if !['bag', 'counter', 'linen'].includes(variant_layout) && (count || so_editing)}
 <section class={['visit', 'so-section', `visit--tone-${variant_tone}`, `visit--layout-${variant_layout}`, `visit--cols-${count}`, so_o?.root, className]} id={so_id}>
 	<div class={['visit__container', so_o?.container]}>
 		{#if has(eyebrow) || has(heading)}
@@ -762,6 +824,117 @@
 		:where(.visit__front) .visit__when {
 			max-inline-size: 32rem;
 		}
+	}
+
+	/*
+	 * The linen: ivory cloth on the dark table in every look (the ink of the dark sections is its ground), two woven
+	 * stripes down each side where the picture's own stripes are, so the one runs on from the other. The picture's foot
+	 * fades into it.
+	 */
+	.visit:where(.visit--layout-linen) {
+		padding-block: 0 var(--so-space-2xl);
+		padding-inline: 0;
+		background-color: var(--so-color-inverse);
+		color: var(--so-color-on-inverse);
+	}
+	:where(.visit--layout-linen) .visit__container {
+		container-type: inline-size;
+		align-items: center;
+		max-inline-size: none;
+	}
+	.visit__cloth {
+		--cloth: var(--so-color-on-inverse);
+		--cloth-ink: var(--so-color-inverse);
+		--cloth-width: min(100cqi, 42rem);
+		--cloth-stripe: var(--so-color-service, var(--so-color-brand));
+		--so-surface-ink: var(--cloth-stripe);
+		--so-surface-ink-text: var(--so-color-on-service, var(--so-color-on-brand));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 62%, transparent);
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--so-space-lg);
+		inline-size: var(--cloth-width);
+		padding: 0 calc(var(--cloth-width) * 0.13) var(--so-space-2xl);
+		border: 0;
+		background:
+			linear-gradient(90deg, transparent 2.7%, var(--cloth-stripe) 0 3.25%, transparent 0 5.12%, var(--cloth-stripe) 0 5.75%, transparent 0 94%, var(--cloth-stripe) 0 94.7%, transparent 0 96.55%, var(--cloth-stripe) 0 97.2%, transparent 0),
+			var(--cloth);
+		color: var(--cloth-ink);
+		text-align: center;
+	}
+	.visit__cloth:where(.visit__cloth--bare) {
+		padding-block-start: var(--so-space-2xl);
+		margin-block-start: var(--so-space-2xl);
+	}
+	/* The hem at its end: a line of stitches. */
+	.visit__cloth:where(*)::after {
+		content: '';
+		position: absolute;
+		inset-inline: 0;
+		inset-block: auto 0.8rem;
+		border: 0;
+		border-block-end: 2px dashed color-mix(in srgb, var(--cloth-ink) 28%, transparent);
+	}
+	:where(.visit__cloth) :global(.visit__picture) {
+		display: block;
+		inline-size: var(--cloth-width);
+		max-inline-size: none;
+		block-size: auto;
+		margin-block-end: calc(var(--so-space-lg) * -1);
+		aspect-ratio: 1620 / 972;
+		object-fit: cover;
+		mask-image: linear-gradient(currentColor 76%, transparent);
+	}
+	:where(.visit__cloth) .visit__head {
+		align-items: center;
+	}
+	:where(.visit__cloth) :is(.visit__eyebrow, .visit__label, .visit__note, .visit__text) {
+		color: inherit;
+	}
+	:where(.visit__cloth) .visit__heading {
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-display-size) * 0.88);
+		line-height: 1;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		text-wrap: balance;
+	}
+	:where(.visit__cloth) .visit__when,
+	:where(.visit__cloth) .visit__next,
+	:where(.visit__cloth) .visit__where {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--so-space-xs);
+		inline-size: 100%;
+		max-inline-size: 26rem;
+		padding: 0;
+		border: 0;
+	}
+	:where(.visit__cloth) .visit__hours {
+		align-self: stretch;
+	}
+	:where(.visit__cloth) .visit__hours-row {
+		padding-block: 0.3rem;
+		border: 0;
+		text-align: start;
+	}
+	:where(.visit__cloth) :is(.visit__note, .visit__text) {
+		max-inline-size: 26em;
+		text-wrap: balance;
+	}
+	:where(.visit__cloth) :global(.visit__action) {
+		margin-block-end: var(--so-space-xs);
+	}
+	:where(.visit__cloth) :global(.visit__link) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
+		color: inherit;
+		font-weight: var(--so-text-button-weight);
 	}
 
 	@media (prefers-reduced-motion: no-preference) {

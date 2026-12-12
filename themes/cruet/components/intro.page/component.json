@@ -514,6 +514,9 @@
 				},
 				"rear": {
 					"label": "Back of the truck (contact painted on it)"
+				},
+				"mirror": {
+					"label": "Wing mirror (the picture seen in it)"
 				}
 			}
 		}

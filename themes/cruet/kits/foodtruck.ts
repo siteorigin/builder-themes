@@ -45,17 +45,11 @@ const MENU = [
 export const TRUCK_FLATBREADS = MENU.filter((item) => item.category === 'Wraps');
 const MENU_NOTE = 'Please tell us about any allergy before you order; the truck is a small kitchen and shares surfaces.';
 
-const EVENT_SERVICES = [
-  { icon: 'party-popper', title: 'Private parties', description: 'Birthdays and gatherings: the truck parks at your place and serves your guests from the hatch.', linkLabel: '', link: { type: 'none', target: '' } },
-  { icon: 'heart', title: 'Weddings and receptions', description: 'A relaxed supper from the truck, for an evening after the speeches or a late-night snack.', linkLabel: '', link: { type: 'none', target: '' } },
-  { icon: 'briefcase', title: 'Works lunches and launches', description: 'A lunch for a team, a launch party or a day out, served from the hatch with no queue organising needed on your side.', linkLabel: '', link: { type: 'none', target: '' } }
-];
-
 export const FOODTRUCK_KIT: SiteKit = siteKit(
   {
     id: 'rolling-ember',
     name: 'Rolling Ember',
-    description: 'For a food truck or street-food business: opens on the week of stops with times and streets, then the menu with prices, pictures of the truck and private hire. Includes a Find us page with weather and cancellation notes, an event catering enquiry for hiring the truck and a contact page.',
+    description: 'For a food truck or street-food business: opens on the week of stops with times and streets, then the menu with prices and a space to park the truck at your own event. Includes a Find us page with weather and cancellation notes, an event catering enquiry for hiring the truck and a contact page.',
     siteTypes: ['hospitality', 'business'],
     tags: ['food truck', 'street food', 'food van', 'mobile catering', 'market', 'weekly schedule', 'event hire', 'menu'],
     siteDescription: '{siteName} is a food truck. See where we stop each week, the menu and how to book us for an event.',
@@ -147,27 +141,25 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'event-catering', title: 'Event catering', route: '/event-catering/', description: 'Hire the {siteName} truck for a party, a wedding or a works lunch.' }, (b) => [
+        // Who has booked it, as the driver sees them on arriving.
         intro(b, {
-          eyebrow: '{pageTitle}',
           heading: 'The truck, at your place',
-          lead: 'We park, light the grill and serve your guests from the hatch.',
-          image: sampleImage('truck-market', 'The truck lit by string lights at an evening market')
-        }, { layout: 'picture' }),
-        b.place('features.grid', { eyebrow: 'What we do', heading: 'Three ways to book the truck', lead: 'Tell us the day and the numbers; we reply with what is possible.', items: EVENT_SERVICES }, { variant: { layout: 'default' } }),
-        inSection(b, b.place('block.facts', {
-          headingLevel: 'h2',
-          heading: 'What we need from the venue',
-          items: [
-            { label: 'Parking', value: 'A level space for the truck, about 7 metres long, with a clear way in and out' },
-            { label: 'Power', value: 'We run on our own generator; tell us if there are noise limits' },
-            { label: 'Guests', value: 'From about 10; for larger numbers we bring a second server' },
-            { label: 'Price', value: 'Quoted after your enquiry; nothing is charged by this form' }
+          lead: 'Birthdays and gatherings, a wedding after the speeches, a works lunch or a launch. We park, light the grill and serve your guests from the hatch.',
+          image: sampleImage('wing-mirror', 'Guests at long tables outside a village hall, seen past the red side of the truck in its wing mirror')
+        }, { layout: 'mirror' }),
+        // What the truck needs of a venue, the one thing that decides it said largest, and a way to ask without the form.
+        b.place('content.text', {
+          eyebrow: '',
+          heading: 'About seven metres of level ground',
+          body: [
+            'That, and a clear way in and out, is all we need from the venue. We run on our own generator; tell us if there are noise limits. We come out for about ten guests or more, and for larger numbers we bring a second server.',
+            { type: 'p', spans: [{ text: 'We quote a price after your enquiry. Rather talk it through? Ring ' }, { text: '+1\u00a0555\u00a00188', link: { type: 'tel', target: '+15550188' } }, { text: ' or write to ' }, { text: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } }, { text: '.' }] }
           ]
-        })),
+        }, { variant: { layout: 'statement' } }),
         b.place('contact.form', {
           eyebrow: '',
           heading: 'Ask about an event',
-          lead: 'Start with the kind of event, the date and the place. This is an enquiry; nothing is booked until we have confirmed it with you.',
+          lead: 'This is an enquiry: nothing is charged here, and nothing is booked until we have confirmed it with you.',
           fields: [
             field('Kind of event', 'event-type', 'choice', { required: true, options: choices('Private party', 'Wedding or reception', 'Works lunch or launch', 'Something else'), group: 'The event' }),
             field('Date', 'date', 'date', { required: true, minDate: 'today' }),
@@ -181,18 +173,7 @@ export const FOODTRUCK_KIT: SiteKit = siteKit(
           endpoint: '',
           accessKey: '',
           submitLabel: 'Send enquiry'
-        }, { variant: { tone: 'muted', layout: 'poster' } }),
-        // A way to ask that does not depend on the form.
-        b.place('contact.details', {
-          eyebrow: '',
-          heading: 'Rather talk it through?',
-          lead: 'Call or email us with the date and the place, and we will tell you whether the truck is free.',
-          items: [
-            { icon: 'phone', label: 'Phone', value: '+1 555 0188', link: { type: 'tel', target: '+15550188' } },
-            { icon: 'mail', label: 'Email', value: 'hello@example.com', link: { type: 'email', target: 'hello@example.com' } }
-          ],
-          actionLabel: ''
-        })
+        }, { variant: { tone: 'muted', layout: 'poster' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The truck and the people behind {siteName}.' }, (b) => [
         intro(b, {
