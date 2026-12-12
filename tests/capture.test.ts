@@ -31,6 +31,11 @@ afterAll(() => {
 const tokensCss = (state: ReturnType<typeof createStarterState>) => generateProject(state).get(`${STYLES_DIR}/tokens.css`);
 
 describe('a component on another theme’s site', () => {
+  it.each(THEMES.map((theme) => theme.id))('%s: every component’s fixtures can be captured alongside its default and variants', (id) => {
+    const pack = packs.get(id)!;
+    for (const component of pack.components) componentProject(root, pack, id, component.componentId!);
+  });
+
   it('places the source theme’s component, fixtures and pictures on the site theme’s tokens', () => {
     const source = packs.get('foundation-alt')!;
     const { state, cases } = componentProject(root, source, 'foundation', 'hero.split');
