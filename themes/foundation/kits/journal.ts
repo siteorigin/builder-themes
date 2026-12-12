@@ -3,30 +3,34 @@
  * with four sample posts on Foundation's article layout, and About and Contact round it off.
  */
 import type { SiteKit } from '@catalogue/content';
-import { cardAndIndex, indexHeading, OPEN_FACTS, OPEN_FORM } from '../layouts/parts';
+import { row, SHEET } from '../collections/notebook';
+import { OPEN_FORM } from '../layouts/parts';
 import { tok } from '@catalogue/dsl';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 
 const JOURNAL = '@collection:journal';
 
-/** The sheet a letter is written on: wide margins, and no more page than a letter needs. */
-const LETTER_PAPER = { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: '60rem', marginInline: 'auto', background: tok('color.surface'), color: tok('color.text'), radius: tok('radius.frame'), shadow: tok('shadow.frame'), paddingBlock: tok('space.3xl'), paddingInline: '7rem' };
-
 /** What the editors write themselves, in the notebook's blue. */
 const BY_HAND = { textStyle: tok('text.h3'), color: tok('color.brand'), maxWidth: '30em', customCss: 'font-style: italic; font-weight: 400; font-size: 1.25rem; line-height: 1.6' };
 
-/** A small picture stuck in the sheet's top corner, level with the greeting it leaves room for. */
-const STAMP = {
-  base: { width: '8.5rem', aspectRatio: '4/5', objectFit: 'cover', customCss: 'align-self: flex-end; margin-block-end: -13.5rem; rotate: 2.5deg' },
-  tablet: { width: '6rem', customCss: 'align-self: flex-end; margin-block-end: -10.4rem; rotate: 2.5deg' },
-  phone: { width: '5.5rem', customCss: 'align-self: flex-end; margin-block-end: -1rem; rotate: 2.5deg' }
-};
+/** A line of a note as it was printed, set large enough to mark up. */
+const PRINTED = { textStyle: tok('text.h2'), maxWidth: '24em', customCss: 'display: block; font-weight: 400; font-size: 1.75rem; line-height: 1.5' };
+
+/** The three who keep the notebook: what each one asks, and the part of the drawing they are asking about. */
+const WRITERS = [
+  { name: 'Hannah Wells', asks: 'Where does the dog go when that drawer is open?', does: 'Kitchens, small rooms and the questions worth asking before anything is drawn.', part: '0% 50%' },
+  { name: 'Sofia Alvarez', asks: 'What color is that wall after lunch?', does: 'Color, paint and cloth, each tested on a real wall first.', part: '50% 50%' },
+  { name: 'Marcus Lee', asks: 'Did we measure with the stool pulled out?', does: 'Checks every measurement, price and date before a note goes out.', part: '100% 50%' }
+];
+
+/** What a reader can put right. */
+const NOTES = ['Start with the chair, not the sofa', 'Three questions to ask before you plan a kitchen', 'Choosing a white that stays white', 'A reading corner in a square meter', 'Something else'];
 
 /** The form with no boxes: each answer is written on the paper's own lines. */
 const WRITTEN_ON = {
   root: OPEN_FORM.root,
   inner: OPEN_FORM.inner,
-  heading: { base: { textStyle: tok('text.h1') } },
+  label: { base: { textStyle: tok('text.h3'), color: tok('color.brand'), customCss: 'font-style: italic; font-weight: 400; font-size: 1.1875rem; line-height: 1.5' } },
   field: {
     base: {
       textStyle: tok('text.lead'),
@@ -65,39 +69,46 @@ export const JOURNAL_KIT: SiteKit = siteKit(
             b.link('all-notes', collectionLink('journal'), 'All notes', 'text', { icon: 'arrow-right', iconPosition: 'end', styles: { base: { minHeight: '44px' } } })
           ])
         ]),
-        b.place('content.media', {
-          eyebrow: 'Who writes this',
-          heading: 'Written at the table, not from the showroom',
-          body: ['The people who design the rooms write the notes: what worked, what we changed and what we would do differently next time.'],
-          points: [],
-          image: sampleImage('studio'),
-          actionLabel: '',
-          linkLabel: 'About us',
-          link: pageLink('about')
-        }, { variant: { layout: 'media-end', tone: 'muted' } }),
-        // A block, so it goes in a section of its own, which gives it the page's gutters and room like its neighbours.
-        // Not connected to any form service until the author connects it.
-        b.place('layout.section', {}, { slots: { content: [b.place('block.signup', { headingLevel: 'h2', heading: 'A new note, now and then', lead: 'We write when a project teaches us something. No spam, and you can leave at any time.', endpoint: '', accessKey: '' })] }, overrides: { root: { base: { paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.2xl') } } } })
+        // What was on the table when the notes were written, across the page, and the two ways to go on from it.
+        b.el('table', 'section', { name: 'On the table', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.2xl') } } }, [
+          b.el('table-inner', 'div', { name: 'Content', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' }, phone: { gap: tok('space.lg') } } }, [
+            b.text('table-heading', 'h2', 'Written at the table, not from the showroom', { name: 'Heading', styles: { base: { textStyle: tok('text.h1'), maxWidth: '18em', customCss: 'text-wrap: balance' } } }),
+            b.image('table-picture', sampleImage('on-the-table'), { name: 'Picture', styles: { base: { width: 'fill', aspectRatio: '3/1', objectFit: 'cover', radius: tok('radius.picture') }, tablet: { aspectRatio: '2/1' }, phone: { aspectRatio: '1/1' } } }),
+            b.el('table-words', 'div', { name: 'Words', styles: { base: { layout: 'row', wrap: true, align: 'baseline', justify: 'space-between', columnGap: tok('space.xl'), rowGap: tok('space.sm') } } }, [
+              b.text('table-text', 'p', 'What was lying there when the last four notes were written. The people who design the rooms write them: what worked, what we changed and what we would do differently next time.', { name: 'Text', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em' } } }),
+              b.link('table-about', pageLink('about'), 'About us', 'text', { icon: 'arrow-right', iconPosition: 'end', styles: { base: { minHeight: '44px' } } })
+            ])
+          ])
+        ]),
+        // Not connected to any form service until the author connects it. It tears off the foot of the page.
+        b.place('layout.section', {}, {
+          slots: { content: [b.place('block.signup', { headingLevel: 'h2', heading: 'A new note, now and then', lead: 'We write when a project teaches us something. No spam, and you can leave at any time.', endpoint: '', accessKey: '' }, { overrides: OPEN_FORM })] },
+          overrides: { root: { base: { paddingBlock: tok('space.2xl'), borderBlockStart: '2px dashed color-mix(in srgb, var(--so-color-brand) 38%, transparent)' } } }
+        })
       ]),
       // A publication's About: what it is for and who writes it, with no pictures of rooms to sell.
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'Who writes {siteName}.' }, (b) => [
-        // The front page again, with a letter in place of the lead story and the writers as its index.
-        cardAndIndex(b, [
-          b.text('letter-title', 'h1', 'A notebook kept in public', { styles: { base: { textStyle: tok('text.display') }, tablet: { textStyle: tok('text.h2') } } }),
-          b.rich('letter', [
-            'Every project leaves something worth keeping: a measurement that mattered, a paint that behaved badly, a question we should have asked sooner. We used to leave these in a drawer. Now we write them up.',
-            'Each note covers **one decision in one room**. If we change our minds later, we say so in the note itself and keep the date of the change.'
-          ], { styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em' } } })
-        ], [
-          indexHeading(b, 'writers', 'Who holds the pen'),
-          b.place('block.facts', {
-            heading: '',
-            items: [
-              { label: 'Hannah Wells', value: 'Kitchens, small rooms and the questions worth asking before anything is drawn.' },
-              { label: 'Sofia Alvarez', value: 'Color, paint and cloth, each tested on a real wall first.' },
-              { label: 'Marcus Lee', value: 'Checks every measurement, price and date before a note goes out.' }
-            ]
-          }, { variant: { layout: 'stacked' }, overrides: { ...OPEN_FACTS, label: { base: { textStyle: tok('text.h3'), color: tok('color.text') } }, value: { base: { textStyle: tok('text.body'), color: tok('color.muted') } } } })
+        b.el('about', 'section', { name: 'About', styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.3xl') }, phone: { paddingBlock: tok('space.xl') } } }, [
+          b.el('about-inner', 'div', { name: 'Content', styles: { base: { layout: 'stack', gap: tok('space.2xl'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } } }, [
+            b.text('letter-title', 'h1', 'A notebook kept in public', { name: 'Title', styles: { base: { textStyle: tok('text.display') } } }),
+            // One wall, and what each of the three asks about it.
+            b.el('wall', 'div', { name: 'One kitchen, three people', styles: { base: { ...SHEET, overflow: 'hidden' } } }, [
+              b.image('wall-drawing', sampleImage('drawn-wall'), { name: 'Drawing', styles: { base: { width: 'fill', aspectRatio: '12/5', objectFit: 'cover' }, phone: { hidden: true } } }),
+              b.el('asked', 'div', { name: 'What each one asks', styles: { base: { layout: 'grid', gridTemplate: 'repeat(3, minmax(0, 1fr))', gap: '0px' }, phone: { layout: 'stack', gap: '0px' } } }, WRITERS.map((w, n) =>
+                b.el(`asks-${n + 1}`, 'div', { name: w.name, styles: { base: { layout: 'stack', gap: tok('space.2xs'), minWidth: '0px', paddingInline: tok('space.xl'), paddingBlockEnd: tok('space.2xl') }, phone: { paddingInline: tok('space.md'), paddingBlockEnd: tok('space.xl') } } }, [
+                  b.image(`part-${n + 1}`, sampleImage('drawn-wall'), { name: 'Their part of the drawing', styles: { base: { hidden: true }, phone: { hidden: false, width: 'fill', aspectRatio: '1/1', objectFit: 'cover', objectPosition: w.part } } }),
+                  b.el(`lead-${n + 1}`, 'div', { name: 'Line to the drawing', styles: { base: { customCss: 'align-self: center; width: 2px; height: 5rem; margin-block-start: -1.75rem; background-color: var(--so-color-brand)' }, phone: { customCss: 'align-self: center; width: 2px; height: 3.5rem; margin-block-start: -1.25rem; background-color: var(--so-color-brand)' } } }, []),
+                  b.text(`question-${n + 1}`, 'p', w.asks, { name: 'Question', styles: { base: { ...BY_HAND, customCss: `${BY_HAND.customCss}; font-size: 1.5rem; line-height: 1.35; text-align: center; text-wrap: balance` } } }),
+                  b.text(`writer-${n + 1}`, 'h2', w.name, { name: 'Name', styles: { base: { textStyle: tok('text.h4'), paddingBlockStart: tok('space.sm'), customCss: 'text-align: center' } } }),
+                  b.text(`does-${n + 1}`, 'p', w.does, { name: 'What they write about', styles: { base: { textStyle: tok('text.body'), color: tok('color.muted'), customCss: 'text-align: center; text-wrap: balance' } } })
+                ])
+              ))
+            ]),
+            b.rich('letter', [
+              'Every project leaves something worth keeping: a measurement that mattered, a paint that behaved badly, a question we should have asked sooner. We used to leave these in a drawer. Now we write them up.',
+              'Each note covers **one decision in one room**. If we change our minds later, we say so in the note itself and keep the date of the change.'
+            ], { name: 'Letter', styles: { base: { textStyle: tok('text.lead'), maxWidth: '34em', marginInline: 'auto' } } })
+          ])
         ]),
         b.place('hero.screenshot', {
           eyebrow: '',
@@ -107,39 +118,51 @@ export const JOURNAL_KIT: SiteKit = siteKit(
           image: sampleImage('desk'),
           caption: 'The pencil is for drafts. Dates and corrections go in blue.'
         }, { variant: { frame: 'plain' }, overrides: { root: { base: { paddingBlock: tok('space.2xl') } }, heading: { base: { textStyle: tok('text.h2') } }, container: { base: { rowGap: tok('space.xl') } } } }),
-        b.place('blog.posts', { collection: JOURNAL, eyebrow: '', heading: 'Start with one of these', lead: '', count: 3 })
       ]),
       kitPage({ key: 'contact', title: 'Contact', route: '/contact/', description: 'Write to {siteName}.' }, (b) => [
-        // A letter, begun for you: who it is to, the page to write it on, and where to sign.
-        b.place('layout.section', {}, {
-          slots: {
-            content: [
-              b.el('letter', 'div', { name: 'Letter', styles: { base: LETTER_PAPER, tablet: { paddingInline: tok('space.2xl') }, phone: { paddingInline: tok('space.md'), paddingBlock: tok('space.xl') } } }, [
-                // Where the stamp goes.
-                b.image('stamp', sampleImage('letters'), { name: 'Stamp', styles: STAMP }),
-                b.place('block.signup', {
-                  eyebrow: '',
-                  headingLevel: 'h1',
-                  heading: 'Dear Hannah, Sofia and Marcus,',
-                  lead: '',
-                  fields: [
-                    { label: 'Your letter', name: 'message', type: 'textarea', required: true, placeholder: '' },
-                    { label: 'Signed', name: 'name', type: 'text', required: true, placeholder: '' },
-                    { label: 'Write back to me at', name: 'email', type: 'email', required: true, placeholder: '' }
-                  ],
-                  submitLabel: 'Send the letter',
-                  endpoint: '',
-                  accessKey: ''
-                }, { overrides: WRITTEN_ON }),
-                b.el('postscript', 'div', { name: 'Postscript', styles: { base: { layout: 'stack', gap: tok('space.xs'), align: 'start' } } }, [
-                  b.text('postscript-text', 'p', 'P.S. If it is a mistake you have found, Marcus checks every one, and we mend the note itself with the date beside it. Send it to', { name: 'Postscript text', styles: { base: BY_HAND } }),
-                  b.link('postscript-address', { type: 'email', target: 'corrections@example.com' }, 'corrections@example.com', 'link', { name: 'Corrections address', styles: { base: { ...BY_HAND, customCss: `${BY_HAND.customCss}; display: inline-flex; align-items: center; min-height: 44px` } } })
-                ])
+        // A note already corrected, as a reader's correction is made: the words struck out, the right ones in the margin.
+        b.el('marked-up', 'section', { name: 'Corrections', styles: { base: { paddingInline: tok('container.gutter'), paddingBlockStart: tok('space.xl'), paddingBlockEnd: tok('space.3xl') }, phone: { paddingInline: tok('space.sm'), paddingBlockStart: tok('space.sm'), paddingBlockEnd: tok('space.2xl') } } }, [
+          b.el('sheet', 'div', { name: 'Sheet', styles: { base: SHEET } }, [
+            row(b, 'opening', 'Opening', [], [
+              b.text('title', 'h1', 'Did we get something wrong?', { name: 'Title', styles: { base: { textStyle: tok('text.display'), maxWidth: '13em', customCss: 'text-wrap: balance' } } })
+            ], { start: 'space.2xl', end: 'space.lg' }),
+            row(b, 'example', 'A corrected note', [
+              b.el('margin-note', 'div', { name: 'Correction', styles: { base: { layout: 'stack', gap: tok('space.2xs'), customCss: 'rotate: -1.5deg' } } }, [
+                b.text('right-words', 'p', 'A week. It rained for all three.', { name: 'The right words', styles: { base: { ...BY_HAND, customCss: 'font-style: italic; font-weight: 400; font-size: 1.625rem; line-height: 1.35; text-wrap: balance' } } }),
+                b.text('corrected-on', 'p', 'October 9, Marcus', { name: 'Date and who', styles: { base: BY_HAND } })
               ])
-            ]
-          },
-          overrides: { root: { base: { paddingBlock: tok('space.2xl') }, phone: { paddingInline: tok('space.sm'), paddingBlock: tok('space.md') } } }
-        })
+            ], [
+              b.el('printed', 'p', { name: 'The printed line', styles: { base: PRINTED, phone: { customCss: 'font-size: 1.375rem; line-height: 1.5' } } }, [
+                b.text('before', 'span', 'Live with the squares for', { name: 'Before' }),
+                b.text('struck', 'span', 'three days,', { name: 'Struck out', styles: { base: { color: tok('color.muted'), customCss: 'text-decoration-line: line-through; text-decoration-color: var(--so-color-brand); text-decoration-thickness: 2px' } } }),
+                b.text('after', 'span', 'checking at the hours you use the room most, and only then decide.', { name: 'After' })
+              ]),
+              b.link('printed-in', collectionLink('journal'), 'From “Choosing a white that stays white”', 'link', { name: 'Where it was printed', styles: { base: { textStyle: tok('text.small'), customCss: 'display: inline-flex; align-items: center; min-height: 44px; align-self: flex-start' } } })
+            ], { start: 'space.md', end: 'space.lg' }, true),
+            row(b, 'yours', 'Your correction', [
+              b.text('now-yours', 'h2', 'Now mark up one of ours.', { name: 'Invitation', styles: { base: BY_HAND } })
+            ], [
+              b.place('block.signup', {
+                eyebrow: '',
+                heading: '',
+                lead: '',
+                fields: [
+                  { label: 'Which note is it?', name: 'note', type: 'select', required: true, placeholder: '', options: NOTES.map((label, n) => ({ id: `note-${n + 1}`, label })) },
+                  { label: 'What does it say?', name: 'says', type: 'text', required: false, placeholder: '' },
+                  { label: 'What should it say?', name: 'message', type: 'textarea', required: true, placeholder: '' },
+                  { label: 'Where can we tell you it is mended?', name: 'email', type: 'email', required: true, placeholder: '' }
+                ],
+                submitLabel: 'Send the correction',
+                endpoint: '',
+                accessKey: ''
+              }, { overrides: WRITTEN_ON }),
+              b.el('anything-else', 'div', { name: 'Anything else', styles: { base: { layout: 'row', wrap: true, align: 'center', columnGap: tok('space.xs') } } }, [
+                b.text('anything-text', 'p', 'Nothing wrong, only something to say?', { name: 'Anything else' }),
+                b.link('anything-address', { type: 'email', target: 'hello@example.com' }, 'hello@example.com', 'link', { name: 'Address', styles: { base: { customCss: 'display: inline-flex; align-items: center; min-height: 44px' } } })
+              ])
+            ], { start: 'space.lg', end: 'space.2xl' })
+          ])
+        ])
       ])
     ],
     collections: [

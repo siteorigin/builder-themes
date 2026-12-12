@@ -480,6 +480,23 @@ ${ALL_PANELS()}
   }
 }
 
+/* A missing address is a doorway in a plan: a wall across the page, and a door in it standing open on the way back.
+   The wall is the section's own ground, and the doorway takes it out again in the page's color. */
+.so-not-found.so-not-found.so-not-found {
+  --door: clamp(7rem, 4rem + 12vw, 13rem); --wall: 0.625rem; --sill: clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+  padding-block-start: var(--sill);
+  background: linear-gradient(currentColor, currentColor) 0 calc(var(--sill) + var(--door)) / 100% var(--wall) no-repeat;
+}
+.so-not-found .so-not-found__inner.so-not-found__inner { max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); }
+.so-not-found .so-not-found__inner::before {
+  content: ''; flex: none; box-sizing: border-box; inline-size: var(--door); block-size: var(--door);
+  margin-block-end: calc(var(--wall) + var(--so-space-lg));
+  border: 2px solid color-mix(in srgb, var(--so-color-brand) 45%, transparent);
+  border-block-end: 0; border-inline-start: 5px solid var(--so-color-brand); border-start-end-radius: 100%;
+  box-shadow: 0 var(--wall) 0 var(--so-color-background);
+}
+.so-not-found .so-not-found__inner > .so-not-found__message { max-inline-size: 34em; text-wrap: pretty; }
+
 /* Two neighbouring sections on the same tone read as one band (from PageSugar's section wrapper, with the Section
    component): the second drops its top padding, so the space between their content is one section's padding rather
    than two. A jump to the second stops a little further below the sticky header, since its heading now sits at its

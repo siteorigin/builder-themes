@@ -41,6 +41,8 @@ export const FOUNDATION_MEDIA: PackMediaSource[] = [
   photo('test-patches', 'test-patches.jpg', 'Test patches', 'Brushed squares of off-white paint on two bare walls, over a dust sheet and an open tin'),
   photo('school-morning', 'school-morning.jpg', 'Kitchen on a school morning', 'A man at the stove, a girl doing homework among the cereal bowls and a brown dog lying in the way'),
   photo('landing-chair', 'landing-chair.jpg', 'Chair on a landing', 'A worn green armchair and a black reading lamp under a sloping ceiling, with rain on the window'),
+  photo('drawn-wall', 'drawn-wall.jpg', 'Drawing of a kitchen wall', 'Pencil drawing of a kitchen wall: a drawer pulled out over a sleeping dog, a blue square of paint by the window and a stool'),
+  photo('on-the-table', 'on-the-table.jpg', 'On the table', 'Blue wool, a sketch of a chair, paint tests and a tape measure left lying on a scratched table'),
   photo('person-1', 'person-1.jpg', 'Portrait 1', 'Portrait of Hannah Wells'),
   photo('person-2', 'person-2.jpg', 'Portrait 2', 'Portrait of Marcus Lee'),
   photo('person-3', 'person-3.jpg', 'Portrait 3', 'Portrait of Sofia Alvarez')

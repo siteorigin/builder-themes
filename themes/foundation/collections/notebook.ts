@@ -18,9 +18,10 @@ const SLIM = { paddingInlineStart: tok('space.md'), borderInlineStart: RULE };
 const FINGERTIP = 'display: inline-flex; align-items: center; min-height: 44px; min-width: 44px';
 
 /** One row of the sheet: what stands in the margin, and what is written beside it, parted by the line. On a narrow sheet
- * the margin's words come first. */
-function row(b: ContentBuilder, id: string, name: string, margin: string[], page: string[], pad: { start: string; end: string }): string {
+ * the margin's words come first, or `after` the text when they answer it. */
+export function row(b: ContentBuilder, id: string, name: string, margin: string[], page: string[], pad: { start: string; end: string }, after = false): string {
   const y: StyleProps = { paddingBlockStart: pad.start === '0' ? '0px' : tok(pad.start), paddingBlockEnd: pad.end === '0' ? '0px' : tok(pad.end) };
+  const below: StyleProps = after ? { customCss: 'order: 1', paddingBlockStart: '0px' } : {};
   return b.el(id, 'div', {
     name,
     styles: {
@@ -31,7 +32,7 @@ function row(b: ContentBuilder, id: string, name: string, margin: string[], page
   }, [
     b.el(`${id}-margin`, 'div', {
       name: 'Margin',
-      styles: { base: { layout: 'stack', gap: tok('space.md'), minWidth: '0px', paddingInline: tok('space.lg'), ...y }, tablet: { ...SLIM, paddingInlineEnd: tok('space.md'), paddingBlockEnd: tok('space.md') }, phone: { ...SLIM, paddingInlineEnd: tok('space.sm'), paddingBlockEnd: tok('space.md') } }
+      styles: { base: { layout: 'stack', gap: tok('space.md'), minWidth: '0px', paddingInline: tok('space.lg'), ...y }, tablet: { ...SLIM, ...below, paddingInlineEnd: tok('space.md'), paddingBlockEnd: tok('space.md') }, phone: { ...SLIM, ...below, paddingInlineEnd: tok('space.sm'), paddingBlockEnd: tok('space.md') } }
     }, margin),
     b.el(`${id}-page`, 'div', {
       name: 'Page',
@@ -40,8 +41,8 @@ function row(b: ContentBuilder, id: string, name: string, margin: string[], page
   ]);
 }
 
-/** The sheet both layouts are written on. */
-const SHEET = { background: tok('color.surface'), color: tok('color.text'), radius: tok('radius.frame'), shadow: tok('shadow.frame'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' };
+/** The sheet the layouts, and the kit's Contact, are written on. */
+export const SHEET = { background: tok('color.surface'), color: tok('color.text'), radius: tok('radius.frame'), shadow: tok('shadow.frame'), width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' };
 
 export const NOTEBOOK_LAYOUT = collectionLayout(
   {

@@ -100,6 +100,8 @@ describe("Foundation's content", () => {
       ['test-patches', 'Test patches', 'Brushed squares of off-white paint on two bare walls, over a dust sheet and an open tin', 'CC0-1.0'],
       ['school-morning', 'Kitchen on a school morning', 'A man at the stove, a girl doing homework among the cereal bowls and a brown dog lying in the way', 'CC0-1.0'],
       ['landing-chair', 'Chair on a landing', 'A worn green armchair and a black reading lamp under a sloping ceiling, with rain on the window', 'CC0-1.0'],
+      ['drawn-wall', 'Drawing of a kitchen wall', 'Pencil drawing of a kitchen wall: a drawer pulled out over a sleeping dog, a blue square of paint by the window and a stool', 'CC0-1.0'],
+      ['on-the-table', 'On the table', 'Blue wool, a sketch of a chair, paint tests and a tape measure left lying on a scratched table', 'CC0-1.0'],
       ['person-1', 'Portrait 1', 'Portrait of Hannah Wells', 'CC0-1.0'],
       ['person-2', 'Portrait 2', 'Portrait of Marcus Lee', 'CC0-1.0'],
       ['person-3', 'Portrait 3', 'Portrait of Sofia Alvarez', 'CC0-1.0']
@@ -306,12 +308,15 @@ describe('the Journal kit', () => {
       'Three questions to ask before you plan a kitchen': [{ credit: 'Hannah Wells' }]
     });
     const home = pageAt(s, '/');
-    // The newest posts open the page, and a link under them leads to the rest.
+    // The newest posts open the page, a link under them leads to the rest, and one further down to who writes them.
     const posts = instances(s, home.id)[0];
     expect(posts.definitionId).toMatch(/blog\.posts$/);
     expect(posts.props).toMatchObject({ collection: 'journal', headingLevel: 'h1' });
     const links = Object.values(s.pages[home.id].nodes).flatMap((n) => (n.kind === 'link' ? [n.link] : []));
-    expect(links).toEqual([{ type: 'collection', target: 'journal' }]);
+    expect(links).toEqual([
+      { type: 'collection', target: 'journal' },
+      { type: 'page', target: pageAt(s, '/about/').id }
+    ]);
     const header = Object.values(s.site.shell.header!.nodes)[0] as InstanceNode;
     expect((header.props.links as Array<{ label: string }>).map((l) => l.label)).toEqual(['Home', 'About', 'Contact', 'Journal']);
   });
