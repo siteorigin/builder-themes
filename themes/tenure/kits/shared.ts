@@ -18,8 +18,7 @@ export const NO_LINK = { type: 'none', target: '' };
  * What every kit says where a regulated fact belongs: an example, named as one, that says what goes there. Never a
  * made-up regulator, number or licence, and never a half-filled sentence that reads as a live firm's own.
  */
-export const EXAMPLE_NOTICE = 'Example notice. Your firm’s legal name, its regulator and its registration number go here, in the wording the regulator asks for.';
-export const REGISTRATION = 'Example: where the company is registered, its number and its registered office.';
+export const EXAMPLE_NOTICE = 'This is a demonstration site, and the firm it describes is fictional.';
 
 /** A person's entry, by the slug of their profile, and a link to it: a name that is a link leads to that person. */
 export const personId = (slug: string) => `en_${slug.replace(/[^a-z0-9]/g, '')}`;
@@ -32,16 +31,17 @@ export function connect(b: ContentBuilder, id: string, prop: string, collectionI
   return id;
 }
 
-/** A firm's entry on its regulator's register: an example, said to be one, with a number no register issues. */
-export const registrationBlock = (b: ContentBuilder, statement: string) =>
+/** What stands where a firm's entry on its regulator's register will: that there is none to check, said once and
+    plainly, and what to check about a real firm. */
+export const registrationBlock = (b: ContentBuilder) =>
   b.place('block.registration', {
-    statement,
-    details: [{ label: 'Register', value: 'Example: your regulator’s public register' }, { label: 'Registration number', value: 'Example: 000000' }],
+    statement: 'This is a demonstration firm, so there is no registration to look up.',
+    details: [{ label: 'When you choose a firm', value: 'Find it on the regulator’s public register, and check its legal name, its number and the work it is allowed to do.' }],
     links: []
   });
 
 /** What an adviser's own registration says until the owner gives it. */
-export const exampleRegistration = (name: string, as: string) => `Example: ${name} is registered with the firm’s regulator ${as}, with an individual reference number.`;
+export const DEMO_PROFILE = 'This profile belongs to a demonstration firm, so there is no registration to look up.';
 
 /** A label and value row for a ledger (block.facts, a collection's `details` or `facts` field). */
 export const row = (label: string, value: string) => ({ label, value });
@@ -56,7 +56,7 @@ export function personDetails(o: { email: string; phone: string; first: string }
 }
 
 /** What a person's registration says when they work under the firm's: true, and a placeholder for nothing. */
-export const underFirm = (first: string) => `${first} works under the firm’s registration and does not advise clients directly.`;
+export const underFirm = (first: string) => `${first} works with the people who advise you, and does not advise clients directly.`;
 
 /** The contact form's first question, for who to speak to: the people of the kit, or whoever is free. Optional, since
     the page is every enquiry's, not only those that start on a person's profile. */
@@ -267,7 +267,7 @@ export function footer(
         { label: o.office, link: NO_LINK }
       ],
       copyright: '© {year} {siteName}.',
-      registration: REGISTRATION,
+      registration: '',
       legal: o.legal
     })
   ];

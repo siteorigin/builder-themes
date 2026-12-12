@@ -54,7 +54,7 @@ import { personId, personLink, EXAMPLE_NOTICE,
   personDetails,
   underFirm,
   adviserQuestion,
-  exampleRegistration,
+  DEMO_PROFILE,
   registrationBlock,
   PRIVACY_LINE
 } from './shared';
@@ -110,8 +110,8 @@ function person(o: { name: string; slug: string; date: string; principal: boolea
       inviteLink: { type: 'email', target: o.email },
       workLabel: WORK[o.slug]?.[0] ?? '',
       workLink: WORK[o.slug]?.[1] ?? NO_LINK,
-      qualifications: 'Example: a professional qualification in investment or tax, kept up to date every year',
-      registration: o.registered === false ? underFirm(first) : exampleRegistration(o.name, 'as an investment adviser'),
+      qualifications: '',
+      registration: o.registered === false ? underFirm(first) : DEMO_PROFILE,
       registerLink: NO_LINK
     },
     body: o.bio.join('\n\n')
@@ -153,10 +153,10 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: a private office for families whose affairs have grown more than one person can keep track of.' }, (b) => {
         // What one family has to keep track of, then the office that would: gold on black, and nothing else.
         const hero = b.place('hero.holdings', {
-          eyebrow: 'Private wealth management',
-          items: HELD.map((text) => ({ text })),
+          eyebrow: '',
+          items: ['The company.', 'Two pensions.', 'A trust your father set up.', 'The flat in Lisbon.'].map((text) => ({ text })),
           heading: 'One office for all of it.',
-          lead: 'One principal looks after your investments, pensions and family plans together.',
+          lead: 'Private wealth management, with one principal for your investments, pensions and family plans.',
           primaryLabel: ACTION,
           primaryLink: pageLink('contact'),
           secondaryLabel: 'Our philosophy',
@@ -549,7 +549,7 @@ export const PRIVATE_OFFICE_KIT: SiteKit = siteKit(
         b.place('layout.split', {}, {
           ...sheet,
           slots: {
-            primary: [registrationBlock(b, 'Example: the office’s legal name, and the regulator that authorises it to manage investments.')],
+            primary: [registrationBlock(b)],
             secondary: [
               b.place('block.disclosure', { label: 'Investment risk', text: 'The value of investments, and the income from them, can fall as well as rise, and you may get back less than you invest. Past performance is not a reliable guide to future returns.' }),
               b.place('block.disclosure', { label: 'If you are unhappy', text: 'Speak to your principal, or to another if you prefer. We acknowledge every complaint in writing within five working days and explain our decision. If we cannot agree, you can ask the independent complaints service for our profession to decide.' })

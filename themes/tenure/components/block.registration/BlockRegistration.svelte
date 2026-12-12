@@ -10,13 +10,13 @@
 
 	let {
 		label = 'Regulatory information',
-		statement = 'Example: your firm’s legal name, who authorises and regulates it, and for what.',
+		statement = 'Your firm’s legal name, who authorises and regulates it, and for what.',
 		details = [
-			{ id: 'item-1', label: 'Register', value: 'Example: your regulator’s public register' },
-			{ id: 'item-2', label: 'Registration number', value: 'Example: 000000' }
+			{ id: 'item-1', label: 'Register', value: 'Your regulator’s public register' },
+			{ id: 'item-2', label: 'Registration number', value: 'Your registration number' }
 		],
 		links = [],
-		placeholderNote = 'Replace every bracketed detail with your own before you publish.',
+		placeholderNote = 'Before you publish, replace this with your firm’s legal name, its regulator, the register and your number.',
 		variant_tone = 'default',
 		so_text,
 		so_editing = false,
@@ -29,7 +29,7 @@
 
 	const rows = $derived((Array.isArray(details) ? details : []).filter((row) => has(row?.label) || has(row?.value)));
 	const verify = $derived((Array.isArray(links) ? links : []).filter((item) => has(item?.label)));
-	const bracketed = $derived([statement, ...rows.map((r) => r.value)].some((v) => typeof v === 'string' && /\[[^\]]+\]/.test(v)));
+	const bracketed = $derived([statement, ...rows.map((r) => r.value)].some((v) => typeof v === 'string' && /\[[^\]]+\]|demonstration firm|^Your /.test(v)));
 </script>
 
 <div

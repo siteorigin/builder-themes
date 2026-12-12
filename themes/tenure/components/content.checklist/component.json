@@ -137,7 +137,33 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"tabStart": {
+					"css": "--checklist-tab",
+					"kind": "number",
+					"label": "Heading start",
+					"description": "How many of twelve columns in the heading starts. On a filed sheet the heading is its tab: give each sheet on a page its own place, as in a file.",
+					"min": 0,
+					"max": 8,
+					"step": 1,
+					"default": 0,
+					"presets": [
+						{
+							"value": 0,
+							"label": "First"
+						},
+						{
+							"value": 4,
+							"label": "Second"
+						},
+						{
+							"value": 8,
+							"label": "Third"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -256,6 +282,19 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				}
+			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Names across the page"
+				},
+				"sheet": {
+					"label": "A filed sheet"
 				}
 			}
 		}

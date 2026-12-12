@@ -44,11 +44,15 @@
 	const nameId = `so-crumbs:${uid}`;
 	/** Some things marked: the rest step back for them. */
 	const marked = $derived((items ?? []).some((item) => item?.bright === true));
+	/** How long the words run, so an opening screen can fit them: the list on two lines, the sentence as large as its longest word allows. */
+	const thingsLength = $derived((items ?? []).reduce((sum, item) => sum + (item?.text ?? '').length + 1, 0) || 1);
+	const headingLength = $derived((heading ?? '').length || 1);
+	const longestWord = $derived(Math.max(1, ...(heading ?? '').split(/\s+/).map((word) => word.length)));
 	const hasActions = $derived(has(primaryLabel) || has(secondaryLabel));
 </script>
 
 <section class={['whole', 'so-section', `whole--tone-${variant_tone}`, `whole--layout-${variant_layout}`, marked && 'whole--marked', so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['whole__inner', so_o?.container]}>
+	<div class={['whole__inner', so_o?.container]} style:--whole-things={thingsLength} style:--whole-heading={headingLength} style:--whole-word={longestWord}>
 		{#if steps.length}
 			<nav class="whole__breadcrumb" aria-labelledby={nameId}>
 				<span id={nameId} hidden lang={textLang('breadcrumb')}>{text().breadcrumb}</span>
@@ -97,7 +101,7 @@
 	/* Two tones of one colour: the things, and the sentence that gathers them. */
 	:where(.whole) {
 		--whole-bright: var(--so-color-brand);
-		--whole-quiet: color-mix(in srgb, var(--so-color-brand) 68%, var(--so-color-background));
+		--whole-quiet: color-mix(in srgb, var(--so-color-brand) 84%, var(--so-color-background));
 	}
 	:where(.whole--tone-default) {
 		background-color: var(--so-color-background);
@@ -105,7 +109,7 @@
 	}
 	:where(.whole--tone-inverse) {
 		--whole-bright: var(--so-color-accent);
-		--whole-quiet: color-mix(in srgb, var(--so-color-accent) 62%, var(--so-color-inverse));
+		--whole-quiet: color-mix(in srgb, var(--so-color-accent) 84%, var(--so-color-inverse));
 		background-color: var(--so-color-inverse);
 		color: var(--so-color-on-inverse);
 	}
@@ -173,9 +177,10 @@
 		padding: 0;
 		color: var(--whole-quiet);
 		font-family: var(--so-text-display-family);
-		font-size: calc(var(--so-text-h2-size) * 1.02);
+		font-size: clamp(var(--so-text-body-size), calc(370cqi / var(--whole-things)), calc(var(--so-text-display-size) * 1.06));
 		font-weight: var(--so-text-display-weight);
-		line-height: 1.16;
+		line-height: 1.2;
+		text-wrap: balance;
 		letter-spacing: var(--so-text-display-tracking);
 		list-style: none;
 	}
@@ -188,9 +193,9 @@
 	.whole__heading {
 		color: var(--whole-bright);
 		font-family: var(--so-text-display-family);
-		font-size: calc(var(--so-text-display-size) * 1.28);
+		font-size: min(17cqi, calc(425cqi / var(--whole-heading)), calc(222cqi / var(--whole-word)));
 		font-weight: var(--so-text-display-weight);
-		line-height: 0.98;
+		line-height: 0.94;
 		letter-spacing: var(--so-text-display-tracking);
 	}
 	.whole__foot {
@@ -228,12 +233,9 @@
 			min-height: 0;
 		}
 		.whole__things {
-			font-size: calc(var(--so-text-display-size) * 0.86);
-			line-height: 1.1;
+			line-height: 1.12;
 		}
 		.whole__heading {
-			/* Measured on the column, so a short sentence runs its width in one line on every screen. */
-			font-size: min(calc(var(--so-text-display-size) * 2.3), 10.9cqi);
 			padding-block-end: 0.08em;
 		}
 		/* An inner page: the same list a size down, and a title rather than a sentence. */

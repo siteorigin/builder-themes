@@ -86,5 +86,45 @@
 				}
 			}
 		}
+	},
+	"sheet": {
+		"props": {
+			"heading": "Nachlassverbindlichkeiten",
+			"items": [
+				{
+					"id": "a",
+					"title": "Testamentsvollstreckungszeugnis",
+					"description": "Erbschaftsteuererklärung und Kontoauszüge, soweit vorhanden."
+				},
+				{
+					"id": "b",
+					"title": "An item whose name is a whole sentence about where the original will might be kept",
+					"description": ""
+				}
+			],
+			"note": "Ask us for anything that cannot be found."
+		},
+		"variants": {
+			"tone": "muted",
+			"layout": "sheet"
+		}
+	},
+	"sheet-second": {
+		"props": {
+			"eyebrow": "For later",
+			"heading": "Grundstücksverkehrsgenehmigungen und Versicherungen",
+			"note": "Come anyway if something is missing."
+		},
+		"variants": {
+			"tone": "inverse",
+			"layout": "sheet"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:tabStart": 4
+				}
+			}
+		}
 	}
 }

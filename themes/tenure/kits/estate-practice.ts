@@ -36,7 +36,7 @@
 import type { SiteKit } from '@catalogue/content';
 import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
-import { personId, personLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion, exampleRegistration, registrationBlock, PRIVACY_LINE } from './shared';
+import { personId, personLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, NO_LINK, personDetails, underFirm, adviserQuestion, DEMO_PROFILE, registrationBlock, PRIVACY_LINE } from './shared';
 import { table } from '../defaults';
 import { clientDocument } from '../layouts/index';
 
@@ -94,8 +94,8 @@ function person(o: { name: string; slug: string; date: string; principal?: boole
       inviteLink: { type: 'email', target: o.email },
       workLabel: WORK[o.slug]?.[0] ?? '',
       workLink: WORK[o.slug]?.[1] ?? NO_LINK,
-      qualifications: 'Example: a practising certificate, renewed every year',
-      registration: o.registered === false ? underFirm(first) : exampleRegistration(o.name, 'to practise'),
+      qualifications: '',
+      registration: o.registered === false ? underFirm(first) : DEMO_PROFILE,
       registerLink: NO_LINK
     },
     body: o.bio.join('\n\n')
@@ -444,7 +444,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           ],
           note: '',
           printLabel: 'Print both lists'
-        }, { variant: { tone: 'muted' }, anchor: 'planning-ahead' }),
+        }, { variant: { tone: 'muted', layout: 'sheet' }, anchor: 'planning-ahead' }),
         b.place('content.checklist', {
           heading: 'What an executor will need',
           lead: 'Find what you can, in any order. We can write to banks and others for the rest.',
@@ -456,7 +456,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           ],
           note: '',
           printLabel: ''
-        }, { variant: { tone: 'inverse' }, anchor: 'after-a-death' }),
+        }, { variant: { tone: 'inverse', layout: 'sheet' }, anchor: 'after-a-death', overrides: { container: { base: { 'var:tabStart': 5 } } } }),
         // The checklists sit in a linen section, which gives them the page's edges and the linen ending.
         b.place('cta.banner', consult('Cannot find something?', 'Come anyway. We can write to the bank, the insurer or the land register for most of it.'), closing)
       ]),
@@ -530,7 +530,7 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
           lead: 'If yours is not here, call us. We are glad to answer it.',
           items: [
             { question: 'What if we stop dealing with an estate part way?', answer: 'Guidance stops whenever you like: you pay only for the hours you have used. If you stop a fixed-fee job part way, the estate pays for the work done up to then, at our hourly rate and never more than the fixed fee, plus any court fees already paid, and we hand over every paper.' },
-            { question: 'What if I change my mind about a will or power of attorney?', answer: 'You can stop at any time before signing. Example: nothing is charged before the first draft, and half the fee after it.' },
+            { question: 'What if I change my mind about a will or power of attorney?', answer: 'You can stop at any time before signing. Nothing is charged before the first draft, and half the fee after it.' },
             { question: 'What if the estate turns out to be more complicated?', answer: 'We will tell you before doing any work outside the agreed fee, explain why, and agree a new fee in writing first.' },
             { question: 'Is the first conversation really free?', answer: 'Yes. A first call to understand what you need, and to tell you the fee, carries no charge.' }
           ]
@@ -555,8 +555,8 @@ export const ESTATE_PRACTICE_KIT: SiteKit = siteKit(
         }, { variant: { tone: 'muted', layout: 'first', numbering: 'plain' } }),
         b.place('layout.split', {}, {
           slots: {
-            primary: [b.place('block.disclosure', { label: 'What we are regulated for', text: 'Example: wills, probate and lasting powers of attorney are regulated work, and our insurance covers all of it. We tell you in writing if something you ask for falls outside it.' })],
-            secondary: [registrationBlock(b, 'Example: the practice’s legal name, and the regulator that authorises it.')]
+            primary: [b.place('block.disclosure', { label: 'What we are regulated for', text: 'Wills, probate and lasting powers of attorney are regulated work, and our insurance covers all of it. We tell you in writing if something you ask for falls outside it.' })],
+            secondary: [registrationBlock(b)]
           },
           name: 'Regulation'
         }),

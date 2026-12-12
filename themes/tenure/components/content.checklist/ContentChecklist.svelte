@@ -4,7 +4,8 @@
 	 * serif beside a box the size of a fingertip, with what counts as it at the end of the line (under the name on a
 	 * phone). Anywhere on the line ticks it; a ticked line steps back, so what is left to find stands out. Nothing
 	 * ticked is sent or kept. A button prints the page, where a browser can; on paper the boxes are empty squares to
-	 * tick by hand.
+	 * tick by hand. As a filed sheet, the list is a sheet of paper from somebody's own file: punched down its edge, with
+	 * its heading on a tab and every line ruled.
 	 */
 	import { onMount } from 'svelte';
 	import { has } from '../runtime/util.js';
@@ -18,6 +19,7 @@
 		note = '',
 		printLabel = 'Print this page',
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_oi = undefined,
 		so_o = undefined,
@@ -37,7 +39,7 @@
 </script>
 
 <section
-	class={['checklist', 'so-section', `checklist--tone-${variant_tone}`, so_o?.root, className]}
+	class={['checklist', 'so-section', `checklist--tone-${variant_tone}`, `checklist--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id}
 	data-appear={so_appear}
 	data-appear-stagger={so_stagger}
@@ -90,16 +92,20 @@
 		--checklist-mark: var(--so-color-brand);
 		--checklist-on-mark: var(--so-color-on-brand);
 		--checklist-ring: var(--so-color-focus);
+		--checklist-ground: var(--so-color-background);
+		--checklist-rule: var(--so-color-border);
 	}
 	:where(.checklist--tone-default) {
 		background-color: var(--so-color-background);
 		color: var(--so-color-text);
 	}
 	:where(.checklist--tone-muted) {
+		--checklist-ground: var(--so-color-surface-alt);
 		background-color: var(--so-color-surface-alt);
 		color: var(--so-color-text);
 	}
 	:where(.checklist--tone-inverse) {
+		--checklist-ground: var(--so-color-inverse);
 		--checklist-mark: var(--so-color-on-inverse);
 		--checklist-on-mark: var(--so-color-inverse);
 		--checklist-ring: var(--so-color-on-inverse);
@@ -108,6 +114,7 @@
 	}
 
 	.checklist__inner {
+		--checklist-tab: 0;
 		display: grid;
 		gap: var(--so-space-xl);
 		width: 100%;
@@ -118,6 +125,7 @@
 	}
 	.checklist__intro {
 		display: grid;
+		margin-inline-start: calc(var(--checklist-tab) * 2%);
 		gap: var(--so-space-xs);
 	}
 	.checklist__eyebrow {
@@ -246,6 +254,9 @@
 	}
 
 	@media (min-width: 768px) {
+		.checklist__intro {
+			margin-inline-start: calc(var(--checklist-tab) * 100% / 12);
+		}
 		.checklist__list {
 			gap: var(--so-space-xl);
 		}
@@ -271,6 +282,121 @@
 			font-size: var(--so-text-display-size);
 		}
 	}
+
+	/* A filed sheet: paper lying on the section's ground, its heading on a tab above its top edge, holes punched through
+	   to the ground down the side it is filed by. */
+	.checklist:where(.checklist--layout-sheet) {
+		padding-block: var(--so-space-xl);
+	}
+	.checklist__inner:where(.checklist--layout-sheet .checklist__inner) {
+		--checklist-sheet: var(--so-color-background);
+		--checklist-sheet-ink: var(--so-color-text);
+		--checklist-margin: 2.5rem;
+		position: relative;
+		row-gap: 0;
+	}
+	.checklist__inner:where(.checklist--tone-default.checklist--layout-sheet .checklist__inner) {
+		--checklist-sheet: var(--so-color-surface-alt);
+	}
+	/* On the deep ground the sheet is still paper, so the marks on it are drawn for paper. */
+	.checklist:where(.checklist--tone-inverse.checklist--layout-sheet) {
+		--checklist-mark: var(--so-color-brand);
+		--checklist-on-mark: var(--so-color-on-brand);
+		--checklist-ring: var(--so-color-focus);
+	}
+	.checklist__intro:where(.checklist--layout-sheet .checklist__intro) {
+		display: contents;
+	}
+	.checklist__eyebrow:where(.checklist--layout-sheet .checklist__eyebrow) {
+		margin-block-end: var(--so-space-sm);
+	}
+	.checklist__heading:where(.checklist--layout-sheet .checklist__heading) {
+		justify-self: start;
+		max-width: 84%;
+		margin-inline-start: calc(var(--checklist-tab) * 2%);
+		padding: var(--so-space-sm) var(--so-space-lg) var(--so-space-xs);
+		border-radius: var(--so-radius-md) var(--so-radius-md) 0 0;
+		background-color: var(--checklist-sheet);
+		color: var(--checklist-sheet-ink);
+	}
+	:is(.checklist__lead, .checklist__list, .checklist__note, .checklist__print):where(.checklist--layout-sheet *) {
+		justify-self: stretch;
+		max-width: none;
+		margin: 0;
+		padding-inline: calc(var(--checklist-margin) + var(--so-space-md)) var(--so-space-md);
+		background-color: var(--checklist-sheet);
+		color: var(--checklist-sheet-ink);
+		text-align: start;
+	}
+	.checklist__lead:where(.checklist--layout-sheet *) {
+		padding-block: var(--so-space-md);
+	}
+	:is(.checklist__note, .checklist__print):where(.checklist--layout-sheet *) {
+		padding-block: var(--so-space-sm) var(--so-space-md);
+	}
+	.checklist__list:where(.checklist--layout-sheet *) {
+		position: relative;
+		row-gap: 0;
+		padding-block-end: var(--so-space-md);
+		/* The line the sheet is filed along, and two holes beside it. */
+		background-image:
+			radial-gradient(circle at center, var(--checklist-ground) 0.5rem, transparent 0.53rem),
+			radial-gradient(circle at center, var(--checklist-ground) 0.5rem, transparent 0.53rem);
+		background-position: left 0.75rem top 18%, left 0.75rem top 78%;
+		background-repeat: no-repeat;
+		background-size: 1.25rem 1.25rem;
+	}
+	.checklist__list:where(.checklist--layout-sheet *):where(:dir(rtl)) {
+		background-position: right 0.75rem top 18%, right 0.75rem top 78%;
+	}
+	.checklist__item:where(.checklist--layout-sheet *) {
+		padding-block: var(--so-space-sm);
+		border-block-start: 1px solid var(--checklist-rule);
+	}
+	.checklist__title:where(.checklist--layout-sheet *) {
+		font-size: calc(var(--so-text-h3-size) * 1.2);
+	}
+	.checklist__box:where(.checklist--layout-sheet *) {
+		background-color: var(--so-color-background);
+	}
+	.checklist__box:where(.checklist--layout-sheet *):where(:checked) {
+		background-color: var(--checklist-mark);
+	}
+	.checklist__box:where(.checklist--layout-sheet *)::after {
+		inset: 0;
+	}
+	@media (min-width: 768px) {
+		.checklist__inner:where(.checklist--layout-sheet .checklist__inner) {
+			--checklist-margin: 4.5rem;
+		}
+		.checklist__heading:where(.checklist--layout-sheet .checklist__heading) {
+			max-width: 100%;
+			margin-inline-start: calc(var(--checklist-tab) * 100% / 12);
+		}
+		:is(.checklist__lead, .checklist__list, .checklist__note, .checklist__print):where(.checklist--layout-sheet *) {
+			padding-inline-end: var(--so-space-xl);
+		}
+		.checklist__list:where(.checklist--layout-sheet *) {
+			background-position: left 1.75rem top 22%, left 1.75rem top 74%;
+			background-size: 1.75rem 1.75rem;
+			background-image:
+				radial-gradient(circle at center, var(--checklist-ground) 0.7rem, transparent 0.73rem),
+				radial-gradient(circle at center, var(--checklist-ground) 0.7rem, transparent 0.73rem);
+		}
+		.checklist__list:where(.checklist--layout-sheet *):where(:dir(rtl)) {
+			background-position: right 1.75rem top 22%, right 1.75rem top 74%;
+		}
+		.checklist__item:where(.checklist--layout-sheet *) {
+			grid-template-columns: 2.75rem calc((100% - 2.75rem - 2 * var(--so-space-lg)) * var(--checklist-title-share) / 13) minmax(0, 1fr);
+		}
+		.checklist__box:where(.checklist--layout-sheet *) {
+			width: 2.75rem;
+			height: 2.75rem;
+		}
+		.checklist__title:where(.checklist--layout-sheet *) {
+			font-size: var(--so-text-h2-size);
+		}
+	}
 	@media (prefers-reduced-motion: reduce) {
 		.checklist__box {
 			transition: none;
@@ -290,6 +416,11 @@
 		}
 		.checklist__print {
 			display: none;
+		}
+		/* A sheet is already paper: no ground, no holes, and whatever was ticked on the screen left to tick by hand. */
+		:is(.checklist__heading, .checklist__lead, .checklist__list, .checklist__note):where(.checklist--layout-sheet *) {
+			background: none;
+			color: CanvasText;
 		}
 	}
 </style>

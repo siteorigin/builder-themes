@@ -23,7 +23,7 @@
 		"statement": {
 			"type": "string",
 			"label": "Statement",
-			"default": "Example: your firm’s legal name, who authorises and regulates it, and for what.",
+			"default": "Your firm’s legal name, who authorises and regulates it, and for what.",
 			"multiline": true,
 			"sampleDefault": true,
 			"description": "Who regulates the firm or adviser, as the regulator requires it to be described."
@@ -41,19 +41,19 @@
 				"value": {
 					"type": "string",
 					"label": "Value",
-					"default": "Example: 000000"
+					"default": "Your registration number"
 				}
 			},
 			"default": [
 				{
 					"id": "item-1",
 					"label": "Register",
-					"value": "Example: your regulator’s public register"
+					"value": "Your regulator’s public register"
 				},
 				{
 					"id": "item-2",
 					"label": "Registration number",
-					"value": "Example: 000000"
+					"value": "Your registration number"
 				}
 			],
 			"max": 6,
@@ -87,7 +87,7 @@
 		"placeholderNote": {
 			"type": "string",
 			"label": "Reminder in the editor",
-			"default": "Replace every bracketed detail with your own before you publish.",
+			"default": "Before you publish, replace this with your firm’s legal name, its regulator, the register and your number.",
 			"description": "Shown only in the editor while a bracketed placeholder remains; never on the published site."
 		}
 	},

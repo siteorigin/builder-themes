@@ -20,7 +20,6 @@ export const TENURE_MEDIA: PackMediaSource[] = [
   photo('shoes-school', 'School shoes', 'A child’s navy buckled school shoes, scuffed at the toes, seen from above with the toes pointing ahead'),
   photo('shoes-slippers', 'Slippers', 'Oatmeal felt slippers with a moss green lining, softened by wear, seen from above with the toes pointing ahead'),
   photo('two-chairs', 'Two chairs', 'A burgundy armchair and a tan leather one turned towards each other at a small round table with an open notebook and two cups of tea, in morning light from tall windows'),
-  photo('family-hallway', 'Family hallway', 'Coats, boots and a school bag in a green panelled hall, with a sunlit kitchen through the open door'),
   photo('family-photographs', 'Family photographs', 'A mother and her grown-up daughter looking through a box of family photographs at an oak table'),
   photo('morning-street', 'Morning street', 'A tree-lined street of brick terraced houses in early morning autumn light'),
   photo('coastal-path', 'Coastal path', 'A wooden boardwalk winding through golden dune grasses towards the sea at dusk'),

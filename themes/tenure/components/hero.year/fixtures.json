@@ -1,0 +1,76 @@
+{
+	"actions": {
+		"props": {
+			"primaryLabel": "Review my cover",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Starting a family",
+					"link": {
+						"type": "external",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "Running a business",
+					"link": {
+						"type": "external",
+						"target": "https://example.com/"
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Making a claim",
+					"link": {
+						"type": "external",
+						"target": "https://example.com/"
+					}
+				}
+			]
+		}
+	},
+	"long-words": {
+		"props": {
+			"heading": "Wenn die Entgeltfortzahlung im Krankheitsfall endet",
+			"firstLabel": "Der Arbeitgeber zahlt weiter",
+			"dropLabel": "Die Berufsunfähigkeitsversicherung zahlt",
+			"lastLabel": "Wiedereingliederung",
+			"primaryLabel": "Versicherungsschutz überprüfen",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Unternehmensnachfolgeberatung",
+					"link": {
+						"type": "external",
+						"target": "https://example.com/"
+					}
+				}
+			]
+		},
+		"variants": {
+			"tone": "muted"
+		}
+	},
+	"early": {
+		"props": {
+			"dropFrom": 2,
+			"dropTo": 12,
+			"eventMonth": 1,
+			"lastLabel": "",
+			"items": []
+		},
+		"variants": {
+			"tone": "default"
+		}
+	},
+	"no-drop": {
+		"props": {
+			"dropFrom": 0,
+			"dropTo": 0,
+			"dropLabel": "",
+			"lastLabel": "",
+			"event": ""
+		}
+	}
+}

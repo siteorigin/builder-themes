@@ -52,7 +52,7 @@ import { personId,
   personDetails,
   underFirm,
   adviserQuestion,
-  exampleRegistration,
+  DEMO_PROFILE,
   registrationBlock,
   PRIVACY_LINE
 } from './shared';
@@ -99,8 +99,8 @@ function person(o: { name: string; slug: string; date: string; role: string; foc
       inviteLink: { type: 'email', target: o.email },
       workLabel: WORK[o.slug]?.[0] ?? '',
       workLink: WORK[o.slug]?.[1] ?? NO_LINK,
-      qualifications: 'Example: a diploma in financial planning, kept up to date every year',
-      registration: o.registered === false ? underFirm(first) : exampleRegistration(o.name, 'as a financial adviser'),
+      qualifications: '',
+      registration: o.registered === false ? underFirm(first) : DEMO_PROFILE,
       registerLink: NO_LINK
     },
     body: o.bio.join('\n\n')
@@ -349,7 +349,7 @@ export const PLANNER_KIT: SiteKit = siteKit(
           items: [
             { question: 'What if I stop ongoing advice?', answer: 'You can stop at any time: a message to your planner is enough. You pay for advice up to that date and nothing after it. Your investments stay in your name, and we will help you move them if you wish.' },
             { question: 'Can I pay from my investments?', answer: 'You can, if you prefer, but it is your choice, and we will show you what it would cost either way.' },
-            { question: 'Is tax added to these fees?', answer: 'Example: no. Where tax is due on our fee, it is already in the amount we quote you.' }
+            { question: 'Is tax added to these fees?', answer: 'No. Where tax is due on our fee, it is already in the amount we quote you.' }
           ]
         }),
         b.place('cta.banner', { eyebrow: 'Start with a conversation', heading: 'Ask us for a quote', lead: 'After a first conversation we send you the fee for your plan in writing within a week. Nothing is charged until you agree it.', primaryLabel: 'Arrange a first conversation', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: null }, closing)
@@ -366,10 +366,10 @@ export const PLANNER_KIT: SiteKit = siteKit(
           } }, [b.text(`${id}-question`, 'h2', question, { styles: { base: { textStyle: tok('text.h1'), maxWidth: '12em' }, phone: { textStyle: tok('text.h2') } } }), answer]);
         const words = (id: string, text: string) => b.text(`${id}-answer`, 'p', text, { styles: { textStyle: tok('text.lead'), paddingBlockStart: tok('space.md'), customCss: 'border-style: solid none none; border-width: 1px 0 0; border-color: var(--so-color-text)' } });
         return [
-          b.place('intro.page', { eyebrow: '', heading: 'Six questions to ask any planner', lead: 'Our regulator asks us to publish the answers. These are ours.' }, { variant: { layout: 'plaque' } }),
+          b.place('intro.page', { eyebrow: '', heading: 'Six questions to ask any planner', lead: 'Worth asking before you appoint anyone. These are our answers.' }, { variant: { layout: 'plaque' } }),
           b.place('layout.section', {}, { name: 'Questions and answers', slots: { content: [
             b.el('questions', 'div', { name: 'Questions and answers', styles: { layout: 'stack', gap: '0px' } }, [
-              asked('registration', 'Are you allowed to advise me?', registrationBlock(b, 'Example: the firm’s legal name, and the regulator that authorises it to give financial advice.')),
+              asked('registration', 'Are you allowed to advise me?', registrationBlock(b)),
               asked('documents', 'What will I be signing?', document('Client agreement', 'How we work together, what we charge and how either of us can end the arrangement.')),
               asked('fees', 'What will it cost me?', document('Guide to our fees', 'Every fee we charge, with a worked example from first meeting to second year.')),
               asked('risk', 'Could I lose money?', words('risk', `Yes. ${RISK}`)),

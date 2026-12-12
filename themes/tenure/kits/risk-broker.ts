@@ -32,7 +32,7 @@ import type { LinkValue } from '@shared/types';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit } from '@catalogue/content-dsl';
 import { table } from '../defaults';
 import { clientDocument } from '../layouts/index';
-import { personId, personLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, COVER_FIELDS, NO_LINK, personDetails, underFirm, adviserQuestion, exampleRegistration, registrationBlock, PRIVACY_LINE } from './shared';
+import { personId, personLink, EXAMPLE_NOTICE, connect, contactItems, footer, header, peopleSettings, PEOPLE_GRID_FIELDS, row, SERVICE_FIELDS, servicesSettings, COVER_FIELDS, NO_LINK, personDetails, underFirm, adviserQuestion, DEMO_PROFILE, registrationBlock, PRIVACY_LINE } from './shared';
 
 const PHONE = '+44 20 7946 0587';
 const EMAIL = 'cover@fairwater.example';
@@ -83,8 +83,8 @@ function person(o: { name: string; slug: string; date: string; principal?: boole
       inviteLink: { type: 'email', target: o.email },
       workLabel: WORK[o.slug]?.[0] ?? '',
       workLink: WORK[o.slug]?.[1] ?? NO_LINK,
-      qualifications: 'Example: a diploma in insurance, kept up to date every year',
-      registration: o.registered === false ? underFirm(first) : exampleRegistration(o.name, 'as an insurance broker'),
+      qualifications: '',
+      registration: o.registered === false ? underFirm(first) : DEMO_PROFILE,
       registerLink: NO_LINK
     },
     body: o.bio.join('\n\n')
@@ -107,21 +107,25 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
     siteDescription: '{siteName} is an independent insurance broker arranging life, income and business protection for families and owner-managed businesses.',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: protection for families and businesses, arranged and explained by a broker you can call.' }, (b) => {
-        const hero = b.place('hero.split', {
-          eyebrow: 'Independent insurance broker',
-          heading: 'Cover for the life you have now',
-          lead: '',
-          routes: [
-            { label: 'Starting a family', text: '', link: { type: 'anchor', target: 'stages' } },
-            { label: 'Running a business', text: '', link: pageLink('business-protection') },
-            { label: 'Making a claim', text: '', link: pageLink('claims') }
+        // The same year the Cover pages are drawn on: Sam falls ill in March, and five months fall out of the row.
+        const hero = b.place('hero.year', {
+          heading: 'When sick pay stops',
+          lead: 'Sam falls ill in March. The employer pays until the end of May, then income protection pays part of Sam’s wage until work starts again in November. We are independent insurance brokers, and we arrange cover like this.',
+          firstLabel: 'The employer pays',
+          dropLabel: 'Income protection pays',
+          lastLabel: 'Back at work',
+          dropFrom: 6,
+          dropTo: 10,
+          event: 'Sam falls ill',
+          eventMonth: 3,
+          items: [
+            { label: 'Starting a family', link: { type: 'anchor', target: 'stages' } },
+            { label: 'Running a business', link: pageLink('business-protection') },
+            { label: 'Making a claim', link: pageLink('claims') }
           ],
-          image: sampleImage('family-hallway'),
           primaryLabel: ACTION,
-          primaryLink: REVIEW,
-          secondaryLabel: '',
-          secondaryLink: null
-        }, { variant: { tone: 'default', layout: 'plaque-end' } });
+          primaryLink: REVIEW
+        });
         const figures = b.place(
           'stats.row',
           {
@@ -365,7 +369,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
               items: [
                 { question: 'How long does a claim take?', answer: 'It depends on the cover and the evidence needed: some are settled in weeks, others take longer while medical reports are gathered. We will tell you what to expect at the start.' },
                 { question: 'What if the insurer turns the claim down?', answer: 'We will ask for the reasons in writing and explain them. If you disagree, we help you complain to the insurer, and then to the independent complaints service if needed.' },
-                { question: 'Is there a charge for helping with a claim?', answer: 'Example: no. Help with a claim is part of looking after the policy.' }
+                { question: 'Is there a charge for helping with a claim?', answer: 'No. Help with a claim is part of looking after the policy.' }
               ]
             },
             muted
@@ -377,7 +381,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
       kitPage({ key: 'broker-or-insurer', title: 'Broker or insurer?', route: '/broker-or-insurer/', description: 'The difference between buying cover through a broker and going straight to an insurer, and how {siteName} is paid.' }, (b) => {
         const paid = b.place('block.disclosure', {
           label: 'How we are paid',
-          text: 'We confirm how we are paid, and how much, in writing before you take out any policy. Example: the insurer pays us a commission, and we charge you no fee.',
+          text: 'We confirm how we are paid, and how much, in writing before you take out any policy. The insurer pays us a commission, and we charge you no fee.',
           linkLabel: 'Read our disclosures',
           link: pageLink('disclosures')
         });
@@ -426,8 +430,8 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
               heading: 'About using a broker',
               lead: 'If yours is not here, call us and a broker will answer it.',
               items: [
-                { question: 'Will it cost me more?', answer: 'Example: the insurer’s price already includes what it pays us, and we show you that amount before you decide.' },
-                { question: 'Do you look at every insurer?', answer: 'Example: we compare policies from a wide range of insurers, but not every one. We name every insurer we looked at in our written recommendation.' },
+                { question: 'Will it cost me more?', answer: 'The insurer’s price already includes what it pays us, and we show you that amount before you decide.' },
+                { question: 'Do you look at every insurer?', answer: 'We compare policies from a wide range of insurers, but not every one. We name every insurer we looked at in our written recommendation.' },
                 { question: 'Can you look at cover I already have?', answer: 'Yes, and that is where we usually start. Sometimes the best advice is to keep what you have.' }
               ]
             }
@@ -445,7 +449,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
           lead: 'It does not affect any claim or any cover you have with us.',
           steps: [
             step('Tell us', 'Call or write, to your broker or to anyone else here.', 'Whenever you like'),
-            step('We look into it', 'Someone who was not involved reads the file and replies to you in writing.', 'Example: within five working days'),
+            step('We look into it', 'Someone who was not involved reads the file and replies to you in writing.', 'Within five working days'),
             step('Take it further', 'If you disagree with our answer, the independent complaints service for insurance can look at it, at no charge to you.', 'If you are not satisfied')
           ],
           actionLabel: '',
@@ -454,7 +458,7 @@ export const RISK_BROKER_KIT: SiteKit = siteKit(
         b.place('layout.split', {}, {
           variant: { tone: 'muted' },
           slots: {
-            primary: [registrationBlock(b, 'Example: the firm’s legal name, and the regulator that authorises it to arrange insurance.')],
+            primary: [registrationBlock(b)],
             secondary: [b.place('block.disclosure', { label: 'About the cover we arrange', text: 'Every policy has its own terms, conditions and exclusions, and an insurer pays a claim only within them. We explain them before you agree to anything.' })]
           },
           name: 'Registration and cover'
