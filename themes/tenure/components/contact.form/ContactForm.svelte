@@ -1,8 +1,8 @@
 <script>
 	/**
 	 * Contact form: the eyebrow, a serif heading and a sentence in a start rail beside the form from desktop (above it on
-	 * smaller screens); labels above square fields with a firm edge, one field to a row; the send button, then a line on
-	 * the form's own messages straight under it, then what happens next and the privacy notice.
+	 * smaller screens); labels above square fields with a firm edge, one field to a row; the send button, the
+	 * form's own messages straight under it, then what happens next and the privacy notice.
 	 *
 	 * Its behaviour is the contract's, and the Builder reads parts of this source as written (the service settings, how
 	 * fields are named, the refusals, the WebMCP pieces): keep them as they are when restyling. The form sends to a form
@@ -614,6 +614,7 @@
 		--form-field: var(--so-color-surface);
 		--form-ink: var(--so-color-text);
 		--form-mark: var(--so-color-brand);
+		--form-on-mark: var(--so-color-on-brand);
 		--form-error: var(--so-color-error);
 	}
 	.so-form {
@@ -648,9 +649,10 @@
 	}
 	:where(.so-form--tone-inverse) {
 		--form-quiet: color-mix(in srgb, currentColor 80%, transparent);
-		--form-edge: color-mix(in srgb, currentColor 60%, transparent);
-		--form-field: color-mix(in srgb, currentColor 8%, transparent);
-		--form-ink: currentColor;
+		--form-edge: color-mix(in srgb, var(--so-color-on-inverse) 60%, transparent);
+		--form-field: color-mix(in srgb, var(--so-color-on-inverse) 8%, var(--so-color-inverse));
+		--form-ink: var(--so-color-on-inverse);
+		--form-on-mark: var(--so-color-inverse);
 		--form-mark: var(--so-color-accent);
 		--form-error: var(--so-color-error-on-inverse, var(--so-color-on-inverse));
 		background-color: var(--so-color-inverse);
@@ -778,6 +780,22 @@
 	.so-form__control:where([readonly], :disabled) {
 		opacity: 0.7;
 	}
+	/* The browser's autofill keeps the field's own fill and words. */
+	.so-form__control:where(:autofill) {
+		-webkit-text-fill-color: var(--form-ink);
+		box-shadow: inset 0 0 0 100vmax var(--form-field);
+	}
+	/* The browser's calendar and clock buttons, drawn in the field's own ink: its own icons are for a light page, and all
+	   but vanish on a dark look's field. */
+	.so-form__control::-webkit-calendar-picker-indicator {
+		background: currentColor;
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4M16 2v4M3 10h18'/%3E%3Cpath d='M3 4h18v18H3z'/%3E%3C/svg%3E") center / 1.125em no-repeat;
+		forced-color-adjust: none;
+		cursor: pointer;
+	}
+	.so-form__control:where([type='time'])::-webkit-calendar-picker-indicator {
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E");
+	}
 	.so-form__control::placeholder {
 		color: var(--form-quiet);
 	}
@@ -787,7 +805,7 @@
 		}
 	}
 
-	/* Choices: each option a full-height row, its box or circle in the link colour. */
+	/* Choices: each option a full-height row, its box or circle drawn in the form's own colours. */
 	.so-form__choices {
 		gap: 0;
 	}
@@ -805,11 +823,47 @@
 		cursor: pointer;
 	}
 	.so-form__toggle {
+		scroll-margin-block-start: calc(var(--so-header-offset, 4.5rem) + 3.5rem);
 		flex: none;
 		width: 1.25rem;
 		height: 1.25rem;
 		margin: calc((1lh - 1.25rem) / 2) 0 0;
-		accent-color: var(--form-mark);
+		/* The words' own line, so the box is level with the first of them. */
+		font: inherit;
+		appearance: none;
+		border: 1px solid var(--form-edge);
+		border-radius: var(--so-radius-sm);
+		background: var(--form-field);
+		cursor: inherit;
+	}
+	.so-form__toggle:where([type='radio']) {
+		border-radius: 50%;
+	}
+	.so-form__toggle:where(:checked) {
+		border-color: var(--form-mark);
+		background: var(--form-mark);
+	}
+	.so-form__toggle:where([type='checkbox']:checked)::before {
+		content: '';
+		display: block;
+		height: 100%;
+		background: var(--form-on-mark);
+		mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.75 8.25 6.75 11.25 12.25 5'/%3E%3C/svg%3E") center / contain no-repeat;
+	}
+	/* The chosen radio button: a dot, ringed by the field's own fill. */
+	.so-form__toggle:where([type='radio']:checked) {
+		background: radial-gradient(circle, var(--form-mark) 0 40%, var(--form-field) 44%);
+	}
+	.so-form__toggle:where([aria-invalid='true']:not(:checked), .so-form__choices[aria-invalid='true'] *) {
+		border-color: var(--form-error);
+	}
+	@media (forced-colors: active) {
+		.so-form__toggle {
+			appearance: auto;
+		}
+		.so-form__toggle:where([type='checkbox']:checked)::before {
+			content: none;
+		}
 	}
 	.so-form__hint {
 		color: var(--form-quiet);
