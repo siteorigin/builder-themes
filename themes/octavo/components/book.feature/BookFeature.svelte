@@ -557,4 +557,11 @@
 			max-width: none;
 		}
 	}
+
+	/* With no cover the words open the section, so they keep their own room under the masthead. */
+	@container (max-width: 41.99rem) {
+		.book__inner:where(.book--layout-jacket:not(.book--covered) .book__inner) {
+			padding-block-start: var(--so-space-lg);
+		}
+	}
 </style>

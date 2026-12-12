@@ -1526,4 +1526,54 @@
 			grid-column: calc(var(--posts-rail) + 1) / -1;
 		}
 	}
+
+	/*
+	 * With no picture the large story is a cover made of type: its headline grows into the room the picture had and
+	 * stands at the panel's foot, and no column is kept for a picture that is not there.
+	 */
+	.posts__body:where(.posts--opener .posts__card--lead:not(.posts__card--pictured) > .posts__body) {
+		padding-block-start: var(--so-space-lg);
+	}
+	@container posts (min-width: 56rem) {
+		.posts__card:where(.posts--railed.posts--opener.posts--layout-lead .posts__card--lead:not(.posts__card--pictured)) {
+			grid-template-rows: minmax(0, 1fr);
+		}
+		.posts__body:where(.posts--railed.posts--opener.posts--layout-lead .posts__card--lead:not(.posts__card--pictured) > .posts__body) {
+			align-content: end;
+			padding-block: var(--so-space-md) var(--so-space-lg);
+		}
+		.posts__body:where(.posts--railed.posts--opener.posts--layout-lead .posts__card--lead:not(.posts__card--pictured) > .posts__body:has(> .posts__category)) {
+			grid-template-rows: auto minmax(0, 1fr);
+		}
+		.posts__headline:where(.posts--opener .posts__card--lead:not(.posts__card--pictured) .posts__headline) {
+			align-self: end;
+			font-size: min(calc(var(--so-text-display-size) * 2.1), 9cqi);
+		}
+		.posts__body:where(.posts--railed.posts--layout-feature:not(.posts--under) .posts__card--lead:not(.posts__card--pictured) > .posts__body) {
+			grid-column: 1 / 8;
+			grid-row: 1;
+		}
+		.posts__rail:where(.posts--railed.posts--layout-feature:not(.posts--under) .posts__stories:has(.posts__card--lead:not(.posts__card--pictured)) .posts__rail) {
+			grid-column: 8 / -1;
+			grid-row: 1;
+			align-self: start;
+		}
+		.posts__stories:where(.posts--railed.posts--layout-feature .posts__stories:has(.posts__card--lead:not(.posts__card--pictured))) {
+			grid-template-rows: auto;
+			min-block-size: 0;
+		}
+		.posts__body:where(.posts--railed.posts--under.posts--layout-feature .posts__card--lead:not(.posts__card--pictured) > .posts__body) {
+			grid-column: 1 / 11;
+		}
+		.posts__headline:where(.posts--under .posts__card--lead:not(.posts__card--pictured) .posts__headline) {
+			font-size: min(calc(var(--so-text-display-size) * 1.7), 7.4cqi);
+		}
+	}
+
+	/* On a phone the picture keeps its own wide shape too, so the air drawn around its subject is not cut off. */
+	@container posts (max-width: 39.99rem) {
+		:where(.posts--opener.posts--under .posts__card--lead) :global(.posts__image) {
+			aspect-ratio: 3 / 2;
+		}
+	}
 </style>

@@ -395,7 +395,7 @@
 		:where(.edition__promise) :global(.edition__promise-image) {
 			grid-column: 1;
 			grid-row: 3 / span 4;
-			inline-size: calc(100% + var(--so-space-md));
+			inline-size: calc(100% - var(--so-space-lg));
 			max-block-size: none;
 			margin-inline: calc(-1 * var(--so-space-lg)) 0;
 			margin-block-start: calc(-1 * var(--so-space-xs));
@@ -469,6 +469,17 @@
 		/* The page's first part sits level with the kicker. */
 		:where(.edition--layout-open) :is(.edition__heading, .edition__lead, .edition__excerpt, .edition__note):where(.edition__masthead + *, :first-child) {
 			margin-block-start: 0;
+		}
+	}
+
+	/* With no picture the promise is larger in its own columns and the letter is as long as its words. */
+	@container edition (min-width: 56rem) {
+		.edition__sheet:where(.edition--layout-opening .edition__inner:not(:has(> .edition__promise > :global(.edition__promise-image))) > .edition__sheet) {
+			min-block-size: 0;
+			padding-block-end: var(--so-space-xl);
+		}
+		.edition__promise-heading:where(.edition--layout-opening:not(.edition--long) .edition__promise:not(:has(> :global(.edition__promise-image))) .edition__promise-heading) {
+			font-size: min(calc(var(--so-text-display-size) * 1.7), 7.6cqi);
 		}
 	}
 </style>

@@ -306,4 +306,20 @@
 			grid-column: 1 / calc(round(var(--hero-columns) * 8 / 12, 1) + 1);
 		}
 	}
+
+	/* A cover with no picture is the statement alone: larger, on a field as deep as its words need. */
+	@media (min-width: 1024px) {
+		.hero__container:where(.hero--bare:is(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__container) {
+			min-block-size: 26rem;
+		}
+		.hero__heading:where(.hero--bare:is(.hero--tone-cover, .hero--tone-cover-2, .hero--tone-cover-3) .hero__heading) {
+			font-size: min(calc(var(--so-text-display-size) * 1.6), 7.4cqi);
+		}
+	}
+
+	/* With no caption nothing is kept for one, so the picture meets the section's edge. */
+	.hero__figure:where(:not(:has(> .hero__caption))) {
+		row-gap: 0;
+		grid-template-rows: minmax(0, 1fr);
+	}
 </style>

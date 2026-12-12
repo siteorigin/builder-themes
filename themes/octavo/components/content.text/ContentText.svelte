@@ -352,4 +352,8 @@
 			padding-inline-start: clamp(0px, 9cqi, 8rem);
 		}
 	}
+
+	:where(.text--layout-letter .text__content) :global(.text__body p) {
+		text-wrap: pretty;
+	}
 </style>

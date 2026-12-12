@@ -98,7 +98,7 @@ export const AUTHOR_COLLECTIONS: KitCollection[] = [
         draft: false,
         excerpt: 'A reading from The Salt Ledger, then questions from the room.',
         values: { date: '2027-02-18', status: 'Upcoming', venue: 'The Reading Room', city: 'Harbour Town' },
-        body: md('Mara reads from the first chapters of The Salt Ledger, then takes questions from the room.')
+        body: md('Mara reads from the first chapters of The Salt Ledger, then takes questions from the room.', 'To ask about the evening, or to invite her to another, [write to Mara](/contact/).')
       },
       {
         title: 'A morning talk on writing small',

@@ -273,7 +273,7 @@ export function neighbours(b: ContentBuilder, place: 'reading' | 'inline' = 'rea
         name: 'Title',
         styles: {
           base: { textStyle: tok('text.h4'), customCss: 'text-wrap: pretty; text-decoration-line: underline; text-decoration-color: transparent; text-underline-offset: 0.2em; text-decoration-thickness: 1px; transition: text-decoration-color 150ms' },
-          'base:groupHover': { customCss: 'text-decoration-color: currentColor' }
+          'base:groupHover': { textDecorationColor: 'currentColor' }
         }
       })
     ]);

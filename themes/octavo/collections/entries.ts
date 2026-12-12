@@ -188,9 +188,9 @@ export const EVENT_LAYOUT = collectionLayout(
         b.el('header-column', 'div', { name: 'Header column', styles: { base: wide({ gap: tok('space.lg') }) } }, [
           b.text('status', 'p', { $entry: 'field.status' }, { name: 'Status', when: { $entry: 'field.status' }, styles: { textStyle: tok('text.eyebrow') } }),
           b.text('date', 'p', { $entry: 'field.date' }, { name: 'Date', when: { $entry: 'field.date' }, datetime: { $entry: 'field.date' }, styles: { textStyle: tok('text.display'), customCss: 'font-size: min(calc(var(--so-text-display-size) * 1.7), 10.5vw); line-height: 0.95; text-wrap: balance' } }),
-          b.el('header-foot', 'div', { name: 'Title and place', styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.2xl'), rowGap: tok('space.sm'), align: 'baseline', justify: 'space-between' } } }, [
-            b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h2'), customCss: 'flex: 1 1 20rem; max-width: 22em; text-wrap: balance' } }),
-            b.el('place', 'div', { name: 'Place', collapseEmpty: true, styles: { base: { layout: 'stack', gap: 0, textStyle: tok('text.lead') } } }, [
+          b.el('header-foot', 'div', { name: 'Title and place', styles: { base: { layout: 'stack', gap: tok('space.xs') } } }, [
+            b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h2'), customCss: 'max-width: 22em; text-wrap: balance' } }),
+            b.el('place', 'div', { name: 'Place', collapseEmpty: true, styles: { base: { layout: 'row', wrap: true, columnGap: tok('space.md'), rowGap: 0, textStyle: tok('text.lead') } } }, [
               b.text('venue', 'p', { $entry: 'field.venue' }, { name: 'Venue', when: { $entry: 'field.venue' } }),
               b.text('city', 'p', { $entry: 'field.city' }, { name: 'City', when: { $entry: 'field.city' } })
             ])

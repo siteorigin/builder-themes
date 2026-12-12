@@ -58,8 +58,8 @@ export const OCTAVO_LAYOUTS: PageLayout[] = [
     b.place('nav.topics'),
     b.place('blog.posts', { heading: '', eyebrow: '', count: 12 }, { variant: { layout: 'ledger' } })
   ]),
-  pageLayout({ id: 'newsletter', name: 'Newsletter', description: 'The promise and cadence, a sample edition, the signup and the questions people ask before subscribing.', category: 'landing', tags: ['newsletter', 'subscribe', 'email', 'signup'] }, (b) => [
-    intro(b, { heading: 'Subscribe', lead: 'One short email on a set day. Read a sample first.' }),
+  pageLayout({ id: 'newsletter', name: 'Newsletter', description: 'The promise and cadence, one edition to read, the signup and the questions people ask before subscribing.', category: 'landing', tags: ['newsletter', 'subscribe', 'email', 'signup'] }, (b) => [
+    intro(b, { heading: 'Subscribe', lead: 'One short email on a set day. Read an edition first.' }),
     b.place('edition.preview', {}, muted),
     signupSection(b, { endpoint: '', accessKey: '' }),
     b.place('faq.list', { eyebrow: '', heading: 'Before you subscribe' }, muted)

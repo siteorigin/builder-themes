@@ -34,7 +34,7 @@ export const OCTAVO_PATTERNS: Pattern[] = [
   pattern({ id: 'contributors-block', name: 'Contributors', description: 'The people who write or speak on the site: a portrait, a name, a role and a line of biography.', category: 'team', tags: ['contributors', 'authors', 'guests', 'people'] }, (b) => [b.place('team.grid', {}, muted)]),
 
   // Subscriptions and creators.
-  pattern({ id: 'newsletter-promise', name: 'Newsletter promise', description: 'The promise and cadence, a sample edition and the signup.', category: 'conversion', tags: ['newsletter', 'subscribe', 'promise', 'sample', 'signup'] }, (b) => [
+  pattern({ id: 'newsletter-promise', name: 'Newsletter promise', description: 'The promise and cadence, one edition to read and the signup.', category: 'conversion', tags: ['newsletter', 'subscribe', 'promise', 'sample', 'signup'] }, (b) => [
     b.place('edition.preview', {}, muted),
     signupSection(b, { endpoint: '', accessKey: '' })
   ]),

@@ -442,6 +442,14 @@ body .so-rich.so-article-body > * + h2 { margin-top: 1.4em; }
 body .so-rich.so-article-body > * + :is(h3, h4) { margin-top: 1.5em; }
 body .so-rich.so-article-body > :is(h2, h3, h4) + * { margin-top: 0.55em; }
 /* A quotation is the theme's one pull style, as the Text section sets it: the deck's size, upright, between two hairlines. */
+/* A conversation: a paragraph that opens with a bold name on a line of its own. The name stands over the words, and
+   hangs in the margin beside them where the page has one. */
+body .so-rich.so-article-body > p > strong:first-child:has(+ br) { font-family: var(--so-text-h3-family); font-weight: var(--so-text-h3-weight); color: var(--so-color-brand); }
+@media (min-width: 1100px) {
+  body .so-rich.so-article-body > p:has(> strong:first-child + br) { position: relative; }
+  body .so-rich.so-article-body > p > strong:first-child:has(+ br) { position: absolute; inset-inline-end: calc(100% + var(--so-space-lg)); inline-size: 9rem; text-align: end; }
+  body .so-rich.so-article-body > p > strong:first-child + br { display: none; }
+}
 body .so-rich.so-article-body > blockquote { margin-block: 1.6em; margin-inline: 0; padding-block: var(--so-space-md); padding-inline-start: 0; border-inline-start: 0; border-block: 1px solid color-mix(in srgb, currentColor 28%, transparent); font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); font-style: normal; text-wrap: pretty; }
 body .so-rich.so-article-body > blockquote + * { margin-top: 0; }
 body .so-rich.so-article-body > :is(p, blockquote):last-child::after,
@@ -541,7 +549,7 @@ body article > header .so-rich a, body .so-article-body ~ footer .so-rich a { di
 }
 /* The run itself is a sheet of paper on the first cover ink, as an edition's own page is. */
 .so-archive:has(> .so-archive__inner > .so-archive__list--narrow):not(:has(.so-archive__post)) { background-color: var(--so-color-cover); color: var(--so-color-on-cover); padding-block-end: 0; }
-.so-archive:has(> .so-archive__inner > .so-archive__list--narrow):not(:has(.so-archive__post)) :is(.so-archive__header, .so-archive__header a) { color: inherit; }
+.so-archive:has(> .so-archive__inner > .so-archive__list--narrow):not(:has(.so-archive__post)) .so-archive__header * { color: inherit; }
 .so-archive .so-archive__inner > ul.so-archive__list--narrow:not(:has(.so-archive__post)) { padding: var(--so-space-sm) clamp(var(--so-space-md), 6vw, var(--so-space-2xl)) var(--so-space-2xl); border-block: 0; background-color: var(--so-color-surface); color: var(--so-color-text); }
 .so-archive:has(> .so-archive__inner > .so-archive__list--narrow):not(:has(.so-archive__post)) .so-archive__inner:has(> .so-archive__pages) { padding-block-end: var(--so-space-xl); }
 

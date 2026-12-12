@@ -437,4 +437,21 @@
 		font-size: min(calc(var(--so-text-display-size) * 1.4), 11cqi);
 		line-height: var(--so-text-display-line-height);
 	}
+
+	/* A poster with no picture is the heading across the page and the text under it, on the publication's heading rail. */
+	@container (min-width: 40rem) {
+		.media__content:where(:is(.media--layout-poster, .media--layout-poster-end).media--text-only .media__content) {
+			grid-column: 1 / -1;
+			padding-inline: 0;
+		}
+	}
+	@container (min-width: 56rem) {
+		.media__title:where(:is(.media--layout-poster, .media--layout-poster-end).media--text-only .media__title) {
+			grid-column: 1 / -1;
+		}
+		.media__text:where(:is(.media--layout-poster, .media--layout-poster-end).media--text-only .media__text) {
+			grid-column: calc(var(--media-rail) + 1) / -1;
+			padding-block-start: 0;
+		}
+	}
 </style>

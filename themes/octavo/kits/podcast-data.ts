@@ -33,7 +33,7 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         publishedAt: '2026-12-03',
         draft: false,
         authors: [{ credit: 'Ellis Marlow' }, { credit: 'Ada Renner' }],
-        excerpt: 'Ada Renner on keeping one paper notebook while everything around it changed. With a transcript.',
+        excerpt: 'Ada Renner on keeping one paper notebook while everything around it changed. With part of the transcript.',
         featuredImage: sampleRef('two-microphones'),
         values: { length: '42 minutes', number: 'Episode 6' },
         body: md(
@@ -44,10 +44,10 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
           '- The one rule for deciding what moves to a file.',
           '- What she does when a notebook is full.',
           '## Transcript (excerpt)',
-          '**Ellis:** What is the first thing you write in a new notebook?',
-          '**Ada:** The date, and a sentence about why I started it. Not a plan, just a sentence.',
-          '**Ellis:** And when it is full?',
-          '**Ada:** I read it from the beginning, once, and write one page about it. Then it goes on the shelf.'
+          '**Ellis**\\\nWhat is the first thing you write in a new notebook?',
+          '**Ada**\\\nThe date, and a sentence about why I started it. Not a plan, just a sentence.',
+          '**Ellis**\\\nAnd when it is full?',
+          '**Ada**\\\nI read it from the beginning, once, and write one page about it. Then it goes on the shelf.'
         )
       },
       {
@@ -73,15 +73,15 @@ export const PODCAST_COLLECTIONS: KitCollection[] = [
         publishedAt: '2026-11-05',
         draft: false,
         authors: [{ credit: 'Ellis Marlow' }, { credit: 'Suri Hale' }],
-        excerpt: 'Suri Hale goes through a drawer of ten-year-old notes and reads them aloud. With a transcript.',
+        excerpt: 'Suri Hale goes through a drawer of ten-year-old notes and reads them aloud. With part of the transcript.',
         featuredImage: sampleRef('episode-art-drawer'),
         values: { length: '47 minutes', number: 'Episode 4' },
         body: md(
           '## In this episode',
           'Suri opens a drawer of old notes for the first time in a decade and talks through what is in it.',
           '## Transcript (excerpt)',
-          '**Ellis:** What is the oldest thing in there?',
-          '**Suri:** A list of things to do before moving house. Two of them are still not done.'
+          '**Ellis**\\\nWhat is the oldest thing in there?',
+          '**Suri**\\\nA list of things to do before moving house. Two of them are still not done.'
         )
       },
       {

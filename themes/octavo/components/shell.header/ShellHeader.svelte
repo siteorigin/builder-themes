@@ -143,6 +143,8 @@
 	const noticeText = $derived(typeof notice === 'string' ? notice.trim() : '');
 	const noticeLinked = $derived(!!noticeText && has(noticeLabel) && !!noticeLink?.href);
 	const ctaShown = $derived(has(ctaLabel) && !!ctaLink?.href);
+	// On a phone the name, the action and Menu share one line only while the two labels are short enough together.
+	const longAction = $derived(ctaLabel.length > 12 || name.length + ctaLabel.length > 18);
 	// The strapline: what the publication is, in a line, beside the routes.
 	const strap = $derived(typeof tagline === 'string' ? tagline.trim() : '');
 	// Only a header with links has a menu: a button that opens nothing is left out. The action is never in it.
@@ -525,7 +527,7 @@
 				aria-current={ctaLink && leadsHere(ctaLink) ? 'page' : undefined}
 				data-siteorigin-event={ctaLink.event}
 				onclick={chose}
-				class={['so-header__cta', ctaLabel.length > 12 && 'so-header__cta--long', (leadsHere(ctaLink) || inSection(ctaLink)) && 'so-header__cta--current', so_o?.action]}>{ctaLabel}</SoLink
+				class={['so-header__cta', longAction && 'so-header__cta--long', (leadsHere(ctaLink) || inSection(ctaLink)) && 'so-header__cta--current', so_o?.action]}>{ctaLabel}</SoLink
 			>
 		{/if}
 	</div>
@@ -1100,6 +1102,15 @@
 		/* With a short action between them, the two controls sit together at the line's end. */
 		.so-header__menu:where(.so-header__inner:has(> :global(.so-header__cta:not(.so-header__cta--long))):not(:has(.so-header__name--mid, .so-header__name--long)) > *) {
 			margin-inline-start: 0;
+		}
+		/* The narrowest phones: the three stay on one line in the widest of the faces too. */
+		@media (max-width: 389.98px) {
+			:where(.so-header__inner:not(:has(.so-header__name--mid, .so-header__name--long))) :global(.so-header__cta:where(:not(.so-header__cta--long))) {
+				padding-inline: var(--so-space-xs);
+			}
+			.so-header__toggle:where(.so-header__inner:has(> :global(.so-header__cta:not(.so-header__cta--long))) .so-header__toggle) {
+				padding-inline-start: 0;
+			}
 		}
 		/* A long action leaves the name and Menu their line and takes the next. */
 		:where(.so-header__inner:not(:has(.so-header__name--mid, .so-header__name--long))) :global(.so-header__cta--long) {
