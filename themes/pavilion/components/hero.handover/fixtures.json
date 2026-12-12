@@ -1,0 +1,262 @@
+{
+	"pictured": {
+		"props": {
+			"eyebrow": "Mission",
+			"image": {
+				"assetId": "@media:charity-hands",
+				"alt": "Two volunteers passing a wooden crate of vegetables across a folding table"
+			},
+			"lead": "Three open programmes, in one hall. This is what they are for, and how we decide what to do.",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "Open to",
+					"value": "Anyone who lives or works nearby"
+				},
+				{
+					"id": "item-2",
+					"label": "Run by",
+					"value": "Volunteers and a small coordinating group"
+				}
+			]
+		}
+	},
+	"no-picture": {
+		"props": {
+			"eyebrow": "Mission",
+			"image": {
+				"assetId": null,
+				"alt": ""
+			},
+			"lead": "Three open programmes, in one hall. This is what they are for, and how we decide what to do.",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "Open to",
+					"value": "Anyone who lives or works nearby"
+				},
+				{
+					"id": "item-2",
+					"label": "Run by",
+					"value": "Volunteers and a small coordinating group"
+				}
+			]
+		}
+	},
+	"one-heading": {
+		"props": {
+			"eyebrow": "Mission",
+			"image": {
+				"assetId": "@media:charity-hands",
+				"alt": "Two volunteers passing a wooden crate of vegetables across a folding table"
+			},
+			"lead": "Three open programmes, in one hall. This is what they are for, and how we decide what to do.",
+			"facts": [],
+			"heading": "Neighbours helping neighbours",
+			"headingEnd": ""
+		}
+	},
+	"long-copy": {
+		"props": {
+			"eyebrow": "Mission",
+			"image": {
+				"assetId": "@media:charity-hands",
+				"alt": "Two volunteers passing a wooden crate of vegetables across a folding table"
+			},
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "Open to",
+					"value": "Anyone who lives or works nearby"
+				},
+				{
+					"id": "item-2",
+					"label": "Run by",
+					"value": "Volunteers and a small coordinating group"
+				},
+				{
+					"id": "item-3",
+					"label": "Where",
+					"value": "Millbrook Community Hall, 12 Cedar Lane"
+				},
+				{
+					"id": "item-4",
+					"label": "Languages",
+					"value": "English"
+				}
+			],
+			"heading": "Neighbourhood organisations",
+			"headingEnd": "sharing responsibilities with everybody who lives here",
+			"actionLabel": "Get involved",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		}
+	},
+	"split-join-narrow": {
+		"props": {
+			"eyebrow": "Mission",
+			"image": {
+				"assetId": "@media:charity-hands",
+				"alt": "Two volunteers passing a wooden crate of vegetables across a folding table"
+			},
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "Open to",
+					"value": "Anyone who lives or works nearby"
+				},
+				{
+					"id": "item-2",
+					"label": "Run by",
+					"value": "Volunteers and a small coordinating group"
+				},
+				{
+					"id": "item-3",
+					"label": "Where",
+					"value": "Millbrook Community Hall, 12 Cedar Lane"
+				},
+				{
+					"id": "item-4",
+					"label": "Languages",
+					"value": "English"
+				}
+			],
+			"heading": "Neighbourhood organisations",
+			"headingEnd": "sharing responsibilities with everybody who lives here",
+			"actionLabel": "Get involved",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:joinShare": 5
+				}
+			}
+		}
+	},
+	"split-join-wide": {
+		"props": {
+			"eyebrow": "Mission",
+			"image": {
+				"assetId": "@media:charity-hands",
+				"alt": "Two volunteers passing a wooden crate of vegetables across a folding table"
+			},
+			"lead": "A longer passage that runs to three or four sentences, to show how the section holds more text than its defaults give, and stays easy to read beside the heading.",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "Open to",
+					"value": "Anyone who lives or works nearby"
+				},
+				{
+					"id": "item-2",
+					"label": "Run by",
+					"value": "Volunteers and a small coordinating group"
+				},
+				{
+					"id": "item-3",
+					"label": "Where",
+					"value": "Millbrook Community Hall, 12 Cedar Lane"
+				},
+				{
+					"id": "item-4",
+					"label": "Languages",
+					"value": "English"
+				}
+			],
+			"heading": "Neighbourhood organisations",
+			"headingEnd": "sharing responsibilities with everybody who lives here",
+			"actionLabel": "Get involved",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:joinShare": 7
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"eyebrow": "Mission",
+			"image": {
+				"assetId": "@media:charity-hands",
+				"alt": "Two volunteers passing a wooden crate of vegetables across a folding table"
+			},
+			"lead": "Three open programmes, in one hall. This is what they are for, and how we decide what to do.",
+			"facts": [
+				{
+					"id": "item-1",
+					"label": "Open to",
+					"value": "Anyone who lives or works nearby"
+				},
+				{
+					"id": "item-2",
+					"label": "Run by",
+					"value": "Volunteers and a small coordinating group"
+				}
+			],
+			"actionLabel": "Get involved",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"paddingBlock": "96px",
+					"minHeight": "1200px"
+				}
+			},
+			"container": {
+				"base": {
+					"maxWidth": "1000px"
+				}
+			},
+			"figure": {
+				"base": {
+					"minHeight": "560px",
+					"radius": "0px"
+				}
+			},
+			"startColumn": {
+				"base": {
+					"rowGap": "48px"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "260px"
+				}
+			},
+			"action": {
+				"base": {
+					"paddingBlock": "24px",
+					"paddingInline": "48px"
+				}
+			},
+			"facts": {
+				"base": {
+					"gap": "64px"
+				}
+			},
+			"factValue": {
+				"base": {
+					"maxWidth": "140px"
+				}
+			}
+		}
+	}
+}

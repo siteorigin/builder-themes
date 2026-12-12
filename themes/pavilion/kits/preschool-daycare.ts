@@ -7,12 +7,12 @@
  *
  * Route plan
  *   /                          Home: introduction and visit action, age-group routes, a glimpse of the day, approach, team, a visit
- *   /learning-and-care/        Learning and care: the garden across the page, then what children do
+ *   /learning-and-care/        Learning and care: what children do, hung from a mobile, then rest, meals and care
  *   /age-groups/               age-groups collection index (archive layout `preschool-age-groups`)
  *   /age-groups/<slug>/        age-group page (entry layout `preschool-age-group`)
  *   /typical-day/              Typical day: opens on the day itself (the `routine` collection, in order)
  *   /team/                     Team: opens on the portraits (the `staff` collection)
- *   /admissions/               Admissions: opens on the four steps (then practical facts, the `faqs` collection)
+ *   /admissions/               Admissions: the four steps beside two trails of boot prints (then practical facts, the `faqs` collection)
  *   /contact/                  Contact: the entrance and the contacts, then the parent enquiry form
  * `staff`, `routine` and `faqs` are data only (no pages of their own): other pages show them.
  *
@@ -178,60 +178,16 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
       }),
 
       kitPage({ key: 'learning-and-care', title: 'Learning and care', route: '/learning-and-care/', description: 'How {siteName} supports learning and looks after each child through the day.' }, (b) => [
-        b.place(
-          'hero.split',
-          {
-            eyebrow: 'Learning and care',
-            heading: 'Play is how we learn. Care is in all of it',
-            lead: 'Arriving, eating, resting and going home are as much a part of the day as paint and stories.',
-            primaryLabel: '',
-            primaryLink: NO_LINK,
-            secondaryLabel: '',
-            secondaryLink: NO_LINK,
-            dateLabel: '',
-            dateDay: '',
-            dateTime: '',
-            facts: [
-            { label: 'Indoors', value: 'Making, stories and quiet rest' },
-            { label: 'Outdoors', value: 'In the garden whenever the weather allows' }
-            ],
-            note: '',
-            image: sampleImage('preschool-garden')
-          },
-          { variant: { layout: 'wide', size: 'page' }, overrides: { container: { base: { 'var:copyShare': 8 } } } }
-        ),
-        b.place('features.alternating', {
-          eyebrow: '',
-          heading: 'What children do',
-          lead: 'Three of the things that fill the day.',
+        // What fills a day, as the mobile over the nap room's beds would carry it.
+        b.place('hero.mobile', {
+          eyebrow: 'Learning and care',
+          heading: 'Play is how we learn. Care is in all of it',
+          lead: 'Arriving, eating, resting and going home are as much a part of the day as paint and stories.',
           items: [
-            {
-              eyebrow: 'Making',
-              title: 'Art, paint and making things',
-              text: 'A low art table is always set out with paper, paint and brushes. Children choose what to make, and the process matters more than the result.',
-              image: sampleImage('preschool-art-table'),
-              side: 'end',
-              linkLabel: '',
-              link: NO_LINK
-            },
-            {
-              eyebrow: 'Language',
-              title: 'Stories, songs and talking',
-              text: 'A reading corner with books at child height, and adults who read, sing and talk through the day, so language grows in ordinary moments.',
-              image: sampleImage('preschool-reading'),
-              side: 'start',
-              linkLabel: '',
-              link: NO_LINK
-            },
-            {
-              eyebrow: 'Outdoors',
-              title: 'Mud, water and the garden',
-              text: 'A garden with a young oak, a sandpit and a mud kitchen. Children dig, pour, build and watch things grow, whatever the season.',
-              image: sampleImage('preschool-mud-kitchen'),
-              side: 'end',
-              linkLabel: '',
-              link: NO_LINK
-            }
+            { title: 'Making', text: 'A low table is always set out with paper, paint and brushes. Children choose what to make, and the process matters more than the result.', drawing: 'brush' },
+            { title: 'Stories, songs and talking', text: 'Books at child height, and adults who read, sing and talk through the day, so language grows in ordinary moments.', drawing: 'book' },
+            { title: 'Mud, water and the garden', text: 'A young oak, a sandpit and a mud kitchen. Children dig, pour, build and watch things grow, whatever the season.', drawing: 'can' },
+            { title: 'Quiet rest', text: 'Low beds and soft light after lunch. Nobody has to sleep.', drawing: 'pillow' }
           ]
         }),
         b.place(
@@ -324,22 +280,21 @@ export const PRESCHOOL_DAYCARE_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'admissions', title: 'Admissions', route: '/admissions/', description: 'How admissions work at {siteName}: the steps, the practical facts and answers to common questions.' }, (b) => {
         const steps = b.place(
-          'content.steps',
+          'hero.footprints',
           {
             eyebrow: 'Admissions',
             heading: 'How to start at {siteName}',
             headingLevel: 'h1',
             lead: 'Four steps, with a visit first. Nobody is asked to decide before they have seen the rooms.',
             steps: [
-              { icon: 'calendar-check', title: 'Arrange a visit', description: 'Phone or email us. Tell us the age group you are interested in and the time of year you would like to visit.' },
-              { icon: 'door-open', title: 'Visit and ask', description: 'Look around the rooms and garden, meet the team and ask about the day, the group and anything else.' },
-              { icon: 'message-circle', title: 'Agree a start', description: 'We talk through hours, fees and a start date, and tell you what is available.' },
-              { icon: 'sprout', title: 'Settle in', description: 'A few short sessions first, so your child gets to know the place and the people before full days.' }
+              { title: 'Arrange a visit', description: 'Phone or email us. Tell us the age group you are interested in and the time of year you would like to visit.' },
+              { title: 'Visit and ask', description: 'Look around the rooms and garden, meet the team and ask about the day, the group and anything else.' },
+              { title: 'Agree a start', description: 'We talk through hours, fees and a start date, and tell you what is available.' },
+              { title: 'Settle in', description: 'A few short sessions first, so your child gets to know the place and the people before full days.' }
             ],
             actionLabel: 'Arrange a visit',
             actionLink: pageLink('contact')
-          },
-          { variant: { tone: 'opening' } }
+          }
         );
         const facts = b.place(
           'info.panel',

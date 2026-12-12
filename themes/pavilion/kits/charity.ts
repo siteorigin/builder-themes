@@ -7,7 +7,7 @@
  *   /                          Home                       hero.bands, routes.audience (programmes, with their times),
  *                                                         blog.featured (inverse), routes.audience (rows: volunteer,
  *                                                         donate), info.panel, cta.banner (joined board)
- *   /mission/                  Mission                    hero.split (garden beside the statement), content.text,
+ *   /mission/                  Mission                    hero.handover (a crate across two grounds), content.text,
  *                                                         info.panel (organisation profile),
  *                                                         team.grid, faq.list, cta.banner
  *   /programmes/               Programmes (archive)       collection `programmes`, layout charity-programmes-index
@@ -525,28 +525,17 @@ export const CHARITY_KIT: SiteKit = siteKit(
         )
       ]),
       kitPage({ key: 'mission', title: 'Mission', route: '/mission/', description: 'What {siteName} is for, how it works and who is behind it.' }, (b) => [
-        b.place(
-          'hero.split',
-          {
-            eyebrow: 'Mission',
-            heading: 'Neighbours helping neighbours',
-            lead: 'Three open programmes, in one hall. This is what they are for, and how we decide what to do.',
-            primaryLabel: '',
-            primaryLink: NO_LINK,
-            secondaryLabel: '',
-            secondaryLink: NO_LINK,
-            dateLabel: '',
-            dateDay: '',
-            dateTime: '',
-            facts: [
+        b.place('hero.handover', {
+          eyebrow: 'Mission',
+          heading: 'Neighbours',
+          headingEnd: 'helping neighbours',
+          image: sampleImage('charity-hands'),
+          lead: 'Three open programmes, in one hall. This is what they are for, and how we decide what to do.',
+          facts: [
             { label: 'Open to', value: 'Anyone who lives or works nearby' },
             { label: 'Run by', value: 'Volunteers and a small coordinating group' }
-            ],
-            note: '',
-            image: sampleImage('charity-garden')
-          },
-          { variant: { layout: 'media-start', size: 'page', tone: 'brand' }, overrides: { container: { base: { 'var:copyShare': 6 } } } }
-        ),
+          ]
+        }),
         b.place('content.text', {
           eyebrow: 'What we do',
           heading: 'Useful things, done together',
