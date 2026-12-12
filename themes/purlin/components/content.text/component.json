@@ -233,6 +233,9 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Sign"
 				}
 			}
 		},

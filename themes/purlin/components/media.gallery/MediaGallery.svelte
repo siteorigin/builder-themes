@@ -20,6 +20,7 @@
 		images = [],
 		imageEntrance = 'none',
 		variant_tone = 'default',
+		variant_layout = 'default',
 		so_text,
 		so_editing,
 		so_oi,
@@ -45,7 +46,7 @@
      editor keeps it, so its heading and the pictures to fill stay in reach. -->
 {#if has(shown) || (so_editing && hasIntro)}
 <section
-	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, so_o?.root, className]}
+	class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--layout-${variant_layout}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['gallery__inner', so_o?.container]}>
@@ -139,7 +140,16 @@
 		text-transform: var(--so-text-h2-transform, none);
 		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
+	}	/* As a page's title the heading takes the page title's size. */
+	.gallery__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
 	}
+
 	.gallery__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--gallery-quiet); text-wrap: pretty; }
 
 	/* Tight gutters and 3:2 crops: a wall of real work, two across on a phone, three from tablet. */
@@ -166,6 +176,21 @@
 		/* Two pictures (a before and an after) or four share the width in pairs rather than leaving a third column
 		   empty. */
 		.gallery__grid:where(:has(> :last-child:nth-child(2)), :has(> :last-child:nth-child(4))) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--so-space-md); }
+	}
+	/* A large first picture: two columns and two rows of the wall, the rest fitted round it. */
+	@media (min-width: 768px) {
+		:where(.gallery--layout-lead) .gallery__grid:where(:has(> :nth-child(3))) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--so-space-sm); }
+		:where(.gallery--layout-lead) .gallery__item:where(:first-child:not(:nth-last-child(-n + 2))) { grid-column: span 2; grid-row: span 2; }
+	}
+	@media (min-width: 768px) {
+		/* Four: the first across the wall, three under it. Five: two by two and four beside. No picture is left alone. */
+		:where(.gallery--layout-lead) .gallery__item:where(:first-child:nth-last-child(4)) { grid-column: 1 / -1; grid-row: auto; }
+		:where(.gallery--layout-lead .gallery__item:first-child:nth-last-child(4)) :global(.gallery__image) { aspect-ratio: 2 / 1; }
+		:where(.gallery--layout-lead) .gallery__grid:where(:has(> :nth-child(5):last-child)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	}
+	@media (max-width: 767.98px) {
+		:where(.gallery--layout-lead) .gallery__item:where(:first-child, :last-child:nth-child(even)) { grid-column: 1 / -1; }
+		:where(.gallery--layout-lead .gallery__item:last-child:nth-child(even)) :global(.gallery__image) { aspect-ratio: 2 / 1; }
 	}
 	/* One picture takes the width rather than half of it, up to a size it can be looked at (52rem), from the start edge.
 	   It follows the column rules above so it holds at every width. */

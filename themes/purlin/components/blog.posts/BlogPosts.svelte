@@ -125,7 +125,19 @@
 		--posts-rule: color-mix(in srgb, currentColor 26%, transparent);
 		--posts-quiet: color-mix(in srgb, currentColor 80%, transparent);
 		--posts-field: color-mix(in srgb, currentColor 8%, transparent);
+	}	/* The opening sign's ground, for a section that opens its page. */
+	:where(.posts--tone-brand) {
+		background-color: var(--so-color-sign, var(--so-color-brand));
+		color: var(--so-color-on-sign, var(--so-color-on-brand));
+		--posts-rule: color-mix(in srgb, currentColor 30%, transparent);
+		--posts-quiet: color-mix(in srgb, currentColor 88%, transparent);
+		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
+		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
 	}
+
 
 	:where(.posts) { --posts-cols: minmax(0, 15rem) minmax(0, 1fr); --posts-n: 3; --posts-ratio: 3 / 2; --posts-image-order: 0; }
 	:where(.posts--columns-2) { --posts-n: 2; }
@@ -168,7 +180,16 @@
 		text-transform: var(--so-text-h2-transform, none);
 		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
+	}	/* As a page's title the heading takes the page title's size. */
+	.posts__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
 	}
+
 	.posts__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--posts-quiet); text-wrap: pretty; }
 
 	/* Latest notes as ruled rows: a hairline above each, a 3:2 thumbnail at the start edge, then the category, the title,
@@ -280,7 +301,10 @@
 		:where(.posts--layout-standard, .posts--layout-image-left, .posts--layout-image-right, .posts--layout-alternating) { --posts-cols: minmax(0, 18rem) minmax(0, 1fr); }
 		/* A picture at the end edge is a thumbnail: the titles down the start edge are what a visitor scans. */
 		:where(.posts--layout-image-right) { --posts-cols: minmax(0, 1fr) minmax(0, 11rem); }
-		:where(.posts--layout-alternating) .posts__item:where(:nth-child(even)) { --posts-cols: minmax(0, 1fr) minmax(0, 18rem); }
+		/* Alternating rows carry a large picture, so words and picture meet in the middle of the row. */
+		:where(.posts--layout-alternating) { --posts-cols: minmax(0, 5fr) minmax(0, 7fr); }
+		:where(.posts--layout-alternating) .posts__item { align-items: center; }
+		:where(.posts--layout-alternating) .posts__item:where(:nth-child(even)) { --posts-cols: minmax(0, 7fr) minmax(0, 5fr); }
 		:where(.posts--layout-grid, .posts--layout-masonry, .posts--layout-featured) .posts__list { grid-template-columns: repeat(var(--posts-n), minmax(0, 1fr)); }
 		/* Two entries in a grid of three or four share the row as halves rather than leaving an empty slot at the end. */
 		:where(.posts--layout-grid, .posts--layout-masonry) .posts__list:where(:has(> .posts__item:nth-child(2):last-child)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }

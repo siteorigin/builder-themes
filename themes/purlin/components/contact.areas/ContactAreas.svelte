@@ -143,7 +143,31 @@
 		--areas-ink: currentColor;
 		/* The focus token is drawn for light grounds; on the dark ground the ring takes the text's own colour. */
 		--areas-focus: currentColor;
+	}	/* The opening sign's ground, for a section that opens its page. */
+	:where(.areas--tone-brand) {
+		background-color: var(--so-color-sign, var(--so-color-brand));
+		color: var(--so-color-on-sign, var(--so-color-on-brand));
+		--areas-rule: color-mix(in srgb, currentColor 30%, transparent);
+		--areas-quiet: color-mix(in srgb, currentColor 88%, transparent);
+		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
+		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
 	}
+	/* The highlight as a whole panel: the board at its loudest. */
+	:where(.areas--tone-accent) {
+		background-color: var(--so-color-accent);
+		color: var(--so-color-on-accent, var(--so-color-text));
+		--areas-rule: color-mix(in srgb, currentColor 34%, transparent);
+		--areas-quiet: color-mix(in srgb, currentColor 88%, transparent);
+		--so-surface-ink: var(--so-color-on-accent, var(--so-color-text));
+		--so-surface-ink-text: var(--so-color-accent);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
+		--so-eyebrow-mark: currentColor;
+	}
+
 	.areas {
 		align-content: center;
 		container: areas / inline-size;
@@ -306,7 +330,7 @@
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--areas-ink);
 	}
-	.areas__base::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-color-accent); }
+	.areas__base::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
 	.areas__area--base::before { content: ''; position: absolute; inset-block-start: -1px; inset-inline-start: 0; width: 2.5rem; height: 3px; background: var(--areas-ink); }
 
 	/* The edge of the area: a dashed row, what to do if your place is not listed. */

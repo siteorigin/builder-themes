@@ -54,7 +54,7 @@ const SHEET = serviceSheet(
   [
     { icon: 'phone', title: 'Ask for a booking', description: 'Tell us the car and what you notice. You do not need a diagnosis.' },
     { icon: 'calendar-check', title: 'We agree a day', description: 'We call you. The booking is confirmed then, not by the form.' },
-    { icon: 'search', title: 'We look first', description: 'You hear what we found and the price before we start.' },
+    { icon: 'search', title: 'We look first', description: 'You hear what we found and what the parts cost.' },
     { icon: 'key', title: 'You collect the car', description: 'With a written list of what we did.' }
   ]
 );
@@ -81,7 +81,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
           b.place('hero.split', {
             eyebrow: 'Independent garage · Westside',
             heading: 'Car servicing and repairs in Westside',
-            lead: 'Tell us the car and what it needs. We contact you to agree a day, and explain the work and the cost before we start.',
+            lead: 'Tell us the car and what it needs. We contact you to agree a day, look the car over and call you with the price.',
             primaryLabel: 'Request a booking',
             primaryLink: pageLink('contact'),
             secondaryLabel: 'Location and hours',
@@ -108,27 +108,10 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             },
             { variant: { layout: 'grid' } }
           ),
-          b.place(
-            'content.steps',
-            {
-              eyebrow: 'Booking a visit',
-              heading: 'How a booking request works',
-              lead: 'Sending the form asks for a time. It does not reserve one.',
-              steps: [
-                step('send', 'Send a request', 'Tell us the car, what it needs and the day you would prefer.'),
-                step('phone-call', 'We contact you', 'We reply to agree a day. Your booking is confirmed when we do.'),
-                step('key', 'Bring the car in', 'Drop it in during opening hours, or leave the keys in the drop box.'),
-                step('clipboard-check', 'Approve the work', 'We tell you what we found and what it costs before we go ahead.')
-              ],
-              actionLabel: 'Request a booking',
-              actionLink: pageLink('contact')
-            },
-            { variant: { tone: 'muted', layout: 'split' } }
-          ),
           b.place('features.grid', {
             eyebrow: 'Services',
             heading: 'What we work on',
-            lead: 'The jobs most cars need, described plainly. We quote each one after we have seen the car. Services has more on each.',
+            lead: 'The jobs most cars need, without the jargon. We quote each one after we have seen the car. Services has more on each.',
             items: [
               card('wrench', 'Car servicing', 'Oil, filters and the checks a service covers, written up so you know what was done.', 'More on servicing', entryLink('en_wwservice')),
               card('car', 'Brake repairs', 'Pads, discs and fluid, looked at first and replaced only if they need it.', 'More on brakes', entryLink('en_wwbrakes')),
@@ -142,9 +125,9 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             'content.media',
             {
               eyebrow: 'The workshop',
-              heading: 'A small, tidy workshop',
-              body: ['A lift, a clear floor and the tools within reach. Customers are welcome to see where the car will be.'],
-              points: [{ text: 'We show you the parts we replace.' }, { text: 'Work and costs are explained before we start.' }, { text: 'Cars are collected during opening hours.' }],
+              heading: 'One lift, everything in reach',
+              body: ['Customers are welcome to see where the car will be.'],
+              points: [{ text: 'We show you the parts we replace.' }, { text: 'We call you with the price, then pick up the spanners.' }, { text: 'Cars are collected during opening hours.' }],
               image: sampleImage('westside-bay'),
               actionLabel: 'See the workshop',
               actionLink: pageLink('workshop'),
@@ -154,21 +137,21 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
             { variant: { tone: 'muted', layout: 'media-end' } }
           ),
           b.place(
-            'faq.list',
+            'content.steps',
             {
-              eyebrow: 'Questions',
-              heading: 'Before you send a request',
-              lead: '',
-              items: [
-                question('Is the form a confirmed booking?', 'No. It is a request. We contact you to agree a day, and the booking is confirmed when we have agreed it with you.'),
-                question('Do I need to know what is wrong?', 'No. Describe what you notice, or choose “Not sure” on the form, and we will look at the car first.'),
-                question('Do I need the registration number?', 'It is optional. It helps us look up parts before the car arrives, but the form works without it.'),
-                question('Can I leave the keys outside opening hours?', 'Yes. There is a key drop box at the front door. Put your name, number and the car on the tag.'),
-                question('How do you price a job?', 'We quote each job after we have seen the car, and ask before we do any work that was not in the quote.'),
-                question('What if I need the car back quickly?', 'Say so in your request. Some jobs take longer than a day, and we will tell you when we agree the day.')
-              ]
+              eyebrow: 'Booking a visit',
+              heading: 'How a booking request works',
+              lead: 'Sending the form asks for a time. It does not reserve one.',
+              steps: [
+                step('send', 'Send a request', 'Tell us the car, what it needs and the day you would prefer.'),
+                step('phone-call', 'We contact you', 'We reply to agree a day. Your booking is confirmed when we do.'),
+                step('key', 'Bring the car in', 'Drop it in during opening hours, or leave the keys in the drop box.'),
+                step('clipboard-check', 'Approve the work', 'We tell you what we found and what it costs before we go ahead.')
+              ],
+              actionLabel: '',
+              actionLink: pageLink('contact')
             },
-            { variant: { tone: 'default' } }
+            { variant: { tone: 'inverse' } }
           ),
           b.place('cta.banner', {
             eyebrow: 'Booking',
@@ -193,8 +176,8 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
           b.place('intro.page', {
             eyebrow: 'Services',
             heading: 'Servicing and repairs', image: sampleImage('westside-engine'),
-            lead: 'Plain descriptions of each job, so you can tell whether we can help before you ask.'
-          }),
+            lead: 'What each job involves, so you can tell whether we can help before you ask.'
+          }, { variant: { layout: 'media-start' } }),
           // The services themselves, so each row opens that service's own page and a new service joins the list.
           b.place(
             'blog.posts',
@@ -220,7 +203,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
               heading: 'How we price a job',
               body: [
                 'We quote each job after we have seen the car, because the same symptom can have different causes.',
-                'You hear what we found and what it costs before we start. If we find something else while the car is with us, we tell you and ask first.'
+                'You hear what we found and what it costs first. If we find something else while the car is with us, we tell you and ask first.'
               ]
             },
             { variant: { tone: 'muted' } }
@@ -246,8 +229,8 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
           b.place('intro.page', {
             eyebrow: 'Workshop',
             heading: 'The workshop and the people in it', image: sampleImage('westside-hero'),
-            lead: 'A small independent garage in Westside, where you can see the work being done.'
-          }),
+            lead: 'An independent garage on Foundry Lane, where you can see the work being done.'
+          }, { variant: { tone: 'inverse', layout: 'stacked' } }),
           b.place(
             'content.media',
             {
@@ -307,7 +290,7 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
                 }
               ]
             },
-            { variant: { tone: 'muted' } }
+            { variant: { tone: 'muted', layout: 'lead' } }
           ),
           b.place('features.grid', {
             eyebrow: 'Roles',
@@ -344,8 +327,13 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
           b.place('intro.page', {
             eyebrow: 'Find us',
             heading: 'Location and hours',
-            lead: 'Where the workshop is, when it is open and how to leave the car.'
-          }),
+            lead: 'Where the workshop is, when it is open and how to leave the car.',
+            choices: [
+              { label: '14 Foundry Lane', note: 'Westside', link: { type: 'none', target: '' } },
+              { label: 'Key drop box', note: 'At the front door, for when we are closed', link: { type: 'none', target: '' } },
+              { label: PHONE, note: 'Call the desk', link: PHONE_LINK }
+            ]
+          }, { variant: { layout: 'board' } }),
           b.place(
             'layout.split',
             {},
@@ -409,7 +397,8 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
           inMenu: false
         },
         (b) =>
-          requestPage(b, {
+          [
+        ...requestPage(b, {
             intro: {
               eyebrow: 'Booking',
               heading: 'Request a booking',
@@ -502,14 +491,39 @@ export const WESTSIDE_WORKSHOP_KIT: SiteKit = siteKit(
               accessKey: ''
             },
             next: {
-              heading: 'What happens next',
+              heading: 'From request to road',
               steps: [
                 { icon: 'inbox', title: 'We read the request', description: 'We look at the car and the job you described.' },
                 { icon: 'phone-call', title: 'We contact you', description: 'We agree a day with you. The booking is confirmed then.' },
                 { icon: 'car', title: 'You bring the car in', description: 'Drop it in during opening hours, or use the key drop box.' }
               ]
-            }
-          })
+            },
+          image: sampleImage('westside-tech'),
+          choices: [
+            { label: PHONE, note: 'Mon to Fri 7:30 to 17:30, Sat 8:00 to 12:00', link: PHONE_LINK },
+            { label: '14 Foundry Lane', note: 'Westside', link: pageLink('location') },
+            { label: 'Key drop', note: 'Drop box at the front door when we are closed', link: { type: 'none', target: '' } },
+            { label: 'Email', note: EMAIL, link: EMAIL_LINK }
+          ]
+        }, 'counter'),
+        b.place(
+            'faq.list',
+            {
+              eyebrow: 'Questions',
+              heading: 'Before you send a request',
+              lead: '',
+              items: [
+                question('Is the form a confirmed booking?', 'No. It is a request. We contact you to agree a day, and the booking is confirmed when we have agreed it with you.'),
+                question('Do I need to know what is wrong?', 'No. Describe what you notice, or choose “Not sure” on the form, and we will look at the car first.'),
+                question('Do I need the registration number?', 'It is optional. It helps us look up parts before the car arrives, but the form works without it.'),
+                question('Can I leave the keys outside opening hours?', 'Yes. There is a key drop box at the front door. Put your name, number and the car on the tag.'),
+                question('How do you price a job?', 'We quote each job after we have seen the car, and ask before we do any work that was not in the quote.'),
+                question('What if I need the car back quickly?', 'Say so in your request. Some jobs take longer than a day, and we will tell you when we agree the day.')
+              ]
+            },
+            { variant: { tone: 'default' } }
+          )
+      ]
       )
     ],
     collections: [

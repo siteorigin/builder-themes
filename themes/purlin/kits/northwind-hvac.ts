@@ -45,7 +45,7 @@ const SHEET = serviceSheet(
   [
     { icon: 'phone', title: 'Ask for an estimate', description: 'Tell us the house, what you have now and what you would like.' },
     { icon: 'search', title: 'We survey the house', description: 'We look at the rooms, the space and the supply before we recommend anything.' },
-    { icon: 'file-text', title: 'You get a written estimate', description: 'What we recommend and what it costs, before any work starts.' },
+    { icon: 'file-text', title: 'You get a written estimate', description: 'The equipment we recommend, sized to your rooms, and its cost.' },
     { icon: 'wrench', title: 'We install and hand over', description: 'We set it up, show you the controls and leave the paperwork with you.' }
   ]
 );
@@ -79,7 +79,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
         b.place('content.media', {
           eyebrow: 'Repairs',
           heading: 'No heat, no cooling, or a new noise?',
-          body: ['Tell us the make and what it is doing. We find the fault, explain it and price the repair before we start.'],
+          body: ['Tell us the make and what it is doing. We find the fault, explain it and price the part and the labour.'],
           points: [{ text: 'Boilers, heat pumps and air conditioning' }, { text: 'Yearly checks as well as faults' }, { text: 'Someone to talk to before you book' }],
           image: sampleImage('northwind-tech'),
           actionLabel: 'Repairs and maintenance',
@@ -87,19 +87,6 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           linkLabel: '',
           link: { type: 'none', target: '' }
         }, { variant: { layout: 'default' } }),
-        b.place('content.steps', {
-          eyebrow: 'Installation',
-          heading: 'From survey to handover',
-          lead: '',
-          steps: [
-            { icon: 'clipboard-list', title: 'We survey the property', description: 'Room sizes, existing pipework and radiators, and where the equipment can go.' },
-            { icon: 'file-text', title: 'You get a written estimate', description: 'The system we recommend, what it includes and what it costs, written down before anything starts.' },
-            { icon: 'wrench', title: 'We fit it', description: 'The work is done on the days we agreed, and we protect floors and tidy up as we go.' },
-            { icon: 'circle-check', title: 'We hand it over', description: 'We test it with you and show you the controls, and leave you the paperwork.' }
-          ],
-          actionLabel: 'Installation in detail',
-          actionLink: page('installation')
-        }, { variant: { tone: 'muted' } }),
         b.place('blog.posts', {
           eyebrow: 'Systems',
           heading: 'Thinking of a new system?',
@@ -113,24 +100,24 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           showReadMore: true,
           readMoreLabel: 'What we check'
         }, { variant: { layout: 'image-right' } }),
+        b.place('content.steps', {
+          eyebrow: 'Installation',
+          heading: 'From survey to handover',
+          lead: '',
+          steps: [
+            { icon: 'clipboard-list', title: 'We survey the property', description: 'Room sizes, existing pipework and radiators, and where the equipment can go.' },
+            { icon: 'file-text', title: 'You get a written estimate', description: 'The system we recommend, what it includes and what it costs, written down before anything starts.' },
+            { icon: 'wrench', title: 'We fit it', description: 'The work is done on the days we agreed, and we protect floors and tidy up as we go.' },
+            { icon: 'circle-check', title: 'We hand it over', description: 'We test it with you and show you the controls, and leave you the paperwork.' }
+          ],
+          actionLabel: 'Installation in detail',
+          actionLink: page('installation')
+        }, { variant: { tone: 'muted' } }),
         areasStrip(b, {
           intro: { eyebrow: 'Where we work', heading: 'Four areas around Northfield', lead: 'Heat pumps, boilers, air conditioning and ventilation, in homes in each of them.' },
           areas: PLACES,
           edge: { heading: 'Just beyond the list?', text: 'Tell us your town and we will confirm whether we can come.', linkLabel: 'See the service areas', link: page('areas') },
           tone: 'muted'
-        }),
-        b.place('faq.list', {
-          eyebrow: 'Questions',
-          heading: 'Before you ask us',
-          lead: '',
-          items: [
-            { question: 'Do you install and repair?', answer: 'Both. We fit new systems and we repair and service the ones you already have.' },
-            { question: 'How do I get an estimate?', answer: 'Send the request form. We look at the property first, then write the estimate down.' },
-            { question: 'What if I do not know what system I have?', answer: 'Say so in the request. We will find out what it is when we visit.' },
-            { question: 'Do you work on every make?', answer: 'Most common makes. Put the make and model in your request and we will tell you if we can help.' },
-            { question: 'Do you service air conditioning?', answer: 'Yes. We check cooling systems as well as heating, and can do both in one visit.' },
-            { question: 'What is in a maintenance visit?', answer: 'It depends on the system. The options are listed on the repairs and maintenance page.' }
-          ]
         }),
         b.place('cta.banner', {
           eyebrow: 'Request an estimate',
@@ -148,7 +135,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           eyebrow: 'Installation',
           heading: 'New heating and cooling, installed', image: sampleImage('northwind-heatpump'),
           lead: 'We survey the property, recommend a system and fit it, then show you how to use it.'
-        }),
+        }, { variant: { layout: 'plate' } }),
         b.place('content.media', {
           eyebrow: 'The survey',
           heading: 'We look before we quote',
@@ -202,13 +189,21 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
       kitPage({ key: 'repairs', title: 'Repairs and maintenance', route: '/repairs-and-maintenance/', description: 'Heating and cooling repairs and maintenance visits in Northfield, Elm Park, Lakeside and Hartley.' }, (b) => [
         b.place('intro.page', {
           eyebrow: 'Repairs and maintenance',
-          heading: 'Repairs and servicing for what you have', image: sampleImage('northwind-living'),
-          lead: 'Tell us what it is doing and we will find out why, then explain the options.'
-        }),
+          heading: 'Repairs and servicing for what you have',
+          lead: 'Tell us what it is doing and we will find out why, then explain the options.',
+          choices: [
+            { label: 'No heat', note: 'Boilers, heat pumps and radiators', link: { type: 'none', target: '' } },
+            { label: 'No cooling', note: 'Air conditioning that runs warm', link: { type: 'none', target: '' } },
+            { label: 'Noise or a leak', note: 'Pressure drops, drips and banging', link: { type: 'none', target: '' } },
+            { label: 'Yearly service', note: 'Before winter, or before summer', link: { type: 'none', target: '' } }
+          ],
+          actionLabel: `Call ${PHONE}`,
+          actionLink: PHONE_LINK
+        }, { variant: { layout: 'default' } }),
         b.place('features.grid', {
           eyebrow: 'Repairs',
           heading: 'What we repair',
-          lead: 'If yours is not listed, ask. We will say plainly whether we can help.',
+          lead: 'If yours is not listed, ask. We will tell you if we know the equipment.',
           items: [
             { icon: 'thermometer', title: 'Heating that does not heat', description: 'Boilers, heat pumps and radiators that stay cold or run out of hot water.', linkLabel: '', link: NO_LINK },
             { icon: 'snowflake', title: 'Cooling that does not cool', description: 'Air conditioning that runs but does not bring the room down.', linkLabel: '', link: NO_LINK },
@@ -238,7 +233,8 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           ],
           image: sampleImage('northwind-tech'),
           actionLabel: 'Request a service visit',
-          actionLink: page('contact')
+          actionLink: page('contact'),
+          points: []
         }, { variant: { layout: 'media-end' } }),
         b.place('cta.banner', {
           eyebrow: 'Repairs and maintenance',
@@ -252,15 +248,10 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'systems', title: 'Systems', route: '/systems/', description: 'The heating, cooling and ventilation systems Northwind installs and services, and what each one suits.' }, (b) => [
-        b.place('intro.page', {
+        b.place('blog.posts', {
           eyebrow: 'Systems',
           heading: 'Heating and cooling systems',
-          lead: 'The main system types, what each suits and what we check before we recommend one.'
-        }),
-        b.place('blog.posts', {
-          eyebrow: '',
-          heading: 'Four types of system',
-          lead: '',
+          lead: 'The main system types, what each suits and what we check before we recommend one.',
           collection: SYSTEMS,
           count: 12,
           columns: '2',
@@ -268,8 +259,9 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           showAuthor: false,
           showCategories: true,
           showReadMore: true,
-          readMoreLabel: 'What we check'
-        }, { variant: { layout: 'image-right' } }),
+          readMoreLabel: 'What we check',
+          headingLevel: 'h1'
+        }, { variant: { tone: 'brand', layout: 'grid' } }),
         b.place('cta.banner', {
           eyebrow: 'Not sure what you have?',
           heading: 'We can identify it on the visit',
@@ -278,19 +270,19 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           primaryLink: page('contact'),
           secondaryLabel: 'Installation',
           secondaryLink: page('installation')
-        })
+        }, { variant: { tone: 'muted' } })
       ]),
 
       kitPage({ key: 'areas', title: 'Service areas', route: '/service-areas/', description: 'Northwind works in Northfield, Elm Park, Lakeside and Hartley.' }, (b) =>
         areasPage(b, {
+          look: { tone: 'brand', layout: 'strip' },
           intro: { eyebrow: 'Service areas', heading: 'Where we work', lead: 'Homes in four areas around Northfield. Just outside them? Call and we will check.' },
           facts: [
-            { id: 'fact-1', icon: 'phone', label: 'Phone', value: PHONE, link: PHONE_LINK },
-            { id: 'fact-2', icon: 'clock', label: 'Hours', value: HOURS, link: NO_LINK },
-            { id: 'fact-3', icon: 'wrench', label: 'We work on', value: 'Heat pumps, boilers, air conditioning and ventilation', link: NO_LINK }
+            { id: 'fact-1', icon: 'phone', label: 'Phone', value: PHONE, link: PHONE_LINK }
           ],
           action: { label: 'Request an estimate', link: page('contact') },
           areas: PLACES,
+          between: [b.place('content.media', { eyebrow: 'On the visit', heading: 'What we look at', body: ['Where the equipment stands, how it is piped and wired, and how the house holds its heat. You get a record of what we measured.'], points: [], image: sampleImage('northwind-hero'), actionLabel: '', actionLink: NO_LINK, linkLabel: '', link: NO_LINK }, { variant: { tone: 'default' }, overrides: { media: { base: { objectPosition: '88% 60%' } } } })],
           close: { heading: 'Get an estimate', lead: 'Tell us the system you have or want, and where the house is.' },
           edge: {
             heading: 'Just beyond the list?',
@@ -300,7 +292,8 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
       ),
 
       kitPage({ key: 'contact', title: 'Request a quote', route: '/request-a-quote/', description: 'Ask Northwind for an installation estimate or a repair visit.', inMenu: false }, (b) =>
-        requestPage(b, {
+        [
+        ...requestPage(b, {
           intro: {
             eyebrow: 'Request an estimate',
             heading: 'Request an estimate or a visit',
@@ -373,14 +366,34 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
             ]
           },
           next: {
-            heading: 'What happens next',
+            heading: 'How we handle a request',
             steps: [
               { icon: 'inbox', title: 'We read your request', description: 'We see whether it is an installation, a repair or a service visit.' },
               { icon: 'phone-call', title: 'We get in touch', description: 'For a new system we arrange a survey; for a repair, a visit. A service visit is quoted for your system before we book it.' },
-              { icon: 'file-text', title: 'You get a written estimate', description: 'We write down what we recommend and what it costs before any work starts.' }
+              { icon: 'file-text', title: 'You get a written estimate', description: 'We set out the equipment, the work and the cost.' }
             ]
-          }
-        }))
+          },
+          image: sampleImage('northwind-visit'),
+          choices: [
+            { label: PHONE, note: 'Talk to us first', link: PHONE_LINK },
+            { label: HOURS, note: 'When we answer', link: { type: 'none', target: '' } },
+            { label: 'Email', note: EMAIL, link: { type: 'email', target: EMAIL } }
+          ]
+        }, 'visit'),
+        b.place('faq.list', {
+          eyebrow: 'Questions',
+          heading: 'Before you ask us',
+          lead: '',
+          items: [
+            { question: 'Do you install and repair?', answer: 'Both. We fit new systems and we repair and service the ones you already have.' },
+            { question: 'How do I get an estimate?', answer: 'Send the request form. We look at the property first, then write the estimate down.' },
+            { question: 'What if I do not know what system I have?', answer: 'Say so in the request. We will find out what it is when we visit.' },
+            { question: 'Do you work on every make?', answer: 'Most common makes. Put the make and model in your request and we will tell you if we can help.' },
+            { question: 'Do you service air conditioning?', answer: 'Yes. We check cooling systems as well as heating, and can do both in one visit.' },
+            { question: 'What is in a maintenance visit?', answer: 'It depends on the system. The options are listed on the repairs and maintenance page.' }
+          ]
+        })
+      ])
     ],
     collections: [
       {

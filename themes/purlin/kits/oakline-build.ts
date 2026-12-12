@@ -44,7 +44,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
         b.place('hero.split', {
           eyebrow: 'Builders in Oakline Valley',
           heading: 'Building and renovating homes in Oakline Valley',
-          lead: 'Extensions, lofts, kitchens and bathrooms, planned with you and built by a small team you will meet before we start.',
+          lead: 'Extensions, lofts, kitchens and bathrooms, planned with you and built by the people who quoted them.',
           primaryLabel: 'Discuss a project',
           primaryLink: page('contact'),
           secondaryLabel: 'See our projects',
@@ -78,18 +78,15 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
             { icon: 'wrench', title: 'General refurbishment', description: 'Walls, floors, windows and everything else that does not fit above.', linkLabel: 'See all services', link: pageLink('services') }
           ]
         }, { variant: { tone: 'muted', layout: 'sticky-split' } }),
-        b.place('content.steps', {
-          eyebrow: 'How we work',
-          heading: 'From brief to handover',
+        b.place('team.grid', {
+          eyebrow: 'The team',
+          heading: 'Who you will meet',
           lead: '',
-          steps: [
-            { icon: 'phone', title: 'We talk it through', description: 'You tell us what you want. We ask about the house, the budget and the timing.' },
-            { icon: 'ruler', title: 'We visit and quote', description: 'We look at the site and write up the scope and the cost.' },
-            { icon: 'hard-hat', title: 'We build it', description: 'One person on site is your contact, and you hear from us as the work moves.' },
-            { icon: 'circle-check', title: 'We hand it over', description: 'We go round the finished work with you and deal with what you spot.' }
-          ],
-          actionLabel: 'The process in full',
-          actionLink: page('process')
+          people: [
+            { portrait: sampleImage('oakline-team-1'), name: 'Tom Hale', role: 'Lead carpenter', bio: 'Leads the framing, roofs and joinery on each job.' },
+            { portrait: sampleImage('oakline-team-2'), name: 'Anna Brook', role: 'Site manager', bio: 'Your contact on site: schedules, deliveries and the daily plan.' },
+            { portrait: sampleImage('oakline-team-3'), name: 'Sam Reid', role: 'Bricklayer', bio: 'Builds the walls, openings and brickwork for extensions.' }
+          ]
         }, { variant: { tone: 'inverse' } }),
         b.place('faq.list', {
           eyebrow: 'Questions',
@@ -119,8 +116,15 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
         b.place('intro.page', {
           eyebrow: 'Services',
           heading: 'What we build and renovate',
-          lead: 'Five kinds of work, each planned around the house you have.'
-        }),
+          lead: 'Five kinds of work, each planned around the house you have.',
+          image: sampleImage('oakline-kitchen-after'),
+          choices: [
+            { label: 'Extensions', note: 'The shell, the roof and the finish', link: { type: 'none', target: '' } },
+            { label: 'Lofts', note: 'Stairs, insulation and a rooflight', link: { type: 'none', target: '' } },
+            { label: 'Kitchens and bathrooms', note: 'Stripped out, rebuilt and fitted', link: { type: 'none', target: '' } },
+            { label: 'Refurbishment', note: 'One room or the whole house', link: { type: 'none', target: '' } }
+          ]
+        }, { variant: { layout: 'stacked' } }),
         b.place('features.alternating', {
           eyebrow: '',
           heading: 'Five kinds of building work',
@@ -136,7 +140,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
         b.place('content.media', {
           eyebrow: 'Is it a fit?',
           heading: 'Jobs we are right for',
-          body: ['We are a small team, so we take on work we can look after properly. If yours sits outside this, we will say so early.'],
+          body: ['We take on work we can stay with from footings to finish. If yours sits outside this, we will say so early.'],
           points: [
             { text: 'Homes in Oakline Valley' },
             { text: 'Projects from one room to a full extension' },
@@ -163,7 +167,7 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           eyebrow: 'Example work',
           heading: 'Our projects',
           lead: 'Illustrative examples of the work we take on, from a single room to a larger rebuild. Each one has its before and after pictures where we have them.'
-        }),
+        }, { variant: { layout: 'stacked' } }),
         b.place('blog.posts', {
           eyebrow: '',
           heading: '',
@@ -189,27 +193,23 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'process', title: 'Process', route: '/process/', description: 'How an Oakline Build project runs, from the first conversation to handover.' }, (b) => [
-        b.place('intro.page', {
+        b.place('content.steps', {
           eyebrow: 'Process',
           heading: 'How a project runs',
-          lead: 'Four stages, so you know what comes next and what we need from you.'
-        }),
-        b.place('content.steps', {
-          eyebrow: '',
-          heading: 'Four stages',
-          lead: '',
+          lead: 'Four stages, so you know what comes next and what we need from you.',
           steps: [
             { icon: 'phone', title: 'First conversation', description: 'You describe the project. We ask about the house, the timing and how you live in it.' },
             { icon: 'ruler', title: 'Site visit and quote', description: 'We measure up, look at what is there and write the scope and cost down.' },
             { icon: 'hard-hat', title: 'The build', description: 'We agree a start date, set up the site and keep you updated as each stage finishes.' },
             { icon: 'circle-check', title: 'Handover', description: 'We walk through the finished work with you and put right what needs it.' }
-          ]
-        }, { variant: { layout: 'split' } }),
+          ],
+          headingLevel: 'h1'
+        }, { variant: { tone: 'inverse', layout: 'split' } }),
         b.place('block.facts', {
           heading: 'What you can expect',
           headingLevel: 'h2',
           items: [
-            { label: 'Before we start', value: 'A written scope and a quote you can read at your own pace', link: NO_LINK },
+            { label: 'Before the first delivery', value: 'A written scope and a quote you can read at your own pace', link: NO_LINK },
             { label: 'On site', value: 'One person who is your contact for the whole job', link: NO_LINK },
             { label: 'Changes', value: 'Agreed with you and written down before the work changes', link: NO_LINK },
             { label: 'At the end', value: 'A walk round the finished work, and a tidy site', link: NO_LINK }
@@ -236,20 +236,26 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The people behind Oakline Build and where we work.' }, (b) => [
-        b.place('intro.page', {
+        b.place('team.grid', {
           eyebrow: 'About',
-          heading: 'A small team of builders', image: sampleImage('oakline-loft-after'),
-          lead: 'You deal with the people who do the work.'
-        }),
+          heading: 'The people who build it',
+          lead: 'You deal with the people who do the work.',
+          people: [
+            { portrait: sampleImage('oakline-team-1'), name: 'Tom Hale', role: 'Lead carpenter', bio: 'Leads the framing, roofs and joinery on each job.' },
+            { portrait: sampleImage('oakline-team-2'), name: 'Anna Brook', role: 'Site manager', bio: 'Your contact on site: schedules, deliveries and the daily plan.' },
+            { portrait: sampleImage('oakline-team-3'), name: 'Sam Reid', role: 'Bricklayer', bio: 'Builds the walls, openings and brickwork for extensions.' }
+          ],
+          headingLevel: 'h1'
+        }, { variant: { tone: 'brand' } }),
         b.place('content.media', {
           eyebrow: 'How we work',
-          heading: 'Local, and run plainly',
+          heading: 'The same people, start to finish',
           body: [
-            'Oakline Build is a small building firm working in Oakline, Stonebridge, Westmere and Kingsford.',
+            'Oakline Build is a building firm working in Oakline, Stonebridge, Westmere and Kingsford.',
             'We keep the team small so the person who quotes the job is the person who builds it.'
           ],
           points: [
-            { text: 'We explain the job and the cost before we start' },
+            { text: 'We go through the drawings and the cost with you' },
             { text: 'We keep the site tidy and safe' },
             { text: 'We tell you early if something changes' }
           ],
@@ -257,16 +263,6 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
           actionLabel: 'See our projects',
           actionLink: page('projects')
         }, { variant: { layout: 'media-end' } }),
-        b.place('team.grid', {
-          eyebrow: 'The team',
-          heading: 'Who you will meet',
-          lead: '',
-          people: [
-            { portrait: sampleImage('oakline-team-1'), name: 'Tom Hale', role: 'Lead carpenter', bio: 'Leads the framing, roofs and joinery on each job.' },
-            { portrait: sampleImage('oakline-team-2'), name: 'Anna Brook', role: 'Site manager', bio: 'Your contact on site: schedules, deliveries and the daily plan.' },
-            { portrait: sampleImage('oakline-team-3'), name: 'Sam Reid', role: 'Bricklayer', bio: 'Builds the walls, openings and brickwork for extensions.' }
-          ]
-        }, { variant: { tone: 'muted' } }),
         b.place('cta.banner', {
           eyebrow: 'Get in touch',
           heading: 'Talk to us about your project',
@@ -366,14 +362,14 @@ export const OAKLINE_BUILD_KIT: SiteKit = siteKit(
             ]
           },
           next: {
-            heading: 'What happens next',
+            heading: 'From brief to site visit',
             steps: [
               { icon: 'inbox', title: 'We read your brief', description: 'We look at what you want built, where, and roughly when.' },
               { icon: 'house', title: 'We visit the property', description: 'We arrange a time to see the house and talk the project through.' },
               { icon: 'file-text', title: 'You get a written quote', description: 'We set out the work and the cost before anything is agreed.' }
             ]
           }
-        }))
+        }, 'brief'))
     ],
     collections: [
       {

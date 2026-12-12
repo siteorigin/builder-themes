@@ -668,6 +668,12 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Sign"
+				},
+				"accent": {
+					"label": "Highlight panel"
 				}
 			}
 		},

@@ -178,6 +178,11 @@
 	}
 	@media (min-width: 768px) {
 		.features__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		/* Two columns of an odd number: the last takes the row whole, its action at the end, so no place stands empty. */
+		:where(.features--layout-two-columns) .features__card:where(:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) { grid-column: 1 / -1; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; align-items: center; justify-items: start; column-gap: var(--so-space-md); }
+		:where(.features--layout-two-columns .features__card:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) > :global(.features__icon) { grid-column: 1; grid-row: 1 / span 2; margin: 0; }
+		:where(.features--layout-two-columns .features__card:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) > :is(.features__title, .features__text) { grid-column: 2; }
+		:where(.features--layout-two-columns .features__card:last-child:nth-child(odd):not(:only-child):not(:has(:global(.features__image)))) > :global(.features__link) { grid-column: 3; grid-row: 1 / span 2; margin: 0; }
 		/* One card is one ruled row on a reading measure, not a narrow column beside empty ones. */
 		.features__grid:where(:has(> .features__card:only-child)) { grid-template-columns: minmax(0, 40rem); }
 	}

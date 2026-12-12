@@ -637,6 +637,22 @@
 		color-scheme: dark;
 	}
 
+	/* On the sign's ground the sheet keeps the light panel; an open form takes the sign's ink for its words and edges. */
+	:where(.so-form--tone-brand) { background-color: var(--so-color-sign, var(--so-color-brand)); color: var(--so-color-on-sign, var(--so-color-on-brand)); }
+	:where(.so-form--tone-brand.so-form--frame-sheet) .so-form__inner { color: var(--so-color-text); --so-surface-ink: initial; --so-surface-ink-text: initial; --so-surface-ink-hover: initial; --so-surface-ink-secondary: initial; --so-surface-ink-secondary-edge: initial; }
+	:where(.so-form--tone-brand:not(.so-form--frame-sheet)) {
+		--so-form-ink: var(--so-color-on-sign, var(--so-color-on-brand));
+		--so-form-muted: color-mix(in srgb, currentColor 88%, transparent);
+		--so-form-field: color-mix(in srgb, var(--so-color-on-sign, var(--so-color-on-brand)) 8%, var(--so-color-sign, var(--so-color-brand)));
+		--so-form-edge: color-mix(in srgb, var(--so-color-on-sign, var(--so-color-on-brand)) 72%, var(--so-color-sign, var(--so-color-brand)));
+		--so-form-edge-hover: currentColor;
+		--so-form-raised: color-mix(in srgb, var(--so-color-on-sign, var(--so-color-on-brand)) 14%, var(--so-color-sign, var(--so-color-brand)));
+		--so-form-tick: var(--so-color-on-sign, var(--so-color-on-brand));
+		--so-form-on-tick: var(--so-color-sign, var(--so-color-brand));
+		--so-form-error: currentColor;
+		--so-form-rule: color-mix(in srgb, currentColor 30%, transparent);
+	}
+
 	.so-form__inner {
 		--form-split: 5;
 		display: grid;
@@ -819,19 +835,23 @@
 		color: var(--so-form-ink);
 	}
 	.so-form__status:where(.so-form__status--setup) { border-inline-start-color: var(--so-color-accent); }
+	/* The other way to ask, drawn as the button it is: until the form is connected this is what the visitor can do. */
 	:where(.so-form__messages) :global(.so-form__fallback) {
-		justify-self: start;
 		display: inline-flex;
 		align-items: center;
-		min-height: 2.75rem;
-		font-size: var(--so-text-small-size);
+		justify-self: start;
+		margin-block-start: var(--so-space-sm);
+		min-height: 3rem;
+		padding: 0.6em 1.2em;
+		border-radius: var(--so-radius-md);
+		background: var(--so-surface-ink, var(--so-color-brand));
+		color: var(--so-surface-ink-text, var(--so-color-on-brand));
 		font-weight: var(--so-text-h3-weight);
-		color: var(--so-form-ink);
-		text-decoration: underline;
-		text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
-		text-underline-offset: 0.25em;
+		font-variant-numeric: tabular-nums;
+		text-decoration: none;
 	}
-	@media (hover: hover) { :where(.so-form__messages) :global(.so-form__fallback:where(:hover)) { text-decoration-color: currentColor; } }
+
+	@media (hover: hover) { :where(.so-form__messages) :global(.so-form__fallback:where(:hover)) { text-decoration: underline; text-underline-offset: 4px; } }
 	.so-form__status:where(.so-form__status--sent) { font-weight: var(--so-text-h3-weight); }
 	.so-form__status:where(.so-form__status--error) { border-inline-start-color: var(--so-form-error); font-weight: var(--so-text-h3-weight); }
 
@@ -894,6 +914,10 @@
 		.so-form__body { grid-column: var(--form-line) / -1; max-width: none; }
 		.so-form__intro:where(:only-child) { grid-column: 1 / -1; }
 		.so-form__body:where(:only-child) { grid-column: 1 / span round(var(--form-columns) * 2 / 3, 1); }
+		/* Beside its introduction the open form pairs its short answers too. */
+		:where(.so-form--frame-open) .so-form__form { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-space-md); }
+		:where(.so-form--frame-open .so-form__form) > :global(*) { grid-column: 1 / -1; }
+		:where(.so-form--frame-open .so-form__form) > .so-form__field:where(:not(fieldset):not(:has(textarea))) { grid-column: auto; }
 		:where(.so-form--frame-sheet) .so-form__inner { grid-template-columns: minmax(0, 1fr); }
 		:where(.so-form--frame-sheet) .so-form__intro, :where(.so-form--frame-sheet) .so-form__body { grid-column: 1 / -1; max-width: none; }
 	}

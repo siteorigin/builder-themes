@@ -608,6 +608,9 @@
 				},
 				"pictures": {
 					"label": "Services in pictures"
+				},
+				"centered": {
+					"label": "Centred, photo under"
 				}
 			}
 		}

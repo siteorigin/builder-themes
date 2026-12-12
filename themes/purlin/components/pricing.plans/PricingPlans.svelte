@@ -91,6 +91,18 @@
 	:where(.pricing--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
 	:where(.pricing--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.pricing--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+	/* The opening sign's ground, for a section that opens its page. */
+	:where(.pricing--tone-brand) {
+		background-color: var(--so-color-sign, var(--so-color-brand));
+		color: var(--so-color-on-sign, var(--so-color-on-brand));
+		--pricing-rule: color-mix(in srgb, currentColor 30%, transparent);
+		--pricing-quiet: color-mix(in srgb, currentColor 88%, transparent);
+		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
+		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
+	}
 
 	.pricing { padding-block: var(--so-space-section); align-content: center; }
 	.pricing__inner {
@@ -124,8 +136,17 @@
 		text-transform: var(--so-text-h2-transform, none);
 		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
+	}	/* As a page's title the heading takes the page title's size. */
+	.pricing__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
 	}
-	.pricing__lead { font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); color: var(--so-color-muted); }
+
+	.pricing__lead { font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); color: var(--pricing-quiet, var(--so-color-muted)); }
 	:where(.pricing--tone-inverse) .pricing__lead { color: color-mix(in srgb, currentColor 84%, transparent); }
 
 	.pricing__plans {
@@ -222,6 +243,7 @@
 	@media (min-width: 768px) {
 		.pricing__plans { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
 		/* One package is a card of its own width, not a band across the container. */
+		.pricing__plans:where(:has(> .pricing__plan:nth-child(3):last-child)) { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--so-space-sm); }
 		.pricing__plans:where(:has(> .pricing__plan:only-child)) { grid-template-columns: minmax(0, 32rem); }
 		/* Packages side by side share their rows, so names, prices, inclusions and actions line up across a row however
 		   long one package's description runs: the comparison a visitor makes reads straight across. */
@@ -232,7 +254,15 @@
 			.pricing__price-row { grid-row: 3; align-self: start; }
 			:where(.pricing__plan) :global(.pricing__features) { grid-row: 4; align-self: start; }
 			:where(.pricing__plan) :global(.pricing__action) { grid-row: 5; align-self: end; }
+			/* No package has a price yet: the price's row goes, and with it the gap it would leave. */
+			.pricing__plan:where(:not(:has(.pricing__price-row))):where(.pricing__plans:not(:has(.pricing__price-row)) *) { grid-row: span 4; }
+			:where(.pricing__plans:not(:has(.pricing__price-row)) .pricing__plan) :global(.pricing__features) { grid-row: 3; }
+			:where(.pricing__plans:not(:has(.pricing__price-row)) .pricing__plan) :global(.pricing__action) { grid-row: 4; }
 		}
+	}
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		.pricing__plan:where(.pricing__plans:has(> :nth-child(3):last-child) > *) { padding: var(--so-space-md); }
+		:where(.pricing__plans:has(> :nth-child(3):last-child)) :global(.pricing__action) { padding-inline: var(--so-space-xs); }
 	}
 	@media (min-width: 1024px) {
 		.pricing__plans { column-gap: var(--so-grid-gutter); }

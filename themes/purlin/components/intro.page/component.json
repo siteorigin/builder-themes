@@ -2,7 +2,7 @@
 	"componentId": "intro.page",
 	"contractVersion": 1,
 	"name": "Page introduction",
-	"description": "A compact title and description for the top of inner pages, with an optional breadcrumb that leads back up to Home from the pages above it.",
+	"description": "The title of an inner page: a heading and a line of copy on the opening sign's ground, with an optional photograph, button, row of choices and breadcrumb. Its layouts match the opening section's, so an inner page can open the way its Home does.",
 	"category": "hero",
 	"tags": [
 		"intro",
@@ -72,7 +72,52 @@
 				"assetId": null,
 				"alt": ""
 			},
-			"description": "A photograph at the end of the title, from edge to edge under it on a phone. Leave it out on a form, questions or a plain list."
+			"description": "A photograph of the work. The layout says where it stands. Leave it out on a form, questions or a plain list."
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Button label",
+			"default": "",
+			"group": "Action"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Button link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Action"
+		},
+		"choices": {
+			"type": "list",
+			"label": "Choices or details",
+			"itemLabel": "Choice",
+			"description": "A short row that closes the title: the parts of this page or the pages under it, or practical details such as a phone number and hours. Give one a link and the whole of it leads there.",
+			"maxItems": 6,
+			"group": "Choices",
+			"fields": {
+				"label": {
+					"type": "string",
+					"label": "Name",
+					"default": "Choice",
+					"sampleDefault": true
+				},
+				"note": {
+					"type": "string",
+					"label": "Detail",
+					"default": ""
+				},
+				"link": {
+					"type": "link",
+					"label": "Link",
+					"default": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			},
+			"default": []
 		},
 		"showBreadcrumbs": {
 			"type": "boolean",
@@ -85,7 +130,10 @@
 		"eyebrow",
 		"heading",
 		"lead",
-		"image"
+		"image",
+		"actionLabel",
+		"choices.label",
+		"choices.note"
 	],
 	"outline": {
 		"root": {
@@ -121,6 +169,63 @@
 					"text": {
 						"$prop": "lead"
 					}
+				},
+				{
+					"kind": "link",
+					"id": "action",
+					"link": {
+						"$prop": "actionLink"
+					},
+					"label": {
+						"$prop": "actionLabel"
+					},
+					"appearance": "primary",
+					"when": {
+						"$prop": "actionLabel"
+					}
+				},
+				{
+					"kind": "element",
+					"id": "choices",
+					"tag": "ul",
+					"children": [
+						{
+							"kind": "repeat",
+							"id": "md-choices",
+							"list": "choices",
+							"children": [
+								{
+									"kind": "element",
+									"id": "md-choice",
+									"tag": "li",
+									"children": [
+										{
+											"kind": "link",
+											"id": "choiceName",
+											"link": {
+												"$item": "link"
+											},
+											"label": {
+												"$item": "label"
+											},
+											"appearance": "plain",
+											"when": {
+												"$item": "label"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "choiceNote",
+											"tag": "span",
+											"text": {
+												"$item": "note"
+											}
+										}
+									]
+								}
+							]
+						}
+					]
 				}
 			]
 		}
@@ -146,6 +251,7 @@
 			"nodeId": "content",
 			"label": "Copy",
 			"styleControls": [
+				"paddingBlock",
 				"maxWidth",
 				"gap"
 			]
@@ -182,9 +288,83 @@
 			"styleControls": [
 				"objectPosition"
 			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Button",
+			"styleControls": [
+				"textStyle",
+				"fontSize",
+				"fontWeight",
+				"letterSpacing",
+				"textTransform",
+				"color",
+				"background",
+				"border",
+				"radius",
+				"shadow",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"choices": {
+			"nodeId": "choices",
+			"label": "Choices",
+			"styleControls": [
+				"background",
+				"color"
+			]
+		},
+		"choiceName": {
+			"nodeId": "choiceName",
+			"label": "Choice name",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"choiceNote": {
+			"nodeId": "choiceNote",
+			"label": "Choice detail",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
 		}
 	},
 	"variantAxes": {
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Photo at the end"
+				},
+				"media-start": {
+					"label": "Photo at the start"
+				},
+				"stacked": {
+					"label": "Wide photo under"
+				},
+				"photo-first": {
+					"label": "Wide photo over"
+				},
+				"plate": {
+					"label": "Title on the photo"
+				},
+				"framed": {
+					"label": "Framed photo"
+				},
+				"centered": {
+					"label": "Centred, photo under"
+				},
+				"board": {
+					"label": "Choices beside"
+				}
+			}
+		},
 		"tone": {
 			"label": "Tone",
 			"prop": "variant_tone",

@@ -52,6 +52,18 @@
 	:where(.split--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
 	:where(.split--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.split--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+	/* The opening sign's ground, for a section that opens its page. */
+	:where(.split--tone-brand) {
+		background-color: var(--so-color-sign, var(--so-color-brand));
+		color: var(--so-color-on-sign, var(--so-color-on-brand));
+		--split-rule: color-mix(in srgb, currentColor 30%, transparent);
+		--split-quiet: color-mix(in srgb, currentColor 88%, transparent);
+		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
+		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
+	}
 
 	.split { align-content: center; padding-block: var(--so-space-section); }
 	.split__container {

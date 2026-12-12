@@ -1,11 +1,14 @@
 <script>
 	/**
-	 * Page introduction: an inner page's title with an eyebrow, a line of copy and, when one is chosen, a photograph at the
-	 * end; with Breadcrumbs on, the trail from Home to the page sits above them.
+	 * Page introduction: an inner page's title with an eyebrow, a line of copy, an optional button and photograph, and a
+	 * row of choices closing it. Layout arranges them the way the Home opening does. With Breadcrumbs on, the trail from
+	 * Home to the page sits above the title.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
+	import SoIcon from '../runtime/Icon.svelte';
 	import SoImage from '../runtime/Image.svelte';
+	import SoLink from '../runtime/Link.svelte';
 	import { has } from '../runtime/util.js';
 	import { visitorText, visitorTextLang } from '../runtime/visitor-text.js';
 
@@ -15,7 +18,11 @@
 		headingLevel = 'h1',
 		lead = 'A sentence on what this page covers and who it is for.',
 		image,
+		actionLabel = '',
+		actionLink,
+		choices = [],
 		showBreadcrumbs = false,
+		variant_layout = 'default',
 		variant_tone = 'brand',
 		so_text,
 		so_eager = false,
@@ -30,7 +37,7 @@
 	// search engines. Nothing on Home, or where no page hands one down.
 	const trail = getContext('siteorigin:breadcrumb');
 	const steps = $derived(showBreadcrumbs === true && Array.isArray(trail) && trail.length > 1 ? trail : []);
-	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead));
+	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead) || has(actionLabel));
 	// The breadcrumb's name and Home's, in the language of the page.
 	const text = visitorText();
 	const textLang = visitorTextLang();
@@ -38,8 +45,8 @@
 	const nameId = `so-crumbs:${uid}`;
 </script>
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<div class={['intro__inner', has(image) && 'intro__inner--pictured', so_o?.container]}>
+<section class={['intro', 'so-section', `intro--layout-${variant_layout}`, `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+	<div class={['intro__inner', has(image) && 'intro__inner--pictured', has(choices) && 'intro__inner--choices', so_o?.container]}>
 		{#if hasContent}
 			<div class={['intro__content', so_o?.content]}>
 				{#if steps.length}
@@ -64,18 +71,35 @@
 					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
 				{/if}
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
+				{#if has(actionLabel)}
+					<p class="intro__actions"><SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['intro__action', so_o?.action]}>{actionLabel}</SoLink></p>
+				{/if}
 			</div>
 		{/if}
 		{#if has(image)}
 			<figure class="intro__figure"><SoImage {image} eager={so_eager} sizes="(min-width: 1024px) 45vw, 100vw" class={['intro__image', so_o?.image]} /></figure>
+		{/if}
+		{#if has(choices)}
+			<ul class={['intro__choices', so_o?.choices]} style:--intro-count={choices.length}>
+				{#each choices as item (item.id)}
+					<li class="intro__choice">
+						<span class="intro__choice-copy">
+							<SoLink data-so-text={so_text?.('choices.label', item.id)} link={item.link} appearance="plain" class={['intro__choice-name', so_o?.choiceName]}>{item.label}</SoLink>
+							{#if has(item.note)}<span data-so-text={so_text?.('choices.note', item.id)} class={['intro__choice-note', so_o?.choiceNote]}>{item.note}</span>{/if}
+						</span>
+						{#if has(item.link)}<SoIcon name="arrow-right" class="intro__choice-arrow" />{/if}
+					</li>
+				{/each}
+			</ul>
 		{/if}
 	</div>
 </section>
 
 <style>
 	/*
-	 * Purlin's page introduction: short and practical. A breadcrumb, a marked eyebrow, the page title at the start edge
-	 * and a plain explanation beside or under it. Never a full-screen repeat of the hero.
+	 * Purlin's page introduction: the opening sign again, shorter. The title stands on the sign's ground, the photograph
+	 * joins it edge to edge, and a ruled row of choices closes it. Each layout answers one of the Home openings, so the
+	 * pages of a site open like its front page without repeating it.
 	 */
 	:where(.intro--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
 	:where(.intro--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
@@ -91,15 +115,62 @@
 		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
 	}
 
-	.intro { container-type: inline-size; align-content: center; padding-block: var(--so-space-2xl) var(--so-space-xl); }
-	:where(.intro--tone-muted, .intro--tone-inverse, .intro--tone-brand) { padding-block-end: var(--so-space-2xl); }
-	.intro__inner { max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter)); margin-inline: auto; padding-inline: var(--so-container-gutter); }
-	.intro__content { display: grid; gap: var(--so-space-sm); max-width: 60rem; }
-	/* The photograph is part of the board: under the words from edge to edge on a phone, and at the end edge beside them. */
-	.intro__figure { position: relative; margin: var(--so-space-xl) calc(-1 * var(--so-container-gutter)) calc(-1 * var(--so-space-2xl)); aspect-ratio: 16 / 9; overflow: hidden; background: var(--so-color-surface-alt); }
+	.intro { container-type: inline-size; align-content: center; }
+	.intro__inner {
+		/* From the content's edge to the screen's: the page gutter, and whatever is left over on a wide screen. */
+		--intro-edge: max(var(--so-container-gutter), calc((100cqi - var(--so-container-content)) / 2));
+		display: grid;
+		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
+		margin-inline: auto;
+		padding-inline: var(--so-container-gutter);
+	}
+	.intro__content { display: grid; align-content: center; gap: var(--so-space-sm); min-width: 0; max-width: 60rem; padding-block: var(--so-space-xl); }
+	.intro__actions { margin: var(--so-space-xs) 0 0; }
+	/* The photograph is part of the board: from edge to edge on a phone, and joined to the words beside it. */
+	.intro__figure { position: relative; min-width: 0; margin: 0; margin-inline: calc(-1 * var(--intro-edge)); aspect-ratio: 16 / 9; overflow: hidden; background: var(--so-color-surface-alt); }
 	:where(.intro__figure) :global(:is(picture, img, .so-img--placeholder)) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; border: 0; border-radius: 0; aspect-ratio: auto; }
 	:where(.intro__figure) :global(picture) > :global(img) { position: static; }
-	@media (min-width: 600px) { .intro__figure { aspect-ratio: 2 / 1; } }
+
+	/* The job sheet that closes the title: a marker, a strong name, its detail, and an arrow when it leads somewhere. */
+	.intro__choices {
+		--intro-sheet-rule: color-mix(in srgb, currentColor 20%, transparent);
+		display: grid;
+		margin: 0;
+		margin-inline: calc(-1 * var(--intro-edge));
+		padding: 0;
+		padding-inline: var(--intro-edge);
+		list-style: none;
+		background: var(--so-color-sheet, var(--so-color-surface));
+		color: var(--so-color-on-sheet, var(--so-color-text));
+	}
+	.intro__choice { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: var(--so-space-sm); min-height: 4rem; padding-block: var(--so-space-sm); border-block-start: 1px solid var(--intro-sheet-rule); }
+	.intro__choice:where(:first-child) { border-block-start: 0; }
+	.intro__choice-copy { display: grid; grid-template-columns: auto minmax(0, 1fr); justify-items: start; align-items: center; column-gap: var(--so-space-sm); row-gap: 0.15em; min-width: 0; }
+	.intro__choice-copy::before { content: ''; width: 0.7rem; height: 0.7rem; background: var(--so-color-sheet-mark, var(--so-color-accent)); }
+	/* A detail that leads nowhere is not a choice: a thin rule stands where a choice has its square. */
+	:where(.intro__choice:not(:has(a))) .intro__choice-copy::before { width: 2px; height: 1.1em; justify-self: start; margin-inline-end: calc(0.7rem - 2px); opacity: 0.6; background: currentColor; }
+	:where(.intro__choice) :global(.intro__choice-name) {
+		font-family: var(--so-text-h3-family);
+		font-size: var(--so-text-h3-size);
+		font-weight: var(--so-text-h3-weight);
+		line-height: 1.15;
+		letter-spacing: var(--so-text-h3-tracking);
+		text-transform: var(--so-text-h3-transform, none);
+		font-stretch: var(--so-container-label-lettering, normal);
+		font-variant-numeric: tabular-nums;
+		color: inherit;
+		text-decoration: none;
+		overflow-wrap: break-word;
+	}
+	:where(.intro__choice) :global(a.intro__choice-name)::after { content: ''; position: absolute; inset: 0; }
+	.intro__choice-note { grid-column: 2; font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); color: color-mix(in srgb, currentColor 84%, transparent); }
+	:where(.intro__choice) :global(.intro__choice-arrow) { width: 1.35rem; height: 1.35rem; }
+	:where(.intro__choice) :global(.intro__choice-arrow:where(:dir(rtl))) { scale: -1 1; }
+	:where(.intro__choice) :global(a.intro__choice-name:where(:focus-visible)) { outline: none; }
+	:where(.intro__choice) :global(a.intro__choice-name:where(:focus-visible))::after { outline: 2px solid currentColor; outline-offset: -3px; }
+	@media (hover: hover) {
+		:where(.intro__choice:has(a:hover)) :global(.intro__choice-name) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+	}
 	.intro__breadcrumb { font-size: var(--so-text-small-size); color: var(--so-color-muted); }
 	:where(.intro--tone-inverse, .intro--tone-brand) .intro__breadcrumb { color: color-mix(in srgb, currentColor 88%, transparent); }
 	.intro__crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--so-space-xs); margin-block: calc((1lh - 2.75rem) / 2); }
@@ -125,7 +196,7 @@
 		text-transform: var(--so-text-eyebrow-transform);
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	.intro__eyebrow::before { content: ''; flex: none; width: 0.6em; height: 0.6em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
+	.intro__eyebrow::before { content: ''; flex: none; width: 0.7em; height: 0.7em; background: var(--so-eyebrow-mark, var(--so-color-accent)); }
 	.intro__heading {
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
@@ -138,11 +209,105 @@
 	}
 	.intro__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); color: var(--so-color-muted); }
 	:where(.intro--tone-inverse, .intro--tone-brand) .intro__lead { color: color-mix(in srgb, currentColor 88%, transparent); }
-	@media (min-width: 1024px) {
-		.intro { padding-block: var(--so-space-2xl); }
-		/* The title runs the width of the sign and what the page is about sits beside its foot. */
-		.intro__content { row-gap: var(--so-space-md); }
-		.intro__inner--pictured { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--so-space-xl); align-items: center; min-height: 20rem; }
-		.intro__figure { align-self: stretch; margin-block: calc(-1 * var(--so-space-2xl)); margin-inline: 0 calc(-1 * max(var(--so-container-gutter), (100cqi - var(--so-container-content)) / 2)); aspect-ratio: auto; }
+
+	/* Layouts that lead with the photograph keep it first on a phone too. */
+	:where(.intro--layout-media-start, .intro--layout-photo-first, .intro--layout-plate, .intro--layout-framed) .intro__figure { grid-row: 1; }
+	@media (max-width: 1023.98px) {
+		:where(.intro--layout-framed, .intro--layout-centered) .intro__figure { margin-inline: 0; border-radius: var(--so-radius-lg); }
+		:where(.intro--layout-framed) .intro__figure { margin-block-start: var(--so-container-gutter); }
+		:where(.intro--layout-centered) .intro__figure { margin-block-end: var(--so-space-xl); }
+		:where(.intro--layout-board) .intro__choices:where(:has(> :nth-child(4))) { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-space-lg); }
+		:where(.intro--layout-board .intro__choices:has(> :nth-child(4))) .intro__choice:where(:nth-child(2)) { border-block-start: 0; }
 	}
+	@media (max-width: 599.98px) {
+		:where(.intro--layout-board .intro__choices:has(> :nth-child(4))) .intro__choice-note { display: none; }
+		:where(.intro--layout-board .intro__choices:has(> :nth-child(4))) :global(.intro__choice-name) { font-size: var(--so-text-body-size); }
+		:where(.intro__actions) :global(.so-btn) { width: 100%; }
+	}
+	@media (min-width: 600px) and (max-width: 1023.98px) {
+		.intro__figure { aspect-ratio: 5 / 2; }
+		.intro__choices { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
+		.intro__choice:where(:nth-child(2)) { border-block-start: 0; }
+		.intro__choices:where(:has(> :nth-child(3):last-child)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		.intro__choice:where(:nth-child(3):last-child) { border-block-start: 0; }
+		:where(.intro__choices:has(> :nth-child(3):last-child)) :global(.intro__choice-arrow) { width: 1rem; height: 1rem; }
+		:where(.intro__choices:has(> :nth-child(3):last-child)) :global(.intro__choice-name) { font-size: calc(var(--so-text-body-size) * 1.1); }
+	}
+	@media (min-width: 1024px) {
+		.intro__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
+		.intro__content { grid-column: 1 / -1; row-gap: var(--so-space-md); padding-block: var(--so-space-2xl); }
+		.intro__inner--pictured { grid-template-rows: minmax(22rem, 1fr) auto; }
+		:where(.intro__inner--pictured) .intro__content { grid-row: 1; grid-column: 1 / 8; padding-inline-end: var(--so-space-lg); }
+		.intro__figure { grid-row: 1; grid-column: 8 / -1; margin-inline: 0 calc(-1 * var(--intro-edge)); aspect-ratio: auto; }
+		.intro__choices { grid-row: 2; grid-column: 1 / -1; grid-template-columns: repeat(min(var(--intro-count), 4), minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
+		.intro__choices:where(:has(> :nth-child(5))) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		.intro__choice { min-height: 5.5rem; border-block-start: 0; }
+		.intro__choice:where(:not(:first-child)) { border-inline-start: 1px solid var(--intro-sheet-rule); margin-inline-start: calc(var(--so-grid-gutter) / -2); padding-inline-start: calc(var(--so-grid-gutter) / 2); }
+
+		:where(.intro--layout-media-start .intro__inner--pictured) .intro__content { grid-column: 7 / -1; padding-inline: var(--so-space-lg) 0; }
+		:where(.intro--layout-media-start) .intro__figure { grid-column: 1 / 7; margin-inline: calc(-1 * var(--intro-edge)) 0; }
+
+		/* A band of photograph under or over the title; the title takes its line whole and the lead sits at its foot. */
+		:where(.intro--layout-stacked, .intro--layout-photo-first) .intro__content {
+			grid-column: 1 / -1;
+			max-width: none;
+			grid-template-columns: subgrid;
+			align-items: end;
+			padding-inline-end: 0;
+			padding-block: var(--so-space-xl);
+		}
+		:where(.intro--layout-stacked .intro__content, .intro--layout-photo-first .intro__content) > * { grid-column: 1 / -1; }
+		:where(.intro--layout-stacked .intro__content, .intro--layout-photo-first .intro__content) > .intro__lead { grid-column: 1 / 8; }
+		:where(.intro--layout-stacked .intro__content) > .intro__actions { grid-column: 8 / -1; grid-row: 3; justify-self: end; margin: 0; }
+		:where(.intro--layout-stacked) .intro__heading { font-size: calc(var(--so-text-h1-size) * 1.3); }
+		:where(.intro--layout-photo-first .intro__content) > .intro__heading { grid-column: 1 / 8; }
+		:where(.intro--layout-photo-first .intro__content) > .intro__lead { grid-column: 8 / -1; }
+		:where(.intro--layout-stacked, .intro--layout-photo-first) .intro__figure { grid-column: 1 / -1; margin-inline: calc(-1 * var(--intro-edge)); }
+		:where(.intro--layout-stacked) .intro__inner--pictured { grid-template-rows: auto minmax(18rem, 26cqi) auto; }
+		:where(.intro--layout-stacked) .intro__figure { grid-row: 2; }
+		:where(.intro--layout-photo-first) .intro__inner--pictured { grid-template-rows: minmax(20rem, 28cqi) auto auto; }
+		:where(.intro--layout-photo-first .intro__inner--pictured) .intro__content { grid-row: 2; }
+		:where(.intro--layout-stacked, .intro--layout-photo-first) .intro__choices { grid-row: auto; }
+
+		/* The title on a plate of its own, fixed over the photograph's start corner. */
+		:where(.intro--layout-plate) .intro__inner--pictured { grid-template-rows: minmax(6rem, 1fr) auto auto; min-height: 30rem; background: inherit; }
+		:where(.intro--layout-plate) .intro__figure { grid-row: 1 / span 2; grid-column: 1 / -1; margin-inline: calc(-1 * var(--intro-edge)); }
+		:where(.intro--layout-plate .intro__inner--pictured) .intro__content {
+			position: relative;
+			z-index: 1;
+			grid-row: 2;
+			margin-inline-start: calc(-1 * var(--intro-edge));
+			padding-block: var(--so-space-xl);
+			padding-inline: var(--intro-edge) var(--so-space-xl);
+			background: inherit;
+		}
+		:where(.intro--layout-plate) .intro__choices { position: relative; z-index: 1; grid-row: auto; }
+
+		/* The photograph set into the sign, its ground all round it. */
+		:where(.intro--layout-framed) .intro__figure { margin-block: var(--so-space-xl); margin-inline: 0; border-radius: var(--so-radius-lg); }
+
+		:where(.intro--layout-centered) .intro__content { grid-column: 1 / -1; justify-self: center; justify-items: center; text-align: center; padding-inline: 0; }
+		:where(.intro--layout-centered) .intro__inner--pictured { grid-template-rows: auto auto auto; }
+		:where(.intro--layout-centered) .intro__figure { grid-row: 2; grid-column: 1 / -1; height: max(18rem, 30cqi); margin-inline: 0; margin-block-end: var(--so-space-2xl); border-radius: var(--so-radius-lg); }
+		:where(.intro--layout-centered .intro__inner--pictured) .intro__content { padding-block-end: var(--so-space-xl); }
+		:where(.intro--layout-centered) .intro__choices { grid-row: auto; }
+
+		/* The choices beside the title, standing under the photograph when there is one. */
+		:where(.intro--layout-board) .intro__inner--choices { grid-template-rows: minmax(0, 1fr); min-height: 26rem; }
+		:where(.intro--layout-board .intro__inner--choices) .intro__content { grid-row: 1 / -1; grid-column: 1 / 7; padding-inline-end: var(--so-space-xl); }
+		:where(.intro--layout-board) .intro__choices { grid-row: 1; grid-column: 7 / -1; grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); margin-inline-start: 0; padding-inline-start: var(--so-space-lg); }
+		:where(.intro--layout-board) .intro__choice { margin: 0; padding-inline: 0; border-inline-start: 0; }
+		:where(.intro--layout-board) .intro__choice:where(:not(:first-child)) { border-block-start: 1px solid var(--intro-sheet-rule); }
+		:where(.intro--layout-board .intro__inner--pictured) :global(.intro__choice-name) { font-size: var(--so-text-h3-size); }
+		:where(.intro--layout-board .intro__inner:not(.intro__inner--pictured)) :global(.intro__choice-name) { font-size: calc(var(--so-text-h3-size) * 1.3); }
+		:where(.intro--layout-board) .intro__inner--pictured:where(.intro__inner--choices) { grid-template-rows: minmax(16rem, 1fr) auto; min-height: 32rem; }
+		:where(.intro--layout-board .intro__inner--pictured) .intro__figure { grid-row: 1; grid-column: 7 / -1; }
+		:where(.intro--layout-board .intro__inner--pictured) .intro__choices { grid-row: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
+		:where(.intro--layout-board .intro__inner--pictured) .intro__choice:where(:nth-child(2)) { border-block-start: 0; }
+	}
+	/* Centred at every width, so a phone carries the same sign. */
+	@media (max-width: 1023.98px) {
+		:where(.intro--layout-centered) .intro__content { justify-items: center; text-align: center; justify-self: center; }
+	}
+	@media (forced-colors: active) { .intro__eyebrow::before, .intro__choice-copy::before { background: Highlight; } }
 </style>

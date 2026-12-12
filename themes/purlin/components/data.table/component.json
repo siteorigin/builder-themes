@@ -165,6 +165,12 @@
 			"type": "boolean",
 			"label": "Use the first column as row headings",
 			"default": true
+		},
+		"scrollHint": {
+			"type": "string",
+			"label": "Swipe note",
+			"description": "Shown on a phone above a table of four or more columns, which scrolls sideways there.",
+			"default": "Swipe to see every column"
 		}
 	},
 	"parts": {
@@ -235,6 +241,14 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline"
+			]
+		},
+		"scrollHint": {
+			"nodeId": "scrollHint",
+			"label": "Swipe note",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		}
 	},

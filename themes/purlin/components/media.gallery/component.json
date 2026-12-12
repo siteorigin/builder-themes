@@ -326,6 +326,19 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "default",
+			"options": {
+				"default": {
+					"label": "Even"
+				},
+				"lead": {
+					"label": "Large first picture"
+				}
+			}
 		}
 	}
 }

@@ -87,7 +87,19 @@
 		--team-rule: color-mix(in srgb, currentColor 26%, transparent);
 		--team-quiet: color-mix(in srgb, currentColor 80%, transparent);
 		--team-field: color-mix(in srgb, currentColor 8%, transparent);
+	}	/* The opening sign's ground, for a section that opens its page. */
+	:where(.team--tone-brand) {
+		background-color: var(--so-color-sign, var(--so-color-brand));
+		color: var(--so-color-on-sign, var(--so-color-on-brand));
+		--team-rule: color-mix(in srgb, currentColor 30%, transparent);
+		--team-quiet: color-mix(in srgb, currentColor 88%, transparent);
+		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
+		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
 	}
+
 	.team__inner {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
@@ -120,7 +132,16 @@
 		text-transform: var(--so-text-h2-transform, none);
 		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
+	}	/* As a page's title the heading takes the page title's size. */
+	.team__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
 	}
+
 	.team__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--team-quiet); text-wrap: pretty; }
 
 	/* People as ruled entries: a squared portrait when there is one, then a rule, the name, the role and a short line. */
@@ -145,6 +166,7 @@
 	.team__role { font-size: var(--so-text-small-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-small-line-height); color: var(--so-surface-ink, var(--so-color-brand)); }
 	.team__bio { max-width: 30em; margin-block-start: var(--so-space-2xs); font-size: var(--so-text-small-size); line-height: var(--so-text-body-line-height); color: var(--team-quiet); text-wrap: pretty; }
 	@media (min-width: 640px) { .team__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+	@media (min-width: 640px) and (max-width: 1023.98px) { .team__grid:where(:has(> :nth-child(3):last-child)) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--so-space-md); } }
 	@media (min-width: 1024px) { .team__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); } }
 	/* A one-person business is a person at a reading width, not a third of a row; two people share the row. */
 	@media (min-width: 640px) { .team__grid:where(:has(> :only-child)) { grid-template-columns: minmax(0, 36rem); } }

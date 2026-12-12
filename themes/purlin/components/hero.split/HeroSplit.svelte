@@ -39,7 +39,7 @@
 {#snippet picture()}
 	{#if image?.src || so_text}
 	<figure class={['hero__figure', styled(so_o?.figure) && 'hero__figure--sized', so_o?.figure]}>
-		<SoImage {image} eager={so_eager} sizes={['stacked', 'photo-first', 'plate'].includes(variant_layout) ? '100vw' : '(min-width: 1024px) 50vw, 100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
+		<SoImage {image} eager={so_eager} sizes={['stacked', 'photo-first', 'plate', 'centered'].includes(variant_layout) ? '100vw' : '(min-width: 1024px) 50vw, 100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
 	</figure>
 	{/if}
 {/snippet}
@@ -235,6 +235,7 @@
 	:where(.hero--layout-photo-first, .hero--layout-plate, .hero--layout-media-start, .hero--layout-framed) .hero__figure { grid-row: 1; }
 	@media (max-width: 1023.98px) {
 		:where(.hero--layout-framed) .hero__figure { margin-block-start: var(--so-container-gutter); margin-inline: 0; border-radius: var(--so-radius-lg); }
+		:where(.hero--layout-centered) .hero__content { justify-items: center; text-align: center; }
 		/* Choices in pictures keep to a short board of two by two, close enough to the sign to be part of it. */
 		:where(.hero--layout-pictures) .hero__services { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--so-space-md) var(--so-space-sm); padding-block-end: var(--so-space-lg); background: none; color: inherit; }
 		:where(.hero--layout-pictures) .hero__service { align-content: start; min-height: 0; padding: 0; border: 0; }
@@ -263,6 +264,8 @@
 		/* Three share one row rather than leave a hole in a second. */
 		.hero__services:where(:has(> :nth-child(3):last-child)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 		.hero__service:where(:nth-child(3):last-child) { border-block-start: 0; }
+		:where(.hero__services:has(> :nth-child(3):last-child)) :global(.hero__service-arrow) { width: 1rem; height: 1rem; }
+		:where(.hero__services:has(> :nth-child(3):last-child)) :global(.hero__service-name) { font-size: calc(var(--so-text-body-size) * 1.1); }
 	}
 	@media (min-width: 1024px) {
 		.hero__container {
@@ -279,6 +282,9 @@
 		.hero__figure { grid-row: 1; grid-column: var(--hero-line) / -1; margin-inline: 0 calc(-1 * var(--hero-edge)); aspect-ratio: auto; }
 		:where(.hero--layout-default) .hero__content:where(:not(:only-child)) { padding-inline-end: var(--so-space-lg); }
 		.hero__figure:where(.hero__figure--sized) { align-self: center; }
+		/* Beside a photograph the headline has part of the width: a look with very large type steps down to the copy's own
+		   columns, so no word breaks and the choices stay on the first screen. */
+		.hero__heading:where(:is(.hero--layout-default, .hero--layout-media-start, .hero--layout-framed, .hero--layout-selector, .hero--layout-plate) .hero__container:has(> .hero__figure) *) { font-size: min(var(--so-text-display-size), var(--hero-span) / var(--hero-columns) * 13cqi); }
 
 		/* The sheet's cells stand side by side, a hairline between them. */
 		.hero__services { grid-row: -2; grid-column: 1 / -1; grid-template-columns: repeat(var(--hero-count), minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
@@ -355,6 +361,13 @@
 		:where(.hero--layout-framed) .hero__figure { margin: var(--so-space-2xl) 0; border-radius: var(--so-radius-lg); }
 		:where(.hero--layout-framed) .hero__content { padding-inline-end: var(--so-space-xl); }
 
+		/* A short centred sign over one wide photograph, the choices ruled under it. */
+		:where(.hero--layout-centered) .hero__container { grid-template-rows: auto minmax(23.5rem, 1fr) auto; }
+		:where(.hero--layout-centered) .hero__content { grid-row: 1; grid-column: 1 / -1; max-width: none; justify-items: center; text-align: center; row-gap: var(--so-space-xs); padding-inline: 0; padding-block: var(--so-space-lg) var(--so-space-md); }
+		:where(.hero--layout-centered) .hero__actions { justify-content: center; }
+		:where(.hero--layout-centered) .hero__figure { grid-row: 2; grid-column: 1 / -1; margin-inline: calc(-1 * var(--hero-edge)); }
+		:where(.hero--layout-centered) .hero__services { grid-row: 3; }
+		:where(.hero--layout-centered) .hero__service { min-height: 4.5rem; }
 		/* Services in pictures: a short centred sign, and the choices as a row of photographs standing on it. */
 		:where(.hero--layout-pictures) .hero__container { grid-template-rows: auto auto; }
 		:where(.hero--layout-pictures) .hero__content { grid-column: 1 / -1; max-width: none; justify-items: center; text-align: center; padding-block: var(--so-space-xl); }

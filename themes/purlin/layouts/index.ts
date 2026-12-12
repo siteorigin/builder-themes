@@ -46,7 +46,7 @@ export const PURLIN_LAYOUTS: PageLayout[] = [
           { icon: 'file-text', title: 'You get a quote', description: 'Before any work is agreed.' }
         ]
       }
-    })
+    }, 'desk')
   ),
 
   pageLayout({ id: 'pricing', name: 'Pricing', description: 'Packages or a price list the owner supplies, what each includes, and a note on what changes a price.', category: 'pricing', tags: ['pricing', 'prices', 'packages', 'rates', 'quote'] }, (b) => [

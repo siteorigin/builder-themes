@@ -4,15 +4,15 @@ Purlin is a theme for local trades and service businesses: plumbers, electrician
 
 ## Design intent
 
-The local trade sign. The first screen says what the business does, where it works and how to reach it, faster and more plainly than a visitor expects, and looks like something fixed to a wall or a van rather than a web page. Everything after it answers "what happens next".
+The local trade sign. The first screen says what the business does, where it works and how to reach it, faster and more plainly than a visitor expects, and looks like something fixed to a wall or a van rather than a web page. Everything after it answers what the customer does next.
 
 Signature moves (the things that make a Purlin site recognisable):
 
-1. **A service sign above a job sheet.** `hero.split` is a full-width board of color (the sign) with a heavy headline that names the service and the place, joined to a photograph of the work, and closed by one continuous row of services to choose from (the job sheet). The whole of it fits a laptop's first screen. It has eight arrangements: photo at the end, photo first, wide photo under or over the copy, the sign fixed on the photo, services beside the copy, a framed photo, and services in pictures. On a phone each keeps its own order. Harbour, whose customers have a problem now, makes the call the filled action.
+1. **A service sign above a job sheet.** `hero.split` is a full-width board of color (the sign) with a heavy headline that names the service and the place, joined to a photograph of the work, and closed by one continuous row of services to choose from (the job sheet). The whole of it fits a laptop's first screen. It has nine arrangements: photo at the end, photo first, wide photo under or over the copy, the sign fixed on the photo, services beside the copy, a framed photo, services in pictures, and a centered title over one photo. On a phone each keeps its own order. Harbour, whose customers have a problem now, makes the call the filled action.
 2. **The phone tab.** `shell.header` carries a dark line with the area and the hours, and the phone number on a tab of its own at the end, in heavy figures; on a phone it is a bar across the screen. The footer puts the number first again.
 3. **One line of the job sheet, everywhere.** A square marker or a squared icon key at the start, a strong name, a line of detail, the action at the end edge, a hairline between rows: the services row, `features.grid` as a list, `blog.posts`, steps, questions, contact lines and prices.
 4. **The quotation board.** `cta.banner` is a full-width board of the brand color (or the highlight) that stands on the footer, with the action and the phone number at the end.
-5. **Every page opens on the sign's ground.** `intro.page` is the same board, shorter, with a photograph at the end where the page has one.
+5. **Inner pages open the way their Home does.** `intro.page` has the same arrangements, shorter, and some pages open with no title band at all: the area board, the stages, the people, the packages or the projects carry the page title themselves, on the sign's ground, the highlight or the dark ground. No two kits arrange their request page alike (`kits/request-page.ts`): a plumber's is the phone number across the page, a builder's is the brief, a garage's is the address and the key drop.
 
 ## Type
 
@@ -29,7 +29,7 @@ Own tokens beside the core: `color.sign`, `color.on-sign`, `color.sign-action`, 
 | Blue Service | blue `#124a86` / navy sheet | near normal width, 740 | Northwind Heating & Cooling |
 | Site Board | concrete `#dcddd7` / orange | condensed capitals, very large | Oakline Build |
 | Hedgerow | leaf `#c6dc82` / forest | normal width, 640 | Fieldline Gardens |
-| Daylight | yellow `#ffd23f` / navy | wide, 760 | Clear Day Cleaning |
+| Daylight | lemon `#ffe81f` / deep blue | wide, 760 | Clear Day Cleaning |
 | Forecourt | red `#b8241a` / black | extra-condensed capitals, 860 | Westside Workshop |
 | Neighbourhood | sandstone `#f3d8ba` / brick | Libre Franklin, 750 | Paw & Comb |
 

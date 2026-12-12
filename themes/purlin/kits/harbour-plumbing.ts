@@ -49,7 +49,7 @@ const SHEET = serviceSheet(
   ],
   [
     { icon: 'phone', title: 'Tell us the problem', description: 'Call or send the form with what you can see and where.' },
-    { icon: 'search', title: 'We look and quote', description: 'We see the job and quote the work before we start.' },
+    { icon: 'search', title: 'We look and quote', description: 'We trace it to the source, then give you a price.' },
     { icon: 'wrench', title: 'We do the work', description: 'Tidy work, and we tell you what we find.' },
     { icon: 'circle-check', title: 'We check and tidy up', description: 'We test it and clean up before we leave.' }
   ]
@@ -68,7 +68,7 @@ const CHECK_CARD = serviceSheet(
 const CHECK_STEPS = serviceSheet([], [
   { icon: 'calendar-check', title: 'Book the check', description: 'We agree a day and how we get in.' },
   { icon: 'search', title: 'We look round', description: 'Taps, valves, pipework and drains, room by room.' },
-  { icon: 'clipboard-list', title: 'You get the list', description: 'What needs attention now and what can wait, in plain words.' },
+  { icon: 'clipboard-list', title: 'You get the list', description: 'What needs attention now and what can wait, without the trade terms.' },
   { icon: 'wrench', title: 'You decide on repairs', description: 'We price anything on the list. Nothing is done until you say so.' }
 ]).steps;
 
@@ -133,7 +133,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             heading: 'Before you get in touch',
             lead: '',
             items: [
-              { question: 'How do you price a job?', answer: 'We quote repairs and fitting after we have seen the job, and explain what is included before any work starts. A maintenance check is priced when you book it.' },
+              { question: 'How do you price a job?', answer: 'We quote repairs and fitting after we have seen the job, and go through what is included with you. A maintenance check is priced when you book it.' },
               { question: 'Which areas do you cover?', answer: `${AREAS}. Ask us if you are close to those.` },
               { question: 'What should I tell you?', answer: 'What is wrong, where in the house, when it started and whether the water is still running. Photos help, and you can describe them in the form.' },
               { question: 'Do I need to be home?', answer: 'Someone needs to let us in and agree the work. Tell us if access is awkward.' }
@@ -156,7 +156,9 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
         b.place('intro.page', {
           eyebrow: 'What we do',
           heading: 'Plumbing services', image: sampleImage('harbour-pipework'),
-          lead: 'Repairs, replacements and new pipework for homes in Harbour Bay and around. Open a service to see what it covers.'
+          lead: 'Repairs, replacements and new pipework for homes in Harbour Bay and around. Open a service to see what it covers.',
+          actionLabel: `Call ${PHONE}`,
+          actionLink: TEL
         }),
         b.place('blog.posts', { eyebrow: '', heading: 'All services', lead: '', collection: SERVICES, count: 12, showDate: false, showAuthor: false, showCategories: true, showExcerpt: true, showReadMore: true, readMoreLabel: 'See what is covered' }, { variant: { layout: 'text' } }),
         b.place(
@@ -167,7 +169,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             lead: '',
             steps: [
               { icon: 'phone', title: 'Tell us the problem', description: 'Call or send the form with what you can see and where.' },
-              { icon: 'clipboard-list', title: 'We look and quote', description: 'We see the job and quote the work before we start.' },
+              { icon: 'clipboard-list', title: 'We look and quote', description: 'We trace it to the source, then give you a price.' },
               { icon: 'wrench', title: 'We do the work', description: 'Tidy work, and we tell you what we find.' },
               { icon: 'circle-check', title: 'We check and tidy up', description: 'We test it and clean up before we leave.' }
             ]
@@ -179,6 +181,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'areas', title: 'Service areas', route: '/service-areas/', description: 'The areas {siteName} works in: Harbour Bay, Millbrook, Eastside and North Quay.' }, (b) =>
         areasPage(b, {
+          look: { tone: 'brand', layout: 'board' },
           intro: { eyebrow: 'Service areas', heading: 'Where we work', lead: 'Four areas around the harbour. Just outside them? Call and we will check.' },
           facts: [
             { id: 'fact-1', icon: 'phone', label: 'Phone', value: PHONE, link: TEL },
@@ -195,18 +198,15 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
         })
       ),
 
-      kitPage({ key: 'about', title: 'About', route: '/about/', description: 'How {siteName} works: plain quotes, tidy work and a local team.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'About us', heading: 'A local plumbing business', lead: 'We fix and fit plumbing for homes around Harbour Bay, and we keep it plain.' }),
+      kitPage({ key: 'about', title: 'About', route: '/about/', description: 'How {siteName} works: the people who answer the phone and turn up.' }, (b) => [
+        b.place('intro.page', { eyebrow: 'About us', heading: 'A local plumbing business', lead: 'We fix and fit plumbing for homes around Harbour Bay. When you call, you talk to us, and we are the ones who turn up.', image: sampleImage('harbour-team') }, { variant: { layout: 'media-start' } }),
         b.place(
           'content.media',
           {
             eyebrow: 'How we work',
             heading: 'You deal with the people who do the work',
-            body: [
-              'We are a small plumbing business working from Harbour Bay. When you call, you talk to us, and we are the ones who turn up.',
-              'We tell you what is wrong, what the options are and what each costs before we start. If we find something else on the way, we stop and tell you first.'
-            ],
-            points: [{ text: 'We look at the job before we quote it.' }, { text: 'We explain the work in plain words.' }, { text: 'We tidy up when we are done.' }],
+            body: ['We tell you what is wrong, what can be done about it and what each way costs. If we find something else on the way, we stop and tell you first.'],
+            points: [{ text: 'We look at the job before we quote it.' }, { text: 'We explain the work without the trade terms.' }, { text: 'We tidy up when we are done.' }],
             image: sampleImage('harbour-visit'),
             actionLabel: '',
             linkLabel: ''
@@ -256,14 +256,14 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             ]
           },
           next: {
-            heading: 'What happens next',
+            heading: 'From your message to a dry floor',
             steps: [
               { icon: 'inbox', title: 'We read your request', description: 'We look at the job, the area and the best way to reach you.' },
               { icon: 'phone-call', title: 'We get in touch', description: 'We ask anything we need to know and arrange a time to see the job.' },
-              { icon: 'clipboard-list', title: 'You get a written quote', description: 'We quote after we have seen the job, before any work starts.' }
+              { icon: 'clipboard-list', title: 'You get a written quote', description: 'We price it once we have seen the pipework.' }
             ]
           }
-        }))
+        }, 'phone'))
     ],
     collections: [
       {
@@ -362,7 +362,7 @@ export const HARBOUR_PLUMBING_KIT: SiteKit = siteKit(
             terms: { categories: ['maintenance'] },
             publishedAt: '2026-01-12',
             draft: false,
-            values: { ...SHEET, card: CHECK_CARD, steps: CHECK_STEPS, ...scope(['Taps, washers and valves', 'Pipework and joints we can see', 'Drains and traps', 'A plain list of what needs attention now and what can wait'], ['Repairs the check turns up: we price them and you decide']) },
+            values: { ...SHEET, card: CHECK_CARD, steps: CHECK_STEPS, ...scope(['Taps, washers and valves', 'Pipework and joints we can see', 'Drains and traps', 'A list of what needs attention now and what can wait'], ['Repairs the check turns up: we price them and you decide']) },
             excerpt: 'A look over taps, valves, pipework and drains before something fails.',
             body: [
               'A walk through the house to look at what is likely to cause trouble: old valves, tired washers, the fittings under sinks and behind panels you can open.',

@@ -53,6 +53,18 @@
 	:where(.text--tone-default) { background-color: var(--so-color-background); color: var(--so-color-text); }
 	:where(.text--tone-muted) { background-color: var(--so-color-surface-alt); color: var(--so-color-text); }
 	:where(.text--tone-inverse) { background-color: var(--so-color-inverse); color: var(--so-color-on-inverse); }
+	/* The opening sign's ground, for a section that opens its page. */
+	:where(.text--tone-brand) {
+		background-color: var(--so-color-sign, var(--so-color-brand));
+		color: var(--so-color-on-sign, var(--so-color-on-brand));
+		--text-rule: color-mix(in srgb, currentColor 30%, transparent);
+		--text-quiet: color-mix(in srgb, currentColor 88%, transparent);
+		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
+		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
+	}
 
 	.text { align-content: center; padding-block: var(--so-space-section); }
 	.text__inner {
@@ -86,7 +98,16 @@
 		text-transform: var(--so-text-h2-transform, none);
 		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
+	}	/* As a page's title the heading takes the page title's size. */
+	.text__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
 	}
+
 	:where(.text:not(.text--layout-record) .text__content) > :global(.text__body) { max-width: var(--so-container-reading); }
 	.text__content { min-width: 0; max-width: var(--so-container-reading); }
 	@media (min-width: 1024px) {

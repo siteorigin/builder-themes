@@ -60,7 +60,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/', description: '{siteName}: garden design, building and upkeep in Meadowvale, Corbin Heath, Alder Bank and Southfield.', inMenu: false }, (b) => [
         b.place('hero.split', {
-          eyebrow: 'Landscaping in Meadowvale',
+          eyebrow: '',
           heading: 'Gardens built and kept in Meadowvale',
           lead: 'We design and build patios, walls, lawns and planting, then look after them through the year.',
           primaryLabel: 'Request a site visit',
@@ -97,19 +97,6 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
             }
           ]
         }, { variant: { tone: 'inverse', emphasis: 'equal' } }),
-        b.place('content.steps', {
-          eyebrow: 'The site visit',
-          heading: 'How a site visit works',
-          lead: 'We look at the garden before we say anything about the job.',
-          steps: [
-            { icon: 'phone', title: 'You send a request', description: 'Tell us what you want done and where. A few lines is enough.' },
-            { icon: 'map-pin', title: 'We visit the garden', description: 'We walk it with you, measure up and ask what you want from it.' },
-            { icon: 'clipboard-list', title: 'You get a written quote', description: 'The work, the order it is done in and the cost, set out in writing.' },
-            { icon: 'calendar', title: 'We agree a start', description: 'If you go ahead, we agree the start date with you.' }
-          ],
-          actionLabel: 'Request a site visit',
-          actionLink: pageLink('contact')
-        }, { variant: { layout: 'split' } }),
         b.place('blog.posts', { collection: NOTES, eyebrow: 'Through the year', heading: 'What the garden needs next', lead: '', count: 1, showAuthor: false, showCategories: false, showReadMore: true, readMoreLabel: 'Read the note' }, { variant: { tone: 'muted', layout: 'text' } }),
         areasStrip(b, {
           intro: { eyebrow: 'Where we work', heading: 'Four areas, one team', lead: '' },
@@ -129,10 +116,10 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'design-and-installation', title: 'Design and installation', route: '/design-and-installation/', description: 'Garden design, paving, walls, lawns and planting built to a plan, in Meadowvale and nearby.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Design and installation', heading: 'A garden planned, then built', image: sampleImage('fieldline-hero'), lead: 'We draw up what the garden will be, then build it ourselves, in a sensible order.' }),
+        b.place('intro.page', { eyebrow: 'Design and installation', heading: 'A garden planned, then built', image: sampleImage('fieldline-survey'), lead: 'We draw up what the garden will be, then build it ourselves, in a sensible order.' }, { variant: { layout: 'default' }, overrides: { image: { tablet: { objectPosition: '50% 18%' }, phone: { objectPosition: '50% 30%' } } } }),
         FACTS(b, [
           { label: 'How it starts', value: 'A site visit to measure and look at the soil and light' },
-          { label: 'The quote', value: 'Written, from the plan, before any work starts' },
+          { label: 'The quote', value: 'Priced from the plan, area by area' },
           { label: 'Order of work', value: 'Groundwork, then paving and walls, then planting' }
         ]),
         b.place('features.grid', {
@@ -177,13 +164,18 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'maintenance', title: 'Maintenance', route: '/maintenance/', description: 'Regular lawn, hedge and border care, and seasonal clear-ups, in Meadowvale and nearby.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Maintenance', heading: 'A garden looked after all year', image: sampleImage('fieldline-lawn'), lead: 'We keep gardens in shape, on a rhythm that suits the garden and the season.' }),
-        FACTS(b, [
-          { label: 'Visits', value: 'Every two weeks, four a year, or a one-off tidy' },
-          { label: 'The quote', value: 'After we have seen the garden' },
-          { label: 'Green waste', value: 'Taken away at the end of each visit' }
-        ]),
-        b.place('features.grid', {
+        b.place('intro.page', { eyebrow: 'Maintenance', heading: 'A garden looked after all year', image: sampleImage('fieldline-lawn'), lead: 'We keep gardens in shape, on a rhythm that suits the garden and the season.' }, { variant: { tone: 'inverse', layout: 'media-start' } }),
+        b.place('content.steps', {
+          eyebrow: 'The garden year',
+          heading: 'What we do in each season',
+          lead: 'A guide to the year. Your garden sets the detail.',
+          steps: [
+            { icon: 'sprout', title: 'Spring', description: 'Beds weeded and mulched, edges cut, the first mow.' },
+            { icon: 'sun', title: 'Summer', description: 'Regular mowing, deadheading, and a hedge cut once the birds have left.' },
+            { icon: 'leaf', title: 'Autumn', description: 'Leaves cleared, the lawn fed, bulbs and shrubs planted.' },
+            { icon: 'snowflake', title: 'Winter', description: 'Shrubs and fruit pruned, paths and walls looked over.' }
+          ]
+        }, { variant: { tone: 'default' } }),        b.place('features.grid', {
           eyebrow: 'What we do',
           heading: 'Maintenance services',
           lead: 'Pick the jobs you need. We set the visits around them.',
@@ -193,24 +185,15 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
             { icon: 'sprout', title: 'Borders and beds', description: 'Weeding, mulching and tidying so planting has room to grow.', linkLabel: '', link: NO_LINK }
           ]
         }),
-        b.place('data.table', {
+        b.place('pricing.plans', {
           eyebrow: 'Options',
           heading: 'Three ways to keep a garden',
-          caption: 'Maintenance options and what each covers',
           lead: 'We quote each plan after we have seen the garden.',
-          table: {
-            columns: [
-              { id: 'col_option', label: 'Option' },
-              { id: 'col_visits', label: 'Visits' },
-              { id: 'col_covers', label: 'What it covers' }
-            ],
-            rows: [
-              { id: 'row_1', cells: { col_option: [{ text: 'Regular visits' }], col_visits: [{ text: 'Every two weeks' }], col_covers: [{ text: 'Mowing, edging, a tidy of beds and paths.' }] } },
-              { id: 'row_2', cells: { col_option: [{ text: 'Seasonal visits' }], col_visits: [{ text: 'Four a year' }], col_covers: [{ text: 'Hedges, pruning, bed clear-ups and leaf clearing.' }] } },
-              { id: 'row_3', cells: { col_option: [{ text: 'One-off tidy' }], col_visits: [{ text: 'A single visit' }], col_covers: [{ text: 'A garden brought back under control, with waste taken away.' }] } }
-            ]
-          },
-          rowHeaders: true
+          plans: [
+            { name: 'Regular visits', pricePrefix: '', price: '', period: '', priceNote: '', description: 'Every two weeks through the growing season.', badge: '', features: 'Mowing and edging\nBeds and paths tidied', actionLabel: 'Ask about regular visits', actionLink: pageLink('contact') },
+            { name: 'Seasonal visits', pricePrefix: '', price: '', period: '', priceNote: '', description: 'Four a year, one for each season.', badge: '', features: 'Hedges and pruning\nBeds cleared\nLeaves cleared', actionLabel: 'Ask about seasonal visits', actionLink: pageLink('contact') },
+            { name: 'One-off tidy', pricePrefix: '', price: '', period: '', priceNote: '', description: 'A single visit for a garden that has got away.', badge: '', features: 'Brought back under control\nGreen waste taken away', actionLabel: 'Ask about a tidy', actionLink: pageLink('contact') }
+          ]
         }, { variant: { tone: 'muted' } }),
         b.place('content.media', {
           eyebrow: 'On site',
@@ -234,6 +217,9 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
 
       kitPage({ key: 'service-areas', title: 'Service areas', route: '/service-areas/', description: 'The four areas {siteName} works in: Meadowvale, Corbin Heath, Alder Bank and Southfield.' }, (b) =>
         areasPage(b, {
+          look: { tone: 'default', layout: 'strip' },
+          image: sampleImage('fieldline-wall'),
+          opening: 'stacked',
           intro: { eyebrow: 'Service areas', heading: 'Where we work', lead: 'Four areas, one team, so we can get to a garden quickly and know the ground. Just outside them? Call and we will check.' },
           facts: [
             { id: 'fact-1', icon: 'phone', label: 'Phone', value: PHONE, link: PHONE_LINK },
@@ -244,7 +230,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
           close: { heading: 'Tell us about the garden', lead: 'Where it is and what you want done. We will arrange a visit.' },
           edge: {
             heading: 'Not on the list?',
-            text: 'If your garden is close to one of these areas, ask. We will say plainly whether we can come, and what it would change.'
+            text: 'If your garden is close to one of these areas, ask. We will tell you if we can come, and what it would change.'
           },
           work: { eyebrow: 'Example work', heading: 'Gardens in these areas', collection: PROJECTS, readMoreLabel: 'See the garden' }
         })
@@ -280,14 +266,15 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
             submitLabel: 'Send request'
           },
           next: {
-            heading: 'What happens next',
+            heading: 'From your note to our visit',
             steps: [
               { icon: 'inbox', title: 'We read your request', description: 'We see whether it is design work or regular care, and where the garden is.' },
               { icon: 'calendar', title: 'We arrange a site visit', description: 'We agree a time to come and look at the garden with you.' },
               { icon: 'file-text', title: 'You get a written quote', description: 'We quote design and maintenance separately, after the visit.' }
             ]
-          }
-        }),
+          },
+          image: sampleImage('fieldline-planting')
+        }, 'garden'),
         b.place('faq.list', {
           eyebrow: 'Before you ask',
           heading: 'Common questions',
@@ -297,7 +284,7 @@ export const FIELDLINE_GARDENS_KIT: SiteKit = siteKit(
             { question: 'Do you charge for a site visit?', answer: 'Ask when you request it. We tell you before we come.' },
             { question: 'Do you do design and maintenance?', answer: 'Both. Say which in your request so it reaches the right person.' },
             { question: 'Can I have a garden built and then kept?', answer: 'Yes. We can build it and then look after it. We quote each part separately.' },
-            { question: 'What if I am outside your areas?', answer: 'Ask anyway. We will tell you plainly whether we can come.' }
+            { question: 'What if I am outside your areas?', answer: 'Ask anyway. We will tell you if we can come.' }
           ]
         }, { variant: { tone: 'muted' } })
       ])

@@ -18,6 +18,7 @@
 		caption = 'Service areas and visiting days',
 		table,
 		rowHeaders = true,
+		scrollHint = 'Swipe to see every column',
 		variant_tone = 'default',
 		so_text,
 		so_o = undefined,
@@ -27,6 +28,7 @@
 		class: className = ''
 	} = $props();
 
+	const columns = $derived(table?.columns?.length ?? 0);
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 </script>
 
@@ -44,7 +46,10 @@
 				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['data-table__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
-		<SoTable {table} {caption} label={has(heading) ? heading.trim() : ''} {rowHeaders} columnHeadClass={['data-table__head', so_o?.columnHead]} rowHeadClass={['data-table__rowhead', so_o?.rowHead]} cellClass={so_o?.cell} />
+		<div class={['data-table__sheet', columns > 3 ? 'data-table__sheet--wide' : 'data-table__sheet--fits']}>
+			{#if columns > 3 && has(scrollHint)}<p data-so-text={so_text?.('scrollHint')} class={['data-table__hint', so_o?.scrollHint]}>{scrollHint}</p>{/if}
+			<SoTable {table} {caption} label={has(heading) ? heading.trim() : ''} {rowHeaders} columnHeadClass={['data-table__head', so_o?.columnHead]} rowHeadClass={['data-table__rowhead', so_o?.rowHead]} cellClass={['data-table__cell', so_o?.cell]} />
+		</div>
 	</div>
 </section>
 
@@ -125,11 +130,20 @@
 	:where(.data-table__inner) :global(.data-table__cell) { border-block-end-color: var(--data-table-rule, var(--so-color-border)); }
 	/* A link that fills its cell keeps a fingertip's reach without moving the row. */
 	:where(.data-table__inner) :global(.so-table__cell-link) { display: inline-block; padding-block: var(--so-space-sm); margin-block: calc(-1 * var(--so-space-sm)); }
-	/* On a phone the cells pack closer and the column heads wrap, so less of a sheet sits past the scroll edge; the
-	 * runtime keeps each column at least 8em, so a three-column sheet still scrolls a little in its region. */
-	@media (max-width: 479.98px) {
+	.data-table__sheet { display: grid; gap: var(--so-space-sm); min-width: 0; }
+	.data-table__hint { display: none; align-items: center; gap: var(--so-space-xs); font-size: var(--so-text-small-size); font-weight: var(--so-text-h3-weight); line-height: var(--so-text-small-line-height); }
+	.data-table__hint::after { content: ''; width: 2.5rem; height: 0.6rem; background: currentColor; clip-path: polygon(0 40%, 78% 40%, 78% 0, 100% 50%, 78% 100%, 78% 60%, 0 60%); }
+	.data-table__hint:where(:dir(rtl))::after { scale: -1 1; }
+	/* On a phone a sheet of up to three columns is read whole, its columns sharing the width. A wider one keeps the first
+	 * column in place, cuts the next ones where the scroll starts, and says above itself that there is more to the side. */
+	@media (max-width: 599.98px) {
 		.data-table__inner { --so-table-cell-padding-inline: var(--so-space-xs); --so-table-cell-padding-block: var(--so-space-sm); }
 		:where(.data-table__inner) :global(.data-table__head) { white-space: normal; }
+		/* The runtime's own least width for a cell comes later at the same weight, so these two are marked important. */
+		:where(.data-table__sheet--fits) :global(:is(.data-table__cell, .data-table__head, .data-table__rowhead)) { min-width: 0 !important; width: auto; overflow-wrap: break-word !important; font-size: var(--so-text-small-size); line-height: 1.4; hyphens: auto; }
+		:where(.data-table__sheet--fits) :global(.data-table__head) { font-size: calc(var(--so-text-eyebrow-size) * 0.9); letter-spacing: 0; }
+		:where(.data-table__sheet--wide) :global(:is(.data-table__cell, .data-table__head)) { min-width: 42cqi !important; }
+		.data-table__hint { display: flex; }
 	}
 	@media (forced-colors: active) { .data-table__eyebrow::before { background: Highlight; } }
 </style>

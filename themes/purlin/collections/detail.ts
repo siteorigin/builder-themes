@@ -37,7 +37,7 @@ const placeWhen = (b: ContentBuilder, componentId: string, props: Record<string,
 
 /**
  * A service's opening, set like the front of a service sheet: the type of job, the title and one line on the start
- * side of a soft band, and the call card beside it (the phone number first, then how the work is priced and where,
+ * side of the sign's ground, and the call card beside it (the phone number first, then how the work is priced and where,
  * and the button to the request page), so the first screen says what the service is and how to ask for it. A service
  * with something to do at once (water running, a soft brake pedal) says it under the title. On a phone the card
  * follows. An entry whose collection gives it no card opens with the title alone.
@@ -46,7 +46,7 @@ function serviceOpening(b: ContentBuilder): string[] {
   const intro = b.place(
     'intro.page',
     { eyebrow: { $entry: 'categories' }, heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, showBreadcrumbs: true },
-    { variant: { tone: 'muted' }, overrides: { root: { base: { paddingBlock: '0px' } } } }
+    { variant: { tone: 'brand' }, overrides: { content: { base: { paddingBlock: '0px' } } } }
   );
   const card = b.place(
     'contact.details',
@@ -69,7 +69,7 @@ function serviceOpening(b: ContentBuilder): string[] {
     {
       name: 'Title and call card',
       slots: { primary: [intro, urgent], secondary: [card] },
-      variant: { tone: 'muted', divider: 'none', side: 'start' },
+      variant: { tone: 'brand', divider: 'none', side: 'start' },
       overrides: {
         root: { base: { paddingBlock: tok('space.xl') }, phone: { paddingBlock: tok('space.md') } },
         // The title stands level with the middle of the card on a desktop; on a phone the card follows closely.
@@ -79,12 +79,12 @@ function serviceOpening(b: ContentBuilder): string[] {
     },
     { when: { $entry: 'field.card' } }
   );
-  // With no card the opening is the theme's page introduction, breadcrumb and all, on the soft band.
+  // With no card the opening is the theme's page introduction, breadcrumb and all, on the sign's ground.
   const plain = placeWhen(
     b,
     'intro.page',
     { eyebrow: { $entry: 'categories' }, heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, showBreadcrumbs: true },
-    { name: 'Title', variant: { tone: 'muted' } },
+    { name: 'Title', variant: { tone: 'brand' } },
     { unless: { $entry: 'field.card' } }
   );
   // With no card, the note still shows: under the plain title band, in the page's container.
@@ -189,7 +189,7 @@ export const SERVICE_LAYOUT = collectionLayout(
 );
 
 /**
- * A finished job's opening, set like a job sheet: the job type, title and one line on the start side of a soft band,
+ * A finished job's opening, set like a job sheet: the job type, title and one line on the start side of the sign's ground,
  * and "The job" (where, what, how big, what the pictures show: the entry's own facts) on a white sheet beside it, so
  * the first screen says what was done and where. An entry with no facts opens with the title alone.
  */
@@ -197,7 +197,7 @@ function jobOpening(b: ContentBuilder): string[] {
   const intro = b.place(
     'intro.page',
     { eyebrow: { $entry: 'categories' }, heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, showBreadcrumbs: true },
-    { variant: { tone: 'muted' }, overrides: { root: { base: { paddingBlock: '0px' } } } }
+    { variant: { tone: 'brand' }, overrides: { content: { base: { paddingBlock: '0px' } } } }
   );
   // On a phone the rows sit closer, label and value still side by side, so the sheet stays short and the first
   // picture shows in the first screen under it.
@@ -209,7 +209,7 @@ function jobOpening(b: ContentBuilder): string[] {
     {
       name: 'Title and the job',
       slots: { primary: [intro], secondary: [sheet] },
-      variant: { tone: 'muted', divider: 'none', side: 'start' },
+      variant: { tone: 'brand', divider: 'none', side: 'start' },
       overrides: {
         root: { base: { paddingBlock: tok('space.2xl') }, phone: { paddingBlock: tok('space.lg') } },
         // On a phone the sheet follows the title closely, so the pictures come sooner.
@@ -218,12 +218,12 @@ function jobOpening(b: ContentBuilder): string[] {
     },
     { when: { $entry: 'field.facts' } }
   );
-  // With no facts the opening is the theme's page introduction, breadcrumb and all, on the soft band.
+  // With no facts the opening is the theme's page introduction, breadcrumb and all, on the sign's ground.
   const plain = placeWhen(
     b,
     'intro.page',
     { eyebrow: { $entry: 'categories' }, heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, showBreadcrumbs: true },
-    { name: 'Title', variant: { tone: 'muted' } },
+    { name: 'Title', variant: { tone: 'brand' } },
     { unless: { $entry: 'field.facts' } }
   );
   return [withSheet, plain];
@@ -361,13 +361,13 @@ export const WORK_ARCHIVE_LAYOUT = collectionLayout(
 
 /**
  * A note's opening, set as every Purlin inner page opens: the breadcrumb back to the notes (and Home), the marked
- * category, the title and its summary on a soft band.
+ * category, the title and its summary on the sign's ground.
  */
 function noteOpening(b: ContentBuilder): string {
   return b.place(
     'intro.page',
     { eyebrow: { $entry: 'categories' }, heading: { $entry: 'title' }, headingLevel: 'h1', lead: { $entry: 'excerpt' }, showBreadcrumbs: true },
-    { name: 'Title', variant: { tone: 'muted' } }
+    { name: 'Title', variant: { tone: 'brand' } }
   );
 }
 

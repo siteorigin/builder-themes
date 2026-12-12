@@ -106,7 +106,31 @@
 		--contact-rule: color-mix(in srgb, currentColor 26%, transparent);
 		--contact-quiet: color-mix(in srgb, currentColor 80%, transparent);
 		--contact-field: color-mix(in srgb, currentColor 8%, transparent);
+	}	/* The opening sign's ground, for a section that opens its page. */
+	:where(.contact--tone-brand) {
+		background-color: var(--so-color-sign, var(--so-color-brand));
+		color: var(--so-color-on-sign, var(--so-color-on-brand));
+		--contact-rule: color-mix(in srgb, currentColor 30%, transparent);
+		--contact-quiet: color-mix(in srgb, currentColor 88%, transparent);
+		--so-surface-ink: var(--so-color-sign-action, var(--so-color-on-brand));
+		--so-surface-ink-text: var(--so-color-on-sign-action, var(--so-color-brand-strong));
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
+		--so-eyebrow-mark: var(--so-color-sign-mark, var(--so-color-accent));
 	}
+	/* The highlight as a whole panel: the board at its loudest. */
+	:where(.contact--tone-accent) {
+		background-color: var(--so-color-accent);
+		color: var(--so-color-on-accent, var(--so-color-text));
+		--contact-rule: color-mix(in srgb, currentColor 34%, transparent);
+		--contact-quiet: color-mix(in srgb, currentColor 88%, transparent);
+		--so-surface-ink: var(--so-color-on-accent, var(--so-color-text));
+		--so-surface-ink-text: var(--so-color-accent);
+		--so-surface-ink-secondary: currentColor;
+		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 72%, transparent);
+		--so-eyebrow-mark: currentColor;
+	}
+
 	.contact__inner {
 		--contact-split: 5;
 		display: grid;
@@ -140,7 +164,16 @@
 		text-transform: var(--so-text-h2-transform, none);
 		font-stretch: var(--so-container-display-lettering, normal);
 		text-wrap: balance;
+	}	/* As a page's title the heading takes the page title's size. */
+	.contact__heading:where(h1) {
+		font-family: var(--so-text-h1-family);
+		font-size: var(--so-text-h1-size);
+		font-weight: var(--so-text-h1-weight);
+		line-height: var(--so-text-h1-line-height);
+		letter-spacing: var(--so-text-h1-tracking);
+		text-transform: var(--so-text-h1-transform, none);
 	}
+
 	.contact__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--contact-quiet); text-wrap: pretty; }
 
 	.contact__content { display: grid; align-content: start; gap: var(--so-space-lg); min-width: 0; }
@@ -262,7 +295,27 @@
 	:where(.contact--layout-desk) :global(.contact__action--card) { display: flex; width: 100%; min-height: 2.75rem; justify-content: center; }
 	@media (forced-colors: active) { :where(.contact--layout-desk) { border: 1px solid CanvasText; } }
 
+	/* The phone sign: the heading, then the number as the largest thing on the page, and the other ways in one ruled row
+	   under it. It opens a page for a business people ring. */
+	:where(.contact--layout-sign) .contact__inner { gap: var(--so-space-lg); }
+	:where(.contact--layout-sign) .contact__list { border-block-end: 0; }
+	:where(.contact--layout-sign) .contact__method { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
+	:where(.contact--layout-sign) .contact__icon { display: none; }
+	:where(.contact--layout-sign .contact__method) :global(.contact__value) { font-size: var(--so-text-body-size); }
+	:where(.contact--layout-sign) .contact__method--primary { border-block-start: 0; padding-block: 0 var(--so-space-lg); }
+	:where(.contact--layout-sign) .contact__method--primary:where(:not(:last-child)) { border-block-end: 0; }
+	:where(.contact--layout-sign .contact__method--primary) :global(.contact__value) {
+		font-size: calc(var(--so-text-display-size) * 1.04);
+		line-height: 1;
+		letter-spacing: var(--so-text-display-tracking);
+		font-variant-numeric: tabular-nums;
+		color: var(--so-surface-ink, var(--so-color-brand));
+		text-decoration: none;
+	}
+
+	@container (min-width: 40rem) { :where(.contact--layout-sign .contact__method--primary) :global(.contact__value) { font-size: calc(var(--so-text-display-size) * 1.4); } }
 	@container (min-width: 60rem) {
+		:where(.contact--layout-sign .contact__method--primary) :global(.contact__value) { font-size: calc(var(--so-text-display-size) * 1.75); }
 		.contact__inner {
 			--contact-columns: max(2, var(--so-grid-columns));
 			--contact-line: calc(round(max(1, min(var(--contact-columns) - 1, var(--contact-columns) * var(--contact-split) / 12)), 1) + 1);
@@ -276,6 +329,11 @@
 		:where(.contact--layout-desk) .contact__inner { grid-template-columns: minmax(0, 1fr); }
 		:where(.contact--layout-desk) .contact__content, :where(.contact--layout-desk) .contact__list { grid-column: 1 / -1; }
 		.contact__content:where(:only-child) { grid-column: 1 / -1; }
+		:where(.contact--layout-sign) .contact__content, :where(.contact--layout-sign) .contact__list { grid-column: 1 / -1; }
+		:where(.contact--layout-sign) .contact__intro { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--so-space-xl); align-items: end; max-width: none; }
+		:where(.contact--layout-sign .contact__intro) > .contact__eyebrow { grid-column: 1 / -1; }
+		:where(.contact--layout-sign) .contact__list { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); column-gap: var(--so-grid-gutter); }
+		:where(.contact--layout-sign) .contact__method--primary { grid-column: 1 / -1; }
 	}
 	@media (forced-colors: active) { .contact__eyebrow::before { background: Highlight; } }
 </style>

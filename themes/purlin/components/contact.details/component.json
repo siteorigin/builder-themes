@@ -363,7 +363,7 @@
 			"nodeId": "list",
 			"label": "Contact list",
 			"styleControls": [
-				"gap",
+				"rowGap",
 				"columns",
 				"gridTemplateRows",
 				"gridAutoFlow",
@@ -424,6 +424,12 @@
 				},
 				"inverse": {
 					"label": "Dark"
+				},
+				"brand": {
+					"label": "Sign"
+				},
+				"accent": {
+					"label": "Highlight panel"
 				}
 			}
 		},
@@ -437,6 +443,9 @@
 				},
 				"desk": {
 					"label": "Call card"
+				},
+				"sign": {
+					"label": "Phone sign"
 				}
 			}
 		}
