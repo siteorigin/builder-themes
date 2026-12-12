@@ -260,7 +260,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
               'It is slow work, and it is never finished. Every winter flood takes a little back. The volunteers keep a notebook, sealed in a plastic bag, in which they record what they rebuilt and what the river took, and the two columns have been close to even for nine years.',
               '## Who comes back',
               'I asked almost everyone why they did it, and almost nobody gave the same answer twice. Some came for the river, some for the company, one man because his doctor told him to get out of the house. What they had in common was that they came back, week after week, to a job that would need doing again next year.',
-              'The council pays for the willow and the insurance. Everything else is given: the tools, the flasks, the lifts from the station, the mornings. When the river rose in February and took forty yards of the new weave, the notebook records the loss in one line, and the next entry is dated the following Saturday.'
+              'The council pays for the willow and the insurance. Everything else is given: the tools, the flasks, the lifts from the station, the mornings. When the river rose in February and took forty yards of the new weave, the notebook records the loss in one line, and the next entry is dated the following Saturday. The bank does not care who paid for it. It only knows whether somebody came back after the last flood.'
             ].join('\n\n')
           },
           {
@@ -274,8 +274,8 @@ export const REVIEW_KIT: SiteKit = siteKit(
             body: [
               'I started at the rail bridge a little after ten, because the last freight train crosses at a quarter to eleven and I wanted to feel it go over. The bridge shook, and so did I, and then the river was quiet again and I set off upstream.',
               'There are nine bridges between the mouth of the river and the waterworks, and you can walk all of them in a night if you do not stop for long. I stopped for a long time at most of them.',
-              'The oldest of the nine is the stone bridge on Mill Lane, built in 1841. The newest, the cycle bridge, opened in 2019.',
-              'Each was fought over. The newspapers of the day are full of letters: the bridge would bring the wrong people across, it would cost too much, it would spoil the view. Reading them now, what is striking is how often the people who lost the argument ended up using the bridge every day.',
+              'The oldest of the nine is the stone bridge on Mill Lane, built in 1841. The newest, the cycle bridge, opened in 2019. A bridge is an argument that two places belong to each other. Every one of these nine was opposed by somebody.',
+              'The newspapers of the day are full of letters: the bridge would bring the wrong people across, it would cost too much, it would spoil the view. Reading them now, what is striking is how often the people who lost the argument ended up using the bridge every day.',
               'By three in the morning I was on the swing bridge, talking to the keeper about tides. By five I was at the waterworks, watching the first bus cross the last bridge, and the city had joined itself together again for another day.'
             ].join('\n\n')
           },
@@ -290,7 +290,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
             body: [
               'The Wren Street library closes its doors at ten, and at a quarter to the librarian walks the floor saying the same thing to everyone, quietly, by name. Most of them already have their coats on.',
               'Four branches in the city still keep these hours. They were kept on, the story goes, because nobody remembered to cut them, and now that the evening readers are counted, nobody wants to.',
-              'The evening hours cost the city about the same as one bus route for a year.',
+              'After eight o’clock the library stops being a place to borrow books and becomes a place to be. The evening hours cost the city about the same as one bus route for a year.',
               'I spent a season at the desks: students with nowhere quiet at home, night-shift workers waiting for a shift, an old man who reads the same newspaper every night and returns it to its rail.',
               'The staff know all of them. What they do after eight is not quite in any job description, and it is the part of the work they talk about most.'
             ].join('\n\n')
@@ -418,7 +418,7 @@ export const REVIEW_KIT: SiteKit = siteKit(
         contact: [
           { label: 'letters@example.com', link: { type: 'email', target: 'letters@example.com' } },
           { label: 'subscriptions@example.com', link: { type: 'email', target: 'subscriptions@example.com' } },
-          { label: 'Two rooms above the hardware store, Wren Street', link: { type: 'none', target: '' } }
+          { label: 'Above the hardware store, Wren Street', link: { type: 'none', target: '' } }
         ],
         copyright: '© {year} {siteName}. Printed and posted four times a year.'
       })

@@ -60,7 +60,7 @@ export const BROADSHEET_PATTERNS: Pattern[] = [
     b.place('content.text', {
       eyebrow: '',
       heading: 'How we counted',
-      body: ['Say where each figure comes from, the period it covers and who counted it. Name anything left out, and why.']
+      body: ['The counts come from the contents pages of issues 12 to 14, made by one editor and checked by a second. A piece that runs in two parts is counted once, and a letter counts as one piece however short it is.']
     }, { variant: { layout: 'stacked' } })
   ]),
 

@@ -73,6 +73,19 @@
 			"description": "A name signed under the words, large and in italic: the writer of a personal newsletter. Beside the heading, it stands across the foot of the heading’s column.",
 			"group": "Text"
 		},
+		"promise": {
+			"type": "string",
+			"label": "Promise over the field",
+			"default": "",
+			"description": "What signing up brings and when, in a few words set large over the field.",
+			"group": "Text"
+		},
+		"promiseNote": {
+			"type": "string",
+			"label": "Small print under the promise",
+			"default": "",
+			"group": "Text"
+		},
 		"align": {
 			"type": "enum",
 			"label": "Alignment",
@@ -379,6 +392,22 @@
 		"signature": {
 			"nodeId": "signature",
 			"label": "Signature",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"promise": {
+			"nodeId": "promise",
+			"label": "Promise over the field",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"promiseNote": {
+			"nodeId": "promise-note",
+			"label": "Small print under the promise",
 			"styleControls": [
 				"textStyle",
 				"color"

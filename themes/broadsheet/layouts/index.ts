@@ -109,16 +109,37 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
       eyebrow: '',
       heading: 'How these figures were counted',
       body: [
-        'Say where each figure comes from, the period it covers and who counted it. Name anything left out, and why.',
-        'Give the date the tables were last checked, and how readers can write in with a correction.'
+        'The counts come from the contents pages of issues 12 to 14, made by one editor and checked by a second. A piece that runs in two parts is counted once, and a letter counts as one piece however short it is.',
+        'The tables were last checked on December 4, 2026. If a figure looks wrong, write to letters@example.com, and the correction will be printed here with its date.'
       ]
     }, { variant: { layout: 'stacked' } })
   ]),
   pageLayout({ id: 'sponsor', name: 'Sponsorship', description: 'A section front, the rates as a list grouped by kind, the terms in figures, and a notice to ask about a date.', category: 'pricing', tags: ['sponsor', 'advertise', 'rates', 'media kit', 'newsletter'] }, (b) => [
     intro(b),
-    b.place('pricing.menu', { eyebrow: '' }),
-    b.place('stats.row', { eyebrow: '' }, muted),
-    b.place('cta.banner', { eyebrow: '', heading: 'Ask about a date', lead: 'Write with the issue you have in mind and a line about what you would like to say.', primaryLabel: 'Write to us', primaryLink: pageLink('contact') })
+    b.place('pricing.menu', {
+      eyebrow: '',
+      heading: 'What sponsors can book',
+      lead: 'Every notice is marked as the sponsor’s. Prices are in US dollars.',
+      items: [
+        { category: 'In the letter', name: 'One letter', price: '$250', description: 'Your name at the top and a paragraph of up to 80 words near the end, with one link.', tags: '' },
+        { category: 'In the letter', name: 'Four in a row', price: '$900', description: 'The same place in four letters, with a different paragraph each week if you like.', tags: 'Book four weeks ahead' },
+        { category: 'In print', name: 'A full page', price: '$600', description: 'One page of an issue, facing the letters. Send the artwork or have us set the words.', tags: '' },
+        { category: 'In print', name: 'The inside cover', price: '$850', description: 'The first page a reader turns to. One sponsor an issue.', tags: '' }
+      ],
+      note: 'Sponsors never see an essay before it is published, and nothing they sell is reviewed.'
+    }),
+    b.place('stats.row', {
+      eyebrow: '',
+      heading: 'The terms in figures',
+      lead: '',
+      items: [
+        { value: '1', unit: 'sponsor', label: 'In each letter, never more', context: '' },
+        { value: '80', unit: 'words', label: 'For the sponsor’s paragraph, marked as theirs', context: '' },
+        { value: '4', unit: 'weeks', label: 'Of notice to book a date', context: '' }
+      ],
+      note: ''
+    }, muted),
+    b.place('cta.banner', { eyebrow: '', heading: 'Ask about a date', lead: 'Write with the issue you have in mind and a line about what you would like to say.', primaryLabel: 'Write to us', primaryLink: { type: 'email', target: 'ads@example.com' } })
   ]),
   pageLayout({ id: 'landing', name: 'Subscription offer', description: 'A page of its own for one offer, with no shared menu: the pitch, what comes with it, the rates, questions and one closing notice.', category: 'landing', tags: ['landing', 'subscribe', 'offer', 'campaign'], showHeader: false }, (b) => [
     // A page of its own, without the shared menu: its buttons go to its rates. The closing notice is the one section on
@@ -129,10 +150,19 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
     b.place('faq.list'),
     b.place('cta.banner', { primaryLabel: 'See the rates', primaryLink: { type: 'anchor', target: 'rates' } }, muted)
   ]),
-  pageLayout({ id: 'portfolio', name: 'Photo essay', description: 'A section front, numbered plates with their captions, and the essay that goes with them.', category: 'portfolio', tags: ['photo essay', 'gallery', 'pictures', 'portfolio', 'plates'] }, (b) => [
+  pageLayout({ id: 'portfolio', name: 'Photo essay', description: 'A section front, the essay, and the numbered plates that go with it, each with its caption.', category: 'portfolio', tags: ['photo essay', 'gallery', 'pictures', 'portfolio', 'plates'] }, (b) => [
     intro(b),
-    b.place('media.gallery', { eyebrow: '' }),
-    b.place('content.text', { eyebrow: '' })
+    // The essay opens on its words, so the page stands up before its pictures are in.
+    b.place('content.text', {
+      eyebrow: '',
+      heading: 'Eleven nights on the Orchard Street bridge',
+      body: [
+        'The bridge closes at midnight, and the crew is on it ten minutes later. They work under two lamps on a trailer, in gloves thin enough to hold a rivet, and they talk less as the night goes on.',
+        'The deck comes up in sections, each the size of a dining table. Under it the old beams are sound in most places and not in four of them, and those four are what the eleven nights are for.',
+        'At half past five the lamps go off, the barriers are stacked against the parapet, and the first bus crosses a bridge that looks exactly as it did the evening before.'
+      ]
+    }, { variant: { layout: 'stacked' } }),
+    b.place('media.gallery', { eyebrow: '', heading: 'The plates', lead: '', images: [{ image: { assetId: null, alt: '' }, caption: 'The east span at one in the morning, its deck boards lifted.' }] })
   ]),
   pageLayout({ id: 'legal', name: 'Policy', description: 'A plain page for a privacy policy, terms or another policy: the title and the text on the reading measure.', category: 'legal', tags: ['privacy', 'terms', 'policy', 'legal', 'cookies'] }, (b) => [
     intro(b),
@@ -141,11 +171,11 @@ export const BROADSHEET_LAYOUTS: PageLayout[] = [
       heading: '',
       body: [
         '### Who we are',
-        'Say who publishes this website and how to reach you about this policy.',
+        'The editors named on the masthead publish this website. Write to letters@example.com with any question about this policy, and an editor will answer it.',
         '### What we collect',
-        'List what the site collects (the addresses readers give to subscribe, and letters sent through its forms, for example) and why.',
+        'The email address you give to subscribe, so that we can send what you asked for, and the name, town and words of any letter you send through our form, so that we can print or answer it.',
         '### How long we keep it',
-        'Say how long you keep each kind of information, and how a reader can ask you to remove theirs.'
+        'Your address until you unsubscribe, and letters we have not printed for one year. Write to us to have either removed sooner.'
       ]
     }, { variant: { layout: 'stacked' } })
   ])

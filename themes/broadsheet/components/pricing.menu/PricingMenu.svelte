@@ -175,7 +175,7 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
-		text-wrap: pretty;
+		text-wrap: balance;
 	}
 
 	/* The kinds, parted by space. */
@@ -254,7 +254,7 @@
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 		text-transform: var(--so-text-body-transform, none);
-		text-wrap: pretty;
+		text-wrap: balance;
 	}
 	.menu__description {
 		margin-block-start: var(--so-space-xs);

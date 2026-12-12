@@ -993,6 +993,13 @@
 	/* On a phone the action gives up room before the nameplate does: its sides tighten to the button's own block
 	 * padding. */
 	@media (max-width: 767.98px) {
+		.so-header__inner {
+			column-gap: var(--so-space-sm);
+		}
+		/* Room for a long label on three lines beside a long name, which would otherwise take all there is to spare. */
+		.so-header__end {
+			min-inline-size: 6.25rem;
+		}
 		:where(.so-header__end) :global(.so-header__cta) {
 			padding-inline: 0.7em;
 		}
@@ -1023,6 +1030,10 @@
 		}
 		.so-header__menu {
 			justify-self: start;
+		}
+		/* Room for a long label on two lines. */
+		.so-header__end {
+			min-inline-size: 8.25rem;
 		}
 	}
 

@@ -144,7 +144,7 @@
 		font-weight: var(--so-text-h1-weight);
 		letter-spacing: var(--so-text-h1-tracking);
 		text-transform: var(--so-text-h1-transform, none);
-		text-wrap: pretty;
+		text-wrap: balance;
 	}
 
 	/* The standfirst: the reading face in italic, one step below the headline, on the reading measure taken whole
@@ -159,7 +159,7 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
-		text-wrap: pretty;
+		text-wrap: balance;
 	}
 
 	/* Stacked full width on a phone; a row from tablet up. Centred shares a row on a phone too, where it fits (below). */
@@ -226,13 +226,6 @@
 			justify-content: start;
 		}
 	}
-	/* On a tablet the start-aligned headline nearly fills the page, so its last line could hold one word: balanced there. */
-	@media (min-width: 600px) and (max-width: 1023.98px) {
-		:where(.hero--layout-start) .hero__heading {
-			text-wrap: balance;
-		}
-	}
-
 	/* Centred on a phone, two actions share the row where both fit and stack at full width where they don't; one alone
 	 * keeps its own width (REVIEW.md D26). */
 	@media (max-width: 599.98px) {

@@ -201,7 +201,7 @@ ${SURFACES}
 .so-plain-link:hover { text-decoration-line: var(--so-plain-link-line, none); text-decoration-thickness: var(--so-plain-link-rule, auto); text-underline-offset: var(--so-plain-link-offset, 3px); }
 /* Under a pointer, a link set in the ink turns the masthead red (the accent red on a dark ground, the ground's ink on
    the brand ground). */
-@media (hover: hover) { a.so-plain-link:hover { color: var(--so-surface-link-hover, var(--so-surface-ink, var(--so-color-brand))); } }
+@media (hover: hover) { a.so-plain-link:hover { color: var(--so-surface-link-hover, var(--so-surface-ink, var(--so-color-link-hover))); } }
 /* Pressed: the deeper red (the accent red on a dark ground; on the brand ground, the underline and its own ink); the
    box does not move. */
 a.so-plain-link:active { text-decoration-line: var(--so-plain-link-line, none); text-decoration-thickness: var(--so-plain-link-rule, auto); text-underline-offset: var(--so-plain-link-offset, 3px); color: var(--so-surface-link-hover, var(--so-surface-ink-hover, var(--so-color-brand-strong))); }
@@ -451,6 +451,14 @@ ${ALL_PANELS()}
    shared rules above, which it only adjusts. */
 .so-rich > * + :is(h2, h3, h4) { margin-top: 2em; }
 .so-rich > :is(h2, h3, h4) + * { margin-top: 0.75em; }
+/* A table in an article's text is the theme's plain newspaper table (data.table, REVIEW.md D38) in the column: names in
+   small capitals over a full-ink line, hairlines between the rows, figures in the label face. A figure or a word never
+   breaks: a table wider than the column scrolls in its own box. */
+.so-rich > :has(> table) { margin-block: 1.5em; }
+.so-rich table { width: 100%; border-collapse: collapse; }
+.so-rich :is(th, td) { padding-block: var(--so-space-sm); padding-inline: 0 var(--so-space-md); border-block-end: 1px solid color-mix(in srgb, currentColor 20%, transparent); font-family: var(--so-text-small-family); font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); font-variant-numeric: lining-nums tabular-nums; text-align: start; vertical-align: baseline; overflow-wrap: normal; hyphens: manual; }
+.so-rich :is(th, td):last-child { padding-inline-end: 0; }
+.so-rich th { border-block-end-color: currentColor; font-family: var(--so-text-eyebrow-family); font-weight: var(--so-text-eyebrow-weight); letter-spacing: var(--so-text-eyebrow-tracking); text-transform: var(--so-text-eyebrow-transform, none); vertical-align: bottom; }
 /* Japanese prose, like its headings, breaks between phrases where the browser can find them. */
 :lang(ja) .so-rich :is(p, li, blockquote) { word-break: auto-phrase; }
 
@@ -494,6 +502,10 @@ ${ALL_PANELS()}
    words either side are about one section gap apart there too. A section whose ground or padding the page has
    restyled, and one whose author chose its spacing, keep their own. */
 ${SAME_TONE} { padding-block-start: var(--so-space-join, 0); scroll-margin-top: calc(var(--so-header-offset, 4.5rem) + 2rem); }
+/* An archive's heading on its own, over the Index layout's rows, stands on their start edge. */
+.so-archive .so-archive__inner > .so-archive__header:only-child { inline-size: 100%; max-inline-size: calc(52rem + var(--so-space-xl)); margin-inline: auto; }
+/* An article is one story, so no rule parts its headline from its own text. */
+article > .so-section + .so-section { border-block-start: 0; padding-block-start: 0; }
 `;
 
 /** Foundation base stylesheet: reset, document defaults and shared primitive styles. */

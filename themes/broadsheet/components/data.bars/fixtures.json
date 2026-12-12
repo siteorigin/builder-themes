@@ -2,6 +2,7 @@
 	"rents": {
 		"props": {
 			"heading": "What a one-bedroom apartment rents for",
+			"chiefLabel": "a month, under half a mile from the port",
 			"items": [
 				{
 					"id": "a",
@@ -83,6 +84,7 @@
 	"lead-amount": {
 		"props": {
 			"heading": "What a one-bedroom apartment rents for",
+			"chiefLabel": "a month, under half a mile from the port",
 			"items": [
 				{
 					"id": "a",

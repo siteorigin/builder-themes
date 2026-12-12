@@ -211,6 +211,8 @@
 		"props": {
 			"heading": "Dear gardener, here is your job for the weekend",
 			"headingLevel": "h1",
+			"promise": "Every Friday at seven",
+			"promiseNote": "In the morning, Eastern time",
 			"signature": "Ada Whitlock",
 			"align": "spread",
 			"alternativeLabel": "Or write to letters@example.com",

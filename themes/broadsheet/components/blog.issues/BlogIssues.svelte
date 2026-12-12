@@ -39,8 +39,8 @@
 	// The issues a visitor sees: those with something to show. In Edit every issue stays, to be filled in.
 	const visible = (item) => has(item?.number) || has(item?.date) || has(item?.title) || has(item?.contents) || has(item?.cover);
 	const listed = $derived(so_editing ? (items ?? []) : (items ?? []).filter(visible));
-	/** One issue shown by its cover is the current number, not an archive: the cover and its contents take the page. */
-	const lone = $derived(variant_layout === 'rows' && listed.length === 1 && has(listed[0].cover));
+	/** One issue shown by its cover, or by its contents, is the current number, not an archive: it takes the page. */
+	const lone = $derived(variant_layout === 'rows' && listed.length === 1 && (has(listed[0].cover) || has(listed[0].contents)));
 </script>
 
 <!-- An archive with no intro and no issue to show leaves no empty band in the page; in Edit it stays, to be filled. -->
@@ -486,13 +486,40 @@
 		border-block-start: var(--issues-rule);
 	}
 	@container issues (min-width: 680px) {
+		.issues__list:where(.issues--lone *) {
+			grid-template-columns: minmax(0, 1fr);
+		}
 		.issues__issue:where(.issues--lone *) {
 			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 			column-gap: var(--so-grid-gutter);
 		}
 		.issues__body:where(.issues--lone *) {
+			display: block;
 			max-width: none;
 		}
+		.issues__body:where(.issues--lone .issues__issue:not(.issues__issue--covered) *) {
+			grid-column: 2;
+		}
+		.issues__title:where(.issues--lone *) {
+			padding-block-start: 0;
+		}
+		:where(.issues--lone .issues__body) :global(.issues__contents) {
+			margin-block-start: var(--so-space-lg);
+			padding-block-start: 0;
+		}
+	}
+	/* Without a cover its number stands in the cover's place, as large as the Large numerals layout sets one. */
+	.issues__rail:where(.issues--lone .issues__issue:not(.issues__issue--covered) *) {
+		row-gap: var(--so-space-sm);
+	}
+	.issues__number:where(.issues--lone .issues__issue:not(.issues__issue--covered) *) {
+		font-family: var(--so-text-display-family);
+		font-size: calc(var(--so-text-display-size) * 2.4);
+		margin-inline-start: -0.05em;
+		line-height: 0.8;
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+		font-variant-numeric: lining-nums proportional-nums;
 	}
 
 	/* Large numerals: the columns with each issue's number as its picture, set more than twice the size of the page's

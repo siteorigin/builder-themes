@@ -223,7 +223,7 @@
 		font-weight: var(--so-text-body-weight);
 		letter-spacing: var(--so-text-body-tracking);
 		font-style: normal;
-		text-wrap: pretty;
+		text-wrap: balance;
 	}
 	@media (min-width: 1024px) {
 		.intro__heading:where(.intro--layout-across *) {

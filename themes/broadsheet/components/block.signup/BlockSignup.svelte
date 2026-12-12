@@ -77,6 +77,8 @@
 		redirect = null,
 		align = 'start',
 		signature = '',
+		promise = '',
+		promiseNote = '',
 		alternativeLabel = '',
 		alternativeLink = null,
 		variant_tone = 'default',
@@ -535,6 +537,8 @@
 			</div>
 		{/if}
 		<div class="so-form__body">
+			{#if has(promise)}<p data-so-text={so_text?.('promise')} class={['so-form__promise', so_o?.promise]}>{promise}</p>{/if}
+			{#if has(promiseNote)}<p data-so-text={so_text?.('promiseNote')} class={['so-form__promise-note', so_o?.promiseNote]}>{promiseNote}</p>{/if}
 			<form
 				class={['so-form__form', so_o?.form]}
 				method="POST"
@@ -873,21 +877,6 @@
 		.so-form__heading:where(.so-form--align-spread *) {
 			grid-area: 1 / 1 / span 2;
 		}
-		/* Signed, the heading is the letter's first line and the name its last, across the foot of the same column. */
-		.so-form__heading:where(.so-form--align-spread .so-form__intro:has(> .so-form__signature) *) {
-			grid-area: 1 / 1 / span 2;
-		}
-		/* The invitation and its field run on their own beside them, the ordinary step apart. */
-		.so-form__inner:where(.so-form--align-spread *):where(:has(.so-form__signature)) {
-			grid-template-rows: auto 1fr auto;
-		}
-		.so-form__signature:where(.so-form--align-spread *) {
-			grid-area: 3 / 1;
-			align-self: end;
-			margin-block-start: 0;
-			/* As large as the name's length lets it stand on one line; a longer one keeps Heading 1's size and wraps. */
-			font-size: min(calc(var(--so-text-display-size) * 1.65), max(calc(47cqi / (var(--so-form-letters, 12) * 0.46)), var(--so-text-h1-size)));
-		}
 		.so-form__lead:where(.so-form--align-spread *) {
 			grid-area: 1 / 2;
 			margin-block-start: var(--so-space-2xs);
@@ -895,8 +884,27 @@
 		.so-form__body:where(.so-form--align-spread *) {
 			grid-area: 2 / 2;
 		}
+		/* Signed, the start column is the whole letter, from its first line to the writer's name, and the field stands
+		 * on its own opposite, level with the letter's middle. */
+		.so-form__inner:where(.so-form--align-spread *):where(:has(.so-form__signature)) {
+			grid-template-rows: auto;
+			align-items: center;
+		}
+		.so-form__intro:where(.so-form--align-spread *):where(:has(> .so-form__signature)) {
+			display: flex;
+			grid-area: 1 / 1;
+		}
 		.so-form__body:where(.so-form--align-spread .so-form__intro:has(> .so-form__signature) + *) {
-			grid-area: 2 / 2 / span 2;
+			grid-area: 1 / 2;
+		}
+		.so-form__lead:where(.so-form--align-spread .so-form__intro:has(> .so-form__signature) *) {
+			margin-block-start: var(--so-space-lg);
+			text-wrap: balance;
+		}
+		.so-form__signature:where(.so-form--align-spread *) {
+			margin-block-start: var(--so-space-xl);
+			/* As large as the name's length lets it stand on one line; a longer one keeps Heading 1's size and wraps. */
+			font-size: min(calc(var(--so-text-display-size) * 1.65), max(calc(45cqi / (var(--so-form-letters, 12) * 0.46)), var(--so-text-h1-size)));
 		}
 	}
 	/* Wide, the letter and its field take the larger share, on the reading measure, so the heading stacks beside them. */
@@ -904,9 +912,9 @@
 		.so-form__inner:where(.so-form--align-spread *) {
 			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 		}
-		/* Signed and leading its page, the letter's opening takes the larger share and the field stays close beside it. */
-		.so-form__inner:where(.so-form--align-spread *):where(:has(h1):has(.so-form__signature)) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		/* Signed, the letter and the field have half the page each. */
+		.so-form__inner:where(.so-form--align-spread *):where(:has(.so-form__signature)) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
 		}
 		.so-form__lead:where(.so-form--align-spread *),
 		.so-form__body:where(.so-form--align-spread *) {
@@ -917,6 +925,32 @@
 		min-width: 0;
 		/* Measured on its own, so two short fields pair by the column's width, not the block's. */
 		container: signup-body / inline-size;
+	}
+	/* What signing up brings, said over the field in the headline face, with its small print in the label face under it. */
+	.so-form__promise {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+		text-transform: var(--so-text-h2-transform, none);
+		color: var(--so-form-ink);
+		text-wrap: balance;
+	}
+	.so-form__promise:where(.so-form--tone-inverse *) {
+		color: var(--so-color-accent);
+	}
+	.so-form__promise-note {
+		margin-block: var(--so-space-sm) var(--so-space-lg);
+		font-family: var(--so-text-eyebrow-family);
+		font-size: var(--so-text-eyebrow-size);
+		line-height: var(--so-text-eyebrow-line-height);
+		font-weight: var(--so-text-eyebrow-weight);
+		letter-spacing: var(--so-text-eyebrow-tracking);
+		text-transform: var(--so-text-eyebrow-transform, none);
+	}
+	.so-form__promise:where(:has(+ form)) {
+		margin-block-end: var(--so-space-lg);
 	}
 	.so-form__form {
 		display: grid;
@@ -1414,8 +1448,14 @@
 		margin-block-start: var(--so-space-sm);
 	}
 	/* The way that works until then: a sentence of the page's own, at reading size. */
+	/* The one way through until the form is connected, so it is a fingertip tall. */
+	:where(.so-form__alternative) :global(a) {
+		display: inline-flex;
+		align-items: center;
+		min-block-size: 44px;
+	}
 	.so-form__alternative {
-		margin-block-start: var(--so-space-sm);
+		margin-block-start: var(--so-space-2xs);
 		font-family: var(--so-text-body-family);
 		font-size: var(--so-text-body-size);
 		line-height: var(--so-text-body-line-height);

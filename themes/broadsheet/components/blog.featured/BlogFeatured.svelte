@@ -42,6 +42,8 @@
 
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
 	const hasNote = $derived(has(heading) || has(lead));
+	// A wide first letter, or one behind an opening quotation mark, is set less deep, so it leaves the note its lines.
+	const wideInitial = $derived(/^\s*(?:\p{P}|[WMÆŒЖШЩЮ])/iu.test(String(lead ?? '')));
 	const pictured = $derived(entries.some((item) => has(item.image)));
 </script>
 
@@ -53,6 +55,7 @@
 		`featured--layout-${variant_layout}`,
 		`featured--initial-${variant_initial}`,
 		hasNote && entries.length > 0 && 'featured--noted',
+		wideInitial && 'featured--wide-letter',
 		hasNote && entries.length > 0 && !pictured && 'featured--type',
 		has(eyebrow) && 'featured--issued',
 		so_o?.root,
@@ -228,10 +231,13 @@
 			letter-spacing: var(--so-text-display-tracking);
 			initial-letter: 2;
 		}
-		/* Tall, under the story on a phone: four lines deep in the brand color (seven beside the story, below). */
+		/* Tall, under the story on a phone: four lines deep in the brand color (six beside the story, below). */
 		.featured__lead:where(.featured--type.featured--initial-tall *:not(:lang(ja), :lang(zh), :lang(ko)))::first-letter {
 			color: var(--so-color-brand);
 			initial-letter: 4;
+		}
+		.featured__lead:where(.featured--type.featured--initial-tall.featured--wide-letter *:not(:lang(ja), :lang(zh), :lang(ko)))::first-letter {
+			initial-letter: 3;
 		}
 		.featured__lead:where(.featured--type.featured--initial-tall.featured--tone-inverse *:not(:lang(ja), :lang(zh), :lang(ko)))::first-letter {
 			color: var(--so-color-accent);
@@ -280,7 +286,7 @@
 	}
 	.featured__title {
 		order: 1;
-		max-width: 16em;
+		max-width: min(100%, 16em);
 		font-family: var(--so-text-h1-family);
 		font-size: var(--so-text-h1-size);
 		line-height: var(--so-text-h1-line-height);
@@ -293,7 +299,7 @@
 	/* Set all in type beside its note, the story is the front page: its headline takes the lead headline's size, in lines
 	   up to 1.1 times the standfirst's measure, which is as wide as the story's column then grows (D61). */
 	.featured__title:where(.featured--type *) {
-		max-width: calc(var(--so-container-reading) * 1.1);
+		max-width: min(100%, calc(var(--so-container-reading) * 1.1));
 		font-family: var(--so-text-headline-family, var(--so-text-h1-family));
 		font-size: var(--so-text-headline-size, var(--so-text-h1-size));
 		line-height: var(--so-text-headline-line-height, var(--so-text-h1-line-height));
@@ -417,12 +423,15 @@
 			.featured__lead:where(.featured--type *:not(:lang(ja), :lang(zh), :lang(ko)))::first-letter {
 				initial-letter: 3;
 			}
-			/* Tall: the letter is the front page's one picture, seven lines deep in the brand color with the note set
-			   around it, as a printed review opens an issue. */
+			/* Tall: the letter is the front page's one picture, as deep as the note beside it can carry (six
+			   lines in a full-width spread), in the brand color with the note set around it, as a printed review opens an issue. */
 			.featured__lead:where(.featured--type.featured--initial-tall *:not(:lang(ja), :lang(zh), :lang(ko)))::first-letter {
 				margin-block-start: var(--so-space-xs);
 				margin-inline-end: var(--so-space-sm);
-				initial-letter: 7;
+				initial-letter: 5;
+			}
+			.featured__lead:where(.featured--type.featured--initial-tall.featured--wide-letter *:not(:lang(ja), :lang(zh), :lang(ko)))::first-letter {
+				initial-letter: 3;
 			}
 		}
 		.featured__note:where(.featured--noted *)::before {
@@ -433,9 +442,20 @@
 			border-inline-start: var(--featured-rule);
 		}
 	}
+	@container featured (min-width: 1120px) {
+		@supports (initial-letter: 3) {
+			.featured__lead:where(.featured--type.featured--initial-tall *:not(:lang(ja), :lang(zh), :lang(ko)))::first-letter {
+				initial-letter: 6;
+			}
+			.featured__lead:where(.featured--type.featured--initial-tall.featured--wide-letter *:not(:lang(ja), :lang(zh), :lang(ko)))::first-letter {
+				initial-letter: 4;
+			}
+		}
+	}
 
 	/* The headline is a fingertip tall however short it is, and the whole story follows it, where a finger is likely. */
 	:where(.featured__title) :global(.featured__title-link) {
+		max-inline-size: 100%;
 		display: inline-block;
 		min-block-size: 24px;
 	}

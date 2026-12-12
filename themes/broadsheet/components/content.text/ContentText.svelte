@@ -182,6 +182,10 @@
 			margin-inline: auto;
 			text-align: center;
 		}
+		/* A byline alone belongs to the text under it, so it takes the text's start edge. */
+		.text__head:where(:not(:has(> .text__heading))) {
+			text-align: start;
+		}
 		:where(.text) :global(.text__body) {
 			margin-inline: auto;
 		}

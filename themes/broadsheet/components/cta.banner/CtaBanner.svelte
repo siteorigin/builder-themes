@@ -169,7 +169,7 @@
 		letter-spacing: var(--so-text-lead-tracking);
 		text-transform: var(--so-text-lead-transform, none);
 		font-style: italic;
-		text-wrap: pretty;
+		text-wrap: balance;
 	}
 	/* In the notice the lead is on the start edge on a phone; from tablet it is centred and balanced on the notice's
 	 * axis. */

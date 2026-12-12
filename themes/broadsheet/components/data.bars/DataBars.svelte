@@ -18,6 +18,7 @@
 		headingLevel = 'h2',
 		lead = '',
 		items,
+		chiefLabel = '',
 		note = 'Each $80 print subscription, by what it pays for.',
 		variant_tone = 'default',
 		variant_layout = 'default',
@@ -45,8 +46,9 @@
 <section class={['bars', 'so-section', `bars--tone-${variant_tone}`, `bars--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['bars__inner', so_o?.container]}>
 		{#if chief}
-			<!-- The list says the same amount with its name, so it is read out once, there. -->
-			<p class={['bars__chief', so_o?.chief]} style:--bars-chars={Math.max(3, written(chief).length)} aria-hidden="true">{written(chief)}{#if has(chief.label)}<span class="bars__chief-name">{chief.label}</span>{/if}</p>
+			<!-- The list says the same amount with its name, so without words of its own it is read out once, there. -->
+			<p class={['bars__chief', so_o?.chief]} style:--bars-chars={Math.max(3, written(chief).length)} aria-hidden={has(chiefLabel) ? undefined : 'true'}>{written(chief)}
+				{#if has(chiefLabel)}<span data-so-text={so_text?.('chiefLabel')} class="bars__chief-name">{chiefLabel}</span>{:else if has(chief.label)}<span class="bars__chief-name">{chief.label}</span>{/if}</p>
 		{/if}
 		{#if hasIntro}
 			<div class="bars__intro">
@@ -150,6 +152,8 @@
 		display: block;
 		margin-block-start: var(--so-space-lg);
 		margin-inline-start: 0.25em;
+		max-inline-size: 18em;
+		text-wrap: balance;
 		font-family: var(--so-text-lead-family);
 		font-size: var(--so-text-lead-size);
 		line-height: var(--so-text-lead-line-height);

@@ -24,6 +24,8 @@ export const BROADSHEET_TOKENS: TokenDef[] = [
   { id: 'color.on-inverse', label: 'Text on dark sections', group: 'color', value: '#ededea' },
   { id: 'color.border', label: 'Border', group: 'color', value: '#c8c8c4' },
   { id: 'color.focus', label: 'Keyboard focus outline', group: 'color', value: { token: 'color.brand' } },
+  // A headline or a plain link under the pointer. Ink only, whose brand color is its ink, answers in a softer ink.
+  { id: 'color.link-hover', label: 'Plain link under the pointer', group: 'color', value: { token: 'color.brand' } },
   { id: 'color.error', label: 'Errors', group: 'color', value: '#a3160f' },
   { id: 'color.error-on-inverse', label: 'Errors on dark sections', group: 'color', value: '#ff8f85' },
 

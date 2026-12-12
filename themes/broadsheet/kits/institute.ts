@@ -67,6 +67,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
           heading: 'Asking rent for a one-bedroom apartment, January 2026',
           lead: '',
           items: RENTS.map(([label, , , rent], i) => ({ label, value: Number(rent.replace(/\D/g, '')), display: rent, highlight: i === 0 })),
+          chiefLabel: 'a month, within half a mile of the container terminal',
           note: 'Median asking rent a month, by distance from the container terminal.'
         }, { variant: { layout: 'lead' } }),
         // The index the hero promises: the newest reports with their datelines, none set larger than the heading.
@@ -127,7 +128,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
         b.place('intro.page', {
           eyebrow: 'Data',
           heading: 'The tables behind the reports',
-          lead: 'Two reports’ tables, each with its source. Reuse them freely, and say where you found them.'
+          lead: 'The tables from two reports, each with its source. Reuse them freely, with credit.'
         }, { variant: { tone: 'default', layout: 'across' } }),
         b.place('data.table', {
           eyebrow: '',
@@ -227,7 +228,7 @@ export const INSTITUTE_KIT: SiteKit = siteKit(
               markdownTable(RENTS_HEAD, RENTS),
               'Rents in the band closest to the terminal rose by more than three quarters over the decade. In the rest of the city they rose by about a quarter.',
               '## What it means',
-              'The streets nearest the port are where most of its shift workers have lived. If the rise continues at the same pace, a one-bedroom apartment there will cost more than a week’s pay at the terminal’s starting wage by 2029.'
+              'The order has turned over. In 2016 the streets nearest the port were the cheapest band in the table. They are now the dearest, and every band farther out costs less than the one before it.'
             ].join('\n\n')
           },
           {

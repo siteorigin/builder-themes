@@ -80,7 +80,7 @@ const VARIATIONS: StyleVariation[] = [
   styleVariation({
     id: 'ink',
     name: 'Ink only',
-    description: 'Light and monochrome: black on white, set like a poster. Heavy, tight Libre Franklin headlines over Newsreader text, thick black rules between columns and across the page between sections, and no second ground and no red at all.',
+    description: 'Light and monochrome: black on white, set like a poster. Heavy, tight Libre Franklin headlines over Newsreader text, thick black rules between columns and across the page between sections, no second ground, and no color in the type. Pictures and covers keep their own.',
     tags: ['black and white', 'monochrome', 'sans-serif', 'grid', 'minimal', 'bold'],
     tokens: {
       'color.background': '#ffffff',
@@ -90,6 +90,7 @@ const VARIATIONS: StyleVariation[] = [
       'color.muted': '#555555',
       'color.brand': '#111111',
       'color.brand-strong': '#000000',
+      'color.link-hover': '#6b6b6b',
       'color.on-brand': '#ffffff',
       'color.accent': '#c9c9c6',
       'color.inverse': '#111111',

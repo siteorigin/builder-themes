@@ -129,6 +129,12 @@
 			"titleField": "label",
 			"sampleDefault": true
 		},
+		"chiefLabel": {
+			"type": "string",
+			"label": "Words under the lead amount",
+			"help": "Says what the large amount measures, in the Lead amount layout. Empty repeats the amount's own label.",
+			"default": ""
+		},
 		"note": {
 			"type": "string",
 			"label": "Source note",

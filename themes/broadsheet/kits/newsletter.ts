@@ -43,11 +43,13 @@ export const NEWSLETTER_KIT: SiteKit = siteKit(
             headingLevel: 'h1',
             lead: `Every Friday I send a free, five-minute letter from a third of an acre by the sea: what grew, what failed, and what to do about it before Monday.`,
             signature: WRITER,
+            promise: 'Every Friday at seven',
+            promiseNote: 'In the morning, Eastern time',
             submitLabel: 'Sign up',
             ...BY_EMAIL,
             align: 'spread'
           },
-          { anchor: 'signup', width: 'default', tone: 'inverse', spacing: 'spacious' }
+          { anchor: 'signup', width: 'default', tone: 'inverse' }
         ),
         // The letters as a dated index, newest first: the collection keeps it current.
         b.place('blog.posts', { collection: ISSUES, heading: 'Recent letters', lead: '', count: 4, showCategories: false, showAuthor: false }, { variant: { layout: 'standard' } })

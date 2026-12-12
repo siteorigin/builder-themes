@@ -28,7 +28,10 @@ const TAP_TARGET = 'display: inline-flex; align-items: center; min-height: 44px;
 const PAGE = { paddingInline: tok('container.gutter') };
 const COLUMN = { layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' };
 
-/** The story's front: kicker, headline, standfirst and dateline, all on one start edge (hero.centered, start-aligned). */
+/** The one column an entry is read in: its front, its text and its links share both edges. */
+const READING = tok('container.reading');
+
+/** The story's front: kicker, headline, standfirst and dateline on the text's own start edge (hero.centered, start-aligned). */
 const front = (b: ContentBuilder) =>
   b.place(
     'hero.centered',
@@ -40,7 +43,7 @@ const front = (b: ContentBuilder) =>
       note: { $entry: 'publishedAt' }
     },
     // The text follows as the same story: the front keeps its space above and gives the text less below it.
-    { variant: { layout: 'start' }, overrides: { root: { base: { paddingBlockEnd: tok('space.xl') } } } }
+    { variant: { layout: 'start' }, overrides: { root: { base: { paddingBlockEnd: tok('space.xl') } }, container: { base: { maxWidth: READING } } } }
   );
 
 /** The featured picture, square-cornered at 3:2 on the content width; nothing for an entry without one. */
@@ -49,11 +52,12 @@ const plate = (b: ContentBuilder) =>
     b.image('image', { $entry: 'featuredImage' }, { name: 'Featured image', styles: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', aspectRatio: '3/2', objectFit: 'cover', radius: tok('radius.md') } })
   ]);
 
-/** The text on the reading measure, the writer's name over it (D37), a drop cap on the first paragraph. */
+/** The text on the reading measure, the writer's name over it (D37), a drop cap on the first paragraph: the byline follows
+ *  the dateline by the front's own closing space, so the two read as one head. */
 const text = (b: ContentBuilder) =>
-  b.place('content.text', { eyebrow: { $entry: 'author' }, heading: '', body: { $entry: 'body' } }, { overrides: { root: { base: { paddingBlockStart: tok('space.xl') } } } });
+  b.place('content.text', { eyebrow: { $entry: 'author' }, heading: '', body: { $entry: 'body' } }, { overrides: { root: { base: { paddingBlockStart: '0' } } } });
 
-/** The tags, then the previous and next entries, on the content width under a hairline. */
+/** The tags, then the previous and next entries, in the text's column under a hairline. */
 const close = (b: ContentBuilder) => {
   // The entry's tags, each linking to its archive while there is one; nothing for an entry without tags.
   const tags = b.rich('tags', { $entry: 'tags.links' }, { name: 'Tags', when: { $entry: 'tags.links' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } });
@@ -68,7 +72,7 @@ const close = (b: ContentBuilder) => {
     ]
   );
   return b.el('more', 'nav', { name: 'Tags, previous and next', ariaLabel: { $entry: 'entryNavLabel' }, collapseEmpty: true, styles: { base: { ...PAGE, paddingBlockEnd: tok('space.section') } } }, [
-    b.el('more-column', 'div', { name: 'Column', collapseEmpty: true, styles: { base: { ...COLUMN, gap: tok('space.lg') } } }, [tags, links])
+    b.el('more-column', 'div', { name: 'Column', collapseEmpty: true, styles: { base: { ...COLUMN, maxWidth: READING, gap: tok('space.lg') } } }, [tags, links])
   ]);
 };
 
@@ -140,9 +144,11 @@ export const INDEX_LAYOUT = collectionLayout(
       date,
       words
     ]);
+    // The dateline column and the measure together stand in the middle of the page, as a Home's index does; the
+    // archive's heading over them takes the same start edge (base.css, .so-archive__header).
     // The loop draws no element of its own: the column around it sets the rows one under another, parted by space.
     (b.nodes as Record<string, GraphNode>).loop = { id: 'loop', kind: 'repeat', name: 'Entries on this page', list: { $archive: true }, children: [row] } as GraphNode;
-    const column = b.el('index-column', 'div', { name: 'Column', styles: { base: { ...COLUMN, gap: tok('space.2xl') } } }, ['loop']);
+    const column = b.el('index-column', 'div', { name: 'Column', styles: { base: { ...COLUMN, maxWidth: 'calc(52rem + var(--so-space-xl))', gap: tok('space.2xl') } } }, ['loop']);
     // The archive's heading over it already ends with a section's gap, so the rows start straight under that.
     return [b.el('index', 'section', { name: 'Index', styles: { base: { ...PAGE, paddingBlockEnd: tok('space.section') } } }, [column])];
   }
