@@ -8,8 +8,8 @@
 	 *
 	 * Layouts, from a desktop up: panel-below runs the picture across the window with the surface stepped onto its foot
 	 * and the facts in a row under the title; panel-beside stands the picture and the surface side by side, the title
-	 * stepping over the picture's edge; index runs the routes as a full-height column of the key colour; homes puts the
-	 * title first and cuts the panorama into lots, the picture and then a route to each column; sheet is a drawing sheet,
+	 * stepping over the picture's edge; index runs the routes as a full-height column of the key colour; homes is an
+	 * agent's window, the title beside the picture and each route a large picture over its name and price under them; sheet is a drawing sheet,
 	 * the facts a ruled ledger beside the picture and the title a block across its foot; panel-overlap stands a panel of
 	 * the content's width on the picture's foot, for a facts.band to join; sequence adds a second picture beside the
 	 * first. On a phone every layout is the picture, then the stepped title and plain blocks under it, except homes, whose
@@ -269,6 +269,9 @@
 	}
 	.hero:where(.hero--shape-wide) {
 		--hero-ratio: 3 / 2;
+	}
+	.hero:where(.hero--shape-strip) {
+		--hero-ratio: 5 / 2;
 	}
 
 	.hero__inner {
@@ -667,10 +670,22 @@
 	:where(.hero--layout-homes) .hero__eyebrow {
 		max-width: none;
 	}
-	/* Below a desktop the picture comes straight after the title, and the copy, the actions and the homes follow it. */
+	/* A home's price is read with its name, so it is the ink at the size of the page's text, never small print. */
+	:where(.hero--layout-homes) .hero__route-text {
+		font-family: var(--so-text-body-family);
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+		font-weight: var(--so-text-button-weight);
+		font-variant-numeric: lining-nums tabular-nums;
+	}
+	/* With no homes the picture is often a person: a wide crop keeps the face rather than the middle. */
+	:where(.hero--layout-homes:not(.hero--has-routes) .hero__media) :global(.hero__image) {
+		object-position: 50% 12%;
+	}
+	/* Below a desktop the picture and the homes come straight after the title, and the copy and the actions follow them. */
 	@media (max-width: 1023.98px) {
 		.hero:where(.hero--layout-homes) {
-			--hero-ratio: 16 / 10;
+			--hero-ratio: 2 / 1;
 		}
 		.hero__panel:where(.hero--layout-homes *) {
 			display: contents;
@@ -681,26 +696,45 @@
 			padding-inline: var(--hero-edge);
 		}
 		.hero__details:where(.hero--layout-homes *) {
-			grid-row: 3;
+			grid-row: 4;
 			padding-block: var(--so-space-lg) var(--so-space-md);
 			padding-inline: var(--hero-edge);
 			color: var(--hero-panel-ink);
 		}
 		.hero__routes:where(.hero--layout-homes *) {
-			grid-row: 4;
+			padding-block-end: 0;
+			grid-row: 3;
 		}
 	}
 
-	/* On a phone each layout keeps its own shape. Beside: a tall picture and a narrow step. Index: the general facts close the panel, so the routes follow them. Sheet: the ledger of label and value. */
+	/* Index: below a desktop the routes follow the title, ahead of the copy and the general facts. */
+	@media (max-width: 1023.98px) {
+		.hero__body:where(.hero--layout-index.hero--has-routes *) {
+			position: relative;
+			z-index: 1;
+		}
+		.hero__panel:where(.hero--layout-index.hero--has-routes *) {
+			display: contents;
+		}
+		.hero__title:where(.hero--layout-index.hero--has-routes *) {
+			margin-inline: var(--hero-edge);
+			padding-block-end: var(--so-space-lg);
+		}
+		.hero__routes:where(.hero--layout-index.hero--has-routes *) {
+			order: 1;
+			padding-block: var(--so-space-md);
+		}
+		.hero__details:where(.hero--layout-index.hero--has-routes *) {
+			order: 2;
+			padding: var(--so-space-lg) var(--hero-edge) var(--so-space-xl);
+		}
+	}
+
+	/* On a phone each layout keeps its own shape. Beside: a tall picture and a narrow step. Sheet: the ledger of label and value. */
 	@media (max-width: 767.98px) {
 		.hero:where(.hero--layout-panel-beside) {
 			--hero-ratio: 5 / 4;
 			--hero-tab: 62%;
-		}
-		.hero__facts:where(.hero--layout-index.hero--has-routes *) {
-			order: 1;
-			border-block-end: 0;
-			margin-block-end: calc(-1 * var(--so-space-md));
 		}
 		.hero__facts:where(.hero--layout-sheet *) {
 			grid-template-columns: minmax(0, 1fr);
@@ -729,6 +763,9 @@
 		}
 		.hero:where(.hero--shape-wide) {
 			--hero-ratio: 5 / 2;
+		}
+		.hero:where(.hero--shape-strip) {
+			--hero-ratio: 3 / 1;
 		}
 		/* The label, then the title's first line, on the step: the step is as wide as the title's column. */
 		.hero__title {
@@ -816,6 +853,13 @@
 		}
 	}
 
+	/* A tablet's second picture is a strip under the first, so the title is still on the first screen. */
+	@media (min-width: 768px) and (max-width: 1023.98px) {
+		:where(.hero__media--second) :global(.hero__image2) {
+			aspect-ratio: 9 / 2;
+		}
+	}
+
 	@media (min-width: 1024px) {
 		.hero {
 			--hero-ratio: 5 / 2;
@@ -825,6 +869,9 @@
 		}
 		.hero:where(.hero--shape-wide) {
 			--hero-ratio: 28 / 9;
+		}
+		.hero:where(.hero--shape-strip) {
+			--hero-ratio: 4 / 1;
 		}
 		:where(.hero__media) :global(.hero__image) {
 			max-height: 42rem;
@@ -890,7 +937,11 @@
 		.hero__media--second {
 			grid-column: 2;
 			grid-row: 1;
-			margin: 0;
+			margin-block: var(--hero-mat) 0;
+			margin-inline: 0 var(--hero-mat);
+		}
+		:where(.hero--layout-sequence.hero--pair) .hero__media:where(:not(.hero__media--second)) {
+			margin-inline-end: 0;
 		}
 		:where(.hero__media--second) :global(.hero__image2) {
 			height: 100%;
@@ -1029,53 +1080,54 @@
 			font-size: calc(var(--so-text-h3-size) * 1.2);
 		}
 
-		/* Homes: the title across the top and its copy beside it; under them the panorama is cut into lots, the picture
-		   first and then a home to each column, its name and particulars joined under it. */
+		/* Homes: an agent's window. The title and its copy stand at the start with the picture beside them, run out to the
+		   window's edge; the homes take the whole width under both, each a large picture over its name and its price. */
 		.hero__inner:where(.hero--layout-homes *) {
-			grid-template-columns: var(--hero-edge) minmax(0, 18fr) minmax(0, 14fr) var(--hero-edge);
-			column-gap: 0;
-		}
-		.hero__inner:where(.hero--layout-homes *) {
-			padding-block-end: var(--so-space-xl);
+			grid-template-columns: minmax(0, 14fr) minmax(0, 10fr);
+			grid-template-rows: auto auto;
 		}
 		:where(.hero--layout-homes) .hero__panel {
-			grid-column: 1 / -1;
+			grid-column: 1;
+			align-content: center;
+			padding-block: var(--so-space-lg);
+			padding-inline: var(--hero-edge) var(--so-space-xl);
 		}
-		/* The copy settles on the title's last line. */
 		.hero__panel:where(.hero--layout-homes *):where(:has(.hero__title):has(.hero__lead, .hero__actions, .hero__note)) {
-			grid-template-rows: 1fr auto auto auto;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: none;
 		}
-		.hero__lead:where(:where(.hero--layout-homes) .hero__panel *) {
-			align-self: end;
+		.hero__title:where(:where(.hero--layout-homes) .hero__panel:where(:nth-child(n)) > *),
+		:is(.hero__lead, .hero__actions, .hero__note, .hero__facts):where(:where(.hero--layout-homes) .hero__panel:where(:nth-child(n)) *) {
+			grid-column: 1;
+			grid-row: auto;
 		}
-		.hero__lead:where(:where(.hero--layout-homes) .hero__panel:where(:has(.hero__title)) *) {
-			padding-block-start: 0;
+		/* A title of the page's own size, so the homes reach the first screen. */
+		:where(.hero--layout-homes) .hero__heading:where(:nth-child(n)) {
+			font-size: min(var(--hero-display), 5.3cqi);
 		}
 		:where(.hero--layout-homes) .hero__media {
 			grid-column: 2;
-			grid-row: 2;
-			margin-block: 0;
-			margin-inline: 0 var(--so-space-xs);
-		}
-		:where(.hero--layout-homes:not(.hero--has-routes)) .hero__media {
-			grid-column: 2 / 4;
+			grid-row: 1;
 			margin: 0;
 		}
-		:where(.hero--layout-homes.hero--has-routes .hero__media) :global(.hero__image),
-		:where(.hero--layout-homes.hero--has-routes) .hero__art {
+		:where(.hero--layout-homes .hero__media) :global(.hero__image),
+		:where(.hero--layout-homes) .hero__art {
 			position: absolute;
 			inset: 0;
 			height: 100%;
 			max-height: none;
 			aspect-ratio: auto;
 		}
+		.hero__inner:where(.hero--layout-homes:not(.hero--has-routes) *) {
+			grid-template-rows: minmax(28rem, auto);
+		}
 		:where(.hero--layout-homes) .hero__routes {
-			grid-column: 3;
+			grid-column: 1 / -1;
 			grid-row: 2;
-			padding: 0;
+			padding-block: var(--so-space-md) var(--so-space-xl);
 		}
 		:where(.hero--layout-homes) .hero__route-list {
-			column-gap: var(--so-space-xs);
+			column-gap: var(--so-space-md);
 		}
 		:where(.hero--layout-homes) .hero__route {
 			align-content: start;
@@ -1086,7 +1138,7 @@
 			align-content: end;
 		}
 		:where(.hero--layout-homes .hero__route-media) :global(.hero__route-image) {
-			aspect-ratio: 5 / 9;
+			aspect-ratio: 8 / 5;
 		}
 
 		/* Sheet: a drawing sheet. The particulars are a ruled ledger down the start of the picture, and the title is the

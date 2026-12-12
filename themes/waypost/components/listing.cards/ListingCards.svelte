@@ -990,11 +990,22 @@
 		:where(.listing--layout-rows) .listing__item {
 			padding-block: var(--so-space-xl);
 		}
+		/* A plan is read, not glanced at: it takes more than half the row. */
+		.listing__item:where(.listing--layout-rows .listing__item--plan) {
+			--listing-lead: minmax(0, 14fr);
+			--listing-words: minmax(0, 7fr);
+			--listing-end: minmax(0, 5fr);
+		}
 		:where(.listing--layout-rows) :where(.listing__item) :global(.listing__card) {
-			grid-template-columns: var(--listing-lead) minmax(0, 8fr) minmax(0, 6fr);
+			grid-template-columns: var(--listing-lead) var(--listing-words, minmax(0, 8fr)) var(--listing-end, minmax(0, 6fr));
 			grid-template-areas: 'media body foot' 'media facts facts';
 			grid-template-rows: 1fr auto;
 			column-gap: var(--so-space-2xl);
+		}
+		/* A row is compared on its particulars, so from a desktop up they are read at the page's size. */
+		.listing__fact-value:where(.listing--layout-rows *) {
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
 		}
 		:where(.listing--layout-rows) .listing__title {
 			font-size: calc(var(--so-text-h2-size) * 0.86);
@@ -1024,6 +1035,130 @@
 		:where(.listing--layout-rows) .listing__cue {
 			align-self: flex-end;
 			margin-inline-start: 0;
+		}
+	}
+
+	/*
+	 * Column: each entry's particulars, price and cue stand on the site's key colour, which runs unbroken down the end of
+	 * the window from the first entry to the last (under an introduction on the same colour, from the top of the page).
+	 * Below a desktop the colour is a band across the foot of each entry.
+	 */
+	.listing:where(.listing--layout-column) {
+		padding: 0;
+	}
+	.listing__inner:where(.listing--layout-column *) {
+		container-type: inline-size;
+		max-width: none;
+		--listing-edge: max(var(--so-container-gutter), calc((100cqw - var(--so-container-content)) / 2));
+	}
+	:is(.listing__intro, .listing__actions):where(.listing--layout-column *) {
+		padding-block: var(--so-space-xl);
+		padding-inline: var(--listing-edge);
+	}
+	.listing__list:where(.listing--layout-column *) {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0;
+	}
+	.listing__item:where(.listing--layout-column *) {
+		display: block;
+		border-block-start: 1px solid var(--listing-rule);
+	}
+	:where(.listing--layout-column .listing__item) :global(.listing__card) {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: none;
+		gap: 0;
+	}
+	.listing__media:where(.listing--layout-column *) {
+		margin-block-start: var(--so-space-lg);
+		margin-inline: var(--listing-edge);
+	}
+	.listing__body:where(.listing--layout-column *) {
+		padding-block: var(--so-space-md);
+		padding-inline: var(--listing-edge);
+	}
+	.listing__status:where(.listing--layout-column *) {
+		position: static;
+		align-self: flex-start;
+		max-width: none;
+		padding: 0;
+		background: none;
+		color: currentColor;
+	}
+	:is(.listing__facts, .listing__foot):where(.listing--layout-column *) {
+		--listing-rule: color-mix(in srgb, var(--so-color-key-text, var(--so-color-text)) 28%, transparent);
+		--listing-muted: var(--so-color-key-text, var(--so-color-text));
+		--listing-accent: var(--so-color-key-text, var(--so-color-brand));
+		margin: 0;
+		padding-inline: var(--listing-edge);
+		border-block: 0;
+		background: var(--so-color-key, var(--so-color-surface-alt));
+		color: var(--so-color-key-text, var(--so-color-text));
+	}
+	.listing__facts:where(.listing--layout-column *) {
+		padding-block-start: var(--so-space-sm);
+	}
+	.listing__foot:where(.listing--layout-column *) {
+		padding-block: var(--so-space-sm) var(--so-space-md);
+	}
+	.listing__cue:where(.listing--layout-column *) {
+		margin-inline-start: 0;
+	}
+	@media (min-width: 768px) {
+		:where(.listing--layout-column .listing__item) :global(.listing__card) {
+			grid-template-columns: minmax(0, 9fr) minmax(0, 11fr);
+		}
+		.listing__media:where(.listing--layout-column *) {
+			margin-block: var(--so-space-lg);
+			margin-inline: var(--listing-edge) 0;
+		}
+		.listing__body:where(.listing--layout-column *) {
+			align-self: center;
+			padding-inline: var(--so-space-lg) var(--listing-edge);
+		}
+		:is(.listing__facts, .listing__foot):where(.listing--layout-column *) {
+			grid-column: 1 / -1;
+		}
+	}
+	@media (min-width: 1024px) {
+		:where(.listing--layout-column .listing__item) :global(.listing__card) {
+			grid-template-columns: minmax(0, 16fr) minmax(0, 16fr) minmax(0, 16fr);
+			grid-template-rows: auto 1fr;
+		}
+		.listing__media:where(.listing--layout-column *) {
+			grid-row: 1 / span 2;
+			margin-block: var(--so-space-xl);
+		}
+		.listing__body:where(.listing--layout-column *) {
+			grid-row: 1 / span 2;
+			align-self: start;
+			padding-block: var(--so-space-xl);
+			padding-inline: var(--so-space-xl);
+		}
+		.listing__title:where(.listing--layout-column *) {
+			font-size: calc(var(--so-text-h2-size) * 0.86);
+			line-height: var(--so-text-h2-line-height);
+		}
+		.listing__summary:where(.listing--layout-column *) {
+			margin-block-start: var(--so-space-sm);
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
+		}
+		:is(.listing__facts, .listing__foot):where(.listing--layout-column *) {
+			grid-column: 3;
+			padding-inline: var(--so-space-xl) var(--listing-edge);
+		}
+		.listing__facts:where(.listing--layout-column *) {
+			padding-block-start: var(--so-space-lg);
+		}
+		.listing__fact-value:where(.listing--layout-column *) {
+			font-size: var(--so-text-body-size);
+			line-height: var(--so-text-body-line-height);
+		}
+		.listing__foot:where(.listing--layout-column *) {
+			align-items: flex-end;
+			align-content: flex-end;
+			padding-block: var(--so-space-md) var(--so-space-lg);
 		}
 	}
 </style>

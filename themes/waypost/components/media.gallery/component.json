@@ -325,6 +325,19 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Heading on the page"
+				},
+				"panel": {
+					"label": "Heading on a panel of colour"
+				}
+			}
 		}
 	}
 }

@@ -82,6 +82,7 @@ export const WAYPOST_MEDIA: PackMediaSource[] = [
   picture('hh-p6-2', 'hh-p6-2.jpg', 'Orchard House living space', 'A light open-plan kitchen and living space with a view to an orchard'),
   picture('hh-p6-3', 'hh-p6-3.jpg', 'Orchard House bedroom', 'A bedroom with sliding doors to a gravel terrace'),
   picture('sr-hero', 'sr-hero.jpg', 'Stonewater Residences rendering', 'Illustrative rendering of Stonewater Residences: four linked limestone buildings with steep gables above a timber promenade, reflected in the water'),
+  picture('sr-promenade', 'sr-promenade.jpg', 'The promenade and the old harbour', 'A stone and timber promenade beside calm harbour water, with moored boats and the old town’s slate roofs and church tower across it'),
   picture('sr-unit-a', 'sr-unit-a.jpg', 'Quay One living space', 'Illustrative rendering of a one-bedroom apartment living space with a balcony and water view'),
   picture('sr-unit-b', 'sr-unit-b.jpg', 'Quay Two living space', 'Illustrative rendering of a two-bedroom apartment living and dining space'),
   picture('sr-unit-c', 'sr-unit-c.jpg', 'Terrace Three kitchen', 'Illustrative rendering of a three-bedroom townhouse kitchen with a garden terrace'),

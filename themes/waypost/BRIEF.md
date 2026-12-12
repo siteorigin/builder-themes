@@ -63,34 +63,37 @@ fake ratings, a full-screen film before the rooms, hover-only information, and F
   carry the facts that decide a visit and a few linked routes, so each kit's first screen answers where, what, whether
   it fits and what to do. Seven layouts: `panel-overlap` (the panel stepped over the picture's lower corner, for
   detail pages), `panel-below` (the title stepping up over a long low picture), `panel-beside` (a full-height panel
-  stepping over a tall picture), `index` (the routes as a full-height key column), `homes` (the title over a panorama
-  cut into lots, each a linked property), `sheet` (a ledger of facts beside the picture over a title block, as on a
+  stepping over a tall picture), `index` (the routes as a full-height key column), `homes` (an agent's window: the title
+  beside the picture over a row of large homes, each linked, with its price), `sheet` (a ledger of facts beside the picture over a title block, as on a
   drawing sheet) and `sequence` (two pictures); each has its own phone composition. `hero.centered` is a start-aligned
   type-led opening; `hero.split` hangs copy from a rule beside a picture that runs to the page edge;
   `hero.screenshot` is a ruled introduction over a hairline plate.
 - `intro`: `intro.page`, a large title with the lead in a side rail, on a band of the scheme's introduction colour, so an
-  inner page opens in the site's character too. A page about a place opens on `hero.panorama` instead.
+  inner page opens in the site's character too; `key` sets the lead on a column of the key colour and `sheet` puts the
+  lead in a ruled line over a title of Home's size. A page about a place opens on `hero.panorama` instead.
 - `facts`: `facts.band`, a ruled `<dl>` of three to five label-over-value facts, joined to the title surface above it.
 - `listing`: `listing.cards`, built to compare: a picture (or, for a home, its whole plan) with its status in words and a
   square mark, title and summary, then up to four labelled facts in fixed columns (a missing value keeps its place),
-  a serif price with its basis and a visible cue; one link per entry. Cards on the home bands; on the index pages a
+  a serif price with its basis and a visible cue; one link per entry. `column` stands each entry's facts, price
+  and cue on the key colour, unbroken down the end of the page. Cards on the home bands; on the index pages a
   ruled row per entry led by a large picture, with the facts in one band along the picture's foot, so each still reads
   down its column. On a phone the picture runs the full width. Without links it shows rooms or areas. A Home list that shows some of a collection ends on a link to the rest.
 - `features`, `content`: groups of ruled amenity lists; a rail beside a reading column; a place story with a 4:3 picture;
   numbered steps on one rule; alternating, bento and tabs stay in the same ruled language.
 - `trip`, `place`, `area`: an itinerary on a time rail; arrival text on a solid panel, beside its picture or stepped over it; nearby places with distances at the
   end edge.
-- `media`, `floorplan`: a large first picture over a ruled 4:3 mosaic; plans on a drawing sheet at their natural ratio with
+- `media`, `floorplan`: a large first picture over a ruled 4:3 mosaic, or beside its heading on a panel of colour; plans on a drawing sheet at their natural ratio with
   tabs, caption and a download link.
 - `data`, `pricing`: a ruled specification sheet; rate sheets as ruled rows with prices at the end edge.
 - `team`, `testimonials`, `logos`, `stats`: large portraits (a pair shares the whole width), passages in a rail, hairline-divided marks that
   never move, figures hung from their own rule.
 - `faq`, `blog`, `contact`, `cta`: a heading rail beside a ruled list; dated ruled rows; a ruled list of methods and an
-  enquiry form that says what happens next; a full-bleed band. A kit's enquiry page is one `contact.form` in its `desk`
-  layout: the page title, phone and email routes that work before the form is connected, the form in a raised panel
-  with its not-connected notice first, and numbered next steps.
+  enquiry form that says what follows; a full-bleed band. A kit's enquiry page is one `contact.form`, each kit in a layout of its
+  own: `desk` (a raised form beside the ways in), `panel` (a panel of colour beside the form), `key` (the form first, a key
+  column at its end), `direct` (telephone and office large over the form) and `sheet` (three ruled columns). In each the
+  phone and email work before the form is connected, and stand in the form's own place until it is.
 - `notice`, `booking`: an honest status line (owner, provider or illustrative), and on every detail page a decision line
-  under the facts (status, price with its basis, the one action and its note); a dark closing band built as the opening is, the title beside the ask, with one action, a ruled row of particulars,
+  under the facts (status, price with its basis, the one action and its note); a dark closing band (or, on short pages, one line joined to the footer) built as the opening is, the title beside the ask, with one action, a ruled row of particulars,
   real `tel:` and `mailto:` links and a note that a request is not a booking.
 - `layout`, `block`, `site`, `shop`: token-only and plain on purpose (below).
 
@@ -211,7 +214,7 @@ Gathered with generic design queries before any layout was written.
 
 Place cues, in one sentence each: Alder House, the long low roofline of the house is the panorama's proportion; Seaward
 Cottage, the teal of the cottage door is the whole title surface; Open Trail, the lichen column reads as the key beside a
-map; Harbour & Hill, streets stepping down to the quay are the lots the panorama is cut into; Stonewater, the limestone
+map; Harbour & Hill, three homes stand under the street like cards in an agent's window; Stonewater, the limestone
 lettering and fine rules of a drawing sheet.
 
 Five places, five characters. Each kit's home opens with its own layout in its own scheme, so the five first screens (the
@@ -222,11 +225,18 @@ catalogue covers) are five compositions:
 | Alder House | a couple choosing a weekend | `panel-below`: a framed evening panorama, the title stepping over its foot, the house in four figures | linen frame, ivory content |
 | Seaward Cottage | a family checking one cottage fits | `panel-beside`: a tall picture beside a full-height panel of what it sleeps | saturated sea-glass |
 | Open Trail | a group picking a day out | `index`: the five tours as a key column, each opening its own page | white and lichen |
-| Harbour & Hill | a buyer looking for a street, a seller for a valuation | `homes`: the title first, then the harbour and three homes for sale | mineral white under a navy bar |
+| Harbour & Hill | a buyer looking for a street, a seller for a valuation | `homes`: the title beside the street, over three large homes for sale with their prices | mineral white under a navy bar |
 | Stonewater | a buyer comparing homes off-plan | `sheet`: stage, bedrooms, sizes and prices ruled beside the labelled rendering, the title at the sheet's foot | dark slate |
 
-Inner pages keep the same ground: the introduction band in the scheme's colour, or, for Alder House's Location, Seaward
-Cottage's Area guide and Open Trail's About, a picture with the title stepping over it.
+Each kit carries its Home's composition through its other pages:
+
+| Kit | Inner pages | Enquiry page |
+|---|---|---|
+| Alder House | matted pictures with the stepped title (Rooms on two rooms side by side, Location), linen bands between | a strip of the terrace, then the `desk` |
+| Seaward Cottage | a picture beside the sea-glass panel (Accommodation by its beds, Area guide by its distances, Gallery by its front door) | `panel` |
+| Open Trail | white with the lichen column at the end: the notes on dates, then every tour's particulars, how the guides lead | `key` |
+| Harbour & Hill | type on navy straight into the homes and the agents; Sell beside the agent who visits | `direct` |
+| Stonewater | the drawing sheet: a ledger beside a labelled view over the title block, plans large | `sheet` |
 
 ## Plain on purpose
 

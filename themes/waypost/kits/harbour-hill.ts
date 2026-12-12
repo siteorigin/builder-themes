@@ -182,7 +182,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
     variation: 'city',
     pages: [
       kitPage({ key: 'home', title: 'Home', route: '/' }, (b) => [
-        // The panorama cut into lots: the street down to the harbour, then the homes for sale, under one line of title.
+        // An agent's window: the title beside the street down to the harbour, and three homes for sale large under both.
         b.place(
           'hero.panorama',
           {
@@ -191,26 +191,20 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
             headingLevel: 'h1',
             lead: 'We sell a few homes at a time, and know the street each one stands on.',
             image: sampleImage('hh-hero'),
-            primaryLabel: 'See the properties',
+            primaryLabel: 'See all six properties',
             primaryLink: pageLink('properties'),
             secondaryLabel: 'Ask for a valuation',
             secondaryLink: pageLink('book'),
             note: 'Guide prices are illustrative. A viewing request is not an offer.',
-            // Homes first: three of those for sale stand beside the street, one from the quay and two from inside, each a link to its page.
+            // Three of the homes for sale, each a link to its page; the full list is one press away.
             routesLabel: '',
             routes: [
               { id: 'r1', label: 'Quay Cottage', text: '£395,000 · 2 beds', image: sampleImage('hh-p1-1'), linkLabel: '', link: entryLink(ID.quayCottage) },
-              { id: 'r2', label: 'Hillside Villa', text: '£925,000 · 4 beds', image: sampleImage('hh-p2-2'), linkLabel: '', link: entryLink(ID.hillsideVilla) },
-              { id: 'r3', label: 'Mill House', text: '£1,150,000 · 5 beds', image: sampleImage('hh-p4-2'), linkLabel: '', link: entryLink(ID.millHouse) }
+              { id: 'r2', label: 'Hillside Villa', text: '£925,000 · 4 beds', image: sampleImage('hh-p2-1'), linkLabel: '', link: entryLink(ID.hillsideVilla) },
+              { id: 'r3', label: 'Mill House', text: '£1,150,000 · 5 beds', image: sampleImage('hh-p4-1'), linkLabel: '', link: entryLink(ID.millHouse) }
             ]
           },
           { variant: { layout: 'homes' } }
-        ),
-        listFrom(
-          b,
-          b.place('listing.cards', { eyebrow: 'Properties', heading: 'On the market now', headingLevel: 'h2', lead: 'Guide prices are illustrative. Each page has the full facts and the floorplan where we have one.', columns: '3', cardCue: 'View the property', factLabel1: 'Bedrooms', factLabel2: 'Bathrooms', factLabel3: 'Size', factLabel4: 'Tenure', actionLabel: 'See all six properties', actionLink: pageLink('properties') }),
-          'properties',
-          { limit: 3 }
         ),
         // The areas stand as large as the homes: where a house is matters as much as what it is.
         b.place('listing.cards', {
@@ -261,12 +255,17 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'properties', title: 'Properties', route: '/properties/', description: 'The properties of {siteName}, with price, area, type, size and status.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Properties', heading: 'Our properties', headingLevel: 'h1', lead: 'Guide prices are illustrative. A sold property stays on the page so you can see what we have handled.', showBreadcrumbs: false }),
+        b.place('intro.page', { eyebrow: 'Properties', heading: 'Our properties', headingLevel: 'h1', lead: 'Four available, one under offer and one sold. Guide prices are illustrative.', showBreadcrumbs: false }),
         listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', columns: '3', cardCue: 'View the property', factLabel1: 'Bedrooms', factLabel2: 'Bathrooms', factLabel3: 'Size', factLabel4: 'Tenure' }, { variant: { layout: 'rows' } }), 'properties'),
-        b.place('booking.panel', { eyebrow: '', heading: 'See a home in person', lead: 'Tell us the property and the times that suit, or what you are looking for. An agent rings or writes to agree a time.', primaryLabel: 'Request a viewing', primaryLink: pageLink('book'), secondaryLabel: '', secondaryLink: NONE, details: [], phone: '', email: '', note: 'A viewing request is not an offer.' })
+        b.place('booking.panel', { eyebrow: '', heading: 'See a home in person', lead: 'Tell us the property and the times that suit, or what you are looking for. An agent rings or writes to agree a time.', primaryLabel: 'Request a viewing', primaryLink: pageLink('book'), secondaryLabel: '', secondaryLink: NONE, details: [], phone: '', email: '', note: 'A viewing request is not an offer.' }, { variant: { layout: 'line' } })
       ]),
       kitPage({ key: 'sell', title: 'Sell with us', route: '/sell/', description: 'How {siteName} sells a home, in four steps.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Sell with us', heading: 'Selling, in four steps', headingLevel: 'h1', lead: 'What happens, in order, from the first conversation to the keys.', showBreadcrumbs: false }),
+        // The seller meets the agent who will visit, beside the title as Home's street is.
+        b.place('hero.panorama', {
+          eyebrow: 'Sell with us', heading: 'Selling, in four steps', headingLevel: 'h1', lead: 'Callum visits, measures and explains the guide price. The first conversation costs nothing.',
+          image: sampleImage('hh-agent-2'), caption: 'Callum Ashdown, valuations',
+          primaryLabel: 'Ask for a valuation', primaryLink: pageLink('book'), secondaryLabel: '', secondaryLink: NONE, note: ''
+        }, { variant: { layout: 'homes' } }),
         b.place('content.steps', {
           eyebrow: '',
           heading: '',
@@ -278,19 +277,26 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
             { id: 's3', icon: 'camera', title: 'Marketing', description: 'We photograph the home, draw the floorplan and agree the wording with you.' },
             { id: 's4', icon: 'key', title: 'Viewings to completion', description: 'We show the home, pass on offers and stay with the sale until it completes.' }
           ],
-          actionLabel: 'Talk to an agent',
-          actionLink: pageLink('book')
+          actionLabel: '',
+          actionLink: NONE
         }),
+        // What the four steps produce: one home's page, its drawing and its facts.
+        b.place('content.media', {
+          eyebrow: 'An example', heading: 'How we present a home', headingLevel: 'h2',
+          body: ['Hillside Villa has a page of its own: the guide price, the facts a buyer asks for, photographs of each main room and a measured floorplan of both floors.'],
+          points: [{ text: 'Photographed in daylight' }, { text: 'Floorplan measured by the agent' }, { text: 'Wording agreed with the owner' }],
+          image: sampleImage('hh-p2-3'), caption: '', actionLabel: 'See Hillside Villa', actionLink: entryLink(ID.hillsideVilla), linkLabel: '', link: NONE
+        }, { variant: { tone: 'muted', layout: 'media-end' } }),
         b.place(
           'faq.list',
           {
             eyebrow: 'Common questions',
-            heading: 'Before you sell',
+            heading: 'What sellers ask',
             headingLevel: 'h2',
             lead: '',
             items: [
-              { id: 'q1', question: 'How do you set the guide price?', answer: ['We compare recent sales of similar homes nearby and explain the reasoning in writing.'] },
-              { id: 'q2', question: 'What do you charge?', answer: ['We agree our fee in writing before we start, and explain what it covers.'] },
+              { id: 'q1', question: 'How do you set the guide price?', answer: ['We compare recent sales of similar homes nearby and set out the reasoning in a letter you keep.'] },
+              { id: 'q2', question: 'What do you charge?', answer: ['We agree our fee and what it covers in a signed letter, before any work on the sale.'] },
               { id: 'q3', question: 'How long does a sale take?', answer: ['It varies with the buyer’s position and the chain. We give you a realistic idea once we know more.'] },
               { id: 'q4', question: 'Do you show a floorplan?', answer: ['Yes, for every property where we can measure one.'] },
               { id: 'q5', question: 'Who shows buyers round my home?', answer: ['An agent accompanies every viewing, so you do not need to be in. We tell you who came and what they said.'] },
@@ -313,7 +319,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
             { id: 'p2', portrait: sampleImage('hh-agent-2'), name: 'Callum Ashdown', role: 'Agent, village and valuations', bio: 'Callum looks after the village and visits new sellers to value their homes. He measures and draws the floorplans for the homes we sell.', link: NONE }
           ]
         }),
-        b.place('booking.panel', { eyebrow: '', heading: 'Talk to Imogen or Callum', lead: 'Ring or write to the office and the agent for your part of town replies, usually the same working day.', primaryLabel: 'Request a viewing', primaryLink: pageLink('book'), secondaryLabel: 'How selling works', secondaryLink: pageLink('sell'), details: [{ id: 'd1', label: 'The office', value: '4 Quay Street, The Harbour' }, { id: 'd2', label: 'Office hours', value: 'Monday to Friday 9am\u00a0to\u00a05:30pm, Saturday 9am\u00a0to\u00a01pm' }], phone: '+44 1632 960482', email: 'office@harbourandhill.example', note: 'A request is not an offer or an instruction to sell.' })
+        b.place('booking.panel', { eyebrow: '', heading: 'Talk to Imogen or Callum', lead: 'Ring or write to the office and the agent for your part of town replies, usually the same working day.', primaryLabel: 'Request a viewing', primaryLink: pageLink('book'), secondaryLabel: 'How selling works', secondaryLink: pageLink('sell'), details: [{ id: 'd1', label: 'The office', value: '4 Quay Street, The Harbour' }, { id: 'd2', label: 'Office hours', value: 'Monday to Friday 9am\u00a0to\u00a05:30pm, Saturday 9am\u00a0to\u00a01pm' }], phone: '+44 1632 960482', email: 'office@harbourandhill.example', note: 'A request is not an offer or an instruction to sell.' }, { variant: { layout: 'line' } })
       ]),
       kitPage({ key: 'book', title: 'Contact', route: '/contact/', description: 'Request a viewing or talk to {siteName} about selling.' }, (b) => [
         b.place('contact.form', {
@@ -321,20 +327,20 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           heading: 'Request a viewing, or talk about selling',
           headingLevel: 'h1',
           lead: 'Ask to view a home, hear about homes like one that has sold, or talk about selling. An agent replies by phone or email, usually the same working day. A request is not an offer.',
-          routesHeading: 'Or phone or call in',
+          routesHeading: '',
           routes: [
             { id: 'r1', icon: 'phone', label: 'Phone', value: '+44 1632 960482', link: { type: 'tel', target: '+441632960482' } },
             { id: 'r2', icon: 'mail', label: 'Email', value: 'office@harbourandhill.example', link: { type: 'email', target: 'office@harbourandhill.example' } },
             { id: 'r3', icon: 'map-pin', label: 'Office', value: '4 Quay Street, The Harbour', link: NONE },
             { id: 'r4', icon: 'clock', label: 'Office hours', value: 'Mon to Fri 9am to 5:30pm, Sat 9am to 1pm', link: NONE }
           ],
-          nextHeading: 'What happens next',
+          nextHeading: 'Once you have been in touch',
           next: [
             { id: 'n1', title: 'An agent replies', text: 'By phone or email, usually the same working day.' },
             { id: 'n2', title: 'We agree a time', text: 'To view the home, or for a valuation visit.' }
           ],
           optionalLabel: 'optional',
-          setupNote: 'Until it is, please call or email instead.',
+          setupNote: 'Until it is, please call or email:',
           fields: [
             { id: 'f1', label: 'I would like to', name: 'purpose', type: 'select', required: true, placeholder: 'Choose one', hint: '', options: [{ id: 'o1', label: 'Request a viewing' }, { id: 'o2', label: 'Hear about similar homes' }, { id: 'o4', label: 'Talk about selling' }, { id: 'o3', label: 'Ask something else' }] },
             { id: 'f2', label: 'Property', name: 'property', type: 'text', required: false, placeholder: '', hint: 'The property you are asking about, if any' },
@@ -348,7 +354,7 @@ export const HARBOUR_HILL_KIT: SiteKit = siteKit(
           submitLabel: 'Send request',
           successMessage: 'Thank you. An agent will reply by phone or email: with a time to view, details of homes like it, or a time to talk about selling.',
           errorMessage: 'Sorry, your request was not sent. Please try again.'
-        }, { variant: { tone: 'muted', layout: 'desk' } })
+        }, { variant: { layout: 'direct' } })
       ])
     ],
     collections: [

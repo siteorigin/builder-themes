@@ -897,6 +897,9 @@
 				},
 				"rows": {
 					"label": "Ruled rows"
+				},
+				"column": {
+					"label": "Particulars in a column of colour"
 				}
 			}
 		},

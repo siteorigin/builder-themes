@@ -221,9 +221,12 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'rooms', title: 'Rooms', route: '/rooms/', description: 'The rooms at {siteName}: what each one has, how many it sleeps and what it looks onto.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h1', lead: 'Each rate shown is illustrative and includes breakfast.', showBreadcrumbs: false }),
+        // Two rooms side by side over the title: the page is about choosing between them.
+        b.place('hero.panorama', {
+          eyebrow: 'Rooms', heading: 'Four kinds of room', headingLevel: 'h1', lead: 'Each rate shown is illustrative and includes breakfast.',
+          image: sampleImage('alder-valley-2'), image2: sampleImage('alder-loft-2'), primaryLabel: '', secondaryLabel: '', note: ''
+        }, { variant: { layout: 'sequence', shape: 'wide' } }),
         listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', columns: '2', cardCue: 'View the room', factLabel1: 'Sleeps', factLabel2: 'Bed', factLabel3: 'Size' }, { variant: { layout: 'rows' } }), 'rooms'),
-        b.place('notice.status', { kind: 'illustrative', label: 'Rates', text: 'Rates are illustrative. We confirm the rate for your dates when you ask.', updated: '', linkLabel: '', link: { type: 'none', target: '' } }),
         b.place('booking.panel', { eyebrow: '', heading: 'Ask about your dates', lead: 'Choose the room you would like, or ask us which suits.', primaryLabel: 'Request availability', primaryLink: pageLink('book'), secondaryLabel: '', details: [], phone: '', email: '', note: 'A request is not a confirmed booking.' })
       ]),
       kitPage({ key: 'experiences', title: 'Experiences', route: '/experiences/', description: 'What guests of {siteName} can arrange: the river, the market, the night sky and the pottery.' }, (b) => [
@@ -279,25 +282,29 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
         b.place('booking.panel', { eyebrow: '', heading: 'Ask about your dates', lead: 'Choose the room you would like, or ask us which suits.', primaryLabel: 'Request availability', primaryLink: pageLink('book'), secondaryLabel: '', details: [], phone: '', email: '', note: 'A request is not a confirmed booking.' })
       ]),
       kitPage({ key: 'book', title: 'Request availability', route: '/book/', description: 'Ask {siteName} about your dates.' }, (b) => [
+        // The stay first, as on Home: the terrace and the hours that decide the dates, then the request itself.
+        b.place('hero.panorama', {
+          eyebrow: 'Availability', heading: 'Ask about your dates', headingLevel: 'h1', lead: 'Arrive from 3pm, leave by 11am, breakfast included. This is a request, not a booking: we reply within a day.',
+          image: sampleImage('alder-garden-room-2'), primaryLabel: '', secondaryLabel: '', note: ''
+        }, { variant: { layout: 'panel-below', shape: 'strip' } }),
         b.place('contact.form', {
-          eyebrow: 'Availability',
-          heading: 'Ask about your dates',
-          headingLevel: 'h1',
-          lead: 'This is a request, not a booking. We reply within a day with what is available and the rate, and confirm once we have agreed the details.',
-          routesHeading: 'Or reach us directly',
+          eyebrow: '',
+          heading: 'Your stay',
+          headingLevel: 'h2',
+          lead: '',
+          routesHeading: 'Speak to the house',
           routes: [
             { id: 'r1', icon: 'phone', label: 'Phone, 8am to 8pm', value: '+44 1632 960120', link: { type: 'tel', target: '+441632960120' } },
-            { id: 'r2', icon: 'mail', label: 'Email, answered within a day', value: 'stay@alderhouse.example', link: { type: 'email', target: 'stay@alderhouse.example' } },
-            { id: 'r3', icon: 'map-pin', label: 'Address', value: 'Alder House, River Lane, The Valley', link: { type: 'none', target: '' } }
+            { id: 'r2', icon: 'mail', label: 'Email, answered within a day', value: 'stay@alderhouse.example', link: { type: 'email', target: 'stay@alderhouse.example' } }
           ],
-          nextHeading: 'What happens next',
+          nextHeading: 'From request to arrival',
           next: [
             { id: 'n1', title: 'We reply', text: 'Within a day, with what is free for your dates and the rate.' },
             { id: 'n2', title: 'You decide', text: 'Nothing is held until we have agreed the details.' },
-            { id: 'n3', title: 'We confirm', text: 'In writing, with arrival times and how to find us.' }
+            { id: 'n3', title: 'We confirm', text: 'By email, with arrival times and how to find us.' }
           ],
           optionalLabel: 'optional',
-          setupNote: 'Until it is, please call or email instead.',
+          setupNote: 'Until it is, please call or email:',
           fields: [
             { id: 'f1', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
             { id: 'f2', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
@@ -310,7 +317,7 @@ export const ALDER_HOUSE_KIT: SiteKit = siteKit(
           endpoint: '', accessKey: '', submitLabel: 'Send request', successMessage: 'Thank you. We will reply within a day. Your request is not yet a booking.', errorMessage: 'Sorry, your request was not sent. Please try again.'
         }, { variant: { tone: 'muted', layout: 'desk' } }),
         b.place('faq.list', {
-          eyebrow: 'Practical', heading: 'Before you ask', headingLevel: 'h2', lead: '',
+          eyebrow: 'Practical', heading: 'Arrival, breakfast and dogs', headingLevel: 'h2', lead: '',
           items: [
             { id: 'q1', question: 'When can we arrive and leave?', answer: ['Check-in is from 3pm and check-out is by 11am. If you will arrive later, tell us and we will leave the door open.'] },
             { id: 'q2', question: 'Is breakfast included?', answer: ['Yes. It is cooked to order in the breakfast room from half past seven until half past nine.'] },

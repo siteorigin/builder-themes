@@ -529,6 +529,9 @@
 				},
 				"stacked": {
 					"label": "Details under the copy"
+				},
+				"line": {
+					"label": "One line, joined to the footer"
 				}
 			}
 		}

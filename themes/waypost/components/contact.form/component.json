@@ -688,6 +688,18 @@
 				},
 				"desk": {
 					"label": "Enquiry desk: routes, form panel, next steps"
+				},
+				"panel": {
+					"label": "Panel of colour beside the form"
+				},
+				"key": {
+					"label": "Form first, with a column of colour"
+				},
+				"direct": {
+					"label": "Telephone and office first, form below"
+				},
+				"sheet": {
+					"label": "Three ruled columns"
 				}
 			}
 		}

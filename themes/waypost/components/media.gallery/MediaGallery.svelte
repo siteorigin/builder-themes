@@ -24,6 +24,7 @@
 		images = [],
 		imageEntrance = 'none',
 		variant_tone = 'default',
+		variant_layout = 'rail',
 		so_text,
 		so_oi,
 		so_o = undefined,
@@ -69,7 +70,7 @@
 
 {#if has(shown) || hasIntro || so_editing}
 	<section
-		class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--shape-${shape}`, hasIntro && 'gallery--intro', so_o?.root, className]}
+		class={['gallery', 'so-section', `gallery--tone-${variant_tone}`, `gallery--layout-${variant_layout}`, `gallery--shape-${shape}`, hasIntro && 'gallery--intro', so_o?.root, className]}
 		id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 	>
 		<div class={['gallery__inner', so_o?.container]}>
@@ -308,6 +309,64 @@
 	@media (min-width: 1024px) {
 		:where(.gallery--shape-many:not(.gallery--intro) .gallery__item--lead) :global(.gallery__image) {
 			aspect-ratio: 2 / 1;
+		}
+	}
+
+	/* Panel: the heading stands on the site's introduction colour, out to the window's edge, joined to the large picture:
+	   above it on a phone, beside it from a desktop up. The rest of the pictures follow on the page. */
+	.gallery:where(.gallery--layout-panel.gallery--intro) {
+		container-type: inline-size;
+		--gallery-bleed: calc(var(--so-container-gutter) + max(0px, (100cqw - var(--so-container-content)) / 2));
+		padding-block-start: 0;
+	}
+	.gallery__inner:where(.gallery--layout-panel.gallery--intro *) {
+		row-gap: 0;
+	}
+	.gallery__intro:where(.gallery--layout-panel *) {
+		max-width: none;
+		margin-inline: calc(-1 * var(--gallery-bleed));
+		padding-block: var(--so-space-2xl) var(--so-space-xl);
+		padding-inline: var(--gallery-bleed);
+		background: var(--so-color-intro, var(--so-color-surface-alt));
+		color: var(--so-color-intro-text, var(--so-color-text));
+		--gallery-muted: currentColor;
+	}
+	.gallery__eyebrow:where(.gallery--layout-panel *) {
+		color: currentColor;
+	}
+	.gallery__heading:where(.gallery--layout-panel *) {
+		font-family: var(--so-text-display-family);
+		font-size: var(--so-text-display-size);
+		line-height: var(--so-text-display-line-height);
+		font-weight: var(--so-text-display-weight);
+		letter-spacing: var(--so-text-display-tracking);
+	}
+	.gallery__item:where(.gallery--layout-panel.gallery--intro .gallery__item--lead) {
+		margin-inline: calc(-1 * var(--gallery-bleed));
+	}
+	:where(.gallery--layout-panel.gallery--intro .gallery__item--lead) .gallery__caption {
+		padding-inline: var(--gallery-bleed);
+	}
+	:where(.gallery--layout-panel.gallery--intro .gallery__item--lead) :global(.gallery__image) {
+		border-radius: 0;
+	}
+	@media (min-width: 1024px) {
+		@supports (grid-template-rows: subgrid) {
+			:where(.gallery--layout-panel.gallery--shape-many.gallery--intro) .gallery__intro {
+				align-self: stretch;
+				margin-inline: calc(-1 * var(--gallery-bleed)) 0;
+				padding-block: var(--so-space-3xl);
+				padding-inline: var(--gallery-bleed) var(--so-space-lg);
+			}
+			:where(.gallery--layout-panel.gallery--shape-many.gallery--intro) .gallery__item--lead {
+				margin-inline: calc(-1 * var(--so-grid-gutter)) calc(-1 * var(--gallery-bleed));
+			}
+			:where(.gallery--layout-panel.gallery--intro .gallery__item--lead) .gallery__caption {
+				padding-inline: var(--so-space-lg);
+			}
+			.gallery__heading:where(.gallery--layout-panel *) {
+				font-size: calc(var(--so-text-display-size) * 0.82);
+			}
 		}
 	}
 </style>

@@ -202,6 +202,31 @@
 		flex-wrap: wrap;
 		gap: var(--so-space-sm);
 	}
+	/* One line: the close joins the footer under it on the same ground, ruled from it, with the heading at a section's
+	   size and the action at the end. For an inner page, where the full band would repeat Home's. */
+	.booking:where(.booking--layout-line) {
+		padding-block-end: 0;
+	}
+	.booking:where(.booking--layout-line.booking--tone-inverse) {
+		--booking-ground: var(--so-color-inverse);
+		--booking-accent: var(--so-color-accent);
+	}
+	.booking__inner:where(.booking--layout-line *) {
+		gap: var(--so-space-lg);
+		padding-block-end: var(--so-space-2xl);
+		border-block-end: 1px solid var(--booking-line);
+	}
+	.booking__heading:where(.booking--layout-line *) {
+		font-family: var(--so-text-h2-family);
+		font-size: var(--so-text-h2-size);
+		line-height: var(--so-text-h2-line-height);
+		font-weight: var(--so-text-h2-weight);
+		letter-spacing: var(--so-text-h2-tracking);
+	}
+	.booking__lead:where(.booking--layout-line *) {
+		font-size: var(--so-text-body-size);
+		line-height: var(--so-text-body-line-height);
+	}
 	/* The note is the same ink as the rest, at its own small size: it is never faded out of reach. */
 	.booking__note {
 		max-width: 34em;
@@ -310,13 +335,19 @@
 		.booking {
 			padding-block: max(var(--so-space-section) * 0.9, 4.5rem) var(--so-space-3xl);
 		}
-		:where(.booking--layout-split) .booking__copy {
+		:where(.booking--layout-split, .booking--layout-line) .booking__copy {
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			column-gap: var(--so-space-2xl);
 			align-items: end;
 		}
-		:where(.booking--layout-split) .booking__copy:where(:has(> :only-child)) {
+		:where(.booking--layout-split, .booking--layout-line) .booking__copy:where(:has(> :only-child)) {
 			grid-template-columns: minmax(0, 1fr);
+		}
+		.booking:where(.booking--layout-line) {
+			padding-block: var(--so-space-2xl) 0;
+		}
+		.booking__copy:where(.booking--layout-line *) {
+			align-items: start;
 		}
 		.booking__foot,
 		.booking__foot:where(:has(> :only-child)) {

@@ -282,15 +282,22 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'tours', title: 'Tours', route: '/tours/', description: 'Every tour from {siteName}, with its duration, meeting point, pace and group size.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Tours', heading: 'The tours', headingLevel: 'h1', lead: 'Dates are by enquiry: tell us the tour and when you would like to come, and we reply with the dates we can run it. Prices are illustrative.', showBreadcrumbs: false }),
-        listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', columns: '2', cardCue: 'See the itinerary', factLabel1: 'Length', factLabel2: 'Pace', factLabel3: 'Start', factLabel4: 'Suits' }, { variant: { layout: 'rows' } }), 'tours'),
-        b.place('booking.panel', { eyebrow: '', heading: 'Not sure which?', lead: 'Write to us and we will suggest the tours that suit you.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'You tell us', value: 'What you like doing and how long you would like to be out' }, { id: 'd2', label: 'We reply', value: 'With the tours that suit, and their dates' }], phone: '+44 1632 960371', email: 'hello@opentrail.example', note: 'An enquiry is not a booking.' })
+        b.place('intro.page', { eyebrow: 'Tours', heading: 'Five days out', headingLevel: 'h1', lead: 'Dates are by enquiry: tell us the tour and when you would like to come, and we reply with the dates we can run it. Prices are illustrative.', showBreadcrumbs: false }, { variant: { tone: 'default', layout: 'key' } }),
+        listFrom(b, b.place('listing.cards', { eyebrow: '', heading: '', headingLevel: 'h1', lead: '', columns: '2', cardCue: 'See the itinerary', factLabel1: 'Length', factLabel2: 'Pace', factLabel3: 'Start', factLabel4: 'Suits' }, { variant: { layout: 'column' } }), 'tours'),
+        b.place('booking.panel', { eyebrow: '', heading: 'Not sure which?', lead: 'Write to us and we will suggest the tours that suit you.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: '', details: [{ id: 'd1', label: 'You tell us', value: 'What you like doing and how long you would like to be out' }, { id: 'd2', label: 'We reply', value: 'With the tours that suit, and their dates' }], phone: '+44 1632 960371', email: 'hello@opentrail.example', note: 'An enquiry is not a booking.' }, { variant: { layout: 'line' } })
       ]),
       kitPage({ key: 'about', title: 'About', route: '/about/', description: 'The guides who lead the tours at {siteName}.' }, (b) => [
         b.place('hero.panorama', {
           eyebrow: 'About', heading: 'The people who lead the days', headingLevel: 'h1', lead: 'Two guides, both local, who lead every tour themselves.',
-          image: sampleImage('ot-ridge-1'), primaryLabel: '', secondaryLabel: '', note: ''
-        }, { variant: { layout: 'panel-below', shape: 'wide' } }),
+          image: sampleImage('ot-ridge-1'), primaryLabel: '', secondaryLabel: '', note: '',
+          // Home's column of tours becomes how the two of them lead a day.
+          routesLabel: 'How they lead',
+          routes: [
+            { id: 'r1', label: 'Ten people at most', text: 'So the guide can talk to everyone.', linkLabel: '', link: NONE },
+            { id: 'r2', label: 'Your pace', text: 'The stops fit the people who come.', linkLabel: '', link: NONE },
+            { id: 'r3', label: 'A change of route', text: 'If the weather turns, we say so and tell you why.', linkLabel: '', link: NONE }
+          ]
+        }, { variant: { layout: 'index', shape: 'wide' } }),
         b.place('team.grid', {
           eyebrow: '', heading: '', headingLevel: 'h2', lead: '',
           people: [
@@ -305,7 +312,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'media-end', tone: 'muted' } })
       ]),
       kitPage({ key: 'faqs', title: 'FAQs', route: '/faqs/', description: 'Practical answers about the tours at {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'FAQs', heading: 'Before you come', headingLevel: 'h1', lead: '', showBreadcrumbs: false }),
+        b.place('intro.page', { eyebrow: 'FAQs', heading: 'Boots, weather and pace', headingLevel: 'h1', lead: 'Where we meet, what to bring and who each day suits. Anything else, ask Maren or Idris.', showBreadcrumbs: false }, { variant: { tone: 'default', layout: 'key' } }),
         b.place('faq.list', {
           eyebrow: '', heading: '', headingLevel: 'h2', lead: '',
           items: [
@@ -319,7 +326,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
           ],
           structuredData: true
         }),
-        b.place('booking.panel', { eyebrow: '', heading: 'Tell us which tour and when', lead: 'Tell us the tour, the dates you have in mind and who is coming.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: 'See the tours', secondaryLink: pageLink('tours'), details: [], phone: '', email: '', note: 'An enquiry is not a booking.' })
+        b.place('booking.panel', { eyebrow: '', heading: 'Tell us which tour and when', lead: 'Tell us the tour, the dates you have in mind and who is coming.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: 'See the tours', secondaryLink: pageLink('tours'), details: [], phone: '', email: '', note: 'An enquiry is not a booking.' }, { variant: { layout: 'line' } })
       ]),
       kitPage({ key: 'book', title: 'Contact and booking', route: '/contact/', description: 'Ask {siteName} about a tour.' }, (b) => [
         b.place('contact.form', {
@@ -327,19 +334,19 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
           heading: 'Ask about a tour',
           headingLevel: 'h1',
           lead: 'Choose a tour and tell us who is coming. This is an enquiry, not a booking: we reply with dates and the price, and confirm once we agree.',
-          routesHeading: 'Or reach a guide directly',
+          routesHeading: 'Talk to a guide',
           routes: [
             { id: 'r1', icon: 'phone', label: 'Phone', value: '+44 1632 960371', link: { type: 'tel', target: '+441632960371' } },
             { id: 'r2', icon: 'mail', label: 'Email, usually same day', value: 'hello@opentrail.example', link: { type: 'email', target: 'hello@opentrail.example' } }
           ],
-          nextHeading: 'What happens next',
+          nextHeading: 'How a date is fixed',
           next: [
             { id: 'n1', title: 'We reply', text: 'Usually the same day, with the dates we run the tour and the price for your group.' },
             { id: 'n2', title: 'You decide', text: 'Take your time. Nothing is booked until you say so.' },
-            { id: 'n3', title: 'We confirm', text: 'In writing, with the meeting point and what to bring.' }
+            { id: 'n3', title: 'We confirm', text: 'By email, with the meeting point and what to bring.' }
           ],
           optionalLabel: 'optional',
-          setupNote: 'Until it is, please call or email instead.',
+          setupNote: 'Until it is, please call or email:',
           fields: [
             { id: 'f1', label: 'Tour', name: 'tour', type: 'select', required: true, placeholder: 'Choose a tour', hint: '', options: [{ id: 'o1', label: 'Headland Walk' }, { id: 'o2', label: 'Estuary Paddle' }, { id: 'o3', label: 'Ridge Day' }, { id: 'o4', label: 'Marsh Birds' }, { id: 'o5', label: 'Valley Cycle' }, { id: 'o6', label: 'A private tour' }] },
             { id: 'f2', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
@@ -349,7 +356,7 @@ export const OPEN_TRAIL_KIT: SiteKit = siteKit(
             { id: 'f6', label: 'Anything we should know', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Fitness, access needs or a dog' }
           ],
           endpoint: '', accessKey: '', submitLabel: 'Send enquiry', successMessage: 'Thank you. We will reply with dates and the price. This is not yet a booking.', errorMessage: 'Sorry, your enquiry was not sent. Please try again.'
-        }, { variant: { tone: 'muted', layout: 'desk' } })
+        }, { variant: { layout: 'key' } })
       ])
     ],
     collections: [

@@ -46,9 +46,9 @@ const SURFACES = `:where(
  * A section's root (any component's, in any copy of it) whose tone paints the whole band, untouched by the placement's
  * own styles (which could give it another ground). A Call to action's tone colours its panel, not its band, so it is
  * never taken for a neighbour on the same ground; nor is a fact band lifted onto the section above it, which keeps no
- * padding of its own, so the section after it keeps its full padding.
+ * padding of its own, so the section after it keeps its full padding; nor an introduction that ends on the key colour.
  */
-const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta, .facts--layout-overlap)`;
+const SECTION_ROOT = `section.so-section:not([class*='so-o-'], .cta, .facts--layout-overlap, .intro--layout-key)`;
 /**
  * Two neighbouring sections on the same tone, the second of which joins the first one's band, unless the first keeps no
  * padding or the second's author chose its room: a spacing or height option other than the standard one (a Section's

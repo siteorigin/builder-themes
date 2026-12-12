@@ -336,7 +336,7 @@ export const UNIT_LAYOUT = layout(
       next: [['You send', 'The home and what you would like to know'], ['We reply', 'With the current price and plans'], ['Then', 'A visit to the sales suite, if you would like one']]
     };
     return [
-      b.place('intro.page', { eyebrow: e('field.kicker'), heading: e('title'), headingLevel: 'h1', lead: e('excerpt'), showBreadcrumbs: true }),
+      b.place('intro.page', { eyebrow: e('field.kicker'), heading: e('title'), headingLevel: 'h1', lead: e('excerpt'), showBreadcrumbs: true }, { variant: { layout: 'sheet' } }),
       facts(b, 'ruled'),
       decision(b, c),
       only(
@@ -358,7 +358,7 @@ export const UPDATE_LAYOUT = layout(
   'A dated update: its title and date under a breadcrumb back to the log, the text beside the photograph of the month, any further pictures, the previous and next updates, then an enquiry.',
   ['progress', 'update', 'news', 'construction'],
   (b) => [
-    b.place('intro.page', { eyebrow: e('publishedAt'), heading: e('title'), headingLevel: 'h1', lead: e('excerpt'), showBreadcrumbs: true }),
+    b.place('intro.page', { eyebrow: e('publishedAt'), heading: e('title'), headingLevel: 'h1', lead: e('excerpt'), showBreadcrumbs: true }, { variant: { layout: 'sheet' } }),
     b.place('content.media', { eyebrow: '', heading: '', headingLevel: 'h2', body: e('body'), points: [], image: e('featuredImage'), caption: '', actionLabel: '', linkLabel: '' }),
     only(b, b.place('media.gallery', { eyebrow: '', heading: 'More photographs', lead: '', images: PICTURES }, { variant: { tone: 'muted' } }), 'field.gallery'),
     entryNav(b),

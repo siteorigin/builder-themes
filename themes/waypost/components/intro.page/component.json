@@ -191,6 +191,22 @@
 					"label": "Dark"
 				}
 			}
+		},
+		"layout": {
+			"label": "Layout",
+			"prop": "variant_layout",
+			"default": "rail",
+			"options": {
+				"rail": {
+					"label": "Summary beside the title"
+				},
+				"key": {
+					"label": "Summary on a column of colour"
+				},
+				"sheet": {
+					"label": "Ruled line over a large title"
+				}
+			}
 		}
 	},
 	"examples": [

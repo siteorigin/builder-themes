@@ -91,7 +91,7 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
         }, { variant: { layout: 'panel-beside' } }),
         b.place('content.media', {
           eyebrow: 'The cottage',
-          heading: 'Small rooms, big windows, and the sea in all of them',
+          heading: 'Low ceilings, big windows and the sea in all of them',
           body: ['The cottage is old and the rooms are small, which is much of its charm. Every window frames the garden, the headland or the water.', 'The living room has a wood stove and a window seat. The kitchen is compact and well equipped, and the terrace is sheltered from the wind.'],
           points: [{ text: 'Sleeps five in three bedrooms' }, { text: 'Wood stove, logs provided' }, { text: 'Two dogs welcome' }],
           image: sampleImage('sw-living'), actionLabel: 'See every room', actionLink: pageLink('accommodation'), linkLabel: '', link: NONE
@@ -131,7 +131,18 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
         })
       ]),
       kitPage({ key: 'accommodation', title: 'Accommodation', route: '/accommodation/', description: 'The rooms at {siteName}, bed by bed.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Accommodation', heading: 'Three bedrooms, one bathroom', headingLevel: 'h1', lead: 'Here is every room and every bed, so you can see who sleeps where.', showBreadcrumbs: false }),
+        // Beside the picture, as on Home, with who sleeps where as the facts.
+        b.place('hero.panorama', {
+          eyebrow: 'Accommodation', heading: 'Three bedrooms, one bathroom', headingLevel: 'h1', lead: 'Here is every room and every bed, so you can see who sleeps where.',
+          image: sampleImage('sw-dining'), primaryLabel: '', secondaryLabel: '', note: '',
+          factsLabel: 'Beds',
+          facts: [
+            { id: 'a1', label: 'Main', value: '1 double' },
+            { id: 'a2', label: 'Twin', value: '2 singles' },
+            { id: 'a3', label: 'Attic', value: '1 single' },
+            { id: 'a4', label: 'In all', value: 'Sleeps 5' }
+          ]
+        }, { variant: { layout: 'panel-beside' } }),
         // Every room as a picture large enough to judge it by: who sleeps where is the next section.
         b.place('listing.cards', {
           eyebrow: '', heading: 'Room by room', headingLevel: 'h2', lead: '', columns: '2', cardCue: '', factLabel1: '', factLabel2: '', factLabel3: '', factLabel4: '',
@@ -152,11 +163,11 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
         b.place('booking.panel', { eyebrow: '', heading: 'Tell the owner your dates', lead: 'Write with the dates you have in mind. The owner replies with what is free and the price.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: 'See every photograph', secondaryLink: pageLink('gallery'), details: [], phone: '', email: '', note: 'An enquiry is not a reservation.' })
       ]),
       kitPage({ key: 'gallery', title: 'Gallery', route: '/gallery/', description: 'Pictures of {siteName}, inside and out.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'Gallery', heading: 'Inside and out', headingLevel: 'h1', lead: 'The cottage and the headland, every room, and the garden.', showBreadcrumbs: false }),
+        // The sea-glass panel beside the front door, then every room, and the headland last.
         b.place('media.gallery', {
-          eyebrow: '', heading: '', lead: '',
-          images: [g('sw-hero', 'The cottage from the headland'), g('sw-exterior', 'The front door'), g('sw-living', 'The living room'), g('sw-kitchen', 'The kitchen'), g('sw-dining', 'The dining table'), g('sw-bedroom-main', 'Main bedroom'), g('sw-bedroom-twin', 'Twin bedroom'), g('sw-bedroom-attic', 'Attic bedroom'), g('sw-bathroom', 'The bathroom'), g('sw-garden', 'The garden'), g('sw-view', 'The headland path')]
-        }),
+          eyebrow: 'Gallery', heading: 'Inside and out', headingLevel: 'h1', lead: 'The front door, every room, the garden and the headland.',
+          images: [g('sw-exterior', 'The front door'), g('sw-living', 'The living room'), g('sw-kitchen', 'The kitchen'), g('sw-dining', 'The dining table'), g('sw-bedroom-main', 'Main bedroom'), g('sw-bedroom-twin', 'Twin bedroom'), g('sw-bedroom-attic', 'Attic bedroom'), g('sw-bathroom', 'The bathroom'), g('sw-garden', 'The garden'), g('sw-view', 'The headland path'), g('sw-hero', 'The cottage from the headland')]
+        }, { variant: { layout: 'panel' } }),
         b.place('booking.panel', { eyebrow: '', heading: 'Tell the owner your dates', lead: 'Write with the dates you have in mind, who is coming and any dogs. The owner replies with what is free and the price.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: 'See every room', secondaryLink: pageLink('accommodation'), details: [], phone: '', email: '', note: 'An enquiry is not a reservation.' })
       ]),
       kitPage({ key: 'amenities', title: 'Amenities', route: '/amenities/', description: 'What {siteName} has, grouped by room and by need.' }, (b) => [
@@ -186,8 +197,15 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
       kitPage({ key: 'area-guide', title: 'Area guide', route: '/area-guide/', description: 'What is near {siteName}, with the owner’s distances.' }, (b) => [
         b.place('hero.panorama', {
           eyebrow: 'Area guide', heading: 'Around the cottage', headingLevel: 'h1', lead: 'The owner’s favourite places, with distances from the front door.',
-          image: sampleImage('sw-view'), primaryLabel: '', secondaryLabel: '', note: ''
-        }, { variant: { layout: 'panel-below', shape: 'wide' } }),
+          image: sampleImage('sw-view'), primaryLabel: '', secondaryLabel: '', note: '',
+          factsLabel: 'From the front door',
+          facts: [
+            { id: 'a1', label: 'Beach', value: '3 min walk' },
+            { id: 'a2', label: 'Village', value: '15 min walk' },
+            { id: 'a3', label: 'Town', value: '25 min by car' },
+            { id: 'a4', label: 'Coast path', value: 'At the gate' }
+          ]
+        }, { variant: { layout: 'panel-beside' } }),
         b.place('area.guide', {
           eyebrow: '', heading: 'Five places the owner recommends', headingLevel: 'h2', lead: '',
           items: [
@@ -202,7 +220,7 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
         b.place('booking.panel', { eyebrow: '', heading: 'Tell the owner your dates', lead: 'Write with the dates you have in mind, who is coming and any dogs. The owner replies with what is free and the price.', primaryLabel: 'Ask about dates', primaryLink: pageLink('book'), secondaryLabel: '', details: [], phone: '', email: '', note: 'An enquiry is not a reservation.' })
       ]),
       kitPage({ key: 'faqs', title: 'FAQs', route: '/faqs/', description: 'Answers about arriving, dogs, bedding and what to bring at {siteName}.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'FAQs', heading: 'Before you ask', headingLevel: 'h1', lead: 'Short answers to what guests usually want to know.', showBreadcrumbs: false }),
+        b.place('intro.page', { eyebrow: 'FAQs', heading: 'What guests ask the owner', headingLevel: 'h1', lead: 'Short answers to what guests usually want to know.', showBreadcrumbs: false }),
         b.place('faq.list', {
           eyebrow: '', heading: '', headingLevel: 'h2', lead: '',
           items: [
@@ -225,19 +243,19 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
           heading: 'Ask about dates',
           headingLevel: 'h1',
           lead: 'Send the dates you have in mind. This is an enquiry, not a reservation: the owner replies with what is free and the price, and confirms once you agree.',
-          routesHeading: 'Or reach the owner directly',
+          routesHeading: 'Ring or write to the owner',
           routes: [
             { id: 'r1', icon: 'phone', label: 'Phone', value: '+44 1632 960245', link: { type: 'tel', target: '+441632960245' } },
             { id: 'r2', icon: 'mail', label: 'Email, usually same day', value: 'owner@seawardcottage.example', link: { type: 'email', target: 'owner@seawardcottage.example' } }
           ],
-          nextHeading: 'What happens next',
+          nextHeading: 'From here to the key',
           next: [
             { id: 'n1', title: 'The owner replies', text: 'Usually the same day, with whether your nights are free and what they cost.' },
             { id: 'n2', title: 'You decide', text: 'Nothing is held until we have agreed the dates.' },
-            { id: 'n3', title: 'The owner confirms', text: 'In writing, with how to collect the key.' }
+            { id: 'n3', title: 'The owner confirms', text: 'By email, with the code for the key safe.' }
           ],
           optionalLabel: 'optional',
-          setupNote: 'Until it is, please call or email instead.',
+          setupNote: 'Until it is, please call or email:',
           fields: [
             { id: 'f1', label: 'Your name', name: 'name', type: 'text', required: true, placeholder: '', hint: '' },
             { id: 'f2', label: 'Email', name: 'email', type: 'email', required: true, placeholder: '', hint: '' },
@@ -248,7 +266,7 @@ export const SEAWARD_COTTAGE_KIT: SiteKit = siteKit(
             { id: 'f6', label: 'Message', name: 'message', type: 'textarea', required: false, placeholder: '', hint: 'Dogs, a cot, or anything else' }
           ],
           endpoint: '', accessKey: '', submitLabel: 'Send enquiry', successMessage: 'Thank you. The owner will reply with dates and the price. This is not yet a reservation.', errorMessage: 'Sorry, your enquiry was not sent. Please try again.'
-        }, { variant: { tone: 'muted', layout: 'desk' } })
+        }, { variant: { layout: 'panel' } })
       ])
     ],
     collections: [

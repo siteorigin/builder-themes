@@ -4,6 +4,9 @@
 	 * set in a rail beside it from desktop, on a band of the site's own introduction colour, so an inner page opens as
 	 * plainly in the site's character as Home does. With Breadcrumbs on, the trail from Home to the page sits small above
 	 * the title. Compact on purpose: the page moves on to its content, with no repeated scenery.
+	 *
+	 * Layouts: rail sets the summary beside the title; key stands it on a column of the site's key colour at the end of
+	 * the window; sheet puts the location and the summary in a ruled line over a title the size of Home's.
 	 */
 	import { getContext } from 'svelte';
 	import { resolve } from '$app/paths';
@@ -17,6 +20,7 @@
 		lead = 'Fourteen rooms in a country house above the river, each with a view of the garden or the valley.',
 		showBreadcrumbs = false,
 		variant_tone = 'panel',
+		variant_layout = 'rail',
 		so_text,
 		so_o = undefined,
 		so_id = undefined,
@@ -38,7 +42,7 @@
 	const nameId = `so-crumbs:${uid}`;
 </script>
 
-<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
+<section class={['intro', 'so-section', `intro--tone-${variant_tone}`, `intro--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['intro__inner', so_o?.container]}>
 		{#if hasContent}
 			<div class={['intro__content', hasTitle && has(lead) && 'intro__content--rail', so_o?.content]}>
@@ -213,14 +217,88 @@
 		color: color-mix(in srgb, var(--so-color-on-inverse) 84%, var(--so-color-inverse));
 	}
 
+	/* Key: the summary is set on the site's key colour, a band under the title that becomes a column down the window's
+	   end from a desktop up, as Home's routes are. */
+	.intro:where(.intro--layout-key) {
+		--intro-edge: max(var(--so-container-gutter), calc((100cqw - var(--so-container-content)) / 2));
+		padding: 0;
+	}
+	.intro__inner:where(.intro--layout-key > *) {
+		container-type: inline-size;
+		max-width: none;
+	}
+	.intro__content:where(.intro--layout-key *):where(:nth-child(n)) {
+		gap: 0;
+		padding: 0;
+		border: 0;
+	}
+	.intro__breadcrumb:where(.intro--layout-key *) {
+		padding: var(--so-space-lg) var(--intro-edge) 0;
+	}
+	.intro__title:where(.intro--layout-key *) {
+		align-content: end;
+		padding: var(--so-space-2xl) var(--intro-edge) var(--so-space-xl);
+	}
+	.intro__lead:where(.intro--layout-key *) {
+		max-width: none;
+		padding: var(--so-space-lg) var(--intro-edge);
+		background: var(--so-color-key, var(--so-color-surface-alt));
+		color: var(--so-color-key-text, var(--so-color-text));
+	}
+
 	@media (min-width: 1024px) {
+		.intro__content:where(.intro--layout-key *):where(:has(.intro__title):has(.intro__lead)) {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+			align-items: stretch;
+		}
+		.intro__lead:where(.intro--layout-key *) {
+			display: grid;
+			align-content: end;
+			padding-block: var(--so-space-3xl) var(--so-space-xl);
+			padding-inline: var(--so-space-xl) var(--intro-edge);
+		}
+		.intro__title:where(.intro--layout-key *) {
+			padding-block: var(--so-space-3xl) var(--so-space-xl);
+		}
 		.intro {
 			padding-block: var(--so-space-3xl) var(--so-space-2xl);
 		}
-		.intro__content--rail {
+		.intro:where(.intro--layout-key) {
+			padding: 0;
+		}
+		.intro__content--rail:where(:not(.intro--layout-key *)) {
 			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 			column-gap: var(--so-space-3xl);
 			align-items: end;
+		}
+		/* Sheet: the location and the summary share one ruled line, and the title stands under it at Home's size. */
+		.intro__content:where(.intro--layout-sheet *) {
+			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			align-items: start;
+			row-gap: var(--so-space-lg);
+		}
+		.intro__title:where(.intro--layout-sheet *) {
+			display: contents;
+		}
+		.intro__eyebrow:where(.intro--layout-sheet *) {
+			grid-column: 1;
+		}
+		.intro__lead:where(.intro--layout-sheet *) {
+			grid-column: 2;
+			grid-row: 1;
+		}
+		.intro__lead:where(.intro--layout-sheet .intro__breadcrumb ~ *) {
+			grid-row: 2;
+		}
+		.intro__heading:where(.intro--layout-sheet *) {
+			grid-column: 1 / -1;
+			padding-block-start: var(--so-space-lg);
+			border-block-start: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+			font-family: var(--so-text-display-family);
+			font-size: var(--so-text-display-size);
+			line-height: var(--so-text-display-line-height);
+			font-weight: var(--so-text-display-weight);
+			letter-spacing: var(--so-text-display-tracking);
 		}
 		/* The breadcrumb takes the row above both. */
 		.intro__breadcrumb {

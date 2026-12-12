@@ -776,7 +776,7 @@
 					"label": "Routes as a column beside the picture"
 				},
 				"homes": {
-					"label": "Title first, picture cut into homes"
+					"label": "Title and picture over a row of homes"
 				},
 				"sheet": {
 					"label": "Facts beside the picture, title at its foot"
@@ -796,6 +796,9 @@
 				},
 				"wide": {
 					"label": "Wide strip (3:1)"
+				},
+				"strip": {
+					"label": "Shallow strip (4:1)"
 				}
 			}
 		}
