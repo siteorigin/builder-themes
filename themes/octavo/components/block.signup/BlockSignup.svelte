@@ -717,7 +717,7 @@
 		color: var(--so-color-on-inverse);
 	}
 	.so-form__control::placeholder {
-		color: color-mix(in srgb, currentColor 66%, transparent);
+		color: color-mix(in srgb, currentColor var(--so-surface-quiet, 66%), transparent);
 	}
 	.so-form__control:where([readonly]) {
 		cursor: progress;
@@ -812,7 +812,7 @@
 		--so-btn-bg-hover: transparent;
 		cursor: default;
 		background: transparent;
-		color: color-mix(in srgb, currentColor 78%, transparent);
+		color: color-mix(in srgb, currentColor var(--so-surface-quiet, 78%), transparent);
 		border-style: dashed;
 		border-color: color-mix(in srgb, currentColor 64%, transparent);
 	}
@@ -858,7 +858,7 @@
 	}
 	/* Why the form cannot send yet: a small line by the button, as quiet as the form's other small print. */
 	.so-form__status:where(.so-form__status--setup) {
-		color: color-mix(in srgb, currentColor 74%, transparent);
+		color: color-mix(in srgb, currentColor var(--so-surface-quiet, 74%), transparent);
 	}
 	.so-form__status:where(.so-form__status--error) {
 		color: var(--so-color-error);
@@ -945,12 +945,15 @@
 	:where(.so-form--frame-band) .so-form__eyebrow {
 		color: var(--so-surface-ink, var(--so-color-brand));
 	}
-	/* The lead, hints and privacy note a step quieter than the section's ink, as muted text is on every ground. */
+	/*
+	 * The lead, hints and privacy note a step quieter than the section's ink, as muted text is on every ground; a
+	 * section on a red that leaves little room for that says how quiet they may go (--so-surface-quiet).
+	 */
 	:where(.so-form--frame-band) :is(.so-form__lead, .so-form__hint) {
-		color: color-mix(in srgb, currentColor 74%, transparent);
+		color: color-mix(in srgb, currentColor var(--so-surface-quiet, 74%), transparent);
 	}
 	:where(.so-form--frame-band .so-form__form) :global(.so-form__privacy) {
-		color: color-mix(in srgb, currentColor 74%, transparent);
+		color: color-mix(in srgb, currentColor var(--so-surface-quiet, 74%), transparent);
 	}
 	:where(.so-form--frame-band) .so-form__control {
 		background-color: transparent;

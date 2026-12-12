@@ -85,6 +85,11 @@
 		--so-surface-ink-secondary-edge: color-mix(in srgb, currentColor 60%, transparent);
 	}
 
+	/* How quiet small text may go on the brand colour and the first cover ink: on Octavo's red, 74% falls under 4.5:1. */
+	.section:where(.section--tone-brand, .section--tone-cover) {
+		--so-surface-quiet: 88%;
+	}
+
 	/* The room above and below: the theme's section rhythm, tighter, looser, or none (a band that sits flush). */
 	.section {
 		display: grid;

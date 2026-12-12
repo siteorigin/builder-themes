@@ -301,7 +301,7 @@ html:has(.so-viewer[open]) { overflow: hidden; }
 /* A button that cannot be used yet (a signup with no form service) says so: no fill, the dashed edge its unready fields
    have, its label a step quieter than the text around it (still well above 4.5:1), and no hover or press, because no
    click lands. */
-button.so-btn:disabled, button.so-btn:disabled:hover { cursor: default; background: transparent; color: color-mix(in srgb, currentColor 78%, transparent); border-style: dashed; border-color: color-mix(in srgb, currentColor 64%, transparent); }
+button.so-btn:disabled, button.so-btn:disabled:hover { cursor: default; background: transparent; color: color-mix(in srgb, currentColor var(--so-surface-quiet, 78%), transparent); border-style: dashed; border-color: color-mix(in srgb, currentColor 64%, transparent); }
 /* Site styles > Buttons: the secondary button's text, edge and edge width. Untouched, its text is the text around it and
    its edge a softer shade of that (about 3:1 against the page), quieter than the label. On a dark or brand ground the
    colours drawn on it (--so-surface-ink-secondary and its edge) follow the text there instead, so a colour chosen for
