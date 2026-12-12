@@ -24,6 +24,7 @@
 		variant_layout = 'default',
 		so_text,
 		so_o = undefined,
+		so_oi = undefined,
 		so_px = undefined,
 		so_id = undefined,
 		so_appear = undefined,
@@ -36,13 +37,17 @@
 	const layout = $derived(['lift', 'columns'].includes(variant_layout) && services?.length > 6 ? 'stacked' : variant_layout);
 	// Four columns are too thin on a phone, so there each service carries its own quarter of the picture, two by two.
 	const quartered = $derived(layout === 'columns' && services?.length === 4 && !!image?.src);
+	// A pipe, a switch, a line to the car or a strip of the picture runs through these rows, which keep the size it needs.
+	const tiled = $derived(!['pipes', 'breakers', 'lift', 'columns'].includes(layout));
+	// On the lift, in the strips and behind the wipe the names and lines follow the picture's own shape, so it takes no other.
+	const shaped = $derived(!['lift', 'columns', 'wipe'].includes(layout));
 	// The canvas also supplies a class for picking an unstyled part.
 	const styled = (classes) => typeof classes === 'string' && classes.split(/\s+/).some((c) => c && !c.startsWith('so-part--'));
 </script>
 
 {#snippet picture()}
 	{#if image?.src || so_text}
-	<figure class={['hero__figure', styled(so_o?.figure) && 'hero__figure--sized', so_o?.figure]}>
+	<figure class={['hero__figure', shaped && styled(so_o?.figure) && 'hero__figure--sized', shaped && so_o?.figure]}>
 		<SoImage {image} eager={so_eager} sizes={['stacked', 'photo-first', 'plate', 'centered', 'pipes', 'portrait', 'breakers', 'lift', 'columns', 'wipe'].includes(variant_layout) ? (quartered ? '(max-width: 599.98px) 200vw, 100vw' : '100vw') : '(min-width: 1024px) 50vw, 100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
 	</figure>
 	{/if}
@@ -91,9 +96,9 @@
 		{#if has(services)}
 			<ul class={['hero__services', so_o?.services]} style:--hero-count={services.length}>
 				{#each services as item (item.id)}
-					<li class={['hero__service', has(item.image) && 'hero__service--pictured']}>
+					<li class={['hero__service', has(item.image) && 'hero__service--pictured', tiled && so_o?.service, tiled && so_oi?.[item.id]?.service]}>
 						{#if quartered}<span class="hero__service-quarter" aria-hidden="true"><SoImage image={{ ...image, alt: '' }} eager={so_eager} sizes="200vw" /></span>{/if}
-						{#if has(item.image)}<span class="hero__service-picture"><SoImage image={item.image} eager={so_eager} sizes="(min-width: 1024px) 25vw, 50vw" class={['hero__service-image', so_o?.serviceImage]} /></span>{/if}
+						{#if has(item.image)}<span class={['hero__service-picture', so_o?.servicePicture, so_oi?.[item.id]?.servicePicture]}><SoImage image={item.image} eager={so_eager} sizes="(min-width: 1024px) 25vw, 50vw" class={['hero__service-image', so_o?.serviceImage]} /></span>{/if}
 						<span class="hero__service-copy">
 							<SoLink data-so-text={so_text?.('services.label', item.id)} link={item.link} appearance="plain" class={['hero__service-name', so_o?.serviceName]}>{item.label}</SoLink>
 							{#if has(item.note)}<span data-so-text={so_text?.('services.note', item.id)} class={['hero__service-note', so_o?.serviceNote]}>{item.note}</span>{/if}
@@ -143,6 +148,9 @@
 	.hero { container-type: inline-size; align-content: center; }
 	.hero__container {
 		--hero-split: 7;
+		--hero-car-scale: 100;
+		--hero-wipe-clearance: 0;
+		--hero-portrait-scale: 100;
 		/* From the content's edge to the screen's: the page gutter, and whatever is left over on a wide screen. */
 		--hero-edge: max(var(--so-container-gutter), calc((100cqi - var(--so-container-content)) / 2));
 		display: grid;
@@ -575,7 +583,7 @@
 			grid-column: 1 / -1;
 			align-self: end;
 			justify-self: end;
-			width: min(80cqi, 1.5 * var(--so-opening-height, 42.4375rem));
+			width: calc(var(--hero-portrait-scale) / 100 * min(80cqi, 1.5 * var(--so-opening-height, 42.4375rem)));
 			aspect-ratio: 3 / 2;
 			margin-inline: 0 calc(-1 * min(var(--hero-edge), 8 * var(--so-space-lg)));
 			mask: linear-gradient(to right, transparent 28%, currentColor 40%);
@@ -729,7 +737,7 @@
 		.hero__container:where(.hero--layout-lift .hero__container, .hero--layout-lift .hero__container:not(:has(> .hero__figure))) {
 			grid-template-columns: minmax(0, 1fr);
 			grid-template-rows: auto auto;
-			--hero-car: calc(0.86 * (min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter)) - 2 * var(--so-container-gutter)));
+			--hero-car: calc(0.0086 * var(--hero-car-scale) * (min(100cqi, var(--so-container-content) + 2 * var(--so-container-gutter)) - 2 * var(--so-container-gutter)));
 		}
 		.hero__content:where(.hero--layout-lift *, .hero--layout-lift :not(:has(~ .hero__figure))) { position: relative; z-index: 1; grid-area: 1 / 1; max-width: none; grid-template-columns: minmax(0, 72fr) minmax(0, 28fr); gap: 0; column-gap: var(--so-space-lg); padding: var(--so-space-lg) 0 var(--so-space-sm); }
 		:where(.hero--layout-lift .hero__content) > .hero__eyebrow { grid-row: 1; grid-column: 1 / -1; align-self: start; }
@@ -865,7 +873,7 @@
 
 	@media (min-width: 768px) {
 		.hero__container:where(.hero--layout-wipe :has(> .hero__figure)) {
-			padding-inline-end: calc(41cqi - var(--hero-edge) + var(--so-container-gutter));
+			padding-inline-end: calc((41 + var(--hero-wipe-clearance)) * 1cqi - var(--hero-edge) + var(--so-container-gutter));
 			--hero-clearance: max(var(--so-space-3xl), 6cqi);
 			padding-block: var(--hero-clearance);
 			min-block-size: max(min(50cqi, var(--so-container-content)), min(72cqi, var(--so-opening-height, 42.4375rem)));
@@ -874,7 +882,7 @@
 		   So the froth never meets the words, its two edges fade inside the padding. */
 		.hero__figure:where(.hero--layout-wipe *) {
 			container-type: size;
-			mask: linear-gradient(90deg, transparent 59%, currentColor 62%),
+			mask: linear-gradient(90deg, transparent calc(59% - 1% * var(--hero-wipe-clearance)), currentColor calc(62% - 1% * var(--hero-wipe-clearance))),
 				linear-gradient(currentColor 9%, transparent calc(6% + var(--hero-clearance)) calc(100% - var(--hero-clearance)), currentColor calc(100% - var(--hero-clearance) + var(--so-space-md)));
 		}
 		:where(.hero--layout-wipe .hero__figure) :global(img) {

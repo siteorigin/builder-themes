@@ -247,7 +247,16 @@
 			"styleControls": [
 				"paddingBlock",
 				"paddingInline",
-				"minHeight"
+				"minHeight",
+				"maxWidth"
+			]
+		},
+		"logo": {
+			"nodeId": "logo",
+			"label": "Logo",
+			"styleControls": [
+				"height",
+				"maxWidth"
 			]
 		},
 		"brand": {
@@ -286,6 +295,30 @@
 				"fontWeight",
 				"color",
 				"background"
+			]
+		},
+		"notice": {
+			"nodeId": "notice",
+			"label": "Notice strip",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline"
+			]
+		},
+		"noticeAction": {
+			"nodeId": "noticeAction",
+			"label": "Notice link",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"call": {
+			"nodeId": "call",
+			"label": "Call link in the bar",
+			"styleControls": [
+				"minHeight"
 			]
 		},
 		"action": {

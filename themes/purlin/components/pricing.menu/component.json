@@ -195,7 +195,33 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"categoryShare": {
+					"css": "--menu-category-split",
+					"kind": "number",
+					"label": "Category width",
+					"description": "How many of twelve columns each category’s name takes beside its services in the ruled list, from desktop up; the services take the rest.",
+					"min": 2,
+					"max": 4,
+					"step": 1,
+					"default": 2,
+					"presets": [
+						{
+							"value": 2,
+							"label": "Original"
+						},
+						{
+							"value": 3,
+							"label": "Wider category"
+						},
+						{
+							"value": 4,
+							"label": "Wide category"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -235,7 +261,8 @@
 			"nodeId": "item",
 			"label": "Items",
 			"styleControls": [
-				"paddingBlock"
+				"paddingBlock",
+				"rowGap"
 			]
 		},
 		"name": {

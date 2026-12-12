@@ -46,30 +46,34 @@
 >
 	<div class={['steps__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class={['steps__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
+			<div class={['steps__rail', so_o?.introColumn]}>
+				<div class={['steps__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['steps__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['steps__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
 			</div>
 		{/if}
-		{#if has(steps)}
-			<ol class="steps__list">
-				{#each steps as step (step.id)}
-					<li class="steps__step">
-						<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}><SoIcon name={step.icon} /></span>
-						<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
-						{#if has(step.description)}
-							<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
-						{/if}
-					</li>
-				{/each}
-			</ol>
-		{/if}
-		{#if has(actionLabel)}
-			<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
-		{/if}
+		<div class={['steps__side', so_o?.listColumn]}>
+			{#if has(steps)}
+				<ol class="steps__list">
+					{#each steps as step (step.id)}
+						<li class={['steps__step', so_o?.step, so_oi?.[step.id]?.step]}>
+							<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]}><SoIcon name={step.icon} /></span>
+							<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
+							{#if has(step.description)}
+								<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
+							{/if}
+						</li>
+					{/each}
+				</ol>
+			{/if}
+			{#if has(actionLabel)}
+				<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['steps__action', so_o?.action]}>{actionLabel}</SoLink>
+			{/if}
+		</div>
 	</div>
 </section>
 {/if}
@@ -87,6 +91,7 @@
 
 	.steps { align-content: center; container: steps / inline-size; padding-block: var(--so-space-section); }
 	.steps__inner {
+		--steps-split: 4;
 		display: grid;
 		gap: var(--so-space-2xl);
 		max-width: calc(var(--so-container-content) + 2 * var(--so-container-gutter));
@@ -94,6 +99,9 @@
 		padding-inline: var(--so-container-gutter);
 		min-width: 0;
 	}
+	/* The steps and their action, spaced as the section is. */
+	.steps__side { display: grid; row-gap: inherit; min-width: 0; }
+	.steps__rail { min-width: 0; }
 	.steps__intro { display: grid; align-content: start; gap: var(--so-space-sm); max-width: 46rem; min-width: 0; }
 	.steps__eyebrow {
 		display: flex;
@@ -212,20 +220,22 @@
 	@media (min-width: 1024px) {
 		:where(.steps--layout-split) .steps__inner {
 			--steps-columns: max(2, var(--so-grid-columns));
-			--steps-span: round(max(1, min(var(--steps-columns) - 1, var(--steps-columns) * 4 / 12)), 1);
+			--steps-span: round(max(1, min(var(--steps-columns) - 1, var(--steps-columns) * var(--steps-split) / 12)), 1);
 			--steps-line: calc(var(--steps-span) + 1);
-			/* The list starts a column after the intro ends, on the line the theme's other split sections use. */
-			--steps-list: min(calc(var(--steps-line) + 1), var(--steps-columns));
+			/* The list starts a column into its side, so the introduction keeps an empty one after it. */
+			--steps-list: min(2, var(--steps-columns) - var(--steps-span));
 			grid-template-columns: repeat(var(--steps-columns), minmax(0, 1fr));
 			column-gap: var(--so-grid-gutter);
 			align-items: start;
 		}
-		:where(.steps--layout-split) .steps__intro { grid-row: 1; grid-column: 1 / var(--steps-line); position: sticky; inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg)); }
+		:where(.steps--layout-split) .steps__rail { grid-row: 1; grid-column: 1 / var(--steps-line); align-self: stretch; }
+		:where(.steps--layout-split) .steps__side { grid-row: 1; grid-column: var(--steps-line) / -1; grid-template-columns: subgrid; }
+		:where(.steps--layout-split) .steps__intro { position: sticky; inset-block-start: calc(var(--so-header-offset, 4.5rem) + var(--so-space-lg)); }
 		:where(.steps--layout-split) .steps__list { grid-column: var(--steps-list) / -1; grid-template-columns: minmax(0, 1fr); }
-		:where(.steps--layout-split) :global(.steps__action) { grid-row: 2; grid-column: var(--steps-list) / -1; margin-block-start: calc(var(--so-space-lg) - var(--so-space-2xl)); }
+		:where(.steps--layout-split) :global(.steps__action) { grid-column: var(--steps-list) / -1; margin-block-start: calc(var(--so-space-lg) - var(--so-space-2xl)); }
 		/* With the introduction cleared there is no rail to keep: the list and its action start at the start edge. */
-		:where(.steps--layout-split) .steps__inner:where(:not(:has(> .steps__intro))) { --steps-list: 1; }
-		:where(.steps--layout-split .steps__inner:not(:has(> .steps__intro))) > .steps__list { grid-column: 1 / span round(var(--steps-columns) * 8 / 12, 1); }
+		:where(.steps--layout-split) .steps__inner:where(:not(:has(> .steps__rail))) { --steps-list: 1; --steps-line: 1; }
+		:where(.steps--layout-split .steps__side:only-child) > .steps__list { grid-column: 1 / span round(var(--steps-columns) * 8 / 12, 1); }
 		/* The icon sits just before the title it belongs to, not out at the row's far edge. */
 		:where(.steps--layout-split) .steps__step { grid-template-columns: auto auto minmax(0, 1fr); column-gap: 0; padding-inline-end: 0; }
 		:where(.steps--layout-split) .steps__step::before { grid-column: 1; grid-row: 1 / span 2; margin-block-end: 0; margin-inline-end: var(--so-space-md); }

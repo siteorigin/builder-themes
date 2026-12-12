@@ -563,7 +563,43 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"introShare": {
+					"css": "--areas-split",
+					"kind": "number",
+					"label": "Introduction width",
+					"description": "How many of twelve columns the introduction and the contact details take beside the areas, from desktop up.",
+					"min": 3,
+					"max": 5,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide areas"
+						},
+						{
+							"value": 4,
+							"label": "Original"
+						},
+						{
+							"value": 5,
+							"label": "Wide introduction"
+						}
+					]
+				}
+			}
+		},
+		"rail": {
+			"nodeId": "rail",
+			"label": "Introduction side",
+			"styleControls": []
+		},
+		"indexColumn": {
+			"nodeId": "indexColumn",
+			"label": "Areas side",
+			"styleControls": []
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -633,6 +669,13 @@
 				"columns"
 			]
 		},
+		"map": {
+			"nodeId": "map",
+			"label": "Map",
+			"styleControls": [
+				"minHeight"
+			]
+		},
 		"area": {
 			"nodeId": "area",
 			"label": "Area",
@@ -671,6 +714,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Introduction and areas",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"rail",
+				"indexColumn"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

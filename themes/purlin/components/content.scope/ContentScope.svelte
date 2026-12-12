@@ -46,58 +46,62 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['scope__inner', so_o?.container]}>
-		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class={['scope__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="scope__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['scope__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['scope__lead', so_o?.lead]}>{lead}</p>{/if}
-			</div>
-		{/if}
-		{#if has(ins) || has(outs)}
-			<div class={['scope__lists', so_o?.lists]}>
-				{#if has(ins)}
-					<div class="scope__group scope__group--in">
-						{#if has(includedHeading)}
-							<svelte:element this={listLevel} data-so-text={so_text?.('includedHeading')} class={['scope__group-heading', so_o?.groupHeading]}>{includedHeading}</svelte:element>
-						{/if}
-						<ul role="list" class="scope__list">
-							{#each included ?? [] as row (row.id)}
-								{#if ins.includes(row)}
-									<li class={['scope__row', so_o?.row, so_oi?.[row.id]?.row]}>
-										<span class="scope__mark" aria-hidden="true"><SoIcon name="check" /></span>
-										<span data-so-text={so_text?.('included.text', row.id)} class="scope__text">{row.text}</span>
-									</li>
-								{/if}
-							{/each}
-						</ul>
-					</div>
-				{/if}
-				{#if has(outs)}
-					<div class="scope__group scope__group--out">
-						{#if has(excludedHeading)}
-							<svelte:element this={listLevel} data-so-text={so_text?.('excludedHeading')} class={['scope__group-heading', so_o?.groupHeading]}>{excludedHeading}</svelte:element>
-						{/if}
-						<ul role="list" class="scope__list">
-							{#each excluded ?? [] as row (row.id)}
-								{#if outs.includes(row)}
-									<li class={['scope__row', so_o?.outRow, so_oi?.[row.id]?.outRow]}>
-										<span class="scope__mark" aria-hidden="true"><SoIcon name="minus" /></span>
-										<span data-so-text={so_text?.('excluded.text', row.id)} class="scope__text">{row.text}</span>
-									</li>
-								{/if}
-							{/each}
-						</ul>
-					</div>
-				{/if}
-			</div>
-		{/if}
-		{#if has(note)}<p data-so-text={so_text?.('note')} class={['scope__note', so_o?.note]}>{note}</p>{/if}
+		<div class={['scope__column', so_o?.scopeColumn]}>
+			{#if has(eyebrow) || has(heading) || has(lead)}
+				<div class={['scope__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="scope__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['scope__heading', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['scope__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
+			{/if}
+			{#if has(ins) || has(outs)}
+				<div class={['scope__lists', so_o?.lists]}>
+					{#if has(ins)}
+						<div class={['scope__group', 'scope__group--in', so_o?.includedGroup]}>
+							{#if has(includedHeading)}
+								<svelte:element this={listLevel} data-so-text={so_text?.('includedHeading')} class={['scope__group-heading', so_o?.groupHeading]}>{includedHeading}</svelte:element>
+							{/if}
+							<ul role="list" class="scope__list">
+								{#each included ?? [] as row (row.id)}
+									{#if ins.includes(row)}
+										<li class={['scope__row', so_o?.row, so_oi?.[row.id]?.row]}>
+											<span class="scope__mark" aria-hidden="true"><SoIcon name="check" /></span>
+											<span data-so-text={so_text?.('included.text', row.id)} class="scope__text">{row.text}</span>
+										</li>
+									{/if}
+								{/each}
+							</ul>
+						</div>
+					{/if}
+					{#if has(outs)}
+						<div class={['scope__group', 'scope__group--out', so_o?.excludedGroup]}>
+							{#if has(excludedHeading)}
+								<svelte:element this={listLevel} data-so-text={so_text?.('excludedHeading')} class={['scope__group-heading', so_o?.groupHeading]}>{excludedHeading}</svelte:element>
+							{/if}
+							<ul role="list" class="scope__list">
+								{#each excluded ?? [] as row (row.id)}
+									{#if outs.includes(row)}
+										<li class={['scope__row', so_o?.outRow, so_oi?.[row.id]?.outRow]}>
+											<span class="scope__mark" aria-hidden="true"><SoIcon name="minus" /></span>
+											<span data-so-text={so_text?.('excluded.text', row.id)} class="scope__text">{row.text}</span>
+										</li>
+									{/if}
+								{/each}
+							</ul>
+						</div>
+					{/if}
+				</div>
+			{/if}
+			{#if has(note)}<p data-so-text={so_text?.('note')} class={['scope__note', so_o?.note]}>{note}</p>{/if}
+		</div>
 		{#if pictured}
-			<figure class={['scope__figure', so_o?.figure]}>
-				<SoImage {image} sizes="(min-width: 1024px) 33vw, 100vw" class={['scope__media', so_o?.media]} />
-			</figure>
+			<div class={['scope__picture', so_o?.pictureColumn]}>
+				<figure class={['scope__figure', so_o?.figure]}>
+					<SoImage {image} sizes="(min-width: 1024px) 33vw, 100vw" class={['scope__media', so_o?.media]} />
+				</figure>
+			</div>
 		{/if}
 	</div>
 </section>
@@ -132,6 +136,7 @@
 		padding-block: var(--so-space-section);
 	}
 	.scope__inner {
+		--scope-split: 8;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-lg);
@@ -139,6 +144,8 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
+	/* The heading, the lists and the note keep the section's own spacing between them. */
+	.scope__column { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: inherit; min-width: 0; }
 	.scope__intro { display: grid; gap: var(--so-space-sm); max-width: 40rem; }
 	.scope__eyebrow {
 		display: flex;
@@ -167,7 +174,7 @@
 	.scope__lead { max-width: 34em; font-size: var(--so-text-lead-size); line-height: var(--so-text-lead-line-height); letter-spacing: var(--so-text-lead-tracking); color: var(--scope-quiet); text-wrap: pretty; }
 
 	/* The lists: one under the other on a phone, side by side from a tablet's width. */
-	.scope__lists { display: grid; gap: var(--so-space-lg); min-width: 0; }
+	.scope__lists { --scope-included-split: 6; display: grid; gap: var(--so-space-lg); min-width: 0; }
 	.scope__group { display: grid; align-content: start; gap: var(--so-space-xs); min-width: 0; }
 	.scope__group-heading {
 		font-family: var(--so-text-h3-family);
@@ -214,23 +221,22 @@
 		text-wrap: pretty;
 	}
 
+	.scope__picture { min-width: 0; }
 	.scope__figure { margin: 0; min-width: 0; }
 	:where(.scope__figure) :global(.scope__media) { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--so-radius-sm); }
 
 	@container scope (min-width: 40rem) {
-		.scope__lists { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
+		.scope__lists { grid-template-columns: calc((100% - var(--so-grid-gutter)) * var(--scope-included-split) / 12) minmax(0, 1fr); column-gap: var(--so-grid-gutter); }
 		/* A list on its own keeps to the start half, so its rows stay a readable length. */
 		.scope__group:where(:only-child) { grid-column: 1 / span 2; max-width: 40rem; }
 	}
 	/* On a phone the picture comes first, so a visitor sees the thing before its lists. */
-	@media (max-width: 599.98px) { .scope__figure { order: -1; } }
-	/* From a desktop's width, with a picture: the heading, lists and note on eight columns, the picture on the end four. */
+	@media (max-width: 599.98px) { .scope__picture { order: -1; } }
+	/* From a desktop's width, with a picture: the heading, lists and note beside it, eight columns to the picture's four. */
 	@container scope (min-width: 60rem) {
 		:where(.scope--pictured) .scope__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); align-items: start; }
-		:where(.scope--pictured) .scope__intro, :where(.scope--pictured) .scope__lists, :where(.scope--pictured) .scope__note { grid-column: 1 / span 8; }
-		/* The picture spans the rows there are: the heading and lists, and the note when there is one. */
-		:where(.scope--pictured) .scope__figure { grid-column: 9 / -1; grid-row: 1 / span 2; }
-		:where(.scope--pictured.scope--noted) .scope__figure { grid-row: 1 / span 3; }
+		:where(.scope--pictured) .scope__column { grid-column: 1 / calc(var(--scope-split) + 1); align-self: stretch; }
+		:where(.scope--pictured) .scope__picture { grid-column: calc(var(--scope-split) + 1) / -1; }
 	}
 
 	@media (forced-colors: active) {

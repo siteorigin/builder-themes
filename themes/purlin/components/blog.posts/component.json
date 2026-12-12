@@ -442,7 +442,33 @@
 			"styleControls": [
 				"gap",
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"thumbnailScale": {
+					"css": "--posts-thumbnail-scale",
+					"kind": "number",
+					"label": "Thumbnail size",
+					"description": "How large the small pictures beside the titles are, as a percentage of their usual width. It has no effect where the picture takes a share of the row or a card’s whole width.",
+					"min": 75,
+					"max": 125,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 125,
+							"label": "Large"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -513,7 +539,8 @@
 			"label": "Card excerpt",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"cardReadMore": {

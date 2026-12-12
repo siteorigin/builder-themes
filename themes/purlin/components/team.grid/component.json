@@ -370,6 +370,14 @@
 				"color"
 			],
 			"list": "people"
+		},
+		"bio": {
+			"nodeId": "bio",
+			"label": "Short biography",
+			"styleControls": [
+				"maxWidth"
+			],
+			"list": "people"
 		}
 	},
 	"variantAxes": {

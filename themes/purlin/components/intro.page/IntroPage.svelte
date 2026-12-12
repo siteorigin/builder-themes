@@ -27,6 +27,7 @@
 		so_text,
 		so_eager = false,
 		so_o = undefined,
+		so_oi = undefined,
 		so_id = undefined,
 		so_appear = undefined,
 		so_stagger = undefined,
@@ -40,6 +41,16 @@
 	// These layouts run the photograph across the page; the others stand it beside the title from desktop up.
 	const sizes = $derived(['stacked', 'across', 'photo-first', 'plate', 'centered'].includes(variant_layout) ? '100vw' : variant_layout === 'whole' ? '(min-width: 1024px) 64vw, 100vw' : '(min-width: 1024px) 45vw, 100vw');
 	const hasContent = $derived(steps.length > 0 || has(eyebrow) || has(heading) || has(lead) || has(actionLabel));
+	// The layouts that stand the words beside a picture, or beside the choices, share the width between two sides.
+	const split = $derived(
+		variant_layout === 'board'
+			? (has(image) || has(choices)) && 'board'
+			: has(image) && { default: 'end', framed: 'end', 'media-start': 'start', whole: 'whole' }[variant_layout]
+	);
+	// These two show the picture at its own shape.
+	const sizable = $derived(!['whole', 'across'].includes(variant_layout));
+	// The canvas also supplies a class for picking an unstyled part.
+	const styled = (classes) => typeof classes === 'string' && classes.split(/\s+/).some((c) => c && !c.startsWith('so-part--'));
 	// The breadcrumb's name and Home's, in the language of the page.
 	const text = visitorText();
 	const textLang = visitorTextLang();
@@ -47,44 +58,72 @@
 	const nameId = `so-crumbs:${uid}`;
 </script>
 
+{#snippet words()}
+	<div class={['intro__content', so_o?.content]}>
+		{#if steps.length}
+			<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
+			<nav class="intro__breadcrumb" aria-labelledby={nameId}>
+				<span id={nameId} hidden lang={textLang('breadcrumb')}>{text().breadcrumb}</span>
+				<ol class="intro__crumbs">
+					{#each steps as step, i (i)}
+						<li class="intro__crumb">
+							{#if i < steps.length - 1}
+								<a class="intro__crumb-link" href={resolve(step.route)} lang={step.name ? undefined : textLang('home')}>{step.name || text().home}</a>
+							{:else}
+								<span aria-current="page">{step.name}</span>
+							{/if}
+						</li>
+					{/each}
+				</ol>
+			</nav>
+		{/if}
+		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+		{#if has(heading)}
+			<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
+		{/if}
+		{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
+		{#if has(actionLabel)}
+			<p class="intro__actions"><SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['intro__action', so_o?.action]}>{actionLabel}</SoLink></p>
+		{/if}
+	</div>
+{/snippet}
+
 <section class={['intro', 'so-section', `intro--layout-${variant_layout}`, variant_layout === 'across' && 'intro--layout-stacked', `intro--tone-${variant_tone}`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
 	<div class={['intro__inner', has(image) && 'intro__inner--pictured', has(choices) && 'intro__inner--choices', so_o?.container]}>
 		{#if hasContent}
-			<div class={['intro__content', so_o?.content]}>
-				{#if steps.length}
-					<!-- Named by a hidden element rather than aria-label, so the name can be marked as English when it is. -->
-					<nav class="intro__breadcrumb" aria-labelledby={nameId}>
-						<span id={nameId} hidden lang={textLang('breadcrumb')}>{text().breadcrumb}</span>
-						<ol class="intro__crumbs">
-							{#each steps as step, i (i)}
-								<li class="intro__crumb">
-									{#if i < steps.length - 1}
-										<a class="intro__crumb-link" href={resolve(step.route)} lang={step.name ? undefined : textLang('home')}>{step.name || text().home}</a>
-									{:else}
-										<span aria-current="page">{step.name}</span>
-									{/if}
-								</li>
-							{/each}
-						</ol>
-					</nav>
-				{/if}
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['intro__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['intro__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['intro__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if has(actionLabel)}
-					<p class="intro__actions"><SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['intro__action', so_o?.action]}>{actionLabel}</SoLink></p>
-				{/if}
-			</div>
+			{#if split}
+				<div
+					class={[
+						'intro__copy',
+						split === 'end' && so_o?.copyColumn,
+						split === 'start' && so_o?.mirroredCopy,
+						split === 'whole' && so_o?.wholeCopy,
+						split === 'board' && so_o?.boardCopy
+					]}
+				>
+					{@render words()}
+				</div>
+			{:else}
+				{@render words()}
+			{/if}
 		{/if}
 		{#if has(image)}
-			<figure class="intro__figure"><SoImage {image} eager={so_eager} {sizes} class={['intro__image', so_o?.image]} /></figure>
+			<figure
+				class={[
+					'intro__figure',
+					sizable && styled(so_o?.figure) && 'intro__figure--sized',
+					sizable && so_o?.figure,
+					split === 'end' && so_o?.pictureColumn,
+					split === 'start' && so_o?.mirroredPicture,
+					split === 'whole' && so_o?.wholePicture,
+					split === 'board' && so_o?.boardColumn
+				]}
+			><SoImage {image} eager={so_eager} {sizes} class={['intro__image', so_o?.image]} /></figure>
 		{/if}
 		{#if has(choices)}
-			<ul class={['intro__choices', so_o?.choices]} style:--intro-count={choices.length}>
+			<ul class={['intro__choices', so_o?.choices, split === 'board' && !has(image) && so_o?.boardColumn]} style:--intro-count={choices.length}>
 				{#each choices as item (item.id)}
-					<li class="intro__choice">
+					<li class={['intro__choice', so_o?.choice, so_oi?.[item.id]?.choice]}>
 						<span class="intro__choice-copy">
 							<SoLink data-so-text={so_text?.('choices.label', item.id)} link={item.link} appearance="plain" class={['intro__choice-name', so_o?.choiceName]}>{item.label}</SoLink>
 							{#if has(item.note)}<span data-so-text={so_text?.('choices.note', item.id)} class={['intro__choice-note', so_o?.choiceNote]}>{item.note}</span>{/if}
@@ -119,6 +158,11 @@
 
 	.intro { container-type: inline-size; align-content: center; }
 	.intro__inner {
+		--intro-split: 7;
+		--intro-mirrored-split: 6;
+		--intro-whole-split: 4;
+		--intro-board-split: 6;
+		--intro-plate-lift: 0;
 		/* From the content's edge to the screen's: the page gutter, and whatever is left over on a wide screen. */
 		--intro-edge: max(var(--so-container-gutter), calc((100cqi - var(--so-container-content)) / 2));
 		display: grid;
@@ -126,7 +170,10 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
-	.intro__content { display: grid; align-content: center; gap: var(--so-space-sm); min-width: 0; max-width: 60rem; padding-block: var(--so-space-xl); }
+	/* Beside a picture or a board the words stand in a side of their own, so their reading width stays inside it. */
+	.intro__copy { display: flex; min-width: 0; }
+	:where(.intro__copy) > .intro__content { flex: 1 1 0; }
+	.intro__content { --intro-heading-split: 7; display: grid; align-content: center; gap: var(--so-space-sm); min-width: 0; max-width: 60rem; padding-block: var(--so-space-xl); }
 	.intro__actions { margin: var(--so-space-xs) 0 0; }
 	/* The photograph is part of the board: from edge to edge on a phone, and joined to the words beside it. */
 	.intro__figure { position: relative; min-width: 0; margin: 0; margin-inline: calc(-1 * var(--intro-edge)); aspect-ratio: 16 / 9; overflow: hidden; background: var(--so-color-surface-alt); }
@@ -244,18 +291,22 @@
 		.intro__choice:where(:not(:first-child)) { border-block-start: 1px solid var(--intro-sheet-rule); }
 	}
 	@media (min-width: 1024px) {
-		.intro__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
+		.intro__inner { --intro-line: calc(var(--intro-split) + 1); grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
+		.intro__copy { grid-row: 1; grid-column: 1 / var(--intro-line); }
 		.intro__content { grid-column: 1 / -1; row-gap: var(--so-space-md); padding-block: var(--so-space-2xl); }
 		.intro__inner--pictured { grid-template-rows: minmax(22rem, 1fr) auto; }
 		:where(.intro__inner--pictured) .intro__content { grid-row: 1; grid-column: 1 / 8; padding-inline-end: var(--so-space-lg); }
-		.intro__figure { grid-row: 1; grid-column: 8 / -1; margin-inline: 0 calc(-1 * var(--intro-edge)); aspect-ratio: auto; }
+		.intro__figure { grid-row: 1; grid-column: var(--intro-line) / -1; margin-inline: 0 calc(-1 * var(--intro-edge)); aspect-ratio: auto; }
 		.intro__choices { grid-row: 2; grid-column: 1 / -1; grid-template-columns: repeat(min(var(--intro-count), 4), minmax(0, 1fr)); column-gap: var(--so-grid-gutter); }
 		.intro__choices:where(:has(> :nth-child(5))) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 		.intro__choice { min-height: 5.5rem; border-block-start: 0; }
 		.intro__choice:where(:not(:first-child)) { border-inline-start: 1px solid var(--intro-sheet-rule); margin-inline-start: calc(var(--so-grid-gutter) / -2); padding-inline-start: calc(var(--so-grid-gutter) / 2); }
 
-		:where(.intro--layout-media-start .intro__inner--pictured) .intro__content { grid-column: 7 / -1; padding-inline: var(--so-space-lg) 0; }
-		:where(.intro--layout-media-start) .intro__figure { grid-column: 1 / 7; margin-inline: calc(-1 * var(--intro-edge)) 0; }
+		:where(.intro--layout-media-start .intro__inner--pictured) .intro__content { padding-inline: var(--so-space-lg) 0; }
+		/* The picture first: the copy keeps its columns, at the end. */
+		:where(.intro--layout-media-start) .intro__inner { --intro-line: calc(13 - var(--intro-mirrored-split)); }
+		:where(.intro--layout-media-start) .intro__copy { grid-column: var(--intro-line) / -1; }
+		:where(.intro--layout-media-start) .intro__figure { grid-column: 1 / var(--intro-line); margin-inline: calc(-1 * var(--intro-edge)) 0; }
 
 		/* A band of photograph under or over the title; the title takes its line whole and the lead sits at its foot. */
 		:where(.intro--layout-stacked, .intro--layout-photo-first) .intro__content {
@@ -270,8 +321,8 @@
 		:where(.intro--layout-stacked .intro__content, .intro--layout-photo-first .intro__content) > .intro__lead { grid-column: 1 / 8; }
 		:where(.intro--layout-stacked .intro__content) > .intro__actions { grid-column: 8 / -1; grid-row: 3; justify-self: end; margin: 0; }
 		:where(.intro--layout-stacked) .intro__heading { font-size: calc(var(--so-text-h1-size) * 1.3); }
-		:where(.intro--layout-photo-first .intro__content) > .intro__heading { grid-column: 1 / 8; }
-		:where(.intro--layout-photo-first .intro__content) > .intro__lead { grid-column: 8 / -1; }
+		:where(.intro--layout-photo-first .intro__content) > .intro__heading { grid-column: 1 / calc(var(--intro-heading-split) + 1); }
+		:where(.intro--layout-photo-first .intro__content) > .intro__lead { grid-column: calc(var(--intro-heading-split) + 1) / -1; }
 		:where(.intro--layout-stacked, .intro--layout-photo-first) .intro__figure { grid-column: 1 / -1; margin-inline: calc(-1 * var(--intro-edge)); }
 		:where(.intro--layout-stacked) .intro__inner--pictured { grid-template-rows: auto minmax(18rem, 26cqi) auto; }
 		:where(.intro--layout-stacked) .intro__figure { grid-row: 2; }
@@ -286,6 +337,7 @@
 			position: relative;
 			z-index: 1;
 			grid-row: 2;
+			margin-block-end: calc(1rem * var(--intro-plate-lift));
 			margin-inline-start: calc(-1 * var(--intro-edge));
 			padding-block: var(--so-space-xl);
 			padding-inline: var(--intro-edge) var(--so-space-xl);
@@ -304,16 +356,27 @@
 
 		/* The choices beside the title, standing under the photograph when there is one. */
 		:where(.intro--layout-board) .intro__inner--choices { grid-template-rows: minmax(0, 1fr); min-height: 26rem; }
-		:where(.intro--layout-board .intro__inner--choices) .intro__content { grid-row: 1 / -1; grid-column: 1 / 7; padding-inline-end: var(--so-space-xl); }
-		:where(.intro--layout-board) .intro__choices { grid-row: 1; grid-column: 7 / -1; grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); margin-inline-start: 0; padding-inline-start: var(--so-space-lg); }
+		:where(.intro--layout-board .intro__inner--choices) .intro__content { padding-inline-end: var(--so-space-xl); }
+		:where(.intro--layout-board) .intro__inner { --intro-line: calc(var(--intro-board-split) + 1); }
+		:where(.intro--layout-board) .intro__copy { grid-row: 1 / -1; }
+		:where(.intro--layout-board) .intro__choices { grid-row: 1; grid-column: var(--intro-line) / -1; grid-template-columns: minmax(0, 1fr); grid-auto-rows: minmax(0, 1fr); margin-inline-start: 0; padding-inline-start: var(--so-space-lg); }
 		:where(.intro--layout-board) .intro__choice { margin: 0; padding-inline: 0; border-inline-start: 0; }
 		:where(.intro--layout-board) .intro__choice:where(:not(:first-child)) { border-block-start: 1px solid var(--intro-sheet-rule); }
 		:where(.intro--layout-board .intro__inner--pictured) :global(.intro__choice-name) { font-size: var(--so-text-h3-size); }
 		:where(.intro--layout-board .intro__inner:not(.intro__inner--pictured)) :global(.intro__choice-name) { font-size: calc(var(--so-text-h3-size) * 1.3); }
 		:where(.intro--layout-board) .intro__inner--pictured:where(.intro__inner--choices) { grid-template-rows: minmax(16rem, 1fr) auto; min-height: 32rem; }
-		:where(.intro--layout-board .intro__inner--pictured) .intro__figure { grid-row: 1; grid-column: 7 / -1; }
-		:where(.intro--layout-board .intro__inner--pictured) .intro__choices { grid-row: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
-		:where(.intro--layout-board .intro__inner--pictured) .intro__choice:where(:nth-child(2)) { border-block-start: 0; }
+		:where(.intro--layout-board .intro__inner--pictured) .intro__figure { grid-row: 1; grid-column: var(--intro-line) / -1; }
+		:where(.intro--layout-board .intro__inner--pictured) .intro__choices { container: intro-board / inline-size; grid-row: 2; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(11rem, 50% - var(--so-grid-gutter))), 1fr)); grid-auto-rows: auto; }
+		/* Two to a row where a phone number keeps to one line, else one under the other with a rule between them. */
+		@container intro-board (min-width: 23.5rem) { :where(.intro--layout-board .intro__inner--pictured) .intro__choice:where(:nth-child(2)) { border-block-start: 0; } }
+	}
+	/* A picture given a shape of its own keeps it, and the rows follow it. */
+	@media (min-width: 1024px) {
+		.intro__figure:where(.intro__figure--sized) { align-self: center; }
+		.intro__inner:where(:is(.intro--layout-stacked, .intro--layout-photo-first, .intro--layout-centered) :has(> .intro__figure--sized)) { grid-template-rows: auto auto auto; }
+		.intro__figure:where(.intro--layout-centered .intro__figure--sized) { height: auto; }
+		.intro__inner:where(.intro--layout-plate :has(> .intro__figure--sized)) { min-height: 0; }
+		.intro__inner:where(.intro--layout-board .intro__inner--choices:has(> .intro__figure--sized)) { grid-template-rows: auto minmax(0, 1fr); }
 	}
 	/* A drawing or a cutaway is shown whole, at its own shape and without a frame, so nothing in it is lost. */
 	.intro__figure:where(.intro--layout-whole *) { aspect-ratio: auto; background: none; overflow: visible; }
@@ -321,8 +384,9 @@
 	:where(.intro--layout-whole .intro__figure) :global(.so-img--placeholder) { aspect-ratio: 3 / 2; }
 	@media (min-width: 1024px) {
 		.intro__inner--pictured:where(.intro--layout-whole *) { grid-template-rows: auto; }
-		:where(.intro--layout-whole .intro__inner--pictured) .intro__content { grid-row: 1; grid-column: 1 / 5; padding-inline-end: 0; }
-		.intro__figure:where(.intro--layout-whole *) { grid-row: 1; grid-column: 5 / -1; align-self: center; margin-block: var(--so-space-sm); margin-inline: 0 calc(-0.6 * var(--so-container-gutter)); }
+		:where(.intro--layout-whole .intro__inner--pictured) .intro__content { padding-inline-end: 0; }
+		:where(.intro--layout-whole) .intro__inner { --intro-line: calc(var(--intro-whole-split) + 1); }
+		.intro__figure:where(.intro--layout-whole *) { grid-row: 1; grid-column: var(--intro-line) / -1; align-self: center; margin-block: var(--so-space-sm); margin-inline: 0 calc(-0.6 * var(--so-container-gutter)); }
 		:where(.intro--layout-whole) .intro__choices { grid-row: auto; }
 	}
 	/* The wide picture whole: the stacked title over a picture that keeps its own shape from edge to edge. */

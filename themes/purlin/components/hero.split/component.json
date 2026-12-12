@@ -386,7 +386,7 @@
 					"css": "--hero-split",
 					"kind": "number",
 					"label": "Copy width",
-					"description": "How many of twelve columns the copy takes beside the picture on desktop. The picture takes the rest. The split has no effect on Window wipe, Services in pictures or Centred, photo under.",
+					"description": "How many of twelve columns the copy takes, from desktop up. With the picture over or under the sign it sets the first of the text’s two columns; on a plate or over a portrait, how wide the words run. It has no effect in the pipes, switches, lift, strips, wipe, centred and pictures layouts.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -413,6 +413,78 @@
 							"label": "Widest copy"
 						}
 					]
+				},
+				"carScale": {
+					"css": "--hero-car-scale",
+					"kind": "number",
+					"label": "Car size",
+					"description": "The size of the car on the lift, with the names and lines around it, in percent of the original, from desktop up.",
+					"min": 90,
+					"max": 110,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 90,
+							"label": "Small"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						},
+						{
+							"value": 110,
+							"label": "Large"
+						}
+					]
+				},
+				"wipeClearance": {
+					"css": "--hero-wipe-clearance",
+					"kind": "number",
+					"label": "Cleared pane",
+					"description": "How much more or less of the window is wiped clear for the picture, in hundredths of the width, from a tablet up, in the window wipe layout. The words take the rest.",
+					"min": -5,
+					"max": 5,
+					"step": 1,
+					"default": 0,
+					"presets": [
+						{
+							"value": -5,
+							"label": "More room for words"
+						},
+						{
+							"value": 0,
+							"label": "Original"
+						},
+						{
+							"value": 5,
+							"label": "More picture"
+						}
+					]
+				},
+				"portraitScale": {
+					"css": "--hero-portrait-scale",
+					"kind": "number",
+					"label": "Portrait size",
+					"description": "The size of the portrait behind the words, in percent of the original, from desktop up, in the portrait layout.",
+					"min": 80,
+					"max": 100,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 80,
+							"label": "Small"
+						},
+						{
+							"value": 90,
+							"label": "Medium"
+						},
+						{
+							"value": 100,
+							"label": "Original"
+						}
+					]
 				}
 			}
 		},
@@ -421,7 +493,9 @@
 			"label": "Copy",
 			"styleControls": [
 				"gap",
-				"align"
+				"align",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"eyebrow": {
@@ -522,6 +596,23 @@
 				"background",
 				"color"
 			]
+		},
+		"service": {
+			"nodeId": "service",
+			"label": "Choices",
+			"styleControls": [
+				"paddingBlock",
+				"minHeight"
+			],
+			"list": "services"
+		},
+		"servicePicture": {
+			"nodeId": "servicePicture",
+			"label": "Choice pictures",
+			"styleControls": [
+				"height"
+			],
+			"list": "services"
 		},
 		"serviceName": {
 			"nodeId": "serviceName",

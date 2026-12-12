@@ -35,6 +35,8 @@
 		class: className = ''
 	} = $props();
 
+	// The canvas also supplies a class for picking an unstyled part.
+	const styled = (classes) => typeof classes === 'string' && classes.split(/\s+/).some((c) => c && !c.startsWith('so-part--'));
 	/** Each card's title sits one level below the section's heading (Heading 6 at most), so the outline skips none. */
 	const hasIntro = $derived(has(eyebrow) || has(heading) || has(lead));
 	const itemHeading = $derived(`h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}`);
@@ -64,7 +66,7 @@
 				{#if has(featured?.title) || has(featured?.description) || has(featured?.linkLabel)}
 					<div class={['bento__body', so_o?.featuredBody]}>
 						{#if has(featured?.title)}<svelte:element this={itemHeading} class="bento__title">{featured.title}</svelte:element>{/if}
-						{#if has(featured?.description)}<p class="bento__text">{@render prose(featured.description)}</p>{/if}
+						{#if has(featured?.description)}<p class={['bento__text', so_o?.featuredText]}>{@render prose(featured.description)}</p>{/if}
 						{#if has(featured?.linkLabel)}
 							<SoLink link={featured.link} appearance="text" class="bento__link">{featured.linkLabel}</SoLink>
 						{/if}
@@ -72,20 +74,24 @@
 				{/if}
 				<!-- With no picture the featured panel is its copy alone on the brand ground; the editor keeps the empty slot to fill. -->
 				{#if featured?.image?.src || so_text}
-					<SoImage image={featured?.image} eager={so_eager} sizes="100vw" class={['bento__featured-image', so_o?.featuredImage]} />
+					<div class={['bento__frame', styled(so_o?.featuredFrame) && 'bento__frame--sized', so_o?.featuredFrame]}>
+						<SoImage image={featured?.image} eager={so_eager} sizes="100vw" class={['bento__featured-image', so_o?.featuredImage]} />
+					</div>
 				{/if}
 			</li>
 			{#each items as item (item.id)}
 				<li class={['bento__card', so_o?.card, so_oi?.[item.id]?.card]}>
 					<div class={['bento__body', so_o?.cardBody, so_oi?.[item.id]?.cardBody]}>
 						<svelte:element this={itemHeading} data-so-text={so_text?.('items.title', item.id)} class={['bento__title', so_o?.cardTitle, so_oi?.[item.id]?.cardTitle]}>{item.title}</svelte:element>
-						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class="bento__text">{@render prose(item.description)}</p>{/if}
+						{#if has(item.description)}<p data-so-text={so_text?.('items.description', item.id)} class={['bento__text', so_o?.cardText, so_oi?.[item.id]?.cardText]}>{@render prose(item.description)}</p>{/if}
 						{#if has(item.linkLabel)}
 							<SoLink data-so-text={so_text?.('items.linkLabel', item.id)} link={item.link} appearance="text" class="bento__link">{item.linkLabel}</SoLink>
 						{/if}
 					</div>
 					{#if has(item.image)}
-						<SoImage image={item.image} sizes="auto, 100vw" class={['bento__card-image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+						<div class="bento__card-frame">
+							<SoImage image={item.image} sizes="auto, 100vw" class={['bento__card-image', so_o?.cardImage, so_oi?.[item.id]?.cardImage]} />
+						</div>
 					{/if}
 				</li>
 			{/each}
@@ -185,8 +191,12 @@
 		max-width: 34em;
 	}
 	:where(.bento__body) :global(.bento__link) { padding-block: var(--so-space-sm); padding-inline: 0; margin-block-start: var(--so-space-xs); }
-	:where(.bento__card) :global(.bento__card-image) { flex: none; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-block-start: 1px solid var(--bento-rule, var(--so-color-border)); }
-	:where(.bento__featured) :global(.bento__featured-image) { flex: 1 1 auto; width: 100%; min-height: 14rem; aspect-ratio: 16 / 9; object-fit: cover; }
+	:where(.bento__card) :global(.bento__card-image) { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-block-start: 1px solid var(--bento-rule, var(--so-color-border)); }
+	.bento__card-frame { flex: none; min-width: 0; }
+	/* The featured picture fills what the panel leaves it, unless it is given a shape of its own. */
+	.bento__frame { position: relative; flex: 1 1 auto; width: 100%; min-height: 14rem; aspect-ratio: 16 / 9; overflow: hidden; }
+	.bento__frame:where(.bento__frame--sized) { flex: none; min-height: 0; margin-block-start: auto; }
+	:where(.bento__frame) :global(:is(picture, .bento__featured-image)) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 	@media (min-width: 768px) {
 		.bento__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -204,12 +214,16 @@
 		:where(.bento__grid:has(> :nth-child(3) ~ *):has(:global(.bento__featured-image))) .bento__card:where(:last-child:nth-child(3n + 5)) { grid-column: span 2; }
 		:where(.bento__grid:not(:has(:global(.bento__featured-image)))) .bento__card:where(:last-child:nth-child(3n + 3)) { grid-column: 1 / -1; }
 		:where(.bento__grid:not(:has(:global(.bento__featured-image)))) .bento__card:where(:last-child:nth-child(3n + 4)) { grid-column: span 2; }
-		:where(.bento__featured) :global(.bento__featured-image) { aspect-ratio: auto; }
+		/* The picture keeps its own shape at the least, and takes whatever more the row gives it. */
+		.bento__frame:where(:not(.bento__frame--sized)) { display: grid; aspect-ratio: auto; }
+		:where(.bento__frame:not(.bento__frame--sized)) :global(:is(picture, .bento__featured-image)) { position: static; min-height: 14rem; }
 		/* The picture takes whatever height the copy leaves, so no empty ground stands between them. */
 		.bento__body:where(.bento__featured:has(:global(.bento__featured-image)) > *) { flex: none; }
 		/* A closing card two places wide sets its picture beside its copy, no taller than the card next to it. */
 		.bento__card:where(.bento__grid:has(:global(.bento__featured-image)) > :last-child:nth-child(3n + 5)) { flex-direction: row; }
-		:where(.bento__grid:has(:global(.bento__featured-image)) > .bento__card:last-child:nth-child(3n + 5)) :global(.bento__card-image) { width: 60%; height: 100%; aspect-ratio: auto; border-block-start: 0; border-inline-start: 1px solid var(--bento-rule, var(--so-color-border)); }
+		/* The closing card's picture fills its height, and a taller shape of its own makes the card taller. */
+		:where(.bento__grid:has(:global(.bento__featured-image)) > .bento__card:last-child:nth-child(3n + 5)) .bento__card-frame { display: grid; width: 60%; }
+		:where(.bento__grid:has(:global(.bento__featured-image)) > .bento__card:last-child:nth-child(3n + 5)) :global(.bento__card-image) { min-height: 100%; aspect-ratio: auto; border-block-start: 0; border-inline-start: 1px solid var(--bento-rule, var(--so-color-border)); }
 	}
 	@media (forced-colors: active) { .bento__eyebrow::before { background: Highlight; } .bento__featured { border-color: CanvasText; } }
 </style>

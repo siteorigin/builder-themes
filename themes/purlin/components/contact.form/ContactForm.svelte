@@ -804,7 +804,7 @@
 	.so-form__body { display: flex; flex-direction: column; min-width: 0; max-width: 40rem; }
 
 	/* Labels above their controls, the control, then what it takes and what is wrong, each field a group of its own. */
-	.so-form__form { display: grid; gap: var(--so-space-lg); }
+	.so-form__form { --form-drawing-share: 60; display: grid; gap: var(--so-space-lg); }
 	.so-form__field { display: grid; align-content: start; gap: var(--so-space-xs); min-width: 0; margin: 0; padding: 0; border: 0; }
 	.so-form__label { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); font-weight: var(--so-text-h3-weight); color: var(--so-form-ink); }
 	.so-form__required { margin-inline-start: 0.2em; font-weight: var(--so-text-body-weight); color: var(--so-form-muted); }
@@ -1426,7 +1426,7 @@
 		:where(.so-form--frame-drawing .so-form__field--long) .so-form__control { grid-row: 1 / span 3; grid-column: 2; }
 		:where(.so-form--frame-drawing) .so-form__messages { display: flex; align-items: center; gap: var(--so-space-md); flex-wrap: wrap; }
 		:where(.so-form--frame-drawing) .so-form__field--main:where(:has(label:nth-of-type(6):last-of-type)) {
-			grid-template-columns: 1fr min(60%, 100% - 21rem) 1fr;
+			grid-template-columns: 1fr min(1% * var(--form-drawing-share), 100% - 21rem) 1fr;
 			grid-template-rows: auto repeat(3, 1fr);
 			column-gap: 0;
 		}

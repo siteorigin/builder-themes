@@ -290,6 +290,14 @@
 				"height"
 			]
 		},
+		"row": {
+			"nodeId": "row",
+			"label": "File row",
+			"styleControls": [
+				"paddingBlock",
+				"rowGap"
+			]
+		},
 		"title": {
 			"nodeId": "title",
 			"label": "File name",

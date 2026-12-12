@@ -363,7 +363,7 @@
 			aria-label={nameShown || logoAlt ? undefined : name || text().home}
 			lang={nameShown || logoAlt || name ? undefined : textLang('home')}
 		>
-			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class="so-header__logo" />{/if}
+			{#if logo?.src}<SoImage image={nameShown ? { ...logo, decorative: true } : logo} eager class={['so-header__logo', so_o?.logo]} />{/if}
 			{#if nameShown}<span data-so-text={so_text?.('siteName')} class={['so-header__name', so_o?.brand]}>{name}</span>{/if}
 		</a>
 		{#if callShown && ['stacked', 'plate'].includes(arrangement)}{@render callLink()}{/if}
@@ -433,17 +433,17 @@
 
 <!-- The notice on a line of its own, its link at the end. -->
 {#snippet noticeLine()}
-	<p class="so-header__notice">
+	<p class={['so-header__notice', so_o?.notice]}>
 		<span data-so-text={so_text?.('notice')}>{noticeText}</span>
 		{#if noticeLinked}
-			<SoLink data-so-text={so_text?.('noticeLabel')} link={noticeLink} data-siteorigin-event={noticeLink.event} onclick={chose} class="so-header__notice-link">{noticeLabel}</SoLink>
+			<SoLink data-so-text={so_text?.('noticeLabel')} link={noticeLink} data-siteorigin-event={noticeLink.event} onclick={chose} class={['so-header__notice-link', so_o?.noticeAction]}>{noticeLabel}</SoLink>
 		{/if}
 	</p>
 {/snippet}
 
 <!-- The notice's link in the bar itself: where there is no room for the number a phone keeps its handset, named in full. -->
 {#snippet callLink()}
-	<SoLink link={noticeLink} appearance="plain" data-siteorigin-event={noticeLink.event} onclick={chose} class="so-header__call"><span class="so-header__call-text" data-so-text={so_text?.('noticeLabel')}>{noticeLabel}</span></SoLink>
+	<SoLink link={noticeLink} appearance="plain" data-siteorigin-event={noticeLink.event} onclick={chose} class={['so-header__call', so_o?.call]}><span class="so-header__call-text" data-so-text={so_text?.('noticeLabel')}>{noticeLabel}</span></SoLink>
 {/snippet}
 
 <!-- A link with nowhere to go yet shows its words alone, and a submenu under it still opens from its button. -->

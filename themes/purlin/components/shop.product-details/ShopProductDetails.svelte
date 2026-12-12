@@ -64,7 +64,7 @@
 			<div class={['product-details__columns', so_o?.columns]}>
 				<div class={['product-details__column', 'product-details__gallery-column', so_o?.galleryColumn]}>
 					{#if variant_content === 'built-in'}
-						<ShopGallery {showThumbnails} rootClass={so_o?.gallery} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />
+						<ShopGallery {showThumbnails} rootClass={so_o?.gallery} thumbnailsClass={so_o?.thumbnails} imageClass={so_o?.image} thumbnailClass={so_o?.thumbnail} />
 					{:else}
 						{@render slot_gallery?.()}
 					{/if}

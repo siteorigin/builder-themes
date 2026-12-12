@@ -169,7 +169,7 @@
 	:where(.compare--tone-inverse) .compare__lead { color: color-mix(in srgb, currentColor 84%, transparent); }
 
 	.compare__table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-	.compare__plans { border-block-end: 2px solid currentColor; }
+	.compare__plans { --compare-label-width-adjustment: 0; border-block-end: 2px solid currentColor; }
 	.compare__plan, .compare__cell, .compare__action-cell { padding: var(--so-space-sm) var(--so-space-xs); text-align: start; vertical-align: top; }
 	.compare__plan { padding-block: var(--so-space-md); vertical-align: bottom; font-weight: inherit; overflow-wrap: anywhere; }
 	.compare__plan--highlight { box-shadow: inset 0 4px 0 var(--so-color-brand); }
@@ -241,7 +241,7 @@
 	}
 	@media (max-width: 599.98px) {
 		.compare__plan, .compare__cell, .compare__action-cell { padding-inline: var(--so-space-2xs); }
-		.compare__corner { width: 34%; }
+		.compare__corner { width: calc((34 + var(--compare-label-width-adjustment)) * 1%); }
 		.compare__plan-name { font-size: var(--so-text-small-size); line-height: var(--so-text-small-line-height); font-weight: var(--so-text-stat-weight); }
 		.compare__price { font-size: var(--so-text-body-size); }
 		.compare__period { font-size: 0.85em; }
@@ -250,7 +250,7 @@
 	@media (min-width: 768px) {
 		.compare__plan, .compare__cell, .compare__action-cell { padding-inline: var(--so-space-md); }
 		.compare__cell { font-size: var(--so-text-body-size); line-height: var(--so-text-body-line-height); }
-		.compare__corner { width: 30%; }
+		.compare__corner { width: calc((30 + var(--compare-label-width-adjustment)) * 1%); }
 	}
 	/* A price in words, such as Custom, stays whole: the large figures wait for columns wide enough to hold it. */
 	@media (max-width: 359.98px) {

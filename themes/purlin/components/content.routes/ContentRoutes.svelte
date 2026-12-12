@@ -116,7 +116,7 @@
 							{#if has(route.linkLabel) || has(route.note)}
 								<div class={['routes__action', so_o?.action]}>
 									{#if has(route.linkLabel)}
-										<SoLink data-so-text={so_text?.('routes.linkLabel', route.id)} link={route.link} appearance={isLead(index) || shown.length < 2 ? 'primary' : 'secondary'} class="routes__button">{route.linkLabel}</SoLink>
+										<SoLink data-so-text={so_text?.('routes.linkLabel', route.id)} link={route.link} appearance={isLead(index) || shown.length < 2 ? 'primary' : 'secondary'} class={['routes__button', so_o?.button]}>{route.linkLabel}</SoLink>
 									{/if}
 									{#if has(route.note)}<p data-so-text={so_text?.('routes.note', route.id)} class="routes__note">{route.note}</p>{/if}
 								</div>
@@ -213,7 +213,7 @@
 	}
 
 	/* The panels: one under the other on a phone, the first one first. A single route keeps a reading width. */
-	.routes__list { display: grid; gap: var(--so-space-md); margin: 0; padding: 0; list-style: none; }
+	.routes__list { --routes-summary-split: 5; display: grid; gap: var(--so-space-md); margin: 0; padding: 0; list-style: none; }
 	:where(.routes--layout-panels) .routes__list:where(:has(> .routes__route:only-child)) { max-inline-size: 40rem; }
 	.routes__route {
 		--route-rule: var(--so-color-border);
@@ -398,11 +398,11 @@
 	   whatever its words. Below that each row reads top to bottom, as on a phone. */
 	@container routes (min-inline-size: 56rem) {
 		:where(.routes--layout-rows) .routes__jump { display: none; }
-		:where(.routes--layout-rows) .routes__list { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto; column-gap: var(--so-space-xl); }
+		:where(.routes--layout-rows) .routes__list { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--so-space-xl); }
 		:where(.routes--layout-rows) .routes__route { grid-column: 1 / -1; grid-template-columns: subgrid; align-items: start; }
 		/* Tag, title and summary down the start; a longer list of signs stretches the row under the summary, never the
 		   space between the title and its summary. */
-		:where(.routes--layout-rows) .routes__body { grid-column: 1 / 3; grid-template-columns: subgrid; grid-template-rows: auto auto auto 1fr; }
+		:where(.routes--layout-rows) .routes__body { grid-column: 1; grid-template-columns: calc((100% - var(--so-space-xl)) * var(--routes-summary-split) / 11) minmax(0, 1fr); column-gap: var(--so-space-xl); grid-template-rows: auto auto auto 1fr; }
 		:where(.routes--layout-rows) .routes__body > * { grid-column: 1; }
 		/* A two-line summary runs on beside the first step rather than pushing it down. */
 		:where(.routes--layout-rows .routes__body) > .routes__tag { grid-row: 1; }

@@ -245,7 +245,169 @@
 			"label": "Container",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"copyShare": {
+					"css": "--intro-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the copy takes beside the picture, from desktop up, in the layouts with the picture at the end; the picture takes the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				},
+				"mirroredCopyShare": {
+					"css": "--intro-mirrored-split",
+					"kind": "number",
+					"label": "Copy width, picture first",
+					"description": "How many of twelve columns the copy takes beside the picture, from desktop up, in the layout with the picture at the start; the picture takes the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				},
+				"wholeCopyShare": {
+					"css": "--intro-whole-split",
+					"kind": "number",
+					"label": "Copy width, picture whole",
+					"description": "How many of twelve columns the copy takes beside the picture, from desktop up, in the layout that shows the picture whole; the picture takes the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide picture"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				},
+				"boardCopyShare": {
+					"css": "--intro-board-split",
+					"kind": "number",
+					"label": "Copy width, choices beside",
+					"description": "How many of twelve columns the copy takes beside the choices, from desktop up, in the layout with the choices beside it; the side with the choices, and the picture over them, takes the rest.",
+					"min": 5,
+					"max": 7,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide board"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide copy"
+						}
+					]
+				},
+				"plateLift": {
+					"css": "--intro-plate-lift",
+					"kind": "number",
+					"label": "Plate lift",
+					"description": "How far the title’s plate stands above the foot of the picture, in rem, from desktop up, in the layout with the title on a plate. The picture shows under it.",
+					"min": 0,
+					"max": 4,
+					"step": 0.5,
+					"default": 0,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 2,
+							"label": "Raised"
+						},
+						{
+							"value": 4,
+							"label": "High"
+						}
+					]
+				}
+			}
+		},
+		"copyColumn": {
+			"nodeId": "copyColumn",
+			"label": "Copy side",
+			"styleControls": []
+		},
+		"pictureColumn": {
+			"nodeId": "pictureColumn",
+			"label": "Picture side",
+			"styleControls": []
+		},
+		"mirroredCopy": {
+			"nodeId": "mirroredCopy",
+			"label": "Copy side",
+			"styleControls": []
+		},
+		"mirroredPicture": {
+			"nodeId": "mirroredPicture",
+			"label": "Picture side",
+			"styleControls": []
+		},
+		"wholeCopy": {
+			"nodeId": "wholeCopy",
+			"label": "Copy side",
+			"styleControls": []
+		},
+		"wholePicture": {
+			"nodeId": "wholePicture",
+			"label": "Picture side",
+			"styleControls": []
+		},
+		"boardCopy": {
+			"nodeId": "boardCopy",
+			"label": "Copy side",
+			"styleControls": []
+		},
+		"boardColumn": {
+			"nodeId": "boardColumn",
+			"label": "Picture and choices side",
+			"styleControls": []
 		},
 		"content": {
 			"nodeId": "content",
@@ -254,7 +416,33 @@
 				"paddingBlock",
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--intro-heading-split",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the lead, from desktop up, in the layout with the picture over the title.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide lead"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Original"
+						}
+					]
+				}
+			}
 		},
 		"eyebrow": {
 			"nodeId": "eyebrow",
@@ -289,6 +477,13 @@
 				"objectPosition"
 			]
 		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio"
+			]
+		},
 		"action": {
 			"nodeId": "action",
 			"label": "Button",
@@ -316,6 +511,15 @@
 				"color"
 			]
 		},
+		"choice": {
+			"nodeId": "choice",
+			"label": "Choices",
+			"styleControls": [
+				"paddingBlock",
+				"minHeight"
+			],
+			"list": "choices"
+		},
 		"choiceName": {
 			"nodeId": "choiceName",
 			"label": "Choice name",
@@ -333,6 +537,56 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Copy and picture",
+			"part": "container",
+			"variable": "copyShare",
+			"between": [
+				"copyColumn",
+				"pictureColumn"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Copy and picture",
+			"part": "container",
+			"variable": "mirroredCopyShare",
+			"between": [
+				"mirroredCopy",
+				"mirroredPicture"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Copy and picture",
+			"part": "container",
+			"variable": "wholeCopyShare",
+			"between": [
+				"wholeCopy",
+				"wholePicture"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Copy and choices",
+			"part": "container",
+			"variable": "boardCopyShare",
+			"between": [
+				"boardCopy",
+				"boardColumn"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"layout": {
 			"label": "Layout",

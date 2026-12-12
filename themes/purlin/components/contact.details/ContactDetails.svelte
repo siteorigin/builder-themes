@@ -140,7 +140,7 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
-	.contact__intro { display: grid; align-content: start; gap: var(--so-space-sm); min-width: 0; max-width: 36rem; }
+	.contact__intro { --contact-sign-split: 7; display: grid; align-content: start; gap: var(--so-space-sm); min-width: 0; max-width: 36rem; }
 	.contact__eyebrow {
 		display: flex;
 		align-items: center;
@@ -335,7 +335,7 @@
 		:where(.contact--layout-desk) .contact__content, :where(.contact--layout-desk) .contact__list { grid-column: 1 / -1; }
 		.contact__content:where(:only-child) { grid-column: 1 / -1; }
 		:where(.contact--layout-sign) .contact__content, :where(.contact--layout-sign) .contact__list { grid-column: 1 / -1; }
-		:where(.contact--layout-sign) .contact__intro { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--so-space-xl); align-items: end; max-width: none; }
+		:where(.contact--layout-sign) .contact__intro { grid-template-columns: calc((100% - var(--so-space-xl)) * var(--contact-sign-split) / 12) minmax(0, 1fr); column-gap: var(--so-space-xl); align-items: end; max-width: none; }
 		:where(.contact--layout-sign .contact__intro) > .contact__eyebrow { grid-column: 1 / -1; }
 		:where(.contact--layout-sign) .contact__list { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); column-gap: var(--so-grid-gutter); }
 		:where(.contact--layout-sign) .contact__method--primary { grid-column: 1 / -1; }

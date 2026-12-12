@@ -77,12 +77,12 @@
 <footer class={['footer', `footer--tone-${variant_tone}`, `footer--layout-${variant_layout}`, so_o?.root, className]} id={so_id} data-search-ignore>
 	<div class={['footer__inner', so_o?.container]}>
 		<div class={['footer__columns', so_o?.columns]}>
-			<div class="footer__brand">
+			<div class={['footer__brand', so_o?.brandGroup]}>
 			{#if logoShown}<SoImage image={named ? { ...logo, decorative: true } : logo} class={['footer__logo', so_o?.logo]} sizes="160px" />{/if}
 			<p data-so-text={so_text?.('siteName')} class={['footer__name', logoShown && named && !showSiteName && 'so-visually-hidden', so_o?.brand]}>{siteName}</p>
 			{#if has(tagline)}<p data-so-text={so_text?.('tagline')} class="footer__tagline">{tagline}</p>{/if}
 			{#if has(social)}
-				<ul class="footer__social">
+				<ul class={['footer__social', so_o?.social]}>
 					{#each social as item (item.id)}
 						{#if has(item.link)}
 							<li>
@@ -124,7 +124,7 @@
 		{@render slot_newsletter?.()}
 		<p data-so-text={so_text?.('copyright')} class={['footer__copyright', so_o?.copyright]}>{copyright}</p>
 		{#if has(legal)}
-			<ul class="footer__legal">
+			<ul class={['footer__legal', so_o?.legal]}>
 				{#each legal as item (item.id)}
 					<li><SoLink data-so-text={so_text?.('legal.label', item.id)} link={item.link} appearance="plain" aria-current={isCurrent(item.link) ? 'page' : undefined} class={['footer__link', so_o?.link, isCurrent(item.link) && so_o?.linkCurrent]}>{item.label}</SoLink></li>
 				{/each}
@@ -140,6 +140,7 @@
 	 * columns, a hairline, and the small print. The default tone is the dark ground; the light tone is the soft chalk ground.
 	 */
 	.footer {
+		align-content: center;
 		padding-block: var(--so-space-section) var(--so-space-lg);
 	}
 	:where(.footer--tone-default) {
@@ -163,6 +164,7 @@
 		padding-inline: var(--so-container-gutter);
 	}
 	.footer__columns {
+		--footer-brand-share: 12;
 		display: grid;
 		gap: var(--so-space-xl) var(--so-space-lg);
 		grid-template-columns: 1fr;
@@ -239,7 +241,13 @@
 		.footer__brand { grid-column: 1 / -1; }
 	}
 	@media (min-width: 1024px) {
-		.footer__columns { grid-template-columns: minmax(0, 1.2fr) repeat(auto-fit, minmax(15rem, 1fr)); }
+		/* The brand's track is a multiple of each of the others: 12 is 1.2 of one. */
+		.footer__columns {
+			--footer-others: 1;
+			grid-template-columns: calc((100% - var(--footer-others) * var(--so-space-lg)) * var(--footer-brand-share) / (var(--footer-brand-share) + 10 * var(--footer-others))) repeat(var(--footer-others), minmax(0, 1fr));
+		}
+		.footer__columns:where(:has(> :nth-child(3))) { --footer-others: 2; }
+		.footer__columns:where(:has(> :nth-child(4))) { --footer-others: 3; }
 		.footer__brand { grid-column: auto; }
 		/* Five columns or more: the brand takes its own row above them, so it is never squeezed and the groups and the
 		   contact column share the next row at widths that keep an address or an email on one line. */

@@ -356,7 +356,43 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"scopeShare": {
+					"css": "--scope-split",
+					"kind": "number",
+					"label": "Lists width",
+					"description": "How many of twelve columns the heading and lists take beside the picture, from desktop up.",
+					"min": 6,
+					"max": 9,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Original"
+						},
+						{
+							"value": 9,
+							"label": "Small picture"
+						}
+					]
+				}
+			}
+		},
+		"scopeColumn": {
+			"nodeId": "scopeColumn",
+			"label": "Lists side",
+			"styleControls": []
+		},
+		"pictureColumn": {
+			"nodeId": "pictureColumn",
+			"label": "Picture side",
+			"styleControls": []
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -390,7 +426,43 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"includedShare": {
+					"css": "--scope-included-split",
+					"kind": "number",
+					"label": "Included width",
+					"description": "How many twelfths of the lists’ width what is included takes beside what is not, from a tablet up.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 6,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide exclusions"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide inclusions"
+						}
+					]
+				}
+			}
+		},
+		"includedGroup": {
+			"nodeId": "includedGroup",
+			"label": "Included",
+			"styleControls": []
+		},
+		"excludedGroup": {
+			"nodeId": "excludedGroup",
+			"label": "Not included",
+			"styleControls": []
 		},
 		"groupHeading": {
 			"nodeId": "groupHeading",
@@ -445,6 +517,32 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Lists and picture",
+			"part": "container",
+			"variable": "scopeShare",
+			"between": [
+				"scopeColumn",
+				"pictureColumn"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Included and not included",
+			"part": "lists",
+			"variable": "includedShare",
+			"between": [
+				"includedGroup",
+				"excludedGroup"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

@@ -74,48 +74,53 @@
 >
 	<div class={['areas__inner', so_o?.container]}>
 		{#if has(eyebrow) || has(heading) || has(lead)}
-			<div class={['areas__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="areas__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['areas__heading', headingLevel === 'h1' && 'areas__heading--title', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['areas__lead', so_o?.lead]}>{lead}</p>{/if}
+			<div class={['areas__rail', so_o?.rail]}>
+				<div class={['areas__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="areas__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}
+						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['areas__heading', headingLevel === 'h1' && 'areas__heading--title', so_o?.heading]}>{heading}</svelte:element>
+					{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['areas__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
 			</div>
 		{/if}
 		{#if has(places) || has(edgeHeading) || has(edgeText) || has(edgeLinkLabel)}
 			<!-- The places come straight after the introduction, so a phone reaches its town before the ways to get in touch. -->
-			<div class={['areas__index', bare && 'areas__index--bare', so_o?.index]}>
-				{#if has(places)}
-					<ul role="list" class={['areas__list', so_o?.list]}>
-						{#each areas ?? [] as area (area.id)}
-							{#if places.includes(area)}
-								<li class={['areas__area', area.base && has(baseLabel) && 'areas__area--base', mapped && `areas__area--at-${mapped.get(area.id)}`, so_o?.area, so_oi?.[area.id]?.area]} style:--areas-bearing={mapped ? `${BEARINGS[mapped.get(area.id)] ?? 0}deg` : undefined}>
-									{#if mapped}<span class="areas__terminal" aria-hidden="true"></span>{/if}
-									{#if area.link?.href}
-										<svelte:element this={nameLevel} class="areas__name">
-											<SoLink data-so-text={so_text?.('areas.name', area.id)} link={area.link} appearance="plain" class="areas__name-link">{area.name}<span class="areas__go" aria-hidden="true"></span></SoLink>
-										</svelte:element>
-									{:else}
-										<svelte:element this={nameLevel} data-so-text={so_text?.('areas.name', area.id)} class="areas__name">{area.name}</svelte:element>
-									{/if}
-									{#if area.base && has(baseLabel)}<p data-so-text={so_text?.('baseLabel')} class="areas__base">{baseLabel}</p>{/if}
-									{#if has(area.note)}<p data-so-text={so_text?.('areas.note', area.id)} class="areas__note">{area.note}</p>{/if}
-								</li>
+			<div class={['areas__side', bare && 'areas__side--bare', so_o?.indexColumn]}>
+				<div class={['areas__index', bare && 'areas__index--bare', so_o?.index]}>
+					{#if has(places)}
+						<!-- The wires are as long as a place's own cell, so the map is sized whole and never by the gaps between places. -->
+						<ul role="list" class={['areas__list', mapped ? so_o?.map : so_o?.list]}>
+							{#each areas ?? [] as area (area.id)}
+								{#if places.includes(area)}
+									<li class={['areas__area', area.base && has(baseLabel) && 'areas__area--base', mapped && `areas__area--at-${mapped.get(area.id)}`, so_o?.area, so_oi?.[area.id]?.area]} style:--areas-bearing={mapped ? `${BEARINGS[mapped.get(area.id)] ?? 0}deg` : undefined}>
+										{#if mapped}<span class="areas__terminal" aria-hidden="true"></span>{/if}
+										{#if area.link?.href}
+											<svelte:element this={nameLevel} class="areas__name">
+												<SoLink data-so-text={so_text?.('areas.name', area.id)} link={area.link} appearance="plain" class="areas__name-link">{area.name}<span class="areas__go" aria-hidden="true"></span></SoLink>
+											</svelte:element>
+										{:else}
+											<svelte:element this={nameLevel} data-so-text={so_text?.('areas.name', area.id)} class="areas__name">{area.name}</svelte:element>
+										{/if}
+										{#if area.base && has(baseLabel)}<p data-so-text={so_text?.('baseLabel')} class="areas__base">{baseLabel}</p>{/if}
+										{#if has(area.note)}<p data-so-text={so_text?.('areas.note', area.id)} class="areas__note">{area.note}</p>{/if}
+									</li>
+								{/if}
+							{/each}
+						</ul>
+					{/if}
+					{#if has(edgeHeading) || has(edgeText) || has(edgeLinkLabel)}
+						<div class={['areas__edge', bare && 'areas__edge--bare', so_o?.edge]}>
+							{#if has(edgeHeading)}
+								<svelte:element this={nameLevel} data-so-text={so_text?.('edgeHeading')} class="areas__edge-heading">{edgeHeading}</svelte:element>
 							{/if}
-						{/each}
-					</ul>
-				{/if}
-				{#if has(edgeHeading) || has(edgeText) || has(edgeLinkLabel)}
-					<div class={['areas__edge', bare && 'areas__edge--bare', so_o?.edge]}>
-						{#if has(edgeHeading)}
-							<svelte:element this={nameLevel} data-so-text={so_text?.('edgeHeading')} class="areas__edge-heading">{edgeHeading}</svelte:element>
-						{/if}
-						{#if has(edgeText)}<p data-so-text={so_text?.('edgeText')} class="areas__edge-text">{edgeText}</p>{/if}
-						{#if has(edgeLinkLabel)}
-							<SoLink data-so-text={so_text?.('edgeLinkLabel')} link={edgeLink} appearance="text" class={['areas__edge-link', so_o?.edgeLink]}>{edgeLinkLabel}</SoLink>
-						{/if}
-					</div>
-				{/if}
+							{#if has(edgeText)}<p data-so-text={so_text?.('edgeText')} class="areas__edge-text">{edgeText}</p>{/if}
+							{#if has(edgeLinkLabel)}
+								<SoLink data-so-text={so_text?.('edgeLinkLabel')} link={edgeLink} appearance="text" class={['areas__edge-link', so_o?.edgeLink]}>{edgeLinkLabel}</SoLink>
+							{/if}
+						</div>
+					{/if}
+				</div>
 			</div>
 		{/if}
 		{#if has(details) || has(actionLabel)}
@@ -194,6 +199,7 @@
 		padding-block: var(--so-space-section);
 	}
 	.areas__inner {
+		--areas-split: 4;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-xl);
@@ -201,6 +207,7 @@
 		margin-inline: auto;
 		padding-inline: var(--so-container-gutter);
 	}
+	.areas__rail, .areas__side { min-width: 0; }
 	.areas__contact { display: grid; align-content: start; justify-items: start; gap: var(--so-space-lg); min-width: 0; }
 	.areas__intro { display: grid; gap: var(--so-space-sm); max-width: 36rem; }
 	.areas__eyebrow {
@@ -391,13 +398,16 @@
 	/* From a desktop's width: the introduction, then the facts and action under it, at the start edge; the index beside both. */
 	@container areas (min-width: 60rem) {
 		.areas__inner { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: var(--so-grid-gutter); align-items: start; }
-		.areas__intro { grid-column: 1 / span 4; grid-row: 1; }
-		.areas__contact { grid-column: 1 / span 4; grid-row: 2; }
-		.areas__index { grid-column: 6 / -1; grid-row: 1 / span 2; }
-		.areas__intro:where(:only-child) { grid-column: 1 / span 8; }
-		.areas__index:where(.areas__index--bare) { grid-column: 1 / span 4; grid-row: 2; }
+		.areas__rail { grid-column: 1 / span var(--areas-split); grid-row: 1; }
+		.areas__contact { grid-column: 1 / span var(--areas-split); grid-row: 2; }
+		/* The index starts a column into its side, so the introduction keeps an empty one after it. */
+		.areas__side { display: grid; grid-template-columns: subgrid; grid-column: calc(var(--areas-split) + 1) / -1; grid-row: 1 / span 2; }
+		.areas__index { grid-column: 2 / -1; }
+		.areas__rail:where(:only-child) { grid-column: 1 / span 8; }
+		.areas__side:where(.areas__side--bare) { grid-column: 1 / span var(--areas-split); grid-row: 2; }
+		.areas__index:where(.areas__index--bare) { grid-column: 1 / -1; }
 		/* A bare link sits under the introduction, so the contact group moves down a row rather than share its place. */
-		:where(.areas__index--bare) + .areas__contact { grid-row: 3; }
+		:where(.areas__side--bare) + .areas__contact { grid-row: 3; }
 	}
 
 	/*
@@ -427,12 +437,12 @@
 			content: '';
 			position: absolute;
 			inset-block: calc(-1 * var(--so-space-section));
-			inset-inline: 33% calc((100cqi - 100%) / -2);
+			inset-inline: calc(8.25% * var(--areas-split)) calc((100cqi - 100%) / -2);
 			background: radial-gradient(circle, color-mix(in srgb, currentColor 24%, transparent) 1px, transparent 1.6px) 0 0 / 1.75rem 1.75rem;
 			mask: linear-gradient(to right, transparent, currentColor 22%);
 			pointer-events: none;
 		}
-		.areas__index:where(.areas--mapped *) { position: relative; grid-column: 5 / -1; }
+		.areas__index:where(.areas--mapped *) { position: relative; grid-column: 1 / -1; }
 		/* North is up and east is right in every language, so the map itself does not turn round with the page. */
 		.areas__list:where(.areas--mapped *) { --areas-wire: 0.5rem; --areas-terminal: 2.5rem; direction: ltr; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(10rem, 1fr)); }
 		.areas__area:where(.areas--mapped *) { padding-block: calc(var(--areas-terminal) + var(--so-space-sm)) var(--so-space-sm); padding-inline: calc(var(--areas-terminal) / 2 + var(--so-space-md)) var(--so-space-sm); }
@@ -493,7 +503,6 @@
 		:where(.areas--layout-strip) .areas__list:where(:has(> :nth-child(5)):not(:has(> :nth-child(7)))) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 	}
 	@container areas (min-width: 60rem) {
-		:where(.areas--layout-strip) .areas__index:where(:not(.areas__index--bare)) { grid-column: 6 / -1; }
 		:where(.areas--layout-strip) .areas__edge { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: var(--so-space-md); align-items: baseline; }
 	}
 

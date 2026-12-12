@@ -104,7 +104,7 @@
 	.media__frame { margin: 0; min-width: 0; overflow: hidden; border-radius: var(--so-radius-lg); background: var(--so-color-surface-alt); }
 	:where(.media__frame) :global(.media__image) { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 	:where(.media__frame) :global(img.media__image) { display: block; }
-	.media__content { display: grid; align-content: center; justify-items: start; gap: var(--so-space-md); min-width: 0; }
+	.media__content { --media-heading-split: 5; display: grid; align-content: center; justify-items: start; gap: var(--so-space-md); min-width: 0; }
 	.media__eyebrow {
 		display: flex;
 		align-items: center;
@@ -183,7 +183,7 @@
 		/* With no picture the copy keeps a reading column at the start edge rather than half a row. */
 		:where(.media--bare) .media__content { grid-column: 1 / -1; max-width: 48rem; }
 		/* With no picture the heading keeps the start side and the words take the end, so neither half stands empty. */
-		.media__content:where(.media--bare :has(> .media__heading)) { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--so-space-2xl); max-width: none; }
+		.media__content:where(.media--bare :has(> .media__heading)) { grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--media-heading-split) / 12) minmax(0, 1fr); column-gap: var(--so-space-2xl); max-width: none; }
 		.media__content:where(.media--bare :has(> .media__heading)) > :global(*) { grid-column: 2; }
 		.media__content:where(.media--bare :has(> .media__heading))::before { content: ''; grid-column: 2; grid-row: 1; }
 		:where(.media--bare .media__content) > .media__eyebrow { grid-column: 1; grid-row: 1; }
