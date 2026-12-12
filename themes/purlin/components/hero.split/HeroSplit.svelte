@@ -1,8 +1,7 @@
 <script>
 	/**
-	 * Split hero, plain: an eyebrow, a heading, supporting copy and up to two actions, then a large image (before them
-	 * with Image first). The copy takes the share of twelve columns its split sets beside the picture. It keeps the
-	 * contract and carries no design: redesign it in the theme's own language.
+	 * The copy and the photograph share the site grid. With the wide photograph below, the same split
+	 * divides the heading from the lead and actions.
 	 */
 	import { has } from '../runtime/util.js';
 	import SoImage from '../runtime/Image.svelte';
@@ -30,11 +29,14 @@
 		so_eager = false,
 		class: className = ''
 	} = $props();
+
+	// The canvas also supplies a class for picking an unstyled part.
+	const styled = (classes) => typeof classes === 'string' && classes.split(/\s+/).some((c) => c && !c.startsWith('so-part--'));
 </script>
 
 {#snippet picture()}
 	{#if image?.src || so_text}
-	<figure class={['hero__figure', so_o?.figure]}>
+	<figure class={['hero__figure', styled(so_o?.figure) && 'hero__figure--sized', so_o?.figure]}>
 		<SoImage {image} eager={so_eager} sizes={variant_layout === 'stacked' ? '100vw' : '(min-width: 1024px) 45vw, 100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
 	</figure>
 	{/if}
@@ -133,7 +135,7 @@
 	}
 	:where(.hero--tone-inverse) .hero__lead { color: color-mix(in srgb, currentColor 82%, transparent); }
 	.hero__actions { display: flex; flex-wrap: wrap; gap: var(--so-space-sm); margin-block-start: var(--so-space-sm); }
-	.hero__figure { position: relative; aspect-ratio: 3 / 2; min-width: 0; margin: 0; overflow: hidden; border-radius: var(--so-radius-lg); background: var(--so-color-surface-alt); }
+	.hero__figure { position: relative; aspect-ratio: 3 / 2; width: 100%; min-width: 0; margin: 0; overflow: hidden; border-radius: var(--so-radius-lg); background: var(--so-color-surface-alt); }
 	/* The picture (or its stand-in) fills the frame whatever its own size. */
 	:where(.hero__figure) :global(picture), :where(.hero__figure) :global(img), :where(.hero__figure) :global(.so-img--placeholder) { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; border: 0; border-radius: 0; aspect-ratio: auto; }
 	:where(.hero__figure) :global(picture) > :global(img) { position: static; }
@@ -186,6 +188,7 @@
 		:where(.hero--layout-stacked .hero__content:not(:only-child)) > .hero__lead { grid-row: 2; grid-column: var(--hero-line) / -1; }
 		:where(.hero--layout-stacked .hero__content:not(:only-child)) > .hero__actions { grid-row: 3; grid-column: var(--hero-line) / -1; margin-block-start: 0; }
 		:where(.hero--layout-stacked) .hero__figure { grid-row: 2; grid-column: 1 / -1; aspect-ratio: 21 / 8; max-height: 30rem; }
+		.hero__figure:where(.hero__figure--sized) { max-height: none; }
 		/* No picture: the copy takes the whole width, whichever layout. */
 		.hero__content:where(:only-child) { grid-column: 1 / -1; max-width: 52rem; }
 	}

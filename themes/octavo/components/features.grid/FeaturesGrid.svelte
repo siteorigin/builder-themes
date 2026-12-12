@@ -243,6 +243,7 @@
 		}
 		:where(.features--layout-sticky-split) .features__intro {
 			grid-column: 1 / var(--features-line);
+			max-width: none;
 			position: sticky;
 			inset-block-start: calc(var(--so-header-offset, 0px) + var(--so-space-lg));
 			align-self: start;

@@ -212,10 +212,8 @@
 
 	/*
 	 * The spread. One column on a phone and when Stacked: the cover (at a cover's size), the order row, the description.
-	 * Side by side once the section's content is 42rem wide (its own width, not the screen's): the cover in a start
-	 * column never under 17rem, the order row and description in the wide one, both from the same top line. A cover
-	 * column with nothing in it (an empty Gallery slot) closes. Its split is how many of twelve columns the cover takes
-	 * beside the text, of what the gap leaves, never under 17rem.
+	 * At 42rem of section width, the cover and the order column share what the gap leaves in twelfths.
+	 * An empty Gallery slot closes the cover column.
 	 */
 	.product-details__spread {
 		--product-details-split: 4;
@@ -241,7 +239,7 @@
 	}
 	@container product-details (min-width: 42rem) {
 		.product-details__spread:where(.product-details--layout-split *) {
-			grid-template-columns: minmax(17rem, calc((100% - var(--so-space-2xl)) * var(--product-details-split) / 12)) minmax(0, 1fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--product-details-split) / 12) minmax(0, 1fr);
 		}
 		.product-details__spread:where(.product-details--layout-split *):where(:not(:has(.product-details__cover > *))) {
 			grid-template-columns: minmax(0, 1fr);
