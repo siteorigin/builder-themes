@@ -291,7 +291,33 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
-			]
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--schedule-picture-share",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "In the Picture book layout, how many of twelve columns each picture takes beside its time and text, from tablet up; the text takes the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide picture"
+						}
+					]
+				}
+			}
 		},
 		"intro": {
 			"nodeId": "intro",
@@ -300,6 +326,47 @@
 				"maxWidth",
 				"gap"
 			]
+		},
+		"introColumns": {
+			"nodeId": "introColumns",
+			"label": "Heading and supporting text",
+			"styleControls": [],
+			"variables": {
+				"headingShare": {
+					"css": "--schedule-heading-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "In the Picture book layout, how many of twelve columns the heading takes beside the supporting text on a desktop; the supporting text takes the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide supporting text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"headingColumn": {
+			"nodeId": "headingColumn",
+			"label": "Heading column",
+			"styleControls": []
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Supporting text column",
+			"styleControls": []
 		},
 		"heading": {
 			"nodeId": "heading",
@@ -319,12 +386,21 @@
 				"maxWidth"
 			]
 		},
+		"body": {
+			"nodeId": "md-body",
+			"label": "Days and action",
+			"styleControls": [
+				"rowGap"
+			]
+		},
 		"day": {
 			"nodeId": "day",
 			"label": "Day headings",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"item": {
@@ -332,7 +408,16 @@
 			"label": "Items",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"session": {
+			"nodeId": "session",
+			"label": "Sessions",
+			"styleControls": [
+				"rowGap",
+				"paddingBlock"
 			]
 		},
 		"time": {
@@ -364,7 +449,8 @@
 			"label": "Item titles",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"people": {
@@ -416,7 +502,15 @@
 			"label": "Details",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
+			]
+		},
+		"photoFrame": {
+			"nodeId": "photoFrame",
+			"label": "Picture frame",
+			"styleControls": [
+				"aspectRatio"
 			]
 		},
 		"picture": {
@@ -427,6 +521,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and supporting text",
+			"part": "introColumns",
+			"variable": "headingShare",
+			"between": [
+				"headingColumn",
+				"leadColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

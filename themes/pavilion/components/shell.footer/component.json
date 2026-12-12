@@ -274,14 +274,16 @@
 			"styleControls": [
 				"paddingBlock",
 				"background",
-				"color"
+				"color",
+				"minHeight"
 			]
 		},
 		"container": {
 			"nodeId": "container",
 			"label": "Container",
 			"styleControls": [
-				"maxWidth"
+				"maxWidth",
+				"rowGap"
 			]
 		},
 		"columns": {
@@ -289,7 +291,69 @@
 			"label": "Columns",
 			"styleControls": [
 				"rowGap"
-			]
+			],
+			"variables": {
+				"brandShare": {
+					"css": "--footer-brand-split",
+					"kind": "number",
+					"label": "Brand width",
+					"description": "With contact details, how many of twelve columns the brand and those details take beside the links, on a wide screen; the links take the rest.",
+					"min": 7,
+					"max": 9,
+					"step": 1,
+					"default": 9,
+					"presets": [
+						{
+							"value": 7,
+							"label": "Wide links"
+						},
+						{
+							"value": 8,
+							"label": "Links a little wider"
+						},
+						{
+							"value": 9,
+							"label": "Wide brand"
+						}
+					]
+				}
+			}
+		},
+		"contactLead": {
+			"nodeId": "contactLead",
+			"label": "Name and contact details",
+			"styleControls": [],
+			"variables": {
+				"identityShare": {
+					"css": "--footer-identity-split",
+					"kind": "number",
+					"label": "Name width",
+					"description": "How many of twelve columns the name and tagline take beside the contact details, from desktop up; the details take the rest.",
+					"min": 3,
+					"max": 5,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Wide contact details"
+						},
+						{
+							"value": 4,
+							"label": "Narrow name"
+						},
+						{
+							"value": 5,
+							"label": "Wide name"
+						}
+					]
+				}
+			}
+		},
+		"identity": {
+			"nodeId": "identity",
+			"label": "Name and tagline",
+			"styleControls": []
 		},
 		"logo": {
 			"nodeId": "logo",
@@ -305,6 +369,34 @@
 			"styleControls": [
 				"textStyle",
 				"color"
+			]
+		},
+		"tagline": {
+			"nodeId": "tagline",
+			"label": "Tagline",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"contactPanel": {
+			"nodeId": "contactPanel",
+			"label": "Contact details",
+			"styleControls": []
+		},
+		"contactRow": {
+			"nodeId": "contactRow",
+			"label": "Contact detail",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight"
+			]
+		},
+		"nav": {
+			"nodeId": "nav",
+			"label": "Link columns",
+			"styleControls": [
+				"gap"
 			]
 		},
 		"copyright": {
@@ -347,6 +439,32 @@
 			"max": 1
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Brand and links",
+			"part": "columns",
+			"variable": "brandShare",
+			"between": [
+				"contactLead",
+				"nav"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Name and contact details",
+			"part": "contactLead",
+			"variable": "identityShare",
+			"between": [
+				"identity",
+				"contactPanel"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

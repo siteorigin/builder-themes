@@ -137,5 +137,69 @@
 				"target": ""
 			}
 		}
+	},
+	"every-control": {
+		"props": {
+			"primaryLabel": "Browse the programme",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "Ask about a session",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			},
+			"image": {
+				"assetId": "@media:charity-hero",
+				"alt": "A programme page showing this term’s sessions"
+			}
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"rowGap": "72px"
+				}
+			},
+			"caption": {
+				"base": {
+					"maxWidth": "220px"
+				}
+			}
+		}
+	},
+	"every-control-stacked": {
+		"props": {
+			"primaryLabel": "Browse the programme",
+			"primaryLink": {
+				"type": "url",
+				"target": "https://example.com/primary"
+			},
+			"secondaryLabel": "Ask about a session",
+			"secondaryLink": {
+				"type": "url",
+				"target": "https://example.com/secondary"
+			},
+			"image": {
+				"assetId": "@media:charity-hero",
+				"alt": "A programme page showing this term’s sessions"
+			}
+		},
+		"variants": {
+			"layout": "centered",
+			"frame": "plain"
+		},
+		"overrides": {
+			"figure": {
+				"base": {
+					"rowGap": "72px"
+				}
+			},
+			"caption": {
+				"base": {
+					"maxWidth": "220px"
+				}
+			}
+		}
 	}
 }

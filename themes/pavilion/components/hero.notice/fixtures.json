@@ -73,5 +73,121 @@
 			"ends": "September 28, 2027 at 12:45 PM",
 			"place": "Featherstonehaugh Memorial Community Centre, 1284 Northumberland Avenue, ground floor rooms 3 and 4"
 		}
+	},
+	"split-leaf-narrow": {
+		"props": {
+			"backLabel": "All events at the community centre",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/events"
+			},
+			"eyebrow": "Volunteering and neighbourhood improvement",
+			"heading": "Neighbourhood spring clean, seed swap and shared lunch for everyone on the estate",
+			"date": "September 28, 2027 at 10:30 AM",
+			"ends": "September 28, 2027 at 12:45 PM",
+			"place": "Featherstonehaugh Memorial Community Centre, 1284 Northumberland Avenue, ground floor rooms 3 and 4"
+		},
+		"overrides": {
+			"opening": {
+				"base": {
+					"var:leafShare": 3
+				}
+			}
+		}
+	},
+	"split-leaf-wide": {
+		"props": {
+			"backLabel": "All events at the community centre",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/events"
+			},
+			"eyebrow": "Volunteering and neighbourhood improvement",
+			"heading": "Neighbourhood spring clean, seed swap and shared lunch for everyone on the estate",
+			"date": "September 28, 2027 at 10:30 AM",
+			"ends": "September 28, 2027 at 12:45 PM",
+			"place": "Featherstonehaugh Memorial Community Centre, 1284 Northumberland Avenue, ground floor rooms 3 and 4"
+		},
+		"overrides": {
+			"opening": {
+				"base": {
+					"var:leafShare": 6
+				}
+			}
+		}
+	},
+	"split-leaf-narrow-pictured": {
+		"props": {
+			"backLabel": "All events",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/events"
+			},
+			"eyebrow": "Social",
+			"ends": "March 18, 2027 at 8:30 PM",
+			"place": "Cedar Hall, 12 Cedar Lane, main hall",
+			"image": {
+				"assetId": "@media:community-faith-supper",
+				"alt": "Neighbours sharing a supper at a long table"
+			}
+		},
+		"overrides": {
+			"opening": {
+				"base": {
+					"var:leafShare": 3
+				}
+			},
+			"root": {
+				"base": {
+					"var:pictureReveal": 0
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"backLabel": "All events",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/events"
+			},
+			"eyebrow": "Social",
+			"ends": "March 18, 2027 at 8:30 PM",
+			"place": "Cedar Hall, 12 Cedar Lane, main hall",
+			"image": {
+				"assetId": "@media:community-faith-supper",
+				"alt": "Neighbours sharing a supper at a long table"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"var:pictureReveal": 50
+				}
+			},
+			"opening": {
+				"base": {
+					"var:leafShare": 5
+				}
+			},
+			"words": {
+				"base": {
+					"paddingBlock": "80px"
+				}
+			},
+			"leaf": {
+				"base": {
+					"paddingBlock": "64px",
+					"paddingInline": "56px",
+					"minHeight": "600px",
+					"rowGap": "48px"
+				}
+			},
+			"figure": {
+				"base": {
+					"aspectRatio": "16 / 9"
+				}
+			}
+		}
 	}
 }

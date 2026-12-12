@@ -338,6 +338,12 @@
 	:where(.features__grid--single) .features__card {
 		grid-column: auto;
 	}
+	/* Beside a pinned heading it fills the columns the heading leaves, however many those are. */
+	@media (min-width: 1024px) {
+		.features__grid:where(.features--layout-sticky-split .features__intro + .features__grid--single) {
+			max-width: none;
+		}
+	}
 
 	.features__grid {
 		border-radius: var(--so-radius-board, var(--so-radius-lg));

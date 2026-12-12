@@ -346,5 +346,122 @@
 		"variants": {
 			"layout": "words"
 		}
+	},
+	"split-heading-narrow": {
+		"props": {
+			"heading": "Neighbourhood volunteering responsibilities",
+			"eyebrow": "How to take part"
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 4
+				}
+			}
+		}
+	},
+	"split-heading-wide": {
+		"props": {
+			"heading": "Neighbourhood volunteering responsibilities",
+			"eyebrow": "How to take part"
+		},
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:headingShare": 6
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"actionLabel": "Come along",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/join"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"rowGap": "96px",
+					"var:stepRise": 40
+				}
+			},
+			"step": {
+				"base": {
+					"paddingBlock": "40px",
+					"paddingInline": "56px"
+				}
+			},
+			"stepCopy": {
+				"base": {
+					"rowGap": "36px"
+				}
+			}
+		}
+	},
+	"every-control-split": {
+		"variants": {
+			"layout": "split"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"rowGap": "96px",
+					"var:stepRise": 40
+				}
+			},
+			"step": {
+				"base": {
+					"paddingBlock": "40px",
+					"paddingInline": "56px"
+				}
+			},
+			"stepCopy": {
+				"base": {
+					"rowGap": "36px"
+				}
+			}
+		}
+	},
+	"every-control-words": {
+		"variants": {
+			"layout": "words"
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"rowGap": "96px",
+					"var:stepRise": 40
+				}
+			},
+			"step": {
+				"base": {
+					"paddingBlock": "40px",
+					"paddingInline": "56px"
+				}
+			},
+			"stepCopy": {
+				"base": {
+					"rowGap": "36px"
+				}
+			}
+		}
+	},
+	"steepest-rise": {
+		"overrides": {
+			"container": {
+				"base": {
+					"var:stepRise": 150
+				}
+			}
+		}
 	}
 }

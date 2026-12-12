@@ -149,97 +149,104 @@
 					"children": [
 						{
 							"kind": "element",
-							"id": "words",
+							"id": "opening",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "link",
-									"id": "back",
-									"link": {
-										"$prop": "backLink"
-									},
-									"label": {
-										"$prop": "backLabel"
-									},
-									"appearance": "plain",
-									"when": {
-										"$prop": "backLabel"
-									}
+									"kind": "element",
+									"id": "words",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "link",
+											"id": "back",
+											"link": {
+												"$prop": "backLink"
+											},
+											"label": {
+												"$prop": "backLabel"
+											},
+											"appearance": "plain",
+											"when": {
+												"$prop": "backLabel"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "eyebrow",
+											"tag": "p",
+											"text": {
+												"$prop": "eyebrow"
+											},
+											"when": {
+												"$prop": "eyebrow"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "place",
+											"tag": "p",
+											"text": {
+												"$prop": "place"
+											},
+											"when": {
+												"$prop": "place"
+											}
+										}
+									]
 								},
 								{
-									"kind": "text",
-									"id": "eyebrow",
-									"tag": "p",
-									"text": {
-										"$prop": "eyebrow"
-									},
-									"when": {
-										"$prop": "eyebrow"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "heading",
-									"tag": {
-										"$prop": "headingLevel"
-									},
-									"text": {
-										"$prop": "heading"
-									},
-									"when": {
-										"$prop": "heading"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "place",
-									"tag": "p",
-									"text": {
-										"$prop": "place"
-									},
-									"when": {
-										"$prop": "place"
-									}
-								}
-							]
-						},
-						{
-							"kind": "element",
-							"id": "leaf",
-							"tag": "div",
-							"children": [
-								{
-									"kind": "text",
-									"id": "date",
-									"tag": "p",
-									"text": {
-										"$prop": "date"
-									},
-									"when": {
-										"$prop": "date"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "time",
-									"tag": "p",
-									"text": {
-										"$prop": "ends"
-									},
-									"when": {
-										"$prop": "ends"
-									}
-								},
-								{
-									"kind": "text",
-									"id": "past",
-									"tag": "p",
-									"text": {
-										"$prop": "pastLabel"
-									},
-									"when": {
-										"$prop": "past"
-									}
+									"kind": "element",
+									"id": "leaf",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "date",
+											"tag": "p",
+											"text": {
+												"$prop": "date"
+											},
+											"when": {
+												"$prop": "date"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "time",
+											"tag": "p",
+											"text": {
+												"$prop": "ends"
+											},
+											"when": {
+												"$prop": "ends"
+											}
+										},
+										{
+											"kind": "text",
+											"id": "past",
+											"tag": "p",
+											"text": {
+												"$prop": "pastLabel"
+											},
+											"when": {
+												"$prop": "past"
+											}
+										}
+									]
 								}
 							]
 						}
@@ -257,7 +264,33 @@
 				"background",
 				"color",
 				"minHeight"
-			]
+			],
+			"variables": {
+				"pictureReveal": {
+					"css": "--notice-picture-reveal",
+					"kind": "number",
+					"label": "Picture below the color band (%)",
+					"description": "How far the picture’s foot stands on the page under the poster’s color, as a percentage of the design’s own step.",
+					"min": 0,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Full color band"
+						},
+						{
+							"value": 50,
+							"label": "Shallow reveal"
+						},
+						{
+							"value": 100,
+							"label": "Original reveal"
+						}
+					]
+				}
+			}
 		},
 		"container": {
 			"nodeId": "container",
@@ -267,11 +300,43 @@
 				"gap"
 			]
 		},
+		"opening": {
+			"nodeId": "opening",
+			"label": "Date and title",
+			"styleControls": [],
+			"variables": {
+				"leafShare": {
+					"css": "--notice-leaf-share",
+					"kind": "number",
+					"label": "Date width",
+					"description": "How many of twelve columns the calendar leaf takes beside the title, from tablet up; the title takes the rest.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow date"
+						},
+						{
+							"value": 4,
+							"label": "Wide title"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
+		},
 		"words": {
 			"nodeId": "words",
 			"label": "Title and place",
 			"styleControls": [
-				"gap"
+				"gap",
+				"paddingBlock"
 			]
 		},
 		"back": {
@@ -313,7 +378,11 @@
 			"styleControls": [
 				"background",
 				"color",
-				"radius"
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"rowGap"
 			]
 		},
 		"date": {
@@ -343,7 +412,8 @@
 			"nodeId": "figure",
 			"label": "Picture frame",
 			"styleControls": [
-				"radius"
+				"radius",
+				"aspectRatio"
 			]
 		},
 		"media": {
@@ -355,6 +425,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Date and title",
+			"part": "opening",
+			"variable": "leafShare",
+			"between": [
+				"leaf",
+				"words"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {},
 	"examples": []
 }

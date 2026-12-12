@@ -142,7 +142,8 @@
 		--tour-panel: color-mix(in srgb, currentColor 6%, transparent);
 	}
 	.tour__inner {
-		display: grid;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-xl);
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -216,12 +217,12 @@
 	.tour__step:where(:not(:first-child)) {
 		border-block-start: 1px solid var(--tour-rule);
 	}
-	/* The number sits beside the title, filled once its step is the open one. */
-	.tour__step::before {
+	/* The number sits beside the title's first line, in the room its padding keeps, filled once its step is the open one. */
+	:where(.tour__steps) :global(.tour__trigger::before) {
 		content: counter(tour);
 		position: absolute;
-		inset-block-start: var(--so-space-sm);
-		inset-inline-start: var(--so-space-md);
+		align-self: flex-start;
+		margin-inline-start: calc(-2rem - var(--so-space-sm));
 		display: grid;
 		place-items: center;
 		width: 2rem;
@@ -233,9 +234,10 @@
 		font-weight: var(--so-text-h3-weight);
 		font-variant-numeric: tabular-nums;
 		line-height: 1;
+		letter-spacing: normal;
 		pointer-events: none;
 	}
-	.tour__step:where(:has(:global([aria-expanded='true'])))::before {
+	:where(.tour__steps) :global(.tour__trigger:where([aria-expanded='true'])::before) {
 		border-color: var(--so-surface-ink, var(--so-color-brand));
 		background: var(--so-surface-ink, var(--so-color-brand));
 		color: var(--so-surface-ink-text, var(--so-color-on-brand));
@@ -266,14 +268,19 @@
 		color: var(--so-color-muted);
 	}
 
-	/* The picture: one frame, 4:3, so choosing a step never moves the page. */
+	/* The picture: one frame, 4:3, so choosing a step never moves the page. It fills a column made taller than its shape. */
+	.tour__stage {
+		display: grid;
+	}
 	.tour__figure {
+		display: grid;
 		overflow: hidden;
 		border: 1px solid var(--tour-rule);
 		border-radius: var(--so-radius-md);
 		background: var(--so-color-surface-alt);
 	}
 	:where(.tour__figure) :global(.tour__picture) {
+		align-self: stretch;
 		width: 100%;
 		min-height: 0;
 		aspect-ratio: 4 / 3;
@@ -342,9 +349,8 @@
 			flex-direction: column;
 			padding-block: var(--so-space-sm);
 		}
-		.tour__step::before {
-			inset-block-start: calc(2 * var(--so-space-sm));
-			inset-inline-start: var(--so-space-lg);
+		:where(.tour__steps) :global(.tour__trigger::before) {
+			margin-inline-start: calc(-2rem - var(--so-space-md));
 		}
 		.tour__step:where(:has(:global([aria-expanded='true']))) {
 			background: color-mix(in srgb, var(--so-surface-ink, var(--so-color-brand)) 9%, transparent);
@@ -375,8 +381,8 @@
 			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
 			align-items: center;
 		}
-		.tour__step:where(.tour--words *)::before {
-			inset-block-start: calc(50% - 1rem);
+		:where(.tour--words .tour__steps) :global(.tour__trigger::before) {
+			align-self: center;
 		}
 		.tour__text:where(.tour--words *) {
 			padding-inline-start: 0;

@@ -180,89 +180,103 @@
 					"tag": "div",
 					"children": [
 						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "rich",
-							"id": "body",
-							"text": {
-								"$prop": "body"
-							}
-						},
-						{
 							"kind": "element",
-							"id": "points",
-							"tag": "ul",
+							"id": "headingRail",
+							"tag": "div",
 							"children": [
 								{
-									"kind": "repeat",
-									"id": "md-points",
-									"list": "points",
-									"children": [
-										{
-											"kind": "element",
-											"id": "md-point",
-											"tag": "li",
-											"children": [
-												{
-													"kind": "text",
-													"id": "md-point-text",
-													"tag": "span",
-													"text": {
-														"$item": "text"
-													}
-												}
-											]
-										}
-									]
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
 								}
 							]
 						},
 						{
-							"kind": "link",
-							"id": "action",
-							"link": {
-								"$prop": "actionLink"
-							},
-							"label": {
-								"$prop": "actionLabel"
-							},
-							"appearance": "primary",
-							"when": {
-								"$prop": "actionLabel"
-							}
-						},
-						{
-							"kind": "link",
-							"id": "link",
-							"link": {
-								"$prop": "link"
-							},
-							"label": {
-								"$prop": "linkLabel"
-							},
-							"appearance": "text",
-							"when": {
-								"$prop": "linkLabel"
-							}
+							"kind": "element",
+							"id": "copyColumn",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "rich",
+									"id": "body",
+									"text": {
+										"$prop": "body"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "points",
+									"tag": "ul",
+									"children": [
+										{
+											"kind": "repeat",
+											"id": "md-points",
+											"list": "points",
+											"children": [
+												{
+													"kind": "element",
+													"id": "md-point",
+													"tag": "li",
+													"children": [
+														{
+															"kind": "text",
+															"id": "md-point-text",
+															"tag": "span",
+															"text": {
+																"$item": "text"
+															}
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"kind": "link",
+									"id": "action",
+									"link": {
+										"$prop": "actionLink"
+									},
+									"label": {
+										"$prop": "actionLabel"
+									},
+									"appearance": "primary",
+									"when": {
+										"$prop": "actionLabel"
+									}
+								},
+								{
+									"kind": "link",
+									"id": "link",
+									"link": {
+										"$prop": "link"
+									},
+									"label": {
+										"$prop": "linkLabel"
+									},
+									"appearance": "text",
+									"when": {
+										"$prop": "linkLabel"
+									}
+								}
+							]
 						}
 					]
 				}
@@ -320,6 +334,45 @@
 		"content": {
 			"nodeId": "content",
 			"label": "Copy column",
+			"styleControls": [
+				"rowGap",
+				"paddingInline"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--media-heading-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "With no picture, how many of twelve columns the heading takes beside the text, from tablet up; the text takes the rest.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
+		"headingRail": {
+			"nodeId": "headingRail",
+			"label": "Heading column",
+			"styleControls": []
+		},
+		"copyColumn": {
+			"nodeId": "copyColumn",
+			"label": "Text column",
 			"styleControls": []
 		},
 		"heading": {
@@ -428,6 +481,18 @@
 			],
 			"of": 12,
 			"sizing": "tracks"
+		},
+		{
+			"kind": "split",
+			"label": "Heading and text",
+			"part": "content",
+			"variable": "headingShare",
+			"between": [
+				"headingRail",
+				"copyColumn"
+			],
+			"of": 12,
+			"sizing": "space"
 		}
 	],
 	"variantAxes": {

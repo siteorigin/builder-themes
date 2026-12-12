@@ -85,7 +85,9 @@
 <style>
 	.story {
 		align-content: center;
-		--story-foot: clamp(5rem, 14vw, 13rem);
+		--story-photo-overlap: 100;
+		--story-margin-share: 4;
+		--story-foot: calc(clamp(5rem, 14vw, 13rem) * var(--story-photo-overlap) / 100);
 		padding-block-end: var(--so-space-section);
 		background: var(--so-color-background);
 		color: var(--so-color-text);
@@ -99,6 +101,7 @@
 		padding-block-end: var(--story-foot);
 	}
 	.story__leaves {
+		--story-teller-share: 4;
 		display: grid;
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -150,6 +153,7 @@
 	}
 	/* Who is telling it: the narrow leaf, in the colour of the opening's action, hung from the top of the page. */
 	.story__teller {
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		justify-content: space-between;
@@ -171,11 +175,13 @@
 	.story__author {
 		margin-block-start: var(--so-space-2xs);
 		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
+		/* A name stays whole in a narrow card, so it is held to the card's width */
+		font-size: min(var(--so-text-h2-size), 20cqi);
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-wrap: balance;
+		overflow-wrap: break-word;
 	}
 	.story__foot {
 		display: flex;
@@ -243,7 +249,8 @@
 			padding-block-end: 0;
 		}
 		.story__leaves:where(.story__leaves--two) {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			/* The thousandth keeps a third of the row from rounding down under its pixel. */
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--story-teller-share) / 12 + 0.001px) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 		}
 		.story__title {
@@ -272,7 +279,8 @@
 		}
 		:where(.story__pages) :global(.story__body) {
 			display: grid;
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+			/* The thousandth keeps a third of the row from rounding down under its pixel. */
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--story-margin-share) / 12 + 0.001px) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}

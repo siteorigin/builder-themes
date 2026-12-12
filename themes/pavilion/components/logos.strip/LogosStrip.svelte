@@ -49,7 +49,7 @@
 				<ul class={['logos__row', so_o?.row]}>
 					{#each logos as logo (logo.id)}
 						{#if filled(logo) || so_editing}
-							<li class="logos__item">
+							<li class={['logos__item', so_o?.tile]}>
 								{#if has(logo.logo)}
 									<SoImage image={logo.logo} fallbackAlt={logo.name} sizes="auto, 160px" class={['logos__image', so_o?.logo, so_oi?.[logo.id]?.logo]} />
 								{:else}
@@ -222,7 +222,8 @@
 		overflow: hidden;
 		border: var(--so-border-default);
 		border-radius: var(--so-radius-md);
-		background: var(--so-color-border);
+		/* The hairlines are the row's ground between the cells; padding round the cells is the panel's own white. */
+		background: linear-gradient(var(--so-color-border), var(--so-color-border)) content-box, var(--so-color-surface);
 	}
 	.logos__item:where(:not(.logos--layout-ticker *)) {
 		flex: 1 1 9rem;

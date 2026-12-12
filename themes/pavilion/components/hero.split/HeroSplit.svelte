@@ -63,6 +63,10 @@
 	const pictured = $derived(!!image?.src);
 	/* Every layout's picture runs the full width up to a small desktop, and the wide ones at every width. */
 	const pictureSizes = $derived(['stage', 'wide', 'bleed'].includes(variant_layout) ? '100vw' : '(min-width: 1024px) 60vw, 100vw');
+	/* The two columns the split shares the board between: the title and the picture, the title and its details where the
+	   picture has a row or the whole ground to itself, and in Ledger the details and the picture. */
+	const ruled = $derived(variant_layout === 'ledger');
+	const beside = $derived(['stage', 'wide', 'bleed'].includes(variant_layout));
 	/** A hero with nothing in it is left off the published page; the editor still shows it, to be filled. */
 	const shown = $derived(hasCopy || detailed || pictured || !!so_editing);
 </script>
@@ -84,7 +88,7 @@
 >
 	<div class={['hero__board', so_o?.container]}>
 		{#if hasCopy}
-			<div class={['hero__content', so_o?.content]}>
+			<div class={['hero__content', pictured && !ruled && so_o?.firstColumn, so_o?.content]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 				{#if has(heading)}
 					<svelte:element
@@ -109,12 +113,12 @@
 			</div>
 		{/if}
 		{#if pictured}
-			<figure class={['hero__figure', so_o?.figure]}>
+			<figure class={['hero__figure', !beside && so_o?.secondColumn, so_o?.figure]}>
 				<SoImage {image} eager={so_eager} sizes={pictureSizes} frame={so_px?.media} class={['hero__media', so_o?.media]} />
 			</figure>
 		{/if}
 		{#if detailed}
-			<dl class={['hero__details', so_o?.facts]}>
+			<dl class={['hero__details', pictured && ruled && so_o?.firstColumn, pictured && beside && so_o?.secondColumn, so_o?.facts]}>
 				{#if dated}
 					<div class={['hero__date', so_o?.date]}>
 						<dt data-so-text={so_text?.('dateLabel')} class={['hero__date-label', so_o?.dateLabel]}>{dateLabel}</dt>
@@ -200,6 +204,7 @@
 	   columns the title takes beside the picture. */
 	.hero__board {
 		--hero-split: 6;
+		--hero-bleed-reveal: 100;
 		display: flex;
 		flex-direction: column;
 		width: 100%;
@@ -333,6 +338,7 @@
 
 	/* The details: the date cell, then the facts. Rows on a phone, parted by the cell's own rule. */
 	.hero__details {
+		--hero-arch-overlap: 100;
 		display: flex;
 		flex-direction: column;
 		min-width: 0;
@@ -642,7 +648,7 @@
 			grid-template-rows: auto;
 			align-content: end;
 			/* The room above the panel, where the picture is seen whole: more words grow the board, never the panel over it. */
-			padding-block-start: clamp(17rem, 24vw, 22rem);
+			padding-block-start: calc(clamp(17rem, 24vw, 22rem) * var(--hero-bleed-reveal) / 100);
 			overflow: visible;
 			background: none;
 		}
@@ -892,7 +898,6 @@
 		.hero__board:where(.hero--layout-aside.hero--pictured *) {
 			grid-template-rows: auto auto;
 			align-content: center;
-			column-gap: var(--so-space-2xl);
 		}
 		.hero__figure:where(.hero--layout-aside *) {
 			position: absolute;
@@ -902,7 +907,11 @@
 			inset-inline-start: calc(max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2) + min(100% - 2 * var(--so-container-gutter), var(--so-container-content)) * var(--hero-split) / 12);
 			min-height: 0;
 		}
-		.hero__content:where(.hero--layout-aside.hero--pictured *),
+		/* The room before the picture is inside the title's share, and shows the opening's own ground, not the title's. */
+		.hero__content:where(.hero--layout-aside.hero--pictured *) {
+			border-inline-end: var(--so-space-2xl) solid transparent;
+			background-clip: padding-box;
+		}
 		.hero__details:where(.hero--layout-aside.hero--pictured *) {
 			margin-inline-end: var(--so-space-2xl);
 		}
@@ -974,7 +983,7 @@
 		}
 		.hero__board:where(.hero--size-page.hero--pictured.hero--layout-bleed *) {
 			min-height: 36rem;
-			padding-block-start: clamp(15rem, 21vw, 19rem);
+			padding-block-start: calc(clamp(15rem, 21vw, 19rem) * var(--hero-bleed-reveal) / 100);
 		}
 		.hero__board:where(.hero--size-page.hero--pictured.hero--layout-aside *) {
 			min-height: 32rem;
@@ -1054,19 +1063,20 @@
 	}
 	@media (min-width: 1024px) {
 		.hero:where(.hero--layout-ledger.hero--pictured) {
+			container-type: inline-size;
 			padding: 0;
 		}
 		.hero__board:where(.hero--layout-ledger.hero--pictured *) {
-			--hero-edge: max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2);
-			grid-template-columns:
-				[edge] var(--hero-edge) [start] calc((100% - 2 * var(--hero-edge)) * var(--hero-split) / 12)
-				[split] minmax(0, 1fr) [end] var(--hero-edge) [page];
+			/* From the content's edge to the page's: the list and the picture run out over it on either side. */
+			--hero-edge: max(var(--so-container-gutter), (100cqi - var(--so-container-content)) / 2);
+			grid-template-columns: calc(100% * var(--hero-split) / 12) minmax(0, 1fr);
 			grid-template-rows: auto minmax(0, 1fr);
 			max-width: none;
 			min-height: 45.5rem;
+			padding-inline: var(--hero-edge);
 		}
 		.hero__content:where(.hero--layout-ledger.hero--pictured *) {
-			grid-area: 1 / start / auto / end;
+			grid-area: 1 / 1 / auto / -1;
 			display: grid;
 			grid-template-columns: minmax(0, 1fr) auto;
 			column-gap: var(--so-space-2xl);
@@ -1091,19 +1101,21 @@
 			margin-block-start: var(--so-space-xs);
 		}
 		.hero__figure:where(.hero--layout-ledger.hero--pictured *) {
-			grid-area: 2 / split / auto / page;
+			grid-area: 2 / 2;
+			margin-inline-end: calc(-1 * var(--hero-edge));
 			border-radius: 0;
 			object-position: 50% 45%;
 		}
 		.hero__details:where(.hero--layout-ledger.hero--pictured *) {
 			display: grid;
-			grid-area: 2 / edge / auto / split;
-			grid-template-columns: subgrid;
+			grid-area: 2 / 1;
+			grid-template-columns: var(--hero-edge) minmax(0, 1fr);
+			margin-inline-start: calc(-1 * var(--hero-edge));
 			grid-auto-rows: minmax(0, 1fr);
 			border-radius: 0;
 		}
 		.hero__fact:where(.hero--layout-ledger.hero--pictured *) {
-			grid-column: edge / split;
+			grid-column: 1 / -1;
 			grid-template-columns: subgrid;
 			align-content: center;
 			row-gap: var(--so-space-2xs);
@@ -1113,7 +1125,7 @@
 		}
 		.hero__fact-label:where(.hero--layout-ledger.hero--pictured *),
 		.hero__fact-value:where(.hero--layout-ledger.hero--pictured *) {
-			grid-column: start;
+			grid-column: 2;
 		}
 		.hero__fact-value:where(.hero--layout-ledger.hero--pictured *) {
 			font-size: var(--so-text-h2-size);
@@ -1141,11 +1153,13 @@
 			flex-flow: row wrap;
 		}
 		.hero__date:where(.hero--layout-stage.hero--pictured *) {
+			container-type: inline-size;
 			flex: 1 0 100%;
 			padding: var(--so-space-lg) var(--so-space-xl);
 		}
 		.hero__day:where(.hero--layout-stage.hero--pictured *) {
-			font-size: calc(3.5 * var(--so-text-date-size, var(--so-text-stat-size)));
+			/* As large as the date is set, down to what keeps a month whole where the title takes the larger share. */
+			font-size: min(3.5 * var(--so-text-date-size, var(--so-text-stat-size)), (31 + 10 * max(0, 7 - var(--hero-split))) * 1cqi);
 			line-height: 0.86;
 		}
 		.hero__fact:where(.hero--layout-stage.hero--pictured *) {
@@ -1243,8 +1257,7 @@
 		}
 		.hero__figure:where(.hero--layout-stage.hero--pictured:has(.hero__date) *) {
 			order: 1;
-			min-height: 0;
-			height: 11rem;
+			min-height: 11rem;
 			border-end-start-radius: 0;
 			border-end-end-radius: 0;
 		}
@@ -1323,7 +1336,7 @@
 		.hero__details:where(.hero--layout-arch.hero--pictured *) {
 			display: flex;
 			order: 0;
-			margin-block-start: calc(-1 * var(--so-space-2xl));
+			margin-block-start: calc(-1 * var(--so-space-2xl) * var(--hero-arch-overlap) / 100);
 			margin-inline: var(--so-space-sm);
 		}
 		.hero__content:where(.hero--layout-arch.hero--pictured *) {
@@ -1357,7 +1370,7 @@
 			grid-area: 2 / 1;
 			flex-flow: row wrap;
 			margin-block-end: var(--so-space-xl);
-			margin-inline-end: calc(-1 * var(--so-space-2xl));
+			margin-inline-end: calc(-1 * var(--so-space-2xl) * var(--hero-arch-overlap) / 100);
 		}
 		.hero__date:where(.hero--layout-arch *) {
 			flex: 1 0 100%;

@@ -72,28 +72,36 @@
 		<!-- Picture alone: no copy column to sit beside. -->
 		{#if hasCopy || !pictured}
 			<div class={['media__content', so_o?.content]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
-				{/if}
-				{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
-				{#if has(points)}
-					<ul class={['media__points', so_o?.points]}>
-						{#each points as point (point.id)}
-							<li class="media__point">
-								<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]} aria-hidden="true"><SoIcon name="check" /></span>
-								<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
-							</li>
-						{/each}
-					</ul>
-				{/if}
-				{#if hasActions}
-					<div class={['media__actions', so_o?.actions]}>
-						{#if hasAction}
-							<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+				{#if has(eyebrow) || has(heading)}
+					<div class={['media__rail', so_o?.headingRail]}>
+						{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="media__eyebrow">{eyebrow}</p>{/if}
+						{#if has(heading)}
+							<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['media__heading', so_o?.heading]}>{heading}</svelte:element>
 						{/if}
-						{#if hasLink}
-							<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+					</div>
+				{/if}
+				{#if has(body) || has(points) || hasActions}
+					<div class={['media__copy', so_o?.copyColumn]}>
+						{#if has(body)}<SoRichText data-so-text={so_text?.('body')} value={body} class={['media__body', so_o?.body]} />{/if}
+						{#if has(points)}
+							<ul class={['media__points', so_o?.points]}>
+								{#each points as point (point.id)}
+									<li class="media__point">
+										<span class={['media__mark', so_o?.mark, so_oi?.[point.id]?.mark]} aria-hidden="true"><SoIcon name="check" /></span>
+										<span data-so-text={so_text?.('points.text', point.id)}>{point.text}</span>
+									</li>
+								{/each}
+							</ul>
+						{/if}
+						{#if hasActions}
+							<div class={['media__actions', so_o?.actions]}>
+								{#if hasAction}
+									<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['media__action', so_o?.action]}>{actionLabel}</SoLink>
+								{/if}
+								{#if hasLink}
+									<SoLink data-so-text={so_text?.('linkLabel')} {link} appearance="text" class={['media__link', so_o?.link]}>{linkLabel}</SoLink>
+								{/if}
+							</div>
 						{/if}
 					</div>
 				{/if}
@@ -161,11 +169,22 @@
 	}
 
 	.media__content {
+		--media-heading-share: 5;
 		display: flex;
 		flex-direction: column;
 		align-items: flex-start;
 		justify-content: center;
 		gap: var(--so-space-md);
+		min-width: 0;
+	}
+	/* The heading and the copy, a box each, spaced as the column is: side by side from tablet up when there is no picture. */
+	.media__rail,
+	.media__copy {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		align-self: stretch;
+		gap: inherit;
 		min-width: 0;
 	}
 	.media__eyebrow {
@@ -287,27 +306,19 @@
 	@media (min-width: 768px) {
 		.media__content:where(.media--beside *) {
 			display: grid;
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-			grid-template-rows: auto auto auto 1fr;
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--media-heading-share) / 12) minmax(0, 1fr);
 			align-items: start;
 			column-gap: var(--so-space-2xl);
 			row-gap: var(--so-space-md);
 		}
-		.media__content:where(.media--beside *) > :global(*) {
-			grid-column: 2;
+		/* The text takes the first two of four rows, the points and the actions one each. */
+		.media__copy:where(.media--beside *) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: auto auto auto 1fr;
+			align-items: start;
 		}
-		.media__eyebrow:where(.media--beside *) {
-			grid-column: 1;
-			grid-row: 1;
-		}
-		.media__heading:where(.media--beside *) {
-			grid-column: 1;
-			grid-row: 1 / span 4;
-		}
-		.media__heading:where(.media--beside .media__eyebrow + *) {
-			grid-row: 2 / span 3;
-		}
-		:where(.media--beside .media__content) > :global(.media__body) {
+		:where(.media--beside .media__copy) > :global(.media__body) {
 			grid-row: 1 / span 2;
 		}
 	}

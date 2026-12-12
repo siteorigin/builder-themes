@@ -994,5 +994,143 @@
 			"lead": "",
 			"plans": []
 		}
+	},
+	"every-control": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Single session",
+					"price": "Set a fee",
+					"period": "per session",
+					"description": "Who this option suits and what it covers.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "What this option includes"
+									}
+								],
+								[
+									{
+										"text": "Another thing it includes"
+									}
+								],
+								[
+									{
+										"text": "A third thing it includes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Enquire",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				},
+				{
+					"id": "item-2",
+					"name": "Full term",
+					"price": "Set a fee",
+					"period": "per term",
+					"description": "Who this option suits and what it covers.",
+					"badge": "Suggested",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "What this option includes"
+									}
+								],
+								[
+									{
+										"text": "Another thing it includes"
+									}
+								],
+								[
+									{
+										"text": "A third thing it includes"
+									}
+								],
+								[
+									{
+										"text": "A fourth thing it includes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Enquire",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"maxWidth": "44rem"
+				}
+			}
+		}
+	},
+	"every-control-one": {
+		"props": {
+			"plans": [
+				{
+					"id": "item-1",
+					"name": "Single session",
+					"pricePrefix": "",
+					"price": "Set a fee",
+					"period": "per session",
+					"priceNote": "",
+					"description": "Who this option suits and what it covers.",
+					"badge": "",
+					"features": [
+						{
+							"type": "check",
+							"items": [
+								[
+									{
+										"text": "What this option includes"
+									}
+								],
+								[
+									{
+										"text": "Another thing it includes"
+									}
+								],
+								[
+									{
+										"text": "A third thing it includes"
+									}
+								]
+							]
+						}
+					],
+					"actionLabel": "Enquire",
+					"actionLink": {
+						"type": "email",
+						"target": "hello@example.com"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"grid": {
+				"base": {
+					"maxWidth": "44rem"
+				}
+			}
+		}
 	}
 }

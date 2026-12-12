@@ -68,5 +68,92 @@
 				}
 			]
 		}
+	},
+	"split-heading-narrow": {
+		"props": {
+			"actionLabel": "Ask about lessons for yourself or your child",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/ask"
+			},
+			"heading": "Simultaneous equations, worked through together"
+		},
+		"overrides": {
+			"opening": {
+				"base": {
+					"var:headingShare": 6
+				}
+			},
+			"container": {
+				"base": {
+					"var:workingShare": 50
+				}
+			}
+		}
+	},
+	"split-heading-wide": {
+		"props": {
+			"actionLabel": "Ask about lessons for yourself or your child",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/ask"
+			},
+			"heading": "Simultaneous equations, worked through together"
+		},
+		"overrides": {
+			"opening": {
+				"base": {
+					"var:headingShare": 8
+				}
+			},
+			"container": {
+				"base": {
+					"var:workingShare": 70
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"actionLabel": "Ask about lessons",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/ask"
+			}
+		},
+		"overrides": {
+			"root": {
+				"base": {
+					"minHeight": "2600px"
+				}
+			},
+			"container": {
+				"base": {
+					"rowGap": "120px",
+					"var:workingShare": 50
+				}
+			},
+			"intro": {
+				"base": {
+					"maxWidth": "1000px"
+				}
+			},
+			"opening": {
+				"base": {
+					"var:headingShare": 6,
+					"rowGap": "64px"
+				}
+			},
+			"step": {
+				"base": {
+					"paddingBlock": "72px"
+				}
+			},
+			"stepText": {
+				"base": {
+					"maxWidth": "220px"
+				}
+			}
+		}
 	}
 }

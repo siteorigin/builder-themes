@@ -59,6 +59,7 @@
 	/** Two times in figures alone read from the start time whichever way the page runs; with words, as the language has it. */
 	const figures = $derived(!/\p{L}/u.test(start.time + until));
 	const pictured = $derived(!!image?.src);
+	const hasLeaf = $derived(has(date) || has(ends) || (past && has(pastLabel)));
 	const shown = $derived(has(heading) || has(date) || has(ends) || pictured || !!so_editing);
 </script>
 
@@ -68,36 +69,42 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['notice__sheet', so_o?.container]}>
-		<div class={['notice__words', so_o?.words]}>
-			{#if has(backLabel) && has(backLink)}
-				<SoLink data-so-text={so_text?.('backLabel')} link={backLink} appearance="plain" class={['notice__back', so_o?.back]}>{backLabel}</SoLink>
-			{/if}
-			<div class="notice__title">
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['notice__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-				{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['notice__heading', String(heading).length > 34 && 'notice__heading--long', so_o?.heading]}>{heading}</svelte:element>{/if}
-				{#if has(place)}<p data-so-text={so_text?.('place')} class={['notice__place', so_o?.place]}>{place}</p>{/if}
-			</div>
-		</div>
-		{#if has(date) || has(ends) || (past && has(pastLabel))}
-			<div class={['notice__leaf', so_o?.leaf]}>
-				{#if so_editing}
-					{#if has(date)}<p class={['notice__date', so_o?.date]}><span data-so-text={so_text?.('date')} class="notice__rest">{date}</span></p>{/if}
-					{#if has(ends)}<p data-so-text={so_text?.('ends')} class={['notice__time', so_o?.time]}>{ends}</p>{/if}
-				{:else}
-					{#if has(date)}
-						<p class={['notice__date', so_o?.date]}>
-							{#if start.day}<span class="notice__day">{start.day}</span>{' '}{/if}<span class={['notice__rest', !start.day && 'notice__rest--whole']}>{start.rest}</span>
-						</p>
-					{/if}
-					{#if has(start.time) || has(until)}
-						<p class={['notice__time', so_o?.time]}>
-							{#if has(start.time) && has(until)}{#if figures}<bdo dir="ltr">{start.time} – {until}</bdo>{:else}<bdi>{start.time}</bdi> – <bdi>{until}</bdi>{/if}{:else}{start.time || until}{/if}
-						</p>
-					{/if}
+		<div class={['notice__opening', so_o?.opening]}>
+			<div class={['notice__words', so_o?.words]}>
+				{#if has(backLabel) && has(backLink)}
+					<SoLink data-so-text={so_text?.('backLabel')} link={backLink} appearance="plain" class={['notice__back', so_o?.back]}>{backLabel}</SoLink>
 				{/if}
-				{#if past && has(pastLabel)}<p data-so-text={so_text?.('pastLabel')} class={['notice__past', so_o?.past]}>{pastLabel}</p>{/if}
+				<div class="notice__title">
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['notice__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+					{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['notice__heading', String(heading).length > 34 && 'notice__heading--long', so_o?.heading]}>{heading}</svelte:element>{/if}
+					{#if has(place)}<p data-so-text={so_text?.('place')} class={['notice__place', so_o?.place]}>{place}</p>{/if}
+				</div>
 			</div>
-		{/if}
+			{#if hasLeaf || pictured}
+				<div class={['notice__side', !hasLeaf && 'notice__side--clear']}>
+					{#if hasLeaf}
+						<div class={['notice__leaf', so_o?.leaf]}>
+							{#if so_editing}
+								{#if has(date)}<p class={['notice__date', so_o?.date]}><span data-so-text={so_text?.('date')} class="notice__rest">{date}</span></p>{/if}
+								{#if has(ends)}<p data-so-text={so_text?.('ends')} class={['notice__time', so_o?.time]}>{ends}</p>{/if}
+							{:else}
+								{#if has(date)}
+									<p class={['notice__date', so_o?.date]}>
+										{#if start.day}<span class="notice__day">{start.day}</span>{' '}{/if}<span class={['notice__rest', !start.day && 'notice__rest--whole']}>{start.rest}</span>
+									</p>
+								{/if}
+								{#if has(start.time) || has(until)}
+									<p class={['notice__time', so_o?.time]}>
+										{#if has(start.time) && has(until)}{#if figures}<bdo dir="ltr">{start.time} – {until}</bdo>{:else}<bdi>{start.time}</bdi> – <bdi>{until}</bdi>{/if}{:else}{start.time || until}{/if}
+									</p>
+								{/if}
+							{/if}
+							{#if past && has(pastLabel)}<p data-so-text={so_text?.('pastLabel')} class={['notice__past', so_o?.past]}>{pastLabel}</p>{/if}
+						</div>
+					{/if}
+				</div>
+			{/if}
+		</div>
 		{#if pictured}
 			<figure class={['notice__figure', so_o?.figure]}>
 				<SoImage {image} eager={so_eager} sizes="(min-width: 1240px) 1190px, 100vw" frame={so_px?.media} class={['notice__media', so_o?.media]} />
@@ -112,13 +119,14 @@
 	.notice {
 		align-content: center;
 		--notice-foot: 0px;
+		--notice-picture-reveal: 100;
 		padding-inline: var(--so-container-gutter);
 		padding-block-end: var(--so-space-2xl);
 		background: var(--so-color-brand);
 		color: var(--so-color-on-brand);
 	}
 	.notice:where(.notice--pictured) {
-		--notice-foot: clamp(4rem, 12vw, 10rem);
+		--notice-foot: calc(clamp(4rem, 12vw, 10rem) * var(--notice-picture-reveal) / 100);
 		padding-block-end: 0;
 		background: linear-gradient(to top, var(--so-color-background) var(--notice-foot), var(--so-color-brand) var(--notice-foot));
 	}
@@ -130,9 +138,28 @@
 		margin-inline: auto;
 	}
 
+	/* The leaf and the words, one over the other on a phone and side by side from tablet. The poster's gap is theirs too. */
+	.notice__opening {
+		--notice-leaf-share: 4;
+		display: flex;
+		flex-direction: column;
+		gap: inherit;
+		min-width: 0;
+	}
+	/* The leaf's column. With no date over a picture, the column stays clear from tablet. */
+	.notice__side {
+		order: -1;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		min-width: 0;
+	}
+	.notice__side:where(.notice__side--clear) {
+		display: none;
+	}
+
 	/* The leaf hangs from the top of the page: square where it is torn off, round at its foot. */
 	.notice__leaf {
-		order: -1;
+		container-type: inline-size;
 		display: flex;
 		flex-direction: column;
 		gap: var(--so-space-xs);
@@ -160,7 +187,8 @@
 	}
 	.notice__rest {
 		font-family: var(--so-text-h2-family);
-		font-size: var(--so-text-h2-size);
+		/* A month's name stays whole in a narrow leaf, so it is held to the leaf's width */
+		font-size: min(var(--so-text-h2-size), 20cqi);
 		line-height: var(--so-text-h2-line-height);
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
@@ -264,8 +292,16 @@
 
 	@media (min-width: 768px) {
 		.notice__sheet {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
 			gap: var(--so-space-xl) var(--so-space-2xl);
+		}
+		.notice__opening {
+			flex-direction: row;
+		}
+		.notice__side {
+			flex: var(--notice-leaf-share) 1 0;
+		}
+		.notice__side:where(.notice__side--clear) {
+			display: block;
 		}
 		.notice__leaf {
 			justify-content: flex-end;
@@ -278,29 +314,26 @@
 		}
 		.notice__day {
 			/* design-lint-allow literal-font-size: two figures stay inside the leaf at any text size, so they are held to the page's width */
-			font-size: min(calc(2.9 * var(--so-text-display-size)), 19.5vw);
+			font-size: min(calc(2.9 * var(--so-text-display-size)), 19.5vw, 80cqi);
 		}
 		.notice__rest {
 			flex: none;
 			max-width: 100%;
 		}
 		.notice__words {
-			grid-column: 2;
+			/* A hair of width of its own, so that a third of the row never rounds up to the next. */
+			flex: calc(12 - var(--notice-leaf-share)) 1 0.02px;
 			justify-content: flex-end;
 			padding-block: var(--so-space-lg) 0;
 		}
-		.notice__words:where(:only-child) {
-			grid-column: 1 / -1;
-		}
 		.notice__figure {
-			grid-column: 1 / -1;
 			aspect-ratio: 5 / 2;
 		}
 	}
 	@media (min-width: 1024px) {
 		.notice__day {
 			/* design-lint-allow literal-font-size: two figures stay inside the leaf at any text size, so they are held to the page's width */
-			font-size: min(calc(3.4 * var(--so-text-display-size)), 19.5vw);
+			font-size: min(calc(3.4 * var(--so-text-display-size)), 19.5vw, 80cqi);
 		}
 		.notice__heading {
 			font-size: calc(1.4 * var(--so-text-display-size));

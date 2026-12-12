@@ -177,33 +177,40 @@
 			"tag": "section",
 			"children": [
 				{
-					"kind": "text",
-					"id": "eyebrow",
-					"tag": "p",
-					"text": {
-						"$prop": "eyebrow"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "heading",
-					"tag": {
-						"$prop": "headingLevel"
-					},
-					"text": {
-						"$prop": "heading"
-					},
-					"when": {
-						"$prop": "heading"
-					}
-				},
-				{
-					"kind": "text",
-					"id": "lead",
-					"tag": "p",
-					"text": {
-						"$prop": "lead"
-					}
+					"kind": "element",
+					"id": "introColumn",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "text",
+							"id": "eyebrow",
+							"tag": "p",
+							"text": {
+								"$prop": "eyebrow"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "heading",
+							"tag": {
+								"$prop": "headingLevel"
+							},
+							"text": {
+								"$prop": "heading"
+							},
+							"when": {
+								"$prop": "heading"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "lead",
+							"tag": "p",
+							"text": {
+								"$prop": "lead"
+							}
+						}
+					]
 				},
 				{
 					"kind": "element",
@@ -278,14 +285,46 @@
 			"styleControls": [
 				"maxWidth",
 				"rowGap"
-			]
+			],
+			"variables": {
+				"introShare": {
+					"css": "--info-intro-share",
+					"kind": "number",
+					"label": "Intro width",
+					"description": "In the Heading beside the panel layout, how many of twelve columns the heading and supporting text take on a desktop; the information takes the rest.",
+					"min": 5,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide information"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide intro"
+						}
+					]
+				}
+			}
+		},
+		"introColumn": {
+			"nodeId": "introColumn",
+			"label": "Intro column",
+			"styleControls": []
 		},
 		"intro": {
 			"nodeId": "intro",
 			"label": "Intro",
 			"styleControls": [
 				"gap",
-				"maxWidth"
+				"maxWidth",
+				"paddingBlock"
 			]
 		},
 		"heading": {
@@ -320,7 +359,9 @@
 			"label": "Row",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight",
+				"gap"
 			],
 			"list": "items"
 		},
@@ -360,6 +401,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Intro and information",
+			"part": "container",
+			"variable": "introShare",
+			"between": [
+				"introColumn",
+				"list"
+			],
+			"of": 12,
+			"sizing": "tracks"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

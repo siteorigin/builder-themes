@@ -33,7 +33,7 @@
 </script>
 
 <figure class={['video-block', `video-block--tone-${variant_tone}`, empty && `video-block--empty`, so_o?.root, className]} id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}>
-	<VideoPlayer {url} {title} {poster} {playback} class={so_o?.player} />
+	<div class="video-block__frame"><VideoPlayer {url} {title} {poster} {playback} class={so_o?.player} /></div>
 	{#if has(caption)}<figcaption data-so-text={so_text?.('caption')} class={['video-block__caption', so_o?.caption]}>{caption}</figcaption>{/if}
 </figure>
 
@@ -131,5 +131,21 @@
 	   placement's own layout would otherwise bring the box back. */
 	:global(:where(html:not([data-so-editing]))) .video-block--empty {
 		display: none !important;
+	}
+	/* The frame's shape is the player's own, and what holds its height takes it from there; a long title still makes it taller. */
+	.video-block__frame {
+		width: 100%;
+		min-width: 0;
+	}
+	:where(.video-block__frame) :global(.so-video) {
+		box-sizing: content-box;
+		aspect-ratio: 16 / 9;
+	}
+	:where(.video-block__frame) :global(.so-video.so-video.so-video.so-video.so-video) {
+		min-height: auto;
+		overflow: clip;
+	}
+	:where(.video-block__frame) :global(.so-video.so-video.so-video)::before {
+		aspect-ratio: inherit;
 	}
 </style>

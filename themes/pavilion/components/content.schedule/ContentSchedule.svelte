@@ -134,14 +134,24 @@
 		{#if hasIntro}
 			<div class={['schedule__intro', so_o?.intro]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="schedule__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}
-					<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['schedule__heading', so_o?.heading]}>{heading}</svelte:element>
+				{#if has(heading) || has(lead)}
+					<div class={['schedule__opening', so_o?.introColumns]}>
+						{#if has(heading)}
+							<div class={['schedule__heading-column', so_o?.headingColumn]}>
+								<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['schedule__heading', so_o?.heading]}>{heading}</svelte:element>
+							</div>
+						{/if}
+						{#if has(lead)}
+							<div class={['schedule__lead-column', so_o?.leadColumn]}>
+								<p data-so-text={so_text?.('lead')} class={['schedule__lead', so_o?.lead]}>{lead}</p>
+							</div>
+						{/if}
+					</div>
 				{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['schedule__lead', so_o?.lead]}>{lead}</p>{/if}
 			</div>
 		{/if}
 		{#if has(days) || hasAction}
-			<div class="schedule__body">
+			<div class={['schedule__body', so_o?.body]}>
 				{#if has(days)}
 					<div class={['schedule__days', days.length > 1 && 'schedule__days--several']}>
 						{#each days as day (day.id)}
@@ -153,7 +163,7 @@
 									{#each day.items as { item, time, at } (item.id)}
 										<li class={['schedule__item', book && `schedule__item--ground-${at % 7}`, book && at % 2 === 1 && 'schedule__item--turned', book && item.image?.src && 'schedule__item--pictured', so_o?.item]}>
 											{#if book && item.image?.src}
-												<div class="schedule__figure"><SoImage image={item.image} sizes="(min-width: 768px) 58vw, 100vw" fallbackAlt="" class={['schedule__picture', so_o?.picture]} /></div>
+												<div class={['schedule__figure', so_o?.photoFrame]}><SoImage image={item.image} sizes="(min-width: 768px) 58vw, 100vw" fallbackAlt="" class={['schedule__picture', so_o?.picture]} /></div>
 											{/if}
 											<!-- The rail: when it starts and how long it runs, then where; the session beside it. -->
 											{#if has(time) || has(words(item.length)) || has(words(item.place))}
@@ -170,7 +180,7 @@
 												</div>
 											{/if}
 											{#if [item.label, item.title, item.people, item.details].some((v) => has(words(v)))}
-												<div class="schedule__session">
+												<div class={['schedule__session', so_o?.session]}>
 													{#if has(words(item.label))}<p data-so-text={so_text?.('items.label', item.id)} class={['schedule__label', so_o?.label]}>{item.label}</p>{/if}
 													{#if has(words(item.title))}
 														<svelte:element this={has(day.label) ? sessionHeading : dayHeading} class={['schedule__title', so_o?.title]}>
@@ -230,8 +240,11 @@
 		padding-block: var(--so-space-section);
 		padding-inline: var(--so-container-gutter);
 	}
+	/* The Container's picture share, in the Picture book layout: how many of twelve columns each picture takes. */
 	.schedule__inner {
-		display: grid;
+		--schedule-picture-share: 7;
+		display: flex;
+		flex-direction: column;
 		gap: var(--so-space-xl);
 		max-width: var(--so-container-content);
 		margin-inline: auto;
@@ -242,6 +255,17 @@
 		flex-direction: column;
 		gap: var(--so-space-xs);
 		max-width: 44em;
+	}
+	/* The heading over its lead, spaced as the intro is; the Picture book layout sets them side by side (below). */
+	.schedule__opening {
+		--schedule-heading-share: 7;
+		display: flex;
+		flex-direction: column;
+		gap: inherit;
+	}
+	.schedule__heading-column,
+	.schedule__lead-column {
+		min-width: 0;
 	}
 	.schedule__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -263,7 +287,7 @@
 		text-transform: var(--so-text-h2-transform);
 		max-width: 22em;
 	}
-	.schedule__lead:where(:not(:first-child)) {
+	.schedule__lead:where(:not(.schedule__opening:first-child > .schedule__lead-column:first-child > *)) {
 		margin-block-start: var(--so-space-xs);
 	}
 	.schedule__lead {
@@ -320,12 +344,13 @@
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		row-gap: var(--so-space-2xs);
+		align-content: start;
 		padding: var(--so-space-md);
 	}
 	/* The session's lines keep together at the top when the rail beside it runs taller. */
 	.schedule__session {
-		display: grid;
-		align-content: start;
+		display: flex;
+		flex-direction: column;
 		row-gap: var(--so-space-2xs);
 		min-width: 0;
 	}
@@ -450,7 +475,6 @@
 		.schedule__item {
 			grid-template-columns: 7.5rem minmax(0, 1fr);
 			column-gap: var(--so-space-lg);
-			align-content: start;
 			padding-inline: var(--so-space-lg);
 		}
 		.schedule__day-heading {
@@ -688,6 +712,7 @@
 		font-weight: var(--so-text-h2-weight);
 		letter-spacing: var(--so-text-h2-tracking);
 		text-wrap: balance;
+		overflow-wrap: break-word;
 	}
 	.schedule__link-text:where(.schedule--layout-book *) {
 		outline-color: currentColor;
@@ -704,15 +729,16 @@
 			min-height: clamp(22rem, 40vw, 36rem);
 		}
 		.schedule__item:where(.schedule__item--pictured) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc(100% * var(--schedule-picture-share) / 12) minmax(0, 1fr);
 		}
 		.schedule__item:where(.schedule__item--pictured.schedule__item--turned) {
 			/* In line with the page's content, until that would leave a large time no room beside its picture. */
-			--schedule-outer: max(var(--so-container-gutter), min((100vw - var(--so-container-content)) / 2, 41.6vw - 27rem));
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+			--schedule-outer: max(var(--so-container-gutter), min((100vw - var(--so-container-content)) / 2, 8.32vw * (12 - var(--schedule-picture-share)) - 27rem));
+			grid-template-columns: minmax(0, 1fr) calc(100% * var(--schedule-picture-share) / 12);
 		}
 		.schedule__figure {
 			grid-area: 1 / 1 / -1 / 2;
+			place-self: stretch;
 			aspect-ratio: auto;
 		}
 		.schedule__figure:where(.schedule__item--turned *) {
@@ -739,7 +765,7 @@
 		}
 		.schedule__start {
 			/* design-lint-allow literal-font-size: the display size, held to the column so a time is never cut when a reader enlarges text */
-			font-size: calc(1.75 * min(var(--so-text-display-size), 6.85vw));
+			font-size: calc(1.75 * min(var(--so-text-display-size), 6.85vw * (12 - var(--schedule-picture-share)) / 5));
 		}
 		.schedule__rest {
 			margin-block-start: var(--so-space-xs);
@@ -748,22 +774,19 @@
 	@media (min-width: 1024px) {
 		.schedule__start {
 			/* design-lint-allow literal-font-size: the display size, held to the column so a time is never cut when a reader enlarges text */
-			font-size: calc(2.2 * min(var(--so-text-display-size), 5.7vw));
+			font-size: calc(2.2 * min(var(--so-text-display-size), 5.7vw * (12 - var(--schedule-picture-share)) / 5));
 		}
-		.schedule__intro:where(.schedule--layout-book *):where(:has(> .schedule__lead)) {
+		.schedule__opening:where(.schedule--layout-book *):where(:has(> .schedule__lead-column)) {
 			display: grid;
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--schedule-heading-share) / 12) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			align-items: end;
-		}
-		.schedule__eyebrow:where(.schedule--layout-book *) {
-			grid-column: 1 / -1;
 		}
 	}
 	@media (min-width: 1200px) {
 		.schedule__start {
 			/* design-lint-allow literal-font-size: the display size, held to the column so a time is never cut when a reader enlarges text */
-			font-size: calc(2.4 * min(var(--so-text-display-size), 5.6vw));
+			font-size: calc(2.4 * min(var(--so-text-display-size), 5.6vw * (12 - var(--schedule-picture-share)) / 5));
 		}
 	}
 </style>

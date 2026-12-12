@@ -226,59 +226,89 @@
 					"tag": "div",
 					"children": [
 						{
-							"kind": "link",
-							"id": "back",
-							"link": {
-								"$prop": "backLink"
-							},
-							"label": {
-								"$prop": "backLabel"
-							},
-							"appearance": "plain",
-							"when": {
-								"$prop": "backLabel"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "eyebrow",
-							"tag": "p",
-							"text": {
-								"$prop": "eyebrow"
-							},
-							"when": {
-								"$prop": "eyebrow"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "heading",
-							"tag": {
-								"$prop": "headingLevel"
-							},
-							"text": {
-								"$prop": "heading"
-							},
-							"when": {
-								"$prop": "heading"
-							}
-						},
-						{
-							"kind": "text",
-							"id": "lead",
-							"tag": "p",
-							"text": {
-								"$prop": "lead"
-							},
-							"when": {
-								"$prop": "lead"
-							}
+							"kind": "element",
+							"id": "intro",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "link",
+									"id": "back",
+									"link": {
+										"$prop": "backLink"
+									},
+									"label": {
+										"$prop": "backLabel"
+									},
+									"appearance": "plain",
+									"when": {
+										"$prop": "backLabel"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "eyebrow",
+									"tag": "p",
+									"text": {
+										"$prop": "eyebrow"
+									},
+									"when": {
+										"$prop": "eyebrow"
+									}
+								},
+								{
+									"kind": "element",
+									"id": "headingColumn",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "heading",
+											"tag": {
+												"$prop": "headingLevel"
+											},
+											"text": {
+												"$prop": "heading"
+											},
+											"when": {
+												"$prop": "heading"
+											}
+										}
+									]
+								},
+								{
+									"kind": "element",
+									"id": "leadColumn",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "text",
+											"id": "lead",
+											"tag": "p",
+											"text": {
+												"$prop": "lead"
+											},
+											"when": {
+												"$prop": "lead"
+											}
+										}
+									]
+								}
+							]
 						},
 						{
 							"kind": "element",
 							"id": "board",
 							"tag": "div",
 							"children": [
+								{
+									"kind": "element",
+									"id": "figure",
+									"tag": "figure",
+									"when": {
+										"$prop": "image"
+									},
+									"children": []
+								},
 								{
 									"kind": "element",
 									"id": "md-activities",
@@ -297,6 +327,12 @@
 													"id": "cell",
 													"tag": "li",
 													"children": [
+														{
+															"kind": "element",
+															"id": "drawing",
+															"tag": "div",
+															"children": []
+														},
 														{
 															"kind": "text",
 															"id": "activity",
@@ -355,6 +391,41 @@
 				"maxWidth"
 			]
 		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"rowGap"
+			],
+			"variables": {
+				"headingShare": {
+					"css": "--activities-heading-share",
+					"kind": "number",
+					"label": "Heading width",
+					"description": "How many of twelve columns the heading takes beside the purpose, from desktop up; the purpose takes the rest.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide text"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide heading"
+						}
+					]
+				}
+			}
+		},
 		"back": {
 			"nodeId": "back",
 			"label": "Back to list",
@@ -371,6 +442,11 @@
 				"color"
 			]
 		},
+		"headingColumn": {
+			"nodeId": "headingColumn",
+			"label": "Heading column",
+			"styleControls": []
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -379,6 +455,11 @@
 				"color",
 				"maxWidth"
 			]
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Purpose column",
+			"styleControls": []
 		},
 		"lead": {
 			"nodeId": "lead",
@@ -394,6 +475,39 @@
 			"label": "Activity board",
 			"styleControls": [
 				"radius"
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--activities-picture-share",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "How many of twelve columns the picture takes beside the activities, from desktop up; the activities take the rest.",
+					"min": 7,
+					"max": 9,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 7,
+							"label": "More room for activities"
+						},
+						{
+							"value": 8,
+							"label": "Original picture width"
+						},
+						{
+							"value": 9,
+							"label": "Wider picture"
+						}
+					]
+				}
+			}
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Image frame",
+			"styleControls": [
+				"aspectRatio"
 			]
 		},
 		"media": {
@@ -414,7 +528,16 @@
 				"paddingBlock",
 				"paddingInline",
 				"minHeight",
-				"background"
+				"background",
+				"gap"
+			],
+			"list": "activities"
+		},
+		"drawing": {
+			"nodeId": "drawing",
+			"label": "Drawing",
+			"styleControls": [
+				"width"
 			],
 			"list": "activities"
 		},
@@ -441,6 +564,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Heading and purpose",
+			"part": "intro",
+			"variable": "headingShare",
+			"between": [
+				"headingColumn",
+				"leadColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {},
 	"examples": []
 }

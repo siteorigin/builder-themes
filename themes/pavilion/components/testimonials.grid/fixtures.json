@@ -211,5 +211,65 @@
 				}
 			]
 		}
+	},
+	"every-control": {
+		"props": {
+			"heading": "What people say",
+			"items": [
+				{
+					"id": "item-1",
+					"quote": "A short quote, in the person's own words, used with their permission.",
+					"name": "Person 1",
+					"role": "Their connection",
+					"source": "",
+					"portrait": {
+						"assetId": "@media:charity-portrait",
+						"alt": ""
+					},
+					"featured": true
+				},
+				{
+					"id": "item-2",
+					"quote": "A short quote, in the person's own words, used with their permission.",
+					"name": "Person 2",
+					"role": "Their connection",
+					"source": "Where it was said",
+					"portrait": {
+						"assetId": "@media:charity-portrait",
+						"alt": ""
+					},
+					"featured": false
+				},
+				{
+					"id": "item-3",
+					"quote": "A short quote, in the person's own words, used with their permission.",
+					"name": "Person 3",
+					"role": "Their connection",
+					"source": "",
+					"portrait": {
+						"assetId": "@media:charity-portrait",
+						"alt": ""
+					},
+					"featured": false
+				}
+			]
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"rowGap": "5rem"
+				}
+			},
+			"featuredCard": {
+				"base": {
+					"rowGap": "6rem"
+				}
+			},
+			"attribution": {
+				"base": {
+					"columnGap": "3rem"
+				}
+			}
+		}
 	}
 }

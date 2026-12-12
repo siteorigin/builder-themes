@@ -438,5 +438,155 @@
 				}
 			]
 		}
+	},
+	"every-control": {
+		"props": {
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "With a picture",
+					"title": "A row with its picture",
+					"text": "A sentence or two about the row beside its picture.",
+					"image": {
+						"assetId": "@media:charity-hall",
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Without one",
+					"title": "A row with no picture",
+					"text": "A sentence or two about this row, which has no picture and is laid out as a ruled row.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "A text link",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "With a picture",
+					"title": "Another pictured row",
+					"text": "A sentence or two about the third row.",
+					"image": {
+						"assetId": "@media:charity-garden",
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				}
+			]
+		},
+		"overrides": {
+			"row": {
+				"base": {
+					"paddingBlockStart": "112px"
+				}
+			},
+			"rowCopy": {
+				"base": {
+					"rowGap": "44px"
+				}
+			}
+		}
+	},
+	"every-control-no-pictures": {
+		"props": {
+			"eyebrow": "The week",
+			"heading": "Four rows, both sides",
+			"items": [
+				{
+					"id": "item-1",
+					"eyebrow": "Mornings",
+					"title": "Drop-in cafe",
+					"text": "Weekday mornings are for sitting down. Hot drinks, a quiet table and a volunteer at the counter.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "See the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-2",
+					"eyebrow": "Afternoons",
+					"title": "Learning together",
+					"text": "Short classes and drop-in help with reading, computers and forms.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "See the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-3",
+					"eyebrow": "Evenings",
+					"title": "Groups that meet weekly",
+					"text": "Choir, youth club and a walking group, each with a named contact.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "end",
+					"linkLabel": "See the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				},
+				{
+					"id": "item-4",
+					"eyebrow": "Weekends",
+					"title": "Hire the hall",
+					"text": "Rooms for celebrations, classes and meetings, at a fair rate for local groups.",
+					"image": {
+						"assetId": null,
+						"alt": ""
+					},
+					"side": "start",
+					"linkLabel": "See the timetable",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/link"
+					}
+				}
+			]
+		},
+		"overrides": {
+			"row": {
+				"base": {
+					"paddingBlockStart": "112px"
+				}
+			},
+			"rowCopy": {
+				"base": {
+					"rowGap": "44px"
+				}
+			}
+		}
 	}
 }

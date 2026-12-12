@@ -147,5 +147,224 @@
 				}
 			]
 		}
+	},
+	"split-heading-narrow-word": {
+		"props": {
+			"actionLabel": "Tell us you are coming",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"image": {
+				"assetId": "@media:charity-meal",
+				"alt": "Four neighbours sharing soup and bread at a long table in the hall"
+			},
+			"backLabel": "All programmes",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/programmes"
+			},
+			"heading": "Neighbourhood lunches"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"split-heading-narrow": {
+		"props": {
+			"actionLabel": "Offer to help as a fixer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"heading": "Repair workshop for small electrical and household items",
+			"eyebrow": "Making and mending",
+			"lead": "Keeping household things in use, and passing on the skills to mend them.",
+			"image": {
+				"assetId": "@media:charity-repair",
+				"alt": "A volunteer opening up a toaster at a workbench"
+			},
+			"activities": [
+				{
+					"id": "item-1",
+					"text": "Looking over what people bring",
+					"drawing": "lens"
+				},
+				{
+					"id": "item-2",
+					"text": "Mending small electrical and household items",
+					"drawing": "plug"
+				},
+				{
+					"id": "item-3",
+					"text": "Mending bicycles and furniture",
+					"drawing": "bicycle"
+				},
+				{
+					"id": "item-4",
+					"text": "Sharing repair skills",
+					"drawing": "speech"
+				},
+				{
+					"id": "item-5",
+					"text": "Looking over what people bring and deciding whether it can be mended safely",
+					"drawing": "none"
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 5
+				}
+			},
+			"board": {
+				"base": {
+					"var:pictureShare": 7
+				}
+			}
+		}
+	},
+	"split-heading-wide": {
+		"props": {
+			"actionLabel": "Offer to help as a fixer",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"heading": "Repair workshop for small electrical and household items",
+			"eyebrow": "Making and mending",
+			"lead": "Keeping household things in use, and passing on the skills to mend them.",
+			"image": {
+				"assetId": "@media:charity-repair",
+				"alt": "A volunteer opening up a toaster at a workbench"
+			},
+			"activities": [
+				{
+					"id": "item-1",
+					"text": "Looking over what people bring",
+					"drawing": "lens"
+				},
+				{
+					"id": "item-2",
+					"text": "Mending small electrical and household items",
+					"drawing": "plug"
+				},
+				{
+					"id": "item-3",
+					"text": "Mending bicycles and furniture",
+					"drawing": "bicycle"
+				},
+				{
+					"id": "item-4",
+					"text": "Sharing repair skills",
+					"drawing": "speech"
+				},
+				{
+					"id": "item-5",
+					"text": "Looking over what people bring and deciding whether it can be mended safely",
+					"drawing": "none"
+				}
+			]
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 8
+				}
+			},
+			"board": {
+				"base": {
+					"var:pictureShare": 9
+				}
+			}
+		}
+	},
+	"split-heading-narrow-short": {
+		"props": {
+			"actionLabel": "Tell us you are coming",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"image": {
+				"assetId": "@media:charity-meal",
+				"alt": "Four neighbours sharing soup and bread at a long table in the hall"
+			},
+			"backLabel": "All programmes",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/programmes"
+			}
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 5
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"actionLabel": "Tell us you are coming",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/contact"
+			},
+			"image": {
+				"assetId": "@media:charity-meal",
+				"alt": "Four neighbours sharing soup and bread at a long table in the hall"
+			},
+			"backLabel": "All programmes",
+			"backLink": {
+				"type": "url",
+				"target": "https://example.com/programmes"
+			}
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"var:headingShare": 6,
+					"paddingBlock": "96px",
+					"paddingInline": "64px",
+					"rowGap": "64px"
+				}
+			},
+			"heading": {
+				"base": {
+					"maxWidth": "300px"
+				}
+			},
+			"lead": {
+				"base": {
+					"maxWidth": "260px"
+				}
+			},
+			"board": {
+				"base": {
+					"var:pictureShare": 7
+				}
+			},
+			"figure": {
+				"base": {
+					"aspectRatio": "1 / 1"
+				}
+			},
+			"cell": {
+				"base": {
+					"gap": "96px"
+				}
+			},
+			"drawing": {
+				"base": {
+					"width": "120px"
+				}
+			}
+		}
 	}
 }

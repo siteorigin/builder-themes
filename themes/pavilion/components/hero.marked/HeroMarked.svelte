@@ -60,46 +60,54 @@
 	class={['hero', 'marked', 'so-section', `marked--tone-${variant_tone}`, so_o?.root, className]}
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
-	<div class={['marked__page', hasWork && 'marked__page--worked', so_o?.container]}>
+	<div class={['marked__page', so_o?.container]}>
 		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['marked__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 		{#if has(heading) || has(addition)}
-			<svelte:element this={headingLevel} class={['marked__heading', long && 'marked__heading--long', so_o?.heading]}>
-				<span data-so-text={so_text?.('heading')}>{heading}</span>
-				{#if has(addition)}
-					<span class={['marked__addition', so_o?.addition]}>
-						<svg class="marked__caret" viewBox="0 0 40 60" aria-hidden="true"><path d="M4 56C10 40 16 22 21 5c4 17 9 34 15 50" /></svg>
-						<span data-so-text={so_text?.('addition')} class="marked__word">{addition}</span>
-					</span>
-				{/if}
-			</svelte:element>
-		{/if}
-		{#if has(lead) || hasActions}
-			<div class={['marked__content', so_o?.content]}>
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['marked__lead', so_o?.lead]}>{lead}</p>{/if}
-				{#if hasActions}
-					<div class={['marked__actions', so_o?.actions]}>
-						{#if hasPrimary}
-							<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['marked__action', so_o?.action]}>{primaryLabel}</SoLink>
-						{/if}
-						{#if hasSecondary}
-							<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="plain" class={['marked__route', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
-						{/if}
-					</div>
-				{/if}
+			<div class="marked__title">
+				<svelte:element this={headingLevel} class={['marked__heading', long && 'marked__heading--long', so_o?.heading]}>
+					<span data-so-text={so_text?.('heading')}>{heading}</span>
+					{#if has(addition)}
+						<span class={['marked__addition', so_o?.addition]}>
+							<svg class="marked__caret" viewBox="0 0 40 60" aria-hidden="true"><path d="M4 56C10 40 16 22 21 5c4 17 9 34 15 50" /></svg>
+							<span data-so-text={so_text?.('addition')} class="marked__word">{addition}</span>
+						</span>
+					{/if}
+				</svelte:element>
 			</div>
 		{/if}
-		{#if hasWork}
-			<div class={['marked__work', so_o?.work]}>
-				{#if hasSum}
-					<p class={['marked__sum', so_o?.sum]}>
-						{#if has(question)}<span data-so-text={so_text?.('question')}>{@render figures(question)}</span>{/if}
-						{#if has(attempt)}
-							<del class={['marked__attempt', so_o?.attempt]}><span data-so-text={so_text?.('attempt')}>{@render figures(attempt)}</span><svg class="marked__strike" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M2 31C28 26 62 15 98 7" /></svg></del>
-						{/if}
-						{#if has(answer)}<span data-so-text={so_text?.('answer')} class={['marked__answer', so_o?.answer]}>{@render figures(answer)}</span>{/if}
-					</p>
+		{#if has(lead) || hasActions || hasWork}
+			<div class={['marked__foot', hasWork && 'marked__foot--worked', so_o?.foot]}>
+				{#if has(lead) || hasActions}
+					<div class={['marked__copy', so_o?.copyColumn]}>
+						<div class={['marked__content', so_o?.content]}>
+							{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['marked__lead', so_o?.lead]}>{lead}</p>{/if}
+							{#if hasActions}
+								<div class={['marked__actions', so_o?.actions]}>
+									{#if hasPrimary}
+										<SoLink data-so-text={so_text?.('primaryLabel')} link={primaryLink} appearance="primary" class={['marked__action', so_o?.action]}>{primaryLabel}</SoLink>
+									{/if}
+									{#if hasSecondary}
+										<SoLink data-so-text={so_text?.('secondaryLabel')} link={secondaryLink} appearance="plain" class={['marked__route', so_o?.secondaryAction]}>{secondaryLabel}</SoLink>
+									{/if}
+								</div>
+							{/if}
+						</div>
+					</div>
 				{/if}
-				{#if has(remark)}<p data-so-text={so_text?.('remark')} class={['marked__remark', so_o?.remark]}>{@render figures(remark)}</p>{/if}
+				{#if hasWork}
+					<div class={['marked__work', so_o?.work]}>
+						{#if hasSum}
+							<p class={['marked__sum', so_o?.sum]}>
+								{#if has(question)}<span data-so-text={so_text?.('question')}>{@render figures(question)}</span>{/if}
+								{#if has(attempt)}
+									<del class={['marked__attempt', so_o?.attempt]}><span data-so-text={so_text?.('attempt')}>{@render figures(attempt)}</span><svg class="marked__strike" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M2 31C28 26 62 15 98 7" /></svg></del>
+								{/if}
+								{#if has(answer)}<span data-so-text={so_text?.('answer')} class={['marked__answer', so_o?.answer]}>{@render figures(answer)}</span>{/if}
+							</p>
+						{/if}
+						{#if has(remark)}<p data-so-text={so_text?.('remark')} class={['marked__remark', so_o?.remark]}>{@render figures(remark)}</p>{/if}
+					</div>
+				{/if}
 			</div>
 		{/if}
 	</div>
@@ -222,6 +230,17 @@
 		stroke-linejoin: round;
 	}
 
+	/* The text and the worked line under the heading, the page's gap between them. */
+	.marked__foot {
+		--marked-copy-share: 5;
+		display: flex;
+		flex-direction: column;
+		gap: inherit;
+		min-width: 0;
+	}
+	.marked__copy {
+		min-width: 0;
+	}
 	.marked__content {
 		display: flex;
 		flex-direction: column;
@@ -354,11 +373,23 @@
 			column-gap: var(--so-space-2xl);
 			row-gap: var(--so-space-xl);
 		}
-		.marked__page:where(.marked__page--worked) {
-			grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+		.marked__foot:where(.marked__foot--worked) {
+			flex-direction: row;
 		}
-		.marked__page > :where(.marked__eyebrow, .marked__heading) {
-			grid-column: 1 / -1;
+		.marked__copy:where(.marked__foot--worked *) {
+			flex: var(--marked-copy-share) 1 0;
+		}
+		.marked__work {
+			/* A hair of width of its own, so that the text's share of the row never rounds up to the next. */
+			flex: calc(12 - var(--marked-copy-share)) 1 0.02px;
+		}
+		/* With no text beside it, the worked line keeps the first columns. */
+		.marked__work:where(:only-child) {
+			flex-grow: var(--marked-copy-share);
+		}
+		.marked__foot:where(:not(:has(.marked__copy)))::after {
+			content: '';
+			flex: calc(12 - var(--marked-copy-share)) 1 0;
 		}
 	}
 	@media (min-width: 1024px) {

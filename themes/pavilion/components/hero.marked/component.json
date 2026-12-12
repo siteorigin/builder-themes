@@ -206,112 +206,126 @@
 						},
 						{
 							"kind": "element",
-							"id": "content",
+							"id": "foot",
 							"tag": "div",
 							"children": [
 								{
-									"kind": "text",
-									"id": "lead",
-									"tag": "p",
-									"text": {
-										"$prop": "lead"
-									},
-									"when": {
-										"$prop": "lead"
-									}
-								},
-								{
 									"kind": "element",
-									"id": "actions",
+									"id": "copyColumn",
 									"tag": "div",
 									"children": [
 										{
-											"kind": "link",
-											"id": "action",
-											"link": {
-												"$prop": "primaryLink"
-											},
-											"label": {
-												"$prop": "primaryLabel"
-											},
-											"appearance": "primary",
-											"when": {
-												"$prop": "primaryLabel"
-											}
-										},
-										{
-											"kind": "link",
-											"id": "secondaryAction",
-											"link": {
-												"$prop": "secondaryLink"
-											},
-											"label": {
-												"$prop": "secondaryLabel"
-											},
-											"appearance": "plain",
-											"when": {
-												"$prop": "secondaryLabel"
-											}
-										}
-									]
-								}
-							]
-						},
-						{
-							"kind": "element",
-							"id": "work",
-							"tag": "div",
-							"children": [
-								{
-									"kind": "element",
-									"id": "sum",
-									"tag": "p",
-									"children": [
-										{
-											"kind": "text",
-											"id": "md-question",
-											"tag": "span",
-											"text": {
-												"$prop": "question"
-											},
-											"when": {
-												"$prop": "question"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "attempt",
-											"tag": "span",
-											"text": {
-												"$prop": "attempt"
-											},
-											"when": {
-												"$prop": "attempt"
-											}
-										},
-										{
-											"kind": "text",
-											"id": "answer",
-											"tag": "span",
-											"text": {
-												"$prop": "answer"
-											},
-											"when": {
-												"$prop": "answer"
-											}
+											"kind": "element",
+											"id": "content",
+											"tag": "div",
+											"children": [
+												{
+													"kind": "text",
+													"id": "lead",
+													"tag": "p",
+													"text": {
+														"$prop": "lead"
+													},
+													"when": {
+														"$prop": "lead"
+													}
+												},
+												{
+													"kind": "element",
+													"id": "actions",
+													"tag": "div",
+													"children": [
+														{
+															"kind": "link",
+															"id": "action",
+															"link": {
+																"$prop": "primaryLink"
+															},
+															"label": {
+																"$prop": "primaryLabel"
+															},
+															"appearance": "primary",
+															"when": {
+																"$prop": "primaryLabel"
+															}
+														},
+														{
+															"kind": "link",
+															"id": "secondaryAction",
+															"link": {
+																"$prop": "secondaryLink"
+															},
+															"label": {
+																"$prop": "secondaryLabel"
+															},
+															"appearance": "plain",
+															"when": {
+																"$prop": "secondaryLabel"
+															}
+														}
+													]
+												}
+											]
 										}
 									]
 								},
 								{
-									"kind": "text",
-									"id": "remark",
-									"tag": "p",
-									"text": {
-										"$prop": "remark"
-									},
-									"when": {
-										"$prop": "remark"
-									}
+									"kind": "element",
+									"id": "work",
+									"tag": "div",
+									"children": [
+										{
+											"kind": "element",
+											"id": "sum",
+											"tag": "p",
+											"children": [
+												{
+													"kind": "text",
+													"id": "md-question",
+													"tag": "span",
+													"text": {
+														"$prop": "question"
+													},
+													"when": {
+														"$prop": "question"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "attempt",
+													"tag": "span",
+													"text": {
+														"$prop": "attempt"
+													},
+													"when": {
+														"$prop": "attempt"
+													}
+												},
+												{
+													"kind": "text",
+													"id": "answer",
+													"tag": "span",
+													"text": {
+														"$prop": "answer"
+													},
+													"when": {
+														"$prop": "answer"
+													}
+												}
+											]
+										},
+										{
+											"kind": "text",
+											"id": "remark",
+											"tag": "p",
+											"text": {
+												"$prop": "remark"
+											},
+											"when": {
+												"$prop": "remark"
+											}
+										}
+									]
 								}
 							]
 						}
@@ -362,6 +376,42 @@
 			"styleControls": [
 				"color"
 			]
+		},
+		"foot": {
+			"nodeId": "foot",
+			"label": "Text and marked work",
+			"styleControls": [],
+			"variables": {
+				"copyShare": {
+					"css": "--marked-copy-share",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the text and actions take beside the marked work, from tablet up; the marked work takes the rest.",
+					"min": 4,
+					"max": 8,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide example"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide text"
+						}
+					]
+				}
+			}
+		},
+		"copyColumn": {
+			"nodeId": "copyColumn",
+			"label": "Text column",
+			"styleControls": []
 		},
 		"content": {
 			"nodeId": "content",
@@ -465,6 +515,20 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Text and marked work",
+			"part": "foot",
+			"variable": "copyShare",
+			"between": [
+				"copyColumn",
+				"work"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",

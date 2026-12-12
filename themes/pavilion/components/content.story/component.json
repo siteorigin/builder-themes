@@ -328,20 +328,98 @@
 				"background",
 				"color",
 				"minHeight"
-			]
+			],
+			"variables": {
+				"photoOverlap": {
+					"css": "--story-photo-overlap",
+					"kind": "number",
+					"label": "Photo overlap (%)",
+					"description": "How far the picture rises over the opening, as a percentage of the design’s own overlap.",
+					"min": 0,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 50,
+							"label": "Half overlap"
+						},
+						{
+							"value": 100,
+							"label": "Original overlap"
+						}
+					]
+				},
+				"marginShare": {
+					"css": "--story-margin-share",
+					"kind": "number",
+					"label": "Headings width",
+					"description": "How many of twelve columns the text’s headings take in the margin, from tablet up; the paragraphs take the rest. Match it to the writer card to keep the title and the text in line.",
+					"min": 3,
+					"max": 6,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow margin"
+						},
+						{
+							"value": 4,
+							"label": "In line with the title"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				}
+			}
 		},
 		"container": {
 			"nodeId": "container",
 			"label": "Opening",
 			"styleControls": [
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"tellerShare": {
+					"css": "--story-teller-share",
+					"kind": "number",
+					"label": "Writer card width",
+					"description": "How many of twelve columns the writer card takes beside the title, from tablet up; the title takes the rest.",
+					"min": 3,
+					"max": 5,
+					"step": 1,
+					"default": 4,
+					"presets": [
+						{
+							"value": 3,
+							"label": "Narrow writer card"
+						},
+						{
+							"value": 4,
+							"label": "Wide title"
+						},
+						{
+							"value": 5,
+							"label": "Wide writer card"
+						}
+					]
+				}
+			}
 		},
 		"titleLeaf": {
 			"nodeId": "titleLeaf",
 			"label": "Title",
 			"styleControls": [
-				"gap"
+				"gap",
+				"paddingBlock",
+				"minHeight"
 			]
 		},
 		"back": {
@@ -376,7 +454,9 @@
 			"styleControls": [
 				"background",
 				"color",
-				"radius"
+				"radius",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"author": {
@@ -407,7 +487,9 @@
 			"nodeId": "figure",
 			"label": "Picture frame",
 			"styleControls": [
-				"radius"
+				"radius",
+				"aspectRatio",
+				"maxWidth"
 			]
 		},
 		"media": {
@@ -423,10 +505,25 @@
 			"label": "Text",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Writer card and title",
+			"part": "container",
+			"variable": "tellerShare",
+			"between": [
+				"teller",
+				"titleLeaf"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {},
 	"examples": []
 }

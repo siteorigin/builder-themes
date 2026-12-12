@@ -43,7 +43,7 @@
 	{#if has(portrait) || has(initials) || has(name) || has(role) || has(sourceLabel) || has(disclosure)}
 		<figcaption class={['testimonial__attribution', hasMark && 'testimonial__attribution--mark', so_o?.attribution]}>
 			{#if has(portrait)}
-				<SoImage image={portrait} eager={so_eager} sizes="auto, 100vw" class={['testimonial__portrait', so_o?.portrait]} />
+				<div class="testimonial__mark"><SoImage image={portrait} eager={so_eager} sizes="auto, 100vw" class={['testimonial__portrait', so_o?.portrait]} /></div>
 			{:else if has(initials)}
 				<span data-so-text={so_text?.('initials')} class="testimonial__initials">{initials}</span>
 			{/if}
@@ -125,13 +125,16 @@
 	:where(.testimonial__attribution--mark) :global(.testimonial__source) {
 		grid-column: 2;
 	}
-	:where(.testimonial__attribution--mark) :global(.testimonial__portrait) {
+	/* The portrait in a cell of its own, which is as wide as the portrait. */
+	:where(.testimonial__attribution--mark) > .testimonial__mark {
 		grid-column: 1;
 		grid-row: 1 / span 2;
 	}
 	:where(.testimonial__attribution) :global(.testimonial__portrait) {
+		display: block;
 		width: 3rem;
-		height: 3rem;
+		height: auto;
+		aspect-ratio: 1;
 		border-radius: var(--so-radius-sm);
 		object-fit: cover;
 	}

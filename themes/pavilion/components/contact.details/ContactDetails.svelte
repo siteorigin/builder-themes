@@ -63,7 +63,9 @@
 				{#each items ?? [] as item (item.id)}
 					{#if methods.includes(item)}
 						<li class={['contact__method', so_o?.method, so_oi?.[item.id]?.method]}>
-							<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]} aria-hidden="true"><SoIcon name={item.icon} /></div>
+							<div class="contact__mark" aria-hidden="true">
+								<div class={['contact__icon', so_o?.icon, so_oi?.[item.id]?.icon]}><SoIcon name={item.icon} /></div>
+							</div>
 							<span data-so-text={so_text?.('items.label', item.id)} class="contact__label">{item.label}</span>
 							<SoLink data-so-text={so_text?.('items.value', item.id)} link={item.link} appearance="link" class="contact__value">{item.value}</SoLink>
 						</li>
@@ -162,7 +164,7 @@
 	}
 	.contact__method {
 		display: grid;
-		grid-template-columns: 1.5rem minmax(0, 1fr);
+		grid-template-columns: minmax(1.5rem, auto) minmax(0, 1fr);
 		column-gap: var(--so-space-sm);
 		row-gap: var(--so-space-2xs);
 		align-items: center;
@@ -171,9 +173,12 @@
 	.contact__method:where(:not(:first-child)) {
 		border-block-start: 1px solid var(--contact-rule);
 	}
-	.contact__icon {
+	/* The icon's cell, as wide as the icon and never narrower than the first column at rest. */
+	.contact__mark {
 		grid-column: 1;
 		grid-row: 1;
+	}
+	.contact__icon {
 		display: grid;
 		place-items: center;
 		color: var(--so-surface-ink, var(--so-color-brand));
@@ -213,7 +218,7 @@
 
 	@media (min-width: 768px) {
 		.contact__method {
-			grid-template-columns: 1.5rem 9rem minmax(0, 1fr);
+			grid-template-columns: minmax(1.5rem, auto) 9rem minmax(0, 1fr);
 			column-gap: var(--so-space-md);
 			padding-inline: var(--so-space-lg);
 		}

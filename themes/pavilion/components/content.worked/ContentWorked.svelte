@@ -69,31 +69,35 @@
 >
 	<div class={['worked__page', so_o?.container]}>
 		{#if hasIntro}
-			<div class={['worked__intro', so_o?.intro]}>
-				<div class="worked__headline">
-					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['worked__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
-					{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['worked__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
-				</div>
-				{#if has(lead) || hasAction}
-					<div class="worked__aside">
-						{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['worked__lead', so_o?.lead]}>{lead}</p>{/if}
-						{#if hasAction}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['worked__action', so_o?.action]}>{actionLabel}</SoLink>{/if}
+			<div class="worked__head">
+				<div class={['worked__intro', so_o?.intro]}>
+					<div class={['worked__opening', so_o?.opening]}>
+						<div class={['worked__headline', so_o?.headline]}>
+							{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['worked__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
+							{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['worked__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
+						</div>
+						{#if has(lead) || hasAction}
+							<div class={['worked__aside', so_o?.aside]}>
+								{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['worked__lead', so_o?.lead]}>{lead}</p>{/if}
+								{#if hasAction}<SoLink data-so-text={so_text?.('actionLabel')} link={actionLink} appearance="primary" class={['worked__action', so_o?.action]}>{actionLabel}</SoLink>{/if}
+							</div>
+						{/if}
 					</div>
-				{/if}
+				</div>
 			</div>
 		{/if}
 		{#if has(lines)}
 			<svelte:element this={numbered ? 'ol' : 'ul'} role="list" class="worked__steps">
 				{#each steps as step (step.id)}
 					{#if lines.includes(step)}
-					<li class="worked__step">
+					<li class={['worked__step', so_o?.step, so_oi?.[step.id]?.step]}>
 						{#if has(step.working)}
 							<p dir={direction(step.working)} class={['worked__working', long(step.working) && 'worked__working--long', so_o?.working, so_oi?.[step.id]?.working]} data-so-text={so_text?.('steps.working', step.id)}>{#if so_editing}{step.working}{:else}{#each pieces(step.working) as piece}{#if piece.boxes}<span class="worked__bar">{#each piece.boxes as box}<svelte:element this={box.marked ? 'mark' : 'span'} class={['worked__box', box.marked && 'worked__box--marked']}>{#if box.text}{box.text}{' '}{:else}<span class="so-visually-hidden">?</span>{/if}</svelte:element>{/each}</span>{:else}<svelte:element this={piece.marked ? 'mark' : 'span'} class={[piece.fraction && 'worked__fraction', piece.marked && 'worked__mark']}>{piece.text}</svelte:element>{/if}{' '}{/each}{/if}</p>
 						{/if}
 						<div class={['worked__words', numbered && 'worked__words--numbered']}>
 							{#if numbered}<span class="worked__number" aria-hidden="true">{lines.indexOf(step) + 1}</span>{/if}
 							{#if has(step.title)}<svelte:element this={stepHeading} data-so-text={so_text?.('steps.title', step.id)} class={['worked__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>{/if}
-							{#if has(step.description)}<p data-so-text={so_text?.('steps.description', step.id)} class={['worked__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{step.description}</p>{/if}
+							{#if has(step.description)}<div class="worked__about"><p data-so-text={so_text?.('steps.description', step.id)} class={['worked__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{step.description}</p></div>{/if}
 						</div>
 					</li>
 					{/if}
@@ -114,6 +118,7 @@
 		--worked-line: color-mix(in srgb, var(--so-color-border) 62%, var(--worked-paper));
 		--worked-edge: max(var(--so-container-gutter), (100% - var(--so-container-content)) / 2);
 		position: relative;
+		align-content: center;
 		padding-block: var(--so-space-xl) var(--so-space-2xl);
 		padding-inline: var(--so-container-gutter);
 		background-color: var(--worked-paper);
@@ -137,6 +142,7 @@
 		--worked-line: var(--so-color-border);
 	}
 	.worked__page {
+		--worked-working-share: 60;
 		display: grid;
 		gap: var(--so-space-xl);
 		max-width: var(--so-container-content);
@@ -153,6 +159,14 @@
 	}
 	.worked__aside {
 		align-items: start;
+	}
+	/* The heading and the text, the intro's gap between them. */
+	.worked__opening {
+		--worked-heading-share: 7;
+		display: flex;
+		flex-direction: column;
+		gap: inherit;
+		min-width: 0;
 	}
 	.worked__eyebrow {
 		font-family: var(--so-text-eyebrow-family);
@@ -266,7 +280,7 @@
 		font-variant-numeric: tabular-nums;
 		color: var(--worked-pen);
 	}
-	:where(.worked__words--numbered) :is(.worked__title, .worked__text) {
+	:where(.worked__words--numbered) :is(.worked__title, .worked__about) {
 		grid-column: 2;
 	}
 	.worked__title {
@@ -282,19 +296,20 @@
 
 	@media (min-width: 768px) {
 		.worked__intro {
-			flex-direction: row;
-			align-items: end;
-			justify-content: space-between;
 			gap: var(--so-space-2xl);
 		}
+		.worked__opening {
+			flex-direction: row;
+			align-items: end;
+		}
 		.worked__headline {
-			flex: 7 1 0;
+			flex: var(--worked-heading-share) 1 0;
 		}
 		.worked__aside {
-			flex: 5 1 0;
+			flex: calc(12 - var(--worked-heading-share)) 1 0;
 		}
 		.worked__step {
-			grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--worked-working-share) / 100) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			align-items: center;
 		}

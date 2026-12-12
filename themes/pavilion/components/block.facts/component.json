@@ -274,7 +274,8 @@
 				"gridTemplate",
 				"paddingBlock",
 				"border",
-				"gap"
+				"gap",
+				"minHeight"
 			],
 			"list": "items"
 		},

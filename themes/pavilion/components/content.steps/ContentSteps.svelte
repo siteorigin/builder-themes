@@ -61,7 +61,7 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['steps__inner', so_o?.container]}>
-		<div class="steps__head">
+		<div class={['steps__head', so_o?.headingRail]}>
 			{#if hasIntro}
 				<div class={['steps__intro', so_o?.intro]}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="steps__eyebrow">{eyebrow}</p>{/if}
@@ -72,15 +72,15 @@
 				</div>
 			{/if}
 		</div>
-		<div class="steps__body">
+		<div class={['steps__body', so_o?.stepsBody]}>
 			{#if has(steps)}
 				<ol class={['steps__list', `steps__list--${across}`]}>
 					{#each steps as step, index (step.id)}
-						<li class="steps__step">
+						<li class={['steps__step', so_o?.step, so_oi?.[step.id]?.step]}>
 							{#if variant_layout !== 'words'}<span class={['steps__marker', so_o?.marker, so_oi?.[step.id]?.marker]} aria-hidden="true">
 								{#if markers === 'icon' && has(step.icon)}<SoIcon name={step.icon} />{:else}{index + 1}{/if}
 							</span>{/if}
-							<div class="steps__content">
+							<div class={['steps__content', so_o?.stepCopy, so_oi?.[step.id]?.stepCopy]}>
 								<svelte:element this={itemHeading} data-so-text={so_text?.('steps.title', step.id)} class={['steps__title', so_o?.stepTitle, so_oi?.[step.id]?.stepTitle]}>{step.title}</svelte:element>
 								{#if has(step.description)}
 									<p data-so-text={so_text?.('steps.description', step.id)} class={['steps__text', so_o?.stepText, so_oi?.[step.id]?.stepText]}>{@render prose(step.description)}</p>
@@ -124,7 +124,13 @@
 	:where(.steps--tone-inverse) {
 		--steps-rule: color-mix(in srgb, currentColor 28%, transparent);
 	}
+	/*
+	 * The Container's two values: how many of eleven columns the heading takes beside the steps (Heading beside steps),
+	 * and how much of its full climb the staircase makes, in percent (Steps in a row, four or fewer).
+	 */
 	.steps__inner {
+		--steps-heading-share: 4;
+		--steps-step-rise: 100;
 		display: grid;
 		gap: var(--so-space-xl);
 		max-width: var(--so-container-content);
@@ -179,11 +185,23 @@
 		gap: var(--steps-gap);
 		width: 100%;
 	}
-	/* Each step draws the rule from its own marker to the next one, so together they are one line. */
+	/*
+	 * Each step draws the rule from its own marker to the foot of its box and over the gap, and the next one from the top
+	 * of its box to its marker, so together they are one line whatever padding the steps have.
+	 */
 	.steps__step:where(:not(:last-child))::before {
 		content: '';
 		position: absolute;
+		grid-area: 1 / 1 / auto / 2;
 		inset-block: var(--steps-marker) calc(-1 * var(--steps-gap));
+		inset-inline-start: calc(var(--steps-marker) / 2);
+		border-inline-start: 1px solid var(--steps-rule);
+	}
+	.steps__step:where(:not(:first-child))::after {
+		content: '';
+		position: absolute;
+		grid-area: auto / 1 / 1 / 2;
+		inset-block: 0;
 		inset-inline-start: calc(var(--steps-marker) / 2);
 		border-inline-start: 1px solid var(--steps-rule);
 	}
@@ -281,7 +299,7 @@
 
 		/* Split: the heading in a rail, the steps as one vertical rule beside it. */
 		:where(.steps--layout-split) .steps__inner {
-			grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+			grid-template-columns: calc((100% - var(--so-space-2xl)) * var(--steps-heading-share) / 11) minmax(0, 1fr);
 			column-gap: var(--so-space-2xl);
 			align-items: start;
 		}
@@ -320,7 +338,8 @@
 			background: var(--so-color-surface);
 			color: var(--so-color-text);
 		}
-		:where(.steps--layout-default) .steps__step:where(:not(:last-child))::before {
+		:where(.steps--layout-default) .steps__step:where(:not(:last-child))::before,
+		:where(.steps--layout-default) .steps__step:where(:not(:first-child))::after {
 			content: none;
 		}
 		:where(.steps--layout-default) .steps__marker {
@@ -413,7 +432,7 @@
 			align-items: stretch;
 			gap: 0;
 			/* The first step starts low: the list rises towards the heading by as much. */
-			margin-block-start: calc(-1 * var(--so-space-xl));
+			margin-block-start: calc(-1 * var(--so-space-xl) * var(--steps-step-rise) / 100);
 			overflow: visible;
 			border: 0;
 			border-radius: 0;
@@ -421,7 +440,7 @@
 		}
 		.steps__step:where(.steps--layout-default .steps__list--row > *) {
 			--steps-rise: 0;
-			margin-block-start: calc((3 - var(--steps-rise)) * var(--so-space-xl));
+			margin-block-start: calc((3 - var(--steps-rise)) * var(--so-space-xl) * var(--steps-step-rise) / 100);
 			border-start-start-radius: var(--so-radius-md);
 			border-start-end-radius: var(--so-radius-md);
 		}
@@ -460,7 +479,8 @@
 	.steps__step:where(.steps--layout-words *) {
 		grid-template-columns: minmax(0, 1fr);
 	}
-	.steps__step:where(.steps--layout-words *)::before {
+	.steps__step:where(.steps--layout-words *)::before,
+	.steps__step:where(.steps--layout-words *)::after {
 		content: none;
 	}
 	.steps__content:where(.steps--layout-words *) {

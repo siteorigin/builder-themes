@@ -300,5 +300,294 @@
 		"variants": {
 			"tone": "muted"
 		}
+	},
+	"split-intro-narrow": {
+		"props": {
+			"eyebrow": "Riverside Hall",
+			"heading": "Neighbourhood accessibility arrangements",
+			"lead": "What you need to know before you come.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Riverside Hall\nMill Lane, Ashford",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Sundays from 10:30 to 12:00\nDoors open at 10:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Cost",
+					"value": "Free to attend.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Parking",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Contact",
+					"value": "office@riverside-hall.example",
+					"link": {
+						"type": "url",
+						"target": "mailto:office@riverside-hall.example"
+					}
+				}
+			],
+			"actionLabel": "Get directions",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 5
+				}
+			}
+		}
+	},
+	"split-intro-wide": {
+		"props": {
+			"eyebrow": "Riverside Hall",
+			"heading": "Neighbourhood accessibility arrangements",
+			"lead": "What you need to know before you come.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Riverside Hall\nMill Lane, Ashford",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Sundays from 10:30 to 12:00\nDoors open at 10:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Cost",
+					"value": "Free to attend.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Parking",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Contact",
+					"value": "office@riverside-hall.example",
+					"link": {
+						"type": "url",
+						"target": "mailto:office@riverside-hall.example"
+					}
+				}
+			],
+			"actionLabel": "Get directions",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		},
+		"overrides": {
+			"container": {
+				"base": {
+					"var:introShare": 7
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"eyebrow": "Riverside Hall",
+			"heading": "Plan your visit",
+			"lead": "What you need to know before you come.",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Riverside Hall\nMill Lane, Ashford",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Sundays from 10:30 to 12:00\nDoors open at 10:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Cost",
+					"value": "Free to attend.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Parking",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Contact",
+					"value": "office@riverside-hall.example",
+					"link": {
+						"type": "url",
+						"target": "mailto:office@riverside-hall.example"
+					}
+				}
+			],
+			"actionLabel": "Get directions",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"maxWidth": "340px",
+					"paddingBlock": "96px"
+				}
+			},
+			"row": {
+				"base": {
+					"minHeight": "140px",
+					"gap": "48px"
+				}
+			},
+			"rowValue": {
+				"base": {
+					"maxWidth": "160px"
+				}
+			}
+		}
+	},
+	"every-control-stacked": {
+		"props": {
+			"heading": "Plan your visit",
+			"items": [
+				{
+					"id": "item-1",
+					"label": "Where",
+					"value": "Riverside Hall\nMill Lane, Ashford",
+					"link": {
+						"type": "url",
+						"target": "https://example.com/map"
+					}
+				},
+				{
+					"id": "item-2",
+					"label": "When",
+					"value": "Sundays from 10:30 to 12:00\nDoors open at 10:00",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-3",
+					"label": "Cost",
+					"value": "Free to attend.",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-4",
+					"label": "Parking",
+					"value": "",
+					"link": {
+						"type": "none",
+						"target": ""
+					}
+				},
+				{
+					"id": "item-5",
+					"label": "Contact",
+					"value": "office@riverside-hall.example",
+					"link": {
+						"type": "url",
+						"target": "mailto:office@riverside-hall.example"
+					}
+				}
+			],
+			"actionLabel": "Register for a visit",
+			"actionLink": {
+				"type": "url",
+				"target": "https://example.com/link"
+			}
+		},
+		"variants": {
+			"layout": "stacked"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"maxWidth": "340px",
+					"paddingBlock": "96px"
+				}
+			},
+			"row": {
+				"base": {
+					"minHeight": "140px",
+					"gap": "48px"
+				}
+			},
+			"rowValue": {
+				"base": {
+					"maxWidth": "160px"
+				}
+			}
+		}
 	}
 }

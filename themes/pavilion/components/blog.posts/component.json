@@ -425,6 +425,14 @@
 				"gap"
 			]
 		},
+		"intro": {
+			"nodeId": "intro",
+			"label": "Introduction",
+			"styleControls": [
+				"maxWidth",
+				"rowGap"
+			]
+		},
 		"heading": {
 			"nodeId": "heading",
 			"label": "Heading",
@@ -443,13 +451,106 @@
 				"maxWidth"
 			]
 		},
+		"feature": {
+			"nodeId": "feature",
+			"label": "Featured entry and the rest",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"featuredShare": {
+					"css": "--posts-featured-share",
+					"kind": "number",
+					"label": "Featured width",
+					"description": "In Featured first, how many of twelve columns the first entry takes beside the others, from desktop up.",
+					"min": 5,
+					"max": 8,
+					"step": 1,
+					"default": 7,
+					"presets": [
+						{
+							"value": 5,
+							"label": "Wide list"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 7,
+							"label": "Wide featured entry"
+						}
+					]
+				}
+			}
+		},
+		"leadColumn": {
+			"nodeId": "leadColumn",
+			"label": "Featured side",
+			"styleControls": []
+		},
+		"relatedColumn": {
+			"nodeId": "relatedColumn",
+			"label": "List side",
+			"styleControls": []
+		},
 		"list": {
 			"nodeId": "list",
 			"label": "Entries",
 			"styleControls": [
 				"gap",
 				"maxWidth"
-			]
+			],
+			"variables": {
+				"pictureShare": {
+					"css": "--posts-picture-share",
+					"kind": "number",
+					"label": "Picture width",
+					"description": "In the layouts with a picture beside its words, how many of twelve columns every picture takes, from tablet up.",
+					"min": 4,
+					"max": 7,
+					"step": 1,
+					"default": 5,
+					"presets": [
+						{
+							"value": 4,
+							"label": "Wide text"
+						},
+						{
+							"value": 5,
+							"label": "Original picture width"
+						},
+						{
+							"value": 6,
+							"label": "Equal"
+						}
+					]
+				},
+				"masonryGap": {
+					"css": "--posts-masonry-gap",
+					"kind": "number",
+					"label": "Masonry spacing",
+					"description": "In Masonry, the space between the cards, across and down, as a percentage of its normal size.",
+					"min": 0,
+					"max": 200,
+					"step": 10,
+					"default": 100,
+					"presets": [
+						{
+							"value": 50,
+							"label": "Close"
+						},
+						{
+							"value": 100,
+							"label": "Original spacing"
+						},
+						{
+							"value": 150,
+							"label": "Open"
+						}
+					]
+				}
+			}
 		},
 		"card": {
 			"nodeId": "card",
@@ -520,7 +621,8 @@
 			"label": "Card excerpt",
 			"styleControls": [
 				"textStyle",
-				"color"
+				"color",
+				"maxWidth"
 			]
 		},
 		"cardReadMore": {
@@ -583,5 +685,19 @@
 				}
 			}
 		}
-	}
+	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Featured entry and the rest",
+			"part": "feature",
+			"variable": "featuredShare",
+			"between": [
+				"leadColumn",
+				"relatedColumn"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	]
 }

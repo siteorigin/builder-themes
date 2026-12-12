@@ -192,7 +192,7 @@
 			<p class={['site-search__unavailable', 'so-state-off']} data-search-ignore lang={textLang('searchUnavailable')}>{text().searchUnavailable}</p>
 		{/if}
 		<form
-			class="site-search__form"
+			class={['site-search__form', so_o?.form]}
 			role="search"
 			aria-labelledby={has(heading) ? uid + '-heading' : undefined}
 			aria-label={has(heading) ? undefined : text().searchLandmark}

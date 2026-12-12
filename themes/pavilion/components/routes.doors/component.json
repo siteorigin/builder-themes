@@ -222,6 +222,15 @@
 											"children": [
 												{
 													"kind": "element",
+													"id": "arch",
+													"tag": "div",
+													"when": {
+														"$item": "image"
+													},
+													"children": []
+												},
+												{
+													"kind": "element",
 													"id": "step",
 													"tag": "div",
 													"children": [
@@ -325,13 +334,47 @@
 			"label": "Doors",
 			"styleControls": [
 				"gap"
-			]
+			],
+			"variables": {
+				"doorOffset": {
+					"css": "--doors-door-offset",
+					"kind": "number",
+					"label": "Even door step (%)",
+					"description": "How far every second door stands below the one before it, from tablet up, as a percentage of the design’s own step.",
+					"min": 0,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Level doors"
+						},
+						{
+							"value": 50,
+							"label": "Half step"
+						},
+						{
+							"value": 100,
+							"label": "Original step"
+						}
+					]
+				}
+			}
 		},
 		"door": {
 			"nodeId": "door",
 			"label": "Door",
 			"styleControls": [
 				"background"
+			],
+			"list": "items"
+		},
+		"arch": {
+			"nodeId": "arch",
+			"label": "Doorway",
+			"styleControls": [
+				"aspectRatio"
 			],
 			"list": "items"
 		},
@@ -350,7 +393,11 @@
 			"styleControls": [
 				"background",
 				"color",
-				"radius"
+				"radius",
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"rowGap"
 			],
 			"list": "items"
 		},

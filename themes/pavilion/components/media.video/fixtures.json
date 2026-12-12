@@ -36,5 +36,22 @@
 				"url": ""
 			}
 		}
+	},
+	"every-control": {
+		"props": {
+			"heading": "A heading for this section",
+			"lead": "A sentence or two that introduces this section.",
+			"title": "A short video",
+			"url": {
+				"url": "https://developer.mozilla.org/shared-assets/videos/flower.mp4"
+			}
+		},
+		"overrides": {
+			"player": {
+				"base": {
+					"aspectRatio": "21 / 9"
+				}
+			}
+		}
 	}
 }

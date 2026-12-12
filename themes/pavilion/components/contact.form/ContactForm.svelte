@@ -475,7 +475,7 @@
 				{#if reachable.length}
 					<dl class="so-form__contacts">
 						{#each reachable as way (way.id)}
-							<div class="so-form__contact">
+							<div class={['so-form__contact', so_o?.contactRow]}>
 								<dt data-so-text={so_text?.('contacts.label', way.id)} class="so-form__contact-label">{way.label}</dt>
 								<dd class="so-form__contact-value">
 									{#if has(way.link)}<SoLink data-so-text={so_text?.('contacts.value', way.id)} link={way.link} appearance="plain" class="so-form__contact-link">{way.value}</SoLink>{:else}<span data-so-text={so_text?.('contacts.value', way.id)}>{way.value}</span>{/if}

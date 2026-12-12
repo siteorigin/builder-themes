@@ -418,7 +418,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -447,7 +448,8 @@
 				"scale",
 				"transition",
 				"transitionDuration",
-				"transitionEasing"
+				"transitionEasing",
+				"rowGap"
 			],
 			"list": "items"
 		},
@@ -460,6 +462,13 @@
 				"maxWidth"
 			],
 			"list": "items"
+		},
+		"attribution": {
+			"nodeId": "card-person",
+			"label": "Who said it",
+			"styleControls": [
+				"columnGap"
+			]
 		},
 		"portrait": {
 			"nodeId": "portrait",

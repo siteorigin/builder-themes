@@ -471,7 +471,8 @@
 				"gridAutoFlow",
 				"gridAutoRows",
 				"gridAutoColumns",
-				"columnGap"
+				"columnGap",
+				"maxWidth"
 			]
 		},
 		"plan": {

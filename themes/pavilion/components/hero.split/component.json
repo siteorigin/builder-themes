@@ -421,7 +421,7 @@
 					"css": "--hero-split",
 					"kind": "number",
 					"label": "Title width",
-					"description": "How many of twelve columns the title takes beside the picture, from tablet up; the picture takes the rest.",
+					"description": "How many of twelve columns the title takes beside the picture or its details, from tablet up; in Ruled list, the list takes them beside the picture.",
 					"min": 4,
 					"max": 8,
 					"step": 1,
@@ -440,8 +440,37 @@
 							"label": "Wide title"
 						}
 					]
+				},
+				"bleedReveal": {
+					"css": "--hero-bleed-reveal",
+					"kind": "number",
+					"label": "Picture reveal (%)",
+					"description": "In Full-width picture, how much of the picture shows above the title, from tablet up.",
+					"min": 60,
+					"max": 140,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 75,
+							"label": "Less picture"
+						},
+						{
+							"value": 100,
+							"label": "Original reveal"
+						},
+						{
+							"value": 125,
+							"label": "More picture"
+						}
+					]
 				}
 			}
+		},
+		"firstColumn": {
+			"nodeId": "content",
+			"label": "First column",
+			"styleControls": []
 		},
 		"content": {
 			"nodeId": "content",
@@ -488,7 +517,33 @@
 			"styleControls": [
 				"background",
 				"color"
-			]
+			],
+			"variables": {
+				"archOverlap": {
+					"css": "--hero-arch-overlap",
+					"kind": "number",
+					"label": "Details overlap (%)",
+					"description": "In Arched picture, how far the details lie over the picture.",
+					"min": 0,
+					"max": 150,
+					"step": 5,
+					"default": 100,
+					"presets": [
+						{
+							"value": 0,
+							"label": "Flush"
+						},
+						{
+							"value": 50,
+							"label": "Half overlap"
+						},
+						{
+							"value": 100,
+							"label": "Original overlap"
+						}
+					]
+				}
+			}
 		},
 		"date": {
 			"nodeId": "date",
@@ -613,6 +668,11 @@
 				"minHeight"
 			]
 		},
+		"secondColumn": {
+			"nodeId": "figure",
+			"label": "Second column",
+			"styleControls": []
+		},
 		"media": {
 			"nodeId": "media",
 			"label": "Image",
@@ -626,12 +686,12 @@
 	"handles": [
 		{
 			"kind": "split",
-			"label": "Title and picture",
+			"label": "Board columns",
 			"part": "container",
 			"variable": "copyShare",
 			"between": [
-				"content",
-				"figure"
+				"firstColumn",
+				"secondColumn"
 			],
 			"of": 12,
 			"sizing": "space"

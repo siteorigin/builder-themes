@@ -382,7 +382,8 @@
 				"radius",
 				"paddingBlock",
 				"paddingInline",
-				"gap"
+				"gap",
+				"minHeight"
 			],
 			"list": "items"
 		},

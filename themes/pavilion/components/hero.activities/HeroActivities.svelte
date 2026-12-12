@@ -38,39 +38,37 @@
 </script>
 
 {#snippet drawing(subject)}
-	{#if has(subject) && subject !== 'none'}
-		<svg class="activities__drawing" aria-hidden="true" viewBox="0 0 72 64">
-			{#if subject === 'pot'}
-				<path d="M13 31q0 13 4 21c8 5 30 5 38 0q4-12 4-23c-11-2-35-2-46 2Zm1 5-9-1q-1 9 10 9m43-8 9-2q1 9-10 9M10 24q21-8 48-7m-31 2q-2-9 10-8 5 0 5 6M50 11l2-6m6 8 6-4"/>
-			{:else if subject === 'plate'}
-				<path d="M5 12 4 23q0 6 5 6t5-6V12M9 12v11m0 6L8 53m58-42q-7 7-7 23l7 1v18m0-42v26"/>
-				<circle cx="36" cy="32" r="18"/>
-				<path d="M26 34c-1-14 19-19 21-3 1 15-20 15-21 3Z"/>
-			{:else if subject === 'bread'}
-				<path d="M5 42C3 26 31 7 51 13c14 4 21 26 12 32-10 7-51 12-58-3Zm13-18q8 0 11 9m0-16q9 1 12 11m0-15q8 0 12 10M6 43q32 3 60-8"/>
-			{:else if subject === 'bubbles'}
-				<circle cx="25" cy="37" r="18"/><circle cx="51" cy="17" r="11"/><circle cx="57" cy="48" r="6"/>
-				<path d="M15 36q1-6 7-8m25-12 2-2M19 6v6m-3-3h6"/>
-			{:else if subject === 'seedling'}
-				<path d="M7 55q25-8 58-2M35 50q2-24 14-33M36 36C29 18 18 19 6 20q5 20 30 16Zm4-8Q36 6 64 6 61 32 40 28ZM24 31l12 5"/>
-			{:else if subject === 'water'}
-				<path d="M25 6C21 17 7 29 8 41c1 22 36 20 34-3C41 28 30 17 25 6ZM16 40q0 6 6 8M54 12c-3 9-10 13-8 21 3 11 21 9 19-3-1-6-7-11-11-18Z"/>
-			{:else if subject === 'leaves'}
-				<path d="M8 55Q24 39 35 22m-16 21Q5 23 47 6q8 46-28 37Zm20 11 15-12M38 54q-2-20 26-23-4 29-26 23Z"/>
-			{:else if subject === 'carrot'}
-				<path d="M8 56q7-24 22-37c10-8 28 11 18 20Q34 51 8 56Zm19-34 5 5m-14 8 5 4m18 5-4-4M39 17q0-14 6-13 4 1 1 14Q59 2 62 9q3 5-12 14 16-6 16 0-1 6-16 6"/>
-			{:else if subject === 'lens'}
-				<circle cx="30" cy="26" r="20"/><path d="M19 25q1-8 9-10m20 22 15 14q1 6-6 6L42 42"/>
-			{:else if subject === 'plug'}
-				<path d="m17 19 32-2 1 12q0 12-15 13T18 31Zm7 0-1-13m18 11V5M35 42q-1 17 13 15t16-16M18 27l31-2"/>
-			{:else if subject === 'bicycle'}
-				<circle cx="16" cy="40" r="13"/><circle cx="56" cy="40" r="13"/>
-				<path d="m16 40 12-18h21L35 40H16Zm19 0-10-25m-6 0 12-1m25 26L45 9h11"/>
-			{:else if subject === 'speech'}
-				<path d="M16 38C-6 25 9 5 30 7c27 1 30 34-1 33l-14 9Zm19 10q7 4 16 3l10 6-1-11q15-14-3-22M19 20l20-1m-20 9 12-1"/>
-			{/if}
-		</svg>
-	{/if}
+	<svg class="activities__lines" aria-hidden="true" viewBox="0 0 72 64">
+		{#if subject === 'pot'}
+			<path d="M13 31q0 13 4 21c8 5 30 5 38 0q4-12 4-23c-11-2-35-2-46 2Zm1 5-9-1q-1 9 10 9m43-8 9-2q1 9-10 9M10 24q21-8 48-7m-31 2q-2-9 10-8 5 0 5 6M50 11l2-6m6 8 6-4"/>
+		{:else if subject === 'plate'}
+			<path d="M5 12 4 23q0 6 5 6t5-6V12M9 12v11m0 6L8 53m58-42q-7 7-7 23l7 1v18m0-42v26"/>
+			<circle cx="36" cy="32" r="18"/>
+			<path d="M26 34c-1-14 19-19 21-3 1 15-20 15-21 3Z"/>
+		{:else if subject === 'bread'}
+			<path d="M5 42C3 26 31 7 51 13c14 4 21 26 12 32-10 7-51 12-58-3Zm13-18q8 0 11 9m0-16q9 1 12 11m0-15q8 0 12 10M6 43q32 3 60-8"/>
+		{:else if subject === 'bubbles'}
+			<circle cx="25" cy="37" r="18"/><circle cx="51" cy="17" r="11"/><circle cx="57" cy="48" r="6"/>
+			<path d="M15 36q1-6 7-8m25-12 2-2M19 6v6m-3-3h6"/>
+		{:else if subject === 'seedling'}
+			<path d="M7 55q25-8 58-2M35 50q2-24 14-33M36 36C29 18 18 19 6 20q5 20 30 16Zm4-8Q36 6 64 6 61 32 40 28ZM24 31l12 5"/>
+		{:else if subject === 'water'}
+			<path d="M25 6C21 17 7 29 8 41c1 22 36 20 34-3C41 28 30 17 25 6ZM16 40q0 6 6 8M54 12c-3 9-10 13-8 21 3 11 21 9 19-3-1-6-7-11-11-18Z"/>
+		{:else if subject === 'leaves'}
+			<path d="M8 55Q24 39 35 22m-16 21Q5 23 47 6q8 46-28 37Zm20 11 15-12M38 54q-2-20 26-23-4 29-26 23Z"/>
+		{:else if subject === 'carrot'}
+			<path d="M8 56q7-24 22-37c10-8 28 11 18 20Q34 51 8 56Zm19-34 5 5m-14 8 5 4m18 5-4-4M39 17q0-14 6-13 4 1 1 14Q59 2 62 9q3 5-12 14 16-6 16 0-1 6-16 6"/>
+		{:else if subject === 'lens'}
+			<circle cx="30" cy="26" r="20"/><path d="M19 25q1-8 9-10m20 22 15 14q1 6-6 6L42 42"/>
+		{:else if subject === 'plug'}
+			<path d="m17 19 32-2 1 12q0 12-15 13T18 31Zm7 0-1-13m18 11V5M35 42q-1 17 13 15t16-16M18 27l31-2"/>
+		{:else if subject === 'bicycle'}
+			<circle cx="16" cy="40" r="13"/><circle cx="56" cy="40" r="13"/>
+			<path d="m16 40 12-18h21L35 40H16Zm19 0-10-25m-6 0 12-1m25 26L45 9h11"/>
+		{:else if subject === 'speech'}
+			<path d="M16 38C-6 25 9 5 30 7c27 1 30 34-1 33l-14 9Zm19 10q7 4 16 3l10 6-1-11q15-14-3-22M19 20l20-1m-20 9 12-1"/>
+		{/if}
+	</svg>
 {/snippet}
 
 {#if intro || pictured || count || so_editing}
@@ -80,7 +78,7 @@
 >
 	<div class={['activities__inner', so_o?.container]}>
 		{#if intro}
-			<div class="activities__intro">
+			<div class={['activities__intro', so_o?.intro]}>
 				{#if back || has(eyebrow)}
 					<div class="activities__line">
 						{#if back}
@@ -95,10 +93,14 @@
 					</div>
 				{/if}
 				{#if has(heading)}
-					<svelte:element this={headingLevel} class={['activities__heading', long && 'activities__heading--long', so_o?.heading]} data-so-text={so_text?.('heading')}>{heading}</svelte:element>
+					<div class={['activities__title', so_o?.headingColumn]}>
+						<svelte:element this={headingLevel} class={['activities__heading', long && 'activities__heading--long', so_o?.heading]} data-so-text={so_text?.('heading')}>{heading}</svelte:element>
+					</div>
 				{/if}
 				{#if has(lead)}
-					<p class={['activities__lead', so_o?.lead]} data-so-text={so_text?.('lead')}>{lead}</p>
+					<div class={['activities__purpose', so_o?.leadColumn]}>
+						<p class={['activities__lead', so_o?.lead]} data-so-text={so_text?.('lead')}>{lead}</p>
+					</div>
 				{/if}
 			</div>
 		{/if}
@@ -114,7 +116,7 @@
 				so_o?.board
 			]}>
 				{#if pictured}
-					<figure class="activities__figure">
+					<figure class={['activities__figure', so_o?.figure]}>
 						<SoImage {image} eager={so_eager} sizes={count ? '(min-width: 1280px) 800px, (min-width: 1024px) 63vw, 100vw' : '100vw'} frame={so_px?.media} class={['activities__image', so_o?.media]} />
 					</figure>
 				{/if}
@@ -123,7 +125,7 @@
 						{#each activities as item (item.id)}
 							{#if has(item.text) || so_editing}
 								<li class={['activities__cell', so_o?.cell, so_oi?.[item.id]?.cell]}>
-									{@render drawing(item.drawing)}
+									{#if has(item.drawing) && item.drawing !== 'none'}<div class={['activities__drawing', so_o?.drawing, so_oi?.[item.id]?.drawing]}>{@render drawing(item.drawing)}</div>{/if}
 									<p class={['activities__text', so_o?.activity, so_oi?.[item.id]?.activity]} data-so-text={so_text?.('activities.text', item.id)}>{item.text}</p>
 								</li>
 							{/if}
@@ -157,6 +159,7 @@
 		margin-inline: auto;
 	}
 	.activities__intro {
+		--activities-heading-share: 7;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		gap: var(--so-space-md);
@@ -190,6 +193,13 @@
 		padding-inline-start: var(--so-space-xs);
 		border-inline-start: 1px solid color-mix(in srgb, var(--so-color-on-inverse) 35%, transparent);
 	}
+	.activities__title,
+	.activities__purpose {
+		min-inline-size: 0;
+	}
+	.activities__title {
+		container-type: inline-size;
+	}
 	.activities__heading {
 		font-family: var(--so-text-display-family);
 		font-weight: var(--so-text-display-weight);
@@ -214,6 +224,7 @@
 
 	/* The invitation, picture and activities share one edge. On a phone each row runs to the edges of the screen. */
 	.activities__board {
+		--activities-picture-share: 8;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr);
 		overflow: hidden;
@@ -224,15 +235,13 @@
 		letter-spacing: var(--so-text-h2-tracking);
 		text-transform: var(--so-text-h2-transform, none);
 	}
+	/* The frame's own shape, and at least as tall as the cells beside it. */
 	.activities__figure {
 		grid-column: 1 / -1;
+		place-self: stretch;
 		position: relative;
-		overflow: hidden;
-	}
-	.activities__figure::before {
-		content: '';
-		display: block;
 		aspect-ratio: 12 / 7;
+		overflow: hidden;
 	}
 	:where(.activities__figure) :global(.activities__image) {
 		position: absolute;
@@ -274,6 +283,10 @@
 	.activities__drawing {
 		flex: none;
 		inline-size: 2em;
+	}
+	.activities__lines {
+		display: block;
+		inline-size: 100%;
 		fill: none;
 		stroke: var(--activities-line);
 		stroke-width: 3.6;
@@ -400,7 +413,7 @@
 	}
 	@media (min-width: 1024px) {
 		.activities__intro:where(:has(.activities__heading):has(.activities__lead)) {
-			grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+			grid-template-columns: calc((100% - var(--so-space-xl)) * var(--activities-heading-share) / 12) minmax(0, 1fr);
 		}
 		.activities__intro {
 			align-items: end;
@@ -408,10 +421,12 @@
 			padding-block-end: var(--so-space-2xl);
 		}
 		.activities__heading {
-			font-size: calc(1.56 * var(--so-text-display-size));
+			/* A long word stays whole in a narrow column, so it is held to the column's width */
+			font-size: min(calc(1.56 * var(--so-text-display-size)), 16cqi);
 		}
 		.activities__heading:where(.activities__heading--long) {
-			font-size: calc(1.23 * var(--so-text-display-size));
+			/* A long word stays whole in a narrow column, so it is held to the column's width */
+			font-size: min(calc(1.23 * var(--so-text-display-size)), 12.6cqi);
 		}
 		.activities__lead {
 			font-size: calc(1.27 * var(--so-text-lead-size));
@@ -419,7 +434,7 @@
 
 		/* At three across the picture leaves two cells beside it. Complete any short final row without a blank cell. */
 		.activities__board:where(.activities__board--pictured) {
-			grid-template-columns: repeat(3, minmax(0, 1fr));
+			grid-template-columns: repeat(2, minmax(calc(100% * var(--activities-picture-share) / 24), 1fr)) minmax(calc(100% * (12 - var(--activities-picture-share)) / 12), 1fr);
 			--activities-tail: 1;
 		}
 		.activities__board:where(.activities__board--pictured.activities__board--one-left) {
@@ -463,7 +478,7 @@
 			outline: 3px solid Highlight;
 			outline-offset: -6px;
 		}
-		.activities__drawing {
+		.activities__lines {
 			stroke: currentColor;
 		}
 	}

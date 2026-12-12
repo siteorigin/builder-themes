@@ -112,5 +112,135 @@
 			"count": 7,
 			"columns": "4"
 		}
+	},
+	"split-featured-narrow": {
+		"props": {
+			"heading": "What is on",
+			"count": 4
+		},
+		"variants": {
+			"layout": "featured",
+			"tone": "muted"
+		},
+		"overrides": {
+			"feature": {
+				"base": {
+					"var:featuredShare": 5
+				}
+			}
+		}
+	},
+	"split-featured-wide": {
+		"props": {
+			"heading": "What is on",
+			"count": 4
+		},
+		"variants": {
+			"layout": "featured",
+			"tone": "muted"
+		},
+		"overrides": {
+			"feature": {
+				"base": {
+					"var:featuredShare": 8
+				}
+			}
+		}
+	},
+	"picture-narrow": {
+		"props": {
+			"heading": "Stories",
+			"count": 3,
+			"showReadMore": true,
+			"readMoreLabel": "Read the story"
+		},
+		"variants": {
+			"layout": "alternating"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:pictureShare": 4
+				}
+			}
+		}
+	},
+	"picture-wide": {
+		"props": {
+			"heading": "Stories",
+			"count": 3,
+			"showReadMore": true,
+			"readMoreLabel": "Read the story"
+		},
+		"variants": {
+			"layout": "image-right"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:pictureShare": 7
+				}
+			}
+		}
+	},
+	"every-control": {
+		"props": {
+			"heading": "What is on",
+			"count": 4
+		},
+		"variants": {
+			"layout": "featured",
+			"tone": "muted"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"maxWidth": "420px",
+					"rowGap": "40px"
+				}
+			},
+			"feature": {
+				"base": {
+					"rowGap": "80px"
+				}
+			},
+			"cardText": {
+				"base": {
+					"maxWidth": "240px"
+				}
+			}
+		}
+	},
+	"masonry-close": {
+		"props": {
+			"heading": "What is on",
+			"count": 4
+		},
+		"variants": {
+			"layout": "masonry"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:masonryGap": 0
+				}
+			}
+		}
+	},
+	"masonry-open": {
+		"props": {
+			"heading": "What is on",
+			"count": 4
+		},
+		"variants": {
+			"layout": "masonry"
+		},
+		"overrides": {
+			"list": {
+				"base": {
+					"var:masonryGap": 200
+				}
+			}
+		}
 	}
 }

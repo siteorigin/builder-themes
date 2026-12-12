@@ -90,7 +90,7 @@
 							>{item.quote}</p>
 						</blockquote>
 						{#if has(item.name) || has(item.role) || has(item.source) || has(item.portrait)}
-							<div class="testimonials__person">
+							<div class={['testimonials__person', so_o?.attribution]}>
 								{#if has(item.portrait)}<SoImage image={item.portrait} sizes="64px" class={['testimonials__portrait', so_o?.portrait, so_oi?.[item.id]?.portrait]} />{/if}
 								<div class="testimonials__who">
 									{#if has(item.name)}<cite data-so-text={so_text?.('items.name', item.id)} class="testimonials__name">{item.name}</cite>{/if}
@@ -183,7 +183,6 @@
 	.testimonials__card {
 		display: flex;
 		flex-direction: column;
-		justify-content: space-between;
 		gap: var(--so-space-lg);
 		min-width: 0;
 		padding: var(--so-space-lg);
@@ -213,9 +212,11 @@
 		letter-spacing: var(--so-text-h3-tracking);
 	}
 
+	/* Who said it, at the foot of the card, so cards beside each other sign off on one line. */
 	.testimonials__person {
 		display: flex;
 		align-items: center;
+		margin-block-start: auto;
 		gap: var(--so-space-sm);
 		min-width: 0;
 		padding-block-start: var(--so-space-md);

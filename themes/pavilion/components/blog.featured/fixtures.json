@@ -40,5 +40,47 @@
 			"tone": "inverse",
 			"layout": "image-left"
 		}
+	},
+	"split-narrow": {
+		"variants": {
+			"layout": "image-left"
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:pictureShare": 4
+				}
+			}
+		}
+	},
+	"split-wide": {
+		"variants": {
+			"layout": "image-left"
+		},
+		"overrides": {
+			"card": {
+				"base": {
+					"var:pictureShare": 8
+				}
+			}
+		}
+	},
+	"every-control": {
+		"variants": {
+			"layout": "compact"
+		},
+		"overrides": {
+			"intro": {
+				"base": {
+					"maxWidth": "420px",
+					"rowGap": "40px"
+				}
+			},
+			"cardText": {
+				"base": {
+					"maxWidth": "240px"
+				}
+			}
+		}
 	}
 }

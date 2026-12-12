@@ -51,17 +51,19 @@
 >
 	<div class={['doors__inner', so_o?.container]}>
 		{#if hasIntro}
-			<div class={['doors__intro', so_o?.intro]}>
-				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="doors__eyebrow">{eyebrow}</p>{/if}
-				{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['doors__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
-				{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['doors__lead', so_o?.lead]}>{lead}</p>{/if}
+			<div class="doors__head">
+				<div class={['doors__intro', so_o?.intro]}>
+					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="doors__eyebrow">{eyebrow}</p>{/if}
+					{#if has(heading)}<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['doors__heading', so_o?.heading]}>{heading}</svelte:element>{/if}
+					{#if has(lead)}<p data-so-text={so_text?.('lead')} class={['doors__lead', so_o?.lead]}>{lead}</p>{/if}
+				</div>
 			</div>
 		{/if}
 		{#if doors}
 			<ul role="list" class={['doors__list', doors > 2 && 'doors__list--many', so_o?.list]}>
 				{#each items as item (item.id)}
 					{#if stands(item)}<li class={['doors__door', so_o?.door, so_oi?.[item.id]?.door]}>
-						{#if item.image?.src}<div class="doors__arch">
+						{#if item.image?.src}<div class={['doors__arch', so_o?.arch, so_oi?.[item.id]?.arch]}>
 							<SoImage image={item.image} sizes="(min-width: 768px) 50vw, 100vw" fallbackAlt="" class={['doors__picture', so_o?.picture, so_oi?.[item.id]?.picture]} />
 						</div>{/if}
 						<div class={['doors__step', !item.image?.src && 'doors__step--arched', so_o?.step, so_oi?.[item.id]?.step]}>
@@ -135,6 +137,7 @@
 	}
 
 	.doors__list {
+		--doors-door-offset: 100;
 		display: grid;
 		gap: var(--so-space-xl);
 		margin: 0;
@@ -244,7 +247,7 @@
 			gap: var(--so-space-lg);
 		}
 		.doors__door:where(:nth-child(even)) {
-			margin-block-start: var(--so-space-3xl);
+			margin-block-start: calc(var(--so-space-3xl) * var(--doors-door-offset) / 100);
 		}
 	}
 	@media (min-width: 1024px) {

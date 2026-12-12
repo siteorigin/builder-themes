@@ -433,7 +433,9 @@
 			"nodeId": "intro",
 			"label": "Introduction",
 			"styleControls": [
-				"rowGap"
+				"rowGap",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"eyebrow": {
@@ -462,6 +464,15 @@
 				"maxWidth"
 			]
 		},
+		"contactRow": {
+			"nodeId": "contactRow",
+			"label": "Ways to reach you",
+			"styleControls": [
+				"paddingBlock",
+				"minHeight",
+				"columnGap"
+			]
+		},
 		"form": {
 			"nodeId": "form",
 			"label": "Form",
@@ -487,7 +498,8 @@
 				"border",
 				"radius",
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		},
 		"submit": {
@@ -510,7 +522,8 @@
 			"label": "Form panel",
 			"styleControls": [
 				"paddingBlock",
-				"paddingInline"
+				"paddingInline",
+				"minHeight"
 			]
 		}
 	},

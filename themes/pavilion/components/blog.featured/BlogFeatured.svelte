@@ -72,6 +72,8 @@
 	 * titles take the heading's level themselves, so the outline skips none. */
 	const itemHeading = $derived(has(heading) ? `h${Math.min(Number(/^h([1-6])$/.exec(headingLevel)?.[1] ?? 2) + 1, 6)}` : headingLevel);
 	const entries = $derived(items.filter((item) => has(item.pageLink)));
+	/** One entry, whose picture and words are the two sides of the split; several share its width, each in its own row. */
+	const alone = $derived(entries.length === 1);
 	const shown = $derived(entries.length > 0 || !!so_editing);
 </script>
 
@@ -91,7 +93,7 @@
 	>
 		<div class={['featured-post__inner', so_o?.container]}>
 			{#if hasIntro}
-				<div class="featured-post__intro">
+				<div class={['featured-post__intro', so_o?.intro]}>
 					{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class="featured-post__eyebrow">{eyebrow}</p>{/if}
 					{#if has(heading)}
 						<svelte:element this={headingLevel} data-so-text={so_text?.('heading')} class={['featured-post__heading', so_o?.heading]}>{heading}</svelte:element>
@@ -105,7 +107,7 @@
 						{@const when = chipOf(item)}
 						<li class="featured-post__item">
 							<article class={['featured-post__card', 'so-surface', so_o?.card]}>
-								<div class={['featured-post__body', so_o?.cardBody]}>
+								<div class={['featured-post__body', alone && so_o?.textColumn, so_o?.cardBody]}>
 									{#if !has(item.image) && when}<div class="featured-post__flag">{@render chip(when, false)}</div>{/if}
 									{#if has(item.category)}<p class={['featured-post__category', so_o?.cardCategory]}>{item.category}</p>{/if}
 									<svelte:element this={itemHeading} class={['featured-post__name', has(heading) && 'featured-post__name--sub']}>
@@ -123,7 +125,7 @@
 									{#if has(moreLabel)}<p data-so-text={so_text?.('moreLabel')} class={['featured-post__more', so_o?.cardMore]}>{moreLabel}<span class="featured-post__arrow" aria-hidden="true"></span></p>{/if}
 								</div>
 								{#if has(item.image)}
-									<div class="featured-post__media">
+									<div class={['featured-post__media', alone && so_o?.pictureColumn]}>
 										<SoImage image={item.image} sizes="(min-width: 1024px) 560px, (min-width: 768px) 50vw, 100vw" class={['featured-post__image', so_o?.cardImage]} />
 										{#if when}{@render chip(when, true)}{/if}
 									</div>

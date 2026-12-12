@@ -215,12 +215,100 @@
 				"gap"
 			]
 		},
+		"boardRow": {
+			"nodeId": "boardRow",
+			"label": "Copy and buttons",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"boardCopyShare": {
+					"css": "--cta-board-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the copy takes beside the buttons, from desktop up; the buttons take the rest.",
+					"min": 7,
+					"max": 9,
+					"step": 1,
+					"default": 9,
+					"presets": [
+						{
+							"value": 7,
+							"label": "Wide buttons"
+						},
+						{
+							"value": 8,
+							"label": "Buttons a little wider"
+						},
+						{
+							"value": 9,
+							"label": "Wide copy"
+						}
+					]
+				}
+			}
+		},
+		"boardCopy": {
+			"nodeId": "boardCopy",
+			"label": "Copy cell",
+			"styleControls": []
+		},
+		"boardActions": {
+			"nodeId": "boardActions",
+			"label": "Button cell",
+			"styleControls": []
+		},
+		"bandRow": {
+			"nodeId": "bandRow",
+			"label": "Band copy and buttons",
+			"styleControls": [
+				"rowGap"
+			],
+			"variables": {
+				"bandCopyShare": {
+					"css": "--cta-band-split",
+					"kind": "number",
+					"label": "Copy width",
+					"description": "How many of twelve columns the copy takes beside the buttons, from desktop up; the buttons take the rest.",
+					"min": 6,
+					"max": 9,
+					"step": 1,
+					"default": 8,
+					"presets": [
+						{
+							"value": 6,
+							"label": "Equal"
+						},
+						{
+							"value": 8,
+							"label": "Wide copy"
+						},
+						{
+							"value": 9,
+							"label": "Widest copy"
+						}
+					]
+				}
+			}
+		},
+		"bandCopy": {
+			"nodeId": "bandCopy",
+			"label": "Band copy column",
+			"styleControls": []
+		},
+		"bandActions": {
+			"nodeId": "bandActions",
+			"label": "Band button column",
+			"styleControls": []
+		},
 		"content": {
 			"nodeId": "content",
 			"label": "Copy",
 			"styleControls": [
 				"maxWidth",
-				"gap"
+				"gap",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"heading": {
@@ -245,7 +333,9 @@
 			"nodeId": "actions",
 			"label": "Buttons",
 			"styleControls": [
-				"gap"
+				"gap",
+				"paddingBlock",
+				"paddingInline"
 			]
 		},
 		"action": {
@@ -280,6 +370,32 @@
 			]
 		}
 	},
+	"handles": [
+		{
+			"kind": "split",
+			"label": "Copy and buttons",
+			"part": "boardRow",
+			"variable": "boardCopyShare",
+			"between": [
+				"boardCopy",
+				"boardActions"
+			],
+			"of": 12,
+			"sizing": "space"
+		},
+		{
+			"kind": "split",
+			"label": "Band copy and buttons",
+			"part": "bandRow",
+			"variable": "bandCopyShare",
+			"between": [
+				"bandCopy",
+				"bandActions"
+			],
+			"of": 12,
+			"sizing": "space"
+		}
+	],
 	"variantAxes": {
 		"tone": {
 			"label": "Tone",
