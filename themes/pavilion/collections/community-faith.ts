@@ -1,47 +1,14 @@
 /**
- * Collection layouts for the Cedar Community kit (docs/CONTENT.md): the page of one event, one group and one regular
- * gathering, and the Events and Groups indexes. They are built from the date-led entry family (dated.ts): an opening on the soft
- * ground with the way back, the title, and beside it the facts as one ruled panel with the next step directly under
- * it; then the picture and the text; then the previous and next entries as two ruled cards. The Events and Groups
- * indexes are agendas: one ruled list, each row's date (or meeting time) and place on a rail down the start edge.
- *
- * Every fact row hides when its field is empty, so an entry with no picture, no registration link or no named leader
- * is still a complete page. A fact row reads one custom field (`field.<name>`), so the layouts go with the collections
- * the kit declares (kits/community-faith.ts).
+ * Cedar Community. An event opens with its date, a recurring meeting with the room ready for visitors.
+ * The Events and Groups indexes use the agendas in dated.ts.
  */
 import { tok } from '@catalogue/dsl';
 import { collectionLayout, pageLink, type ContentBuilder } from '@catalogue/content-dsl';
 import type { CollectionLayout } from '@catalogue/content';
-import { ROW, TAP_TARGET, action, agendaIntro, agendaList, agendaPanel, emptyNote, entryBody, entryNeighbours, entryOpening, linkedTitle, phoneOrder } from './dated';
+import { ROW, TAP_TARGET, action, agendaIntro, agendaList, agendaPanel, emptyNote, entryNeighbours, linkedTitle, phoneOrder } from './dated';
 
 const EVENTS = { type: 'collection', target: '@collection:events' };
 const GROUPS = { type: 'collection', target: '@collection:groups' };
-
-/** The whole entry page: the opening with its facts and next step, the picture and text, the neighbouring entries, and a closing step. */
-function entryPage(
-  b: ContentBuilder,
-  opts: Omit<Parameters<typeof entryOpening>[1], 'actions'> & {
-    neighbours: { newer: string; older: string; byTime?: boolean };
-    actions: (b: ContentBuilder) => string[];
-    /** The closing band: the easiest next step from this kind of page. */
-    next: { eyebrow: string; heading: string; lead: string; label: string; link: unknown };
-    details?: Parameters<typeof entryBody>[1];
-  }
-): string[] {
-  const { neighbours, actions, details, next, ...opening } = opts;
-  return [
-    b.el('article', 'article', { name: 'Article' }, [
-      entryOpening(b, { ...opening, actions: actions(b) }),
-      entryBody(b, details),
-      entryNeighbours(b, neighbours, neighbours.byTime)
-    ]),
-    b.place(
-      'cta.banner',
-      { eyebrow: next.eyebrow, heading: next.heading, lead: next.lead, primaryLabel: next.label, primaryLink: next.link, secondaryLabel: '', secondaryLink: { type: 'none', target: '' } },
-      { variant: { layout: 'band' } }
-    )
-  ];
-}
 
 /**
  * What an event asks of whoever reads its notice, on the notice's own two columns: how to take part, as large as a
@@ -108,68 +75,119 @@ export const EVENT_LAYOUT = collectionLayout(
   ]
 );
 
+/**
+ * What it is like to come along. Under the photograph, a short invitation in the margin of the account.
+ * Either column can stand alone. Keep the leader's name in the sentence, so a removed contact leaves no stub.
+ */
+function visit(b: ContentBuilder, group: boolean): string {
+  const lead = group ? 'field.audience' : 'field.expect';
+  const introduction = b.el('introduction', 'div', {
+    name: group ? 'Who comes' : 'What to expect',
+    collapseEmpty: true,
+    styles: { base: { layout: 'stack', gap: tok('space.md'), customCss: 'flex: 4 1 17rem; min-width: 0' } }
+  }, [
+    b.text('welcome', 'p', { $entry: lead }, {
+      name: group ? 'Who comes' : 'What to expect',
+      when: { $entry: lead },
+      styles: { textStyle: tok('text.h3'), color: tok('color.brand'), customCss: 'text-wrap: pretty' }
+    }),
+    b.text('cost', 'p', { $entry: 'field.cost' }, { name: 'Cost', when: { $entry: 'field.cost' }, styles: { fontWeight: 650 } })
+  ]);
+  const account = b.el('account', 'div', {
+    name: 'About the meeting',
+    collapseEmpty: true,
+    styles: { base: { layout: 'stack', gap: tok('space.md'), customCss: 'flex: 7 1 26rem; min-width: 0; max-width: 30em', textStyle: tok('text.lead') } }
+  }, [
+    b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' } }),
+    ...(group ? [
+      b.el('host', 'p', { name: 'Group leader', when: { $entry: 'field.leader' } as never }, [
+        b.text('leader', 'span', { $entry: 'field.leader' }, { name: 'Name', styles: { fontWeight: 650 } }),
+        b.text('leads', 'span', ' leads this group.', { name: 'Role' })
+      ])
+    ] : [
+      b.text('access', 'p', { $entry: 'field.access' }, { name: 'Getting in', when: { $entry: 'field.access' }, styles: { textStyle: tok('text.body') } }),
+      b.text('contact', 'p', { $entry: 'field.contact' }, { name: 'Questions', when: { $entry: 'field.contact' }, styles: { textStyle: tok('text.body') } })
+    ])
+  ]);
+  return b.el('visit', 'div', {
+    name: 'Visiting',
+    collapseEmpty: true,
+    styles: { base: { paddingInline: tok('container.gutter'), paddingBlock: tok('space.2xl') }, phone: { paddingBlock: tok('space.xl') } }
+  }, [
+    b.el('visit-width', 'div', {
+      name: 'Reading width',
+      collapseEmpty: true,
+      styles: {
+        base: { marginInline: 'auto', customCss: 'max-width: 860px; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--so-space-lg) var(--so-space-2xl)' }
+      }
+    }, [introduction, account])
+  ]);
+}
+
 export const GROUP_LAYOUT = collectionLayout(
   {
     id: 'community-faith-group',
     name: 'Group',
-    description: 'A group: the way back to the groups, its title, and beside it who it is for, when and where it meets, what it costs and how to join in a ruled panel with a way to ask; then who leads it, its picture and text, and the other groups. Who leads it hides when no leader is named.',
+    description: 'An illustrated invitation with meeting times, room, enquiry link and how to join. The photograph leads into who comes, any cost, what happens and the name of the leader when there is one.',
     tags: ['group', 'community', 'meeting'],
     target: 'entry',
     kind: 'structured'
   },
-  (b) =>
-    entryPage(b, {
-      neighbours: { newer: 'Another group', older: 'Another group' },
-      next: { eyebrow: 'Find your own', heading: 'See every group', lead: 'Each one says who it is for, when it meets and whether to ask first.', label: 'All groups', link: GROUPS },
-      back: { label: 'All groups', link: GROUPS },
-      eyebrow: { $entry: 'categories' },
-      factsName: 'Group details',
-      facts: [
-        { label: 'Who it is for', field: 'field.audience' },
-        { label: 'Meets', field: 'field.meets' },
-        { label: 'Where', field: 'field.place' },
-        { label: 'Cost', field: 'field.cost' },
-        { label: 'How to join', field: 'field.howToJoin' }
-      ],
-      // Who leads it is for once a visitor is interested; the opening keeps to what decides coming along.
-      details: { heading: 'Who leads it', when: 'field.leader', facts: [{ label: 'Led by', field: 'field.leader', kind: 'rich' }] },
-      actions: (e) => [action(e, 'ask', pageLink('contact'), 'Ask about this group', 'secondary', { name: 'Ask about this group' })]
-    })
+  (b) => [
+    b.el('article', 'article', { name: 'Article' }, [
+      b.place('hero.circle', {
+        backLabel: 'All groups',
+        backLink: GROUPS,
+        heading: { $entry: 'title' },
+        schedule: { $entry: 'field.meets' },
+        place: { $entry: 'field.place' },
+        arrangement: { $entry: 'field.arrangement' },
+        actionLabel: 'Ask about this group',
+        actionLink: pageLink('contact'),
+        invitation: { $entry: 'field.howToJoin' },
+        image: { $entry: 'featuredImage' }
+      }),
+      visit(b, true),
+      entryNeighbours(b, { newer: 'Another group', older: 'Another group' }, false, 'centred')
+    ]),
+    b.place('cta.banner', {
+      eyebrow: 'Find your own', heading: 'See every group', lead: 'Each one says who it is for, when it meets and whether to ask first.',
+      primaryLabel: 'All groups', primaryLink: GROUPS, secondaryLabel: '', secondaryLink: { type: 'none', target: '' }
+    }, { variant: { layout: 'band' } })
+  ]
 );
 
 export const GATHERING_LAYOUT = collectionLayout(
   {
     id: 'community-faith-gathering',
     name: 'Regular gathering',
-    description: 'A regular gathering: the way back to the gatherings, its title, and beside it when and where it happens, who it is for and what it costs in a ruled panel with a way to ask; then what to expect, getting in and who to ask first under Before you come, its picture and text, and the other gatherings.',
+    description: 'An illustrated invitation with the regular time and place, who can come and a way to ask a question. Below the picture, visitors can read what to expect, any cost, how to get in and who to contact.',
     tags: ['gathering', 'visit', 'community', 'schedule'],
     target: 'entry',
     kind: 'structured'
   },
-  (b) =>
-    entryPage(b, {
-      neighbours: { newer: 'Another gathering', older: 'Another gathering' },
-      next: { eyebrow: 'Coming alone?', heading: 'Someone can meet you at the door', lead: 'Tell us which gathering you are coming to, and a welcomer will look out for you.', label: 'Tell us you are coming', link: pageLink('contact') },
-      back: { label: 'All gatherings', link: pageLink('gatherings') },
-      eyebrow: 'Regular gathering',
-      // What decides a visit beside the title; what to expect, access and who to ask under their own heading below.
-      factsName: 'Gathering details',
-      facts: [
-        { label: 'When', field: 'field.schedule' },
-        { label: 'Where', field: 'field.venue' },
-        { label: 'Who it is for', field: 'field.audience' },
-        { label: 'Cost', field: 'field.cost' }
-      ],
-      details: {
-        heading: 'Before you come',
-        facts: [
-          { label: 'What to expect', field: 'field.expect' },
-          { label: 'Getting in', field: 'field.access' },
-          { label: 'Ask first', field: 'field.contact' }
-        ]
-      },
-      actions: (e) => [action(e, 'ask', pageLink('contact'), 'Ask before you come', 'secondary', { name: 'Ask before you come' })]
-    })
+  (b) => [
+    b.el('article', 'article', { name: 'Article' }, [
+      b.place('hero.circle', {
+        backLabel: 'All gatherings',
+        backLink: pageLink('gatherings'),
+        heading: { $entry: 'title' },
+        schedule: { $entry: 'field.schedule' },
+        place: { $entry: 'field.venue' },
+        arrangement: { $entry: 'field.arrangement' },
+        actionLabel: 'Ask before you come',
+        actionLink: pageLink('contact'),
+        invitation: { $entry: 'field.audience' },
+        image: { $entry: 'featuredImage' }
+      }),
+      visit(b, false),
+      entryNeighbours(b, { newer: 'Another gathering', older: 'Another gathering' }, false, 'centred')
+    ]),
+    b.place('cta.banner', {
+      eyebrow: 'Coming alone?', heading: 'Someone can meet you at the door', lead: 'Tell us which gathering you are coming to, and a welcomer will look out for you.',
+      primaryLabel: 'Tell us you are coming', primaryLink: pageLink('contact'), secondaryLabel: '', secondaryLink: { type: 'none', target: '' }
+    }, { variant: { layout: 'band' } })
+  ]
 );
 
 /** The events still to come, as the index lists them: from today on, leaving out any the owner has marked as over. */

@@ -36,6 +36,7 @@ import type { KitCollection, SiteKit } from '@catalogue/content';
 import { collectionLink, kitPage, pageLink, sampleImage, sampleRef, siteKit, type ContentBuilder } from '@catalogue/content-dsl';
 import { tok } from '@catalogue/dsl';
 import { ROW, TAP_TARGET, agendaPanel, linkedTitle, phoneOrder } from '../collections/dated';
+import circle from '../components/hero.circle/component.json' with { type: 'json' };
 import { demoDate, demoDateTime } from './dates';
 
 const NO_LINK = { type: 'none', target: '' };
@@ -100,6 +101,14 @@ const CATEGORIES = (terms: Record<string, string>) => ({
   categories: { label: 'Categories', terms: Object.fromEntries(Object.entries(terms).map(([id, label]) => [id, { label }])) }
 });
 
+// A new entry can stand on the open oval until its author chooses a drawing.
+const arrangement = {
+  type: 'enum',
+  label: 'Room illustration',
+  default: 'open',
+  options: circle.properties.arrangement.options
+} as const;
+
 const gatherings: KitCollection = {
   key: 'gatherings',
   settings: {
@@ -111,6 +120,7 @@ const gatherings: KitCollection = {
     pages: { detail: true, archive: false },
     description: 'When and where {siteName} meets each week, and what to expect.',
     fields: {
+      arrangement,
       schedule: { type: 'string', label: 'When' },
       venue: { type: 'string', label: 'Where' },
       audience: { type: 'string', label: 'Who it is for' },
@@ -131,17 +141,18 @@ const gatherings: KitCollection = {
       excerpt: 'Sundays, 10:30 am to 11:45 am at Cedar Hall. Everyone is welcome and no booking is needed.',
       featuredImage: sampleRef('community-faith-tea'),
       values: {
+        arrangement: 'facing',
         schedule: 'Every Sunday, 10:30 am to 11:45 am',
         venue: `${ADDRESS}, main hall`,
-        audience: 'Everyone, of any age. Children are welcome throughout.',
+        audience: 'All ages are welcome. Children can stay throughout.',
         expect:
           'A welcome at the door, a shared time together led by a volunteer, then tea and coffee. The first time, you can sit at the back and simply watch.',
         access: 'Step-free entrance from the car park, an accessible toilet and a quiet seat on request.',
         contact: `If you would like someone to meet you at the door, email ${EMAIL} or call ${PHONE}.`
       },
       body: paragraphs(
-        'The weekly gathering is the heart of the community. We meet in the main hall, sit in rows or at tables as the week calls for, and finish with tea, coffee and time to talk.',
-        'Nothing is asked of you when you arrive. Take a seat, join in as much or as little as you like, and stay for a drink if you can.'
+        'There’s no need to book. Some Sundays we sit in rows, other weeks we gather around tables.',
+        'Join in as much or as little as you like. If you can, stay for a drink and a chat afterwards.'
       )
     }),
     entry({
@@ -153,14 +164,15 @@ const gatherings: KitCollection = {
       excerpt: 'Wednesdays, 6:30 pm to 8:00 pm. A simple meal at long tables, with time to talk. Nobody needs to bring anything.',
       featuredImage: sampleRef('community-faith-lunch'),
       values: {
+        arrangement: 'supper',
         schedule: 'Every Wednesday, 6:30 pm to 8:00 pm',
         venue: `${ADDRESS}, hall and kitchen`,
-        audience: 'Everyone, including people who live alone and families with children.',
+        audience: 'Come on your own or bring the family. Everyone is welcome.',
         expect: 'A simple meal served at long tables, with plenty of time to talk. Tell a welcomer about any allergies when you arrive.',
-        access: 'Same step-free entrance as the weekly gathering.',
-        contact: `Ask a question first on ${PHONE}.`
+        access: 'Use the step-free entrance from the car park.',
+        contact: `If you have a question before you come, call ${PHONE}.`
       },
-      body: 'A simple meal, made by volunteers and shared at long tables. It is a good way to meet people before you try a group.'
+      body: 'Volunteers cook the meal. You don’t need to bring anything. Pull up a chair and get to know a few people before you try a group.'
     })
   ]
 };
@@ -211,6 +223,7 @@ const groups: KitCollection = {
     taxonomies: CATEGORIES({ families: 'Families', older: 'Older neighbours', everyone: 'Everyone' }),
     fields: {
       audience: { type: 'string', label: 'Who it is for' },
+      arrangement,
       meets: { type: 'string', label: 'When it meets' },
       place: { type: 'string', label: 'Where' },
       cost: { type: 'string', label: 'Cost' },
@@ -236,14 +249,15 @@ const groups: KitCollection = {
       excerpt: 'A relaxed weekday morning for parents, carers and young children, with tea and toys.',
       featuredImage: sampleRef('community-faith-families'),
       values: {
-        audience: 'Parents, carers and children from birth to school age',
-        meets: 'Tuesdays, 10:00 am to 11:30 am, in term time',
+        arrangement: 'mat',
+        audience: 'For parents and carers with children from birth to school age.',
+        meets: 'Tuesdays in term time, 10:00 am to 11:30 am',
         place: 'Family room, Cedar Hall',
-        howToJoin: 'Just turn up. There is no need to book, and you can come as often or as rarely as you like.',
+        howToJoin: 'No need to book. Drop in as often as you like.',
         leader: ID.elena
       },
       body: paragraphs(
-        'A calm morning with a mat to play on, books to share and a hot drink for the grown-ups. It is a good way to meet other families who live nearby.',
+        'There are toys on the mat, picture books to share and tea for the grown-ups. It’s a quiet morning to get to know other families who live nearby.',
         'Children stay with a parent or carer throughout.'
       )
     } as Entry),
@@ -257,14 +271,18 @@ const groups: KitCollection = {
       excerpt: 'A weekly lunch with company, for older neighbours and anyone who would like a table to join.',
       featuredImage: sampleRef('community-faith-hall'),
       values: {
-        audience: 'Older neighbours, and anyone who would like company at lunchtime',
+        arrangement: 'lunch',
+        audience: 'For older neighbours and anyone who’d like company at lunchtime.',
         meets: 'Thursdays, 12:00 pm to 1:30 pm',
         place: 'Hall and kitchen, Cedar Hall',
         cost: '',
-        howToJoin: `Ask first so we can plan the meal: call ${PHONE}, email ${GROUPS_EMAIL} or tell a welcomer on Sunday.`
+        howToJoin: 'Please ask first so we can plan the meal.'
         // No leader named: this group's page stands complete without one.
       },
-      body: 'Soup, a main course and pudding, served at tables of six. Volunteers cook and clear up, and lifts can sometimes be arranged: ask when you book.'
+      body: paragraphs(
+        'We sit at tables of six for soup, a main course and pudding. Volunteers cook and clear up.',
+        `To book, call ${PHONE}, email ${GROUPS_EMAIL} or tell a welcomer on Sunday. If you need a lift, ask when you book. We can sometimes arrange one.`
+      )
     } as Entry),
     entry({
       entryId: ID.circle,
@@ -276,15 +294,16 @@ const groups: KitCollection = {
       excerpt: 'An evening group for talking things through, around a theme the group chooses together.',
       featuredImage: sampleRef('community-faith-circle'),
       values: {
-        audience: 'Adults who enjoy talking things through, with no preparation needed',
-        meets: 'First and third Monday of each month, 7:30 pm to 9:00 pm',
+        arrangement: 'circle',
+        audience: 'For adults who enjoy talking things through. No preparation needed.',
+        meets: 'First and third Mondays, 7:30 pm to 9:00 pm',
         place: 'The quiet room, Cedar Hall',
-        howToJoin: 'Come to the next meeting. The group welcomes new people at any time, and you can listen first.',
+        howToJoin: 'Come along any time. You’re welcome to listen first.',
         leader: ID.david
       },
       body: paragraphs(
-        'Each evening starts from a theme the group agrees at the previous meeting: a book, a question, an everyday problem. Everyone gets a turn to speak and nobody is pushed to.',
-        'The circle makes no assumptions about what people think. It is for listening as much as for talking.'
+        'A book, a question, an everyday problem. At the end of each evening we choose one thing to talk about next time.',
+        'Everyone gets a turn, and you can pass if you like. There’s no need to agree with anyone else.'
       )
     } as Entry)
   ]

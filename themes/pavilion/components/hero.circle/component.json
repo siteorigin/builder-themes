@@ -1,0 +1,387 @@
+{
+	"componentId": "hero.circle",
+	"contractVersion": 1,
+	"name": "An opening in the circle",
+	"description": "An invitation to a regular gathering. Chairs, place settings or a play mat surround the name, time and place. An optional enquiry link sits in the opening, with joining instructions and a photograph below.",
+	"category": "hero",
+	"tags": [
+		"hero",
+		"group",
+		"meeting",
+		"community",
+		"gathering",
+		"invitation"
+	],
+	"icon": "users",
+	"properties": {
+		"backLabel": {
+			"type": "string",
+			"label": "Back link label",
+			"default": "",
+			"group": "Back link"
+		},
+		"backLink": {
+			"type": "link",
+			"label": "Back link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Back link"
+		},
+		"heading": {
+			"type": "string",
+			"label": "Heading",
+			"default": "Conversation circle",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"headingLevel": {
+			"type": "enum",
+			"label": "Heading level",
+			"default": "h1",
+			"options": [
+				{
+					"value": "h1",
+					"label": "Heading 1 (page title)"
+				},
+				{
+					"value": "h2",
+					"label": "Heading 2"
+				},
+				{
+					"value": "h3",
+					"label": "Heading 3"
+				},
+				{
+					"value": "h4",
+					"label": "Heading 4"
+				},
+				{
+					"value": "h5",
+					"label": "Heading 5"
+				},
+				{
+					"value": "h6",
+					"label": "Heading 6"
+				}
+			],
+			"description": "Where this heading sits in the page outline that screen readers navigate. Use Heading 1 for the page title only. It does not change how the heading looks.",
+			"group": "Text"
+		},
+		"schedule": {
+			"type": "string",
+			"label": "When",
+			"default": "First and third Mondays, 7:30 pm to 9:00 pm",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"place": {
+			"type": "string",
+			"label": "Where",
+			"default": "The quiet room, Cedar Hall",
+			"group": "Text",
+			"sampleDefault": true
+		},
+		"arrangement": {
+			"type": "enum",
+			"label": "Arrangement",
+			"default": "circle",
+			"options": [
+				{
+					"value": "open",
+					"label": "Open oval"
+				},
+				{
+					"value": "circle",
+					"label": "Circle of chairs"
+				},
+				{
+					"value": "mat",
+					"label": "Play mat"
+				},
+				{
+					"value": "lunch",
+					"label": "Lunch table"
+				},
+				{
+					"value": "facing",
+					"label": "Facing one another"
+				},
+				{
+					"value": "supper",
+					"label": "Long table"
+				}
+			],
+			"group": "Drawing",
+			"description": "An illustration of the occasion. Choose the open oval to leave the room unfurnished."
+		},
+		"actionLabel": {
+			"type": "string",
+			"label": "Label",
+			"default": "",
+			"group": "Invitation"
+		},
+		"actionLink": {
+			"type": "link",
+			"label": "Link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Invitation"
+		},
+		"invitation": {
+			"type": "string",
+			"label": "Invitation",
+			"default": "Come along any time. You’re welcome to listen first.",
+			"group": "Invitation",
+			"sampleDefault": true,
+			"multiline": true
+		},
+		"image": {
+			"type": "image",
+			"label": "Picture",
+			"default": {
+				"assetId": null,
+				"alt": ""
+			},
+			"group": "Media",
+			"description": "Optional photograph of the gathering or the room."
+		}
+	},
+	"copyFields": [
+		"backLabel",
+		"heading",
+		"schedule",
+		"place",
+		"actionLabel",
+		"invitation",
+		"image"
+	],
+	"outline": {
+		"root": {
+			"kind": "element",
+			"id": "root",
+			"tag": "section",
+			"children": [
+				{
+					"kind": "element",
+					"id": "container",
+					"tag": "div",
+					"children": [
+						{
+							"kind": "link",
+							"id": "back",
+							"link": {
+								"$prop": "backLink"
+							},
+							"label": {
+								"$prop": "backLabel"
+							},
+							"appearance": "plain",
+							"when": {
+								"$prop": "backLabel"
+							}
+						},
+						{
+							"kind": "element",
+							"id": "words",
+							"tag": "div",
+							"children": [
+								{
+									"kind": "text",
+									"id": "heading",
+									"tag": {
+										"$prop": "headingLevel"
+									},
+									"text": {
+										"$prop": "heading"
+									},
+									"when": {
+										"$prop": "heading"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "schedule",
+									"tag": "p",
+									"text": {
+										"$prop": "schedule"
+									},
+									"when": {
+										"$prop": "schedule"
+									}
+								},
+								{
+									"kind": "text",
+									"id": "place",
+									"tag": "p",
+									"text": {
+										"$prop": "place"
+									},
+									"when": {
+										"$prop": "place"
+									}
+								}
+							]
+						},
+						{
+							"kind": "link",
+							"id": "action",
+							"link": {
+								"$prop": "actionLink"
+							},
+							"label": {
+								"$prop": "actionLabel"
+							},
+							"appearance": "primary",
+							"when": {
+								"$prop": "actionLabel"
+							}
+						},
+						{
+							"kind": "text",
+							"id": "invitation",
+							"tag": "p",
+							"text": {
+								"$prop": "invitation"
+							},
+							"when": {
+								"$prop": "invitation"
+							}
+						}
+					]
+				}
+			]
+		}
+	},
+	"clippedPictures": [
+		"media"
+	],
+	"parts": {
+		"root": {
+			"nodeId": "root",
+			"label": "Section",
+			"styleControls": [
+				"paddingBlock",
+				"minHeight",
+				"background",
+				"color"
+			]
+		},
+		"container": {
+			"nodeId": "container",
+			"label": "Container",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"back": {
+			"nodeId": "back",
+			"label": "Back link",
+			"styleControls": [
+				"textStyle",
+				"color"
+			]
+		},
+		"scene": {
+			"nodeId": "scene",
+			"label": "Drawing",
+			"styleControls": [
+				"maxWidth"
+			]
+		},
+		"words": {
+			"nodeId": "words",
+			"label": "Meeting details",
+			"styleControls": [
+				"gap",
+				"paddingBlock"
+			]
+		},
+		"heading": {
+			"nodeId": "heading",
+			"label": "Heading",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"schedule": {
+			"nodeId": "schedule",
+			"label": "When",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"place": {
+			"nodeId": "place",
+			"label": "Where",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth"
+			]
+		},
+		"action": {
+			"nodeId": "action",
+			"label": "Enquiry",
+			"styleControls": [
+				"paddingBlock",
+				"paddingInline",
+				"minHeight",
+				"background",
+				"textStyle",
+				"color"
+			]
+		},
+		"invitation": {
+			"nodeId": "invitation",
+			"label": "Invitation",
+			"styleControls": [
+				"textStyle",
+				"color",
+				"maxWidth",
+				"marginBlockStart"
+			]
+		},
+		"figure": {
+			"nodeId": "figure",
+			"label": "Picture frame",
+			"styleControls": [
+				"maxWidth",
+				"aspectRatio",
+				"radius",
+				"marginBlockStart"
+			]
+		},
+		"media": {
+			"nodeId": "media",
+			"label": "Picture",
+			"styleControls": [
+				"objectFit",
+				"objectPosition",
+				"parallax",
+				"scale",
+				"transition"
+			]
+		}
+	},
+	"variantAxes": {},
+	"examples": [
+		{
+			"description": "A weekend class at the library",
+			"props": {
+				"heading": "Saturday story time",
+				"schedule": "Saturdays at 10 am",
+				"place": "Children’s library",
+				"arrangement": "mat",
+				"invitation": "Bring a book to share with the group."
+			}
+		}
+	]
+}

@@ -44,26 +44,11 @@ const comeAlong = (b: ContentBuilder): string =>
     { variant: { layout: 'band' } }
   );
 
-/** The people who lead a session, beside its description: a portrait, the name (its page's link), role and organisation. */
-const speakersPanel = (b: ContentBuilder): string =>
-  entryListPanel(b, {
-    key: 'led-by',
-    heading: 'Led by',
-    field: 'field.introductions',
-    rowLayout: 'row',
-    row: [
-      b.image('led-by-portrait', { $item: 'portrait' } as never, {
-        name: 'Portrait',
-        when: { $item: 'portrait' } as never,
-        styles: { aspectRatio: '1 / 1', objectFit: 'cover', radius: tok('radius.sm'), customCss: 'flex: none; width: clamp(5.5rem, 10vw, 8.5rem)' }
-      }),
-      b.el('led-by-who', 'div', { name: 'Who', styles: { base: { layout: 'stack', gap: tok('space.2xs'), customCss: 'flex: 1 1 0; min-width: 0' } } }, [
-        b.link('led-by-name', { $item: 'link' } as never, { $item: 'name' } as never, 'link', { name: 'Name', styles: { textStyle: tok('text.h4'), customCss: TAP_TARGET } }),
-        b.text('led-by-role', 'p', { $item: 'role' }, { name: 'Role', when: { $item: 'role' }, styles: { textStyle: tok('text.small'), color: tok('color.text'), fontWeight: 650 } }),
-        b.text('led-by-organisation', 'p', { $item: 'organisation' }, { name: 'Organisation', when: { $item: 'organisation' }, styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
-      ])
-    ]
-  });
+/** The words under an opening that stands in the middle of the page: one column of reading size, centred under it. */
+const reading = (b: ContentBuilder, children: string[]): string =>
+  b.el('content', 'div', { name: 'Content', collapseEmpty: true, styles: { base: { paddingBlock: tok('space.section'), paddingInline: tok('container.gutter') } } }, [
+    b.el('reading', 'div', { name: 'Reading column', collapseEmpty: true, styles: { base: column({ gap: tok('space.lg'), align: 'start' }) } }, children)
+  ]);
 
 /**
  * The other sessions of this one's track, in time order, each with its day, time, people and room. A query cannot read
@@ -93,42 +78,40 @@ const moreOfTheTrack = (b: ContentBuilder): string[] =>
   });
 
 /**
- * One session: the way back to the programme, the track and title, and beside them when, in which time zone, how
- * long, which room and who speaks (each speaker a link) in a ruled panel, with Register and the venue directly under
- * it; then the description beside the people who lead it, the other sessions of its
- * track, a way back to the whole programme and how to come.
+ * One session, as the hall sees it: its title on the screen, the time, length and room along the screen's foot and the
+ * people giving it below, each a link; then the description, the other sessions of its track and how to come.
  */
 const SESSION_LAYOUT = collectionLayout(
   {
     id: 'conference-session',
     name: 'Conference session',
-    description: 'A session of a programme: the way back to the programme, its track and title, and beside them a ruled panel of when (with the time zone), how long, which room and who speaks (each speaker a link) with the registration details and the venue under it; then the description, and a way back to the whole programme.',
+    description: 'A session as the hall sees it: its track, title and summary on the screen, when (with the time zone), how long and which room along its foot, and the speakers below it with portraits that link to their pages; then the description, the other sessions of its track and how to come.',
     tags: ['conference', 'session', 'talk', 'programme', 'agenda', 'event'],
     target: 'entry',
     kind: 'structured'
   },
   (b) => [
     b.el('article', 'article', { name: 'Session' }, [
-      entryOpening(b, {
-        back: { label: 'Programme', link: PROGRAMME },
+      b.place('hero.slide', {
+        backLabel: 'Programme',
+        backLink: PROGRAMME,
         eyebrow: { $entry: 'categories' },
-        factsName: 'Session details',
-        facts: [
-          { label: 'Starts', field: 'field.start', kind: 'time', suffix: 'CET' },
-          { label: 'Length', field: 'field.duration' },
-          { label: 'Room', field: 'field.room' },
-          { label: 'Speakers', field: 'field.speakers', kind: 'rich' }
-        ],
+        heading: { $entry: 'title' },
+        lead: { $entry: 'excerpt' },
+        when: { $entry: 'field.start' },
+        zone: 'CET',
+        length: { $entry: 'field.duration' },
+        room: { $entry: 'field.room' },
+        speakers: { $entry: 'field.introductions' },
         // The forum's Register page says honestly whether ticketing is open yet, so the action promises details, not a
-        // ticket. It is the header's Register under another name, so it is outlined: the header's stays the one filled
-        // action on the page. The venue is a quieter link beside it.
-        actions: [
-          action(b, 'register', pageLink('register'), 'Registration details', 'secondary', { name: 'Registration details' }),
-          b.link('venue', pageLink('venue'), 'Venue and travel', 'link', { name: 'Venue and travel', styles: { color: OPENING_LINK, fontWeight: 650, customCss: TAP_TARGET } })
-        ],
-        note: 'Check the Register page for ticketing updates.'
+        // ticket. It is the header's Register under another name, so it is outlined.
+        actionLabel: 'Registration details',
+        actionLink: pageLink('register')
       }),
-      entryBody(b, undefined, speakersPanel(b)),
+      reading(b, [
+        b.rich('body', { $entry: 'body' }, { name: 'Text', when: { $entry: 'body' }, styles: { textStyle: tok('text.lead') } }),
+        b.link('venue', pageLink('venue'), 'Getting to the Quay Hall', 'link', { name: 'Venue and travel', styles: { fontWeight: 650, customCss: TAP_TARGET } } as never)
+      ]),
       // Not previous and next: the Builder orders sessions of one day by title, not by time.
       ...moreOfTheTrack(b)
     ]),
@@ -190,61 +173,38 @@ const PROGRAMME_LAYOUT = collectionLayout(
 );
 
 /**
- * One speaker: the way back to the speakers, a portrait beside the name, role and organisation, the biography beside
- * the sessions they lead (a list the entry keeps), a way into the whole programme, the other speakers and how to come.
+ * One speaker, as the badge they wear: portrait, name, role and organisation with the sessions they lead (a list the
+ * entry keeps) printed under them; then the biography, a way into the whole programme, the other speakers and how to come.
  */
 const SPEAKER_LAYOUT = collectionLayout(
   {
     id: 'conference-speaker',
     name: 'Conference speaker',
-    description: 'A speaker: the way back to the speakers, a square portrait with the name, role and organisation in a band, the biography, and a link to the programme where their sessions are listed.',
+    description: 'A speaker as the badge they wear: the portrait, name, role and organisation on a card hung from its lanyard, with their own sessions printed on it; then the biography, a link to the programme, the other speakers and how to come.',
     tags: ['conference', 'speaker', 'person', 'profile', 'biography'],
     target: 'entry',
     kind: 'structured'
   },
   (b) => {
-    const band = b.el('header', 'header', { name: 'Header band', styles: { base: { paddingBlock: tok('space.3xl'), paddingInline: tok('container.gutter'), ...OPENING } } }, [
-      // On the page's start edge at the content width, as the session pages and every other detail page are.
-      b.el('header-column', 'div', { name: 'Header column', styles: { base: column({ layout: 'row', wrap: true, align: 'center', gap: tok('space.xl'), maxWidth: tok('container.content') }) } }, [
-        b.image('portrait', { $entry: 'featuredImage' }, { name: 'Portrait', when: { $entry: 'featuredImage' }, styles: { aspectRatio: '1 / 1', objectFit: 'cover', radius: tok('radius.md'), customCss: 'width: 18rem; max-width: 100%' } }),
-        b.el('who', 'div', { name: 'Name and role', styles: { base: { layout: 'stack', gap: tok('space.xs'), customCss: 'flex: 1 1 18rem' } } }, [
-          b.link('back', { type: 'collection', target: '@collection:speakers' }, 'All speakers', 'plain', {
-            name: 'Back to the speakers',
-            icon: 'arrow-left',
-            iconPosition: 'start',
-            styles: { textStyle: tok('text.small'), color: OPENING_LINK, fontWeight: 650, customCss: TAP_TARGET }
-          }),
-          b.text('label', 'p', 'Speaker', { name: 'Label', styles: { textStyle: tok('text.eyebrow'), color: OPENING_LINK } }),
-          b.text('name', 'h1', { $entry: 'title' }, { name: 'Name', styles: { textStyle: tok('text.h1') } }),
-          b.text('role', 'p', { $entry: 'field.role' }, { name: 'Role', when: { $entry: 'field.role' }, styles: { textStyle: tok('text.lead') } }),
-          b.text('organisation', 'p', { $entry: 'field.organisation' }, { name: 'Organisation', when: { $entry: 'field.organisation' }, styles: { color: tok('color.on-opening-muted') } })
-        ])
-      ])
+    const band = b.place('hero.credential', {
+      backLabel: 'All speakers',
+      backLink: { type: 'collection', target: '@collection:speakers' },
+      heading: { $entry: 'title' },
+      role: { $entry: 'field.role' },
+      organisation: { $entry: 'field.organisation' },
+      portrait: { $entry: 'featuredImage' },
+      talks: { $entry: 'field.talks' }
+    });
+    const content = reading(b, [
+      b.rich('body', { $entry: 'body' }, { name: 'Biography', when: { $entry: 'body' }, styles: { textStyle: tok('text.lead') } }),
+      // The sessions collection is made after this one (it refers to the speakers), so its ID is named here, not its kit key.
+      b.link('programme', { type: 'collection', target: 'sessions' } as never, 'See the whole programme', 'link', { name: 'Programme', styles: { fontWeight: 650, customCss: TAP_TARGET } } as never)
     ]);
-    const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.2xl'), paddingInline: tok('container.gutter') } } }, [
-      b.el('column-width', 'div', { name: 'Content width', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...ENTRY_COLUMNS }, phone: ENTRY_COLUMNS_PHONE } }, [
-        b.el('column', 'div', { name: 'Reading column', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.reading'), customCss: 'grid-column: 1; grid-row: 1; min-width: 0' }, phone: { customCss: 'grid-row: auto' } } }, [
-          b.rich('body', { $entry: 'body' }, { name: 'Biography', when: { $entry: 'body' }, styles: { textStyle: tok('text.lead') } })
-        ]),
-        entryListPanel(b, {
-          key: 'talks',
-          heading: 'Hear them at',
-          field: 'field.talks',
-          row: [
-            b.text('talk-when', 'p', { $item: 'when' }, { name: 'When', when: { $item: 'when' }, styles: { textStyle: tok('text.small'), color: tok('color.muted'), customCss: TABULAR } }),
-            b.text('talk-title', 'h3', { $item: 'title' }, { name: 'Session', styles: { textStyle: tok('text.h4') } }),
-            b.text('talk-room', 'p', { $item: 'room' }, { name: 'Room', when: { $item: 'room' }, styles: { textStyle: tok('text.small'), color: tok('color.text'), fontWeight: 650 } })
-          ]
-        })
-      ])
-    ]);
-    // The sessions collection is made after this one (it refers to the speakers), so its ID is named here, not its kit key.
-    const sessions = entryReturn(b, 'Their sessions, with times and rooms', 'See them in the programme', { type: 'collection', target: 'sessions' });
     const others = b.place('team.grid', { eyebrow: '', heading: 'Also speaking', lead: '' }, { id: 'others', variant: { tone: 'muted' } });
     (b.nodes[others] as unknown as { listSources: unknown }).listSources = {
       people: { query: { ...ALL_SPEAKERS, excludeCurrent: true, limit: 4 }, fields: SPEAKER_FIELDS, empty: '' }
     };
-    return [b.el('article', 'article', { name: 'Speaker' }, [band, content, sessions]), others, comeAlong(b)];
+    return [b.el('article', 'article', { name: 'Speaker' }, [band, content]), others, comeAlong(b)];
   }
 );
 

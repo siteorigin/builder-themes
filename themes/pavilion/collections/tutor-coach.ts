@@ -21,82 +21,64 @@ export const PROGRAMME_LAYOUT = collectionLayout(
   {
     id: 'tutor-coach-programme',
     name: 'Programme',
-    description: 'One programme: its summary, a ruled panel of subject, level and format, what it works on, how a session runs, and a link to ask about lessons.',
+    description: 'One programme, opened on squared paper with a marked line of its own: its summary and a link to ask about lessons, what it works on beside its picture, who it is for, a session worked through step by step, and the other programmes.',
     tags: ['programme', 'lesson', 'tutor', 'course', 'education'],
     target: 'entry',
     kind: 'structured'
   },
   (b) => {
-    const column = (extra: Record<string, unknown> = {}) => ({ layout: 'stack', width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...extra });
+    // The programme's own marked line opens its page, on the same paper as Home and Approach.
+    const opening = b.place('hero.marked', {
+      backLabel: 'All programmes',
+      backLink: { type: 'collection', target: '@collection:programmes' },
+      eyebrow: { $entry: 'categories' },
+      heading: { $entry: 'title' },
+      addition: '',
+      lead: { $entry: 'excerpt' },
+      question: { $entry: 'field.question' },
+      attempt: { $entry: 'field.attempt' },
+      answer: { $entry: 'field.answer' },
+      remark: { $entry: 'field.remark' },
+      primaryLabel: 'Ask about this programme',
+      primaryLink: { $entry: 'field.enquiry' }
+    });
 
-    const fact = (id: string, label: string, value: { $entry: string }) =>
-      b.el(
-        `${id}-row`,
-        'div',
-        // A fixed label column, so a long value wraps inside its own column instead of dropping under its label.
-        { name: label, when: value, styles: { base: { layout: 'grid', gridTemplate: '8rem minmax(0, 1fr)', columnGap: tok('space.lg'), paddingBlock: tok('space.sm'), paddingInline: tok('space.md'), borderBlockStart: tok('border.default') }, tablet: { gridTemplate: 'minmax(0, 1fr)' } } },
-        [
-          b.text(`${id}-label`, 'dt', label, { styles: { textStyle: tok('text.small'), color: tok('color.muted') } }),
-          b.text(`${id}-value`, 'dd', value, { styles: { textStyle: tok('text.body'), color: tok('color.text'), fontWeight: 600 } })
-        ]
-      );
-
-    // The facts a parent decides on, in the header band beside the summary: on a phone they come before the text,
-    // not after it. A heading, then the list itself, so the description list holds only its rows.
-    const factsPanel = b.el('facts', 'div', { name: 'Programme facts', styles: { base: PANEL, phone: { customCss: 'order: 4' } } }, [
-      b.text('facts-heading', 'h2', 'At a glance', { styles: { textStyle: tok('text.h4'), paddingBlock: tok('space.sm'), paddingInline: tok('space.md') } }),
-      b.el('facts-list', 'dl', { name: 'Facts', styles: { base: { layout: 'stack', gap: 0 } } }, [
-        fact('level', 'Learner level', { $entry: 'terms.levels' }),
-        fact('format', 'Format', { $entry: 'field.format' }),
-        fact('subject', 'Subject', { $entry: 'categories' })
+    const WIDTH = { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto' } as const;
+    const ROOM = { paddingBlock: tok('space.section'), paddingInline: tok('container.gutter') } as const;
+    // What the programme works on, large, beside its picture; under them who it is for and how it runs, in words.
+    const aims = b.el('aims', 'div', { name: 'What the programme works on', collapseEmpty: true, styles: { base: { ...ROOM, background: tok('color.surface-alt') } } }, [
+      b.el('aims-width', 'div', { name: 'Width', collapseEmpty: true, styles: { base: { ...WIDTH, ...ENTRY_COLUMNS }, phone: ENTRY_COLUMNS_PHONE } }, [
+        b.image('image', { $entry: 'featuredImage' }, { name: 'Programme picture', when: { $entry: 'featuredImage' }, styles: ENTRY_PICTURE }),
+        b.el('aims-words', 'div', { name: 'Words', collapseEmpty: true, styles: { base: { layout: 'stack', gap: tok('space.lg'), customCss: 'grid-column: 1; grid-row: 1; min-width: 0' }, phone: { customCss: 'grid-row: auto' } } }, [
+          b.el('objectives', 'section', { name: 'What we work on', when: { $entry: 'field.objectives' } as never, styles: { base: { layout: 'stack', gap: tok('space.lg') } } }, [
+            b.text('objectives-heading', 'h2', 'What we work on', { styles: { textStyle: tok('text.h2') } }),
+            b.rich('objectives-body', { $entry: 'field.objectives' }, { name: 'Objectives', styles: { textStyle: tok('text.h3') } })
+          ]),
+          b.rich('body', { $entry: 'body' }, { name: 'Overview', when: { $entry: 'body' } }),
+          b.el('who', 'p', { name: 'Who it is for', styles: { base: { layout: 'row', wrap: true, gap: tok('space.sm'), fontWeight: 650, color: tok('color.brand') } } }, [
+            b.text('level', 'span', { $entry: 'terms.levels' }, { name: 'Learner level', when: { $entry: 'terms.levels' } }),
+            b.text('between', 'span', '·', { name: 'Dot between', when: { $entry: 'terms.levels' } }),
+            b.text('format', 'span', { $entry: 'field.format' }, { name: 'Format', when: { $entry: 'field.format' } })
+          ])
+        ])
       ])
     ]);
 
-    const band = b.el(
-      'header',
-      'header',
-      { name: 'Header band', styles: { base: { paddingBlock: tok('space.section'), paddingInline: tok('container.gutter'), ...OPENING } } },
-      [
-        // On a phone the column gives its parts to the grid, so the facts can sit between the summary and the action:
-        // a parent reads who it is for and how it runs before being asked to enquire.
-        b.el('header-grid', 'div', { name: 'Header grid', styles: { base: column({ layout: 'grid', gridTemplate: '3fr 2fr', gap: tok('space.2xl'), align: 'end' }), phone: { customCss: 'display: flex; flex-direction: column; align-items: stretch; gap: var(--so-space-md)' } } }, [
-        b.el('header-column', 'div', { name: 'Header column', styles: { base: { layout: 'stack', gap: tok('space.md'), minWidth: 0 }, phone: { customCss: 'display: contents' } } }, [
-          b.link('back', { type: 'collection', target: '@collection:programmes' }, 'All programmes', 'plain', {
-            name: 'Back to the programmes',
-            icon: 'arrow-left',
-            iconPosition: 'start',
-            styles: { textStyle: tok('text.small'), color: OPENING_LINK, fontWeight: 650, alignSelf: 'start', customCss: TAP_TARGET }
-          }),
-          b.text('category', 'p', { $entry: 'categories' }, { name: 'Subject', when: { $entry: 'categories' }, styles: { textStyle: tok('text.eyebrow'), color: OPENING_LINK } }),
-          b.text('title', 'h1', { $entry: 'title' }, { name: 'Title', styles: { textStyle: tok('text.h1') } }),
-          b.text('excerpt', 'p', { $entry: 'excerpt' }, { name: 'Summary', when: { $entry: 'excerpt' }, styles: { textStyle: tok('text.lead'), color: tok('color.on-opening-muted') } }),
-          // The page's step: across the column on a phone, as every entry opening's and every hero's primary is.
-          b.link('ask-top', { $entry: 'field.enquiry' }, 'Ask about this programme', 'primary', { name: 'Ask about lessons', when: { $entry: 'field.enquiry' }, styles: { base: { customCss: 'justify-content: center' }, phone: { customCss: 'order: 5; width: 100%' } } })
-        ]),
-        factsPanel
-        ])
-      ]
-    );
-
-    const PICTURE = { $entry: 'featuredImage' } as never;
-    const section = (id: string, heading: string, field: string) =>
-      b.el(`${id}`, 'section', { name: heading, when: { $entry: field }, styles: { base: { layout: 'stack', gap: tok('space.sm') } } }, [
-        b.text(`${id}-heading`, 'h2', heading, { styles: { textStyle: tok('text.h3') } }),
-        b.rich(`${id}-body`, { $entry: field }, {})
-      ]);
-
-    const content = b.el('content', 'div', { name: 'Content', styles: { base: { paddingBlock: tok('space.section'), paddingInline: tok('container.gutter') } } }, [
-      // The reading column starts on the page's start edge, under the header's title, as every other detail page's does.
-      b.el('main-width', 'div', { name: 'Content width', styles: { base: { width: 'fill', maxWidth: tok('container.content'), marginInline: 'auto', ...ENTRY_COLUMNS }, phone: ENTRY_COLUMNS_PHONE } }, [
-        b.image('image', { $entry: 'featuredImage' }, { name: 'Programme picture', when: { $entry: 'featuredImage' }, styles: ENTRY_PICTURE }),
-      b.el('main', 'div', { name: 'Programme text', styles: { base: { layout: 'stack', gap: tok('space.xl'), width: 'fill', maxWidth: tok('container.reading'), customCss: 'grid-column: 1; grid-row: 1; min-width: 0' }, phone: { customCss: 'grid-row: auto' } } }, [
-        b.rich('body', { $entry: 'body' }, { name: 'Overview', when: { $entry: 'body' } }),
-        section('objectives', 'What we work on', 'field.objectives'),
-        b.el('sessions-under', 'div', { name: 'Under the text, with a picture', collapseEmpty: true, when: PICTURE }, [section('sessions', 'How a session runs', 'field.sessionStructure')]),
+    // The session on squared paper while the entry has its steps; else as the entry describes it.
+    const worked = b.el('worked', 'div', { name: 'A session, worked through', when: { $entry: 'field.lesson' } as never }, [
+      b.place('content.worked', {
+        eyebrow: '',
+        heading: 'How a session goes',
+        lead: 'Fees and times are agreed in the introductory conversation. Nothing is booked from this page.',
+        steps: { $entry: 'field.lesson' },
+        numbered: true
+      })
+    ]);
+    const described = b.el('described', 'section', { name: 'How a session runs', when: { $entry: 'field.sessionStructure' } as never, unless: { $entry: 'field.lesson' } as never, styles: { base: ROOM } }, [
+      b.el('described-width', 'div', { name: 'Width', styles: { base: { ...WIDTH, layout: 'stack', gap: tok('space.md') } } }, [
+        b.text('sessions-heading', 'h2', 'How a session runs', { styles: { textStyle: tok('text.h2') } }),
+        b.rich('sessions-body', { $entry: 'field.sessionStructure' }, { name: 'How a session runs', styles: { textStyle: tok('text.lead') } }),
         b.text('aside-note', 'p', 'Fees and times are agreed in the introductory conversation. Nothing is booked from this page.', { styles: { textStyle: tok('text.small'), color: tok('color.muted') } })
-      ]),
-        // With no picture, how a session runs takes its column, so the page never leaves half its width empty.
-        b.el('sessions-beside', 'div', { name: 'Beside the text, with no picture', collapseEmpty: true, unless: PICTURE, styles: { base: { customCss: 'grid-column: 2; grid-row: 1; min-width: 0' }, phone: { customCss: 'grid-column: 1; grid-row: auto' } } }, [section('sessions-alone', 'How a session runs', 'field.sessionStructure')])
       ])
     ]);
 
@@ -115,10 +97,10 @@ export const PROGRAMME_LAYOUT = collectionLayout(
     );
 
     // The other programmes as two ruled cards, as on every detail page of the theme, at the content width.
-    const nav = entryNeighbours(b, { newer: 'Another programme', older: 'Another programme' });
+    const nav = entryNeighbours(b, { newer: 'Another programme', older: 'Another programme' }, false, 'content', true);
 
     // The neighbours come before the closing band, so the band is the last thing above the footer.
-    return [b.el('article', 'article', { name: 'Programme' }, [band, content]), nav, next];
+    return [b.el('article', 'article', { name: 'Programme' }, [opening, aims, worked, described]), nav, next];
   }
 );
 

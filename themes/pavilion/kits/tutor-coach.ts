@@ -354,6 +354,23 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
             },
             objectives: { type: 'richtext', label: 'What we work on', default: [] },
             sessionStructure: { type: 'richtext', label: 'How a session runs', default: [] },
+            question: { type: 'string', label: 'Marked line', default: '', description: 'A line as a learner on this programme might write it, shown large at the top of the page. A fraction typed as 1/2 is set as one.' },
+            attempt: { type: 'string', label: 'First answer', default: '', description: 'Shown crossed out.' },
+            answer: { type: 'string', label: 'Right answer', default: '', description: 'Shown beside it, highlighted.' },
+            remark: { type: 'string', label: 'Teacher’s note', default: '', multiline: true },
+            lesson: {
+              type: 'list',
+              label: 'A session, worked through',
+              itemLabel: 'Step',
+              titleField: 'title',
+              description: 'Shown on squared paper in place of How a session runs.',
+              fields: {
+                working: { type: 'string', label: 'Working', default: '', description: 'The line as it would be written down. [5] draws a box, [ ] an empty one, and stars highlight, such as *15*.' },
+                title: { type: 'string', label: 'Title', default: '' },
+                description: { type: 'string', label: 'Description', default: '', multiline: true }
+              },
+              default: []
+            },
             enquiry: { type: 'link', label: 'Enquiry destination', default: { type: 'none', target: '' } }
           },
           archiveSort: { field: 'publishedAt', direction: 'asc' }
@@ -374,6 +391,16 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
               format: 'one-to-one',
               objectives: ['- Find what is already secure, and what is not', '- Work through number, fractions and early algebra at a steady pace', '- Practise explaining each step in the learner’s own words', '- Build a short routine for practice between lessons'],
               sessionStructure: ['A lesson runs for about an hour.', '1. A warm-up on something already secure.', '2. One new idea, explained and tried together.', '3. Independent practice with the tutor nearby.', '4. A short task to take away.'],
+              question: '−3 + 5 =',
+              attempt: '−8',
+              answer: '2',
+              remark: 'Start at −3 on the number line and take five steps to the right.',
+              lesson: [
+                { working: '6 × 7 = *42*', title: 'A warm-up', description: 'Something already secure, to settle in.' },
+                { working: '6 × *n* = 42', title: 'One new idea', description: 'Explained and tried together. The letter stands where a number was.' },
+                { working: '8 × *n* = 56', title: 'Independent practice', description: 'With the tutor nearby, and no hurry.' },
+                { working: '5 + *n* = [ ]', title: 'A task to take away', description: 'The learner writes the next one, and solves it at home.' }
+              ],
               enquiry: { type: 'page', target: '@page:contact' }
             }
           },
@@ -389,6 +416,16 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
               format: 'small-group',
               objectives: ['- Read aloud and silently with growing ease', '- Talk about what we read, and why', '- Write short pieces, then improve them together', '- Choose books to enjoy between sessions'],
               sessionStructure: ['Sessions run weekly, after school.', '1. Settle in and share what we have read.', '2. Read a short text together.', '3. Write for ten minutes, then share.', '4. Choose something to read before next time.'],
+              question: 'I like it',
+              attempt: 'becos',
+              answer: 'because',
+              remark: 'Big elephants can always understand small elephants. Read the first letters.',
+              lesson: [
+                { working: '“The best part was …”', title: 'Settle in', description: 'Everyone shares something from what they have read.' },
+                { working: 'Read a page. *Stop.*', title: 'Read together', description: 'A short text, aloud, and what we make of it.' },
+                { working: 'One dark [night]', title: 'Write for ten minutes', description: 'Then share. Spelling can wait until the idea is down.' },
+                { working: 'Next: [ ]', title: 'Choose a book', description: 'Something to read before next time, picked by the reader.' }
+              ],
               enquiry: { type: 'page', target: '@page:contact' }
             }
           },
@@ -404,6 +441,15 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
               format: 'online',
               objectives: ['- Plan a week of study that fits real life', '- Try different ways to take and review notes', '- Break large tasks into steps that can be started', '- Review what is working, and drop what is not'],
               sessionStructure: ['Online by video call, one learner at a time.', '1. Review the week since last time.', '2. Try one method together on the learner’s own work.', '3. Agree what to test before the next session.'],
+              question: 'Tonight: revise',
+              attempt: 'everything',
+              answer: 'one topic',
+              remark: 'Pick the one you have been putting off, and set a timer for twenty minutes.',
+              lesson: [
+                { working: 'Mon Tue *Wed* Thu', title: 'Look back at the week', description: 'What was planned, what got done, and what got in the way.' },
+                { working: 'Cover. Say it. *Check.*', title: 'Try one method', description: 'Together, on the learner’s own work.' },
+                { working: 'Try it on [ ]', title: 'Agree a test', description: 'What to try before the next session, and on which subject.' }
+              ],
               enquiry: { type: 'page', target: '@page:contact' }
             }
           },
@@ -419,6 +465,15 @@ export const TUTOR_COACH_KIT: SiteKit = siteKit(
               format: 'one-to-one',
               objectives: ['- Agree your own goals and the pace you want', '- Refresh the number and writing skills you use most', '- Work with material from your own life or course', '- Review the plan together whenever you like'],
               sessionStructure: ['Sessions are arranged around your week.', '1. Begin with what you want to get done.', '2. Work through it together.', '3. Agree one small thing to try before next time.'],
+              question: '10% of 60 =',
+              attempt: '10',
+              answer: '6',
+              remark: 'Ten per cent is a tenth, and a tenth of 60 is 6.',
+              lesson: [
+                { working: 'I want to [ ]', title: 'Begin with your goal', description: 'What you want to get done: a form, a course, a child’s homework.' },
+                { working: '20% of 60 = *12*', title: 'Work through it', description: 'Together, with material from your own life.' },
+                { working: 'Try one at home', title: 'Before next time', description: 'We agree something to try, and look at it when we meet again.' }
+              ],
               enquiry: { type: 'page', target: '@page:contact' }
             }
           }

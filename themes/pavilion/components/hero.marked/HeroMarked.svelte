@@ -14,6 +14,8 @@
 	import SoLink from '../runtime/Link.svelte';
 
 	let {
+		backLabel = '',
+		backLink = null,
 		eyebrow = 'Maths and English lessons',
 		heading = 'I can’t do fractions',
 		addition = 'yet',
@@ -38,6 +40,7 @@
 	} = $props();
 
 	/** An action shows only with both its words and somewhere to go: a label whose link was cleared is left out. */
+	const hasBack = $derived(has(backLabel) && has(backLink));
 	const hasPrimary = $derived(has(primaryLabel) && has(primaryLink));
 	const hasSecondary = $derived(has(secondaryLabel) && has(secondaryLink));
 	const hasActions = $derived(hasPrimary || hasSecondary);
@@ -45,6 +48,8 @@
 	const hasWork = $derived(hasSum || has(remark));
 	/** A sentence, or a word, too long for the largest size is set a step smaller. */
 	const long = $derived(`${heading} ${addition}`.length > 28 || /\S{12,}/.test(`${heading} ${addition}`));
+	/** A line too long for one row at its largest is set a step smaller; a fraction takes the room of one figure. */
+	const longSum = $derived(`${question} ${attempt} ${answer}`.replace(/\d+\/\d+/g, '0').length > 13);
 	/** Text in pieces, so that 3/4 is set as a fraction and the figures beside it are left alone. */
 	const pieces = (text) => String(text).split(/(\d+\/\d+)/).filter(Boolean);
 	/** Cleared of everything, a published page leaves the section out; the editor still shows it, to be filled. */
@@ -61,6 +66,7 @@
 	id={so_id} data-appear={so_appear} data-appear-stagger={so_stagger}
 >
 	<div class={['marked__page', so_o?.container]}>
+		{#if hasBack}<SoLink data-so-text={so_text?.('backLabel')} link={backLink} appearance="plain" class={['marked__back', so_o?.back]}>{backLabel}</SoLink>{/if}
 		{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['marked__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
 		{#if has(heading) || has(addition)}
 			<div class="marked__title">
@@ -97,7 +103,7 @@
 				{#if hasWork}
 					<div class={['marked__work', so_o?.work]}>
 						{#if hasSum}
-							<p class={['marked__sum', so_o?.sum]}>
+							<p class={['marked__sum', longSum && 'marked__sum--long', so_o?.sum]}>
 								{#if has(question)}<span data-so-text={so_text?.('question')}>{@render figures(question)}</span>{/if}
 								{#if has(attempt)}
 									<del class={['marked__attempt', so_o?.attempt]}><span data-so-text={so_text?.('attempt')}>{@render figures(attempt)}</span><svg class="marked__strike" viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path d="M2 31C28 26 62 15 98 7" /></svg></del>
@@ -164,6 +170,32 @@
 		gap: var(--so-space-lg);
 		max-width: var(--so-container-content);
 		margin-inline: auto;
+	}
+	:where(.marked__page) :global(.marked__back) {
+		display: inline-flex;
+		align-items: center;
+		justify-self: start;
+		min-height: 44px;
+		font-size: var(--so-text-small-size);
+		font-weight: var(--so-text-eyebrow-weight);
+	}
+	:where(.marked__page) :global(.marked__back)::before {
+		margin-inline-end: 0.5em;
+		content: '←';
+		content: '←' / '';
+	}
+	:where(.marked__page) :global(.marked__back:where(:dir(rtl)))::before {
+		content: '→';
+		content: '→' / '';
+	}
+	:where(.marked__page) :global(.marked__back:where(:focus-visible)) {
+		outline-color: currentColor;
+	}
+	@media (hover: hover) {
+		:where(.marked__page) :global(.marked__back:where(:hover)) {
+			text-decoration: underline;
+			text-underline-offset: 0.2em;
+		}
 	}
 	.marked__eyebrow {
 		font-family: var(--so-text-h3-family);
@@ -410,6 +442,9 @@
 		}
 		.marked__sum {
 			font-size: calc(1.45 * var(--so-text-display-size));
+		}
+		.marked__sum:where(.marked__sum--long) {
+			font-size: calc(1.15 * var(--so-text-display-size));
 		}
 	}
 	@media (forced-colors: active) {

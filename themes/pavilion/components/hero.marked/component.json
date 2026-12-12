@@ -18,6 +18,21 @@
 	],
 	"icon": "pencil",
 	"properties": {
+		"backLabel": {
+			"type": "string",
+			"label": "Back link label",
+			"default": "",
+			"group": "Back link"
+		},
+		"backLink": {
+			"type": "link",
+			"label": "Back link",
+			"default": {
+				"type": "none",
+				"target": ""
+			},
+			"group": "Back link"
+		},
 		"eyebrow": {
 			"type": "string",
 			"label": "Who it is",
@@ -147,6 +162,7 @@
 		}
 	},
 	"copyFields": [
+		"backLabel",
 		"eyebrow",
 		"heading",
 		"addition",
@@ -169,6 +185,20 @@
 					"id": "container",
 					"tag": "div",
 					"children": [
+						{
+							"kind": "link",
+							"id": "back",
+							"link": {
+								"$prop": "backLink"
+							},
+							"label": {
+								"$prop": "backLabel"
+							},
+							"appearance": "plain",
+							"when": {
+								"$prop": "backLabel"
+							}
+						},
 						{
 							"kind": "text",
 							"id": "eyebrow",
@@ -351,6 +381,14 @@
 			"styleControls": [
 				"maxWidth",
 				"gap"
+			]
+		},
+		"back": {
+			"nodeId": "back",
+			"label": "Back link",
+			"styleControls": [
+				"textStyle",
+				"color"
 			]
 		},
 		"eyebrow": {
