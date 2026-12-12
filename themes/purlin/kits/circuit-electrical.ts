@@ -113,33 +113,22 @@ export const CIRCUIT_ELECTRICAL_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'residential', title: 'Residential services', route: '/residential/', description: 'Electrical work for homes: consumer units, lighting, sockets, garden lighting and fault finding.' }, (b) => [
-        b.place('intro.page', { eyebrow: 'For your home', heading: 'Residential electrical services', image: sampleImage('circuit-downlight'), lead: 'Work around the house, from a single socket to a new consumer unit.', choices: [
-            { label: 'Consumer units', note: 'Fuse boards and rewires', link: entryLink('en_ceunit') },
-            { label: 'Lighting', note: 'Downlights, pendants, outdoors', link: pageLink('contact') },
-            { label: 'Sockets', note: 'And the circuits behind them', link: pageLink('contact') },
-            { label: 'Faults', note: 'Tripping and dead circuits', link: pageLink('contact') }
-          ] }, { variant: { layout: 'board' }, overrides: { image: { base: { objectPosition: '50% 4%' }, tablet: { objectPosition: '50% 10%' }, phone: { objectPosition: '50% 10%' } } } }),
-        b.place('features.grid', {
+        // The kitchen wall with the plaster off one end: the cables come down the page and go on behind it.
+        b.place('hero.split', {
           eyebrow: '',
-          heading: 'What we do in homes',
-          lead: '',
-          items: [
-            { icon: 'zap', image: sampleImage('circuit-panel'), title: 'Rewires and consumer units', description: 'Replace an old fuse board, or rewire a room or a whole house, with the cables dressed neatly.', linkLabel: 'Ask about a rewire', link: pageLink('contact') },
-            { icon: 'lightbulb', image: sampleImage('circuit-lighting'), title: 'Lighting', description: 'Downlights, pendants and under-cabinet lighting, with switching that makes sense.', linkLabel: 'Ask about lighting', link: pageLink('contact') },
-            { icon: 'plug', image: sampleImage('circuit-kitchen'), title: 'Sockets and extra circuits', description: 'More sockets for a kitchen, an office corner or a workshop, on circuits that can carry the load.', linkLabel: 'Ask about sockets', link: pageLink('contact') },
-            { icon: 'sun', image: sampleImage('circuit-garden'), title: 'Garden and outdoor lighting', description: 'Path, wall and patio lighting, wired for outdoor use.', linkLabel: 'Ask about garden lighting', link: pageLink('contact') }
+          heading: 'Residential electrical services',
+          lead: 'Work around the house, from a single socket to a new consumer unit.',
+          image: sampleImage('circuit-wall'),
+          services: [
+            { label: 'Rewires and consumer units', note: 'Replace an old fuse board, or rewire a room or a whole house.', link: entryLink('en_ceunit') },
+            { label: 'Sockets and extra circuits', note: 'More sockets for a kitchen, an office corner or a workshop.', link: pageLink('contact') },
+            { label: 'Lighting', note: 'Downlights, pendants and under-cabinet lighting.', link: pageLink('contact') },
+            { label: 'Garden lighting', note: 'Path, wall and patio lights, wired for outdoor use.', link: pageLink('contact') },
+            { label: 'Faults', note: 'Tripping circuits, dead sockets and lights that flicker.', link: pageLink('contact') }
           ]
-        }, { variant: { layout: 'two-columns' } }),
-        b.place('block.callout', {
-          icon: 'search',
-          eyebrow: '',
-          heading: 'Fault finding and repairs',
-          text: 'Tripping circuits, dead sockets and lights that flicker: we trace the cause and fix it. Tell us what stopped working and when.',
-          actionLabel: 'Report a fault',
-          actionLink: pageLink('contact')
-        }, { variant: { tone: 'muted' } }),
+        }, { variant: { layout: 'wall' } }),
         b.place('content.steps', {
-          eyebrow: 'How a job runs',
+          eyebrow: '',
           heading: 'What happens at home',
           lead: '',
           steps: [

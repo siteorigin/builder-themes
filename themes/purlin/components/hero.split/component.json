@@ -509,6 +509,16 @@
 							"label": "Heavy"
 						}
 					]
+				},
+				"bandHeight": {
+					"css": "--hero-band",
+					"kind": "number",
+					"label": "Photo height",
+					"description": "How tall the wide photo is, in hundredths of the screen’s width; on a phone, twice that. Only the cables and survey marks layouts have it.",
+					"min": 28,
+					"max": 44,
+					"step": 1,
+					"default": 36
 				}
 			}
 		},
@@ -777,6 +787,12 @@
 				},
 				"wipe": {
 					"label": "Window wipe"
+				},
+				"wall": {
+					"label": "Cables behind the plaster"
+				},
+				"survey": {
+					"label": "Survey marks on the photo"
 				}
 			}
 		}

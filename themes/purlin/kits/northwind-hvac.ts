@@ -117,41 +117,36 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
       ]),
 
       kitPage({ key: 'installation', title: 'Installation', route: '/installation/', description: 'New heating and cooling systems installed in Northfield, Elm Park, Lakeside and Hartley: survey, written estimate, installation and handover.' }, (b) => [
-        b.place('intro.page', {
-          eyebrow: 'Installation',
-          heading: 'New heating and cooling, installed', image: sampleImage('northwind-heatpump'),
-          lead: 'We survey the property, recommend a system and fit it, then show you how to use it.'
-        }, { variant: { layout: 'media-start' } }),
+        // The room before the equipment: the surveyor's marks on an empty wall, and what a survey looks at.
+        b.place('hero.split', {
+          eyebrow: '',
+          heading: 'New heating and cooling, installed',
+          lead: 'We survey the property, recommend a system and fit it, then show you how to use it.',
+          primaryLabel: 'Request an estimate',
+          primaryLink: page('contact'),
+          image: sampleImage('northwind-room'),
+          services: [
+            { label: 'The rooms', note: 'Room sizes, insulation and windows', link: NO_LINK },
+            { label: 'Where it can go', note: 'A place for the outdoor unit or the boiler', link: NO_LINK },
+            { label: 'What is there now', note: 'Existing pipework, radiators and electrics', link: NO_LINK },
+            { label: 'Noise', note: 'How close the neighbours are', link: NO_LINK }
+          ]
+        }, { variant: { layout: 'survey' } }),
         b.place('content.media', {
-          eyebrow: 'The survey',
+          eyebrow: '',
           heading: 'We look before we quote',
           body: [
-            'Every house heats and cools differently. A survey lets us size the system to the rooms, not to a guess.',
-            'We tell you what we would fit, why, and what else we considered.'
+            'Every house heats and cools differently. A survey lets us size the system to the rooms, not to a guess. We tell you what we would fit, why, and what else we considered.',
+            'You then have a written estimate: the system, the work and the cost, before anything starts.',
+            'We fit the equipment, test it and tidy up. Then we walk you through the controls and leave the paperwork with you.'
           ],
-          points: [
-            { text: 'Room sizes, insulation and windows' },
-            { text: 'Where the outdoor unit or boiler can go' },
-            { text: 'Existing pipework, radiators and electrics' },
-            { text: 'Noise, and how close the neighbours are' }
-          ],
+          points: [],
           image: sampleImage('northwind-indoor'),
-          actionLabel: 'Request an estimate',
-          actionLink: page('contact')
+          actionLabel: 'Browse the systems',
+          actionLink: page('systems')
         }, { variant: { layout: 'media-end' } }),
-        b.place('content.steps', {
-          eyebrow: 'How it runs',
-          heading: 'Four steps to a working system',
-          lead: '',
-          steps: [
-            { icon: 'clipboard-list', title: 'Survey', description: 'We visit, measure up and ask how you use each room.' },
-            { icon: 'file-text', title: 'Written estimate', description: 'The system, the work and the cost, written down before anything starts.' },
-            { icon: 'wrench', title: 'Installation', description: 'We fit the equipment, test the system and tidy up.' },
-            { icon: 'circle-check', title: 'Handover', description: 'We walk you through the controls and leave the paperwork with you.' }
-          ]
-        }, { variant: { tone: 'muted' } }),
         b.place('faq.list', {
-          eyebrow: 'Installation questions',
+          eyebrow: '',
           heading: 'What people ask first',
           lead: '',
           items: [
@@ -162,7 +157,7 @@ export const NORTHWIND_HVAC_KIT: SiteKit = siteKit(
           ]
         }),
         b.place('cta.banner', {
-          eyebrow: 'Installation',
+          eyebrow: '',
           heading: 'Get an estimate',
           lead: 'Tell us about the property and what you want to heat or cool.',
           primaryLabel: 'Request an estimate',

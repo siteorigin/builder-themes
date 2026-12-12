@@ -41,8 +41,8 @@
 	const quartered = $derived(layout === 'columns' && services?.length === 4 && !!image?.src);
 	// A pipe, a switch, a line to the car or a strip of the picture runs through these rows, which keep the size it needs.
 	const tiled = $derived(!['pipes', 'breakers', 'lift', 'columns'].includes(layout));
-	// On the lift, in the strips and behind the wipe the names and lines follow the picture's own shape, so it takes no other.
-	const shaped = $derived(!['lift', 'columns', 'wipe'].includes(layout));
+	// On the lift, in the strips, behind the wipe, under the cables and inside the survey marks the names and lines follow the picture's own shape, so it takes no other.
+	const shaped = $derived(!['lift', 'columns', 'wipe', 'wall', 'survey'].includes(layout));
 	// The canvas also supplies a class for picking an unstyled part.
 	const styled = (classes) => typeof classes === 'string' && classes.split(/\s+/).some((c) => c && !c.startsWith('so-part--'));
 </script>
@@ -50,7 +50,17 @@
 {#snippet picture()}
 	{#if image?.src || so_text}
 	<figure class={['hero__figure', shaped && styled(so_o?.figure) && 'hero__figure--sized', shaped && so_o?.figure]}>
-		<SoImage {image} eager={so_eager} sizes={['stacked', 'photo-first', 'plate', 'centered', 'pipes', 'portrait', 'breakers', 'lift', 'columns', 'wipe'].includes(variant_layout) ? (quartered ? '(max-width: 599.98px) 200vw, 100vw' : '100vw') : '(min-width: 1024px) 50vw, 100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
+		<SoImage {image} eager={so_eager} sizes={['stacked', 'photo-first', 'plate', 'centered', 'pipes', 'portrait', 'breakers', 'lift', 'columns', 'wipe', 'wall', 'survey'].includes(variant_layout) ? (quartered || ['wall', 'survey'].includes(variant_layout) ? '(max-width: 599.98px) 200vw, 100vw' : '100vw') : '(min-width: 1024px) 50vw, 100vw'} frame={so_px?.media} class={['hero__media', so_o?.media]} />
+		{#if layout === 'survey'}
+			<!-- A surveyor's marks on the wall: the unit's outline, its corners, and how far it stands from everything around it. -->
+			<svg class="hero__marks" viewBox="0 0 1536 1024" aria-hidden="true" focusable="false">
+				<path class="hero__mark" stroke-dasharray="14 9" d="M562 332H978V462H562Z" />
+				<path class="hero__mark" d="M590 434H950M590 434q4 14 18 14H932q14 0 18-14" />
+				<path class="hero__mark" d="M176 397H544M996 397H1450M770 480V690M770 314V40M176 372V422M1450 372V422M745 690H795" />
+				<path class="hero__mark" d="M198 386 176 397l22 11M522 386l22 11-22 11M1018 386l-22 11 22 11M1428 386l22 11-22 11M759 502l11-22 11 22M759 668l11 22 11-22M759 292l11 22 11-22" />
+				<path class="hero__mark hero__mark--corner" d="M536 366V306H596M944 306H1004V366M1004 428V488H944M596 488H536V428" />
+			</svg>
+		{/if}
 	</figure>
 	{/if}
 {/snippet}
@@ -113,6 +123,8 @@
 		</svg>
 	{/if}
 	<div class={['hero__container', so_o?.container]}>
+		<!-- The cables come down the page and go on behind the photograph's plaster. -->
+		{#if layout === 'wall' && (image?.src || so_text)}<span class="hero__cables" aria-hidden="true"><span class="hero__cable"></span><span class="hero__cable"></span></span>{/if}
 		{#if has(eyebrow) || has(heading) || has(lead) || has(primaryLabel) || has(secondaryLabel)}
 			<div class={['hero__content', so_o?.content]}>
 				{#if has(eyebrow)}<p data-so-text={so_text?.('eyebrow')} class={['hero__eyebrow', so_o?.eyebrow]}>{eyebrow}</p>{/if}
@@ -191,6 +203,7 @@
 		--hero-wipe-clearance: 0;
 		--hero-portrait-scale: 100;
 		--hero-pipe-scale: 100;
+		--hero-band: 36;
 		/* From the content's edge to the screen's: the page gutter, and whatever is left over on a wide screen. */
 		--hero-edge: max(var(--so-container-gutter), calc((100cqi - var(--so-container-content)) / 2));
 		display: grid;
@@ -1002,5 +1015,67 @@
 			rotate: 90deg;
 		}
 	}
+	/*
+	 * Behind the plaster, and the survey: one wide photograph, drawn on. Its width is the screen's, so what is drawn over
+	 * it or runs into it keeps its place. --hero-zoom is how many screens wide the photograph is, --hero-pan how much of
+	 * it is off the start edge, and --hero-tilt how far down it the band sits; on a phone it comes closer.
+	 */
+	.hero__container:where(.hero--layout-wall *, .hero--layout-survey *) {
+		--hero-zoom: 1;
+		--hero-pan: 0;
+		--hero-tilt: 0.78;
+		--hero-band-height: min(var(--hero-band) * 1cqi, 36rem);
+		grid-template-columns: minmax(0, 1fr);
+		grid-template-rows: auto;
+		min-height: 0;
+	}
+	.hero__container:where(.hero--layout-survey *) { --hero-tilt: 0.4; }
+	.hero__content:where(.hero--layout-wall *, .hero--layout-survey *) { grid-area: 1 / 1; max-width: none; gap: var(--so-space-sm); padding-block: var(--so-space-lg); }
+	.hero__figure:where(.hero--layout-wall *, .hero--layout-survey *) { grid-area: 2 / 1; aspect-ratio: auto; margin-inline: calc(-1 * var(--hero-edge)); height: var(--hero-band-height); min-height: 0; direction: ltr; }
+	:where(.hero--layout-wall .hero__figure, .hero--layout-survey .hero__figure) > :global(:is(picture, img, .so-img--placeholder, .hero__marks)) {
+		position: absolute;
+		inset-block: calc(var(--hero-tilt) * (var(--hero-band-height) - var(--hero-zoom) * 66.667cqi)) auto;
+		inset-inline: calc(-1cqi * var(--hero-pan)) auto;
+		width: calc(var(--hero-zoom) * 100cqi);
+		max-width: none;
+		height: calc(var(--hero-zoom) * 66.667cqi);
+	}
+	.hero__services:where(.hero--layout-wall *, .hero--layout-survey *) { grid-area: 3 / 1; }
+	.hero__cables { grid-area: 1 / 1; position: relative; margin-inline: calc(-1 * var(--hero-edge)); direction: ltr; pointer-events: none; }
+	.hero__cable {
+		--cable: color-mix(in srgb, white 76%, black);
+		position: absolute;
+		inset-block: 0 -2px;
+		inset-inline-start: calc(1cqi * (12.1 * var(--hero-zoom) - var(--hero-pan)));
+		width: calc(1cqi * var(--hero-zoom));
+		translate: -50% 0;
+		background: linear-gradient(90deg, color-mix(in srgb, var(--cable) 62%, black), var(--cable) 30%, color-mix(in srgb, var(--cable) 80%, white) 55%, color-mix(in srgb, var(--cable) 62%, black));
+	}
+	.hero__cable:where(:last-child) { inset-inline-start: calc(1cqi * (26.3 * var(--hero-zoom) - var(--hero-pan))); }
+	/* A cable's clips. */
+	.hero__cable::before { content: ''; position: absolute; inset-block: 1.75rem 0; inset-inline: -22%; background: linear-gradient(color-mix(in srgb, var(--cable) 88%, white) 0.3rem, color-mix(in srgb, var(--cable) 50%, black) 0 0.4rem, transparent 0) 0 0 / 100% 7rem; }
+	.hero__marks { overflow: visible; pointer-events: none; }
+	.hero__mark { fill: none; stroke: var(--so-color-inverse); stroke-width: 2.5px; vector-effect: non-scaling-stroke; }
+	.hero__mark:where(.hero__mark--corner) { stroke: var(--so-color-accent); stroke-width: 7px; }
+	@media (max-width: 639.98px) {
+		.hero__container:where(.hero--layout-wall *) { --hero-zoom: 2.15; --hero-pan: 48.5; --hero-tilt: 0.76; --hero-band-height: calc(var(--hero-band) * 2cqi); }
+		.hero__container:where(.hero--layout-survey *) { --hero-zoom: 2; --hero-pan: 52; --hero-tilt: 0.5; --hero-band-height: calc(var(--hero-band) * 2cqi); }
+		.hero__mark:where(.hero__mark--corner) { stroke-width: 5px; }
+		.hero__content:where(.hero--layout-wall .hero__cables ~ *) { padding-inline-start: 2.75rem; }
+		/* The first cable is off the screen's edge up here. */
+		.hero__cable:where(:first-child) { display: none; }
+	}
+	@media (min-width: 640px) {
+		.hero__content:where(.hero--layout-wall .hero__cables ~ *) { padding-inline-start: calc(31cqi - var(--hero-edge)); }
+	}
+	@media (min-width: 1024px) {
+		.hero__content:where(.hero--layout-survey *) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--so-space-xl); align-items: end; }
+		:where(.hero--layout-survey .hero__content) > .hero__eyebrow, :where(.hero--layout-survey .hero__content) > .hero__heading { grid-column: 1 / -1; }
+		.hero__services:where(.hero--layout-wall *, .hero--layout-survey *) { grid-template-columns: repeat(var(--hero-count), minmax(0, 1fr)); }
+		.hero__service:where(.hero--layout-wall *, .hero--layout-survey *) { align-items: start; padding-block: var(--so-space-md); }
+		.hero__service-copy:where(.hero--layout-wall *, .hero--layout-survey *) { align-items: start; }
+		.hero__service-copy:where(.hero--layout-wall *, .hero--layout-survey *)::before { margin-block-start: 0.4em; }
+	}
+
 	@media (forced-colors: active) { .hero__eyebrow::before, .hero__service-copy::before { background: Highlight; } }
 </style>
